@@ -2,7 +2,6 @@ import Results.Clauses.AutomorphicForms.JointSatoTate.AnalyticSteps
 import Results.Clauses.AutomorphicForms.NewformSatoTate.EquidistributedClasses
 import Results.Clauses.EllipticCurves.SatoTate.CompactSubgroupsSL2
 
-set_option autoImplicit false
 
 noncomputable section
 

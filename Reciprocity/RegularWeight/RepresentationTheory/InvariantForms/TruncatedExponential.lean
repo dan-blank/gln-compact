@@ -19,7 +19,6 @@ import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
 import Mathlib.Data.Matrix.Block
 import Mathlib.GroupTheory.GroupAction.Quotient
 import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
-section
 
 noncomputable section
 namespace DeRhamReciprocity.DerivationIterateLeibniz
@@ -96,8 +95,6 @@ theorem ex_mul (D : A →ₗ[F] A) (hD : ∀ x y, D (x * y) = x * D y + D x * y)
 
 end DeRhamReciprocity.DerivationIterateLeibniz
 end
-end
-section
 
 noncomputable section
 namespace DeRhamReciprocity.DerivationExponentialMul
@@ -115,8 +112,6 @@ theorem truncatedExp_derivation_mul {F R : Type} [Field F] [CharZero F] [CommRin
 
 end DeRhamReciprocity.DerivationExponentialMul
 end
-end
-section
 
 noncomputable section
 namespace DeRhamReciprocity.GeneralizedEigenspaceEvaluation
@@ -168,7 +163,6 @@ theorem core (S U : Module.End F V) (hSU : S * U = U * S) (lam : F) (hl : lam �
     smul_smul, mul_inv_cancel₀ hl, one_smul]
 
 end DeRhamReciprocity.GeneralizedEigenspaceEvaluation
-end
 end
 section
 

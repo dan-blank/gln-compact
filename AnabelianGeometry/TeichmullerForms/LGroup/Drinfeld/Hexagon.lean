@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.LGroup.TripodMap
 import AnabelianGeometry.TeichmullerForms.LGroup.Drinfeld.Words
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.HyperbolicCurveLGroup.Drinfeld

@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.Eigenforms.Towers.Layers
 import AnabelianGeometry.ProPReciprocityLaw.Eigenforms.TowerStatement
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Eigenforms
 open Towers

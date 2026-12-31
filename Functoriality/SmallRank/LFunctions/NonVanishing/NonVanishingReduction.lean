@@ -1,8 +1,6 @@
 import Functoriality.SmallRank.LFunctions.ShiftedNonvanishing.Conditional
 import Functoriality.SmallRank.LFunctions.ArchimedeanRankinSelberg.ThreeCircles
 open NumberField IsDedekindDomain Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.ExactUnitaryLift
 open AdelicSymplecticBasics (Pl Fv toV)

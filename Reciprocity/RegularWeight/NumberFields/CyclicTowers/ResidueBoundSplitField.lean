@@ -13,8 +13,6 @@ section
 open scoped Matrix Pointwise Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing NumberField
 
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace DeRhamReciprocity.W.CyclotomicResidueBound
@@ -114,8 +112,6 @@ section
 open scoped Matrix Pointwise Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
 
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace DeRhamReciprocity.W
@@ -412,6 +408,4 @@ theorem towi_holds : InertTowerOfKummerStep := by
 end DeRhamReciprocity.W
 end
 end
-section
 
-end

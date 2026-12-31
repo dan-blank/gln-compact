@@ -1,8 +1,6 @@
 import Functoriality.Statements.ArchimedeanExactness.Statement
 open NumberField Complex Filter
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWeilGroup.ArchGammaFactorRegrouping
 open AutomorphicRepresentationsGL hiding WBC

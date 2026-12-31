@@ -2,7 +2,6 @@ import Mathlib.MeasureTheory.Group.FundamentalDomain
 import Mathlib.MeasureTheory.Measure.Haar.Basic
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open MeasureTheory Topology
 open scoped Pointwise
 noncomputable section

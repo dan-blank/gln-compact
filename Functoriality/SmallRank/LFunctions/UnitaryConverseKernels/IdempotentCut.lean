@@ -5,8 +5,6 @@ import Functoriality.SmallRank.LFunctions.UnitaryConverse.Minors
 import Functoriality.SmallRank.LFunctions.UnitaryConverse.WhittakerLaws
 section
 open NumberField IsDedekindDomain Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem
 namespace KernelLocalCharacters
@@ -92,8 +90,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem
 namespace KernelLocalCharacters

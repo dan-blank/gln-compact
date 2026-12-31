@@ -3,7 +3,6 @@ import Functoriality.SmallRank.TraceFormula.TwistedSpectralSide.SpectralLocalisa
 open Finset TwistedTraceFormula.S TwistedTraceFormula.S.UnipotentInvariantGelfandOperators
 open Complex (I)
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinSoluble.X.A12.CapelliOperator
 section gen

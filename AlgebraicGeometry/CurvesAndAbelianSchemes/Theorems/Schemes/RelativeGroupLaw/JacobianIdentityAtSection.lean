@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_one_eq_of_section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry GoodReductionJacobian
 open NeronModelInfra (SchemeHomOver)
@@ -87,10 +85,8 @@ theorem solution
   ⟨recentre L e, recentre_one L e, recentre_isCommutative L e⟩
 end S_GoodReductionJacobian_RelativeGroupLaw_exists_one_eq_of_section
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry GoodReductionJacobian NeronModelInfra
 

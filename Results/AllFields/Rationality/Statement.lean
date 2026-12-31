@@ -2,7 +2,6 @@ import Reciprocity.LocalLanglands.Conjugates.FinitePart
 import Results.Clauses.AutomorphicForms.IsobaricReciprocity.Statement
 import Results.Clauses.GaloisRepresentations.Artin.Statement
 
-set_option autoImplicit false
 
 open NumberField IsDedekindDomain Filter
 

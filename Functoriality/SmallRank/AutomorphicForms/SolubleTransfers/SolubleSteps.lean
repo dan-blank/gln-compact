@@ -5,7 +5,6 @@ import Functoriality.SmallRank.PadicGroups.LocalLanglands.PrescribedCompletion
 section
 open NumberField
 open scoped Classical Pointwise commutatorElement
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SolubleTowers.Tw
@@ -120,7 +119,6 @@ end
 section
 open NumberField
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory AutomorphicRepresentationsGL

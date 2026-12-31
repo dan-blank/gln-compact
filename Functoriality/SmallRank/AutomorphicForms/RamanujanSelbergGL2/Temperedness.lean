@@ -3,7 +3,6 @@ import Functoriality.SmallRank.RealGroups.LanglandsClassification.Main
 section
 open NumberField IsDedekindDomain Matrix Complex
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace GT
 open AutomorphicRepresentationsGL hiding IsCusp
@@ -73,8 +72,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Complex
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace GT
 open AutomorphicRepresentationsGL hiding IsCusp

@@ -4,7 +4,6 @@ import Results.Clauses.IntegralRepresentations.FinitePlaces
 import Results.Clauses.IntegralRepresentations.EulerProducts
 import Results.Clauses.IntegralRepresentations.RiemannHypothesis
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.IntegralRep

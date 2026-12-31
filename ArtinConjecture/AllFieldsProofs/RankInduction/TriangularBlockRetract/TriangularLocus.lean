@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.EveryField.RankInduction.Pseudocharacters
 import ArtinConjecture.AllFields.EveryField.LocalAtP.ParallelLoci.Flag
 import ArtinConjecture.AllFieldsProofs.RankInduction.TriangularBlockRetract.Retract
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.TriangularBlockRetract
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.RankInduction₂ ArtinSoluble ArtinSoluble.CA ArtinAllFields.Gal Filter IsLocalRing

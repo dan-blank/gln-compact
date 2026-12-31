@@ -4,7 +4,6 @@ import AnabelianGeometry.ReciprocityLaw.Layers.FundamentalGroupComparison
 import AnabelianGeometry.ReciprocityLaw.UnrestrictedRamification.MultiplierStatements
 import AnabelianGeometry.ReciprocityLaw.GoodReduction.Composition
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Strong

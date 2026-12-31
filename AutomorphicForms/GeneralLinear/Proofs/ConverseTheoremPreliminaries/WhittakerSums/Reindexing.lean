@@ -7,7 +7,6 @@ noncomputable section
 namespace GeneralLinearForms.Proofs₂.UnipotentCosetSumReindexing
 open GeneralLinearForms.SatakeSystemBackground GeneralLinearForms.SymmetricFunctions GeneralLinearForms.RankinSelbergDefinitions GeneralLinearForms.AdelicAnalysis GeneralLinearForms.ReductionTheory GeneralLinearForms.ConverseTheoremPreliminaries
 
-section pure
 theorem cont_of {H ι : Type} [Group H] [TopologicalSpace H] [IsTopologicalGroup H] (a : ι → H → ℂ)
     (ha : ∀ i, Continuous (a i)) (Ω : Set H) (hΩ : Ω ∈ 𝓝 (1 : H)) (S : Set H) (hS : Dense S)
     (hsum : ∀ g ∈ S, ∑' i, (⨆ o ∈ Ω, ‖a i (g * o)‖ₑ) ≠ ⊤) : Continuous fun h => ∑' i, a i h := by
@@ -29,7 +28,6 @@ theorem cont_of {H ι : Type} [Group H] [TopologicalSpace H] [IsTopologicalGroup
     have := ENNReal.toReal_mono (ENNReal.ne_top_of_tsum_ne_top hs i) hle
     simpa using this
   exact hc.continuousAt (hW.mem_nhds hgU)
-end pure
 
 variable {k : Type} [Field k] [NumberField k] {m : ℕ}
 

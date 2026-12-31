@@ -4,7 +4,6 @@ import Functoriality.SmallRank.LFunctions.RankinSelbergGL2.Statements
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.B
 open AutomorphicRepresentationsGL RankinSelbergTheory ArchimedeanWhittakerTheory
@@ -44,7 +43,6 @@ end
 end
 section
 open NumberField Matrix Filter Topology
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.BorelLocalSections
 open SymplecticTransfer AdelicSymplecticBasics
@@ -170,7 +168,6 @@ end
 section
 open NumberField Matrix Filter Topology MeasureTheory
 open scoped ENNReal
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.BorelLocalSections
 open SymplecticTransfer AdelicSymplecticBasics WhittakerFunctionals UnitaryWhittaker.B
@@ -307,7 +304,6 @@ end
 section
 open NumberField Matrix Filter Topology MeasureTheory
 open scoped ENNReal
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.BorelLocalSections
 open SymplecticTransfer WhittakerFunctionals UnitaryWhittaker.B AutomorphicRepresentationsGL RankinSelbergTheory ArchimedeanWhittakerTheory
@@ -421,7 +417,6 @@ end
 section
 open NumberField Matrix Filter Topology MeasureTheory
 open scoped ENNReal
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.BorelLocalSections
 open SymplecticTransfer WhittakerFunctionals UnitaryWhittaker.B AutomorphicRepresentationsGL RankinSelbergTheory ArchimedeanWhittakerTheory LocalHarmonicAnalysis.Jac

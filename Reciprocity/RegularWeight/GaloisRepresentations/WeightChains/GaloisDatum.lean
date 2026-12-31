@@ -24,7 +24,6 @@ open LocalLiftingRing (Cf OE)
 open IwahoriModel (Rank)
 open PolarisedDeformation (PS)
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace FramedDeformation
 namespace ApproximatePointInterpolation
@@ -113,7 +112,6 @@ end ApproximatePointInterpolation
 end FramedDeformation
 end
 end
-section
 
 namespace FramedDeformation
 namespace ApproximateInternalPoints
@@ -130,12 +128,9 @@ theorem ptInt_holds (hFib : Classicality.T.FibreTowerFinite) (hI : ApproximateIn
 end PointApproximationStatements
 end FramedDeformation
 
-end
-section
 
 theorem Classicality.boundaryPoint_of_fibreTowerFinite (hFib : Classicality.T.FibreTowerFinite) (hV : FramedDeformation.ValuesAtEllStatements.ValEll) (hP : WeightedShifting.SymmetricBoundaryPoint) : Classicality.BoundaryPointStatements.BdPt :=
   Classicality.boundaryPoint_of_integral_of_valuesAtEll (FramedDeformation.PointApproximationStatements.ptInt_holds hFib FramedDeformation.ApproximateInternalPoints.fromIp_holds) hV hP
-end
 section
 
 open scoped Matrix Classical Pointwise

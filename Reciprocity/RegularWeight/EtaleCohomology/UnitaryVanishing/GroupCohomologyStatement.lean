@@ -2,7 +2,6 @@ import Reciprocity.RegularWeight.Adeles.UnitaryGroup.Defs
 import Functoriality.SmallRank.EtaleCohomology.UniformisedVarieties.Statement
 import Functoriality.SmallRank.Statements.UnitaryShimura.ShimuraVariety
 import Functoriality.SmallRank.Assembly.VanishingBelowMiddleDegree.DoubleCosetFunctions
-set_option linter.unusedSectionVars false
 open CategoryTheory NumberField
 noncomputable section
 namespace IwahoriModel

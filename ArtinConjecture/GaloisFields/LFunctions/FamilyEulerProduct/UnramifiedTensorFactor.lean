@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.LFunctions.FamilyEulerProduct.SemisimpleDiagonalisable
 set_option autoImplicit false
-set_option linter.unusedVariables false
 set_option maxHeartbeats 800000
 open NumberField IsDedekindDomain Filter Topology Matrix
 noncomputable section

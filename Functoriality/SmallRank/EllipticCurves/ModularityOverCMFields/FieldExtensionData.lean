@@ -413,7 +413,6 @@ end
 section
 open scoped NumberField Classical Topology Pointwise
 open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField IsDedekindDomain WeilDeligneTheory WeilDeligneTheory.F WeilDeligneTheory.R WeilDeligneTheory.A Filter EllipticTateModule EllipticTateModule.ImaginaryQuadraticHeckeChar
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields.CMTypeCharacterPowers
 variable {l : ℕ} [Fact l.Prime] {k : Fld} [NumberField k] {r : ℕ} [Fact r.Prime] {δ : k} {σ : k ≃ₐ[ℚ] k}
@@ -522,7 +521,6 @@ end
 section
 open scoped NumberField Classical Topology Pointwise
 open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField IsDedekindDomain WeilDeligneTheory WeilDeligneTheory.F WeilDeligneTheory.R WeilDeligneTheory.A Filter EllipticTateModule EllipticTateModule.ImaginaryQuadraticHeckeChar ModularityOverCMFields.CMTypeCharacterPowers
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields.M
 theorem exists_cmTypeCharacter_power_values : CMTypeCharacterPowerValues := by
@@ -1288,14 +1286,12 @@ theorem muTyp : CommonTypeInfinitelyManyPrimes := by
 end ModularityOverCMFields.M
 end
 end
-section
 namespace ModularityOverCMFields
 theorem setup (hc : UnitarySimilitudeShimura.HasCoh) (hY : MoretBaillyTwistedModularCM) : Setup :=
   M.setupOf (M.auxiliaryChoices_of_point_and_characters hY M.exists_cmTypeCharacter_power_values (M.twistToPrescribedSplitValues_of_grunwaldWang M.liftingAuxiliaryStatement_holds) M.frobenius_eigenvalue_roots M.v2c) (M.finOf hc genericTorsionForLargePrimes_holds imOf imIrr M.exists_dihedral_induced_lift M.frobenius_eigenvalue_roots)
 theorem bigImageTrichotomyCM_holds : BigImageTrichotomyCM :=
   M.bigCOf (M.muExOf' M.muTyp M.muUnit M.muChar' (M.muTwOf M.omegaL M.clFin M.eqZeroOfSmallAtInfinitelyManyPrimes_holds)) (M.muAb EllipticTateModule.UnitaryHeckeCharacterCM.inducedSumInfinitesimalChar_holds)
 end ModularityOverCMFields
-end
 section
 open scoped Matrix Pointwise Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField Polynomial
@@ -1325,7 +1321,6 @@ theorem lift1Of : Lift1Of := by
 end ModularityOverCMFields
 end
 end
-section
 namespace ModularityOverCMFields
 open CyclicBaseChange.T (op)
 namespace ModularityAssembly
@@ -1337,8 +1332,6 @@ theorem loc4 : Loc4Of := loc4Of LocalLanglandsCorrespondence.Top.coh op.core.gl 
 theorem own (b : BigImageTrichotomyCM) : WeightZeroAssemblyHypotheses := ⟨setup', b, imIrr, loc4, ex, tmp⟩
 end ModularityAssembly
 end ModularityOverCMFields
-end
-section
 namespace ModularityOverCMFields
 theorem final (c : Core) : Main := final_of (ModularityAssembly.own bigImageTrichotomyCM_holds) c
 theorem final1 (h : ModularityLiftingOnePlaceBound) (g : LGp) : Main := final ⟨lift1Of h, g⟩
@@ -1347,7 +1340,6 @@ theorem modularity_of_liftingOnePlaceBound (h : ModularityLiftingOnePlaceBound) 
   modFOf ModularityAssembly.cmCriterionAlgClosure_holds EllipticTateModule.UnitaryHeckeCharacterCM.asm' bigImageTrichotomyCM_holds (ModularityAssembly.mod2 (lift1Of h) (ModularityAssembly.own bigImageTrichotomyCM_holds)) (ModularityAssembly.loc4 g)
 theorem finalEnd (c : TwoCharactersForceCM) (h : ModularityLiftingOnePlaceBound) (g : LGp) : ModularityOverCMViaEndomorphismRing := finalEnd_of (ModularityAssembly.own bigImageTrichotomyCM_holds) c ⟨lift1Of h, g⟩
 end ModularityOverCMFields
-end
 section
 open scoped Matrix Pointwise Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField Polynomial
@@ -1536,7 +1528,6 @@ theorem zCmOf_holds : ZCmOf := by
 end ModularityOverCMFields.Zz
 end
 end
-section
 namespace ModularityOverCMFields
 open Z Zz in
 theorem mainZOf' (fe : FEc) (pu : RamanujanSelberg.UnramifiedParameterSatakeMatch) (hc : UnitarySimilitudeShimura.HasCoh) (I : AutomorphicTensorProduct.In) (S : AutomorphicRepresentationsGL.SupercuspidalCorrespondenceExists) (C : TotallyRealAndCMFunctoriality.FunctorialityTheorems)
@@ -1551,43 +1542,33 @@ theorem mainZOf' (fe : FEc) (pu : RamanujanSelberg.UnramifiedParameterSatakeMatc
   hasseWeilAssembly_of_parameters pu mf fe (locZcOf I S T x2 mf fa pg no)
     (locMcOf mf bc TotallyRealModularity.mulZ (notAbZ w0) (eigenvalues_nonintegral_j hK chb iota TotallyRealModularity.oddOrderPrimesChebotarev_holds (unitaryGenericParameterEigenvalue_of S hs) hZ) (finMOf S hs hA TotallyRealModularity.mulZ))
 end ModularityOverCMFields
-end
-section
 namespace ModularityOverCMFields
 theorem mainZOf (hab : RankTwoIsobaricFunctionalEquation.FunctionalEquationHeckePair) (pu : RamanujanSelberg.UnramifiedParameterSatakeMatch) (hc : UnitarySimilitudeShimura.HasCoh) (I : AutomorphicTensorProduct.In) (S : AutomorphicRepresentationsGL.SupercuspidalCorrespondenceExists) (C : TotallyRealAndCMFunctoriality.FunctorialityTheorems)
     (bw : TotallyRealFunctoriality.WeakBaseChangeRealOrCM) (x2 : TotallyRealFunctoriality.X2) (tb : TotallyRealModularity.BaseChangeInductionTraces) (w0 : WeightZeroOrTowerImplication) (wt : WtC) (ex : SphericalBaseChangeExactCM) (fa : TotallyRealModularity.TotallyRealFieldWithFrobeniusPower) (T : LocalLanglandsCorrespondence.ReciprocityTransport)
     (hs : TotallyRealFunctoriality.SmallExponentRigidity) (pg : TotallyRealModularity.PotentiallyGoodReduction) (no : TotallyRealModularity.NeronOggShafarevichPotentiallyGood) : IsobaricModularityOverCMFields → LGp → BigImageTrichotomyCM → HasseWeilCMField :=
   mainZOf' (Zz.feC hab) pu hc I S C bw x2 tb w0 wt ex fa T hs pg no
 end ModularityOverCMFields
-end
-section
 namespace ModularityOverCMFields
 theorem mainZOf₂ (pu : RamanujanSelberg.UnramifiedParameterSatakeMatch) (hc : UnitarySimilitudeShimura.HasCoh) (I : AutomorphicTensorProduct.In) (S : AutomorphicRepresentationsGL.SupercuspidalCorrespondenceExists) (C : TotallyRealAndCMFunctoriality.FunctorialityTheorems)
     (bw : TotallyRealFunctoriality.WeakBaseChangeRealOrCM) (x2 : TotallyRealFunctoriality.X2) (tb : TotallyRealModularity.BaseChangeInductionTraces) (w0 : WeightZeroOrTowerImplication) (wt : WtC) (ex : SphericalBaseChangeExactCM) (fa : TotallyRealModularity.TotallyRealFieldWithFrobeniusPower) (T : LocalLanglandsCorrespondence.ReciprocityTransport)
     (hs : TotallyRealFunctoriality.SmallExponentRigidity) (pg : TotallyRealModularity.PotentiallyGoodReduction) (no : TotallyRealModularity.NeronOggShafarevichPotentiallyGood) : IsobaricModularityOverCMFields → LGp → BigImageTrichotomyCM → HasseWeilCMField :=
   mainZOf Zz.functionalEquation_abelian pu hc I S C bw x2 tb w0 wt ex fa T hs pg no
 end ModularityOverCMFields
-end
-section
 namespace ModularityOverCMFields
 open CyclicBaseChange.T (op)
 theorem finalZ (h : ModularityLiftingOnePlaceBound) (g : LGp) : HasseWeilCMField :=
   mainZOf₂ RamanujanSelberg.parU LocalLanglandsCorrespondence.Top.coh op.core.gl op.op4.op3.supercuspidalCorrespondenceExists_holds LocalLanglandsCorrespondence.Top.theoremC op.bcW op.op4.op3.X2' TotallyRealModularity.baseChangeInductionTraces_holds ModularityAssembly.w0 ModularityAssembly.wt ModularityAssembly.ex
     TotallyRealModularity.totallyRealFieldWithFrobeniusPower_holds op.op4.op3.recT op.op4.op3.op2.smF TotallyRealModularity.potentiallyGoodReduction_holds TotallyRealModularity.neronOggShafarevichPotentiallyGood_holds (modularity_of_liftingOnePlaceBound h g) g bigImageTrichotomyCM_holds
 end ModularityOverCMFields
-end
-section
 namespace ModularityOverCMFields
 theorem finalE (h : ModularityLiftingOnePlaceBound) (g : LGp) : ModularityOverCMViaEndomorphismRing := finalEnd (crit2 TotallyRealModularity.dn) h g
 end ModularityOverCMFields
-end
 section
 open scoped Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField Polynomial Filter
 open AutomorphicRepresentationsGL (Cusp Hecke)
 open AutomorphicTensorProduct (cf satI und fd)
 open TotallyRealModularity (pl hs sI)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields
 theorem Q.baseChange_via_residual_lift (I : AutomorphicTensorProduct.In) (hB : TotallyRealFunctoriality.WeakBaseChangeRealOrCM) (hX : TotallyRealFunctoriality.X2) (hCC : TotallyRealModularity.CentralCharacterFromSatake) (h0 : WeightZeroOrTowerImplication) (hW : WtC) (hE : SphericalBaseChangeExactCM)
@@ -1681,7 +1662,6 @@ theorem Q.bcB (I : AutomorphicTensorProduct.In) (S : AutomorphicRepresentationsG
 end ModularityOverCMFields
 end
 end
-section
 namespace ModularityOverCMFields
 open CyclicBaseChange.T (op)
 theorem Q.galK (h : Q.GaloisRepOverBaseField) : Q.GalK := Q.galKOf h
@@ -1690,8 +1670,6 @@ theorem Q.galK (h : Q.GaloisRepOverBaseField) : Q.GalK := Q.galKOf h
 theorem galCMOf (h : Q.GaloisRepOverBaseField) : GaloisRepWeightZeroCMField := Q.trQ TotallyRealModularity.dn RamanujanSelberg.tr RamanujanSelberg.halfIntegralExponentsVanish_holds TotallyRealModularity.cc TotallyRealModularity.FontaineLaffaille.localCrystallineLiftSplit_holds TotallyRealModularity.mdlEx (Q.galK h)
 theorem Q.resB' : Q.ResidualHypothesesHold := Q.residualHypotheses_of_imageIrreducible imIrr
 end ModularityOverCMFields
-end
-section
 namespace ModularityOverCMFields
 open CyclicBaseChange.T (op)
 open Z Zz in
@@ -1713,4 +1691,3 @@ theorem finalC (h : ModularityLiftingOnePlaceBound) (g : LGp) : FunctionalEquati
     (locMcOf (modularity_of_liftingOnePlaceBound h g) bigImageTrichotomyCM_holds TotallyRealModularity.mulZ (notAbZ ModularityAssembly.w0) (fieldExtensionStatement_of_localGlobalPower g) (finMOf S op.op4.op3.op2.smF (localParameterDetOne_of S) TotallyRealModularity.mulZ))
     (notAbZ ModularityAssembly.w0) (fieldExtensionStatement_of_localGlobalPower g) bigImageTrichotomyCM_holds TotallyRealModularity.mulZ TotallyRealModularity.totallyRealFieldWithFrobeniusPower_holds TotallyRealModularity.potentiallyGoodReduction_holds TotallyRealModularity.neronOggShafarevichPotentiallyGood_holds
 end ModularityOverCMFields
-end

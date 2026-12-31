@@ -5,7 +5,6 @@ import Functoriality.SmallRank.AutomorphicForms.PoincareSeries.SymplecticBasic
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
 open scoped RestrictedProduct
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SymplecticTransfer
 open AdelicSymplecticBasics
@@ -109,7 +108,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
 open scoped RestrictedProduct
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SymplecticTransfer
 open AdelicSymplecticBasics

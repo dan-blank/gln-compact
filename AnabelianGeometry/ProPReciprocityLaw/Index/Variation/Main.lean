@@ -3,7 +3,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Index.Variation.Monodromy
 import AnabelianGeometry.ProPReciprocityLaw.Index.Variation.Punctures
 import AnabelianGeometry.ProPReciprocityLaw.Index.Variation.Torsion
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Index

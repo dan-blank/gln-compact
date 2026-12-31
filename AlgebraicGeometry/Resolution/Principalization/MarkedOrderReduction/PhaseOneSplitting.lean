@@ -336,7 +336,6 @@ theorem IsMonomialSplitting.comapIso (e : A ≅ B) {E : List B.IdealSheafData}
 
 end Transport
 
-section PhaseTriple
 
 def MarkedTriple.withNonMonomial (T : MarkedTriple.{u}) (N : T.scheme.IdealSheafData) (μ : ℕ) :
     MarkedTriple.{u} :=
@@ -390,7 +389,6 @@ theorem MarkedTriple.Valid.withNonMonomial {T : MarkedTriple.{u}} (hT : T.Valid)
     smooth := hT.smooth
     snc := hT.snc }
 
-end PhaseTriple
 
 section Helpers
 
@@ -477,7 +475,6 @@ private theorem center_orderAt_eq (s : MarkedBlowupSeq p N μ E)
 
 end Helpers
 
-section Propagation
 
 theorem phaseOneSplitting (hG : GeomInputs.{u}) {T : MarkedTriple.{u}} (hT : T.Valid)
     {M N : T.scheme.IdealSheafData} (hsplit : IsMonomialSplitting T.boundary T.ideal M N)
@@ -661,9 +658,7 @@ theorem maxOrderNat_final_lt {k : Type u} [Field k] {X : Scheme.{u}}
     maxOrderNat (s.ideal s.length) < μ :=
   maxOrderNat_lt_of_coSupport_eq_empty (s.ideal s.length) (hord s.length le_rfl) hμ hempty
 
-end Propagation
 
-section OneStepTransport
 
 private theorem cast_sub_le_of_cast_le_add {a : ℕ∞} {m s : ℕ}
     (h : (m : ℕ∞) ≤ a + (s : ℕ∞)) : ((m - s : ℕ) : ℕ∞) ≤ a := by
@@ -1286,7 +1281,6 @@ theorem isMonomialSplitting_blowupStep (hG : GeomInputs.{u}) (T : MarkedTriple.{
       exact hG.exceptional_components_not_subset T hT Z hsm hsnc X' π hbl Ad sdeg hordA A' hA'
         Cs (isComponentOf_of hCirr hCD hCmax) hCA
 
-end OneStepTransport
 
 end Hironaka
 

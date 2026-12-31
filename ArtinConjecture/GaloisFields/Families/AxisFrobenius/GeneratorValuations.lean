@@ -6,7 +6,6 @@ noncomputable section
 namespace ArtinGaloisProofs.HeckeFrobeniusValues
 open CharactersWithLocalConditions WeilDeligneTheory ArtinGaloisProofs.UnramifiedZpCharacter
 
-set_option linter.unusedSectionVars false
 variable {k : Fld} [NumberField k] {A : Type} [CommGroup A] [TopologicalSpace A] [T2Space A]
   [IsTopologicalGroup A]
 

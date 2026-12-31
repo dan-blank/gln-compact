@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Morphisms.FiniteLocallyFreeQuotientBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Quotients.AffineFiniteFlatEquivalenceRelation
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_exists_invariant_isAffineOpen_of_finiteLocallyFree_equivalenceRelation
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace
 open scoped TensorProduct
@@ -418,10 +416,8 @@ theorem solution
   SaturatedAffineNeighbourhood.main s t hequiv hU hx
 end S_AlgebraicGeometry_Scheme_exists_invariant_isAffineOpen_of_finiteLocallyFree_equivalenceRelation
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
@@ -436,10 +432,8 @@ theorem AlgebraicGeometry.Scheme.exists_invariant_isAffineOpen_of_finiteLocallyF
     {x : X} {U : X.Opens} (hU : IsAffineOpen U) (hx : ∀ r : R, s r = x → t r ∈ U) :
     ∃ W : X.Opens, IsAffineOpen W ∧ x ∈ W ∧ W ≤ U ∧ s ⁻¹ᵁ W = t ⁻¹ᵁ W := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_Scheme_exists_invariant_isAffineOpen_of_finiteLocallyFree_equivalenceRelation.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_exists_quotient_of_forall_exists_quotient_restrict
 
-set_option autoImplicit false
 
 p2m_open "CategoryTheory CategoryTheory.Limits AlgebraicGeometry FermatProofs.S_AlgebraicGeometry_Scheme_exists_quotient_of_forall_exists_quotient_restrict.AlgebraicGeometry TopologicalSpace"
 
@@ -1270,10 +1264,8 @@ theorem solution
   AlgebraicGeometry.Scheme.QuotGlue.main hxW loc
 end S_AlgebraicGeometry_Scheme_exists_quotient_of_forall_exists_quotient_restrict
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
@@ -1290,10 +1282,8 @@ theorem AlgebraicGeometry.Scheme.exists_quotient_of_forall_exists_quotient_restr
       IsFinite p ∧ Flat p ∧ LocallyOfFinitePresentation p ∧ Surjective p ∧
       IsPullback s t p p ∧ Nonempty (IsColimit (Cofork.ofπ p w)) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_Scheme_exists_quotient_of_forall_exists_quotient_restrict.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_exists_quotient_of_finiteLocallyFree_equivalenceRelation
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
@@ -1438,10 +1428,8 @@ theorem solution
   FiniteEquivalenceQuotient.main s t hmono hequiv isAffineOpen_coverInter
 end S_AlgebraicGeometry_Scheme_exists_quotient_of_finiteLocallyFree_equivalenceRelation
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 

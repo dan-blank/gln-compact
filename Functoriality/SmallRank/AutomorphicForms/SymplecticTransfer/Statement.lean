@@ -2,7 +2,6 @@ import Functoriality.SmallRank.AutomorphicForms.Definitions.SmoothRepresentation
 section
 open NumberField Matrix MeasureTheory
 open scoped Classical TensorProduct
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicRepresentationsGL.Sp
 open AdelicSymplecticBasics SymplecticTransfer

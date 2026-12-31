@@ -4,7 +4,6 @@ import Functoriality.Statements.Adeles.ParabolicSubgroups.IwasawaDecomposition
 import Functoriality.Statements.AutomorphicForms.InducedModules.SmoothFiniteFunctions
 section
 open Submodule
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicRepComparison.V.LeviCentreFiniteness
 section orbit
@@ -149,7 +148,6 @@ end
 section
 open NumberField Matrix
 open scoped Classical
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AutomorphicRepComparison.V.LeviCentreFiniteness
@@ -172,7 +170,6 @@ theorem finiteUnder_of_finiteVector {φ : Fa K n} (a : Fin' φ) : IsRightTransla
 theorem finiteVector_rightTranslate_maximalCompact {φ : Fa K n} (a : Fin' φ) {k} (h : k ∈ StandardMaximalCompactAdelic K n) : Fin' (rt k φ) := ((InducedModule.finC K n).2.2.1 φ a).2.2.2.1 k h
 end fin
 variable {r : ℕ} {m : Fin r → ℕ}
-section levi
 theorem leviEmbedding_mul₄ (y y' : AdelicLevi K m) : adelicBlockDiagonal₂ (y * y') = adelicBlockDiagonal₂ y * adelicBlockDiagonal₂ y' := ((InducedModule.grp K r m).2.2.1 y y').1
 theorem leviModulus_mul₃ (y y' : AdelicLevi K m) : dlt (y * y') = dlt y * dlt y' := ((InducedModule.grp K r m).2.2.1 y y').2.1
 theorem leviModulus_ne_zero₃ (y : AdelicLevi K m) : dlt y ≠ 0 := ((InducedModule.grp K r m).2.2.1 y 1).2.2
@@ -184,10 +181,8 @@ theorem leviModulus_eq_one_of_maximalCompact {y : AdelicLevi K m} (h : ∀ i, y 
 theorem slc_rt_levG (y' : AdelicLevi K m) (φ : Fa K (∑ i, m i)) : slc (rt (adelicBlockDiagonal₂ y') φ) = dlt y' • rt y' (slc φ) := funext fun y => by
   show (dlt y)⁻¹ * φ (adelicBlockDiagonal₂ y * adelicBlockDiagonal₂ y') = dlt y' * ((dlt (y * y'))⁻¹ * φ (adelicBlockDiagonal₂ (y * y')))
   rw [leviEmbedding_mul₄, leviModulus_mul₃, mul_inv, ← mul_assoc, ← mul_assoc, mul_comm (dlt y'), mul_assoc (dlt y)⁻¹, mul_inv_cancel₀ (leviModulus_ne_zero₃ y'), mul_one]
-end levi
 def rtM (y : AdelicLevi K m) : Module.End ℂ (AdelicLeviFunction K m) := LinearMap.funLeft ℂ ℂ (· * y)
 theorem leviRightTranslate_apply (y : AdelicLevi K m) (Φ : AdelicLeviFunction K m) : rtM y Φ = rt y Φ := rfl
-section upd
 theorem update_mul_mulSingle (y : AdelicLevi K m) (i : Fin r) (h k : GK K (m i)) :
     Function.update y i h * Pi.mulSingle i k = Function.update y i (h * k) := funext fun l => by
   by_cases e : l = i
@@ -204,7 +199,6 @@ theorem inVariable_rightTranslate_mulSingle (Φ : AdelicLeviFunction K m) (i : F
 theorem vr_apply_self (Φ : AdelicLeviFunction K m) (i : Fin r) (y : AdelicLevi K m) : vr Φ i y (y i) = Φ y := by
   show Φ (Function.update y i (y i)) = Φ y
   rw [Function.update_eq_self]
-end upd
 variable {𝕜 : Type} [RCLike 𝕜]
 section ops
 variable (i : Fin r) (j : GLFin (m i) 𝕜 →* GK K (m i))

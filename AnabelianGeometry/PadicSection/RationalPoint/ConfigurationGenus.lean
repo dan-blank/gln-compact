@@ -2,7 +2,6 @@ import AnabelianGeometry.PadicSection.Basic.Genus
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.FunctionFields.CanonicalMap.GenerationByDifferentials
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.FunctionFields.RiemannRoch
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.PadicSection.Point.Config

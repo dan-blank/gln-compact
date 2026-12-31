@@ -9,8 +9,6 @@ import Functoriality.SmallRank.AutomorphicForms.WhittakerFunctions.Factorisation
 section
 open NumberField Matrix MeasureTheory Filter Topology
 open scoped ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.DualWhittakerFunction₃
 open SymplecticTransfer UnitaryLift UnitaryWhittaker.GlobalInducedSections
@@ -48,8 +46,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.DualWhittakerFunction₃
 open SymplecticTransfer LocalHarmonicAnalysis LocalHarmonicAnalysis.StrongMultiplicityOne₂ UnitaryLift UnitaryWhittaker.GlobalInducedSections
@@ -104,8 +100,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.DualWhittakerFunction₃
 open SymplecticTransfer LocalHarmonicAnalysis LocalHarmonicAnalysis.StrongMultiplicityOne₂ UnitaryLift UnitaryWhittaker.GlobalInducedSections
@@ -238,8 +232,6 @@ end
 end
 section
 open NumberField Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 namespace UnitaryWhittaker.GlobalInducedSections
 open SymplecticTransfer UnitaryLift
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {n : ℕ}

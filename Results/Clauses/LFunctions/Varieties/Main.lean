@@ -4,7 +4,6 @@ import Results.Clauses.LFunctions.SerreFactors.PolesConductorMain
 import PadicHodgeTheory.DeRham.Global.Main
 import Reciprocity.FontaineMazur.WeightMonodromy
 
-set_option autoImplicit false
 
 namespace MainClauses.ArithmeticGeometry.Variety
 

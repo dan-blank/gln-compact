@@ -1,7 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.MappingProperty
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.TwoAffineOpenCover
 
-set_option autoImplicit false
 
 noncomputable section
 

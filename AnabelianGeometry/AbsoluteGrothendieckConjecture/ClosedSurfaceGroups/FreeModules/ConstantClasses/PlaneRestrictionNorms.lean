@@ -2,7 +2,6 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedSurfaceGroups.Free
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedSurfaceGroups.FreeModules.ConstantClasses.Statement
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedSurfaceGroups.FreeModules.ConstantClasses.PlaneRestrictionMonomials
 
-section
 
 namespace AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.ConstantClassPlane.Rho
 open AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.L0 AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.PadicPeriodAnalysis.PeriodInvariants.Snorm Filter Topology
@@ -95,4 +94,3 @@ theorem rho_norm : ∃ n0 : ℕ, ∀ n, n0 ≤ n → ∀ x ∈ s.S.A n ⊤,
 
 end
 end AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.ConstantClassPlane.Rho
-end

@@ -5,7 +5,6 @@ import Results.Clauses.EllipticCurves.Modularity.IrreducibilityLemmas
 import Results.Clauses.AbelianVarieties.AbstractNumberField.Statement
 import Results.Clauses.NumberFields.HasseWeilTransport.LocalFactors
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.LFunctions

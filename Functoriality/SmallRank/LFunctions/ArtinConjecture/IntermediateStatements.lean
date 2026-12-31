@@ -1347,7 +1347,6 @@ open NumberField IsDedekindDomain
 open scoped Pointwise
 noncomputable section
 namespace ArtinSatoTate.EmbeddingsAndPrimes
-set_option linter.all false
 
 variable {F L : Type} [Field F] [NumberField F] [Field L] [NumberField L] [Algebra F L] {v : Pl F}
 

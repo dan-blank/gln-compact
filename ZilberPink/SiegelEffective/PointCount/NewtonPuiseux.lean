@@ -1,7 +1,5 @@
 import Mathlib
 
-set_option autoImplicit false
-set_option linter.deprecated false
 noncomputable section
 namespace SiegelEffective.C
 open Filter Topology Polynomial

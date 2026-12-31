@@ -4,7 +4,6 @@ import Results.AllFields.Rationality.ConverseMixedWeights
 import Results.AllFields.Purity.Constituents
 import Results.AllFields.Purity.ArithmeticCriterion
 
-set_option autoImplicit false
 
 namespace SectionsAndComplements.Close.RationalityOfParameters
 

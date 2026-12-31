@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.Analysis.ThetaSeries.DecayAtInfinity
 import ArtinConjecture.GaloisFields.AutomorphicForms.ThetaPullback.Main
 set_option autoImplicit false
 set_option maxHeartbeats 800000
-set_option linter.unusedSectionVars false
 open Matrix Complex ArtinSoluble.Z.K Filter Topology
 open scoped Classical ComplexOrder
 noncomputable section

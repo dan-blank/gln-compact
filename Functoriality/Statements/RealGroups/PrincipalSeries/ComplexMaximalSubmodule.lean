@@ -5,8 +5,6 @@ import Functoriality.Statements.RealGroups.LanglandsQuotients.AnalyticComparison
 import Functoriality.SmallRank.RealGroups.UnitaryExponents.CellExtension
 open Matrix MeasureTheory
 open scoped ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule.LocalUniqueMaximal
 open SymplecticTransfer (rt)

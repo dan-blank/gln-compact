@@ -2,7 +2,6 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedSurfaceGroups.Free
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.ClosedSurfaceGroups.FreeModules.ConstantClasses.PlaneData
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.ClosedSurfaceGroups.FreeModules.MarkedGroupStatements
 
-section
 
 namespace AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.ConstantClassPlane
 open AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.L0 AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SenDataFromTilt.Stmt AbsoluteGrothendieck.MultivariableSenOperator.Stmt AbsoluteGrothendieck.GaussPointSenTheory.Stmt AbsoluteGrothendieck.IwasawaAlgebraModules AbsoluteGrothendieck.SenSplittingMarkedGroup
@@ -72,9 +71,7 @@ end
 
 end AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.ConstantClassPlane
 
-end
 
-section
 
 namespace AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.ConstantClassPlane
 open AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.L0 AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.MultivariableSenOperator.Stmt AbsoluteGrothendieck.IwasawaAlgebraModules AbsoluteGrothendieck.SenSplittingMarkedGroup
@@ -89,9 +86,7 @@ end
 
 end AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.ConstantClassPlane
 
-end
 
-section
 
 namespace AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.ConstantClassPlane.Rho
 open AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.L0 AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.SenSplittingMarkedGroup Filter Topology
@@ -120,4 +115,3 @@ end
 
 end AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.ConstantClassPlane.Rho
 
-end

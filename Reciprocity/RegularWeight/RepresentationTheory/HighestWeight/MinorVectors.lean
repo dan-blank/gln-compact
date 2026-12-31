@@ -2,7 +2,6 @@ import Functoriality.SmallRank.AutomorphicForms.DefiniteUnitaryGroups.AlgebraicF
 import Reciprocity.RegularWeight.PadicGroups.SupercuspidalTypes.LatticeFiltration
 section
 open Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicCohomology
 namespace ColumnDeterminantVector
@@ -63,7 +62,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicCohomology
 namespace TensorHighestWeightVector

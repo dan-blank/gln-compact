@@ -3,7 +3,6 @@ import ArtinConjecture.AllFieldsProofs.RankInduction.EquationCountInvariants.Con
 import ArtinConjecture.AllFieldsProofs.RankInduction.ErasingExistence.Surjectivity
 
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 namespace ArtinAllFieldsProofs.CandidateLiftErased

@@ -4,7 +4,6 @@ noncomputable section
 namespace QuaternionForms.Stepanov
 open Set Function MeasureTheory Topology Filter Ram
 open scoped ENNReal
-set_option linter.unusedSectionVars false
 
 variable {F D B R R' : Type} [VField F] [VComplete F] [Group D] [TopologicalSpace D] [MeasurableSpace D] [Scaled D] [Scaled.Discrete D]
   {S : Scaling F D} {Δ : Disc S} [NRing B] [NRing R] [NRing R'] [HasConst B] {c : Const F →ᵣ B} {d : Const F →ᵣ R} {d' : Const F →ᵣ R'}

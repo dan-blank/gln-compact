@@ -8,7 +8,6 @@ open ChangeOfWeight Filter CategoryTheory MvPolynomial IsDedekindDomain NumberFi
 open NormFunctor (IwahoriPowerSubgroupPi permElementPi)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace LevelwiseMaps
@@ -85,7 +84,6 @@ section
 open ChangeOfWeight Filter CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace LevelwiseLift
@@ -209,7 +207,6 @@ open ChangeOfWeight Filter CategoryTheory NormFunctor.DiamondLaurentRing
 open NormFunctor (IwahoriPowerSubgroupPi)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace LevelwiseCompatibleAction
@@ -246,7 +243,6 @@ open ChangeOfWeight Filter CategoryTheory NormFunctor.DiamondLaurentRing
 open NormFunctor (IwahoriPowerSubgroupPi piQ diamondElementPi)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace LevelwiseMapOperatorCompat
@@ -277,7 +273,6 @@ section
 open ChangeOfWeight Filter CategoryTheory NormFunctor.DiamondLaurentRing
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace LevelwiseMapSemilinear
@@ -340,7 +335,6 @@ section
 open ChangeOfWeight Filter CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace DepthQuotientMaps

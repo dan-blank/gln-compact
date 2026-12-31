@@ -2,7 +2,6 @@ import Results.Clauses.Motives.Correspondences.CohomologicalSteps
 import Functoriality.SmallRank.EtaleCohomology.Lefschetz.Kunneth
 import Functoriality.SmallRank.EtaleCohomology.Pushforward.EtaleBaseChange
 
-set_option autoImplicit false
 
 noncomputable section
 

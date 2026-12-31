@@ -1,7 +1,6 @@
 import Mathlib.LinearAlgebra.Matrix.Block
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.Tactic.LinearCombination
-section
 
 noncomputable section
 open Matrix
@@ -146,8 +145,6 @@ theorem uni_mul_inv {U : Matrix (Fin m) (Fin m) R} (hU : IsUni U) : U * U⁻¹ =
 
 end ChangeOfWeight.LowerUpperIntegrality
 end
-end
-section
 
 noncomputable section
 open Matrix ChangeOfWeight.IwahoriLUDecomposition ChangeOfWeight.LowerUpperIntegrality
@@ -289,8 +286,6 @@ theorem inContractedUnipotent_upperPowerConj (s : ℕ) {w : Matrix (Fin m) (Fin 
 
 end ChangeOfWeight.GoodLowerTriangular
 end
-end
-section
 
 noncomputable section
 open Matrix ChangeOfWeight.IwahoriLUDecomposition
@@ -357,5 +352,4 @@ theorem elim_exists (h : Matrix (Fin m) (Fin m) R)
   exact ⟨V, hV, fun i j hij => hr i j i.isLt (OrderDual.toDual_lt_toDual.1 hij)⟩
 
 end ChangeOfWeight.LowerUpperIntegrality
-end
 end

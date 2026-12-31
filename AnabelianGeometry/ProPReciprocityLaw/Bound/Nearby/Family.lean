@@ -1,6 +1,5 @@
 import AnabelianGeometry.ProPReciprocityLaw.Bound.Nearby.Point
 
-set_option autoImplicit false
 
 open Filter MvPolynomial NumberField
 

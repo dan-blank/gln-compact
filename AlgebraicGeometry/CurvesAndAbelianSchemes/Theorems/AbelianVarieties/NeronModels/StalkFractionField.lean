@@ -4,9 +4,7 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModel.MinimalC
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.GenericFibreOpenImmersion
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Smooth.StalkNormalDiscreteValuation
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Stalks.FractionRing
-section
 namespace FermatProofs.S_AlgebraicGeometry_isIso_lift_baseChange_fst_baseChange_snd
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
@@ -67,10 +65,8 @@ theorem solution
         exact pullback.condition
 end S_AlgebraicGeometry_isIso_lift_baseChange_fst_baseChange_snd
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
@@ -89,10 +85,8 @@ theorem AlgebraicGeometry.isIso_lift_baseChange_fst_baseChange_snd
         (by rw [pullback.lift_snd, pullback.lift_snd]) :
         pullback (pullback.fst z f ≫ z) ι ⟶ pullback (pullback.snd z ι) (pullback.snd f ι)) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_isIso_lift_baseChange_fst_baseChange_snd.solution
 end
-section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_iso_pullback_hom_fst_eq_and_hom_snd_eq_mul
 
-set_option autoImplicit false
 
 p2m_open "CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_iso_pullback_hom_fst_eq_and_hom_snd_eq_mul.GoodReductionJacobian"
 
@@ -189,10 +183,8 @@ theorem solution
   ⟨shearIso L t a, shear_fst L t a, shear_snd L t a⟩
 end S_GoodReductionJacobian_RelativeGroupLaw_exists_iso_pullback_hom_fst_eq_and_hom_snd_eq_mul
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 
@@ -207,10 +199,8 @@ theorem GoodReductionJacobian.RelativeGroupLaw.exists_iso_pullback_hom_fst_eq_an
         (L.mul (pullback.fst t g ≫ t) ⟨pullback.fst t g ≫ a.1, by rw [Category.assoc, a.2]⟩
           ⟨pullback.snd t g, pullback.condition.symm⟩).1 := by p2m_exact_reverting @_root_.FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_iso_pullback_hom_fst_eq_and_hom_snd_eq_mul.solution
 end
-section
 namespace FermatProofs.StalkFractionFieldTranslation
 
-set_option autoImplicit false
 
 p2m_open "CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry NeronModelInfra FermatProofs.StalkFractionFieldTranslation.NeronModelInfra GoodReductionJacobian"
 
@@ -433,11 +423,9 @@ theorem solution
     (pullback.fst (U₀.ι ≫ pullback.fst z f ≫ z) (specGenericFibreInclusion R K)).opensRange ⟨x', hx'U, hx'η⟩
 end StalkFractionFieldTranslation
 end FermatProofs
-end
 section
 attribute [-instance] NeronModelInfra.isOpenImmersion_specGenericFibreInclusion NeronModelInfra.isLocalizationAway_uniformizer_padicInt
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 

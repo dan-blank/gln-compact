@@ -2,7 +2,6 @@ import Results.Clauses.LFunctions.Growth.SelbergDirichletSeries
 import Results.Clauses.LFunctions.Growth.MertensSum
 import Results.Clauses.LFunctions.Growth.PoleOrder
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Complex

@@ -8,7 +8,6 @@ import Functoriality.SmallRank.ClassFieldTheory.HeckeCharacters.ArtinCharacters
 section
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers.Up
 open AutomorphicRepresentationsGL hiding WBC
@@ -125,7 +124,6 @@ end
 section
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers.Up
 open AutomorphicRepresentationsGL hiding WBC

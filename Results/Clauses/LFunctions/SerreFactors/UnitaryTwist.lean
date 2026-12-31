@@ -4,7 +4,6 @@ import Reciprocity.AllWeights.PadicHodgeTheory.LocalGlobalCompatibility.FormPara
 import Reciprocity.AllWeights.GaloisRepresentations.AutomorphicToGalois.InfinitesimalCharacter
 import Functoriality.SmallRank.ClassFieldTheory.Reciprocity.Main
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField IsDedekindDomain Polynomial Matrix Filter Complex FontaineMazurTheory.Automorphy.CMFields

@@ -2,7 +2,6 @@ import Results.Clauses.EtaleCohomology.SmoothProper.PuritySteps
 import Reciprocity.AllWeights.GaloisRepresentations.WeightMonodromy.PurePairs
 import Reciprocity.FontaineMazur.Local.Monodromy.Logarithm
 
-set_option autoImplicit false
 
 open Polynomial
 open IsNilpotent (exp exp_eq_sum)

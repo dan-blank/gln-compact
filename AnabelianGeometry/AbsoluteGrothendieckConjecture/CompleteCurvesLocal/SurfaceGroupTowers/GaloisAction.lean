@@ -1,6 +1,5 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocal.SurfaceGroupTowers.Defs
 
-section
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.GA
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.L0
 noncomputable section
@@ -59,9 +58,7 @@ theorem mem_fixedField_of_le {V V' : Subgroup X.F} (h : V' ≤ V) {z : T.KK} (hz
 
 end
 end AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.GA
-end
 
-section
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.GA
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.L0
 noncomputable section
@@ -125,9 +122,7 @@ theorem deckToGalois_injective : Function.Injective (deckToGalois T V) := by
 
 end
 end AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.GA
-end
 
-section
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.GA
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.L0 Topology
 noncomputable section
@@ -195,9 +190,7 @@ theorem existsUnique_deck_of_algEquiv (hV : IsOpen (V : Set X.F)) (γ : T.KK ≃
 
 end
 end AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.GA
-end
 
-section
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.GA
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.L0
 noncomputable section
@@ -261,9 +254,7 @@ def relativeFixedFieldEquiv {V V' : Subgroup X.F} (h : V' ≤ V) : relativeFixed
 
 end
 end AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.GA
-end
 
-section
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.GA
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.L0
 noncomputable section
@@ -313,9 +304,7 @@ theorem exists_open_mem_fixedField (z : T.KK) : ∃ V' : Subgroup X.F, IsOpen (V
 
 end
 end AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.GA
-end
 
-section
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.GA
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.L0
 noncomputable section
@@ -347,9 +336,7 @@ theorem proP_galois_over_fixedField (hV : IsOpen (V : Set X.F)) : ProP p (T.KK �
 
 end
 end AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.GA
-end
 
-section
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.GA
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.L0 AbsoluteGrothendieck.FunctionFieldAdelesRiemannRoch Polynomial
 noncomputable section
@@ -419,9 +406,7 @@ theorem same_trace_iff_exists_moves (hV : IsOpen (V : Set X.F)) (O O' : Place (Q
 
 end
 end AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.GA
-end
 
-section
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.GA
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.L0 AbsoluteGrothendieck.FunctionFieldAdelesRiemannRoch
 noncomputable section
@@ -474,9 +459,7 @@ theorem exists_topological_generator_place_stabilizer (hV : IsOpen (V : Set X.F)
 
 end
 end AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.GA
-end
 
-section
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.GA
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.L0 AbsoluteGrothendieck.FunctionFieldAdelesRiemannRoch
 noncomputable section
@@ -530,9 +513,7 @@ theorem generator_unique_at_place (hV : IsOpen (V : Set X.F)) (O : Place (Qb p) 
 
 end
 end AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.GA
-end
 
-section
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.GA
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.L0 Polynomial
 noncomputable section
@@ -565,9 +546,7 @@ theorem isAlgebraicOverSubfield_point_of_isAlgebraic {n : ℕ} (G : GaussField�
 
 end
 end AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.GA
-end
 
-section
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.GA
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.L0 Polynomial
 noncomputable section
@@ -614,9 +593,7 @@ theorem key_exists_ringAut_eq_tower_action (hV : IsOpen (V : Set X.F)) {n : ℕ}
 
 end
 end AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.GA
-end
 
-section
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.GA
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.L0 Polynomial
 noncomputable section
@@ -673,9 +650,7 @@ theorem gal_main : GaloisTheoryStatement p := by
 
 end
 end AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.GA
-end
 
-section
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.GA
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.L0 Polynomial
 noncomputable section
@@ -711,9 +686,7 @@ theorem derivation_point_chain_rule (io : T.KK →+* G.CC)
 
 end
 end AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.GA
-end
 
-section
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.GA
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.L0 Polynomial
 noncomputable section
@@ -783,4 +756,3 @@ theorem towerPoints_of_existence (hE : GenusZeroDataExist p) : Pnt_Cut p := towe
 
 end
 end AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.GA
-end

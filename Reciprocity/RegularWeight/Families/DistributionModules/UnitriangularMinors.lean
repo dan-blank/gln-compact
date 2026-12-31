@@ -160,7 +160,6 @@ theorem rep_monomial {ι : Type*} [Fintype ι] (jj kk : ι → Fin m) (hlt : ∀
 
 end PhiModuleTheory.D.UnitriangularMinors
 end
-section
 
 noncomputable section
 namespace PhiModuleTheory.D
@@ -265,8 +264,6 @@ theorem clLow : ClLow := by
 
 end PhiModuleTheory.D
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.D.IwahoriTorusCases
@@ -327,8 +324,6 @@ theorem main_tor (hJ : ∀ y, IsUnit (L.ϖp * y + 1)) (hϖ : L.ϖp ∈ nonZeroDi
 
 end PhiModuleTheory.D.IwahoriTorusCases
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.D
@@ -350,8 +345,6 @@ theorem clSt : ClSt := by
 
 end PhiModuleTheory.D
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.D.MonomialClassicalSubspace
@@ -466,8 +459,6 @@ end
 
 end PhiModuleTheory.D.MonomialClassicalSubspace
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.D
@@ -567,8 +558,6 @@ theorem classicalQuotientSmallSlope_of_hypotheses (h1 : SmK) (h2 : ChainK) (h3 :
 
 end PhiModuleTheory.D
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.D
@@ -577,10 +566,7 @@ theorem classicalQuotientSmallSlope_holds : ClassicalQuotientSmallSlope := class
 
 end PhiModuleTheory.D
 end
-end
-section
 
 namespace PhiModuleTheory.D
 theorem conK : MatrixCocycleKernels := conK_of_cosetActions iwahoriCosetAnalyticAction_holds torAn
 end PhiModuleTheory.D
-end

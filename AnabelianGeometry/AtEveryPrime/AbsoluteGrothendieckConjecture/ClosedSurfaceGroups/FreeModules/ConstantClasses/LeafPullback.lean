@@ -1,7 +1,6 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedSurfaceGroups.FreeModules.ConstantClasses.LeafPullback
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.ClosedSurfaceGroups.FreeModules.ConstantClasses.PolydiscRestriction
 
-section
 
 namespace AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.ConstantClassPlane.Lg
 open AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.L0 AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.PadicPeriodAnalysis.LeafBundleTheorem AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.ConstantClassPlane.Rho AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.GaussPointSenTheory.Stmt AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.W71.Ti Filter Topology
@@ -89,4 +88,3 @@ end
 
 end AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.ConstantClassPlane.Lg
 
-end

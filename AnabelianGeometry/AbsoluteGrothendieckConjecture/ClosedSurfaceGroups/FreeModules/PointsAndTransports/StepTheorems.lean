@@ -5,7 +5,6 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedSurfaceGroups.Free
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedSurfaceGroups.FreeModules.PointsAndTransports.StepCount
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedSurfaceGroups.FreeModules.PointsAndTransports.FoxMatrixSplitting
 
-section
 namespace AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.W72
 open AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.L0
 variable (p : ℕ) [Fact p.Prime]
@@ -17,9 +16,7 @@ theorem kernelClassesInvariant_of_classes (hE : MarkedGroupDataExist p) (hF : Fu
   Iso.kernelClassesInvariant_of_iso_of_fox p hF hC (eigensection_iso_of_directSum p hF hI) (foxMatrixProperty_holds p hE hF hO hC (AbsoluteGrothendieck.SenSplittingMarkedGroup.senCommutesTwistedEquivariantMap_holds p))
 
 end AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.W72
-end
 
-section
 namespace AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.W72
 open AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.L0
 variable (p : ℕ) [Fact p.Prime]
@@ -30,4 +27,3 @@ theorem stepProperties_of_eta (hE : MarkedGroupDataExist p) (hF : FunAuxiliarySt
     (foxMatrixProperty_holds p hE hF hO hC (AbsoluteGrothendieck.SenSplittingMarkedGroup.senCommutesTwistedEquivariantMap_holds p)) (Eta.eta_main p hH hN hD hC)
 
 end AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.W72
-end

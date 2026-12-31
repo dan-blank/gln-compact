@@ -1,8 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.SectionsTensor
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_isIso_of_isFrameOn_of_iSup_eq_top
 
-set_option autoImplicit false
 
 universe u v
 
@@ -98,10 +96,8 @@ theorem solution {X : Scheme.{u}} {P Q : X.Modules} (μ : P ⟶ Q) {ι : Type v}
   ModuleSectionMaps.isIso_of_frames μ 𝒱 hcov p q hp hq hμ
 end S_AlgebraicGeometry_Scheme_Modules_isIso_of_isFrameOn_of_iSup_eq_top
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u v
 

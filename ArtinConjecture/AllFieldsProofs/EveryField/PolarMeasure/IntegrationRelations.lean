@@ -5,7 +5,6 @@ import ArtinConjecture.AllFields.EveryField.BlockStep.FiniteEnds
 import ArtinConjecture.AllFields.EveryField.BlockStep.ConstantLetters
 import ArtinConjecture.AllFieldsProofs.EveryField.PolarMeasure.Polar
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.PolarMeasureRelations
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.BlockStep₂ ArtinSoluble Iwasawa ArtinAllFields.EF.Sh ArtinAllFields.CyclicPatchedModules

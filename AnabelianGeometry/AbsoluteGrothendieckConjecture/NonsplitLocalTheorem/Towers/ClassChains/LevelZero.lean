@@ -1,7 +1,6 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Notation
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Towers.GaussFields.GaussPointClasses
 
-section
 
 namespace AbsoluteGrothendieck.CrossedProductExtension.LevelTower.Cl
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SenOperatorDepthTwo.Top AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.CrossedProductExtension.L0
@@ -103,9 +102,7 @@ theorem vis_level_zero_iff₂ (x : Φ.I 0) (a : Φ.J 0) : Φ.IsVisiblePoint₄ 0
 
 end
 end AbsoluteGrothendieck.CrossedProductExtension.LevelTower.Cl
-end
 
-section
 
 namespace AbsoluteGrothendieck.CrossedProductExtension.LevelTower.Cl
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SenOperatorDepthTwo.Top AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.CrossedProductExtension.L0
@@ -136,9 +133,7 @@ theorem sum_m_children_eq (hI : ClassesOfPoint p) (l : ℕ) (x : Φ.I l) (b : (�
 
 end
 end AbsoluteGrothendieck.CrossedProductExtension.LevelTower.Cl
-end
 
-section
 
 namespace AbsoluteGrothendieck.CrossedProductExtension.LevelTower.Cl
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SenOperatorDepthTwo.Top AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.CrossedProductExtension.L0
@@ -215,9 +210,7 @@ theorem cl_bdd : ∀ (l : ℕ) (x : Φ.I l), ∃ C : ℝ, ∀ᶠ t in Nonprincip
 
 end
 end AbsoluteGrothendieck.CrossedProductExtension.LevelTower.Cl
-end
 
-section
 
 namespace AbsoluteGrothendieck.CrossedProductExtension.LevelTower.Cl
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SenOperatorDepthTwo.Top AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.CrossedProductExtension.L0
@@ -313,9 +306,7 @@ theorem cl_atpar (l : ℕ) (x' : Φ.I (l + 1)) (y' : Φ.J (l + 1) → Φ.C 0) (h
 
 end
 end AbsoluteGrothendieck.CrossedProductExtension.LevelTower.Cl
-end
 
-section
 
 namespace AbsoluteGrothendieck.CrossedProductExtension.LevelTower.Cl
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SenOperatorDepthTwo.Top AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.CrossedProductExtension.L0
@@ -366,9 +357,7 @@ theorem norm_E0_mul_eval_le (hI : In p) (hD : WeightZeroOneDecomposition p) (l :
 
 end
 end AbsoluteGrothendieck.CrossedProductExtension.LevelTower.Cl
-end
 
-section
 
 namespace AbsoluteGrothendieck.CrossedProductExtension.LevelTower.Cl
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SenOperatorDepthTwo.Top AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.CrossedProductExtension.L0
@@ -390,4 +379,3 @@ theorem cl_B0 (hI : In p) (hD : WeightZeroOneDecomposition p) : AncestorLimitsBa
 
 end
 end AbsoluteGrothendieck.CrossedProductExtension.LevelTower.Cl
-end

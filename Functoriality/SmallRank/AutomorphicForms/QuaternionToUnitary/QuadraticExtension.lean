@@ -9,7 +9,6 @@ open AutomorphicComparison (GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphyLiftingStatement (conjPlace AdConj)
 open AutomorphicRepresentationsGL (FiniteAdeles₄ RP reE)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands
 namespace UnitaryQuadraticExtension
@@ -89,7 +88,6 @@ open AutomorphicComparison (GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphyLiftingStatement (conjPlace AdConj)
 open AutomorphicRepresentationsGL (FiniteAdeles₄ RP reE ev)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands
 namespace UnitaryQuadraticExtension
@@ -257,7 +255,6 @@ open AutomorphicComparison (GLv)
 open AdelicSymplecticBasics (Pl Fv toV)
 open AutomorphyLiftingStatement (conjPlace AdConj)
 open AutomorphicRepresentationsGL (FiniteAdeles₄ RP reE ev)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands
 namespace UnitaryQuadraticExtension
@@ -353,7 +350,6 @@ open AutomorphicComparison (GLv)
 open AdelicSymplecticBasics (Pl Fv toV)
 open AutomorphyLiftingStatement (conjPlace AdConj)
 open AutomorphicRepresentationsGL (FiniteAdeles₄ RP reE ev IdeleGroup₃)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands
 namespace UnitaryQuadraticExtension
@@ -517,7 +513,6 @@ open AutomorphicComparison (GLv)
 open AdelicSymplecticBasics (Pl Fv toV)
 open AutomorphyLiftingStatement (conjPlace AdConj)
 open AutomorphicRepresentationsGL (FiniteAdeles₄ RP reE ev IdeleGroup₃)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands
 namespace UnitaryQuadraticExtension
@@ -643,7 +638,6 @@ open scoped NumberField Classical Topology
 open NumberField Matrix Filter
 open AutomorphyLiftingStatement (conjPlace AdConj)
 open AutomorphicRepresentationsGL (FiniteAdeles₄)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands
 theorem uSoft (hA : Alg) (hC : Cls) (hH : AdelicHilbert90) : UnitaryGroupLatticeProperties := by

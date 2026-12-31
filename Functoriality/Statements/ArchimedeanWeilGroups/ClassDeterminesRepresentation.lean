@@ -397,7 +397,6 @@ end
 section
 open NumberField Matrix Complex Representation
 open scoped Quaternion Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArchimedeanWeilGroup.WeilRepDeterminant
 open ArchimedeanLanglandsParameter (W)
@@ -655,11 +654,9 @@ theorem w4d (h2 : W2) (h3 : W3) (he : W3e) (h5 : W5) : W4d := by
 end ArchimedeanWeilGroup
 end
 end
-section
 namespace ArchimedeanWeilGroup
 theorem wAll : ArchimedeanWeilGroupFacts :=
   have a := w3 local_dictionary w2 (w3a local_dictionary) (w3b local_dictionary) w4a
   have b := w3e (w3b local_dictionary) w5
   ⟨local_dictionary, w2, a, b, w4a, w4s, w4b w5, w4c a b w4a w5, w4d w2 a b w5, w5, w6a⟩
 end ArchimedeanWeilGroup
-end

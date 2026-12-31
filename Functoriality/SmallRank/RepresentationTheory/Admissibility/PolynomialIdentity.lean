@@ -5,7 +5,6 @@ import Functoriality.SmallRank.AutomorphicForms.PoincareSeries.RealIwasawa
 import Functoriality.SmallRank.Adeles.AdelicGroups.StrongApproximation
 section
 open Set Filter Topology Function
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalHarmonicAnalysis.HarishChandraAdmissibility
 open SymplecticTransfer
@@ -197,7 +196,6 @@ end
 end
 section
 open Set Filter Topology Function MeasureTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalHarmonicAnalysis.HarishChandraAdmissibility
 open SymplecticTransfer
@@ -320,7 +318,6 @@ end
 section
 open Set Filter Topology Function MeasureTheory Matrix
 open scoped Kronecker
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalHarmonicAnalysis.HarishChandraAdmissibility
 open SymplecticTransfer WhittakerFunctionals
@@ -487,7 +484,6 @@ end
 end
 section
 open Set Filter Topology Function MeasureTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalHarmonicAnalysis.HarishChandraAdmissibility
 open SymplecticTransfer WhittakerFunctionals
@@ -647,7 +643,6 @@ end
 section
 open Set Filter Topology Function MeasureTheory Matrix
 open scoped Pointwise
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalHarmonicAnalysis.HarishChandraAdmissibility
 open SymplecticTransfer WhittakerFunctionals
@@ -824,7 +819,6 @@ end
 end
 section
 open Set Filter Topology Function MeasureTheory Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalHarmonicAnalysis.HarishChandraAdmissibility
 open SymplecticTransfer WhittakerFunctionals AdelicSymplecticBasics

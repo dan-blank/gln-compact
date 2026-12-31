@@ -1,10 +1,8 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.Basic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.HilbertFunctor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_HilbertFunctor_exists_point_hilbertFunctionOf_forall_mem_iff_of_forall_finrank_piece_eq
 
-set_option autoImplicit false
 open MvPolynomial CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.HilbertFunctor
 attribute [local instance] MvPolynomial.gradedAlgebra
 
@@ -136,10 +134,8 @@ theorem solution
     exact ⟨fun h => hJI h, fun h => hmemS d hd F hF h⟩
 end S_AlgebraicGeometry_HilbertFunctor_exists_point_hilbertFunctionOf_forall_mem_iff_of_forall_finrank_piece_eq
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 open MvPolynomial CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.HilbertFunctor
 attribute [local instance] MvPolynomial.gradedAlgebra
 

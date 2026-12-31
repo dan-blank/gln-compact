@@ -7,7 +7,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Bound.Readings.Main
 import AnabelianGeometry.ProPReciprocityLaw.Bound.Weight.Main
 import AnabelianGeometry.ProPReciprocityLaw.Bound.Window.Main
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Bound
 

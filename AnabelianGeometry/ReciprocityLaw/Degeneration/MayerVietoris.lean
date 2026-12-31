@@ -1,6 +1,5 @@
 import AnabelianGeometry.ReciprocityLaw.Degeneration.MayerVietoris.MayerVietorisBound
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Degeneration
 open Exact

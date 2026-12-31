@@ -8,8 +8,6 @@ section
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 open scoped TensorProduct
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 open _root_.UnitaryShimuraModels _root_.UnitaryShimuraModels.AbS _root_.UnitaryShimuraModels.Cl
@@ -203,8 +201,6 @@ section
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 open scoped TensorProduct
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 open _root_.UnitaryShimuraModels _root_.UnitaryShimuraModels.AbS _root_.UnitaryShimuraModels.Cl
@@ -440,8 +436,6 @@ theorem twistCalculus_of_calculus (dv : DivisibilityAtPlaceCalculus) (ad : AdjCa
 end MiddleDegreeVanishing
 end
 end
-section
 namespace MiddleDegreeVanishing.BaseChangeTwist
 theorem exists_baseChange_frobenius_twist : type_of% @MiddleDegreeVanishing.FrobeniusTwistComposition.exists_baseChange_twist := @MiddleDegreeVanishing.FrobeniusTwistComposition.exists_baseChange_twist
 end MiddleDegreeVanishing.BaseChangeTwist
-end

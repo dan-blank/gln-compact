@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawKernel
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_surjective_schemeNsmul_of_flat_of_field
 
-set_option autoImplicit false
 
 universe u
 
@@ -389,10 +387,8 @@ theorem solution
   G.surjective_schemeNsmul_of_flat_of_field' hc n
 end S_GoodReductionJacobian_RelativeGroupLaw_surjective_schemeNsmul_of_flat_of_field
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

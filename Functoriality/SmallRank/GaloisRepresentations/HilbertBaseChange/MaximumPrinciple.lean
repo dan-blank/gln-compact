@@ -240,7 +240,6 @@ section
 open scoped Classical
 open IsDedekindDomain NumberField Matrix AutomorphyLiftingStatement DefiniteUnitaryGroup
 open UnitarySimilitudeShimura UnitarySimilitudeShimura.CC HilbertGaloisRepresentation.HeckeMaximumPrinciple
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation.IsRamificationPair
 variable {E : Type} [Field E] [NumberField E] {w : Pl E}
@@ -525,7 +524,6 @@ section
 open scoped Classical
 open IsDedekindDomain NumberField Matrix AutomorphyLiftingStatement DefiniteUnitaryGroup
 open UnitarySimilitudeShimura UnitarySimilitudeShimura.CC HilbertGaloisRepresentation.HeckeMaximumPrinciple
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation.IsRamificationPair
 variable {E : Type} [Field E] [NumberField E] {w : Pl E} {Γ : Type} [Group Γ] (i : GLw w 2 →* Γ)
@@ -640,7 +638,6 @@ section
 open scoped Classical
 open IsDedekindDomain NumberField Matrix AutomorphyLiftingStatement DefiniteUnitaryGroup
 open UnitarySimilitudeShimura UnitarySimilitudeShimura.CC HilbertGaloisRepresentation.HeckeMaximumPrinciple QuaternionJacquetLanglands
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation.IsRamificationPair
 variable {E : Type} [Field E] [NumberField E] {w : Pl E} {Γ : Type} [Group Γ]
@@ -794,7 +791,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation.IsRamificationPair
 variable {V P J : Type} [AddCommGroup V] [Module ℂ V] (T : P → Module.End ℂ V)
@@ -873,7 +869,6 @@ section
 open scoped Classical
 open IsDedekindDomain NumberField Matrix AutomorphyLiftingStatement DefiniteUnitaryGroup Polynomial
 open UnitarySimilitudeShimura UnitarySimilitudeShimura.CC HilbertGaloisRepresentation.HeckeMaximumPrinciple QuaternionJacquetLanglands
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation.IsRamificationPair
 variable {E : Type} [Field E] [NumberField E] {w : Pl E} {Γ : Type} [Group Γ] {i : GLw w 2 →* Γ}
@@ -982,7 +977,6 @@ section
 open scoped Classical
 open IsDedekindDomain NumberField Matrix AutomorphyLiftingStatement DefiniteUnitaryGroup Polynomial
 open UnitarySimilitudeShimura UnitarySimilitudeShimura.CC HilbertGaloisRepresentation.HeckeMaximumPrinciple QuaternionJacquetLanglands HilbertGaloisRepresentation.A
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation.IsRamificationPair
 variable {d : CMQuaternionData}
@@ -1147,7 +1141,6 @@ section
 open scoped Classical
 open IsDedekindDomain NumberField Matrix AutomorphyLiftingStatement DefiniteUnitaryGroup Polynomial
 open UnitarySimilitudeShimura UnitarySimilitudeShimura.CC HilbertGaloisRepresentation.HeckeMaximumPrinciple QuaternionJacquetLanglands HilbertGaloisRepresentation.A
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation.IsRamificationPair
 variable {E : Type} [Field E] [NumberField E] {w : Pl E} {Γ : Type} [Group Γ] (i : GLw w 2 →* Γ)
@@ -1289,7 +1282,6 @@ section
 open scoped Classical
 open IsDedekindDomain NumberField Matrix AutomorphyLiftingStatement DefiniteUnitaryGroup Polynomial
 open UnitarySimilitudeShimura UnitarySimilitudeShimura.CC HilbertGaloisRepresentation.HeckeMaximumPrinciple QuaternionJacquetLanglands HilbertGaloisRepresentation.A
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation.IsRamificationPair
 section gen
@@ -1457,7 +1449,6 @@ section
 open scoped Classical
 open IsDedekindDomain NumberField Matrix AutomorphyLiftingStatement DefiniteUnitaryGroup Polynomial
 open UnitarySimilitudeShimura UnitarySimilitudeShimura.CC HilbertGaloisRepresentation.HeckeMaximumPrinciple QuaternionJacquetLanglands HilbertGaloisRepresentation.A
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation.IsRamificationPair
 
@@ -1562,7 +1553,6 @@ section
 open scoped Classical
 open IsDedekindDomain NumberField Matrix AutomorphyLiftingStatement DefiniteUnitaryGroup Polynomial
 open UnitarySimilitudeShimura UnitarySimilitudeShimura.CC HilbertGaloisRepresentation.HeckeMaximumPrinciple QuaternionJacquetLanglands HilbertGaloisRepresentation.A
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation.IsRamificationPair
 variable {d : CMQuaternionData} {l : ℕ} [Fact l.Prime] {ι : Ql l ≃+* ℂ}
@@ -1647,7 +1637,6 @@ section
 open scoped Classical
 open IsDedekindDomain NumberField Matrix AutomorphyLiftingStatement DefiniteUnitaryGroup Polynomial
 open UnitarySimilitudeShimura UnitarySimilitudeShimura.CC HilbertGaloisRepresentation.HeckeMaximumPrinciple QuaternionJacquetLanglands HilbertGaloisRepresentation.A
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation.IsRamificationPair
 variable {l : ℕ} [Fact l.Prime]
@@ -1737,7 +1726,6 @@ section
 open scoped Classical
 open IsDedekindDomain NumberField Matrix AutomorphyLiftingStatement DefiniteUnitaryGroup Polynomial
 open UnitarySimilitudeShimura UnitarySimilitudeShimura.CC HilbertGaloisRepresentation.HeckeMaximumPrinciple QuaternionJacquetLanglands HilbertGaloisRepresentation.A
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation.IsRamificationPair
 variable {d : CMQuaternionData} {l : ℕ} [Fact l.Prime] {ι : Ql l ≃+* ℂ}

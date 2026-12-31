@@ -1,7 +1,6 @@
 import Results.AllFields.SatoTateIndependence.FrobeniusClasses
 import Results.Clauses.GaloisRepresentations.SatoTateGroups.TensorCharacterSumsFactor
 
-set_option autoImplicit false
 
 noncomputable section
 

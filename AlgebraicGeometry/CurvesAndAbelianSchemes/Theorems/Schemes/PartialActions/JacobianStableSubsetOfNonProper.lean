@@ -8,12 +8,8 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.Endom
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.KrullDimension.FibreSmoothBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.PartialActions.JacobianAffineOfFixedPoint
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Proper.ChowLemma
-section
 namespace FermatProofs.S_AlgebraicGeometry_exists_isProper_surjective_isOpenImmersion_isIntegral_isIso_morphismRestrict_of_isIntegral
 
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Topology HomogeneousLocalization
 
@@ -626,13 +622,10 @@ p2m_reactivate "FermatProofs.S_AlgebraicGeometry_exists_isProper_surjective_isOp
 
 end S_AlgebraicGeometry_exists_isProper_surjective_isOpenImmersion_isIntegral_isIso_morphismRestrict_of_isIntegral
 end FermatProofs
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_exists_isProper_isIntegrallyClosed_stalk_isOpenImmersion_comp_eq_of_isSeparated
 attribute [-instance] AlgebraicGeometry.ChowDatum.hι_closed AlgebraicGeometry.ChowDatumProj.hιN_closed AlgebraicGeometry.ChowDatumProj.hp_proper AlgebraicGeometry.ChowDatum.hp_isoU AlgebraicGeometry.ChowDatum.hp_proper AlgebraicGeometry.ProjSpace.algebraAway AlgebraicGeometry.ProjSpace.instIsProperProdOverπ AlgebraicGeometry.ChowDatumProj.hp_isoU AlgebraicGeometry.ProjSpace.isProper_π AlgebraicGeometry.ProjSpace.finiteType_mvPolynomial
 attribute [-simp] AlgebraicGeometry.ChowDatumProj.mk.sizeOf_spec AlgebraicGeometry.ChowDatum.mk.sizeOf_spec AlgebraicGeometry.ChowDatumProj.mk.injEq AlgebraicGeometry.ChowDatum.mk.injEq
 
-set_option autoImplicit false
 
 p2m_open "CategoryTheory CategoryTheory.Limits AlgebraicGeometry FermatProofs.S_AlgebraicGeometry_exists_isProper_isIntegrallyClosed_stalk_isOpenImmersion_comp_eq_of_isSeparated.AlgebraicGeometry TopologicalSpace"
 
@@ -713,11 +706,8 @@ theorem _root_.AlgebraicGeometry.exists_isProper_isIntegrallyClosed_stalk_isOpen
     rw [reassoc_of% hm, Iso.hom_inv_id_assoc, morphismRestrict_ι]
 end S_AlgebraicGeometry_exists_isProper_isIntegrallyClosed_stalk_isOpenImmersion_comp_eq_of_isSeparated
 end FermatProofs
-end
-section
 namespace FermatProofs.S_Ideal_exists_valuationSubring_valuation_lt_one_iff_mem_of_finiteType
 
-set_option autoImplicit false
 
 universe u v w
 
@@ -1035,13 +1025,10 @@ theorem _root_.Ideal.exists_valuationSubring_valuation_lt_one_iff_mem_of_finiteT
   Ideal.PrimeDivisorCentre.main k K p hp
 end S_Ideal_exists_valuationSubring_valuation_lt_one_iff_mem_of_finiteType
 end FermatProofs
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_exists_isProper_notMem_ringKrullDim_stalk_eq_one_of_not_isProper
 attribute [-instance] AlgebraicGeometry.ChowDatum.hι_closed AlgebraicGeometry.ChowDatumProj.hιN_closed AlgebraicGeometry.ChowDatumProj.hp_proper AlgebraicGeometry.ChowDatum.hp_isoU AlgebraicGeometry.ChowDatum.hp_proper AlgebraicGeometry.ProjSpace.algebraAway AlgebraicGeometry.ProjSpace.instIsProperProdOverπ AlgebraicGeometry.ChowDatumProj.hp_isoU AlgebraicGeometry.ProjSpace.isProper_π AlgebraicGeometry.ProjSpace.finiteType_mvPolynomial
 attribute [-simp] AlgebraicGeometry.ChowDatumProj.mk.sizeOf_spec AlgebraicGeometry.ChowDatum.mk.sizeOf_spec AlgebraicGeometry.ChowDatumProj.mk.injEq AlgebraicGeometry.ChowDatum.mk.injEq
 
-set_option autoImplicit false
 
 universe u
 
@@ -1317,12 +1304,9 @@ theorem _root_.AlgebraicGeometry.exists_isProper_notMem_ringKrullDim_stalk_eq_on
   exact ⟨P', π, V', ι', hP', hnorm, hπ, hV'ne, hι', hsec, w, hwD, hwdim⟩
 end S_AlgebraicGeometry_exists_isProper_notMem_ringKrullDim_stalk_eq_one_of_not_isProper
 end FermatProofs
-end
-section
 namespace FermatProofs.S_GoodReductionJacobian_PartialAction_exists_stable_defined_one_of_closure_image_eq_closure_singleton
 attribute [-simp] GoodReductionJacobian.RelativeGroupLaw.nsmul_zero GoodReductionJacobian.RelativeGroupLaw.mem_torsionSubset GoodReductionJacobian.RelativeGroupLaw.nsmul_succ
 
-set_option autoImplicit false
 
 p2m_open "CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian FermatProofs.S_GoodReductionJacobian_PartialAction_exists_stable_defined_one_of_closure_image_eq_closure_singleton.GoodReductionJacobian"
 open Topology
@@ -2022,13 +2006,10 @@ end
 p2m_reactivate "FermatProofs.S_GoodReductionJacobian_PartialAction_exists_stable_defined_one_of_closure_image_eq_closure_singleton.GoodReductionJacobian FermatProofs.S_GoodReductionJacobian_PartialAction_exists_stable_defined_one_of_closure_image_eq_closure_singleton.GoodReductionJacobian.PartialAction FermatProofs.S_GoodReductionJacobian_PartialAction_exists_stable_defined_one_of_closure_image_eq_closure_singleton.GoodReductionJacobian.PartialAction.SweptDivisor"
 end S_GoodReductionJacobian_PartialAction_exists_stable_defined_one_of_closure_image_eq_closure_singleton
 end FermatProofs
-end
-section
 namespace FermatProofs.S_GoodReductionJacobian_PartialAction_exists_compatible_stable_defined_one_of_not_isProper
 attribute [-instance] AlgebraicGeometry.ChowDatum.hι_closed AlgebraicGeometry.ChowDatumProj.hιN_closed AlgebraicGeometry.ChowDatumProj.hp_proper AlgebraicGeometry.ChowDatum.hp_isoU AlgebraicGeometry.ChowDatum.hp_proper AlgebraicGeometry.ProjSpace.algebraAway AlgebraicGeometry.ProjSpace.instIsProperProdOverπ AlgebraicGeometry.ChowDatumProj.hp_isoU AlgebraicGeometry.ProjSpace.isProper_π AlgebraicGeometry.ProjSpace.finiteType_mvPolynomial
 attribute [-simp] AlgebraicGeometry.ChowDatumProj.mk.sizeOf_spec AlgebraicGeometry.ChowDatum.mk.sizeOf_spec AlgebraicGeometry.ChowDatumProj.mk.injEq AlgebraicGeometry.ChowDatum.mk.injEq GoodReductionJacobian.RelativeGroupLaw.baseChangePointToBase_ofBase GoodReductionJacobian.RelativeGroupLaw.baseChangePointToBase_coe GoodReductionJacobian.RelativeGroupLaw.baseChangePointOfBase_coe GoodReductionJacobian.RelativeGroupLaw.baseChange_inv GoodReductionJacobian.RelativeGroupLaw.baseChangePointOfBase_toBase GoodReductionJacobian.RelativeGroupLaw.baseChange_mul GoodReductionJacobian.RelativeGroupLaw.baseChange_one GoodReductionJacobian.RelativeGroupLaw.nsmul_zero GoodReductionJacobian.RelativeGroupLaw.mem_torsionSubset GoodReductionJacobian.RelativeGroupLaw.nsmul_succ NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_snd NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_fst NeronSpecialFibreInfra.neronEndRestrictEquiv_apply NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_fst_assoc NeronSpecialFibreInfra.specClosedFibreInclusion_eq NeronSpecialFibreInfra.homOverId_coe NeronSpecialFibreInfra.homOverComp_coe NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_snd_assoc GoodReductionJacobian.RelativeGroupLaw.fibre_inv GoodReductionJacobian.RelativeGroupLaw.fibrePointToBase_coe GoodReductionJacobian.RelativeGroupLaw.fibrePointOfBase_toBase GoodReductionJacobian.RelativeGroupLaw.fibre_mul GoodReductionJacobian.RelativeGroupLaw.fibrePointToBase_ofBase GoodReductionJacobian.RelativeGroupLaw.fibre_one GoodReductionJacobian.RelativeGroupLaw.fibrePointOfBase_coe
 
-set_option autoImplicit false
 
 p2m_open "CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian FermatProofs.S_GoodReductionJacobian_PartialAction_exists_compatible_stable_defined_one_of_not_isProper.GoodReductionJacobian"
 open Topology
@@ -2074,7 +2055,6 @@ theorem isIntegral_of_connectedSpace [IsAlgClosed k] {G : Scheme.{u}}
 
 end Group
 
-section Assembly
 
 theorem exists_model (k : Type u) [Field k] [IsAlgClosed k] {G : Scheme.{u}}
     (f : G ⟶ Spec (CommRingCat.of k)) [IsSeparated f] [QuasiCompact f] [ConnectedSpace G]
@@ -2131,7 +2111,6 @@ theorem exists_model (k : Type u) [Field k] [IsAlgClosed k] {G : Scheme.{u}}
   exact ⟨P₃, π₃ ≫ π ≫ p₁, V₃, ι₃, hι₃, a₃, closure {w₃'}, P₀, hp₃, hP₃, hn₃, hV₃, hι₃o, hc₃, hm₃,
     hcod₃, isClosed_closure, hdimW, hst, hP₀, he⟩
 
-end Assembly
 
 end GoodReductionJacobian.PartialAction.GoodModel
 p2m_reactivate "FermatProofs.S_GoodReductionJacobian_PartialAction_exists_compatible_stable_defined_one_of_not_isProper.GoodReductionJacobian FermatProofs.S_GoodReductionJacobian_PartialAction_exists_compatible_stable_defined_one_of_not_isProper.GoodReductionJacobian.PartialAction FermatProofs.S_GoodReductionJacobian_PartialAction_exists_compatible_stable_defined_one_of_not_isProper.GoodReductionJacobian.PartialAction.GoodModel"
@@ -2160,4 +2139,3 @@ theorem _root_.GoodReductionJacobian.PartialAction.exists_compatible_stable_defi
     P₀, hP₀, he⟩
 end S_GoodReductionJacobian_PartialAction_exists_compatible_stable_defined_one_of_not_isProper
 end FermatProofs
-end

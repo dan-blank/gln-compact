@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.Statements.Slices.LocalSlicePieces
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open ArtinGalois.AutomorphicAnalyticInputs ArtinGalois.AdelicMeasuresSpectralDensities ArtinGalois.SliceCentralCharacter MeasureTheory
 noncomputable section
 namespace ArtinGaloisProofs.SlicePoincareMembership

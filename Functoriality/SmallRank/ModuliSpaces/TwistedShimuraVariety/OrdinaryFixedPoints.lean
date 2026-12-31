@@ -2,8 +2,6 @@ import Functoriality.SmallRank.ModuliSpaces.TwistedShimuraVariety.TwistedForm
 import Functoriality.SmallRank.ModuliSpaces.TwistedShimuraVariety.ConstantTerm
 import Functoriality.SmallRank.TraceFormula.OrdinaryFixedPoints.ParabolicSubgroup
 import Functoriality.SmallRank.TraceFormula.OrdinaryFixedPoints.NonOrdinaryVanishing
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 section
@@ -279,9 +277,6 @@ end
 end
 end HilbertGaloisRepresentation
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 section
@@ -544,9 +539,6 @@ end
 end
 end HilbertGaloisRepresentation
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 section
@@ -720,5 +712,4 @@ end TwistedShimuraCohomology
 end
 end
 end HilbertGaloisRepresentation
-end
 end

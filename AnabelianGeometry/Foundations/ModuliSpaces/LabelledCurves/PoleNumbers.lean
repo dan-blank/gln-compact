@@ -25,7 +25,6 @@ namespace ModCC1A
 
 open B
 
-set_option linter.unusedSectionVars false
 
 variable {k F : Type} [Field k] [IsAlgClosed k] [Field F] [Algebra k F]
 

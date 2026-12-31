@@ -1,6 +1,5 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.TensorPower
 
-set_option autoImplicit false
 
 noncomputable section
 

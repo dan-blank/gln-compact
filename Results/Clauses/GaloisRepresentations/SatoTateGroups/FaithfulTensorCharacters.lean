@@ -2,7 +2,6 @@ import Results.Clauses.GaloisRepresentations.SatoTateGroups.Steps
 import Results.Clauses.GaloisRepresentations.SatoTateGroups.FaithfulTensorNonvanishing
 import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.LanglandsGroupUniqueness.SchurOrthogonality
 
-set_option autoImplicit false
 
 open MeasureTheory
 open GeneralLinearForms.Unique.CharP (orthonormal)

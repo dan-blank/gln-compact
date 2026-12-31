@@ -10,7 +10,6 @@ open JetModuleSystems.S (one)
 open MumfordTateTateForms.LG TranscendenceDegreeOne.E.Cx Rc Lf TE
 open NodeJetData (cols nC cols_on form_eq inv_op adm0 mod_red)
 open JetTheory (NameSampleSpace Ren nm)
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 attribute [-instance] CStarMatrix.instHMulOfFintypeOfMulOfAddCommMonoid
 variable {K₀ : IntermediateField ℚ ℂ} {n g : ℕ} {Φ : Raw K₀ n g} {K : IntermediateField ℚ ℂ} [NumberField K] {A : Arith} {l k δ : ℕ} [Fact l.Prime] {Ax : Type} [Fintype Ax]

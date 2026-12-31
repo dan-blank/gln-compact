@@ -1,6 +1,5 @@
 import Results.AllFields.MaassForms.BorelDerivatives
 
-set_option autoImplicit false
 
 open NumberField Filter Matrix Complex
 open scoped Classical Topology Matrix.Norms.Operator

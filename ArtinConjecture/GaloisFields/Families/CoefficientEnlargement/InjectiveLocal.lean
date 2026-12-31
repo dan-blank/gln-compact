@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.Families.CoefficientEnlargement.EnlargedAxis
 set_option autoImplicit false
 set_option maxHeartbeats 800000
-set_option linter.style.haveILetI false
 open ArtinSoluble ArtinSoluble.R IsLocalRing Polynomial
 open scoped Classical
 noncomputable section

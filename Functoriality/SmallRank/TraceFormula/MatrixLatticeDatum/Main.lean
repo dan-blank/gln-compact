@@ -8,8 +8,6 @@ import Functoriality.SmallRank.TraceFormula.MatrixLatticeDatum.InfiniteComponent
 import Functoriality.SmallRank.TraceFormula.MatrixLatticeDatum.SameWeight
 open scoped NumberField Matrix Topology Classical
 open NumberField MeasureTheory
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange
 open MatrixLatticeDatum in

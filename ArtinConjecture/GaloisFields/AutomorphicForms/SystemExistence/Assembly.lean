@@ -5,8 +5,6 @@ import ArtinConjecture.GaloisFields.AutomorphicForms.SystemExistence.Normalisati
 import ArtinConjecture.GaloisFields.AutomorphicForms.SystemExistence.ArchimedeanPiece
 import ArtinConjecture.GaloisFields.Statements.TestFunctions.SystemExistence
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open NumberField IsDedekindDomain Filter Topology Complex MeasureTheory Matrix
 open scoped Classical
 noncomputable section

@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.PatchedComplexes.Stages.Characters
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.ComplexComparison
 
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 

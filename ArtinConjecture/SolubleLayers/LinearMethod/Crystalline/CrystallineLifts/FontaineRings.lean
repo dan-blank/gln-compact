@@ -2,7 +2,6 @@ import ArtinConjecture.SolubleLayers.LinearMethod.Crystalline.CrystallineLifts.H
 import ArtinConjecture.SolubleLayers.PadicPeriods.PeriodRings.PartialExponential
 import ArtinConjecture.SolubleLayers.PadicPeriods.Continuity
 import ArtinConjecture.SolubleLayers.LinearMethod.ArtinMap
-set_option linter.unusedSectionVars false
 open TensorProduct Matrix
 noncomputable section
 namespace ArtinSoluble.L.Crys.CrystallineLifts

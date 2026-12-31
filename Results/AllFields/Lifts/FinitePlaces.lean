@@ -3,7 +3,6 @@ import Results.AllFields.Lifts.ChartsGaloisGroups
 import Results.AllFields.Lifts.WeilDeligneParameters
 import Results.AllFields.BlockLifts.Main
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Matrix Complex

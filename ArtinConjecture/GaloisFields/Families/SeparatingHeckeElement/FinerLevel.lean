@@ -4,7 +4,6 @@ import ArtinConjecture.GaloisFields.Families.DihedralFamily.QuadraticDatum
 import ArtinConjecture.GaloisFields.Families.Nebentypus.LevelPart
 
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 open NumberField IsDedekindDomain Filter Polynomial Topology
 open scoped Classical
 noncomputable section

@@ -1,6 +1,5 @@
 import Results.AllFields.Transfers.ConjugateSelfDual
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Matrix

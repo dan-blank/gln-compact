@@ -9,7 +9,6 @@ open NumberField Matrix
 open scoped ComplexOrder
 open AdelicSymplecticBasics (Pl Fv)
 open ArithmeticGroupCohomology (finiteLatticeHeight)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryCusps.UnitarySymmetricSpace₂.HadamardSmallHeight
 
@@ -99,7 +98,6 @@ open NumberField Matrix Module
 open scoped ComplexOrder
 open AdelicSymplecticBasics (Pl Fv)
 open ArithmeticGroupCohomology (GLa finiteLatticeHeight atC)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryCusps.UnitarySymmetricSpace₂.HadamardSmallHeight
 
@@ -165,7 +163,6 @@ open ArithmeticGroupCohomology (finiteLatticeHeight finitePlaceMaxNorm)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUq UUa)
 open IntegralDuality (standardHermitianForm)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryCusps.UnitarySymmetricSpace₂.HadamardSmallHeight
 open ArithmeticGroupCohomology.LatticeHeightProductFormula (matrixQuadraticForm cauchyS vectorAtComplexPlace)
@@ -315,8 +312,6 @@ end cm
 end UnitaryCusps.UnitarySymmetricSpace₂.HadamardSmallHeight
 end
 end
-section
-set_option linter.unusedVariables false
 namespace UnitaryCusps.UnitarySymmetricSpace₂
 
 theorem smallG (h : HtAll) : SmallG := HadamardSmallHeight.smallG_of h
@@ -324,4 +319,3 @@ theorem smallG (h : HtAll) : SmallG := HadamardSmallHeight.smallG_of h
 theorem smallU (h : HtAll) : SmallU := HadamardSmallHeight.smallU_of
 
 end UnitaryCusps.UnitarySymmetricSpace₂
-end

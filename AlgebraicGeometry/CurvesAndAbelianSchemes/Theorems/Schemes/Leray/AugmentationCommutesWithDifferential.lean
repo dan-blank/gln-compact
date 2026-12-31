@@ -1,10 +1,8 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.LerayDoubleComplex
 import Mathlib.AlgebraicGeometry.Morphisms.Separated
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.LerayAugmentationVerticalComm
 
-set_option autoImplicit false
 
 universe u
 
@@ -64,7 +62,6 @@ theorem solution
   leray_dV_comp_biAug_aux p πZ K K' b
 end LerayAugmentationVerticalComm
 end FermatProofs
-end
 section
 
 universe u

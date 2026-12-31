@@ -520,7 +520,6 @@ theorem dihedral_cocycle_isCoboundary (hl : l ≠ 2) (hc : ¬ l ∣ c) {H : Subg
 
 end TameTaylorWilesSystems
 end
-section
 
 namespace TameTaylorWilesSystems
 
@@ -532,7 +531,6 @@ theorem adDih : T.AdequacyDihedralCase := by
 
 end TameTaylorWilesSystems
 
-end
 section
 
 open CharactersWithLocalConditions AutomorphyLiftingStatement Matrix ResidualImage

@@ -5,7 +5,6 @@ import AnabelianGeometry.ProPGrothendieckConjecture.AbsoluteGenusZero.SmallAddit
 import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Part26.Part11.Lemmas.Part30
 import AnabelianGeometry.ProPGrothendieckConjecture.PartOne.Lemmas.Part09
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Prym.Specialise

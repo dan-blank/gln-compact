@@ -2,7 +2,6 @@ import Motives.AbelianVarieties.ClassicalResults.GaloisRepresentations.WeightOne
 import Reciprocity.AllWeights.PadicHodgeTheory.LocalGlobalCompatibility.GoodPlaces
 import Reciprocity.AllWeights.GaloisRepresentations.IwahoriSemistable.Main
 
-set_option autoImplicit false
 
 noncomputable section
 

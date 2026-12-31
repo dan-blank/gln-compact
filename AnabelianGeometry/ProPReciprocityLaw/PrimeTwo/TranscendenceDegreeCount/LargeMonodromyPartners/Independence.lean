@@ -3,7 +3,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Index.Specialise.Constants
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.TranscendenceDegreeCount.LargeMonodromyPartners.GoursatWithBounds
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.TranscendenceDegreeCount.LargeMonodromyPartners.PartnerVarieties
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Two.Count

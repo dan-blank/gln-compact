@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.EveryField.MainConjecture.PositionFarTwists
 import ArtinConjecture.SolubleLayers.LinearMethod.WeightLemmas
 import ArtinConjecture.SolubleLayers.LinearMethod.Blocks.WeilReciprocity
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical Matrix PowerSeries
 namespace ArtinAllFieldsProofs.DiagonalCharactersCentre
@@ -91,9 +90,6 @@ theorem bounded_ringHom_padicInt_ext {C : Type} [NormedField C] [NormedAlgebra (
   rw [k f, k g, add_sub_add_right_eq_sub, ← sub_mul, norm_mul, norm_pow, mul_comm]
   exact mul_le_mul_of_nonneg_left ((norm_sub_le _ _).trans (add_le_add (hf y) (hg y))) (by positivity)
 
-set_option linter.style.haveILetI false
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 section
 variable [Fact (7 ≤ p)] [HasQuad K] {𝒯 : Torus K} {t : Bool} {C : CompleteFieldOverPadicComplex p}
   {Λ : Type} [CommRing Λ] [IsCNL Λ] [PComplete p Λ] {m : Emb p K → ℤ}

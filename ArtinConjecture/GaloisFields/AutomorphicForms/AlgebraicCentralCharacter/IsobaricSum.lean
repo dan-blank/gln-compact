@@ -7,7 +7,6 @@ open scoped NumberField Matrix Classical
 open NumberField Filter
 open ArithmeticGroupCohomology (localToAdelicGL localComponentGL prodGL dbl)
 open AutomorphicCohomology (TS principalLevel₂ IsSph ActsAsSphericalHeckeOperator heckeEigensystemOfHom)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinGaloisProofs.SumAlgebraicCentralCharacter
 open ArtinGalois.Fam ArtinGalois.CohomologicalHeckeSystems ArtinGalois.CuspidalCohomologyInputs ArtinGaloisProofs.l1a

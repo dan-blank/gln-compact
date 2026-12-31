@@ -1,7 +1,6 @@
 import ArtinConjecture.SolubleLayers.LinearMethod.Crystalline.Ascent.RegularConditions
 open Matrix Function
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinSoluble.L.Crys.CrystallineAscent
 open Lines
 variable {p : ℕ} [Fact p.Prime] {C A ν : Type} [NormedField C] [NormedAlgebra ℚ_[p] C] [NormedAlgebra (PadicAlgCl p) C]

@@ -6,12 +6,10 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.Multi
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.QuasiFinite.FibrewiseCriterion
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.RelativeGroupLaw.JacobianFibreCommutative
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.MultiplicationMap.JacobianQuasiFiniteOfUnit
-section
 namespace FermatProofs.S_Module_flat_of_isLocalHom_of_isNoetherianRing_of_finite_of_tor_one_residueField_isZero_univ
 
 universe u
 
-set_option autoImplicit false
 set_option maxHeartbeats 3200000
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory TensorProduct
@@ -202,13 +200,10 @@ theorem _root_.Module.flat_of_isLocalHom_of_isNoetherianRing_of_finite_of_tor_on
     (fun N _ _ hN => torOne_isZero_of_isFiniteLength_restated R M hκ N hN)
 end S_Module_flat_of_isLocalHom_of_isNoetherianRing_of_finite_of_tor_one_residueField_isZero_univ
 end FermatProofs
-end
-section
 namespace FermatProofs.S_IsLocalRing_flat_of_isScalarTower_of_flat_of_flat_quotient_maximalIdeal_map_univ
 
 universe u
 
-set_option autoImplicit false
 set_option maxHeartbeats 3200000
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory TensorProduct
@@ -631,13 +626,10 @@ theorem _root_.IsLocalRing.flat_of_isScalarTower_of_flat_of_flat_quotient_maxima
       exists_place_above₆)
 end S_IsLocalRing_flat_of_isScalarTower_of_flat_of_flat_quotient_maximalIdeal_map_univ
 end FermatProofs
-end
-section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_flat_schemeNsmul_of_isFinite_of_abelianSchemePropertyBundle
 attribute [-instance] instTopologicallyFGOfFiniteType
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
-set_option autoImplicit false
 set_option maxHeartbeats 6400000
 
 universe u
@@ -1336,7 +1328,6 @@ theorem NsmulFlatOfFibrewiseFlat.flat_schemeFibreEndo_schemeNsmul
 
 open CategoryTheory AlgebraicGeometry CategoryTheory.Limits NeronModelInfra GoodReductionJacobian
 
-set_option maxHeartbeats 6400000 in
 theorem NsmulFlatOfFibrewiseFlat.flat_schemeNsmul_of_fibrewiseFlat
     {R : Type u} [CommRing R] [IsNoetherianRing R]
     {J : Scheme.{u}} {f : J ⟶ Spec (CommRingCat.of R)} (L : RelativeGroupLaw R f)
@@ -1396,8 +1387,6 @@ theorem _root_.GoodReductionJacobian.RelativeGroupLaw.flat_schemeNsmul_of_isFini
     (fun s => NsmulFlatOfFibrewiseFlat.flat_schemeFibreEndo_schemeNsmul L hJ n hn hfin s)
 end S_GoodReductionJacobian_RelativeGroupLaw_flat_schemeNsmul_of_isFinite_of_abelianSchemePropertyBundle
 end FermatProofs
-end
-section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_isFinite_and_flat_schemeNsmul_of_isUnit
 attribute [-instance] int_three_isPrime int_bot_isPrime instTopologicallyFGOfFiniteType
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
@@ -1450,4 +1439,3 @@ theorem _root_.GoodReductionJacobian.RelativeGroupLaw.isFinite_and_flat_schemeNs
       (fun t x y => hcomm t x y) n hpos hfin
 end S_GoodReductionJacobian_RelativeGroupLaw_isFinite_and_flat_schemeNsmul_of_isUnit
 end FermatProofs
-end

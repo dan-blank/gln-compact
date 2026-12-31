@@ -190,7 +190,6 @@ end FrameBaseChangeExistence
 end DeRhamReciprocity.DeRhamPotentialAutomorphy
 end
 end
-section
 
 noncomputable section
 namespace DeRhamReciprocity.DeRhamPotentialAutomorphy
@@ -201,7 +200,6 @@ theorem frExOf_of (hB : DeRhamBaseFrame.BaseFrameExists) : FrExOf := fun hI => F
 
 end DeRhamReciprocity.DeRhamPotentialAutomorphy
 
-end
 end
 section
 

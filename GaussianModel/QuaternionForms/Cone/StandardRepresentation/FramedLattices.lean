@@ -8,7 +8,6 @@ open GaussianFoundations.Laurent.Label (mapOn imageOn exists_preimageOn)
 open GaussianFoundations.Laurent Set Function Filter MeasureTheory
 variable {A D E E' F F' R : Type} [VField A] [VComplete A] [Group D] [TopologicalSpace D] [MeasurableSpace D] [Scaled D] {S : Scaling A D}
   [VField E] [VField E'] [VField F] [VField F'] [VComplete E] [VComplete E'] [VComplete F] [VComplete F'] [NRing R] {r r' : ℝ} {j : E →ₒ E'} {s t : S3}
-set_option linter.unusedSectionVars false
 
 scoped instance : HasConst (𝒪 E) := ⟨_, _, _, VField.serves E⟩
 

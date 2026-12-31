@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.Assembly
 import AnabelianGeometry.ProPReciprocityLaw.Cusps.Assembly
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP
 

@@ -124,7 +124,6 @@ theorem split {R : Type} [CommRing R] (h : IsExchangeRing R) (a : IsAbsolutelyIn
     exact ⟨Y, h2 _ _ _ fun j => by rw [← Category.assoc, h1, hy, Category.comp_id]⟩
 end PerfectRingCohomology
 end
-section
 
 namespace PerfectRingCohomology
 variable {p : ℕ} [Fact p.Prime] (c : PerfectTestObject p)
@@ -139,7 +138,6 @@ theorem PerfectTestObject.existsUnique_idempotent_of_localizationAway (S : Type)
   obtain ⟨ε, ⟨h2, rfl⟩, -⟩ := c.idem a h1
   exact ⟨ε, ⟨h2, rfl⟩, fun y hy => c.sh_idem_inj hy.1 h2 (U.inj_loc S c.tz.td hy.2)⟩
 end PerfectRingCohomology
-end
 section
 
 open CategoryTheory Function Matrix PadicHodge

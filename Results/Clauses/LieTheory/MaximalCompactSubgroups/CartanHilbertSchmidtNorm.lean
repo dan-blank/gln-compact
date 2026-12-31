@@ -4,7 +4,6 @@ import Mathlib.Topology.Instances.Matrix
 import Mathlib.Analysis.RCLike.Basic
 import Mathlib.Tactic.NoncommRing
 
-set_option autoImplicit false
 
 noncomputable section
 

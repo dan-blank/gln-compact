@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.Operators.EulerCycles.GaussianSeries.Fraction
 import ArtinConjecture.AllFields.EveryField.Operators.CubeLemmas
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped Classical
 open Matrix Filter Topology Function
 namespace ArtinAllFields.EF.Op.EulerCycleRatio.GaussianSeries₂

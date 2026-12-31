@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.Adeles.VolumeGrowth.ArchimedeanDecompositionKey
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField Matrix
 noncomputable section
 namespace ArtinGaloisProofs.ArchimedeanDecompositionKey

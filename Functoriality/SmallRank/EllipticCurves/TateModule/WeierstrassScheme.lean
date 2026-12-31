@@ -257,7 +257,6 @@ theorem root_lift {O K k : Type} [CommRing O] [IsDomain O] [IsIntegrallyClosed O
 end EllipticTateModule.WeierstrassCubicScheme
 end
 end
-section
 namespace EllipticTateModule.InertiaUnipotent
 open Matrix ResidualImage
 variable {k : Type} [Field k] {l : ℕ} [Fact l.Prime] [CharP k l]
@@ -318,7 +317,6 @@ theorem sl2 (hl : 5 < l) : Adequate (H0 false 2 (iterateFrobenius k l 1)) ∧
     rw [Subgroup.relIndex_self, Nat.dvd_one]; omega) rootSL.simple (rootSL.keyHom r5)
   exact ⟨⟨fin, h1, h2, sp.traceCond⟩, sp.semisimpleSpan⟩
 end EllipticTateModule.InertiaUnipotent
-end
 section
 open WeierstrassCurve CharactersWithLocalConditions AutomorphyLiftingStatement NumberField IsDedekindDomain CategoryTheory AlgebraicGeometry
 open scoped Classical Matrix

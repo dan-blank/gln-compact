@@ -12,8 +12,6 @@ open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (Level GLa prodGL localComponentGL)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa siegel unitaryLocalComponent unitaryProductLevel₂ reindexGL₃ ix4)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace UnitaryLevelLeviImage
@@ -101,7 +99,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open ArithmeticGroupCohomology (GLa GLq rationalToAdelicGL₅)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ siegel)
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace SiegelMapSurjectivity
@@ -131,8 +128,6 @@ end SiegelMapSurjectivity
 end WeightedShifting
 end
 end
-section
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace ParabolicLatticeSubgroup
@@ -196,14 +191,12 @@ theorem pLatSub_holds : PLatSub := by
 end ParabolicLatticeSubgroup
 end WeightedShifting
 end
-end
 section
 open NumberField Matrix
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent unitaryProductLevel₂ siegel)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -253,8 +246,6 @@ open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdelicGL localComponentGL prodGL dbl)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂ siegel)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -303,8 +294,6 @@ section
 open NumberField Matrix Filter
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -436,8 +425,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent unitaryProductLevel₂ siegel)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting

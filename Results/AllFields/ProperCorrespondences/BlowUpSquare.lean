@@ -9,7 +9,6 @@ import Results.Clauses.EtaleCohomology.Mixed.ExtTransport
 import Results.Clauses.EtaleCohomology.Mixed.InverseLimits
 import Results.Clauses.EtaleCohomology.SmoothProper.ProperBaseChange
 
-set_option autoImplicit false
 
 noncomputable section
 

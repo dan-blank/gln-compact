@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.EtaleCohomology.Foundations.Frobenius
 import Functoriality.SmallRank.EtaleCohomology.Kummer.ExtendedKummerOperator
 import Functoriality.SmallRank.EtaleCohomology.PoincareDuality.ClopenPoints
-section
 noncomputable section
 namespace EtaleCohomologyTheory
 variable {Λ : Type} [CommRing Λ] {l k : ℕ} [hΛ : Coef Λ l k]
@@ -96,7 +95,6 @@ theorem subsingleton_of_forall_dual_eq_zero {M : Type*} [AddCommGroup M] [Module
   exact hs0 (by simpa using this.symm)
 
 end EtaleCohomologyTheory
-end
 end
 section
 open CategoryTheory Limits AlgebraicGeometry Opposite

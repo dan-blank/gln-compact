@@ -4,8 +4,6 @@ import Functoriality.SmallRank.PadicGroups.QuasiSplitUnitaryGroups.StarRingDefs
 import Functoriality.SmallRank.Adeles.AdelicGroups.MatrixGroups
 section
 open NumberField IsDedekindDomain Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -189,8 +187,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -284,8 +280,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -388,8 +382,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -472,8 +464,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -649,8 +639,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem
 open AdelicSymplecticBasics (Pl Fv toV)

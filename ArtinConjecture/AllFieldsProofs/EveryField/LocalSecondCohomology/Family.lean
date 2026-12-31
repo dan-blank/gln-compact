@@ -2,12 +2,10 @@ import ArtinConjecture.AllFieldsProofs.EveryField.LocalSecondCohomology.FiniteLe
 import ArtinConjecture.AllFieldsProofs.EveryField.TriangularOffDiagonal.Defs
 import ArtinConjecture.AllFields.EveryField.Automorphy.DomainFamilies
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.LocalSecondCohomologyAnnihilator
 open ArtinSoluble ArtinSoluble.L ArtinSoluble.LocalPair ArtinAllFields ArtinAllFields.Gal ArtinAllFields.EF.EveryFieldAutomorphy IsLocalRing Topology
 open ArtinAllFields.EF.RankInduction₂ (WildPrime)
-set_option linter.unusedSectionVars false
 
 section Alg
 variable {A : Type} [CommRing A] [IsLocalRing A]

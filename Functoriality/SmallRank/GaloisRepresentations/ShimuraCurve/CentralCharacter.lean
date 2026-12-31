@@ -10,7 +10,6 @@ open QuaternionJacquetLanglands (FiniteAdelicGL2)
 open UnitarySimilitudeShimura (RationalFiniteAdeles Opp SplitE GLw KOs hk subgroupFixedVectors rt DoubleCosetFunctions EigV qw)
 open UnitarySimilitudeShimura.Ex (AdelicCentre₂ WM)
 open HilbertGaloisRepresentation.A (CMQuaternionData)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 variable {d : CMQuaternionData}
@@ -120,7 +119,6 @@ open UnitarySimilitudeShimura (RationalFiniteAdeles Opp SplitE GLw KOs hk subgro
 open UnitarySimilitudeShimura.Ex (AdelicCentre₂ WM)
 open HilbertGaloisRepresentation.A (CMQuaternionData)
 open WeilDeligneTheory.F (atI isLocalIdeleAtFinitePlace_localIdele CompletionUnits mem_completionUnits_iff_valued)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 variable {d : CMQuaternionData}

@@ -30,8 +30,6 @@ import Functoriality.Statements.AutomorphicForms.EisensteinSeries.ConvergentSeri
 section
 open NumberField IsDedekindDomain MeasureTheory Matrix Complex Filter Topology
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace IsobaricSumTheory
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk
@@ -203,7 +201,6 @@ end
 section
 open NumberField IsDedekindDomain MeasureTheory Matrix Complex Filter Topology
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace IsobaricSumTheory
 open RankinSelbergTheory (G)
@@ -263,8 +260,6 @@ end
 section
 open NumberField IsDedekindDomain MeasureTheory Matrix Complex Filter Topology
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IsobaricSumTheory
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk
@@ -414,8 +409,6 @@ end
 section
 open NumberField IsDedekindDomain MeasureTheory Matrix Complex Filter Topology
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IsobaricSumTheory
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk
@@ -534,7 +527,6 @@ end
 section
 open NumberField IsDedekindDomain MeasureTheory Matrix Complex Filter Topology
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace IsobaricSumTheory
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk
@@ -620,7 +612,6 @@ theorem cosetSum_convergence_of_basics : CosetSumConvergenceOfInputs := by
 end IsobaricSumTheory
 end
 end
-section
 namespace IsobaricSumTheory
 theorem rec_all : Rec := recursionOfHeckeRecursion_holds operator_algebra_properties heckeRecursionConstantTerm_holds bas_main
 theorem siegelParametrix_holds : SiegelParametrix := deep_parametrix_holds operator_algebra_properties exists_constantTerm_measure bas_main rec_all (parametrixRecursionTerm_holds bas_main wt1_main weightBoundOnSiegelSet_holds split_torus_powers_holds)
@@ -631,4 +622,3 @@ theorem eisensteinLargeParameter_holds : EisensteinLargeParameter := eis2_main b
 theorem core_all : Core :=
   core_main bas_main operator_algebra_properties wt1_main moderateGrowth_mem_weighted_space cosetSum_convergence (weightedBoundedFunctions_holds saturation_main operator_algebra_properties) limitOfSolutions_holds eisensteinDomination_holds eisensteinLargeParameter_holds
 end IsobaricSumTheory
-end

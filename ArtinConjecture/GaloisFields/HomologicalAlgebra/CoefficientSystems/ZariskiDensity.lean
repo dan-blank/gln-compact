@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.HomologicalAlgebra.CoefficientSystems.RegularFunctions
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical
 open MvPolynomial

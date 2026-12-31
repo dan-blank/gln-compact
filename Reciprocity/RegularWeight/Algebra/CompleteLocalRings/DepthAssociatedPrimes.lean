@@ -11,7 +11,6 @@ import Reciprocity.RegularWeight.PadicHodgeTheory.WeightChangeAtP.NormalisedFrob
 import Reciprocity.RegularWeight.Algebra.CompleteLocalRings.PowerSeriesRings
 import Reciprocity.RegularWeight.Families.Patching.TorsionFreeFiniteness
 import Reciprocity.RegularWeight.Families.ChangeOfWeight.UltraproductPowers
-section
 namespace ReciprocityAssembly.AssociatedPrimeDimensionStep
 open IsLocalRing Pointwise
 
@@ -82,8 +81,6 @@ theorem exists_associatedPrime_quotSMulTop_ge {R : Type} [CommRing R] [IsNoether
   exact Submodule.smul_mem_pointwise_smul z x ⊤ trivial
 
 end ReciprocityAssembly.AssociatedPrimeDimensionStep
-end
-section
 namespace ReciprocityAssembly.T
 open IsLocalRing RingTheory.Sequence
 def DepthLeDimQuotAssociatedPrime : Prop := ∀ (R : Type) [CommRing R] [IsNoetherianRing R] [IsLocalRing R] (M : Type) [AddCommGroup M] [Module R M]
@@ -99,8 +96,6 @@ def CohenMacaulayPrimesRegularSequences : Prop := ∀ (R : Type) [CommRing R] [I
     ringKrullDim (R ⧸ 𝔭) + (𝔭.height : WithBot ℕ∞) = rs.length
 def CohenMacaulayPrimesOfDepth : Prop := DepthLeDimQuotAssociatedPrime → DepDrop → CohenMacaulayPrimesRegularSequences
 end ReciprocityAssembly.T
-end
-section
 namespace ReciprocityAssembly.DepthLeDimAssociatedPrime
 open IsLocalRing RingTheory.Sequence
 
@@ -136,8 +131,6 @@ theorem depthLeDimQuotAssociatedPrime_holds : ReciprocityAssembly.T.DepthLeDimQu
   exact ReciprocityAssembly.DepthLeDimAssociatedPrime.depthLeDimQuotAssociatedPrime_aux R rs M P hmem hreg hP
 end ReciprocityAssembly
 
-end
-section
 namespace ReciprocityAssembly.DepthDropQuotient₂
 open IsLocalRing RingTheory.Sequence CategoryTheory Abelian Limits Pointwise
 
@@ -172,13 +165,9 @@ theorem main : ReciprocityAssembly.T.DepDrop := by
   exact ⟨rs', mem, len, reg.toIsWeaklyRegular⟩
 
 end ReciprocityAssembly.DepthDropQuotient₂
-end
-section
 
 theorem ReciprocityAssembly.depDrop_holds : ReciprocityAssembly.T.DepDrop := ReciprocityAssembly.DepthDropQuotient₂.main
 
-end
-section
 namespace ReciprocityAssembly.HeightAdditivity
 open IsLocalRing RingTheory.Sequence
 
@@ -236,8 +225,6 @@ theorem arith2 (D : WithBot ℕ∞) (d k : ℕ) (hk : k ≤ d)
       omega
 
 end ReciprocityAssembly.HeightAdditivity
-end
-section
 namespace ReciprocityAssembly.RegularSequenceInduction
 open IsLocalRing RingTheory.Sequence
 
@@ -317,7 +304,6 @@ theorem invStep (hDA : ReciprocityAssembly.T.DepthLeDimQuotAssociatedPrime) (hDD
     exact Order.add_one_le_of_lt (h4.trans_lt h3)
 
 end ReciprocityAssembly.RegularSequenceInduction
-end
 section
 open IsLocalRing RingTheory.Sequence
 
@@ -490,7 +476,6 @@ open ReciprocityAssembly.A (hyperspecialSubgroup hyperspecialAtResidueCharLevel)
 open FramedDeformation (TaylorWilesPrimes GlobalLiftingData OPt BlockMatrix₃)
 open FramedDeformation.GlobalPatchedRing (PatchedRingCoordinates Raw)
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace ChangeOfWeight.PatchingLocalRings
 structure PowerSeriesCompleteLocal {l : ℕ} [Fact l.Prime] (E : Cf l) (h : ℕ) : Prop where
@@ -605,7 +590,6 @@ open ReciprocityAssembly.A (hyperspecialSubgroup hyperspecialAtResidueCharLevel)
 open FramedDeformation (TaylorWilesPrimes GlobalLiftingData OPt BlockMatrix₃)
 open FramedDeformation.GlobalPatchedRing (PatchedRingCoordinates Raw IsUltrafilterLimit IsSequenceInSubgroup)
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace ChangeOfWeight
 variable {L : Fld} [NumberField L] [IsCMField L] {n₀ mC l : ℕ} [Fact l.Prime] {ι : Ql l ≃+* ℂ} {E : Cf l}
@@ -666,7 +650,6 @@ open ReciprocityAssembly.A (hyperspecialSubgroup hyperspecialAtResidueCharLevel)
 open FramedDeformation (TaylorWilesPrimes GlobalLiftingData OPt BlockMatrix₃)
 open FramedDeformation.GlobalPatchedRing (PatchedRingCoordinates Raw IsUltrafilterLimit IsSequenceInSubgroup)
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace ChangeOfWeight
 variable {L : Fld} [NumberField L] [IsCMField L] {n₀ mC l : ℕ} [Fact l.Prime] {ι : Ql l ≃+* ℂ} {E : Cf l}
@@ -829,7 +812,6 @@ end PowerSeriesEnumeration
 end ReciprocityAssembly
 end
 end
-section
 
 namespace ReciprocityAssembly
 namespace T
@@ -867,7 +849,6 @@ theorem weaklyRegular_variables_append_const {l : ℕ} [Fact l.Prime] {E : Local
 end T
 end ReciprocityAssembly
 
-end
 section
 
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing PolarisedDeformation IsLocalRing MvPowerSeries RingTheory.Sequence
@@ -966,13 +947,9 @@ end SupportDimension
 end ReciprocityAssembly
 end
 end
-section
 
 namespace ReciprocityAssembly
 theorem sDim_of (h : ReciprocityAssembly.T.CohenMacaulayPrimesRegularSequences) : ChangeOfWeight.T.PowerSeriesCohenMacaulay₂ := SupportDimension.supportDimension_of_cohenMacaulay h
 end ReciprocityAssembly
 
-end
-section
 theorem ReciprocityAssembly.sDim_holds : ChangeOfWeight.T.PowerSeriesCohenMacaulay₂ := ReciprocityAssembly.sDim_of (ReciprocityAssembly.cohenMacaulayPrimesOfDepth_holds ReciprocityAssembly.depthLeDimQuotAssociatedPrime_holds ReciprocityAssembly.depDrop_holds)
-end

@@ -1,7 +1,6 @@
 import AnabelianGeometry.SectionConjecture.Jacobians.Places
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RiemannRoch.CanonicalDivisorGenus
 
-set_option autoImplicit false
 
 noncomputable section
 namespace SectionsAndComplements.Jac

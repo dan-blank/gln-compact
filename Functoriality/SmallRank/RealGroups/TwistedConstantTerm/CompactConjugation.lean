@@ -2,8 +2,6 @@ import Functoriality.SmallRank.RealGroups.TwistedConstantTerm.ExteriorCommutator
 import Functoriality.SmallRank.RealGroups.ChainMapKernels.VectorField
 open Matrix
 open scoped Kronecker Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace ArchimedeanBlockDecomposition

@@ -15,8 +15,6 @@ open NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open ArithmeticGroupCohomology (Level dbl)
 open IwahoriModel (Rank)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace ConjugatePlaceIwahori
@@ -65,7 +63,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryCusps.Face (iwahoriPairLevel TIw IsIwahoriOperatorAction sPlus)
 open WeightedShifting.UnitaryIwahoriStatements (unitaryIwahoriLevel IsHeckeActionUnitaryIwahori)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -107,7 +104,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryCusps.Face (iwahoriPairLevel TIw IsIwahoriOperatorAction)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -150,8 +146,6 @@ open AutomorphyLiftingStatement (Ol)
 open IwahoriModel (Rank)
 open UnitaryCusps.Face (sPlus)
 open WeightedShifting.UnitaryIwahoriStatements (unitaryIwahoriLevel)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical
 namespace WeightedShifting.EnlargedPlaceSetLevels
@@ -226,8 +220,6 @@ open IwahoriModel (Rank)
 open UnitaryCusps.Face (sPlus)
 open WeightedShifting.UnitaryIwahoriStatements (unitaryIwahoriLevel)
 open WeightedShifting.EnlargedPlaceSetLevels (updatedCongruenceLevel congruenceIwahoriLevel)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical
 namespace WeightedShifting.GenericElementRingMap
@@ -297,8 +289,6 @@ open CharactersWithLocalConditions (Fld)
 open AutomorphyLiftingStatement (Ol)
 open IwahoriModel (Rank)
 open UnitaryCusps.Face (sPlus)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical
 namespace WeightedShifting.IwahoriGenericElementProperty
@@ -337,8 +327,6 @@ open AutomorphyLiftingStatement (Ol)
 open UnitaryCusps.Face (iwahoriPairLevel TIw IsIwahoriOperatorAction sPlus)
 open WeightedShifting.UnitaryIwahoriStatements (unitaryIwahoriLevel)
 open WeightedShifting.EnlargedPlaceSetLevels (updatedCongruenceLevel congruenceIwahoriLevel)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical
 namespace WeightedShifting.IwahoriSiegelAction
@@ -442,8 +430,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (Level dbl)
 open IwahoriModel (Rank)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace LevelRestrictionPair
@@ -529,7 +515,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (Level)
 open UnitaryCusps.Face (iwahoriPairLevel TIw IsIwahoriOperatorAction HIw uVar sPlus satI)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -550,8 +535,6 @@ end IwahoriGeneratorStatements
 end WeightedShifting
 end
 end
-section
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace IwahoriSiegelSatakeAssembly
@@ -561,7 +544,6 @@ theorem iwahoriSiegelSatakeCompatibility_of (hK : IwahoriGeneratorStatements.Iwa
     CongruenceExtension.extend _ _ _ _ A B (twistedIwahoriSiegelSatake p IwahoriModel.Rank.r S v 0) (hG F p S v A B pr hU hS hp hvS hvc hvp hA hB hpr)⟩
 end IwahoriSiegelSatakeAssembly
 end WeightedShifting
-end
 end
 section
 open scoped NumberField Matrix Classical
@@ -576,8 +558,6 @@ open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent I
 open ArithmeticGroupCohomology (Level)
 open UnitaryCusps.Face (sPlus)
 open WeightedShifting.UnitaryIwahoriStatements (unitaryIwahoriLevel IsHeckeActionUnitaryIwahori)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace IwahoriLiftingStatements
@@ -643,8 +623,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryCusps.Face (sPlus)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace LevelFamilyAssembly
@@ -694,8 +672,6 @@ open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace PolarizedColonIdeal
@@ -749,8 +725,6 @@ open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace IwahoriLiftEvaluationSums
@@ -807,8 +781,6 @@ open AutomorphyLiftingStatement (Ol Ql)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂)
 open UnitaryCusps.Face (sPlus)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace GenericElementSupport

@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.LFunctions.FamilyFunctionalEquation.LocalComponentVectors
 import ArtinConjecture.GaloisFields.LFunctions.FamilyFunctionalEquation.EpsilonShape
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField IsDedekindDomain
 noncomputable section
 open scoped Classical

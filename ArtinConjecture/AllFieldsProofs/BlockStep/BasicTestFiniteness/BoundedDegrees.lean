@@ -10,7 +10,6 @@ import ArtinConjecture.AllFields.EveryField.BlockStep.ChainFunctors
 import ArtinConjecture.AllFieldsProofs.BlockStep.BasicTestFiniteness.BasicTestFree
 
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 namespace ArtinAllFieldsProofs.BasicTestFiniteness
 open CategoryTheory ArtinAllFields.EF.BlockStep₂ ArtinAllFields.EF.Sh ArtinAllFields.Cx

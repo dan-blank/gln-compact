@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.DeformationComponents.Statements.Frobeniu
 import Reciprocity.RegularWeight.PadicHodgeTheory.TangentBound.TorsionFreeQuotient
 import Functoriality.SmallRank.PadicHodgeTheory.FontaineLaffailleRankTwo.FrobeniusDegreeKernel
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 open scoped Matrix Polynomial
 open Polynomial PadicHodge
 noncomputable section

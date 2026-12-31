@@ -6,8 +6,6 @@ section
 open Matrix MeasureTheory
 open scoped Matrix.Norms.Operator
 open LocalHarmonicAnalysis LocalHarmonicAnalysis.IntertwinerWhittakerLemmas
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryFactorCohomology
 variable {N : ℕ} {s : Fin N → ℤˣ} {ι κ δ : Type} [Fintype ι] [LinearOrder ι] [Fintype κ] [DecidableEq κ]
@@ -45,7 +43,6 @@ end
 end
 section
 open scoped Matrix Matrix.Norms.Operator
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange
 def UnitarySymmetricSpaceOneFactor (N : ℕ) : Prop := ∀ (s : Fin N → ℤˣ) (d : ℕ) (ξ : GL (Fin N) ℂ →* WeilDeligneTheory.Mat d ℂ) (a : Fin N → ℤ), DefiniteUnitaryGroup.IsHighestWeightRep a ξ →

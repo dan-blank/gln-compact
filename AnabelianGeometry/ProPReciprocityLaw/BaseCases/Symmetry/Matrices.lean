@@ -1,6 +1,5 @@
 import AnabelianGeometry.ProPReciprocityLaw.BaseCases.Symmetry.Mobius
 
-set_option autoImplicit false
 
 open scoped MatrixGroups ModularForm Topology
 open UpperHalfPlane hiding I

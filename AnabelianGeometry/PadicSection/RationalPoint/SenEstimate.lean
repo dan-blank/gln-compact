@@ -1,7 +1,6 @@
 import AnabelianGeometry.PadicSection.Basic.Ultrametric
 import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.SenTheory.SenOperator.Products
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.PadicSection.Point.Sen

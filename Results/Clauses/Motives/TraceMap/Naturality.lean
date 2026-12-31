@@ -2,7 +2,6 @@ import Results.Clauses.Motives.Correspondences.AdicCoefficientSteps
 import Reciprocity.AllWeights.Schemes.Bertini.ProjectiveSpace
 import Functoriality.SmallRank.EtaleCohomology.WeilCohomology.Theorems
 
-set_option autoImplicit false
 
 noncomputable section
 

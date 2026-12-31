@@ -5,7 +5,6 @@ open scoped Classical ContDiff ComplexOrder
 noncomputable section
 namespace ArtinGalois.RayForm
 open ArtinGalois.Z
-set_option linter.unusedSectionVars false
 
 section th
 variable {J : Type} [Fintype J] [DecidableEq J]

@@ -3,7 +3,6 @@ import Results.Clauses.LFunctions.Growth.IsobaricSums
 import Results.Clauses.LFunctions.Growth.FunctorialProduct
 import Results.Clauses.LFunctions.Growth.VerticalStrips
 
-set_option autoImplicit false
 
 open MainClauses.ArithmeticGeometry.Growth in
 theorem MainClauses.ArithmeticGeometry.Growth.result : MainClauses.ArithmeticGeometry.Growth.Result :=

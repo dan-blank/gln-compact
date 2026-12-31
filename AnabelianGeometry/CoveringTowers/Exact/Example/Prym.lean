@@ -1,7 +1,6 @@
 import AnabelianGeometry.CoveringTowers.Surface.Automorphisms
 import AnabelianGeometry.CoveringTowers.Surface.Demushkin
 
-set_option autoImplicit false
 
 noncomputable section
 

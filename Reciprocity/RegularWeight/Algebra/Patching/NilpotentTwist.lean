@@ -17,7 +17,6 @@ import Mathlib.LinearAlgebra.Matrix.Adjugate
 import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
 import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-section
 
 noncomputable section
 namespace NormFunctor.FreeQuotientModules
@@ -187,8 +186,6 @@ theorem free_quot {A B R X κ : Type} [CommRing A] [CommRing B] [CommRing R]
   rw [← Submodule.Quotient.mk_smul, hv, hv, ← hsg, hE, hεg]
 end NormFunctor.FreeQuotientModules
 end
-end
-section
 
 noncomputable section
 namespace NormFunctor.AugmentationMap
@@ -325,7 +322,6 @@ theorem congr_mod [DecidableEq ι] (t₁ t₂ : AddMonoidAlgebra A (ι → ZMod 
   exact congrArg (fun f => f x) hext
 end tw
 end NormFunctor.AugmentationMap
-end
 end
 section
 

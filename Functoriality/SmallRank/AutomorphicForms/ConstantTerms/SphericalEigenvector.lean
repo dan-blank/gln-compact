@@ -1,6 +1,5 @@
 import Functoriality.SmallRank.AutomorphicForms.ConstantTerms.LocalHeckeRelation
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryConverseTheorem.B
 open AdelicSymplecticBasics SymplecticTransfer SymplecticTransfer.HeckeIntegralRelation

@@ -10,7 +10,6 @@ public import AbcConjecture.Preliminaries.Tensor.SortingNetworks.Statements
 
 namespace SpectralPoints
 open Finset
-set_option linter.unusedSectionVars false
 
 variable {K V X Y : Type} [Field K] [Fintype V] [DecidableEq V] [Inhabited V] [Fintype X] [Fintype Y]
   {φ : BundledTensor K V → ℝ}

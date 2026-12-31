@@ -62,8 +62,6 @@ end
 section
 open scoped InnerProductSpace
 open Filter Topology Polynomial
-set_option linter.unusedSectionVars false
-set_option linter.deprecated false
 noncomputable section
 namespace TwistedTraceFormula
 namespace S
@@ -172,8 +170,6 @@ end
 section
 open scoped InnerProductSpace
 open Filter Topology Polynomial
-set_option linter.unusedSectionVars false
-set_option linter.deprecated false
 noncomputable section
 namespace TwistedTraceFormula
 namespace S
@@ -242,8 +238,6 @@ end
 section
 open scoped InnerProductSpace
 open Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.deprecated false
 noncomputable section
 namespace TwistedTraceFormula
 namespace S
@@ -283,8 +277,6 @@ end
 section
 open scoped InnerProductSpace
 open Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.deprecated false
 noncomputable section
 namespace TwistedTraceFormula
 namespace S
@@ -373,8 +365,6 @@ end
 section
 open scoped InnerProductSpace
 open Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.deprecated false
 noncomputable section
 namespace TwistedTraceFormula
 namespace S
@@ -551,8 +541,6 @@ end
 section
 open scoped InnerProductSpace
 open Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.deprecated false
 noncomputable section
 namespace TwistedTraceFormula
 namespace S
@@ -629,8 +617,6 @@ end
 section
 open scoped InnerProductSpace
 open Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.deprecated false
 noncomputable section
 namespace TwistedTraceFormula
 namespace S
@@ -726,7 +712,6 @@ end S
 end TwistedTraceFormula
 end
 end
-section
 noncomputable section
 namespace TwistedTraceFormula
 namespace S
@@ -780,7 +765,6 @@ theorem jointSpectrum_compact (N : Fin m → H →L[ℂ] H) : IsCompact (JointAp
 end JointFunctionalCalculus
 end S
 end TwistedTraceFormula
-end
 end
 section
 open scoped InnerProductSpace

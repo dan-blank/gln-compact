@@ -2,7 +2,6 @@ import ZilberPink.SiegelEffective.PeriodMatrixEstimates.BlockDecomposition
 import ZilberPink.SiegelEffective.PeriodMatrixEstimates.IndependentVectorFields
 import ZilberPink.Siegel.GaloisAction.Basic
 
-set_option autoImplicit false
 noncomputable section
 namespace SiegelEffective.P
 open SiegelZilberPink Matrix Complex

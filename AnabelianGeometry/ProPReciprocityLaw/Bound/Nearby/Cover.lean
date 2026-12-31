@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Bound.Nearby.Base
 import AbelianVarieties.MumfordTate.TateForms.Families.FunctionField.GenericEvaluation
 import AbelianVarieties.MumfordTate.TateForms.Families.FunctionField.PowerBasisCoordinates
 
-set_option autoImplicit false
 
 open MvPolynomial MumfordTateTateForms.LG MumfordTateTateForms.LG.Raw
 

@@ -1,10 +1,8 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RiemannForm
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-section
 namespace FermatProofs.S_AlgebraicGeometry_eq_of_specMap_comp_eq_of_field
 
-set_option autoImplicit false
 
 open CategoryTheory AlgebraicGeometry
 
@@ -36,10 +34,8 @@ theorem solution
   simpa using hφ
 end S_AlgebraicGeometry_eq_of_specMap_comp_eq_of_field
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory AlgebraicGeometry
 
@@ -49,10 +45,8 @@ theorem AlgebraicGeometry.eq_of_specMap_comp_eq_of_field
     (h : Spec.map (CommRingCat.ofHom i) ≫ P = Spec.map (CommRingCat.ofHom i) ≫ Q) :
     P = Q := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_eq_of_specMap_comp_eq_of_field.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_RiemannForm_eq_zero_of_comp_translation_eq_of_nonempty
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian AlgebraicGeometry.RiemannForm
 
@@ -123,10 +117,8 @@ theorem solution
   FreeTranslation.eq_zero_of_comp_translation_eq' f L hc hZ v P h
 end S_AlgebraicGeometry_RiemannForm_eq_zero_of_comp_translation_eq_of_nonempty
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
   AlgebraicGeometry.RiemannForm

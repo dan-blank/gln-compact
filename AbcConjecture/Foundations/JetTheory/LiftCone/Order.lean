@@ -140,7 +140,6 @@ theorem Lift.label_eq_of_line_mod_prime (hq : O.Lift ϱ γ q) {E₁ E₂} (hE : 
     · funext ω
       simp [lin_two, planeLine, colineVar]
       ring
-set_option linter.unusedSectionVars false in
 theorem Lift.subGaussian_lift (hq : O.Lift ϱ γ q) (hq' : O.Lift ϱ' γ' q') {L L'} (hL : Unif (pair L L')) :
     HasSubGaussianMoments (q L) ∧ HasSubGaussianMoments (q L ⊞₂ q' L') := by
   have hp : 3 ≤ p := by have := h.p7; omega

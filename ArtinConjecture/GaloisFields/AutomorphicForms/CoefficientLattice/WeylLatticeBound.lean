@@ -1,9 +1,6 @@
 import ArtinConjecture.GaloisFields.AutomorphicForms.CoefficientLattice.WeightSum
 import Functoriality.SmallRank.AutomorphicForms.DefiniteUnitaryGroups.CoefficientTransport
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
-set_option linter.unusedVariables false
 
 open NumberField IsDedekindDomain AutomorphyLiftingStatement LocalLiftingRing
 open scoped Matrix

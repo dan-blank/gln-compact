@@ -1,6 +1,5 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheorem.ClosedSurfaceGroups.SectionBlock.OpenSubgroupHomomorphism
 
-section
 
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.SectionBlock
 open AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.L0 AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenSplittingMarkedGroup
@@ -66,10 +65,8 @@ theorem eta_solution_eq_neg_eta_ab_comp (hR : GaussFieldAbelConverse.Restriction
 
 end
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.SectionBlock
-end
 
 
-section
 
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.SectionBlock
 open AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.L0 AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenSplittingMarkedGroup
@@ -126,4 +123,3 @@ theorem beta_cocycle_eq_coboundary {X : Ctx p} {M : Mod X} (z : Pt M) (κ : z.G.
 
 end
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.SectionBlock
-end

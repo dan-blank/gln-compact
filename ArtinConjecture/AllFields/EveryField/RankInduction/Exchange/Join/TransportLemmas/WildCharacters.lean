@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.RankInduction.Complexes.FiniteTriangle
 import ArtinConjecture.AllFields.EveryField.RankInduction.Exchange.UnipotentRadical.Defs
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped Classical
 namespace ArtinAllFields.EF.RankInduction₂.Ex.TransportLemmas
 open CategoryTheory Sh _root_.ArtinAllFields.Cx Filter Topology InductionComplexes

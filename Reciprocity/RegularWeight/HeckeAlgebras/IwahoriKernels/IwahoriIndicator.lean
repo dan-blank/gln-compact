@@ -155,7 +155,6 @@ section
 
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing PolarisedDeformation Classicality EichlerShimuraIwahori.IwahoriHeckeStatements ChangeOfWeight ChangeOfWeight.IwahoriHeckeAction
 
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace NearbyCycles

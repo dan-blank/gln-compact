@@ -15,7 +15,6 @@ open PolarisedDeformation (PS)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq)
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace ResidualTorusValueProof
@@ -146,7 +145,6 @@ open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq siegel)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace FiltrationFromDiagonal
@@ -212,7 +210,6 @@ open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq siegel)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace FinitenessScalarExtension
@@ -242,7 +239,6 @@ open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq siegel)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace SiegelInflatedWeights
@@ -293,7 +289,6 @@ open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq siegel)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 
@@ -328,7 +323,6 @@ open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq siegel)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace ConeLimitFiniteness
@@ -382,7 +376,6 @@ open PolarisedDeformation (PS)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace InteriorCohomologyKernel

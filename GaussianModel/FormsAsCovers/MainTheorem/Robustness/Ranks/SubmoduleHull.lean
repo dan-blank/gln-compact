@@ -2,7 +2,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.Robustness.Ranks.StandardConditio
 import GaussianModel.FormsAsCovers.MainTheorem.Robustness.Ranks.KoszulHomologyLength
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace FormsAsCovers.Summit.Robustness.Ranks

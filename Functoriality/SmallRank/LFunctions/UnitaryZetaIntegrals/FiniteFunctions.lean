@@ -4,8 +4,6 @@ import Functoriality.SmallRank.LFunctions.UnitaryUnfolding.PlaceByPlace
 import Functoriality.SmallRank.AutomorphicForms.SiegelEisenstein.MaximalCompactSubgroups
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped ComplexOrder
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.ZetaIntegralNonvanishing₂
 open SymplecticTransfer UnitaryLift

@@ -2,7 +2,6 @@ import Results.Clauses.AutomorphicForms.Eigenforms.Steps
 import Results.Clauses.AutomorphicForms.Eigenforms.CapelliCasimir
 import Functoriality.SmallRank.RealGroups.Capelli.DifferentialOperators
 
-set_option autoImplicit false
 
 namespace MainClauses.ArithmeticGeometry.Eigen
 

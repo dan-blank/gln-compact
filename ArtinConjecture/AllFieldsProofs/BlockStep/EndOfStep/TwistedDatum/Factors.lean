@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.BlockStep.PatchedFunctorDefs
 import ArtinConjecture.AllFieldsProofs.BlockStep.BlockEnds.TruncatedTwistedData
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.DiscComplexOpenFace.EndsBettiX
 open CategoryTheory Limits ArtinAllFields.Cx ArtinAllFields.EF.Sh ArtinAllFields.EF.BlockStep₂ IsLocalRing

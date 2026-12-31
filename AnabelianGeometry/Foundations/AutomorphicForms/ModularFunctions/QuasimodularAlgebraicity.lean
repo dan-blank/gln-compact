@@ -2,7 +2,6 @@ import AnabelianGeometry.Foundations.AutomorphicForms.ModularFunctions.PoissonSu
 
 open NumberField Complex
 
-set_option linter.unusedVariables false
 
 namespace PadicSections.G.HilbertQuasimodularForms
 

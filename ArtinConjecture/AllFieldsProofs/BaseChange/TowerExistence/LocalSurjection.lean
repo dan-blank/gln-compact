@@ -3,7 +3,6 @@ import ArtinConjecture.SolubleLayers.SelmerGroups.Duality.LimitFields
 import ArtinConjecture.SolubleLayers.SelmerGroups.AuxiliaryPrimes.Basic
 
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 namespace ArtinAllFieldsProofs.TowerMarkedPrimes

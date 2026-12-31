@@ -2,8 +2,6 @@ import ArtinConjecture.GaloisFields.AutomorphicForms.PoincareSeries.GeneralisedE
 import Functoriality.SmallRank.AutomorphicForms.FlathNumberField.AdeleRing
 import Functoriality.SmallRank.AutomorphicForms.CuspidalBasics.AdelicGroup
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 open NumberField Matrix
 namespace ArtinGaloisProofs.AutomorphicKernelBound

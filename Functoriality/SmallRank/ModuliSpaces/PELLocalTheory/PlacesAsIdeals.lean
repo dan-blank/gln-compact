@@ -6,7 +6,6 @@ import Functoriality.SmallRank.AbelianVarieties.AbelianSchemes.ValuationRingHomo
 import Functoriality.SmallRank.Statements.UnitaryShimuraVariety.AbelianSchemes
 import Functoriality.SmallRank.ModuliSpaces.UnitaryShimuraModels.FiniteAlgebras
 import Functoriality.SmallRank.AbelianVarieties.AbelianSchemes.UnramifiedAlgebraPoints
-section
 noncomputable section
 namespace MiddleDegreeVanishing.PlacesAboveResidueChar
 open Ideal
@@ -174,10 +173,8 @@ theorem ring_clause (w : W) : L.IsUnitAtPlace₂ w 1 ∧ L.IsUnitAtPlace₂ w (L
   exact ⟨b, hU, mem_pow L h1, fun u hu => mem_pow L (h2 u hu)⟩
 end MiddleDegreeVanishing.PlacesAboveResidueChar
 end
-end
 section
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing.OrderActionQuasiInverse
 open _root_.UnitaryShimuraModels _root_.UnitaryShimuraModels.AbS MiddleDegreeVanishing.PlacesAboveResidueChar
@@ -357,7 +354,6 @@ end
 end
 section
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing.IsogenyAtPlaceCancellation
 open _root_.UnitaryShimuraModels _root_.UnitaryShimuraModels.AbS MiddleDegreeVanishing.PlacesAboveResidueChar MiddleDegreeVanishing.OrderActionQuasiInverse
@@ -511,7 +507,6 @@ end
 end
 section
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing.IsogenyDegreeFrobenius
 open _root_.UnitaryShimuraModels _root_.UnitaryShimuraModels.AbS MiddleDegreeVanishing.PlacesAboveResidueChar MiddleDegreeVanishing.OrderActionQuasiInverse
@@ -658,8 +653,6 @@ end
 end
 section
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace FrobeniusTypeIsogeny
@@ -833,7 +826,6 @@ end
 section
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 open scoped TensorProduct
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing.DifferentialTangentAction
 open _root_.UnitaryShimuraModels _root_.UnitaryShimuraModels.AbS
@@ -977,7 +969,6 @@ end
 section
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 open scoped TensorProduct
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing.DualNumberTangentRankBound
 variable {κ : Type} [Field κ]
@@ -1201,8 +1192,6 @@ end
 end
 section
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace MiddleDegreeVanishing.KernelSplittingProjector
 open _root_.UnitaryShimuraModels _root_.UnitaryShimuraModels.AbS _root_.UnitaryShimuraModels.FiniteSubgroupOrder MiddleDegreeVanishing.OrderActionQuasiInverse

@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.RepresentationTheory.CoefficientLattice.IdempotentAboveP
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open NumberField Matrix MvPolynomial
 noncomputable section
 namespace ArtinGaloisProofs.LatticeSpanEmbeddingMatrix

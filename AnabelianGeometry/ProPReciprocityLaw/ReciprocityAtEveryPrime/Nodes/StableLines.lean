@@ -3,7 +3,6 @@ import AnabelianGeometry.ProPReciprocityLaw.ReciprocityAtEveryPrime.Nodes.Stable
 import AnabelianGeometry.ProPReciprocityLaw.ReciprocityAtEveryPrime.Nodes.StableLines.BlichfeldtMonomialArgument
 import AnabelianGeometry.ProPReciprocityLaw.ReciprocityAtEveryPrime.Nodes.PuncturedSurfaceGroups
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Dyadic.Nodes
 open Filter Lines

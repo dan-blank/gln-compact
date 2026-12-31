@@ -581,7 +581,6 @@ end PointBijectionVanishing
 end NearbyCycles
 end
 end
-section
 noncomputable section
 namespace NearbyCycles
 namespace SumOverLifts
@@ -645,7 +644,6 @@ theorem sum_lifts {Λ : Type} [CommRing Λ] {M A B : Type*} (P : M → Prop) (re
 
 end SumOverLifts
 end NearbyCycles
-end
 end
 section
 open CategoryTheory Limits AlgebraicGeometry EtaleCohomologyTheory

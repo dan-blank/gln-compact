@@ -7,7 +7,6 @@ import Functoriality.SmallRank.TraceFormula.TwistedClasses.TwistedConjugacy
 section
 open scoped NumberField TensorProduct Classical Matrix
 open NumberField UnitaryBaseChange UnitaryBaseChange.Ct Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceFormula.IdempotentGramDeterminant
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {𝔅 : Type} [Ring 𝔅] [Algebra E 𝔅] [StarRing 𝔅]
@@ -107,7 +106,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix Classical
 open NumberField Polynomial Matrix UnitaryBaseChange UnitaryBaseChange.Ct
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceFormula.IdempotentGramDeterminant
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {𝔅 : Type} [Ring 𝔅] [Algebra E 𝔅] [StarRing 𝔅]
@@ -144,7 +142,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix Classical ComplexConjugate
 open NumberField Polynomial Matrix UnitaryBaseChange UnitaryBaseChange.Ct UnitaryBaseChange.UnitaryTorusNorm Finset
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceFormula.IdempotentGramDeterminant
 theorem det_gram_eq_pos_mul_prod {N a : ℕ} (gi V : GL (Fin N) ℂ) (S Ψu Ψe πφ Dφ Uφ : Matrix (Fin N) (Fin N) ℂ) (Bφ : Matrix (Fin N) (Fin a) ℂ)
@@ -210,7 +207,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix Classical ComplexConjugate
 open NumberField Polynomial Matrix UnitaryBaseChange UnitaryBaseChange.Ct UnitaryBaseChange.UnitaryTorusNorm Finset
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceFormula.IdempotentGramDeterminant
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {𝔅 : Type} [Ring 𝔅] [Algebra E 𝔅] [StarRing 𝔅]
@@ -342,7 +338,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix Classical
 open NumberField Polynomial Matrix UnitaryBaseChange UnitaryBaseChange.Ct UnitaryBaseChange.UnitaryTorusNorm Finset
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceFormula
 namespace IdempotentGramDeterminant
@@ -372,7 +367,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix Classical
 open NumberField Polynomial Matrix UnitaryBaseChange UnitaryBaseChange.Ct UnitaryBaseChange.UnitaryTorusNorm Finset
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceFormula
 namespace IdempotentGramDeterminant

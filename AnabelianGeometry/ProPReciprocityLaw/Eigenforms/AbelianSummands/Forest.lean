@@ -1,6 +1,5 @@
 import AnabelianGeometry.ProPReciprocityLaw.Count.Forest.Stars
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Eigenforms.Summands
 open Filter Function ProP.Count ProP.Count.Forest

@@ -14,8 +14,6 @@ open LocalLiftingRing (Cf OE)
 open IwahoriModel (Rank)
 open scoped Classical Matrix
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NearbyCycles
 namespace ComplexEmbeddingsOverPlace
@@ -224,8 +222,6 @@ open IwahoriModel (Rank)
 open IwahoriModel.VH (UUq rationalToAdelicUnitary₂ unitaryLocalComponent)
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NearbyCycles
 namespace EmbeddingFactorRelation
@@ -301,7 +297,6 @@ open IwahoriModel (Rank)
 open IwahoriModel.VH (UUq rationalToAdelicUnitary₂ unitaryLocalComponent)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace InteriorCohomologyKernel

@@ -87,7 +87,6 @@ open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ prodGL)
 open FramedDeformation (TaylorWilesPrimes BlockMatrix₃ GlobalLiftingData OPt)
 open NormFunctor
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace ChangeOfWeight
 namespace DensityAnnihilation
@@ -171,7 +170,6 @@ open IwahoriModel (Rank)
 open FramedDeformation (TaylorWilesPrimes GlobalLiftingData OPt BlockMatrix₃)
 open ChangeOfWeight.PatchingLocalRings ChangeOfWeight.WeightChangeSteps
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace ChangeOfWeight
 namespace HeckeAnnihilator
@@ -311,7 +309,6 @@ open IwahoriModel (Rank)
 open FramedDeformation (TaylorWilesPrimes GlobalLiftingData OPt BlockMatrix₃)
 open ChangeOfWeight.PatchingLocalRings ChangeOfWeight.WeightChangeSteps ChangeOfWeight.WeightDictionary
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace ChangeOfWeight
 namespace FinitenessAndLattice

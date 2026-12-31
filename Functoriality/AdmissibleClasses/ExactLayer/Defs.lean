@@ -2,8 +2,6 @@ import Functoriality.AdmissibleClasses.SolubleCase.Basic
 import Functoriality.AdmissibleClasses.ExactLayer.Statement
 import Functoriality.AdmissibleClasses.ExactLifts.AdmissibleFields
 import Functoriality.AdmissibleClasses.IteratedClass.CyclicLifts
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AdmissibleClasses.P

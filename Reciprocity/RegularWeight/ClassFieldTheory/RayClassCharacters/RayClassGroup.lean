@@ -9,7 +9,6 @@ open NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open CharactersWithLocalConditions
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace RayClassGroupDefs
@@ -33,7 +32,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open CharactersWithLocalConditions
 open AutomorphyLiftingStatement hiding Pl
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace RayClassFieldAssembly
@@ -133,7 +131,6 @@ open NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open CharactersWithLocalConditions
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace ArtinMapLocalIdele
@@ -162,11 +159,9 @@ end ArtinMapLocalIdele
 end Classicality
 end
 end
-section
 namespace Classicality
 theorem rayClassFieldExists_of_rayClassGroup (hG : RayClassGroupDefs.RayGrp) : T.RayClassFieldExists := RayClassFieldAssembly.rayClassFieldExists_of_localArtin hG ArtinMapLocalIdele.locArt_holds
 end Classicality
-end
 section
 open NumberField Topology Filter
 open AdelicSymplecticBasics (Pl Fv)

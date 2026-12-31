@@ -3,7 +3,6 @@ import ArtinConjecture.GaloisFields.Assembly.BaseChange.DegreeOneTowers
 import ArtinConjecture.GaloisFields.AutomorphicForms.BaseChangeFibres.UnramifiedCharacters
 set_option autoImplicit false
 set_option maxHeartbeats 800000
-set_option linter.style.haveILetI false
 open NumberField IsDedekindDomain
 open scoped Classical Matrix
 noncomputable section

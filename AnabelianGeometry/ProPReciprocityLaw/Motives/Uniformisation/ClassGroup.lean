@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Moduli.ConstantExtension
 import AnabelianGeometry.ReciprocityLaw.Jacobians.Action
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Motives.Conorm

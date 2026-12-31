@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.RepresentationTheory.LocalPolynomials.SplitM
 import ArtinConjecture.GaloisFields.RepresentationTheory.LocalPolynomials.SchurBounds
 import ArtinConjecture.GaloisFields.RepresentationTheory.LocalPolynomials.BesselInequality
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField MeasureTheory Complex Filter Topology Matrix Finset
 open scoped Classical ComplexConjugate
 noncomputable section

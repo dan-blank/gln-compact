@@ -1,7 +1,6 @@
 import Mathlib
 import AbelianVarieties.UniformBounds.LatticeMarkingStatements
 
-set_option autoImplicit false
 
 namespace AbelianUniformBounds.P.IsogenyConjugation
 open AbelianUniformBounds Matrix

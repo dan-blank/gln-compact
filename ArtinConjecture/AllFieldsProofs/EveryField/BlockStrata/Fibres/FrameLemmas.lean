@@ -1,8 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.EveryField.BlockStrata.Fibres.Defs
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped Classical Pointwise
 open Function Filter Topology Set
 namespace ArtinAllFieldsProofs.StrataBlockAnnihilation.FibA

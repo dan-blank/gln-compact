@@ -1,8 +1,6 @@
 import Functoriality.TensorProducts.Statements.AnalyticLocalTheorem
 open MeasureTheory Filter Topology Set Metric
 open scoped Real ENNReal NNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace FontaineMazurTheory.Z
 namespace EntireFamilies

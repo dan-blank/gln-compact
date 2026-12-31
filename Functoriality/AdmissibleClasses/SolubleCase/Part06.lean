@@ -12,11 +12,9 @@ end AdmissibleClasses.P.SO.SolubleArtinTowers
 namespace AdmissibleClasses.P
 section
 variable [AdmissibleFieldClass] [NumberFieldClassFrame]
-set_option linter.unusedSectionVars false
 open NumberField
 open Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SO.SolubleArtinTowers
@@ -127,7 +125,6 @@ end AdmissibleClasses.P.SO
 namespace AdmissibleClasses.P
 section
 variable [AdmissibleFieldClass] [NumberFieldClassFrame]
-set_option linter.unusedSectionVars false
 open NumberField
 open Filter
 noncomputable section
@@ -148,7 +145,6 @@ end AdmissibleClasses.P.SO
 namespace AdmissibleClasses.P
 section
 variable [AdmissibleFieldClass] [NumberFieldClassFrame]
-set_option linter.unusedSectionVars false
 namespace SO.M
 open _root_.UnitaryConverseTheorem.SolubleBaseChangeInduction
 theorem infta : InfCharTensorAdmissible := infTa I (infTc I (TotallyRealFunctoriality.archimedean_input_of_extended_form hx) ArchimedeanWhittakerTheory.HeckeCharacterDensity.heckeInfinityTypeDensity_holds) infO arthur_clozel_induction_baseChange qe cmp twF
@@ -167,7 +163,6 @@ end AdmissibleClasses.P.SO.Sh
 namespace AdmissibleClasses.P
 section
 variable [AdmissibleFieldClass] [NumberFieldClassFrame]
-set_option linter.unusedSectionVars false
 namespace SO.M
 theorem rf : Ref := ref I monI xU (wXb I) art mtE
 theorem base_change_condition_holds : AxB := axB Sh.xG eig mA

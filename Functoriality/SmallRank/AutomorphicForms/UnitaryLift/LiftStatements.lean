@@ -11,8 +11,6 @@ import Functoriality.SmallRank.LFunctions.GammaFactors.Main
 import Functoriality.SmallRank.PadicGroups.UnitaryGeneric.ExponentBound
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -73,8 +71,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -95,7 +91,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -108,8 +103,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift
 open AdelicSymplecticBasics (Pl Fv)
@@ -173,8 +166,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift.La
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -244,8 +235,6 @@ end
 end
 section
 open NumberField Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -281,8 +270,6 @@ end
 section
 open NumberField Filter Matrix
 open scoped Classical Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace UnitaryLift.LPolynomialDegreeBound
@@ -312,8 +299,6 @@ end
 section
 open NumberField Filter Matrix
 open scoped Classical Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace UnitaryLift.LPolynomialDegreeBound
@@ -385,8 +370,6 @@ end
 section
 open NumberField Filter Matrix
 open scoped Classical Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace UnitaryLift
@@ -408,8 +391,6 @@ end
 section
 open NumberField Filter Matrix
 open scoped Classical Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace UnitaryLift.LPolynomialDegreeBound
@@ -455,8 +436,6 @@ end
 section
 open NumberField Filter Matrix
 open scoped Classical Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace UnitaryLift.LPolynomialDegreeBound
@@ -499,8 +478,6 @@ end
 section
 open NumberField Filter Matrix
 open scoped Classical Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace UnitaryLift.LPolynomialDegreeBound
@@ -582,8 +559,6 @@ end
 end
 section
 open NumberField Filter Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift.La
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -645,8 +620,6 @@ end
 end
 section
 open NumberField Filter Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift.La
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -702,8 +675,6 @@ end
 end
 section
 open NumberField Filter Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -755,8 +726,6 @@ end
 section
 open NumberField Filter Matrix
 open scoped Classical Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace UnitaryLift.Xp
@@ -910,8 +879,6 @@ end
 section
 open NumberField Filter Matrix
 open scoped Classical Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace UnitaryLift.Xp
@@ -988,8 +955,6 @@ end
 section
 open NumberField Filter Matrix
 open scoped Classical Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace UnitaryLift.Xp
@@ -1058,8 +1023,6 @@ end
 section
 open NumberField Filter Matrix
 open scoped Classical Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace UnitaryLift

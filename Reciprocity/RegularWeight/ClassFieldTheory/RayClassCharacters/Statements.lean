@@ -18,7 +18,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open scoped Classical Matrix
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 section
@@ -107,7 +106,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 abbrev PrimeToPFunctor.int {A Γ 𝒢 σ Y : Type} [CommRing A] [Group Γ] [Group 𝒢] [MulAction Γ Y] {U : Ultrafilter ℕ} {R : ℕ → Type} [∀ n, CommRing (R n)]
@@ -165,7 +163,6 @@ section
 open ChangeOfWeight Filter CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 section
@@ -238,7 +235,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open scoped Classical Matrix
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 section
@@ -306,7 +302,6 @@ open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent I
 open IntegralDuality (InteriorCohomology unitaryIsotropicSubspaces)
 open scoped Classical Matrix
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 def IwahoriHeckeIdentityData {L : Fld} [NumberField L] (v : Pl L) (N : ℕ) (a : (ArithmeticGroupCohomology.Level.triv ℚ (AutomorphicRepresentationsGL.Iw v N)).Act (MvPolynomial (Fin N ⊕ Fin N) ℚ))
@@ -386,7 +381,6 @@ open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent I
 open NormFunctor (LvJ levelAwayFromPrime opS IsHyperspecialOutsideLevel IwahoriPowerSubgroupPi piQ diamondElementPi)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 instance instAlgR {F : Type} [Field F] [NumberField F] {l q : ℕ} {U : Ultrafilter ℕ} {Λ : AuxiliaryLocalData F l q U} {m : ℕ} {ℋ : Type} [Group ℋ]

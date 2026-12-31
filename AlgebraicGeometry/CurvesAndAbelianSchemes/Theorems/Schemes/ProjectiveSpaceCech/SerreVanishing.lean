@@ -4,15 +4,10 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpac
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpaceCech.CohomologyOfProduct
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpaceCech.PresentationKernelFinite
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechFiniteness.StructureSheafProjective
-section
 namespace FermatProofs.S_ProjSpaceCech_Twist_subsingleton_cohomology_succ_of_le
 
-set_option autoImplicit false
 set_option maxHeartbeats 6400000
 set_option synthInstance.maxHeartbeats 1600000
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
 
 universe u
 
@@ -218,16 +213,10 @@ theorem _root_.ProjSpaceCech.Twist.subsingleton_cohomology_succ_of_le (R : Type 
 end
 end S_ProjSpaceCech_Twist_subsingleton_cohomology_succ_of_le
 end FermatProofs
-end
-section
 namespace FermatProofs.S_ProjSpaceCech_Twist_subsingleton_cohomology_of_lt
 
-set_option autoImplicit false
 set_option maxHeartbeats 6400000
 set_option synthInstance.maxHeartbeats 1600000
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
 
 universe u
 
@@ -251,16 +240,10 @@ end ProjSpaceCech
 end
 end S_ProjSpaceCech_Twist_subsingleton_cohomology_of_lt
 end FermatProofs
-end
-section
 namespace FermatProofs.S_ProjSpaceCech_Twist_subsingleton_cohomology_of_neg_le
 
-set_option autoImplicit false
 set_option maxHeartbeats 6400000
 set_option synthInstance.maxHeartbeats 1600000
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
 
 universe u
 
@@ -476,16 +459,10 @@ theorem _root_.ProjSpaceCech.Twist.subsingleton_cohomology_of_neg_le (R : Type u
 end
 end S_ProjSpaceCech_Twist_subsingleton_cohomology_of_neg_le
 end FermatProofs
-end
-section
 namespace FermatProofs.CechVanishingShortExact
 
-set_option autoImplicit false
 set_option maxHeartbeats 6400000
 set_option synthInstance.maxHeartbeats 1600000
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
 
 universe u
 
@@ -547,16 +524,10 @@ end ProjSpaceCech
 end
 end CechVanishingShortExact
 end FermatProofs
-end
-section
 namespace FermatProofs.S_ProjSpaceCech_GradedModule_subsingleton_cohomology_shift_of_isFG
 
-set_option autoImplicit false
 set_option maxHeartbeats 6400000
 set_option synthInstance.maxHeartbeats 1600000
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
 
 universe u
 
@@ -732,4 +703,3 @@ theorem _root_.ProjSpaceCech.GradedModule.subsingleton_cohomology_shift_of_isFG 
 end
 end S_ProjSpaceCech_GradedModule_subsingleton_cohomology_shift_of_isFG
 end FermatProofs
-end

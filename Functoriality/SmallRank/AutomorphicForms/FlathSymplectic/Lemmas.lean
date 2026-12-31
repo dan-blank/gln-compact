@@ -3,8 +3,6 @@ import Functoriality.SmallRank.RepresentationTheory.Admissibility.Main
 section
 open MeasureTheory Filter Topology
 open scoped InnerProductSpace TensorProduct
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis
 open SymplecticTransfer
@@ -164,8 +162,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Set Filter Topology MeasureTheory
 open scoped Pointwise ENNReal InnerProductSpace TensorProduct
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.RestrictedProductFlath
 open SymplecticTransfer AdelicSymplecticBasics
@@ -242,8 +238,6 @@ end
 section
 open Set Filter Topology MeasureTheory NormedSpace
 open scoped Pointwise InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.IntertwinerWhittakerLemmas
 open SymplecticTransfer
@@ -330,8 +324,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Set Filter Topology MeasureTheory
 open scoped Pointwise ENNReal InnerProductSpace TensorProduct
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.RestrictedProductFlath
 open SymplecticTransfer AdelicSymplecticBasics
@@ -517,8 +509,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Set Filter Topology MeasureTheory
 open scoped Pointwise ENNReal InnerProductSpace TensorProduct
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.RestrictedProductFlath
 open SymplecticTransfer AdelicSymplecticBasics

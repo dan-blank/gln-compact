@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.Statements.CuspForms.LocalIsomorphismGlobal
 import Functoriality.SmallRank.LFunctions.SolubleConverseTheorem.SmallParameters
 import Reciprocity.RegularWeight.GaloisRepresentations.LocalGlobal.WeilDeligneTwists
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField Filter Topology Complex MeasureTheory
 open scoped Classical TensorProduct
 noncomputable section

@@ -2,7 +2,6 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheor
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheorem.FreeCover.ConstantClasses.Statement
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheorem.FreeCover.ConstantClasses.TateBoundGaussField
 
-section
 
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Up.ConstantClassPlane.Tf
 open AbsoluteGrothendieck.ClosedSurfaceClasses.Up.L0 AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.PadicPeriodAnalysis.PeriodInvariants AbsoluteGrothendieck.SenSplittingMarkedGroup Topology
@@ -97,4 +96,3 @@ theorem tateBoundNoTwistedInvariants_holds_atEveryPrime (p : ℕ) [Fact p.Prime]
 
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Up.ConstantClassPlane.Tf
 
-end

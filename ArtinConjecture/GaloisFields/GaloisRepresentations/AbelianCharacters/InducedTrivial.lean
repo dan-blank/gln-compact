@@ -4,10 +4,6 @@ import ArtinConjecture.GaloisFields.GaloisRepresentations.SmallParameters.Determ
 set_option autoImplicit false
 open NumberField
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
 set_option maxHeartbeats 800000
 noncomputable section
 namespace ArtinGaloisProofs.CyclicStepCharacters

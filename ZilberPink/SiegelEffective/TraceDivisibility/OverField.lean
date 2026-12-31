@@ -1,7 +1,5 @@
 import ZilberPink.MumfordTateComplexity.TraceDivisibility.Main
 
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
 namespace SiegelEffective.IntegralNullstellensatz
 open Matrix Module Finset MumfordTateComplexity.N
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra

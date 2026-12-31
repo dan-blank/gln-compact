@@ -2,7 +2,6 @@ import ArtinConjecture.SolubleLayers.PadicPeriods.Slope
 import Reciprocity.RegularWeight.PadicHodgeTheory.CrystallineFrobenius.RankOneSlope
 import ArtinConjecture.AllFieldsProofs.RankInduction.AutomorphicCount.Statement
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.WeilDeligneIsocliny
 open PadicHodge

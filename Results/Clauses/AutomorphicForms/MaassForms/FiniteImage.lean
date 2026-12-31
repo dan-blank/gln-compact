@@ -4,7 +4,6 @@ import Results.Clauses.AutomorphicForms.IsobaricReciprocity.SemisimpleDecomposit
 import Results.Clauses.LieTheory.MaximalCompactSubgroups.HaarMean
 import Reciprocity.LocalLanglands.WeilGroups.FrobeniusElements
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Topology

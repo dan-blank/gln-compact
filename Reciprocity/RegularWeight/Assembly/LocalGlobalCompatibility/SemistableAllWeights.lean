@@ -27,7 +27,6 @@ section
 open NumberField
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphicComparison (Rp GLv)
-set_option linter.unusedVariables false
 open scoped Classical TensorProduct
 noncomputable section
 namespace WeightedShifting
@@ -116,7 +115,6 @@ section
 open NumberField
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphicComparison (Rp GLv)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -178,7 +176,6 @@ section
 open NumberField
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphicComparison (Rp GLv)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -214,21 +211,18 @@ end WeightedShifting
 
 end
 end
-section
 namespace WeightedShifting
 theorem galoisShapeOfTraces_holds : GaloisShapeOfTraces :=
   PrincipalSeriesShape.galoisShapeOfTraces_of_shapeConditions ShapeIntegrality.shInt_holds ShapeRamification.shapeConditionOne_holds ShapeConjugateSelfDual.shapeConditionTwo_holds ShapeConjugateSelfDual.shapeConditionThree_holds
 theorem blkTwo_closed : BlkTwo := blkTwo_of sphericalEmbedsInPrincipalSeries_holds principalSeriesBlockEigenvalue_holds
 theorem twoAb_closed : TwoAb := twoAbOf_holds blkTwo_closed
 end WeightedShifting
-end
 section
 open NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryLift (cP)
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace GaloisDataAtPlace
@@ -274,8 +268,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open AutomorphicComparison (Rp GLv)
 open IwahoriModel (Rank)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace BlockParabolicMatrices
@@ -373,8 +365,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open AutomorphicComparison (Rp GLv)
 open IwahoriModel (Rank)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace BlockDiagonalConjugation
@@ -464,8 +454,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open AutomorphicComparison (Rp GLv)
 open IwahoriModel (Rank)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 theorem gExPar_holds : GExPar := by
@@ -590,7 +578,6 @@ end
 end
 section
 open Polynomial
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace EigenvalueRootFactors
@@ -655,7 +642,6 @@ end
 section
 open NumberField
 open CharactersWithLocalConditions WeilDeligneTheory
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace UnlinkedCharacters
@@ -738,7 +724,6 @@ open NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace TelescopingExponentProduct
@@ -795,7 +780,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryLift (cP)
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace ElementarySymmetricUnits
@@ -906,7 +890,6 @@ theorem locQOf_holds : LocQOf := by
 end WeightedShifting
 end
 end
-section
 namespace WeightedShifting
 theorem jacP_holds : SiegelJacquetEigenvector := SiegelJacquetModule.jacquet_of_eigenvectorNotInJacquetKernel (JacquetNonvanishing.eigenvectorNotInJacquetKernel_of_heckeSum SiegelHeckeOperator.hkU_holds)
 theorem expQ_holds : EigenvaluePrincipalSeriesEmbedding :=
@@ -915,8 +898,6 @@ theorem expQ_holds : EigenvaluePrincipalSeriesEmbedding :=
     jacP_holds locSatQ_holds locSatQ2_holds diamondTameCharacters_holds blkOne_holds blkTwo_closed
 theorem locQ_holds : ParahoricEigenvectorLocalData := locQOf_holds expQ_holds genericUnlinkedSupport_holds galoisShapeOfTraces_holds UnitaryTraceFormula.Top.galoisPrincipalSeriesSplit_holds₉ BaseChangeAndInduction.Main.glob
 end WeightedShifting
-end
-section
 namespace WeightedShifting
 theorem killA_van (hV : ∀ [IwahoriModel.Rank], UnitaryVanishing.Van) : IdealPowersAnnihilateCohomology := idealPowersAnnihilateCohomology_of_deepLevel (hGx_van hV) (deepX_of_int (deepLevelInteriorClasses_of_vanishing hV locQ_holds))
 theorem weightedPointsKillIdeal_of_vanishing (hV : ∀ [IwahoriModel.Rank], UnitaryVanishing.Van) : WeightedPointsKillIdeal :=
@@ -927,4 +908,3 @@ theorem iwahoriSemistableGaloisRep_of_van_autB (hV : ∀ [IwahoriModel.Rank], Un
 theorem degreeShiftingLocalGlobalWeight_of_van (hV : ∀ [IwahoriModel.Rank], UnitaryVanishing.Van) : ChangeOfWeight.T.DegreeShiftingLocalGlobalWeight := AllWeightsAssembly.degreeShiftingLocalGlobalWeight_of_killA_ptW (killA_van hV) (weightedPointsKillIdeal_of_vanishing hV)
 theorem iwahoriDegreeShifting_of_van_autB (hV : ∀ [IwahoriModel.Rank], UnitaryVanishing.Van) (hA : SemistableCompatibility.T.IwahoriCuspFormGaloisRep) : SemistableCompatibility.T.IwahoriDegreeShifting := AllWeightsAssembly.iwahoriDegreeShifting_of_killA_ptW_autB (killA_van hV) (weightedPointsKillIdeal_of_vanishing hV) hA
 end WeightedShifting
-end

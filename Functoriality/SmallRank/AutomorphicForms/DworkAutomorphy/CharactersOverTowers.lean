@@ -12,9 +12,6 @@ open scoped Matrix Pointwise Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField Polynomial
 open AutomorphicRepresentationsGL (Cusp Fixes Hecke)
 
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.style.haveILetI false
 
 noncomputable section
 namespace DworkFamily.CharacterTwistImage
@@ -136,9 +133,6 @@ open scoped Matrix Pointwise Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField Polynomial
 open AutomorphicRepresentationsGL (Cusp Fixes Hecke)
 
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.style.haveILetI false
 
 noncomputable section
 namespace DworkFamily
@@ -342,7 +336,6 @@ namespace DworkFamily
 open PolarisedDeformation
 namespace ClearedFamilyPolarisation
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 variable {l n : ℕ} [Fact l.Prime]
 
 lemma nil_conj {R : Rep n (Ol l)} {K : Fld} (r : IsRep (Gal K) R) {g y : G} (hg : g ∈ Gal K) (hy : y ∈ Gal K)

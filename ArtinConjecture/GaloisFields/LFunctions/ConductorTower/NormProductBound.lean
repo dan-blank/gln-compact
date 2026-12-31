@@ -1,8 +1,6 @@
 import ArtinConjecture.GaloisFields.LFunctions.ConductorTower.TowerDescent
 import ForMathlib.Compatibility.MemLp
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 open NumberField IsDedekindDomain Filter
 open scoped Classical
 noncomputable section

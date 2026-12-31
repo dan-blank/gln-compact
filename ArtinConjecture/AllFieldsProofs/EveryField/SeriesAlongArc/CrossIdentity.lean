@@ -11,7 +11,6 @@ import ArtinConjecture.AllFieldsProofs.EveryField.SeriesAlongArc.XiFarTwists
 import ArtinConjecture.AllFieldsProofs.EveryField.SeriesAlongArc.FarTwistIdentity
 import ArtinConjecture.AllFieldsProofs.EveryField.SeriesAlongArc.TruncationGluing
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical Matrix PowerSeries
 namespace ArtinAllFieldsProofs.PowerSeriesAlongArc

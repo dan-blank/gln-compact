@@ -8,7 +8,6 @@ import ZilberPink.ShimuraEffective.SizeBounds.SizeCalculus
 import ZilberPink.Shimura.GaloisOrbits.RationalSubspaceSize
 import ZilberPink.SiegelEffective.EffectiveComplexity.RationalMatrixSpaces
 
-set_option autoImplicit false
 noncomputable section
 namespace ShimuraZilberPink.GaloisOrbits.RationalSubspaceSize
 open Matrix ShimuraZilberPink.LieLatticeDatum

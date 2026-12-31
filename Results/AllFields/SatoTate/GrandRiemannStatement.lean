@@ -1,7 +1,6 @@
 import Results.AllFields.Lifts.Defs
 import Results.AllFields.NonUnitaryPairs.Statement
 
-set_option autoImplicit false
 
 open NumberField Matrix Complex
 open scoped Classical

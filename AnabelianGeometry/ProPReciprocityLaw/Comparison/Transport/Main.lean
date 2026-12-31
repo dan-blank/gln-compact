@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Comparison.Transport.Heat
 import AnabelianGeometry.ProPReciprocityLaw.Comparison.Transport.Integration
 import AbelianVarieties.PadicPeriodBound.SiegelFamilies.Discs.FrameCocycle
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Comparison.Transport

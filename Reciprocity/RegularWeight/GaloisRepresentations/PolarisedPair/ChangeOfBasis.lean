@@ -551,7 +551,6 @@ end MidpointFromSmithForm
 end DeRhamReciprocity
 end
 end
-section
 
 noncomputable section
 namespace DeRhamReciprocity
@@ -572,7 +571,6 @@ theorem selfDualLattice_of_midpoint (h : MidSdL) : FlagRescalingStatements.SdL :
 end SelfDualLattice
 end DeRhamReciprocity
 
-end
 end
 section
 

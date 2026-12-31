@@ -1,7 +1,5 @@
 import ArtinConjecture.GaloisFields.AutomorphicForms.Slices.NormBounds
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open NumberField Matrix IsDedekindDomain Filter Topology
 open scoped Classical nonZeroDivisors
 noncomputable section

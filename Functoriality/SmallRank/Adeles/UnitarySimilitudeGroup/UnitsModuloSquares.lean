@@ -5,7 +5,6 @@ import Functoriality.SmallRank.Algebra.CentralSimpleAlgebras.ReducedNormAbsolute
 section
 open scoped NumberField TensorProduct Classical Topology
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Filter UnitarySimilitudeShimura.Ex
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura.AdelicSimilitudeGroup
 variable {k : Fld} [NumberField k] [IsCMField k] {C : AdConj k}
@@ -91,7 +90,6 @@ end
 section
 open scoped NumberField TensorProduct Classical Topology
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Filter UnitarySimilitudeShimura.Ex
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura.AdelicSimilitudeGroup
 variable {k : Fld} [NumberField k] [IsCMField k] {C : AdConj k}
@@ -133,7 +131,6 @@ end
 section
 open scoped NumberField TensorProduct Classical Topology
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Filter UnitarySimilitudeShimura.Ex
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura.AdelicSimilitudeGroup
 variable {k : Fld} [NumberField k] [IsCMField k] {C : AdConj k}
@@ -244,7 +241,6 @@ end
 section
 open scoped NumberField TensorProduct Classical Topology
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Filter UnitarySimilitudeShimura.Ex
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura.AdelicSimilitudeGroup
 variable {k : Fld} [NumberField k] [IsCMField k] {B : Type} [DivisionRing B] [Algebra k B] [StarRing B]
@@ -325,7 +321,6 @@ end
 section
 open scoped NumberField TensorProduct Classical Topology
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Filter UnitarySimilitudeShimura.Ex
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura.AdelicSimilitudeGroup
 variable {k : Fld} [NumberField k] [IsCMField k] {B : Type} [DivisionRing B] [Algebra k B] [StarRing B]

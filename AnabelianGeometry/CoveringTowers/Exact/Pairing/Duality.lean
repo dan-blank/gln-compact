@@ -3,7 +3,6 @@ import AnabelianGeometry.CoveringTowers.Exact.Pairing.Cap
 import AnabelianGeometry.CoveringTowers.Iwasawa.Characters
 import AnabelianGeometry.CoveringTowers.Profinite.Level
 
-set_option autoImplicit false
 
 noncomputable section
 

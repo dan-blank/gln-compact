@@ -4,8 +4,6 @@ import Reciprocity.RegularWeight.PadicHodgeTheory.SemistableBase.Main
 import Reciprocity.RegularWeight.PadicHodgeTheory.RefinedPoints.TorsionLimits
 import Reciprocity.RegularWeight.PadicHodgeTheory.RefinedPoints.BlockCompoundMatrix
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArtinAllFieldsProofs.TriangularPeriodLine
 open ArtinAllFields.EF ArtinAllFields.EF.EveryFieldAutomorphy ArtinSoluble ArtinSoluble.L ArtinAllFields.Gal

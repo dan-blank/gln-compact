@@ -62,9 +62,7 @@ theorem addDefectSumCoeff_eq_boundary_add_int : ∀ {K : Type u_1} [Nontrivially
 
 end TateCurve
 
-set_option autoImplicit false
 
-set_option linter.unusedSectionVars false
 
 namespace TateCurve
 p2m_open "TateCurve"
@@ -73,7 +71,6 @@ open FLT.DivisorConvolution
 
 variable {K : Type*} [NontriviallyNormedField K] {u v w : K}
 
-section CrossTermLemmas
 
 theorem xCoeff_inv (w : K) (N : ℕ) : xCoeff w⁻¹ N = xCoeff w N := by
   rw [xCoeff, xCoeff]
@@ -120,7 +117,6 @@ theorem cauchyMul_left_comm (a b c : ℕ → K) (N : ℕ) :
   rw [show N - i - j = N - j - i by omega]
   ring
 
-end CrossTermLemmas
 
 section Swap
 
@@ -183,7 +179,6 @@ theorem sameVarPole_discharge [CharZero K] (hv0 : v ≠ 0) (M : ℕ) :
 
 end PoleDischarge
 
-section LambdaExpansion
 
 private theorem geom_mul_pow_inv_C2RowForm (hw0 : w ≠ 0) (d : ℕ) :
     (∑ i ∈ Finset.range d, w ^ i) * (w ^ d)⁻¹ = ∑ j ∈ Finset.Icc 1 d, (w ^ j)⁻¹ := by
@@ -421,9 +416,7 @@ theorem lambda_expansion (hu0 : u ≠ 0) (hv0 : v ≠ 0) (d : ℕ) :
   rw [hexp1, hexp2, htelv, hteluIcc, hrangeu]
   ring
 
-end LambdaExpansion
 
-section MixedCrossTentForm
 
 theorem tateXTerm_add_mul_tateXTerm_sub_mul_Fz_sub_tentForm (hu0 : u ≠ 0) (hv0 : v ≠ 0) (hu1 : u ≠ 1)
     (hv1 : v ≠ 1) (huvm : u * v ≠ 1) (huvd : u * v⁻¹ ≠ 1) (d : ℕ) :
@@ -490,13 +483,10 @@ theorem tateXTerm_add_mul_tateXTerm_sub_mul_xCoeff_sub_tentForm (hu0 : u ≠ 0) 
   refine Finset.sum_eq_zero fun d _ => ?_
   ring
 
-end MixedCrossTentForm
 
 end TateCurve
 
-set_option autoImplicit false
 
-set_option linter.unusedSectionVars false
 
 namespace TateCurve
 p2m_open "TateCurve"
@@ -506,7 +496,6 @@ open FLT.DivisorConvolution
 variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
 variable {u v : K}
 
-section Helpers
 
 theorem tateXTerm_mul_crossSum_left (hu0 : u ≠ 0) (hv0 : v ≠ 0) (hu1 : u ≠ 1) (a : ℕ) :
     tateXTerm u * (xCoeff (u * v) a + xCoeff (u * v⁻¹) a)
@@ -528,9 +517,7 @@ theorem tateXTerm_mul_crossSum_right (hu0 : u ≠ 0) (hv0 : v ≠ 0) (hv1 : v �
   have ht := tateXTerm_mul_Fz_eq_tent hv0 hv1 d
   linear_combination ((d : K) * Fz u (d : ℤ) + 2 * (d : K)) * ht
 
-end Helpers
 
-section SquareComplex
 
 private theorem crossSquare_per_divisor [CharZero K] (hu0 : u ≠ 0) (hv0 : v ≠ 0)
     (hu1 : u ≠ 1) (hv1 : v ≠ 1) (d : ℕ) :
@@ -605,9 +592,7 @@ theorem crossSquare_absorb [CharZero K] (hu0 : u ≠ 0) (hv0 : v ≠ 0) (hu1 : u
           Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum, ← Finset.mul_sum,
           ← Finset.mul_sum, ← Finset.mul_sum, ← Finset.mul_sum]
 
-end SquareComplex
 
-section CrossInterior
 
 private theorem crossInterior_per_index (hu0 : u ≠ 0) (hv0 : v ≠ 0) (hu1 : u ≠ 1)
     (hv1 : v ≠ 1) (a b : ℕ) :
@@ -666,9 +651,7 @@ theorem crossInterior_absorb (hu0 : u ≠ 0) (hv0 : v ≠ 0) (hu1 : u ≠ 1) (hv
     crossInterior_per_index hu0 hv0 hu1 hv1 a (M - a)]
   rw [Finset.sum_sub_distrib, Finset.sum_sub_distrib, e1, e2]
 
-end CrossInterior
 
-section Assembly
 
 theorem addDefectSumCoeff_eq_absorbed [CharZero K] (hu0 : u ≠ 0) (hv0 : v ≠ 0) (hu1 : u ≠ 1)
     (hv1 : v ≠ 1) (huvm : u * v ≠ 1) (huvd : u * v⁻¹ ≠ 1) {M : ℕ} (hM : 0 < M) :
@@ -779,7 +762,6 @@ theorem addDefectSumCoeff_eq_absorbed [CharZero K] (hu0 : u ≠ 0) (hv0 : v ≠ 
   linear_combination hA + 2 * htent2 + hC + hD - 4 * hE1 - 4 * hE2
     + tateXTerm u * hbinU + tateXTerm v * hbinV
 
-end Assembly
 
 end TateCurve
 
@@ -906,16 +888,13 @@ theorem constantBin_eq_zero [CharZero K] {M : ℕ} (hM : 0 < M) :
 end TateCurve
 p2m_reactivate "FermatProofs.TateAdditionRowSums.TateCurve"
 
-set_option autoImplicit false
 
-set_option linter.unusedSectionVars false
 
 namespace TateCurve
 p2m_open "TateCurve"
 
 variable {K : Type*} [NontriviallyNormedField K] {u v : K}
 
-section CrossPairExpansion
 
 private noncomputable def crossFamOne_C2RowCollapse (u₀ v₀ : K) (a c i i' : ℕ) : K :=
   u₀ ^ (i + i' + 1)
@@ -1127,15 +1106,12 @@ theorem crossPair_expansion (hu0 : u ≠ 0) (hv0 : v ≠ 0) (a c : ℕ) :
   rw [crossFamFour_reflect_C2RowCollapse, crossFamThree_reflect_C2RowCollapse]
   ring
 
-end CrossPairExpansion
 p2m_reactivate "FermatProofs.TateAdditionRowSums.TateCurve"
 
 end TateCurve
 p2m_reactivate "FermatProofs.TateAdditionRowSums.TateCurve"
 
-set_option autoImplicit false
 
-set_option linter.unusedSectionVars false
 
 namespace TateCurve
 p2m_open "TateCurve"
@@ -1145,7 +1121,6 @@ open FLT.DivisorConvolution
 variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
 variable {u v : K}
 
-section MixedConvolutions
 
 theorem cauchyMulInt_x_x_eq_sum_Sols_Fz (u v : K) (M : ℕ) :
     cauchyMulInt (xCoeffFull u) (xCoeffFull v) M
@@ -1164,10 +1139,8 @@ theorem cauchyMulInt_a₄_x_eq_sum_Sols_Fz (u : K) (M : ℕ) :
   congr 1
   exact Finset.sum_congr rfl fun x _ => by rw [xDivTerm_eq_mul_Fz]
 
-end MixedConvolutions
 p2m_reactivate "FermatProofs.TateAdditionRowSums.TateCurve"
 
-section Triples
 
 theorem cauchyMulIntTriple_uuv_eq_sum_Fz (hu0 : u ≠ 0) (v : K) (M : ℕ) :
     cauchyMulIntTriple (xCoeffFull u) (xCoeffFull u) (xCoeffFull v) M
@@ -1212,10 +1185,8 @@ theorem cauchyMulIntTriple_uvv_eq_sum_Fz (u : K) (hv0 : v ≠ 0) (M : ℕ) :
   have hprod := Fz_mul_Fz hv0 (x.1 : ℤ) (x.2.2.1 : ℤ)
   linear_combination ((d : K) * (x.1 : K) * (x.2.2.1 : K) * Fz u (d : ℤ)) * hprod
 
-end Triples
 p2m_reactivate "FermatProofs.TateAdditionRowSums.TateCurve"
 
-section TentRows
 
 theorem sum_solutions_tent_xDivTerm_eq_evenLaurent [CharZero K] (hu0 : u ≠ 0) (hu1 : u ≠ 1) (v : K)
     (M : ℕ) :
@@ -1253,15 +1224,12 @@ theorem sum_solutions_xDivTerm_tent_eq_evenLaurent [CharZero K] (u : K) (hv0 : v
   rw [tent_eq_sq_add_sum_Ico hv0 hv1 x.2.2.1, xDivTerm_eq_mul_Fz]
   linear_combination hS
 
-end TentRows
 p2m_reactivate "FermatProofs.TateAdditionRowSums.TateCurve"
 
 end TateCurve
 p2m_reactivate "FermatProofs.TateAdditionRowSums.TateCurve"
 
-set_option autoImplicit false
 
-set_option linter.unusedSectionVars false
 
 namespace TateCurve
 p2m_open "TateCurve"
@@ -1271,7 +1239,6 @@ open FLT.DivisorConvolution
 variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
 variable {u v : K}
 
-section TentProducts
 
 theorem tent_mul_tent_eq [CharZero K] (hu0 : u ≠ 0) (hu1 : u ≠ 1) (hv0 : v ≠ 0) (hv1 : v ≠ 1)
     (j m : ℕ) :
@@ -1307,25 +1274,20 @@ theorem evenLaurent_mul_tent_eq [CharZero K] (hu0 : u ≠ 0) (hu1 : u ≠ 1) (a 
     linear_combination ((e - l : ℕ) : K) * h
   linear_combination hsum
 
-end TentProducts
 p2m_reactivate "FermatProofs.TateAdditionRowSums.TateCurve"
 
-section CrossReadings
 
 theorem crossPair_term_expand (u v : K) (α β γ δ : ℤ) :
     (Fz u α + 2) * (Fz v β + 2) - (Fz u γ + 2) * (Fz v δ + 2)
       = Fz u α * Fz v β - Fz u γ * Fz v δ + 2 * (Fz u α - Fz u γ) + 2 * (Fz v β - Fz v δ) := by
   ring
 
-end CrossReadings
 p2m_reactivate "FermatProofs.TateAdditionRowSums.TateCurve"
 
 end TateCurve
 p2m_reactivate "FermatProofs.TateAdditionRowSums.TateCurve"
 
-set_option autoImplicit false
 
-set_option linter.unusedSectionVars false
 
 namespace TateCurve
 p2m_open "TateCurve"
@@ -1335,7 +1297,6 @@ open FLT.DivisorConvolution
 variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
 variable {u v : K}
 
-section GroupA
 
 theorem groupA_cross_expansion (hu0 : u ≠ 0) (hv0 : v ≠ 0) (M : ℕ) :
     (∑ x ∈ Sols M, (x.1 : K) * (x.2.2.1 : K) *
@@ -1360,10 +1321,8 @@ theorem groupA_cross_expansion (hu0 : u ≠ 0) (hv0 : v ≠ 0) (M : ℕ) :
   rw [Finset.mul_sum]
   exact Finset.sum_congr rfl fun i' _ => by rw [crossPair_term_expand]
 
-end GroupA
 p2m_reactivate "FermatProofs.TateAdditionRowSums.TateCurve"
 
-section GroupB
 
 theorem groupB_tent_expansion [CharZero K] (hu0 : u ≠ 0) (hu1 : u ≠ 1) (hv0 : v ≠ 0) (hv1 : v ≠ 1)
     (M : ℕ) :
@@ -1414,10 +1373,8 @@ theorem groupB_tent_expansion [CharZero K] (hu0 : u ≠ 0) (hu1 : u ≠ 1) (hv0 
     Finset.sum_congr rfl fun j _ => tent_mul_tent_eq hu0 hu1 hv0 hv1 j (d - 1 - j)
   rw [h1, h2]
 
-end GroupB
 p2m_reactivate "FermatProofs.TateAdditionRowSums.TateCurve"
 
-section GroupC
 
 theorem groupC_square_expansion [CharZero K] (hu0 : u ≠ 0) (hu1 : u ≠ 1) (hv0 : v ≠ 0)
     (hv1 : v ≠ 1) (M : ℕ) :
@@ -1453,15 +1410,12 @@ theorem groupC_square_expansion [CharZero K] (hu0 : u ≠ 0) (hu1 : u ≠ 1) (hv
     rw [mul_comm (tent u d) (tent v d), tent_mul_tent_eq hu0 hu1 hv0 hv1 d d]
   rw [hU, hV, hD]
 
-end GroupC
 p2m_reactivate "FermatProofs.TateAdditionRowSums.TateCurve"
 
 end TateCurve
 p2m_reactivate "FermatProofs.TateAdditionRowSums.TateCurve"
 
-set_option autoImplicit false
 
-set_option linter.unusedSectionVars false
 
 namespace TateCurve
 p2m_open "TateCurve"
@@ -1469,7 +1423,6 @@ p2m_open "TateCurve"
 variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
 variable {u v : K}
 
-section PerIndex
 
 theorem crossFactor_mul_Fz_left (hu0 : u ≠ 0) (d a : ℤ) :
     (Fz u d * Fz v d + 2 * Fz u d + 2 * Fz v d) * Fz u a
@@ -1511,10 +1464,8 @@ theorem psiTent_mul_Fz_eq (hv0 : v ≠ 0) (d : ℕ) (a : ℤ) :
       = (Fz v ((d : ℤ) + a) + Fz v ((d : ℤ) - a) - 2 * Fz v (d : ℤ)) * tent u d := by
   linear_combination tent u d * Fz_mul_Fz hv0 (d : ℤ) a
 
-end PerIndex
 p2m_reactivate "FermatProofs.TateAdditionRowSums.TateCurve"
 
-section BlockLevel
 
 theorem groupD_cross_tent_expansion [CharZero K] (hu0 : u ≠ 0) (hu1 : u ≠ 1) (hv0 : v ≠ 0)
     (M : ℕ) :
@@ -1582,7 +1533,6 @@ theorem groupD_psi_xCoeff_expansion (hv0 : v ≠ 0) (M : ℕ) :
   rw [xDivTerm_eq_mul_Fz]
   linear_combination ((d : K) * (d' : K)) * psiTent_mul_Fz_eq (u := u) hv0 d (d' : ℤ)
 
-end BlockLevel
 p2m_reactivate "FermatProofs.TateAdditionRowSums.TateCurve"
 
 end TateCurve

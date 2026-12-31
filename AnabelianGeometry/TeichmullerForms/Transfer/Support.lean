@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Transfer.Families
 import AnabelianGeometry.TeichmullerForms.Transfer.Atlas
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Transfer

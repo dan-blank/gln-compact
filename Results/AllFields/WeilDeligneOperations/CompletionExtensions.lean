@@ -2,7 +2,6 @@ import Results.AllFields.LHomomorphisms.ChartLemmas
 import Functoriality.Statements.AutomorphicForms.LocalGlobal.Induction
 import Reciprocity.AllWeights.PadicHodgeTheory.PeriodRingComparison.MonodromyScaling
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Matrix

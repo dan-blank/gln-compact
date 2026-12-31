@@ -6,7 +6,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.Reducti
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.Reduction.WeierstrassIntegralPointReduction
 namespace FermatProofs.S_WeierstrassCurve_reducePoint_some_add_some_of_not_le_one
 
-set_option autoImplicit false
 
 open WeierstrassCurve IsDiscreteValuationRing IsDedekindDomain.HeightOneSpectrum
 open IsLocalRing hiding maximalIdeal

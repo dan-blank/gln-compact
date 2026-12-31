@@ -1,7 +1,5 @@
 import ArtinConjecture.GaloisFields.LFunctions.ConductorTower.FirstStepBound
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 open NumberField IsDedekindDomain Filter
 noncomputable section
 namespace ArtinGaloisProofs.condJ

@@ -3,7 +3,6 @@ import AnabelianGeometry.ReciprocityLaw.IntermediateStatements
 import AnabelianGeometry.ProPGrothendieckConjecture.Birational.PadicCurves.ClosedConstants
 import AnabelianGeometry.ProPGrothendieckConjecture.CuspidalExtensions.Curves.ConstantExtension
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Layers.BaseChange

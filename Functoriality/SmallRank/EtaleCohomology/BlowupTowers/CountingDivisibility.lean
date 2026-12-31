@@ -6,7 +6,6 @@ import Functoriality.SmallRank.EtaleCohomology.StrictHenselization.ProetalePrese
 import Functoriality.SmallRank.EtaleCohomology.Limits.ClopenCover
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.HenselianRings.FiniteAlgebraLocalDecomposition
 import Functoriality.SmallRank.EtaleCohomology.BlowupTowers.StalkVanishingComposition
-section
 noncomputable section
 namespace EtaleDuality
 namespace FiniteSetCountingDivisibility
@@ -96,7 +95,6 @@ theorem core (𝓔 : Set (Set T)) (h_inter : ∀ E ∈ 𝓔, ∀ E' ∈ 𝓔, E 
   exact (Dvd.intro e hcount.symm).trans (hKM ▸ hKΓ)
 end FiniteSetCountingDivisibility
 end EtaleDuality
-end
 end
 section
 open CategoryTheory Limits AlgebraicGeometry Opposite EtaleCohomologyTheory

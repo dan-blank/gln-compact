@@ -4,7 +4,6 @@ import ArtinConjecture.AllFields.EveryField.BlockStep.PatchedFunctors.ScalarExte
 import ArtinConjecture.AllFieldsProofs.BlockStep.HomologyModel.FreeTorusInduction
 import ArtinConjecture.AllFieldsProofs.BlockStep.HomologyModel.InducedTestBaseChange
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.StageRingChange
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.BlockStep₂ ArtinAllFields.EF.Sh ArtinAllFields.Cx CategoryTheory IsLocalRing

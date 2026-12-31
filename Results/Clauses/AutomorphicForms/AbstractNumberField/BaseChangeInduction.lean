@@ -2,7 +2,6 @@ import Results.Clauses.NumberFields.ReciprocityModels.Steps
 import Results.Clauses.AutomorphicForms.Transfer.FinitePlaces
 import Results.Clauses.AutomorphicForms.Transfer.Existence
 
-set_option autoImplicit false
 
 open NumberField Filter Matrix Complex
 open scoped Classical

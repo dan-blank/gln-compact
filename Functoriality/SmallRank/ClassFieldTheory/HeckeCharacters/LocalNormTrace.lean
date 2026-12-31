@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.AutomorphicForms.CuspidalBasics.FiniteAdeles
 import Functoriality.SmallRank.Adeles.ReductionTheory.ClassGroupAndUnits
 open NumberField IsDedekindDomain Matrix Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicRepresentationsGL
 open AdelicSymplecticBasics (Pl Fv toV)

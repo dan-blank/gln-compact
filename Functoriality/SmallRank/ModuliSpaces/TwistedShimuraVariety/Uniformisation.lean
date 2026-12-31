@@ -10,8 +10,6 @@ import Functoriality.SmallRank.AbelianVarieties.AbelianSchemes.Rigidity
 import Functoriality.SmallRank.Statements.UnitaryShimuraVariety.UniformizationSurjectivity
 import Functoriality.SmallRank.AbelianVarieties.ComplexUniformization.Surjectivity
 import Functoriality.SmallRank.AbelianVarieties.ComplexUniformization.RealApproximation
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 section
@@ -271,9 +269,6 @@ end
 end
 end HilbertGaloisRepresentation
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 section
@@ -447,9 +442,6 @@ end
 end
 end HilbertGaloisRepresentation
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 section
@@ -705,9 +697,6 @@ end
 end
 end HilbertGaloisRepresentation
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 section
@@ -955,9 +944,6 @@ end
 end
 end HilbertGaloisRepresentation
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 section
@@ -1137,9 +1123,6 @@ end
 end
 end HilbertGaloisRepresentation
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 section
@@ -1345,9 +1328,6 @@ end
 end
 end HilbertGaloisRepresentation
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 section
@@ -1537,9 +1517,6 @@ end
 end
 end HilbertGaloisRepresentation
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 section
@@ -1811,5 +1788,4 @@ end TwistedShimuraGeometry
 end
 end
 end HilbertGaloisRepresentation
-end
 end

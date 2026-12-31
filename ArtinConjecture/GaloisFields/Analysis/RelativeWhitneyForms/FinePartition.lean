@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.Analysis.RelativeWhitneyForms.PushedVertices
 import ArtinConjecture.GaloisFields.Analysis.EquivariantPartitionOfUnity.Main
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open NumberField Matrix Topology Metric Function
 open scoped Classical ContDiff ComplexOrder
 noncomputable section

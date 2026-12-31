@@ -1,7 +1,6 @@
 import Results.Clauses.PadicHodgeTheory.PeriodRings.AdmissibilityInvariants
 import Functoriality.SmallRank.PadicHodgeTheory.AdmissibleRepresentations.UnramifiedCrystalline
 
-set_option autoImplicit false
 
 noncomputable section
 

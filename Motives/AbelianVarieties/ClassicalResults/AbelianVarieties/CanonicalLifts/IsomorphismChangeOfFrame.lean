@@ -8,7 +8,6 @@ import Motives.AbelianVarieties.ClassicalResults.AbelianVarieties.AppellHumbert.
 import Motives.AbelianVarieties.ClassicalResults.AbelianVarieties.AppellHumbert.Pullback
 import Motives.AbelianVarieties.ClassicalResults.AbelianVarieties.AppellHumbert.Sections
 
-set_option autoImplicit false
 
 noncomputable section
 namespace AbelianMotives.ClassicalResults₂.CanonicalLifts₂

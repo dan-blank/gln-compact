@@ -1,7 +1,6 @@
 import Results.Clauses.AutomorphicForms.JointSatoTate.Statement
 import Results.Clauses.AutomorphicForms.NewformSatoTate.EquidistributedClasses
 
-set_option autoImplicit false
 
 noncomputable section
 

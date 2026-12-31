@@ -4,7 +4,6 @@ import Mathlib.Topology.Algebra.Monoid
 import Mathlib.Topology.Compactness.SigmaCompact
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open Set Topology Pointwise Filter
 
 namespace ArtinGaloisProofs.a12_weil

@@ -4,7 +4,6 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheor
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheorem.FreeCover.DualityAndTransport.CycleFormEquivariance
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheorem.FormLeibnizRule.HorizontalForm
 
-section
 
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Up.W71.Du
 open AbsoluteGrothendieck.ClosedSurfaceClasses.Up.L0 AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SenOperatorRankOne.Stmt AbsoluteGrothendieck.SenDataFromTilt.Stmt AbsoluteGrothendieck.MultivariableSenOperator.Stmt AbsoluteGrothendieck.GaussPointSenTheory.Stmt AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.SenSplittingMarkedGroup.O
@@ -122,4 +121,3 @@ theorem dualityThetaCompatibility_of_sen (hF : ProPSurfaceGroupDuality.FormState
 
 end
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Up.W71.Du
-end

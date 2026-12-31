@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.Automorphy.CriticalPoints.Jets.DiagonalConjugation
 import ArtinConjecture.AllFields.EveryField.Automorphy.CriticalPoints.Jets.Finiteness
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.EF.LocalAtP.CriticalPoints₂.CriticalJets
 open ArtinSoluble ArtinSoluble.CA Gal RankInduction₂ Filter IsLocalRing Function
 open ArtinSoluble.L (PField)

@@ -6,7 +6,6 @@ import ArtinConjecture.GaloisFields.HeckeAlgebras.Spherical.SatakeTransport
 set_option autoImplicit false
 open NumberField IsDedekindDomain
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinGaloisProofs.SplitOutsideComparison
 open ArtinGalois.PW ArtinGalois.AutomorphicAnalyticInputs ArtinGalois.SliceCentralCharacter

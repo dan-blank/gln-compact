@@ -7,8 +7,6 @@ import Functoriality.SmallRank.AutomorphicForms.EisensteinContinuation.Unipotent
 import Functoriality.SmallRank.AutomorphicForms.EisensteinContinuation.OrbitIntegralVanishing
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace EisensteinContinuation.K
 open SymplecticTransfer AdelicSymplecticBasics AdelicThetaCover E4 EisensteinContinuation.C EisensteinContinuation.D
@@ -96,8 +94,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace EisensteinContinuation.K
 open SymplecticTransfer AdelicSymplecticBasics AdelicThetaCover EisensteinContinuation.C IteratedFiniteDifferences
@@ -290,8 +286,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace EisensteinContinuation.K
 open SymplecticTransfer AdelicSymplecticBasics AdelicThetaCover EisensteinContinuation.C IteratedFiniteDifferences

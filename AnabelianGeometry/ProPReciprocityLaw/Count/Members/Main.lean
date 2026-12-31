@@ -4,7 +4,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Descent.LocalCurve
 import AnabelianGeometry.ProPReciprocityLaw.Descent.Rigid
 import AnabelianGeometry.ProPReciprocityLaw.BaseCases.Place
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Count
 open AnabelianReciprocityLaw Motives

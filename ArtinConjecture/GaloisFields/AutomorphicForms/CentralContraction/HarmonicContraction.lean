@@ -5,8 +5,6 @@ open scoped Matrix Topology Classical Kronecker
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open LocallySymmetricDeRham (complexify₂ contr ParabolicData latticeImage Repr IsIsotypicVector)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArtinGaloisProofs.HarmonicClassKunneth
 variable {G A ι κ Gf δ : Type} [Group G] [TopologicalSpace G] [MeasurableSpace G] [LG G]

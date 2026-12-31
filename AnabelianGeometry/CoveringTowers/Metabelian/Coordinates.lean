@@ -2,7 +2,6 @@ import AnabelianGeometry.CoveringTowers.Algebra.Burnside
 import AnabelianGeometry.CoveringTowers.Metabelian.Basic
 import AnabelianGeometry.CoveringTowers.Metabelian.Parameters
 
-set_option autoImplicit false
 
 noncomputable section
 

@@ -4,8 +4,6 @@ import Functoriality.SmallRank.RealGroups.LanglandsClassification.SmoothIwasawa
 import Functoriality.SmallRank.RealGroups.LanglandsClassification.SphericalFunctions
 open Matrix MeasureTheory Filter Topology Set
 open scoped Matrix.Norms.Operator
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace FontaineMazurTheory.Z.La
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr ArchimedeanWhittakerTheory.GodementSections

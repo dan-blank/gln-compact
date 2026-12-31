@@ -14,7 +14,6 @@ public import Mathlib.Data.Sym.Card
 
 namespace SpectralPoints
 open Finset
-set_option linter.unusedSectionVars false
 
 variable {K V W X Y ι : Type} [Field K] [Fintype V] [DecidableEq V] [Fintype X] [Fintype Y]
   [Inhabited V] [Fintype W] [DecidableEq W] [Inhabited W] [Fintype ι] {φ : BundledTensor K V → ℝ}

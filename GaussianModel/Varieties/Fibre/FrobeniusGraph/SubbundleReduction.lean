@@ -1,7 +1,6 @@
 import GaussianModel.Varieties.Fibre.FormalJets.GraphIdealPowers
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace GaussianVarieties.Fibre
 open GaussianCohomology RamanujanBound RamanujanBound.Variety Function Jets Filter Module Contract Finset TensorProduct GaussianFoundations.Laurent ClassSpace

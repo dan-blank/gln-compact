@@ -2,7 +2,6 @@ import AnabelianGeometry.TeichmullerForms.Prym.Families.HodgeDecomposition
 import AnabelianGeometry.TeichmullerForms.Prym.Families.PrymDifferentialBundle
 import AnabelianGeometry.TeichmullerForms.Prym.Polarisations
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Prym.Families

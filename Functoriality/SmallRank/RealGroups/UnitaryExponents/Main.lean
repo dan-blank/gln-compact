@@ -16,8 +16,6 @@ import Functoriality.SmallRank.RealGroups.UnitaryExponents.ZetaIntegralBound
 section
 open NumberField Matrix MeasureTheory Filter Topology
 open scoped InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.H.R
 open SymplecticTransfer AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification AutomorphicRepresentationsGL.Loc LocalHarmonicAnalysis.NumberFieldFlath LocalHarmonicAnalysis LocalHarmonicAnalysis.Lr LocalHarmonicAnalysis.Lr.L LocalHarmonicAnalysis.Lr.G LocalHarmonicAnalysis.NumberFieldFlath.ArchimedeanFlathFactors UnitaryExponents
@@ -92,8 +90,6 @@ end
 section
 open NumberField Matrix MeasureTheory
 open scoped ENNReal Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.H.R
 open AutomorphicRepresentationsGL SymplecticTransfer
@@ -209,8 +205,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ComplexOrder Matrix.Norms.Operator ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.RealPlaceExponents₃
 open AutomorphicRepresentationsGL
@@ -377,8 +371,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology
 open scoped InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.ExponentUpperBound
 open SymplecticTransfer AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification AutomorphicRepresentationsGL.Loc LocalHarmonicAnalysis.NumberFieldFlath LocalHarmonicAnalysis LocalHarmonicAnalysis.Lr LocalHarmonicAnalysis.Lr.L LocalHarmonicAnalysis.Lr.G LocalHarmonicAnalysis.NumberFieldFlath.ArchimedeanFlathFactors UnitaryExponents H
@@ -444,16 +436,13 @@ theorem glue : Glue := fun lo up cs _ K _ _ n π hn hu w φ h y hy => by
 end RankinSelbergTheory.ExponentUpperBound
 end
 end
-section
 namespace RankinSelbergTheory.H.R
 theorem msR : UnitaryExponentBoundRealPlaces := glue (up psiConv (RealPlaceExponents₃.residueBound_of_decay A2.decay) kFiniteMajorantRealPlace_holds) (coefSpan S1.scOf)
 theorem ms_of_unitaryExponentBoundComplexPlaces (h : UnitaryExponentBoundComplexPlaces) : ArchimedeanComponentProperty := fun K _ _ n π hn u => ⟨msR K n π hn u, h K n π hn u⟩
 end RankinSelbergTheory.H.R
-end
 section
 open NumberField Matrix MeasureTheory
 open scoped ENNReal Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.H
 open AutomorphicRepresentationsGL SymplecticTransfer

@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EveryField.MainConjecture.Determinant.Primitive
 import ArtinConjecture.AllFields.EveryField.MainConjecture.Theta.Measure
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.FixedField
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped Classical
 namespace ArtinAllFields.EF.MC.MainConjecturePropagation.ThetaPropagation.RankOneTheta
 open ArtinSoluble hiding eps

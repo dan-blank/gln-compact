@@ -5,7 +5,6 @@ import Mathlib.Analysis.LocallyConvex.Separation
 import Mathlib.Analysis.InnerProductSpace.Rayleigh
 section
 open Matrix Finset
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WhittakerFunctionals
 open SymplecticTransfer AdelicSymplecticBasics

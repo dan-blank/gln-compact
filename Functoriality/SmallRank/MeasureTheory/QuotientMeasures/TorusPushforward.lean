@@ -1,7 +1,5 @@
 import Functoriality.SmallRank.MeasureTheory.QuotientMeasures.ArchimedeanQuotient
 open NumberField Matrix MeasureTheory Filter Topology Set
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.ArchimedeanUnfolding₂
 open scoped ENNReal NNReal

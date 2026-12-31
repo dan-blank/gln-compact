@@ -2,7 +2,6 @@ import AnabelianGeometry.TeichmullerForms.Theta.Leaves.Lattices
 import AnabelianGeometry.TeichmullerForms.Theta.Holomorphic.Defs
 import AnabelianGeometry.TeichmullerForms.Siegel.Theta.Gaussian
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Theta.Leaves

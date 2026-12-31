@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.Statements.CuspForms.Statement
 open Matrix MeasureTheory
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace IcosahedralArtin.Cv
 structure AD (k A F : Type) [Field k] [CommRing A] [TopologicalSpace A] [MeasurableSpace A] [NormedField F] where

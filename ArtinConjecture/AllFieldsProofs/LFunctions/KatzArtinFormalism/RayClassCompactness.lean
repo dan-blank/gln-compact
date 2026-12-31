@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.LFunctions.KatzArtinFormalism.LValueStatements
 import ArtinConjecture.SolubleLayers.ZetaCocycles.KroneckerCocycle.Adele.StrongApproximation
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open NumberField IsDedekindDomain Filter Topology
 open scoped Classical nonZeroDivisors

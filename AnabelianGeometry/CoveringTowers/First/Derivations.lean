@@ -2,7 +2,6 @@ import AnabelianGeometry.CoveringTowers.First.Points
 import AnabelianGeometry.CoveringTowers.Iwasawa.Derivation
 import AnabelianGeometry.CoveringTowers.Iwasawa.Rigidity
 
-set_option autoImplicit false
 
 noncomputable section
 

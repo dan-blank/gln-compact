@@ -3,7 +3,6 @@ import ArtinConjecture.GaloisFields.Statements.CohomologyComparison.HeckeOperato
 import ArtinConjecture.GaloisFields.Families.ComparisonMap.NormalisingTranslations
 set_option autoImplicit false
 set_option maxHeartbeats 800000
-set_option linter.unusedSectionVars false
 open CategoryTheory Matrix NumberField
 open scoped Classical
 noncomputable section

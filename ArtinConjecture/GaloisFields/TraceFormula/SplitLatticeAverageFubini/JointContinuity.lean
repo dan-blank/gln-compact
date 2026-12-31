@@ -5,7 +5,6 @@ open NumberField MeasureTheory Matrix Filter Topology
 open scoped Classical ComplexConjugate ENNReal
 noncomputable section
 namespace ArtinGaloisProofs.SplitLatticeFubini
-set_option linter.unusedSectionVars false
 open ArtinGalois.EllipticWhittakerLocal LocalCorrespondence LocalCorrespondence.LF ArtinGalois.EllipticWhittakerLocal.QS
 
 def ptG {x : LocalCorrespondence.LF} (D : LocalCorrespondence.Ms x) {m : ℕ} (μ : Fin m → ℤ) (k : RamanujanSelberg.KO x.v m) : x.G m :=

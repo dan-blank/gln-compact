@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.RankInduction.Summands.Summand
 import ArtinConjecture.AllFields.EveryField.RankInduction.TwoFlags
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.SmoothAdjoinEquations
 open ArtinAllFields.EF.RankInduction₂ ArtinAllFields.Gal Matrix

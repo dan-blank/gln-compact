@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.GaloisPoints.LocalEigenvalues.PadicPowers
 import ArtinConjecture.SolubleLayers.SelmerGroups.LimitFields.Main
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.YRes1
 open ArtinSoluble ArtinSoluble.CA IsLocalRing Polynomial Filter Topology ArtinAllFields ArtinAllFields.Gal

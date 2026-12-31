@@ -1,6 +1,5 @@
 import Results.AllFields.MackeyObstruction.GaloisTransgression
 
-set_option autoImplicit false
 
 open groupCohomology
 

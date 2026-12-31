@@ -1,7 +1,5 @@
 import Reciprocity.RegularWeight.HomologicalAlgebra.EquivariantCochains.Defs
 import Reciprocity.RegularWeight.Statements.ArithmeticCohomology.FormalProperties
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.PlainCupLeibnizRule
 variable {D W M N : Type} [AddCommGroup W] [AddCommGroup M] [AddCommGroup N]
@@ -147,12 +145,10 @@ theorem leib_cl (p q r : ℕ) (h : p + q = r) (h₂ : p + (q + 1) = r + 1)
   simp [tupleCupProduct₂]
 end IntegralDuality.PlainCupLeibnizRule
 end
-end
 section
 open CategoryTheory
 open ArithmeticGroupCohomology (IsCoc headProd)
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.GeometricCupDifferential
 open PlainCupLeibnizRule
@@ -299,8 +295,6 @@ end
 section
 open CategoryTheory
 open scoped Classical LinearAlgebra.Projectivization
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 namespace SiegelStratumSubmodule
@@ -439,7 +433,6 @@ section
 open CategoryTheory
 open ArithmeticGroupCohomology (Induces)
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality
 namespace InteriorClassExistence
@@ -564,7 +557,6 @@ end
 section
 open CategoryTheory
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality
 

@@ -5,7 +5,6 @@ import AbelianVarieties.MumfordTate.ThetaModels.Foundations.ThetaFunction.LocalQ
 import Mathlib.Topology.Algebra.Module.Cardinality
 import AbelianVarieties.MumfordTate.ThetaModels.Foundations.ThetaFunction.SymplecticLattices
 
-section
 
 section
 open Abc.ComplexTorus Abc.Galois Abc.ThetaFunction
@@ -36,9 +35,7 @@ end
 
 end
 
-end
 
-section
 
 section
 open Abc.Galois Abc.ThetaFunction
@@ -114,4 +111,3 @@ end
 
 end
 
-end

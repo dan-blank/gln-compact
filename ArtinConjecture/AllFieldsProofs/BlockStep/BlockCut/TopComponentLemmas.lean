@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.BlockStep.BlockCut.CycleComponents
 import ArtinConjecture.AllFieldsProofs.BlockStep.BlockCut.ChainLevelVanishing
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.PolynomialRealisedMatrices
 open CategoryTheory ArtinAllFields.CyclicPatchedModules ArtinAllFields.EF.BlockStep₂

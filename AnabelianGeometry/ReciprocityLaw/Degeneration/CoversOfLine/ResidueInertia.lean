@@ -2,7 +2,6 @@ import AnabelianGeometry.Foundations.Curves.KummerPlaces.ConstantResidues
 import AnabelianGeometry.ReciprocityLaw.Degeneration.CoversOfLine.ResidueOrders
 import AnabelianGeometry.ReciprocityLaw.Degeneration.CoversOfLine.Valuations
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Degeneration.Line.Residue

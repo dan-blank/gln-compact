@@ -7,8 +7,6 @@ import Functoriality.SmallRank.Adeles.AdelicGroups.CompactQuotient
 section
 open Set Filter Topology MeasureTheory NormedSpace Matrix
 open scoped Matrix.Norms.Operator ContDiff
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.StrongMultiplicityOne₂
 open SymplecticTransfer IntertwinerWhittakerLemmas NumberFieldFlath
@@ -49,8 +47,6 @@ end
 section
 open Set Filter Topology MeasureTheory
 open scoped Pointwise NNReal ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.StrongMultiplicityOne₂
 open SymplecticTransfer
@@ -150,8 +146,6 @@ end
 section
 open Set Filter Topology MeasureTheory
 open scoped Pointwise NNReal ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.StrongMultiplicityOne₂
 open SymplecticTransfer EisensteinContinuation.N IntertwinerWhittakerLemmas
@@ -271,8 +265,6 @@ end
 section
 open Set Filter Topology MeasureTheory
 open scoped Pointwise NNReal ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.StrongMultiplicityOne₂
 open SymplecticTransfer EisensteinContinuation.N IntertwinerWhittakerLemmas
@@ -396,8 +388,6 @@ end
 section
 open Set Filter Topology MeasureTheory Matrix
 open scoped Matrix.Norms.Operator ComplexConjugate InnerProductSpace NNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.StrongMultiplicityOne₂
 open SymplecticTransfer IntertwinerWhittakerLemmas
@@ -493,8 +483,6 @@ end
 section
 open Set Filter Topology MeasureTheory Matrix
 open scoped Matrix.Norms.Operator ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.StrongMultiplicityOne₂
 open SymplecticTransfer IntertwinerWhittakerLemmas RealWhittakerUniqueness

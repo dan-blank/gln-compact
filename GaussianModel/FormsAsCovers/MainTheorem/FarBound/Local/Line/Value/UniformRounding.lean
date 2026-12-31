@@ -4,7 +4,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.FarBound.Local.Line.Value.Approxi
 import GaussianModel.FormsAsCovers.MainTheorem.Model.Flat.NoCommonZero
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace FormsAsCovers.Summit.Far.Line

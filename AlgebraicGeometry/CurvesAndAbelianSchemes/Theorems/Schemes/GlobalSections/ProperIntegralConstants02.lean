@@ -1,12 +1,10 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_bijective_algebraMap_appTop_of_isProper_of_isIntegral
 
 set_option synthInstance.maxHeartbeats 1600000
 set_option maxHeartbeats 6400000
 
-set_option autoImplicit false
 
 universe u
 
@@ -111,15 +109,12 @@ theorem solution
     exact ⟨c, (sub_eq_zero.mp h0).symm⟩
 end S_AlgebraicGeometry_bijective_algebraMap_appTop_of_isProper_of_isIntegral
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Polynomial
-set_option synthInstance.maxHeartbeats 400000
 set_option maxHeartbeats 800000
 
 theorem AlgebraicGeometry.bijective_algebraMap_appTop_of_isProper_of_isIntegral

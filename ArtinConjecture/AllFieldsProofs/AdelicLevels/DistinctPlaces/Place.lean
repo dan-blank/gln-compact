@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.RankInduction.AutomorphicCount.Count.Towe
 import ArtinConjecture.SolubleLayers.LinearMethod.ZetaOperator.ArtinMapLemmas
 import ArtinConjecture.SolubleLayers.LinearMethod.ZetaOperator.GaloisCentralCharacter
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.DistinctPlacesSign
 open ArtinSoluble ArtinSoluble.L NumberField IsDedekindDomain ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.EveryFieldAutomorphy ArtinAllFieldsProofs.EligibleFormCount.Count

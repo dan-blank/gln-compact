@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.RigidSpaces.KunzHeightFormula.FrobeniusDegree
 
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 namespace ArtinAllFieldsProofs.RTangent1
 

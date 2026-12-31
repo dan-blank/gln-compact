@@ -581,7 +581,6 @@ theorem M.kw (hK0 : KhareWintenbergerGaloisForm) (hL2 : L2r) (hF : H.Fill) (hS :
 end PolarisedDeformation
 end
 end
-section
 
 namespace PolarisedDeformation
 structure InR : Prop where
@@ -640,4 +639,3 @@ theorem tt (c : M.Core) (s : Seed) (a : AutomorphicTensorProduct.WeakProductFini
     X.S.bc X.S.locS X.S.wops X.S.smo
 end ChainHypotheses
 end PolarisedDeformation
-end

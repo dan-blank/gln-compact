@@ -2,7 +2,6 @@ import AnabelianGeometry.ReciprocityLaw.EulerProducts
 import AnabelianGeometry.ReciprocityLaw.GaloisRepresentations.Subquotient
 import AnabelianGeometry.ReciprocityLaw.GaloisRepresentations.InductionPlaces
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.LFunctions.Partial

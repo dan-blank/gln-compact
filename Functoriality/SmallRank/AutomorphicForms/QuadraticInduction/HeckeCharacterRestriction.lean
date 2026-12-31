@@ -3,7 +3,6 @@ import Functoriality.SmallRank.ClassFieldTheory.ArtinMap.StandardAdditiveCharact
 section
 open NumberField IsDedekindDomain Matrix Filter Topology
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace BaseChangeAndInduction.QuadraticCharacterInduction
 open AutomorphicRepresentationsGL
@@ -92,7 +91,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace BaseChangeAndInduction.QuadraticCharacterInduction
 open AutomorphicRepresentationsGL

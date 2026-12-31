@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.Adeles.Conjugation.FiniteAdeleClosedEmbedding
 import ArtinConjecture.GaloisFields.Adeles.Conjugation.Involution
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 noncomputable section
 open NumberField IsDedekindDomain Topology Set Filter
 namespace ArtinGaloisProofs.FixedPointsIso

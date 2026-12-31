@@ -8,8 +8,6 @@ open scoped Matrix Topology Kronecker
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open LocallySymmetricDeRham (complexify₂ contr ParabolicData)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace FlatFramePullback
@@ -109,8 +107,6 @@ open scoped Matrix Topology Kronecker
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open LocallySymmetricDeRham (complexify₂ contr ParabolicData)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace PullbackContractionBound
@@ -290,8 +286,6 @@ open scoped Matrix Topology Kronecker
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open LocallySymmetricDeRham (complexify₂ contr ParabolicData)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace FlatFrameHomotopy
@@ -373,8 +367,6 @@ open scoped Matrix Topology Classical ComplexConjugate Kronecker
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open LocallySymmetricDeRham (complexify₂ contr ParabolicData Cusps latticeImage Repr OpenLev IsIsotypicVector)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace CoefficientNormGrowth
@@ -463,8 +455,6 @@ section
 open scoped Matrix Topology Classical ComplexConjugate Kronecker
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 open DualCoefficientSmoothness TwistedDerivativePairing FlatFrameDerivative CoefficientNormGrowth in
@@ -483,8 +473,6 @@ open scoped Matrix Topology Kronecker
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open LocallySymmetricDeRham (complexify₂ contr ParabolicData)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace CoefficientFlow
@@ -580,8 +568,6 @@ open scoped Matrix Topology Classical ComplexConjugate ContDiff Matrix.Norms.Ope
 open MeasureTheory Filter Set
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open LocallySymmetricDeRham (complexify₂ latticeImage)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace CoefficientSmoothing
@@ -694,8 +680,6 @@ open scoped Matrix Topology Classical ComplexConjugate ContDiff Matrix.Norms.Ope
 open MeasureTheory Filter Set
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open LocallySymmetricDeRham (complexify₂ latticeImage OpenLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace PairingCovariantDerivative
@@ -870,8 +854,6 @@ open scoped Matrix Topology Classical ComplexConjugate ContDiff Matrix.Norms.Ope
 open MeasureTheory Filter Set
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open LocallySymmetricDeRham (complexify₂ latticeImage OpenLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace BiequivariantKernelDerivative
@@ -1044,8 +1026,6 @@ open scoped Matrix Topology Classical ComplexConjugate ContDiff Matrix.Norms.Ope
 open MeasureTheory Filter Set
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open LocallySymmetricDeRham (complexify₂ latticeImage OpenLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace BiequivariantKernelTranslation
@@ -1135,8 +1115,6 @@ open scoped Matrix Topology Classical ComplexConjugate ContDiff Matrix.Norms.Ope
 open MeasureTheory Filter Set
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open LocallySymmetricDeRham (complexify₂ latticeImage OpenLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace BiequivariantKernelFubini
@@ -1246,8 +1224,6 @@ open scoped Matrix Topology Classical ComplexConjugate ContDiff Matrix.Norms.Ope
 open MeasureTheory Filter Set
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open LocallySymmetricDeRham (complexify₂ latticeImage)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace SmoothingCommutationBounds
@@ -1354,8 +1330,6 @@ open scoped Matrix Topology Classical ComplexConjugate ContDiff Matrix.Norms.Ope
 open MeasureTheory Filter Set
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open LocallySymmetricDeRham (complexify₂ latticeImage OpenLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace SmoothingDerivativeBound

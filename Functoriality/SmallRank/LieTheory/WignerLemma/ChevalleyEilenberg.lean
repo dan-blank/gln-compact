@@ -1,6 +1,4 @@
 import Mathlib
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.ChevalleyEilenbergAlgebra
 variable {ν R : Type} [Fintype ν] [DecidableEq ν] [Ring R] [Algebra ℂ R]
@@ -14,9 +12,6 @@ theorem half {M : Type} [AddCommGroup M] [Module ℂ M] {x y : M} (h : x + x = y
 variable {e ι N : ν → R} {m : ν → ν → ν → ℂ}
 end UnitaryBaseChange.ChevalleyEilenbergAlgebra
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.ChevalleyEilenbergAlgebra
 variable {σ A B : Type} [Fintype σ] [DecidableEq σ] [Ring A] [Ring B] [Algebra ℂ B]
@@ -148,9 +143,6 @@ theorem IsExteriorTensorAlgebra.top (h : IsExteriorTensorAlgebra φ e ι) {l : L
     · exact ⟨0, by rw [el, pr_eq_zero_of_not_nodup h.alt hd]; simp⟩
 end UnitaryBaseChange.ChevalleyEilenbergAlgebra
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.ChevalleyEilenbergAlgebra
 variable {σ A B : Type} [Fintype σ] [DecidableEq σ] [Ring A] [Ring B] [Algebra ℂ B]
@@ -298,5 +290,4 @@ theorem IsExteriorTensorAlgebra.cof (h : IsExteriorTensorAlgebra φ e ι) (hE : 
     simp only [map_sub, map_mul, map_sum, mul_sub, Finset.mul_sum, ← mul_assoc]
     rw [t2]; simp [el, pr, mul_assoc]
 end UnitaryBaseChange.ChevalleyEilenbergAlgebra
-end
 end

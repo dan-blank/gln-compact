@@ -171,8 +171,6 @@ theorem RankTwoModularityLifting.LI.D.gen (hS : _root_.PolarisedDeformation.D.Sc
   · exact Ideal.subset_span ⟨_, rfl⟩
   · exact zero_mem _
 end
-section
-set_option linter.unusedSectionVars false
 namespace RankTwoModularityLifting
 section
 open scoped Matrix
@@ -435,9 +433,6 @@ theorem claim (hfin : Module.Finite D.k (Submodule.span D.k (GreenbergWilesCohom
 end LI.df3
 end
 end RankTwoModularityLifting
-end
-section
-set_option linter.unusedSectionVars false
 namespace RankTwoModularityLifting
 section
 open scoped Matrix Pointwise
@@ -661,9 +656,6 @@ theorem decomp {c : Gal F → Matrix (Fin a) (Fin a) D.k} (hcW : c ∈ W0 (T := 
 end LI.df3
 end
 end RankTwoModularityLifting
-end
-section
-set_option linter.unusedSectionVars false
 namespace RankTwoModularityLifting
 section
 open scoped Matrix Pointwise
@@ -823,4 +815,3 @@ theorem taylorWilesData_exist : TaylorWilesDataExist₃ := fun _ _ _ _ _ _ _ _ D
 end LI.D
 end
 end RankTwoModularityLifting
-end

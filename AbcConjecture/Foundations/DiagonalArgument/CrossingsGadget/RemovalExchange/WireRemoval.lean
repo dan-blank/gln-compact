@@ -11,7 +11,6 @@ open W (F)
 open Comp (Lit)
 open Fintype (card)
 noncomputable section
-set_option linter.unusedSectionVars false
 variable [Val] {D i x w s : ℕ} {p : UseSizes} {ι : Type}
 
 def removalCrossingWords (y : Bool → Ln x w → F) (t : Bool × Ln x w → F) : Fin 4 → Ln x w → F :=

@@ -5,8 +5,6 @@ open scoped Matrix Topology Classical Kronecker
 open MeasureTheory Filter Set
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open LocallySymmetricDeRham (complexify₂ contr ParabolicData Cusps OpenLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArtinAllFieldsLemmas.FlowHomotopyAnnihilation
 open AutomorphicCohomology AutomorphicCohomology.HomotopyLimitLocality AutomorphicCohomology.ParabolicFormGluing AutomorphicCohomology.FlowTailVanishing

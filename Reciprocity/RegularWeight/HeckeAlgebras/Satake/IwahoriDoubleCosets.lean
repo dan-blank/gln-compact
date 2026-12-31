@@ -1,8 +1,6 @@
 import Functoriality.SmallRank.HomologicalAlgebra.ArithmeticGroupCohomology.Defs
 section
 open ArithmeticGroupCohomology (Level)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace GroupAlgebraOrbitSums
@@ -202,8 +200,6 @@ end
 end
 section
 open ArithmeticGroupCohomology (Level)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace DoubleCosetProduct

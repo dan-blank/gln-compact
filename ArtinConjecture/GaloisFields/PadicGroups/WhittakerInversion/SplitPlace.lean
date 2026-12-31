@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.PadicGroups.LocalIdentity.Hypotheses
 import ArtinConjecture.GaloisFields.PadicGroups.WhittakerInversion.InversionAtIdentity
 set_option autoImplicit false
-set_option linter.all false
 open MeasureTheory Matrix Filter NumberField
 open scoped ComplexConjugate
 noncomputable section

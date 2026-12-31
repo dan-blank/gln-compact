@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.Complexes.OrdinaryChains.Strata.LocallyClosedSe
 import ArtinConjecture.AllFields.Complexes.OrdinaryChains.Strata.RadicalOrbit
 import ArtinConjecture.AllFields.Complexes.OrdinaryChains.Strata.Annihilators
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped Classical
 open Function Filter Topology Set
 namespace ArtinAllFields.Cx.FlagStrata

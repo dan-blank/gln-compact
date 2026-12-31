@@ -2,7 +2,6 @@ import Results.AllFields.NormalCone.Statement
 import Results.Clauses.EtaleCohomology.Mixed.ExcisionStatement
 import Results.Clauses.EtaleCohomology.Mixed.Devissage
 
-set_option autoImplicit false
 
 open AlgebraicGeometry CategoryTheory EtaleCohomologyTheory
 

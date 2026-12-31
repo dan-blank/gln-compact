@@ -9,7 +9,6 @@ section
 open Classicality Classicality.BruhatCellStatements Matrix
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace PhiModuleTheory.UnipotentCellStatements
 
@@ -1659,7 +1658,6 @@ end PhiModuleTheory.UnipotentDeterminantCharacter
 end
 
 end
-section
 
 noncomputable section
 namespace Classicality
@@ -1669,7 +1667,6 @@ theorem cellUnipotentRadicals_holds : T.CellUnipotentRadicals :=
     PhiModuleTheory.CellCoordinateIntegrality.characterOnTorusFormula_holds PhiModuleTheory.CellCoordinateIntegrality.characterOnIwahoriFormula_holds PhiModuleTheory.ScalarElementAdjointLimit.pLim
 
 end Classicality
-end
 end
 section
 

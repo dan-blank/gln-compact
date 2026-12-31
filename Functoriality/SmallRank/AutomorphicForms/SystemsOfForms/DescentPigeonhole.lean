@@ -4,8 +4,6 @@ import Functoriality.SmallRank.AutomorphicForms.TensorProduct.LocalFactorsOnClas
 section
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SolubleTowers.N
@@ -140,8 +138,6 @@ end
 section
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SolubleTowers.N
@@ -223,7 +219,6 @@ end CyclicCompositum
 end SolubleTowers.N
 end
 end
-section
 namespace SolubleTowers.N
 theorem gCand (I : AutomorphicTensorProduct.In) (WS : WsA) (W : ExactLiftsAreWeakLifts) (S : SyA) (DE : DeepEx) (CU : CliffU) (SC : SplitC) (hAC : CyclicInductionAndBaseChange) (hT : TwF) (hA : SolubleTowers.ArtinReciprocityForCharacters)
     (hO : EqualOrbitSums) : AllCandidatesFinite :=
@@ -231,4 +226,3 @@ theorem gCand (I : AutomorphicTensorProduct.In) (WS : WsA) (W : ExactLiftsAreWea
 theorem gT (I : AutomorphicTensorProduct.In) (WS : WsA) (hAC : CyclicInductionAndBaseChange) (hT : TwF) (hA : SolubleTowers.ArtinReciprocityForCharacters) : ExactTensorOfInduction :=
   fun _ q c hc flm res cnd aix => CyclicCompositum.exactTensor_of_forall_singleton c WS fun _ _ ux uz t => CyclicCompositum.exists_isExactTensor_singleton c I WS hAC hT hA q hc flm res cnd aix ux uz t
 end SolubleTowers.N
-end

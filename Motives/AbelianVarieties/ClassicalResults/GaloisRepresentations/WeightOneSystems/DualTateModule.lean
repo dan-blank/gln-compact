@@ -1,7 +1,6 @@
 import Motives.AbelianVarieties.ClassicalResults.GaloisRepresentations.WeightOneSystems.WeightsAndEulerFactors
 import Results.Clauses.AbelianVarieties.Modularity.LFunctionProduct
 
-set_option autoImplicit false
 
 noncomputable section
 

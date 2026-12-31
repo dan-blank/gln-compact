@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.Reduction.Defs
 import AnabelianGeometry.ProPReciprocityLaw.Reduction.PartSteps
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Two
 open Matrix Family Motives Reduction.Fock

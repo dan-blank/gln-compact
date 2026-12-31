@@ -1,6 +1,5 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModularCurve.ModularCurveX0
 
-set_option autoImplicit false
 
 noncomputable section
 

@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.BlockStep.HomologyModel.OneDegree
 import ArtinConjecture.AllFields.RigidSpaces.OperatorDefs
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.StageRingChange
 open CategoryTheory

@@ -1,7 +1,6 @@
 import Results.AllFields.SatoTateIndependence.CentralProduct
 import Results.Clauses.GaloisRepresentations.SatoTateConjugacy.CompactLanglandsGroup
 
-set_option autoImplicit false
 
 noncomputable section
 

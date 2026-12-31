@@ -5,7 +5,6 @@ import Functoriality.SmallRank.Schemes.GeometricFibreCompactification.WeakLefsch
 import Functoriality.SmallRank.Schemes.Correspondences.Compactification
 import Reciprocity.RegularWeight.AutomorphicForms.UnitaryCusps.UniformisedVarieties
 import Functoriality.SmallRank.EtaleCohomology.Lefschetz.TraceExtension
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory Limits AlgebraicGeometry NumberField IsLocalRing

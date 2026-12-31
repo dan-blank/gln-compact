@@ -8,7 +8,6 @@ import ArtinConjecture.AllFieldsProofs.EveryField.AnnulusArgument.Continuity
 import ArtinConjecture.AllFieldsProofs.EveryField.AnnulusArgument.ConjugateInertia
 import ArtinConjecture.AllFieldsProofs.EveryField.AnnulusArgument.Specialisations
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 set_option maxHeartbeats 1000000
 
 noncomputable section

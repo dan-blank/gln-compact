@@ -3,7 +3,6 @@ import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.LocalBigMonodromy.RationalC
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.LocalBigMonodromy.LaplaceTransform.MomentFunctionals
 import AnabelianGeometry.ProPReciprocityLaw.Density.Magnus.Jacobian
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Two

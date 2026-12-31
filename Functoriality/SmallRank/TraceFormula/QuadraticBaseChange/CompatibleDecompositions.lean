@@ -5,7 +5,6 @@ open IsDedekindDomain NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (GLv)
 open SimpleTraceFormula
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker.M.QuadraticCompatibleDecompositions
 open SimpleTraceFormula.SpectralComparison SimpleTraceFormula.CompletionExtension₄ UnitaryWhittaker.R.CMCompatibleDecompositions UnitaryWhittaker.R.CMCompatibleDecompositions.CMPlaceData

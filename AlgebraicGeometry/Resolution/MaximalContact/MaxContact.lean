@@ -65,7 +65,6 @@ private theorem det_update_basis {k : Type*} {S : Type*} [CommRing k] [CommRing 
   rw [Module.Basis.det_apply, hmat, ← Matrix.cramer_apply]
   simp [Matrix.cramer_one]
 
-section LocalAlgebra
 
 private theorem one_tmul_ne_zero_of_notMem_sq {A : Type*} [CommRing A] [IsLocalRing A]
     (a : A) (ha : a ∈ IsLocalRing.maximalIdeal A)
@@ -130,7 +129,6 @@ theorem linearIndependent_tensor_D_of_notMem_maximalIdeal_sq
   exact linearIndependent_tensor_D_of_maximalIdeal k A
     (fun _ : Fin 1 => (⟨a, ha⟩ : ↥(IsLocalRing.maximalIdeal A))) key
 
-end LocalAlgebra
 
 section Geometry
 

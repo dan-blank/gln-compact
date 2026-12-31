@@ -1,6 +1,5 @@
 import Results.Clauses.AutomorphicForms.LanglandsParameters.WeilSU2Representations
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Matrix Filter

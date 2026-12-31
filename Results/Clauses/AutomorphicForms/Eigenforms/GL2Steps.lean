@@ -1,7 +1,6 @@
 import Results.Clauses.AutomorphicForms.Eigenforms.Statement
 import GaussianModel.FiniteCovers.Statement.UnramifiedPrimes
 
-set_option autoImplicit false
 
 open NumberField
 

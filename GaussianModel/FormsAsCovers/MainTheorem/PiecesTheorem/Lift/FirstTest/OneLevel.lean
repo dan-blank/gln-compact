@@ -2,7 +2,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.Lift.FirstTest.Near
 import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.Lift.FirstTest.RegularLift
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 

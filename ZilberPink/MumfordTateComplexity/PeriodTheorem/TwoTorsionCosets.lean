@@ -1,7 +1,6 @@
 import Mathlib
 import ZilberPink.MumfordTateComplexity.PeriodStatements
 
-set_option autoImplicit false
 namespace MumfordTateComplexity
 
 private theorem exists_finset_cosets (ι : Type) [Fintype ι] [DecidableEq ι]

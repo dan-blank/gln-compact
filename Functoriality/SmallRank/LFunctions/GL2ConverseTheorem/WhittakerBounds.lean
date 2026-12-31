@@ -7,8 +7,6 @@ import Functoriality.SmallRank.LFunctions.Hecke.GaussianTheta
 section
 open NumberField Filter MeasureTheory
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace BaseChangeAndInduction.LocalWhittakerBounds₃
 open BaseChangeAndInduction.Cp
@@ -131,8 +129,6 @@ end
 section
 open NumberField Filter MeasureTheory
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace BaseChangeAndInduction.LocalWhittakerBounds₃
 open BaseChangeAndInduction.Cp
@@ -249,8 +245,6 @@ end
 section
 open NumberField Filter MeasureTheory
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace BaseChangeAndInduction.LocalWhittakerBounds₃
 open BaseChangeAndInduction.Cp
@@ -358,8 +352,6 @@ end
 section
 open NumberField Filter MeasureTheory Topology
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace BaseChangeAndInduction.LocalWhittakerBounds₃
 open BaseChangeAndInduction.Cp
@@ -468,8 +460,6 @@ end
 section
 open NumberField Filter MeasureTheory
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace BaseChangeAndInduction.LocalWhittakerBounds₃
 open BaseChangeAndInduction.Cp
@@ -579,8 +569,6 @@ end
 section
 open NumberField Filter MeasureTheory
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace BaseChangeAndInduction.LocalWhittakerBounds₃
 open BaseChangeAndInduction.Cp
@@ -718,8 +706,6 @@ end
 section
 open NumberField Filter MeasureTheory
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace BaseChangeAndInduction.LocalWhittakerBounds₃
 open BaseChangeAndInduction.Cp
@@ -835,8 +821,6 @@ end
 section
 open NumberField Filter MeasureTheory
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace BaseChangeAndInduction.LocalWhittakerBounds₃
 open BaseChangeAndInduction.Cp
@@ -899,6 +883,4 @@ namespace BaseChangeAndInduction.Cp
 theorem whittakerSeriesConverges_of_localFamily (hF : WhittakerSpanIsLocalFamily) : WhittakerSeriesConverges := fun k _ D _ hξ => LocalWhittakerBounds₃.conv_of D (hF k D) hξ
 end BaseChangeAndInduction.Cp
 end
-end
-section
 end

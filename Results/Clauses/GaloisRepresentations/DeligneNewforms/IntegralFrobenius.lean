@@ -6,7 +6,6 @@ import Reciprocity.FontaineMazur.Comparison.NonnegativeWeights.Weights
 import Reciprocity.FontaineMazur.DeRham.Main
 import Reciprocity.FontaineMazur.WeightMonodromy
 
-set_option autoImplicit false
 
 open NumberField Filter Topology Matrix TensorProduct
 

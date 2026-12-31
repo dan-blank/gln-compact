@@ -11,7 +11,6 @@ open AbcFoundations HCone HeightLimitLattices HeightLimitLattices.Gr HeightLimit
 open MumfordTateTateForms.N (mx Tri)
 open JetModuleSystems.S MumfordTateTateForms.LG MumfordTateTateForms.LG.Raw JetModuleSystems.Vl JetModuleSystems.UltrafilterModuleSystem
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 attribute [-instance] CStarMatrix.instHMulOfFintypeOfMulOfAddCommMonoid
 theorem cyc_mul {k S V β ν μ : Type} [Field k] [CommRing S] [Fintype V] [DecidableEq V] [Fintype β] [Fintype ν] [DecidableEq ν] (y : MvPolynomial V k →+* S) (ψ : S →+* Matrix ν ν k)
     (lin : ∀ r, ψ (y (.C r)) = r • 1) (fr : β → S) (w : Matrix ν μ k) {e : V → ℕ} (p : β → MvPolynomial V k) {t : S} {x : β} (a : ExponentBox₅ e)

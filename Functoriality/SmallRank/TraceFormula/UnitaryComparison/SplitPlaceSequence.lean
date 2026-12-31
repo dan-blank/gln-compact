@@ -4,7 +4,6 @@ open scoped NumberField TensorProduct Matrix Topology Classical ComplexConjugate
 open IsDedekindDomain NumberField AutomorphyLiftingStatement CharactersWithLocalConditions MeasureTheory DefiniteUnitaryGroup Filter
 open AutomorphicComparison (Rp)
 open WeilDeligneTheory (Mat)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceComparison.Gl
 theorem split_inf (E : Type) [Field E] [NumberField E] [IsCMField E] : {w : Pl E | conjPlace E w ≠ w}.Infinite := by

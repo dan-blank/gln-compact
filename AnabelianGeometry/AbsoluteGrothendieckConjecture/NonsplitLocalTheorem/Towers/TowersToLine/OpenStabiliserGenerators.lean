@@ -1,7 +1,6 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Notation
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Towers.GaussFields.GaussPointClasses
 
-section
 
 namespace AbsoluteGrothendieck.CrossedProductExtension.TowerFormsPoints.PT
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.CrossedProductExtension.L0 AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers AbsoluteGrothendieck.CrossedProductExtension.TowerFormsPoints
@@ -57,9 +56,7 @@ theorem pt_Gens (p : ℕ) [Fact p.Prime] (h : In p) : GeneratorsOpenStabiliser p
 
 end
 end AbsoluteGrothendieck.CrossedProductExtension.TowerFormsPoints.PT
-end
 
-section
 
 namespace AbsoluteGrothendieck.CrossedProductExtension.TowerFormsPoints.PT
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.CrossedProductExtension.L0 AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers AbsoluteGrothendieck.CrossedProductExtension.TowerFormsPoints
@@ -167,4 +164,3 @@ theorem pt_Tw (p : ℕ) [Fact p.Prime] (h : In p) : TwistedConjugationAction p :
 
 end
 end AbsoluteGrothendieck.CrossedProductExtension.TowerFormsPoints.PT
-end

@@ -1,7 +1,6 @@
 import AnabelianGeometry.CoveringTowers.Exact.Twist.Defs
 import AnabelianGeometry.CoveringTowers.First.Symplectic
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower.Exact.Twist
 

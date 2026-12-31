@@ -1,5 +1,4 @@
 import Functoriality.SmallRank.Assembly.MainTheorems.MaassModusPonens
-section
 namespace LocalLanglandsCorrespondence.LocalLanglandsMain
 open AutomorphicTensorProduct.TensorProductFromCohomology
 theorem _root_.ModusPonensForm.LL.LocalLanglandsConsequences.inp (hG : UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : LocalLanglandsCorrespondence.GlobalFamilyInputs := LocalLanglandsCorrespondence.inp (ModusPonensForm.coreStatement_of_globalHypothesis hG) BaseChangeAndInduction.Main.archimedeanBaseChange_holds (ModusPonensForm.galois_representation_property_of hG)
@@ -10,12 +9,9 @@ theorem _root_.ModusPonensForm.LL.LocalLanglandsConsequences.bt2 (hG : UnitarySi
 theorem _root_.ModusPonensForm.LL.LocalLanglandsConsequences.op (hG : UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : TotallyRealFunctoriality.Open := ⟨ModusPonensForm.coreStatement_of_globalHypothesis hG, ModusPonensForm.galois_representation_property_of hG, ModusPonensForm.LL.LocalLanglandsConsequences.tt2 hG, ModusPonensForm.LL.LocalLanglandsConsequences.bt2 hG, ModusPonensForm.LL.LocalLanglandsConsequences.nonvanishingS_of_globalHypothesis hG, ArchimedeanWhittakerTheory.mbX, UnitaryWhittaker.A.archB2⟩
 theorem _root_.ModusPonensForm.LL.LocalLanglandsConsequences.tensor (hG : UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : TensorProductLocalParameters.T2 ∧ TotallyRealFunctoriality.SatakeTensorOverCMFields := TotallyRealFunctoriality.tensor (ModusPonensForm.LL.LocalLanglandsConsequences.op hG)
 end LocalLanglandsCorrespondence.LocalLanglandsMain
-end
-section
 namespace GT
 theorem _root_.ModusPonensForm.ConditionalTransfers.smfCoh (hG : UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : TotallyRealFunctoriality.SmallExponentRigidity := TotallyRealFunctoriality.smf (ModusPonensForm.tensorProduct_hypotheses_of hG)
 end GT
-end
 section
 set_option backward.isDefEq.respectTransparency false
 open NumberField IsDedekindDomain Matrix
@@ -76,7 +72,6 @@ theorem _root_.ModusPonensForm.ArtinDedekindSatoTate.intL (hG : UnitarySimilitud
   exact r ▸ ha
 end ArtinSatoTate
 end
-section
 namespace RamanujanSelberg
 open AutomorphicRepresentationsGL
 theorem _root_.ModusPonensForm.ConditionalMainTheorem.parU (hG : UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : UnramifiedParameterSatakeMatch := fun k _ π v => by
@@ -87,18 +82,13 @@ theorem _root_.ModusPonensForm.ConditionalMainTheorem.parU (hG : UnitarySimilitu
   obtain ⟨α, a, e⟩ := Classical.epsilon_spec (p := fun t => ∃ α, HeckeM (π.1.2.loc v) α ∧ t = ms α) ⟨_, _, h, rfl⟩
   exact (Lt.hecke_sat LocalCoefficients.wlf P (x := WeilDeligneTheory.ptV k v) g a).2.trans e.symm
 end RamanujanSelberg
-end
-section
 namespace RamanujanSelberg
 theorem _root_.ModusPonensForm.ConditionalMainTheorem.b2 (hG : UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : B2 := TemperedSatakeParameter.b2' ⟨ModusPonensForm.tensorProduct_hypotheses_of hG, (ModusPonensForm.LL.LocalLanglandsConsequences.supercuspidalCorrespondenceExists_holds₃ hG)⟩
 theorem _root_.ModusPonensForm.ConditionalMainTheorem.b3 (hG : UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : B3 := TemperedSatakeParameter.b3' ⟨ModusPonensForm.tensorProduct_hypotheses_of hG, (ModusPonensForm.LL.LocalLanglandsConsequences.supercuspidalCorrespondenceExists_holds₃ hG)⟩
 end RamanujanSelberg
-end
-section
 namespace RamanujanSelberg
 theorem _root_.ModusPonensForm.ConditionalMainTheorem.jacB (hG : UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : JacquetTemperedCasselmanBound := TemperedCasselmanBound₂.jacquetTemperedCasselmanBound_of_supercuspidalCorrespondence (ModusPonensForm.ConditionalTransfers.smfCoh hG) (ModusPonensForm.LL.LocalLanglandsConsequences.supercuspidalCorrespondenceExists_holds₃ hG)
 end RamanujanSelberg
-end
 section
 set_option backward.isDefEq.respectTransparency false
 namespace RamanujanSelberg

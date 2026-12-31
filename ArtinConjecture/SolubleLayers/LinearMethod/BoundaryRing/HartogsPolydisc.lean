@@ -3,7 +3,6 @@ import ForMathlib.Compatibility.MemLp
 open Filter Topology
 namespace ArtinSoluble.L.Chars.Polydisc
 open Tate CommGroup
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [hp : Fact p.Prime] {ι G C : Type} {n : ℕ} [CommGroup G] [TopologicalSpace G] [NontriviallyNormedField C] [IsUltrametricDist C]
   {g : Fin n → G} {ρ : Fin n → ℝ} {χ χ₀ η : Chars G C} {X X' Y U : Set (Chars G C)} {f : Chars G C → C} {a b : G}
 

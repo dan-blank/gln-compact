@@ -1,7 +1,5 @@
 import ZilberPink.Siegel.HeightBound.Endomorphisms.TensorBounds
 import ZilberPink.Siegel.HeightBound.Generation.Chain
-set_option autoImplicit false
-set_option linter.deprecated false
 noncomputable section
 namespace SiegelZilberPink.SiegelHeightBound
 open Matrix Complex Filter Topology Metric

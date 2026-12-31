@@ -9,7 +9,6 @@ import ZilberPink.Siegel.WeaklySpecial.SliceChart
 import ZilberPink.Siegel.WeaklySpecial.DomainsThroughPoint
 import ZilberPink.Siegel.WeaklySpecial.SpecialDomains
 import ZilberPink.Siegel.WeaklySpecial.CMDensity.TraceForm
-set_option autoImplicit false
 
 noncomputable section
 namespace AndrePinkZannierTheory.P.Den

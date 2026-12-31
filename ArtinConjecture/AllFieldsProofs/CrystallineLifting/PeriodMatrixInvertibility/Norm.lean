@@ -5,7 +5,6 @@ open scoped TensorProduct
 open Matrix
 noncomputable section
 namespace ArtinAllFieldsProofs.BmaxCoefficientTensor
-set_option linter.unusedSectionVars false
 variable {Z : Type} [CommRing Z] {O : Type} [CommRing O] [Algebra Z O] [Module.Free Z O] [Module.Finite Z O]
   {R : Type} [CommRing R] [Algebra Z R]
 

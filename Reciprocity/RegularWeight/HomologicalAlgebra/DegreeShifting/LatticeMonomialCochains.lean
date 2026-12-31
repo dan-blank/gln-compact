@@ -6,7 +6,6 @@ import Functoriality.SmallRank.AutomorphicForms.UnitaryU22.HeckeSystem
 section
 open CategoryTheory
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting.LatticeMonomialCochains
 open Equiv WeightedShifting.AlternatingMapExtension
@@ -118,7 +117,6 @@ end
 section
 open CategoryTheory
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting.CocycleExtensionByZero
 variable {Γ Λ M : Type} [Group Γ] [CommRing Λ] [AddCommGroup M] [Module Λ M]
@@ -178,7 +176,6 @@ end
 section
 open CategoryTheory
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting.LatticeExtensionStep
 open WeightedShifting.CocycleExtensionByZero
@@ -230,7 +227,6 @@ end
 section
 open CategoryTheory
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting.MonomialBasisUnion
 open WeightedShifting.CocycleExtensionByZero WeightedShifting.LatticeExtensionStep
@@ -355,7 +351,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting.BasisOfSpanningFamily
 variable {Γ Λ : Type} [Group Γ] [CommRing Λ] {R : ℕ}
@@ -402,7 +397,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting.LatticePowerOvergroup
 variable {Γ Λ : Type} [Group Γ] [CommRing Λ] {R : ℕ}
@@ -488,7 +482,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting.LatticeChainExhaustion
 variable {Γ : Type} [Group Γ]
@@ -526,16 +519,13 @@ theorem exhaust : MonomialBasisStatements.Exhaust := by
 end WeightedShifting.LatticeChainExhaustion
 end
 end
-section
 namespace WeightedShifting
 
 theorem altCoh_holds : AltCoh := MonomialBasisStatements.assemble LatticeMonomialCochains.lattMon LatticeChainExhaustion.exhaust MonomialBasisUnion.unionMon
 
 end WeightedShifting
-end
 section
 open ArithmeticGroupCohomology (IsCoc IsCob)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace CoboundaryQuotientRestriction
@@ -610,7 +600,6 @@ end
 section
 open ArithmeticGroupCohomology (IsCoc IsCob headProd)
 open ArithmeticGroupCohomology.LerayHirschCup (dG cupHomCochain)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace LerayCupCochain
@@ -665,7 +654,6 @@ end
 section
 open ArithmeticGroupCohomology (IsCoc IsCob headProd)
 open ArithmeticGroupCohomology.LerayHirschCup (dG cupHomCochain)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace CupProductInjective

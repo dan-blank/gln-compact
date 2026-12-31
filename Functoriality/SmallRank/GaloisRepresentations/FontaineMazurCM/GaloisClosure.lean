@@ -9,7 +9,6 @@ open AutomorphicRepresentationsGL (Cusp Hecke)
 open PolarisedDeformation (pt Sph UnramifiedWithFrobeniusCharpoly kp)
 open AutomorphicTensorProduct (Isob cf satI WBC)
 open TotallyRealModularity (hp2 pl hs sI)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields.CMGaloisClosure
 variable {l : ℕ} [Fact l.Prime]

@@ -1,8 +1,6 @@
 import ArtinConjecture.GaloisFields.AutomorphicForms.SystemExistence.ProductOverPlaces
 import ArtinConjecture.GaloisFields.AutomorphicForms.Genericity.LocalComponent
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open NumberField Matrix IsDedekindDomain
 open scoped Classical
 noncomputable section

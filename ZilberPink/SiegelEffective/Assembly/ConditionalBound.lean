@@ -4,7 +4,6 @@ import ZilberPink.SiegelEffective.ThetaDerivatives.QuarticRelation
 import ZilberPink.SiegelEffective.ThetaDerivatives.SublatticeSums
 import ZilberPink.SiegelEffective.ThetaEquations.Statement
 
-set_option autoImplicit false
 namespace SiegelEffective.J
 open SiegelZilberPink SiegelZilberPinkAssembly
 

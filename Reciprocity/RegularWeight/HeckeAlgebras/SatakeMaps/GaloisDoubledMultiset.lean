@@ -19,7 +19,6 @@ open AdelicSymplecticBasics (Pl)
 open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace SatakeEvaluation
@@ -82,7 +81,6 @@ theorem satEv_holds : GaloisOfStatements.SatEv := by
 end WeightedShifting
 end
 end
-section
 noncomputable section
 namespace WeightedShifting
 namespace ShiftSumPigeonhole
@@ -133,8 +131,6 @@ lemma shift_sum (g : ℤ → ℤ) (p q t : ℤ) :
 end ShiftSumPigeonhole
 end WeightedShifting
 end
-end
-section
 noncomputable section
 namespace WeightedShifting
 namespace NonnegShiftDecomposition
@@ -256,8 +252,6 @@ theorem exists_nonneg_shift_decomposition (N L : ℕ) (R : ℤ) (f : ℕ → ℤ
 end NonnegShiftDecomposition
 end WeightedShifting
 end
-end
-section
 noncomputable section
 open scoped Classical
 namespace WeightedShifting
@@ -338,8 +332,6 @@ lemma local_dec (hT : ∀ j k x, T j (T k x) = T (j + k) x) (h0 : ∀ x, T 0 x =
 end MultisetLocalDecomposition
 end WeightedShifting
 end
-end
-section
 noncomputable section
 open scoped Classical
 namespace WeightedShifting
@@ -400,8 +392,6 @@ theorem comb : CharacterDivision.Comb := by
 end TwistMultisetCombinatorics
 end WeightedShifting
 end
-end
-section
 namespace WeightedShifting
 
 theorem div_holds : Div :=
@@ -409,8 +399,6 @@ theorem div_holds : Div :=
 
 end WeightedShifting
 
-end
-section
 namespace WeightedShifting
 theorem galoisOfCuspForm_of_genericElementNonzero (hI : ∀ n, 0 < n → InteriorTorsionGalois n) (hF : FlagStd) (hP : ParKillG) (hB : IntegralDuality.BdK) (hN : HochschildSerreIdealPower) (hA : SphericalOperatorsAct)
     (hE : EigPi) (hS : PureSat) (nu : TwistCharacterExistence.NuEx) (ps : PtSum) (core : CyclotomicTwistStatements.Core)
@@ -418,11 +406,8 @@ theorem galoisOfCuspForm_of_genericElementNonzero (hI : ∀ n, 0 < n → Interio
   galOf_holds ell sp se gz (torsionGaloisInduction_holds hI hF hP hB hN (famProd_holds ps) (twK_holds nu) hA) (twK_holds nu) hE hS hA
     UnitaryTraceFormula.galoisLimitsAndTwists_holds (divGal_holds core) div_holds multisetEqOfPowerSumsEq_holds
 end WeightedShifting
-end
-section
 namespace WeightedShifting
 theorem galoisOfCuspForm_of_interiorTorsionGalois (hI : ∀ n, 0 < n → InteriorTorsionGalois n) (hP : ParKillG) (hB : IntegralDuality.BdK) (hN : HochschildSerreIdealPower) (hE : EigPi) (hS : PureSat) : GaloisOfCuspForm :=
   galoisOfCuspForm_of_genericElementNonzero hI flagStd_holds hP hB hN actG_holds hE hS (NormCharacterExistence.nuEx_holds NormCongruenceProof.normCg_holds) PointSum₂.ptSum_holds
     CyclotomicTwistCore.core_holds SplitPrimeSatakeParameter.existsEll_holds SplitPrimeSatakeParameter.satPar_holds satEv_holds (GenericElementNonzero₂.genericElementNonzero_holds satEv_holds)
 end WeightedShifting
-end

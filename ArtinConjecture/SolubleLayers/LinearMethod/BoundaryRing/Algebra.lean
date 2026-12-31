@@ -3,7 +3,6 @@ import ArtinConjecture.SolubleLayers.Algebra.IwasawaAlgebra.Subgroup
 import ArtinConjecture.SolubleLayers.Algebra.IwasawaAlgebra.DivisionWithRemainder
 import ArtinConjecture.SolubleLayers.Algebra.CohenMacaulay.FlatRegularElements
 open Filter Topology IsLocalRing
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinSoluble.L
 open Iwasawa

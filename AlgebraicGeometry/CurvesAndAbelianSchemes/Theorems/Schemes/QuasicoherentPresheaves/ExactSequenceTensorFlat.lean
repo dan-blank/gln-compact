@@ -1,10 +1,8 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.Tensor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.Hom
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_OModulePresheaf_exists_affSES_tensor_of_flat
 
-set_option autoImplicit false
 
 universe u
 
@@ -87,10 +85,8 @@ theorem solution
   FlatTensorExactSequence.main G S hG
 end S_AlgebraicGeometry_OModulePresheaf_exists_affSES_tensor_of_flat
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

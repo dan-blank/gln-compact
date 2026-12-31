@@ -2,7 +2,6 @@ import Results.Clauses.Motives.Correspondences.AdicCoefficientSteps
 import Functoriality.SmallRank.EtaleCohomology.WeilCohomology.EtalePropertiesLemmas
 import Reciprocity.AllWeights.EtaleCohomology.KisinLocalConstancy.IntegralCohomologyFunctor
 
-set_option autoImplicit false
 
 noncomputable section
 

@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.AutomorphicForms.SplitPlaces.Main
 import ArtinConjecture.GaloisFields.Assembly.BaseChange.SolvableCase
-set_option autoImplicit false
 open NumberField
 namespace ArtinSoluble.Main.Wide.LayerCyclicStep
 open ArtinGalois.Par ArtinGalois.Pair ArtinGalois.Aut ArtinGaloisProofs.SplitPlaceBaseChange

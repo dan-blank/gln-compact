@@ -8,7 +8,6 @@ namespace QuaternionForms
 open GaussianFoundations.Laurent Function Matrix
 open PowerSeries (X C coeff)
 open scoped PowerSeries
-set_option linter.unusedSectionVars false
 
 variable {F κ : Type} [VField F] [Fintype κ]
 
@@ -91,7 +90,6 @@ theorem exists_generator (h : T.IsKernel K) {L : ConstSubfield F} (d : DefinedOv
   · have := rem_mem B d 1 i; rwa [map_one] at this
   · have := rem_mem B d (X * b j) i; rwa [map_mul, NHom.series_X₁] at this
 
-set_option linter.unusedVariables false in
 theorem definedOver_iff_basis (h : T.IsKernel K) {L : ConstSubfield F} {p : κ → Const F} {b : κ → (Const F)⟦X⟧}
     (B : IsBasisMod C K (fun m => 𝒪.ofConst F (p m)) fun m => (𝒪.ofConst F).series (b m)) : DefinedOver L K ↔
       ∀ φ : (Const F)⟦X⟧, ∃ r : κ → 𝒪 F, (∀ m, (r m : F) ∈ L) ∧ (𝒪.ofConst F).series φ - ∑ m, (𝒪.ofConst F).series (b m) * C (r m) ∈ K := by

@@ -13,8 +13,6 @@ open ArithmeticGroupCohomology (GLa GLq rationalToAdelicGL₅ localComponentGL p
 open NormFunctor (LvJ levelAwayFromPrime levelArithmeticSubgroup IsHyperspecialOutsideLevel IwahoriPowerSubgroupPi MaximalCompactAtQ diamondElementPi)
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality
 namespace AdelicVanishingAboveDimension
@@ -141,7 +139,6 @@ section
 open ChangeOfWeight Classicality
 open CharactersWithLocalConditions (Fld)
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 
@@ -160,8 +157,6 @@ end
 section
 
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace OrbitElementInduction
@@ -328,7 +323,6 @@ end
 end
 section
 open AutomorphicComparison (Rp)
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 namespace GroupAlgebraCommonEigenvector

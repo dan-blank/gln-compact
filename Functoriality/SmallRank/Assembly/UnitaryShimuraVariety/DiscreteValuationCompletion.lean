@@ -1785,7 +1785,6 @@ end
 section
 set_option backward.isDefEq.respectTransparency.types false
 set_option maxHeartbeats 1000000
-set_option linter.style.haveILetI false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 open IsLocalRing
 noncomputable section
@@ -1977,15 +1976,12 @@ theorem objectExtension_of_baseChange (ob : ModuliObjectBaseChange) : ExtObj := 
 end UnitaryShimuraModels
 end
 end
-section
 namespace UnitaryShimuraModels
 theorem goodRed_holds₂ : GoodRed := goodRed_of_specialProper_of_degCen specialProper_holds degCen_holds bcEx_holds bcHom_holds
 theorem objectExtension_holds : ExtObj := objectExtension_of_baseChange (moduliObjectBaseChange_of_homBaseChange bcEx_holds bcHom_holds)
 end UnitaryShimuraModels
-end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 open NumberField
 noncomputable section
@@ -2092,7 +2088,6 @@ theorem shimuraFieldBaseChange_holds : ShField := by
 end UnitaryShimuraModels
 end
 end
-section
 namespace UnitaryShimuraModels.Done
 theorem clCalc : ClCalc := clCalc_of_bcEx bcEx_holds
 theorem clRigid : ClRigid := clRigid_of_bcEx bcEx_holds
@@ -2113,4 +2108,3 @@ theorem isogenyDeterminedByVisibleKernel_holds : IsogenyDeterminedByVisibleKerne
 theorem towerPointCalculus_holds : TowerPointCalculus := towerPointCalculus_holds₂ moduliObjectBaseChange_holds relCalc act entry clRigid bcHom_holds rigid_holds₂ lieD_holds lieBC_holds
 theorem lieScalEx : LieScalEx := lieScalEx_of_lieD lieD_holds
 end UnitaryShimuraModels.Done
-end

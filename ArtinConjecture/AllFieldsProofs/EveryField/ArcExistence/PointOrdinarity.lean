@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EveryField.Companions.ParallelLocusPoints.Galoi
 import ArtinConjecture.AllFields.EveryField.Automorphy.CriticalPoints.GeneralPoints.Main
 
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical Matrix
 namespace ArtinAllFieldsProofs.ArcExistence.Frame

@@ -1,6 +1,5 @@
 import Mathlib
 noncomputable section
-set_option linter.unusedSectionVars false
 open Filter Topology
 namespace ArtinSoluble.L.BerkovichSpaces.Tr
 variable {X Y W W' : Type} [AddCommGroup W] [AddCommGroup W']

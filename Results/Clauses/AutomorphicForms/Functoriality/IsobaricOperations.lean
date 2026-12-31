@@ -6,7 +6,6 @@ import Results.Clauses.LFunctions.DualFunctionalEquation.Pure
 import Results.Clauses.LFunctions.DualFunctionalEquation.GeometricDual
 import Results.Clauses.LFunctions.DualFunctionalEquation.Semisimple
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Matrix Complex

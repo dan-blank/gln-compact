@@ -9,7 +9,6 @@ variable {P ι : Type} [Divisors P] {d : ℕ} [NeZero d] {X : Summit.Model P d} 
   {I J N T A B I' T' A' B' : W.Part} {w : Weight} {e τ τ' μ ν : ℝ} {z : W.Scalar t} {O O' : Set Point} {i : Dir}
 local notation "𝐞" => Dir.by Dir.one 1
 local notation "𝐟" => Dir.by Dir.two 1
-set_option linter.unusedSectionVars false
 
 theorem exists_unit (W : Stage F) (t) : ∃ z : W.Scalar (Dir.fast.by t), z.IsFixed :=
   ⟨_, Scalar.isFixed_monomial W ⟨_, fun n p => (F.fast.val_le (α := Pi.single 0 t) (t := t) (by simp) n p).trans_eq (by rw [F.deg_by]; rfl)⟩⟩

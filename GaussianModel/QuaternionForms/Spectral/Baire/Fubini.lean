@@ -1,6 +1,5 @@
 import GaussianModel.QuaternionForms.Spectral.Baire.RegularMeasures
 
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace QuaternionForms

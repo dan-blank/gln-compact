@@ -3,7 +3,6 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedSurfaceGroups.Free
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedSurfaceGroups.FreeModules.PointsAndTransports.KummerBound
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedSurfaceGroups.FreeModules.PointsAndTransports.EtaDerivationBound
 
-section
 namespace AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.PointsSpecialisationsForms.Xr
 open AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.L0 AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.PointsSpecialisationsForms.Pl AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.PointsSpecialisationsForms.Dx Filter
 noncomputable section
@@ -127,9 +126,7 @@ theorem etaComponentsGrowthBound_of_extensionBound (hC : InC p) (hS : StepProper
     s.φ_norm s.mapCompEmbedding s.φ_θ hπ) i j
 end
 end AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.PointsSpecialisationsForms.Xr
-end
 
-section
 namespace AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.PointsSpecialisationsForms.Xr
 open AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.L0
 variable {p : ℕ} [Fact p.Prime]
@@ -137,4 +134,3 @@ variable {p : ℕ} [Fact p.Prime]
 theorem etaComponentsExtensionBound_of_derivations (hC : InC p) (hG : GaussFieldCocycleHypotheses p) (hDU : DerivationAgreementNormBound p) : OldEtaComponentsExtensionBound p :=
   etaComponentsExtensionBound_of_single hC (single_eta_bound_of_kummer hC hG hDU (fun hp => X2.norm_derivation_le_simple_extension hp) (X2.norm_logDerivation_le_kummer hC hG hDU))
 end AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.PointsSpecialisationsForms.Xr
-end

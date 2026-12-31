@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.Statements.ThetaSystems.LocalPolynomialMean
 import ArtinConjecture.GaloisFields.MeasureTheory.FiniteProductMean.ProductInequalities
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField MeasureTheory Complex Filter Topology
 open scoped Classical ComplexConjugate
 noncomputable section

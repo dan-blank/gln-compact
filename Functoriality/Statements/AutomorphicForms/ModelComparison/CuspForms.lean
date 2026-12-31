@@ -5,7 +5,6 @@ import Functoriality.SmallRank.AutomorphicForms.CuspidalBasics.DualConjugateTwis
 import Functoriality.SmallRank.AutomorphicForms.CuspidalBasics.FieldIsomorphismTransport
 open NumberField IsDedekindDomain Matrix Complex Filter
 open scoped Classical
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AutomorphicRepComparison

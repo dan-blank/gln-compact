@@ -20,7 +20,6 @@ attribute [instance] AnyCurve.action AnyCurve.points
 abbrev Curve.any {k : Lin} [Tensor k] [Complete k] [IsRich k] {G : HaarGroup} {P : Type} [MulAction G P] [Points G P] (C : Curve k G P) :
     AnyCurve k := ⟨C⟩
 
-set_option linter.dupNamespace false in
 class Corr.Spaces where
   Corr {k : Lin} [Tensor k] : AnyCurve k → AnyCurve k → Type
   [normed {k : Lin} [Tensor k] (C C' : AnyCurve k) : NormedAddCommGroup (Corr C C')]

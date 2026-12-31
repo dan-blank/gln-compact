@@ -2,7 +2,6 @@ import Mathlib.AlgebraicGeometry.Cover.Open
 import Mathlib.AlgebraicGeometry.IdealSheaf.Functorial
 import Mathlib.RingTheory.LocalProperties.Submodule
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ZeroScheme.CoefficientIdealMonoidal
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_comap_zeroSchemeIdeal_monoidalV2
 
 namespace AlgebraicGeometry p2m_export "AlgebraicGeometry" "Scheme.Hom.resLE_comp_ι Scheme.Hom.map_appLE Scheme.Modules.Hom.app_smul Scheme.Modules.pushforward Scheme.Modules.pullback Scheme.Hom Scheme.Hom.resLE_appLE Scheme.Modules.Hom.comp_app Scheme.Opens.ι_appIso Scheme.Modules.Hom Scheme.Modules.pushforward_map_app Scheme.Hom.image_preimage_eq_opensRange_inf Scheme.Modules.mapPresheaf_app Scheme Scheme.Modules.Hom.id_app Scheme.Modules.Hom.app IsOpenImmersion Scheme.Opens.topIso_hom Scheme.Modules.pullbackPushforwardAdjunction Scheme.Modules Scheme.Opens Scheme.Hom.appLE_map Scheme.Hom.app_eq_appLE Scheme.Opens.ι_image_top Scheme.IdealSheafData.ext Scheme.Modules.map_smul Scheme.Opens.opensRange_ι Scheme.IdealSheafData Scheme.Modules.zeroSchemeIdeal Scheme.Modules.pullbackSection Scheme.Modules.IsInvertible Scheme.Modules.pullbackUnitIso Scheme.Modules.IsInvertible.coeffIdeal_le_and_ideal_zeroSchemeIdeal_eq_monoidalV2 Scheme.IdealSheafData.ideal_comap_of_le" namespace Scheme p2m_export "AlgebraicGeometry.Scheme" "Hom.resLE_comp_ι Hom.map_appLE Modules.Hom.app_smul Modules.pushforward Modules.pullback Hom.id_app Hom Hom.resLE_appLE Γ Modules.Hom.comp_app Opens.ι_appIso Hom.app topIso_hom Modules.Hom Modules.pushforward_map_app Hom.image_preimage_eq_opensRange_inf topIso Modules.mapPresheaf_app Modules.Hom.id_app Modules.Hom.app Opens.topIso_hom affineBasicOpen affineOpens Hom.comp_app basicOpen Modules.pullbackPushforwardAdjunction Modules Opens Hom.appLE_map Hom.app_eq_appLE Opens.ι_image_top IdealSheafData.ext Modules.map_smul Opens.opensRange_ι basicOpen_le restrict IdealSheafData Cover evaluation" namespace Modules p2m_export "AlgebraicGeometry.Scheme.Modules" "Hom.app_smul pushforward pushforwardComp pullback presheaf Hom.comp_app Hom pushforward_map_app mapPresheaf_app Hom.id_app Hom.app restrictFunctorIsoPullback restrictAdjunction pullbackCongr pullbackPushforwardAdjunction restrict conjugateEquiv_pullbackComp_inv map_smul pullbackComp toUnitSection ofUnitSection ofUnitSection_injective ofUnitSection_map restrictSection coeff" namespace IsInvertible p2m_export "AlgebraicGeometry.Scheme.Modules.IsInvertible" "exists_restrict_iso pullback" end IsInvertible end Modules end Scheme end AlgebraicGeometry
@@ -12,7 +11,6 @@ private alias _root_.AlgebraicGeometry.Scheme.Modules.IsInvertible.coeffIdeal_le
 
 end AlgebraicGeometry.Scheme.Modules.IsInvertible
 p2m_export "" "AlgebraicGeometry.Scheme.Modules.IsInvertible.coeffIdeal_le_and_ideal_zeroSchemeIdeal_eq"
-set_option autoImplicit false
 
 universe u
 
@@ -478,10 +476,8 @@ theorem solution
   ZeroSchemeBC.comap_zeroSchemeIdeal_eq F s hM
 end S_AlgebraicGeometry_Scheme_Modules_IsInvertible_comap_zeroSchemeIdeal_monoidalV2
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

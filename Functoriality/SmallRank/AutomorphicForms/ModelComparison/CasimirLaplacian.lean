@@ -4,11 +4,7 @@ import Functoriality.SmallRank.Adeles.AdelicGroups.MatrixGroups
 import Functoriality.SmallRank.AutomorphicForms.ModelComparison.CuspidalTransport
 import Functoriality.SmallRank.Adeles.ReductionTheory.SymplecticFiniteVolume
 section
-set_option linter.unusedVariables false
-set_option linter.deprecated false
-set_option linter.unusedSimpArgs false
 open Matrix Filter Topology MeasureTheory UpperHalfPlane
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicRepresentationsGL.CM
 open MaassForm
@@ -160,11 +156,7 @@ end AutomorphicRepresentationsGL.CM
 end
 end
 section
-set_option linter.unusedVariables false
-set_option linter.deprecated false
-set_option linter.unusedSimpArgs false
 open Matrix Filter Topology MeasureTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicRepresentationsGL.CM
 open SymplecticTransfer
@@ -274,12 +266,8 @@ end AutomorphicRepresentationsGL.CM
 end
 end
 section
-set_option linter.unusedVariables false
-set_option linter.deprecated false
-set_option linter.unusedSimpArgs false
 open NumberField Matrix Filter Topology MeasureTheory UpperHalfPlane
 open scoped MatrixGroups
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicRepresentationsGL.CM
 open SymplecticTransfer MaassForm
@@ -480,11 +468,7 @@ end AutomorphicRepresentationsGL.CM
 end
 end
 section
-set_option linter.unusedVariables false
-set_option linter.deprecated false
-set_option linter.unusedSimpArgs false
 open NumberField Matrix Filter Topology MeasureTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicRepresentationsGL.CM
 open SymplecticTransfer MaassForm SymmetricPowerDeduction

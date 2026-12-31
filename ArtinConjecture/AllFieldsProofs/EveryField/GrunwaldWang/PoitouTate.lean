@@ -5,8 +5,6 @@ import ArtinConjecture.SolubleLayers.SelmerGroups.AuxiliaryPrimes.ExtendLocalCha
 import ArtinConjecture.SolubleLayers.SelmerGroups.Chebotarev.OpenSubgroups
 import ArtinConjecture.SolubleLayers.SelmerGroups.Chebotarev.CyclotomicFields
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinAllFieldsProofs.GrunwaldWangOddPrime
 open ArtinSoluble ArtinSoluble.PoitouTate₃

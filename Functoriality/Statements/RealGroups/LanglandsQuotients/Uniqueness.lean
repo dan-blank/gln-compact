@@ -16,7 +16,6 @@ import Functoriality.Statements.RealGroups.LanglandsQuotients.RepeatedDiscreteSe
 section
 open Matrix MeasureTheory Finset Topology Filter
 open scoped ComplexConjugate
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace InducedModule.LeadingTermNonvanishing
 open SymplecticTransfer AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification AutomorphicRepresentationsGL.Loc LocalHarmonicAnalysis.NumberFieldFlath LocalHarmonicAnalysis.Lr LocalHarmonicAnalysis.Lr.L
@@ -75,9 +74,6 @@ end
 end
 section
 open Matrix MeasureTheory Complex
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule.LeadingTermNonvanishing
 open SymplecticTransfer (rt)
@@ -189,9 +185,6 @@ end
 end
 section
 open Matrix MeasureTheory Complex
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule.LeadingTermNonvanishing
 open SymplecticTransfer (rt)
@@ -319,9 +312,6 @@ end
 end
 section
 open Matrix MeasureTheory Complex
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule.LeadingTermNonvanishing
 open SymplecticTransfer (rt)
@@ -415,15 +405,12 @@ theorem InducedModule.repeatedDiscreteSeriesImplication_holds : InducedModule.Re
   InducedModule.LeadingTermNonvanishing.tmp rc ms um dI hL hZ sd _ n β rfl a ε h an P
 end
 end
-section
 namespace InducedModule
 def BrS : Prop := LanglandsQuotient.StdComplex ∧ (StandardModulePermutationOnto → (UniqueIrreducibleQuotients NoRep → LanglandsQuotient.StdReal LanglandsQuotient.MultFree) ∧
   (UniqueIrreducibleQuotients (fun _ => True) → LanglandsQuotient.StdReal fun _ => True))
 end InducedModule
-end
 section
 open Matrix
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule.StandardModuleComparison
 open AutomorphicRepresentationsGL
@@ -455,8 +442,6 @@ end
 end
 section
 open Matrix Finset
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule.StandardModuleComparison
 open AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification AutomorphicRepresentationsGL.Loc LocalHarmonicAnalysis.Lr LocalHarmonicAnalysis.Lr.E QuotientMapComposite LocalUniqueMaximal
@@ -553,8 +538,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule.StandardModuleComparison
 open AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification AutomorphicRepresentationsGL.Loc LocalHarmonicAnalysis.Lr LocalHarmonicAnalysis.Lr.E QuotientMapComposite LocalUniqueMaximal ArchimedeanWeilGroup.WeilGroupStructure
@@ -603,9 +586,7 @@ theorem brS : InducedModule.BrS :=
 end InducedModule
 end
 end
-section
 namespace InducedModule
 theorem uniqueMaximal_all : UniqueIrreducibleQuotients fun _ => True := uAll_of _ (fun _ _ _ h => h) (repeatedDiscreteSeriesImplication_holds repeatedDiscreteSeriesImage_holds principalSeriesMultipliers_holds umO dIrr langlandsLemmaTwoBlocks_holds limZ simD)
 theorem stdAll : LanglandsQuotient.StdAll := ⟨brS.1, (brS.2 ontoA).2 uniqueMaximal_all⟩
 end InducedModule
-end

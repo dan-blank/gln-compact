@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.RankOne.ContinuationAlongCurve.HalvesCramerIdentity
 import ArtinConjecture.AllFieldsProofs.RankOne.ContinuationAlongCurve.EdgeValueDeterminant
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical Matrix PowerSeries
 namespace ArtinAllFieldsProofs.RankOneLaplace

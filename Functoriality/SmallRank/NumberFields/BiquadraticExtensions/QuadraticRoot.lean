@@ -108,7 +108,6 @@ section
 open NumberField IsDedekindDomain
 open scoped Classical Pointwise
 noncomputable section
-set_option linter.style.haveILetI false
 namespace TotallyRealFunctoriality.V4
 open CharactersWithLocalConditions AutomorphyLiftingStatement AutomorphicRepresentationsGL AutomorphicRepresentationsGL.La
 

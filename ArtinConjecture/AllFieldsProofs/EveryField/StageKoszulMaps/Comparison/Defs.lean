@@ -8,7 +8,6 @@ import ArtinConjecture.AllFields.EveryField.BlockStep.MetaplecticCaps
 import ArtinConjecture.AllFields.EveryField.BlockStep.ChainFunctors
 import ArtinConjecture.AllFields.Complexes.ZetaOperator.FrameConstruction.Main
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.StageKoszulMapReduction
 open CategoryTheory _root_.ArtinAllFields.Cx ArtinAllFields.EF.Sh ArtinAllFields.EF.BlockStep₂ ArtinAllFields.Zeta

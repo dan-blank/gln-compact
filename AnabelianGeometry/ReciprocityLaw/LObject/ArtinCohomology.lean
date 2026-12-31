@@ -1,7 +1,6 @@
 import AnabelianGeometry.ReciprocityLaw.LObject.ArtinComparison
 import AnabelianGeometry.ReciprocityLaw.LObject.Determinant
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.LObject.Artin

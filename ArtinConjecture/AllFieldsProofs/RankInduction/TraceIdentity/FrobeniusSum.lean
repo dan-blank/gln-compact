@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.RankInduction.InductionDefs
 
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 namespace ArtinAllFieldsProofs.FrobeniusSumDeterminant
 open ArtinAllFields.EF.RankInduction₂ Matrix Finset

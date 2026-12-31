@@ -3,7 +3,6 @@ import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.HeckeTranslates.ReturnOfTra
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.HeckeTranslates.ReturnOfTranslates.Rotations
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.Reduction.GoodReductionProperties
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Two.Hecke

@@ -3,7 +3,6 @@ import Results.Clauses.AutomorphicForms.Newforms.Assembly
 import AutomorphicForms.GeneralLinear.NumberFields.Statements.Complements.Theorem
 import GaussianModel.RankTwo.CombinedTheorems
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Complex

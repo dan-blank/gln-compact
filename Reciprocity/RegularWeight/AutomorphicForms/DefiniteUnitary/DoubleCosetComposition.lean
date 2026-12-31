@@ -222,7 +222,6 @@ open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open SymplecticTransfer SymplecticTransfer.LB LocalHarmonicAnalysis.Jac AutomorphicRepresentationsGL SimpleTraceFormula SimpleTraceFormula.Iw
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.IwahoriCharacterEigenvector
 variable {F : Type} [Field F] [NumberField F] {v : Pl F} {n : ℕ}
@@ -344,7 +343,6 @@ open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open SymplecticTransfer SymplecticTransfer.LB LocalHarmonicAnalysis.Jac AutomorphicRepresentationsGL SimpleTraceFormula SimpleTraceFormula.Iw
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.IwahoriFundamentalCoweightAntitone
 theorem fundamentalCoweight_antitone₂ (N k : ℕ) : Antitone (fundamentalCoweight N k) := fun i j hij => by
@@ -420,8 +418,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.TraceClosure
 
@@ -451,7 +447,6 @@ theorem trace_closure_holds : TrCl := by
 end NonPolarizableAndCovers.TraceClosure
 end
 end
-section
 namespace NonPolarizableAndCovers
 
 theorem trCl_holds : NonPolarizableAndCovers.TrCl := TraceClosure.trace_closure_holds
@@ -459,4 +454,3 @@ theorem trCl_holds : NonPolarizableAndCovers.TrCl := TraceClosure.trace_closure_
 theorem slope_holds₂ : NonPolarizableAndCovers.Slp := SlopeNormRatio.slope_property_holds
 
 end NonPolarizableAndCovers
-end

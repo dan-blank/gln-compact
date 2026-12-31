@@ -4,8 +4,6 @@ section
 open NumberField IsDedekindDomain MeasureTheory Matrix Complex Filter
 open NumberField.InfinitePlace.Completion
 open scoped Classical ComplexConjugate
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RamanujanSelberg
 namespace FiniteInfinitePlaceEmbedding

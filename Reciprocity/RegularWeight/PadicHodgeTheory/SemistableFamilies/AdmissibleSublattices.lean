@@ -331,18 +331,14 @@ theorem core : TorsionLiuRationalReduction p := by
 end SemistableCompatibility.CrystallineLimits.SublatticeFamilyDivisibility
 end
 end
-section
 namespace SemistableCompatibility.CrystallineLimits
 theorem subLat_holds (p : ℕ) [Fact p.Prime] : SubLat p := SublatticePrimePowerUnit.core p
 theorem sumZ_holds (p : ℕ) [Fact p.Prime] : AdmissibleLatticeFiniteSum p := LatticeDirectSumRelation.core p
 theorem torsionLiuRationalReduction_holds (p : ℕ) [Fact p.Prime] : TorsionLiuRationalReduction p := SublatticeFamilyDivisibility.core p
 end SemistableCompatibility.CrystallineLimits
-end
 section
 open scoped Matrix Classical
 open PadicHodge BreuilKisin BreuilKisin.LimitsOfData
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SemistableCompatibility.CrystallineLimits.AdmissibleLatticeRankBasis
 variable {p : ℕ} [Fact p.Prime]
@@ -516,7 +512,6 @@ end
 section
 open scoped Matrix Classical
 open PadicHodge BreuilKisin BreuilKisin.LimitsOfData
-set_option linter.unusedVariables false
 noncomputable section
 namespace SemistableCompatibility.CrystallineLimits.AdmissibleLatticeDualQuotient
 open SemistableCompatibility.CrystallineLimits.AdmissibleLatticeRankBasis
@@ -574,7 +569,6 @@ end
 section
 open scoped Matrix Classical
 open PadicHodge BreuilKisin BreuilKisin.LimitsOfData
-set_option linter.unusedVariables false
 noncomputable section
 namespace SemistableCompatibility.CrystallineLimits
 
@@ -589,8 +583,6 @@ end
 section
 open scoped Matrix
 open PadicHodge BreuilKisin BreuilKisin.LimitsOfData
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SemistableCompatibility.CrystallineLimits.LatticeQuotientNormDivisibility
 variable {p : ℕ} [Fact p.Prime]
@@ -900,13 +892,11 @@ theorem algBox (hT : ∀ (p : ℕ) [Fact p.Prime], TorsionLiu p) (hN : ∀ (p : 
 end SemistableCompatibility.CrystallineLimits.AlgebraicBoxModule
 end
 end
-section
 namespace SemistableCompatibility.CrystallineLimits
 theorem boxCW_holds : PlaceLocalWeightRangeComparison := fun p _ hN _ _ _ _ _ r a _ _ hj =>
   SemistableCompatibility.SemistableBoxLocal.semistableBox_iff_weights_mem_Icc (PadicHodge.local_admissibility_laws p) hN a hj r
 theorem modularBoxImplication_holds : ModularBoxImplication := fun hT hN _ => ⟨AlgebraicBoxModule.modBox hT hN, AlgebraicBoxModule.algBox hT hN⟩
 end SemistableCompatibility.CrystallineLimits
-end
 section
 open scoped Matrix Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement AutomorphyLifting.X
@@ -950,8 +940,6 @@ theorem pointBox_of_algebraicBox (A : AlgBox) (T : FramedDeformation.Crystalline
 end SemistableCompatibility.CrystallineLimits.PointBoxOfAlgebraic
 end
 end
-section
 namespace SemistableCompatibility.CrystallineLimits
 theorem pointBoxImplication_holds : PointBoxImplication := PointBoxOfAlgebraic.pointBox_of_algebraicBox
 end SemistableCompatibility.CrystallineLimits
-end

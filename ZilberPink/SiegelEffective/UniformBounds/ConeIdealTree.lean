@@ -7,7 +7,6 @@ import ZilberPink.ModularEffective.Relations.Defs
 import ZilberPink.ModularTori.RanksUltrapowersLatticesArcs
 import ZilberPink.Modular.Reduction.Arcs
 
-set_option autoImplicit false
 noncomputable section
 namespace SiegelEffective.U.ConeIdealTreeStatement
 open SiegelZilberPink MvPolynomial Finset ModularTori.RanksUltrapowersArcs

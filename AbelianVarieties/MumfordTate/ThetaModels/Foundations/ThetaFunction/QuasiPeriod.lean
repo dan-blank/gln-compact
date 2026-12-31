@@ -103,7 +103,6 @@ end Abc.ThetaFunction
 
 end
 
-section
 
 section
 
@@ -426,4 +425,3 @@ theorem exponential_nat_mul (t : ℂ) (n : ℕ) : expPiI (n * t) = expPiI t ^ n 
 
 end Abc.ThetaFunction
 
-end

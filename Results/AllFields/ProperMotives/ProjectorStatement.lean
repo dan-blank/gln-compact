@@ -1,7 +1,6 @@
 import Results.AllFields.ProperMotives.ProjectorDefs
 import Results.Clauses.NumberFields.HasseWeilTransport.Statement
 
-set_option autoImplicit false
 
 noncomputable section
 

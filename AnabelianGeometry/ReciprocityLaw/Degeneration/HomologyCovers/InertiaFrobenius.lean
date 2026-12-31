@@ -1,7 +1,6 @@
 import AnabelianGeometry.ReciprocityLaw.Degeneration.HomologyCovers.Layers
 import AnabelianGeometry.ReciprocityLaw.GaloisRepresentations.InductionPlaces
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Degeneration.Levels
 open NumberField Filter Topology Galois.InductionPlaces

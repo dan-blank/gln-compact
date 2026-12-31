@@ -4,7 +4,6 @@ import Functoriality.SmallRank.LieTheory.WignerLemma.ChevalleyEilenberg
 open NumberField IsDedekindDomain MeasureTheory Matrix Complex Filter
 open NumberField.InfinitePlace.Completion
 open scoped Classical ComplexConjugate ContDiff
-set_option linter.unusedVariables false
 noncomputable section
 namespace RamanujanSelberg
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk

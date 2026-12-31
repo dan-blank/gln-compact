@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFields.GaloisPoints.DualCocycles.AlgebraRepresentations
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.PointsAsAlgebraElements
 open ArtinAllFields ArtinAllFields.Gal ArtinAllFields.Gal.Det ArtinSoluble

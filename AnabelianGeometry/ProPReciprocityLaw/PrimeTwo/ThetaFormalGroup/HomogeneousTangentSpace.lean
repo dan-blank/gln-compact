@@ -1,6 +1,5 @@
 import AnabelianGeometry.ProPReciprocityLaw.Family.Tangent.Smooth
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Two.Model.Homogeneous

@@ -3,7 +3,6 @@ import Functoriality.SmallRank.Statements.Functoriality.ArtinAutomorphy
 section
 open Module Finset
 open scoped Classical Matrix Kronecker
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace CyclicBaseChange.A.SymmSquareLocalExactness
@@ -147,7 +146,6 @@ end
 section
 open Module Finset
 open scoped Classical Matrix Kronecker
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace CyclicBaseChange.A.SymmSquareLocalExactness

@@ -5,7 +5,6 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedSurfaceGroups.Clos
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedSurfaceGroups.ClosedGroupPair.ArithmeticSymmetries
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedSurfaceGroups.ClosedGroupPair.TransportLatticeError
 
-section
 
 namespace AbsoluteGrothendieck.ClosedSurfaceGroupGalois.TransportRankOne.Pair
 open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.GaussFields.LogDerivativeLimits AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SenOperatorRankOne.Stmt AbsoluteGrothendieck.SenDataFromTilt.Stmt AbsoluteGrothendieck.MultivariableSenOperator.Stmt AbsoluteGrothendieck.GaussPointSenTheory.Stmt AbsoluteGrothendieck.FreeProPHodgeTateWeights
@@ -74,9 +73,7 @@ theorem transport_map_cluster (hEx : ClosedGroupDataExist p) (hCL : ClassesOfPoi
 
 end
 end AbsoluteGrothendieck.ClosedSurfaceGroupGalois.TransportRankOne.Pair
-end
 
-section
 
 namespace AbsoluteGrothendieck.ClosedSurfaceGroupGalois.TransportRankOne.Pair
 open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.GaussFields.LogDerivativeLimits AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SenOperatorRankOne.Stmt AbsoluteGrothendieck.SenDataFromTilt.Stmt AbsoluteGrothendieck.MultivariableSenOperator.Stmt AbsoluteGrothendieck.GaussPointSenTheory.Stmt AbsoluteGrothendieck.FreeProPHodgeTateWeights
@@ -93,4 +90,3 @@ theorem transports_and_pairs_exist_of_inputs : Pair_Of p := fun hEx hEm hCL hSt 
 
 end
 end AbsoluteGrothendieck.ClosedSurfaceGroupGalois.TransportRankOne.Pair
-end

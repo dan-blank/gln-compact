@@ -4,7 +4,6 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.ProfiniteSurfaceGroup.In
 namespace AbsoluteGrothendieck.ProfiniteSurfaceGroupLocal.CompactGroupGalois
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.ProfiniteSurfaceGroupLocal
 noncomputable section
-set_option linter.style.haveILetI false
 
 theorem compact_group_place_orbits : Orb_Cut := by
   intro k _ M _ _ G _ _ _ _ KK _ _ af j hL hFx

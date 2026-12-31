@@ -1,7 +1,6 @@
 import ArtinConjecture.SolubleLayers.CharacterMainConjecture.ExplicitReciprocity.Fractions.Zeros
 noncomputable section
 open Filter Topology
-set_option linter.unusedSectionVars false
 namespace ArtinSoluble.C.Rec.Disc
 variable {p : ℕ} [Fact p.Prime] {ι κ X Y V V' : Type} [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ]
   [TopologicalSpace V] [TopologicalSpace V'] {D : Disc p ι X} {P f : ι → X → ℂ_[p]} {v : V → X}

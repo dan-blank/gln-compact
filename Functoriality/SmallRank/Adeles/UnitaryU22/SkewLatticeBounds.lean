@@ -6,7 +6,6 @@ open scoped Classical
 open UnitaryLift (cP)
 open AdelicSymplecticBasics (Pl)
 open TameTaylorWilesSystems (Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UniformisedCompactification
 namespace AdelicMatrixBounds
@@ -71,7 +70,6 @@ open scoped Classical
 open UnitaryLift (cP)
 open AdelicSymplecticBasics (Pl)
 open TameTaylorWilesSystems (Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UniformisedCompactification
 namespace AdelicMatrixBounds
@@ -189,7 +187,6 @@ open scoped Classical
 open UnitaryLift (cP)
 open AdelicSymplecticBasics (Pl)
 open TameTaylorWilesSystems (Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UniformisedCompactification
 namespace AdelicMatrixBounds
@@ -315,7 +312,6 @@ open scoped Classical
 open UnitaryLift (cP)
 open AdelicSymplecticBasics (Pl)
 open TameTaylorWilesSystems (Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UniformisedCompactification
 namespace AdelicMatrixBounds
@@ -403,7 +399,6 @@ open scoped Classical
 open UnitaryLift (cP)
 open AdelicSymplecticBasics (Pl)
 open TameTaylorWilesSystems (Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UniformisedCompactification
 namespace AdelicMatrixBounds

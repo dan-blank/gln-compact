@@ -4,7 +4,6 @@ import ArtinConjecture.SolubleLayers.LinearMethod.Purity.LinesDefs
 import ArtinConjecture.SolubleLayers.LinearMethod.Purity.Coordinates
 namespace ArtinSoluble.L.Purity₂.PurityWithLines
 open PreBlocks Matrix Lin
-set_option linter.unusedSectionVars false
 variable {k Γ ι : Type} [Field k] [Group Γ] {N L : Subgroup Γ} {B : Blocks k Γ} {Λ : Lines B} {T : Set B.S} {x e : B.Pt} {s : B.S}
   {η : Γ → kˣ} {φ : B.X → k} {f : B.Pt → k} {g : Γ}
 

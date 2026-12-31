@@ -2,7 +2,6 @@ import Motives.AbelianVarieties.Shtukas.Abelian.TateModules.CompatibleSystem
 import Motives.AbelianVarieties.Shtukas.Abelian.TateModules.Commutant
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ShtukaTheory.Abelian.TateModuleRepresentations
 open Filter Module Weights.Field Weights.Rep Representation TensorProduct Function

@@ -8,7 +8,6 @@ import Functoriality.SmallRank.Statements.SimpleTraceFormula.QuotientIntegrals
 section
 open Polynomial NumberField
 open scoped TensorProduct
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryGeometricSide
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {𝔅 : Type} [Ring 𝔅] [Algebra E 𝔅] [StarRing 𝔅]
@@ -37,7 +36,6 @@ end
 section
 open Polynomial NumberField
 open scoped TensorProduct
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryGeometricSide
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {𝔅 : Type} [Ring 𝔅] [Algebra E 𝔅] [StarRing 𝔅]
@@ -105,7 +103,6 @@ end
 end
 section
 open Matrix Polynomial NumberField
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryGeometricSide
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {𝔅 : Type} [Ring 𝔅] [Algebra E 𝔅] [StarRing 𝔅]
@@ -160,7 +157,6 @@ end
 end
 section
 open Matrix Polynomial NumberField
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryGeometricSide
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {𝔅 : Type} [Ring 𝔅] [Algebra E 𝔅] [StarRing 𝔅]
@@ -220,7 +216,6 @@ end
 end
 section
 open Matrix Polynomial NumberField
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryGeometricSide
 def stab {H : Type*} [Group H] (Γ : Subgroup H) (θ : H →* H) (δ : H) : Subgroup H where
@@ -282,7 +277,6 @@ end
 end
 section
 open Matrix Polynomial NumberField MeasureTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryGeometricSide
 section sym
@@ -327,7 +321,6 @@ end
 end
 section
 open Matrix Polynomial NumberField MeasureTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryGeometricSide
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {𝔅 : Type} [Ring 𝔅] [Algebra E 𝔅] [StarRing 𝔅]
@@ -386,7 +379,6 @@ end
 end
 section
 open Matrix Polynomial NumberField MeasureTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryGeometricSide
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {𝔅 : Type} [Ring 𝔅] [Algebra E 𝔅] [StarRing 𝔅]
@@ -438,7 +430,6 @@ end
 end
 section
 open Matrix Polynomial NumberField MeasureTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryGeometricSide
 section sym
@@ -472,7 +463,6 @@ end
 end
 section
 open Matrix Polynomial NumberField MeasureTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryGeometricSide
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {𝔅 : Type} [Ring 𝔅] [Algebra E 𝔅] [StarRing 𝔅]
@@ -547,7 +537,6 @@ end
 end
 section
 open Matrix Polynomial NumberField MeasureTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryGeometricSide
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {𝔅 : Type} [Ring 𝔅] [Algebra E 𝔅] [StarRing 𝔅]
@@ -613,7 +602,6 @@ end
 end
 section
 open Matrix Polynomial NumberField MeasureTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryGeometricSide
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {𝔅 : Type} [Ring 𝔅] [Algebra E 𝔅] [StarRing 𝔅]
@@ -740,7 +728,6 @@ end
 section
 open Matrix Polynomial NumberField MeasureTheory
 open scoped ComplexOrder
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryGeometricSide
 theorem norm_eq_one_of_isRoot_charpoly_unitary {N : ℕ} {M : Matrix (Fin N) (Fin N) ℂ} (hM : Mᴴ * M = 1) {z : ℂ} (hz : M.charpoly.IsRoot z) :
@@ -791,7 +778,6 @@ end
 end
 section
 open Matrix Polynomial NumberField MeasureTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryGeometricSide
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {𝔅 : Type} [Ring 𝔅] [Algebra E 𝔅] [StarRing 𝔅]
@@ -819,7 +805,6 @@ end
 section
 open Matrix Polynomial NumberField MeasureTheory
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryGeometricSide
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {𝔅 : Type} [Ring 𝔅] [Algebra E 𝔅] [StarRing 𝔅]
@@ -910,7 +895,6 @@ end
 end
 section
 open Matrix Polynomial NumberField MeasureTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryGeometricSide
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {𝔅 : Type} [Ring 𝔅] [Algebra E 𝔅] [StarRing 𝔅]
@@ -988,7 +972,6 @@ end
 end
 section
 open Matrix Polynomial NumberField MeasureTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryGeometricSide
 open scoped ComplexOrder in
@@ -1097,7 +1080,6 @@ end
 end
 section
 open Matrix Polynomial NumberField MeasureTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryGeometricSide
 theorem fd_one (T : Type) [Group T] [MeasurableSpace T] [MeasurableSingletonClass T] [Countable T] :
@@ -1167,7 +1149,6 @@ end
 end
 section
 open Matrix Polynomial NumberField MeasureTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryGeometricSide
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {𝔅 : Type} [Ring 𝔅] [Algebra E 𝔅] [StarRing 𝔅]

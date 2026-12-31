@@ -5,7 +5,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.RatFuncPlaceClassification
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RationalFunctionField.NonfinitePlaceOrder
 import Mathlib.FieldTheory.IsAlgClosed.Basic
-section
 namespace FermatProofs.S_AlgebraicCurve_RationalFunctionField_ord_placeInfty
 attribute [-instance] AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
 attribute [-simp] AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_some AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_none
@@ -17,7 +16,6 @@ theorem solution {K : Type*} [Field K] [DecidableEq (RatFunc K)] {f : RatFunc K}
     (AlgebraicCurve.RationalFunctionField.placeInfty_ne_ofHeightOneSpectrum K) hf
 end S_AlgebraicCurve_RationalFunctionField_ord_placeInfty
 end FermatProofs
-end
 section
 attribute [-instance] AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
 attribute [-simp] AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_some AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_none

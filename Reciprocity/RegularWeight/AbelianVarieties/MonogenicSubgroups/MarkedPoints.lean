@@ -514,7 +514,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing Polynomial
 noncomputable section
 namespace UnitaryVanishing
@@ -548,7 +547,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing Polynomial
 noncomputable section
 namespace UnitaryVanishing

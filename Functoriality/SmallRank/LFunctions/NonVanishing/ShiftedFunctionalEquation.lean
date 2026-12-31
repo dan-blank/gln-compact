@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.LFunctions.NonVanishing.IrreducibleProducts
 open NumberField Filter Topology Polynomial
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.IrreducibleSupportProducts
 open AutomorphicRepresentationsGL hiding WBC

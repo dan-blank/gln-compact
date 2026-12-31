@@ -14,7 +14,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Eigenforms.Weights.Duality
 import AnabelianGeometry.ProPReciprocityLaw.Eigenforms.Weights.WeilLayersPureHodgeTate
 import AnabelianGeometry.ProPReciprocityLaw.Main
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP
 open Eigenforms

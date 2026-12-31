@@ -2,8 +2,6 @@ import Mathlib.LinearAlgebra.Determinant
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 import Functoriality.Statements.AutomorphicForms.IsobaricSums.Defs
-section
-set_option linter.unusedVariables false
 noncomputable section
 namespace IsobaricSumTheory.Pack
 
@@ -57,11 +55,9 @@ theorem det_part {S : Type} [AddCommGroup S] [Module ℂ S] {d : ℕ} (F : Modul
 
 end IsobaricSumTheory.Pack
 end
-end
 section
 open NumberField IsDedekindDomain MeasureTheory Matrix Complex Filter Topology
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace IsobaricSumTheory
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk
@@ -156,7 +152,6 @@ end
 section
 open NumberField IsDedekindDomain MeasureTheory Matrix Complex Filter Topology
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace IsobaricSumTheory
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk
@@ -319,7 +314,6 @@ end
 section
 open NumberField IsDedekindDomain MeasureTheory Matrix Complex Filter Topology
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace IsobaricSumTheory
 open AutomorphicRepComparison (Fa HasAdelicLeviComponent)

@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.DeformationComponents.Statements.Defs
 import ArtinConjecture.SolubleLayers.ClassicalTheorems.LocalEulerCharacteristic.Padic
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.LocalPQuotientGenerators
 open ArtinAllFields.EF ArtinAllFields.EF.EveryFieldAutomorphy ArtinSoluble ArtinSoluble.L ArtinAllFields.Gal Filter Topology

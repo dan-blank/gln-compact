@@ -1148,7 +1148,6 @@ end BaseFieldRootsOfUnity
 end DworkFamily.G
 end
 end
-section
 
 noncomputable section
 namespace DworkFamily.G
@@ -1158,7 +1157,6 @@ theorem frk : T.CyclotomicFrobeniusPower := BaseFieldRootsOfUnity.frk
 
 end DworkFamily.G
 
-end
 end
 section
 
@@ -1183,14 +1181,12 @@ def PowerResidueJacobiSumChar : Prop := ∀ (m : ℕ) (α β : ZMod m), 1 < m �
 end DworkFamily.M
 end
 end
-section
 noncomputable section
 namespace DworkFamily.G
 namespace T
 def AlgebraicOverRatFuncField : Prop := Algebra.IsAlgebraic (IntermediateField.adjoin ℚ ({DworkFamily.tt} : Set DworkFamily.Kb)) DworkFamily.Kb
 end T
 end DworkFamily.G
-end
 end
 section
 

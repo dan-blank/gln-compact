@@ -16,7 +16,6 @@ import Functoriality.SmallRank.AutomorphicForms.RamanujanSelbergGL2.SelbergRealP
 section
 open NumberField IsDedekindDomain Matrix Topology
 open scoped ComplexConjugate
-set_option linter.unusedVariables false
 noncomputable section
 namespace GT
 open AutomorphicRepresentationsGL hiding IsCusp

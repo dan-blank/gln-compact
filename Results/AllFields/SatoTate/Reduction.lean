@@ -3,7 +3,6 @@ import Results.Clauses.GaloisRepresentations.SatoTateConjugacy.Main
 import Results.Clauses.AutomorphicForms.JointSatoTate.Main
 import Results.Clauses.NumberFields.HasseWeilTransport.Main
 
-set_option autoImplicit false
 
 open NumberField Filter
 

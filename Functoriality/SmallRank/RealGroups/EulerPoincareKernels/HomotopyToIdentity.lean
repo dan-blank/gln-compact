@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.RealGroups.EulerPoincareKernels.Defs
 open Matrix Filter Topology MeasureTheory Set LocalHarmonicAnalysis.IntertwinerWhittakerLemmas
 open scoped Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.EulerPoincareKernelHomotopy
 variable {G A ι κ : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [LocallyCompactSpace G]

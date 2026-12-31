@@ -2,7 +2,6 @@ import AnabelianGeometry.TeichmullerForms.Prym.Kummer
 import AnabelianGeometry.TeichmullerForms.Prym.Semilinear
 import AnabelianGeometry.ProPGrothendieckConjecture.Words.Words
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Motives.Jacobians

@@ -4,7 +4,6 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheor
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheorem.ClosedSurfaceGroups.TowerOfLevels.Classes.ClassStabiliser
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheorem.ClosedSurfaceGroups.TowerOfLevels.Classes.PairRange
 
-section
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.W80.I
 open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SenDataFromTilt.Stmt AbsoluteGrothendieck.MultivariableSenOperator.Stmt AbsoluteGrothendieck.GaussPointSenTheory.Stmt AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights
   AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.IwasawaAlgebraModules AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.L0 Filter Topology AbsoluteGrothendieck.SenSplittingMarkedGroup.OpenGroupFoxCalculus AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.W72 AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.W72.TowerAuxiliaryBeta AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.W72.Step AbsoluteGrothendieck.FreeProPHodgeTateWeights.ActionMatrices
@@ -23,9 +22,7 @@ theorem ab_inv_eq_neg₂ {v : X.F} (hv : v ∈ M.V) : M.ab v⁻¹ = -M.ab v := b
 
 end
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.W80.I
-end
 
-section
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.W80.I
 open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SenDataFromTilt.Stmt AbsoluteGrothendieck.MultivariableSenOperator.Stmt AbsoluteGrothendieck.GaussPointSenTheory.Stmt AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights
   AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.IwasawaAlgebraModules AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.L0 Filter Topology AbsoluteGrothendieck.SenSplittingMarkedGroup.OpenGroupFoxCalculus AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.W72 AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.W72.TowerAuxiliaryBeta
@@ -42,4 +39,3 @@ theorem commutator_mem_and_ab_eq_zero₃ {a b : X.F} (ha : a ∈ M.V) (hb : b �
 
 end
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.W80.I
-end

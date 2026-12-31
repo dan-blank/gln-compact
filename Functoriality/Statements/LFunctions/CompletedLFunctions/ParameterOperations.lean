@@ -6,7 +6,6 @@ import Functoriality.Statements.LFunctions.CompletedLFunctions.PoleOrders
 section
 open NumberField IsDedekindDomain Complex Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace CompletedLFunctionTheory
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk Langlands GaloisRepresentationFacts
@@ -94,6 +93,4 @@ theorem nV2 : ParameterOperationsReduction := by
   exact InducedEpsilonFactor₂.exInd kit h s σ' hs ((L.rc φ).1 hr)
 end CompletedLFunctionTheory
 end
-end
-section
 end

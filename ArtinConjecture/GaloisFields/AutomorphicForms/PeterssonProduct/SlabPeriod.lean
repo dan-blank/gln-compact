@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.AutomorphicForms.PeterssonProduct.Statement
 import ArtinConjecture.GaloisFields.AutomorphicForms.PeterssonProduct.RealScalars
 import ArtinConjecture.GaloisFields.AutomorphicForms.PeterssonProduct.Disintegration
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 open NumberField MeasureTheory
 open scoped Classical Pointwise
 noncomputable section

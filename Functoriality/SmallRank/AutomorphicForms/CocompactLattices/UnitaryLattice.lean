@@ -5,8 +5,6 @@ import Functoriality.SmallRank.TraceFormula.UnitaryBaseChange.AscentDescent
 section
 open scoped NumberField TensorProduct Matrix Topology Classical
 open NumberField MeasureTheory
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.CocompactLatticeForms
 section tm
@@ -100,8 +98,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix Topology Classical ComplexOrder
 open NumberField MeasureTheory
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange
 namespace CocompactLatticeForms

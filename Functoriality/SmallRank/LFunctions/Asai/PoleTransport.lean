@@ -6,7 +6,6 @@ import Functoriality.SmallRank.ClassFieldTheory.CyclicExtensions.PrimeDegreePlac
 section
 open NumberField IsDedekindDomain Filter Polynomial
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.A.AsaiPoleTransport
 open AutomorphicRepresentationsGL hiding WBC IsCusp SCusp blk

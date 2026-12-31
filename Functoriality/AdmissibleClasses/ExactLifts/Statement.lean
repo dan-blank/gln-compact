@@ -25,7 +25,6 @@ import Functoriality.SmallRank.AutomorphicForms.GL2BaseChange.CuspidalAlongTower
 import Functoriality.AdmissibleClasses.ExactLifts.Defs
 open NumberField Filter Complex
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace AdmissibleClasses.E
 open AutomorphicRepresentationsGL hiding WBC

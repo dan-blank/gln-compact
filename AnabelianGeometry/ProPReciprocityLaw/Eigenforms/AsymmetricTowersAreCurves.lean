@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Eigenforms.NormalisedTowersAreCurves
 import AnabelianGeometry.ProPReciprocityLaw.Eigenforms.Towers.Asymmetric
 import AnabelianGeometry.CoveringTowers.Exact.Forms.Conclusion
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP
 

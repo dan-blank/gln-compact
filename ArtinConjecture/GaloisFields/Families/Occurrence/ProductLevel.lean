@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.Statements.CohomologyComparison.HeckeOperato
 import ArtinConjecture.GaloisFields.Families.LevelComparison.NebentypusKernelLevels
 import ArtinConjecture.GaloisFields.Families.LevelComparison.ProductLevel
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open NumberField IsDedekindDomain
 open scoped Classical Topology
 noncomputable section

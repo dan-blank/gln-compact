@@ -6,7 +6,6 @@ open Label
 variable {R R' R'' : Type} [OpField R] [OpField R'] [OpField R''] {ι γ : Type*} [MulAction Sym γ] {z : γ} {g : Sym} {G H K : Type}
   [Group G] [TopologicalSpace G] [MeasurableSpace G] [CGroup G] [Group H] [TopologicalSpace H] [MeasurableSpace H] [CGroup H]
   [Group K] [TopologicalSpace K] [MeasurableSpace K] [CGroup K] {a b c : Frame}
-set_option linter.unusedSectionVars false
 
 theorem Frame.pairwise_cons {n} {v : Fin n → Frame} (h : v ⫫ a) (k : Pairwise (v · ⫫ v ·)) : Pairwise fun i j => Matrix.vecCons a v i ⫫ Matrix.vecCons a v j :=
   pairwise_fin_succ_iff.2 ⟨h.apply, fun i => (h.apply i).symm, k⟩

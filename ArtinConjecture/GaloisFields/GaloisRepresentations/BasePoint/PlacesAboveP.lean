@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.Statements.Families.DataSlopesBreaks
 import Functoriality.SmallRank.NumberFields.Towers.SplitPrimes
 
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open scoped Classical Pointwise NumberField
 open NumberField DworkFamily.St
 open ArtinGalois.Data (LieOverSamePlace Over sqrtF I1 I2 I3)

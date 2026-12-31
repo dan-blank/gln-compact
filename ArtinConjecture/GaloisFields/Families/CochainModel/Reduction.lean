@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.Families.CochainModel.HomotopyEquivalence
 set_option autoImplicit false
-set_option linter.unusedVariables false
 noncomputable section
 open CategoryTheory
 open scoped Classical

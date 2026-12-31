@@ -1,6 +1,5 @@
 import ZilberPink.Siegel.AuxiliaryFunction.Steps.Part05
 
-set_option autoImplicit false
 
 noncomputable section
 namespace SiegelZilberPink.ScaleAuxiliaryFunction

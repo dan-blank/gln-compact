@@ -1,7 +1,6 @@
 import Results.Clauses.GaloisRepresentations.SatoTateConjugacy.Steps
 import Mathlib.FieldTheory.Galois.Profinite
 
-set_option autoImplicit false
 
 noncomputable section
 

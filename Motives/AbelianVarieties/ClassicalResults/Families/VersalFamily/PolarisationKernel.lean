@@ -2,7 +2,6 @@ import Motives.AbelianVarieties.ClassicalResults.Families.VersalFamily.Statement
 import Results.Clauses.AbelianVarieties.GroupSchemes.BaseChange
 import Results.Clauses.AbelianVarieties.GroupSchemes.TorsionPointsShort
 
-set_option autoImplicit false
 
 noncomputable section
 namespace AbelianMotives.ClassicalResults₂.VersalFamily

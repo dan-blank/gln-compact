@@ -3,7 +3,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Eigenforms.Nodes.Graph.Gluing
 import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Part20.Lemmas.Part29
 import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Part20.Part01.Lemmas.Part26
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Eigenforms.Nodes.Graph
 open AbsoluteGrothendieck.MarkedGraphOfGroups ProPGrothendieck.MotivicMarkedExtensions.CurveAtEachPlace

@@ -5,7 +5,6 @@ import Functoriality.SmallRank.TraceFormula.OrbitalIntegrals.Herbrand
 section
 open Polynomial Matrix
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula
 variable {K : Type} [NormedField K] [StarRing K] {N : ℕ}
@@ -40,7 +39,6 @@ end
 section
 open Polynomial Matrix
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.HermitianClassLattices
 open UnitaryTraceFormula.Fl
@@ -104,7 +102,6 @@ end
 section
 open Polynomial Matrix
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.HermitianClassLattices
 open UnitaryTraceFormula.Fl
@@ -146,7 +143,6 @@ end
 section
 open Polynomial Matrix
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.HermitianClassLattices
 open UnitaryTraceFormula.Fl
@@ -220,7 +216,6 @@ end
 section
 open Polynomial Matrix
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.HermitianClassLattices
 open UnitaryTraceFormula.Fl
@@ -309,7 +304,6 @@ end
 section
 open Polynomial Matrix
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.HermitianClassLattices
 open UnitaryTraceFormula.Fl
@@ -400,7 +394,6 @@ end
 section
 open Polynomial Matrix
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.HermitianClassLattices
 open UnitaryTraceFormula.Fl
@@ -454,7 +447,6 @@ end
 section
 open Polynomial Matrix
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.HermitianClassLattices
 open UnitaryTraceFormula.Fl
@@ -491,8 +483,6 @@ end
 section
 open Polynomial
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceFormula.HermitianClassLattices
 open UnitaryTraceFormula.Fl
@@ -579,8 +569,6 @@ end
 section
 open Polynomial
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceFormula.HermitianClassLattices
 open UnitaryTraceFormula.Fl
@@ -632,9 +620,6 @@ end
 section
 open Polynomial Matrix
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.deprecated false
 noncomputable section
 namespace UnitaryTraceFormula.CayleyTransform
 variable {K : Type} [NormedField K] [StarRing K] [IsUltrametricDist K] {N : ℕ}
@@ -761,9 +746,6 @@ end
 section
 open Polynomial Matrix
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.deprecated false
 noncomputable section
 namespace UnitaryTraceFormula.CayleyTransform
 variable {K : Type} [NormedField K] [StarRing K] [IsUltrametricDist K] {N : ℕ}
@@ -899,10 +881,6 @@ end
 section
 open Polynomial Matrix
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.deprecated false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryTraceFormula.CayleyTransform
 variable {K : Type} [NormedField K] [StarRing K] [IsUltrametricDist K] {N : ℕ} {ξ ω : K}
@@ -1025,10 +1003,6 @@ end
 section
 open Polynomial Matrix
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.deprecated false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryTraceFormula.CayleyTransform
 variable {K : Type} [NormedField K] [IsUltrametricDist K]
@@ -1121,10 +1095,6 @@ end
 section
 open Polynomial Matrix
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.deprecated false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryTraceFormula.CayleyTransform
 variable {K : Type} [NormedField K] [IsUltrametricDist K]
@@ -1308,10 +1278,6 @@ end
 section
 open Polynomial Matrix
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.deprecated false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryTraceFormula.CayleyTransform
 variable {K : Type} [NormedField K] [StarRing K] [IsUltrametricDist K] {N : ℕ} {ξ ω : K}

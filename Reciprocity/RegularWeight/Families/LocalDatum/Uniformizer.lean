@@ -1,7 +1,6 @@
 import Reciprocity.RegularWeight.HeckeAlgebras.DoubleCosets.PositiveTorus
 import Reciprocity.RegularWeight.Statements.WeightChange.IwahoriMonoid
 import Reciprocity.RegularWeight.Families.Classicality.StrictMapsAndIsogenies
-section
 
 noncomputable section
 namespace ChangeOfWeight.LoLb
@@ -49,8 +48,6 @@ end
 
 end ChangeOfWeight.LoLb
 end
-end
-section
 
 noncomputable section
 open Matrix
@@ -120,8 +117,6 @@ end
 
 end ChangeOfWeight.LoLb
 end
-end
-section
 
 noncomputable section
 open Matrix
@@ -221,5 +216,4 @@ theorem toProdGL_diagonal_mem_Dl {d : Fin m → (localBaseOfDatum LC m).Op} {k :
 end
 
 end ChangeOfWeight.LoLb
-end
 end

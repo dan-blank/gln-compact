@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.Operators.Duality.Boundary
 import ArtinConjecture.AllFields.EveryField.Operators.Boundary.CoefficientsLocal
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped Classical TensorProduct
 open Function Filter
 namespace ArtinAllFields.EF.Op.DualOperator

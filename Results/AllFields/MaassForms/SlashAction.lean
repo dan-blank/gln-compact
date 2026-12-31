@@ -2,7 +2,6 @@ import Results.AllFields.ClassicalForms.Steps
 import Results.AllFields.MaassForms.Laplacian
 import Results.AllFields.MaassForms.Instances
 
-set_option autoImplicit false
 
 open Filter Complex CongruenceSubgroup Function
 open UpperHalfPlane hiding I

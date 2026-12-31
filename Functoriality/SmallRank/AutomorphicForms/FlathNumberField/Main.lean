@@ -2,8 +2,6 @@ import Functoriality.SmallRank.AutomorphicForms.FlathNumberField.KFiniteVectors
 import Functoriality.SmallRank.AutomorphicForms.FlathNumberField.AdeleRing
 section
 open NumberField Set Filter Topology Function MeasureTheory Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.NumberFieldFlath
 open SymplecticTransfer AutomorphicRepresentationsGL LocalHarmonicAnalysis.GlobalFlathSymplectic
@@ -170,8 +168,6 @@ end
 section
 open Set Filter Topology Function MeasureTheory Matrix
 open scoped ComplexConjugate InnerProductSpace ContDiff
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.NumberFieldFlath.ArchimedeanFlathFactors
 open SymplecticTransfer WhittakerFunctionals LocalHarmonicAnalysis.HarishChandraAdmissibility AutomorphicRepresentationsGL LocalHarmonicAnalysis.GlobalFlathSymplectic ContinuousLinearMap

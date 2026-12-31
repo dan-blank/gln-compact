@@ -10,7 +10,6 @@ namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceClasses.U
 
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceClasses.Up.L0
 
-section
 
 namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.LatticeTransports
 open AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceClasses.L0
@@ -21,4 +20,3 @@ theorem stepsExist_of_transportsAndPairsExist₄_atEveryPrime (hE : BasicObjects
 
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.LatticeTransports
 
-end

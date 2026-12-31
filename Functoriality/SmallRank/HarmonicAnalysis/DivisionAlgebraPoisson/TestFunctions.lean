@@ -10,7 +10,6 @@ open AutomorphyLiftingStatement (Ad)
 open AdelicSymplecticBasics (Pl Fv)
 open scoped DefiniteUnitaryGroup
 open DefiniteUnitaryGroup (LocalAlgebraAt Ew Spl)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.DivisionAlgebraPoissonSum
 namespace EquidistributionTestFunctions

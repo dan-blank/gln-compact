@@ -3,7 +3,6 @@ open NumberField IsDedekindDomain Filter RamanujanSelberg CyclicBaseChange
 open scoped Classical Pointwise
 noncomputable section
 namespace TransferCuspidality.InducedFamilyMackeyFormula
-set_option linter.unusedSectionVars false
 variable {F K : Type} [Field F] [NumberField F] [Field K] [NumberField K] [Algebra F K]
 
 theorem smulComm : SMulCommClass Gal(K/F) (𝓞 F) (𝓞 K) where

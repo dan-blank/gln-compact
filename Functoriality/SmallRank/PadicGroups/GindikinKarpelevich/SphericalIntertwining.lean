@@ -3,7 +3,6 @@ import Functoriality.SmallRank.LFunctions.UnitaryZetaIntegrals.WhittakerGrowthRa
 import Functoriality.SmallRank.PadicGroups.IntertwiningOperators.PolynomialFamilies
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryLift.SphericalIntertwiner
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -57,7 +56,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryLift.SphericalIntertwiner
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -135,7 +133,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryLift.SphericalIntertwiner
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -189,7 +186,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryLift.SphericalIntertwiner
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -278,7 +274,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryLift.SphericalIntertwiner
 open AdelicSymplecticBasics (Pl Fv toV)

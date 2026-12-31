@@ -2,8 +2,6 @@ import Functoriality.SmallRank.AutomorphicForms.UnitaryU22.HeckeSystem
 import Reciprocity.RegularWeight.AutomorphicForms.TaylorWilesLevel.CongruenceGeometricDatum
 open CategoryTheory groupCohomology
 open ArithmeticGroupCohomology (Level IsCoc IsCob)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 namespace CocycleLevelKilling

@@ -4,7 +4,6 @@ import Functoriality.SmallRank.LFunctions.HeckeCharacters.UnitaryCharacters
 section
 open scoped NumberField Classical Topology
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory WeilDeligneTheory.F IsDedekindDomain NumberField Filter SymmetricPowerDeduction.Loc Complex
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace BaseChangeAndInduction.TateHarmonicGaussians
@@ -97,7 +96,6 @@ end
 section
 open scoped NumberField Classical Topology
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory WeilDeligneTheory.F IsDedekindDomain NumberField Filter SymmetricPowerDeduction.Loc Complex
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace BaseChangeAndInduction.TateHarmonicGaussians
@@ -147,7 +145,6 @@ end
 section
 open scoped NumberField Classical Topology
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory WeilDeligneTheory.F IsDedekindDomain NumberField Filter SymmetricPowerDeduction.Loc Complex
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace BaseChangeAndInduction.TateHarmonicGaussians
@@ -211,7 +208,6 @@ end
 section
 open scoped NumberField Classical Topology
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory WeilDeligneTheory.F IsDedekindDomain NumberField Filter SymmetricPowerDeduction.Loc Complex
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace BaseChangeAndInduction.TateHarmonicGaussians

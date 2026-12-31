@@ -227,7 +227,6 @@ end
 section
 open NumberField Matrix
 open AutomorphicComparison (Rp GLv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace FramedDeformation.BorelFunctionalRankZero
 

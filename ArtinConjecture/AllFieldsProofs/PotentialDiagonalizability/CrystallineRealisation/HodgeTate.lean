@@ -4,7 +4,6 @@ import Functoriality.SmallRank.PadicHodgeTheory.PeriodRings.FrobeniusMaxToCrysta
 import Functoriality.SmallRank.PadicHodgeTheory.AdmissibleRepresentations.UnramifiedCrystalline
 import Functoriality.SmallRank.PadicHodgeTheory.PotentialDiagonalisability.Main02
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 open Matrix
 open scoped TensorProduct Classical
 namespace ArtinAllFieldsProofs.HodgeTateCrystallineRealisation

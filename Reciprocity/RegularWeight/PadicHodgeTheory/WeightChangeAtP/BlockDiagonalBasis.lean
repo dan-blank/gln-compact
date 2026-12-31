@@ -517,7 +517,6 @@ theorem per_trans (H : Subgroup (Γ p)) (V V' : Γ p → Matrix ι ι A) (o : OE
       simp
 end per
 
-section comb
 def blockMultidegree {N : ℕ} {κ : Type} (bl : Fin N → κ) (t : Finset (Fin N)) (a : κ) : ℕ := (t.filter fun l => bl l = a).card
 
 theorem prod_emb {M : Type} [CommMonoid M] {N i : ℕ} (s : PeriodModule.Sub N i) (F : Fin N → M) :
@@ -558,7 +557,6 @@ theorem cmp_row {R : Type} [CommRing R] {N i : ℕ} (d : Fin N → R) (M M' : Ma
   congr 1
   ext r r'
   simp [Matrix.submatrix_apply, h]
-end comb
 
 end TuplePeriodBlocks
 end SemistableCompatibility

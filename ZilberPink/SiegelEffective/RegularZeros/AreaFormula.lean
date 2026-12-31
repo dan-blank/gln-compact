@@ -1,7 +1,6 @@
 import Mathlib
 import ZilberPink.ModularCurvesEffective.Khovanskii.ChainBound.Part01
 
-set_option autoImplicit false
 
 namespace SiegelEffective.AV
 

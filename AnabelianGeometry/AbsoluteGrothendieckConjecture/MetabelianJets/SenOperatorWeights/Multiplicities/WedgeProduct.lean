@@ -1,7 +1,6 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.MetabelianJets.SenOperatorWeights.Multiplicities.LocalisedComponents
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.SenOperatorWeights.EulerOperator.LeafCocycles
 
-set_option autoImplicit false
 
 namespace AbsoluteGrothendieck.TM.OpenSubgroupModule.Multiplicities₂
 open AbsoluteGrothendieck.OpenSubgroupModule

@@ -1,7 +1,6 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheorem.ClosedSurfaceGroups.AbelRelationStatements
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheorem.ClosedSurfaceGroups.TowerOfLevels.Classes.BasisMultiplicityAction
 
-section
 
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.SectionBlock
 open AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.L0 AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenSplittingMarkedGroup
@@ -49,10 +48,8 @@ theorem isOpen_abModPowKernel₂ {X : Ctx p} (M : Mod X) (hadd : ∀ v ∈ M.V, 
 
 end
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.SectionBlock
-end
 
 
-section
 
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.SectionBlock
 open AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.L0 AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenSplittingMarkedGroup
@@ -111,5 +108,4 @@ theorem gHom_ab_comp_cocycle (hR : GaussFieldAbelConverse.RestrictionStatement) 
 
 end
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.SectionBlock
-end
 

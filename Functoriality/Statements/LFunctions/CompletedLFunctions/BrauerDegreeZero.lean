@@ -15,7 +15,6 @@ import Functoriality.Statements.AutomorphicRepresentations.ParameterExponents
 section
 open NumberField Complex
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace CompletedLFunctionTheory.BrauerDegreeZero
@@ -166,7 +165,6 @@ end
 section
 open NumberField Complex
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace CompletedLFunctionTheory.BrauerDegreeZero
@@ -296,7 +294,6 @@ end
 section
 open NumberField Complex
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace CompletedLFunctionTheory

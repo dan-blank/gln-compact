@@ -3,7 +3,6 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.ProfiniteSurfaceGroup.Co
 namespace AbsoluteGrothendieck.ProfiniteSurfaceGroupLocal.CompactGroupGalois
 open Topology
 noncomputable section
-set_option linter.style.haveILetI false
 
 variable {M KK G : Type} [Field M] [Field KK] [Algebra M KK] [Group G] [TopologicalSpace G]
   [IsTopologicalGroup G] [CompactSpace G] {af : G →* RingAut KK}

@@ -4,7 +4,6 @@ import Functoriality.SmallRank.AutomorphicForms.ModelComparison.CuspidalTranspor
 open NumberField Matrix Filter
 open scoped Classical
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicRepresentationsGL
 open AutomorphicComparison (Rp GLv ParabolicInducedSpace Quo)

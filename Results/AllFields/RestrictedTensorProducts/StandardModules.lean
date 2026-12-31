@@ -4,7 +4,6 @@ import Functoriality.Statements.AutomorphicForms.ModelComparison.Archimedean
 import Functoriality.Statements.AutomorphicForms.ModelComparison.Transport
 import Functoriality.Statements.ArchimedeanWeilGroups.ClassDeterminesRepresentation
 
-set_option autoImplicit false
 
 open NumberField Matrix
 open scoped Classical

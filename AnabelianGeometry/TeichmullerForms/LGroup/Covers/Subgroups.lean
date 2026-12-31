@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.LGroup.Covers.Generators
 import AnabelianGeometry.TeichmullerForms.LGroup.Covers.Defs
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.HyperbolicCurveLGroup.Covers.Hurwitz

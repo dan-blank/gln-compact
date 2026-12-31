@@ -2,8 +2,6 @@ import ArtinConjecture.GaloisFields.Statements.IntegrandMajorant.Statement
 import ArtinConjecture.GaloisFields.AutomorphicForms.Slices.SupportBox
 import ArtinConjecture.GaloisFields.Adeles.IntegrandMajorant.BlockDenominators
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open NumberField Matrix MeasureTheory IsDedekindDomain Filter Topology
 open scoped Classical
 noncomputable section

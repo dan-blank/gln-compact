@@ -463,7 +463,6 @@ lemma single_At {D q N : ℕ} (t : DiamondGroup l q N) {p : Submodule (Ql l) (Fi
   ⟨fun s hs => Pi.single_eq_of_ne hs _, by rwa [Pi.single_eq_same]⟩
 
 section build
-set_option linter.unusedVariables false
 variable {E : Cf l} {q N dd D a : ℕ} {C : Matrix (Fin D) (Fin dd) (PolarisedDeformation.DiamondGroupRing E q N)}
   {R : Matrix (Fin dd) (Fin D) (PolarisedDeformation.DiamondGroupRing E q N)} {X : Type}
 

@@ -2,7 +2,6 @@ import AnabelianGeometry.TeichmullerForms.Hecke.Blocks
 import AnabelianGeometry.TeichmullerForms.Siegel.Basic
 import AnabelianGeometry.TeichmullerForms.Siegel.Theta.Metric
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Hecke

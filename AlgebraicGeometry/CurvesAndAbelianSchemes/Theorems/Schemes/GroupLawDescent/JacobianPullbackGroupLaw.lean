@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_forall_mul_comp_eq_of_isPullback
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry GoodReductionJacobian NeronModelInfra
 
@@ -94,10 +92,8 @@ theorem solution
     rw [hc.mul_comm]
 end S_GoodReductionJacobian_RelativeGroupLaw_exists_forall_mul_comp_eq_of_isPullback
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry GoodReductionJacobian NeronModelInfra
 

@@ -3,8 +3,6 @@ import Functoriality.SmallRank.AutomorphicForms.SmoothCuspForms.TwistsAndNonvani
 import Functoriality.SmallRank.AutomorphicForms.LocalComponents.AdelicTopology
 open NumberField Matrix Filter Topology
 open scoped ContDiff Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.CuspWhittakerInjectivity
 open AutomorphicRepresentationsGL AutomorphicRepresentationsGL.Loc RankinSelbergTheory

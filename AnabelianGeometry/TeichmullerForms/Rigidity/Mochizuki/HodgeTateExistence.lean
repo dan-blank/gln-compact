@@ -1,8 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Rigidity.Mochizuki.CompletedAlgebraicClosure
 import AnabelianGeometry.TeichmullerForms.Rigidity.Mochizuki.Towers
 
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Rigidity.MochizukiProPIsomorphism

@@ -7,7 +7,6 @@ open AdelicSymplecticBasics (Pl)
 open scoped DefiniteUnitaryGroup
 open DefiniteUnitaryGroup (LocalAlgebraAt Spl)
 open scoped SimpleTraceFormula.BoundedConductorFiniteness
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.DivisionAlgebraPoissonSum
 variable {n : ℕ} {E : Type} [Field E] [NumberField E] [IsTotallyComplex E] {B : Type} [DivisionRing B] [Algebra E B]

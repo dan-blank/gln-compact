@@ -4,7 +4,6 @@ open Finset Filter
 noncomputable section
 namespace ArtinGaloisProofs.NewtonPowerSumBound
 set_option maxHeartbeats 800000
-set_option linter.unusedSectionVars false
 
 variable {K : Type} [NormedField K] [CharZero K]
 

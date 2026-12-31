@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.Chains.Cuts.Flags
 import ArtinConjecture.AllFields.Chains.Basic
 import ArtinConjecture.GaloisFields.Statements.TotallyComplexFields.WeightsAndLevels
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 namespace ArtinAllFieldsProofs.EfAuto.CohomologyComparison

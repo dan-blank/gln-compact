@@ -3,7 +3,6 @@ import AnabelianGeometry.ProPReciprocityLaw.ReciprocityAtEveryPrime.Nodes.Galois
 import AnabelianGeometry.ProPReciprocityLaw.ReciprocityAtEveryPrime.Nodes.StableLines.TorelliPowerCommutators
 import AnabelianGeometry.ProPReciprocityLaw.ReciprocityAtEveryPrime.Nodes.PuncturedSurfaceGroups
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Dyadic.Nodes.Lines

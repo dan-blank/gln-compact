@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_exists_completeOrthogonalIdempotents_mul_eq_pow_mul_of_pow_eq_one_of_forall_isUnit_one_sub_pow
 
-set_option autoImplicit false
 
 universe u
 
@@ -137,10 +135,8 @@ theorem solution
   CycDecomp.decomp (Nat.succ_pos N) hd ζ hζ hζu ω hω
 end S_exists_completeOrthogonalIdempotents_mul_eq_pow_mul_of_pow_eq_one_of_forall_isUnit_one_sub_pow
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

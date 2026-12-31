@@ -1,6 +1,5 @@
 import Functoriality.SmallRank.HeckeAlgebras.CongruenceInterpolation.Congruence
 import Functoriality.SmallRank.AutomorphicForms.DefiniteUnitary.IrreducibleConstituents
-set_option linter.unusedSectionVars false
 namespace AutomorphyLifting
 section
 open scoped Matrix Classical NumberField
@@ -189,12 +188,10 @@ theorem cong (hFm : T.FormsFiniteFreeBaseChange) (hSD : TaylorWilesLevels.SplitD
   exact (sub_eq_zero.1 hy).symm
 end LR
 end
-section
 namespace LR
 open _root_.TameTaylorWilesSystems
 theorem congruence_of_formsFreeBaseChange₂ (hFm : T.FormsFiniteFreeBaseChange) : T.Cong := cong hFm TaylorWilesLevels.splitDense
 end LR
-end
 section
 open scoped Matrix Classical NumberField
 open IsDedekindDomain IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing

@@ -4,7 +4,6 @@ import ArtinConjecture.AllFieldsProofs.DeformationComponents.TamePoints.PowerOfT
 import ArtinConjecture.AllFieldsProofs.DeformationComponents.TamePoints.PointField
 import ArtinConjecture.AllFieldsProofs.DeformationComponents.TamePoints.PointLift
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.ResiduallyTrivialTowers
 open ArtinAllFieldsProofs.CrystallinePath ArtinAllFields.EF ArtinAllFields.EF.EveryFieldAutomorphy ArtinSoluble ArtinSoluble.L ArtinAllFields.Gal

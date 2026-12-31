@@ -2,7 +2,6 @@ import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CommutativeAlgebra.PatchingSystem
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Depth.KrullAssociatedPrimeBound
-section
 namespace FermatProofs.S_Module_depth_quotient_eq_depth
 
 open IsLocalRing RingTheory
@@ -127,4 +126,3 @@ theorem _root_.Module.depth_quotient_eq_depth
   DepthRegularRingsAndInertia.Module.depth_quotient_eq_depth I N
 end S_Module_depth_quotient_eq_depth
 end FermatProofs
-end

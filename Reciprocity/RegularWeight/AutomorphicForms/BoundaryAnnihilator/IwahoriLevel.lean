@@ -27,8 +27,6 @@ open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent I
 open ArithmeticGroupCohomology (IsLev Level IsTorsionFreeLevel)
 open IntegralDuality (Hcs InteriorCohomology unitaryIsotropicSubspaces)
 open Classicality (IwahoriHeckeIdentityData scQ cfT offDiagonalThetaProduct ApH scaledHeckeEigenvalues)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicCohomology
 namespace IwahoriHyperspecialStatements
@@ -112,8 +110,6 @@ open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent I
 open ArithmeticGroupCohomology (IsLev Level IsTorsionFreeLevel)
 open IntegralDuality (Hcs InteriorCohomology unitaryIsotropicSubspaces)
 open Classicality (IwahoriHeckeIdentityData scQ cfT offDiagonalThetaProduct ApH scaledHeckeEigenvalues)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicCohomology
 namespace IwahoriHyperspecialStatements
@@ -222,8 +218,6 @@ open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent I
 open ArithmeticGroupCohomology (IsLev Level IsTorsionFreeLevel)
 open IntegralDuality (Hcs InteriorCohomology unitaryIsotropicSubspaces)
 open Classicality (IwahoriHeckeIdentityData scQ cfT offDiagonalThetaProduct ApH scaledHeckeEigenvalues)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicCohomology
 namespace HyperspecialHeckeStatements
@@ -304,8 +298,6 @@ open CharactersWithLocalConditions (Fld)
 open AutomorphyLiftingStatement (Ol Ql)
 open ArithmeticGroupCohomology (Level)
 open Classicality (IwahoriHeckeIdentityData scQ cfT)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace ScaledHeckeGenerators
@@ -384,8 +376,6 @@ open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂)
 open ArithmeticGroupCohomology (Level)
 open Classicality (IwahoriHeckeIdentityData scQ cfT)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace IwahoriOperatorCommutation
@@ -434,8 +424,6 @@ open AutomorphyLiftingStatement (Ol Ql)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂)
 open ArithmeticGroupCohomology (Level)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace HyperspecialHeckeCommutation
@@ -536,8 +524,6 @@ open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent I
 open ArithmeticGroupCohomology (IsLev Level IsTorsionFreeLevel)
 open IntegralDuality (Hcs InteriorCohomology unitaryIsotropicSubspaces)
 open Classicality (IwahoriHeckeIdentityData scQ cfT offDiagonalThetaProduct ApH scaledHeckeEigenvalues)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicCohomology
 namespace HyperspecialModuleStatements
@@ -638,8 +624,6 @@ open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent I
 open ArithmeticGroupCohomology (IsLev Level IsTorsionFreeLevel)
 open IntegralDuality (Hcs InteriorCohomology unitaryIsotropicSubspaces)
 open Classicality (IwahoriHeckeIdentityData scQ cfT offDiagonalThetaProduct ApH scaledHeckeEigenvalues)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped TensorProduct
 namespace AutomorphicCohomology
@@ -757,8 +741,6 @@ open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent I
 open ArithmeticGroupCohomology (IsLev Level IsTorsionFreeLevel)
 open IntegralDuality (Hcs InteriorCohomology unitaryIsotropicSubspaces)
 open Classicality (IwahoriHeckeIdentityData scQ cfT offDiagonalThetaProduct ApH scaledHeckeEigenvalues)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped TensorProduct
 namespace AutomorphicCohomology
@@ -821,7 +803,6 @@ open CharactersWithLocalConditions (Fld)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (rationalToAdelicUnitary₂ unitaryProductLevel₂)
 open ArithmeticGroupCohomology (IsLev IsTorsionFreeLevel)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicCohomology
 namespace HyperspecialLevelAdmissible
@@ -872,8 +853,6 @@ open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent I
 open ArithmeticGroupCohomology (IsLev Level IsTorsionFreeLevel)
 open IntegralDuality (Hcs InteriorCohomology unitaryIsotropicSubspaces)
 open Classicality (IwahoriHeckeIdentityData scQ cfT offDiagonalThetaProduct ApH scaledHeckeEigenvalues)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicCohomology
 namespace ComplexEvaluationCore
@@ -1206,8 +1185,6 @@ open scoped Classical
 open AutomorphicComparison (Rp GLv)
 open AutomorphyLiftingStatement (Ol Ql)
 open Classicality (scQ)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace HeckeActionBaseChange
@@ -1294,8 +1271,6 @@ open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂)
 open ArithmeticGroupCohomology (Level)
 open Classicality (IwahoriHeckeIdentityData scQ cfT)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace EigenvaluesAwayFromPlace
@@ -1360,8 +1335,6 @@ open CharactersWithLocalConditions (Fld)
 open AutomorphyLiftingStatement (Ol Ql)
 open IwahoriModel (Rank)
 open Classicality (IwahoriHeckeIdentityData scQ cfT)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace EigenvaluesAtIwahoriPlace
@@ -1416,8 +1389,6 @@ open AutomorphyLiftingStatement (Ol Ql)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂)
 open ArithmeticGroupCohomology (Level)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace HyperspecialEigensystem
@@ -1513,7 +1484,6 @@ open NormFunctor (LvJ levelAwayFromPrime opS IsHyperspecialOutsideLevel IwahoriP
 open Classicality Classicality.T
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace HypercohomologyNormStatements
@@ -1591,7 +1561,6 @@ noncomputable section
 namespace AutomorphicCohomology
 namespace EigenvalueNormEstimate
 open Classicality ChangeOfWeight InvariantLatticeNorm
-set_option linter.unusedVariables false
 section
 variable {A Γ 𝒢 σ : Type} [CommRing A] [Group Γ] [Group 𝒢] (P : HeckeMonoidDatum Γ 𝒢 σ) (a : FiniteCoefficientModule A P.Δ)
 theorem C_smul_val {R' : Type} [CommRing R'] (F : ModuleCat.{0} A ⥤ Rep.{0} R' Γ) (r : R') (f : Ind P F a) (g : 𝒢) :
@@ -1650,7 +1619,6 @@ noncomputable section
 namespace AutomorphicCohomology
 namespace EigenvalueNormBound₂
 open Classicality Classicality.T ChangeOfWeight
-set_option linter.unusedVariables false
 theorem normBd_holds : HypercohomologyNormStatements.NormBd := by
   intro L _ _ m l q h _ U Λ 𝒬 Jl S ix O A 𝒢 σ _ _ _ _ J η c Pk P jp hm hGL hJ hAt hη hl n a hn j y hE x
   exact CochainAnnihilationTransfer.hcTr (bdG L m) IntegralDuality.InvariantDownwardFamily.emp (EigenvalueNormEstimate.uI P a Pk.hD n) (EigenvalueNormEstimate.inducedMap_equivariant P a Pk.hD n)

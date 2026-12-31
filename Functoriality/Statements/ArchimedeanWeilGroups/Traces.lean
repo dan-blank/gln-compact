@@ -3,7 +3,6 @@ import Functoriality.SmallRank.ClassFieldTheory.HeckeCharacters.Parameters
 section
 open NumberField Matrix Complex
 open scoped Quaternion Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArchimedeanWeilGroup.ParameterTraces₂
 open AutomorphicRepresentationsGL (restrictRealParameterToComplex weilInductionComplexReal)
@@ -174,7 +173,6 @@ end
 section
 open NumberField Matrix Complex
 open scoped Quaternion Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArchimedeanWeilGroup.ParameterTraces
 open AutomorphicRepresentationsGL (restrictRealParameterToComplex weilInductionComplexReal)

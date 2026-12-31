@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.NumberFields.MarkedLimitPrimes.LocalData
 import ArtinConjecture.GaloisFields.NumberFields.MarkedLimitPrimes.ResidueDegree
 import ArtinConjecture.GaloisFields.Statements.FamilyModels.ModelFromMarkedPrimes
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 noncomputable section
 open ArtinSoluble ArtinSoluble.Main Filter NumberField
 open scoped Pointwise

@@ -1,11 +1,9 @@
 import ArtinConjecture.AllFieldsProofs.RankInduction.Linking.GaloisRepresentation
 import ArtinConjecture.SolubleLayers.SelmerGroups.Cochains.Continuity
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.CrossModuleInvariants
 open ArtinAllFieldsProofs.TwoBlockLinking ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.RankInduction₂ ArtinAllFields.Gal ArtinAllFields.Gal.Det ArtinSoluble ArtinSoluble.CA Matrix
-set_option linter.unusedSimpArgs false
 
 variable {n : ℕ} {C : Cut n} {k : Type} [Field k]
 

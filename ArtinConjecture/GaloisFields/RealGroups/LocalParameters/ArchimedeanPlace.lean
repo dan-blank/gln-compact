@@ -8,10 +8,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open UnitaryBaseChange.FlathDecompositionLemmas UnitaryBaseChange.SP
 open scoped ArtinGalois.ArchimedeanStandardDatum
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace ArtinGaloisProofs.ArchimedeanPlaceParameters
 attribute [local instance] ArtinGalois.ArchimedeanStandardDatum.loI

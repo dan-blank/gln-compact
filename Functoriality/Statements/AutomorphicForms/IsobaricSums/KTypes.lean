@@ -4,7 +4,6 @@ import Functoriality.SmallRank.AutomorphicForms.FlathNumberField.Main
 import Functoriality.SmallRank.Adeles.AdelicGroups.ProductMeasures
 open NumberField IsDedekindDomain MeasureTheory Matrix Complex Filter Topology
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace IsobaricSumTheory
 namespace ExistsKTypeSpace

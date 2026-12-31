@@ -62,7 +62,6 @@ end Binom
 
 
 section Main
-set_option linter.unusedSectionVars false
 variable {K : Type*} [Field K] [IsAlgClosed K] [CharZero K] [DecidableEq K] {m : ℕ}
 
 theorem charpoly_dvd_prod_roots_pow (A : Matrix (Fin m) (Fin m) K) :

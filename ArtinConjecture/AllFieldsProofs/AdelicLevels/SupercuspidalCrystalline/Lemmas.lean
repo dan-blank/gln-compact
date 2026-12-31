@@ -4,7 +4,6 @@ import ArtinConjecture.GaloisFields.GaloisRepresentations.BasePoint.PlacesAboveP
 import Reciprocity.RegularWeight.GaloisRepresentations.LocalData.Transport
 import Reciprocity.RegularWeight.GaloisRepresentations.LocalGlobal.WeilGroupEmbedding
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.SupercuspidalMonodromyVanishing
 open ArtinSoluble ArtinSoluble.L NumberField ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.EveryFieldAutomorphy

@@ -130,7 +130,6 @@ theorem finite_intermediate_subgroups (k N : Fld) (P : Ideal Zb) [FiniteDimensio
 
 end Classicality.KummerFinitenessOpenSubgroups
 end
-section
 
 namespace Classicality.KummerFinitenessPrimeIndex
 
@@ -171,7 +170,6 @@ theorem card_lt_ne {Δ : Type} [Group Δ] [Finite Δ] (M : Subgroup Δ) (h : M �
   nlinarith
 
 end Classicality.KummerFinitenessPrimeIndex
-end
 section
 
 open CharactersWithLocalConditions AutomorphyLiftingStatement Classicality.KummerFinitenessHom Classicality.KummerFinitenessOpenSubgroups Classicality.KummerFinitenessPrimeIndex Classicality.KummerFinitenessCyclicSolvable
@@ -291,7 +289,6 @@ theorem claim_succ (hc : CycFin) (hs : Solv) (n : ℕ) (ih : Claim n) : Claim (n
 
 end Classicality.KummerFinitenessInductionStep
 end
-section
 
 namespace Classicality.KummerFinitenessCyclicGenerator
 
@@ -343,7 +340,6 @@ theorem cyc_gen {Γ : Type} [Group Γ] {H U : Subgroup Γ} (hn : ∀ g ∈ H, �
       inv_mul_cancel]
 
 end Classicality.KummerFinitenessCyclicGenerator
-end
 section
 
 open CharactersWithLocalConditions AutomorphyLiftingStatement Classicality.KummerFinitenessCyclicSolvable Classicality.KummerFinitenessOpenSubgroups Classicality.KummerFinitenessCyclicGenerator
@@ -473,7 +469,6 @@ section
 open CharactersWithLocalConditions AutomorphyLiftingStatement
 open scoped Matrix Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace PadicIntegerLattice
@@ -568,7 +563,6 @@ section
 open CharactersWithLocalConditions AutomorphyLiftingStatement
 open scoped Matrix Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace UltralimitFiniteExtension
@@ -649,7 +643,6 @@ theorem uLimFin_holds : T.ULimFin := by
 end Classicality
 end
 end
-section
 
 namespace Classicality
 theorem uLim_holds (hT : WeightedShifting.TaylorZ) (hL : T.LocFin) (h3 : T.ULimInt) (h4 : T.ULimLoc) : T.GaloisUltralimitExists := by
@@ -664,7 +657,6 @@ theorem uLim_holds (hT : WeightedShifting.TaylorZ) (hL : T.LocFin) (h3 : T.ULimI
   exact ⟨r, hS, hss, htr, hR, hRl⟩
 end Classicality
 
-end
 section
 
 open CharactersWithLocalConditions

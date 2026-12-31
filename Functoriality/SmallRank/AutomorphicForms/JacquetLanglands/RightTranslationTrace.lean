@@ -16,7 +16,6 @@ open MeasureTheory Filter Matrix NumberField Topology
 open SimpleTraceFormula (cv IsTwoSidedHaarMeasure LG IsLocallyConstantCompactSupport₂ cp BiInv doubleCosetIndicator₄ opR trR IsOp)
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands
 namespace RightTranslationTrace
@@ -184,7 +183,6 @@ open SimpleTraceFormula (cv adj LG IsTwoSidedHaarMeasure IsLocallyConstantCompac
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA RP FiniteAdeles₄ rationalToAdelicGL₄ jR)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.RightTranslationTraceIdentity
 section trf
@@ -368,7 +366,6 @@ open SimpleTraceFormula (cv adj LG IsTwoSidedHaarMeasure IsLocallyConstantCompac
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA RP FiniteAdeles₄ rationalToAdelicGL₄ jR)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.RightTranslationTraceIdentity
 variable {F : Type} [Field F] [NumberField F]
@@ -498,7 +495,6 @@ open scoped NumberField Classical
 open NumberField IsDedekindDomain Filter
 open AdelicSymplecticBasics (Pl Fv toV)
 open AutomorphicRepresentationsGL (RP reE)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.SpectralTestFunctions
 variable {F : Type} [Field F] [NumberField F]
@@ -605,7 +601,6 @@ open scoped NumberField Classical
 open NumberField IsDedekindDomain Filter Polynomial
 open AdelicSymplecticBasics (Pl Fv toV)
 open AutomorphicRepresentationsGL (RP CP reE)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.SpectralTestFunctions
 variable {F : Type} [Field F] [NumberField F]
@@ -704,7 +699,6 @@ open MeasureTheory Filter Matrix NumberField Topology Polynomial
 open SimpleTraceFormula (cv IsTwoSidedHaarMeasure LG IsLocallyConstantCompactSupport₂ cp BiInv doubleCosetIndicator₄ opR trR IsOp)
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands
 namespace RightTranslationTrace
@@ -844,7 +838,6 @@ open MeasureTheory Filter Matrix NumberField Topology Polynomial
 open SimpleTraceFormula (cv IsTwoSidedHaarMeasure LG IsLocallyConstantCompactSupport₂ cp BiInv doubleCosetIndicator₄ opR trR IsOp)
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands
 namespace RightTranslationTrace
@@ -940,7 +933,6 @@ open MeasureTheory Filter Matrix NumberField Topology Polynomial
 open SimpleTraceFormula (cv IsTwoSidedHaarMeasure LG IsLocallyConstantCompactSupport₂ cp BiInv doubleCosetIndicator₄ opR trR IsOp)
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands
 namespace RightTranslationTrace
@@ -1045,7 +1037,6 @@ open scoped ComplexConjugate Classical ENNReal SimpleTraceFormula InnerProductSp
 open MeasureTheory Filter Matrix Complex NumberField
 open SimpleTraceFormula (cv adj IsTwoSidedHaarMeasure LG HasTr IsLocallyConstantCompactSupport₂ Op BiInv doubleCosetIndicator₄)
 open AutomorphicRepresentationsGL (GA RP CP FiniteAdeles₄ jR)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.S10
 section hilb
@@ -1120,7 +1111,6 @@ section
 open scoped ComplexConjugate Classical ENNReal SimpleTraceFormula
 open MeasureTheory Filter Matrix Complex
 open SimpleTraceFormula (cv adj IsTwoSidedHaarMeasure LG)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.S10
 section gr
@@ -1202,7 +1192,6 @@ open scoped ComplexConjugate Classical ENNReal SimpleTraceFormula
 open MeasureTheory Filter Matrix Complex NumberField
 open SimpleTraceFormula (cv adj IsTwoSidedHaarMeasure LG IsLocallyConstantCompactSupport₂ Op BiInv LC AdelicUnipotentRadicals)
 open AutomorphicRepresentationsGL (GA RP jR)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.S10
 theorem RR.cc {μ : Measure RealGL2} {E : RealGL2 → ℂ} {f : Bool → RealGL2 → ℂ} (h : RR μ E f) (b : Bool) : IsContinuousCompactSupport₈ (f b) := by
@@ -1284,7 +1273,6 @@ open scoped ComplexConjugate Classical ENNReal SimpleTraceFormula
 open MeasureTheory Filter Matrix Complex NumberField
 open SimpleTraceFormula (cv adj IsTwoSidedHaarMeasure LG IsLocallyConstantCompactSupport₂ Op BiInv LC AdelicUnipotentRadicals)
 open AutomorphicRepresentationsGL (GA RP jR)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.S10
 section defs
@@ -1392,7 +1380,6 @@ open scoped ComplexConjugate Classical ENNReal SimpleTraceFormula
 open MeasureTheory Filter Matrix Complex NumberField
 open SimpleTraceFormula (cv adj IsTwoSidedHaarMeasure LG IsLocallyConstantCompactSupport₂ Op BiInv LC AdelicUnipotentRadicals)
 open AutomorphicRepresentationsGL (GA RP jR)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.S10
 section lin
@@ -1506,7 +1493,6 @@ open scoped ComplexConjugate Classical ENNReal SimpleTraceFormula
 open MeasureTheory Filter Matrix Complex NumberField
 open SimpleTraceFormula (cv adj IsTwoSidedHaarMeasure LG IsLocallyConstantCompactSupport₂ Op BiInv LC AdelicUnipotentRadicals HasTr)
 open AutomorphicRepresentationsGL (GA RP jR)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.S10
 section alg
@@ -1664,7 +1650,6 @@ open MeasureTheory Filter Matrix NumberField Topology Polynomial
 open SimpleTraceFormula (cv IsTwoSidedHaarMeasure LG IsLocallyConstantCompactSupport₂ cp BiInv doubleCosetIndicator₄ opR trR IsOp)
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands
 namespace RightTranslationTrace
@@ -1749,7 +1734,6 @@ open MeasureTheory Filter Matrix NumberField Topology Polynomial
 open SimpleTraceFormula (cv IsTwoSidedHaarMeasure LG IsLocallyConstantCompactSupport₂ cp BiInv doubleCosetIndicator₄ opR trR IsOp)
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands
 namespace RightTranslationTrace
@@ -1857,7 +1841,6 @@ open MeasureTheory Filter Matrix NumberField Topology Polynomial
 open SimpleTraceFormula (cv IsTwoSidedHaarMeasure LG IsLocallyConstantCompactSupport₂ cp BiInv doubleCosetIndicator₄ opR trR IsOp)
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands
 open RightTranslationTrace

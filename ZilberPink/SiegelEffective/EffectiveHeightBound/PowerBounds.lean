@@ -1,5 +1,4 @@
 import ZilberPink.SiegelEffective.EffectiveHeightGeometry.ScaleBounds
-set_option autoImplicit false
 namespace SiegelEffective
 open SiegelZilberPink
 

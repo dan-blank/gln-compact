@@ -1,6 +1,5 @@
 import AnabelianGeometry.CoveringTowers.Exact.Operators.Coefficients
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower.Exact.Operators
 

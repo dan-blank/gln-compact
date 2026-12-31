@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.SubfunctorBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_RelPicard_isPullback_baseChangeSnd
 
-set_option autoImplicit false
 
 universe u
 
@@ -19,10 +17,8 @@ theorem solution
   exact IsPullback.of_hasPullback c t'
 end S_AlgebraicGeometry_RelPicard_isPullback_baseChangeSnd
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

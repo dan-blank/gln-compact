@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.Statements.Slices.LocalSlicePieces
 set_option autoImplicit false
 open NumberField MeasureTheory Filter Topology
 open scoped Classical RestrictedProduct
-set_option linter.style.haveILetI false
 noncomputable section
 namespace ArtinGaloisProofs.SliceDerivativeRegularity
 open ArtinGalois.AdelicMeasuresSpectralDensities

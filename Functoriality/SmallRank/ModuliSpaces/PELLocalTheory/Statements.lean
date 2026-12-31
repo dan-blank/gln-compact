@@ -215,7 +215,6 @@ def LangSemilinearFixedBasis₂ : Prop := ∀ (κ : Type) [Field κ] [IsAlgClose
 end MiddleDegreeVanishing
 end
 end
-section
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace DerivationCotangentSquare
@@ -371,8 +370,6 @@ theorem le_sq_of_der (t : A →ₐ[κ] κ) [Module.Finite κ A] (h : ∀ φ, IsD
 end DerivationCotangentSquare
 end MiddleDegreeVanishing
 end
-end
-section
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace CotangentRankSurjectivity
@@ -590,10 +587,8 @@ theorem surj_of_epi {B : Type} [CommRing B] [Algebra κ B] [Module.Finite κ B] 
 end CotangentRankSurjectivity
 end MiddleDegreeVanishing
 end
-end
 section
 open scoped TensorProduct
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace DerivedPatching
 def TanLow : Prop := ∀ (κ : Type) [Field κ] (p g n r : ℕ) (X : UnitaryShimuraModels.AbS κ g) (d : X.Lie) (S : MiddleDegreeVanishing.PointSubfunctor₂ X) (b : Fin r → d.V),

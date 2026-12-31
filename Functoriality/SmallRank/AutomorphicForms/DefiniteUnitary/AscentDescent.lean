@@ -13,7 +13,6 @@ open UnitaryTraceFormula.SplitPlaceFrame (pG jG)
 open UnitaryTraceFormula.SmallMatrixCongruences (exists_local_eigenvector pG_jG_eq_one_of_ne jG_mem_U1)
 open UnitaryTraceFormula.UnitaryOrbitalIntegral (U1 mem_U1)
 open UnitaryBaseChange (IsIrreducibleSubrepresentation)
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace AutomorphyLifting.U
@@ -132,7 +131,6 @@ open UnitaryTraceFormula.SplitPlaceFrame (pG jG)
 open UnitaryTraceFormula.SmallMatrixCongruences (exists_local_eigenvector pG_jG_eq_one_of_ne jG_mem_U1)
 open UnitaryTraceFormula.UnitaryOrbitalIntegral (U1 mem_U1)
 open UnitaryBaseChange (IsIrreducibleSubrepresentation)
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace AutomorphyLifting.U

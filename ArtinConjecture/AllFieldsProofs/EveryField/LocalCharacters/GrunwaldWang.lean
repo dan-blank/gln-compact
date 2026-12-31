@@ -1,7 +1,6 @@
 import ArtinConjecture.SolubleLayers.SelmerGroups.LimitFields.Main
 import ArtinConjecture.AllFieldsProofs.EveryField.GrunwaldWang.Main
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFields.EF.EveryFieldAutomorphy.GaloisApproximation.FirstOrderClasses
 open ArtinSoluble

@@ -447,7 +447,6 @@ end
 section
 
 open ArithmeticGroupCohomology DerivedPatching.PrimaryPartComplex MvPolynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace DerivedPatching.UniversalCoefficients
 variable {R K I 𝒢 Γ : Type} [CommRing R] [IsDomain R] [IsPrincipalIdealRing R] [Field K] [Algebra R K] [Group 𝒢] [Group Γ]
@@ -527,7 +526,6 @@ end
 section
 
 open ArithmeticGroupCohomology DerivedPatching.PrimaryPartComplex DerivedPatching.UniversalCoefficients CategoryTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace DerivedPatching.CohomologyCoefficientDuality
 
@@ -608,7 +606,6 @@ end
 section
 
 open ArithmeticGroupCohomology DerivedPatching.PrimaryPartComplex MvPolynomial CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing LocalLiftingRing.A PolarisedDeformation.ca1 PolarisedDeformation.ca2
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace DerivedPatching.UniversalCoefficients
 variable {R K I 𝒢 Γ : Type} [CommRing R] [IsDomain R] [IsPrincipalIdealRing R] [Field K] [Algebra R K] [Group 𝒢] [Group Γ]

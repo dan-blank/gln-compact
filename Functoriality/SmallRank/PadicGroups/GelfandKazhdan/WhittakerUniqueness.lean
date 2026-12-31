@@ -2,7 +2,6 @@ import Functoriality.SmallRank.PadicGroups.GelfandKazhdan.BesselSupport
 import Functoriality.SmallRank.Assembly.AnalyticHypotheses.Statement
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalHarmonicAnalysis.GelfandKazhdan
 open SymplecticTransfer SymplecticTransfer.G1 AdelicSymplecticBasics WhittakerFunctionals
@@ -53,8 +52,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.FourierJacobiUniqueness
 open SymplecticTransfer SymplecticTransfer.G1 SymplecticTransfer.G2 SymplecticTransfer.G4 AdelicSymplecticBasics WhittakerFunctionals GelfandKazhdan

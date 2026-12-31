@@ -523,8 +523,6 @@ theorem corLoc_of (hJ : HeckeCorrespondenceExists₃) (hC : HeckeCorrIntegralPoi
 end MiddleDegreeVanishing.HeckeCorrespondence
 end
 end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 section
@@ -623,5 +621,4 @@ theorem PolarizationRootDatum.isLevelImageBy_toInfiniteLevelPoint {u : NaiveModu
 end SG.Lvc.PolarizationRootMarking
 end
 end MiddleDegreeVanishing
-end
 end

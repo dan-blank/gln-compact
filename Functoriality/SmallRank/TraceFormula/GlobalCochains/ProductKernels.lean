@@ -1,8 +1,6 @@
 import Functoriality.SmallRank.TraceFormula.SpectralSeparation.ProductTestFunctions
 open scoped Topology InnerProductSpace ComplexConjugate ENNReal
 open MeasureTheory Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.ProductIntegratedOperator
 open SimpleTraceFormula SimpleTraceFormula.SimpleTraceFormulaKernel SimpleTraceFormula.TensorTestFunction LocalHarmonicAnalysis

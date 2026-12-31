@@ -10,8 +10,6 @@ import Functoriality.SmallRank.TraceFormula.UnitaryComparison.Statement
 import Functoriality.SmallRank.RealGroups.PrincipalSeries.FiniteVectors
 section
 open Matrix Set Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.S.BlockUnipotentRadical
 open LocalHarmonicAnalysis.FlathNumberField
@@ -102,8 +100,6 @@ end
 end
 section
 open Matrix Set Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.S.BlockUnipotentRadical
 open LocalHarmonicAnalysis.FlathNumberField
@@ -230,8 +226,6 @@ end
 end
 section
 open Matrix Set Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.S.BlockUnipotentRadical
 open LocalHarmonicAnalysis.FlathNumberField EisensteinContinuation.K UnitaryConverseTheorem.A
@@ -369,8 +363,6 @@ end
 end
 section
 open Matrix Set Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.S.BlockUnipotentRadical
 open LocalHarmonicAnalysis.FlathNumberField EisensteinContinuation.K UnitaryConverseTheorem.A
@@ -495,8 +487,6 @@ end
 end
 section
 open Filter Topology Asymptotics
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.S.BorelEquivariantFunctions
 variable {ψ : ℝ → ℂ} {C r : ℝ}
@@ -617,8 +607,6 @@ section
 open NumberField MeasureTheory Matrix Filter Topology
 open AdelicSymplecticBasics (Pl)
 open AutomorphicComparison (GLv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.S.BlockUnipotentRadical
 open LocalHarmonicAnalysis.FlathNumberField (AdeleRingProduct jG tG jG_tG_eq_self tG_jG_eq_self isClosedEmbedding_jG)
@@ -767,8 +755,6 @@ section
 open NumberField MeasureTheory Matrix Filter Topology
 open AdelicSymplecticBasics (Pl)
 open AutomorphicComparison (GLv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.S.BlockUnipotentRadical
 open LocalHarmonicAnalysis.FlathNumberField (AdeleRingProduct ArchimedeanCompletionProduct jG tG jG_tG_eq_self tG_jG_eq_self isClosedEmbedding_jG ComapUnipotentRadical)
@@ -857,8 +843,6 @@ section
 open NumberField MeasureTheory Matrix Filter Topology
 open AdelicSymplecticBasics (Pl)
 open AutomorphicComparison (GLv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.S.BlockUnipotentRadical
 open LocalHarmonicAnalysis.FlathNumberField (AdeleRingProduct ArchimedeanCompletionProduct jG tG jG_tG_eq_self tG_jG_eq_self isClosedEmbedding_jG ComapUnipotentRadical)
@@ -961,8 +945,6 @@ section
 open NumberField MeasureTheory Matrix Filter Topology
 open AdelicSymplecticBasics (Pl)
 open AutomorphicComparison (GLv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.S.BlockUnipotentRadical
 open LocalHarmonicAnalysis.FlathNumberField (AdeleRingProduct ArchimedeanCompletionProduct jG tG jG_tG_eq_self tG_jG_eq_self isClosedEmbedding_jG ComapUnipotentRadical)
@@ -1149,8 +1131,6 @@ section
 open NumberField MeasureTheory Matrix Filter Topology
 open AdelicSymplecticBasics (Pl)
 open AutomorphicComparison (GLv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.S.BlockUnipotentRadical
 open LocalHarmonicAnalysis.FlathNumberField (AdeleRingProduct ArchimedeanCompletionProduct jG tG jG_tG_eq_self tG_jG_eq_self isClosedEmbedding_jG ComapUnipotentRadical)
@@ -1281,8 +1261,6 @@ section
 open NumberField MeasureTheory Matrix Filter Topology
 open AdelicSymplecticBasics (Pl)
 open AutomorphicComparison (GLv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.S.BlockUnipotentRadical
 open LocalHarmonicAnalysis.FlathNumberField (AdeleRingProduct ArchimedeanCompletionProduct jG tG jG_tG_eq_self tG_jG_eq_self isClosedEmbedding_jG ComapUnipotentRadical matL d1 dL pF)
@@ -1351,8 +1329,6 @@ end
 end
 section
 open NumberField MeasureTheory Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.S
 theorem constantTermEquivariant_holds : ConstantTermEquivariant := fun K _ n J F lam l ρ R ν E H hcb hb =>
@@ -1369,8 +1345,6 @@ end
 end
 section
 open NumberField Matrix Filter Topology Asymptotics
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.S.BorelEquivariantFunctions
 open LocalHarmonicAnalysis.FlathNumberField (AdeleRingProduct ArchimedeanCompletionProduct jG tG jG_tG_eq_self tG_jG_eq_self isClosedEmbedding_jG matL d1 dL pF)
@@ -1477,8 +1451,6 @@ end
 end
 section
 open NumberField Matrix Filter Topology Asymptotics
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.S.BorelEquivariantFunctions
 open LocalHarmonicAnalysis.FlathNumberField (AdeleRingProduct ArchimedeanCompletionProduct jG tG jG_tG_eq_self tG_jG_eq_self isClosedEmbedding_jG matL d1 dL pF)

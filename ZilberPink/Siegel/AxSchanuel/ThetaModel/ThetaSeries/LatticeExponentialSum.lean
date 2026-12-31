@@ -1,6 +1,5 @@
 import Mathlib
 
-set_option autoImplicit false
 noncomputable section
 namespace SiegelZilberPink.AxSchanuelOnArc.LatticeExpSum
 open Matrix

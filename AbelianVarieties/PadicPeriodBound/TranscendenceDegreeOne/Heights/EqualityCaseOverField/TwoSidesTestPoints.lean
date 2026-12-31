@@ -12,7 +12,6 @@ open AbcFoundations HCone HeightLimitLattices HeightLimitLattices.Gr HeightLimit
 open JetModuleSystems.Vl hiding ex
 open MumfordTateTateForms.N (mx Tri)
 open JetModuleSystems.S (one)
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 attribute [-instance] CStarMatrix.instHMulOfFintypeOfMulOfAddCommMonoid
 open MumfordTateTateForms.LU MumfordTateTateForms.LG Cx Rc

@@ -3,7 +3,6 @@ import Reciprocity.RegularWeight.ModuliSpaces.IwahoriModel.GaloisRingAutomorphis
 import Reciprocity.RegularWeight.ModuliSpaces.IwahoriModel.ModelsOverTrait
 import Reciprocity.RegularWeight.ModuliSpaces.IwahoriModel.Defs
 section
-set_option linter.unusedSectionVars false
 open Polynomial
 noncomputable section
 namespace IwahoriModel.PointLiftGluing
@@ -58,7 +57,6 @@ end IwahoriModel.PointLiftGluing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup NumberField IsDedekindDomain IsLocalRing
 open IwahoriModel (Rank)
 noncomputable section
@@ -147,7 +145,6 @@ end IwahoriModel.PointLiftGluing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup NumberField IsDedekindDomain
 open IwahoriModel (Rank)
 noncomputable section

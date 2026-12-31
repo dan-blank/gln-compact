@@ -1,7 +1,6 @@
 import AnabelianGeometry.CoveringTowers.Exact.Span.Main
 import AnabelianGeometry.CoveringTowers.Exact.Translation.Algebra
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower.Exact
 

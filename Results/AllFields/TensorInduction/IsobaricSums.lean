@@ -2,7 +2,6 @@ import Results.AllFields.TensorInduction.Character
 import Results.AllFields.LHomomorphisms.Examples
 import Results.Clauses.GaloisRepresentations.LGroup.CliffordTheory
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Matrix Complex Kronecker

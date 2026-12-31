@@ -1,7 +1,6 @@
 import Results.Clauses.Motives.Correspondences.GeometricSteps
 import Mathlib.AlgebraicGeometry.ZariskisMainTheorem
 
-set_option autoImplicit false
 
 noncomputable section
 

@@ -2,7 +2,6 @@ import AnabelianGeometry.TeichmullerForms.Moduli.Reduction.Stable
 import AnabelianGeometry.TeichmullerForms.Moduli.Reduction.Lift
 import AnabelianGeometry.TeichmullerForms.Moduli.Reduction.GoodReduction
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Moduli.GaloisCurve

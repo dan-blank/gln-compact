@@ -85,7 +85,6 @@ theorem exists_correspondence_pushforward_transfer {i j X} (cx : Cv X ∅) (l : 
     exact ((β t).symm_apply_eq.2 (q _)).symm.trans (congrArg (α <| t.out.1 ·) ((o _).trans (congrArg (x.1 <| t.out.1.symm ·) (α.symm_apply_apply z))))
   exact ⟨((c : ℚ_[p]) / (∑ t, d t : ℕ)) • T, Submodule.smul_mem _ _ (Submodule.subset_span ⟨⟨i, j, α, N, f, hf⟩, fun v => ⟨t1 v, fun u => (t2 v u).trans (finsum_eq_sum_of_fintype _).symm⟩⟩), fun v => ⟨fun n o => smul_eq_zero_of_right (_ : ℚ_[p]) (t1 v n o),
     congrArg Subtype.val (map_div_smul_eq_of_nsmul_eq (b _) (.proj j ∘ₗ T) ((tr U).comp ((b X).comp (R ∘ₗ .proj i).toAddMonoidHom)) (fun o => d0 1 (Finset.sum_eq_zero_iff.1 o 1 (Finset.mem_univ _))) (fun v => Subtype.ext (key v)) v)⟩⟩
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option synthInstance.maxHeartbeats 400000 in
 attribute [local instance 1000] DivisionSemiring.toSemiring covariant_swap_mul_of_covariant_mul covariant_swap_add_of_covariant_add contravariant_swap_mul_of_contravariant_mul contravariant_swap_add_of_contravariant_add in

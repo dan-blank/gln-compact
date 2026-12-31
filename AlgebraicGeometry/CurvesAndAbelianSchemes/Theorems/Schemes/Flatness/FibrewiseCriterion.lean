@@ -1,8 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Flatness.ResidueFibrewiseCriterion
-section
 namespace FermatProofs.S_AlgebraicGeometry_flat_of_locallyOfFinitePresentation_of_forall_flat_pullback_snd_fibre
 
-set_option autoImplicit false
 
 universe u
 
@@ -233,10 +231,8 @@ theorem solution
   exact flat_of_forall_flat_pullback_snd_fibre g pY fun s ↦ exists_place_above₆ s
 end S_AlgebraicGeometry_flat_of_locallyOfFinitePresentation_of_forall_flat_pullback_snd_fibre
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

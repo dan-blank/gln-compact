@@ -13,7 +13,6 @@ open MeasureTheory Filter Matrix Polynomial
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open DefiniteUnitaryGroup (Match)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.JacquetLanglandsGeometricSide
 section loc
@@ -52,7 +51,6 @@ open MeasureTheory Filter Matrix Polynomial
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open DefiniteUnitaryGroup (Match)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.JacquetLanglandsGeometricSide
 section loc
@@ -134,7 +132,6 @@ open DefiniteUnitaryGroup (LocalAlgebraAt Spl)
 open scoped DefiniteUnitaryGroup
 open AutomorphyLiftingStatement (Ad)
 open AutomorphicRepresentationsGL (GA RP CP FiniteAdeles₄ rationalToAdelicGL₄ scA aI finitePlaceEmbeddingGL jC Cusp)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.JacquetLanglandsGeometricSide
 theorem isTwistedConjProperMod_mul_central {T H : Type} [Group T] [TopologicalSpace T] [MeasurableSpace T] [Group H] [MeasurableSpace H] [TopologicalSpace H] [IsTopologicalGroup H] {i : T →* H} {g c : H}
@@ -177,7 +174,6 @@ open DefiniteUnitaryGroup (LocalAlgebraAt Spl)
 open scoped DefiniteUnitaryGroup
 open AutomorphyLiftingStatement (Ad)
 open AutomorphicRepresentationsGL (GA RP CP FiniteAdeles₄ rationalToAdelicGL₄ scA aI finitePlaceEmbeddingGL jC Cusp)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.JacquetLanglandsGeometricSide
 section
@@ -214,7 +210,6 @@ open DefiniteUnitaryGroup (LocalAlgebraAt Spl)
 open scoped DefiniteUnitaryGroup
 open AutomorphyLiftingStatement (Ad)
 open AutomorphicRepresentationsGL (GA RP CP FiniteAdeles₄ rationalToAdelicGL₄ scA aI finitePlaceEmbeddingGL jC Cusp)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.JacquetLanglandsGeometricSide
 theorem isClosed_elementCentralizer₂ {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [T2Space G] (g : G) :
@@ -258,7 +253,6 @@ open DefiniteUnitaryGroup (LocalAlgebraAt Spl)
 open scoped DefiniteUnitaryGroup
 open AutomorphyLiftingStatement (Ad)
 open AutomorphicRepresentationsGL (GA RP CP FiniteAdeles₄ rationalToAdelicGL₄ scA aI finitePlaceEmbeddingGL jC Cusp)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.JacquetLanglandsGeometricSide
 section
@@ -325,7 +319,6 @@ open DefiniteUnitaryGroup (LocalAlgebraAt Spl)
 open scoped DefiniteUnitaryGroup
 open AutomorphyLiftingStatement (Ad)
 open AutomorphicRepresentationsGL (GA RP CP FiniteAdeles₄ rationalToAdelicGL₄ scA aI finitePlaceEmbeddingGL jC Cusp)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.JacquetLanglandsGeometricSide
 theorem mapMatrix_aeval {E K : Type} [Field E] [Field K] {n : ℕ} (f : E →+* K) (M : Matrix (Fin n) (Fin n) E) (p : E[X]) :
@@ -358,7 +351,6 @@ open DefiniteUnitaryGroup (LocalAlgebraAt Spl)
 open scoped DefiniteUnitaryGroup
 open AutomorphyLiftingStatement (Ad)
 open AutomorphicRepresentationsGL (GA RP CP FiniteAdeles₄ rationalToAdelicGL₄ scA aI finitePlaceEmbeddingGL jC Cusp)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.JacquetLanglandsGeometricSide
 section
@@ -396,7 +388,6 @@ open DefiniteUnitaryGroup (LocalAlgebraAt Spl)
 open scoped DefiniteUnitaryGroup
 open AutomorphyLiftingStatement (Ad)
 open AutomorphicRepresentationsGL (GA RP CP FiniteAdeles₄ rationalToAdelicGL₄ scA aI finitePlaceEmbeddingGL jC Cusp)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.JacquetLanglandsGeometricSide
 section
@@ -527,7 +518,6 @@ end
 section
 open scoped NumberField TensorProduct Topology ENNReal Classical
 open MeasureTheory Filter Matrix Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.JacquetLanglandsGeometricSide
 theorem coeff0 {K : Type} [Field K] {n : ℕ} (hn : 1 < n) {P : K[X]} (hP : Irreducible P) (hd : P.natDegree = n) :
@@ -573,7 +563,6 @@ open DefiniteUnitaryGroup (LocalAlgebraAt Spl)
 open scoped DefiniteUnitaryGroup
 open AutomorphyLiftingStatement (Ad)
 open AutomorphicRepresentationsGL (GA RP CP FiniteAdeles₄ rationalToAdelicGL₄ scA aI finitePlaceEmbeddingGL jC Cusp)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula
 set_option maxHeartbeats 1000000 in

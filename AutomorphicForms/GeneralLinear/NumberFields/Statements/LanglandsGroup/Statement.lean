@@ -4,7 +4,6 @@ open NumberField Filter Topology Complex RamanujanSelberg Matrix MeasureTheory
 open GeneralLinearForms.SatakeSystemBackground (ten)
 open scoped Classical ComplexConjugate
 
-set_option linter.dupNamespace false
 noncomputable section
 namespace GeneralLinearForms.MainStatements₂.Group
 variable {K N E : Type} [Field K] [NumberField K] [Field N] [NumberField N] [Algebra K N] [Field E] [NumberField E] {m : ℕ}

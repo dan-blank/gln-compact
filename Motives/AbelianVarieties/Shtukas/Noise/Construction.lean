@@ -3,7 +3,6 @@ import Motives.AbelianVarieties.Shtukas.State.Basic
 import Motives.AbelianVarieties.Shtukas.Basic.Size
 open scoped FiniteCoverTheory.Flags
 
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace ShtukaTheory.CompatibleMorphismClassesNoise

@@ -6,8 +6,6 @@ import Functoriality.SmallRank.AutomorphicForms.ConstantTerms.PureTensors
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology Pointwise
 open scoped ComplexConjugate ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.Four
 open SymplecticTransfer AdelicSymplecticBasics WhittakerFunctionals LocalHarmonicAnalysis.Red AdelicThetaCover
@@ -26,8 +24,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology Pointwise
 open scoped ComplexConjugate ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.Four
 open SymplecticTransfer AdelicSymplecticBasics WhittakerFunctionals LocalHarmonicAnalysis.Red AdelicThetaCover

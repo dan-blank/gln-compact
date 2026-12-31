@@ -6,8 +6,6 @@ section
 
 open ArithmeticGroupCohomology (Level dbl localToAdelicGL localComponentGL)
 open NormFunctor (opS)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers
 namespace HeckeSumVanishing

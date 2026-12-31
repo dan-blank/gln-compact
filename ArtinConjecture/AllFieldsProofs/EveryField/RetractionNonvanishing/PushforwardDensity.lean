@@ -3,7 +3,6 @@ import ArtinConjecture.SolubleLayers.Algebra.IwasawaAlgebra.Main
 import ArtinConjecture.SolubleLayers.Algebra.CompleteLocalRings.Completeness
 import ArtinConjecture.AllFieldsProofs.EveryField.RetractionNonvanishing.MeasureIdentityPrinciple
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.RetractionZeroLocus.DenseH
 open ArtinSoluble ArtinSoluble.Iwasawa IsLocalRing

@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.RankInduction.SmoothMaps
 import ArtinConjecture.AllFields.EveryField.RankInduction.FlaggedLoci.TangentVectors
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.LocalBlockTriangular.Ext
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.Smo IsLocalRing

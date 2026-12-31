@@ -6,7 +6,6 @@ namespace RankTwoForms.Descent.Presented.Meaning
 open GaussianFoundations GaussianFoundations.Galois Maass Lin.Sub Filter Topology
 variable {Ω k : Lin} [Tensor Ω] [Complete Ω] [Tensor k] {S : GenericSurface Ω} {f : SitedFieldEmbedding S.const.lin k} {Y : Presented k S} (M : Y.Meaning f)
   {ι κ : Type} [Finite ι] [Finite κ] {α : Type*} {δ δ' : ℝ}
-set_option linter.unusedSectionVars false
 
 section
 variable {J J' : k.Sub ι} {A B : Ω.Sub ι} {C : S.const.lin.Sub ι}

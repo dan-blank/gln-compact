@@ -6,8 +6,6 @@ open scoped Matrix Topology Classical ComplexConjugate Kronecker InnerProductSpa
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open LocallySymmetricDeRham (complexify₂ latticeImage OpenLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArtinGaloisProofs.HeckeAdjointForm
 variable {G A ι κ Gf δ : Type} [Group G] [TopologicalSpace G] [MeasurableSpace G] [LG G]

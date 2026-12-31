@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Family.Varieties.Tate
 import AnabelianGeometry.ProPReciprocityLaw.Index.Data.Fields
 import AnabelianGeometry.ProPReciprocityLaw.Motives.Countable
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Index.Package
 open Matrix Family Family.Varieties ProP.Count

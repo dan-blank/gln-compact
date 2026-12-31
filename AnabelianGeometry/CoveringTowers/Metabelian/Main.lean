@@ -7,7 +7,6 @@ import AnabelianGeometry.CoveringTowers.Metabelian.Sections
 import AnabelianGeometry.CoveringTowers.Metabelian.Symmetry
 import AnabelianGeometry.CoveringTowers.Metabelian.Uniqueness
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower
 

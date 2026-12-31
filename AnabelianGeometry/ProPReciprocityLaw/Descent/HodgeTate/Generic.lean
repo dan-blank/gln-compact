@@ -1,6 +1,5 @@
 import AnabelianGeometry.ProPReciprocityLaw.Descent.HodgeTate.Defect
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Descent

@@ -2,7 +2,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.Lift.Functor.Finite
 import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.Lift.FirstTest.GradedModule
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 
 namespace FormsAsCovers.Summit.Prime.Lift
 

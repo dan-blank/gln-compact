@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Eigenforms.Nodes.Graph.Flows
 import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Part20.Part01.Lemmas.Part25
 import AnabelianGeometry.ProPGrothendieckConjecture.InfiniteGeometricImage.FiniteOrbits.VertexMapExtension
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Eigenforms.Nodes.Graph
 open Filter AbsoluteGrothendieck.MarkedGraphOfGroups

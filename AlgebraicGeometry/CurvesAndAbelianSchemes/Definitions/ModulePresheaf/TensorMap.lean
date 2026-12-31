@@ -2,7 +2,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.Hom
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.Tensor
 
-set_option autoImplicit false
 
 noncomputable section
 

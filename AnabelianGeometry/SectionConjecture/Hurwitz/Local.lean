@@ -1,6 +1,5 @@
 import AnabelianGeometry.SectionConjecture.Statement.ConstantReduction
 
-set_option autoImplicit false
 
 noncomputable section
 namespace SectionsAndComplements.FunctionField₂.Hurwitz₂

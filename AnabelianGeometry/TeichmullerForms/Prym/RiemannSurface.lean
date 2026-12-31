@@ -2,7 +2,6 @@ import AnabelianGeometry.TeichmullerForms.Prym.ComplexPoints
 import AbcConjecture.NumberFields.Torelli.Curve.Main
 import AbcConjecture.NumberFields.Torelli.Jacobian.PeriodMatrices
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Prym.RiemannSurface

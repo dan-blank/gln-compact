@@ -5,7 +5,6 @@ import Functoriality.SmallRank.AutomorphicForms.QuadraticInduction.ArchimedeanCo
 import Functoriality.SmallRank.AutomorphicForms.CyclicBaseChange.ExponentFunction
 open NumberField Filter Complex
 open scoped Classical Topology
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace UnitaryConverseTheorem.SolubleBaseChangeInduction.NormCharacterParameters

@@ -11,7 +11,6 @@ open B HR OrderBoundAtPoint RamifiedWittVectors FunctionFieldLFunctionRoots
 
 variable {K : Type} [Field K] (p l : ℕ) [Fact p.Prime] [Fact l.Prime] [CharP K p]
 
-section TowerPlacesTopology
 
 def GeometricFunctionFieldClauses (X : Cv K) (L : Type) [Field L] [Algebra (kF (K := K) p) L] [Algebra L (HE.Cl K)]
     (S : Set (HPlace (kF (K := K) p) L)) (rs : X.G →* RingAut (twT (kF (K := K) p) L (HE.Cl K) l S)) : Prop :=
@@ -41,7 +40,6 @@ def TowerTopologyClause (X : Cv K) (L : Type) [Field L] [Algebra (kF (K := K) p)
     ∃ U : Set (HE.GK K), IsOpen U ∧ ∀ g : X.G, g.1 ∈ HE.barPart p X.G →
       ((∃ σ ∈ V, ∀ t, rs g t = σ t) ↔ g.1 ∈ U)
 
-end TowerPlacesTopology
 
 def GeometricFunctionFieldTowerExists : Prop := ForallGlobalFunctionField fun p l _ _ K _ _ => ∀ X : Cv K, FiniteDimensional K X.F → X.S.Finite →
   ∃ (L : Type) (_ : Field L) (_ : Algebra (kF (K := K) p) L) (_ : Algebra L (HE.Cl K))

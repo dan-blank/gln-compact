@@ -1,6 +1,5 @@
 import Results.Clauses.PadicHodgeTheory.PeriodRings.SemistableInvariantsWeil
 
-set_option autoImplicit false
 
 noncomputable section
 

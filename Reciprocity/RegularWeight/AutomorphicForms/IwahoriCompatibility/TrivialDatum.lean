@@ -71,7 +71,6 @@ end
 end
 section
 open CategoryTheory
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers
 namespace InducedScalarInjectivity

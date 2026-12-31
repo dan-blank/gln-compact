@@ -5,7 +5,6 @@ open scoped Classical ComplexOrder ENNReal
 noncomputable section
 namespace ArtinGaloisProofs.ThetaIntegralHolomorphy
 open ArtinGalois.Z ArtinGaloisProofs.StabilizerFiniteness
-set_option linter.unusedSectionVars false
 variable {K : Type} [Field K] [NumberField K] {N : ℕ} (X : Setup K N)
 
 lemma fin_E (C : Set X.H) (A : Finset (FiniteAdelicGeneralLinear₂ K N)) {Rr : ℝ} (hRr : (Module.finrank ℝ X.H : ℝ) < Rr) (c : ℝ) :
@@ -33,7 +32,6 @@ end ArtinGaloisProofs.ThetaIntegralHolomorphy
 
 namespace ArtinGaloisProofs.ThetaIntegralHolomorphy
 open ArtinGalois.Z ArtinGaloisProofs.StabilizerFiniteness
-set_option linter.unusedSectionVars false
 variable {K : Type} [Field K] [NumberField K] {N : ℕ} (X : Setup K N)
 
 set_option maxHeartbeats 800000 in

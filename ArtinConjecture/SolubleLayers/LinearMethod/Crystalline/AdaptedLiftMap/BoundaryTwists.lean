@@ -51,7 +51,6 @@ theorem map_pos {δ : Kˣ →ₜ* Rˣ} {η : Kˣ →ₜ* Sˣ} (a : Strict c δ) 
 variable [CommGroup G] [TopologicalSpace G] [NormedField C] [NormedAlgebra (PadicAlgCl p) C] [IsUltrametricDist C] [CompleteSpace C]
   [NormedCommRing A] [Algebra (Unr p) A] [Coef p A] [NormedAlgebra C A] [NormOneClass A] {E : Edge p G} {φ : Kˣ →ₜ* G}
 
-set_option linter.unusedSectionVars false in
 omit odd in
 variable (A) in
 theorem strict_push {χ : Kˣ →ₜ* Cˣ} (h : Strict c χ) :

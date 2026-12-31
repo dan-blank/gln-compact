@@ -4,7 +4,6 @@ import AnabelianGeometry.TeichmullerForms.Theta.Holomorphic.Solenoid
 import AnabelianGeometry.TeichmullerForms.Theta.HankelRank.Main
 import AnabelianGeometry.TeichmullerForms.Theta.TheoremOfTheCube.Defs
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Theta.Holomorphic

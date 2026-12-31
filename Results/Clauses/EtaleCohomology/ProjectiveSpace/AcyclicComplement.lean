@@ -3,7 +3,6 @@ import Reciprocity.AllWeights.PadicHodgeTheory.PeriodSheaf.GysinClasses
 import Functoriality.SmallRank.EtaleCohomology.ArtinVanishing.DimensionOne
 import Functoriality.SmallRank.EtaleCohomology.Lefschetz.Kunneth
 
-set_option autoImplicit false
 
 noncomputable section
 

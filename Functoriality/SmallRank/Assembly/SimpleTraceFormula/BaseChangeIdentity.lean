@@ -30,8 +30,6 @@ open MeasureTheory Filter Matrix NumberField
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA finitePlaceEmbeddingGL Cusp IsIsomorphicRep Fixes HeckeM)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace SimpleTraceFormula.SpectralComparison.UpperFieldFiniteness
 open LocalHarmonicAnalysis SymplecticTransfer SimpleTraceFormulaKernel TensorTestFunction Side
@@ -142,8 +140,6 @@ open MeasureTheory Filter Matrix NumberField
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA finitePlaceEmbeddingGL Cusp IsIsomorphicRep Fixes HeckeM)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace SimpleTraceFormula.SpectralComparison.UpperFieldFiniteness
 open LocalHarmonicAnalysis SymplecticTransfer SimpleTraceFormulaKernel TensorTestFunction Side
@@ -245,8 +241,6 @@ open MeasureTheory Filter Matrix NumberField
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA finitePlaceEmbeddingGL Cusp IsIsomorphicRep Fixes HeckeM)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace SimpleTraceFormula.SpectralComparison
 end SimpleTraceFormula.SpectralComparison
@@ -263,8 +257,6 @@ open scoped Topology Classical
 open MeasureTheory Matrix
 open AutomorphicComparison (GLv)
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace SimpleTraceFormula.BaseChangeTraceIdentity₂
 open Desc
@@ -527,7 +519,6 @@ theorem SimpleTraceFormula.desc1 : SimpleTraceFormula.BaseChangeDescentAtOne := 
   exact ⟨_, φ, isOpen_glNormBall (by positivity), isCompact_glNormBall, fun g hg => hBU _ _ _ hDρε hg, hφ, hM⟩
 end
 end
-section
 namespace SimpleTraceFormula
 theorem twistedKernelTraceFormula_holds : TwistedKernelTraceFormula := twistedKernelTraceFormula_of_traceCalculus traceCalculus_holds
 theorem smoothedCuspFormsBounded₂_holds : SmoothedCuspFormsBounded₂ := smoothedCuspFormsBounded_of_adelicGroupProperties soft
@@ -543,4 +534,3 @@ theorem supercuspidalGlobalisation_holds₄ : BaseChangeAndInduction.Supercuspid
 theorem I1_of (smo : BaseChangeAndInduction.UnitaryIsobaricStrongMultiplicityOne) (px : BaseChangeAndInduction.PoleOrderAtOneComparison) (gl : BaseChangeAndInduction.Glob) (ex : BaseChangeAndInduction.LocalExponentBounds) : I1 :=
   i1 smo gl ex soft smoothedCuspFormsBounded₂_holds cuspidalModelComparison_holds local_field_facts_hold desc1 Elem_holds geometricComparison_holds iwahoriDoubleCosetTrace_holds cone res (fib px smo gl) eta
 end SimpleTraceFormula
-end

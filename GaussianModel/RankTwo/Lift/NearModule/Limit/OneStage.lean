@@ -10,7 +10,6 @@ open GaussianFoundations GaussianFoundations.Galois Maass Lin.Sub Planes Square 
 variable {τ : Scale} {L Ω E : Lin} [World L] [Sheaves L] [Places L] [HasCopies L] {W : AllFields τ L} {Θ : Integers.Theta L} {Q : Square Θ} [Q.Crossings]
   [Tensor Ω] [Complete Ω] [Tensor E] [Complete E] [IsRich E] {S : GenericSurface Ω} {Y : Coordinate W} {R : S.Realises Y} {j : SitedFieldEmbedding S.const.lin E}
   {𝒢 : Heights.Ground Q R j} {𝓛 : Legs S j} {ι κ : Type} [Finite ι] [Finite κ] {T : Set Site} {t : ℕ → ℝ} {c ε : ℝ}
-set_option linter.unusedSectionVars false
 
 abbrev own : Set Site := zone 0 ∪ zone 6
 

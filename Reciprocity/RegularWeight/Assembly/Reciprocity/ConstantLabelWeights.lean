@@ -108,7 +108,6 @@ open scoped Matrix Pointwise Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement
 
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace SemistableCompatibility
 namespace DeRhamCharacterConjugates
 variable {p : ℕ} [Fact p.Prime]
@@ -228,7 +227,6 @@ open scoped Matrix Pointwise Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement
 
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace SemistableCompatibility
 namespace HodgeTateWeightSums
 variable {p : ℕ} [Fact p.Prime]
@@ -321,7 +319,6 @@ open scoped Matrix Pointwise Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement
 
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace SemistableCompatibility
 namespace ConjugateCharacterRep
 variable {p : ℕ} [Fact p.Prime]
@@ -404,7 +401,6 @@ open scoped Matrix Pointwise Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement
 
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace SemistableCompatibility
 namespace SenCharacterFiniteImage
 variable {p : ℕ} [Fact p.Prime]
@@ -532,7 +528,6 @@ theorem chInf (hL : ∀ (p : ℕ) [Fact p.Prime], PadicHodge.T.HodgeTateDeRhamPr
 end SemistableCompatibility
 end
 end
-section
 
 namespace SemistableCompatibility.SenCharacterInfiniteImage
 theorem senCyclotomicWeightConstant_of_lawL (hL : ∀ (p : ℕ) [Fact p.Prime], PadicHodge.T.HodgeTateDeRhamProperties p) : SenCharacterFiniteImage.SenCyclotomicWeightConstant := by
@@ -547,7 +542,6 @@ theorem senCyclotomicWeightConstant_of_lawL (hL : ∀ (p : ℕ) [Fact p.Prime], 
   exact Multiset.singleton_inj.1 e
 theorem chInf' (hL : ∀ (p : ℕ) [Fact p.Prime], PadicHodge.T.HodgeTateDeRhamProperties p) : T.CharacterRatioInfiniteImage := chInf hL (senCyclotomicWeightConstant_of_lawL hL)
 end SemistableCompatibility.SenCharacterInfiniteImage
-end
 section
 
 open scoped Matrix Classical
@@ -859,7 +853,6 @@ theorem lubinTateCharacter_of_theta_deRham : ∀ (p : ℕ) [Fact p.Prime], T.The
 end SemistableCompatibility
 end
 end
-section
 
 namespace SemistableCompatibility.FiltrationSemistableHyp
 open DeRhamReciprocity DeRhamReciprocity.F
@@ -915,8 +908,6 @@ theorem filSt_of (h2 : T.SteinbergBlockStep) (h4 : T.TowerBaseChangeStep) (h5 : 
   T.filSOf_holds sharedTransferHypotheses_holds symP_holds geoDr (wPolDr (tyPolH Main0.locS fun p _ => PadicHodge.local_admissibility_laws p))
     (wExtDr (tyExtH Main0.locS fun p _ => PadicHodge.local_admissibility_laws p)) (T.semistableFiller_assembly fh1 h2 h4 h5) fs6 hc jTa_holds spanD_holds H
 end SemistableCompatibility.FiltrationSemistableHyp
-end
-section
 
 namespace SemistableCompatibility.FiltrationLubinTateAssembly
 open DeRhamReciprocity DeRhamReciprocity.F
@@ -928,12 +919,10 @@ theorem filSt_of (h4 : T.GlobalHalfStatement) (h5 : T.WeightsAndCharactersStep) 
   FiltrationSemistableHyp.filSt_of fh2 (T.towerBaseChangeStep_of_halves h4 localHalfStatement_holds) h5 filCore2
     (FiltrationSemistableHyp.hyp2 hI hG hS hF hM hW decompositionTowerExists_holds (GaloisSupCyclotomic.cycUp_of frattini_avoidFieldKeepsJointImage_holds) lubinTateCharacter_holds)
 end SemistableCompatibility.FiltrationLubinTateAssembly
-end
 section
 
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
 open scoped Pointwise Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SemistableCompatibility
 namespace EmbeddingLabelOrder
@@ -1134,7 +1123,6 @@ section
 
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
 open scoped Pointwise Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SemistableCompatibility
 namespace WeightClusterBound
@@ -1209,7 +1197,6 @@ section
 
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
 open scoped Pointwise Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SemistableCompatibility
 namespace CharacterWeightClusters
@@ -1355,7 +1342,6 @@ section
 
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
 open scoped Pointwise Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SemistableCompatibility
 namespace CharacterSeparation
@@ -1591,7 +1577,6 @@ section
 
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
 open scoped Pointwise Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SemistableCompatibility
 namespace WeightDifferenceDivisibility
@@ -1665,7 +1650,6 @@ theorem existsGridWeights_holds : SemistableCompatibility.T.ExistsGridWeights :=
 end SemistableCompatibility
 end
 end
-section
 
 namespace SemistableCompatibility.Top
 open RegularReciprocity (W0)
@@ -1681,8 +1665,6 @@ theorem fontaineMazur_polarised_potSemistable_and_deRham : RegularReciprocity.St
 theorem potential_automorphy_deRham_and_potSemistable (gal : W0.GaloisRepOfForms False) (hD : T.IwahoriSemistableGaloisRep) : W0.PAe .dR ∧ W0.PAe .pst :=
   Main2.deRham_and_potentiallySemistable_cases A.weilDeligneOfPeriodMatrix_holds BlockC.semistable_tangentBound hL gal hD (filSt hL hT h4 h5 hW).2
 end SemistableCompatibility.Top
-end
-section
 
 namespace SemistableCompatibility.Top1
 open RegularReciprocity (W0)
@@ -1692,8 +1674,6 @@ theorem fontaineMazur_polarised_potSemistable_and_deRham : RegularReciprocity.St
 theorem potential_automorphy_of_iwahoriSemistable (gal : W0.GaloisRepOfForms False) (hD : T.IwahoriSemistableGaloisRep) : W0.PAe .dR ∧ W0.PAe .pst :=
   Top.potential_automorphy_deRham_and_potSemistable BlockE.localGlobalIwahoriDefinite_holds D.triC globalHalfStatement_holds h5 hW gal hD
 end SemistableCompatibility.Top1
-end
-section
 
 namespace SemistableCompatibility.End
 open RegularReciprocity (W0)
@@ -1701,4 +1681,3 @@ theorem fontaineMazur_polarised_potSemistable_and_deRham : RegularReciprocity.St
 theorem potential_automorphy_of_galoisRep (gal : W0.GaloisRepOfForms False) (hD : T.IwahoriSemistableGaloisRep) : W0.PAe .dR ∧ W0.PAe .pst := Top1.potential_automorphy_of_iwahoriSemistable fh5 existsGridWeights_holds gal hD
 theorem stF : T.StF := Top.stF BlockE.localGlobalIwahoriDefinite_holds
 end SemistableCompatibility.End
-end

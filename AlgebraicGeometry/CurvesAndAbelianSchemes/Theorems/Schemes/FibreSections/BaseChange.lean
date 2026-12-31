@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisedAbelianScheme
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_geomFibreH0Finrank_eq_of_isPullback
 
-set_option autoImplicit false
 
 universe u
 
@@ -143,10 +141,8 @@ theorem solution
   exact ΨK.finrank_eq
 end S_AlgebraicGeometry_Scheme_Modules_geomFibreH0Finrank_eq_of_isPullback
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

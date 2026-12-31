@@ -2,7 +2,6 @@ import AnabelianGeometry.CoveringTowers.Algebra.Koszul
 import AnabelianGeometry.CoveringTowers.Algebra.Reflexive
 import AnabelianGeometry.CoveringTowers.Iwasawa.Regular
 
-set_option autoImplicit false
 
 noncomputable section
 

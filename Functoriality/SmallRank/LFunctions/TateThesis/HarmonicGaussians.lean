@@ -383,7 +383,6 @@ end
 section
 open MeasureTheory Set Complex NumberField NumberField.InfinitePlace NumberField.mixedEmbedding WeilDeligneTheory.F
 open scoped Real Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace BaseChangeAndInduction.TateHarmonicGaussians
 open ClassFieldsTheory ClassFieldsTheory.Th LocalCoefficients.GlobalHeckeLFunctions
@@ -456,7 +455,6 @@ end
 section
 open MeasureTheory Set Complex NumberField NumberField.InfinitePlace NumberField.mixedEmbedding WeilDeligneTheory.F
 open scoped Real Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace BaseChangeAndInduction.TateHarmonicGaussians
 open ClassFieldsTheory ClassFieldsTheory.Th LocalCoefficients.GlobalHeckeLFunctions
@@ -589,7 +587,6 @@ end
 section
 open MeasureTheory Set Complex NumberField NumberField.InfinitePlace NumberField.mixedEmbedding WeilDeligneTheory.F
 open scoped Real Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace BaseChangeAndInduction.TateHarmonicGaussians
 open ClassFieldsTheory ClassFieldsTheory.Th LocalCoefficients.GlobalHeckeLFunctions
@@ -758,7 +755,6 @@ end
 section
 open MeasureTheory Set Complex NumberField NumberField.InfinitePlace NumberField.mixedEmbedding WeilDeligneTheory.F
 open scoped Real Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace BaseChangeAndInduction.TateHarmonicGaussians
 open ClassFieldsTheory ClassFieldsTheory.Th LocalCoefficients.GlobalHeckeLFunctions
@@ -852,7 +848,6 @@ end
 section
 open scoped NumberField Classical Topology WithZeroTopology
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory WeilDeligneTheory.F IsDedekindDomain NumberField Filter MeasureTheory WithZero
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace BaseChangeAndInduction.TateHarmonicGaussians
 open ClassFieldsTheory ClassFieldsTheory.H LocalCoefficients.GlobalHeckeLFunctions
@@ -1016,7 +1011,6 @@ end
 section
 open scoped NumberField Classical Topology WithZeroTopology
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory WeilDeligneTheory.F IsDedekindDomain NumberField Filter MeasureTheory WithZero
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace BaseChangeAndInduction.TateHarmonicGaussians
 open ClassFieldsTheory ClassFieldsTheory.H LocalCoefficients.GlobalHeckeLFunctions

@@ -2,7 +2,6 @@ import Mathlib
 import ArtinConjecture.AllFieldsProofs.BlockStep.DiscreteValuationExtension.GaussExtension
 import ArtinConjecture.AllFieldsProofs.BlockStep.DiscreteValuationExtension.AlgebraicallyClosedResidue
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 namespace ArtinAllFieldsProofs.TraitExistence
 open IsLocalRing
 

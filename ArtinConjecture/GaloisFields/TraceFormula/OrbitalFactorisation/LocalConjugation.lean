@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.Statements.Orbits.IdentityOrbitFactorization
 import ArtinConjecture.GaloisFields.Statements.ThetaSystems.StandardConjugation
 set_option autoImplicit false
 set_option maxHeartbeats 800000
-set_option linter.unusedSectionVars false
 open NumberField MeasureTheory
 open scoped Classical
 noncomputable section

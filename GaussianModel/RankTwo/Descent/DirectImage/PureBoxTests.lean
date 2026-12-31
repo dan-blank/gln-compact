@@ -3,7 +3,6 @@ import GaussianModel.RankTwo.Descent.DirectImage.ImageTerm
 noncomputable section
 namespace RankTwoForms.Descent.Image
 open GaussianFoundations GaussianFoundations.Galois Maass Lin.Sub Hulls
-set_option linter.unusedSectionVars false
 variable {Ω k : Lin} [Tensor Ω] [Complete Ω] [Tensor k] [Complete k] [IsRich k] {S : GenericSurface Ω} {T₀ T₂ T R : Set Site} {t : Finset (Sys Ω)}
   {τ a' ε θ γ δ c e : ℝ} {D : ThickenedDiagonal S T₀ t τ a' ε} {Y : Presented k S} {f : SitedFieldEmbedding S.const.lin k} {P : Set Site → k.Sub Unit → ℝ → k.Sub Unit → Prop} {A B A₀ : Ω.Sub Unit} {K : (Fun k).Sub Unit}
 

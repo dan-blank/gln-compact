@@ -10,7 +10,6 @@ open scoped Classical Topology
 open MeasureTheory Filter Matrix NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA RP CP FiniteAdeles₄ rationalToAdelicGL₄ jR)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.SpectralTestFunctions
 def nn {A : Type} [CommRing A] (x : A) : GL (Fin 2) A :=
@@ -124,8 +123,6 @@ open AutomorphicRepresentationsGL (GA RP CP FiniteAdeles₄ rationalToAdelicGL�
 open QuaternionJacquetLanglands.S3 (nv_val_eq_upperUnipotent localUnipotent_add localUnipotent_zero localUnipotent_neg continuous_nv)
 open QuaternionJacquetLanglands.SpectralTestFunctions (nn nn_add nn_cont rad_eq complexPlace_fun_eq_of_isTotallyReal)
 open QuaternionJacquetLanglands.DiagonalParts (U0 wt0 entries_of_mem_unipotentRadical)
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace QuaternionJacquetLanglands.ConstantTermVanishing₂
 section gen
@@ -282,12 +279,9 @@ open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA RP CP FiniteAdeles₄ rationalToAdelicGL₄ finitePlaceEmbeddingGL)
 open QuaternionJacquetLanglands.SpectralTestFunctions (nn nn_add nn_cont complexPlace_fun_eq_of_isTotallyReal)
 open QuaternionJacquetLanglands.DiagonalParts (U0 wt0)
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace QuaternionJacquetLanglands.ConstantTermVanishing₂
 variable {F : Type} [Field F] [NumberField F] [NumberField.IsTotallyReal F] (v : Pl F)
-section off
 theorem component_awayFrom_self (g : FiniteAdelicGL2 F) : cp v (off v g) = 1 := by
   have : cp v (localToFiniteAdelicGL2 v (cp v g)) = cp v g := SimpleTraceFormula.Soft.component_localEmbedding₂ v (cp v g)
   rw [off, map_mul, map_inv, this, mul_inv_cancel]
@@ -299,8 +293,6 @@ theorem off_congr {g g' : FiniteAdelicGL2 F} (h : ∀ w, w ≠ v → cp w g = cp
     by_cases e : w = v
     · subst e; rw [component_awayFrom_self, component_awayFrom_self]
     · rw [component_awayFrom_ne v e, component_awayFrom_ne v e, h w e]
-end off
-section inst
 instance instAdelicGroupStructure : SimpleTraceFormula.LG (AdelicGL2₂ F) := SimpleTraceFormula.Soft.locallyCompactGroup_adelicGL
 theorem U0_mem : U0 F ∈ SimpleTraceFormula.AdelicUnipotentRadicals F 2 := ⟨0, ⟨1, by decide⟩, rfl⟩
 theorem U0_closed : IsClosed (U0 F : Set (AdelicGL2₂ F)) := SimpleTraceFormula.Soft.closedX _ U0_mem
@@ -313,7 +305,6 @@ instance : LocallyCompactSpace (PartAwayFromRealAndPlace (F := F) v) := (isClose
 def vo : Measure (PartAwayFromRealAndPlace (F := F) v) := Measure.haar
 instance : (vo (F := F) v).IsHaarMeasure := inferInstanceAs (Measure.haar : Measure (PartAwayFromRealAndPlace (F := F) v)).IsHaarMeasure
 instance : SFinite (vo (F := F) v) := inferInstanceAs (SFinite (Measure.haar : Measure (PartAwayFromRealAndPlace (F := F) v)))
-end inst
 theorem pureTensor_apply_unipotent (t : RP F → RealGL2 → ℂ) (f : FiniteAdelicGL2 F → ℂ) (Y : GLv (Fin 2) v → ℂ) (G H : AdelicGL2₂ F)
     (z : (RP F → ℝ) × Fv F v × PartAwayFromRealAndPlace (F := F) v) :
     tn t (tensorAtPlace v f Y) (G * (eU v z).1 * H) = (∏ w, t w (G.1.1 w * nx (z.1 w) * H.1.1 w)) *
@@ -374,8 +365,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA RP CP FiniteAdeles₄ rationalToAdelicGL₄ finitePlaceEmbeddingGL)
 open QuaternionJacquetLanglands.SpectralTestFunctions (nn nn_add nn_cont complexPlace_fun_eq_of_isTotallyReal)
 open QuaternionJacquetLanglands.DiagonalParts (U0 wt0 IsDiagonalGL2 entries_of_mem_unipotentRadical)
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace QuaternionJacquetLanglands.ConstantTermVanishing₂
 section ring
@@ -414,7 +403,6 @@ theorem rad_conj {g M : GL (Fin 2) R} (hg : IsDiagonalGL2 g) (hM : SymplecticTra
   · simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two, hg.1, hg.2, e1, e2, m0, m1, m2, e4]
 end ring
 variable {F : Type} [Field F] [NumberField F] [NumberField.IsTotallyReal F] (v : Pl F)
-section iw
 theorem uni_rad {A : Type} [CommRing A] {u : GL (Fin 2) A} (h : SymplecticTransfer.UniT u) : SymplecticTransfer.Rad wt0 u.val := fun a b hab => by
   fin_cases a <;> fin_cases b
   · exact h 0 0 le_rfl
@@ -446,7 +434,6 @@ theorem finiteAdelic_iwasawa_decomposition (g : FiniteAdelicGL2 F) : ∃ n t k :
     have := (h2 w).2
     rw [← hT] at this
     exact this
-end iw
 end QuaternionJacquetLanglands.ConstantTermVanishing₂
 end
 end
@@ -459,8 +446,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA RP CP FiniteAdeles₄ rationalToAdelicGL₄ finitePlaceEmbeddingGL)
 open QuaternionJacquetLanglands.SpectralTestFunctions (nn nn_add nn_cont complexPlace_fun_eq_of_isTotallyReal)
 open QuaternionJacquetLanglands.DiagonalParts (U0 wt0 IsDiagonalGL2 entries_of_mem_unipotentRadical)
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace QuaternionJacquetLanglands.ConstantTermVanishing₂
 variable {F : Type} [Field F] [NumberField F] [NumberField.IsTotallyReal F] (v : Pl F)
@@ -536,8 +521,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA RP CP FiniteAdeles₄ rationalToAdelicGL₄ finitePlaceEmbeddingGL)
 open QuaternionJacquetLanglands.SpectralTestFunctions (nn nn_add nn_cont complexPlace_fun_eq_of_isTotallyReal)
 open QuaternionJacquetLanglands.DiagonalParts (U0 wt0 IsDiagonalGL2 entries_of_mem_unipotentRadical)
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace QuaternionJacquetLanglands.ConstantTermVanishing₂
 variable {F : Type} [Field F] [NumberField F] [NumberField.IsTotallyReal F] (v : Pl F)
@@ -738,8 +721,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA RP CP FiniteAdeles₄ rationalToAdelicGL₄ finitePlaceEmbeddingGL)
 open QuaternionJacquetLanglands.SpectralTestFunctions (nn nn_add nn_cont complexPlace_fun_eq_of_isTotallyReal)
 open QuaternionJacquetLanglands.DiagonalParts (U0 wt0 IsDiagonalGL2 entries_of_mem_unipotentRadical)
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace QuaternionJacquetLanglands.ConstantTermVanishing₂
 variable {F : Type} [Field F] [NumberField F] [NumberField.IsTotallyReal F] (v : Pl F)
@@ -818,8 +799,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA RP CP FiniteAdeles₄ rationalToAdelicGL₄ finitePlaceEmbeddingGL)
 open QuaternionJacquetLanglands.SpectralTestFunctions (nn nn_add nn_cont complexPlace_fun_eq_of_isTotallyReal)
 open QuaternionJacquetLanglands.DiagonalParts (U0 wt0 IsDiagonalGL2 entries_of_mem_unipotentRadical)
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace QuaternionJacquetLanglands.ConstantTermVanishing₂
 variable {F : Type} [Field F] [NumberField F] [NumberField.IsTotallyReal F] (v : Pl F)
@@ -884,8 +863,6 @@ open AutomorphicComparison (GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA RP CP FiniteAdeles₄ rationalToAdelicGL₄ finitePlaceEmbeddingGL)
 open QuaternionJacquetLanglands.DiagonalParts (U0 wt0 IsDiagonalGL2 entries_of_mem_unipotentRadical)
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace QuaternionJacquetLanglands.ConstantTermVanishing₂
 variable {F : Type} [Field F] [NumberField F] [NumberField.IsTotallyReal F] (v : Pl F)

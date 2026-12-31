@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.TraceFormula.TwistedTruncation.Defs
 import Functoriality.SmallRank.Lattices.AdelicLatticeDegree.Defs
 import Functoriality.SmallRank.Lattices.AdelicLatticeDegree.Submodularity
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C

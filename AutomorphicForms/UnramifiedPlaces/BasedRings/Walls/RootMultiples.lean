@@ -1,5 +1,4 @@
 import AutomorphicForms.UnramifiedPlaces.BasedRings.PositiveSemidefiniteForms
-set_option autoImplicit false
 open Filter Topology MonoidAlgebra
 open scoped Classical
 noncomputable section

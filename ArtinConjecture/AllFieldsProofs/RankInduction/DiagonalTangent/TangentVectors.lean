@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.EveryField.RankInduction.Representability
 import ArtinConjecture.AllFields.EveryField.RankInduction.SmoothMaps
 import ArtinConjecture.AllFields.GaloisPoints.GroupIdentities
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.DiagonalTangentVectors
 open scoped QuadraticAlgebra

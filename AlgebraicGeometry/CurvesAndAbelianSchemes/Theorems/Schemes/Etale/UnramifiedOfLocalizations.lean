@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_FormallyUnramified_of_forall_pullback_snd_localization_atPrime
 
-set_option autoImplicit false
 
 universe u
 
@@ -91,10 +89,8 @@ theorem solution
   exact H p
 end S_AlgebraicGeometry_FormallyUnramified_of_forall_pullback_snd_localization_atPrime
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

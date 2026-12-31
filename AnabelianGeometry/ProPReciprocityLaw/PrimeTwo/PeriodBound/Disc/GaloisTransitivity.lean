@@ -1,6 +1,5 @@
 import AbelianVarieties.MumfordTate.TateForms.Families.TorsionTower.Generic
 
-set_option autoImplicit false
 
 noncomputable section
 

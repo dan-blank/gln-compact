@@ -1,7 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.EveryField.BlockStrata.Parabolic.Defs
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical Topology Matrix
 namespace ArtinAllFieldsProofs.StrataBlockAnnihilation

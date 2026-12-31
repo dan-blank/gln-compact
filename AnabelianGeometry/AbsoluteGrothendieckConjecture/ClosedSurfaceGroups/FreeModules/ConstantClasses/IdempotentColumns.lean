@@ -1,7 +1,6 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedSurfaceGroups.FreeModules.ConstantClasses.Notation
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedSurfaceGroups.FreeModules.ConstantClasses.PolydiscRestriction
 
-section
 
 namespace AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.ConstantClassPlane.Lg
 open AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.L0 AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.PadicPeriodAnalysis.LeafBundleTheorem AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.ConstantClassPlane.Rho AbsoluteGrothendieck.SenModuleBundle.Stmt AbsoluteGrothendieck.UniformSenBounds.Core AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.W71.Ti Matrix
@@ -57,4 +56,3 @@ theorem planeRestriction_sum_smul {N' k : ℕ} (t : Finset (Fin N')) (f : Fin N'
 
 end
 end AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.ConstantClassPlane.Lg
-end

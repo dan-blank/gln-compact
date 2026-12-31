@@ -1,6 +1,5 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RiemannForm
 
-set_option autoImplicit false
 
 noncomputable section
 

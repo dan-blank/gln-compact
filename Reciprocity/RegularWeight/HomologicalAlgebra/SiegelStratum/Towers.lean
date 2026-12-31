@@ -6,7 +6,6 @@ section
 
 open CategoryTheory ChangeOfWeight Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace IntegralDuality
@@ -80,7 +79,6 @@ end
 
 open CategoryTheory ChangeOfWeight Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace IntegralDuality
@@ -215,7 +213,6 @@ section
 
 open CategoryTheory ChangeOfWeight Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace IntegralDuality
@@ -285,7 +282,6 @@ end
 
 open CategoryTheory ChangeOfWeight Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace IntegralDuality
@@ -360,7 +356,6 @@ section
 
 open CategoryTheory ChangeOfWeight Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace IntegralDuality
@@ -404,7 +399,6 @@ end
 
 open CategoryTheory ChangeOfWeight Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace IntegralDuality
@@ -460,7 +454,6 @@ section
 
 open CategoryTheory ChangeOfWeight Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace IntegralDuality

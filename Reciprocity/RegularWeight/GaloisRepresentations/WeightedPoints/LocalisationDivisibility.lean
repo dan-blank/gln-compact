@@ -14,7 +14,6 @@ open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open FramedDeformation (Trc HasRepresentativeNear TaylorWilesPrimes)
 open NormFunctor (LvJ IxS TwOf placesOverSplitPrimes heckeComparisonPlaces₂ IsHyperspecialOutsideLevel AdmissibleFieldData IsHeckeEigenvalueOfRep TorsionRepOfLevel mkT incO elementarySymmetricValue Cmn)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -110,7 +109,6 @@ open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open FramedDeformation (Trc HasRepresentativeNear TaylorWilesPrimes)
 open NormFunctor (LvJ IxS TwOf placesOverSplitPrimes heckeComparisonPlaces₂ IsHyperspecialOutsideLevel AdmissibleFieldData IsHeckeEigenvalueOfRep TorsionRepOfLevel mkT incO elementarySymmetricValue Cmn)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -171,7 +169,6 @@ open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open FramedDeformation (Trc HasRepresentativeNear TaylorWilesPrimes)
 open NormFunctor (LvJ IxS TwOf placesOverSplitPrimes heckeComparisonPlaces₂ IsHyperspecialOutsideLevel AdmissibleFieldData IsHeckeEigenvalueOfRep TorsionRepOfLevel mkT incO elementarySymmetricValue Cmn)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -204,7 +201,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -314,7 +310,6 @@ section
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 
@@ -344,7 +339,6 @@ open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open FramedDeformation (Trc)
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace IntegralCharacterContinuity
@@ -381,7 +375,6 @@ open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open FramedDeformation (Trc)
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace TorsionBoxTruncationReduction
@@ -431,7 +424,6 @@ open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open FramedDeformation (Trc)
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 theorem pBoxOf_holds : PBoxOf := by

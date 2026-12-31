@@ -5,7 +5,6 @@ import ArtinConjecture.GaloisFields.Families.SolubleDescent.UnramifiedCharacterS
 import ArtinConjecture.GaloisFields.Families.AuxiliaryFamilies.Recognition
 import ArtinConjecture.SolubleLayers.Algebra.IwasawaAlgebra.Main
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 800000
 noncomputable section
 namespace ArtinGaloisProofs.F10_one

@@ -11,7 +11,6 @@ import Results.AllFields.LHomomorphisms.Main
 import Results.AllFields.TensorInduction.Main
 import Results.AllFields.WeilDeligneOperations.LocalMain
 
-set_option autoImplicit false
 
 open MainClauses.ArithmeticGeometry MainClauses.ArithmeticGeometry.Rest in
 theorem SectionsAndComplements.Close.LawsOfLifts.result : Result ∧ Rest.WeilDeligneOperations₂.SubquotientsInductionsAboveEll :=

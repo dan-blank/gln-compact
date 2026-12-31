@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.Kunneth
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.DiscComplexOpenFace
 open CategoryTheory Limits ArtinAllFields.Cx ArtinAllFields.EF.Sh

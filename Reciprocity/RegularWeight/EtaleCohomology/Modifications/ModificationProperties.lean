@@ -599,11 +599,9 @@ end ActionEquivariance
 end NearbyCycles
 end
 end
-section
 namespace NearbyCycles
 def TraitHasRealValuation (l : ℕ) : Prop := ForallTraits l fun O K _ _ _ _ => Nonempty (TraitValuation O)
 end NearbyCycles
-end
 section
 open CategoryTheory Limits AlgebraicGeometry EtaleCohomologyTheory IsLocalRing
 noncomputable section

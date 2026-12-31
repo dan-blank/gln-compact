@@ -10,12 +10,10 @@ import Reciprocity.RegularWeight.HeckeAlgebras.Satake.RamificationBound
 import Reciprocity.RegularWeight.HeckeAlgebras.Satake.IwahoriDoubleCosets
 import Functoriality.SmallRank.PadicGroups.Iwahori.MinusculeOperators
 import Functoriality.SmallRank.TraceFormula.OrbitalIntegrals.TransferInvariance
-section
 namespace AutomorphicCohomology
 def EigPiOf : Prop := A2i → CohIso → IntegralDuality.BaseCh → IntegralDuality.FinTop → IntegralDuality.ShP → IntegralDuality.PartGL → IntegralDuality.GeneralLinearGeometricData → IntegralDuality.GeometricDatumSLevel → IntegralDuality.CongruenceTorsionFree → IntegralDuality.ValuationNoetherianCoherent →
   IntegralDuality.ValuationAdicallyClosedSubmodules → IntegralDuality.CohomologyInvertingP → WeightedShifting.EigPi
 end AutomorphicCohomology
-end
 section
 open scoped NumberField Matrix Classical
 open NumberField
@@ -24,8 +22,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdelicGL prodGL IsLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 def IwahoriSatakeParabolic : Prop := ∀ (F : Type) [Field F] [NumberField F] (w : Pl F) (S : Type) [CommRing S] (a b k : ℕ)
@@ -74,8 +70,6 @@ open scoped NumberField Matrix
 open NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open ArithmeticGroupCohomology (Level)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace IwahoriSatakeStatements
@@ -121,8 +115,6 @@ section
 open scoped NumberField Matrix
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (GLv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace UnipotentTorusConjugation
@@ -275,7 +267,6 @@ open scoped NumberField Matrix
 open NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open ArithmeticGroupCohomology (Level)
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace IwahoriSatakeAssembly
@@ -300,7 +291,6 @@ end IwahoriSatakeAssembly
 end AutomorphicCohomology
 end
 end
-section
 namespace AutomorphicCohomology
 
 namespace IwahoriSatakeFromLocal
@@ -316,13 +306,10 @@ theorem iwahoriSatakeParabolic_of_loc (hL : IwahoriSatakeStatements.IwahoriSurje
 
 end IwahoriSatakeFromLocal
 end AutomorphicCohomology
-end
 section
 open scoped NumberField Matrix
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (GLv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace LowerTriangularConjugation
@@ -355,8 +342,6 @@ section
 open scoped NumberField Matrix
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (GLv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace IwahoriLeviSurjection
@@ -425,8 +410,6 @@ section
 open scoped NumberField Matrix
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (GLv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 theorem iwahoriFactorisation_holds : IwahoriSatakeStatements.IwahoriFactorisation := by
@@ -451,8 +434,6 @@ section
 open scoped NumberField Matrix
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (GLv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace FiberResidueCardinality
@@ -523,8 +504,6 @@ section
 open scoped NumberField Matrix
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (GLv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace ParabolicOrbitFiniteness
@@ -569,8 +548,6 @@ section
 open scoped NumberField Matrix
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (GLv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace FiberCosetBijection
@@ -638,8 +615,6 @@ section
 open scoped NumberField Matrix
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (GLv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace FiberCosetCount
@@ -717,7 +692,6 @@ end
 section
 open scoped NumberField Matrix
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace IwahoriFiberAssembly
@@ -741,8 +715,6 @@ end AutomorphicCohomology
 
 end
 end
-section
 namespace AutomorphicCohomology
 theorem iwahoriSatakeParabolic_holds : IwahoriSatakeParabolic := IwahoriSatakeFromLocal.iwahoriSatakeParabolic_of_loc iwahoriSurjectsOntoLevi_holds iwahoriFactorisation_holds iwahoriCosetFibers_holds
 end AutomorphicCohomology
-end

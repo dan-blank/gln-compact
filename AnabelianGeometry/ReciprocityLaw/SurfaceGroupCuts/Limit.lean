@@ -1,6 +1,5 @@
 import AnabelianGeometry.ReciprocityLaw.SurfaceGroupCuts.IntermediateStatements
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Cuts.Limit
 open Filter Topology Subgroup

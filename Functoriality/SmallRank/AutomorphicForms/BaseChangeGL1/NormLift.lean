@@ -6,7 +6,6 @@ import Functoriality.SmallRank.AutomorphicForms.ArthurClozel.StrongLifting
 import Functoriality.SmallRank.RealGroups.LanglandsClassification.GL1Characters
 section
 open NumberField Matrix Filter Topology
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace LocalCoefficients.BaseChangeRankOne
@@ -132,7 +131,6 @@ end
 end
 section
 open NumberField Matrix Filter Topology
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace LocalCoefficients.BaseChangeRankOne
@@ -206,7 +204,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology Finset
 open scoped Classical
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace LocalCoefficients.Lift
@@ -344,7 +341,6 @@ end
 section
 open NumberField Matrix Filter Topology
 open scoped ContDiff
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace LocalCoefficients.BaseChangeRankOne

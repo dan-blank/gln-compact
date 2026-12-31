@@ -4,8 +4,6 @@ import Functoriality.SmallRank.RealGroups.JacquetIntegrals.UnipotentCoordinates
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ENNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.ArchimedeanLocalIntegrands
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr ArchimedeanWhittakerTheory.GodementSections ArchimedeanWhittakerTheory.GodementSections.ArchimedeanLocalAssembly
@@ -158,8 +156,6 @@ end
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ENNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.ArchimedeanLocalIntegrands
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr ArchimedeanWhittakerTheory.GodementSections ArchimedeanWhittakerTheory.GodementSections.ArchimedeanLocalAssembly

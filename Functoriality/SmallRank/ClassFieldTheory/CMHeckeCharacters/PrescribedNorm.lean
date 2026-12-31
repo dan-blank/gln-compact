@@ -10,8 +10,6 @@ open NumberField IsDedekindDomain Filter Topology
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (IdeleGroup₃ FiniteAdeles₄ CP RP principalIdele₂ localIdeleEmbedding₂ IntegralFiniteAdeleUnits uC uR Hecke)
 open CharactersWithLocalConditions
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace UnitaryTraceFormula.PolarisableRepresentation

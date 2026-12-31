@@ -12,8 +12,6 @@ import Functoriality.SmallRank.AutomorphicForms.EisensteinContinuation.CuspFormP
 import Functoriality.SmallRank.AutomorphicForms.SiegelEisenstein.HeckeOperators
 section
 open NumberField Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.ConjugateDualRepresentation
 open SymplecticTransfer UnitaryLift
@@ -123,8 +121,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.ConjugateDualRepresentation
 open SymplecticTransfer UnitaryLift
@@ -196,8 +192,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.Lw
 open SymplecticTransfer UnitaryLift EisensteinContinuation.L UnitaryWhittaker.SiegelLeviData UnitaryWhittaker.SiegelBruhatDecomposition
@@ -347,8 +341,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.ConjugateDualRepresentation
 open SymplecticTransfer UnitaryLift SiegelLeviData
@@ -476,8 +468,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.ConjugateDualRepresentation
 open SymplecticTransfer UnitaryLift SiegelLeviData EisensteinContinuation.D
@@ -543,8 +533,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.ConjugateDualRepresentation
 open SymplecticTransfer UnitaryLift SiegelLeviData EisensteinContinuation.D
@@ -659,8 +647,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.Lw
 open SymplecticTransfer UnitaryLift LocalHarmonicAnalysis.CuspFormDecay EisensteinContinuation.K UnitaryWhittaker.SiegelLeviData
@@ -770,8 +756,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.Lw
 open SymplecticTransfer UnitaryLift LocalHarmonicAnalysis.CuspFormDecay EisensteinContinuation.K UnitaryWhittaker.SiegelLeviData UnitaryWhittaker.UnitaryHeckeSmoothing
@@ -932,8 +916,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker
 open SymplecticTransfer UnitaryLift SiegelLeviData Lw

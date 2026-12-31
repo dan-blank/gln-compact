@@ -13,8 +13,6 @@ open MeasureTheory Filter
 open AutomorphicComparison (Rp)
 open SimpleTraceFormula SimpleTraceFormula.SmoothConvolutionOperator
 open LocalHarmonicAnalysis.GelfandKazhdan (dual_ext orb_lc)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.LocalOperatorTraces
 section lin
@@ -168,8 +166,6 @@ open MeasureTheory Filter
 open AutomorphicComparison (Rp)
 open SimpleTraceFormula SimpleTraceFormula.SmoothConvolutionOperator
 open LocalHarmonicAnalysis.GelfandKazhdan (dual_ext orb_lc)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.LocalOperatorTraces
 variable {G G1 : Type} [Group G] [TopologicalSpace G] [Group G1] [TopologicalSpace G1] [MeasurableSpace G1] [LG G1]
@@ -351,8 +347,6 @@ open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open AutomorphicRepresentationsGL (Cusp)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula SimpleTraceFormula.SmoothConvolutionOperator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.LocalOperatorTraces
 open MatrixAlgebraLatticeDatum OrbitalEulerProduct
@@ -524,8 +518,6 @@ open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open AutomorphicRepresentationsGL (Cusp)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula SimpleTraceFormula.SmoothConvolutionOperator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.LocalOperatorTraces
 open MatrixAlgebraLatticeDatum OrbitalEulerProduct
@@ -643,8 +635,6 @@ open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open AutomorphicRepresentationsGL (Cusp)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula SimpleTraceFormula.SmoothConvolutionOperator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.LocalOperatorTraces
 open MatrixAlgebraLatticeDatum OrbitalEulerProduct
@@ -775,8 +765,6 @@ open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open AutomorphicRepresentationsGL (Cusp)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula SimpleTraceFormula.SmoothConvolutionOperator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.LocalOperatorTraces
 open MatrixAlgebraLatticeDatum OrbitalEulerProduct
@@ -946,8 +934,6 @@ open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open AutomorphicRepresentationsGL (Cusp)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula SimpleTraceFormula.SmoothConvolutionOperator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.LocalOperatorTraces
 open MatrixAlgebraLatticeDatum OrbitalEulerProduct
@@ -1042,8 +1028,6 @@ open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open AutomorphicRepresentationsGL (Cusp)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula SimpleTraceFormula.SmoothConvolutionOperator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.LocalOperatorTraces
 open MatrixAlgebraLatticeDatum OrbitalEulerProduct
@@ -1186,8 +1170,6 @@ open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open AutomorphicRepresentationsGL (Cusp)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula SimpleTraceFormula.SmoothConvolutionOperator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.LocalOperatorTraces
 open MatrixAlgebraLatticeDatum OrbitalEulerProduct

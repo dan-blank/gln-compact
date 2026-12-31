@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.BaseChange.Shirshov.Lemmas
 
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 namespace ArtinAllFieldsProofs.ShirshovLemma
 

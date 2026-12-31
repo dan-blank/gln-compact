@@ -4,7 +4,6 @@ import AnabelianGeometry.CoveringTowers.Exact.Example.Reidemeister
 import AnabelianGeometry.CoveringTowers.Exact.Statement
 import AnabelianGeometry.CoveringTowers.Profinite.Level
 
-set_option autoImplicit false
 
 noncomputable section
 

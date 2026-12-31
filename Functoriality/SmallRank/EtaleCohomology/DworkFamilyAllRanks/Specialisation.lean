@@ -631,7 +631,6 @@ end ScalingEigenbasis
 end DworkFamily.DworkGeometryAllRanks
 end
 end
-section
 
 namespace DworkFamily.DworkGeometryAllRanks
 
@@ -646,4 +645,3 @@ theorem symmetrisedLatticeEigenbasis_of_free (_h1 : T.EigenProjectorBasicFacts) 
   exact exists_eigenbasis_symmetrisedLattice h2 h3 j Z hs hZN hZ1 hZm hZL hfr hev
 end DworkFamily.DworkGeometryAllRanks
 
-end

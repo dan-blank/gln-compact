@@ -12,7 +12,6 @@ open PolarisedDeformation (PS)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace CuspidalLimitParts
@@ -132,7 +131,6 @@ open PolarisedDeformation (PS)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace TowerKillingConditions
@@ -187,7 +185,6 @@ open LocalLiftingRing (Cf OE)
 open PolarisedDeformation (PS)
 open IwahoriModel (Rank)
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace GenericChoiceAssembly
@@ -234,7 +231,6 @@ section
 
 open IwahoriModel (Rank)
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace WeightMonotonicity
@@ -284,7 +280,6 @@ open AutomorphyLiftingStatement (Ql Ol)
 open CharactersWithLocalConditions (Fld)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace UOperatorPointValues
@@ -356,7 +351,6 @@ open AutomorphyLiftingStatement (Ql Ol)
 open CharactersWithLocalConditions (Fld)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace PointValueRelations

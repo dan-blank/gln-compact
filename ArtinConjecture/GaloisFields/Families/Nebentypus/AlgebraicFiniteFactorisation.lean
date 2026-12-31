@@ -3,7 +3,6 @@ import ArtinConjecture.GaloisFields.Families.HidaControl.CohomologyEmbedding
 import ArtinConjecture.GaloisFields.Families.CoefficientLattice.IntegralStability
 import ArtinConjecture.GaloisFields.Families.LevelSubgroups.OpenCompact
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 open NumberField IsDedekindDomain
 open scoped Classical
 noncomputable section

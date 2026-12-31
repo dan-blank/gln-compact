@@ -10,7 +10,6 @@ import Functoriality.Statements.Adeles.ParabolicSubgroups.IwasawaDecomposition
 import Functoriality.SmallRank.RealGroups.Capelli.Transport
 section
 open Polynomial
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicRepComparison.V.MonicPolynomialFactors
 open AutomorphicRepComparison.Cen (fac capelliPolynomial cdet_eq_eval_cpol coef_mem lin_prod low_deg)
@@ -113,7 +112,6 @@ end
 end
 section
 open Polynomial
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AutomorphicRepComparison.V.MonicPolynomialFactors
@@ -243,7 +241,6 @@ end
 section
 open NumberField Matrix Complex
 open scoped Classical
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AutomorphicRepComparison.V.MonicPolynomialFactors

@@ -5,7 +5,6 @@ import Functoriality.SmallRank.HomologicalAlgebra.ArithmeticGroupCohomology.Rest
 import Functoriality.SmallRank.HeckeAlgebras.TaylorWilesSystems.IdempotentFactorisation
 section
 open CategoryTheory
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace ArithmeticGroupCohomology.DualSteinbergSequences
@@ -114,7 +113,6 @@ end
 end
 section
 open CategoryTheory groupCohomology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 namespace SteinbergLengthDevissage
@@ -254,7 +252,6 @@ end
 end
 section
 open CategoryTheory groupCohomology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 namespace SteinbergLengthDevissage

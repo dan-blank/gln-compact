@@ -13,7 +13,6 @@ import Functoriality.SmallRank.AutomorphicForms.JacquetLanglands.KFiniteVectors
 import Functoriality.SmallRank.AutomorphicForms.JacquetLanglands.SatakeParameterBound
 import Functoriality.SmallRank.TraceFormula.JacquetLanglandsSpectral.IteratedIntegration
 import Functoriality.SmallRank.TraceFormula.JacquetLanglandsSpectral.SL2InvariantCuspForms
-section
 namespace QuaternionJacquetLanglands.Z
 theorem satakeTransformFacts_holds : SatakeTransformFacts := S3.satakeTransformFacts_of_smoothOperatorCalculus SimpleTraceFormula.operatorDatum
 theorem tensorSmoothing_holds₂ : AutomorphicRepresentationsGL.StrongMultiplicityOne₃ := SimpleTraceFormula.strongMultiplicityOne_of_isobaric₄ BaseChangeAndInduction.Main.isobaricStrongMultiplicityOne_holds₂ BaseChangeAndInduction.Main.glob
@@ -34,8 +33,6 @@ theorem jlt : GlobalJacquetLanglands ∧ JacquetLanglandsIso ∧ QuaternionMulti
   (traceIdentityOnModels_of (ti hv lv el) alpha satakeTransformFacts_holds tensorFunctionTrace_holds₂ (hss hv) (holomorphicForms_finiteDimensional hv) U.ss SimpleTraceFormula.operatorDatum SimpleTraceFormula.iwahoriBruhat SimpleTraceFormula.soft) (hss hv) weightTwoOfHolomorphic_holds₂ (KFiniteVectors₂.holomorphicOfWeightTwo_of_adelicGroupProperties G SimpleTraceFormula.soft) d3 quaternionSatakeParameters_holds
   U.ss U.flG U.one tensorSmoothing_holds₂ RankinSelbergTheory.Main.js RankinSelbergTheory.Main.sha (SatakeParameterBound₂.ucc (KFiniteVectors₂.holomorphicOfWeightTwo_of_adelicGroupProperties G SimpleTraceFormula.soft) satakeTransformFacts_holds SimpleTraceFormula.operatorDatum SimpleTraceFormula.cuspidalModelComparison_holds SimpleTraceFormula.soft) SimpleTraceFormula.iwahoriBruhat SimpleTraceFormula.soft
 end QuaternionJacquetLanglands.Z
-end
-section
 namespace QuaternionJacquetLanglands.Z
 theorem hvec : CuspidalHolomorphicVectors := TensorFunctionIntegrals.hvec SimpleTraceFormula.soft softR prod tensorSmoothing_holds inj hol chain chain2 RealMatrixTestFunctions.convolutionDerivative_holds unipotentInvariance_holds₂
 theorem lv2 : ConstantTermVanishingFamily := ConstantTermVanishing₂.lv2 satakeTransformFacts_holds softR
@@ -45,4 +42,3 @@ theorem jacquetLanglands_and_multiplicityOne_of_main (G : GT.Main) : GlobalJacqu
 theorem gjG (G : GT.Main) : QuaternionToGL2Transfer := (jacquetLanglands_and_multiplicityOne_of_main G).1.gj
 theorem jiG (G : GT.Main) : GL2ToQuaternionTransfer := (jacquetLanglands_and_multiplicityOne_of_main G).2.1.ji
 end QuaternionJacquetLanglands.Z
-end

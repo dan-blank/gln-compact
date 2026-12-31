@@ -1,6 +1,5 @@
 import AutomorphicForms.GeneralLinear.NumberFields.ClassFieldTheory.WeilForms.CompactModuloCentre
 
-set_option autoImplicit false
 
 open Matrix
 open Multiplicative (ofAdd)

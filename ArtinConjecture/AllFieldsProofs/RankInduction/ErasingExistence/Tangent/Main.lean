@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.RankInduction.ErasingExistence.Tangent.In
 import ArtinConjecture.AllFieldsProofs.RankInduction.ErasingExistence.FiltrationBound
 
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 set_option synthInstance.maxHeartbeats 400000
 
 noncomputable section

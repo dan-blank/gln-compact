@@ -1,8 +1,6 @@
 import Functoriality.SmallRank.TraceFormula.TwistedTruncation.Defs
 section
 open NumberField Matrix Module
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C
@@ -76,8 +74,6 @@ end
 section
 open NumberField Matrix Module
 open scoped Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C
@@ -148,8 +144,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C
@@ -227,8 +221,6 @@ end
 section
 open Matrix
 open scoped NNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C
@@ -369,8 +361,6 @@ section
 open NumberField Matrix Module Set
 open scoped Pointwise
 open AdelicSymplecticBasics (Pl Fv toV)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.C.Cv
 open LocalHarmonicAnalysis.FlathNumberField Ch Cl
@@ -481,8 +471,6 @@ section
 open NumberField Matrix Module Set
 open scoped Pointwise
 open AdelicSymplecticBasics (Pl Fv toV)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.C.Cv
 open LocalHarmonicAnalysis.FlathNumberField Ch Cl

@@ -1,7 +1,6 @@
 import Mathlib
 import ZilberPink.SiegelEffective.RegularZeros.Chains
 
-set_option autoImplicit false
 
 namespace SiegelEffective.AV
 

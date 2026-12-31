@@ -7,7 +7,6 @@ namespace ArthurParameters.Cut.Carrier.Model
 open RamanujanBound Variety Function Filter Jet
 variable {k : Type} [Field k] [IsAlgClosed k] [Fact (ringChar k).Prime] {X : Variety k} [X.Projective] [IsDomain X.A] [X.Integral] {Γ : Type} [Group Γ]
   {C : X.Covering Γ} [C.Smooth] {T : Bool → Cone k} {𝒦 : Carrier C T}
-set_option linter.unusedSectionVars false
 variable {i : Bool} (c : 𝒦.Site i) {R : 𝒦.Model} {d : 𝒦.Deg} {a : R.M.A} {y : (T i).B.Point} {s m : (T i).B.A}
 
 variable (R) in

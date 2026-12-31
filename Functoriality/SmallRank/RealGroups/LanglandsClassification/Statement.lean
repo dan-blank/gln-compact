@@ -8,7 +8,6 @@ import Mathlib.Analysis.ODE.Gronwall
 section
 open Matrix MeasureTheory
 open scoped InnerProductSpace ComplexConjugate
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalHarmonicAnalysis.Lr
 open SymplecticTransfer AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification LocalHarmonicAnalysis.NumberFieldFlath
@@ -151,7 +150,6 @@ end
 section
 open Matrix MeasureTheory
 open scoped ComplexConjugate ContDiff ComplexOrder
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalHarmonicAnalysis.Lr.B
 open SymplecticTransfer AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification AutomorphicRepresentationsGL.Loc LocalHarmonicAnalysis.NumberFieldFlath
@@ -329,8 +327,6 @@ end
 section
 open Matrix
 open scoped ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.Lr.C
 open SymplecticTransfer AutomorphicRepresentationsGL AutomorphicRepresentationsGL.Loc LocalHarmonicAnalysis.NumberFieldFlath
@@ -478,8 +474,6 @@ end
 section
 open Set Filter Topology Function MeasureTheory Matrix
 open scoped ComplexConjugate InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.Lr.C
 open SymplecticTransfer WhittakerFunctionals LocalHarmonicAnalysis.HarishChandraAdmissibility AutomorphicRepresentationsGL AutomorphicRepresentationsGL.Loc LocalHarmonicAnalysis.GlobalFlathSymplectic LocalHarmonicAnalysis.NumberFieldFlath
@@ -582,8 +576,6 @@ end
 section
 open Set Filter Topology Function MeasureTheory Matrix
 open scoped ComplexConjugate InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.Lr.C
 open SymplecticTransfer WhittakerFunctionals LocalHarmonicAnalysis.HarishChandraAdmissibility AutomorphicRepresentationsGL AutomorphicRepresentationsGL.Loc LocalHarmonicAnalysis.GlobalFlathSymplectic LocalHarmonicAnalysis.NumberFieldFlath
@@ -763,8 +755,6 @@ end
 section
 open Set Filter Topology Function MeasureTheory Matrix
 open scoped ComplexConjugate InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.Lr.C
 open SymplecticTransfer WhittakerFunctionals LocalHarmonicAnalysis.HarishChandraAdmissibility AutomorphicRepresentationsGL AutomorphicRepresentationsGL.Loc LocalHarmonicAnalysis.GlobalFlathSymplectic LocalHarmonicAnalysis.NumberFieldFlath
@@ -942,8 +932,6 @@ end
 section
 open Set Filter Topology Function MeasureTheory Matrix
 open scoped ComplexConjugate InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.Lr.C
 open SymplecticTransfer WhittakerFunctionals LocalHarmonicAnalysis.HarishChandraAdmissibility AutomorphicRepresentationsGL AutomorphicRepresentationsGL.Loc LocalHarmonicAnalysis.GlobalFlathSymplectic LocalHarmonicAnalysis.NumberFieldFlath
@@ -1065,8 +1053,6 @@ end
 section
 open Set Filter Topology Function MeasureTheory Matrix
 open scoped ComplexConjugate InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.Lr.C
 open SymplecticTransfer WhittakerFunctionals LocalHarmonicAnalysis.HarishChandraAdmissibility AutomorphicRepresentationsGL AutomorphicRepresentationsGL.Loc LocalHarmonicAnalysis.GlobalFlathSymplectic LocalHarmonicAnalysis.NumberFieldFlath
@@ -1179,8 +1165,6 @@ end
 section
 open Set Filter Topology Function MeasureTheory Matrix
 open scoped ComplexConjugate InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.Lr.C
 open SymplecticTransfer WhittakerFunctionals LocalHarmonicAnalysis.HarishChandraAdmissibility AutomorphicRepresentationsGL AutomorphicRepresentationsGL.Loc LocalHarmonicAnalysis.GlobalFlathSymplectic LocalHarmonicAnalysis.NumberFieldFlath
@@ -1293,7 +1277,6 @@ theorem casselman_exists_maps_principalSeries (hE : Ext 𝕜) (hI : Inv 𝕜) {I
 end LocalHarmonicAnalysis.Lr.C
 end
 end
-section
 noncomputable section
 namespace LocalHarmonicAnalysis.Lr
 open SymplecticTransfer AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification
@@ -1304,12 +1287,9 @@ def UnitaryPrincipalSeriesIrreducible : Prop := ∀ (n : ℕ) (χ : Fin n → �
   ∀ f₀ f : G ℂ n → ℂ, Continuous f₀ → Continuous f → Eqv χ f₀ → Eqv χ f → pr f₀ f = 0 → f₀ = 0 ∨ f = 0
 end LocalHarmonicAnalysis.Lr
 end
-end
 section
 open Set Filter Topology Function MeasureTheory Matrix
 open scoped ComplexConjugate InnerProductSpace Nat ContDiff
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.Lr.F
 open SymplecticTransfer LocalHarmonicAnalysis.HarishChandraAdmissibility AutomorphicRepresentationsGL AutomorphicRepresentationsGL.Loc AutomorphicRepresentationsGL.BadulescuRenardClassification LocalHarmonicAnalysis.NumberFieldFlath
@@ -1483,8 +1463,6 @@ end
 section
 open Set Filter Topology Function MeasureTheory Matrix
 open scoped ComplexConjugate InnerProductSpace Nat ContDiff
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.Lr.F
 open SymplecticTransfer LocalHarmonicAnalysis.HarishChandraAdmissibility AutomorphicRepresentationsGL AutomorphicRepresentationsGL.Loc AutomorphicRepresentationsGL.BadulescuRenardClassification LocalHarmonicAnalysis.NumberFieldFlath

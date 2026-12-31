@@ -1,6 +1,5 @@
 import GaussianModel.QuaternionForms.Disc.Curve.Theorems
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionForms
 open GaussianFoundations.Laurent Set Function Filter Topology MeasureTheory

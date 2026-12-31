@@ -6,7 +6,6 @@ noncomputable section
 namespace ArtinGaloisProofs.TranslationKernelConjugation
 open NumberField IsDedekindDomain DworkFamily.St ArtinGalois.PW ArtinGalois.SliceCentralCharacter ArtinGaloisProofs.ThetaSpectralExpansion
 
-set_option linter.unusedSectionVars false
 variable {k : Fld} [NumberField k] [IsCMField k] (g : GlobalChoices k)
 
 theorem bar_mul {N : ℕ} (a b : RamanujanSelberg.G k N) : g.bar (a * b) = g.bar a * g.bar b := by

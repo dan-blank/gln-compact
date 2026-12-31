@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Eigenforms.BigImage.Defs
 import AnabelianGeometry.ProPReciprocityLaw.Density.Clifford
 import AnabelianGeometry.ProPReciprocityLaw.Density.Assembly
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Eigenforms.Big

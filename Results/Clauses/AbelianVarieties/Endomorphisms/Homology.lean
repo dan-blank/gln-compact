@@ -3,7 +3,6 @@ import Results.Clauses.AbelianVarieties.TateModules.Coordinates
 import Results.Clauses.AbelianVarieties.TateModules.InducedMatrix
 import Results.Clauses.AbelianVarieties.TateModules.HomologyLattice
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AbelianCuspForms

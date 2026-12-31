@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.ReciprocityAtEveryPrime.Summands.PeriodFramesAndColumns
 import AnabelianGeometry.ProPReciprocityLaw.Eigenforms.AbelianSummands.Relations
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Dyadic.Summands
 

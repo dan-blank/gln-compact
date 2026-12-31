@@ -36,7 +36,6 @@ def HasExact (𝒥 : Jets W n η Λ) : Prop :=
       Unif (fun ω α => E α ω) →
       dist (ζ E a) (Heights.tile 𝒥 E a) ^ 2 ≤ n * (∑ q, (a q : ℝ)) ^ 2 * ((η * lam) ^ 2 * (Λ.card * wd η))
 
-set_option linter.unusedSectionVars false in
 theorem exists_window' [W.IsDense] {D : Digits W} {l : ℝ} (h : JetTheory.Par p η l) (L : Levels D η l) (n : ℕ) :
     ∃ T : Window D n η l, ∀ j, T.G j = (L.G j).up n :=
   LevelWindow.exists_window h L n

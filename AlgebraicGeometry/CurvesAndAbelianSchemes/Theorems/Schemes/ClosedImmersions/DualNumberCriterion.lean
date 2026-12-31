@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_etale_of_forall_dualNumber_eq_comp
 
-set_option autoImplicit false
 
 p2m_open "CategoryTheory CategoryTheory.Limits AlgebraicGeometry FermatProofs.S_AlgebraicGeometry_etale_of_forall_dualNumber_eq_comp.AlgebraicGeometry"
 
@@ -189,10 +187,8 @@ theorem solution
   AlgebraicGeometry.TanCrit.main fK h
 end S_AlgebraicGeometry_etale_of_forall_dualNumber_eq_comp
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
@@ -206,10 +202,8 @@ theorem AlgebraicGeometry.etale_of_forall_dualNumber_eq_comp
             Spec.map (CommRingCat.ofHom (TrivSqZeroExt.fstHom κ κ κ).toRingHom) ≫ v) :
     Etale fK := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_etale_of_forall_dualNumber_eq_comp.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_etale_pullback_snd_of_forall_dualNumber_comp_eq
 
-set_option autoImplicit false
 
 universe u
 
@@ -261,10 +255,8 @@ theorem solution
     rw [hv, hπε, Category.comp_id]
 end S_AlgebraicGeometry_etale_pullback_snd_of_forall_dualNumber_comp_eq
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 
@@ -282,10 +274,8 @@ theorem AlgebraicGeometry.etale_pullback_snd_of_forall_dualNumber_comp_eq
     (y : Spec (CommRingCat.of k) ⟶ Y) (hy : y ≫ g = 𝟙 _) :
     Etale (pullback.snd φ y) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_etale_pullback_snd_of_forall_dualNumber_comp_eq.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_formallyUnramified_of_forall_etale_pullback_snd
 
-set_option autoImplicit false
 
 universe u
 
@@ -674,10 +664,8 @@ theorem solution
   UnramifiedOfEtaleFibres.formallyUnramified_main k f g φ hφ het
 end S_AlgebraicGeometry_formallyUnramified_of_forall_etale_pullback_snd
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 
@@ -691,10 +679,8 @@ theorem AlgebraicGeometry.formallyUnramified_of_forall_etale_pullback_snd
     (het : ∀ (y : Spec (CommRingCat.of k) ⟶ Y), y ≫ g = 𝟙 _ → Etale (pullback.snd φ y)) :
     FormallyUnramified φ := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_formallyUnramified_of_forall_etale_pullback_snd.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_formallyUnramified_of_forall_dualNumber_comp_eq
 
-set_option autoImplicit false
 
 universe u
 
@@ -714,10 +700,8 @@ theorem solution
     (fun y hy => AlgebraicGeometry.etale_pullback_snd_of_forall_dualNumber_comp_eq k f g φ hφ hinj y hy)
 end S_AlgebraicGeometry_formallyUnramified_of_forall_dualNumber_comp_eq
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 
@@ -734,10 +718,8 @@ theorem AlgebraicGeometry.formallyUnramified_of_forall_dualNumber_comp_eq
       P ≫ φ = Q ≫ φ → P = Q) :
     FormallyUnramified φ := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_formallyUnramified_of_forall_dualNumber_comp_eq.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_mono_of_formallyUnramified_of_forall_comp_eq
 
-set_option autoImplicit false
 
 universe u
 
@@ -791,10 +773,8 @@ theorem solution
   exact (pullback.isIso_diagonal_iff φ).mp this
 end S_AlgebraicGeometry_mono_of_formallyUnramified_of_forall_comp_eq
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 
@@ -808,10 +788,8 @@ theorem AlgebraicGeometry.mono_of_formallyUnramified_of_forall_comp_eq
     (hinj : ∀ P Q : Spec (CommRingCat.of k) ⟶ X, P ≫ f = 𝟙 _ → Q ≫ f = 𝟙 _ → P ≫ φ = Q ≫ φ → P = Q) :
     Mono φ := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_mono_of_formallyUnramified_of_forall_comp_eq.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_isClosedImmersion_of_isProper_of_forall_dualNumber_comp_eq
 
-set_option autoImplicit false
 
 universe u
 
@@ -852,10 +830,8 @@ theorem solution
   exact (IsClosedImmersion.iff_isProper_and_mono φ).mpr ⟨hprop, hmono⟩
 end S_AlgebraicGeometry_isClosedImmersion_of_isProper_of_forall_dualNumber_comp_eq
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

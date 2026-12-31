@@ -8,8 +8,6 @@ import Functoriality.SmallRank.LFunctions.LocalRankinSelberg.MirabolicEmbeddings
 section
 open NumberField Matrix MeasureTheory Filter Topology
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.E.ShellPointAlgebra
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk WBC
@@ -28,8 +26,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology
 open scoped Classical ENNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.E.DescendedLocalForm
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk WBC
@@ -59,8 +55,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology
 open scoped Classical ENNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.E.DescentStabiliserContinuity
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk WBC

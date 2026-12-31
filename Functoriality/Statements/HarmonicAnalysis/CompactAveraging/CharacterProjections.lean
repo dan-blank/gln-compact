@@ -2,7 +2,6 @@ import Functoriality.Statements.HarmonicAnalysis.CompactAveraging.HaarProbabilit
 import Functoriality.SmallRank.AutomorphicForms.Definitions.CuspidalRepresentations
 section
 open MeasureTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace InducedModule.AveragingAwayFromPlace
 open SymplecticTransfer (rt)
@@ -48,7 +47,6 @@ end
 end
 section
 open MeasureTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace InducedModule.AveragingAwayFromPlace
 open SymplecticTransfer (rt)
@@ -97,7 +95,6 @@ end
 end
 section
 open MeasureTheory ComplexConjugate
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace InducedModule.AveragingAwayFromPlace
 open SymplecticTransfer (rt)
@@ -164,7 +161,6 @@ end
 end
 section
 open MeasureTheory ComplexConjugate
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace InducedModule.AveragingAwayFromPlace
 open SymplecticTransfer (rt)
@@ -238,7 +234,6 @@ end
 end
 section
 open MeasureTheory ComplexConjugate
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace InducedModule.AveragingAwayFromPlace
 open SymplecticTransfer (rt)

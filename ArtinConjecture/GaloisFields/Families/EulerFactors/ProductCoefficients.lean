@@ -8,7 +8,6 @@ set_option maxHeartbeats 800000
 
 section rv
 variable {R F : Type} [CommRing R] [IsDomain R] [Field F]
-set_option linter.unusedSectionVars false
 
 def IsRegularWithValue (x : R →+* F) (u v : R) (val : F) : Prop := ∃ s t : R, x s ≠ 0 ∧ s * u = t * v ∧ x t = val * x s
 

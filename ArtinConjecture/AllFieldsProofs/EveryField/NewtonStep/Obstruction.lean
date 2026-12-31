@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.EveryField.NewtonLemma.Defs
 import ArtinConjecture.AllFields.GaloisPoints.FramedLifting.UnramifiedCochains
 import ArtinConjecture.AllFieldsProofs.EveryField.NewtonStep.ErrorQuotients
 import ArtinConjecture.AllFieldsProofs.EveryField.NewtonStep.ExactComponents
-set_option maxSynthPendingDepth 3
 set_option autoImplicit false
 noncomputable section
 namespace ArtinAllFieldsProofs.NewtonStepAlgebra

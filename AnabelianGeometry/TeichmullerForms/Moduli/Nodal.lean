@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Moduli.Nodal.Points
 import AnabelianGeometry.TeichmullerForms.Moduli.Cover
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Moduli.Nodal

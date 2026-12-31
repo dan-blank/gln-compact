@@ -3,7 +3,6 @@ import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.PeriodBound.SiegelChart.Exi
 import AnabelianGeometry.ProPReciprocityLaw.Family.Varieties.Homomorphisms
 import AbelianVarieties.PadicPeriodBound.SiegelFamilies.Isogenies.IsogenyGerm
 
-set_option autoImplicit false
 
 noncomputable section
 

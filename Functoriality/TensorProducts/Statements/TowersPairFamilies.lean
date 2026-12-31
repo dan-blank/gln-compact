@@ -3,7 +3,6 @@ import Functoriality.SmallRank.Analysis.VerticalStrips.MellinIntegrals
 import Functoriality.SmallRank.RealGroups.ArchimedeanZetaIntegrals.TemperedBlocks
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ENNReal
-set_option linter.unusedVariables false
 noncomputable section
 namespace FontaineMazurTheory.Z
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr ArchimedeanWhittakerTheory.GodementSections

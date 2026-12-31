@@ -1,6 +1,5 @@
 import AutomorphicForms.GeneralLinear.Proofs.SpinorGroup.UnipotentRadical.LongPart
 
-set_option linter.unusedSimpArgs false
 
 open Matrix
 open scoped Classical symmDiff

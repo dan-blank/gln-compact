@@ -4,8 +4,6 @@ import Functoriality.SmallRank.Adeles.AdelicGroups.IwasawaDecomposition
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.GodementJacquetTestFunction₂
 open AutomorphicRepresentationsGL SymplecticTransfer
@@ -92,8 +90,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.GodementJacquetTestFunction₂
 open AutomorphicRepresentationsGL SymplecticTransfer
@@ -156,8 +152,6 @@ end
 section
 open Matrix MeasureTheory Complex
 open scoped Real NNReal ContDiff
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.E5
 open RankinSelbergTheory.GodementJacquetTestFunction₂
@@ -210,8 +204,6 @@ end
 section
 open Matrix MeasureTheory Set
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.gj2
 open RankinSelbergTheory.GodementJacquetTestFunction₂
@@ -327,8 +319,6 @@ end
 section
 open Matrix MeasureTheory Complex
 open scoped Real NNReal ContDiff
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.gj2
 open RankinSelbergTheory.GodementJacquetTestFunction₂

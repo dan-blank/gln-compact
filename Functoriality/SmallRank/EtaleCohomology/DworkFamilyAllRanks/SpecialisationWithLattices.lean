@@ -636,7 +636,6 @@ def ReductionRankSubOneLe : Prop := ∀ (l : ℕ) [Fact l.Prime] (n : ℕ) (A : 
 end DworkFamily.DworkPicardLefschetz
 end
 end
-section
 noncomputable section
 namespace DworkFamily.DworkGeometryAllRanks
 namespace T
@@ -646,7 +645,6 @@ def ResidualActionContinuity (l : ℕ) [Fact l.Prime] {M : ℕ} (hM : 1 ≤ M) (
     DworkFamily.ScalesParameterByRootOfUnity (M + 1) n u h → (∀ y ∈ S, g y = h y) → residualMonodromy₂ hM l j n u g = residualMonodromy₂ hM l j n u h
 end T
 end DworkFamily.DworkGeometryAllRanks
-end
 end
 section
 

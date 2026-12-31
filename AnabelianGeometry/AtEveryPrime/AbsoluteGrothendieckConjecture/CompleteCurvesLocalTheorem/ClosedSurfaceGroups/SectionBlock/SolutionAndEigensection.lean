@@ -3,7 +3,6 @@ import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.CompleteCur
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheorem.ClosedSurfaceGroups.TowerOfLevels.Classes.BasisMultiplicityAction
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheorem.ClosedSurfaceGroups.SectionBlock.FiniteQuotientAverage
 
-section
 
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.SectionBlock
 open AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.L0 AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal
@@ -40,9 +39,7 @@ end
 
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.SectionBlock
 
-end
 
-section
 
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.SectionBlock
 open AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.L0 AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal
@@ -64,9 +61,7 @@ end
 
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.SectionBlock
 
-end
 
-section
 
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.SectionBlock
 open AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.L0 AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenSplittingMarkedGroup
@@ -133,4 +128,3 @@ end
 
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.SectionBlock
 
-end

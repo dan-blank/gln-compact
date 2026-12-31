@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_Subalgebra_exists_algHom_localizationAway_forall_apply_eq_coe_of_fg
 
-set_option autoImplicit false
 
 universe u
 
@@ -154,10 +152,8 @@ theorem solution
   simpa using this
 end S_Subalgebra_exists_algHom_localizationAway_forall_apply_eq_coe_of_fg
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

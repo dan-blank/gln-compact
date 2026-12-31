@@ -21,7 +21,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Frames.TensorS
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.RiemannRoch.JacobianEulerCharacteristicSquareStabilizerRank
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.LineBundles.JacobianStabilizerFiniteOfEulerCharacteristic
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AbelianCuspForms

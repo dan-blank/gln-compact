@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.Count.Defs
 import AnabelianGeometry.ProPReciprocityLaw.Count.Dense.Slope
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Count.Dense

@@ -16,7 +16,6 @@ import Results.Clauses.AbelianVarieties.WeilPairing.RiemannFormDeterminant
 import Results.Clauses.AbelianVarieties.GroupSchemes.ParallelogramIdentity
 import Results.Clauses.AbelianVarieties.WeilPairing.WeilBound
 
-set_option autoImplicit false
 
 namespace MainClauses.AbelianCuspForms
 

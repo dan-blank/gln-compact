@@ -1,7 +1,6 @@
 import AnabelianGeometry.CoveringTowers.Crowell.Basic
 import AnabelianGeometry.CoveringTowers.Iwasawa.Cosets
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower.Action
 

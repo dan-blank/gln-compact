@@ -8,8 +8,6 @@ import AnabelianGeometry.Foundations.Valuations.TowerPlaces.ValuationExtension
 
 noncomputable section
 
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 namespace PadicSections
 namespace G

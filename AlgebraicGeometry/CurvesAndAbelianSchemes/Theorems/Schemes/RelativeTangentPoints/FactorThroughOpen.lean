@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Deformations.SquareZeroRelativeTangent
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_RelTangentPoints_existsUnique_comp_openInclusion_eq
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
@@ -62,10 +60,8 @@ theorem solution
   exact (cancel_mono U.ι).mp (hw₁.trans (IsOpenImmersion.lift_fac _ _ _).symm)
 end S_AlgebraicGeometry_RelTangentPoints_existsUnique_comp_openInclusion_eq
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 

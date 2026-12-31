@@ -3,7 +3,6 @@ import ArtinConjecture.SolubleLayers.LinearMethod.PerfectoidPolydiscs.Descent.Ba
 import ArtinConjecture.SolubleLayers.LinearMethod.PerfectoidPolydiscs.Points.AxLemma
 import ArtinConjecture.SolubleLayers.LinearMethod.PerfectoidPolydiscs.BerkovichPoints
 noncomputable section
-set_option linter.unusedSectionVars false
 open Filter Topology
 namespace ArtinSoluble.L.BerkovichSpaces.Tr
 variable {p : ℕ} [hp : Fact p.Prime]

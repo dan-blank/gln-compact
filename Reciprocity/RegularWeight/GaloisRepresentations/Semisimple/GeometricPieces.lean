@@ -9,7 +9,6 @@ import Reciprocity.RegularWeight.GaloisRepresentations.Automorphy.AttachedRepres
 section
 open scoped NumberField Classical
 open NumberField DworkFamily.St
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.PureSummandDecomposition
 open St
@@ -49,7 +48,6 @@ end
 section
 open scoped NumberField Polynomial Matrix Pointwise Classical
 open Polynomial NumberField IsDedekindDomain DworkFamily.St
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.PureSummandDecomposition
 open St World RegularReciprocity.AlmostEverywhereDual
@@ -85,7 +83,6 @@ section
 open scoped NumberField Classical Matrix
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.PureSummandDecomposition
 
@@ -126,8 +123,6 @@ theorem cliffordDecompositionOverCM_of_L4 (B : Basic) (H : Hodge) (L : W0.Laws) 
 end RegularReciprocity.PureSummandDecomposition
 end
 end
-section
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.PureSummandDecomposition
 
@@ -137,5 +132,4 @@ theorem cliffordDecompositionOverCM_of_genericity : ∀ k, St.GaloisRepExistsAlm
 
 end RegularReciprocity.PureSummandDecomposition
 
-end
 end

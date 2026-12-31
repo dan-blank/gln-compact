@@ -23,7 +23,6 @@ import Functoriality.SmallRank.PadicHodgeTheory.CrystallineLiftingRings.Dimensio
 import Functoriality.SmallRank.EllipticCurves.TotallyRealModularity.Main
 import Functoriality.SmallRank.EllipticCurves.TwistedModularCurve.DeterminantOnDisc
 import Functoriality.SmallRank.GaloisRepresentations.ModularityWeightTwo.CompatibleSystems
-section
 namespace TotallyRealModularity
 theorem pairT : Pair := pairOf CyclicBaseChange.T.op.aiW CyclicBaseChange.T.op.bcW adj trEq' baseChangeInductionTraces_holds
 theorem memT : Mem := memOf CyclicBaseChange.T.op.aiW CyclicBaseChange.T.op.bcW adj (CyclicBaseChange.bcF CyclicBaseChange.T.op.core.gl) trEq' baseChangeInductionTraces_holds
@@ -35,11 +34,8 @@ theorem residual_potential_modularity_totallyReal (M : ModularityTotallyRealSubf
 theorem fm2 (M : ModularityTotallyRealSubfields) (g : HilbertGaloisRepresentation.WeightTwoHilbertGaloisRepExists) (A : CurveA) (L : UnramifiedLiftingStep) : FontaineMazurRankTwo₂ :=
   fontaineMazurUnramifiedImplication_holds (potentialModularityImplication_holds (residual_potential_modularity_totallyReal M A) L RankTwoModularityLifting.uni inertia_preserves_SL2_holds adequate_conj_SL2_holds) (eg2 g) (solD g) inertia_preserves_SL2_holds adequate_conj_SL2_holds
 end TotallyRealModularity
-end
-section
 namespace TotallyRealModularity
 theorem galGL : HilbertGaloisRepresentation.WeightTwoHilbertGaloisRepExists := HilbertGaloisRepresentation.galGL_of HilbertGaloisRepresentation.patchG (HilbertGaloisRepresentation.splitCMFieldFamilyExists_holds QuaternionJacquetLanglands.U.exQ)
   (HilbertGaloisRepresentation.locK HilbertGaloisRepresentation.galU QuaternionJacquetLanglands.U.totallyRealBaseChangeCuspidal_holds QuaternionJacquetLanglands.ji QuaternionJacquetLanglands.U.uExt QuaternionJacquetLanglands.U.uRes BaseChangeAndInduction.Main.glob BaseChangeAndInduction.Main.exponentBounds_holds)
 theorem fontaineMazurRankTwo_of_lift (L : UnramifiedLiftingStep) : FontaineMazurRankTwo₂ := fm2 modFld galGL curveA L
 end TotallyRealModularity
-end

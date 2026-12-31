@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.ClassFieldTheory.NormCharacter.ArchimedeanIdeles
 import ArtinConjecture.GaloisFields.AutomorphicForms.RankOne.LocalComponent
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open NumberField IsDedekindDomain Filter
 open scoped Classical
 noncomputable section

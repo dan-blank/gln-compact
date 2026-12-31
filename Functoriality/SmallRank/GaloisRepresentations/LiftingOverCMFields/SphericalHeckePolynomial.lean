@@ -6,7 +6,6 @@ section
 open scoped Matrix Pointwise Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField Polynomial
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace DerivedPatching
 namespace PrimesOverSamePlace
@@ -128,8 +127,6 @@ section
 open scoped Matrix Pointwise Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField Polynomial
 
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace DerivedPatching
 namespace PrimesOverSamePlace
@@ -190,7 +187,6 @@ section
 open scoped Matrix Pointwise Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField Polynomial
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace DerivedPatching
 theorem A.lift1M (hS : PGLTwoSystemExists) (hi : A2i) (ho : A2o) (h2 : LocalGlobalTorsionTheorem) (hO : B.OccurrenceTorsionToComplex) (hE : B.EigenvaluesAreAlgebraicIntegers) (hZ : B.Zpt)
@@ -285,7 +281,6 @@ section
 open scoped Matrix Pointwise Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField Polynomial
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace DerivedPatching.U.UnramifiedLiftingTheorem
 structure BoundPlaceInput {l : ℕ} [Fact l.Prime] {F : Fld} [NumberField F] (ι : Ql l ≃+* ℂ) (B : Finset ℕ) (U : Set (Ideal Zb))

@@ -2,7 +2,6 @@ import ArtinConjecture.SolubleLayers.CharacterMainConjecture.Zeta.FlippedTypes.L
 noncomputable section
 namespace ArtinSoluble.C.Zeta.Flip.LubinTateCoverComparison
 open Rec Filter Topology Function
-set_option linter.unusedSectionVars false
 variable {p f : ℕ} [Fact p.Prime] {K₀ κ : Type} [NormedField K₀] [NormedAlgebra ℚ_[p] K₀] [FiniteDimensional ℚ_[p] K₀]
   [Field κ] [Fintype κ] [CharP κ p] {Ω : Type} [NormedField Ω] [NormedAlgebra (PadicAlgCl p) Ω] {B : P.Boundary p Ω}
   {d : Type} [Fintype d] [DecidableEq d]

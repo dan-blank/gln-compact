@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFields.EveryField.Operators.LocalMeasure.PowerSeriesUnits
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 open Function

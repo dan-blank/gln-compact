@@ -2,7 +2,6 @@ import GaussianModel.FormsAsCovers.QuantitativeTransport.Defs
 import GaussianModel.FormsAsCovers.PresentedModules.ThickComplexes.Complex
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace FormsAsCovers.Rate.Fast

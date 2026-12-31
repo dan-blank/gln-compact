@@ -5,7 +5,6 @@ import Mathlib.Analysis.CStarAlgebra.ContinuousLinearMap
 import Mathlib.Analysis.InnerProductSpace.ProdL2
 open Set Filter Topology MeasureTheory MeasureTheory.Measure
 open scoped ENNReal
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WhittakerFunctionals
 open SymplecticTransfer

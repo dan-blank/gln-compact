@@ -5,7 +5,6 @@ import AnabelianGeometry.ReciprocityLaw.HodgeTateWeights.LocalBasic
 import AnabelianGeometry.ProPReciprocityLaw.ReciprocityAtEveryPrime.Nodes.GraphOfPuncturedCurves.MarkedGraphOfGroupsComparison
 import AnabelianGeometry.ProPReciprocityLaw.ReciprocityAtEveryPrime.Weights.FrameOfWeilLayers
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Dyadic.Nodes.Graph

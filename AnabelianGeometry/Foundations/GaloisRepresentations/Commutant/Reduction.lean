@@ -5,7 +5,6 @@ import AnabelianGeometry.Foundations.GaloisRepresentations.Commutant.Endomorphis
 import AnabelianGeometry.Foundations.GaloisRepresentations.Commutant.PolynomialCommutant
 noncomputable section
 open Classical
-set_option linter.style.haveILetI false
 namespace PadicSections.G.LocalCurveModels
 open PadicSections.B PadicSections.G.SectionDatumSenTheory
 open ArtinSchreierPicard (Val IsPrincipalDivisorOf Ac OnK PicardTorsionBasis Fx)

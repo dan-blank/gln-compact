@@ -10,8 +10,6 @@ import Functoriality.SmallRank.ClassFieldTheory.Reciprocity.FirstInequality
 section
 open NumberField Matrix
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SolubleTowers.FieldIsomorphismTransport
@@ -198,7 +196,6 @@ end
 section
 open NumberField Matrix AutomorphicRepresentationsGL
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SolubleTowers.AdelicCoefficientSystems
 open H
@@ -303,7 +300,6 @@ section
 open NumberField IsDedekindDomain Matrix AutomorphicRepresentationsGL
 open AdelicSymplecticBasics (toV Fv)
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SolubleTowers.AdelicCoefficientSystems
 open H
@@ -410,7 +406,6 @@ section
 open NumberField Matrix AutomorphicRepresentationsGL Topology
 open AdelicSymplecticBasics (toV Fv)
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SolubleTowers.AdelicCoefficientSystems
 open H
@@ -488,7 +483,6 @@ section
 open NumberField IsDedekindDomain Matrix AutomorphicRepresentationsGL
 open AdelicSymplecticBasics (toV Fv)
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SolubleTowers.AdelicCoefficientSystems
 open H
@@ -618,7 +612,6 @@ section
 open NumberField IsDedekindDomain Matrix AutomorphicRepresentationsGL
 open AdelicSymplecticBasics (toV Fv)
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SolubleTowers.AdelicCoefficientSystems
 open H
@@ -690,7 +683,6 @@ section
 open NumberField IsDedekindDomain Matrix AutomorphicRepresentationsGL
 open AdelicSymplecticBasics (toV Fv)
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SolubleTowers.AdelicCoefficientSystems
 open H

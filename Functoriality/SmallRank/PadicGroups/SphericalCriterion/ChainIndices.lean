@@ -3,8 +3,6 @@ import Functoriality.SmallRank.LFunctions.UnitaryZetaIntegrals.ExtensionByZero
 import Functoriality.SmallRank.Assembly.AutomorphicComparison.IrreducibleSubquotients
 section
 open NumberField IsDedekindDomain Matrix Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.SphericalIntertwinerFunctionals
 open SymplecticTransfer UnitaryLift UnitaryLift.Wh
@@ -200,8 +198,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.SphericalIntertwinerFunctionals
 open SymplecticTransfer UnitaryLift UnitaryLift.Wh
@@ -354,8 +350,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.SphericalIntertwinerFunctionals
 open SymplecticTransfer UnitaryLift UnitaryLift.Wh SymplecticTransfer.LB
@@ -479,8 +473,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.SphericalIntertwinerFunctionals
 open SymplecticTransfer UnitaryLift UnitaryLift.Wh SymplecticTransfer.LB

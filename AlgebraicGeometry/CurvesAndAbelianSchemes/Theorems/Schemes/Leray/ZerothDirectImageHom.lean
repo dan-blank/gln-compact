@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.LerayDoubleComplex
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_OModulePresheaf_Leray_exists_hom_relHPresheaf_zero
 
-set_option autoImplicit false
 
 universe u
 
@@ -11,7 +9,6 @@ p2m_open "CategoryTheory AlgebraicGeometry FermatProofs.S_AlgebraicGeometry_OMod
 
 noncomputable section
 
-set_option autoImplicit false
 
 section
 
@@ -241,7 +238,6 @@ theorem solution
     RelHZero.relAug_relHZeroHom_mk K' p πZ⟩
 end S_AlgebraicGeometry_OModulePresheaf_Leray_exists_hom_relHPresheaf_zero
 end FermatProofs
-end
 section
 
 universe u

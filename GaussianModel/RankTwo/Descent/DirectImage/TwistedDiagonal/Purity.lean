@@ -40,7 +40,6 @@ structure Data (T₀ : Set Site) (𝒜 : Finset (Ω.Sub Unit)) (t : Finset (Sys 
 
 namespace Data
 variable (D : Data S T₀ 𝒜 t τ a' ε c θ γ) (l : Finset (Sys Ω))
-set_option linter.unusedSectionVars false
 
 theorem on_twistedDiagonal_components : On D.T' (D.O' l).N ∧ On D.T' (D.O' l).A ∧ On (D.O.T ∪ D.T') (D.K' l) := D.room l ▸ ⟨(D.O' l).on_N, (D.O' l).on_A, (D.later l).on⟩
 

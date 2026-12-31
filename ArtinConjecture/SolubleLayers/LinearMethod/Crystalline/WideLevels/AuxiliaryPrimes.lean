@@ -6,7 +6,6 @@ import ArtinConjecture.SolubleLayers.FittingIdeals.BasicData.GoodPrimes
 noncomputable section
 namespace ArtinSoluble.L.Crys.WideLevels
 open Filter Topology
-set_option linter.unusedSectionVars false
 open ArtinSoluble.Aux
 variable {p : ℕ} [hp : Fact p.Prime] {K : LimitField p} {D : Setting p} {S T Z Q : Set (Place p)} {w : Place p} {G : Type} [CommGroup G] [TopologicalSpace G]
 

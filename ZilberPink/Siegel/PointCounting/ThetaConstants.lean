@@ -1,7 +1,6 @@
 import ZilberPink.Siegel.Defs
 import ZilberPink.Siegel.PointCounting.SymmetricMatrices
 
-set_option autoImplicit false
 
 noncomputable section
 namespace SiegelZilberPink.Count

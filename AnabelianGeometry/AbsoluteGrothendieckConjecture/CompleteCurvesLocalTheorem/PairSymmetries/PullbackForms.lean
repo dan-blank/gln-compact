@@ -2,7 +2,6 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheor
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheorem.PairSymmetries.SplittingComparison
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheorem.PairSymmetries.LatticeConjugation
 
-section
 
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.W72.Sex
 open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SenDataFromTilt.Stmt AbsoluteGrothendieck.MultivariableSenOperator.Stmt AbsoluteGrothendieck.GaussPointSenTheory.Stmt AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights
@@ -72,9 +71,7 @@ theorem conjQuotientFormAction_formPullback₂ {k : ℕ} (hVk : M.IsModPowerKern
 
 end
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.W72.Sex
-end
 
-section
 
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.W72.Sex
 open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SenDataFromTilt.Stmt AbsoluteGrothendieck.MultivariableSenOperator.Stmt AbsoluteGrothendieck.GaussPointSenTheory.Stmt AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights
@@ -106,9 +103,7 @@ theorem exists_common_open_form_equivariant {X : Ctx p} {A : Arith X.toBase} {M'
 
 end
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.W72.Sex
-end
 
-section
 
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.W72.Sex
 open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SenDataFromTilt.Stmt AbsoluteGrothendieck.MultivariableSenOperator.Stmt AbsoluteGrothendieck.GaussPointSenTheory.Stmt AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights
@@ -175,4 +170,3 @@ theorem stepExistence_holds (p : ℕ) [Fact p.Prime] : StepEx_Top p := by
 
 end
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.W72.Sex
-end

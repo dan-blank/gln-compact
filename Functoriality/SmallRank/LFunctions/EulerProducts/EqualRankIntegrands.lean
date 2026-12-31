@@ -6,8 +6,6 @@ import Functoriality.SmallRank.Adeles.ThetaSums.SchwartzBruhatPoisson
 section
 open NumberField Matrix MeasureTheory Filter Topology
 open scoped Classical ComplexConjugate ComplexOrder Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.EqualRankIntegral
 open AutomorphicRepresentationsGL
@@ -113,8 +111,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ComplexOrder Matrix.Norms.Operator ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.EqualRankIntegral
 open AutomorphicRepresentationsGL
@@ -185,8 +181,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ComplexOrder Matrix.Norms.Operator ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.EqualRankIntegral
 open AutomorphicRepresentationsGL
@@ -323,8 +317,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ComplexOrder Matrix.Norms.Operator ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.EqualRankIntegral
 open AutomorphicRepresentationsGL

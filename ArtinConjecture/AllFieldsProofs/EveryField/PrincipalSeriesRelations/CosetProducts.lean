@@ -3,9 +3,7 @@ import ArtinConjecture.AllFields.Complexes.OrdinaryChains.Local.Components
 import ArtinConjecture.AllFields.IwahoriLevel.SchwartzFramedFlags
 import ArtinConjecture.AllFields.IwahoriLevel.HeckeAlgebra
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped Classical
 namespace ArtinAllFieldsProofs.PrincipalSeriesBaseFunction
 open CategoryTheory _root_.ArtinAllFields.EF.Sh _root_.ArtinAllFields.Cx

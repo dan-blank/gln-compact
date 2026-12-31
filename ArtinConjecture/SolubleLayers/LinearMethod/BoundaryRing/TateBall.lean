@@ -4,7 +4,6 @@ import ArtinConjecture.SolubleLayers.Algebra.TateAlgebras.WeierstrassPreparation
 open Filter Topology
 noncomputable section
 namespace ArtinSoluble.L.Chars.Tate
-set_option linter.unusedSectionVars false
 open TateAlg (Good)
 variable {p : ℕ} [hp : Fact p.Prime] {ι G C : Type} [CommGroup G] [TopologicalSpace G] [IsFiniteZpModule p G] [NormedField C]
   [NormedAlgebra ℚ_[p] C] {f g : Chars G C → C} {X U : Set (Chars G C)} {r : ℝ}

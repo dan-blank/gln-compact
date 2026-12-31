@@ -15,7 +15,6 @@ open PolarisedDeformation (PS)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace PhiModuleTheory.LocalSplittingAtPlace
 open Classicality Classicality.InteriorCohomologyKernel PhiModuleTheory.LocalFactorProjections PhiModuleTheory.RightInvariantOperatorEquivalence PhiModuleTheory.GroupSplittingDoubleCoset PhiModuleTheory.RepresentativeSumTranslation PhiModuleTheory.GroupAlgebraOperator
@@ -112,7 +111,6 @@ open IwahoriModel (Rank)
 open IwahoriModel.VH (UUq)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace PhiModuleTheory.PolynomialHeckeOperator
 open ChangeOfWeight Classicality Classicality.InteriorCohomologyKernel PhiModuleTheory.LocalFactorProjections PhiModuleTheory.RightInvariantOperatorEquivalence PhiModuleTheory.GroupSplittingDoubleCoset PhiModuleTheory.RepresentativeSumTranslation PhiModuleTheory.GroupAlgebraOperator PhiModuleTheory.LocalSplittingAtPlace PhiModuleTheory.WeightedKernelStatements
@@ -263,7 +261,6 @@ open PolarisedDeformation (PS)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace PhiModuleTheory.PolynomialCommutationRelation
 open ChangeOfWeight Classicality Classicality.InteriorCohomologyKernel PhiModuleTheory.LocalFactorProjections PhiModuleTheory.RightInvariantOperatorEquivalence PhiModuleTheory.GroupSplittingDoubleCoset PhiModuleTheory.RepresentativeSumTranslation PhiModuleTheory.GroupAlgebraOperator PhiModuleTheory.LocalSplittingAtPlace PhiModuleTheory.PolynomialHeckeOperator PhiModuleTheory.WeightedKernelStatements

@@ -2,7 +2,6 @@ import Results.Clauses.EtaleCohomology.Mixed.AlgebraicSteps
 import Results.Clauses.Schemes.Modifications.ResolutionStatement
 import Functoriality.SmallRank.EtaleCohomology.WeilCohomology.Theorems
 
-set_option autoImplicit false
 
 noncomputable section
 

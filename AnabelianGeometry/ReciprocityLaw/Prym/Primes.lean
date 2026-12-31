@@ -3,7 +3,6 @@ import AnabelianGeometry.ReciprocityLaw.Prym.GoodReduction
 import AnabelianGeometry.ReciprocityLaw.Prym.InertPrimes
 import AnabelianGeometry.ReciprocityLaw.Prym.LocalCurves
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Prym
 open NumberField Filter IsDedekindDomain

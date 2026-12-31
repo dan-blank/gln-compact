@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.Operators.GammaKernelExtension.IntegralMatrixLattice
 import ArtinConjecture.AllFields.EveryField.Operators.MatrixCocycleDefs
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 
 namespace ArtinAllFieldsProofs.BlockIntegralLattice

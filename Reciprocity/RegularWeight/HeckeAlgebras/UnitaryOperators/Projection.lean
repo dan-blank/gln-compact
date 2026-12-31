@@ -2,8 +2,6 @@ import Reciprocity.RegularWeight.AutomorphicForms.DeRhamCohomology.Defs
 import Functoriality.SmallRank.AutomorphicForms.UnitaryU22.HeckeSystem
 open scoped Classical
 open ArithmeticGroupCohomology (Level)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace HeckeProjectionAwayFactor

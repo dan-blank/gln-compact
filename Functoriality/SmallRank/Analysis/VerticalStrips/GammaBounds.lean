@@ -679,7 +679,6 @@ end
 section
 open NumberField Filter Topology Set
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker
 open AutomorphicRepresentationsGL RankinSelbergTheory ArchimedeanWhittakerTheory ArchimedeanWhittakerTheory.R GammaStripBound BaseChangeAndInduction

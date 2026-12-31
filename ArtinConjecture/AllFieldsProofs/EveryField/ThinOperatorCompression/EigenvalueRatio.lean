@@ -4,7 +4,6 @@ import ArtinConjecture.AllFields.EveryField.RankInduction.ThetaRules
 import ArtinConjecture.AllFieldsProofs.EveryField.ThinOperatorCompression.CompressionEigenvalues
 import ArtinConjecture.AllFieldsProofs.EveryField.ThinOperatorCompression.HeckeCommutation
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 
 namespace ArtinAllFieldsProofs.ThinOperatorCompressionProduct.EigenvalueRatio

@@ -1,6 +1,5 @@
 import AnabelianGeometry.ProPReciprocityLaw.ReciprocityAtEveryPrime.GluingOfFilledLevels.RamifiedCoverDefs
 
-set_option autoImplicit false
 
 noncomputable section
 

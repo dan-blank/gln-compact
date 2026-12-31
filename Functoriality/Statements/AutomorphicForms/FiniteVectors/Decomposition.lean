@@ -2,8 +2,6 @@ import Functoriality.SmallRank.AutomorphicForms.FlathNumberField.Main
 import ForMathlib.Compatibility.ShortNames
 open Set Filter Topology Function MeasureTheory Matrix
 open scoped ComplexConjugate InnerProductSpace ContDiff Nat
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicRepComparison.FiniteVectorDecomposition
 open SymplecticTransfer WhittakerFunctionals LocalHarmonicAnalysis LocalHarmonicAnalysis.HarishChandraAdmissibility AutomorphicRepresentationsGL LocalHarmonicAnalysis.GlobalFlathSymplectic LocalHarmonicAnalysis.NumberFieldFlath ContinuousLinearMap

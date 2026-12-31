@@ -1,8 +1,6 @@
 import Functoriality.Statements.RealGroups.InvariantForm.InfinitePlace
 open NumberField Matrix MeasureTheory
 open scoped Classical ComplexConjugate
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace InducedModule.Form
 open SymplecticTransfer (rt)

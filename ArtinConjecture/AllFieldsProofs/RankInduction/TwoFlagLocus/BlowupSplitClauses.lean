@@ -1,12 +1,10 @@
 import ArtinConjecture.AllFieldsProofs.RankInduction.TwoFlagLocus.BlowupSplitting
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 namespace ArtinAllFieldsProofs.TwoFlagLocus.B
 open ArtinAllFields ArtinAllFields.Gal ArtinAllFields.EF ArtinAllFields.EF.RankInduction₂ ArtinSoluble ArtinSoluble.CA IsLocalRing
 
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [Fact p.Prime] {O : Type} [CommRing O] [IsScal p O] {D : Setting p} {k : ℕ}
 
 section Eqn

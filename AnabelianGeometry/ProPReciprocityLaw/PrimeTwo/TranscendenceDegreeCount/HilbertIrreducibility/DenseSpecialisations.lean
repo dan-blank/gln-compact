@@ -1,7 +1,6 @@
 import AnabelianGeometry.HilbertianFields.MainTheorems
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.TranscendenceDegreeCount.HilbertIrreducibility.PadicApproximation
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Two.Count
 

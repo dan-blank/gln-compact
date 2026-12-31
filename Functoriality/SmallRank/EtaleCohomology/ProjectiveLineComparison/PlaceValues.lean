@@ -1,5 +1,4 @@
 import Functoriality.SmallRank.EtaleCohomology.ProjectiveLineComparison.Places
-section
 noncomputable section
 namespace UniformisedCohomology
 variable {K : Type} [Field K] [Algebra ℂ K]
@@ -58,7 +57,6 @@ theorem place_val_inv_sub_eq_mobius (t : Pl K) (a : K) (z₀ : ℂ) (ha : a - al
     t.val (a - algebraMap ℂ K z₀)⁻¹ = mobiusInversion z₀ (t.val a) := by
   rw [mobiusInversion, ← place_val_sub_const]; exact t.2.inv _ ha
 end UniformisedCohomology
-end
 end
 section
 open Polynomial
@@ -331,7 +329,6 @@ end PlaceExtension
 end UniformisedCohomology
 end
 end
-section
 noncomputable section
 open Polynomial
 namespace UniformisedCohomology
@@ -468,8 +465,6 @@ end rat
 end PsO
 end UniformisedCohomology
 end
-end
-section
 noncomputable section
 open Polynomial
 namespace UniformisedCohomology
@@ -534,8 +529,6 @@ theorem fib_finite (r : OnePoint ℂ) : {t : Pl K | t.z = r}.Finite := by
 end PsO
 end UniformisedCohomology
 end
-end
-section
 noncomputable section
 open Polynomial
 namespace UniformisedCohomology
@@ -582,5 +575,4 @@ theorem stCharEval : AlgebraicFunctionAnalysis.StCharEval := by
 
 end CharpolyEvaluation
 end UniformisedCohomology
-end
 end

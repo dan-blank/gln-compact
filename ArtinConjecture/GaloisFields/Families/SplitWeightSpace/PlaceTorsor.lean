@@ -3,7 +3,6 @@ import ArtinConjecture.GaloisFields.Families.SolubleDescent.DegreeOnePlaces
 import ArtinConjecture.GaloisFields.NumberFields.ProsolubleField.ConjugatePrimes
 set_option autoImplicit false
 set_option maxHeartbeats 800000
-set_option linter.style.haveILetI false
 open NumberField IsDedekindDomain
 open scoped Classical Pointwise
 noncomputable section

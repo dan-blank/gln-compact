@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.Statements.FamilyAssembly.Implications
 set_option autoImplicit false
-set_option linter.all false
 set_option maxHeartbeats 800000
 open Polynomial
 noncomputable section

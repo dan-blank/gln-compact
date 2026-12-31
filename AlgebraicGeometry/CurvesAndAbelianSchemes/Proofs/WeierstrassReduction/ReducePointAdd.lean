@@ -2,7 +2,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.Reducti
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.Reduction.WeierstrassAdditiveNonintegralPoint
 namespace FermatProofs.S_WeierstrassCurve_reducePoint_add
 
-set_option autoImplicit false
 
 open WeierstrassCurve IsDiscreteValuationRing IsLocalRing IsDedekindDomain.HeightOneSpectrum
 

@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.BlockStep.PatchedFunctorDefs
 import ArtinConjecture.AllFields.PatchedComplexes.Stages.Units
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.StageLimitDictionary
 open ArtinAllFields

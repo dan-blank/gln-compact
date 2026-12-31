@@ -1,13 +1,8 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.DoubleComplex
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_DoubleComplex_boundedSpectralSequence
 
-set_option autoImplicit false
 set_option maxHeartbeats 6400000
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 
 universe u
 
@@ -866,10 +861,8 @@ theorem solution : DoubleComplex.BoundedSpectralSequence.{u} := DoubleComplex.bo
 end
 end S_DoubleComplex_boundedSpectralSequence
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

@@ -4,10 +4,8 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.OfMo
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Frames.AffineCriterion
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Frames.IsoOfFramesMonoidal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Frames.TensorSectionsMonoidal
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_exists_hom_tensor_app_tensorSections_eq_of_bilinear
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 universe u
@@ -128,10 +126,8 @@ theorem solution
   ⟨TensorDescV2.ν L M P B hB, fun U s t => TensorDescV2.ν_app_tensorSections L M P B hB U s t⟩
 end S_AlgebraicGeometry_Scheme_Modules_exists_hom_tensor_app_tensorSections_eq_of_bilinear
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory MonoidalCategory AlgebraicGeometry
 
@@ -145,10 +141,8 @@ theorem AlgebraicGeometry.Scheme.Modules.exists_hom_tensor_app_tensorSections_eq
     ∃ ν : L ⊗ M ⟶ P, ∀ (U : X.Opens) (s : Γ(L, U)) (t : Γ(M, U)),
       ν.app U (Scheme.Modules.tensorSections s t) = B U s t := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_Scheme_Modules_exists_hom_tensor_app_tensorSections_eq_of_bilinear.solution
 end
-section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_nonempty_tensor_iso_of_hom_eigenSubdatum_of_forall_exists_bijective_smul
 
-set_option autoImplicit false
 
 p2m_open "CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory AlgebraicGeometry NeronModelInfra GoodReductionJacobian"
 
@@ -327,10 +321,8 @@ theorem solution
   exact ⟨asIso ν⟩
 end S_GoodReductionJacobian_RelativeGroupLaw_nonempty_tensor_iso_of_hom_eigenSubdatum_of_forall_exists_bijective_smul
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits MonoidalCategory AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 

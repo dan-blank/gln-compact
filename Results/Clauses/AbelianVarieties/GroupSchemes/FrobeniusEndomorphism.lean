@@ -3,7 +3,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.AlgebraicGroup
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Topology.KrullDimension.ProperClosedSubset
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Schemes.Frobenius
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AbelianCuspForms

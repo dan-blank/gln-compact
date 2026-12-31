@@ -2,8 +2,6 @@ import ArtinConjecture.AllFields.EveryField.PatchedComplexes.Metaplectic.Cocycle
 import ArtinConjecture.AllFields.Complexes.OrdinaryChains.ZetaLattices
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.Defs
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical
 namespace ArtinAllFieldsProofs.NeatLevelAdelicPowers

@@ -1,7 +1,6 @@
 import AnabelianGeometry.SectionConjecture.Jacobians.Defs
 import AnabelianGeometry.SectionConjecture.Jacobians.ConstantsFieldTheory
 
-set_option autoImplicit false
 
 namespace SectionsAndComplements.Jac
 open CategoryTheory AlgebraicGeometry MainClauses.AbelianCuspForms ProPGrothendieck.FW Constants

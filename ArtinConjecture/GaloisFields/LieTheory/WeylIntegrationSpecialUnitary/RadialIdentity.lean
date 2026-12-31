@@ -1,10 +1,6 @@
 import ArtinConjecture.GaloisFields.LieTheory.WeylIntegrationSpecialUnitary.LaurentPolynomials
 import ArtinConjecture.GaloisFields.LieTheory.WeylIntegrationSpecialUnitary.CasimirPowerSums
 set_option autoImplicit false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedTactic false
-set_option linter.unreachableTactic false
-set_option linter.unnecessarySeqFocus false
 open AddMonoidAlgebra
 noncomputable section
 namespace ArtinGaloisProofs.SpecialUnitaryWeylMoments

@@ -2,7 +2,6 @@ import ArtinConjecture.SolubleLayers.LinearMethod.Purity.LeadingForms.Defs
 import ArtinConjecture.SolubleLayers.LinearMethod.Purity.GenericTwist.Twists
 import ArtinConjecture.SolubleLayers.LinearMethod.Purity.Wreath.Homomorphisms
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinSoluble.L.Purity₂
 variable {p : ℕ} [Fact p.Prime] {C ι κ σ : Type} [NontriviallyNormedField C] [Fintype ι] {Z : Sys p C} {E : Site Z ι}
   {N M L : Subgroup (𝔾 p)} {z z' : Marked p} {g : 𝔾 p} {y : 𝔾 p → ℤ_[p]} {S F : Set (Place p)} {w : κ → Marked p}

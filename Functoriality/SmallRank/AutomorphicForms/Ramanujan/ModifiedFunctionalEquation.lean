@@ -8,8 +8,6 @@ import Functoriality.SmallRank.PadicGroups.WhittakerTensorProducts.GeneralLinear
 section
 open NumberField Filter Polynomial
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.UnramifiedBlockEpsilon
 open AutomorphicRepresentationsGL WeilDeligneTheory CharactersWithLocalConditions AutomorphyLiftingStatement AutomorphicTensorProduct
@@ -118,8 +116,6 @@ end
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace CyclicBaseChange.UnramifiedBlockEpsilon
@@ -318,8 +314,6 @@ end
 section
 open NumberField Filter Polynomial
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace CyclicBaseChange.UnramifiedBlockEpsilon
@@ -437,8 +431,6 @@ end
 section
 open NumberField Filter Polynomial
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace CyclicBaseChange.UnramifiedBlockEpsilon
@@ -559,8 +551,6 @@ end
 section
 open NumberField Filter Polynomial
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace CyclicBaseChange.UnramifiedBlockEpsilon

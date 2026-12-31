@@ -2,7 +2,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.TateCurve.QShift
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.TateCurve.XCoordinateInverse
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.TateCurve.XCoordinatePeriodicPowers
 
-set_option autoImplicit false
 
 open scoped NNReal
 open IsUltrametricDist Filter
@@ -212,7 +211,6 @@ end Region
 
 end TateCurve
 
-set_option linter.unusedSectionVars false
 
 open scoped NNReal
 open IsUltrametricDist Filter Finset

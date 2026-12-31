@@ -11,6 +11,7 @@ rev = "d13f23b723b8a846827a245b89c10fc7d3f11612"
 name = "s0_L0"
 roots = ["ArtinConjecture", "Functoriality"]
 globs = ["ArtinConjecture", "Functoriality"]
+leanOptions = [{name = "linter.all", value = false}]
 
 [[lean_lib]]
 name = "s3_L0"
@@ -29,43 +30,44 @@ weakLeanArgs = ["--tstack=400000"]
 name = "s8_L0"
 roots = ["AutomorphicForms"]
 globs = ["AutomorphicForms"]
-leanOptions = [{name = "autoImplicit", value = false}, {name = "linter.unusedSectionVars", value = false}, {name = "maxSynthPendingDepth", value = 3}]
+leanOptions = [{name = "autoImplicit", value = false}, {name = "linter.unusedSectionVars", value = false}, {name = "maxSynthPendingDepth", value = 3}, {name = "linter.all", value = false}]
 
 [[lean_lib]]
 name = "s10_L0"
 roots = ["ForMathlib"]
 globs = ["ForMathlib"]
-leanOptions = [{name = "autoImplicit", value = false}, {name = "maxHeartbeats", value = 4000000}, {name = "maxSynthPendingDepth", value = 3}, {name = "synthInstance.maxHeartbeats", value = 400000}]
+leanOptions = [{name = "autoImplicit", value = false}, {name = "maxHeartbeats", value = 4000000}, {name = "maxSynthPendingDepth", value = 3}, {name = "synthInstance.maxHeartbeats", value = 400000}, {name = "linter.all", value = false}]
 weakLeanArgs = ["--tstack=400000"]
 
 [[lean_lib]]
 name = "s15_L0"
 roots = ["AnabelianGeometry", "Results"]
 globs = ["AnabelianGeometry", "Results"]
-leanOptions = [{name = "autoImplicit", value = false}, {name = "maxSynthPendingDepth", value = 3}]
+leanOptions = [{name = "autoImplicit", value = false}, {name = "maxSynthPendingDepth", value = 3}, {name = "linter.all", value = false}]
 
 [[lean_lib]]
 name = "s17_L0"
 roots = ["AbcConjecture", "AbelianVarieties", "AlgebraicGeometry", "ZilberPink"]
 globs = ["AbcConjecture", "AbelianVarieties", "AlgebraicGeometry", "ZilberPink"]
-leanOptions = [{name = "autoImplicit", value = false}, {name = "maxSynthPendingDepth", value = 3}, {name = "relaxedAutoImplicit", value = false}]
+leanOptions = [{name = "autoImplicit", value = false}, {name = "maxSynthPendingDepth", value = 3}, {name = "relaxedAutoImplicit", value = false}, {name = "linter.all", value = false}]
 
 [[lean_lib]]
 name = "s0_L1"
 roots = ["Reciprocity.RegularWeight"]
 globs = ["Reciprocity.RegularWeight"]
+leanOptions = [{name = "linter.all", value = false}]
 
 [[lean_lib]]
 name = "s1_L1"
 roots = ["ForMathlib.Compatibility"]
 globs = ["ForMathlib.Compatibility"]
-leanOptions = [{name = "autoImplicit", value = false}]
+leanOptions = [{name = "autoImplicit", value = false}, {name = "linter.all", value = false}]
 
 [[lean_lib]]
 name = "s2_L1"
 roots = ["AlgebraicGeometry.CurvesAndAbelianSchemes"]
 globs = ["AlgebraicGeometry.CurvesAndAbelianSchemes"]
-leanOptions = [{name = "autoImplicit", value = false}, {name = "backward.isDefEq.respectTransparency.types", value = false}, {name = "maxHeartbeats", value = 4000000}, {name = "synthInstance.maxHeartbeats", value = 400000}]
+leanOptions = [{name = "autoImplicit", value = false}, {name = "backward.isDefEq.respectTransparency.types", value = false}, {name = "maxHeartbeats", value = 4000000}, {name = "synthInstance.maxHeartbeats", value = 400000}, {name = "linter.all", value = false}]
 
 [[lean_lib]]
 name = "s4_L1"
@@ -106,19 +108,19 @@ leanOptions = [{name = "autoImplicit", value = false}, {name = "linter.all", val
 name = "s8_L1"
 roots = ["AnabelianGeometry.SectionConjecture", "Motives.AbelianVarieties", "Reciprocity.AllWeights.GaloisRepresentations.ElementaryDefinition", "Reciprocity.LocalLanglands.Conjugates", "Reciprocity.LocalLanglands.LocalFactors"]
 globs = ["AnabelianGeometry.SectionConjecture", "Motives.AbelianVarieties", "Reciprocity.AllWeights.GaloisRepresentations.ElementaryDefinition", "Reciprocity.LocalLanglands.Conjugates", "Reciprocity.LocalLanglands.LocalFactors"]
-leanOptions = [{name = "autoImplicit", value = false}, {name = "linter.unusedSectionVars", value = false}, {name = "maxSynthPendingDepth", value = 3}]
+leanOptions = [{name = "autoImplicit", value = false}, {name = "linter.unusedSectionVars", value = false}, {name = "maxSynthPendingDepth", value = 3}, {name = "linter.all", value = false}]
 
 [[lean_lib]]
 name = "s9_L1"
 roots = ["AbelianVarieties.EllipticCurves", "PadicHodgeTheory.PeriodRings"]
 globs = ["AbelianVarieties.EllipticCurves", "PadicHodgeTheory.PeriodRings"]
-leanOptions = [{name = "autoImplicit", value = false}, {name = "maxHeartbeats", value = 4000000}, {name = "maxSynthPendingDepth", value = 3}, {name = "synthInstance.maxHeartbeats", value = 400000}]
+leanOptions = [{name = "autoImplicit", value = false}, {name = "maxHeartbeats", value = 4000000}, {name = "maxSynthPendingDepth", value = 3}, {name = "synthInstance.maxHeartbeats", value = 400000}, {name = "linter.all", value = false}]
 
 [[lean_lib]]
 name = "s10_L1"
 roots = ["AbcConjecture.SerreUniformity", "AutomorphicForms.EigenvalueOneQuarter", "GaussianModel.AbcAndZeta"]
 globs = ["AbcConjecture.SerreUniformity", "AutomorphicForms.EigenvalueOneQuarter", "GaussianModel.AbcAndZeta"]
-leanOptions = [{name = "autoImplicit", value = false}, {name = "maxHeartbeats", value = 4000000}, {name = "maxSynthPendingDepth", value = 3}, {name = "synthInstance.maxHeartbeats", value = 400000}]
+leanOptions = [{name = "autoImplicit", value = false}, {name = "maxHeartbeats", value = 4000000}, {name = "maxSynthPendingDepth", value = 3}, {name = "synthInstance.maxHeartbeats", value = 400000}, {name = "linter.all", value = false}]
 weakLeanArgs = ["--tstack=400000"]
 
 [[lean_lib]]
@@ -147,7 +149,7 @@ globs = [
   "ForMathlib.Probability.Edgeworth",
   "ForMathlib.RepresentationTheory.Reductivity",
 ]
-leanOptions = [{name = "autoImplicit", value = false}, {name = "maxHeartbeats", value = 4000000}, {name = "synthInstance.maxHeartbeats", value = 400000}]
+leanOptions = [{name = "autoImplicit", value = false}, {name = "maxHeartbeats", value = 4000000}, {name = "synthInstance.maxHeartbeats", value = 400000}, {name = "linter.all", value = false}]
 
 [[lean_lib]]
 name = "s14_L1"
@@ -245,38 +247,38 @@ globs = [
   "AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Part26.Part24.FirstLemmas",
   "AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Part26.Part24.LemmasFour",
 ]
-leanOptions = [{name = "autoImplicit", value = false}, {name = "maxHeartbeats", value = 800000}, {name = "maxSynthPendingDepth", value = 3}, {name = "synthInstance.maxHeartbeats", value = 200000}, {name = "synthInstance.maxSize", value = 512}]
+leanOptions = [{name = "autoImplicit", value = false}, {name = "maxHeartbeats", value = 800000}, {name = "maxSynthPendingDepth", value = 3}, {name = "synthInstance.maxHeartbeats", value = 200000}, {name = "synthInstance.maxSize", value = 512}, {name = "linter.all", value = false}]
 
 [[lean_lib]]
 name = "s15_L1"
 roots = ["ArtinConjecture.SolubleLayers", "PCurvature.GrothendieckKatz"]
 globs = ["ArtinConjecture.SolubleLayers", "PCurvature.GrothendieckKatz"]
-leanOptions = [{name = "autoImplicit", value = false}, {name = "maxSynthPendingDepth", value = 3}]
+leanOptions = [{name = "autoImplicit", value = false}, {name = "maxSynthPendingDepth", value = 3}, {name = "linter.all", value = false}]
 
 [[lean_lib]]
 name = "s16_L1"
 roots = ["Motives.WeilConjectures"]
 globs = ["Motives.WeilConjectures"]
-leanOptions = [{name = "autoImplicit", value = false}, {name = "maxSynthPendingDepth", value = 3}, {name = "pp.unicode.fun", value = true}, {name = "relaxedAutoImplicit", value = false}]
+leanOptions = [{name = "autoImplicit", value = false}, {name = "maxSynthPendingDepth", value = 3}, {name = "pp.unicode.fun", value = true}, {name = "relaxedAutoImplicit", value = false}, {name = "linter.all", value = false}]
 weakLeanArgs = ["--tstack=400000"]
 
 [[lean_lib]]
 name = "s17_L1"
 roots = ["AnabelianGeometry.HilbertianFields", "AnabelianGeometry.ProPReciprocityLaw.ReciprocityAtEveryPrime", "ForMathlib.Computability"]
 globs = ["AnabelianGeometry.HilbertianFields", "AnabelianGeometry.ProPReciprocityLaw.ReciprocityAtEveryPrime", "ForMathlib.Computability"]
-leanOptions = [{name = "autoImplicit", value = false}, {name = "maxSynthPendingDepth", value = 3}, {name = "relaxedAutoImplicit", value = false}]
+leanOptions = [{name = "autoImplicit", value = false}, {name = "maxSynthPendingDepth", value = 3}, {name = "relaxedAutoImplicit", value = false}, {name = "linter.all", value = false}]
 
 [[lean_lib]]
 name = "s18_L1"
 roots = ["AlgebraicGeometry.Resolution"]
 globs = ["AlgebraicGeometry.Resolution"]
-leanOptions = [{name = "autoImplicit", value = false}, {name = "pp.unicode.fun", value = true}, {name = "relaxedAutoImplicit", value = false}]
+leanOptions = [{name = "autoImplicit", value = false}, {name = "pp.unicode.fun", value = true}, {name = "relaxedAutoImplicit", value = false}, {name = "linter.all", value = false}]
 
 [[lean_lib]]
 name = "s19_L1"
 roots = ["AbcConjecture.Preliminaries"]
 globs = ["AbcConjecture.Preliminaries"]
-leanOptions = [{name = "autoImplicit", value = true}, {name = "relaxedAutoImplicit", value = true}]
+leanOptions = [{name = "autoImplicit", value = true}, {name = "relaxedAutoImplicit", value = true}, {name = "linter.all", value = false}]
 
 [[lean_lib]]
 name = "s20_L1"
@@ -316,7 +318,7 @@ leanOptions = [{name = "linter.all", value = false}, {name = "maxSynthPendingDep
 name = "s2_L2"
 roots = ["Results.Clauses.AbelianVarieties.GroupSchemes", "Results.Clauses.AbelianVarieties.WeilPairing"]
 globs = ["Results.Clauses.AbelianVarieties.GroupSchemes", "Results.Clauses.AbelianVarieties.WeilPairing"]
-leanOptions = [{name = "autoImplicit", value = false}, {name = "backward.isDefEq.respectTransparency.types", value = false}, {name = "maxHeartbeats", value = 4000000}, {name = "synthInstance.maxHeartbeats", value = 400000}]
+leanOptions = [{name = "autoImplicit", value = false}, {name = "backward.isDefEq.respectTransparency.types", value = false}, {name = "maxHeartbeats", value = 4000000}, {name = "synthInstance.maxHeartbeats", value = 400000}, {name = "linter.all", value = false}]
 
 [[lean_lib]]
 name = "s7_L2"
@@ -328,20 +330,20 @@ leanOptions = [{name = "autoImplicit", value = false}, {name = "linter.all", val
 name = "s8_L2"
 roots = ["AutomorphicForms.GeneralLinear.NumberFields.Statements.Representations"]
 globs = ["AutomorphicForms.GeneralLinear.NumberFields.Statements.Representations"]
-leanOptions = [{name = "autoImplicit", value = false}, {name = "linter.unusedSectionVars", value = false}, {name = "maxSynthPendingDepth", value = 3}]
+leanOptions = [{name = "autoImplicit", value = false}, {name = "linter.unusedSectionVars", value = false}, {name = "maxSynthPendingDepth", value = 3}, {name = "linter.all", value = false}]
 
 [[lean_lib]]
 name = "s10_L2"
 roots = ["ForMathlib.Analysis.Integral", "ForMathlib.Analysis.Mellin", "ForMathlib.Analysis.Normed", "ForMathlib.Analysis.RealVariable"]
 globs = ["ForMathlib.Analysis.Integral", "ForMathlib.Analysis.Mellin", "ForMathlib.Analysis.Normed", "ForMathlib.Analysis.RealVariable"]
-leanOptions = [{name = "autoImplicit", value = false}, {name = "maxHeartbeats", value = 4000000}, {name = "maxSynthPendingDepth", value = 3}, {name = "synthInstance.maxHeartbeats", value = 400000}]
+leanOptions = [{name = "autoImplicit", value = false}, {name = "maxHeartbeats", value = 4000000}, {name = "maxSynthPendingDepth", value = 3}, {name = "synthInstance.maxHeartbeats", value = 400000}, {name = "linter.all", value = false}]
 weakLeanArgs = ["--tstack=400000"]
 
 [[lean_lib]]
 name = "s15_L2"
 roots = ["AnabelianGeometry.SectionConjecture.Jacobians", "Results.Clauses.AbelianVarieties.AbstractNumberField", "Results.Clauses.AbelianVarieties.Modularity"]
 globs = ["AnabelianGeometry.SectionConjecture.Jacobians", "Results.Clauses.AbelianVarieties.AbstractNumberField", "Results.Clauses.AbelianVarieties.Modularity"]
-leanOptions = [{name = "autoImplicit", value = false}, {name = "maxSynthPendingDepth", value = 3}]
+leanOptions = [{name = "autoImplicit", value = false}, {name = "maxSynthPendingDepth", value = 3}, {name = "linter.all", value = false}]
 
 [[lean_lib]]
 name = "s20_L2"
@@ -385,12 +387,13 @@ leanOptions = [{name = "linter.all", value = false}]
 name = "s0_one"
 roots = []
 globs = ["ArtinConjecture.GaloisFields.AutomorphicForms.GLnCohomology.SphericalVector", "ArtinConjecture.GaloisFields.HeckeAlgebras.FlathDecomposition.LocalFixedSpaces", "ArtinConjecture.GaloisFields.PadicHodgeTheory.DualNumberPoints.Tangent"]
+leanOptions = [{name = "linter.all", value = false}]
 
 [[lean_lib]]
 name = "s2_one"
 roots = []
 globs = ["Results.Clauses.AbelianVarieties.Assembly.GeometricTheorems", "Results.Clauses.AbelianVarieties.Statements.GeometricSteps", "Results.Clauses.AbelianVarieties.Statements.SubgroupSteps"]
-leanOptions = [{name = "autoImplicit", value = false}, {name = "backward.isDefEq.respectTransparency.types", value = false}, {name = "maxHeartbeats", value = 4000000}, {name = "synthInstance.maxHeartbeats", value = 400000}]
+leanOptions = [{name = "autoImplicit", value = false}, {name = "backward.isDefEq.respectTransparency.types", value = false}, {name = "maxHeartbeats", value = 4000000}, {name = "synthInstance.maxHeartbeats", value = 400000}, {name = "linter.all", value = false}]
 
 [[lean_lib]]
 name = "s4_one"
@@ -470,20 +473,20 @@ globs = [
   "Reciprocity.AllWeights.GaloisRepresentations.AutomorphicToGalois.ExistenceStatement",
   "Reciprocity.LocalLanglands.Compatibility.Interface",
 ]
-leanOptions = [{name = "autoImplicit", value = false}, {name = "linter.unusedSectionVars", value = false}, {name = "maxSynthPendingDepth", value = 3}]
+leanOptions = [{name = "autoImplicit", value = false}, {name = "linter.unusedSectionVars", value = false}, {name = "maxSynthPendingDepth", value = 3}, {name = "linter.all", value = false}]
 
 [[lean_lib]]
 name = "s10_one"
 roots = []
 globs = ["ForMathlib.Analysis.Fourier.GaussianSum", "ForMathlib.Analysis.Fourier.Poisson", "ForMathlib.Analysis.Fourier.Torus", "ForMathlib.Analysis.SumBounds", "ForMathlib.Analysis.TensorPowerTrick"]
-leanOptions = [{name = "autoImplicit", value = false}, {name = "maxHeartbeats", value = 4000000}, {name = "maxSynthPendingDepth", value = 3}, {name = "synthInstance.maxHeartbeats", value = 400000}]
+leanOptions = [{name = "autoImplicit", value = false}, {name = "maxHeartbeats", value = 4000000}, {name = "maxSynthPendingDepth", value = 3}, {name = "synthInstance.maxHeartbeats", value = 400000}, {name = "linter.all", value = false}]
 weakLeanArgs = ["--tstack=400000"]
 
 [[lean_lib]]
 name = "s11_one"
 roots = []
 globs = ["ForMathlib.NumberTheory.Buildings.Apartment", "ForMathlib.NumberTheory.SphericalFunctions.Alternating"]
-leanOptions = [{name = "autoImplicit", value = false}, {name = "maxHeartbeats", value = 4000000}, {name = "maxSynthPendingDepth", value = 3}, {name = "synthInstance.maxHeartbeats", value = 400000}, {name = "synthInstance.maxSize", value = 512}]
+leanOptions = [{name = "autoImplicit", value = false}, {name = "maxHeartbeats", value = 4000000}, {name = "maxSynthPendingDepth", value = 3}, {name = "synthInstance.maxHeartbeats", value = 400000}, {name = "synthInstance.maxSize", value = 512}, {name = "linter.all", value = false}]
 
 [[lean_lib]]
 name = "s12_one"
@@ -510,13 +513,13 @@ globs = [
   "ForMathlib.Topology.SolomonTits.Defs",
   "ForMathlib.WithTopLemmas",
 ]
-leanOptions = [{name = "autoImplicit", value = false}, {name = "maxHeartbeats", value = 4000000}, {name = "synthInstance.maxHeartbeats", value = 400000}]
+leanOptions = [{name = "autoImplicit", value = false}, {name = "maxHeartbeats", value = 4000000}, {name = "synthInstance.maxHeartbeats", value = 400000}, {name = "linter.all", value = false}]
 
 [[lean_lib]]
 name = "s13_one"
 roots = []
 globs = ["ArtinConjecture.SolubleLayers.CharacterMainConjecture.DeepCyclotomicTwists.UnramifiedOrbitMaps", "ArtinConjecture.SolubleLayers.LinearMethod.ZetaOperator.EllipticFunctions.MultiplicationSeries"]
-leanOptions = [{name = "autoImplicit", value = false}, {name = "maxHeartbeats", value = 800000}, {name = "maxSynthPendingDepth", value = 3}, {name = "synthInstance.maxHeartbeats", value = 100000}, {name = "synthInstance.maxSize", value = 512}]
+leanOptions = [{name = "autoImplicit", value = false}, {name = "maxHeartbeats", value = 800000}, {name = "maxSynthPendingDepth", value = 3}, {name = "synthInstance.maxHeartbeats", value = 100000}, {name = "synthInstance.maxSize", value = 512}, {name = "linter.all", value = false}]
 
 [[lean_lib]]
 name = "s14_one"
@@ -1052,7 +1055,7 @@ globs = [
   "AnabelianGeometry.ProPGrothendieckConjecture.Monodromy.Part02",
   "AnabelianGeometry.ProPGrothendieckConjecture.Monodromy.Part03",
 ]
-leanOptions = [{name = "autoImplicit", value = false}, {name = "maxHeartbeats", value = 800000}, {name = "maxSynthPendingDepth", value = 3}, {name = "synthInstance.maxHeartbeats", value = 200000}, {name = "synthInstance.maxSize", value = 512}]
+leanOptions = [{name = "autoImplicit", value = false}, {name = "maxHeartbeats", value = 800000}, {name = "maxSynthPendingDepth", value = 3}, {name = "synthInstance.maxHeartbeats", value = 200000}, {name = "synthInstance.maxSize", value = 512}, {name = "linter.all", value = false}]
 
 [[lean_lib]]
 name = "s15_one"
@@ -1184,7 +1187,7 @@ globs = [
   "AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Part26.Part24.LemmasFour.Part13",
   "AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Part26.Part24.LemmasFour.Part14",
 ]
-leanOptions = [{name = "autoImplicit", value = false}, {name = "maxSynthPendingDepth", value = 3}]
+leanOptions = [{name = "autoImplicit", value = false}, {name = "maxSynthPendingDepth", value = 3}, {name = "linter.all", value = false}]
 
 [[lean_lib]]
 name = "s20_one"
@@ -1222,13 +1225,13 @@ leanOptions = [{name = "linter.all", value = false}]
 name = "s22_one"
 roots = []
 globs = ["Functoriality.Statements.Assembly.LocalLanglands.Tempered"]
-leanOptions = [{name = "maxHeartbeats", value = 800000}, {name = "maxSynthPendingDepth", value = 3}, {name = "synthInstance.maxHeartbeats", value = 100000}, {name = "synthInstance.maxSize", value = 512}]
+leanOptions = [{name = "maxHeartbeats", value = 800000}, {name = "maxSynthPendingDepth", value = 3}, {name = "synthInstance.maxHeartbeats", value = 100000}, {name = "synthInstance.maxSize", value = 512}, {name = "linter.all", value = false}]
 
 [[lean_lib]]
 name = "Top"
 roots = []
 globs = ["AbcConjecture.Foundations.JetTheory.Bands.BandFibers.Fiber"]
-leanOptions = [{name = "autoImplicit", value = false}, {name = "maxSynthPendingDepth", value = 3}, {name = "relaxedAutoImplicit", value = false}]
+leanOptions = [{name = "autoImplicit", value = false}, {name = "maxSynthPendingDepth", value = 3}, {name = "relaxedAutoImplicit", value = false}, {name = "linter.all", value = false}]
 
 [[lean_lib]]
 name = "Top2"
@@ -1246,28 +1249,28 @@ leanOptions = [{name = "autoImplicit", value = false}, {name = "linter.all", val
 name = "Top4"
 roots = []
 globs = ["AbcConjecture.Foundations.WittJets.ExactJets.StepFunctionDensity.GeometricGrid"]
-leanOptions = [{name = "autoImplicit", value = false}, {name = "maxSynthPendingDepth", value = 3}, {name = "relaxedAutoImplicit", value = false}]
+leanOptions = [{name = "autoImplicit", value = false}, {name = "maxSynthPendingDepth", value = 3}, {name = "relaxedAutoImplicit", value = false}, {name = "linter.all", value = false}]
 
 [[lean_lib]]
 name = "Top5"
 roots = []
 globs = ["Results.Main"]
-leanOptions = [{name = "autoImplicit", value = false}, {name = "maxSynthPendingDepth", value = 3}]
+leanOptions = [{name = "autoImplicit", value = false}, {name = "maxSynthPendingDepth", value = 3}, {name = "linter.all", value = false}]
 
 [[lean_lib]]
 name = "Top6"
 roots = []
 globs = ["Results.Definitions"]
-leanOptions = [{name = "autoImplicit", value = false}, {name = "maxSynthPendingDepth", value = 3}]
+leanOptions = [{name = "autoImplicit", value = false}, {name = "maxSynthPendingDepth", value = 3}, {name = "linter.all", value = false}]
 
 [[lean_lib]]
 name = "Top7"
 roots = []
 globs = ["Results.Beyond"]
-leanOptions = [{name = "autoImplicit", value = false}, {name = "maxSynthPendingDepth", value = 3}]
+leanOptions = [{name = "autoImplicit", value = false}, {name = "maxSynthPendingDepth", value = 3}, {name = "linter.all", value = false}]
 
 [[lean_lib]]
 name = "Top8"
 roots = []
 globs = ["Results.All"]
-leanOptions = [{name = "autoImplicit", value = false}, {name = "maxSynthPendingDepth", value = 3}]
+leanOptions = [{name = "autoImplicit", value = false}, {name = "maxSynthPendingDepth", value = 3}, {name = "linter.all", value = false}]

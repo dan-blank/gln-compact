@@ -10,7 +10,6 @@ import Functoriality.SmallRank.PadicGroups.LocalLanglands.LocalBrauerTheorem
 section
 open NumberField Filter Complex
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers.Cv
 open AutomorphicRepresentationsGL hiding WBC
@@ -121,7 +120,6 @@ end
 section
 open NumberField Filter Topology Complex MeasureTheory
 open scoped Classical FourierTransform SchwartzMap ComplexConjugate
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers.Cv.E
 open AutomorphicRepresentationsGL
@@ -278,7 +276,6 @@ end
 section
 open NumberField Filter Topology WithZero IsDedekindDomain
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers.Cv.E
 open AutomorphicRepresentationsGL WeilDeligneTheory WeilDeligneTheory.F CharactersWithLocalConditions
@@ -407,8 +404,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedVariables false
-set_option linter.style.haveILetI false
 open NumberField Filter
 open scoped Classical Pointwise Matrix
 noncomputable section
@@ -497,7 +492,6 @@ end
 section
 open NumberField Filter Complex
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SolubleTowers.SmallParameters
@@ -533,9 +527,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 open NumberField Filter
 open scoped Classical Pointwise Matrix
 noncomputable section

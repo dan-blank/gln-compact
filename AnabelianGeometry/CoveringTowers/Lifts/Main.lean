@@ -4,7 +4,6 @@ import AnabelianGeometry.CoveringTowers.Lifts.Limit
 import AnabelianGeometry.CoveringTowers.Lifts.Relator
 import AnabelianGeometry.CoveringTowers.Lifts.Similar
 
-set_option autoImplicit false
 
 noncomputable section
 

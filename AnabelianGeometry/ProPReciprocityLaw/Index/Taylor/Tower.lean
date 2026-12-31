@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.Index.Taylor.Arcs
 import AnabelianGeometry.ProPReciprocityLaw.Bound.Nearby.Cover
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Index.Taylor

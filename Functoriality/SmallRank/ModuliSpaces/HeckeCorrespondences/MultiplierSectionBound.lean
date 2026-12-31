@@ -5,7 +5,6 @@ import Functoriality.SmallRank.ModuliSpaces.PELModuli.ObjectBaseChange
 import Functoriality.SmallRank.AbelianVarieties.AbelianSchemes.BaseChange
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry GoodReductionJacobian NeronModelInfra
 open scoped MonoidalCategory
 noncomputable section
@@ -87,7 +86,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry GoodReductionJacobian NeronModelInfra
 noncomputable section
 namespace MiddleDegreeVanishing.MultiplierGluing
@@ -143,7 +141,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 noncomputable section
 namespace MiddleDegreeVanishing.HomomorphismTransport
@@ -207,7 +204,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 noncomputable section
 namespace MiddleDegreeVanishing.BaseProductRelation
@@ -319,7 +315,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 noncomputable section
 namespace MiddleDegreeVanishing.HeckeCorrespondence

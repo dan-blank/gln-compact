@@ -4,7 +4,6 @@ import ArtinConjecture.GaloisFields.Families.CyclicAction.ActionOnPlaces02
 import ArtinConjecture.GaloisFields.Families.FormBaseChange.DegreeOnePlaces
 import ArtinConjecture.GaloisFields.Families.FormBaseChange.DegreeOneExtensions
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 open NumberField IsDedekindDomain
 open scoped Classical
 noncomputable section

@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.Operators.GammaKernel.BlockFormTensorProd
 import ArtinConjecture.AllFieldsProofs.Operators.GammaKernelSeparation.SeparatingFamilies
 import ArtinConjecture.AllFieldsProofs.Operators.GammaKernelSeparation.WittUnits
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 

@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.AutomorphicForms.CapelliSpectralMeasure.InversionSmoothness
 import ArtinConjecture.GaloisFields.Statements.ConditionalForms.Part17
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField Filter Topology Complex MeasureTheory Matrix Metric
 open scoped Classical
 noncomputable section

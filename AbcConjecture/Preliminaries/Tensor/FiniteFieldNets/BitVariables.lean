@@ -12,7 +12,6 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import AbcConjecture.Preliminaries.Tensor.ParityComputable.RingSystems
 
 @[expose] public section
-set_option linter.unusedSectionVars false
 namespace RankBalancing
 class Val where
   K : Type

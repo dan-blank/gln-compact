@@ -1,6 +1,5 @@
 import Mathlib
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped Classical Topology
 namespace ArtinAllFields.Cx.IntertwiningIntegral₃
 open Filter

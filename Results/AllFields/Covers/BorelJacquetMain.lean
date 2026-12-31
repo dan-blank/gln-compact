@@ -2,7 +2,6 @@ import Results.AllFields.Covers.BorelJacquetStatement
 import Results.Clauses.GaloisRepresentations.Covers.EveryPlaceMain
 import Results.Clauses.NumberFields.ReciprocityModels.Main
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter LocalLanglandsTheory MainClauses.ArithmeticGeometry CoverRepresentations.CoverEveryPlace in

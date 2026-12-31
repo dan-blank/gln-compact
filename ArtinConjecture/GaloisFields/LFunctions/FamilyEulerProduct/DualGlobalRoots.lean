@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.LFunctions.FamilyEulerProduct.ConjugateSymmetry
 import ArtinConjecture.GaloisFields.LFunctions.FamilyEulerProduct.DualLocalRoots
 set_option autoImplicit false
-set_option linter.unusedVariables false
 set_option maxHeartbeats 800000
 open NumberField Filter Complex
 open scoped Classical ComplexConjugate

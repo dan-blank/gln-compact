@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.Assembly.StageAnnihilator.PureTensors
 import ArtinConjecture.AllFields.IwahoriLevel.SchwartzFramedFlags
 noncomputable section
-set_option linter.unusedSectionVars false
 open Function
 open scoped Classical Pointwise
 namespace ArtinAllFields.Top.StageAnnihilator

@@ -1,10 +1,7 @@
 import ForMathlib.Compatibility.Declarations
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_exists_quotient_of_finite_of_forall_exists_isAffineOpen_invariant
 
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 1600000
 
 open scoped Pointwise
@@ -1205,7 +1202,6 @@ theorem solution
   exact ⟨imOpen ρ U hGU, isAffineOpen_imOpen ρ hadm U hU hGU, pre_imOpen ρ U hGU⟩
 end S_AlgebraicGeometry_Scheme_exists_quotient_of_finite_of_forall_exists_isAffineOpen_invariant
 end FermatProofs
-end
 section
 
 open AlgebraicGeometry CategoryTheory

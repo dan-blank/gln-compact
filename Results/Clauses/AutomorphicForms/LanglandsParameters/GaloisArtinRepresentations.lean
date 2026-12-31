@@ -4,7 +4,6 @@ import Results.Clauses.GaloisRepresentations.Artin.Conductor
 import Results.Clauses.GaloisRepresentations.Artin.RootsOfUnity
 import Results.Clauses.GaloisRepresentations.Artin.DirectSums
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Matrix Complex

@@ -6,7 +6,6 @@ import AbelianVarieties.PadicPeriodBound.SiegelFamilies.Parts.Part01
 import AbelianVarieties.PadicPeriodBound.SiegelFamilies.PowerOfFamily.Values
 import AbelianVarieties.PadicPeriodBound.SiegelFamilies.One
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Count.Periods

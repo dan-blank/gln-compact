@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.EveryField.RankInduction.TangentVectors
 import ArtinConjecture.AllFieldsProofs.RankInduction.SmoothOverBlocks.Smooth
 noncomputable section
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 namespace ArtinAllFieldsProofs.LocalDataOverBlocks
 open ArtinSoluble ArtinSoluble.CA IsLocalRing ArtinAllFields ArtinAllFields.Gal ArtinAllFields.EF ArtinAllFields.EF.RankInduction₂ ArtinAllFields.EF.Smo
 open scoped Classical

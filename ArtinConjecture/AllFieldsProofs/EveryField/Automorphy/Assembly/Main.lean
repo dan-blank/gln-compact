@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.EveryField.Automorphy.Assembly.Statements
 import ArtinConjecture.AllFields.EveryField.Automorphy.Statement
 import ArtinConjecture.AllFields.EveryField.Analysis.Block.SupportsClosed
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 namespace ArtinAllFieldsProofs.EfAuto
 open ArtinAllFields.EF ArtinAllFields.EF.EveryFieldAutomorphy ArtinAllFields.EF.An
 open ArtinSoluble ArtinSoluble.L

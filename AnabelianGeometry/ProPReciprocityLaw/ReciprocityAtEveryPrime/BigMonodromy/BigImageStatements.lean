@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.ReciprocityAtEveryPrime.WeilLayerStatements
 import AnabelianGeometry.ProPReciprocityLaw.Eigenforms.BigImage.Defs
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Dyadic.Big
 open Filter Topology AnabelianReciprocityLaw

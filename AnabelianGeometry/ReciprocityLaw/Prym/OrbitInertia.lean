@@ -2,7 +2,6 @@ import AnabelianGeometry.ReciprocityLaw.Prym.Tails
 import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Part07.Part02
 import AnabelianGeometry.ProPGrothendieckConjecture.Curves.LemmasEighteen.Part02
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Prym.Orbit

@@ -3,7 +3,6 @@ import ArtinConjecture.AllFieldsProofs.Operators.MeasureTwist.OverconvergentIndi
 import ArtinConjecture.AllFieldsProofs.Operators.MeasureTwist.IdentityTheorem
 import ArtinConjecture.AllFieldsProofs.Operators.MeasureTwist.Ratio
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 open Matrix Filter Topology Function IsLocalRing

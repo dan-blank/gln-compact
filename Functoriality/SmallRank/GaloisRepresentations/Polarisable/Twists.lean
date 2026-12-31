@@ -9,8 +9,6 @@ open AdelicSymplecticBasics (Fv)
 open UnitaryLift (cP)
 open AutomorphicRepresentationsGL (Cusp CycExt Hecke incl)
 open AutomorphicTensorProduct (sat satI und fd)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.PolarisableRepresentation
 open AutomorphicRepresentationsGL hiding WBC
@@ -249,8 +247,6 @@ open AdelicSymplecticBasics (Fv)
 open UnitaryLift (cP)
 open AutomorphicRepresentationsGL (Cusp CycExt Hecke incl)
 open AutomorphicTensorProduct (sat satI und fd)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.PolarisableRepresentation
 open AutomorphicRepresentationsGL hiding WBC

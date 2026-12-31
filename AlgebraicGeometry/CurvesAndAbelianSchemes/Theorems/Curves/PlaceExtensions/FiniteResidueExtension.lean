@@ -1,6 +1,5 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.DivisorPushforwardPullback
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicCurve_Place_finite_residueField_of_finiteDimensional
 
 open AlgebraicCurve
@@ -90,7 +89,6 @@ theorem solution {K F F' : Type*} [Field K] [Field F] [Field F'] [Algebra K F] [
   ResidueFieldFiniteness.finite_residueField (F := F) w
 end S_AlgebraicCurve_Place_finite_residueField_of_finiteDimensional
 end FermatProofs
-end
 section
 
 open AlgebraicCurve

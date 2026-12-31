@@ -5,8 +5,6 @@ import ArtinConjecture.GaloisFields.AutomorphicForms.SliceApproximation.CutoffFu
 import ArtinConjecture.GaloisFields.Adeles.MatrixComponents.AlmostEverywhereIntegral
 import ArtinConjecture.GaloisFields.AutomorphicForms.CochainModel.HeckeStability
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.deprecated false
 open NumberField MeasureTheory
 open scoped Classical
 noncomputable section

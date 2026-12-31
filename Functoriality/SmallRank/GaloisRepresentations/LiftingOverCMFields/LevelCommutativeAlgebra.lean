@@ -1531,15 +1531,12 @@ theorem DerivedPatching.C.ihara_completed_tensor : DerivedPatching.C.IharaComple
       (quotientKrullDim_le_succ_of_loI_le fd c le_rfl (h1 true) (b4.trans b5)) r4).symm
 
 end
-section
 
 namespace DerivedPatching
 theorem C.dpMain : C.DerivedPatchingTheorem := C.dPM C.cgM C.cycM C.nakayama_complexes
 theorem C.minMain : C.Min := C.minimal_models_exist C.minimal_model_exists
 theorem C.atMain : C.TowerPatching₂ := C.patching_towers_of_complexes C.minMain C.ghostM C.dpMain
 end DerivedPatching
-end
-section
 
 namespace DerivedPatching
 theorem B.congruent_characters_cohomology : B.CongruentCharacterCohomology := B.congruent_characters_same_cohomology B.cohomology_base_change pglTwo_system_exists
@@ -1555,8 +1552,6 @@ theorem lift1Of (hf : A1f) (hb : A1b) (hl : A1l) (hi : A2i) (ho : A2o) (h2 : Loc
 theorem local_global_at_p_of_finite_bounded (hf : A1f) (hb : A1b) (hi : A2i) (h2 : LocalGlobalModUniformizer) : ModularityOverCMFields.LGp :=
   A.local_global_compatibility_at_p_of_pglTwo_system pglTwo_system_exists hi h2 (B.occurrenceTorsionToComplex_of_proFree hf hb B.complexProFree_holds B.cohomology_base_change) (B.eigensystem_integral_of_pgl2System hb pglTwo_system_exists)
 end DerivedPatching
-end
-section
 
 namespace DerivedPatching
 variable (hH : ArithmeticGroupCohomology.Top.TopFinH) (hG : ArithmeticGroupCohomology.GeometryPGL) (hN : ArithmeticGroupCohomology.NeatLevelPGL) (hD : ArithmeticGroupCohomology.DoubleCosetFinitePGL)
@@ -1568,14 +1563,10 @@ theorem lift1Top (hi : A2i) (ho : A2o) (h2 : LocalGlobalTorsionTheorem) : Modula
   lift1Of (cohomology_finite hH hG hN hD) (cohomology_bounded hH hG hN) (iwahori_to_spherical_level (cohomology_finite hH hG hN hD)) hi ho h2
 theorem local_global_at_p_of_galois (hi : A2i) (h2 : LocalGlobalModUniformizer) : ModularityOverCMFields.LGp := local_global_at_p_of_finite_bounded (cohomology_finite hH hG hN hD) (cohomology_bounded hH hG hN) hi h2
 end DerivedPatching
-end
-section
 namespace LocallySymmetricDeRham
 theorem cuspForm_weight_zero_gives_eigenclass : DerivedPatching.A2i := a2i_of archCoch_holds
 theorem tempered_eigenclass_comes_from_cuspForm : DerivedPatching.A2o := a2o_of archCoch_holds
 end LocallySymmetricDeRham
-end
-section
 
 namespace DerivedPatching
 theorem cohomology_finite_of_top_finite (hH : ArithmeticGroupCohomology.Top.TopFinH) : A1f := cohomology_finite hH ArithmeticGroupCohomology.geoP ArithmeticGroupCohomology.neatLevelPGL₂ ArithmeticGroupCohomology.dCfinP
@@ -1586,7 +1577,6 @@ theorem localGlobal_at_p_of_topFinite (hH : ArithmeticGroupCohomology.Top.TopFin
   local_global_at_p_of_galois hH ArithmeticGroupCohomology.geoP ArithmeticGroupCohomology.neatLevelPGL₂ ArithmeticGroupCohomology.dCfinP LocallySymmetricDeRham.cuspForm_weight_zero_gives_eigenclass
     (LocalGlobalTorsion.T.th2p_of_pglTwoSystemExists hl hd (ModularityOverCMFields.resOf ModularityOverCMFields.imIrr) pglTwo_system_exists B.congruent_characters_cohomology B.uOperator_invertible B.cohomology_base_change)
 end DerivedPatching
-end
 section
 
 open scoped Matrix Pointwise Classical
@@ -1676,7 +1666,6 @@ theorem DerivedPatching.Q.liftingTheoremBaseLevel_of_degree_shifting (hm : Local
 
 end
 end
-section
 
 namespace DerivedPatching
 variable (hH : ArithmeticGroupCohomology.Top.TopFinH) (hd : LocalGlobalTorsion.DegreeShiftingUniform)
@@ -1686,7 +1675,6 @@ theorem localGlobal_at_p : ModularityOverCMFields.LGp := localGlobal_at_p_of_top
 theorem crystalline_galois_rep_of_residual (hr : ModularityOverCMFields.Q.ResidualHypothesesHold) : Q.WeightZeroCrystallineGaloisRep :=
   Q.galois_representation_base_field_aux (cohomology_finite_of_top_finite hH) (cohomology_bounded_of_top_finite hH) LocallySymmetricDeRham.cuspForm_weight_zero_gives_eigenclass (Q.liftingTheoremBaseLevel_of_degree_shifting LocalGlobalTorsion.Final.main2 hd) Q.point_kills_intersection Q.residual_setup_exists hr
 end DerivedPatching
-end
 section
 
 open scoped Matrix Classical
@@ -1780,7 +1768,6 @@ theorem DerivedPatching.U.G.unramified_local_rings_of_framed_exists (hF : Derive
     exact DerivedPatching.U.UnramifiedLocalLiftingRing.unramifiedLocalLiftingRingConclusion_of_not_over_l hl (DerivedPatching.TameEquationsCharpoly.away (by omega) fF fE hP hl ov a b c' d e)
 
 end
-section
 
 namespace DerivedPatching
 theorem a1f : A1f := cohomology_finite_of_top_finite ArithmeticGroupCohomology.Top.topFinH
@@ -1806,4 +1793,3 @@ theorem lifting_of_degree_shifting (hd : LocalGlobalTorsion.DegreeShiftingUnifor
 theorem localGlobal_at_p_of_degreeShifting (hd : LocalGlobalTorsion.DegreeShiftingUniform) : ModularityOverCMFields.LGp := localGlobal_at_p ArithmeticGroupCohomology.Top.topFinH hd
 theorem crystalline_galois_rep_of_degree_shifting (hd : LocalGlobalTorsion.DegreeShiftingUniform) (hr : ModularityOverCMFields.Q.ResidualHypothesesHold) : Q.WeightZeroCrystallineGaloisRep := crystalline_galois_rep_of_residual ArithmeticGroupCohomology.Top.topFinH hd hr
 end DerivedPatching
-end

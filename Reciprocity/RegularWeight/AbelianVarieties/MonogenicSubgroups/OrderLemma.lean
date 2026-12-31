@@ -14,7 +14,6 @@ import Reciprocity.RegularWeight.ModuliSpaces.PELModuli.HodgeBundleFrames
 import Reciprocity.RegularWeight.AbelianVarieties.MonogenicSubgroups.VerschiebungKernel
 import Reciprocity.RegularWeight.AbelianVarieties.LocalTheory.OrdersAndHeight
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 noncomputable section
 namespace UnitaryVanishing
@@ -128,7 +127,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
@@ -253,7 +251,6 @@ theorem factorizationOfReductionSystem₂_of (K : IwahoriModel.LocalIsogenyCalcu
 end UnitaryVanishing
 end
 end
-section
 noncomputable section
 namespace UnitaryVanishing
 open IwahoriModel (Rank)
@@ -292,9 +289,7 @@ structure LocalIsogenyTheory : Prop where
   assOf : AssociatedOfValuation
 end UnitaryVanishing
 end
-end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing Polynomial
 noncomputable section
 namespace UnitaryVanishing
@@ -354,7 +349,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IsLocalRing Polynomial
 noncomputable section
 namespace UnitaryVanishing
@@ -667,7 +661,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing
 noncomputable section
 namespace UnitaryVanishing
@@ -745,7 +738,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing Polynomial
 noncomputable section
 namespace UnitaryVanishing
@@ -784,7 +776,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField IsLocalRing
 open scoped Matrix
 noncomputable section
@@ -831,7 +822,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 noncomputable section
 namespace UnitaryVanishing
@@ -869,7 +859,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 noncomputable section
 namespace UnitaryVanishing

@@ -72,7 +72,6 @@ theorem Lift.curve_nrm_mix {G' : UniformVariablePoint W (j + 1)} (hG' : O.Lift 1
   dsimp only at six
   rwa [move, last, ← smul_rationalNodeFiber, LiftCurves.g_nrm, LiftCurves.g_nrm, ← smul_comm σ, ← smul_comm σ, _root_.dist_smul,
     _root_.dist_smul] at six
-set_option linter.unusedVariables false in
 theorem Lift.curve_dist_label (hq : O.Lift (WindowUpperEndNNReal η l) (psi η l) q) (h3 : 3 ≤ C.card) (s) :
     let Φ := lab q (fun E => WindowUpperEndNNReal η l • G.up (j + 1) E) E₁ E₂
     dist (hR p C Φ s) ((C.card : ℝ≥0) • Φ s) ≤ 7 * l * √(wd η) := by

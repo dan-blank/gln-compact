@@ -33,7 +33,6 @@ import AbcConjecture.NumberFields.ThetaHeights.Torus.ThetaFormsBound
 import AbcConjecture.NumberFields.ThetaHeights.ThetaMap.EvenLevels
 import AbcConjecture.NumberFields.ThetaHeights.ThetaSeries.Summable
 
-set_option autoImplicit false
 
 noncomputable section
 namespace SiegelZilberPink.Bridge

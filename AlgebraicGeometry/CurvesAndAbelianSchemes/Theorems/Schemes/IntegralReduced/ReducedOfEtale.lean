@@ -1,8 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Smooth.Reduced
-section
 namespace FermatProofs.S_Algebra_Smooth_isReduced_of_isReduced_of_isNoetherianRing
 
-set_option autoImplicit false
 
 universe u
 
@@ -21,10 +19,8 @@ theorem solution
   exact (affine_isReduced_iff (CommRingCat.of S)).mp this
 end S_Algebra_Smooth_isReduced_of_isReduced_of_isNoetherianRing
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 
@@ -32,9 +28,7 @@ theorem Algebra.Smooth.isReduced_of_isReduced_of_isNoetherianRing
     (R S : Type u) [CommRing R] [CommRing S] [Algebra R S] [Algebra.Smooth R S]
     [IsReduced R] [IsNoetherianRing R] : IsReduced S := by p2m_exact_reverting @_root_.FermatProofs.S_Algebra_Smooth_isReduced_of_isReduced_of_isNoetherianRing.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_isReduced_of_etale
-set_option autoImplicit false
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
 
 universe u
@@ -71,9 +65,7 @@ end L3gen
 theorem solution {X Y : Scheme.{u}} (f : X ⟶ Y) [Etale f] [IsReduced Y] [IsLocallyNoetherian Y] : IsReduced X := L3gen.isReduced_of_etale f
 end S_AlgebraicGeometry_isReduced_of_etale
 end FermatProofs
-end
 section
-set_option autoImplicit false
 open CategoryTheory AlgebraicGeometry
 
 universe u

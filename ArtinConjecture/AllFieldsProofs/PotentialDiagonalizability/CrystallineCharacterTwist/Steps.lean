@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.RankInduction.PotentialDiagonalizability.Connection.Defs
 import Functoriality.SmallRank.PadicHodgeTheory.AdmissibleRepresentations.UnramifiedCrystalline
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 namespace ArtinAllFieldsProofs.CrystallineCharacterTwist

@@ -5,7 +5,6 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.NodalCurves.TreeAndVerte
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.SmoothCurveNoNode.Main
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.HomologyCharacter.CompleteCurves
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.PadicSection.Point.Config

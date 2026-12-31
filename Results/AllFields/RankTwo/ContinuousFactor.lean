@@ -1,6 +1,5 @@
 import Mathlib
 
-set_option autoImplicit false
 
 theorem MainClauses.ArithmeticGeometry.Eigen.Level.continuous_factor {X : Type} [TopologicalSpace X] {u c : X → ℂ} {y : ℂ} (hu : Continuous u) (hy : y ≠ 0)
     (e : ∀ x, u x = c x * y) : Continuous c := by

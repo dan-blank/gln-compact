@@ -1,7 +1,6 @@
 import Results.AllFields.NonSemisimple.IwahoriFixedVectors
 import Results.AllFields.NonSemisimple.ModelsLinearAlgebra
 
-set_option autoImplicit false
 
 open Polynomial Matrix
 

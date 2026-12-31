@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.RankInduction.PotentialDiagonalizability.
 import Functoriality.SmallRank.PadicHodgeTheory.PeriodRings.TiltNorm
 import Functoriality.SmallRank.PadicHodgeTheory.PotentialDiagonalisability.DiagonalPoint
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 namespace ArtinAllFieldsProofs.CyclotomicTwistNorm
 open PadicHodge ArtinAllFieldsProofs.PotentialDiagonalisability
 open scoped TensorProduct

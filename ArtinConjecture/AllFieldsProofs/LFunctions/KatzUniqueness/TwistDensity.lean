@@ -1,8 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.LFunctions.KatzUniqueness.Statement
 import ArtinConjecture.AllFieldsProofs.LFunctions.KatzUniqueness.RiemannSums
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedSectionVars false
 noncomputable section
 open Filter Topology
 open scoped Classical

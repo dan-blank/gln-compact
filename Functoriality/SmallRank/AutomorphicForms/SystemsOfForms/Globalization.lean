@@ -2,7 +2,6 @@ import Functoriality.SmallRank.AutomorphicForms.SystemsOfForms.MatrixAveraging
 import Functoriality.SmallRank.AutomorphicForms.SystemsOfForms.GlobalizingLocalExtensions
 import Functoriality.SmallRank.PadicGroups.LocalLanglands.ConstantIsOne
 import Functoriality.SmallRank.PadicGroups.LocalLanglands.GlobalInducedFamily
-set_option linter.unusedVariables false
 noncomputable section
 theorem SolubleTowers.N.recSp (Z : AutomorphicRepresentationsGL.SupercuspidalCorrespondenceExists) : SolubleTowers.N.SpanningFamilyReciprocity :=
   SolubleTowers.GlobalizingLocalExtensions.recSp' LocalLanglandsCorrespondence.galA LocalLanglandsCorrespondence.M.gb LocalLanglandsCorrespondence.M.is LocalLanglandsCorrespondence.M.ce (LocalLanglandsCorrespondence.cst LocalLanglandsCorrespondence.galA LocalLanglandsCorrespondence.M.gb LocalLanglandsCorrespondence.M.is) (LocalLanglandsCorrespondence.recS LocalLanglandsCorrespondence.galA) Z

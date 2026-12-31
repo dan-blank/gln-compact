@@ -2,7 +2,6 @@ import Results.Clauses.AutomorphicForms.IsobaricReciprocity.Steps
 import Reciprocity.RegularWeight.PadicGroups.LocalLanglands.InductionAndRestriction
 import Reciprocity.AllWeights.PadicHodgeTheory.LocalGlobalCompatibility.UnramifiedAwayFromEll
 
-set_option autoImplicit false
 
 open NumberField IsDedekindDomain Matrix FontaineMazurTheory.Automorphy.CMFields IsNilpotent
 

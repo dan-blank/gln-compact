@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.ClassFieldTheory.CharacterFromUnits.IdeleCha
 set_option autoImplicit false
 open scoped NumberField Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField IsDedekindDomain Filter Topology WeilDeligneTheory WeilDeligneTheory.F WeilDeligneTheory.R WeilDeligneTheory.A
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinGaloisProofs.GaloisCharOfHecke
 variable {k : Fld} [NumberField k] {M : Type} [CommGroup M] {S : Finset (HeightOneSpectrum (𝓞 k))}

@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Reduction.Main
 import AnabelianGeometry.ProPReciprocityLaw.Reduction.Parts
 import AnabelianGeometry.ProPReciprocityLaw.Family.Varieties.Tate
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Reduction
 

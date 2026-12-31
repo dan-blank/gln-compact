@@ -6,7 +6,6 @@ import ArtinConjecture.GaloisFields.Families.SignComparison.ImageInCohomology
 import ArtinConjecture.GaloisFields.Families.SignComparison.HeckeSubalgebra
 import ArtinConjecture.GaloisFields.Families.SignComparison.AdjacentDegrees
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 800000
 open CategoryTheory Matrix NumberField IsDedekindDomain Filter
 open scoped Classical TensorProduct

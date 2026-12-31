@@ -129,7 +129,6 @@ end
 
 end UnitaryBaseChange.LocalMatchingReduction₂
 end
-section
 namespace UnitaryBaseChange.LocalMatchingReduction₂
 open UnitaryTraceComparison.Loc
 variable {k A : Type} [Field k] [Ring A] [Algebra k A] [StarRing k] [StarRing A] [StarModule k A]
@@ -204,11 +203,9 @@ theorem loc_lp' [FiniteDimensional k A] (O : Subring A) (c0 : k) (hc0 : c0 ≠ 0
       noncomm_ring
 
 end UnitaryBaseChange.LocalMatchingReduction₂
-end
 section
 open Matrix
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange
 structure IndexInvolution (ι : Type) where
@@ -267,7 +264,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.LocalMatchingReduction₂
 variable {ι : Type} [Fintype ι] [DecidableEq ι] {k : Type} [NormedField k] [IsUltrametricDist k]
@@ -318,7 +314,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.LocalDoubleCosetMatching
 variable {R : Type} [Ring R] [StarRing R]
@@ -384,14 +379,11 @@ theorem matchingRealisedBy_conj {J : Subgroup Rˣ} {f φ : Rˣ → ℂ} {γ d : 
 end UnitaryBaseChange.LocalDoubleCosetMatching
 end
 end
-section
 namespace UnitaryBaseChange.LocalMatchingReduction₂
 def s0 (n : ℕ) : IndexInvolution (UnitaryLift.OddUnitaryIndex n) := ⟨Sum.map Sum.swap id, by rintro ((i | i) | i) <;> rfl⟩
 end UnitaryBaseChange.LocalMatchingReduction₂
-end
 section
 open Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.LocalMatchingReduction₂
 open scoped Classical
@@ -450,8 +442,6 @@ theorem t1_of (J : Subgroup Aˣ) (hJs : ∀ j ∈ J, star j ∈ J)
 end UnitaryBaseChange.LocalMatchingReduction₂
 end
 end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.LocalMatchingReduction₂
 open scoped Classical
@@ -546,10 +536,8 @@ theorem matchingRealisedBy_comap (φ : Aˣ ≃* Bˣ) (hφ : ∀ x, φ (star x) =
 
 end UnitaryBaseChange.LocalMatchingReduction₂
 end
-end
 section
 open Matrix Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.LocalMatchingReduction₂
 variable {ι : Type} [Fintype ι] [DecidableEq ι] {s : IndexInvolution ι}
@@ -640,7 +628,6 @@ end
 section
 open scoped WithZeroTopology Matrix
 open WithZero DefiniteUnitaryGroup Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.LocalMatchingReduction₂
 variable {ι : Type} [Fintype ι] [DecidableEq ι] (s : IndexInvolution ι) {k : Type} [Field k] [Valued k ℤᵐ⁰]
@@ -692,7 +679,6 @@ end
 section
 open Matrix
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.LocalDoubleCosetMatching
 open SymplecticTransfer SymplecticTransfer.LB LocalHarmonicAnalysis.Jac AdelicSymplecticBasics
@@ -941,7 +927,6 @@ end
 section
 open Matrix
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.LocalDoubleCosetMatching
 open SymplecticTransfer SymplecticTransfer.LB LocalHarmonicAnalysis.Jac AdelicSymplecticBasics
@@ -1013,7 +998,6 @@ end
 section
 open Matrix NumberField
 open UnitaryLift (OddUnitaryIndex ixE)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.LocalMatchingReduction₂
 variable {E : Type} [Field E] [NumberField E] [IsCMField E]
@@ -1061,7 +1045,6 @@ section
 open scoped NumberField Matrix
 open NumberField Matrix
 open UnitaryLift (V SemilocalCompletion Ov OddUnitaryIndex OddFormMatrix evO ixE orb cP Split)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.LocalMatchingReduction₂
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {n : ℕ} {v : V E}
@@ -1129,7 +1112,6 @@ section
 open scoped NumberField Matrix Topology
 open NumberField Matrix
 open UnitaryLift (V SemilocalCompletion Ov OddUnitaryIndex OddFormMatrix evO ixE orb cP Split)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.LocalMatchingReduction₂
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {n : ℕ} {v : V E}
@@ -1219,7 +1201,6 @@ section
 open scoped NumberField Matrix Topology
 open NumberField Matrix
 open UnitaryLift (V SemilocalCompletion Ov OddUnitaryIndex OddFormMatrix evO ixE orb cP Split)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.LocalMatchingReduction₂
 variable {E : Type} [Field E] [NumberField E] [IsCMField E]
@@ -1267,7 +1248,6 @@ end
 section
 open scoped NumberField WithZeroTopology Matrix
 open IsDedekindDomain NumberField AutomorphyLiftingStatement WithZero DefiniteUnitaryGroup Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.LocalMatchingReduction₂
 variable {ι : Type} [Fintype ι] [DecidableEq ι] (s : IndexInvolution ι)
@@ -1314,7 +1294,6 @@ end
 section
 open scoped NumberField WithZeroTopology Matrix
 open IsDedekindDomain NumberField AutomorphyLiftingStatement WithZero DefiniteUnitaryGroup Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.LocalMatchingReduction₂
 variable {ι : Type} [Fintype ι] [DecidableEq ι] (s : IndexInvolution ι)

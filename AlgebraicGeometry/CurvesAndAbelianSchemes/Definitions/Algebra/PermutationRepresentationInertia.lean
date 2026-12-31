@@ -10,7 +10,6 @@ import Mathlib.FieldTheory.Galois.Basic
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 
-set_option autoImplicit false
 
 namespace AddAut
 

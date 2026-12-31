@@ -9,7 +9,6 @@ import Mathlib.SetTheory.Cardinal.Finite
 import Mathlib.RingTheory.Ideal.Quotient.Operations
 import Mathlib.Algebra.Module.LinearMap.End
 import Mathlib.Data.Fintype.Pi
-section
 
 noncomputable section
 namespace ChangeOfWeight.LoLb
@@ -22,7 +21,6 @@ theorem isAdicComplete_pow {R : Type} [CommRing R] (I : Ideal R) [h : IsAdicComp
   exact (IsAdic.isAdicComplete_iff (is_ideal_adic_pow hI hn)).2 ((IsAdic.isAdicComplete_iff hI).1 h)
 
 section
-set_option linter.unusedSectionVars false
 variable {R S : Type} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] [CommRing S] (oe : R ≃+* S)
   {ϖ : R} (hϖ : Irreducible ϖ)
 include oe hϖ
@@ -75,8 +73,6 @@ theorem pid_of {R S : Type} [CommRing R] [IsPrincipalIdealRing R] [CommRing S] (
 
 end ChangeOfWeight.LoLb
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -135,8 +131,6 @@ theorem LocalDataAtP.mem_iwahoriUnitSubgroup_iff (u : Matrix.GeneralLinearGroup 
 end
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -181,8 +175,6 @@ theorem LocalDataAtP.cls_eq_iff (δ δ' : L.IwahoriTorusMonoid) : L.cls δ = L.c
 end
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -227,7 +219,6 @@ end
 end ConeExactSequence
 end ChangeOfWeight
 end
-end
 section
 
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing PolarisedDeformation IsLocalRing
@@ -260,7 +251,6 @@ theorem ptUnder (fd : FiniteDimensional ℚ_[l] E) (A : CompleteNoetherianLocalA
 
 end ChangeOfWeight.LocalDimensionBounds
 end
-section
 
 namespace ChangeOfWeight.StableSubringClosure
 variable {A E : Type} [CommRing A] [CommRing E] (φ : A →+* E) {C : ℕ} (x : Fin C → E)
@@ -396,8 +386,6 @@ theorem closure_sub [Finite E] (hC : Nat.card E ≤ C) {z : E}
   rwa [mul_one] at this
 
 end ChangeOfWeight.StableSubringClosure
-end
-section
 
 namespace ChangeOfWeight.QuotientRepresentativeCover
 open StableSubringClosure
@@ -466,8 +454,6 @@ theorem cover {H E : Type} (π : H → E) (S : Set H) (hS : S.Nonempty) (C : ℕ
   rw [this, Equiv.symm_apply_apply]
 
 end ChangeOfWeight.QuotientRepresentativeCover
-end
-section
 
 namespace ChangeOfWeight.InversePowerLevel
 open StableSubringClosure QuotientRepresentativeCover
@@ -544,4 +530,3 @@ theorem level [∀ q, Finite (X q)] (C1 : ℕ) (hX : ∀ q, Nat.card (X q) ≤ C
   exact (mem_ker (H := H) X _).1 hker q v
 
 end ChangeOfWeight.InversePowerLevel
-end

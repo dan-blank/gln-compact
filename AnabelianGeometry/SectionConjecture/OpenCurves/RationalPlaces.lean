@@ -3,7 +3,6 @@ import AnabelianGeometry.SectionConjecture.OpenCurves.FunctionFieldDefs
 import AnabelianGeometry.SectionConjecture.SchemesToFields.Main
 import AnabelianGeometry.SectionConjecture.UnramifiedOutsideS.MaximalUnramified
 
-set_option autoImplicit false
 
 noncomputable section
 namespace SectionsAndComplements.SchemesToFields

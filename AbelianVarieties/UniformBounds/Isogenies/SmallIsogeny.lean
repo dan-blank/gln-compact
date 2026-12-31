@@ -1,7 +1,6 @@
 import AbelianVarieties.UniformBounds.LatticeMarkingStatements
 import ZilberPink.Siegel.WeaklySpecial.WeightedComparison
 
-set_option autoImplicit false
 noncomputable section
 namespace AbelianUniformBounds.P.Iso
 open Matrix

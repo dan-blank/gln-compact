@@ -3,7 +3,6 @@ import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.PeriodBound.SiegelChart.Exi
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.PeriodBound.SiegelChart.Interpolation
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.PeriodBound.ChartStatements
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Two.SmallDisc
 

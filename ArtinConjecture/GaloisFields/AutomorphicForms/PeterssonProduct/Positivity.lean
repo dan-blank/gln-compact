@@ -6,7 +6,6 @@ noncomputable section
 namespace ArtinGaloisProofs.CuspFormPositiveMass
 open DworkFamily.St ArtinGalois.AdelicMeasuresSpectralDensities ArtinGalois.SliceCentralCharacter ArtinGalois.AutomorphicHeckeAnalysis.MassGlobalUnfolding ArtinGaloisProofs.IdeleNormCharacters₂ Matrix NumberField.InfinitePlace.Completion IsDedekindDomain
 
-set_option linter.unusedSectionVars false
 
 variable {k : Fld} [NumberField k] [IsCMField k] {N : ℕ}
 

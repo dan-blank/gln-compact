@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.TraceFormula.RelativeTraceFormula.GeometricSide
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField
 noncomputable section
 namespace ArtinGalois.AutomorphicHeckeAnalysis

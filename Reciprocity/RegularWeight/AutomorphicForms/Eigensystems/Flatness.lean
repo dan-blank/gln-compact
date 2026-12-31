@@ -10,8 +10,6 @@ open CharactersWithLocalConditions (Fld)
 open AutomorphyLiftingStatement (Ol Ql)
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdelicGL prodGL dbl IsLev)
 open WeightedShifting (cong)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace LocalEigenvalueFinalAssembly

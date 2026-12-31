@@ -5,7 +5,6 @@ import Reciprocity.RegularWeight.PadicHodgeTheory.DiagonalPoints.DiagonalWeights
 import ArtinConjecture.AllFieldsProofs.CrystallineLifting.OrdinaryPath.CharpolyOfPower
 import ArtinConjecture.AllFieldsProofs.CrystallineLifting.OrdinaryPath.PadicGaloisTheory
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.ResiduallyTrivialTowers
 open ArtinAllFieldsProofs.CrystallinePath ArtinAllFields.EF ArtinAllFields.EF.EveryFieldAutomorphy ArtinSoluble ArtinSoluble.L ArtinAllFields.Gal

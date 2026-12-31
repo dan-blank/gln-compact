@@ -37,7 +37,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Complex Filter
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace CompletedLFunctionTheory
@@ -128,7 +127,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Complex Filter
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace CompletedLFunctionTheory

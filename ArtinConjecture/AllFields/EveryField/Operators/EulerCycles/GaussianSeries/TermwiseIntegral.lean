@@ -1,7 +1,6 @@
 import ArtinConjecture.SolubleLayers.LinearMethod.ZetaOperator.ThetaCocycle
 import ForMathlib.Compatibility.MemLp
 noncomputable section
-set_option linter.unusedSectionVars false
 open Matrix Filter MeasureTheory NumberField
 open scoped ComplexOrder
 namespace ArtinAllFields.EF.Op.EulerCycleRatio.GaussianSeries₂

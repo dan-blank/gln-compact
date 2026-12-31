@@ -12,8 +12,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open CharactersWithLocalConditions
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula
 theorem galoisLimitsAndTwists_holds : GaloisLimitsAndTwists := fun k _ _ p _ ι E₀ N hB =>

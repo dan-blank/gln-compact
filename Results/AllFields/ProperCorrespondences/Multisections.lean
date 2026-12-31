@@ -2,7 +2,6 @@ import Results.AllFields.ProperCorrespondences.Steps
 import Results.AllFields.ProperCorrespondences.MultisectionGeometry
 import Results.AllFields.ProperCorrespondences.MultisectionInvertibility
 
-set_option autoImplicit false
 
 noncomputable section
 

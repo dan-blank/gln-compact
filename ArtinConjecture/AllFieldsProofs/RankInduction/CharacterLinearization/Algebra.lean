@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.RankInduction.ArtinianLifting.DescendedOb
 import ArtinConjecture.SolubleLayers.SelmerGroups.Selmer.Reciprocity
 import Mathlib.GroupTheory.FiniteAbelian.Basic
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.KernelCharLinearisation
 open ArtinAllFields ArtinAllFields.Gal ArtinAllFields.Gal.Det ArtinAllFields.Gal.Pres IsLocalRing TensorProduct ArtinAllFieldsProofs.LiftOfKilledObstruction ArtinAllFieldsProofs.BasePointObstruction

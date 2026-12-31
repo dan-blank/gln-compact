@@ -1,8 +1,6 @@
 import Functoriality.AdmissibleClasses.ExactLifts.MonomialExactness
 open NumberField Filter Polynomial
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AdmissibleClasses.E.WeakInductionTempered

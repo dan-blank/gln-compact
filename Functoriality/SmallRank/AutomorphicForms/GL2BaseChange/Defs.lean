@@ -4,7 +4,6 @@ import Functoriality.SmallRank.Statements.SimpleTraceFormula.AdelicGeneralLinear
 section
 open NumberField Matrix MeasureTheory Filter Topology
 open scoped Classical ComplexConjugate ContDiff
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.E
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk
@@ -90,8 +89,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.E.RegularOrbitalIntegrals
 variable {A : Type} [CommRing A] {j : ℕ}
@@ -195,8 +192,6 @@ end
 end
 section
 open Matrix Polynomial
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.E.RegularOrbitalIntegrals
 variable {A : Type} [CommRing A] {j : ℕ}
@@ -295,8 +290,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.E.RegularOrbitalIntegrals
 variable {F : Type} [Field F] {j : ℕ}
@@ -352,9 +345,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace CyclicBaseChange.E
 namespace RowColumnOrbits

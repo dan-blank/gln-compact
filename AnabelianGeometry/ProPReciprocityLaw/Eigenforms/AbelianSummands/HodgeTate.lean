@@ -3,7 +3,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Comparison.Fontaine.Scalars
 import AnabelianGeometry.ProPReciprocityLaw.Comparison.Galois
 import AnabelianGeometry.ProPReciprocityLaw.Eigenforms.AbelianSummands.ScalarEndomorphismsStatement
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Eigenforms.Summands

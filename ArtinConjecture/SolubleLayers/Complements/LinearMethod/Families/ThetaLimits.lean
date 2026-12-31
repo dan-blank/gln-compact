@@ -9,7 +9,6 @@ import ArtinConjecture.SolubleLayers.Complements.LinearMethod.Assembly.FamilyPro
 set_option maxHeartbeats 2000000
 set_option synthInstance.maxHeartbeats 200000
 noncomputable section
-set_option synthInstance.maxHeartbeats 200000
 namespace ArtinSoluble.L.Fam.Tr
 variable {p : ℕ} [Fact p.Prime] {B : Base p} {L : LimitField p} {U U' : Type} [CommRing U] [CommRing U'] [IsLocalRing U]
 

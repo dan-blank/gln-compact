@@ -6,7 +6,6 @@ import Functoriality.SmallRank.TraceFormula.SpectralSeparation.ProductTestFuncti
 section
 open scoped Topology InnerProductSpace
 open MeasureTheory Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.TensorProductTrace
 open LocalHarmonicAnalysis SymplecticTransfer
@@ -101,7 +100,6 @@ end
 section
 open scoped Topology InnerProductSpace
 open MeasureTheory Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.TensorProductTrace
 open LocalHarmonicAnalysis SymplecticTransfer
@@ -196,7 +194,6 @@ section
 open scoped Topology InnerProductSpace
 open MeasureTheory Filter
 open AutomorphicComparison (Rp)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.TensorProductTrace
 open LocalHarmonicAnalysis SymplecticTransfer SmoothConvolutionOperator
@@ -408,7 +405,6 @@ open scoped DefiniteUnitaryGroup
 open AutomorphyLiftingStatement (Ad)
 open AutomorphicComparison (Rp GLv)
 open WeilDeligneTheory (Mat)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula
 namespace ProductOperatorSplitting
@@ -490,7 +486,6 @@ section
 open scoped Topology InnerProductSpace
 open MeasureTheory Filter
 open AutomorphicComparison (Rp)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.TensorProductTrace
 open LocalHarmonicAnalysis SymplecticTransfer SmoothConvolutionOperator

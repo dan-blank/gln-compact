@@ -1,6 +1,5 @@
 import AnabelianGeometry.SectionConjecture.Specialisation.OrdersAndResidueAction
 
-set_option autoImplicit false
 
 noncomputable section
 namespace SectionsAndComplements.FunctionField₂.OneBranchPointSpecialisation

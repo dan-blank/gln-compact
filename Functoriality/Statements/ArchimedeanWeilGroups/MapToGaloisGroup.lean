@@ -5,7 +5,6 @@ noncomputable section
 namespace ArchimedeanWeilGroup
 open ArchimedeanLanglandsParameter (W)
 namespace WeilToGaloisMap
-set_option linter.style.haveILetI false
 theorem exAut {F E C : Type} [Field F] [Field E] [Field C] [Algebra F E] [Normal F E] (θ : E →+* C) (s : C →+* C)
     (hs : ∀ a : F, s (θ (algebraMap F E a)) = θ (algebraMap F E a)) :
     ∃ c : E ≃ₐ[F] E, ∀ y, θ (c y) = s (θ y) := by

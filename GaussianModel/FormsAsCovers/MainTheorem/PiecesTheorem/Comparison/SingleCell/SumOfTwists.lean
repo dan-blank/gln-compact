@@ -76,7 +76,6 @@ theorem Yoneda.Sites.exists_slots (t : IsTaut M) (R : ∀ a : Deg H, Cvx a.1 →
 
 end FormsAsCovers.Summit.Prime
 
-set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace FormsAsCovers.Summit.Fibres.Finer.FibreRefinement
 open GaussianFoundations GaussianFoundations.Laurent QuaternionForms RamanujanBound Ram Grand Grand.Variety Filter Topology Products Products.Rough Prime.Yoneda Prime.Hulls

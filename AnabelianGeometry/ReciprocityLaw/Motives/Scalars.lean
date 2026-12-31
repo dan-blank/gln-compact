@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPGrothendieckConjecture.FreeCase.Part03
 import AnabelianGeometry.ReciprocityLaw.Motives.Semilinear
 
-set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 200000
 
 noncomputable section

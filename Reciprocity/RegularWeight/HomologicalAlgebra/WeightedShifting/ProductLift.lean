@@ -10,7 +10,6 @@ import Reciprocity.RegularWeight.HomologicalAlgebra.WeightedShifting.CyclicQuoti
 import Reciprocity.RegularWeight.Statements.ArithmeticCohomology.FormalProperties
 section
 open CategoryTheory groupCohomology
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace AlphaTopFactorLift
@@ -99,7 +98,6 @@ section
 open CategoryTheory groupCohomology
 open ArithmeticGroupCohomology (IsCoc IsCob)
 open scoped Matrix
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace AlphaTopLift
@@ -187,12 +185,9 @@ section
 open CategoryTheory
 open AutomorphicCohomology (coefficientModule coefficientCohomology)
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace WeightedShiftAlgebraValues
-section loss
 
 def nA (p a : ℕ) : ℕ := (1 + p) ^ a - 1
 
@@ -248,8 +243,6 @@ theorem kill_pow {V : Type} [AddCommGroup V] {p k : ℕ} (hp : p.Prime) (Nt : �
   · rw [smul_comm, hk, smul_zero]
 
 
-end loss
-section scalars
 
 section scal
 variable {S T V : Type} [CommRing S] [CommRing T] [Algebra S T] [AddCommGroup V] [Module S V] [Module T V]
@@ -330,7 +323,6 @@ theorem via_cU_coefW (a : (ArithmeticGroupCohomology.Level.triv S K).Act T) (ι 
 
 end fn
 
-end scalars
 end WeightedShiftAlgebraValues
 end WeightedShifting
 end
@@ -339,8 +331,6 @@ section
 open CategoryTheory
 open AutomorphicCohomology (coefficientModule coefficientCohomology)
 open scoped Classical Matrix
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace WeightedShiftAnnihilator
@@ -532,13 +522,10 @@ section
 open CategoryTheory
 open AutomorphicCohomology (coefficientModule coefficientCohomology)
 open scoped Classical Matrix
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace CupProductCoordinates
 open WeightedShiftAnnihilator
-section Lemmas₂
 
 section fil
 variable {S : Type} [CommRing S] {N : Type} [AddCommGroup N] [Module S N]
@@ -623,7 +610,6 @@ theorem coordHom {Γ Q Λ : Type} [Group Γ] [Group Q] [CommRing Λ] {R b : ℕ}
     Finset.mem_univ, if_true]
 
 
-end Lemmas₂
 section cochains
 open groupCohomology MonomialCocycleBilinear
 
@@ -722,7 +708,6 @@ section
 open CategoryTheory groupCohomology
 open AutomorphicCohomology (coefficientModule coefficientCohomology)
 open scoped Classical Matrix
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 
@@ -853,8 +838,6 @@ open ArithmeticGroupCohomology (headProd IsCoc IsCob)
 open ArithmeticGroupCohomology.LerayHirschCup (dG)
 open AutomorphicCohomology (coefficientModule coefficientRepresentation)
 open scoped Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace BilinearCupProduct₂
@@ -936,8 +919,6 @@ open CategoryTheory groupCohomology
 open ArithmeticGroupCohomology (headProd IsCoc IsCob)
 open AutomorphicCohomology (coefficientModule coefficientRepresentation)
 open scoped Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace BilinearAlphaExistence

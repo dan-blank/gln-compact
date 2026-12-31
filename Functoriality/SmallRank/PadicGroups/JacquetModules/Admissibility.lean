@@ -5,8 +5,6 @@ import Functoriality.SmallRank.PadicGroups.Exponents.JacquetModules
 import Functoriality.SmallRank.Adeles.AdelicGroups.HaarMeasures
 section
 open NumberField IsDedekindDomain Matrix Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.Jac
 open SymplecticTransfer AdelicSymplecticBasics SymplecticTransfer.LB SymplecticTransfer.G1
@@ -213,8 +211,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.CasselmanShalikaSymplectic
 open SymplecticTransfer AdelicSymplecticBasics SymplecticTransfer.LB LocalHarmonicAnalysis.Jac
@@ -377,7 +373,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology MeasureTheory Polynomial
 open scoped Pointwise
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalHarmonicAnalysis.Jac.JD
 open SymplecticTransfer AdelicSymplecticBasics SymplecticTransfer.LB

@@ -3,8 +3,6 @@ import Functoriality.SmallRank.HomologicalAlgebra.ArithmeticGroupCohomology.Defs
 section
 open CategoryTheory
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 namespace CocycleClassesInCohomology
@@ -97,8 +95,6 @@ end
 section
 open CategoryTheory
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 namespace CochainPullbackInverse
@@ -213,8 +209,6 @@ end
 section
 open CategoryTheory
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 namespace CohomologyFunctorialityLaws
@@ -321,8 +315,6 @@ end InverseMorphismSemilinear
 end IntegralDuality
 end
 end
-section
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 theorem mapLaw : MapLaw :=
@@ -334,11 +326,9 @@ theorem semi : Semi := by
   exact InverseMorphismSemilinear.semi_core m b n hb
 end IntegralDuality
 end
-end
 section
 open CategoryTheory
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.ConnectingMapExactness
 section gen
@@ -504,7 +494,6 @@ end
 section
 open CategoryTheory
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.RelativeLongExactSequenceProof
 open IntegralDuality.ConnectingMapExactness
@@ -611,7 +600,6 @@ end
 section
 open CategoryTheory
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.CoefficientLongExactSequenceProof
 open IntegralDuality.ConnectingMapExactness
@@ -714,18 +702,14 @@ end les
 end IntegralDuality.CoefficientLongExactSequenceProof
 end
 end
-section
 namespace IntegralDuality
 theorem tripleLongExactSequence_of_elem (hE : Elem) : TripleLongExactSequence := RelativeLongExactSequenceProof.tripleLongExactSequence_of_elem₂ hE
 theorem coefficientLongExactSequence_of_elem (hE : Elem) : CoefficientLongExactSequence := CoefficientLongExactSequenceProof.coefficientLongExactSequence_of_elem₂ hE
 theorem relativeLongExactSequence_of_elem_cmp_mapLaw (hE : Elem) (hC : Cmp) (hM : MapLaw) : RelativeLongExactSequence := RelativeLongExactSequenceProof.relativeLongExactSequence_of_mapLaw hE hC hM
 end IntegralDuality
-end
 section
 open CategoryTheory
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 namespace InhomogeneousDimensionShift
@@ -920,8 +904,6 @@ section
 open CategoryTheory
 open ArithmeticGroupCohomology (Level Fn cosetCoef transl)
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 namespace CosetRepresentativeChangeOfRing
@@ -1016,8 +998,6 @@ section
 open CategoryTheory
 open ArithmeticGroupCohomology (Level Fn transl)
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 namespace FunctionMapEquivariance
@@ -1150,8 +1130,6 @@ section
 open CategoryTheory
 open ArithmeticGroupCohomology (Level Fn transl)
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 namespace DualEmbeddingDimensionShift
@@ -1290,8 +1268,6 @@ section
 open CategoryTheory
 open ArithmeticGroupCohomology (Level Fn transl cosetCoef)
 open scoped Classical Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 namespace InductiveVanishingProduct

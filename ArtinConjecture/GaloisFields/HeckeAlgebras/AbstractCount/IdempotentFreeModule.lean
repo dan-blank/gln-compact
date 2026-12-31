@@ -1,6 +1,5 @@
 import Mathlib
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open MonoidAlgebra IsLocalRing
 
 namespace ArtinGaloisProofs.EigenspaceRankAlgebra

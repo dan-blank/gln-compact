@@ -56,7 +56,6 @@ theorem intertwinesOnPoints_intCast (d : ℤ) : IntertwinesOnPoints Y (d : Modul
   have h := intertwinesOnPoints_zsmul (Y := Y) intertwinesOnPoints_one d
   simpa [zsmul_eq_mul] using h
 
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in

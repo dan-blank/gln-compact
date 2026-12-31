@@ -3,7 +3,6 @@ import Results.AllFields.NonSemisimple.DpstExactness
 import Results.AllFields.WeilDeligne.Main
 import Results.Clauses.GaloisRepresentations.PureRepresentations.Subquotients
 
-set_option autoImplicit false
 
 open NumberField Matrix ReciprocityAllWeights.EtaleCohomologyOfVarieties
 

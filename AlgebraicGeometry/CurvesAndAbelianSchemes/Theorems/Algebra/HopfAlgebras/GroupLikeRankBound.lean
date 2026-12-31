@@ -8,10 +8,8 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.HopfAlgebras.C
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SmoothRelativeDimension.KrullDimensionUpperBound
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.IntegralReduced.ReducedOfSmooth
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Dimension.LaurentPolynomialKrullDimension
-section
 namespace FermatProofs.S_Subalgebra_faithfullyFlat_of_faithfullyFlat_range_baseChange
 
-set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 1600000
 set_option maxHeartbeats 3200000
 
@@ -213,11 +211,8 @@ theorem _root_.Subalgebra.faithfullyFlat_of_faithfullyFlat_range_baseChange
   exact faithfullyFlat_of_faithfullyFlat_baseChange ↥K ↥(K' K k') H
 end S_Subalgebra_faithfullyFlat_of_faithfullyFlat_range_baseChange
 end FermatProofs
-end
-section
 namespace FermatProofs.S_Subalgebra_faithfullyFlat_of_directed_of_forall_faithfullyFlat
 
-set_option autoImplicit false
 set_option maxHeartbeats 800000
 
 open scoped TensorProduct
@@ -388,11 +383,8 @@ theorem _root_.Subalgebra.faithfullyFlat_of_directed_of_forall_faithfullyFlat
     exact I.sum_mem fun t _ => I.mul_mem_left _ (hmI t)
 end S_Subalgebra_faithfullyFlat_of_directed_of_forall_faithfullyFlat
 end FermatProofs
-end
-section
 namespace FermatProofs.S_Coalgebra_exists_finiteDimensional_le_comul_mem_span
 
-set_option autoImplicit false
 
 open scoped TensorProduct
 
@@ -693,11 +685,8 @@ theorem solution
     | smul r _ _ h => rw [map_smul]; exact Submodule.smul_mem _ _ h
 end S_Coalgebra_exists_finiteDimensional_le_comul_mem_span
 end FermatProofs
-end
-section
 namespace FermatProofs.S_HopfAlgebra_exists_fg_subalgebra_comul_mem_antipode_mem_of_finset_subset
 
-set_option autoImplicit false
 
 open scoped TensorProduct
 
@@ -837,11 +826,8 @@ theorem _root_.HopfAlgebra.exists_fg_subalgebra_comul_mem_antipode_mem_of_finset
   exact Algebra.adjoin_le fun y hy => hD'K hy
 end S_HopfAlgebra_exists_fg_subalgebra_comul_mem_antipode_mem_of_finset_subset
 end FermatProofs
-end
-section
 namespace FermatProofs.S_HopfAlgebra_faithfullyFlat_of_flat_of_injective_of_isAlgClosed
 
-set_option autoImplicit false
 
 open scoped TensorProduct
 
@@ -1089,18 +1075,14 @@ end TakeuchiHopfFaithfulFlatness
 
 end S_HopfAlgebra_faithfullyFlat_of_flat_of_injective_of_isAlgClosed
 end FermatProofs
-end
-section
 namespace FermatProofs.S_HopfAlgebra_faithfullyFlat_subalgebra_of_isReduced_of_fg_of_isAlgClosed
 
-set_option autoImplicit false
 
 open scoped TensorProduct
 
 universe u v w
 
 set_option synthInstance.maxHeartbeats 800000
-set_option linter.unusedSimpArgs false
 
 namespace TakeuchiHopfSubalgebraStructure
 
@@ -1530,10 +1512,8 @@ theorem solution
     (fun x => TakeuchiHopfSubalgebraStructure.val_comul K hΔ hS x) (fun x => TakeuchiHopfSubalgebraStructure.val_counit K hΔ hS x)
 end S_HopfAlgebra_faithfullyFlat_subalgebra_of_isReduced_of_fg_of_isAlgClosed
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open scoped TensorProduct
 
@@ -1548,12 +1528,10 @@ theorem HopfAlgebra.faithfullyFlat_subalgebra_of_isReduced_of_fg_of_isAlgClosed
     (hfg : K.FG) [IsReduced ↥K] :
     Module.FaithfullyFlat ↥K H := by p2m_exact_reverting @_root_.FermatProofs.S_HopfAlgebra_faithfullyFlat_subalgebra_of_isReduced_of_fg_of_isAlgClosed.solution
 end
-section
 namespace FermatProofs.S_HopfAlgebra_faithfullyFlat_subalgebra_of_comul_mem_span_of_antipode_mem
 attribute [-instance] HopfAlgebra.HopfKerHopf.instHopfAlgebra HopfAlgebra.HopfKerHopf.instCoalgebra HopfAlgebra.HopfKerHopf.instIsCocomm HopfAlgebra.HopfKerHopf.instBialgebra
 attribute [-simp] HopfAlgebra.HopfKerHopf.ι₂_comulK HopfAlgebra.HopfKerHopf.ι₃_tmul HopfAlgebra.HopfKerHopf.counitK_apply HopfAlgebra.HopfKerHopf.coe_antipodeK HopfAlgebra.HopfKerHopf.ι₂_tmul HopfAlgebra.HopfKerHopf.coe_antipode HopfAlgebra.HopfKerHopf.hopfKerVal_apply HopfAlgebra.HopfKerHopf.valL_apply HopfAlgebra.HopfKerHopf.ι₂_comul
 
-set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 1600000
 set_option maxHeartbeats 3200000
 
@@ -1676,13 +1654,10 @@ theorem _root_.HopfAlgebra.faithfullyFlat_subalgebra_of_comul_mem_span_of_antipo
     (algClosed_case _ hΔ' hS')
 end S_HopfAlgebra_faithfullyFlat_subalgebra_of_comul_mem_span_of_antipode_mem
 end FermatProofs
-end
-section
 namespace FermatProofs.S_HopfAlgebra_free_and_finite_and_finrank_groupLike_le_of_locally_isStandardSmoothOfRelativeDimension
 attribute [-instance] HopfAlgebra.HopfKerHopf.instHopfAlgebra HopfAlgebra.HopfKerHopf.instCoalgebra HopfAlgebra.HopfKerHopf.instIsCocomm HopfAlgebra.HopfKerHopf.instBialgebra
 attribute [-simp] HopfAlgebra.HopfKerHopf.ι₂_comulK HopfAlgebra.HopfKerHopf.ι₃_tmul HopfAlgebra.HopfKerHopf.counitK_apply HopfAlgebra.HopfKerHopf.coe_antipodeK HopfAlgebra.HopfKerHopf.ι₂_tmul HopfAlgebra.HopfKerHopf.coe_antipode HopfAlgebra.HopfKerHopf.hopfKerVal_apply HopfAlgebra.HopfKerHopf.valL_apply HopfAlgebra.HopfKerHopf.ι₂_comul
 
-set_option autoImplicit false
 
 p2m_open "AlgebraicGeometry CategoryTheory Coalgebra CategoryTheory.Coalgebra"
 p2m_open_scoped "TensorProduct Coalgebra.TensorProduct"
@@ -2090,4 +2065,3 @@ theorem _root_.HopfAlgebra.free_and_finite_and_finrank_groupLike_le_of_locally_i
   exact_mod_cast h1.trans h2
 end S_HopfAlgebra_free_and_finite_and_finrank_groupLike_le_of_locally_isStandardSmoothOfRelativeDimension
 end FermatProofs
-end

@@ -19,7 +19,6 @@ import Functoriality.SmallRank.AutomorphicForms.Temperedness.CommutingEndomorphi
 section
 open NumberField IsDedekindDomain Matrix
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace RamanujanSelberg
 namespace JacquetExponentRoots
@@ -165,7 +164,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace RamanujanSelberg
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk

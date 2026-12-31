@@ -1,7 +1,6 @@
 import Results.AllFields.SatoTate.Reduction
 import Results.Clauses.AutomorphicForms.Functoriality.IsobaricOperations
 
-set_option autoImplicit false
 
 open NumberField Filter
 

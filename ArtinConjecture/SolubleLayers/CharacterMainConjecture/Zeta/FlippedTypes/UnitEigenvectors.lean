@@ -4,7 +4,6 @@ import ArtinConjecture.SolubleLayers.CharacterMainConjecture.ExplicitReciprocity
 noncomputable section
 namespace ArtinSoluble.C.Zeta.Flip.Proj
 open Filter Topology Rec
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [hp : Fact p.Prime] {𝒢 K κ : Type} [CommGroup 𝒢] [TopologicalSpace 𝒢] [IsFiniteZpModule p 𝒢] [NormedField K]
   [NormedAlgebra ℚ_[p] K] [FiniteDimensional ℚ_[p] K] [Fintype κ] [DecidableEq κ] {G : Cover p K κ} (U : Unif p K)
   {I : κ → Emb p K} {v : G.X} {k : Emb p K → ℤ} {art : Kˣ →ₜ* 𝒢}

@@ -2,7 +2,6 @@ import Reciprocity.RegularWeight.Statements.EndStatements.GaloisDefinitions
 section
 open scoped NumberField Polynomial Matrix Pointwise Classical
 open Polynomial NumberField IsDedekindDomain DworkFamily.St
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity
 open St World
@@ -184,7 +183,6 @@ end
 section
 open scoped NumberField Polynomial Matrix Pointwise Classical
 open Polynomial NumberField IsDedekindDomain DworkFamily.St
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity
 open St World
@@ -361,7 +359,6 @@ end
 section
 open scoped NumberField Polynomial Matrix Pointwise Classical
 open Polynomial NumberField IsDedekindDomain DworkFamily.St
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity
 open St World
@@ -537,7 +534,6 @@ end
 section
 open scoped NumberField Polynomial Matrix Pointwise Classical
 open Polynomial NumberField IsDedekindDomain DworkFamily.St
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity
 open St World
@@ -699,7 +695,6 @@ end
 section
 open scoped NumberField Polynomial Matrix Pointwise Classical
 open Polynomial NumberField IsDedekindDomain DworkFamily.St
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity
 open St World
@@ -864,7 +859,6 @@ end
 section
 open scoped NumberField Polynomial Matrix Pointwise Classical
 open Polynomial NumberField IsDedekindDomain DworkFamily.St
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity
 open St
@@ -907,7 +901,6 @@ end
 section
 open scoped NumberField Polynomial Matrix Pointwise Classical
 open Polynomial NumberField IsDedekindDomain DworkFamily.St
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.AbelianExtensionDescent
 open St World
@@ -987,7 +980,6 @@ end
 section
 open scoped NumberField Polynomial Matrix Pointwise Classical
 open Polynomial NumberField IsDedekindDomain DworkFamily.St
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.AbelianExtensionDescent
 open St World
@@ -1053,7 +1045,6 @@ end
 section
 open scoped NumberField Polynomial Matrix Pointwise Classical
 open Polynomial NumberField IsDedekindDomain DworkFamily.St
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.AbelianExtensionDescent
 open St World
@@ -1104,7 +1095,6 @@ end
 section
 open scoped NumberField Polynomial Matrix Pointwise Classical
 open Polynomial NumberField IsDedekindDomain DworkFamily.St
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.AbelianExtensionDescent
 open St World
@@ -1183,7 +1173,6 @@ end
 section
 open scoped NumberField Polynomial Matrix Pointwise Classical
 open Polynomial NumberField IsDedekindDomain DworkFamily.St
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.AbelianExtensionDescent
 open St World
@@ -1251,7 +1240,6 @@ end
 section
 open scoped NumberField Polynomial Matrix Pointwise Classical
 open Polynomial NumberField IsDedekindDomain DworkFamily.St
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.AbelianExtensionDescent
 open St World
@@ -1385,7 +1373,6 @@ end
 section
 open scoped NumberField Polynomial Matrix Pointwise Classical
 open Polynomial NumberField IsDedekindDomain DworkFamily.St
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.AbelianExtensionDescent
 open St World
@@ -1446,7 +1433,6 @@ end
 section
 open scoped NumberField Polynomial Matrix Pointwise Classical
 open Polynomial NumberField IsDedekindDomain DworkFamily.St
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.World
 

@@ -27,7 +27,6 @@ end AdmissibleClasses.P.CuspidalityCriteria₃.R.RestrictionInductionParameters
 namespace AdmissibleClasses.P
 section
 variable [AdmissibleFieldClass] [ClassCuspidalityHypotheses]
-set_option linter.unusedSectionVars false
 set_option synthInstance.maxHeartbeats 400000
 set_option maxHeartbeats 800000
 section
@@ -179,7 +178,6 @@ theorem indP (kit : AutomorphicRepComparison.AutomorphicHypotheses) (kd : Dihedr
 end CuspidalityCriteria₃.R.RestrictionInductionParameters
 end
 end
-section
 namespace CuspidalityCriteria₃.R
 theorem rd2 : AutomorphicRepComparison.AutomorphicHypotheses → DihedralCuspidalityModels.ModelClassClauseHypotheses → TransferCuspidality.JacquetShalikaCuspidalityCriterion → TransferCuspidality.R.SatakeFamilyBasics → TransferCuspidality.R.ParameterFamilyComparison → CuspidalityCriteria₃.R.AllLiftEigenvalueComparison := by
   intro kit kd js rd0 rd1 a ε rec hL F _ _ hF
@@ -188,7 +186,6 @@ theorem rd2 : AutomorphicRepComparison.AutomorphicHypotheses → DihedralCuspida
     fun K _ _ _ hK n π c hπ hp => RestrictionInductionParameters.resP kit kd js rd0 rd1 hL F hF K hK n π c hπ hp,
     fun K _ _ _ hK n π b hπ hp => RestrictionInductionParameters.indP kit kd js rd0 rd1 hL F hF K hK n π b hπ hp⟩
 end CuspidalityCriteria₃.R
-end
 end
 end AdmissibleClasses.P
 namespace AdmissibleClasses.P.CuspidalityCriteria₃.CuspidalityAssembly₂
@@ -200,10 +197,8 @@ end AdmissibleClasses.P.CuspidalityCriteria₃
 namespace AdmissibleClasses.P
 section
 variable [AdmissibleFieldClass] [ClassCuspidalityHypotheses]
-set_option linter.unusedSectionVars false
 set_option synthInstance.maxHeartbeats 400000
 set_option maxHeartbeats 800000
-section
 namespace CuspidalityCriteria₃.CuspidalityAssembly₂
 theorem first (t : AdmissibleTransfers₂) : SymM := symM localIsogenyCalculus_holds t modAll representation_family_dictionary core
 theorem mainOf (t : AdmissibleTransfers₂) (t2 : AdmissibleSecondCondition) (i : TensorProductRepresentative) (b : SO.BaseChange) : Main :=
@@ -212,7 +207,6 @@ theorem mainOf (t : AdmissibleTransfers₂) (t2 : AdmissibleSecondCondition) (i 
   ⟨jacquetShalika, criterion, s.1, s.2, symDec localIsogenyCalculus_holds t modAll representation_family_dictionary core (first t), e.2, e.1, tenCrit localIsogenyCalculus_holds t,
     tenAny localIsogenyCalculus_holds t2 i, rankTwoTensorCuspCriterion_of_tensor_criteria localIsogenyCalculus_holds t modAll representation_family_dictionary basedRingBasicLemmas_holds tensorGL2GL2Criterion_holds tensorGL2GL3Criterion_holds, critAll, baseChange_and_automorphic_induction localIsogenyCalculus_holds adjAll t, tenDih localIsogenyCalculus_holds adjAll (cyc b)⟩
 end CuspidalityCriteria₃.CuspidalityAssembly₂
-end
 end
 end AdmissibleClasses.P
 namespace AdmissibleClasses.P.CuspidalityCriteria₃.CuspidalityAssembly₂
@@ -224,10 +218,8 @@ end AdmissibleClasses.P.CuspidalityCriteria₃
 namespace AdmissibleClasses.P
 section
 variable [AdmissibleFieldClass] [ClassCuspidalityHypotheses]
-set_option linter.unusedSectionVars false
 set_option synthInstance.maxHeartbeats 400000
 set_option maxHeartbeats 800000
-section
 namespace CuspidalityCriteria₃.CuspidalityAssembly₂
 theorem types (t : AdmissibleTransfers₂) (m : Main) : GalType := galType localIsogenyCalculus_holds classFunctionMatching₂ finite m.2.2.1
   (galDih localIsogenyCalculus_holds classFunctionMatching₂ matchingFunctoriality₂ finite_galois_character_reciprocity finite_order_character_is_galois artinQ finiteGroupCharacterTheory (cheb artinQ) finite)
@@ -241,7 +233,6 @@ theorem extraOf (t : AdmissibleTransfers₂) (m : Main) (b : SO.BaseChange) (s :
       (desc localIsogenyCalculus_holds adjAll (cyc b) s classFunctionMatching₂ matchingFunctoriality₂ artinQ finiteGroupCharacterTheory invariant_irreducible_extends soluble_tower_closure finite soluble)⟩
 end CuspidalityCriteria₃.CuspidalityAssembly₂
 end
-end
 end AdmissibleClasses.P
 namespace AdmissibleClasses.P.CuspidalityCriteria₃.R
 export _root_.TransferCuspidality.R (rd1 basic_representation_family_dictionary rd3 twists ePole infl contragredient_arithmetic_frobenius)
@@ -249,10 +240,8 @@ end AdmissibleClasses.P.CuspidalityCriteria₃.R
 namespace AdmissibleClasses.P
 section
 variable [AdmissibleFieldClass] [ClassCuspidalityHypotheses]
-set_option linter.unusedSectionVars false
 set_option synthInstance.maxHeartbeats 400000
 set_option maxHeartbeats 800000
-section
 namespace CuspidalityCriteria₃.R
 open _root_.TransferCuspidality.CuspidalityAssembly hiding extraOf types first mainOf
 open _root_.AdmissibleClasses.P.CuspidalityCriteria₃.CuspidalityAssembly₂
@@ -274,6 +263,5 @@ theorem mainOf (k : AutomorphicRepComparison.AutomorphicHypotheses) (d : Dihedra
         e.2.2.2.2.1 a ε rec h F hF K hK
       ⟨x.1, x.2.1, x.2.2, y.1, y.2⟩⟩⟩⟩
 end CuspidalityCriteria₃.R
-end
 end
 end AdmissibleClasses.P

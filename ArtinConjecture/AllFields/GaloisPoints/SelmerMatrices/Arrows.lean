@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.GaloisPoints.SelmerMatrices.TripleProduct
 import ArtinConjecture.AllFields.GaloisPoints.SelmerMatrices.DualNumbers
 import ArtinConjecture.AllFields.GaloisPoints.LocalRelationsReciprocity
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.Gal.Mx
 open ArtinSoluble ArtinSoluble.CA IsLocalRing Module Matrix
 variable {p : ℕ} [Fact p.Prime] {E : ImagQuad p} {F : Fld E} {S : F.Lev} {A R ι m m' : Type} [CommRing A] [IsCNL A]

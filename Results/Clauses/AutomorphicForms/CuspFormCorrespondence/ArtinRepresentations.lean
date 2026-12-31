@@ -4,7 +4,6 @@ import Reciprocity.AllWeights.EtaleCohomology.DelignePurity.SpectralMapping
 import Reciprocity.LocalLanglands.Compatibility.LocalGlobal
 import GaussianModel.RankTwo.CombinedTheorems
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Matrix

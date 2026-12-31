@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.LFunctions.ArtinDedekind.GaloisExtensions
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 open NumberField IsDedekindDomain
 open scoped Classical Pointwise

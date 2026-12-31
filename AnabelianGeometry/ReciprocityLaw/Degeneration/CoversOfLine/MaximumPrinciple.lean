@@ -1,7 +1,6 @@
 import AnabelianGeometry.ReciprocityLaw.Degeneration.CoversOfLine.GaussPoints
 import AnabelianGeometry.ReciprocityLaw.Degeneration.CoversOfLine.Domination
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Degeneration.Line
 open Polynomial IntermediateField Domination

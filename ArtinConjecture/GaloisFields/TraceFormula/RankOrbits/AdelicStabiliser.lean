@@ -1,7 +1,5 @@
 import ArtinConjecture.GaloisFields.TraceFormula.RankOrbits.CharacterOnStabiliser
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open NumberField Matrix
 open scoped Classical
 noncomputable section

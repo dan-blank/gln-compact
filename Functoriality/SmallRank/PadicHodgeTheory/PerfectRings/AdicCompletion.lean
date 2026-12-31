@@ -86,7 +86,6 @@ open CategoryTheory CategoryTheory.Abelian Ideal PadicHodge AlgebraicGeometry
 
 namespace PerfectRingCohomology
 noncomputable section
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [Fact p.Prime]
 theorem pcMap_comp {R S U : Type} [CommRing R] [CommRing S] [CommRing U] (f : R →+* S) (g : S →+* U)
     (x : PadicCompletionRing₂ p R) : padicCompletionMap₂ p g (padicCompletionMap₂ p f x) = padicCompletionMap₂ p (g.comp f) x := by

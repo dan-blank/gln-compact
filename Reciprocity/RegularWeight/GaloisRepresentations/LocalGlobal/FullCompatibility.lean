@@ -4,7 +4,6 @@ section
 open scoped NumberField Classical
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.FullCompatibilityAwayFromP
 
@@ -44,7 +43,6 @@ section
 open scoped NumberField Classical
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.FullCompatibilityAwayFromP
 
@@ -81,7 +79,6 @@ section
 open scoped NumberField Classical
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.FullCompatibilityAwayFromP
 
@@ -110,7 +107,6 @@ section
 open scoped NumberField Classical
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.FullCompatibilityAwayFromP
 
@@ -132,7 +128,6 @@ section
 open scoped NumberField Classical
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.FullCompatibilityAwayFromP
 

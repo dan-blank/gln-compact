@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.EveryField.Analysis.IwahoriHecke.BernsteinRelat
 import ArtinConjecture.AllFieldsProofs.Analysis.KoszulPermutation.TestOperators
 import ArtinConjecture.AllFieldsProofs.Analysis.KoszulPermutation.LocalIntertwiners
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 namespace ArtinAllFieldsProofs.KoszulPermutation

@@ -80,7 +80,6 @@ section
 open NumberField IsDedekindDomain
 open scoped Classical Pointwise
 noncomputable section
-set_option linter.style.haveILetI false
 namespace BaseChangeAndInduction.Q
 open CharactersWithLocalConditions AutomorphyLiftingStatement AutomorphicRepresentationsGL AutomorphicRepresentationsGL.La
 
@@ -171,7 +170,6 @@ section
 open NumberField IsDedekindDomain
 open scoped Classical
 noncomputable section
-set_option linter.style.haveILetI false
 namespace BaseChangeAndInduction.Q
 open CharactersWithLocalConditions AutomorphyLiftingStatement AutomorphicRepresentationsGL AutomorphicRepresentationsGL.La
 
@@ -242,8 +240,6 @@ end
 section
 open NumberField IsDedekindDomain
 open scoped Classical Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace BaseChangeAndInduction.Ch
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory AutomorphicRepresentationsGL
@@ -310,8 +306,6 @@ end
 section
 open NumberField IsDedekindDomain
 open scoped Classical Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace BaseChangeAndInduction.Ch
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory AutomorphicRepresentationsGL

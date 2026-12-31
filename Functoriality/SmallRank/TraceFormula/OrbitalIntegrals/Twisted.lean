@@ -10,8 +10,6 @@ import Functoriality.SmallRank.TraceFormula.OrbitalEulerProduct.InertAndSplitPla
 section
 open Polynomial Matrix Topology Filter
 open UnitaryBaseChange (twistedNorm₂)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.TwistedOrbitalIntegral
 section
@@ -126,9 +124,6 @@ end
 end UnitaryTraceFormula.TwistedOrbitalIntegral
 end
 end
-section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.TwistedOrbitalIntegral
 section
@@ -192,7 +187,6 @@ theorem sum_rel (a : G → ℂ) (b : Y → ℂ) (A : Y → Prop) {p : G → Prop
 end
 end UnitaryTraceFormula.TwistedOrbitalIntegral
 end
-end
 section
 open scoped NumberField TensorProduct Matrix Topology Classical
 open NumberField MeasureTheory Polynomial Filter
@@ -200,8 +194,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.TwistedOrbitalIntegral
 open OrbitalEulerProduct
@@ -318,8 +310,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.TwistedOrbitalIntegral
 open OrbitalEulerProduct
@@ -435,8 +425,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.TwistedOrbitalIntegral
 open OrbitalEulerProduct
@@ -611,8 +599,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.TwistedOrbitalIntegral
 open OrbitalEulerProduct UnitaryOrbitalIntegral
@@ -763,8 +749,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.TwistedOrbitalIntegral
 open OrbitalEulerProduct UnitaryOrbitalIntegral
@@ -880,8 +864,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.TwistedOrbitalIntegral
 open OrbitalEulerProduct UnitaryOrbitalIntegral
@@ -950,8 +932,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.TwistedOrbitalIntegral
 open OrbitalEulerProduct UnitaryOrbitalIntegral

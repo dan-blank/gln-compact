@@ -6,7 +6,6 @@ open RankTwoForms.Planes hiding Frame
 open Finset hiding mem_pow mem_inf
 open ZMod (toCircle)
 noncomputable section
-set_option linter.unusedSectionVars false
 
 variable {τ : Scale} {L Ω : Lin} [World L] {W : AllFields τ L} {n : ℕ} [HasField n] [NeZero n] {m : Crossings W n} [Tensor Ω] [Complete Ω] [IsRich Ω] {P : Type}
   [MulAction (Addr n) P] [Points (Addr n) P] {C : Maass.Curve Ω (Addr n) P} [C.IsAdditive] {v : C.Var} (s : Setting m v) {t : ℝ} {χ : PhaseProfile (Addr n)} {ψ : Profile (Addr n)}

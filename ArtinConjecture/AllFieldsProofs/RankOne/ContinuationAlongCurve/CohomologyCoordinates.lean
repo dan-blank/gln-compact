@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.RankOne.ContinuationAlongCurve.Defs
 import ArtinConjecture.AllFieldsProofs.RankOne.CohomologyCoordinates.PropertiesAtCentre
 import ArtinConjecture.AllFieldsProofs.RankOne.CohomologyCoordinates.Assembly
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical Matrix PowerSeries
 namespace ArtinAllFieldsProofs.RankOneLaplace

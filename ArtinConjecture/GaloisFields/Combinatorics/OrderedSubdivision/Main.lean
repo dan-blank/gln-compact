@@ -2,9 +2,6 @@ import ArtinConjecture.GaloisFields.Statements.Triangulation.OrderedSubdivision
 import ArtinConjecture.GaloisFields.Combinatorics.OrderedSubdivision.LastFacet
 
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.deprecated false
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace ArtinGaloisProofs.FanOrdering

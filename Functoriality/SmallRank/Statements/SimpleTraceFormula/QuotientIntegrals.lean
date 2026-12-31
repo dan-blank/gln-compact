@@ -2,7 +2,6 @@ import Functoriality.SmallRank.Statements.SimpleTraceFormula.Traces
 section
 open scoped Topology ENNReal
 open MeasureTheory Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula
 class LG (H : Type) [Group H] [TopologicalSpace H] [MeasurableSpace H] : Prop extends
@@ -87,7 +86,6 @@ end
 section
 open scoped Topology ENNReal
 open MeasureTheory Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula
 section
@@ -136,7 +134,6 @@ end
 section
 open scoped Topology ENNReal
 open MeasureTheory Filter Function
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.BruhatQuotientIntegral
 section gen
@@ -238,7 +235,6 @@ end
 section
 open scoped Topology ENNReal Pointwise
 open MeasureTheory Filter Function Set
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.BruhatQuotientIntegral
 variable {T H : Type} [Group T] [TopologicalSpace T] [MeasurableSpace T] [LG T] [Group H] [TopologicalSpace H]
@@ -376,7 +372,6 @@ end
 section
 open scoped Topology ENNReal Pointwise
 open MeasureTheory Filter Function Set
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.BruhatQuotientIntegral
 variable {H : Type} [Group H] [TopologicalSpace H] [MeasurableSpace H] [LG H] {μ : Measure H} [IsTwoSidedHaarMeasure μ]
@@ -462,7 +457,6 @@ end
 section
 open scoped Topology ENNReal Pointwise
 open MeasureTheory Filter Function Set
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.BruhatQuotientIntegral
 variable {H : Type} [Group H] [TopologicalSpace H] [MeasurableSpace H] [LG H]
@@ -550,7 +544,6 @@ end
 section
 open scoped Topology ENNReal Pointwise
 open MeasureTheory Filter Function Set
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.SupercuspidalOrbitalVanishing
 variable {T H N : Type} [Group T] [TopologicalSpace T] [MeasurableSpace T] [LG T] [Group H] [TopologicalSpace H]
@@ -678,7 +671,6 @@ end
 section
 open scoped Topology ENNReal Pointwise
 open MeasureTheory Filter Function Set
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula
 open BruhatQuotientIntegral
@@ -798,7 +790,6 @@ end
 section
 open scoped Topology ENNReal Pointwise
 open MeasureTheory Filter Function Set
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.BruhatQuotientIntegral
 theorem hasSum_int {X H : Type} [Countable X] [MeasurableSpace H] {μ : Measure H} {F : X → H → ℂ}
@@ -888,7 +879,6 @@ end
 section
 open scoped Topology ENNReal NNReal
 open MeasureTheory Filter Set
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.ConjugationCharts
 section un
@@ -1031,7 +1021,6 @@ section
 open scoped Topology ENNReal
 open MeasureTheory Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.Elem
 

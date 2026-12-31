@@ -1,10 +1,8 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.EndomorphismExtension
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_relativeGroupLaw_image_of_homomorphism_of_flat
 
-set_option autoImplicit false
 
 universe u v w
 
@@ -423,7 +421,6 @@ theorem solution
   ⟨imageGroupLaw L LX σ hσ, fun t x y => imageInclusion_map_imageGroupLaw_mul L LX σ hσ t x y, fun hcomm _ t x y => imageGroupLaw_mul_comm L LX σ hσ hcomm t x y⟩
 end S_GoodReductionJacobian_RelativeGroupLaw_exists_relativeGroupLaw_image_of_homomorphism_of_flat
 end FermatProofs
-end
 section
 
 universe u

@@ -1,7 +1,6 @@
 import Motives.AbelianVarieties.Shtukas.FixedLattice.FrobeniusWeightBound
 
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ShtukaTheory.Speed
 open Filter Module Fibre Shtuka
 

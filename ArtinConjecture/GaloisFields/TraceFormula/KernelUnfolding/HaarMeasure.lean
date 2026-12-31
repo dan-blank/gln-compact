@@ -6,7 +6,6 @@ import Functoriality.SmallRank.MeasureTheory.QuotientMeasures.FundamentalDomains
 import Functoriality.SmallRank.AutomorphicForms.CuspidalBasics.AdelicGroup
 import Functoriality.SmallRank.Adeles.AdelicGroups.Topology
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField MeasureTheory
 open scoped Classical ComplexConjugate Pointwise
 noncomputable section

@@ -1,7 +1,6 @@
 import Reciprocity.RegularWeight.Families.Classicality.MixedTwistedModules
 import Reciprocity.RegularWeight.Families.Classicality.TwistedExponents
 import Reciprocity.RegularWeight.Families.Distributions.ProductSums
-section
 
 noncomputable section
 namespace PhiModuleTheory.O.DominanceOrderJacobianMinor
@@ -175,8 +174,6 @@ end
 
 end PhiModuleTheory.O.DominanceOrderJacobianMinor
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O.DominanceOrderJacobianMinor
@@ -345,8 +342,6 @@ end
 
 end PhiModuleTheory.O.DominanceOrderJacobianMinor
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O.FormReindexChain
@@ -404,8 +399,6 @@ end
 
 end PhiModuleTheory.O.FormReindexChain
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O
@@ -434,8 +427,6 @@ end
 end PointExtensionRestriction
 end PhiModuleTheory.O
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O.UnipotentLeftTranslation
@@ -533,8 +524,6 @@ end poly
 
 end PhiModuleTheory.O.UnipotentLeftTranslation
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O.UnipotentLeftTranslation
@@ -643,8 +632,6 @@ end dens
 
 end PhiModuleTheory.O.UnipotentLeftTranslation
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O.UnipotentLeftTranslation
@@ -733,8 +720,6 @@ theorem res_inj (hτ : ∀ e, L.τ e L.ϖp ≠ 0) (hτu : ∀ e, ¬ IsUnit (L.τ
 
 end PhiModuleTheory.O.UnipotentLeftTranslation
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O.UnipotentLeftTranslation
@@ -809,5 +794,4 @@ theorem unipotentLeftTranslation_one (Q : MvPolynomial (ι × UnipotentCoordinat
 end trans
 
 end PhiModuleTheory.O.UnipotentLeftTranslation
-end
 end

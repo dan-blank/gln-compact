@@ -5,8 +5,6 @@ open scoped NumberField Classical ComplexConjugate
 open NumberField IsDedekindDomain Filter Topology WithZero
 open AdelicSymplecticBasics (Pl Fv toV)
 open AutomorphicRepresentationsGL (IdeleGroup₃ FiniteAdeles₄ CP RP principalIdele₂ coE localIdeleEmbedding₂ IntegralFiniteAdeleUnits Uf uC Hecke Cusp)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.CMHeckeCharacter
 open UnitaryTraceFormula.UnramifiedReciprocity

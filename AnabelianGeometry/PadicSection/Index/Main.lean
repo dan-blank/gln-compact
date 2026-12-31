@@ -11,7 +11,6 @@ import AnabelianGeometry.PadicSection.Index.Section
 import AnabelianGeometry.PadicSection.Index.Sylow
 import AnabelianGeometry.PadicSection.Index.TateBound
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.PadicSection

@@ -4,7 +4,6 @@ import AnabelianGeometry.ReciprocityLaw.GaloisRepresentations.CuspForms
 import AnabelianGeometry.ReciprocityLaw.GaloisRepresentations.Frobenius
 import AnabelianGeometry.ReciprocityLaw.GoodReduction.HomologyCyclotomic
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.DeRham

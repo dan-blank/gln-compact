@@ -7,7 +7,6 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
 import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Topology.Algebra.Polynomial
 
-set_option autoImplicit false
 
 noncomputable section
 

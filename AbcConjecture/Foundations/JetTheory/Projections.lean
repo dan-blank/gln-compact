@@ -9,8 +9,6 @@ import AbcConjecture.Foundations.JetTheory.IndependentCopies.Independence
 
 open Filter Topology MeasureTheory
 open scoped NNReal BigOperators
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AbcFoundations.JetTheory
 open HCone Hadamard

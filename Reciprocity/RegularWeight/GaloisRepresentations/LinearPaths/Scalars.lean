@@ -578,7 +578,6 @@ end FramedDeformation.LpScF
 
 end
 end
-section
 
 namespace FramedDeformation.LpScT
 
@@ -642,7 +641,6 @@ theorem torsZl : LpScSt.TorsionPadicRootsOfUnityBounded := by
     ring
 
 end FramedDeformation.LpScT
-end
 section
 
 open AutomorphyLiftingStatement FramedDeformation.LpScSt4
@@ -1149,7 +1147,6 @@ theorem lieSpanSolvable_holds : FramedDeformation.LpScSt4.LieSpanSolvable := by
 end FramedDeformation.LpScSt4
 
 end
-section
 
 namespace FramedDeformation
 
@@ -1164,4 +1161,3 @@ theorem scal_holds : FramedDeformation.T.Scal :=
 
 end FramedDeformation
 
-end

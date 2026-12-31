@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.HeckeTranslates.ThetaRecurr
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.TranscendenceDegreeCount.ProductsAndHeckeTranslates
 import AnabelianGeometry.ProPReciprocityLaw.Family.Varieties.Homomorphisms
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Two.Hecke

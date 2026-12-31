@@ -1,7 +1,6 @@
 import AnabelianGeometry.SectionConjecture.HypothesisComparison.GeometricGaloisGroup
 import AnabelianGeometry.ProPGrothendieckConjecture.UnramifiedQuotientStatement
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Layers.SectionInertia
 open SectionsAndComplements.FunctionField₂

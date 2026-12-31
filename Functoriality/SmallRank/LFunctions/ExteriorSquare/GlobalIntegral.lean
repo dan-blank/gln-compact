@@ -83,8 +83,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ENNReal ComplexOrder
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.BumpFriedbergIntegral
 open AutomorphicRepresentationsGL hiding SC
@@ -189,8 +187,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ENNReal ComplexOrder
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.BumpFriedbergIntegral
 open AutomorphicRepresentationsGL hiding SC
@@ -349,8 +345,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ENNReal ComplexOrder
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.BumpFriedbergIntegral
 open AutomorphicRepresentationsGL hiding SC
@@ -454,8 +448,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ENNReal ComplexOrder
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.BumpFriedbergIntegral
 open AutomorphicRepresentationsGL hiding SC
@@ -579,7 +571,6 @@ end
 section
 open Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.FormModelCorrespondence
 open AutomorphicRepresentationsGL RankinSelbergTheory CMBaseChange

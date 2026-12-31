@@ -4,7 +4,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.Model.Quotient
 import GaussianModel.FormsAsCovers.MainTheorem.Products.SubspaceLattice.PowerFamilies
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 

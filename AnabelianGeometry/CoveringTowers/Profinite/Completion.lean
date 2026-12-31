@@ -1,7 +1,6 @@
 import AnabelianGeometry.CoveringTowers.Profinite.Derived
 import AnabelianGeometry.CoveringTowers.Profinite.Power
 
-set_option autoImplicit false
 
 noncomputable section
 

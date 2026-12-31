@@ -1,7 +1,6 @@
 import Results.Clauses.Motives.Correspondences.AdicCoefficientSteps
 import Reciprocity.AllWeights.PadicHodgeTheory.PeriodSheaf.GysinClasses
 
-set_option autoImplicit false
 
 noncomputable section
 

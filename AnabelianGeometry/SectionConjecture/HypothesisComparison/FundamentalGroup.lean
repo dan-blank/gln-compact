@@ -1,7 +1,6 @@
 import AnabelianGeometry.SectionConjecture.HypothesisComparison.Extensions
 import AnabelianGeometry.SectionConjecture.UnramifiedOutsideS.InertiaAndRamification
 
-set_option autoImplicit false
 
 noncomputable section
 namespace SectionsAndComplements.FunctionField₂

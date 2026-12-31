@@ -3,7 +3,6 @@ import Results.Clauses.Schemes.Modifications.ResolutionStatement
 import AlgebraicGeometry.Resolution.Statement
 import AlgebraicGeometry.Flattening.Defs
 
-set_option autoImplicit false
 
 noncomputable section
 

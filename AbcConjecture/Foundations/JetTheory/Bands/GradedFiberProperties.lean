@@ -57,8 +57,6 @@ theorem fil_reindex_bl_eq (g : FinitaryGL p) : a.fil (reidx p shE g) Φ.bl = Φ.
   rw [bl, FlatFamily.act_box, FlatFamily.act_smul, Φ.b_fixed, FlatFamily.sh_h_zero]
 variable [IsAlgClosed K] (hM : M.mass = 1)
 open EquivariantMaps
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 include hM in
 theorem exists_map (i : EquivariantHom a a₂) : ∃ Φ' : Fib (X.mapH i) ε, ∀ j, Φ'.H j = i.fil (Φ.H j) := by
   refine ⟨{

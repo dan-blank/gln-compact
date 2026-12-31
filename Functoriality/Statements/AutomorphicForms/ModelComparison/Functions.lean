@@ -3,7 +3,6 @@ import Functoriality.SmallRank.AutomorphicForms.CuspFormVectors.UnipotentRadical
 import Functoriality.SmallRank.Assembly.CuspForms.FunctionsAndRepresentations
 open NumberField IsDedekindDomain MeasureTheory Matrix Complex Filter Topology
 open scoped Classical ContDiff Matrix.Norms.Operator
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicRepComparison
 namespace Eb

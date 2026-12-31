@@ -1,7 +1,6 @@
 import Results.Clauses.GaloisRepresentations.ArtinFormalism.Statement
 import Results.Clauses.GaloisRepresentations.ArtinFormalism.EulerWeilDeligneFactors
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Matrix

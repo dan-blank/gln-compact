@@ -1,10 +1,8 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GlobalSections.BijectiveBaseChange
-section
 namespace FermatProofs.S_AlgebraicGeometry_isPushout_appTop_pullback_fst_appTop_pullback_snd_of_flat
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TensorProduct
 
@@ -205,4 +203,3 @@ theorem _root_.AlgebraicGeometry.isPushout_appTop_pullback_fst_appTop_pullback_s
   GlobalSectionsBaseChange.isPushout_appTop fX A
 end S_AlgebraicGeometry_isPushout_appTop_pullback_fst_appTop_pullback_snd_of_flat
 end FermatProofs
-end

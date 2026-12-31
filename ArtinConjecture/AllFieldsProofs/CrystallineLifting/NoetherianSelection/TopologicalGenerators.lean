@@ -2,8 +2,6 @@ import ArtinConjecture.AllFieldsProofs.DeformationComponents.WeightChoice.Statem
 import Reciprocity.RegularWeight.PadicHodgeTheory.PeriodModules.KernelsAndMinors
 import Reciprocity.RegularWeight.PadicHodgeTheory.DeRhamClasses.SplittingModule
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArtinAllFieldsProofs.NoetherianSelection
 open PadicHodge ArtinAllFields.EF.EveryFieldAutomorphy

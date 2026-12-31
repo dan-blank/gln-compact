@@ -3,7 +3,6 @@ import Functoriality.SmallRank.RealGroups.EulerPoincareKernels.LocalCalculus
 section
 open MeasureTheory Matrix Filter Topology
 open LocalHarmonicAnalysis LocalHarmonicAnalysis.IntertwinerWhittakerLemmas
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange
 namespace SP
@@ -94,7 +93,6 @@ end
 section
 open MeasureTheory Matrix Filter Topology
 open LocalHarmonicAnalysis LocalHarmonicAnalysis.IntertwinerWhittakerLemmas
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange
 namespace SP
@@ -184,7 +182,6 @@ end
 section
 open MeasureTheory Matrix Filter Topology
 open LocalHarmonicAnalysis LocalHarmonicAnalysis.IntertwinerWhittakerLemmas
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange
 namespace SP
@@ -250,7 +247,6 @@ end
 section
 open MeasureTheory Matrix Filter Topology
 open LocalHarmonicAnalysis LocalHarmonicAnalysis.IntertwinerWhittakerLemmas
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange
 namespace SP
@@ -381,7 +377,6 @@ end
 section
 open MeasureTheory Matrix Filter Topology
 open LocalHarmonicAnalysis LocalHarmonicAnalysis.IntertwinerWhittakerLemmas
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange
 variable {I : Type} [Fintype I] [LinearOrder I] {G A ι κ : I → Type} [∀ i, Group (G i)] [∀ i, TopologicalSpace (G i)]
@@ -435,7 +430,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange
 namespace SP
@@ -495,7 +489,6 @@ end
 section
 open MeasureTheory Matrix Filter Topology
 open LocalHarmonicAnalysis LocalHarmonicAnalysis.IntertwinerWhittakerLemmas
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange
 namespace SP
@@ -590,7 +583,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange
 namespace SP
@@ -686,7 +678,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange
 namespace SP
@@ -748,7 +739,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange
 namespace SP
@@ -805,7 +795,6 @@ section
 open MeasureTheory Matrix Filter Topology
 open LocalHarmonicAnalysis LocalHarmonicAnalysis.IntertwinerWhittakerLemmas
 open scoped Kronecker
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange
 namespace SP
@@ -885,7 +874,6 @@ section
 open MeasureTheory Matrix Filter Topology
 open LocalHarmonicAnalysis LocalHarmonicAnalysis.IntertwinerWhittakerLemmas
 open scoped Kronecker
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange
 open SP SmoothVectorEstimates
@@ -946,7 +934,6 @@ section
 open MeasureTheory Matrix Filter Topology
 open LocalHarmonicAnalysis LocalHarmonicAnalysis.IntertwinerWhittakerLemmas
 open scoped Kronecker
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange
 open SP SmoothVectorEstimates

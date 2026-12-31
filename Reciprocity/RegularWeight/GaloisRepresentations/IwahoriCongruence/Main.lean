@@ -23,7 +23,6 @@ import Reciprocity.RegularWeight.AutomorphicForms.DefiniteUnitary.DoubleCosetCom
 import Functoriality.SmallRank.GaloisRepresentations.Crystallinity.Signs
 section
 open AutomorphicComparison (Rp GLv)
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori.IwahoriFixedDimensionBound
 
@@ -64,7 +63,6 @@ end
 section
 open scoped NumberField Classical
 open AutomorphicComparison (Rp GLv)
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori.IwahoriFixedVectorsSupercuspidal
 open EichlerShimuraIwahori.IwahoriFixedDimensionBound
@@ -89,7 +87,6 @@ theorem scNoIw_of : EichlerShimuraIwahori.J.SupercuspidalNoIwahoriEigenvector :=
 end EichlerShimuraIwahori.IwahoriFixedVectorsSupercuspidal
 end
 end
-section
 namespace EichlerShimuraIwahori
 
 theorem scNoIw : EichlerShimuraIwahori.J.SupercuspidalNoIwahoriEigenvector := EichlerShimuraIwahori.IwahoriFixedVectorsSupercuspidal.scNoIw_of
@@ -98,11 +95,9 @@ theorem iwDim : EichlerShimuraIwahori.IwahoriFixedDimensionBound₂ := EichlerSh
 
 end EichlerShimuraIwahori
 
-end
 section
 open scoped NumberField TensorProduct Matrix Classical ComplexConjugate
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori
 namespace IwahoriRelationUnitaryGroup
@@ -195,8 +190,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open CharactersWithLocalConditions
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 attribute [local instance 2000] PadicHodge.instAlgebraPadicIntAinf PadicHodge.instCommRingBdR PadicHodge.instAlgebraBdRpBdR PadicHodge.instAlgebraPadicIntBdR PadicHodge.instAlgebraAinfPBdRp PadicHodge.instIsLocalizationBdRpDeRhamSubmonoidBdR
 noncomputable section
 namespace EichlerShimuraIwahori
@@ -269,7 +262,6 @@ end OddRankIwahoriRelationOfUnitary
 end EichlerShimuraIwahori
 end
 end
-section
 noncomputable section
 namespace EichlerShimuraIwahori.J
 
@@ -285,8 +277,6 @@ theorem oddRankIwahoriOfRefinementRelation_holds : OddRankIwahoriOfRefinementRel
 
 end EichlerShimuraIwahori.J
 end
-end
-section
 namespace EichlerShimuraIwahori
 open UnitaryTraceFormula
 theorem iwahori_local_statement_holds : NonPolarizableAndCovers.IwahoriRefinements := NonPolarizableAndCovers.iwLoc_holds localInputs.2.2.1 hL0 localTraceProperties_holds SimpleTraceFormula.iwahoriDoubleCosetTrace_holds NonPolarizableAndCovers.iwahoriOperatorsMultiply_holds
@@ -303,4 +293,3 @@ theorem eichlerShimuraIwahori_holds : EichlerShimuraIwahoriAnyRank := towi_holds
   (iWB (UnitaryTraceFormula.SpectralExpansionConsequences.in1 s) (UnitaryTraceFormula.SpectralExpansionConsequences.up s) (UnitaryTraceFormula.SpectralExpansionConsequences.down s) (UnitaryTraceFormula.SpectralExpansionConsequences.galW s) galoisAlgebraicCharacter_holds mU2 existsTwoCharactersOfWeight_holds (evI s) (cuspidalToDefiniteTransfer_holds s) ga iwS)
 end IwahoriCongruenceAssembly
 end EichlerShimuraIwahori
-end

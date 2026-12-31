@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.LocalBigMonodromy.LaplaceTr
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.LocalBigMonodromy.RationalCohomologyFrame
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.LocalBigMonodromy.HodgeTateEvaluation.Basic
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Two

@@ -5,7 +5,6 @@ open scoped Classical ContDiff ComplexOrder
 noncomputable section
 namespace ArtinGaloisProofs.RayFormEdgeVectors
 open ArtinGalois.Z ArtinGalois.QuotientStokesForms ArtinGalois.RayForm
-set_option linter.unusedSectionVars false
 
 variable {K : Type} [Field K] [NumberField K] {N : ℕ}
 

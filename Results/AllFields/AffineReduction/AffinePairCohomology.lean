@@ -1,6 +1,5 @@
 import Results.AllFields.AffineReduction.AffineModel
 
-set_option autoImplicit false
 
 noncomputable section
 

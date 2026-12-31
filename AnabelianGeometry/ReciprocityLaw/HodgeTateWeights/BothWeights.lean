@@ -2,7 +2,6 @@ import AnabelianGeometry.ReciprocityLaw.HodgeTateWeights.FormsDefs
 import AnabelianGeometry.ReciprocityLaw.HodgeTateWeights.BothWeightsDescent
 import AnabelianGeometry.ReciprocityLaw.Motives.WeilTrace
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Weights

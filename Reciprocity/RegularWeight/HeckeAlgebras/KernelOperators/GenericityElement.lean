@@ -65,7 +65,6 @@ open IwahoriModel (Rank)
 open FramedDeformation (TaylorWilesPrimes GlobalLiftingData OPt BlockMatrix₃)
 open ChangeOfWeight.PatchingLocalRings ChangeOfWeight.WeightChangeSteps ChangeOfWeight.WeightDictionary
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace ChangeOfWeight
 namespace GenericityBaseCase
@@ -135,7 +134,6 @@ open IwahoriModel (Rank)
 open FramedDeformation (TaylorWilesPrimes GlobalLiftingData OPt BlockMatrix₃)
 open ChangeOfWeight.PatchingLocalRings ChangeOfWeight.WeightChangeSteps ChangeOfWeight.WeightDictionary
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace ChangeOfWeight
 namespace T

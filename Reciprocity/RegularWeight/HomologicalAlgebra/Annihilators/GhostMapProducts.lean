@@ -56,8 +56,6 @@ section
 
 open IsLocalRing NormFunctor
 
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace IntegralDuality.ReductionAnnihilatorProduct
 variable {A T T₀ Γ N : Type} [CommRing A] [IsLocalRing A] [Finite A] [CommRing T] [CommRing T₀] [Group Γ]
@@ -149,9 +147,6 @@ section
 open ArithmeticGroupCohomology
 open scoped Classical
 
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace IntegralDuality.ReductionTrivialCoefficients
 variable {S 𝒢 : Type} [CommRing S] [Group 𝒢] {K' : Subgroup 𝒢}
@@ -283,7 +278,6 @@ section
 
 open ChangeOfWeight ArithmeticGroupCohomology Classicality
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.TranslationHeckeCompatibility
 
@@ -344,8 +338,6 @@ section
 open IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing NormFunctor
 open scoped Classical
 
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace IntegralDuality.TruncatedLocalRing
 variable {l : ℕ} [Fact l.Prime] {E : Cf l}
@@ -403,8 +395,6 @@ section
 open IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing NormFunctor ArithmeticGroupCohomology
 open scoped Classical
 
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace IntegralDuality.CyclicModuleAnnihilation
 variable {l : ℕ} [Fact l.Prime] {E : Cf l}
@@ -493,8 +483,6 @@ section
 open IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing NormFunctor ArithmeticGroupCohomology
 open scoped Classical
 
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace IntegralDuality.FiniteSumAnnihilation
 variable {l : ℕ} [Fact l.Prime] {E : Cf l}
@@ -556,7 +544,6 @@ section
 
 open ChangeOfWeight CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing NormFunctor
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.CoefficientAnnihilator
 

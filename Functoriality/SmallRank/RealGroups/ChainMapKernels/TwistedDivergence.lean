@@ -5,8 +5,6 @@ import Functoriality.SmallRank.RealGroups.ChainMapKernels.Defs
 section
 open Matrix Filter Topology
 open scoped Kronecker Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 open UnitaryBaseChange LocalHarmonicAnalysis LocalHarmonicAnalysis.IntertwinerWhittakerLemmas
@@ -91,8 +89,6 @@ end
 section
 open MeasureTheory Matrix Filter Topology
 open scoped Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace ComplexConstantTerm
@@ -260,8 +256,6 @@ end
 section
 open MeasureTheory Matrix Filter Topology Module
 open scoped Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace ComplexConstantTerm
@@ -471,8 +465,6 @@ end
 section
 open MeasureTheory Matrix Filter Topology Module
 open scoped Matrix.Norms.Operator ContDiff Convolution
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace ComplexConstantTerm
@@ -674,8 +666,6 @@ end
 section
 open MeasureTheory Matrix Filter Topology
 open scoped ContDiff Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.S.SmoothKernelConvolution
 open AutomorphicRepresentationsGL (matrixExpGL SmoothG)
@@ -760,8 +750,6 @@ end
 section
 open MeasureTheory Matrix Filter Topology
 open scoped ContDiff Pointwise Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.S.SmoothKernelConvolution
 open AutomorphicRepresentationsGL (matrixExpGL SmoothG)
@@ -883,8 +871,6 @@ end
 section
 open MeasureTheory
 open scoped Matrix.Norms.Operator ContDiff
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace ArchimedeanBlockDecomposition

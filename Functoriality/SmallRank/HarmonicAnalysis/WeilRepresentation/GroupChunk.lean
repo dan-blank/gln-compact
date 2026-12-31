@@ -6,7 +6,6 @@ import Functoriality.SmallRank.AutomorphicForms.WeilRepresentation.HeisenbergAct
 import Functoriality.SmallRank.PadicGroups.SmoothRepresentations.SchurLemmaHeisenberg
 section
 open Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalHarmonicAnalysis.WeilRepresentationPresentation
 open SymplecticTransfer AdelicSymplecticBasics
@@ -32,7 +31,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalHarmonicAnalysis.WeilRepresentationPresentation
 open SymplecticTransfer AdelicSymplecticBasics
@@ -178,8 +176,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.Four
 open SymplecticTransfer AdelicSymplecticBasics
@@ -412,7 +408,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalHarmonicAnalysis.WeilRepresentationPresentation
 open SymplecticTransfer AdelicSymplecticBasics
@@ -573,7 +568,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalHarmonicAnalysis.WeilRepresentationPresentation
 open SymplecticTransfer AdelicSymplecticBasics
@@ -615,7 +609,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalHarmonicAnalysis.WeilRepresentationPresentation
 open SymplecticTransfer AdelicSymplecticBasics
@@ -761,7 +754,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalHarmonicAnalysis.WeilRepresentationPresentation
 open SymplecticTransfer AdelicSymplecticBasics
@@ -883,7 +875,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalHarmonicAnalysis.WeilRepresentationPresentation
 open SymplecticTransfer AdelicSymplecticBasics
@@ -1031,7 +1022,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalHarmonicAnalysis.WeilRepresentationPresentation
 open SymplecticTransfer AdelicSymplecticBasics
@@ -1092,7 +1082,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalHarmonicAnalysis.WeilRepresentationPresentation
 open SymplecticTransfer AdelicSymplecticBasics

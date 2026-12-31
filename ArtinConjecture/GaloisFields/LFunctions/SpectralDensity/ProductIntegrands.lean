@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.LFunctions.SpectralDensity.SumsAndPairing
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open Complex Filter
 open scoped Classical ComplexConjugate
 noncomputable section

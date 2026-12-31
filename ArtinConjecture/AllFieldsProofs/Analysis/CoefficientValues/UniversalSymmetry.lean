@@ -5,7 +5,6 @@ import ArtinConjecture.AllFieldsProofs.Analysis.CoefficientValues.UniversalSymme
 import ArtinConjecture.AllFieldsProofs.Analysis.CoefficientValues.UniversalSymmetry.PointEvaluation
 import ArtinConjecture.AllFieldsProofs.Analysis.CoefficientValues.UniversalSymmetry.FormLimit
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Polynomial
 namespace ArtinAllFieldsProofs.AnalyticCoefficientValues

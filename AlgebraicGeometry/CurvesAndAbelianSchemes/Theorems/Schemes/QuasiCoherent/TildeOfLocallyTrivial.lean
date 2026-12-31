@@ -1,10 +1,8 @@
 import Mathlib.AlgebraicGeometry.Modules.Tilde
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.QuasiCoherent.TildeIffLocalizedModule
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.QuasiCoherent.BasicOpenLocalization
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_isIso_fromTildeGamma_of_isLocalization_basicOpen
 
-set_option autoImplicit false
 
 universe u
 
@@ -100,7 +98,6 @@ theorem solution
     (Scheme.Modules.isUnit_algebraMap_end_of_le_basicOpen (M := M) f le_rfl) h
 end S_AlgebraicGeometry_Scheme_Modules_isIso_fromTildeGamma_of_isLocalization_basicOpen
 end FermatProofs
-end
 section
 
 universe u
@@ -117,7 +114,6 @@ theorem AlgebraicGeometry.Scheme.Modules.isIso_fromTildeGamma_of_isLocalization_
             ∃ n : ℕ, (g ^ n) • y = 0)) :
     IsIso M.fromTildeΓ := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_Scheme_Modules_isIso_fromTildeGamma_of_isLocalization_basicOpen.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_isIso_fromTildeGamma_of_locallyTrivial
 
 universe u
@@ -134,7 +130,6 @@ theorem solution
       ⟨⊤, isAffineOpen_top (Spec (.of R))⟩ g
 end S_AlgebraicGeometry_Scheme_Modules_isIso_fromTildeGamma_of_locallyTrivial
 end FermatProofs
-end
 section
 
 universe u

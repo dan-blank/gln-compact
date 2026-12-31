@@ -2,7 +2,6 @@ import AnabelianGeometry.ReciprocityLaw.Motives.Defs
 import AnabelianGeometry.ProPGrothendieckConjecture.FreeCase.Part01
 import AnabelianGeometry.ProPGrothendieckConjecture.Monodromy.MainPart04
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Motives

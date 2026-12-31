@@ -4,7 +4,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Family.Varieties.Disc
 import AnabelianGeometry.ProPReciprocityLaw.Index.Data.Groups
 import AnabelianGeometry.ProPReciprocityLaw.Index.Taylor.Sequence
 
-set_option autoImplicit false
 
 noncomputable section
 

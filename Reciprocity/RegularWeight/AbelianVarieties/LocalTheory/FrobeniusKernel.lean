@@ -2,7 +2,6 @@ import Functoriality.SmallRank.ModuliSpaces.PELLocalTheory.PlacesAsIdeals
 import Reciprocity.RegularWeight.ModuliSpaces.PELModuli.ObjectDescent
 import Reciprocity.RegularWeight.AbelianVarieties.LocalTheory.Defs
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
@@ -222,11 +221,9 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-set_option linter.unusedVariables false
 noncomputable section
 namespace IwahoriModel
 namespace FrobeniusTypeIsogeny

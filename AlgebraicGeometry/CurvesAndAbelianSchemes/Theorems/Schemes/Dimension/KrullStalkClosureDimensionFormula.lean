@@ -1,8 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.KrullDimension.AffineOpenIntegral
-section
 namespace FermatProofs.S_AlgebraicGeometry_ringKrullDim_stalk_add_topologicalKrullDim_closure_of_isIntegral
 
-set_option autoImplicit false
 
 universe u v
 
@@ -247,10 +245,8 @@ theorem solution
   AlgebraicGeometry.CodimFormula.main f x
 end S_AlgebraicGeometry_ringKrullDim_stalk_add_topologicalKrullDim_closure_of_isIntegral
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory AlgebraicGeometry
 

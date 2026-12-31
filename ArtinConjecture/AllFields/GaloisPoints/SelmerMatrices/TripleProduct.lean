@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.GaloisPoints.TripleProductDefs
 import ArtinConjecture.AllFields.Monodromy.Lemmas
 import ArtinConjecture.SolubleLayers.SelmerGroups.Representations.Basic
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.Gal.Mx
 open ArtinSoluble ArtinSoluble.CA IsLocalRing Module Matrix
 variable {p : ℕ} [Fact p.Prime] {E : ImagQuad p} {F : Fld E} {S : F.Lev} {A R X ι : Type} [CommRing A] [IsCNL A]

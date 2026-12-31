@@ -1,7 +1,6 @@
 import Results.AllFields.TensorMotives.Defs
 import Results.Clauses.AutomorphicForms.Functoriality.Statement
 
-set_option autoImplicit false
 
 noncomputable section
 

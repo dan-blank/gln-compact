@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.RankInduction.BlockRegularity.Obstruction
 import ArtinConjecture.AllFieldsProofs.RankInduction.BlockRegularity.Pushout
 import ArtinConjecture.AllFieldsProofs.RankInduction.BlockRegularity.CharacterLifts
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.DecompositionCharacterLifts
 open ArtinSoluble ArtinSoluble.CA IsLocalRing Filter Function ArtinAllFields ArtinAllFields.Gal

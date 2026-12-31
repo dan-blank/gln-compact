@@ -3,7 +3,6 @@ import ZilberPink.Siegel.ModularFormStatements
 import ZilberPink.Siegel.AuxiliaryStatements
 import ZilberPink.Siegel.GaloisConjugation.Basic
 import ZilberPink.Siegel.SpecialSubvarieties.FormPowers
-set_option autoImplicit false
 
 noncomputable section
 

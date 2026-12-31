@@ -3,7 +3,6 @@ import ArtinConjecture.GaloisFields.Families.Nebentypus.ProductLevelKernel
 import ArtinConjecture.GaloisFields.Families.LevelSubgroups.TwistedAction
 import ArtinConjecture.GaloisFields.RepresentationTheory.WeylModule.Main
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 open NumberField IsDedekindDomain
 open scoped Classical
 noncomputable section

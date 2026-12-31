@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Hecke.Bautin
 import AnabelianGeometry.TeichmullerForms.Hecke.Lines
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Hecke

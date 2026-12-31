@@ -1,6 +1,5 @@
 import AnabelianGeometry.ProPReciprocityLaw.Comparison.Periods.FormalGroup
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Comparison.Periods

@@ -11,7 +11,6 @@ noncomputable section
 namespace AbcFoundations
 open HCone Hadamard JoinSpan
 set_option warn.classDefReducibility false
-set_option linter.unusedSectionVars false
 universe u
 
 variable {K : Type} [Field K] {M : FiniteLengthSystem.{u} K} {ρ κ : Type} [Fintype ρ] [Fintype κ]

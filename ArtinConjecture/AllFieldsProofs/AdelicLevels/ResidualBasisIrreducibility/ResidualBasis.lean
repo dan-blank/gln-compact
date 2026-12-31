@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.RankInduction.AutomorphicCount.Statement
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open Matrix Polynomial
 namespace ArtinAllFieldsProofs.UnipotentResidualBasis.Flag

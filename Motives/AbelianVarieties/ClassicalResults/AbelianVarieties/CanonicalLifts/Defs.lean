@@ -2,7 +2,6 @@ import Motives.AbelianVarieties.ClassicalResults.AbelianVarieties.ComplexMultipl
 import Motives.AbelianVarieties.ClassicalResults.AbelianVarieties.Algebraisation.Defs
 import Motives.AbelianVarieties.ClassicalResults.Heights.CanonicalThetaHeight.Defs
 
-set_option autoImplicit false
 
 noncomputable section
 namespace AbelianMotives.ClassicalResults₂.CanonicalLifts₂

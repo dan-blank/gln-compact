@@ -6,8 +6,6 @@ import Functoriality.SmallRank.EtaleCohomology.ShimuraTower.SmoothProjectiveBase
 import Functoriality.SmallRank.Statements.UnitaryShimuraVariety.ShimuraDatum
 import Reciprocity.RegularWeight.Schemes.NormalisationTower.IntermediateStatements
 section
-set_option linter.style.haveILetI false
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
@@ -49,8 +47,6 @@ end IwahoriModel.TraitModelGenericFibre
 end
 end
 section
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup NumberField IsDedekindDomain
@@ -151,8 +147,6 @@ end IwahoriModel.TraitModelGenericFibre
 end
 end
 section
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup NumberField IsDedekindDomain
@@ -252,7 +246,6 @@ end IwahoriModel.TraitModelGenericFibre
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup NumberField IsDedekindDomain
@@ -270,7 +263,6 @@ end IwahoriModel.IwahoriLevelModel₂
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open scoped Classical
@@ -358,7 +350,6 @@ end IwahoriModel.IntegralBaseValuation
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open scoped Classical
@@ -453,7 +444,6 @@ end IwahoriModel.IntegralBaseValuation
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup NumberField IsDedekindDomain Opposite
 open IwahoriModel (Rank)
 noncomputable section
@@ -639,7 +629,6 @@ end IwahoriModel.PointLiftGluing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open scoped Classical

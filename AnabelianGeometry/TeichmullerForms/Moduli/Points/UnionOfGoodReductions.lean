@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Moduli.Points.Fibres
 import AnabelianGeometry.TeichmullerForms.Moduli.Twist
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Moduli.Points

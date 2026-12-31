@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.Operators.TameConstantTerm.CosetSum
 import ArtinConjecture.AllFields.EveryField.Operators.TameConstantTerm.BlockTriangular
 import ArtinConjecture.SolubleLayers.LinearMethod.ZetaOperator.TameSchwartz
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical
 open Matrix Filter Function NumberField

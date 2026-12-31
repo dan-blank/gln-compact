@@ -617,7 +617,6 @@ def SSa : Prop := (BNc → SSe → LatticesWithEqualReductions False) ∧ (BNc �
 end DeRhamReciprocity
 end
 end
-section
 
 noncomputable section
 namespace DeRhamReciprocity
@@ -756,8 +755,6 @@ lemma ee_derR_eq_dd (x Y : Matrix ι ι F) (f : MatrixCoordinateRing F ι) : ee 
 end MatrixPolynomialDerivation
 end DeRhamReciprocity
 end
-end
-section
 
 noncomputable section
 namespace DeRhamReciprocity
@@ -953,8 +950,6 @@ lemma van_mul {S : Set (Matrix ι ι F)} (hm : ∀ a ∈ S, ∀ b ∈ S, a * b �
 end UnipotentLieAlgebra
 end DeRhamReciprocity
 end
-end
-section
 
 noncomputable section
 namespace DeRhamReciprocity
@@ -983,7 +978,6 @@ theorem zariskiLieAlgebraProperties_holds : ZariskiLieAlgebraProperties := by
 
 end DeRhamReciprocity
 
-end
 end
 section
 
@@ -1018,7 +1012,6 @@ def AdditiveMapDetectsInfiniteOrder : Prop := ∀ (F : Type) [Field F] [CharZero
 end DeRhamReciprocity.AlgebraicLieAlgebraParts
 end
 end
-section
 
 noncomputable section
 namespace DeRhamReciprocity.AlgebraicLieAlgebraParts
@@ -1059,7 +1052,6 @@ theorem additiveMapDetectsInfiniteOrder_holds : AdditiveMapDetectsInfiniteOrder 
   rw [this]; exact one_ne_zero
 
 end DeRhamReciprocity.AlgebraicLieAlgebraParts
-end
 end
 section
 

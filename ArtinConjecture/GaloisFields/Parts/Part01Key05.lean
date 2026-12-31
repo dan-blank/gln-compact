@@ -1,7 +1,5 @@
 import ArtinConjecture.GaloisFields.Parts.Part01Key04
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open MeasureTheory Filter Topology Set
 open scoped Classical
 

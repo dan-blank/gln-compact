@@ -201,7 +201,6 @@ theorem concreteStep_of_abstract_inputs (hH : T.HerbrandParameterLift) (hD : T.P
 end ChangeOfWeight
 end
 end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -319,7 +318,6 @@ theorem dimAdd (D₀ fr : ℕ) (e kE : WithBot ℕ∞) (h : ((D₀ + fr + 1 : �
 
 end SupportOfEulerCharacteristic
 end ChangeOfWeight
-end
 end
 section
 

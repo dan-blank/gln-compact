@@ -1,6 +1,5 @@
 import Mathlib.NumberTheory.ModularForms.SlashActions
 
-set_option autoImplicit false
 
 noncomputable section
 

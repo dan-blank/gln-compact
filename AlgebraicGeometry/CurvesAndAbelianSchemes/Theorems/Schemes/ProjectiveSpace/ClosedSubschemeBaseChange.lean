@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.TwistingSheaf
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.BaseChange
-section
 namespace FermatProofs.S_AlgebraicGeometry_ProjSpace_exists_isClosedImmersion_isPullback_comp_eq_map
 
-set_option autoImplicit false
 
 universe u
 
@@ -24,10 +22,8 @@ theorem solution
   exact (IsPullback.of_hasPullback ι (ProjSpace.map A B n)).paste_vert (ProjSpace.isPullback_map A B n)
 end S_AlgebraicGeometry_ProjSpace_exists_isClosedImmersion_isPullback_comp_eq_map
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

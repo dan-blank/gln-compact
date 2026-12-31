@@ -1,7 +1,6 @@
 import AnabelianGeometry.ReciprocityLaw.GoodReduction.HomologyCyclotomic
 import AnabelianGeometry.ReciprocityLaw.GoodReduction.HomologyField
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Reduction
 open NumberField Filter Matrix Polynomial

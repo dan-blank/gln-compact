@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFields.PatchedComplexes.Cyclicity.ExteriorSigns
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.CyclicPatchedModules.ExteriorSigns
 open CategoryTheory Ideal
 variable {A : Type} [CommRing A] {r p q : ℕ} {E X : Cx A} {Φ : Frame r E X}

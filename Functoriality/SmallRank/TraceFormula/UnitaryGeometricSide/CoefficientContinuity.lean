@@ -3,7 +3,6 @@ import Functoriality.SmallRank.GaloisRepresentations.ImprimitiveImage.FrobeniusE
 section
 open Polynomial
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryGeometricSide
 theorem continuous_matrix_charpoly_coeff {R : Type*} [CommRing R] [TopologicalSpace R] [IsTopologicalRing R] {n : Type*} [Fintype n]
@@ -50,7 +49,6 @@ end
 section
 open Polynomial
 open scoped TensorProduct
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryGeometricSide
 variable {R S B C ι : Type*} [CommRing R] [CommRing S] [Algebra R S] [Ring B] [Algebra R B] [Ring C] [Algebra R C]
@@ -77,7 +75,6 @@ end
 end
 section
 open Matrix Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryGeometricSide
 variable {N : ℕ}
@@ -131,7 +128,6 @@ end
 end
 section
 open Matrix Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryGeometricSide
 variable {N : ℕ}
@@ -206,7 +202,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryGeometricSide
 variable {N : ℕ}
@@ -286,7 +281,6 @@ end
 end
 section
 open Matrix Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryGeometricSide
 variable {N : ℕ}
@@ -337,7 +331,6 @@ end
 end
 section
 open Matrix Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryGeometricSide
 variable {N : ℕ}

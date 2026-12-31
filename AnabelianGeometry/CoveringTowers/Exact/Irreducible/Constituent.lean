@@ -1,6 +1,5 @@
 import AnabelianGeometry.CoveringTowers.Exact.Irreducible.Nakayama
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower.Exact.Irreducibility
 

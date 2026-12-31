@@ -1,6 +1,5 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawTranslation
 
-set_option autoImplicit false
 
 noncomputable section
 

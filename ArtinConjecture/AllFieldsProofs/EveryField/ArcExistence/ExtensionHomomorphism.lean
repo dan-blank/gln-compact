@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFields.EveryField.MainConjecture.Ring
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped PowerSeries TensorProduct
 namespace ArtinAllFieldsProofs.ArcExistence

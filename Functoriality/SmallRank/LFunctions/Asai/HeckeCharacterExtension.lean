@@ -4,7 +4,6 @@ import Functoriality.SmallRank.LFunctions.Asai.FiniteAdeles
 import Functoriality.SmallRank.LFunctions.Asai.ClosedSubgroupCharacter
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.A
 open AutomorphicRepresentationsGL hiding WBC

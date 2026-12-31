@@ -6,7 +6,6 @@ noncomputable section
 namespace ArtinGaloisProofs.RepresentationPolynomialMatch
 open ArtinGalois.Z ArtinSoluble ArtinGalois.FundamentalChainEigenclass
 
-set_option linter.unusedSectionVars false
 variable {K : Type} [Field K] [NumberField K] {N : ℕ}
 
 def Pol (f : ((K →+* ℂ) → Matrix (Fin N) (Fin N) ℂ) → ℂ) : Prop :=

@@ -1,10 +1,8 @@
 import Mathlib.AlgebraicGeometry.Modules.Tilde
 import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ModulePullback.TildePullbackUnit
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_isIso_baseChange_sections_of_isIso_fromTildeGamma
 
-set_option autoImplicit false
 
 universe u
 
@@ -191,7 +189,6 @@ theorem solution
   exact AffineBC.isIso_baseChangeΓ φ M (fun N => AlgebraicGeometry.tilde.pullbackSpecIso_unit φ N)
 end S_AlgebraicGeometry_Scheme_Modules_isIso_baseChange_sections_of_isIso_fromTildeGamma
 end FermatProofs
-end
 section
 
 universe u

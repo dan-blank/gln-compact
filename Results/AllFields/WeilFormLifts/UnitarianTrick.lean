@@ -4,7 +4,6 @@ import Results.AllFields.Lifts.NormalMatrices
 import Results.Clauses.AutomorphicForms.Functoriality.UnitaryTrickProducts
 import Results.Clauses.AutomorphicForms.Functoriality.BlockDiagonalEmbedding
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Matrix Complex

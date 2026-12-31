@@ -1,7 +1,6 @@
 import AnabelianGeometry.ReciprocityLaw.SurfaceGroupCuts.PartialCut
 import AnabelianGeometry.ReciprocityLaw.SurfaceGroupCuts.IntermediateStatements
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Cuts

@@ -2,7 +2,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.StrongRank.Defect.C
 import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.StrongRank.Defect.NarrowBand
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 

@@ -2,9 +2,6 @@ import ArtinConjecture.GaloisFields.Statements.LocalConstants.Propositions
 import ArtinConjecture.GaloisFields.Assembly.MainTheorems.WeilDeligneSatakeParameters
 
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
 open NumberField Complex SymmetricPowerDeduction
 open ArtinGalois.Aut (orient)
 open ArtinGalois.Par

@@ -16,7 +16,6 @@ import Functoriality.SmallRank.AutomorphicForms.LocalComponents.IsobaricSums
 section
 open NumberField IsDedekindDomain Filter
 open scoped Classical ComplexConjugate
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.L
 open AutomorphicRepresentationsGL hiding WBC
@@ -77,7 +76,6 @@ end
 section
 open NumberField IsDedekindDomain Filter Topology
 open scoped Classical ComplexConjugate
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange
 namespace LocalParameterBounds
@@ -156,7 +154,6 @@ end
 section
 open NumberField IsDedekindDomain Filter Topology
 open scoped Classical ComplexConjugate
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange
 namespace L
@@ -397,8 +394,6 @@ end
 section
 open NumberField IsDedekindDomain Filter Topology
 open scoped Classical ComplexConjugate
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace CyclicBaseChange.L.GlobalFunctionalEquation
@@ -541,17 +536,14 @@ end aut
 end CyclicBaseChange.L.GlobalFunctionalEquation
 end
 end
-section
 noncomputable section
 namespace CyclicBaseChange.L
 theorem fE0 (I : AutomorphicTensorProduct.In) : PartialFunctionalEquation := GlobalFunctionalEquation.fe0 I
 end CyclicBaseChange.L
 end
-end
 section
 open NumberField IsDedekindDomain Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange
 namespace LocalParameterBounds
@@ -638,11 +630,9 @@ end L
 end CyclicBaseChange
 end
 end
-section
 namespace CyclicBaseChange
 namespace L
 theorem fiR (I : AutomorphicTensorProduct.In) (g : GamF) (p : CuspidalPairExponentBound) : FiR := fiR_of_gammaFactor_locP I g p
 theorem pB (fe : PartialFunctionalEquation) (a : ArR) (f : FiR) : LeftRightLineBound := pB0 fe a f
 end L
 end CyclicBaseChange
-end

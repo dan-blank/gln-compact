@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.GaloisPoints.DualCocycles.CyclicCocycles
 import ArtinConjecture.AllFields.EveryField.RankInduction.InductionDefs
 import ArtinConjecture.AllFieldsProofs.RankInduction.TwoBlockCocycles.Main
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.TwoBlockLinking
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.RankInduction₂ ArtinAllFields.Gal ArtinAllFields.Gal.Det

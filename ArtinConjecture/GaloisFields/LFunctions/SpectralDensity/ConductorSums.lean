@@ -1,6 +1,5 @@
 import Mathlib
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open MeasureTheory Filter Set
 open scoped ENNReal
 noncomputable section

@@ -7,7 +7,6 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Tow
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Towers.TowersToLine.OpenStabiliserGenerators
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Towers.TowersToLine.WeightOneForm
 
-section
 
 namespace AbsoluteGrothendieck.CrossedProductExtension.TowerFormsPoints
 open AbsoluteGrothendieck.CrossedProductExtension.L0 AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers
@@ -21,4 +20,3 @@ theorem generatorsOpenStabiliser_holds₅ (h : In p) : GeneratorsOpenStabiliser 
 theorem hyperplanePointGivesClass_holds₅ (h : In p) : HyperplanePointGivesBlock p := KY.hyperplanePointGivesClass_of_span_of_generators h (algebraicFormsSpan_holds₁₀ p h) (generatorsOpenStabiliser_holds₅ p h)
 
 end AbsoluteGrothendieck.CrossedProductExtension.TowerFormsPoints
-end

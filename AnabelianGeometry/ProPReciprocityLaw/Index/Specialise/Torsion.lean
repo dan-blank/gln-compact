@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.Index.Specialise.Nulls
 import AnabelianGeometry.ProPReciprocityLaw.Index.Specialise.Hull
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Index.Specialise

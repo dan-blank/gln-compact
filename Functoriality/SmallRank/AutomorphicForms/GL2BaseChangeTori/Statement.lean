@@ -2,7 +2,6 @@ import Functoriality.SmallRank.AutomorphicForms.GL2BaseChangeAutomorphy.Inductio
 import Functoriality.SmallRank.Statements.SimpleTraceFormula.QuotientIntegrals
 open NumberField Matrix MeasureTheory Filter Topology
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.E
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk WBC

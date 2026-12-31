@@ -6,8 +6,6 @@ import Functoriality.SmallRank.LFunctions.RankinSelbergGL2.Statements
 section
 open MeasureTheory Filter Topology Set
 open scoped ENNReal NNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.RestrictedProductHaarMeasure
 variable {X Y0 I : Type} {Y : I → Type} [Group X] [TopologicalSpace X] [IsTopologicalGroup X] [MeasurableSpace X]
@@ -125,8 +123,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.RestrictedProductHaarMeasure
 open AutomorphicRepresentationsGL RankinSelbergTheory ArchimedeanWhittakerTheory UnitaryWhittaker.B
@@ -258,8 +254,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.RestrictedProductHaarMeasure
 open AutomorphicRepresentationsGL RankinSelbergTheory ArchimedeanWhittakerTheory UnitaryWhittaker.B
@@ -394,8 +388,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.RestrictedProductHaarMeasure
 open AutomorphicRepresentationsGL RankinSelbergTheory ArchimedeanWhittakerTheory UnitaryWhittaker.B
@@ -476,8 +468,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.RestrictedProductHaarMeasure
 open AutomorphicRepresentationsGL RankinSelbergTheory ArchimedeanWhittakerTheory UnitaryWhittaker.B
@@ -575,8 +565,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.RestrictedProductHaarMeasure
 open AutomorphicRepresentationsGL RankinSelbergTheory ArchimedeanWhittakerTheory UnitaryWhittaker.B
@@ -700,8 +688,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.RestrictedProductHaarMeasure
 open AutomorphicRepresentationsGL RankinSelbergTheory ArchimedeanWhittakerTheory UnitaryWhittaker.B

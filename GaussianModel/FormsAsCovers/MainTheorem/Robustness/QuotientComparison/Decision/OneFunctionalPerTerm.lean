@@ -3,7 +3,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.Robustness.QuotientComparison.Ass
 import GaussianModel.FormsAsCovers.MainTheorem.Robustness.QuotientComparison.UniformModulus.SinglePole
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 
 namespace FormsAsCovers.Summit.Prime.Inner.Folding
 

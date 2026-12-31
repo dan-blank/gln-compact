@@ -8,7 +8,6 @@ variable {p : ℕ} [Fact p.Prime]
 
 namespace Lat
 open Function
-set_option linter.unusedSectionVars false
 variable {H : Subgroup (Γ p)} {K : Type} [NormedField K] [NormedAlgebra ℚ_[p] K] [FiniteDimensional ℚ_[p] K]
   [IsUltrametricDist K] (i : K →ₐ[ℚ_[p]] Qp p)
 

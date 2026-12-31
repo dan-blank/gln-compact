@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.GaloisRepresentations.DepthRestriction.Local
 import ArtinConjecture.GaloisFields.GaloisRepresentations.DepthRestriction.DeepElement
 import ArtinConjecture.GaloisFields.GaloisRepresentations.DepthRestriction.ConjugateCharacters
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace ArtinGaloisProofs.depthResZ
 

@@ -3,8 +3,6 @@ import Functoriality.SmallRank.LFunctions.UnitaryConverse.SemilocalStatements
 import Functoriality.SmallRank.AutomorphicForms.LocalComponents.IsotypicModules
 import Functoriality.SmallRank.AutomorphicForms.ConstantTerms.AnnihilatingPolynomials
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.B
 open AdelicSymplecticBasics (Pl Fv)

@@ -3,7 +3,6 @@ import GaussianModel.ArthurParameters.Arithmetic.CocompactLattice
 import GaussianModel.ArthurParameters.ShtukaModuli.Galleries
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArthurParameters
 open Matrix Cartan Word Chevalley Ground

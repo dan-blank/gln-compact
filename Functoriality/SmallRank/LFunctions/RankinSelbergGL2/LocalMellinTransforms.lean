@@ -3,8 +3,6 @@ import Functoriality.SmallRank.LFunctions.RankinSelberg.EqualRankStatements
 import Functoriality.SmallRank.LFunctions.RankinSelberg.Statements
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.ArchimedeanUnfolding₂
 open scoped Classical ComplexConjugate ComplexOrder ENNReal NNReal Matrix.Norms.Operator
@@ -204,8 +202,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.ArchimedeanUnfolding₂
 open scoped Classical ComplexConjugate ComplexOrder ENNReal NNReal Matrix.Norms.Operator
@@ -320,8 +316,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.PoleAnalysis.PoleEstimates
 open scoped Classical ComplexConjugate ComplexOrder ENNReal NNReal Matrix.Norms.Operator

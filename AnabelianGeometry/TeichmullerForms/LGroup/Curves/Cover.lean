@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.LGroup.Covers
 import AnabelianGeometry.TeichmullerForms.LGroup.Curves.Continuity
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.HyperbolicCurveLGroup.Curves

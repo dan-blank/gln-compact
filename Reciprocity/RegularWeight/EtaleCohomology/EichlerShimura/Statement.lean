@@ -8,7 +8,6 @@ import Functoriality.SmallRank.EtaleCohomology.WeilCohomology.Theorems
 section
 open CategoryTheory Limits AlgebraicGeometry EtaleCohomologyTheory IsLocalRing IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Polynomial
 open scoped NumberField TensorProduct Matrix Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori.V
 open UnitarySimilitudeShimura
@@ -86,7 +85,6 @@ end
 section
 open scoped Matrix NumberField
 open NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori
 namespace IwahoriSubgroupCompactOpen

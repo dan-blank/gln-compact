@@ -7,7 +7,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.RatF
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RationalFunctionField.NonfinitePlaceDegree
 import Mathlib.FieldTheory.RatFunc.Degree
 import Mathlib.FieldTheory.IsAlgClosed.Basic
-section
 namespace FermatProofs.S_AlgebraicCurve_RationalFunctionField_deg_placeInfty
 attribute [-instance] AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
 attribute [-simp] AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_some AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_none
@@ -19,7 +18,6 @@ theorem solution (K : Type*) [Field K] [DecidableEq (RatFunc K)] : (placeInfty K
     (AlgebraicCurve.RationalFunctionField.placeInfty_ne_ofHeightOneSpectrum K)
 end S_AlgebraicCurve_RationalFunctionField_deg_placeInfty
 end FermatProofs
-end
 section
 attribute [-instance] AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
 attribute [-simp] AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_some AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_none

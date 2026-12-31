@@ -3,7 +3,6 @@ import ArtinConjecture.AllFieldsProofs.BlockStep.BasicTestFiniteness.CompactIndu
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.FixedField
 
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 namespace ArtinAllFieldsProofs.BasicTestFiniteness

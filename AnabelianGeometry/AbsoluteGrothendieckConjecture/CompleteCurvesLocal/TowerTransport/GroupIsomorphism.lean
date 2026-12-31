@@ -11,7 +11,6 @@ def Rel (σ : padicAbsGaloisGroup p) (φ : X.F ≃* X'.F) (e : ArithSemidirectPr
 export AbsoluteGrothendieck.ProPCurveIsomorphisms (IsOpenOuterEquivariant)
 end AbsoluteGrothendieck.ClosedSurfaceTowers.Tr
 
-section
 
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.Tr
 open AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.OM
@@ -96,9 +95,7 @@ theorem isOpen_comap_conj_padicAbsGaloisGroup (σ : padicAbsGaloisGroup p) {U : 
 
 end
 end AbsoluteGrothendieck.ClosedSurfaceTowers.Tr
-end
 
-section
 
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.Tr
 open AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.OM
@@ -182,9 +179,7 @@ theorem towerTransportData_of_galoisMorphism (hI : CurveSurfaceGroup.Inn_Cut) (c
 
 end
 end AbsoluteGrothendieck.ClosedSurfaceTowers.Tr
-end
 
-section
 
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.Tr
 open AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.OM
@@ -280,9 +275,7 @@ theorem transportAction_fixed_mem_span : ∃ B : Finset (TwistedConstantsField T
 
 end
 end AbsoluteGrothendieck.ClosedSurfaceTowers.Tr
-end
 
-section
 
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.Tr
 open AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.OM
@@ -376,9 +369,7 @@ def transportPretower : Pre A' where
 
 end
 end AbsoluteGrothendieck.ClosedSurfaceTowers.Tr
-end
 
-section
 
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.Tr
 open AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.OM
@@ -464,9 +455,7 @@ theorem transport_algebraMap (s : Qb p) : algebraMap (Qb p) T.KK s = algebraMap 
 
 end
 end AbsoluteGrothendieck.ClosedSurfaceTowers.Tr
-end
 
-section
 
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.Tr
 open AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.OM
@@ -520,4 +509,3 @@ theorem op_transportPretower (hT : T.HasOpenGroup) : (transportPretower h T).Has
 
 end
 end AbsoluteGrothendieck.ClosedSurfaceTowers.Tr
-end

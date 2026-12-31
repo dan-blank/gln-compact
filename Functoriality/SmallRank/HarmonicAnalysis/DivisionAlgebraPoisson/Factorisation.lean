@@ -14,7 +14,6 @@ open scoped DefiniteUnitaryGroup
 open scoped SimpleTraceFormula.BoundedConductorFiniteness
 open DefiniteUnitaryGroup (LocalAlgebraAt Ew Spl)
 open SimpleTraceFormula.BoundedConductorFiniteness (nm PrincipalUnitSet)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.DivisionAlgebraPoissonSum
 namespace FourierProductFactorisation

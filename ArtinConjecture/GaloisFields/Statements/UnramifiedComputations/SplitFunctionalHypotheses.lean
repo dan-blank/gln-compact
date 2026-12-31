@@ -3,7 +3,6 @@ import ArtinConjecture.GaloisFields.PadicGroups.LocalIdentity.Hypotheses
 import ArtinConjecture.GaloisFields.PadicGroups.LocalIdentity.InertSteps
 import ArtinConjecture.GaloisFields.LFunctions.RankinSelbergPairing.PowerSums
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField MeasureTheory
 open scoped Classical ComplexConjugate
 noncomputable section

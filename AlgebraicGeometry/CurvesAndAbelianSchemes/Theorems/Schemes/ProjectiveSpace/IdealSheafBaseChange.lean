@@ -1,12 +1,8 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.Basic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.HilbertFunctor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.IdealSheaves.ComapAffineIdeal
-section
 namespace FermatProofs.S_AlgebraicGeometry_ProjSpace_eq_comap_map_of_ideal_basicOpen_eq_span
 
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 p2m_open "MvPolynomial CategoryTheory CategoryTheory.Limits AlgebraicGeometry FermatProofs.S_AlgebraicGeometry_ProjSpace_eq_comap_map_of_ideal_basicOpen_eq_span.AlgebraicGeometry HomogeneousLocalization"
 
@@ -274,10 +270,8 @@ theorem solution
     exact this
 end S_AlgebraicGeometry_ProjSpace_eq_comap_map_of_ideal_basicOpen_eq_span
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 open MvPolynomial CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.HilbertFunctor
 attribute [local instance] MvPolynomial.gradedAlgebra
 

@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.HeckeAlgebras.SchwartzHomology.AnnihilationStatement
 import Functoriality.SmallRank.GroupTheory.ArithmeticGroups.ReductionTheoryPGL2
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open scoped Pointwise Topology
 open NumberField
 noncomputable section

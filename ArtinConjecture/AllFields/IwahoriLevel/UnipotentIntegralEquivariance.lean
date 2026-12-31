@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.IwahoriLevel.HeckeValues
 import ForMathlib.Compatibility.Lemmas
 noncomputable section
 open scoped Classical Pointwise
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.Loc.IwahoriSchwartzHecke
 variable {ι : Type} [Fintype ι] [DecidableEq ι] [LinearOrder ι] {F : Type} [NormedField F] [IsUltrametricDist F] [ProperSpace F]
   {Λ : Type} [CommRing Λ] {U : Subgroup Fˣ} {g n m : GL ι F} {J : Subgroup (GL ι F)}

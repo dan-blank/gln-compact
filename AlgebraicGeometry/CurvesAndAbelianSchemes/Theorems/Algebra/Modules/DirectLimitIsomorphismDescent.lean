@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.DirectLimitStageLinearEquiv
 
-set_option autoImplicit false
 
 open TensorProduct
 
@@ -436,7 +434,6 @@ theorem solution
   exact LinearMap.congr_fun hsq x
 end DirectLimitStageLinearEquiv
 end FermatProofs
-end
 section
 
 universe u v w

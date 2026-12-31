@@ -4,7 +4,6 @@ noncomputable section
 namespace QuaternionForms.Refine
 open GaussianFoundations.Laurent Set Function MulOpposite MeasureTheory Filter Topology
 open scoped ENNReal
-set_option linter.unusedSectionVars false
 
 variable {E R ι : Type} [VField E] [VComplete E] [NRing R] {θ : Act R (MvPowerSeries ι (𝒪 E))} [θ.Unital] {I J : Sub ι E}
   {V W : Set (Pt R)} {f : MvPowerSeries ι (𝒪 E)} {p : Pt R}

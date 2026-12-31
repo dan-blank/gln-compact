@@ -3,8 +3,6 @@ import Functoriality.TensorProducts.RelationToCuspForms.Statement
 import Functoriality.SmallRank.RealGroups.GodementSections.QuotientMeasures
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ENNReal NNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace FontaineMazurTheory.Z.TensorBumps
 theorem integral_prod_eq_const_mul_prod_integral {L₁ L₂ ι₁ ι₂ : Type} [Fintype ι₁] [Fintype ι₂] [Group L₁] [Group L₂] [TopologicalSpace L₁] [TopologicalSpace L₂]

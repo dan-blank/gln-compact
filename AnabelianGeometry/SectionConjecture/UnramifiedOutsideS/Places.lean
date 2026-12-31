@@ -1,7 +1,6 @@
 import AnabelianGeometry.SectionConjecture.Statement.FunctionFields
 import AnabelianGeometry.SectionConjecture.UnramifiedOutsideS.ConjugateValuationRings
 
-set_option autoImplicit false
 
 noncomputable section
 namespace SectionsAndComplements.FunctionField₂

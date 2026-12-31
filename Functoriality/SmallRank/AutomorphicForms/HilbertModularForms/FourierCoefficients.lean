@@ -8,7 +8,6 @@ import Functoriality.SmallRank.AutomorphicForms.FlathNumberField.AdeleRing
 section
 open NumberField IsDedekindDomain Matrix Complex Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers.H
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk
@@ -255,7 +254,6 @@ theorem summable_exp_neg_mul_abs_int₂ {c : ℝ} (hc : 0 < c) : Summable fun n 
     rw [← Real.exp_nat_mul]
     simp [mul_comm]
 
-set_option linter.unusedSectionVars false
 variable {F : Type} [Field F] [NumberField F]
 
 def T (ξ : F) : ℝ := ∑ w, |reE w ξ|
@@ -399,8 +397,6 @@ end
 section
 open NumberField Filter MeasureTheory Finset
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers.HilbertFourierSeries₂
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk
@@ -613,8 +609,6 @@ end
 section
 open NumberField Filter MeasureTheory Finset
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers.HilbertFourierSeries₂
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk
@@ -819,8 +813,6 @@ end
 section
 open NumberField Filter MeasureTheory Finset Topology
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers.HilbertFourierSeries₂
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk
@@ -998,8 +990,6 @@ end
 section
 open NumberField Filter MeasureTheory Finset
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers.HilbertFourierSeries₂
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk
@@ -1044,7 +1034,6 @@ end
 section
 open NumberField IsDedekindDomain Filter Topology WithZero
 open scoped Classical
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SolubleTowers.H.IwasawaDecomposition
@@ -1101,8 +1090,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology Set
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SolubleTowers.H.IwasawaDecomposition
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk
@@ -1241,7 +1228,6 @@ end
 section
 open Matrix Complex
 open scoped ContDiff
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers.H
 namespace MatrixExponentialEntries
@@ -1322,8 +1308,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Complex
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SolubleTowers.H.QuadraticGaussSums
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk
@@ -1563,8 +1547,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Complex
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SolubleTowers.H.QuadraticGaussSums
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk
@@ -1737,7 +1719,6 @@ end
 section
 open NumberField Matrix AutomorphicRepresentationsGL
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SolubleTowers.AdelicCoefficientSystems
 open H

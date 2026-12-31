@@ -1,6 +1,5 @@
 import AbelianVarieties.MumfordTate.TateForms.Families.AnalyticFunctions.SizeInTower
 
-set_option autoImplicit false
 
 open MvPowerSeries MumfordTateTateForms.LG
 open scoped Pointwise

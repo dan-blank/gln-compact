@@ -1,7 +1,6 @@
 import Results.Clauses.AutomorphicForms.Transfer.FinitePlaces
 import Functoriality.SmallRank.AutomorphicForms.CuspidalBasics.FieldIsomorphismTransport
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Matrix Complex

@@ -157,7 +157,6 @@ theorem two_step [Nontrivial R] (a b : Matrix (Fin 2) (Fin 2) R) (y : Fin 4 → 
   ring
 end LocalGlobalTorsion.T.TracePowerSums
 end
-section
 
 namespace DerivedPatching.TraceCoefficientReduction
 variable {R : Type} [CommRing R]
@@ -225,7 +224,6 @@ theorem fin2 {t1 d1 t2 d2 y0 y1 s d : R} (q1 : t1 + t2 = y0 + y1 + s)
   obtain rfl : c = y1 := by linear_combination -Hc
   exact ⟨rfl, rfl⟩
 end DerivedPatching.TraceCoefficientReduction
-end
 section
 
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing
@@ -356,7 +354,6 @@ end
 section
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing
 open scoped Matrix Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalGlobalTorsion.T.CrystallineUntwisting
 variable {l : ℕ} [Fact l.Prime] {E : Cf l} {n : ℕ}

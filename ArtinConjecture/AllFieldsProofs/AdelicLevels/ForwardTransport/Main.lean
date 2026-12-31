@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.RankInduction.AutomorphicCount.Count.TransportDefs
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.EigenvectorForwardTransfer
 open NumberField ArtinAllFieldsProofs.EligibleFormCount.Count

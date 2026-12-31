@@ -4,7 +4,6 @@ open CategoryTheory NumberField
 open CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup
 open scoped Matrix TensorProduct ComplexConjugate
 open Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryShimuraModels
 theorem realApproximation_holds₂ : RealApp := by

@@ -101,7 +101,6 @@ def Comm (T : α → MvPolynomial σ k →ₐ[k] (MvPolynomial σ k)[X])
   ∀ i P a, τ ((T i P).coeff a) = (T i (τ P)).coeff a
 end Abstract
 
-section Count
 abbrev Mon (n m : ℕ) := Fin n × Fin (m + 1) → ℕ
 
 def Mon.wt {n m : ℕ} (w : V n → ℕ) (a : Mon n m) : ℕ := ∑ v, a v * w (v.1, v.2.val)
@@ -109,6 +108,5 @@ def Mon.wt {n m : ℕ} (w : V n → ℕ) (a : Mon n m) : ℕ := ∑ v, a v * w (
 open Classical in
 def mass {n m : ℕ} (x : ℝ≥0∞) (w : V n → ℕ) (A : Mon n m → Prop) : ℝ≥0∞ :=
   ∑' a : Mon n m, if A a then x ^ a.wt w else 0
-end Count
 
 end WittJetsTheory

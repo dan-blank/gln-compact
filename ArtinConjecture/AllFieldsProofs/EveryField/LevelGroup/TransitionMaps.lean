@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.BaseChange.Towers.Euler
 import ArtinConjecture.AllFieldsProofs.EveryField.LevelGroup.RankBound
 
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 namespace ArtinAllFieldsProofs.LevelGroupCoordinates

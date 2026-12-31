@@ -11,7 +11,6 @@ open AbcNumberFields.V.Four.JetNormOf
 open AbcNumberFields.SharpDiscriminant.Core (Model)
 open AbcFoundations.JetTheory (Kb)
 
-section Main
 
 private theorem valid_mono {g g' : ℕ} (hg : g ≤ g') {γ Φ : Type} [Fintype γ] [Fintype Φ] {s : ℕ}
     {𝓜 : Model γ s Φ Unit} {I : Ideal (MvPolynomial γ ℤ)} (h : Valid g 𝓜 I) : Valid g' 𝓜 I := by
@@ -289,7 +288,6 @@ theorem jetNormOf_holds : JetNormOf := by
     simp only [map_neg, map_mul, map_sum, map_pow, hpull, hDt']
     linear_combination (-1 : S) * h0 - hs
 
-end Main
 
 
 end AbcNumberFields.V.Four

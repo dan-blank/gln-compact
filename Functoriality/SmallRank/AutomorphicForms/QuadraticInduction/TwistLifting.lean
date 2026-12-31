@@ -6,7 +6,6 @@ import Functoriality.SmallRank.LFunctions.RankinSelbergData.NonvanishingRightOfH
 section
 open NumberField Filter
 open scoped Classical Topology
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace TotallyRealFunctoriality
@@ -28,8 +27,6 @@ theorem twist_lifting_quadratic_cm (h1 : BaseChangeAndInduction.I1c) (h2 : UPr) 
 end TotallyRealFunctoriality
 end
 end
-section
 namespace TotallyRealFunctoriality
 theorem induction_datum_irreducible : InductionDatumIrreducible := induction_datum_irreducible_of BaseChangeAndInduction.Main.glob BaseChangeAndInduction.Main.exponentBounds_holds AutomorphicTensorProduct.places
 end TotallyRealFunctoriality
-end

@@ -4,7 +4,6 @@ import Functoriality.SmallRank.ModuliSpaces.UnitaryShimuraModels.ModuliBaseChang
 import Functoriality.SmallRank.ModuliSpaces.PELModuli.Defs
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry GoodReductionJacobian
 open scoped TensorProduct
 noncomputable section
@@ -156,7 +155,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry GoodReductionJacobian
 open scoped TensorProduct
 noncomputable section

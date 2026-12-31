@@ -3,7 +3,6 @@ import Functoriality.Statements.ArchimedeanWeilGroups.ClassDeterminesRepresentat
 section
 open NumberField Complex Filter
 open scoped Quaternion Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace CompletedLFunctionTheory.RealBlockParameter
 open ArchimedeanLanglandsParameter ArchimedeanWeilGroup.WeilGroupStructure ArchimedeanWeilGroup.RealParameterBlocks ArchimedeanWeilGroup.ParameterTraceEquality ArchimedeanWeilGroup.DiagonalCharacterTrace
@@ -111,7 +110,6 @@ end
 section
 open NumberField Complex Filter
 open scoped Quaternion Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace CompletedLFunctionTheory.RealBlockParameter
 open ArchimedeanWeilGroup.RealParameterBlocks

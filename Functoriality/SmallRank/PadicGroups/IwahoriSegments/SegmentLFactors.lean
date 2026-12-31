@@ -3,8 +3,6 @@ import Functoriality.SmallRank.PadicGroups.ZelevinskyClassification.GeometricLem
 section
 open NumberField Filter Matrix Polynomial
 open scoped Classical Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AutomorphicTensorProduct
@@ -136,8 +134,6 @@ end
 section
 open NumberField Filter Matrix Polynomial
 open scoped Classical Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AutomorphicTensorProduct
@@ -337,8 +333,6 @@ end
 section
 open NumberField Filter Matrix Polynomial
 open scoped Classical Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AutomorphicTensorProduct

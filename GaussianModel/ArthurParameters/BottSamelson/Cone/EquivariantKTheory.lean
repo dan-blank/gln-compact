@@ -1,7 +1,6 @@
 import GaussianModel.ArthurParameters.BottSamelson.Cone.HilbertSyzygy
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArthurParameters.Word
 open RamanujanBound Variety Cut

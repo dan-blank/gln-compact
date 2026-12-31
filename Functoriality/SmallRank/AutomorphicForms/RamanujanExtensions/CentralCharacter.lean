@@ -199,7 +199,6 @@ section
 open NumberField IsDedekindDomain Matrix Complex Filter RamanujanSelberg
 open NumberField.InfinitePlace NumberField.InfinitePlace.Completion
 open scoped Classical ContDiff ComplexConjugate
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.CentralCharacterForm
 variable {F : Type} [Field F] [NumberField F]
@@ -320,7 +319,6 @@ section
 open NumberField IsDedekindDomain Matrix Complex Filter RamanujanSelberg
 open NumberField.InfinitePlace NumberField.InfinitePlace.Completion
 open scoped Classical ContDiff ComplexConjugate
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.CentralCharacterForm
 variable {F : Type} [Field F] [NumberField F] {f : Form F} {c : (Ad F)ˣ →* ℂ}
@@ -541,7 +539,6 @@ end
 section
 open NumberField
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.C.InductionArchimedeanParameters
 open AutomorphicRepresentationsGL hiding WBC

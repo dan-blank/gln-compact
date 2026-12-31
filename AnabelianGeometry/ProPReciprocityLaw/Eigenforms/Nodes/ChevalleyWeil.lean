@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.Eigenforms.Nodes.Characters
 import AnabelianGeometry.ProPGrothendieckConjecture.HyperbolicCurves.MetabelianUnipotent.InvariantSurjection.LineGerms
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Eigenforms.Nodes.Library

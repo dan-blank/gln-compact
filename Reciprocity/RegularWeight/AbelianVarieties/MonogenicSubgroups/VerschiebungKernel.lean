@@ -9,8 +9,6 @@ import Reciprocity.RegularWeight.ModuliSpaces.Correspondences.LocalTheorem
 import Reciprocity.RegularWeight.AbelianVarieties.LocalTheory.OrdersAndHeight
 import Reciprocity.RegularWeight.AbelianVarieties.LocalTheory.FrobeniusKernel
 section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing
 noncomputable section
 namespace UnitaryVanishing
@@ -58,8 +56,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing
 noncomputable section
 namespace UnitaryVanishing
@@ -111,8 +107,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing
 noncomputable section
 namespace UnitaryVanishing
@@ -227,9 +221,6 @@ end EtaleFrobeniusSurjective
 end UnitaryVanishing
 end
 end
-section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryVanishing
 open IwahoriModel (Rank)
@@ -246,9 +237,7 @@ theorem verschiebung_step_holds (K : IwahoriModel.LocalIsogenyCalculus) (hF : Fr
     (VerschiebungTwistedKernel.verschiebung_step_of_kills_twisted_kernel K (FrobeniusOntoTwistedKernel.verschiebungKillsTwistedKernel_of K hM (VerschiebungStepImplications.frobenius_kernel_surjective_of_etale K hF hG hS hM)))
 end UnitaryVanishing
 end
-end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 noncomputable section
 namespace UnitaryVanishing
@@ -265,7 +254,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 noncomputable section
 namespace UnitaryVanishing

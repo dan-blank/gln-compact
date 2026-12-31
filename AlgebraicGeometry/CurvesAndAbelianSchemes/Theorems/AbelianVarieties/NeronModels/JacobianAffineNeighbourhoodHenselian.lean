@@ -1,6 +1,5 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.IntegralReduced.IrreducibleComponentOpen
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.NeronModels.JacobianAffineNeighbourhoodOfFibreDenseOpen
-section
 namespace FermatProofs.S_ValuationSubring_exists_forall_mem_and_sub_mem_nonunits
 
 namespace ValuationSubring
@@ -318,21 +317,14 @@ theorem solution
   exists_forall_mem_and_sub_mem_nonunits' R hR a ha
 end S_ValuationSubring_exists_forall_mem_and_sub_mem_nonunits
 end FermatProofs
-end
-section
 
 theorem ValuationSubring.exists_forall_mem_and_sub_mem_nonunits
     {K : Type*} [Field K] {ι : Type*} [Finite ι] (R : ι → ValuationSubring K)
     (hR : ∀ i j, R i ≤ R j → i = j) (a : ι → K) (ha : ∀ i, a i ∈ R i) :
     ∃ z : K, ∀ i, z ∈ R i ∧ z - a i ∈ (R i).nonunits := by p2m_exact_reverting @_root_.FermatProofs.S_ValuationSubring_exists_forall_mem_and_sub_mem_nonunits.solution
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_exists_isAffineOpen_forall_mem_of_isDiscreteValuationRing_stalk
 
-set_option autoImplicit false
 set_option maxHeartbeats 6400000
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite
 
@@ -1297,10 +1289,8 @@ theorem solution
   CodimOnePointsAffineOpen.main f S hS
 end S_AlgebraicGeometry_exists_isAffineOpen_forall_mem_of_isDiscreteValuationRing_stalk
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
@@ -1312,12 +1302,9 @@ theorem AlgebraicGeometry.exists_isAffineOpen_forall_mem_of_isDiscreteValuationR
     (S : Finset X) (hS : ∀ x ∈ S, IsDiscreteValuationRing (X.presheaf.stalk x)) :
     ∃ U : X.Opens, IsAffineOpen U ∧ ∀ x ∈ S, x ∈ U := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_exists_isAffineOpen_forall_mem_of_isDiscreteValuationRing_stalk.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_exists_isAffineOpen_forall_mem_of_forall_specializes_of_smooth_of_isDiscreteValuationRing
 
-set_option autoImplicit false
 set_option maxHeartbeats 3200000
-set_option linter.unusedSectionVars false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace
 
@@ -1512,10 +1499,8 @@ theorem solution
   FibreMaximalPointsAffineOpen.main f
 end S_AlgebraicGeometry_exists_isAffineOpen_forall_mem_of_forall_specializes_of_smooth_of_isDiscreteValuationRing
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
@@ -1527,10 +1512,8 @@ theorem AlgebraicGeometry.exists_isAffineOpen_forall_mem_of_forall_specializes_o
     ∃ U : X.Opens, IsAffineOpen U ∧
       ∀ x : X, (∀ y : X, y ⤳ x → f.base y = f.base x → y = x) → x ∈ U := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_exists_isAffineOpen_forall_mem_of_forall_specializes_of_smooth_of_isDiscreteValuationRing.solution
 end
-section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_isAffineOpen_forall_mem_of_smooth_of_henselianLocalRing
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 
@@ -1549,10 +1532,8 @@ theorem solution
     LB U hU₁ hU₂ S
 end S_GoodReductionJacobian_RelativeGroupLaw_exists_isAffineOpen_forall_mem_of_smooth_of_henselianLocalRing
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 

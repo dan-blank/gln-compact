@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_exists_ringAut_galois_sections_of_free_of_quotient
 
-set_option autoImplicit false
 
 universe u v
 
@@ -117,10 +115,8 @@ theorem solution
     exact hg (inv_eq_one.mp this)
 end S_AlgebraicGeometry_Scheme_exists_ringAut_galois_sections_of_free_of_quotient
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u v
 

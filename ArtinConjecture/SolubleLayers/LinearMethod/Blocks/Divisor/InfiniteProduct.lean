@@ -6,7 +6,6 @@ namespace ArtinSoluble.L.Blk.Div
 open Tilt
 open LocalCoefficients.Gal (al Fr sT)
 open O (iT thS jS)
-set_option linter.unusedSectionVars false
 
 theorem isUnit_of_near {A : Type} [NormedCommRing A] [CompleteSpace A] {x : A} (h : ‖x - 1‖ < 1) : IsUnit x := by
   rw [← sub_sub_cancel 1 x]; exact isUnit_one_sub_of_norm_lt_one (by rwa [norm_sub_rev])

@@ -2,7 +2,6 @@ import AnabelianGeometry.ReciprocityLaw.LObject.Statements
 import AnabelianGeometry.ReciprocityLaw.LObject.GroupRing
 import AnabelianGeometry.ReciprocityLaw.GaloisRepresentations.Frobenius
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.LObject

@@ -1,7 +1,6 @@
 import AnabelianGeometry.ReciprocityLaw.LObject.WhiteheadGroupK1
 import AnabelianGeometry.ReciprocityLaw.LObject.Statements
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.LObject
 open Matrix KOne

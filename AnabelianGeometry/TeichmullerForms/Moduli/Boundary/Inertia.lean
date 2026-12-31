@@ -2,7 +2,6 @@ import AnabelianGeometry.TeichmullerForms.Moduli.Boundary.Equations
 import AnabelianGeometry.TeichmullerForms.Moduli.Statement
 import AnabelianGeometry.TeichmullerForms.Transfer.Inertia
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Moduli
@@ -46,7 +45,6 @@ namespace GenericCurve.IsCompactLevel
 variable [Rigidity.RiemannExistence] (hg : 2 ≤ g) (hP : IsProSurfaceGroup p g P) (hX : 𝒳.IsCompactLevel N X t)
 include hg hP hX
 
-set_option linter.unusedSectionVars false in
 theorem stalk_eq (hX' : 𝒳.IsCompactLevel N' X' t') (hN : N' ≤ N) (h : X ≤ X') (z : Point 𝒳.F) :
     z.stalk X' t' = z.stalk X' t := by
   obtain ⟨w, rfl⟩ := Point.comap_surjective 𝒳.val z
@@ -61,7 +59,6 @@ theorem isOpen (hz : z ∈ 𝒳.interior) : ∃ s, z.InChart t s ∧ ∃ h ∈ c
   simpa [(Point.comap_surjective 𝒳.val).forall] using
     exists_principal hX.isLinearSystem hs (eventually_mem_interior hg hX hP hz)
 
-set_option linter.unusedSectionVars false in
 theorem free (hz : z ∈ 𝒳.interior) (σ : 𝒳.F ≃ₐ[X] 𝒳.F) (h : z.IsFixedBy ⊤ t σ) : σ = 1 := by
   obtain ⟨w, rfl⟩ := Point.comap_surjective 𝒳.val z
   have ht := hX.isLinearSystem.mono le_top

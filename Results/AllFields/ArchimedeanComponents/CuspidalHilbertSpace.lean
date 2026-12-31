@@ -3,7 +3,6 @@ import Functoriality.Statements.AutomorphicForms.FiniteVectors.Decomposition
 import Functoriality.Statements.AutomorphicForms.FiniteVectors.StableMain
 import Functoriality.SmallRank.RealGroups.Capelli.KFiniteVectors
 
-set_option autoImplicit false
 
 open NumberField Matrix
 open scoped InnerProductSpace

@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.EveryField.NewtonLemma.Defs
 import ArtinConjecture.AllFieldsProofs.EveryField.NewtonStep.Obstruction
 import ArtinConjecture.AllFieldsProofs.EveryField.NewtonStep.ChartExpansion
-set_option maxSynthPendingDepth 3
 set_option autoImplicit false
 noncomputable section
 namespace ArtinAllFieldsProofs.NewtonStepAlgebra

@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.PadicHodgeTheory.KisinCrystallineRing.Main
 import Functoriality.SmallRank.PadicHodgeTheory.BreuilKisinModules.Main
 import Functoriality.SmallRank.PadicHodgeTheory.PotentialDiagonalisability.Main02
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 namespace ArtinAllFieldsProofs.ConnectTransitive

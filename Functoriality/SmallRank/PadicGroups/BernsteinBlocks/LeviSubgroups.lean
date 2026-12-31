@@ -3,8 +3,6 @@ import Functoriality.SmallRank.PadicGroups.JacquetModules.GenericSupport
 section
 open NumberField IsDedekindDomain Matrix Filter Topology MeasureTheory Module
 open scoped Pointwise NNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.Jac
 open SymplecticTransfer AdelicSymplecticBasics SymplecticTransfer.LB SymplecticTransfer.GeometricLemmaDoubleCoset
@@ -177,8 +175,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology MeasureTheory Module
 open scoped Pointwise NNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.Jac
 open SymplecticTransfer AdelicSymplecticBasics SymplecticTransfer.LB SymplecticTransfer.GeometricLemmaDoubleCoset
@@ -418,8 +414,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology MeasureTheory Polynomial
 open scoped Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.SquareIntegrableExponents
 open SymplecticTransfer AdelicSymplecticBasics SymplecticTransfer.LB LocalHarmonicAnalysis.Jac
@@ -599,8 +593,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology MeasureTheory Polynomial
 open scoped Pointwise NNReal ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace LocalHarmonicAnalysis.SquareIntegrableExponents
@@ -867,8 +859,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology MeasureTheory Polynomial
 open scoped Pointwise NNReal ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace LocalHarmonicAnalysis.SquareIntegrableExponents
@@ -1050,8 +1040,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology MeasureTheory Polynomial
 open scoped Pointwise NNReal ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace LocalHarmonicAnalysis.SquareIntegrableExponents
@@ -1280,8 +1268,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology MeasureTheory Module
 open scoped Pointwise NNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.Jac
 open SymplecticTransfer AdelicSymplecticBasics SymplecticTransfer.LB SymplecticTransfer.GeometricLemmaDoubleCoset
@@ -1467,8 +1453,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology MeasureTheory Module
 open scoped Pointwise NNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.Jac
 open SymplecticTransfer AdelicSymplecticBasics SymplecticTransfer.LB SymplecticTransfer.GeometricLemmaDoubleCoset

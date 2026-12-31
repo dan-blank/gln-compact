@@ -3,7 +3,6 @@ import Functoriality.SmallRank.AutomorphicForms.TotallyRealBaseChange.GlobalIden
 import Functoriality.SmallRank.LFunctions.RankinSelberg.SeparatingWeights
 open NumberField Complex Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArchimedeanWeilGroup.WeakTensorArchExactness
 open AutomorphicRepresentationsGL hiding WBC

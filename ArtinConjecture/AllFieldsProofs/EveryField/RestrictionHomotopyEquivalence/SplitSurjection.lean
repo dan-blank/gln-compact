@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.EveryField.PatchedComplexes.InducedModules
 import ArtinConjecture.AllFields.Complexes.OrdinaryChains.Strata
 noncomputable section
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 open scoped Classical
 namespace ArtinAllFieldsProofs.RestrictionHomotopyEquivalence
 open CategoryTheory ArtinAllFields.Ch Function

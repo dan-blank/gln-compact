@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.AutomorphicForms.BettiBound.Statement
 set_option autoImplicit false
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ThetaMeasures
 

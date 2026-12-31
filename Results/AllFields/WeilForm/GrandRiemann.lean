@@ -3,7 +3,6 @@ import Results.Clauses.LFunctions.LanglandsLifts.FromLanglandsGroup
 import Results.Clauses.AutomorphicForms.Transfer.GlobalParameter
 import Results.Clauses.AutomorphicForms.Functoriality.LocalParameterCharacters
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Matrix Complex

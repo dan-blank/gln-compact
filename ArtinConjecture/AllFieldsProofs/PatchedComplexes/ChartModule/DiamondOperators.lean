@@ -1,9 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.PatchedComplexes.ChartModule.ChartLevel
 import ArtinConjecture.AllFields.Assembly.StageAnnihilator.LocalUnits
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedSectionVars false
-set_option linter.deprecated false
 noncomputable section
 open scoped Classical Pointwise
 open Finset

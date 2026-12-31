@@ -8,7 +8,6 @@ import Functoriality.SmallRank.AbelianVarieties.AbelianSchemes.Rigidity
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.LocallyIsomorphicOnBase.IffIsoOverLocalRing
 section
 open TensorProduct
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryShimuraModels
 namespace Om
@@ -142,7 +141,6 @@ end
 end
 section
 open TensorProduct
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryShimuraModels
 namespace Om
@@ -198,7 +196,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry GoodReductionJacobian
 open NumberField
 open scoped TensorProduct
@@ -298,7 +295,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry GoodReductionJacobian
 open NumberField
 noncomputable section
@@ -349,7 +345,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry GoodReductionJacobian
 open NumberField IsLocalRing IsDedekindDomain
 open scoped TensorProduct
@@ -472,7 +467,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry GoodReductionJacobian
 open NumberField IsLocalRing
 open scoped TensorProduct
@@ -582,7 +576,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry GoodReductionJacobian
 open NumberField IsLocalRing
 open scoped TensorProduct
@@ -659,7 +652,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry GoodReductionJacobian
 open NumberField IsLocalRing
 open scoped TensorProduct
@@ -752,7 +744,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry GoodReductionJacobian
 open NumberField IsLocalRing
 open scoped TensorProduct
@@ -816,7 +807,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry GoodReductionJacobian
 open NumberField IsLocalRing
 open scoped TensorProduct
@@ -904,7 +894,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry GoodReductionJacobian
 open NumberField IsLocalRing
 open scoped TensorProduct
@@ -978,7 +967,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry GoodReductionJacobian
 open NumberField IsLocalRing
 open scoped TensorProduct
@@ -1099,7 +1087,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry GoodReductionJacobian
 open NumberField IsLocalRing
 open scoped TensorProduct
@@ -1163,7 +1150,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry GoodReductionJacobian
 open NumberField IsLocalRing
 open scoped TensorProduct
@@ -1201,7 +1187,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry GoodReductionJacobian
 open NumberField IsLocalRing
 open scoped TensorProduct
@@ -1258,7 +1243,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry GoodReductionJacobian
 open NumberField IsLocalRing
 open scoped TensorProduct

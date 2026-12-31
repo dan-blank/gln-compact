@@ -4,7 +4,6 @@ import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.TranscendenceDegreeCount.Sy
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.HeckeTranslates.TaylorSums
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.Reduction.ConjugatesAndProducts
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Two.Count

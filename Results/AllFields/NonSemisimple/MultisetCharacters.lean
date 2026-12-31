@@ -1,7 +1,6 @@
 import Results.AllFields.NonSemisimple.Steps
 import Results.AllFields.NonSemisimple.GradedTraces
 
-set_option autoImplicit false
 
 open Matrix Module Finset WeilDeligneTheory WeilDeligneTheory.P CharactersWithLocalConditions
 open SymmetricPowerDeduction.Loc (sup parameterDim)

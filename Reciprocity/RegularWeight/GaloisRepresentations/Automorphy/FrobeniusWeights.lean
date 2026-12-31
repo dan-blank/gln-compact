@@ -6,7 +6,6 @@ import Reciprocity.RegularWeight.Statements.EndStatements.CrystallineFrobenius
 section
 open scoped NumberField Polynomial Matrix Pointwise Classical
 open Polynomial NumberField IsDedekindDomain DworkFamily.St
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.PureSummandDecomposition
 open St World RegularReciprocity.AlmostEverywhereDual
@@ -107,7 +106,6 @@ end
 section
 open scoped NumberField Polynomial Classical
 open Polynomial NumberField DworkFamily.St
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.CrystallineMatching
 open St World
@@ -149,7 +147,6 @@ end
 section
 open scoped NumberField Polynomial Classical Pointwise
 open Polynomial NumberField DworkFamily.St
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.CrystallineMatching
 open St World
@@ -222,7 +219,6 @@ end
 section
 open scoped NumberField Polynomial Classical Pointwise
 open Polynomial NumberField DworkFamily.St
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.CrystallineMatching
 open St World
@@ -262,7 +258,6 @@ end
 section
 open scoped NumberField Polynomial Classical Pointwise
 open Polynomial NumberField DworkFamily.St
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.CrystallineMatching
 open St World
@@ -337,7 +332,6 @@ end
 section
 open scoped NumberField Polynomial Classical Pointwise
 open Polynomial NumberField DworkFamily.St
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.CrystallineMatching
 open St World

@@ -7,7 +7,6 @@ namespace ArtinSoluble.L.Fam.Scal
 open Filter Topology Ultra
 open Loc (integerWeights)
 open scoped Nat
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [hp : Fact p.Prime]
 
 variable (B : Base p) [IsIso B] {W : Basic} {V : Values B W} {L : LimitField p} [B.Over L.toSubgroup] {S : Set (Place p)}

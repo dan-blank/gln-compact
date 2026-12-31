@@ -13,8 +13,6 @@ import Functoriality.SmallRank.GaloisRepresentations.ConjugateSelfDual.FromSplit
 import Functoriality.SmallRank.GaloisRepresentations.ResiduallyIrreducible.Adequacy
 import Functoriality.SmallRank.GaloisRepresentations.AutomorphyLifting.PrimeTrichotomy
 import Reciprocity.RegularWeight.GaloisRepresentations.TorsionLimits.CharacterStatements
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers
 namespace RayClassCharacterExistence
@@ -222,9 +220,6 @@ end
 end RayClassCharacterExistence
 end NonPolarizableAndCovers
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers
 namespace RootOfUnityCharacterOnto
@@ -394,9 +389,6 @@ end
 end RootOfUnityCharacterOnto
 end NonPolarizableAndCovers
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers
 namespace DeterminantCharacterLevel
@@ -645,9 +637,6 @@ end
 end DeterminantCharacterLevel
 end NonPolarizableAndCovers
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers
 namespace AuxiliaryPrimeChoice
@@ -871,9 +860,6 @@ end
 end AuxiliaryPrimeChoice
 end NonPolarizableAndCovers
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers
 namespace LocalThetaCharacter
@@ -926,5 +912,4 @@ end LocalThetaCharacter
 end NonPolarizableAndCovers
 
 theorem Classicality.thetaV_holds : Classicality.T.ThetaV := NonPolarizableAndCovers.LocalThetaCharacter.thetaV
-end
 end

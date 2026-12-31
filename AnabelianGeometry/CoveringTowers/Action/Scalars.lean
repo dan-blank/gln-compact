@@ -2,7 +2,6 @@ import AnabelianGeometry.CoveringTowers.Action.Independent
 import AnabelianGeometry.CoveringTowers.Action.Invariant
 import AnabelianGeometry.CoveringTowers.Action.Limit
 
-set_option autoImplicit false
 
 noncomputable section
 

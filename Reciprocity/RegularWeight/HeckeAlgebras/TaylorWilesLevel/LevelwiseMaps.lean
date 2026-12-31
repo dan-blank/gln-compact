@@ -5,7 +5,6 @@ section
 open ChangeOfWeight Filter CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace LevelwiseMapInverse
@@ -46,7 +45,6 @@ section
 open ChangeOfWeight Filter CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace LevelFunctorLevelwiseMaps
@@ -117,9 +115,7 @@ end LevelFunctorLevelwiseMaps
 end Classicality
 end
 end
-section
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 theorem QuotientFunctorLifting.dLiftR_holds : QuotientFunctorLifting.DLiftR := by
@@ -131,8 +127,6 @@ theorem LevelwiseMaps.dLift_holds : LevelwiseMaps.LevelwiseMapsDescend := by
     (fun n i w Y hY x => DoubleCosetTranslateSum.exists_eq_sum_translates Pk n _ _ Y hY x) (fun n i w Y hY x => DoubleCosetTranslateSum.exists_eq_sum_translates Pk' n _ _ Y hY x)
 end Classicality
 end
-end
-section
 
 namespace Classicality
 namespace LevelwiseMaps
@@ -143,4 +137,3 @@ theorem baseChangeLevelMap_holds : BaseChangeLevelwiseMaps := LevelwiseMaps.asm 
 end LevelwiseBaseChange
 end Classicality
 
-end

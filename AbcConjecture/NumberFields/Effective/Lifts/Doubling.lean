@@ -137,7 +137,6 @@ theorem _root_.AbcNumberFields.Lifts.g_T (C₁ : ℝ) {j : ℕ} (hj : j < n) (a'
     refine (dist_triangle _ _ _).trans ((add_le_add (hp E hE) e.le).trans (le_trans ?_ fin))
     gcongr
     linarith
-set_option linter.unusedSectionVars false in
 theorem _root_.AbcNumberFields.Lifts.sizedLifts_zero (C₁ : ℝ) (a : ℕ) : AbcNumberFields.Lifts.SizedLifts d n C₀ C₁ 0 a 0 := by
   filter_upwards [AbcNumberFields.Lifts.eventually_er_ti_pos_antitone,
     AbcNumberFields.Lifts.ev_t 0 (AbcNumberFields.Lifts.T_num (by norm_num))] with s ⟨pos, _⟩ ht 𝒮 z _ _ L _

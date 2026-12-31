@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.AutomorphicForms.EigenfunctionModule.FiniteArchimedeanFactors
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField Filter Complex
 open scoped Classical
 noncomputable section

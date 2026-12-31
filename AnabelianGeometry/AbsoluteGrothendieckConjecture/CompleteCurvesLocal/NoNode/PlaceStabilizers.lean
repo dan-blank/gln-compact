@@ -20,7 +20,6 @@ namespace AbsoluteGrothendieck.ClosedSurfaceTowers.N.ClosedSurfaceGroupTowers
 export _root_.AbsoluteGrothendieck.CrossedProductTowers.LogarithmicDerivatives (om)
 end AbsoluteGrothendieck.ClosedSurfaceTowers.N.ClosedSurfaceGroupTowers
 
-section
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.N.NoNodePlaceStabilizers
 open AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers hiding DifferentialOfPadicHom₂ DifferentialOfCharacter ConjugationStatement closedSurfaceTowers_De closedSurfaceTowers_Om closedSurfaceTowers_Conj
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.L0 AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers
@@ -73,9 +72,7 @@ theorem deckAction_eq_self_of_mem_fixedField {T : Pre0 A} {V : Subgroup X.F} {d 
 
 end
 end AbsoluteGrothendieck.ClosedSurfaceTowers.N.NoNodePlaceStabilizers
-end
 
-section
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.N.NoNodePlaceStabilizers
 open AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers hiding DifferentialOfPadicHom₂ DifferentialOfCharacter ConjugationStatement closedSurfaceTowers_De closedSurfaceTowers_Om closedSurfaceTowers_Conj
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.L0 AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers
@@ -141,9 +138,7 @@ theorem generator_ne_one_of_mem_branchSet (hGal : GaloisTheoryStatement p) {T : 
 
 end
 end AbsoluteGrothendieck.ClosedSurfaceTowers.N.NoNodePlaceStabilizers
-end
 
-section
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.N.NoNodePlaceStabilizers
 open AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers hiding DifferentialOfPadicHom₂ DifferentialOfCharacter ConjugationStatement closedSurfaceTowers_De closedSurfaceTowers_Om closedSurfaceTowers_Conj
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.L0 AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers
@@ -218,9 +213,7 @@ theorem branchSet_finite_of_isOpen (T : FinitelyRamifiedPretower A) (V : Subgrou
 
 end
 end AbsoluteGrothendieck.ClosedSurfaceTowers.N.NoNodePlaceStabilizers
-end
 
-section
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.N.NoNodePlaceStabilizers
 open AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers hiding DifferentialOfPadicHom₂ DifferentialOfCharacter ConjugationStatement closedSurfaceTowers_De closedSurfaceTowers_Om closedSurfaceTowers_Conj
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.L0 AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers
@@ -269,7 +262,6 @@ theorem logPole_iff_mem_negBranchDivisor_space (hGal : GaloisTheoryStatement p) 
     · rw [if_neg hb] at h1
       exact ⟨by omega, fun _ => h1⟩
 
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in
@@ -295,9 +287,7 @@ theorem exists_basis_logPole_forms (hGal : GaloisTheoryStatement p) (T : Finitel
 
 end
 end AbsoluteGrothendieck.ClosedSurfaceTowers.N.NoNodePlaceStabilizers
-end
 
-section
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.N.NoNodePlaceStabilizers
 open AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers hiding DifferentialOfPadicHom₂ DifferentialOfCharacter ConjugationStatement closedSurfaceTowers_De closedSurfaceTowers_Om closedSurfaceTowers_Conj
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.L0 AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers
@@ -403,9 +393,7 @@ theorem point_hom_and_tendsto_logDeriv (hHy : EtaExistsUnique p) (hFld : EtaBoun
 
 end
 end AbsoluteGrothendieck.ClosedSurfaceTowers.N.NoNodePlaceStabilizers
-end
 
-section
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.N.NoNodePlaceStabilizers
 open AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers hiding DifferentialOfPadicHom₂ DifferentialOfCharacter ConjugationStatement closedSurfaceTowers_De closedSurfaceTowers_Om closedSurfaceTowers_Conj
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.L0 AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers
@@ -426,9 +414,7 @@ def kummerFunctionOrder : Prop := ∀ (X : Base p) (A : Arith X) (T : Pre0 A) (V
 
 end
 end AbsoluteGrothendieck.ClosedSurfaceTowers.N.NoNodePlaceStabilizers
-end
 
-section
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.N.NoNodePlaceStabilizers
 open AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers hiding DifferentialOfPadicHom₂ DifferentialOfCharacter ConjugationStatement closedSurfaceTowers_De closedSurfaceTowers_Om closedSurfaceTowers_Conj
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.L0 AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers
@@ -522,9 +508,7 @@ theorem exists_logFormPullbackAt_of_isHom₂ (hHy : EtaExistsUnique p) (hEta : A
 
 end
 end AbsoluteGrothendieck.ClosedSurfaceTowers.N.NoNodePlaceStabilizers
-end
 
-section
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.N.NoNodeKummerOrder
 open AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers hiding DifferentialOfPadicHom₂ DifferentialOfCharacter ConjugationStatement closedSurfaceTowers_De closedSurfaceTowers_Om closedSurfaceTowers_Conj
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.L0 AbsoluteGrothendieck.FunctionFieldAdelesRiemannRoch AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.GA AbsoluteGrothendieck.ClosedSurfaceTowers.N.NoNodePlaceStabilizers
@@ -635,9 +619,7 @@ theorem kummerFunctionOrder_holds : kummerFunctionOrder p := by
 
 end
 end AbsoluteGrothendieck.ClosedSurfaceTowers.N.NoNodeKummerOrder
-end
 
-section
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.N.NoNodePlaceStabilizers
 open AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers hiding DifferentialOfPadicHom₂ DifferentialOfCharacter ConjugationStatement closedSurfaceTowers_De closedSurfaceTowers_Om closedSurfaceTowers_Conj
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.L0 AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers
@@ -658,4 +640,3 @@ theorem differentialOfPadicHom_of_galoisTheory (hHy : EtaExistsUnique p) (hFld :
 
 end
 end AbsoluteGrothendieck.ClosedSurfaceTowers.N.NoNodePlaceStabilizers
-end

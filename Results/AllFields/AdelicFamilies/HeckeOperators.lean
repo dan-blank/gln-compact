@@ -3,7 +3,6 @@ import Results.AllFields.AdelicFamilies.OperatorsUV
 import Results.AllFields.MaassForms.IwasawaDecomposition
 import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.Examples.RankTwoLemmas
 
-set_option autoImplicit false
 
 open NumberField IsDedekindDomain Filter Matrix
 open Matrix.GeneralLinearGroup (upperRightHom)

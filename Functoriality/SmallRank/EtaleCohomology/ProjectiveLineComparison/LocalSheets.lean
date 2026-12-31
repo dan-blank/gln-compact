@@ -6,7 +6,6 @@ section
 open CategoryTheory EtaleCohomologyTheory Set
 noncomputable section
 namespace UniformisedCohomology
-set_option linter.style.haveILetI false
 variable {Λ : Type} [CommRing Λ] {M : ModuleCat.{0} Λ}
 
 theorem hc_empty {T : Type} [TopologicalSpace T] [IsEmpty T] {q : ℤ} (c : ConstantCohomology M T q) : c = 0 := by

@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Hecke.Blocks
 import AnabelianGeometry.TeichmullerForms.Siegel.Basic
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Hecke.Product

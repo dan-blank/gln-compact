@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.Finiteness.FineGroupModule.TorsionFree
 import ArtinConjecture.AllFieldsProofs.Finiteness.FineGroupModule.CoefficientModuleNaturality
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.FineGroupModule
 open ArtinAllFields.Cx ArtinAllFields.Cx.Lc ArtinAllFields.EF.Sh ArtinAllFields.EF.BlockStep₂ ArtinAllFields.EF.Sh.Par Topology

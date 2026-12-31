@@ -1,7 +1,6 @@
 import Results.AllFields.ClassicalForms.Steps
 import Results.AllFields.ClassicalForms.LieTotalLaplacian
 
-set_option autoImplicit false
 
 open NumberField Matrix Filter
 open scoped Matrix.Norms.Operator Classical Topology

@@ -1,6 +1,5 @@
 import Results.Clauses.EtaleCohomology.Mixed.ExtTransport
 
-set_option autoImplicit false
 
 noncomputable section
 

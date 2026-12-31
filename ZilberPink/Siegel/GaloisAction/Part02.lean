@@ -3,7 +3,6 @@ import ZilberPink.Siegel.ThetaNullArithmetic.Valuation.LargestNull
 import ZilberPink.Siegel.GaloisAction.Action
 import ZilberPink.Siegel.GaloisAction.ProjectorTransport
 
-set_option autoImplicit false
 noncomputable section
 namespace SiegelZilberPink.MarkingGaloisAction
 open Matrix Complex SiegelZilberPink.P1

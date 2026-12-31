@@ -1,6 +1,5 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheorem.ClosedSurfaceGroups.TowerOfLevels.Statements.GaussPointClasses
 
-section
 
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.PointsSpecialisationsForms.Lv
 open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SenDataFromTilt.Stmt AbsoluteGrothendieck.MultivariableSenOperator.Stmt AbsoluteGrothendieck.GaussPointSenTheory.Stmt AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights
@@ -41,9 +40,7 @@ def hasAbelConverseData {X : Ctx p} {M : Mod X} (z : Pt M) (XX : Finset z.G.CC) 
 
 end
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.PointsSpecialisationsForms.Lv
-end
 
-section
 
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.TowerFormsPoints
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.L0 AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.CrossedProductTowers Filter Topology
@@ -59,9 +56,7 @@ def PadicPowers : Prop := ∀ (X : Ctx p) (y ν : X.F), (ν ∈ Cyc y ↔ ∃ h,
       (e : ℂ_[p]) * w ν = GaussFieldAbelConverse.zc p h * w (y ^ e)
 end
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.TowerFormsPoints
-end
 
-section
 
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.AnyGenusAbelChow
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.L0 AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.CrossedProductTowers AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.TowerFormsPoints Filter Topology
@@ -100,4 +95,3 @@ variable (p)
 
 end
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.AnyGenusAbelChow
-end

@@ -55,7 +55,6 @@ section
 
 open ChangeOfWeight Filter CategoryTheory
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace InteriorTowerCommutingSquares
@@ -133,7 +132,6 @@ section
 
 open ChangeOfWeight Filter
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace ConeKillingNaturality
@@ -171,7 +169,6 @@ section
 
 open ChangeOfWeight Filter
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace InteriorClassKilling
@@ -293,7 +290,6 @@ end InteriorClassKilling
 end Classicality
 end
 end
-section
 
 noncomputable section
 namespace Classicality
@@ -308,7 +304,6 @@ theorem coneInt_holds : T.ConeInt := by
 end Classicality
 
 end
-end
 section
 
 open NumberField Filter Polynomial
@@ -319,7 +314,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open scoped Classical Matrix
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace GaloisRepresentationStatements

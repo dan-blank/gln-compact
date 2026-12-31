@@ -4,7 +4,6 @@ import Reciprocity.RegularWeight.HeckeAlgebras.ResidueFields.RootResidues
 import Functoriality.SmallRank.GaloisRepresentations.LocalLiftingRings.Statement
 import Reciprocity.RegularWeight.AutomorphicForms.CohomologyVanishing.ExactSequenceAnnihilators
 import Functoriality.SmallRank.GaloisRepresentations.LocalLiftingRings.SmoothPoints
-section
 
 namespace IntegralDuality
 
@@ -14,7 +13,6 @@ theorem integersIsDVR_holds : Classicality.ScalarPointStatements.IntegersIsDVR :
 
 end IntegralDuality
 
-end
 section
 
 open ChangeOfWeight Filter NumberField IsLocalRing
@@ -27,7 +25,6 @@ open IwahoriModel (Rank)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 namespace HeckeNilpotenceProperty
@@ -193,7 +190,6 @@ open IwahoriModel (Rank)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 namespace FiniteModuleAnnihilation

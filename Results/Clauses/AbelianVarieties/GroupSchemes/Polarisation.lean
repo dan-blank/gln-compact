@@ -13,7 +13,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.Endom
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveEmbeddings.FinitePullback
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.LineBundles.JacobianExistenceOfFiniteBySections
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AbelianCuspForms

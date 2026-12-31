@@ -1,7 +1,6 @@
 import ZilberPink.SiegelEffective.UniformBounds.FibrePowerStatements
 import ZilberPink.Siegel.GenusDoubling.QuarticRelation
 
-set_option autoImplicit false
 noncomputable section
 namespace SiegelZilberPink.SiegelGenusDoubling
 open Matrix Complex SiegelZilberPink.SiegelHeightBound SiegelZilberPink.ThetaGaloisAction

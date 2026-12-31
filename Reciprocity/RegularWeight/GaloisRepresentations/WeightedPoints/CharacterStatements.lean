@@ -16,7 +16,6 @@ open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open FramedDeformation (Trc HasRepresentativeNear TaylorWilesPrimes)
 open NormFunctor (LvJ IxS TwOf placesOverSplitPrimes heckeComparisonPlaces₂ IsHyperspecialOutsideLevel AdmissibleFieldData IsHeckeEigenvalueOfRep TorsionRepOfLevel mkT incO elementarySymmetricValue Cmn)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -80,7 +79,6 @@ open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open FramedDeformation (Trc HasRepresentativeNear TaylorWilesPrimes)
 open NormFunctor (LvJ IxS TwOf placesOverSplitPrimes heckeComparisonPlaces₂ IsHyperspecialOutsideLevel AdmissibleFieldData IsHeckeEigenvalueOfRep TorsionRepOfLevel mkT incO elementarySymmetricValue Cmn)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -221,7 +219,6 @@ open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open FramedDeformation (Trc HasRepresentativeNear TaylorWilesPrimes)
 open NormFunctor (LvJ IxS TwOf placesOverSplitPrimes heckeComparisonPlaces₂ IsHyperspecialOutsideLevel AdmissibleFieldData IsHeckeEigenvalueOfRep TorsionRepOfLevel mkT incO elementarySymmetricValue Cmn)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -289,7 +286,6 @@ open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open FramedDeformation (Trc HasRepresentativeNear TaylorWilesPrimes)
 open NormFunctor (LvJ IxS TwOf placesOverSplitPrimes heckeComparisonPlaces₂ IsHyperspecialOutsideLevel AdmissibleFieldData IsHeckeEigenvalueOfRep TorsionRepOfLevel mkT incO elementarySymmetricValue Cmn)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -397,7 +393,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -446,7 +441,6 @@ open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open FramedDeformation (Trc HasRepresentativeNear TaylorWilesPrimes)
 open NormFunctor (LvJ IxS TwOf placesOverSplitPrimes heckeComparisonPlaces₂ IsHyperspecialOutsideLevel AdmissibleFieldData IsHeckeEigenvalueOfRep TorsionRepOfLevel mkT incO elementarySymmetricValue Cmn)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -558,7 +552,6 @@ open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open FramedDeformation (Trc HasRepresentativeNear TaylorWilesPrimes)
 open NormFunctor (LvJ IxS TwOf placesOverSplitPrimes heckeComparisonPlaces₂ IsHyperspecialOutsideLevel AdmissibleFieldData IsHeckeEigenvalueOfRep TorsionRepOfLevel mkT incO elementarySymmetricValue Cmn)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -594,7 +587,6 @@ def TransferSigmaToRho : Prop := ∀ (l m : ℕ) [Fact l.Prime] (a : ℕ) (δ₀
 end WeightedShifting
 end
 end
-section
 noncomputable section
 namespace WeightedShifting
 namespace TwoStageCompatibility
@@ -611,7 +603,6 @@ theorem of_stages (hS : LocalGlobalAtTwistedPoint) (hR : TransferSigmaToRho) : W
 end TwoStageCompatibility
 end WeightedShifting
 end
-end
 section
 open NumberField MvPolynomial
 open AdelicSymplecticBasics (Pl Fv)
@@ -620,7 +611,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open FramedDeformation (Trc)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -641,7 +631,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open FramedDeformation (Trc)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -714,18 +703,15 @@ end TwistedLocalGlobalNearness
 end WeightedShifting
 end
 end
-section
 namespace WeightedShifting
 theorem taylorWilesCompatibilityReduction_of_separated (hSep : ResiduallySeparatedRoots) (hR : TransferSigmaToRho) : TaylorWilesCompatibilityReduction :=
   fun hLG _ _ hXi _ hB1 _ hPN hRd => TwoStageCompatibility.of_stages (TwistedLocalGlobalNearness.localGlobalAtTwistedPoint_of hLG hXi hPN hRd hB1 hSep) hR
 end WeightedShifting
-end
 section
 open NumberField
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace CharacterNearness
@@ -774,7 +760,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open FramedDeformation (Trc)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -870,7 +855,6 @@ open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open FramedDeformation (Trc HasRepresentativeNear TaylorWilesPrimes)
 open NormFunctor (mkT incO)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -907,7 +891,6 @@ open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open FramedDeformation (Trc HasRepresentativeNear TaylorWilesPrimes)
 open NormFunctor (mkT incO)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -955,7 +938,6 @@ open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open FramedDeformation (Trc HasRepresentativeNear TaylorWilesPrimes)
 open NormFunctor (mkT incO)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -1066,7 +1048,6 @@ open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open FramedDeformation (Trc HasRepresentativeNear TaylorWilesPrimes)
 open NormFunctor (mkT incO)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -1101,7 +1082,6 @@ open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open FramedDeformation (Trc HasRepresentativeNear TaylorWilesPrimes)
 open NormFunctor (mkT incO)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -1166,13 +1146,11 @@ end TwistCharacterReduction
 end WeightedShifting
 end
 end
-section
 namespace WeightedShifting
 open CharacterTwistStatements in
 theorem phRho_of (hW : TraceIdentityAtComparisonPlaces) (hQ : TwistCharacterAtTaylorWilesPlaces) (hT : TrEq) (hX : TwistTransferBoundedLoss) : TransferSigmaToRho :=
   TwistedToUntwistedTransfer.phRho_asm TwistCharacterReduction.twistCharacterTruncationExists_holds NearnessMonotoneTwist.twistPreservesSmoothHom_holds NearnessMonotoneTwist.nearRepMonotone_holds hW hQ hT hX
 end WeightedShifting
-end
 section
 open NumberField MvPolynomial
 open AdelicSymplecticBasics (Pl Fv)
@@ -1182,7 +1160,6 @@ open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open FramedDeformation (Trc HasRepresentativeNear TaylorWilesPrimes)
 open NormFunctor (LvJ IxS TwOf placesOverSplitPrimes heckeComparisonPlaces₂ IsHyperspecialOutsideLevel AdmissibleFieldData IsHeckeEigenvalueOfRep TorsionRepOfLevel mkT incO elementarySymmetricValue Cmn)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting

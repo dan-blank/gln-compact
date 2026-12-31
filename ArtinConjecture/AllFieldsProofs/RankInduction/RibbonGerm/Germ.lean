@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.RankInduction.BlockSpace
 import ArtinConjecture.AllFields.EveryField.RankInduction.SummandsAndTwists
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 namespace ArtinAllFieldsProofs.GaloisRibbonGermAtBlock
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.RankInduction₂ ArtinSoluble ArtinSoluble.CA Gal Filter IsLocalRing Ideal.Quotient
 variable {p : ℕ} [Fact p.Prime] {O : Type} [CommRing O] [IsScal p O] {D : Setting p} {n : ℕ} {S : D.K.Lev} {b : ℕ}

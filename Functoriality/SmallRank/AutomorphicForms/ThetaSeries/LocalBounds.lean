@@ -3,7 +3,6 @@ import Functoriality.SmallRank.AutomorphicForms.ThetaSeries.Nonvanishing
 import Functoriality.SmallRank.AutomorphicForms.CellEstimates.GaussExpansion
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SymplecticTransfer.AdelicThetaCover
 open AdelicSymplecticBasics GlobalWeilRepresentation
@@ -188,7 +187,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SymplecticTransfer.AdelicThetaCover
 open AdelicSymplecticBasics GlobalWeilRepresentation

@@ -139,8 +139,6 @@ section
 open scoped NumberField TensorProduct Matrix Topology Classical
 open NumberField MeasureTheory
 open UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.CocompactUnitaryLattice
 theorem det_iso {W : Type} [AddCommGroup W] [Module ℝ W] [FiniteDimensional ℝ W] (B : LinearMap.BilinForm ℝ W)
@@ -306,8 +304,6 @@ section
 open scoped NumberField TensorProduct Matrix Topology Classical ComplexOrder
 open NumberField MeasureTheory
 open UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.CocompactUnitaryLattice
 variable {N : ℕ}
@@ -519,8 +515,6 @@ section
 open scoped NumberField TensorProduct Matrix Topology Classical ComplexOrder
 open NumberField MeasureTheory
 open UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.CocompactUnitaryLattice
 variable {N : ℕ}

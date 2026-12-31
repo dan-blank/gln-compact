@@ -1,6 +1,5 @@
 import Functoriality.SmallRank.PadicHodgeTheory.AdmissibleRepresentations.WittIdempotents
 
-set_option autoImplicit false
 
 noncomputable section
 

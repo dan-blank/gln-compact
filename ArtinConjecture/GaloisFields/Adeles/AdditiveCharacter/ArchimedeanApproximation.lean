@@ -3,7 +3,6 @@ import Functoriality.SmallRank.AutomorphicForms.PoincareSeries.GaussIntegral
 import Functoriality.SmallRank.Adeles.ReductionTheory.ClassGroupAndUnits
 import Functoriality.SmallRank.AutomorphicForms.ConstantTerms.FiniteDifferences
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open NumberField IsDedekindDomain Filter Topology
 noncomputable section
 namespace ArtinGaloisProofs.AdditiveCharacterLocal

@@ -3,7 +3,6 @@ import Functoriality.SmallRank.Topology.AlexanderSpanier.InvariantCutoffs
 import Functoriality.SmallRank.Topology.AlexanderSpanier.EquivariantSection
 section
 open Topology Filter CategoryTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.Top
 variable {S D Λ Γ : Type} [CommRing Λ] [TopologicalSpace D] [Group Γ] [MulAction Γ S] [MulAction Γ D]
@@ -87,7 +86,6 @@ end
 end
 section
 open Topology Filter CategoryTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.Top
 variable {Γ 𝒢 : Type} [Group Γ] [Group 𝒢] {ι : Γ →* 𝒢} {K : Subgroup 𝒢} {n : ℕ}
@@ -159,7 +157,6 @@ end
 end
 section
 open CategoryTheory groupHomology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.CochainClassMaps
 variable {Λ Γ : Type} [CommRing Λ] [Group Γ]
@@ -233,7 +230,6 @@ end
 end
 section
 open CategoryTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.CochainClassMaps
 open ArithmeticGroupCohomology.Top
@@ -357,7 +353,6 @@ end
 end
 section
 open Topology Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.Top.ThinPartSurjectivity
 open ArithmeticGroupCohomology.Top
@@ -430,7 +425,6 @@ end
 end
 section
 open Topology Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.Top.ThinPartSurjectivity
 open ArithmeticGroupCohomology.Top
@@ -531,7 +525,6 @@ theorem epsSurj_of (hM : MayerVietorisThinPart) : EpsSurj := by
 end ArithmeticGroupCohomology.Top.ThinPartSurjectivity
 end
 end
-section
 noncomputable section
 namespace ArithmeticGroupCohomology.Top
 
@@ -540,10 +533,8 @@ theorem geometricDatumNice₂ : GeometricDatumNice := fun _ _ _ _ _ _ _ X =>
 
 end ArithmeticGroupCohomology.Top
 end
-end
 section
 open Topology Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.MinimalHeightLines
 open ArithmeticGroupCohomology.Top
@@ -587,7 +578,6 @@ end
 section
 open Topology Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.MinimalHeightLines
 open ArithmeticGroupCohomology.Top
@@ -666,7 +656,6 @@ end
 section
 open Topology Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.MinimalHeightLines
 open ArithmeticGroupCohomology.Top
@@ -743,7 +732,6 @@ end
 section
 open Topology Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.MinimalHeightLines
 open ArithmeticGroupCohomology.Top
@@ -809,7 +797,6 @@ end
 section
 open Topology Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.MinimalHeightLines
 open ArithmeticGroupCohomology.Top
@@ -898,7 +885,6 @@ end
 section
 open Topology Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.MinimalHeightLines
 open ArithmeticGroupCohomology.Top

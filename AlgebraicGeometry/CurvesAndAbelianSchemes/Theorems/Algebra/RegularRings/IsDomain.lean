@@ -1,6 +1,5 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_IsRegularLocalRing_isDomain
 
 open IsLocalRing RingTheory
@@ -120,7 +119,6 @@ theorem exists_finite_span_eq_maximalIdeal_mem [IsLocalRing R] [IsNoetherianRing
 
 end Exchange0
 
-section PrimeAvoidance
 
 theorem maximalIdeal_notMem_minimalPrimes_of_ringKrullDim_pos
     (R : Type u) [CommRing R] [IsLocalRing R] (hdim : 0 < ringKrullDim R) :
@@ -188,7 +186,6 @@ theorem exists_parameter_notMem_minimalPrimes
     intro p hp hxp
     exact hxout (Set.mem_biUnion (Set.mem_insert_of_mem _ hp) hxp)
 
-end PrimeAvoidance
 
 section DimensionDrop
 
@@ -308,7 +305,6 @@ theorem isRegularLocalRing_quotient_span_singleton_of_forall_notMem_minimalPrime
 
 end QuotientRegularity
 
-section MatsumuraDomain
 
 theorem isDomain_of_isRegularLocalRing_aux :
     ∀ (n : ℕ) (R : Type u) [CommRing R] [IsRegularLocalRing R],
@@ -377,7 +373,6 @@ theorem isDomain_of_isRegularLocalRing (R : Type u) [CommRing R] [IsRegularLocal
     IsDomain R :=
   isDomain_of_isRegularLocalRing_aux ((maximalIdeal R).spanFinrank) R rfl
 
-end MatsumuraDomain
 
 end No4PatchingCore
 
@@ -390,7 +385,6 @@ theorem solution (R : Type*) [CommRing R] [IsRegularLocalRing R] :
   RegularLocalRingBasic.No4PatchingCore.isDomain_of_isRegularLocalRing R
 end S_IsRegularLocalRing_isDomain
 end FermatProofs
-end
 section
 
 open IsLocalRing

@@ -1,6 +1,5 @@
 import AnabelianGeometry.TeichmullerForms.Moduli.GaloisCurve
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Moduli

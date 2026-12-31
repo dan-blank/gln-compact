@@ -2,9 +2,6 @@ import Functoriality.SmallRank.PadicGroups.IntertwiningOperators.HeightFunctions
 import Functoriality.SmallRank.PadicGroups.LocalSections.OpenCell
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
 open scoped Pointwise NNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unnecessarySeqFocus false
 noncomputable section
 namespace SymplecticTransfer.G4
 open AdelicSymplecticBasics G1

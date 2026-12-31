@@ -6,7 +6,6 @@ open NumberField Filter
 open scoped Classical
 noncomputable section
 namespace ArtinGaloisProofs.ClassFieldTheoryCharacters
-set_option linter.unusedSectionVars false
 variable {F : DworkFamily.St.Fld} [NumberField F] {ρ : DworkFamily.St.AbsGaloisRat → GL (Fin 1) ℂ}
 
 theorem iso_refl {x : LocalCorrespondence.LF} {n : ℕ} (V : LocalCorrespondence.WD x n) : V.Iso V := ⟨1, by simp, fun _ => by simp⟩

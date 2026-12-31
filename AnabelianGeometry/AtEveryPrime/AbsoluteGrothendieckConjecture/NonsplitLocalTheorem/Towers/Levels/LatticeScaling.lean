@@ -2,7 +2,6 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Tow
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Towers.GaussFields.GaussPointClasses
 
 
-section
 
 namespace AbsoluteGrothendieck.CrossedProductExtension.W77.ScAtEveryPrime
 open AbsoluteGrothendieck.CrossedProductExtension.W77.Sc
@@ -35,4 +34,3 @@ end
 
 end AbsoluteGrothendieck.CrossedProductExtension.W77.ScAtEveryPrime
 
-end

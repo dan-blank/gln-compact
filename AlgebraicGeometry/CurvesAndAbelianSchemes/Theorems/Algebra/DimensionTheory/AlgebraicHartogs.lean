@@ -1,6 +1,5 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_IsIntegrallyClosed_isDiscreteValuationRing_of_maximalIdeal_mem_associatedPrimes
 
 open IsLocalRing
@@ -156,16 +155,12 @@ theorem solution
   AssociatedPrimeDVR.isDiscreteValuationRing_of_maximalIdeal_mem_associatedPrimes hx h
 end S_IsIntegrallyClosed_isDiscreteValuationRing_of_maximalIdeal_mem_associatedPrimes
 end FermatProofs
-end
-section
 
 theorem IsIntegrallyClosed.isDiscreteValuationRing_of_maximalIdeal_mem_associatedPrimes
     {B : Type*} [CommRing B] [IsDomain B] [IsNoetherianRing B] [IsIntegrallyClosed B] [IsLocalRing B]
     {x : B} (hx : x ≠ 0)
     (h : IsLocalRing.maximalIdeal B ∈ associatedPrimes B (B ⧸ Ideal.span {x})) :
     IsDiscreteValuationRing B := by p2m_exact_reverting @_root_.FermatProofs.S_IsIntegrallyClosed_isDiscreteValuationRing_of_maximalIdeal_mem_associatedPrimes.solution
-end
-section
 namespace FermatProofs.S_IsIntegrallyClosed_isDiscreteValuationRing_localization_of_mem_associatedPrimes
 
 open IsLocalRing
@@ -254,19 +249,14 @@ theorem solution
   AssociatedPrimeDVR.isDiscreteValuationRing_localization_of_mem_associatedPrimes hx P hP
 end S_IsIntegrallyClosed_isDiscreteValuationRing_localization_of_mem_associatedPrimes
 end FermatProofs
-end
-section
 
 theorem IsIntegrallyClosed.isDiscreteValuationRing_localization_of_mem_associatedPrimes
     {B : Type*} [CommRing B] [IsDomain B] [IsNoetherianRing B] [IsIntegrallyClosed B]
     {x : B} (hx : x ≠ 0) (P : Ideal B) [P.IsPrime]
     (hP : P ∈ associatedPrimes B (B ⧸ Ideal.span {x})) :
     IsDiscreteValuationRing (Localization.AtPrime P) := by p2m_exact_reverting @_root_.FermatProofs.S_IsIntegrallyClosed_isDiscreteValuationRing_localization_of_mem_associatedPrimes.solution
-end
-section
 namespace FermatProofs.S_Ideal_height_eq_one_of_isDiscreteValuationRing_localization_atPrime
 
-set_option autoImplicit false
 
 theorem solution {R : Type*} [CommRing R] [IsDomain R] (p : Ideal R) [p.IsPrime]
     (h : IsDiscreteValuationRing (Localization.AtPrime p)) : p.height = 1 := by
@@ -280,14 +270,10 @@ theorem solution {R : Type*} [CommRing R] [IsDomain R] (p : Ideal R) [p.IsPrime]
   exact_mod_cast hd1
 end S_Ideal_height_eq_one_of_isDiscreteValuationRing_localization_atPrime
 end FermatProofs
-end
-section
 
 theorem Ideal.height_eq_one_of_isDiscreteValuationRing_localization_atPrime
     {R : Type*} [CommRing R] [IsDomain R] (p : Ideal R) [p.IsPrime]
     (h : IsDiscreteValuationRing (Localization.AtPrime p)) : p.height = 1 := by p2m_exact_reverting @_root_.FermatProofs.S_Ideal_height_eq_one_of_isDiscreteValuationRing_localization_atPrime.solution
-end
-section
 namespace FermatProofs.S_IsIntegrallyClosed_height_eq_one_of_mem_associatedPrimes
 
 theorem solution
@@ -298,15 +284,11 @@ theorem solution
     (IsIntegrallyClosed.isDiscreteValuationRing_localization_of_mem_associatedPrimes hx P hP)
 end S_IsIntegrallyClosed_height_eq_one_of_mem_associatedPrimes
 end FermatProofs
-end
-section
 
 theorem IsIntegrallyClosed.height_eq_one_of_mem_associatedPrimes
     {B : Type*} [CommRing B] [IsDomain B] [IsNoetherianRing B] [IsIntegrallyClosed B]
     {x : B} (hx : x ≠ 0) (P : Ideal B) [P.IsPrime]
     (hP : P ∈ associatedPrimes B (B ⧸ Ideal.span {x})) : P.height = 1 := by p2m_exact_reverting @_root_.FermatProofs.S_IsIntegrallyClosed_height_eq_one_of_mem_associatedPrimes.solution
-end
-section
 namespace FermatProofs.S_IsIntegrallyClosed_exists_algebraMap_eq_of_forall_height_eq_one
 
 theorem solution
@@ -345,8 +327,6 @@ theorem solution
   exact ⟨r, hsa⟩
 end S_IsIntegrallyClosed_exists_algebraMap_eq_of_forall_height_eq_one
 end FermatProofs
-end
-section
 
 theorem IsIntegrallyClosed.exists_algebraMap_eq_of_forall_height_eq_one
     {R : Type*} [CommRing R] [IsDomain R] [IsNoetherianRing R] [IsIntegrallyClosed R]
@@ -354,4 +334,3 @@ theorem IsIntegrallyClosed.exists_algebraMap_eq_of_forall_height_eq_one
     (hx : ∀ (p : Ideal R) [p.IsPrime], p.height = 1 →
       ∃ r s : R, s ∉ p ∧ x * algebraMap R K s = algebraMap R K r) :
     ∃ r : R, algebraMap R K r = x := by p2m_exact_reverting @_root_.FermatProofs.S_IsIntegrallyClosed_exists_algebraMap_eq_of_forall_height_eq_one.solution
-end

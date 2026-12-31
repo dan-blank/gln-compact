@@ -1,6 +1,5 @@
 import AnabelianGeometry.ProPReciprocityLaw.BaseCases.Forms.Basic
 
-set_option autoImplicit false
 
 open scoped MatrixGroups ModularForm DirectSum
 open UpperHalfPlane hiding I σ

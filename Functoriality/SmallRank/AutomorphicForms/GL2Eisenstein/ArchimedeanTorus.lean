@@ -10,8 +10,6 @@ open AutomorphicComparison (GLv)
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open UnitaryTraceFormula (A0 StandardMatrixAlgebra e0)
 open ArithmeticGroupCohomology (IsLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace GLTwoArchimedeanDatum
@@ -278,8 +276,6 @@ section
 open scoped Matrix Topology
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace GLTwoArchimedeanDatum
@@ -389,8 +385,6 @@ open AutomorphicComparison (GLv)
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open UnitaryTraceFormula (A0 StandardMatrixAlgebra e0)
 open ArithmeticGroupCohomology (IsLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace GLTwoArchimedeanDatum
@@ -582,8 +576,6 @@ open AutomorphicComparison (GLv)
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open UnitaryTraceFormula (A0 StandardMatrixAlgebra e0)
 open ArithmeticGroupCohomology (IsLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace GLTwoArchimedeanDatum
@@ -689,8 +681,6 @@ open AutomorphicComparison (GLv)
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open UnitaryTraceFormula (A0 StandardMatrixAlgebra e0)
 open ArithmeticGroupCohomology (IsLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace FockNumberOperators
@@ -935,8 +925,6 @@ open AutomorphicComparison (GLv)
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open UnitaryTraceFormula (A0 StandardMatrixAlgebra e0)
 open ArithmeticGroupCohomology (IsLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace FockNumberOperators
@@ -1063,8 +1051,6 @@ open AutomorphicComparison (GLv)
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open UnitaryTraceFormula (A0 StandardMatrixAlgebra e0)
 open ArithmeticGroupCohomology (IsLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace FockNumberOperators

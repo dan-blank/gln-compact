@@ -9,7 +9,6 @@ import PadicHodgeTheory.DeRham.Global.Statement
 import Reciprocity.AllWeights.PadicHodgeTheory.LocalGlobalCompatibility.GoodPlaces
 import Reciprocity.AllWeights.PadicHodgeTheory.DeRhamComparison.Statement
 
-set_option autoImplicit false
 
 open NumberField IsDedekindDomain AlgebraicGeometry Matrix Filter ReciprocityAllWeights.EtaleCohomologyOfVarieties
 open scoped ComplexConjugate

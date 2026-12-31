@@ -3,7 +3,6 @@ import ForMathlib.Compatibility.ShortNames
 import Functoriality.SmallRank.TraceFormula.UnitaryComparison.Defs
 open scoped NumberField TensorProduct Matrix Classical
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura
 def IsIntegralLocalMatrix₂ {E : Type} [Field E] [NumberField E] {w : Pl E} {m n : Type} (g : Matrix m n (Ew E w)) : Prop :=

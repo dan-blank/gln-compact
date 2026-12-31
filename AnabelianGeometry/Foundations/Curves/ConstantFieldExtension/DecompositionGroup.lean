@@ -17,7 +17,6 @@ variable {k L M : Type} [Field k] [Field L] [Field M] [Algebra k L] [Algebra k M
   [Algebra L M] [IsScalarTower k L M] [FiniteDimensional L M] [IsGalois L M]
   (V : HPlace k L) [Algebra V.1 M] [IsScalarTower V.1 L M] [IsDiscreteValuationRing V.1]
 
-set_option linter.unusedSectionVars false
 
 attribute [local instance] isDedekindDomain_integralClosure_place₂ isFractionRing_integralClosure_place₂ galoisActionIntegralClosure
 

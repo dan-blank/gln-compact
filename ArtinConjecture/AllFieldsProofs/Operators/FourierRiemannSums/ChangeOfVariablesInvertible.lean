@@ -1,10 +1,6 @@
 import Mathlib
 import ArtinConjecture.AllFieldsProofs.Operators.FourierRiemannSums.ChangeOfVariablesPrimeScaling
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.style.haveILetI false
 noncomputable section
 open Matrix
 namespace ArtinAllFieldsProofs.AdelicMatrixGridSums

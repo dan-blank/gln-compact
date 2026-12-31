@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.IwahoriLevel.HeckeAlgebra
 noncomputable section
 open scoped Classical Pointwise
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.Loc.IwahoriSchwartzHecke
 variable {Λ : Type} [CommRing Λ]
 

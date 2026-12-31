@@ -1,8 +1,6 @@
 import AnabelianGeometry.SectionConjecture.SchemesToFields.FunctionField
 import AnabelianGeometry.SectionConjecture.SchemesToFields.PointsOfCovers
 
-set_option autoImplicit false
-set_option linter.style.haveILetI false
 
 noncomputable section
 namespace SectionsAndComplements.SchemesToFields

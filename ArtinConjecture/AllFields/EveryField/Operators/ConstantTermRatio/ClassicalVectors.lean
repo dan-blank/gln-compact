@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EveryField.Operators.ConstantTermRatio.Defs
 import ArtinConjecture.AllFields.EveryField.Operators.LocalMeasure.Transposition
 import ArtinConjecture.AllFields.EveryField.Operators.LocalMeasure.WittCoefficients
 import ArtinConjecture.AllFieldsProofs.Operators.KappaUniqueness.CyclotomicCharacter
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical
 open Matrix Filter Topology Function IsLocalRing

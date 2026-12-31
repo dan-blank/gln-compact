@@ -2,7 +2,6 @@ import AnabelianGeometry.ReciprocityLaw.HodgeTateWeights.LocalDefs
 import AnabelianGeometry.ReciprocityLaw.HodgeTateWeights.FormsDefs
 import AnabelianGeometry.ReciprocityLaw.LocalToGlobal
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Weights
 open NumberField Filter

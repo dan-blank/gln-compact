@@ -11,7 +11,6 @@ import Functoriality.SmallRank.AutomorphicForms.TotallyRealFunctoriality.Symmetr
 import Functoriality.SmallRank.AutomorphicForms.TotallyRealFunctoriality.BaseChangeInduction
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TotallyRealModularity.QuadraticExtensionCharacter
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory AutomorphicRepresentationsGL

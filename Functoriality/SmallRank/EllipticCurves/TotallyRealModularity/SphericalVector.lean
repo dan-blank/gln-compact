@@ -14,8 +14,6 @@ section
 open scoped Classical
 open NumberField IsDedekindDomain Matrix Complex
 open NumberField.InfinitePlace.Completion
-set_option linter.unusedSimpArgs false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TotallyRealModularity
 open AutomorphicRepresentationsGL (Cusp Hecke)
@@ -41,7 +39,6 @@ end
 section
 open NumberField Complex
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace TotallyRealModularity.CentralCharacterSatake
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk
@@ -152,9 +149,7 @@ theorem weightTwo_iff_infinitesimalCharacter [IsTotallyReal K] (π : Cusp K (Fin
 end TotallyRealModularity.CentralCharacterSatake
 end
 end
-section
 namespace TotallyRealModularity
 theorem cc : CentralCharacterFromSatake := fun _ _ _ _ π _ _ h => CentralCharacterSatake.cc0 π h
 theorem weightTwoIffInfinitesimalCharacter_holds : WeightTwoIffInfinitesimalCharacter := fun _ _ _ _ π hu => CentralCharacterSatake.weightTwo_iff_infinitesimalCharacter π hu
 end TotallyRealModularity
-end

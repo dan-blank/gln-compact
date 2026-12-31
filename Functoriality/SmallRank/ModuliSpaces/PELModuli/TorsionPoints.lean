@@ -4,7 +4,6 @@ import Functoriality.SmallRank.ModuliSpaces.PELModuli.Defs02
 import Functoriality.SmallRank.ModuliSpaces.PELModuli.Statements
 import Functoriality.SmallRank.ModuliSpaces.PELModuli.ModuliSchemeExistence
 import Functoriality.SmallRank.ModuliSpaces.PELModuli.ObjectBaseChange
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 section

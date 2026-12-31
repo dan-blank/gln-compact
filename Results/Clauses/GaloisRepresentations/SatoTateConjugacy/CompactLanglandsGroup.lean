@@ -2,7 +2,6 @@ import Results.Clauses.GaloisRepresentations.SatoTateConjugacy.Steps
 import Results.Clauses.AutomorphicForms.LanglandsParameters.Main
 import AutomorphicForms.GeneralLinear.NumberFields.Statements.LanglandsGroup.Uniqueness
 
-set_option autoImplicit false
 
 noncomputable section
 

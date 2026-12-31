@@ -16,7 +16,6 @@ open ArithmeticGroupCohomology (GLq GLa rationalToAdelicGL₅ prodGL IsLev atC a
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUq UUa rationalToAdelicUnitary₂ unitaryProductLevel₂)
 open IntegralDuality (IsGeneralLinearLevel IsUnitaryLevel standardHermitianForm)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryCusps.UnitarySymmetricSpace₂
 variable {E : Type} [Field E] [NumberField E] [IsCMField E]
@@ -169,7 +168,6 @@ open ArithmeticGroupCohomology (GLa localComponentGL prodGL IsLev)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa unitaryLocalComponent unitaryProductLevel₂ reindexGL₃ ix4)
 open IntegralDuality (IsGeneralLinearLevel IsUnitaryLevel)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryCusps.UnitarySymmetricSpace₂
 namespace RationalHeightInvariance
@@ -279,7 +277,6 @@ open NumberField Matrix
 open scoped ComplexOrder
 open AdelicSymplecticBasics (Pl Fv)
 open ArithmeticGroupCohomology (absF finiteLatticeHeight prodGL atC)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryCusps.UnitarySymmetricSpace₂
 namespace RationalHeightInvariance
@@ -377,7 +374,6 @@ end
 end
 section
 open NumberField Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryCusps.UnitarySymmetricSpace₂
 
@@ -400,7 +396,6 @@ open NumberField Matrix Function
 open scoped ComplexOrder
 open AdelicSymplecticBasics (Pl Fv)
 open ArithmeticGroupCohomology (prodGL atC absF finiteLatticeHeight)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryCusps.UnitarySymmetricSpace₂.NorthcottLocalFiniteness
 open ArithmeticGroupCohomology.HeightQuadraticForm ArithmeticGroupCohomology.HeightProductBounds
@@ -471,8 +466,6 @@ theorem prop_of (C C' : Set (AutomorphicRepresentationsGL.CP E → Matrix ι ι 
 end UnitaryCusps.UnitarySymmetricSpace₂.NorthcottLocalFiniteness
 end
 end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryCusps.UnitarySymmetricSpace₂
 
@@ -486,11 +479,9 @@ theorem propAll : PropAll := by
 
 end UnitaryCusps.UnitarySymmetricSpace₂
 end
-end
 section
 open NumberField Matrix
 open scoped ComplexOrder
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryCusps.UnitarySymmetricSpace₂
 namespace MajorantHeightValues
@@ -574,7 +565,6 @@ end
 section
 open NumberField Matrix
 open scoped ComplexOrder
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryCusps.UnitarySymmetricSpace₂
 namespace MajorantHeightValues
@@ -647,7 +637,6 @@ end
 section
 open NumberField Matrix
 open scoped ComplexOrder
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryCusps.UnitarySymmetricSpace₂
 namespace MajorantHeightValues
@@ -767,7 +756,6 @@ section
 open NumberField Matrix
 open scoped ComplexOrder
 open ArithmeticGroupCohomology (GLq GLa rationalToAdelicGL₅ prodGL atC finiteLatticeHeight)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryCusps.UnitarySymmetricSpace₂
 namespace MajorantHeightValues
@@ -892,7 +880,6 @@ open NumberField Matrix
 open scoped ComplexOrder
 open ArithmeticGroupCohomology (GLq GLa rationalToAdelicGL₅ prodGL atC finiteLatticeHeight)
 open IntegralDuality (IsGeneralLinearLevel)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryCusps.UnitarySymmetricSpace₂
 namespace MajorantHeightValues
@@ -996,7 +983,6 @@ end
 section
 open Matrix
 open scoped ComplexOrder MatrixOrder
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 open ArithmeticGroupCohomology (GLq GLa rationalToAdelicGL₅ prodGL IsLev atC absF finiteLatticeHeight alg_star)
 open IwahoriModel.VH (UUq UUa rationalToAdelicUnitary₂ unitaryProductLevel₂)
@@ -1066,7 +1052,6 @@ section
 open NumberField Matrix
 open scoped ComplexOrder
 open LocalHarmonicAnalysis.FlathNumberField (AdeleRingProduct ArchimedeanCompletionProduct φK eC eR)
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 open ArithmeticGroupCohomology (GLq GLa rationalToAdelicGL₅ prodGL IsLev atC absF finiteLatticeHeight alg_star)
 open IwahoriModel.VH (UUq UUa rationalToAdelicUnitary₂ unitaryProductLevel₂)
@@ -1218,7 +1203,6 @@ open ArithmeticGroupCohomology (GLq GLa rationalToAdelicGL₅ prodGL atC absF fi
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUq UUa rationalToAdelicUnitary₂ unitaryProductLevel₂ unitaryLocalComponent reindexGL₃ ix4)
 open IntegralDuality (IsUnitaryLevel standardHermitianForm)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryCusps.UnitarySymmetricSpace₂
 namespace UnitaryCellGeometry

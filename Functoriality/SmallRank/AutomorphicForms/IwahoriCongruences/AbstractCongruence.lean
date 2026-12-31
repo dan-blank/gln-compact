@@ -2,8 +2,6 @@ import Functoriality.SmallRank.PadicGroups.SupercuspidalCongruences.FourierInver
 import Mathlib.Analysis.Fourier.FiniteAbelian.PontryaginDuality
 open scoped Matrix Classical Topology
 open AutomorphyLiftingStatement UnitarySimilitudeShimura.Cl UnitaryTraceFormula.SmallMatrixCongruences
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace ModularityOverCMFields.RootOfUnityCongruence₂
 variable {l : ℕ} [Fact l.Prime] {ι : Ql l ≃+* ℂ} {G Γ κ : Type} [Group G] [Group Γ] [Fintype κ] [DecidableEq κ]

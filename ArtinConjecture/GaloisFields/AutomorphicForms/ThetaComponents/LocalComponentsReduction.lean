@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.Statements.SpectralMembers.PeriodImpliesMemb
 import ArtinConjecture.GaloisFields.AutomorphicForms.ThetaComponents.LocalTransfer
 import ArtinConjecture.GaloisFields.Statements.SpectralMembers.ComponentsAtRamifiedPlaces
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField
 open scoped Classical
 noncomputable section

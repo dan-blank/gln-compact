@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.EveryField.Automorphy.TensorLattice.Defs
 import ArtinConjecture.AllFields.EveryField.Analysis.TestComplex.Existence
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 open scoped Classical TensorProduct

@@ -8,7 +8,6 @@ open scoped TensorProduct
 namespace Hironaka
 namespace EtaleCoordinates
 
-section Steinitz
 
 private theorem exists_erase_minimal_spanning_finset {K V : Type*} [Field K] [AddCommGroup V]
     [Module K V] {ι : Type*} [DecidableEq ι] (C : Set V) (bb : ι → V) :
@@ -138,7 +137,6 @@ theorem exists_basis_sum_of_linearIndependent {K V : Type*} [Field K] [AddCommGr
   · exact Module.Basis.mk_apply hli hsp (Sum.inl i)
   · exact Module.Basis.mk_apply hli hsp (Sum.inr j)
 
-end Steinitz
 
 section CoordMap
 
@@ -208,7 +206,6 @@ theorem algebraMap_det_basisKaehler (v : ι → S) :
 
 end JacobianMap
 
-section Criterion
 
 theorem formallyEtale_of_isUnit_det_of_eq_coord (k : Type*) [CommRing k] (ι : Type*) [Fintype ι]
     [DecidableEq ι] (T : Type*) [CommRing T] [Algebra k T] [Algebra (MvPolynomial ι k) T]
@@ -246,9 +243,7 @@ theorem formallyEtale_aeval_of_isUnit_det {k : Type*} [CommRing k] {ι : Type*} 
   show w i = algebraMap (MvPolynomial ι k) T (MvPolynomial.X i)
   rw [hmap, MvPolynomial.aeval_X]
 
-end Criterion
 
-section Generators
 
 theorem span_range_eq_span_range_of_eq_mul_isUnit {A : Type*} [CommRing A] {n : ℕ}
     (y z c : Fin n → A) (hc : ∀ i, IsUnit (c i)) (hz : ∀ i, z i = y i * c i) :
@@ -326,7 +321,6 @@ theorem exists_generators_in_base (k : Type*) [CommRing k] (S : Type*) [CommRing
     rw [hfun, ← hsmul]
     exact key
 
-end Generators
 
 end EtaleCoordinates
 end Hironaka

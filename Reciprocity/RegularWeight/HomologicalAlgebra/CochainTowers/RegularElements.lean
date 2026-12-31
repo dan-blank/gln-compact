@@ -7,7 +7,6 @@ section
 open NormFunctor (ratioNormIdeal diamondEliminationIdeal)
 open Polynomial
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace RegularModuloRelations
@@ -142,7 +141,6 @@ section
 
 open MvPolynomial
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace PolynomialRelationClosure
@@ -219,7 +217,6 @@ section
 
 open MvPolynomial
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace OccurrenceTransfer
@@ -291,7 +288,6 @@ section
 open CategoryTheory
 open NormFunctor (diamondEliminationIdeal)
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace IntertwinerDescent

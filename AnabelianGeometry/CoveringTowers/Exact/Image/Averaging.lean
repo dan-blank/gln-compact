@@ -1,6 +1,5 @@
 import AnabelianGeometry.CoveringTowers.First.ScalarLevel
 
-set_option autoImplicit false
 
 noncomputable section
 

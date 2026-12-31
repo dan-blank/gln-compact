@@ -59,7 +59,6 @@ import Functoriality.SmallRank.Assembly.BaseChangeAndInduction.GL2
 import Functoriality.SmallRank.PadicGroups.DivisionAlgebraUnits.Topology
 import Functoriality.SmallRank.TraceFormula.UnitaryBaseChange.Main
 import Functoriality.SmallRank.Assembly.UnitaryGroups.ConvergenceNonvanishing
-set_option linter.unusedVariables false
 namespace AutomorphicTensorProduct.TensorProductFromCohomology
 theorem jacquet_shalika_holds : _root_.RankinSelbergTheory.JacquetShalikaBound₂ := (RankinSelbergTheory.Main.all).1
 theorem rankinSelberg_partial_holds : _root_.RankinSelbergTheory.Part := (RankinSelbergTheory.Main.all).2.1

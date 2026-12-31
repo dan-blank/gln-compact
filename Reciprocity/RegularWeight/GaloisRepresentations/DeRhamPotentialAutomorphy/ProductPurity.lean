@@ -253,7 +253,6 @@ end BlockPurity
 end DeRhamReciprocity.N
 end
 end
-section
 
 noncomputable section
 namespace DeRhamReciprocity.N
@@ -264,7 +263,6 @@ theorem blockProperties_of_jointDensity (hL : SemistableCompatibility.T.Semistab
 
 end DeRhamReciprocity.N
 
-end
 end
 section
 

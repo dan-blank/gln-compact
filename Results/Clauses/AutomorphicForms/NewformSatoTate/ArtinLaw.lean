@@ -3,7 +3,6 @@ import Results.Clauses.AutomorphicForms.NewformSatoTate.HeckeLaw
 import Results.Clauses.AutomorphicForms.Newforms.UnitaryTrickEigenvalues
 import Results.Clauses.LieTheory.MaximalCompactSubgroups.HaarMean
 
-set_option autoImplicit false
 
 noncomputable section
 

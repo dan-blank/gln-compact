@@ -124,7 +124,6 @@ theorem mem_commonKernel_iff_dotProduct_eq_zero {T} {Ψ : ContinuousCharacterPoi
 theorem jM_coprod [IsTopologicalGroup V] (f : HasFreeFiniteRankHomology p V) (d : χ ∈ FiniteOrderCharacters₂ p V) : jM fun ω : Pt p V => ω.coprod χ :=
   have := f.1
   jM_of_twisted_pullback f Prod.fst (ζ := χ.comp (.snd _ _)) (IsLocallyConstant.comp_continuous (g := χ) d continuous_snd) continuous_fst fun _ _ => rfl
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in

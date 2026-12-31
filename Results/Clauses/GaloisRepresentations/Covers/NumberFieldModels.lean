@@ -2,7 +2,6 @@ import Results.Clauses.GaloisRepresentations.Covers.DualTransport
 import Results.Clauses.AutomorphicForms.LanglandsParameters.EigenformFamilies
 import Reciprocity.LocalLanglands.WeilGroups.FrobeniusEigenvalues
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter

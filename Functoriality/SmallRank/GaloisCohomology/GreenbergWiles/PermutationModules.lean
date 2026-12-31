@@ -2,7 +2,6 @@ import Functoriality.SmallRank.GaloisCohomology.GreenbergWiles.GroupRingModules
 section
 
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace PolarisedDeformation.GreenbergWilesCohomology
 namespace ContinuousAuxiliaryCharacter
@@ -778,7 +777,6 @@ end
 section
 
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace PolarisedDeformation.GreenbergWilesCohomology
 namespace ContinuousAuxiliaryCharacter

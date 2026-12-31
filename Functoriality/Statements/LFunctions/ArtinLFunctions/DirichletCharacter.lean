@@ -19,7 +19,6 @@ import Functoriality.Statements.Assembly.CompletedLFunctions.Main
 section
 open NumberField IsDedekindDomain Complex Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace CompletedLFunctionTheory.ArtinLFunctionFromModel
 
@@ -86,7 +85,6 @@ end
 section
 open NumberField IsDedekindDomain Complex Filter Matrix
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace CompletedLFunctionTheory.ArtinLFunctionFromModel
 open AutomorphicRepresentation (Fam)
@@ -221,7 +219,6 @@ end
 section
 open NumberField IsDedekindDomain Complex Filter Matrix
 open scoped Classical Quaternion
-set_option linter.unusedVariables false
 noncomputable section
 namespace CompletedLFunctionTheory.ArtinLFunctionFromModel
 open AutomorphicRepresentation (Fam)
@@ -305,7 +302,6 @@ end
 section
 open NumberField IsDedekindDomain Complex Filter Matrix
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace CompletedLFunctionTheory.ArtinLFunctionFromModel
 open AutomorphicRepresentation (Fam Rep)
@@ -395,7 +391,6 @@ end
 section
 open NumberField IsDedekindDomain Complex Filter Matrix Topology
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace CompletedLFunctionTheory.ArtinLFunctionFromModel
 open AutomorphicRepresentation (Fam Rep)
@@ -475,7 +470,6 @@ end
 section
 open NumberField IsDedekindDomain Complex Filter Matrix Topology
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace CompletedLFunctionTheory.ArtinLFunctionFromModel
 open AutomorphicRepresentation (Fam Rep)
@@ -589,7 +583,6 @@ theorem dirA : DirichletLFunctionReduction := by
 end CompletedLFunctionTheory
 end
 end
-section
 namespace CompletedLFunctionTheory
 open AutomorphicRepComparison (AdmissibleModelClauses)
 theorem rootNumberUnitNorm_holds : RootNumberUnitNorm := unitI shape infiniteLFactorGammaRealProduct_holds
@@ -616,8 +609,6 @@ theorem dirichlet (d : AdmissibleModelClauses) (l : AutomorphicRepresentation.Sa
 theorem frobOps (x : TransferCuspidality.CuspidalityInputs) (l : AutomorphicRepresentation.SatLink) : CompletedLFunctionResults.FrobOps := frobeniusOperationsReduction_holds k x l (finiteFactors_statement_holds k) (conv k (finiteFactors_statement_holds k))
 theorem condChk (d : AdmissibleModelClauses) (l : AutomorphicRepresentation.SatLink) : CompletedLFunctionResults.TrivialAndDirichletConductors := dirichletComparison_holds k duD psiE (rootN k) (zeta k) (dirichlet k d l)
 end CompletedLFunctionTheory
-end
-section
 namespace CompletedLFunctionResults
 theorem h4G (hG : UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : PoleOrdersRootNumbersArtin := CompletedLFunctionTheory.hFour (AutomorphicRepComparison.automorphicHypotheses_of_assumption hG) TransferCuspidality.CuspidalityAssembly.localIsogenyCalculus_holds
 theorem complementsG (hG : UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : Complements :=
@@ -627,4 +618,3 @@ theorem complementsG (hG : UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) 
   ⟨h4G hG, CompletedLFunctionTheory.zeta k, CompletedLFunctionTheory.dirichlet k d l, CompletedLFunctionTheory.nV2 k d (LocalCorrespondence.llc_of_GA1 hG) (CompletedLFunctionTheory.finiteFactors_statement_holds k), CompletedLFunctionTheory.frobOps k TransferCuspidality.CuspidalityAssembly.localIsogenyCalculus_holds l,
     CompletedLFunctionTheory.condChk k d l⟩
 end CompletedLFunctionResults
-end

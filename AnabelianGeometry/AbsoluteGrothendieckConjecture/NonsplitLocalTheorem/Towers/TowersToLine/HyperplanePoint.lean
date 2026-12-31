@@ -3,7 +3,6 @@ import ForMathlib.Compatibility.MemLp
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Towers.TowersToLine.FormPullback
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Towers.TowersToLine.OpenStabiliserGenerators
 
-section
 
 namespace AbsoluteGrothendieck.CrossedProductExtension.TowerFormsPoints.PT
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.CrossedProductExtension.L0 AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers AbsoluteGrothendieck.CrossedProductExtension.TowerFormsPoints AbsoluteGrothendieck.CrossedProductExtension.TowerFormsPoints.KY
@@ -11,7 +10,6 @@ noncomputable section
 
 variable {p : ℕ} [Fact p.Prime] {X : Ctx p} {A : Arith X} {M : Mod X}
 
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in
@@ -84,9 +82,7 @@ theorem embedding_x_not_mem_constants (hg : CrossedProductTowers.GaloisTheorySta
 
 end
 end AbsoluteGrothendieck.CrossedProductExtension.TowerFormsPoints.PT
-end
 
-section
 
 namespace AbsoluteGrothendieck.CrossedProductExtension.TowerFormsPoints.PT
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.CrossedProductExtension.L0 AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers AbsoluteGrothendieck.CrossedProductExtension.TowerFormsPoints AbsoluteGrothendieck.CrossedProductExtension.TowerFormsPoints.KY
@@ -158,9 +154,7 @@ theorem pt_lift_uniq (T : Pre0 A) {n : ℕ} (G : GaussField₂ p n) (io : T.KK �
 
 end
 end AbsoluteGrothendieck.CrossedProductExtension.TowerFormsPoints.PT
-end
 
-section
 
 namespace AbsoluteGrothendieck.CrossedProductExtension.TowerFormsPoints.PT
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.CrossedProductExtension.L0 AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers AbsoluteGrothendieck.CrossedProductExtension.TowerFormsPoints AbsoluteGrothendieck.CrossedProductExtension.TowerFormsPoints.KY
@@ -200,9 +194,7 @@ theorem isAlgebraicOverSubfield_of_mem_M₃ (hg : CrossedProductTowers.GaloisThe
 
 end
 end AbsoluteGrothendieck.CrossedProductExtension.TowerFormsPoints.PT
-end
 
-section
 
 namespace AbsoluteGrothendieck.CrossedProductExtension.TowerFormsPoints.PT
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.CrossedProductExtension.L0 AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers AbsoluteGrothendieck.CrossedProductExtension.TowerFormsPoints AbsoluteGrothendieck.CrossedProductExtension.TowerFormsPoints.KY
@@ -241,9 +233,7 @@ theorem pt_unif (A : Arith X) (U : Subgroup (padicInertiaSubgroup p)) (hUo : IsO
 
 end
 end AbsoluteGrothendieck.CrossedProductExtension.TowerFormsPoints.PT
-end
 
-section
 
 namespace AbsoluteGrothendieck.CrossedProductExtension.TowerFormsPoints.PT
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.CrossedProductExtension.L0 AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers AbsoluteGrothendieck.CrossedProductExtension.TowerFormsPoints AbsoluteGrothendieck.CrossedProductExtension.TowerFormsPoints.KY
@@ -305,4 +295,3 @@ theorem pt_fact (hg : CrossedProductTowers.GaloisTheoryStatement p) (hGs : Gener
 
 end
 end AbsoluteGrothendieck.CrossedProductExtension.TowerFormsPoints.PT
-end

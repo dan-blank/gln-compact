@@ -13,7 +13,6 @@ variable {p : ℕ} [Fact p.Prime]
 variable {F : Type} [Group F] [TopologicalSpace F] [IsTopologicalGroup F] [CompactSpace F] [T2Space F]
   [TotallyDisconnectedSpace F] [ClosedNormalSubgroupData F] {H0 : Subgroup (padicInertiaSubgroup p)} {ρ : H0 →* MulAut F}
   {T : Module.End ℂ_[p] (F → ℂ_[p])} {V : Subgroup F} {k : ℕ} {D : Set (ℕ × ℕ)}
-set_option linter.unusedSectionVars false
 
 theorem exists_leftAction_eq_sum_translate_atEveryPrime (hC : CtxAtEveryPrime p ρ) (hM : IsOpenNormalOverN V) (hD : D.Finite) {κ : (F → ℂ_[p]) →ₗ[ℂ_[p]] ℂ_[p]} (hκ : Sup V κ) :
     ∃ c : V →₀ ℂ_[p], ∀ f ∈ QuotientBidegreeFunctionals p ρ V D, DifferenceContractionEnd κ f = ∑ w ∈ c.support, c w • tr (w : F) f := by

@@ -3,7 +3,6 @@ import AnabelianGeometry.PadicSection.HodgeTateForms.Rank
 import AnabelianGeometry.PadicSection.HodgeTateForms.CommonZero
 import AnabelianGeometry.PadicSection.HodgeTateForms.AxSenTate
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.PadicSection.Forms

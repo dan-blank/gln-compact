@@ -597,7 +597,6 @@ theorem avg_root {γ : Γ p} (hγ : ‖chi γ - 1‖ < ‖(p : ℤ_[p])‖) (S :
   rw [this, norm_zero]; exact norm_nonneg _
 end PadicHodge
 end
-section
 
 namespace PadicHodge
 variable {p : ℕ} [Fact p.Prime]
@@ -830,4 +829,3 @@ theorem tate : T.Tate p := fun H hH x => by
       rw [map_inv₀, h g hg, zpow_neg, zpow_natCast, Units.val_inv_eq_inv_val, Units.val_pow_eq_pow_val,
         cyclotomicCharacter_val_eq_algebraMap, map_pow, mul_inv, PadicComplex.coe_eq, PadicComplex.coe_eq, map_inv₀, inv_inv]
 end PadicHodge
-end

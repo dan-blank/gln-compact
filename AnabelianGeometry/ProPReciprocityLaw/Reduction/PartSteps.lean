@@ -1,6 +1,5 @@
 import AnabelianGeometry.ProPReciprocityLaw.Motives.Defs
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Reduction
 open Family Motives

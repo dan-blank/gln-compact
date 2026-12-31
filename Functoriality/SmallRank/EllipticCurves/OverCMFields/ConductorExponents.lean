@@ -204,8 +204,6 @@ open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField
 open TotallyRealModularity (Good)
 open TotallyRealModularity.ConstantTraceCosets
 open WeilDeligneTheory (ptV Z LocalInertiaGroup)
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace ModularityOverCMFields.PairFunctionalEquation₂
 open TotallyRealModularity.RootsOfUnityModPrime TotallyRealModularity.InertiaTwelfthRoot ModularityOverCMFields.IntegralJLocalFactor

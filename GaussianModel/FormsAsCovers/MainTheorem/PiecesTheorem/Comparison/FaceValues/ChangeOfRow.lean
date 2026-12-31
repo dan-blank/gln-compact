@@ -2,7 +2,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.Comparison.FaceValu
 import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.Lift.Rounding.ValueTransfer
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 namespace FormsAsCovers.Summit.Prime
 open CategoryTheory Filter Finset
 open Transport.Frame (rowModuleFunctor)

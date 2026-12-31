@@ -10,8 +10,6 @@ open IsDedekindDomain CharactersWithLocalConditions AutomorphyLiftingStatement L
 open QuaternionJacquetLanglands (Quat FiniteAdelicGL2 U2 bc)
 open AutomorphicRepresentationsGL (Cusp)
 open NumberField (IsCMField)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace TotallyRealModularity.FontaineLaffaille
@@ -113,8 +111,6 @@ open IsDedekindDomain CharactersWithLocalConditions AutomorphyLiftingStatement L
 open QuaternionJacquetLanglands (Quat FiniteAdelicGL2 U2 bc)
 open AutomorphicRepresentationsGL (Cusp)
 open NumberField (IsCMField)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace TotallyRealModularity.FontaineLaffaille
@@ -190,7 +186,6 @@ theorem u.unramifiedLiftingStep_implication : Lift1Of := by
 end TotallyRealModularity.FontaineLaffaille
 end
 end
-section
 
 namespace TotallyRealModularity.FontaineLaffaille
 
@@ -200,4 +195,3 @@ theorem lift1Of : Lift1Of := u.unramifiedLiftingStep_implication
 
 end TotallyRealModularity.FontaineLaffaille
 
-end

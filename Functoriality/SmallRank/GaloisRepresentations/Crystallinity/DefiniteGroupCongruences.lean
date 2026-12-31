@@ -16,8 +16,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Crystallinity.CrystallineDefiniteCongruences
 variable {k : Fld} [NumberField k] [IsCMField k] {p : ℕ} [Fact p.Prime] (ι : Ql p ≃+* ℂ)
@@ -102,8 +100,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Crystallinity
 open CrystallineDefiniteCongruences in
@@ -190,8 +186,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (Cusp)
 open CharactersWithLocalConditions
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Crystallinity.HeckePolynomialFrobenius
 variable {K : Fld} [NumberField K] [IsCMField K]

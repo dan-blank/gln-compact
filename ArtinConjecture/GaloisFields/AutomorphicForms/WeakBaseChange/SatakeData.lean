@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.AutomorphicForms.WeakBaseChange.GoodPlace
 import ArtinConjecture.GaloisFields.NumberFields.AuxiliaryData.QuadraticFieldsExistence
 import ArtinConjecture.GaloisFields.LFunctions.RankinSelbergLogarithm.UnramifiedFromSatake
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 noncomputable section
 open NumberField DworkFamily.St ArtinGalois.Data
 

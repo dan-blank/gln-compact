@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.Eigenforms.BigImage.Conjugates
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.LocalBigMonodromy.InvariantMeasureSupport
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Dyadic.Big

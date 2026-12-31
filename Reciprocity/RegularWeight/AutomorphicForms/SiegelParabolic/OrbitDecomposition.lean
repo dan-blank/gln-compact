@@ -5,7 +5,6 @@ open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq siegel)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace FunctionDecompositionAssembly

@@ -5,7 +5,6 @@ import Reciprocity.AllWeights.PadicHodgeTheory.JannsenWeightMonodromy.PurityAlon
 import Reciprocity.AllWeights.PadicHodgeTheory.JannsenWeightMonodromy.WeilGroupComparison
 import Reciprocity.AllWeights.PadicHodgeTheory.JannsenWeightMonodromy.PurityInvariance
 
-set_option autoImplicit false
 
 noncomputable section
 

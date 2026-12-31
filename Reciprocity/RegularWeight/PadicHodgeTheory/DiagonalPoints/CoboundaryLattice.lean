@@ -288,7 +288,6 @@ end OpenSubgroupIntersection
 end
 end PeriodModule
 end
-section
 
 namespace PeriodModule
 variable (p : ℕ) [Fact p.Prime]
@@ -314,7 +313,6 @@ theorem tangentK_holds : LocalTangentBound p := tanK p (tangentV_holds p) (tange
 theorem diagonalTangentBound_holds : DiagonalTangentBound p := xK2 p (perClM p) (tangentK_holds p) (cntP_holds p) (clAeM p)
 theorem stepLocM : StepLoc p := stepLoc p (diagonalTangentBound_holds p) (periodIdealVanishing_holds p)
 end PeriodModule
-end
 section
 
 open PadicHodge BreuilKisin

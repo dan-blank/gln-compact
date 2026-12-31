@@ -3,9 +3,6 @@ import Functoriality.SmallRank.RealGroups.EulerPoincareKernels.Defs
 section
 open scoped InnerProductSpace
 open UnitaryBaseChange Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace LocallySymmetricDeRham.CommutingSl2Cochains
 variable {ι I V : Type} [Fintype ι] [LinearOrder ι] [Fintype I] [DecidableEq I] [NormedAddCommGroup V] [InnerProductSpace ℂ V]
@@ -80,9 +77,6 @@ end
 section
 open scoped InnerProductSpace
 open UnitaryBaseChange Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace LocallySymmetricDeRham.CommutingSl2Cochains
 variable {ι I V : Type} [Fintype ι] [LinearOrder ι] [Fintype I] [DecidableEq I] [NormedAddCommGroup V] [InnerProductSpace ℂ V]
@@ -202,9 +196,6 @@ end
 section
 open scoped InnerProductSpace
 open UnitaryBaseChange Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace LocallySymmetricDeRham.CommutingSl2Cochains
 variable {ι I V K : Type} [Fintype ι] [LinearOrder ι] [Fintype I] [DecidableEq I] [NormedAddCommGroup V] [InnerProductSpace ℂ V]
@@ -312,9 +303,6 @@ end
 section
 open scoped InnerProductSpace
 open UnitaryBaseChange Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace LocallySymmetricDeRham.CommutingSl2Cochains
 variable {ι I V K : Type} [Fintype ι] [LinearOrder ι] [Fintype I] [DecidableEq I] [NormedAddCommGroup V] [InnerProductSpace ℂ V]
@@ -478,8 +466,6 @@ end
 section
 open Matrix
 open UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace GLTwoArchimedeanDatum

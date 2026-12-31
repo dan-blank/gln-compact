@@ -3,7 +3,6 @@ import ArtinConjecture.GaloisFields.HeckeAlgebras.AuxiliaryOperators.Compatibili
 import ArtinConjecture.GaloisFields.LocalFields.CompletionEmbeddings.ResidueDegreeOne
 import ArtinConjecture.GaloisFields.Statements.CochainOperators.MonoidMultiplicativity
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 800000
 open NumberField IsDedekindDomain
 open scoped Classical

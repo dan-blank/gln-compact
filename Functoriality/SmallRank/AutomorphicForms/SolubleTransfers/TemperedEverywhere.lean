@@ -5,8 +5,6 @@ import Functoriality.SmallRank.AutomorphicForms.SatakeForm.TemperedParameters
 import Functoriality.SmallRank.PadicGroups.JacquetExponents.TemperedBound
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SolubleTowers
 namespace TemperedEverywhere₂

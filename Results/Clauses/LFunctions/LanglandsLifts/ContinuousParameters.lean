@@ -4,7 +4,6 @@ import Reciprocity.LocalLanglands.WeilGroups.FrobeniusElements
 import Reciprocity.LocalLanglands.EulerFactors.InertiaInvariants
 import Reciprocity.LocalLanglands.CuspidalSupport.JacquetShalikaBound
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Matrix Complex

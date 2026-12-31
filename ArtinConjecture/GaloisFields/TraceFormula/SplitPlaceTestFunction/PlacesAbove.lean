@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.TraceFormula.SplitPlaceTestFunction.NormOneIdele
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open NumberField IsDedekindDomain ArtinGalois.PW ArtinGalois.AutomorphicHeckeAnalysis.Sx
 open scoped Classical
 noncomputable section

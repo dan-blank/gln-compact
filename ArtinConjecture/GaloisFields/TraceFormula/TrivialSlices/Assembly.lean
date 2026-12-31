@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.TraceFormula.TrivialSlices.SliceAgreement
 import ArtinConjecture.GaloisFields.TraceFormula.TrivialSlices.SobolevZero
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField Filter Topology Complex MeasureTheory
 open scoped Classical
 noncomputable section

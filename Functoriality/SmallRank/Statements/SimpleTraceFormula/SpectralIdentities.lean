@@ -10,7 +10,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA RP CP FiniteAdeles₄ rationalToAdelicGL₄ scA aI finitePlaceEmbeddingGL jC Cusp)
 open DefiniteUnitaryGroup (LocalAlgebraAt Spl)
 open scoped DefiniteUnitaryGroup
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula
 section
@@ -73,7 +72,6 @@ end
 section
 open MeasureTheory Filter Topology
 open scoped InnerProductSpace
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula
 namespace Res

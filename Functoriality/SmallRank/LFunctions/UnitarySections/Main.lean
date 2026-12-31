@@ -1,8 +1,6 @@
 import Functoriality.SmallRank.LFunctions.UnitarySections.AveragedWhittakerFunction
 import Functoriality.SmallRank.PadicGroups.QuasiSplitUnitaryGroups.CartanBruhatDecomposition
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift
 open AdelicSymplecticBasics (Pl Fv toV)

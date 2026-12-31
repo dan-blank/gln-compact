@@ -3,7 +3,6 @@ import ArtinConjecture.SolubleLayers.CharacterMainConjecture.Zeta.HeckeSeries.Ga
 namespace ArtinSoluble.C.Zeta.TateFactorsClassNumber.Lat
 open Rec Rec.LF Function NumberField IsLocalRing IsDedekindDomain WithZero
 open scoped nonZeroDivisors
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [hp : Fact p.Prime] {F K : Type} [Field F] [NumberField F] [NormedField K] [NormedAlgebra ℚ_[p] K]
   [IsUltrametricDist K] [FiniteDimensional ℚ_[p] K] {v : Pl F} {j : F →+* K}
 

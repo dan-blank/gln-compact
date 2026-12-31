@@ -4,8 +4,6 @@ import Functoriality.SmallRank.RealGroups.JacquetIntegrals.UnipotentCoordinates
 section
 open Matrix MeasureTheory MeasureTheory.Measure Filter Topology Set
 open scoped Classical ENNReal NNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.GodementSections.G1
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr
@@ -98,8 +96,6 @@ end
 section
 open Matrix MeasureTheory MeasureTheory.Measure Filter Topology Set
 open scoped Classical ENNReal NNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.GodementSections.G1
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr ArchimedeanWhittakerTheory.Jac
@@ -247,8 +243,6 @@ end
 section
 open Matrix MeasureTheory MeasureTheory.Measure Filter Topology Set
 open scoped Classical ENNReal NNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.GodementSections.G1
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr ArchimedeanWhittakerTheory.Jac
@@ -366,8 +360,6 @@ end
 section
 open Matrix MeasureTheory MeasureTheory.Measure Filter Topology Set
 open scoped Classical ENNReal NNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.GodementSections.G1
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr ArchimedeanWhittakerTheory.Jac

@@ -1,6 +1,5 @@
 import ArtinConjecture.SolubleLayers.ClassicalTheorems.ClassFieldTheory.ZpExtensions
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open scoped NumberField Topology
 open IsDedekindDomain Filter
 noncomputable section

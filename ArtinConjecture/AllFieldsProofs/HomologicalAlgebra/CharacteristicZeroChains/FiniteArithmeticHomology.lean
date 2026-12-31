@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EveryField.PatchedComplexes.FiniteGeneration.Ma
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.ChainsInduction
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.Weights.ContractingConjugates
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 namespace ThetaMeasures.EfAuto.ArithmeticHomologyFiniteness

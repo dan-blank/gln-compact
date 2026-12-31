@@ -8,8 +8,6 @@ import Functoriality.SmallRank.LFunctions.RankinSelberg.Seminorms
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate InnerProductSpace Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.BlockParameterCone
 open SymplecticTransfer LocalHarmonicAnalysis LocalHarmonicAnalysis.NumberFieldFlath LocalHarmonicAnalysis.GlobalFlathSymplectic AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification EisensteinContinuation.N RankinSelbergTheory RankinSelbergTheory.WhittakerModels ArchimedeanWhittakerTheory.Coef
@@ -98,8 +96,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate InnerProductSpace Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.BlockParameterCone
 open SymplecticTransfer LocalHarmonicAnalysis LocalHarmonicAnalysis.NumberFieldFlath LocalHarmonicAnalysis.GlobalFlathSymplectic AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification EisensteinContinuation.N RankinSelbergTheory RankinSelbergTheory.WhittakerModels ArchimedeanWhittakerTheory.Coef
@@ -290,8 +286,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical Matrix.Norms.Operator ComplexConjugate ENNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker.BlockParameterCone
 open AutomorphicRepresentationsGL RankinSelbergTheory ArchimedeanWhittakerTheory ArchimedeanWhittakerTheory.ArchimedeanHeightBounds
@@ -371,8 +365,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical Matrix.Norms.Operator ComplexConjugate ENNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker.BlockParameterCone
 open AutomorphicRepresentationsGL RankinSelbergTheory ArchimedeanWhittakerTheory ArchimedeanWhittakerTheory.R ArchimedeanWhittakerTheory.ArchimedeanHeightBounds
@@ -423,8 +415,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical Matrix.Norms.Operator ComplexConjugate ENNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker
 namespace BlockParameterCone

@@ -8,8 +8,6 @@ open CategoryTheory
 open NormFunctor (IwahoriPowerSubgroupPi MaximalCompactAtQ)
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace QuotientClassMap
@@ -54,8 +52,6 @@ open CategoryTheory
 open NormFunctor (IwahoriPowerSubgroupPi MaximalCompactAtQ)
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace KernelMapOnQuotients
@@ -114,8 +110,6 @@ open CategoryTheory
 open NormFunctor (IwahoriPowerSubgroupPi MaximalCompactAtQ)
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace InducedMapEquivariance
@@ -169,8 +163,6 @@ open CategoryTheory
 open NormFunctor (IwahoriPowerSubgroupPi MaximalCompactAtQ)
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace InducedMapNaturality
@@ -216,8 +208,6 @@ section
 open CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace SubalgebraGeneration
@@ -280,8 +270,6 @@ section
 open CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace IdentityKernelOperator₂
@@ -329,7 +317,6 @@ section
 open ChangeOfWeight CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace InteriorKillingAssembly
@@ -366,7 +353,6 @@ section
 open ChangeOfWeight CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace InteriorClassKilling₂

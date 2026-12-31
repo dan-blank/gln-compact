@@ -3,7 +3,6 @@ public import AbcConjecture.Foundations.WittJets.Definitions.ExactModules
 
 @[expose] public section
 open scoped BigOperators
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AbcFoundations.WittJets.ModBox
 open JetTheory

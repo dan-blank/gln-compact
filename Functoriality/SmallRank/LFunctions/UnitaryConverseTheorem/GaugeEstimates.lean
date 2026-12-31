@@ -3,8 +3,6 @@ import Functoriality.SmallRank.LFunctions.ConverseTheorem.LocalGauges
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers.UnitaryConverse.GaugeEstimates
 open UnitaryConverseTheorem UnitaryConverseTheorem.Cp UnitaryConverseTheorem.Cp.LocalGauges
@@ -116,8 +114,6 @@ end
 section
 open NumberField Filter Topology
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers.UnitaryConverse
 open UnitaryConverseTheorem UnitaryConverseTheorem.Cp

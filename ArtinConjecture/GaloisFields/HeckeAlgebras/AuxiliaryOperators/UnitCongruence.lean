@@ -46,7 +46,6 @@ theorem prod_cong {α : Type} (s : Finset α) (a b : α → L) (ha : ∀ i ∈ s
     · exact v_mul_lt v (hab i (Finset.mem_insert_self _ _))
         (prod_int v s b fun j hj => hb j (Finset.mem_insert_of_mem hj))
 
-set_option linter.unusedSectionVars false
 variable {ι : Type} [Fintype ι] [DecidableEq ι]
 
 theorem det_int (A : Matrix ι ι L) (hA : ∀ i j, v (A i j) ≤ 1) : v A.det ≤ 1 := by

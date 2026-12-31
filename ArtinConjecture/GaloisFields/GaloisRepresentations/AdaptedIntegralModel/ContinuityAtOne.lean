@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.GaloisRepresentations.Projectors.Main
 import ArtinConjecture.GaloisFields.GaloisRepresentations.AdaptedIntegralModel.ClusterPoint
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open scoped Matrix Topology
 open CharactersWithLocalConditions AutomorphyLiftingStatement ArtinGalois.Lift
 noncomputable section

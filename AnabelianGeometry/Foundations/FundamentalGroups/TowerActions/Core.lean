@@ -9,7 +9,6 @@ open Finset
 
 noncomputable section
 
-set_option linter.unusedSectionVars false
 
 variable {p : ℕ} [hp : Fact p.Prime] {Ω : Type} [Field Ω] [CharP Ω p] {F : Subfield Ω} {y : F}
 

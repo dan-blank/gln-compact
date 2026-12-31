@@ -1,6 +1,5 @@
 import Results.AllFields.NormalCrossings.Statement
 
-set_option autoImplicit false
 
 noncomputable section
 

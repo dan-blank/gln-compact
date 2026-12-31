@@ -3,7 +3,6 @@ import ArtinConjecture.AllFieldsProofs.RankOne.RankOneKoszul.TwistedKoszulCochai
 import ArtinConjecture.AllFieldsProofs.RankOne.RankOneKoszul.SUnitCoordinates
 import ArtinConjecture.AllFieldsProofs.RankOne.RankOneKoszul.BocksteinCup
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 open scoped Classical

@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EveryField.RankInduction.Exchange.Join.Characte
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.Patching
 import ArtinConjecture.AllFieldsProofs.EveryField.PrimitiveIdempotent.IdempotentSplitting
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 namespace ArtinAllFieldsProofs.ComplexEndomorphismFinite
 open CategoryTheory IsLocalRing ArtinAllFields.OperatorCalculus ArtinAllFields.OperatorCalculus.Mod Polynomial ArtinAllFields.EF.RankInduction₂.Ex
 

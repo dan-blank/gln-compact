@@ -4,7 +4,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.Lift.Tests.Constant
 import GaussianModel.FormsAsCovers.MainTheorem.Model.WeakModule.RowExtension
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 

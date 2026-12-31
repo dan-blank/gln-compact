@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.GaloisPoints.NormalityAndFlatness
 import ForMathlib.Compatibility.MemLp
 
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 namespace ArtinAllFieldsProofs.YThin2

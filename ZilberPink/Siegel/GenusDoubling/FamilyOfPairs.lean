@@ -1,5 +1,4 @@
 import ZilberPink.Siegel.GenusDoubling.Doubling
-set_option autoImplicit false
 
 noncomputable section
 namespace SiegelZilberPink.SiegelGenusDoubling

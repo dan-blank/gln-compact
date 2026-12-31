@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.PadicGroups.SmoothRepresentations.SurjectivitySpectrum
 import Functoriality.SmallRank.Statements.SymplecticTransfer.Admissibility
 open Set Filter Topology MeasureTheory Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WhittakerFunctionals
 open SymplecticTransfer SymplecticTransfer.GeometricLemmaDoubleCoset

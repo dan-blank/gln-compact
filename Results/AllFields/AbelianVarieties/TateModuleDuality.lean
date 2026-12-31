@@ -1,7 +1,6 @@
 import Results.AllFields.AbelianVarieties.GaloisActionOnCohomology
 import Results.AllFields.AbelianVarieties.Steps
 
-set_option autoImplicit false
 
 namespace MainClauses.ArithmeticGeometry.AbelGeometry
 

@@ -1,7 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.AdelicLevels.ResidualEigenform.Defs
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.ResidualEigenfunction
 open scoped Classical Matrix

@@ -1,7 +1,6 @@
 import ArtinConjecture.SolubleLayers.SelmerGroups.Duality.PoitouTate
 import ArtinConjecture.AllFieldsProofs.RankInduction.SelmerDualityCount.Main
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.TwoBlockLinking
 open ArtinSoluble ArtinSoluble.Tate

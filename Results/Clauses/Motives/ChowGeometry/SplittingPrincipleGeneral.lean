@@ -1,7 +1,6 @@
 import Results.Clauses.Motives.ChowGeometry.SplittingPrinciple
 import Results.Clauses.Motives.CorrespondenceRing.CompositionSteps
 
-set_option autoImplicit false
 
 namespace MainClauses.ArithmeticGeometry.Chow
 

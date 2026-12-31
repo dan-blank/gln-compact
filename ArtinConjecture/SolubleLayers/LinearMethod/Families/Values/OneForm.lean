@@ -5,7 +5,5 @@ noncomputable section
 namespace ArtinSoluble.L.Fam.Source
 open Op Op.SingleFormEigenvalue Loc Filter
 open ArtinGalois.Z (FiniteAdeles₈ Under)
-section
-end
 
 end ArtinSoluble.L.Fam.Source

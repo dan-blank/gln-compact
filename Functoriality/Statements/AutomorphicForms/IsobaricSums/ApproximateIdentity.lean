@@ -1,7 +1,6 @@
 import Functoriality.Statements.AutomorphicForms.IsobaricSums.Defs
 open MeasureTheory Filter Topology
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace IsobaricSumTheory
 namespace Appr

@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.EveryField.Automorphy.WildPlaces.Construc
 import ArtinConjecture.AllFieldsProofs.EveryField.Automorphy.WildPlaces.IntegersIntoFamily
 import ArtinConjecture.AllFieldsProofs.EveryField.Automorphy.WildPlaces.OrdinaryPrincipalSeries
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 namespace ArtinAllFieldsProofs.EfAuto.fa
 

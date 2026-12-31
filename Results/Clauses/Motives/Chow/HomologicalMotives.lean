@@ -2,7 +2,6 @@ import Results.Clauses.Motives.HomologicalMotives.ChowStatement
 import Results.Clauses.Motives.Chow.DegreeZeroCorrespondences
 import Results.Clauses.GaloisRepresentations.PureRepresentations.TateTwists
 
-set_option autoImplicit false
 
 noncomputable section
 

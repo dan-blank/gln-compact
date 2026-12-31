@@ -6,7 +6,6 @@ import Reciprocity.RegularWeight.Families.ClassicalModules.FibreVanishing
 import Reciprocity.RegularWeight.Families.Classicality.ZeroFormQuotient
 import Reciprocity.RegularWeight.LinearAlgebra.Matrices.TriangularModMaximalIdeal
 import Reciprocity.RegularWeight.Families.WeightFlag.WeightBasis
-section
 
 noncomputable section
 namespace PhiModuleTheory.O
@@ -57,8 +56,6 @@ end
 end FrameChangeMatrices
 end PhiModuleTheory.O
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O
@@ -130,8 +127,6 @@ end
 end FrameChangeMatrices
 end PhiModuleTheory.O
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O
@@ -181,8 +176,6 @@ end
 end FrameChangeMatrices
 end PhiModuleTheory.O
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O
@@ -257,8 +250,6 @@ end
 end FrameChangeMatrices
 end PhiModuleTheory.O
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O
@@ -330,8 +321,6 @@ end
 end FrameChangeMatrices
 end PhiModuleTheory.O
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O
@@ -412,8 +401,6 @@ end
 end FrameChangeMatrices
 end PhiModuleTheory.O
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O
@@ -474,8 +461,6 @@ end
 end FrameChangeMatrices
 end PhiModuleTheory.O
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O
@@ -530,8 +515,6 @@ end
 end FrameChangeMatrices
 end PhiModuleTheory.O
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O
@@ -626,8 +609,6 @@ end MonomialIdentityTheorem
 end PhiModuleTheory.O
 
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O
@@ -685,8 +666,6 @@ theorem satLev : SatLev := by
 end PhiModuleTheory.O
 
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O
@@ -745,8 +724,6 @@ end
 end FrameChangeMatrices
 end PhiModuleTheory.O
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O
@@ -808,8 +785,6 @@ theorem cos_fin {F : Type} [Field F] {O : Subring F} {L : LocalDataAtP O} {s : �
 end FrameChangeMatrices
 end PhiModuleTheory.O
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O
@@ -887,8 +862,6 @@ theorem exists_changeOfFrame_series {F : Type} [Field F] {O : Subring F} {L : Lo
 end FrameChangeMatrices
 end PhiModuleTheory.O
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O
@@ -945,8 +918,6 @@ theorem gaugeFlag : GaugeFlag := by
 
 end PhiModuleTheory.O
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O.UnipotentLeftTranslation
@@ -1035,8 +1006,6 @@ theorem untwisting_identity (hh : Hyp L s) (hlam : ∀ e, Antitone (lam e)) (hU 
 
 end PhiModuleTheory.O.UnipotentLeftTranslation
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O.UnipotentLeftTranslation
@@ -1090,5 +1059,4 @@ theorem weightedHomogeneousComponent_sum_smul_monP (ν' : D → Fin L.m → ℤ)
   simp only [map_smul, weightedHomogeneousComponent_classicalMonomialPoly]
 
 end PhiModuleTheory.O.UnipotentLeftTranslation
-end
 end

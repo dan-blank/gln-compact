@@ -45,8 +45,6 @@ end
 section
 open scoped Matrix Classical
 open AutomorphyLiftingStatement UnitarySimilitudeShimura.Cl
-set_option linter.unusedSectionVars false
-set_option linter.deprecated false
 noncomputable section
 namespace EichlerShimuraIwahori.StableCommutingOperators
 section alg
@@ -180,7 +178,6 @@ end
 section
 open scoped Matrix Classical Topology
 open AutomorphyLiftingStatement UnitarySimilitudeShimura.Cl UnitaryTraceFormula.SmallMatrixCongruences EichlerShimuraIwahori.StableCommutingOperators
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori.GeneralizedEigenspaceCore
 variable {l : ℕ} [Fact l.Prime] {ι : Ql l ≃+* ℂ} {G Γ κ κ' : Type} [Group G] [Group Γ] [Fintype κ] [DecidableEq κ]
@@ -313,7 +310,6 @@ theorem coreG [Nonempty κ'] (hc : ∃ Q : Set G, IsCompact Q ∧ ∀ g, ∃ γ,
 end EichlerShimuraIwahori.GeneralizedEigenspaceCore
 end
 end
-section
 noncomputable section
 namespace EichlerShimuraIwahori.CommonEigenvectorNilpotency
 open Module
@@ -373,7 +369,6 @@ theorem nil_of_eig [Finite ι] (hc : ∀ i j, Commute (f i) (f j)) (A : End ℂ 
   rw [End.mem_eigenspace_iff.1 vE] at e1
   exact v0 ((smul_eq_zero.1 e1).resolve_left h0)
 end EichlerShimuraIwahori.CommonEigenvectorNilpotency
-end
 end
 section
 open scoped Classical

@@ -10,7 +10,6 @@ import Functoriality.SmallRank.NumberFields.CharactersWithLocalConditions.Inerti
 section
 open scoped Classical NumberField
 open Polynomial NumberField IsDedekindDomain CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori
 namespace AdicRootNormEstimates
@@ -113,7 +112,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix Classical
 open CategoryTheory AlgebraicGeometry IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Polynomial Filter UnitarySimilitudeShimura
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori.J
 def ConstituentRepIwahoriIntegral : Prop := ∀ (k E₀ : Fld) [NumberField k] [IsCMField k] (B : Type) [DivisionRing B] [Algebra k B]
@@ -139,7 +137,6 @@ end
 section
 open scoped Classical TensorProduct
 open Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori
 namespace HeckeEigenvalueIntegrality₂
@@ -216,7 +213,6 @@ end
 section
 open scoped Classical TensorProduct
 open Polynomial CharactersWithLocalConditions AutomorphyLiftingStatement
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori
 namespace AdicVanishingCriterion
@@ -291,7 +287,6 @@ end
 section
 open scoped Classical TensorProduct
 open Polynomial CharactersWithLocalConditions AutomorphyLiftingStatement
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori
 namespace CongruenceRelationAnnihilator
@@ -376,8 +371,6 @@ end
 section
 open scoped Classical NumberField TensorProduct Matrix
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Polynomial Filter AutomorphicRepresentationsGL
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace EichlerShimuraIwahori
 namespace FixedVectorEigenvalueList
@@ -430,8 +423,6 @@ end
 section
 open scoped Classical NumberField TensorProduct Matrix
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Polynomial Filter AutomorphicRepresentationsGL
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace EichlerShimuraIwahori
 namespace EichlerShimuraScalarEvaluation
@@ -495,8 +486,6 @@ end
 section
 open scoped Classical NumberField TensorProduct Matrix
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Polynomial Filter AutomorphicRepresentationsGL
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace EichlerShimuraIwahori
 open UnitarySimilitudeShimura UnitarySimilitudeShimura.D UnitarySimilitudeShimura.Hk EichlerShimuraIwahori.SandwichCombinationLevel

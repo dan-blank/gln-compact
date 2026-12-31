@@ -1,8 +1,6 @@
 import Functoriality.SmallRank.PadicGroups.QuasiSplitUnitaryGroups.EmbeddingInGeneralLinear
 import Functoriality.SmallRank.LFunctions.UnitaryZetaIntegrals.Statements02
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift
 open AdelicSymplecticBasics (Pl Fv toV)

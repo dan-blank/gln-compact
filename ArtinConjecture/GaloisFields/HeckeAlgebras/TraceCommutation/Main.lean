@@ -3,7 +3,6 @@ import ArtinConjecture.GaloisFields.Statements.LevelComparison.SymmetricOperator
 import ArtinConjecture.GaloisFields.HeckeAlgebras.LocalOperators.IdentityDoubleCoset
 import ArtinConjecture.GaloisFields.Families.HeckeActionOnComplexes.HeckeHomomorphism
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 800000
 open NumberField IsDedekindDomain CategoryTheory
 open scoped Classical

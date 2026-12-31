@@ -7,9 +7,6 @@ section
 open MeasureTheory Matrix Filter Topology
 open LocalHarmonicAnalysis LocalHarmonicAnalysis.IntertwinerWhittakerLemmas
 open scoped Kronecker InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.Sw
 open UnitaryBaseChange.SmoothVectorEstimates SP
@@ -70,9 +67,6 @@ section
 open MeasureTheory Matrix Filter Topology
 open LocalHarmonicAnalysis LocalHarmonicAnalysis.IntertwinerWhittakerLemmas
 open scoped Kronecker InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.Sw
 open UnitaryBaseChange.SmoothVectorEstimates SP
@@ -161,9 +155,6 @@ section
 open MeasureTheory Matrix Filter Topology
 open LocalHarmonicAnalysis LocalHarmonicAnalysis.IntertwinerWhittakerLemmas
 open scoped Kronecker InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.Sw
 open UnitaryBaseChange.SmoothVectorEstimates SP
@@ -235,9 +226,6 @@ section
 open MeasureTheory Matrix Filter Topology Module
 open LocalHarmonicAnalysis LocalHarmonicAnalysis.IntertwinerWhittakerLemmas
 open scoped Kronecker InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.Sw
 open UnitaryBaseChange.SmoothVectorEstimates SP
@@ -378,9 +366,6 @@ section
 open MeasureTheory Matrix Filter Topology Module
 open LocalHarmonicAnalysis LocalHarmonicAnalysis.IntertwinerWhittakerLemmas
 open scoped Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange
 open UnitaryBaseChange.SmoothVectorEstimates UnitaryBaseChange.Sw UnitaryBaseChange.SP UnitaryBaseChange.Wt

@@ -14,7 +14,6 @@ import Functoriality.SmallRank.AutomorphicForms.SatoTate.PrimeNumberTheorems
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace TransferCuspidality
 namespace TemperedFormSystem

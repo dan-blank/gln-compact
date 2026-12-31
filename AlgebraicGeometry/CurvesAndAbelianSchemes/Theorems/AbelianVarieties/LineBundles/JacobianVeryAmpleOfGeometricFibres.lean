@@ -7,10 +7,8 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjPresentati
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveEmbeddings.MorphismFromSections
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjPresentation.BaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Frames.UnionMonoidal
-section
 namespace FermatProofs.S_AlgebraicGeometry_isClosedImmersion_of_universallyClosed_of_universallyInjective_of_formallyUnramified
 
-set_option autoImplicit false
 
 universe u
 
@@ -30,10 +28,8 @@ theorem solution
   exact (IsClosedImmersion.iff_isFinite_and_mono f).mpr ⟨this, hmono⟩
 end S_AlgebraicGeometry_isClosedImmersion_of_universallyClosed_of_universallyInjective_of_formallyUnramified
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 
@@ -44,10 +40,8 @@ theorem AlgebraicGeometry.isClosedImmersion_of_universallyClosed_of_universallyI
     [UniversallyClosed f] [UniversallyInjective f] [LocallyOfFiniteType f] [FormallyUnramified f] :
     IsClosedImmersion f := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_isClosedImmersion_of_universallyClosed_of_universallyInjective_of_formallyUnramified.solution
 end
-section
 namespace FermatProofs.S_Algebra_FormallyUnramified_of_forall_isAlgClosed_formallyUnramified_tensorProduct_map
 
-set_option autoImplicit false
 
 universe u
 
@@ -157,10 +151,8 @@ theorem solution
   exact not_mem_support_of_subsingleton_quotient_tensor Ω[B⁄A] m hmsupp
 end S_Algebra_FormallyUnramified_of_forall_isAlgClosed_formallyUnramified_tensorProduct_map
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 
@@ -173,10 +165,8 @@ theorem Algebra.FormallyUnramified.of_forall_isAlgClosed_formallyUnramified_tens
       (Algebra.TensorProduct.map (IsScalarTower.toAlgHom S A B) (AlgHom.id S k)).toRingHom.FormallyUnramified) :
     Algebra.FormallyUnramified A B := by p2m_exact_reverting @_root_.FermatProofs.S_Algebra_FormallyUnramified_of_forall_isAlgClosed_formallyUnramified_tensorProduct_map.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_formallyUnramified_of_forall_geometricFibre_formallyUnramified
 
-set_option autoImplicit false
 
 universe u
 
@@ -355,10 +345,8 @@ theorem solution
   exact Alpha1Sol.fibre_step p q φ hφ U V e k X' Y' p' q' φ' iX iY hX hY hq' hcomm
 end S_AlgebraicGeometry_formallyUnramified_of_forall_geometricFibre_formallyUnramified
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 
@@ -377,10 +365,8 @@ theorem AlgebraicGeometry.formallyUnramified_of_forall_geometricFibre_formallyUn
         φ' ≫ q' = p' ∧ iX ≫ φ = φ' ≫ iY ∧ FormallyUnramified φ') :
     FormallyUnramified φ := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_formallyUnramified_of_forall_geometricFibre_formallyUnramified.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_universallyInjective_of_forall_geometricFibre_universallyInjective
 
-set_option autoImplicit false
 
 universe u
 
@@ -459,10 +445,8 @@ theorem solution
     _ = z := hzk t
 end S_AlgebraicGeometry_universallyInjective_of_forall_geometricFibre_universallyInjective
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 
@@ -480,10 +464,8 @@ theorem AlgebraicGeometry.universallyInjective_of_forall_geometricFibre_universa
         φ' ≫ q' = p' ∧ iX ≫ φ = φ' ≫ iY ∧ UniversallyInjective φ') :
     UniversallyInjective φ := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_universallyInjective_of_forall_geometricFibre_universallyInjective.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_isClosedImmersion_of_isProper_of_forall_geometricFibre_isClosedImmersion
 
-set_option autoImplicit false
 
 universe u
 
@@ -516,10 +498,8 @@ theorem solution
   exact AlgebraicGeometry.isClosedImmersion_of_universallyClosed_of_universallyInjective_of_formallyUnramified φ
 end S_AlgebraicGeometry_isClosedImmersion_of_isProper_of_forall_geometricFibre_isClosedImmersion
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 
@@ -538,10 +518,8 @@ theorem AlgebraicGeometry.isClosedImmersion_of_isProper_of_forall_geometricFibre
         φ' ≫ q' = p' ∧ iX ≫ φ = φ' ≫ iY ∧ IsClosedImmersion φ') :
     IsClosedImmersion φ := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_isClosedImmersion_of_isProper_of_forall_geometricFibre_isClosedImmersion.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_isFrameOn_of_forall_geometricFibre_exists_isFrameOn_of_forall_eq_sum_smul_pullbackLocalSection
 
-set_option autoImplicit false
 
 universe u
 
@@ -606,10 +584,8 @@ theorem solution
   exact ⟨j, U, hz ▸ hxU, fun W hWU hWV => hU W hWV⟩
 end S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_isFrameOn_of_forall_geometricFibre_exists_isFrameOn_of_forall_eq_sum_smul_pullbackLocalSection
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 
@@ -633,10 +609,8 @@ theorem AlgebraicGeometry.Scheme.Modules.IsInvertible.exists_isFrameOn_of_forall
     (x : ↥X) :
     ∃ (i : Fin n) (U : X.Opens), x ∈ U ∧ Scheme.Modules.IsFrameOn (σ i) U := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_isFrameOn_of_forall_geometricFibre_exists_isFrameOn_of_forall_eq_sum_smul_pullbackLocalSection.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_ProjPresentation_isClosedImmersion_toProj_of_closedImmersionBySections_of_forall_eq_sum_smul_pullbackLocalSection
 
-set_option autoImplicit false
 
 universe u
 
@@ -668,10 +642,8 @@ theorem solution
   rfl
 end S_AlgebraicGeometry_Scheme_Modules_ProjPresentation_isClosedImmersion_toProj_of_closedImmersionBySections_of_forall_eq_sum_smul_pullbackLocalSection
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 
@@ -696,10 +668,8 @@ theorem AlgebraicGeometry.Scheme.Modules.ProjPresentation.isClosedImmersion_toPr
       (((Scheme.Modules.pullbackPushforwardAdjunction (Limits.pullback.fst f (Spec.map (CommRingCat.ofHom sk)))).unit.app M).app ⊤) (σ i)) :
     IsClosedImmersion 𝔓'.toProj := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_Scheme_Modules_ProjPresentation_isClosedImmersion_toProj_of_closedImmersionBySections_of_forall_eq_sum_smul_pullbackLocalSection.solution
 end
-section
 namespace FermatProofs.S_GoodReductionJacobian_AbelianSchemePropertyBundle_closedImmersionBySections_of_forall_geometricFibre_of_finite_of_forall_isPullback
 
-set_option autoImplicit false
 
 open scoped TensorProduct Quaternion
 p2m_open "CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory AlgebraicGeometry QuaternionAlgebra CerednikDrinfeld CerednikDrinfeld.QM NeronModelInfra GoodReductionJacobian AlgebraicGeometry.Polarisation"
@@ -788,11 +758,9 @@ theorem solution
   rw [h𝔓'σ i, h𝔓σ]
 end S_GoodReductionJacobian_AbelianSchemePropertyBundle_closedImmersionBySections_of_forall_geometricFibre_of_finite_of_forall_isPullback
 end FermatProofs
-end
 section
 attribute [-simp] AlgebraicGeometry.Scheme.Modules.tensorPow_zero AlgebraicGeometry.Scheme.Modules.tensorPow_succ AlgebraicGeometry.Scheme.Modules.tensorSections_zero_right AlgebraicGeometry.Scheme.Modules.map_unitSection AlgebraicGeometry.Scheme.Modules.tensorSectionsBilin_apply AlgebraicGeometry.Scheme.Modules.tensorPowSection_zero AlgebraicGeometry.Scheme.Modules.tensorSections_zero_left
 
-set_option autoImplicit false
 
 open scoped TensorProduct Quaternion
 open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory QuaternionAlgebra CerednikDrinfeld CerednikDrinfeld.QM NeronModelInfra GoodReductionJacobian AlgebraicGeometry.Polarisation open AlgebraicGeometry hiding isClosedImmersion_of_universallyClosed_of_universallyInjective_of_formallyUnramified

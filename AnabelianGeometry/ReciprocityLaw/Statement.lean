@@ -1,7 +1,6 @@
 import AnabelianGeometry.ReciprocityLaw.Curves
 import Results.Clauses.AbelianVarieties.Statements.Statement
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw

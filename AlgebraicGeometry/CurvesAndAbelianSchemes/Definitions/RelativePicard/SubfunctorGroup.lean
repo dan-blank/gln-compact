@@ -3,7 +3,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.Grou
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.Tensor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.ExistsInverse
 
-set_option autoImplicit false
 
 universe u
 

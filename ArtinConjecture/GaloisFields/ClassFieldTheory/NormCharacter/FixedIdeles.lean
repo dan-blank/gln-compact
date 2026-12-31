@@ -7,7 +7,6 @@ import Functoriality.SmallRank.AutomorphicForms.NonSolubleDescent.GeometricSideV
 open NumberField IsDedekindDomain AutomorphicRepresentationsGL BaseChangeAndInduction.QuadraticCharacterInduction
 open scoped Classical
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 

@@ -4,7 +4,6 @@ open NumberField IsDedekindDomain Filter RamanujanSelberg CyclicBaseChange
 open scoped Classical Pointwise
 noncomputable section
 namespace TransferCuspidality.RankOneMemberStabiliser
-set_option linter.unusedSectionVars false
 
 section three
 variable {F L : Type} [Field F] [NumberField F] [Field L] [NumberField L] [Algebra F L]

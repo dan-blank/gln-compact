@@ -3,7 +3,6 @@ import ArtinConjecture.AllFieldsProofs.Operators.GammaKernel.ExtensionStatement
 import ArtinConjecture.AllFieldsProofs.Operators.GammaKernel.RetractionStatement
 import ArtinConjecture.AllFieldsProofs.Operators.GammaKernel.RowIdentityTransfer
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 open Filter Topology

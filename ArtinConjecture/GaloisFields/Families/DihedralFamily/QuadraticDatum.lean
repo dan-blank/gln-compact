@@ -3,7 +3,6 @@ import ArtinConjecture.GaloisFields.AutomorphicForms.CyclicDescent.PlacesAbove
 import ArtinConjecture.GaloisFields.LocalFields.Completions.LocalDegree
 import Functoriality.SmallRank.AutomorphicForms.TotallyRealBaseChange.QuadraticSteps
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 open NumberField IsDedekindDomain Filter Polynomial Topology
 open scoped Classical Pointwise
 noncomputable section

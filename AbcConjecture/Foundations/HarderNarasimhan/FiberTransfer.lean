@@ -55,7 +55,6 @@ section Ultra
 variable {I : Type} {𝒰 : Ultrafilter I} {M : I → FiniteLengthSystem.{0} K} {M' : FiniteLengthSystem.{0} K} (U : FiniteLengthSystem.IsUltra 𝒰 M M') {C : ℝ}
   (hC : ∀ i, (M i).mass ≤ C) (x : OnePoint K → ∀ i, (M i).F)
 include hC
-set_option linter.unusedSectionVars false in
 theorem uniformIntegrable_strongFiber (hx : ∀ v ∈ N, UniformlySquareIntegrableFamily 𝒰 (x v)) : UniformlySquareIntegrableFamily 𝒰 fun i => hInf p N (fun v => x v i) s := by
   intro ε hε
   obtain ⟨A, hA⟩ := exists_clip_of_uniformIntegrable N hx (show 0 < ε / (2 * N.card + 1) by positivity)

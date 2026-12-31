@@ -1,7 +1,6 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Notation
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Towers.CappedGroups.Defs
 
-section
 
 namespace AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers.GM
 open AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.CrossedProductExtension.L0 Topology Filter
@@ -97,9 +96,7 @@ theorem exists_open_action_cusp_eq_conj (hCus : Cus_Cut p) (W : Subgroup X.F) (h
 
 end
 end AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers.GM
-end
 
-section
 
 namespace AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers.GM
 open AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.CrossedProductExtension.L0 Pointwise
@@ -210,9 +207,7 @@ theorem gm_ker (u : D.X.F) (hu : u ∈ D.U) : D.capProjection u = 1 ↔
 end GmDat
 end
 end AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers.GM
-end
 
-section
 
 namespace AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers.GM
 open AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.CrossedProductExtension.L0
@@ -287,9 +282,7 @@ theorem exists_ne_one_mem_cusp_group_inf₂ (hCus : Cus_Cut p) (X : Ctx p) (A : 
 
 end
 end AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers.GM
-end
 
-section
 
 namespace AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers.GM
 open AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.CrossedProductExtension.L0
@@ -340,9 +333,7 @@ theorem gm_cusp (γ : D.gm_Q) : γ ∈ Cusp (fun a : Fin D.m => D.capQuotientHom
 end GmDat
 end
 end AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers.GM
-end
 
-section
 
 namespace AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers.GM
 open AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.CrossedProductExtension.L0
@@ -417,4 +408,3 @@ theorem exists_marking_with_last_cusp (hCus : Cus_Cut p) (X : Ctx p) (A : Arith 
 
 end
 end AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers.GM
-end

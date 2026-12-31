@@ -1,10 +1,8 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.LerayDoubleComplex
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.StandardCover
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.OrderedAffineCover.CechExactOnAffine
-section
 namespace FermatProofs.S_AlgebraicGeometry_OModulePresheaf_Leray_nonempty_relHPresheaf_obj_equiv_of_isAffineOpen
 
-set_option autoImplicit false
 
 universe u
 
@@ -12,7 +10,6 @@ p2m_open "CategoryTheory AlgebraicGeometry FermatProofs.S_AlgebraicGeometry_OMod
 
 noncomputable section
 
-set_option autoImplicit false
 
 section
 
@@ -149,7 +146,6 @@ theorem solution
   ⟨⟨CoverMatch.H0Equiv p πZ K' hU⟩, fun b => ⟨CoverMatch.HSuccEquiv p πZ K' hU b⟩⟩
 end S_AlgebraicGeometry_OModulePresheaf_Leray_nonempty_relHPresheaf_obj_equiv_of_isAffineOpen
 end FermatProofs
-end
 section
 
 universe u
@@ -164,15 +160,10 @@ theorem AlgebraicGeometry.OModulePresheaf.Leray.nonempty_relHPresheaf_obj_equiv_
       ∀ b : ℕ, Nonempty ((OModulePresheaf.Leray.relHPresheaf p πZ K' (b + 1)).obj U
         ≃ₗ[R] (OModulePresheaf.Leray.restrictToPreimage p πZ K' hU).HSucc (p ≫ πZ) b) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_OModulePresheaf_Leray_nonempty_relHPresheaf_obj_equiv_of_isAffineOpen.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_OModulePresheaf_Leray_supportedIn_relHPresheaf_chow
 
-set_option autoImplicit false
 set_option maxHeartbeats 6400000
 set_option synthInstance.maxHeartbeats 1600000
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
 
 noncomputable section
 
@@ -244,7 +235,6 @@ theorem solution {R : Type u} [CommRing R]
 end
 end S_AlgebraicGeometry_OModulePresheaf_Leray_supportedIn_relHPresheaf_chow
 end FermatProofs
-end
 section
 attribute [-instance] DoubleComplex.instModuleE₂I DoubleComplex.Bounded.modR DoubleComplex.instModuleE₂II DoubleComplex.instAddCommGroupE₂II DoubleComplex.Bounded.abGrp DoubleComplex.instAddCommGroupE₂I
 attribute [-simp] DoubleComplex.Bounded.mk.injEq DoubleComplex.Bounded.mk.sizeOf_spec DoubleComplex.Convergence.mk.injEq DoubleComplex.Convergence.mk.sizeOf_spec DoubleComplex.SubQuot.mk.sizeOf_spec DoubleComplex.SubQuot.mk.injEq

@@ -7,7 +7,6 @@ open CategoryTheory Limits RamanujanBound Axes Pairing Spectator Function
 
 noncomputable section
 
-set_option linter.unusedSectionVars false
 
 variable {G B σ B₀ σ₀ : Type} [AddCommGroup G] [DecidableEq G] [Ring B] [SetLike σ B] [AddSubgroupClass σ B] {𝒜 : G → σ} [GradedRing 𝒜]
   [Ring B₀] [SetLike σ₀ B₀] [AddSubgroupClass σ₀ B₀] {𝒜₀ : G → σ₀} [GradedRing 𝒜₀] {R : Type} [Ring R] {ι κ ν : Type} [Fintype ι] [Fintype κ]

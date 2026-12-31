@@ -2,7 +2,6 @@ import Functoriality.SmallRank.Statements.UnitaryShimura.ShimuraVariety
 import Functoriality.SmallRank.Statements.UnitaryShimura.ThetaFunctions
 open scoped NumberField TensorProduct Matrix Classical
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryShimuraModels
 namespace LevelGroupFixedPoints

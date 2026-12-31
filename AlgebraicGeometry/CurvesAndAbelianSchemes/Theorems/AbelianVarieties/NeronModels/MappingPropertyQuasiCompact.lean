@@ -1,8 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.NeronModels.GenericFibreRestrictionInjective
-section
 namespace FermatProofs.NeronPropertyQuasiCompact
 
-set_option autoImplicit false
 
 universe u
 
@@ -182,10 +180,8 @@ theorem solution
     · rw [genericFibreRestrict_coe_comp_snd, ψ.2]
 end NeronPropertyQuasiCompact
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

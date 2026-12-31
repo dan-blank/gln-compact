@@ -1,7 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.Analysis.AnalyticProduct.TwistedRowDefs
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinAllFieldsProofs.DistributionProduct.UnramifiedTwistFamily
 open _root_.ArtinAllFields _root_.ArtinAllFields.EF.An ArtinSoluble ArtinSoluble.L ArtinSoluble.L.Loc Filter Topology

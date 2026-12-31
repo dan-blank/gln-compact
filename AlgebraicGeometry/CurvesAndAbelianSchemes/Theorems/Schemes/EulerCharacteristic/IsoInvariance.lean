@@ -4,10 +4,8 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.Te
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.EulerCharacteristic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawTranslation
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.EquivOfIso
-section
 namespace FermatProofs.S_AlgebraicGeometry_OModulePresheaf_eulerChar_ofModules_eq_of_iso
 
-set_option autoImplicit false
 
 p2m_open "CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory AlgebraicGeometry NeronModelInfra GoodReductionJacobian"
 
@@ -27,10 +25,8 @@ theorem solution
   exact Finset.sum_congr rfl fun i _ => by rw [h i]
 end S_AlgebraicGeometry_OModulePresheaf_eulerChar_ofModules_eq_of_iso
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits MonoidalCategory AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 

@@ -6,8 +6,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open AutomorphicRepresentationsGL (Cusp pz antiholomorphicExponents chC rhoB coE CP Hecke)
 open AutomorphicTensorProduct (Isob satI sat)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.TwistInfinitesimalCharacter
 variable {E : CharactersWithLocalConditions.Fld} [NumberField E] [IsCMField E] {N : ℕ}

@@ -12,7 +12,6 @@ namespace AbcFoundations.JetTheory.RankTwoGap
 variable {p : ℕ} [Fact p.Prime] {N : Finset (OnePoint (ZMod p))} {a a' : OnePoint (ZMod p) → ℕ}
   {f g : (ZMod p)[X]}
 
-section Powers
 theorem lineGap_expand_pow (a : OnePoint (ZMod p) → ℕ) (N : Finset (OnePoint (ZMod p))) (f g : (ZMod p)[X])
     (j : ℕ) : lineGap (fun v => p ^ j * a v) N (expand _ (p ^ j) f) (expand _ (p ^ j) g) =
       p ^ j * lineGap a N f g := by
@@ -41,9 +40,7 @@ theorem isBest_expand_pow (ha : ∀ v, Even (a v)) (h : IsBest a N f g) (j : ℕ
 theorem topGap_pow_mul (ha : ∀ v, Even (a v)) (j : ℕ) : topGap (fun v => p ^ j * a v) N = p ^ j * topGap a N := by
   obtain ⟨f, g, h, -⟩ := exists_best a ha N
   rw [topGap_eq (isBest_expand_pow ha h j), lineGap_expand_pow, topGap_eq h]
-end Powers
 
-section Scaled
 theorem pow_pos' (e : ℕ) : (0 : ℝ) < (p : ℝ) ^ e := pow_pos (Nat.cast_pos.2 (Fact.out : p.Prime).pos) e
 
 theorem scaled_le {x y : ℤ} {e j : ℕ}
@@ -72,7 +69,6 @@ theorem lineGap_scaled_lip (a a' : OnePoint (ZMod p) → ℕ) (f g : (ZMod p)[X]
   refine scaled_le ?_
   rw [← lineGap_expand_pow]
   exact lineGap_lip _ _ N _ _
-end Scaled
 
 section Weights
 variable (ω : OnePoint (ZMod p) → ℝ≥0)

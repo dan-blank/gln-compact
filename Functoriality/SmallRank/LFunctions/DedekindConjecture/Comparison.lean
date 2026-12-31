@@ -10,8 +10,6 @@ open AutomorphicComparison (GLv)
 open AdelicSymplecticBasics (Pl Fv toV)
 open AutomorphicRepresentationsGL (rationalToAdelicGL₄)
 open SimpleTraceFormula (cp)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace DedekindConjecture
 namespace cmp
@@ -94,8 +92,6 @@ open AdelicSymplecticBasics (Pl Fv toV)
 open AutomorphicRepresentationsGL (rationalToAdelicGL₄ GA RP CP finitePlaceEmbeddingGL jR UnitaryMaximalCompact)
 open SimpleTraceFormula (cp SimpleSupercuspidalType IsLocallyConstantCompactSupport₂ SmI Gam AdelicUnipotentRadicals CuspFn AutomorphicKernel cv adj FiniteAdelicGLAwayFrom₂)
 open RankinSelbergTheory (G ArchimedeanGL₃ GF AdelicRowVector ArchimedeanRowVector IsRationalFundamentalDomain AdmΦ pureTensor₃ lr ad adI)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace DedekindConjecture
 namespace cmp
@@ -136,8 +132,6 @@ open AdelicSymplecticBasics (Pl Fv toV)
 open AutomorphicRepresentationsGL (rationalToAdelicGL₄ GA RP CP finitePlaceEmbeddingGL jR UnitaryMaximalCompact)
 open SimpleTraceFormula (cp SimpleSupercuspidalType IsLocallyConstantCompactSupport₂ SmI Gam AdelicUnipotentRadicals CuspFn AutomorphicKernel cv adj FiniteAdelicGLAwayFrom₂)
 open RankinSelbergTheory (G ArchimedeanGL₃ GF AdelicRowVector ArchimedeanRowVector IsRationalFundamentalDomain AdmΦ pureTensor₃ lr ad adI)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace DedekindConjecture
 namespace cmp
@@ -220,8 +214,6 @@ open NumberField Matrix MeasureTheory Filter Topology
 open scoped Classical
 open AdelicSymplecticBasics (Pl Fv toV)
 open AutomorphicRepresentationsGL (RP CP)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace DedekindConjecture
 namespace cmp

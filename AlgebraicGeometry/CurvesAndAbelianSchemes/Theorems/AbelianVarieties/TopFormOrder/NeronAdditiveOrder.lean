@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModel.TopFormOrder
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.NeronAdditiveOrderProperties
 
-set_option autoImplicit false
 
 universe u
 
@@ -86,10 +84,8 @@ theorem solution
   rw [← hmap, hπ, Ideal.map_span, Set.image_singleton]
 end NeronAdditiveOrderProperties
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

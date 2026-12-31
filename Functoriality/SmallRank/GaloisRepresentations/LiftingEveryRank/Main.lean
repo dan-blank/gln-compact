@@ -3,7 +3,6 @@ import Functoriality.SmallRank.GaloisRepresentations.FontaineMazurCompatibleSyst
 import Functoriality.SmallRank.GaloisRepresentations.FontaineMazurPrimeRank.QuadraticStep
 import Functoriality.SmallRank.GaloisRepresentations.Crystallinity.Signs
 import Functoriality.SmallRank.GaloisRepresentations.AutomorphyLifting.TraceCongruence
-section
 
 namespace AutomorphyLifting.E
 open AutomorphicTensorProduct.TensorProductFromCohomology
@@ -11,4 +10,3 @@ variable (s : UnitaryTraceFormula.TwistedSpectralExpansion)
 include s
 theorem inp : SpectralCrystallineHypotheses := ⟨s, Crystallinity.CrystallinityAssembly.crystallineEvenRankCM_holds s⟩
 end AutomorphyLifting.E
-end

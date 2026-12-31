@@ -4,7 +4,6 @@ import Functoriality.SmallRank.AutomorphicForms.CuspFormVectors.LocalHeckeOperat
 import Functoriality.SmallRank.Statements.CuspForms.FunctionForm
 section
 open MeasureTheory
-set_option linter.unusedVariables false
 noncomputable section
 namespace RamanujanSelberg
 namespace LatticeQuotientHaarMeasure

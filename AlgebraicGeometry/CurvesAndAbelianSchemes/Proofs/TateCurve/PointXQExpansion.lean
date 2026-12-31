@@ -5,7 +5,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.TateCur
 import Mathlib.NumberTheory.TsumDivisorsAntidiagonal
 namespace FermatProofs.S_TateCurve_pointX_qExpansion
 
-set_option autoImplicit false
 open scoped NNReal
 open IsUltrametricDist Filter
 

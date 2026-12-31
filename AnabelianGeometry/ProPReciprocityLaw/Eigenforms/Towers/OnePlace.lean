@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Count.Members.Main
 import AnabelianGeometry.ProPReciprocityLaw.Descent.Main
 import AnabelianGeometry.ProPReciprocityLaw.Eigenforms.Towers.LocalCurveStatements
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Eigenforms
 open Filter ProP.Count ProP.Count.Members ProP.Motives

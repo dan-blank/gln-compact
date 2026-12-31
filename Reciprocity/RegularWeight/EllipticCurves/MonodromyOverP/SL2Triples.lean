@@ -18,7 +18,6 @@ open scoped Matrix
 open Module.End
 
 namespace SemistableCompatibility.Sl2TripleEigenspaces
-set_option linter.unusedSectionVars false
 variable {K : Type*} [Field K] [CharZero K] {n : ℕ}
 variable {E F H : Matrix (Fin n) (Fin n) K}
 
@@ -162,7 +161,6 @@ open scoped Matrix
 open Module.End
 
 namespace SemistableCompatibility.KroneckerVector
-set_option linter.unusedSectionVars false
 variable {K : Type} [Field K] {n m : ℕ}
 
 def kv (a : Fin n → K) (b : Fin m → K) : Fin (n * m) → K :=
@@ -252,7 +250,6 @@ open scoped Matrix
 open Module.End SemistableCompatibility.KroneckerVector
 
 namespace SemistableCompatibility.KroneckerNilpotentBijective
-set_option linter.unusedSectionVars false
 variable {K : Type} [Field K] {n m : ℕ}
 
 theorem kronecker_fin_neg_left (A : Matrix (Fin n) (Fin n) K) (B : Matrix (Fin m) (Fin m) K) :
@@ -314,7 +311,6 @@ open scoped Matrix
 open Module.End SemistableCompatibility.KroneckerVector
 
 namespace SemistableCompatibility.KroneckerWeightSpace
-set_option linter.unusedSectionVars false
 variable {K : Type} [Field K] {n m : ℕ}
 
 def vecTensorRightLinear (b : Fin m → K) : (Fin n → K) →ₗ[K] (Fin (n * m) → K) where
@@ -384,7 +380,6 @@ open scoped Matrix
 open PadicHodge Module.End SemistableCompatibility.KroneckerVector SemistableCompatibility.KroneckerWeightSpace
 
 namespace SemistableCompatibility.KroneckerLefschetz
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [Fact p.Prime] {n m : ℕ}
 
 theorem kv_mem_maxGenEigenspace_kronecker {Φ : Matrix (Fin n) (Fin n) (Qp p)} {Φ' : Matrix (Fin m) (Fin m) (Qp p)} {α β : Qp p}

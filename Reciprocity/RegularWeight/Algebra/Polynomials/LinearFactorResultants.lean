@@ -183,7 +183,6 @@ lemma charpoly_inv_lin [IsAlgClosed K] (M : Matrix (Fin m) (Fin m) K) (hM : IsUn
 
 end FramedDeformation.CharpolyInverseLinearFactors
 end
-section
 
 namespace FramedDeformation.InverseDifferenceProductNorm
 
@@ -252,7 +251,6 @@ lemma norm_dp_inv [DecidableEq K] (S : Multiset K) (h0 : (0 : K) ∉ S) :
   ring
 
 end FramedDeformation.InverseDifferenceProductNorm
-end
 section
 
 open Polynomial

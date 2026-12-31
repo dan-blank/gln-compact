@@ -31,7 +31,6 @@ structure PolarisedSliceFamilyTower (Bz : ArtinSoluble.Z.Base J.p) (Sl : Slice a
   polarised : ∀ R g, Invol R g → (fam R).Polarised g
 
 end inst
-section nodes
 def UnramifiedEulerBaseChangeSatake : Prop := ArtinGalois.Fam.BaseChangeTowerProperties → ArtinGalois.ZZ.LocWell → ∀ (p : ℕ) [Fact p.Prime] (ι : ℂ →+* ℂ_[p]) (π π' : Form)
   [IsTotallyComplex π.K] (v : QPlace), ArtinGalois.Fam.Reach π.K π'.K → π.x = 0 → π'.x = 0 → ¬ ((p : AlgebraicIntegers₃) ∈ v.ideal) →
   π.IsBC π' → π.Unr v → π'.Unr v ∧ RootsPow (resDeg π'.G v / resDeg π.G v) (π.H ι v) (π'.H ι v)
@@ -39,5 +38,4 @@ def UnramifiedEulerBaseChangeSatake : Prop := ArtinGalois.Fam.BaseChangeTowerPro
 def FamiliesAreSliced : Prop := AllSl fun _ _ _ _ _ _ _ _ _ Sl Bz => ∀ T : PolarisedSliceFamilyTower Bz Sl, ArtinGalois.ZZ.Sliced T.X0 ∧ ∀ R, ArtinGalois.ZZ.Sliced (T.fam R)
 def FiniteOrderCountableAll : Prop := ∀ [CanP], ArtinGalois.ZW.FiniteOrderCountableAll
 def ReachK : Prop := ∀ [CanP], ArtinGalois.ZW.ReachK
-end nodes
 end ArtinGalois.ZX

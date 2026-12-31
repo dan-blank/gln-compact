@@ -5,7 +5,6 @@ import Motives.AbelianVarieties.Weights.SatoTate.BaseChange
 import Motives.AbelianVarieties.Weights.Examples.Semisimplification
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ShtukaTheory.Abelian.TateModuleRepresentations
 open Module Function Weights.Rep Representation Polynomial

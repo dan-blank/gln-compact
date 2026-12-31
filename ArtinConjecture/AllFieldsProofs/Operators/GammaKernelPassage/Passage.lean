@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.Operators.GammaKernelRetraction.PassageStatement
 import ArtinConjecture.SolubleLayers.ZetaCocycles.KroneckerCocycle.PadicKroneckerClass.HahnBanach
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 open Filter Topology
 
 namespace ArtinAllFieldsProofs.NullVectorPassage

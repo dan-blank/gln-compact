@@ -3,7 +3,6 @@ import AnabelianGeometry.CoveringTowers.Profinite.Cover
 import AnabelianGeometry.CoveringTowers.Steps
 import AnabelianGeometry.CoveringTowers.Surface.Covers
 
-set_option autoImplicit false
 
 noncomputable section
 

@@ -7,7 +7,6 @@ import ArtinConjecture.AllFieldsProofs.EveryField.ArcExistence.PointOrdinarity
 import ArtinConjecture.AllFieldsProofs.EveryField.ArcExistence.NewtonAlongLine
 import ArtinConjecture.AllFieldsProofs.EveryField.ArcExistence.SaturationWitness
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical Matrix PowerSeries
 namespace ArtinAllFieldsProofs.ArcExistence

@@ -222,7 +222,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology MeasureTheory
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IsobaricSumTheory.Dec3
 open LocalHarmonicAnalysis.FlathNumberField (AdeleRingProduct jG tG aT φK)

@@ -16,7 +16,6 @@ open scoped Classical
 open Polynomial
 open UnitarySimilitudeShimura (DoubleCosetFunctions subgroupFixedVectors rt hk HFn GLw KOs HeckeIndicator₂ EigV qw trOn)
 open HilbertGaloisRepresentation.StableSubspaces (IsStableUnder₃ CommuteOnSubmodule)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation.JointEigenvectors
 
@@ -222,7 +221,6 @@ open HilbertGaloisRepresentation.StableSubspaces (IsStableUnder₃ CommuteOnSubm
 open HilbertGaloisRepresentation.A (CMQuaternionData)
 open AdelicSymplecticBasics (Pl)
 open AutomorphyLiftingStatement (conjPlace cPl_cPl)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation.JointEigenvectors
 variable {d : CMQuaternionData} {s : Pl d.K} {A : InvolutiveAlgebraData d s} (t : A.Tr) {KH : Subgroup (H2 d s)} {K' : Subgroup (GLw s 2)}
@@ -479,7 +477,6 @@ open UnitarySimilitudeShimura (DoubleCosetFunctions subgroupFixedVectors rt hk H
 open HilbertGaloisRepresentation.StableSubspaces (IsStableUnder₃ CommuteOnSubmodule)
 open AdelicSymplecticBasics (Pl)
 open HilbertGaloisRepresentation.IsRamificationPair (IwahoriCosetSpace)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation.JointEigenvectors
 
@@ -631,7 +628,6 @@ open HilbertGaloisRepresentation.A (CMQuaternionData AdelicUnitaryGroupFacts)
 open AdelicSymplecticBasics (Pl)
 open AutomorphyLiftingStatement (conjPlace cPl_cPl)
 open HilbertGaloisRepresentation.IsRamificationPair (IwahoriCosetSpace eta zu)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation.JointEigenvectors
 
@@ -759,7 +755,6 @@ open AutomorphicRepresentationsGL (FiniteAdeles₄)
 open AdelicSymplecticBasics (Pl)
 open AutomorphyLiftingStatement (conjPlace cPl_cPl)
 open QuaternionJacquetLanglands (IsSplitPlaceEmbedding)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation.JointEigenvectors
 variable {d : CMQuaternionData} {s : Pl d.K} {A : InvolutiveAlgebraData d s} (t : A.Tr) {KH : Subgroup (H2 d s)} {K' : Subgroup (GLw s 2)}
@@ -904,7 +899,6 @@ open HilbertGaloisRepresentation.StableSubspaces (IsStableUnder₃ CommuteOnSubm
 open HilbertGaloisRepresentation.A (CMQuaternionData AdelicUnitaryGroupFacts)
 open AdelicSymplecticBasics (Pl)
 open HilbertGaloisRepresentation.IsRamificationPair (IwahoriCosetSpace eta)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation.JointEigenvectors
 

@@ -6,7 +6,6 @@ open scoped Classical ContDiff ComplexOrder
 noncomputable section
 namespace ArtinGaloisProofs.RayFormEdgeVectors
 open ArtinGalois.Z ArtinGalois.QuotientStokesForms ArtinGalois.RayForm
-set_option linter.unusedSectionVars false
 
 lemma slab_subset {K : Type} [Field K] [NumberField K] {N : ℕ} (X : Setup K N) (D : Set X.Z) : X.slab D ⊆ D :=
   fun _ hz => hz.1

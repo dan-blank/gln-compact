@@ -3,8 +3,6 @@ import Functoriality.SmallRank.GaloisRepresentations.Patching.ResidualData
 import Functoriality.SmallRank.GaloisRepresentations.PolarisedDeformations.FramedRing
 import Functoriality.SmallRank.GaloisRepresentations.PolarisedDeformations.UniversalFramedLift
 import Functoriality.SmallRank.GaloisRepresentations.PolarisedDeformations.UniversalDeformation
-section
-set_option linter.unusedSectionVars false
 namespace RankTwoModularityLifting
 section
 open scoped Matrix
@@ -240,9 +238,6 @@ theorem D.pts : D.Pts := fun l a _ E F L T ρb q N Q σ τ c hR hQ hσ hτ hTW =
 end LI
 end
 end RankTwoModularityLifting
-end
-section
-set_option linter.unusedSectionVars false
 namespace RankTwoModularityLifting
 section
 open scoped Matrix
@@ -470,9 +465,6 @@ theorem framed (hW : D.TWb) {F L : Fld} {T : Finset (Ideal Zb)} {ρb : Rep a (kl
 end LI.df2
 end
 end RankTwoModularityLifting
-end
-section
-set_option linter.unusedSectionVars false
 namespace RankTwoModularityLifting
 section
 open scoped Matrix
@@ -611,4 +603,3 @@ theorem LI.D.univ : D.Univ := fun _ _ _ _ _ _ _ _ _ _ Q hR hQ =>
   ⟨df2.univEx' D.tWb Q hR hQ, fun R r hU x n => _root_.PolarisedDeformation.df2.approx R _ (df2.maximalIdeal_le_span_traces_sup_sq₂ D.tWb hR hQ hU) x n⟩
 end
 end RankTwoModularityLifting
-end

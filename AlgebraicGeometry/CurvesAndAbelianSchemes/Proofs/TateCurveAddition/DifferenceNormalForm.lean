@@ -22,24 +22,19 @@ theorem psiCoeffFull_succ_eq_divisorSum : ∀ {K : Type u_1} [NontriviallyNormed
 namespace AddParams p2m_export "TateCurve.AddParams" "swap" end AddParams
 end TateCurve
 
-set_option autoImplicit false
 
-set_option linter.unusedSectionVars false
 
 namespace TateCurve
 p2m_open "TateCurve"
 
 variable {K : Type*} [NontriviallyNormedField K] {u v w : K}
 
-section ParamSymm
 
 theorem Fz_inv (a : ℤ) : Fz v⁻¹ a = Fz v a := by
   simp only [Fz, inv_zpow, ← zpow_neg, neg_neg]
   ring
 
-end ParamSymm
 
-section CrossLaws
 
 theorem Fz_mul_add_Fz_mul_inv (hu : u ≠ 0) (hv : v ≠ 0) (a : ℤ) :
     Fz (u * v) a + Fz (u * v⁻¹) a = Fz u a * Fz v a + 2 * Fz u a + 2 * Fz v a := by
@@ -65,9 +60,7 @@ theorem xCoeff_mul_add_xCoeff_mul_inv (hu : u ≠ 0) (hv : v ≠ 0) (n : ℕ) :
   refine Finset.sum_congr rfl fun d _ => ?_
   rw [xDivTerm_eq_mul_Fz, xDivTerm_eq_mul_Fz, ← mul_add, Fz_mul_add_Fz_mul_inv hu hv]
 
-end CrossLaws
 
-section DiffFactor
 
 theorem Fz_sub_Fz_factor_mul (hu : u ≠ 0) (hv : v ≠ 0) (d : ℕ) :
     Fz u (d : ℤ) - Fz v (d : ℤ) = (u ^ d - v ^ d) * (1 - ((u * v) ^ d)⁻¹) := by
@@ -78,9 +71,7 @@ theorem Fz_sub_Fz_factor_mul (hu : u ≠ 0) (hv : v ≠ 0) (d : ℕ) :
   field_simp
   ring
 
-end DiffFactor
 
-section CrossAbsorption
 
 theorem tateXTerm_mul_one_sub_pow_inv_mul_one_sub_pow_inv (hw0 : w ≠ 0) (hw1 : w ≠ 1) (a b : ℕ) :
     tateXTerm w * ((1 - (w ^ a)⁻¹) * (1 - (w ^ b)⁻¹))
@@ -120,20 +111,16 @@ theorem tateXTerm_mul_inv_mul_Fz_sub_mul_Fz_sub (hu : u ≠ 0) (hv : v ≠ 0) (h
   have h := tateXTerm_mul_mul_Fz_sub_mul_Fz_sub (v := v⁻¹) hu (inv_ne_zero hv) huv1 a b
   simpa [Fz_inv, inv_pow] using h
 
-end CrossAbsorption
 
 end TateCurve
 
-set_option autoImplicit false
 
-set_option linter.unusedSectionVars false
 
 namespace TateCurve
 p2m_open "TateCurve"
 
 variable {K : Type*} [NontriviallyNormedField K] {u v w : K}
 
-section BoundaryDiff
 
 theorem tateXTerm_sub_tateXTerm_eq (hu0 : u ≠ 0) (hv0 : v ≠ 0) (hu1 : u ≠ 1) (hv1 : v ≠ 1) :
     tateXTerm u - tateXTerm v = -((Fz u 1 - Fz v 1) * (tateXTerm u * tateXTerm v)) := by
@@ -151,9 +138,7 @@ theorem xCoeff_sub_xCoeff_divisorSum (u v : K) (M : ℕ) :
   rw [xDivTerm_eq_mul_Fz, xDivTerm_eq_mul_Fz]
   ring
 
-end BoundaryDiff
 
-section MixedCrossAbsorption
 
 theorem tateXTerm_mul_mul_tateXTerm_sub_mul_Fz_sub (hu0 : u ≠ 0) (hv0 : v ≠ 0) (hu1 : u ≠ 1)
     (hv1 : v ≠ 1) (huv1 : u * v ≠ 1) (d : ℕ) :
@@ -197,13 +182,10 @@ theorem tateXTerm_add_mul_tateXTerm_sub_mul_Fz_sub (hu0 : u ≠ 0) (hv0 : v ≠ 
   have h2 := tateXTerm_mul_inv_mul_tateXTerm_sub_mul_Fz_sub hu0 hv0 hu1 hv1 huvd d
   linear_combination h1 + h2
 
-end MixedCrossAbsorption
 
 end TateCurve
 
-set_option autoImplicit false
 
-set_option linter.unusedSectionVars false
 
 namespace TateCurve
 p2m_open "TateCurve"
@@ -211,7 +193,6 @@ p2m_open "TateCurve"
 variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
 variable {u v : K}
 
-section CauchyAlgebra
 
 theorem cauchyMul_comm (c d : ℕ → K) (N : ℕ) : cauchyMul c d N = cauchyMul d c N := by
   rw [cauchyMul, cauchyMul,
@@ -255,9 +236,7 @@ theorem cauchyMul_eq_head_add_sum_Icc (c d : ℕ → K) (N : ℕ) :
   have h0 : (0 : ℕ) ∉ Finset.Icc 1 N := by simp
   rw [cauchyMul_eq_sum_range, hset, Finset.sum_insert h0, Nat.sub_zero]
 
-end CauchyAlgebra
 
-section TripleSplit
 theorem cauchyMul_triple_eq_boundary_add_int (c d e : ℕ → K) {N : ℕ} (hN : 0 < N) :
     cauchyMul c (cauchyMul d e) N
       = c 0 * d 0 * e N + c 0 * e 0 * d N + d 0 * e 0 * c N
@@ -280,9 +259,7 @@ theorem cauchyMul_triple_eq_boundary_add_int (c d e : ℕ → K) {N : ℕ} (hN :
     cauchyMul_eq_boundary_add_int d e hN, cauchyMul_zero]
   ring
 
-end TripleSplit
 
-section Grouping
 
 theorem addDefectSumCoeff_eq_grouped (u v : K) {M : ℕ} (hM : 0 < M) :
     addDefectSumCoeff u v M
@@ -342,9 +319,7 @@ theorem addDefectSumCoeff_eq_grouped (u v : K) {M : ℕ} (hM : 0 < M) :
   linear_combination (-1 : K) * hcollM - hcollD + hheadM + hheadD
     + (tateXTerm (u * v) + tateXTerm (u * v⁻¹)) * hinner + hmerge
 
-end Grouping
 
-section FullSplit
 
 theorem addDefectSumCoeff_eq_boundary_add_int (u v : K) {M : ℕ} (hM : 0 < M) :
     addDefectSumCoeff u v M
@@ -419,7 +394,6 @@ theorem addDefectSumCoeff_eq_boundary_add_int (u v : K) {M : ℕ} (hM : 0 < M) :
   rw [addDefectSumCoeff_eq_grouped u v hM, hcross]
   linear_combination (-2 : K) * htri1 - 2 * htri2 - hPQ - 2 * hA4P - 2 * hA4Q
 
-end FullSplit
 
 end TateCurve
 p2m_reactivate "FermatProofs.TateDifferenceNormalForm.TateCurve"
@@ -1152,9 +1126,7 @@ p2m_reactivate "FermatProofs.TateDifferenceNormalForm.TateCurve"
 end TateCurve
 p2m_reactivate "FermatProofs.TateDifferenceNormalForm.TateCurve"
 
-set_option autoImplicit false
 
-set_option linter.unusedSectionVars false
 
 open scoped NNReal
 
@@ -1164,16 +1136,13 @@ p2m_open "TateCurve"
 variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
 variable {u v w : K}
 
-section TatePsiTerm
 theorem psiCoeffFull_zero_eq_tatePsiFunction : psiCoeffFull u 0 = tatePsiFunction u := by
   rw [psiCoeffFull_zero, tatePsiFunction]
 
-end TatePsiTerm
 p2m_reactivate "FermatProofs.TateDifferenceNormalForm.TateCurve"
 
 p2m_reactivate "FermatProofs.TateDifferenceNormalForm.TateCurve"
 
-section InteriorConversion
 
 theorem xCoeff_mul_sub_xCoeff_mul_inv (hu : u ≠ 0) (hv : v ≠ 0) (n : ℕ) :
     xCoeff (u * v) n - xCoeff (u * v⁻¹) n
@@ -1187,10 +1156,8 @@ theorem psiCoeffFull_succ_eq_sum_divisors_Gz (N : ℕ) :
   rw [psiCoeffFull_succ_eq_divisorSum]
   exact Finset.sum_congr rfl fun d _ => by rw [zpowSubInv_natCast]
 
-end InteriorConversion
 p2m_reactivate "FermatProofs.TateDifferenceNormalForm.TateCurve"
 
-section CrossMinus
 
 theorem tateXTerm_sub_mul_Fz_sub_mul_Fz_sub (hu : u ≠ 0) (hv : v ≠ 0) (huvm : u * v ≠ 1)
     (huvd : u * v⁻¹ ≠ 1) (a b : ℕ) :
@@ -1207,15 +1174,12 @@ theorem tateXTerm_sub_mul_Fz_sub_mul_Fz_sub (hu : u ≠ 0) (hv : v ≠ 0) (huvm 
   have h2 := tateXTerm_mul_inv_mul_Fz_sub_mul_Fz_sub hu hv huvd a b
   linear_combination h1 - h2
 
-end CrossMinus
 p2m_reactivate "FermatProofs.TateDifferenceNormalForm.TateCurve"
 
 end TateCurve
 p2m_reactivate "FermatProofs.TateDifferenceNormalForm.TateCurve"
 
-set_option autoImplicit false
 
-set_option linter.unusedSectionVars false
 
 namespace TateCurve
 p2m_open "TateCurve"
@@ -1223,7 +1187,6 @@ p2m_open "TateCurve"
 variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
 variable {u v : K}
 
-section Grouping
 
 theorem addDefectDiffCoeff_eq_grouped (u v : K) {M : ℕ} (hM : 0 < M) :
     addDefectDiffCoeff u v M
@@ -1278,10 +1241,8 @@ theorem addDefectDiffCoeff_eq_grouped (u v : K) {M : ℕ} (hM : 0 < M) :
   linear_combination (-1 : K) * hcollM + hcollD + hheadM - hheadD
     + (tateXTerm (u * v) - tateXTerm (u * v⁻¹)) * hinner + hmerge
 
-end Grouping
 p2m_reactivate "FermatProofs.TateDifferenceNormalForm.TateCurve"
 
-section FullSplit
 
 theorem addDefectDiffCoeff_eq_boundary_add_int (u v : K) {M : ℕ} (hM : 0 < M) :
     addDefectDiffCoeff u v M
@@ -1339,10 +1300,8 @@ theorem addDefectDiffCoeff_eq_boundary_add_int (u v : K) {M : ℕ} (hM : 0 < M) 
       psiCoeffFull_zero_eq_tatePsiFunction]
   linear_combination addDefectDiffCoeff_eq_grouped u v hM + hcross + hpsi
 
-end FullSplit
 p2m_reactivate "FermatProofs.TateDifferenceNormalForm.TateCurve"
 
-section CrossPairGExpansion
 
 private noncomputable def crossGFamOne_BDiffNormalForm (u₀ v₀ : K) (a c i i' : ℕ) : K :=
   u₀ ^ (i + i' + 1)
@@ -1576,10 +1535,8 @@ theorem tateXTerm_sub_mul_Fz_sub_mul_Fz_sub_expansion (hu : u ≠ 0) (hv : v ≠
   rw [tateXTerm_sub_mul_Fz_sub_mul_Fz_sub hu hv huvm huvd a c]
   exact crossPairG_expansion hu hv a c
 
-end CrossPairGExpansion
 p2m_reactivate "FermatProofs.TateDifferenceNormalForm.TateCurve"
 
-section TateNormalForm
 
 theorem psiCoeffFull_eq_sum_divisors_Gz_of_pos (w : K) {N : ℕ} (hN : 0 < N) :
     psiCoeffFull w N = ∑ d ∈ N.divisors, (d : K) ^ 2 * Gz w (d : ℤ) := by
@@ -1681,15 +1638,12 @@ theorem addDefectDiffCoeff_eq_absorbed (hu : u ≠ 0) (hv : v ≠ 0)
   simp only [svComplex]
   linear_combination hsplit + hcross + h4 + (tateXTerm u - tateXTerm v) ^ 2 * h3
 
-end TateNormalForm
 p2m_reactivate "FermatProofs.TateDifferenceNormalForm.TateCurve"
 
 end TateCurve
 p2m_reactivate "FermatProofs.TateDifferenceNormalForm.TateCurve"
 
-set_option autoImplicit false
 
-set_option linter.unusedSectionVars false
 
 namespace TateCurve
 p2m_open "TateCurve"
@@ -1697,7 +1651,6 @@ p2m_open "TateCurve"
 variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
 variable {u v : K}
 
-section SameVarReduction
 
 theorem tateXTerm_sq_mul_Gz_one (hu0 : u ≠ 0) (hu1 : u ≠ 1) :
     tateXTerm u ^ 2 * Gz u 1 = -tatePsiFunction u := by
@@ -1741,10 +1694,8 @@ theorem tateXTerm_sq_mul_Gz_add_tatePsiTerm (hu0 : u ≠ 0) (hu1 : u ≠ 1) (d :
   have hN2 := tateXTerm_mul_Gz_sub_mul_Gz_one hu0 hu1 d
   linear_combination (d : K) * hN1 + tateXTerm u * hN2
 
-end SameVarReduction
 p2m_reactivate "FermatProofs.TateDifferenceNormalForm.TateCurve"
 
-section CrossInteriorFlattening
 
 theorem evenLaurent_mul_evenLaurent_mul_oddLaurent (hu : u ≠ 0) (a b c : ℤ) :
     Fz u a * Fz u b * Gz u c
@@ -1810,15 +1761,12 @@ theorem crossInterior_block_eq_rows (hu : u ≠ 0) (hv : v ≠ 0) (M : ℕ) :
   have h := oddLaurent_mul_oddLaurent_mul_evenLaurent_sub_expand hu hv (d : ℤ) (e : ℤ) (f : ℤ)
   linear_combination ((d : K) * (e : K) * (f : K)) * h
 
-end CrossInteriorFlattening
 p2m_reactivate "FermatProofs.TateDifferenceNormalForm.TateCurve"
 
 end TateCurve
 p2m_reactivate "FermatProofs.TateDifferenceNormalForm.TateCurve"
 
-set_option autoImplicit false
 
-set_option linter.unusedSectionVars false
 
 namespace TateCurve
 p2m_open "TateCurve"
@@ -1826,7 +1774,6 @@ p2m_open "TateCurve"
 variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
 variable {u v : K}
 
-section TateSeriesLemmas
 
 theorem tateXTerm_mul_Gz_split (hu0 : u ≠ 0) (hu1 : u ≠ 1) (e : ℕ) :
     tateXTerm u * Gz u (e : ℤ)
@@ -1845,10 +1792,8 @@ theorem tateXTerm_mul_Gz_one_mul_tent [CharZero K] (hu0 : u ≠ 0) (hu1 : u ≠ 
     have h := tateXTerm_mul_Fz_eq_tent hu0 hu1 m
     linear_combination ((k - m : ℕ) : K) * Gz u 1 * h
 
-end TateSeriesLemmas
 p2m_reactivate "FermatProofs.TateDifferenceNormalForm.TateCurve"
 
-section CheckpointBlocks
 
 theorem xCoeff_sub_xCoeff_eq_divisorSum (u v : K) (n : ℕ) :
     xCoeff u n - xCoeff v n
@@ -1903,10 +1848,8 @@ theorem orderThree_pairing (hu0 : u ≠ 0) (hu1 : u ≠ 1) (v : K) {M : ℕ} (hM
   have h := tateXTerm_sq_mul_Gz_add_tatePsiTerm hu0 hu1 d
   linear_combination ((d : K) * Gz v (d : ℤ)) * h
 
-end CheckpointBlocks
 p2m_reactivate "FermatProofs.TateDifferenceNormalForm.TateCurve"
 
-section SimplePoleCheckpoint
 
 theorem svComplex_eq_simplePoleForm (hu0 : u ≠ 0) (hu1 : u ≠ 1) (hv0 : v ≠ 0) (hv1 : v ≠ 1)
     {M : ℕ} (hM : 0 < M) :
@@ -1977,15 +1920,12 @@ theorem svComplex_eq_simplePoleForm (hu0 : u ≠ 0) (hu1 : u ≠ 1) (hv0 : v ≠
   rw [hsplit]
   linear_combination hB4 + hOu + hOv'
 
-end SimplePoleCheckpoint
 p2m_reactivate "FermatProofs.TateDifferenceNormalForm.TateCurve"
 
 end TateCurve
 p2m_reactivate "FermatProofs.TateDifferenceNormalForm.TateCurve"
 
-set_option autoImplicit false
 
-set_option linter.unusedSectionVars false
 
 namespace TateCurve
 p2m_open "TateCurve"
@@ -1993,7 +1933,6 @@ p2m_open "TateCurve"
 variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
 variable {u v : K}
 
-section Collection
 
 theorem oddLaurent_one_mul_tent_eq_sum (w : K) (hw0 : w ≠ 0) (e : ℕ) :
     Gz w 1 * tent w e = 2 * ∑ j ∈ Finset.Ico 1 e, Gz w (j : ℤ) + Gz w (e : ℤ) := by
@@ -2113,10 +2052,8 @@ theorem sum_pred_mul_oddLaurent_sub_eq_oddLaurent_one_mul_tent (w : K) (hw0 : w 
   have h₃ : e - 1 - (e - 1 - i) = i := by omega
   rw [h₁, h₂, h₃]
 
-end Collection
 p2m_reactivate "FermatProofs.TateDifferenceNormalForm.TateCurve"
 
-section WFamily
 
 private theorem tateXTerm_mul_Gz_succ (hu0 : u ≠ 0) (hu1 : u ≠ 1) (i : ℕ) :
     tateXTerm u * Gz u ((i + 1 : ℕ) : ℤ)
@@ -2269,7 +2206,6 @@ theorem tateXTerm_sub_mul_tateXTerm_sub_mul_Fz_sub_eq_carrier_split [CharZero K]
   linear_combination (tateXTerm v * Gz v 1) * tateXTerm_mul_Gz_one_mul_tent hu0 hu1 e
     + (tateXTerm u * Gz u 1) * tateXTerm_mul_Gz_one_mul_tent hv0 hv1 e
 
-end WFamily
 p2m_reactivate "FermatProofs.TateDifferenceNormalForm.TateCurve"
 
 end TateCurve

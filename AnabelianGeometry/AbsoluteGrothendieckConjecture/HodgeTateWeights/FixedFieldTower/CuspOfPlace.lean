@@ -20,7 +20,6 @@ theorem not_liesOverInfty_of_valuation_lt_one (V : Place (Qb p) M) {a : Qb p} (h
   rw [not_lt, V.1.valuation_le_one_iff, h2]
   exact V.1.add_mem _ _ h1 (V.2.1 a)
 
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in

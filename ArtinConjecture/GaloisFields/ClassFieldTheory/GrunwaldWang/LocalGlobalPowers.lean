@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.ClassFieldTheory.GrunwaldWang.PowerResidue
 import ArtinConjecture.GaloisFields.ClassFieldTheory.GrunwaldWang.SUnitsModPowers
 import ArtinConjecture.GaloisFields.ClassFieldTheory.GrunwaldWang.NonPowerModPrimes
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 open NumberField IsDedekindDomain
 open scoped Classical
 noncomputable section

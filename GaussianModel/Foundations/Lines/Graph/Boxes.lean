@@ -1,6 +1,5 @@
 import GaussianModel.Foundations.Lines.Graph.Summands
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace GaussianFoundations.Lines.Grading
 open Filter Topology ENNReal MeasureTheory Set

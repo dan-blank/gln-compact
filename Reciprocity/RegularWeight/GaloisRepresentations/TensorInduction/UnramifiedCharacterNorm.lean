@@ -259,7 +259,6 @@ theorem zpow_sum' {ι : Type} (a : F) (ha : a ≠ 0) (n : ι → ℤ) (S : Finse
 end SemistableCompatibility.TensorMatrix
 end
 end
-section
 
 namespace SemistableCompatibility.OddDigitLabels
 
@@ -377,7 +376,6 @@ theorem sum_nodup {A B : Multiset ℤ} {s : ℕ} (hA : A.Nodup) (hB : B.Nodup)
   exact hab (by rw [hc0] at this; linarith)
 
 end SemistableCompatibility.OddDigitLabels
-end
 section
 
 open scoped Matrix Pointwise Classical

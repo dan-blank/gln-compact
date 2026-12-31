@@ -2,7 +2,6 @@ import ArtinConjecture.SolubleLayers.LinearMethod.KuriharaNumbers.Main
 noncomputable section
 namespace ArtinSoluble.L.KuriharaNumbers.Sym
 open Function PowerSeries
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [Fact p.Prime] {B : Base p} {L : LimitField p} [B.Over L.toSubgroup]
   {Λ R ι G : Type} [CommRing Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [PComplete p Λ] [CommRing R]
   [Fintype ι] [DecidableEq ι] [IsAdicComplete (IsLocalRing.maximalIdeal Λ) Λ] [CommGroup G]

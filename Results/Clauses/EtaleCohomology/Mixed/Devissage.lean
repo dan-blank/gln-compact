@@ -1,7 +1,6 @@
 import Results.Clauses.EtaleCohomology.Mixed.DevissageStatement
 import Results.Clauses.EtaleCohomology.SmoothProper.Dimension
 
-set_option autoImplicit false
 
 noncomputable section
 

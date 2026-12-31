@@ -2,7 +2,6 @@ import Mathlib.Analysis.Complex.Basic
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArthurParameters.Soergel
 open ComplexOrder Module

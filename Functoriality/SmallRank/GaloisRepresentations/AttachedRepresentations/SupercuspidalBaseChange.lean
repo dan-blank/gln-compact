@@ -25,7 +25,6 @@ open LocalHarmonicAnalysis.LinkedSegments (Cl supp Cu dm)
 noncomputable section
 namespace PolarisedDeformation
 namespace ka
-set_option linter.unusedSectionVars false
 variable {n : ℕ}
 
 lemma eta_split {K K' : Fld} [NumberField K] {χ : Gal K →* ℂˣ} {η : AutomorphicRepresentationsGL.Hecke K} (fd' : FiniteDimensional ℚ K')
@@ -129,7 +128,6 @@ open AutomorphicRepresentationsGL (Cusp)
 
 noncomputable section
 namespace PolarisedDeformation.ka
-set_option linter.unusedSectionVars false
 variable {l : ℕ} [Fact l.Prime] {n : ℕ}
 
 lemma hasFr_conj {K k : Fld} [FiniteDimensional ℚ k] {ι : Ql l ≃+* ℂ} {T : Rep n (Ql l)} (hT : IsHom (Gal K) T)
@@ -201,7 +199,6 @@ open AutomorphicRepresentationsGL (Cusp)
 
 noncomputable section
 namespace PolarisedDeformation.ka
-set_option linter.unusedSectionVars false
 variable {n : ℕ}
 
 lemma rank_eq2 (gl : BaseChangeAndInduction.Glob) {K K' : Fld} [NumberField K] [NumberField K'] (hK : K ≤ K') (a : AutomorphicTensorProduct.CF K)
@@ -241,7 +238,6 @@ open AutomorphicRepresentationsGL (Cusp)
 
 noncomputable section
 namespace PolarisedDeformation.ka
-set_option linter.unusedSectionVars false
 variable {n : ℕ}
 
 lemma chi_pow {d : ℕ} {K K' : Fld} [NumberField K] [NumberField K'] {s : G} {σ : K' ≃+* K'} {η : AutomorphicRepresentationsGL.Hecke K}
@@ -323,7 +319,6 @@ open AutomorphicRepresentationsGL (Cusp)
 
 noncomputable section
 namespace PolarisedDeformation.ka
-set_option linter.unusedSectionVars false
 variable {n : ℕ}
 
 theorem range_weight_supercuspidal_of_baseChange (hUp : K.Up) (hLS : BaseChangeAndInduction.WeakLiftSplitExactness) {d : ℕ} {K K' : Fld} [NumberField K] [NumberField K'] [IsCMField K]
@@ -372,7 +367,6 @@ open AutomorphicRepresentationsGL (Cusp)
 
 noncomputable section
 namespace PolarisedDeformation.ka
-set_option linter.unusedSectionVars false
 variable {l : ℕ} [Fact l.Prime] {n : ℕ}
 
 def epsA (l : ℕ) [Fact l.Prime] (a : ℤ) (g : G) : (Ol l)ˣ := WeilDeligneTheory.A.integralCyclotomicCharacter₂ l g ^ a
@@ -487,7 +481,6 @@ open AutomorphicRepresentationsGL (Cusp)
 
 noncomputable section
 namespace PolarisedDeformation.ka
-set_option linter.unusedSectionVars false
 variable {l : ℕ} [Fact l.Prime] {n : ℕ}
 
 lemma loc_pow {K : Fld} [NumberField K] (η : AutomorphicRepresentationsGL.Hecke K) (k : ℤ) (v : AutomorphicTensorProduct.Pl K) (x) :
@@ -570,7 +563,6 @@ open AutomorphicRepresentationsGL (Cusp)
 
 noncomputable section
 namespace PolarisedDeformation.ka
-set_option linter.unusedSectionVars false
 variable {l : ℕ} [Fact l.Prime] {n : ℕ}
 
 lemma exists_conj : ∃ c : G, GreenbergWilesCohomology.Conj c := by
@@ -696,7 +688,6 @@ open AutomorphicRepresentationsGL (Cusp)
 
 noncomputable section
 namespace PolarisedDeformation.ka
-set_option linter.unusedSectionVars false
 variable {l : ℕ} [Fact l.Prime] {n : ℕ}
 
 lemma isRep_tw {H : Subgroup G} {R : Rep n (Ol l)} (r : IsRep H R) (a : ℤ) : IsRep H (TensorProductLifting.tw R (epsA l a)) := by

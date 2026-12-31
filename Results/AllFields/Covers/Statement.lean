@@ -2,7 +2,6 @@ import Results.Clauses.GaloisRepresentations.Covers.EveryPlaceStatement
 import Results.Clauses.AutomorphicForms.AbstractNumberField.Statement
 import Results.Clauses.GaloisRepresentations.IsobaricSums.Defs
 
-set_option autoImplicit false
 
 open NumberField Filter Matrix Complex
 open scoped Classical Kronecker

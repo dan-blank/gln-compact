@@ -13,8 +13,6 @@ open IwahoriModel (Rank)
 open scoped NumberField Matrix Topology Classical Matrix.Norms.Operator ComplexOrder
 open NumberField Matrix
 open UnitaryBaseChange UnitaryBaseChange.IndefiniteUnitarySymmetricSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.IntegralHermitianFactorization
 variable [Rank]
@@ -158,8 +156,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (EvenUnitaryIndex EvenFormMatrix)
 open LocalHarmonicAnalysis.FlathNumberField (AdeleRingProduct ArchimedeanCompletionProduct eC)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.IntegralHermitianFactorization
 variable [Rank]
@@ -260,8 +256,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (EvenUnitaryIndex EvenFormMatrix)
 open LocalHarmonicAnalysis.FlathNumberField (AdeleRingProduct ArchimedeanCompletionProduct eC φK)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.IntegralHermitianFactorization
 variable [Rank]
@@ -359,8 +353,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (EvenUnitaryIndex EvenFormMatrix)
 open LocalHarmonicAnalysis.FlathNumberField (AdeleRingProduct ArchimedeanCompletionProduct eC φK)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.IntegralHermitianFactorization
 variable [Rank]
@@ -458,8 +450,6 @@ open IwahoriModel (Rank)
 open scoped NumberField TensorProduct Matrix Topology Classical ENNReal NNReal Matrix.Norms.Operator
 open NumberField Matrix
 open UnitaryBaseChange UnitaryBaseChange.IndefiniteUnitarySymmetricSpace UnitaryBaseChange.Wt UnitaryWhittaker
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.IntegralHermitianFactorization
 variable [Rank]
@@ -538,8 +528,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (EvenUnitaryIndex EvenFormMatrix)
 open LocalHarmonicAnalysis.FlathNumberField (AdeleRingProduct ArchimedeanCompletionProduct eC)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace IntegralHermitianFactorization
@@ -621,8 +609,6 @@ open scoped NumberField TensorProduct Matrix Topology Classical Matrix.Norms.Ope
 open NumberField MeasureTheory Filter Matrix
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange LocallySymmetricDeRham LocallySymmetricDeRham.BlockTriangularGrading
 open IwahoriModel (Rank)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.UnitaryWeightGrading
 variable [Rank] {E : CharactersWithLocalConditions.Fld} [NumberField E] [IsCMField E] {l : UnitaryWeight E} (u : UnitaryGroupDatum l)
@@ -710,8 +696,6 @@ open scoped NumberField TensorProduct Matrix Topology Classical Matrix.Norms.Ope
 open NumberField MeasureTheory Filter Matrix
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange LocallySymmetricDeRham LocallySymmetricDeRham.BlockTriangularGrading
 open IwahoriModel (Rank)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.UnitaryWeightGrading
 variable [Rank] {E : CharactersWithLocalConditions.Fld} [NumberField E] [IsCMField E] {l : UnitaryWeight E} (u : UnitaryGroupDatum l)
@@ -802,8 +786,6 @@ open scoped NumberField TensorProduct Matrix Topology Classical Matrix.Norms.Ope
 open NumberField MeasureTheory Filter Matrix
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange LocallySymmetricDeRham LocallySymmetricDeRham.BlockTriangularGrading
 open IwahoriModel (Rank)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.UnitaryWeightGrading
 variable [Rank] {E : CharactersWithLocalConditions.Fld} [NumberField E] [IsCMField E] {l : UnitaryWeight E} (u : UnitaryGroupDatum l)

@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.ThetaFormalGroup.Restriction
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.ThetaFormalGroup.Smooth
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Two.Model

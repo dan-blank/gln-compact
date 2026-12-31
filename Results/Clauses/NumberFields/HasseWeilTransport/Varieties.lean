@@ -2,7 +2,6 @@ import Results.Clauses.NumberFields.HasseWeilTransport.Steps
 import Results.Clauses.NumberFields.HasseWeilTransport.Schemes
 import Results.Clauses.NumberFields.HasseWeilTransport.LocalRings
 
-set_option autoImplicit false
 
 open NumberField IsDedekindDomain AlgebraicGeometry CategoryTheory ReciprocityAllWeights.EtaleCohomologyOfVarieties
 

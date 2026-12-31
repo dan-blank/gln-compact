@@ -4,7 +4,6 @@ import Mathlib.AlgebraicGeometry.Geometrically.Integral
 import Mathlib.AlgebraicGeometry.Fiber
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.MappingProperty
 
-set_option autoImplicit false
 
 noncomputable section
 

@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.ThetaFormalGroup.Basic
 import AnabelianGeometry.ProPReciprocityLaw.Family.Varieties.ConjugationOnTorusPoints
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Two.Model
 open Matrix ProP.Family Varieties.Points

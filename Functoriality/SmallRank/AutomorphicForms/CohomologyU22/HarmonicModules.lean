@@ -9,8 +9,6 @@ open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open ArithmeticGroupCohomology (UUa UUq unitaryRationalToAdelic unitaryComponent IsUnitaryLocalEmbedding unitaryProductLevel₃ IsLev)
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange UnitaryBaseChange.UnitaryDescentAscent UnitaryTraceFormula UnitaryTraceFormula.FiniteRankTraceDecomposition OrbitalEulerProduct
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace HarmonicModuleDecomposition
@@ -333,8 +331,6 @@ open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open ArithmeticGroupCohomology (UUa UUq unitaryRationalToAdelic unitaryComponent IsUnitaryLocalEmbedding unitaryProductLevel₃ IsLev)
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange UnitaryBaseChange.UnitaryDescentAscent UnitaryTraceFormula
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace HarmonicModuleDecomposition

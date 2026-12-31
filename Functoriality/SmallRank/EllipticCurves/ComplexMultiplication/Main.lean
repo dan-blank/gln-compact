@@ -623,8 +623,6 @@ end
 section
 open NumberField IsDedekindDomain Filter Topology
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EllipticTateModule.UnitaryHeckeCharacterCM.OppositeSignHeckeChars
 open AutomorphicRepresentationsGL CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory
@@ -730,8 +728,6 @@ end
 section
 open NumberField IsDedekindDomain Filter Topology
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EllipticTateModule.UnitaryHeckeCharacterCM.OppositeSignHeckeChars
 open AutomorphicRepresentationsGL RankinSelbergTheory.HeckeCharacterWeights₂
@@ -1182,7 +1178,6 @@ theorem main (hP : RankinSelbergTheory.Part) (hG : BaseChangeAndInduction.Glob) 
 end EllipticTateModule.CMCurveEulerFactors
 end
 end
-section
 noncomputable section
 namespace EllipticTateModule
 
@@ -1190,5 +1185,4 @@ theorem UnitaryHeckeCharacterCM.partialLFunction_entire (hP : RankinSelbergTheor
   CMCurveEulerFactors.main hP hG S A hu hd hs
 
 end EllipticTateModule
-end
 end

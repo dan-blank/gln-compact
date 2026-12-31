@@ -1,6 +1,4 @@
 import Functoriality.SmallRank.GaloisRepresentations.TaylorWilesSystems.ResidualStatement
-section
-set_option linter.unusedSectionVars false
 namespace AutomorphyLifting.E
 section
 open scoped Matrix Classical NumberField TensorProduct
@@ -204,9 +202,6 @@ end
 end LR.ResidualHeckeModules.ResidualTaylorWilesLattices
 end
 end AutomorphyLifting.E
-end
-section
-set_option linter.unusedSectionVars false
 namespace AutomorphyLifting.E
 section
 open scoped Matrix Classical NumberField TensorProduct
@@ -428,4 +423,3 @@ end
 end LR.ResidualHeckeModules.ResidualTaylorWilesLattices
 end
 end AutomorphyLifting.E
-end

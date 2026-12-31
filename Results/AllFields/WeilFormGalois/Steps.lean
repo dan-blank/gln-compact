@@ -1,7 +1,6 @@
 import Results.AllFields.WeilFormGalois.Statement
 import Results.AllFields.WeilFormLifts.Steps
 
-set_option autoImplicit false
 
 open NumberField Filter Matrix Complex
 open scoped ComplexConjugate

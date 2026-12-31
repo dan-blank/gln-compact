@@ -2,7 +2,6 @@ import AnabelianGeometry.ReciprocityLaw.Complements.Curves
 import AnabelianGeometry.ProPReciprocityLaw.Descent.LocalCurve
 import AnabelianGeometry.ProPReciprocityLaw.Eigenforms.SmoothCase.FunctionFieldStatements
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Eigenforms.Smooth
 open CategoryTheory AlgebraicGeometry Filter AnabelianReciprocityLaw AnabelianReciprocityLaw.Schemes AnabelianReciprocityLaw.Schemes.Join Descent

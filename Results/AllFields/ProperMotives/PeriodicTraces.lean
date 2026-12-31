@@ -6,7 +6,6 @@ import Results.Clauses.Motives.Projectors.SpreadingFiniteness
 import Results.Clauses.Motives.Projectors.SpreadingCorrespondence
 import Results.Clauses.Motives.Correspondences.WeightsSeparateDegrees
 
-set_option autoImplicit false
 
 noncomputable section
 

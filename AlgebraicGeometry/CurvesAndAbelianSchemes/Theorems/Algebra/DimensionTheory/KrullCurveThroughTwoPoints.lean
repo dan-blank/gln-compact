@@ -1,8 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Ideals.GenericFibreIrreducible
-section
 namespace FermatProofs.S_IntermediateField_mem_adjoin_sum_mul_of_isSeparable_of_algebraicIndependent
 
-set_option autoImplicit false
 
 open Polynomial
 
@@ -952,10 +950,8 @@ theorem solution
   BertiniForFieldExtensions.fieldBertini hfg hsc g c x hx hind θ hθ
 end S_IntermediateField_mem_adjoin_sum_mul_of_isSeparable_of_algebraicIndependent
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u v
 
@@ -973,10 +969,8 @@ theorem IntermediateField.mem_adjoin_sum_mul_of_isSeparable_of_algebraicIndepend
       (IntermediateField.adjoin k (Set.range x ∪ {∑ i, algebraMap K _ (g i) * x i})) θ) :
     θ ∈ IntermediateField.adjoin k (Set.range x ∪ {∑ i, algebraMap K _ (g i) * x i}) := by p2m_exact_reverting @_root_.FermatProofs.S_IntermediateField_mem_adjoin_sum_mul_of_isSeparable_of_algebraicIndependent.solution
 end
-section
 namespace FermatProofs.S_Ideal_exists_mem_and_mem_and_radical_span_singleton_isPrime
 
-set_option autoImplicit false
 
 universe u v
 
@@ -1819,10 +1813,8 @@ theorem solution
   IrreducibleHypersurfaceSection.irredHyp k hA m₀ m₁ hne
 end S_Ideal_exists_mem_and_mem_and_radical_span_singleton_isPrime
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u v
 
@@ -1832,10 +1824,8 @@ theorem Ideal.exists_mem_and_mem_and_radical_span_singleton_isPrime
     (m₀ m₁ : Ideal A) [m₀.IsMaximal] [m₁.IsMaximal] (hne : m₀ ≠ m₁) :
     ∃ f : A, f ∈ m₀ ∧ f ∈ m₁ ∧ f ≠ 0 ∧ (Ideal.span {f}).radical.IsPrime := by p2m_exact_reverting @_root_.FermatProofs.S_Ideal_exists_mem_and_mem_and_radical_span_singleton_isPrime.solution
 end
-section
 namespace FermatProofs.S_Ideal_exists_isPrime_le_and_le_and_ringKrullDim_quotient_eq_one
 
-set_option autoImplicit false
 
 universe u v
 
@@ -2090,10 +2080,8 @@ theorem solution
   exact BertiniPrimeDimensionOneThroughPoints.main k n hn h1 m₀ m₁
 end S_Ideal_exists_isPrime_le_and_le_and_ringKrullDim_quotient_eq_one
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u v
 

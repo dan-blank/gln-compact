@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.PadicGroups.WhittakerInversion.IndicatorSupport
 import ForMathlib.Compatibility.MemLp
 set_option autoImplicit false
-set_option linter.all false
 open MeasureTheory Matrix Metric SymplecticTransfer Filter
 open scoped ENNReal Topology ComplexConjugate
 noncomputable section

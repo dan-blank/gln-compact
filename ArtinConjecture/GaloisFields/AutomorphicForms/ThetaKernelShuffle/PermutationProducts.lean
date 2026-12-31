@@ -6,7 +6,6 @@ import Mathlib.Algebra.BigOperators.Ring.Finset
 set_option autoImplicit false
 open scoped Classical
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinGaloisProofs.OmegaSignIdentity
 open Equiv
 

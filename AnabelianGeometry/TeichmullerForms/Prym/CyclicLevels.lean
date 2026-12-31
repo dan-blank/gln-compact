@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Prym.Characters
 import AnabelianGeometry.TeichmullerForms.Moduli.Generic
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Prym

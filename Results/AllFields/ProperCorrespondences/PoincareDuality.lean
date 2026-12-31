@@ -8,7 +8,6 @@ import Results.Clauses.EtaleCohomology.Mixed.RelativeCohomologyFunctoriality
 import Results.Clauses.EtaleCohomology.Mixed.Semipurity
 import Results.Clauses.EtaleCohomology.Mixed.BaseChange
 
-set_option autoImplicit false
 
 noncomputable section
 

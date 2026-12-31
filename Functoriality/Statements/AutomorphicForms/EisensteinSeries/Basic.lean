@@ -2,7 +2,6 @@ import Functoriality.Statements.AutomorphicForms.EisensteinSeries.Statement
 section
 open NumberField Matrix Filter Topology
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace IsobaricSumTheory.Bas
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk
@@ -146,7 +145,6 @@ end
 section
 open NumberField Matrix Filter Topology
 open scoped Classical Matrix.Norms.Operator
-set_option linter.unusedVariables false
 noncomputable section
 namespace IsobaricSumTheory.Bas
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk
@@ -212,7 +210,6 @@ theorem height_mul_archimedean_le (g : G K n) : ∃ (C : ℝ) (N : ℕ), ∀ h :
 end IsobaricSumTheory.Bas
 end
 end
-section
 noncomputable section
 namespace IsobaricSumTheory
 theorem bas_main : IsobaricSumTheory.Bas := by
@@ -222,5 +219,4 @@ theorem bas_main : IsobaricSumTheory.Bas := by
     fun j x y => IsobaricSumTheory.Bas.adelicUnipotent_add x y, IsobaricSumTheory.Bas.continuous_adelicUnipotent, IsobaricSumTheory.Bas.isCompact_adelicMaximalCompact₆, fun g => IsobaricSumTheory.Bas.mem_KA_iff_jG_mem, IsobaricSumTheory.Bas.height_cont,
     fun g => ⟨IsobaricSumTheory.Bas.one_le_adelicHeight g, IsobaricSumTheory.Bas.adelicHeight_inv g⟩, IsobaricSumTheory.Bas.adelicHeight_mul_le, IsobaricSumTheory.Bas.abs_logAbsDet_le_log_height, IsobaricSumTheory.Bas.height_mul_archimedean_le⟩
 end IsobaricSumTheory
-end
 end

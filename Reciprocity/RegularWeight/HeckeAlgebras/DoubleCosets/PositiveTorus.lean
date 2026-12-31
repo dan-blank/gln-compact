@@ -1,6 +1,5 @@
 import Mathlib
 import Reciprocity.RegularWeight.Families.Classicality.StrictMapsAndIsogenies
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -68,8 +67,6 @@ end
 end LocalMatrixDictionary
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -144,8 +141,6 @@ end
 end LocalMatrixDictionary
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -202,8 +197,6 @@ end tri
 end LocalMatrixDictionary
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -308,8 +301,6 @@ end
 end LocalMatrixDictionary
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight.LoLb
@@ -387,8 +378,6 @@ end
 
 end ChangeOfWeight.LoLb
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight.LoLb
@@ -459,8 +448,6 @@ end
 
 end ChangeOfWeight.LoLb
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -476,8 +463,6 @@ end T
 end LocalMatrixDictionary
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -521,5 +506,4 @@ theorem res_fin_of {p : â„•} [hp : Fact p.Prime] {K : Type} [Field K] [Algebra â
 
 end LoLq
 end ChangeOfWeight
-end
 end

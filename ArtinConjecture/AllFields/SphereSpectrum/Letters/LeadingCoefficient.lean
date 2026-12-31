@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.BaseChange.Main.Congruence
 import ArtinConjecture.AllFields.BaseChange.Towers.ZetaChangeOfLevel
 import ArtinConjecture.AllFields.Monodromy.InitialPointLemmas
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.SphereSpectrum.LeadingCoefficient₂
 open ArtinSoluble Fld BaseChange₃ Iwasawa PowerSeries
 variable {p N : ℕ} [Fact p.Prime] {E : ImagQuad p} {F F' : Fld E} {S : F.Lev} {O κ : Type} [CommRing O] [PComplete p O] [Field κ] [CharP κ p]

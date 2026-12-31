@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.RankInduction.BlockSection.MatrixCopies
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.LocusBlockSection
 open ArtinAllFields ArtinAllFields.Gal ArtinAllFields.EF ArtinAllFields.EF.RankInduction₂ ArtinSoluble ArtinSoluble.CA IsLocalRing Ideal.Quotient
@@ -8,7 +7,6 @@ open scoped Classical
 variable {p : ℕ} [Fact p.Prime] {O : Type} [CommRing O] [IsScal p O] {D : Setting p} {n b : ℕ} {S : D.K.Lev}
   {R : Type} [CommRing R]
 
-section block
 theorem map_block {R' : Type} [CommRing R'] (f : R →+* R') (P : Loc D.K n R) : (P.block D b).map f = (P.map f).block D b := by
   have t : blockParameter₂ b (2 * D.b) (f ∘ P.t) = f ∘ blockParameter₂ b (2 * D.b) P.t := by funext j; simp [blockParameter₂, apply_dite f]
   refine Blk.ext rfl rfl (funext₂ fun v g => ?_)
@@ -32,7 +30,6 @@ theorem block_c (h : b + 2 * D.b ≤ n) (P : Loc D.K n R) (v : DistinguishedWild
   · cases hu : up v.1.1 <;> simp [Out, hu] at o
     · simp [toMat_apply, wt_of_le, o]
     · simp [toMat_apply, wt_of_le, o]
-end block
 
 theorem padicIntHom_inj : Function.Injective (padicIntHom p O) := by
   rw [injective_iff_map_eq_zero]

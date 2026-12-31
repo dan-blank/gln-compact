@@ -16,8 +16,6 @@ import Functoriality.SmallRank.AutomorphicForms.CMBaseChange.CyclicChains
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers.SymmetricPowerInduction
 open AutomorphicRepresentationsGL hiding WBC
@@ -136,9 +134,6 @@ end
 section
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SolubleTowers.InductionMatching
@@ -248,9 +243,6 @@ end
 section
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SolubleTowers.InductionMatching
@@ -365,9 +357,6 @@ end
 section
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SolubleTowers.InductionMatching
@@ -558,9 +547,6 @@ end
 section
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SolubleTowers.InductionMatching
@@ -658,9 +644,6 @@ end
 section
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SolubleTowers.InductionMatching
@@ -726,9 +709,6 @@ end
 section
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SolubleTowers
@@ -753,9 +733,6 @@ end
 section
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace NonSolubleDescent
@@ -827,8 +804,6 @@ end
 section
 open NumberField IsDedekindDomain
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.style.haveILetI false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace NonSolubleDescent.SupercuspidalWeilCharacters

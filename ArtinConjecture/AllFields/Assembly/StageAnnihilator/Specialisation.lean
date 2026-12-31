@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.Assembly.NullHomotopy.CayleyHamilton
 import ArtinConjecture.AllFields.Assembly.Chart
 noncomputable section
-set_option linter.unusedSectionVars false
 open CategoryTheory
 open scoped Classical
 namespace ArtinAllFields.Top.StageAnnihilator

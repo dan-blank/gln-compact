@@ -2,8 +2,6 @@ import Functoriality.SmallRank.TraceFormula.TwistedTruncation.AdelicInvolution
 import Functoriality.SmallRank.TraceFormula.TwistedTruncation.Defs
 open NumberField Matrix Module Filter Topology
 open scoped Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C

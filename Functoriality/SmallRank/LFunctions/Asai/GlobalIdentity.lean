@@ -9,8 +9,6 @@ import Functoriality.SmallRank.AutomorphicForms.Temperedness.ArchimedeanSeparati
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ENNReal ComplexOrder
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.A
 open AutomorphicRepresentationsGL hiding SC
@@ -115,9 +113,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ENNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace CyclicBaseChange.BumpFriedbergUnfolding
 open AutomorphicRepresentationsGL RankinSelbergTheory CMBaseChange RankinSelbergTheory.MirabolicNormOneGroup
@@ -190,8 +185,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ENNReal ComplexOrder
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.BumpFriedbergIntegral.BumpFriedbergFourierExpansion
 open AutomorphicRepresentationsGL hiding SC
@@ -338,8 +331,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ENNReal ComplexOrder
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.BumpFriedbergIntegral.BumpFriedbergFourierExpansion
 open AutomorphicRepresentationsGL hiding SC
@@ -468,8 +459,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ENNReal ComplexOrder
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.BumpFriedbergUnfolding
 open CyclicBaseChange.BumpFriedbergIntegral AutomorphicRepresentationsGL RankinSelbergTheory CMBaseChange CMBaseChange.AsaiHolomorphy RankinSelbergTheory.C2 LocalHarmonicAnalysis.StrongMultiplicityOne₂ CellEstimates.MirabolicSeriesAndConstantTerms WhittakerFunctionals EisensteinContinuation.L SymplecticTransfer.AbstractUnfolding
@@ -567,8 +556,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ENNReal ComplexOrder
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.BumpFriedbergUnfolding
 open CyclicBaseChange.BumpFriedbergIntegral AutomorphicRepresentationsGL RankinSelbergTheory CMBaseChange CMBaseChange.AsaiHolomorphy RankinSelbergTheory.C2 LocalHarmonicAnalysis.StrongMultiplicityOne₂ CellEstimates.MirabolicSeriesAndConstantTerms WhittakerFunctionals EisensteinContinuation.L SymplecticTransfer.AbstractUnfolding
@@ -654,8 +641,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ENNReal ComplexOrder
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.BumpFriedbergUnfolding
 open CyclicBaseChange.BumpFriedbergIntegral AutomorphicRepresentationsGL RankinSelbergTheory CMBaseChange CMBaseChange.AsaiHolomorphy RankinSelbergTheory.C2 LocalHarmonicAnalysis.StrongMultiplicityOne₂ CellEstimates.MirabolicSeriesAndConstantTerms WhittakerFunctionals EisensteinContinuation.L SymplecticTransfer.AbstractUnfolding

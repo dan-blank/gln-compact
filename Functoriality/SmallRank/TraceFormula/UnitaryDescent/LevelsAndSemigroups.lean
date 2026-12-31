@@ -14,8 +14,6 @@ open UnitaryLift (V SemilocalCompletion Ov OddUnitaryIndex ixE cP Split LocalOdd
 open AutomorphicComparison (Rp GLv)
 open UnitaryTraceComparison (dc)
 open AutomorphicRepresentationsGL (Cusp)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryDescentAscent
 open AdelicMatching InertHeckeOperators
@@ -160,8 +158,6 @@ open UnitaryLift (V SemilocalCompletion Ov OddUnitaryIndex ixE cP Split LocalOdd
 open AutomorphicComparison (Rp GLv)
 open UnitaryTraceComparison (dc)
 open AutomorphicRepresentationsGL (Cusp)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryDescentAscent
 open AdelicMatching InertHeckeOperators
@@ -226,8 +222,6 @@ open NumberField MeasureTheory Filter
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (V SemilocalCompletion Ov OddUnitaryIndex ixE cP Split LocalOddUnitary chosenPlaceAbove₂ uEig orb)
 open AutomorphicComparison (Rp GLv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.Up
 open UnitaryDescentAscent
@@ -254,8 +248,6 @@ open UnitaryLift (V SemilocalCompletion Ov OddUnitaryIndex ixE cP Split LocalOdd
 open AutomorphicComparison (Rp GLv)
 open UnitaryTraceComparison (dc)
 open AutomorphicRepresentationsGL (Cusp)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryDescentAscent
 open AdelicMatching InertHeckeOperators
@@ -374,8 +366,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (V SemilocalCompletion Ov OddUnitaryIndex ixE cP Split LocalOddUnitary chosenPlaceAbove₂ uEig orb)
 open AutomorphicComparison (Rp GLv)
 open UnitaryTraceComparison (dc)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.UQ
 open UnitaryDescentAscent
@@ -496,8 +486,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (V SemilocalCompletion Ov OddUnitaryIndex ixE cP Split LocalOddUnitary chosenPlaceAbove₂ uEig orb)
 open AutomorphicComparison (Rp GLv)
 open UnitaryTraceComparison (dc)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.Up
 open UnitaryDescentAscent InertHeckeOperators UQ AdelicMatching
@@ -582,8 +570,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (V SemilocalCompletion Ov OddUnitaryIndex ixE cP Split LocalOddUnitary chosenPlaceAbove₂ uEig orb)
 open AutomorphicComparison (Rp GLv)
 open UnitaryTraceComparison (dc)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.Up
 open UnitaryDescentAscent InertHeckeOperators UQ AdelicMatching
@@ -689,8 +675,6 @@ open UnitaryLift (V SemilocalCompletion Ov OddUnitaryIndex ixE cP Split LocalOdd
 open AutomorphicComparison (Rp GLv)
 open UnitaryTraceComparison (dc)
 open AutomorphicRepresentationsGL (Cusp)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryDescentAscent
 open AdelicMatching InertHeckeOperators
@@ -725,8 +709,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (V SemilocalCompletion Ov OddUnitaryIndex ixE cP Split LocalOddUnitary chosenPlaceAbove₂ uEig orb)
 open AutomorphicComparison (Rp GLv)
 open UnitaryTraceComparison (dc)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.SeC
 open InertHeckeOperators (IsLocalProductDecomposition)

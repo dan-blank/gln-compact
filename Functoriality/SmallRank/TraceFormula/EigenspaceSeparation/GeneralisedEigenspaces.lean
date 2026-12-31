@@ -7,8 +7,6 @@ open NumberField MeasureTheory Filter
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (V SemilocalCompletion Ov OddUnitaryIndex OddFormMatrix cP Split LocalOddUnitary chosenPlaceAbove₂ ixE)
 open AutomorphicComparison (Rp)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.HeckeInvolutiveTwist
 open UnitaryBaseChange.InertHeckeOperators

@@ -4,7 +4,6 @@ import ArtinConjecture.AllFields.EveryField.RankInduction.Levels
 import ArtinConjecture.SolubleLayers.SelmerGroups.Duality.TatePairingLocalDuality
 import ArtinConjecture.SolubleLayers.SelmerGroups.Selmer.Dimensions
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.CrossModuleInvariants
 open ArtinAllFieldsProofs.TwoBlockLinking ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.RankInduction₂ ArtinAllFields.Gal ArtinAllFields.Gal.Det ArtinSoluble ArtinSoluble.CA Filter IsLocalRing Ideal.Quotient Matrix

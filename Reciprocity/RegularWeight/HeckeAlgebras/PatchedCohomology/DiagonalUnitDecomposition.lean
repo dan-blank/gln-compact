@@ -9,7 +9,6 @@ section
 open ChangeOfWeight Filter MvPolynomial IsLocalRing
 open scoped Classical Matrix
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 namespace DiagonalUnitDecomposition
@@ -84,7 +83,6 @@ section
 open ChangeOfWeight Filter MvPolynomial IsLocalRing
 open scoped Classical Matrix
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 open IntegralDuality.DiagonalUnitDecomposition in
@@ -147,8 +145,6 @@ section
 open ChangeOfWeight CategoryTheory Classicality
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.SectionFunctorData
 variable {A R Γ 𝒢 σ H 𝒰 Z V : Type} [CommRing A] [CommRing R] [Group Γ] [Group 𝒢] [Group H] [Group 𝒰]
@@ -300,7 +296,6 @@ section
 open ChangeOfWeight CategoryTheory Classicality
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality.PrimePowerQuotientFinite
 

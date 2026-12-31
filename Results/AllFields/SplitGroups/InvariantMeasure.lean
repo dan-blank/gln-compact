@@ -3,7 +3,6 @@ import Results.AllFields.SplitGroups.AdelicQuotientTopology
 import Results.AllFields.SplitGroups.OrbitMeasure
 import GaussianModel.ArthurParameters.ChevalleyGroup.Existence
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SectionsAndComplements.Close.SplitReductiveGroups

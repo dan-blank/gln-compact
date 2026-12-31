@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.EveryField.ArcExistence.CentreClosedPoint
 import ArtinConjecture.AllFields.EveryField.MainConjecture.Density.Word
 import ArtinConjecture.AllFields.EveryField.Automorphy.CriticalPoints.GeneralPoints.CornerEntry
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 set_option synthInstance.maxHeartbeats 200000
 noncomputable section
 open scoped Classical

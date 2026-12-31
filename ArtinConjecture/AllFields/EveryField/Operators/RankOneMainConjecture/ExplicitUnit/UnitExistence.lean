@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFields.EveryField.Operators.RankOneMainConjecture.ExplicitUnit.LocalUnit
 import ArtinConjecture.SolubleLayers.LinearMethod.Characters.PluckerLinearForm
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinAllFields.EF.Op.EulerCycleRatio.KernelInterpolation.RankOneShellValues
 open scoped Classical PowerSeries

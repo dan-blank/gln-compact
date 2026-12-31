@@ -1,7 +1,6 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.SenOperatorWeights.ThickLeafFunctions.CoboundaryNorm
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.SenOperatorWeights.EulerOperator.Twists
 
-set_option autoImplicit false
 
 namespace AbsoluteGrothendieck.OpenSubgroupModule.CoboundaryClassNorm
 open AbsoluteGrothendieck.T0 Filter Topology

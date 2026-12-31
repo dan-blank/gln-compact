@@ -1,8 +1,6 @@
 import Functoriality.SmallRank.PadicGroups.JacquetModules.Admissibility
 open NumberField IsDedekindDomain Matrix Filter Topology
 open scoped Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.Jac
 open SymplecticTransfer AdelicSymplecticBasics SymplecticTransfer.LB

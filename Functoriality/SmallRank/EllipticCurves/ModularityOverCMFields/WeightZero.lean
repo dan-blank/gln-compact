@@ -17,8 +17,6 @@ import Functoriality.SmallRank.EllipticCurves.RealJInvariant.AutomorphicInductio
 section
 open NumberField Filter Polynomial
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields.WeightZeroSelfDuality
 open CharactersWithLocalConditions AutomorphyLiftingStatement
@@ -134,8 +132,6 @@ end
 section
 open NumberField Filter Polynomial
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields.WeightZeroSelfDuality
 open CharactersWithLocalConditions AutomorphyLiftingStatement
@@ -247,7 +243,6 @@ theorem res_cl (I : AutomorphicTensorProduct.In) (aw : TotallyRealFunctoriality.
 end ModularityOverCMFields.WeightZeroSelfDuality
 end
 end
-section
 noncomputable section
 namespace ModularityOverCMFields
 theorem weightZeroImplication_of_multiplicityOne (I : AutomorphicTensorProduct.In) (S : BaseChangeAndInduction.UnitaryIsobaricStrongMultiplicityOne) : WeightZeroOrTowerImplication := WeightZeroSelfDuality.w0 I S
@@ -256,8 +251,6 @@ theorem wtC (I : AutomorphicTensorProduct.In) (aw : TotallyRealFunctoriality.Wea
     fun W H => WeightZeroSelfDuality.ind_cl aw ri h uA uA' W H⟩
 end ModularityOverCMFields
 end
-end
-section
 namespace ModularityOverCMFields
 open CyclicBaseChange.T (op)
 structure Core : Prop where
@@ -287,4 +280,3 @@ end ModularityAssembly
 theorem final_of (o : WeightZeroAssemblyHypotheses) (c : Core) : Main := (mainOf (ModularityAssembly.modularity_of_weightZeroAssembly c o) ModularityAssembly.cmFieldAuxiliaryStatement_holds).1
 theorem finalEnd_of (o : WeightZeroAssemblyHypotheses) (h : TwoCharactersForceCM) (c : Core) : ModularityOverCMViaEndomorphismRing := (mainOf (ModularityAssembly.modularity_of_weightZeroAssembly c o) ModularityAssembly.cmFieldAuxiliaryStatement_holds).2 TotallyRealModularity.cmCrit h
 end ModularityOverCMFields
-end

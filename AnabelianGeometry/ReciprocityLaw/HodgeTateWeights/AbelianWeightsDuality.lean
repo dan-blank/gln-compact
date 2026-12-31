@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPGrothendieckConjecture.Monodromy.LemmasPart03.Part1
 import AnabelianGeometry.ProPGrothendieckConjecture.Monodromy.LemmasPart03.Part10
 import AnabelianGeometry.ProPGrothendieckConjecture.Monodromy.Main
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Weights.AbelianWeights

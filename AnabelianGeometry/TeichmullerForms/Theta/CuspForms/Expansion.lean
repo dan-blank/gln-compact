@@ -3,7 +3,6 @@ import AnabelianGeometry.TeichmullerForms.Siegel.Theta.Product
 import AnabelianGeometry.TeichmullerForms.Siegel.Theta.Means
 import AnabelianGeometry.TeichmullerForms.Siegel.WeylOperators
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Theta.Cusp

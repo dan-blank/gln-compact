@@ -47,7 +47,6 @@ theorem sphericalEigenvalueFormula_holds : SphericalEigenvalueFormula := by
 end FramedDeformation.SphericalHeckeEigenvalues
 end
 end
-section
 
 namespace FramedDeformation.DefiniteUnitaryForms
 
@@ -60,7 +59,6 @@ theorem sphericalHeckeAction_holds : FramedDeformation.DefiniteUnitaryForms.T.Sp
   rw [Nat.cast_mul, Nat.cast_sub hk]
 
 end FramedDeformation.DefiniteUnitaryForms
-end
 section
 
 open scoped Classical Pointwise
@@ -580,13 +578,11 @@ theorem localConditionAtEll_of_kap (hKap : FramedDeformation.TameSemisimpleState
 end FramedDeformation.TWLevelLocalCompatibility
 end
 end
-section
 
 theorem FramedDeformation.TameSemisimpleStatements.localConditionAtEll_holds (hKap : FramedDeformation.TameSemisimpleStatements.T.Kap) : FramedDeformation.TameSemisimpleStatements.T.LocalConditionAtEll := FramedDeformation.TWLevelLocalCompatibility.localConditionAtEll_of_kap hKap
 
 theorem FramedDeformation.TameSemisimpleStatements.top_holds (hKap : FramedDeformation.TameSemisimpleStatements.T.Kap) : FramedDeformation.TameSemisimpleStatements.T.Top := FramedDeformation.TWLevelLocalCompatibility.top_of hKap
 
-end
 section
 
 open scoped Classical Pointwise

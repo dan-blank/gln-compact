@@ -2,7 +2,6 @@ import AbelianVarieties.UniformBounds.Markings.IsogenousSystems
 import ZilberPink.Siegel.WeaklySpecial.ComplexStructure
 import ZilberPink.Shimura.SiegelSpace.DiagonalPowers
 
-set_option autoImplicit false
 noncomputable section
 namespace AbelianUniformBounds.P.IsogenousMarking
 open Matrix

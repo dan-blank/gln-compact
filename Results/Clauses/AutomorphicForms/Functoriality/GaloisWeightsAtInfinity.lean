@@ -1,7 +1,6 @@
 import Results.Clauses.AutomorphicForms.Functoriality.Steps
 import Reciprocity.AllWeights.GaloisRepresentations.FrobeniusSemisimplicity.StrongCompatibility
 
-set_option autoImplicit false
 
 open NumberField
 

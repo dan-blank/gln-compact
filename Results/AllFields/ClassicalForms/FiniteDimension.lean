@@ -1,7 +1,6 @@
 import Results.AllFields.ClassicalForms.Steps
 import Results.AllFields.ClassicalForms.BorelJacquetCuspForms
 
-set_option autoImplicit false
 
 open NumberField IsDedekindDomain Matrix Polynomial
 open scoped Classical

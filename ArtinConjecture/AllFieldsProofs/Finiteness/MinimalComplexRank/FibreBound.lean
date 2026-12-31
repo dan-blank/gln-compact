@@ -1,13 +1,11 @@
 import ArtinConjecture.AllFieldsProofs.PatchedComplexes.ChartFiniteness.BlockDefs
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 
 namespace ArtinAllFieldsProofs.MinimalComplexRank
 open CategoryTheory IsLocalRing ArtinAllFieldsProofs.BlockStagewiseFiniteness
 
-set_option linter.unusedSectionVars false
 
 variable {A : Type} [CommRing A] [IsLocalRing A] {P : Type} [Group P]
 

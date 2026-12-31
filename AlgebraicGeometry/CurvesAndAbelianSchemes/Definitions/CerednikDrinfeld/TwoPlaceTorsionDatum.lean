@@ -1,6 +1,5 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CerednikDrinfeld.JacobianTorsionDatum
 
-set_option autoImplicit false
 
 namespace CerednikDrinfeld
 

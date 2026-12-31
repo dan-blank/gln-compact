@@ -6,7 +6,6 @@ import Functoriality.SmallRank.GaloisRepresentations.Basics.FrobeniusEigenvalues
 section
 open NumberField Polynomial
 open scoped Classical Pointwise
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace LocalLanglandsCorrespondence.ml
@@ -139,7 +138,6 @@ end
 section
 open NumberField Polynomial
 open scoped Classical Pointwise
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace LocalLanglandsCorrespondence.ml

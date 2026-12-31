@@ -2,7 +2,6 @@ import Motives.AbelianVarieties.ClassicalResults.Motives.HalfTwist.Defs
 import Motives.AbelianVarieties.ClassicalResults.Motives.Untwisting.HalfTwistStatement
 import Motives.AbelianVarieties.ClassicalResults.AbelianVarieties.Algebraisation.Defs
 
-set_option autoImplicit false
 
 noncomputable section
 namespace AbelianMotives.ClassicalResults₂.HalfTwist₂

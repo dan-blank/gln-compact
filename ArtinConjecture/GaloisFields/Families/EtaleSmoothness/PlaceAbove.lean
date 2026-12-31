@@ -6,7 +6,6 @@ import ArtinConjecture.GaloisFields.Families.DatumExtension.SplitCompletely
 import ArtinConjecture.GaloisFields.AutomorphicForms.InductionLocalGlobal.InfinitelyManyPlaces
 import ArtinConjecture.GaloisFields.LocalFields.Completions.LocalDegree
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 open NumberField IsDedekindDomain IsDedekindDomain.HeightOneSpectrum
 noncomputable section
 namespace ArtinGaloisProofs.rk_l2

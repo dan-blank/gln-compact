@@ -4,7 +4,6 @@ open Filter Topology
 open scoped Matrix
 noncomputable section
 namespace ArtinSoluble.L.Crys.Desc
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [Fact p.Prime] {C A ν : Type} [NormedField C] [NormedAlgebra ℚ_[p] C] [NormedAlgebra (PadicAlgCl p) C]
   [IsUltrametricDist C] [CompleteSpace C] [IsAlgClosed C] [NormedCommRing A] [NormedAlgebra C A] [IsJet C A]
   [Fintype ν] [DecidableEq ν] {S S' : Site p C A ν}

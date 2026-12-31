@@ -2,7 +2,6 @@ import Results.Clauses.AutomorphicForms.JointSatoTate.AnalyticSteps
 import Results.Clauses.AutomorphicForms.JointSatoTate.AbelSummation
 import Results.Clauses.EllipticCurves.SatoTate.ThreeLaws
 
-set_option autoImplicit false
 
 noncomputable section
 

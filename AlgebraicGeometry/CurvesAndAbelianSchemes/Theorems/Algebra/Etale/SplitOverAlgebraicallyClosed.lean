@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Etale.PointsSeparateElements
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Etale.PointCountEqRank
-section
 namespace FermatProofs.S_Algebra_Etale_finite_and_bijective_lift_pi_algHom_of_isAlgClosed
 
-set_option autoImplicit false
 
 open scoped TensorProduct
 
@@ -94,10 +92,8 @@ theorem solution
   exact EvalBijL.main K A L
 end S_Algebra_Etale_finite_and_bijective_lift_pi_algHom_of_isAlgClosed
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open scoped TensorProduct
 universe u v w

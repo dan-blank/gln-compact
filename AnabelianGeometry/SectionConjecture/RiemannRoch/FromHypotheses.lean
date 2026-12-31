@@ -4,7 +4,6 @@ import AnabelianGeometry.SectionConjecture.RiemannRoch.PoleDivisor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.PlaceExtensions.ComapValuationSubring
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.FunctionFields.FiniteOverTranscendental
 
-set_option autoImplicit false
 
 noncomputable section
 namespace SectionsAndComplements.FunctionField₂.RiemannRochCurve

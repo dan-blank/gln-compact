@@ -3,7 +3,6 @@ import ArtinConjecture.AllFieldsProofs.GaloisPoints.ArrowCount.PointAtZero
 
 noncomputable section
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 namespace ArtinAllFieldsProofs.YArrows2
 open ArtinAllFields ArtinAllFields.Gal ArtinSoluble ArtinSoluble.CA ArtinSoluble.Tate Module LinearMap

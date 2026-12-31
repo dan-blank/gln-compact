@@ -8,8 +8,6 @@ open AutomorphicComparison (Rp GLv)
 open WeilDeligneTheory (Mat)
 open DefiniteUnitaryGroup (act HasNonzeroFixedVector Hyp)
 open UnitaryBaseChange.InertHeckeOperators UnitaryBaseChange.AdelicMatching UnitaryBaseChange.LocC
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange
 namespace DefiniteUnitaryForms₃

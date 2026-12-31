@@ -637,7 +637,6 @@ section
 open scoped NumberField TensorProduct RestrictedProduct WithZeroTopology Topology
 open IsDedekindDomain NumberField AutomorphyLiftingStatement Filter
 
-set_option linter.unusedSectionVars false
 
 namespace DefiniteUnitaryGroup
 section
@@ -795,7 +794,6 @@ section
 open scoped NumberField TensorProduct Topology
 open IsDedekindDomain NumberField AutomorphyLiftingStatement Filter
 
-set_option linter.unusedSectionVars false
 
 namespace DefiniteUnitaryGroup
 section
@@ -992,7 +990,6 @@ section
 open scoped NumberField TensorProduct Topology
 open IsDedekindDomain NumberField AutomorphyLiftingStatement Filter
 
-set_option linter.unusedSectionVars false
 
 namespace DefiniteUnitaryGroup
 section

@@ -2,13 +2,11 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Tow
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Towers.GaussFields.GaussPointClasses
 
 
-section
 
 namespace AbsoluteGrothendieck.CrossedProductExtension.W82.Ff
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.CrossedProductExtension.L0 AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers AbsoluteGrothendieck.CrossedProductExtension.TowerFormsPoints Filter Topology AbsoluteGrothendieck.CrossedProductExtension.TowerFormsPoints.KY
 
 noncomputable section
-set_option autoImplicit false
 variable {p : ℕ} [Fact p.Prime]
 variable {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X}
 
@@ -45,15 +43,12 @@ end
 
 end AbsoluteGrothendieck.CrossedProductExtension.W82.Ff
 
-end
 
-section
 
 namespace AbsoluteGrothendieck.CrossedProductExtension.W82.Ff
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.CrossedProductExtension.L0 AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers AbsoluteGrothendieck.CrossedProductExtension.TowerFormsPoints Filter Topology AbsoluteGrothendieck.CrossedProductExtension.TowerFormsPoints.KY
 
 noncomputable section
-set_option autoImplicit false
 variable {p : ℕ} [Fact p.Prime]
 variable {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X}
 variable {M : ModAtEveryPrime X}
@@ -156,15 +151,12 @@ end
 
 end AbsoluteGrothendieck.CrossedProductExtension.W82.Ff
 
-end
 
-section
 
 namespace AbsoluteGrothendieck.CrossedProductExtension.W82.Ff
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.CrossedProductExtension.L0 AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers AbsoluteGrothendieck.CrossedProductExtension.TowerFormsPoints Filter Topology AbsoluteGrothendieck.CrossedProductExtension.TowerFormsPoints.KY
 
 noncomputable section
-set_option autoImplicit false
 variable {p : ℕ} [Fact p.Prime]
 variable {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X}
 
@@ -199,4 +191,3 @@ end
 
 end AbsoluteGrothendieck.CrossedProductExtension.W82.Ff
 
-end

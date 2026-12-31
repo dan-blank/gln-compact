@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.Families.FormBaseChange.EmbeddingsInducingPlace
 set_option autoImplicit false
 set_option maxHeartbeats 800000
-set_option linter.style.haveILetI false
 open NumberField IsDedekindDomain Filter Topology
 open scoped Classical
 noncomputable section

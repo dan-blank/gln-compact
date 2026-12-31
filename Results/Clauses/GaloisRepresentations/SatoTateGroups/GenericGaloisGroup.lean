@@ -4,7 +4,6 @@ import Reciprocity.LocalLanglands.WeilGroups.FrobeniusElements
 import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.SatoTateUniqueness.ModuloCentre
 import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.LanglandsGroupUniqueness.Main
 
-set_option autoImplicit false
 
 noncomputable section
 

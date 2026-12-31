@@ -5,9 +5,6 @@ import Functoriality.SmallRank.RealGroups.GelfandInvariants.Smoothing
 section
 open scoped Topology InnerProductSpace ComplexConjugate ENNReal Pointwise
 open MeasureTheory Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.deprecated false
 noncomputable section
 namespace TwistedTraceFormula.HilbertSchmidtConvolution
 open SimpleTraceFormula SimpleTraceFormula.SimpleTraceFormulaKernel LocalHarmonicAnalysis SymplecticTransfer EisensteinContinuation.N WhittakerL2Bounds TwistedTraceFormula.ProductIntegratedOperator TwistedTraceFormula.S
@@ -95,9 +92,6 @@ end
 section
 open scoped Topology InnerProductSpace ComplexConjugate ENNReal Pointwise
 open MeasureTheory Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.deprecated false
 noncomputable section
 namespace TwistedTraceFormula.HilbertSchmidtConvolution
 open SimpleTraceFormula SimpleTraceFormula.SimpleTraceFormulaKernel LocalHarmonicAnalysis SymplecticTransfer EisensteinContinuation.N WhittakerL2Bounds TwistedTraceFormula.ProductIntegratedOperator TwistedTraceFormula.S
@@ -225,8 +219,6 @@ open scoped InnerProductSpace NumberField Matrix Topology Classical Matrix.Norms
 open NumberField MeasureTheory Filter LocalHarmonicAnalysis
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (GLv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.HilbertSchmidtConvolution
 open SimpleTraceFormula SimpleTraceFormula.SimpleTraceFormulaKernel SimpleTraceFormula.TensorTestFunction TwistedTraceFormula.ProductIntegratedOperator

@@ -4,7 +4,6 @@ import AbelianVarieties.PadicPeriodBound.SiegelFamilies.Discs.FrameCocycle
 import AbelianVarieties.PadicPeriodBound.SiegelFamilies.PowerOfFamily.KrasnerField
 import AbelianVarieties.PadicPeriodBound.SiegelFamilies.Assembly.Fields
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Count.Periods

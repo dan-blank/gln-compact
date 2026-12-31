@@ -18,7 +18,6 @@ def PerelomovPopovInjective : Prop := ∀ (L M : Multiset ℂ) (γ : ℕ → ℂ
 end TwistedTraceFormula.S
 end
 end
-section
 noncomputable section
 namespace TwistedTraceFormula.S
 namespace PP
@@ -118,7 +117,6 @@ theorem perelomovPopovInjective₂ : PerelomovPopovInjective := by
   ring
 
 end TwistedTraceFormula.S
-end
 end
 section
 open Finset

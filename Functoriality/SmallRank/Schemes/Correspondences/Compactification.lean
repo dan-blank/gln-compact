@@ -592,7 +592,6 @@ end
 section
 open NumberField Matrix
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields.LocalComponentsOrbitFinite
 open ArithmeticGroupCohomology

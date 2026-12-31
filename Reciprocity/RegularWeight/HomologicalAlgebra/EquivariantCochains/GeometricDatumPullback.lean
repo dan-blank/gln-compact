@@ -1,8 +1,6 @@
 import Reciprocity.RegularWeight.Statements.ArithmeticCohomology.GeometricData
 section
 open ArithmeticGroupCohomology.Top (Nice Cpc sat StarHull)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality.GeometricDatumPullback
 variable {Γ Γ' Y Y' S S' : Type} [Group Γ] [Group Γ'] [MulAction Γ Y] [MulAction Γ' Y'] [MulAction Γ S]
@@ -104,8 +102,6 @@ end
 end
 section
 open ArithmeticGroupCohomology.Top (Cos)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality.PullbackFinitenessTransfer
 variable {Γ 𝒢 : Type} [Group Γ] [Group 𝒢] {ι : Γ →* 𝒢} {K Kp : Subgroup 𝒢} {Γ' : Subgroup Γ} {e : 𝒢 →* 𝒢}
@@ -209,7 +205,6 @@ theorem pullS_main (hG : GeometricDatumPullback₂) : GeometricDatumSLevel := by
 end IntegralDuality.PullbackFinitenessTransfer
 end
 end
-section
 namespace IntegralDuality
 
 theorem geometricDatum_pullback_holds : GeometricDatumPullback₂ := GeometricDatumPullback.geometricDatum_pullback
@@ -218,4 +213,3 @@ theorem pullS_of (h : GeometricDatumPullback₂) : GeometricDatumSLevel := Pullb
 
 end IntegralDuality
 
-end

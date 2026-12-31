@@ -5,7 +5,6 @@ import AnabelianGeometry.ReciprocityLaw.Degeneration.CoversOfLine.Annulus
 import AnabelianGeometry.ReciprocityLaw.Degeneration.CoversOfLine.MaximumPrinciple
 import AnabelianGeometry.ReciprocityLaw.Degeneration.CoversOfLine.ZariskiConnectedness
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Degeneration
 open Line

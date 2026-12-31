@@ -5,7 +5,6 @@ import Functoriality.SmallRank.Assembly.AutomorphicComparison.LocalNonvanishing
 import Functoriality.SmallRank.AutomorphicForms.GeneralLinearGroups.GlobalStatements
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology Finset
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura.HeckePolynomialTransfer
 open SymplecticTransfer AdelicSymplecticBasics LocalHarmonicAnalysis.Sph
@@ -80,7 +79,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology Finset
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura.HeckePolynomialTransfer
 open SymplecticTransfer AdelicSymplecticBasics LocalHarmonicAnalysis.Sph
@@ -117,7 +115,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology Finset
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura.HeckePolynomialTransfer
 open SymplecticTransfer AdelicSymplecticBasics LocalHarmonicAnalysis.Sph
@@ -161,7 +158,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology Finset
-set_option linter.unusedSectionVars false
 open scoped Classical
 noncomputable section
 namespace UnitarySimilitudeShimura.HeckePolynomialTransfer
@@ -210,7 +206,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology Finset
-set_option linter.unusedSectionVars false
 open scoped Classical
 noncomputable section
 namespace UnitarySimilitudeShimura.HeckePolynomialTransfer
@@ -257,7 +252,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology Finset
-set_option linter.unusedSectionVars false
 open scoped Classical TensorProduct
 noncomputable section
 namespace UnitarySimilitudeShimura.HeckePolynomialTransfer
@@ -305,7 +299,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology Finset
-set_option linter.unusedSectionVars false
 open scoped Classical TensorProduct
 noncomputable section
 namespace UnitarySimilitudeShimura.HeckePolynomialTransfer
@@ -345,7 +338,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology Finset
-set_option linter.unusedSectionVars false
 open scoped Classical TensorProduct
 noncomputable section
 namespace UnitarySimilitudeShimura.HeckePolynomialTransfer

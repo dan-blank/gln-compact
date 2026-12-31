@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_Subalgebra_isNoetherianRing_and_dimensionLEOne_of_isFractionRing_of_finite
 
-set_option autoImplicit false
 
 namespace KrullAkizukiLattice
 
@@ -490,7 +488,6 @@ theorem exists_lattice {V P : Type*} [AddCommGroup V] [Module K V] [Module A V] 
 
 end Lattice
 
-section Main
 
 theorem main {A K L : Type*} [CommRing A] [IsDomain A] [IsNoetherianRing A] [Ring.KrullDimLE 1 A]
     [Field K] [Algebra A K] [IsFractionRing A K]
@@ -596,7 +593,6 @@ theorem main {A K L : Type*} [CommRing A] [IsDomain A] [IsNoetherianRing A] [Rin
       exact hker
     rwa [heq] at hcomap
 
-end Main
 
 end KrullAkizukiLattice
 
@@ -610,10 +606,7 @@ theorem solution
   KrullAkizukiLattice.main (K := K) B
 end S_Subalgebra_isNoetherianRing_and_dimensionLEOne_of_isFractionRing_of_finite
 end FermatProofs
-end
-section
 
-set_option autoImplicit false
 
 theorem Subalgebra.isNoetherianRing_and_dimensionLEOne_of_isFractionRing_of_finite
     {A K L : Type*} [CommRing A] [IsDomain A] [IsNoetherianRing A] [Ring.KrullDimLE 1 A]
@@ -622,4 +615,3 @@ theorem Subalgebra.isNoetherianRing_and_dimensionLEOne_of_isFractionRing_of_fini
     (B : Subalgebra A L) :
     IsNoetherianRing B ∧ Ring.DimensionLEOne B ∧
       ∀ J : Ideal B, J ≠ ⊥ → IsFiniteLength A (B ⧸ J) := by p2m_exact_reverting @_root_.FermatProofs.S_Subalgebra_isNoetherianRing_and_dimensionLEOne_of_isFractionRing_of_finite.solution
-end

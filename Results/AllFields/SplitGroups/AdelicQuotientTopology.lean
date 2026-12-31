@@ -1,6 +1,5 @@
 import GaussianModel.ArthurParameters.Spectrum.Reductive.CoverOrbits
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SectionsAndComplements.Close.SplitReductiveGroups

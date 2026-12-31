@@ -3,7 +3,6 @@ import Functoriality.SmallRank.EtaleCohomology.UniformisedVarieties.Reduction
 set_option autoImplicit false
 open Matrix Filter Topology
 open scoped ComplexOrder
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinGaloisProofs.t6_cell
 

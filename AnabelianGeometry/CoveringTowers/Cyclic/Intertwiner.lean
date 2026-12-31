@@ -1,7 +1,6 @@
 import AnabelianGeometry.CoveringTowers.Algebra.Reflexive
 import AnabelianGeometry.CoveringTowers.Cyclic.BrauerNesbitt
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower.Cyclic.Intertwiner
 

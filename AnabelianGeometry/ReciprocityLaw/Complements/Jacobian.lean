@@ -4,7 +4,6 @@ import AnabelianGeometry.ReciprocityLaw.Complements.EffectiveDescent
 import AnabelianGeometry.ReciprocityLaw.Complements.Rigidity
 import AnabelianGeometry.ReciprocityLaw.Complements.TateModule
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Complements
 

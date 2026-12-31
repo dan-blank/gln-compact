@@ -2,7 +2,6 @@ import Functoriality.SmallRank.LFunctions.GodementJacquet.NonvanishingStatements
 import Functoriality.SmallRank.LFunctions.EulerProducts.HeckeEigenvalueBound
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.E5
 open AutomorphicRepresentationsGL SymplecticTransfer RankinSelbergTheory.SphericalWhittaker

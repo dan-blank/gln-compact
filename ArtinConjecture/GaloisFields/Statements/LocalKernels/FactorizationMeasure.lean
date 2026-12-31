@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.Statements.LocalKernels.IsometricFactorization
 import ArtinConjecture.GaloisFields.Statements.Orbits.IdentityOrbitFactorization
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField MeasureTheory Topology Matrix
 open scoped Classical ComplexConjugate
 noncomputable section

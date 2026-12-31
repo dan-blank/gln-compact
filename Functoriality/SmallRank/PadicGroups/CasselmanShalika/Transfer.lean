@@ -3,8 +3,6 @@ import Functoriality.SmallRank.AutomorphicForms.UnitaryLift.AdelicComponents
 import Functoriality.SmallRank.PadicGroups.CasselmanShalika.SplitCase
 section
 open NumberField IsDedekindDomain Matrix Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift.UnitaryCasselmanShalika₂.T
 open SymplecticTransfer
@@ -75,8 +73,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift.UnitaryCasselmanShalika₂.T
 open SymplecticTransfer AdelicSymplecticBasics

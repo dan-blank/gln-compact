@@ -13,7 +13,6 @@ open scoped Classical Pointwise
 open UnitaryLift (cP)
 open TameTaylorWilesSystems (Pl Fv)
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalGlobalTorsion.T.HeckeDataPlaces
 variable {l : ℕ} [Fact l.Prime] {E : Cf l} {q N : ℕ}
@@ -103,7 +102,6 @@ open scoped Classical Pointwise
 open UnitaryLift (cP)
 open TameTaylorWilesSystems (Pl Fv)
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalGlobalTorsion.T.HeckeDataPlaces
 variable {l : ℕ} [Fact l.Prime] {E : Cf l} {q N : ℕ}
@@ -196,7 +194,6 @@ open scoped Classical Pointwise
 open UnitaryLift (cP)
 open TameTaylorWilesSystems (Pl Fv)
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalGlobalTorsion.T.HeckeDataPlaces
 variable {l : ℕ} [Fact l.Prime] {E : Cf l} {q N : ℕ}
@@ -299,7 +296,6 @@ open scoped Classical Pointwise
 open UnitaryLift (cP)
 open TameTaylorWilesSystems (Pl Fv)
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalGlobalTorsion.T.HeckeDataPlaces
 variable {l : ℕ} [Fact l.Prime] {E : Cf l} {q N : ℕ}

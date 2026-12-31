@@ -6,7 +6,6 @@ open NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdelicGL)
 open AutomorphicCohomology (GfN eN pulledBackGeneralLinearLevel coefficientCohomology latticeCoefficientCohomology)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ThetaMeasures
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange

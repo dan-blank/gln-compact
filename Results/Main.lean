@@ -106,7 +106,6 @@ import AnabelianGeometry.ProPReciprocityLaw.ReciprocityAtEveryPrime.UniqueIsomor
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.Main
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.Cusps.Main
 
-set_option autoImplicit false
 
 namespace Results
 

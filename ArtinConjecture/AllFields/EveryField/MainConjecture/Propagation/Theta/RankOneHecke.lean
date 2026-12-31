@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.MainConjecture.Propagation.Theta.RankOneMass
 import ArtinConjecture.AllFields.EveryField.MainConjecture.Theta.Dictionary
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped Classical
 namespace ArtinAllFields.EF.MC.MainConjecturePropagation.ThetaPropagation.RankOneTheta
 open CategoryTheory Sh _root_.ArtinAllFields.Cx Ch Function

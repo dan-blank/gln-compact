@@ -5,7 +5,6 @@ import Reciprocity.RegularWeight.LinearAlgebra.Matrices.Transvections
 import Reciprocity.RegularWeight.GaloisRepresentations.PolarisedPair.NilpotentElements
 import Reciprocity.RegularWeight.GaloisRepresentations.PolarisedPair.CrystallineTensorChain
 import Reciprocity.RegularWeight.GaloisRepresentations.PolarisedPair.ChangeOfBasis
-section
 
 namespace DeRhamReciprocity
 namespace BlockTriangularFiltration
@@ -23,8 +22,6 @@ theorem existsStableSelfDualFlag_holds : ExistsStableSelfDualFlag := existsStabl
 end FlagRescalingStatements
 end DeRhamReciprocity
 
-end
-section
 
 namespace DeRhamReciprocity
 open WitnessLinearAlgebra
@@ -42,8 +39,6 @@ theorem wPol_of (hB : BurnsideGramBasis) (hC : GramCasimirIdentity) : Polarisati
 
 end DeRhamReciprocity
 
-end
-section
 
 namespace DeRhamReciprocity
 theorem nFe_holds : NFe := LatticeRescalingAssembly.nFe_of_stableSelfDualFlag_sdL_unifB FlagRescalingStatements.existsStableSelfDualFlag_holds
@@ -59,4 +54,3 @@ theorem wBig_holds : BigImageHasWitnesses :=
   wBig_of (WitnessLinearAlgebra.burnsideAdjointTraceZero_of AdjointMatrixExistence.adMat_holds) (WitnessLinearAlgebra.adGram_of AdjointMatrixExistence.adMat_holds)
 theorem wPol_holds : PolarisationSignInherited := wPol_of WitnessLinearAlgebra.burnsideGramBasis_holds WitnessLinearAlgebra.gramCasimirIdentity_holds
 end DeRhamReciprocity
-end

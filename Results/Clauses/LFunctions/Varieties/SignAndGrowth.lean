@@ -1,7 +1,6 @@
 import Results.Clauses.LFunctions.SerreFactors.UnitaryTwist
 import Results.Clauses.LFunctions.Poles.Statement
 
-set_option autoImplicit false
 
 open NumberField Filter Complex
 open scoped ComplexConjugate

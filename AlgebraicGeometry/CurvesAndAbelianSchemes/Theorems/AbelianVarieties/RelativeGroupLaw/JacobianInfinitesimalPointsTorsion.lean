@@ -4,10 +4,8 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.Neron
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.FramedPolarised.QuasiProjectiveRepresentability
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.PolarisedDescent.IsoOverProductRing
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.RigidifiedLineBundles.PicardNoetherianModel
-section
 namespace FermatProofs.S_MvFormalGroup_nilEval_eq_adicEval_of_pow_succ_eq_bot
 
-set_option autoImplicit false
 
 open MvPowerSeries
 
@@ -110,11 +108,8 @@ theorem _root_.MvFormalGroup.nilEval_eq_adicEval_of_pow_succ_eq_bot
     rw [hd, map_zero, zero_mul]
 end S_MvFormalGroup_nilEval_eq_adicEval_of_pow_succ_eq_bot
 end FermatProofs
-end
-section
 namespace FermatProofs.S_MvFormalGroup_iterate_nilMul_sub_natCast_mul_mem_pow
 
-set_option autoImplicit false
 
 open MvPowerSeries
 
@@ -304,11 +299,8 @@ theorem _root_.MvFormalGroup.iterate_nilMul_sub_natCast_mul_mem_pow
   exact (iterate_mem_and_sub_mem F J ν hJ k hk s hs m).2 i
 end S_MvFormalGroup_iterate_nilMul_sub_natCast_mul_mem_pow
 end FermatProofs
-end
-section
 namespace FermatProofs.S_MvFormalGroup_nilEval_subst_of_mem
 
-set_option autoImplicit false
 
 open MvPowerSeries
 
@@ -414,11 +406,8 @@ theorem _root_.MvFormalGroup.nilEval_subst_of_mem
   exact (N2Aux.nilEval_eq_eval₂ J n hJ s hs (φ j)).symm
 end S_MvFormalGroup_nilEval_subst_of_mem
 end FermatProofs
-end
-section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_nsmul_pow_eq_one_of_isInfinitesimal
 
-set_option autoImplicit false
 
 open CategoryTheory AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 
@@ -521,11 +510,8 @@ theorem _root_.GoodReductionJacobian.RelativeGroupLaw.nsmul_pow_eq_one_of_isInfi
   rw [← hθsμ, hs0, hθ0]
 end S_GoodReductionJacobian_RelativeGroupLaw_nsmul_pow_eq_one_of_isInfinitesimal
 end FermatProofs
-end
-section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_nsmul_pow_eq_one_of_isInfinitesimal_of_smooth
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 
@@ -989,4 +975,3 @@ theorem _root_.GoodReductionJacobian.RelativeGroupLaw.nsmul_pow_eq_one_of_isInfi
 end
 end S_GoodReductionJacobian_RelativeGroupLaw_nsmul_pow_eq_one_of_isInfinitesimal_of_smooth
 end FermatProofs
-end

@@ -2,8 +2,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.Rela
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Deformations.SquareZeroRelativeTangent
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Deformations.SmallExtensionPairRing
 
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 

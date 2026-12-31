@@ -2,7 +2,6 @@ import Results.Clauses.EtaleCohomology.SmoothProper.LFunctionSteps
 import Results.Clauses.EtaleCohomology.SmoothProper.DeRhamPure
 import Results.Clauses.EtaleCohomology.Automorphy.WeilConjectures
 
-set_option autoImplicit false
 
 open Filter MainClauses.ArithmeticGeometry.PureGeometricRepresentations
 

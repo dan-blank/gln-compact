@@ -2,7 +2,6 @@ import Results.AllFields.WeilFormLifts.Statement
 import Results.AllFields.Lifts.Charts
 import Results.AllFields.Lifts.ArchimedeanWeilGroups
 
-set_option autoImplicit false
 
 open NumberField Filter Matrix Complex
 

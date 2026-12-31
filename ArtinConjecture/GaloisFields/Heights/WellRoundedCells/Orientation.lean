@@ -5,7 +5,6 @@ open NumberField Matrix ArithmeticGroupCohomology.PowerSubgroupHom
 open scoped ComplexOrder
 open ArithmeticGroupCohomology (GLq atC)
 open UnitaryCusps.UnitarySymmetricSpace₂ (congruenceByInverse PosDefHermitianCell congruenceByInverse_one congruenceByInverse_mul normSq_det_mul_det_congruenceByInverse)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinGaloisProofs.CellActionOrientation
 theorem pi_mem_powSubgroup {ι G : Type} [Finite ι] [Group G] {m : ℕ} (hG : ∀ g : G, g ∈ powSub G m) (x : ι → G) :

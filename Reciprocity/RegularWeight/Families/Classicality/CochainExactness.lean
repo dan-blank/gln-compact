@@ -4,7 +4,6 @@ section
 open ChangeOfWeight CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace CochainTermwiseExactness
@@ -130,7 +129,6 @@ section
 open ChangeOfWeight CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace InducedSupportFiltration

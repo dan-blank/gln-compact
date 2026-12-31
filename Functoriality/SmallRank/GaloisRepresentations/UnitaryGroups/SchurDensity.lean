@@ -2,8 +2,6 @@ import Mathlib
 import Functoriality.SmallRank.GaloisRepresentations.Basics.BrauerNesbitt
 section
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitarySimilitudeShimura.D.SchurDensity
 variable {L R : Type} [Field L] [IsAlgClosed L] [Ring R] [Algebra L R]
@@ -108,8 +106,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitarySimilitudeShimura.D.SchurDensity
 variable {L R : Type} [Field L] [IsAlgClosed L] [Ring R] [Algebra L R]
@@ -203,8 +199,6 @@ end
 section
 open scoped Classical
 open Polynomial
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitarySimilitudeShimura.D.SchurDensity
 variable {L : Type} [Field L]
@@ -261,8 +255,6 @@ end
 section
 open scoped Classical
 open Polynomial
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitarySimilitudeShimura.D.SchurDensity
 variable {L R : Type} [Field L] [IsAlgClosed L] [Ring R] [Algebra L R]
@@ -299,8 +291,6 @@ end
 section
 open scoped Classical
 open Polynomial
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitarySimilitudeShimura.D.SchurDensity
 variable {L R : Type} [Field L] [IsAlgClosed L] [Ring R] [Algebra L R]
@@ -397,8 +387,6 @@ end
 section
 open scoped Classical Matrix
 open Polynomial
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitarySimilitudeShimura.D.SchurDensity
 

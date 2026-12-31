@@ -17,7 +17,6 @@ import Functoriality.SmallRank.AutomorphicForms.CyclicBaseChange.Main
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TotallyRealFunctoriality.NonGaloisBaseChange
 open AutomorphicRepresentationsGL WeilDeligneTheory CharactersWithLocalConditions AutomorphicTensorProduct BaseChangeAndInduction BaseChangeAndInduction.UnitarityOfLifts
@@ -173,7 +172,6 @@ end
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TotallyRealFunctoriality.NonGaloisBaseChange
 open AutomorphicRepresentationsGL hiding WBC
@@ -278,7 +276,6 @@ end
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TotallyRealFunctoriality.NonGaloisBaseChange
 open AutomorphicRepresentationsGL hiding WBC
@@ -380,7 +377,6 @@ end
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TotallyRealFunctoriality.NonGaloisBaseChange
 open AutomorphicRepresentationsGL hiding WBC
@@ -465,7 +461,6 @@ end
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TotallyRealFunctoriality.NonGaloisBaseChange
 open AutomorphicRepresentationsGL hiding WBC
@@ -600,7 +595,6 @@ end
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TotallyRealFunctoriality
 open AutomorphicRepresentationsGL hiding WBC

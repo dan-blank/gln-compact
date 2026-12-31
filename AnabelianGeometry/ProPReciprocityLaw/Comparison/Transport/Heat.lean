@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Comparison.Transport.Schwarz
 import AnabelianGeometry.ProPReciprocityLaw.Comparison.Transport.Frame
 import AnabelianGeometry.ProPReciprocityLaw.Comparison.Transport.Connection
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Comparison.Transport

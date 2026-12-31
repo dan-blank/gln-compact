@@ -35,7 +35,6 @@ import ZilberPink.MumfordTateComplexity.PeriodTheorem.Estimate.PairMatrices
 import ZilberPink.MumfordTateComplexity.PeriodTheorem.Fields.Embeddings
 import ZilberPink.MumfordTateComplexity.PeriodTheorem.ReductionModuloLevel
 
-set_option autoImplicit false
 namespace SiegelZilberPink.MumfordTateComplexityBound
 
 theorem leaves : Leaves where

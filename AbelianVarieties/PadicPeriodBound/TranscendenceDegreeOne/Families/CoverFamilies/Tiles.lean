@@ -8,7 +8,6 @@ noncomputable section
 namespace TranscendenceDegreeOne.E
 open AbcFoundations HCone HeightLimitLattices HeightLimitLattices.Gr HeightLimitLattices.WF FiniteLengthSystem PeriodBoundConeSystems JetModuleSystems JetModuleSystems.Vl JetModuleSystems.UltrafilterModuleSystem PP PeriodBoundGradedLattices.Gd
 open MumfordTateTateForms.N (mx Tri)
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 attribute [-instance] CStarMatrix.instHMulOfFintypeOfMulOfAddCommMonoid
 theorem map_congr {k σ κ : Type} [CommRing k] [Fintype σ] [Fintype κ] {M : FiniteLengthSystem.{0} k} {x : M.Sub σ} {B : σ → Prop} {t t' : Matrix κ σ k}

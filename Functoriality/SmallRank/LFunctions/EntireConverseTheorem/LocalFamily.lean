@@ -2,8 +2,6 @@ import Functoriality.SmallRank.LFunctions.ConverseTheorem.LocalRepresentations
 import Functoriality.SmallRank.AutomorphicForms.CyclicBaseChange.Statement
 open NumberField Filter Matrix
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.C.CogdellPiatetskiShapiroConverse
 open UnitaryConverseTheorem UnitaryConverseTheorem.Cp

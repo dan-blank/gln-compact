@@ -8,7 +8,6 @@ import Functoriality.SmallRank.PadicHodgeTheory.CharacterPeriods.GaloisFrobenius
 import Functoriality.SmallRank.ClassFieldTheory.HeckeCharacters.CharacterLifting
 import Functoriality.SmallRank.Assembly.SolubleTransfers.ArtinAndTensorProducts
 import Functoriality.SmallRank.GaloisRepresentations.FontaineMazurCompatibleSystems.StableLattice
-set_option linter.unusedVariables false
 namespace RegularReciprocity
 theorem HeckeCharacterAttachment.deep : HeckeCharacterAttachment.Deep where
   setup := @PolarisedDeformation.quotientKrullDim.setup

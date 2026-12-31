@@ -5,7 +5,6 @@ import Motives.AbelianVarieties.ClassicalResults.Families.Properties.WeilPairing
 import Motives.AbelianVarieties.ClassicalResults.Families.Properties.Rigidity
 import Motives.AbelianVarieties.ClassicalResults.Families.Properties.Monodromy
 
-set_option autoImplicit false
 
 namespace AbelianMotives.ClassicalResults₂.VersalFamily
 

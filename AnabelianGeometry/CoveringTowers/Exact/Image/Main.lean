@@ -3,7 +3,6 @@ import AnabelianGeometry.CoveringTowers.Exact.Image.Congruence
 import AnabelianGeometry.CoveringTowers.Exact.Image.SecondOrder
 import AnabelianGeometry.CoveringTowers.Exact.Members.Steps
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower.Exact
 

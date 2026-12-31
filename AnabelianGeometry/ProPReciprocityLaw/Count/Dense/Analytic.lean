@@ -1,6 +1,5 @@
 import AnabelianGeometry.ProPReciprocityLaw.Count.Dense.Logarithm
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Count.Dense

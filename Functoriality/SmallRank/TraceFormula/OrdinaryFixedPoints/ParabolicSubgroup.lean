@@ -2,7 +2,6 @@ import Functoriality.SmallRank.TraceFormula.OrdinaryFixedPoints.HeckeFunctionLev
 section
 open scoped NumberField TensorProduct Matrix Classical
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura
 namespace B1
@@ -87,7 +86,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix Classical
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura
 namespace B1
@@ -159,7 +157,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix Classical
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura
 namespace B1
@@ -269,7 +266,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix Classical
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura
 namespace B1
@@ -426,7 +422,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix Classical
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura
 namespace B1
@@ -624,7 +619,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix Classical
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura
 namespace B1
@@ -744,7 +738,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix Classical
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura
 namespace B1
@@ -875,7 +868,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix Classical Topology
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura
 namespace B1
@@ -943,7 +935,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix Classical Topology
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura
 namespace B1

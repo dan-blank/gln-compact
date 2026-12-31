@@ -1,7 +1,6 @@
 import AnabelianGeometry.ReciprocityLaw.Degeneration.HomologyCovers.SubgroupCusps
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedProfiniteNodal.NodalData
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Degeneration.Nodal

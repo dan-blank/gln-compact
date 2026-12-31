@@ -3,7 +3,6 @@ import Results.Clauses.GaloisRepresentations.PureRepresentations.Assembly
 import Results.Clauses.AutomorphicForms.IsobaricReciprocity.Main
 import Results.Clauses.LFunctions.SerreFactors.UnitaryTwist
 
-set_option autoImplicit false
 
 open NumberField Matrix Polynomial FontaineMazurTheory.Automorphy.CMFields
 

@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFields.SphereSpectrum.PerfectRings.FayIdentity.KroneckerCocycle
 import ArtinConjecture.AllFields.SphereSpectrum.PerfectRings.FayIdentity.Combinatorics
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinAllFields.SphereSpectrum.PerfectRings.FayIdentity
 open ArtinSoluble.Z.K (Af Pl idem cob)

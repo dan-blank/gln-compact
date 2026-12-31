@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.Operators.GammaKernel.ProductFunctions
 import Mathlib.NumberTheory.NumberField.Basic
 import Mathlib.RingTheory.DedekindDomain.IntegralClosure
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 
 namespace ArtinAllFieldsProofs.BlockIntegralLattice

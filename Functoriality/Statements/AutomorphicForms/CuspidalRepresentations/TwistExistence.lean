@@ -3,7 +3,6 @@ import Functoriality.Statements.AutomorphicForms.ModelComparison.Archimedean
 import Functoriality.Statements.AutomorphicForms.Parameters.ConstantFunctions
 open NumberField IsDedekindDomain Matrix
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace TransferCuspidality.R.HeckeTwistExistence
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk

@@ -2,7 +2,6 @@ import AnabelianGeometry.ReciprocityLaw.DeRham.HomologySum
 import AnabelianGeometry.ReciprocityLaw.GoodReduction.Kummer
 import AnabelianGeometry.ReciprocityLaw.GoodReduction.WeilFunctionalEquation
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.DeRham
 

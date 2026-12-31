@@ -2,7 +2,6 @@ import AnabelianGeometry.TeichmullerForms.Theta.Holomorphic.RealForm
 import AnabelianGeometry.TeichmullerForms.Theta.Holomorphic.OneVariable
 import AnabelianGeometry.TeichmullerForms.Theta.Holomorphic.Fourier
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Theta.Holomorphic

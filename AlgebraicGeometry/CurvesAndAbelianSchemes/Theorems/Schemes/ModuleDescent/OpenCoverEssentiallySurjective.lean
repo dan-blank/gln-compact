@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_toDescentData_essSurj_of_openCover
 
-set_option autoImplicit false
 set_option maxHeartbeats 1600000
 
 universe v v' u
@@ -1112,10 +1110,8 @@ theorem solution
   ObjGlue.toDescentData_essSurj_of_openCover' g hg
 end S_AlgebraicGeometry_Scheme_Modules_toDescentData_essSurj_of_openCover
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe v u
 

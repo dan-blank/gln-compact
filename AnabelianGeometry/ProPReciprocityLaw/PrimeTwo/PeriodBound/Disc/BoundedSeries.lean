@@ -1,6 +1,5 @@
 import AbelianVarieties.MumfordTate.TateForms.FormalGeometry.SeriesSummation.Basic
 
-set_option autoImplicit false
 
 noncomputable section
 

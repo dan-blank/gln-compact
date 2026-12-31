@@ -60,7 +60,6 @@ import ArtinConjecture.AllFieldsProofs.EveryField.Automorphy.ArithmeticHypothese
 import ArtinConjecture.AllFieldsProofs.EveryField.Automorphy.ArithmeticHypotheses.FixedTamePlaces
 import ArtinConjecture.AllFieldsProofs.EveryField.Automorphy.CohomologyComparison.SphericalActionPrincipalLevel
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 namespace ThetaMeasures.EfAuto.AutomorphyAssembly
 
 theorem chartZeroIn : ArtinAllFieldsProofs.EfAuto.AlgebraicModule.ChartZeroIn := by

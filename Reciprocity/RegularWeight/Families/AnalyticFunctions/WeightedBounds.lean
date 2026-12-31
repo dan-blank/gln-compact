@@ -3,7 +3,6 @@ import Reciprocity.RegularWeight.RigidGeometry.TateSeries.IdentityTheorem
 import Reciprocity.RegularWeight.Analysis.BinomialWeights.SeriesEvaluation
 import Mathlib.FieldTheory.Finite.Basic
 import Reciprocity.RegularWeight.Statements.WeightChange.WeightedSubstitution
-section
 
 noncomputable section
 namespace ChangeOfWeight.LoFn
@@ -96,8 +95,6 @@ theorem isRes_of_hasWeightedBound [Finite ι] (hw : ∀ i, 0 < w i) {d : ℕ} {f
 
 end ChangeOfWeight.LoFn
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight.LoFn
@@ -212,8 +209,6 @@ theorem evF_sum [IsAdicComplete I R] {κ : Type} (T : Finset κ) {f : κ → MvP
 
 end ChangeOfWeight.LoFn
 end
-end
-section
 
 namespace ChangeOfWeight.RestrictedSeriesDerivative
 
@@ -301,8 +296,6 @@ theorem substF_coe (y : σ → MvPowerSeries ι A) (p : MvPolynomial σ A) :
   rfl
 
 end ChangeOfWeight.RestrictedSeriesDerivative
-end
-section
 
 namespace ChangeOfWeight.RestrictedSeriesDerivative
 
@@ -399,8 +392,6 @@ theorem coe_substA (y : σ → RestrictedSeriesSubalgebra I ι) (f : RestrictedS
     (substA I y f : MvPowerSeries ι A) = substF I (fun i => (y i : MvPowerSeries ι A)) f := rfl
 
 end ChangeOfWeight.RestrictedSeriesDerivative
-end
-section
 
 namespace ChangeOfWeight.RestrictedSeriesDerivative
 
@@ -475,8 +466,6 @@ theorem substF_X_left {f : MvPowerSeries σ A} (hf : IsRes I f) :
     (fun p => by simp only [substF_coe, aeval_X_coe]) hf
 
 end ChangeOfWeight.RestrictedSeriesDerivative
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight.BinomialWeightCongruence
@@ -551,8 +540,6 @@ theorem evSer_max [Finite (A ⧸ maximalIdeal A)] (f : PowerSeries O) (hf : f �
 
 end ChangeOfWeight.BinomialWeightCongruence
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight.AlgebraicCharacterApproximation
@@ -672,8 +659,6 @@ theorem ShiftB.isRes [Finite ι] (hw : ∀ i, 0 < w i) {a : ℕ} {f : MvPowerSer
 end ChangeOfWeight.AlgebraicCharacterApproximation
 
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight.AlgebraicCharacterApproximation
@@ -760,5 +745,4 @@ theorem quotSh_spec {c : ℕ} {Z : MvPowerSeries ι O} (hZ : ShiftB ϖ w c Z) :
 
 end ChangeOfWeight.AlgebraicCharacterApproximation
 
-end
 end

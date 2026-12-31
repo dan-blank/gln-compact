@@ -1,5 +1,4 @@
 import ArtinConjecture.AllFields.Complexes.OrdinaryChains.Local.Integration
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical
 namespace ArtinAllFields.Zeta.Pol

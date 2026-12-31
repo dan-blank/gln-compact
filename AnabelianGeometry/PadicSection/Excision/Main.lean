@@ -3,7 +3,6 @@ import AnabelianGeometry.PadicSection.Excision.Eigenvalues
 import AnabelianGeometry.PadicSection.Excision.Relative
 import AnabelianGeometry.PadicSection.Excision.ExactSequence
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.PadicSection.Excision

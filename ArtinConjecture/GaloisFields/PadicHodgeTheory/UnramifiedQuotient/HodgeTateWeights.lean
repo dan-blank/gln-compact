@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.Statements.SlopesAndWeights.SlopesAndUnitCriterion
 import Functoriality.SmallRank.PadicHodgeTheory.AdmissibleRepresentations.UnramifiedCrystalline
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 open scoped Matrix
 noncomputable section
 namespace ArtinGaloisProofs.UnramifiedQuotientOnComponent

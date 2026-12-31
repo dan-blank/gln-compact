@@ -228,7 +228,6 @@ open AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem�
 
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.Q.CrossedProductTowers.Pre0AtEveryPrime
 
-section
 
 namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.Q.PointsSpecialisationsForms.ClassCocycle₂
 open AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.Q.L0 AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.Q.PointsSpecialisationsForms.Pl2 AbsoluteGrothendieck.PointsSpecialisationsForms.Dx Filter
@@ -336,4 +335,3 @@ end
 
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.Q.PointsSpecialisationsForms.ClassCocycle₂
 
-end

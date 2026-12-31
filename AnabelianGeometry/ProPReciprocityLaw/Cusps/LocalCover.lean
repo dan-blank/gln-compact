@@ -3,7 +3,6 @@ import AnabelianGeometry.ReciprocityLaw.HodgeTateWeights.CurvePlaceCompletion
 import AnabelianGeometry.ProPReciprocityLaw.Cusps.Presentation
 import AnabelianGeometry.ProPReciprocityLaw.Cusps.Schemes
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP

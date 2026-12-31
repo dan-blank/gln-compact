@@ -184,7 +184,6 @@ theorem jetNorm_aeval_pderiv_le (ℓ β t : ℝ) (m : ℕ) (x : Fin r → MvPoly
 
 end Norms
 
-section Ideals
 
 theorem taylor_mem {R S σ : Type} [CommRing R] [CommRing S] [Algebra R S] [Fintype σ]
     (p : MvPolynomial σ R) (x δ : σ → S) :
@@ -262,7 +261,6 @@ theorem pderiv_mem_span_X {R : Type} [CommRing R] {r : ℕ} (H : MvPolynomial (F
   refine mem_span_X_of_constantCoeff _ ?_
   rw [constantCoeff_eq, coeff_pderiv, hH2 _ (by simp), zero_mul]
 
-end Ideals
 
 section Places
 variable {F : Type} [Field F] [NumberField F]

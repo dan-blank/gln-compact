@@ -5,7 +5,6 @@ import Reciprocity.RegularWeight.Families.DistributionModules.Filtration
 import Reciprocity.RegularWeight.Families.Classicality.DoubleCosetTorsion
 import Reciprocity.RegularWeight.Families.DeRhamComplex.ExteriorDerivative
 import Reciprocity.RegularWeight.Families.Classicality.TwistedExponents
-section
 
 noncomputable section
 namespace PhiModuleTheory.O
@@ -109,8 +108,6 @@ theorem classicalAnnihilatorChain_holds : ClassicalAnnihilatorChain₂ := by
 
 end PhiModuleTheory.O
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O
@@ -157,8 +154,6 @@ theorem fHypEx : FHypEx := by
 
 end PhiModuleTheory.O
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O.PartialDeRhamMatrix
@@ -256,8 +251,6 @@ end
 
 end PhiModuleTheory.O.PartialDeRhamMatrix
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O.PartialDeRhamMatrix
@@ -322,8 +315,6 @@ end
 
 end PhiModuleTheory.O.PartialDeRhamMatrix
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O.PartialDeRhamMatrix
@@ -413,8 +404,6 @@ end
 
 end PhiModuleTheory.O.PartialDeRhamMatrix
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O.PartialDeRhamMatrix
@@ -478,8 +467,6 @@ end
 
 end PhiModuleTheory.O.PartialDeRhamMatrix
 end
-end
-section
 
 namespace PhiModuleTheory.O
 
@@ -491,8 +478,6 @@ theorem partialDifferentialEquivariant_holds : PartialDeRhamDifferentialEquivari
     fun δ j' l => PartialDeRhamMatrix.pairing_subsetDeRhamMatrix_formKernel L s S D ϖ R g ch k δ.1 (h.spl δ.1 δ.2) (h.par δ.1 δ.2) j' l⟩
 
 end PhiModuleTheory.O
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O
@@ -582,5 +567,4 @@ theorem partEx : PartEx := by
 
 end PhiModuleTheory.O
 
-end
 end

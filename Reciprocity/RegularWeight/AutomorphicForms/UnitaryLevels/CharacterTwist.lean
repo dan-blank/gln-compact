@@ -5,10 +5,7 @@ import Reciprocity.RegularWeight.AutomorphicForms.UnitaryCuspForms.RestrictionAn
 import Reciprocity.RegularWeight.AutomorphicForms.SiegelParabolic.TranslationRepresentation
 import Mathlib.Tactic.Group
 import Reciprocity.RegularWeight.AutomorphicForms.UnitaryLevels.ExactQuotient
-section
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 open ChangeOfWeight Classicality
 open AdelicSymplecticBasics (Pl Fv)
@@ -165,7 +162,6 @@ theorem twist_of (hOp : CharacterOnCosets.ChiOp) (hUp : CharacterOnCosets.Charac
 end CharacterTwistAssembly
 end IntegralDuality
 end
-end
 section
 
 open ChangeOfWeight Filter NumberField MvPolynomial CategoryTheory
@@ -178,7 +174,6 @@ open NormFunctor (IwahoriPowerSubgroupPi permElementPi)
 open Classicality Classicality.T Classicality.SectionRestrictionMapDefs
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 namespace ClassSurjectivity
@@ -443,7 +438,6 @@ open Classicality Classicality.T Classicality.SectionRestrictionMapDefs
 open IntegralDuality.UnitaryBlockComponents (eB)
 open IntegralDuality.PlaceTransportTheta (leviWeylEmbedding)
 open scoped Classical
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace IntegralDuality
@@ -546,7 +540,6 @@ open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent I
 open Classicality Classicality.SectionRestrictionMapDefs Classicality.T
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 def SiegelRestrictionAgreement : Prop := ForallSiegelData fun {_} L _ _ l q _ U Λ Λ₂ S Jl Jt 𝒬t 𝒬₂ twistedPlaceIndex ix₂ O E _ _ _ _ Lc pv κ 𝒢 =>
@@ -581,7 +574,6 @@ open NormFunctor (LvJ levelAwayFromPrime)
 open Classicality Classicality.SectionRestrictionMapDefs Classicality.T
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 def SiegelIwasawaDecomposition : Prop := ForallSiegelData fun {_} L _ _ l q _ U Λ Λ₂ S Jl Jt 𝒬t 𝒬₂ twistedPlaceIndex ix₂ O E _ _ _ _ Lc pv κ 𝒢 =>
@@ -704,7 +696,6 @@ open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent I
 open Classicality Classicality.SectionRestrictionMapDefs Classicality.T
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 namespace CosetBijection

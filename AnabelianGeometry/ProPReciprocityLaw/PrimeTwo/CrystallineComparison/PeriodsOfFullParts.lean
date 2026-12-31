@@ -3,7 +3,6 @@ import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.CrystallineComparison.Perio
 import AnabelianGeometry.ProPReciprocityLaw.Comparison.Fontaine.Parts
 import AnabelianGeometry.ProPReciprocityLaw.Comparison.Fontaine.Frames
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Two.Comparison

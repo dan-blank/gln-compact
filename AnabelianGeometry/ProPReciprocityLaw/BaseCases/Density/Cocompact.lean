@@ -1,6 +1,5 @@
 import AnabelianGeometry.ProPReciprocityLaw.BaseCases.Density.Nonelementary
 
-set_option autoImplicit false
 
 open scoped MatrixGroups commutatorElement Topology
 open Matrix Filter

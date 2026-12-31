@@ -577,7 +577,6 @@ noncomputable section
 namespace DworkFamily
 open PolarisedDeformation
 namespace PolarisedCharConj
-set_option linter.unusedSectionVars false
 variable {l : ℕ} [Fact l.Prime] {K : Fld} [NumberField K]
 
 theorem prime_eq {P : Ideal Zb} (hP : P.IsMaximal) {p q : ℕ} (hp : p.Prime) (hq : q.Prime)

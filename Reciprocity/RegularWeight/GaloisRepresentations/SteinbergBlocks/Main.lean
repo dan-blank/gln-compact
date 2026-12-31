@@ -40,7 +40,6 @@ open scoped Matrix Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing
 open PolarisedDeformation hiding IsAttachedIntegerExponent hp hf Rg Known Out Res
 open AutomorphicRepresentationsGL (Cusp)
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace SemistableCompatibility
@@ -460,7 +459,6 @@ section
 open scoped Matrix Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement Polynomial
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SemistableCompatibility.ComplexConjPairingPolarisation
 variable {p : ℕ} [Fact p.Prime]
@@ -672,7 +670,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
-set_option linter.unusedVariables false
 noncomputable section
 namespace SemistableCompatibility
 theorem stAut_of (hA : T.MatchingOfSplitPlaces) (hG : NonPolarizableAndCovers.GeoPol2) (I : SpectralInputs) : T.StAut := by
@@ -697,7 +694,6 @@ open CharactersWithLocalConditions AutomorphyLiftingStatement
 
 namespace SemistableCompatibility.AutomorphyAscentChain
 noncomputable section
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [Fact p.Prime]
 
 theorem polTr_of {k K : Fld} (hKk : Gal K ≤ Gal k) (ι : Ql p ≃+* ℂ) {ρ : DworkFamily.St.Rep p 3} (hρ : DworkFamily.St.IsRep K ρ)
@@ -815,7 +811,6 @@ open UnitaryBaseChange UnitaryTraceFormula
 namespace SemistableCompatibility
 namespace PlacesOverPrime
 noncomputable section
-set_option linter.unusedSectionVars false
 
 theorem mem_p {k : Fld} [NumberField k] {p : ℕ} {w : Pl k} (hw : w ∈ ovP k p) (v : UnitarySimilitudeShimura.Over k w) :
     (p : Zb) ∈ v.P := by
@@ -1143,7 +1138,6 @@ theorem key (κ : H →* Equiv.Perm X) (ρ : H →* Matrix ι ι ℂ) (Z : H →
 end PhiModuleTheory.F.TraceRealPartBound
 end
 end
-section
 
 noncomputable section
 namespace PhiModuleTheory.F.DoubleCosetCounting
@@ -1276,7 +1270,6 @@ lemma sum_representatives_mul_mem_eq [AddCommMonoid V] [Fintype (SubgroupCosetSp
 end Sums
 
 end PhiModuleTheory.F.DoubleCosetCounting
-end
 end
 section
 
@@ -1628,13 +1621,10 @@ theorem dimN : NewFormsExistInLargeWeight := by
 end PhiModuleTheory.F
 end
 end
-section
 
 namespace PhiModuleTheory.F
 theorem stPtOf : SemistableCompatibility.T.StPtOf := fun h _ hl => stPt_of (newVectorSteinbergRefinement₂ h hl) (exN h dimN gl2HighestWeightCharacters) (extN h)
 end PhiModuleTheory.F
-end
-section
 
 namespace SemistableCompatibility.Main2
 open RegularReciprocity (W0)
@@ -1662,8 +1652,6 @@ theorem deRham_and_potentiallySemistable_cases (gal : W0.GaloisRepOfForms False)
     (fun hk => by cases hk) (liftX_semistable_of_iwahoriSemistableGaloisRep hW hT hL gal hD) fil
   ⟨h, potentialAutomorphyAvoiding_pst h⟩
 end SemistableCompatibility.Main2
-end
-section
 
 namespace SemistableCompatibility.FMain2
 open RegularReciprocity (W0)
@@ -1675,4 +1663,3 @@ theorem stIrr : T.StIrr := stIrr_of characterStatementSplitPlacesSign_of stSat t
 theorem sepL0 : T.SeparationByMonodromyOrWeightGap := sepL DeRhamReciprocity.jd0 DeRhamReciprocity.sharedTransferHypotheses_holds.jd1 Main0.locS fun p _ => ⟨PadicHodge.local_admissibility_laws p, PadicHodge.weilDeligne_laws (p := p), PadicHodge.trans p⟩
 theorem stF_of_localGlobalIwahoriDefinite (hL : T.LocalGlobalIwahoriDefinite) (pa : W0.PotentialAutomorphyPolarised .pcr) : T.StF := Main2.stF stIrr hL pa
 end SemistableCompatibility.FMain2
-end

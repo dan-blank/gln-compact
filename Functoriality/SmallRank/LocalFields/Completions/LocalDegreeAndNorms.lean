@@ -12,7 +12,6 @@ section
 open scoped NumberField Topology Classical
 open IsDedekindDomain NumberField Filter
 open AdelicSymplecticBasics (Fv)
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SimpleTraceFormula.LocalDegreesAndTwists
@@ -102,7 +101,6 @@ section
 open scoped NumberField Topology Classical
 open IsDedekindDomain NumberField Filter
 open AdelicSymplecticBasics (Fv)
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SimpleTraceFormula.LocalDegreesAndTwists
@@ -162,7 +160,6 @@ section
 open scoped NumberField Topology Classical
 open IsDedekindDomain NumberField Filter
 open AdelicSymplecticBasics (Fv)
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SimpleTraceFormula.LocalDegreesAndTwists
@@ -230,7 +227,6 @@ section
 open scoped NumberField Topology Classical
 open IsDedekindDomain NumberField Filter
 open AdelicSymplecticBasics (Fv)
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SimpleTraceFormula
@@ -255,7 +251,6 @@ section
 open scoped NumberField Topology Classical
 open IsDedekindDomain NumberField Filter
 open AdelicSymplecticBasics (Fv)
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SimpleTraceFormula.LocalDegreesAndTwists

@@ -3,8 +3,6 @@ import Functoriality.SmallRank.AutomorphicForms.HermitianDomainU22.Defs
 section
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace UniformisedCompactification
 namespace SemidefiniteMonodromy
@@ -239,8 +237,6 @@ end
 section
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace UniformisedCompactification
 namespace SemidefiniteMonodromy
@@ -377,8 +373,6 @@ end
 section
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace UniformisedCompactification
 namespace SemidefiniteMonodromy
@@ -602,8 +596,6 @@ end
 section
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace UniformisedCompactification
 namespace SemidefiniteMonodromy

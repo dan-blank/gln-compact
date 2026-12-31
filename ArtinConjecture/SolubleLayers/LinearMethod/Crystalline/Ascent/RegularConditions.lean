@@ -4,7 +4,6 @@ import ArtinConjecture.SolubleLayers.BoundaryPoints.Conditions
 import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryRing.Evaluation
 open Matrix Function Module
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinSoluble.L.Crys.CrystallineAscent
 open Lines Submodule Tate
 variable {p : ℕ} [Fact p.Prime] {C A ν : Type} [NormedField C] [NormedAlgebra ℚ_[p] C] [NormedAlgebra (PadicAlgCl p) C]

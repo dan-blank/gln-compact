@@ -2,7 +2,6 @@ import Functoriality.SmallRank.AutomorphicForms.UnitaryLift.AdelicComponents
 import Functoriality.SmallRank.AutomorphicForms.UnitaryLift.LiftStatements
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter LocalFactorsTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryLift.SphericalSections
 open SymplecticTransfer SymplecticTransfer.LocalZetaIntegrals
@@ -69,7 +68,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter LocalFactorsTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryLift.SphericalSections
 open SymplecticTransfer SymplecticTransfer.LocalZetaIntegrals
@@ -196,7 +194,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter LocalFactorsTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryLift.SphericalSections
 open SymplecticTransfer SymplecticTransfer.LocalZetaIntegrals
@@ -325,7 +322,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter LocalFactorsTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryLift.SphericalSections
 open SymplecticTransfer SymplecticTransfer.LocalZetaIntegrals
@@ -415,7 +411,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter LocalFactorsTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryLift.SphericalSections
 open SymplecticTransfer SymplecticTransfer.LocalZetaIntegrals
@@ -512,7 +507,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter LocalFactorsTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryLift.SphericalSections
 open SymplecticTransfer SymplecticTransfer.LocalZetaIntegrals
@@ -628,7 +622,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter LocalFactorsTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryLift.SphericalSections
 open SymplecticTransfer SymplecticTransfer.LocalZetaIntegrals
@@ -697,7 +690,6 @@ theorem tw_mem (w : Ov v) (hW : IsUnitaryWhittakerModel ψ 𝒲) (hW' : IsUnitar
 end UnitaryLift.SphericalSections
 end
 end
-section
 noncomputable section
 namespace UnitaryLift
 theorem tTw (hI : IwasawaPropertiesAll) (hF : FlatFamiliesAll) (hS : SectionPropertiesAll) (hR : IntertwiningRationalityAll) (h22a : LocalZetaIntegralRationalAll) (h22b : LocalZetaConstantNonzeroAll) : TTw := by
@@ -709,5 +701,4 @@ theorem tTw (hI : IwasawaPropertiesAll) (hF : FlatFamiliesAll) (hS : SectionProp
     (Gm.mkCtx hF hS hR h22a hn hok le_rfl (by norm_num) hW' (SphericalSections.exponentBound_of_supercuspidal hs hρ hi' 0) hJ (zi hW'))
     (h22b E n v ψ hn hok 𝔉 𝒲) w hs (y - y') (SphericalSections.tw_mem w hW hW' hi hi') hG hG' z _ rfl
 end UnitaryLift
-end
 end

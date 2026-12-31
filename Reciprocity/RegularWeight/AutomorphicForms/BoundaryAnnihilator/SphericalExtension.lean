@@ -28,8 +28,6 @@ open CharactersWithLocalConditions (Fld)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂)
 open ArithmeticGroupCohomology (Level)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace SphericalOperatorExtension
@@ -118,8 +116,6 @@ end SphericalOperatorExtension
 end AutomorphicCohomology
 end
 end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicCohomology
 namespace HeckeExtensionDescent
@@ -129,8 +125,6 @@ theorem heckeLevelChangeOfInputs_holds : VectorRepresentationStatements.HeckeLev
 end HeckeExtensionDescent
 end AutomorphicCohomology
 end
-end
-section
 namespace AutomorphicCohomology
 namespace AnnihilatorFormAssembly
 open VectorRepresentationStatements
@@ -141,7 +135,6 @@ theorem annihilatorForm_of_substatements [IwahoriModel.Rank] (exA : ExA) (brA : 
     ga1 CoefficientSequenceResults.levFSOf_holds AnnihilatorFormFinalStep.top
 end AnnihilatorFormAssembly
 end AutomorphicCohomology
-end
 section
 open scoped NumberField Matrix Classical
 open NumberField
@@ -152,8 +145,6 @@ open AutomorphyLiftingStatement (Ol Ql)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂)
 open IntegralDuality (Hcs unitaryIsotropicSubspaces powerTorsionSubmodule)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace LevelVanishingCore
@@ -250,7 +241,6 @@ end LevelVanishingCore
 end AutomorphicCohomology
 end
 end
-section
 noncomputable section
 namespace AutomorphicCohomology
 namespace GenericPairVanishing
@@ -260,9 +250,6 @@ theorem vanKOf_holds : VectorRepresentationStatements.VanKOf := LevelVanishingCo
 end GenericPairVanishing
 end AutomorphicCohomology
 end
-end
-section
-set_option linter.unusedVariables false
 namespace AutomorphicCohomology
 namespace KernelAssembly
 variable [IwahoriModel.Rank]
@@ -270,7 +257,6 @@ theorem asm (hA : KernelSubstatements.KerAb) (hC : KernelSubstatements.KerCoOf) 
   fun vts shk pg pu im => hT (hC hA vts im) shk pg pu im sphAct_holds
 end KernelAssembly
 end AutomorphicCohomology
-end
 section
 open AutomorphyLiftingStatement TensorProduct
 noncomputable section
@@ -407,8 +393,6 @@ end
 end
 section
 open MvPolynomial (X C)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace LowDegreeVanishing
@@ -484,8 +468,6 @@ open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂)
 open ArithmeticGroupCohomology (IsLev Level IsTorsionFreeLevel)
 open IntegralDuality (powerTorsionSubmodule)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 open MvPolynomial (X C)
 namespace AutomorphicCohomology
@@ -572,8 +554,6 @@ open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂)
 open ArithmeticGroupCohomology (IsLev Level IsTorsionFreeLevel)
 open IntegralDuality (powerTorsionSubmodule)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 open MvPolynomial (X C)
 namespace AutomorphicCohomology
@@ -642,11 +622,9 @@ end CharacteristicZeroLevel
 end AutomorphicCohomology
 end
 end
-section
 namespace AutomorphicCohomology
 theorem annihilatorForm_of_inputs_holds [IwahoriModel.Rank] : AnnihilatorFormOfInputs :=
   AnnihilatorFormAssembly.annihilatorForm_of_substatements ModelExistence.modelExistence_holds CohomologyComparisonResults.abstractComparisonOfInputs_holds IntegralOperatorResults.dblZ_holds GenericPairVanishing.pairGOf_holds GenericPairVanishing.vanKOf_holds
     (KernelAssembly.asm KernelResults.kerAb_holds KernelResults.kerCoOf_holds KernelSubstatements.kerTr_holds) IntegralOperatorResults.matrixKernelOperatorImplication_holds IntegralOperatorResults.paV_holds
     TwistedBasisCondition.twistingImplication_holds CohomologyComparisonResults.levelComparisonOfInputs_holds CharacteristicZeroLevel.chrKOf_holds GenericAnnihilationBase.annihilatorBaseCaseOfInputs_holds GenericAnnihilationLift.annihilatorSecondStepOfInputs_holds
 end AutomorphicCohomology
-end

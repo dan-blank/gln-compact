@@ -2,7 +2,6 @@ import AnabelianGeometry.TeichmullerForms.Moduli.Slices.Basic
 import AnabelianGeometry.TeichmullerForms.Moduli.Slices.Foliation
 import AnabelianGeometry.TeichmullerForms.Moduli.Isotrivial
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Moduli

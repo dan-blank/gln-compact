@@ -2,8 +2,6 @@ import ArtinConjecture.GaloisFields.GaloisRepresentations.ParameterFamilies.Arch
 import ArtinConjecture.GaloisFields.GaloisRepresentations.ParameterFamilies.WeilDeligneInductionCongruence
 import ArtinConjecture.GaloisFields.AutomorphicForms.RankOne.LocalNorm
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open NumberField IsDedekindDomain
 open scoped Classical
 noncomputable section

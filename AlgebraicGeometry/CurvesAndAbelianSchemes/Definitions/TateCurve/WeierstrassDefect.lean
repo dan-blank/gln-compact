@@ -2,7 +2,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.TateCurve.PointSeri
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.TateCurve.SeriesTails
 import Mathlib.Analysis.Normed.Ring.InfiniteSum
 
-set_option autoImplicit false
 
 open scoped NNReal
 open IsUltrametricDist Filter

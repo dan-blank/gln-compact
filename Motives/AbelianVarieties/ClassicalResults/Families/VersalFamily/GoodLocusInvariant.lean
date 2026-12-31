@@ -4,7 +4,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.Frame
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.LocallyIsomorphicOnBase.IffIsoOverLocalRing
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.PolarisationKernel.MemBaseChange
 
-set_option autoImplicit false
 
 noncomputable section
 namespace AbelianMotives.ClassicalResults₂.VersalFamily

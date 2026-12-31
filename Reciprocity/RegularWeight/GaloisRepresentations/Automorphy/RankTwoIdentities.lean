@@ -55,7 +55,6 @@ end
 section
 open scoped NumberField Classical
 open NumberField DworkFamily.St
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity
 namespace RankTwoMatrixIdentities

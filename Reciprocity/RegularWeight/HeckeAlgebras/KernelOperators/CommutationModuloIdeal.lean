@@ -6,7 +6,6 @@ section
 open ChangeOfWeight
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace NearbyCycles.CosetKernelCommutation
 open Classicality PhiModuleTheory.RightInvariantOperatorEquivalence
@@ -90,7 +89,6 @@ section
 open ChangeOfWeight
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace NearbyCycles.IntegralKernelEquality
 open Classicality PhiModuleTheory.RightInvariantOperatorEquivalence NearbyCycles.CosetKernelCommutation
@@ -193,7 +191,6 @@ open PolarisedDeformation (PS)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace NearbyCycles.QuotientModuleEndomorphisms
 open Classicality Classicality.InteriorCohomologyKernel
@@ -271,7 +268,6 @@ open PolarisedDeformation (PS)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace NearbyCycles.IntegralKernelMatrices
 open Classicality Classicality.InteriorCohomologyKernel NearbyCycles.QuotientModuleEndomorphisms
@@ -354,7 +350,6 @@ open PolarisedDeformation (PS)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace NearbyCycles.KernelOperatorQuotientMap
 open Classicality Classicality.InteriorCohomologyKernel PhiModuleTheory.WeightedKernelStatements
@@ -430,7 +425,6 @@ open PolarisedDeformation (PS)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace NearbyCycles.IwahoriProjectionAction
 open Classicality Classicality.InteriorCohomologyKernel PhiModuleTheory.WeightedKernelStatements
@@ -480,7 +474,6 @@ open PolarisedDeformation (PS)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace NearbyCycles.KernelWeightTerms
 open Classicality Classicality.InteriorCohomologyKernel PhiModuleTheory.WeightedKernelStatements NearbyCycles.KernelOperatorQuotientMap NearbyCycles.IwahoriProjectionAction
@@ -546,7 +539,6 @@ open PolarisedDeformation (PS)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace NearbyCycles.CosetKernelRepresentatives
 open Classicality Classicality.InteriorCohomologyKernel PhiModuleTheory.WeightedKernelStatements NearbyCycles.KernelOperatorQuotientMap NearbyCycles.IwahoriProjectionAction NearbyCycles.KernelWeightTerms

@@ -1,11 +1,9 @@
 import ArtinConjecture.GaloisFields.AutomorphicForms.UnitaryTransfer.SphericalForm
 import ArtinConjecture.GaloisFields.HeckeAlgebras.UnitaryGroup.LocalComponent
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField
 noncomputable section
 open scoped Classical DefiniteUnitaryGroup UnitaryBaseChange Topology Matrix
-set_option linter.style.haveILetI false
 namespace ArtinGaloisProofs.CuspidalIsomorphismTransfer
 open AdelicSymplecticBasics (Pl)
 open AutomorphicComparison (Rp GLv)

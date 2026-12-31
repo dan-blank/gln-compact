@@ -702,7 +702,6 @@ end PairingSign
 end DeRhamReciprocity
 end
 end
-section
 
 namespace DeRhamReciprocity
 namespace LeftRightMultiplicationTrace
@@ -722,7 +721,6 @@ theorem trace_lr (A B : Matrix (Fin n) (Fin n) F) :
 
 end LeftRightMultiplicationTrace
 end DeRhamReciprocity
-end
 section
 
 open scoped Matrix

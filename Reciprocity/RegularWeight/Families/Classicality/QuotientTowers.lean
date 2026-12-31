@@ -5,7 +5,6 @@ section
 open ChangeOfWeight Filter CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace LadderDataStatements
@@ -65,7 +64,6 @@ section
 open ChangeOfWeight Filter
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace QuotientTowerComplex
@@ -138,7 +136,6 @@ section
 open ChangeOfWeight Filter
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace FormalLadderFirstSequence
@@ -249,7 +246,6 @@ section
 open ChangeOfWeight Filter
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace FormalLadderSecondSequence
@@ -323,7 +319,6 @@ section
 open ChangeOfWeight Filter CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace CochainShortExactLift
@@ -396,7 +391,6 @@ section
 open ChangeOfWeight Filter CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace CochainTowerShortExact
@@ -434,7 +428,6 @@ section
 open ChangeOfWeight Filter CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace InflationTowerInjection
@@ -487,7 +480,6 @@ section
 open ChangeOfWeight CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace ResolutionRestrictionMap

@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.Monodromy.Lemmas
 import ArtinConjecture.AllFields.GaloisPoints.SelmerMatrices.DualNumbers
 import ArtinConjecture.AllFields.GaloisPoints.SelmerMatrices.MatrixEquivalence
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.Gal.Mx
 open ArtinSoluble Module Matrix
 variable {p : ℕ} [Fact p.Prime] {E : ImagQuad p} {F : Fld E} {S : F.Lev} {A k ι m : Type} [CommRing A]

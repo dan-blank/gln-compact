@@ -2,8 +2,6 @@ import ArtinConjecture.AllFields.EveryField.Operators.Measure
 import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryVectors.Equivariance
 import ArtinConjecture.SolubleLayers.LinearMethod.GaloisRepresentations.Systems.ShearAlgebra
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical
 open Matrix Filter Topology Function IsLocalRing

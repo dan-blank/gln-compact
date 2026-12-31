@@ -3,7 +3,6 @@ import AnabelianGeometry.TeichmullerForms.Hecke.IsogenyClass
 import AnabelianGeometry.TeichmullerForms.Hecke.Contact
 import AnabelianGeometry.TeichmullerForms.Hecke.Lift
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Hecke

@@ -2,7 +2,6 @@ import Mathlib
 import ArtinConjecture.GaloisFields.Families.Statements.Defs
 import ArtinConjecture.GaloisFields.Families.Nebentypus.ResidueLift
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 open NumberField IsDedekindDomain
 open DworkFamily.St (Fld Qb Zb AbsGaloisRat)
 noncomputable section

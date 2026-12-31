@@ -1,7 +1,6 @@
 import AbelianVarieties.UniformBounds.LatticeMarkingStatements
 import ZilberPink.Shimura.SiegelSpace.UnimodularLatticeEmbedding
 
-set_option autoImplicit false
 noncomputable section
 namespace AbelianUniformBounds.P.StableLatticeBasis
 open Matrix

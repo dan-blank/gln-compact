@@ -4,8 +4,6 @@ import Functoriality.SmallRank.RealGroups.GodementSections.FiniteDifferences
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped ENNReal Matrix.Norms.Operator
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.I.GaugeIntegrability
 open ArchimedeanWhittakerTheory.GodementSections AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr Real ArchimedeanWhittakerTheory.GaugeIntegrability₃
@@ -183,8 +181,6 @@ end
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped ENNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.I.GaugeIntegrability
 open ArchimedeanWhittakerTheory.GodementSections AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr Real ArchimedeanWhittakerTheory.GaugeIntegrability₃
@@ -327,8 +323,6 @@ end
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped ENNReal ComplexConjugate
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.I.GaugeIntegrability
 open ArchimedeanWhittakerTheory.GodementSections AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr Real ArchimedeanWhittakerTheory.GaugeIntegrability₃
@@ -487,8 +481,6 @@ end
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped ENNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.I.GaugeIntegrability
 open ArchimedeanWhittakerTheory.GodementSections AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr Real ArchimedeanWhittakerTheory.GaugeIntegrability₃
@@ -694,8 +686,6 @@ end
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped ENNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.I.GaugeIntegrability
 open ArchimedeanWhittakerTheory.GodementSections AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr Real ArchimedeanWhittakerTheory.GaugeIntegrability₃
@@ -911,8 +901,6 @@ end
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped ENNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.I
 namespace GaugeIntegrability

@@ -3,7 +3,6 @@ import Reciprocity.AllWeights.EtaleCohomology.KisinLocalConstancy.IntegralCohomo
 import Functoriality.SmallRank.EtaleCohomology.Lefschetz.Specialization
 import Functoriality.SmallRank.EtaleCohomology.Lefschetz.TraceExtension
 
-set_option autoImplicit false
 
 noncomputable section
 

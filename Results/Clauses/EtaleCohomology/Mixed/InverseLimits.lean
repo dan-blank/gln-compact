@@ -2,7 +2,6 @@ import Results.Clauses.EtaleCohomology.Mixed.AlgebraicSteps
 import Mathlib.Order.KonigLemma
 import Mathlib.RingTheory.Flat.Localization
 
-set_option autoImplicit false
 
 noncomputable section
 

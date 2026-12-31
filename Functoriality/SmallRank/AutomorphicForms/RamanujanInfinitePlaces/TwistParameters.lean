@@ -13,7 +13,6 @@ import Functoriality.SmallRank.RealGroups.ArchimedeanTemperedness.PoleContradict
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange
 namespace ParameterMultisetUniqueness
@@ -93,8 +92,6 @@ end
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange
 namespace TateFactorOrders
@@ -224,7 +221,6 @@ end
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange
 namespace InfiniteExponentShift
@@ -343,7 +339,6 @@ end
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange
 namespace InverseLFactorOrders
@@ -474,7 +469,6 @@ end
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange
 namespace InverseLFactorOrders
@@ -550,7 +544,6 @@ end
 section
 open NumberField Filter
 open scoped Classical ComplexConjugate
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange
 namespace TateFactorOrders
@@ -662,7 +655,6 @@ end
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange
 namespace InverseLFactorOrders
@@ -695,7 +687,6 @@ end
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange
 open AutomorphicRepresentationsGL hiding WBC
@@ -824,7 +815,6 @@ end
 section
 open NumberField Filter
 open scoped Classical ComplexConjugate
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange
 namespace TateFactorOrders
@@ -933,7 +923,6 @@ end
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange
 namespace PositiveOrderVanishing
@@ -1054,7 +1043,6 @@ end
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange
 open AutomorphicRepresentationsGL hiding WBC

@@ -1,8 +1,6 @@
 import Functoriality.SmallRank.PadicGroups.JacquetModules.ParabolicSubgroups
 import Mathlib.LinearAlgebra.PiTensorProduct.Finite
 open Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift.Fl
 open SymplecticTransfer SymplecticTransfer.LB LocalHarmonicAnalysis.Jac

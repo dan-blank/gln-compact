@@ -4,8 +4,6 @@ import ArtinConjecture.AllFields.EveryField.Analysis.Continuation.IdentityPrinci
 import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryRing.BoundaryValues
 noncomputable section
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedSectionVars false
 namespace ArtinAllFieldsProofs.OverconvergentUnitScalar
 open ArtinSoluble ArtinSoluble.L ArtinSoluble.L.Loc ArtinSoluble.L.Vec Filter Topology
 open ArtinSoluble.C.Rec (Pole)

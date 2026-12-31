@@ -3,7 +3,6 @@ import ArtinConjecture.GaloisFields.LFunctions.AsaiGrowth.ExponentialInequalitie
 import ArtinConjecture.GaloisFields.LFunctions.AsaiGrowth.QuotientForm
 import ArtinConjecture.GaloisFields.LFunctions.AsaiGrowth.LogarithmLowerBound
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField Complex
 open scoped Classical
 noncomputable section

@@ -91,7 +91,6 @@ theorem Uc_add_ct_iff (X : ModelInDiscsAtInfinity M τ S.C) (E : El P b a ε) (i
     apply h (c + c') p δ
     rwa [ct_add₂, ← add_assoc]
 
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in
@@ -138,7 +137,6 @@ theorem existsUnique_Uc (hG3 : G3) (hY0 : Y0) (hU0 : U0) (X : ModelInDiscsAtInfi
   obtain ⟨U⟩ := hY0 l f r k ρ R Ω κ F B P b a ε E Y M τ S X
   exact (hU0 l f r k ρ R Ω κ F B P b a ε E Y M τ S X U i u).2.1
 
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 theorem Uc_zero_zero (hG3 : G3) (hY0 : Y0) (hU0 : U0) (hE2 : E2) (X : ModelInDiscsAtInfinity M τ S.C) (E : El P b a ε) (i : Fin M.n) :
     IsInducedByPoint X E i 0 0 := by
@@ -158,7 +156,6 @@ theorem Uc_unique (hG3 : G3) (hY0 : Y0) (hU0 : U0) (X : ModelInDiscsAtInfinity M
     {u : PtL a (M.Fb i)} {J J' : CoverHom E S} (h : IsInducedByPoint X E i u J) (h' : IsInducedByPoint X E i u J') : J = J' :=
   (existsUnique_Uc hG3 hY0 hU0 X E i u).unique h h'
 
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 theorem Uc_neg (hG3 : G3) (hY0 : Y0) (hU0 : U0) (hE2 : E2) (X : ModelInDiscsAtInfinity M τ S.C) (E : El P b a ε) (i : Fin M.n)
     {u : PtL a (M.Fb i)} {J : CoverHom E S} (hJ : IsInducedByPoint X E i u J) : IsInducedByPoint X E i (-u) (-J) := by
@@ -169,7 +166,6 @@ theorem Uc_neg (hG3 : G3) (hY0 : Y0) (hU0 : U0) (hE2 : E2) (X : ModelInDiscsAtIn
   have e1 : J1 = -J := eq_neg_of_add_eq_zero_right e
   exact e1 ▸ h1
 
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 theorem Uc_zsmul (hG3 : G3) (hY0 : Y0) (hU0 : U0) (hE2 : E2) (X : ModelInDiscsAtInfinity M τ S.C) (E : El P b a ε) (i : Fin M.n)
     {u : PtL a (M.Fb i)} {J : CoverHom E S} (hJ : IsInducedByPoint X E i u J) (N : ℤ) : IsInducedByPoint X E i (N • u) (N • J) := by

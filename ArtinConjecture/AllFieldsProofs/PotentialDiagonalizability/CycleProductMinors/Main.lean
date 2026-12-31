@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.PotentialDiagonalizability.FrobeniusCycle
 import ArtinConjecture.AllFieldsProofs.PotentialDiagonalizability.CycleProductMinors.CompoundMatrices
 import ArtinConjecture.AllFieldsProofs.PotentialDiagonalizability.CycleProductMinors.CycleReduction
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 set_option synthInstance.maxHeartbeats 400000
 set_option maxHeartbeats 3000000
 noncomputable section

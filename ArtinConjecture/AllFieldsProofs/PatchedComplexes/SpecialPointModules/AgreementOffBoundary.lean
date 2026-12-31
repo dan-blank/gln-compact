@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.PatchedComplexes.Measures.Word
 import ArtinConjecture.AllFields.RigidSpaces.OperatorQuotient
 noncomputable section
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 namespace ArtinAllFieldsProofs.SheetModuleAgreement
 open CategoryTheory ArtinAllFields ArtinSoluble ArtinSoluble.CA Iwasawa IsLocalRing Fld.Lev ArtinAllFields.CyclicPatchedModules
 

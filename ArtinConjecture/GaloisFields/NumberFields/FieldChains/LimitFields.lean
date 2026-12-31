@@ -3,7 +3,6 @@ import ArtinConjecture.SolubleLayers.ZetaCocycles.Transfer
 import ArtinConjecture.SolubleLayers.SelmerGroups.Chebotarev.Global
 import ArtinConjecture.SolubleLayers.SelmerGroups.Chebotarev.OpenSubgroups
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 noncomputable section
 open NumberField Filter Topology ArtinSoluble ArtinSoluble.Ultra
 open DworkFamily.St (Fld Gal AbsGaloisRat)

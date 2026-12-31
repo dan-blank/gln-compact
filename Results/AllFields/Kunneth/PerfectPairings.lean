@@ -3,7 +3,6 @@ import Mathlib.LinearAlgebra.TensorProduct.Basis
 import Mathlib.LinearAlgebra.Basis.VectorSpace
 import Mathlib.RingTheory.Flat.Basic
 
-set_option autoImplicit false
 
 noncomputable section
 

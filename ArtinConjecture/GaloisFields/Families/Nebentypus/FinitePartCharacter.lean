@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.Families.Nebentypus.FinitePartNearOne
 import ArtinConjecture.GaloisFields.Families.CuspidalPoints.ProductLevelIsLevel
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 open NumberField IsDedekindDomain Topology Filter
 open scoped Classical
 noncomputable section

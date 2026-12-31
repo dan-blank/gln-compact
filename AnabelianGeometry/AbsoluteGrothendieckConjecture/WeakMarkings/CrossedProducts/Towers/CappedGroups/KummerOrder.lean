@@ -2,7 +2,6 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProd
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.CappedGroups.PlaceExtension
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.CappedGroups.BranchPointRepresentatives
 
-section
 namespace AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.KU
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.FunctionFieldAdelesRiemannRoch AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.GA AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.DE
 noncomputable section
@@ -113,4 +112,3 @@ theorem kummerFunctionOrder_holds₆ : kummerFunctionOrder p := by
 
 end
 end AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.KU
-end

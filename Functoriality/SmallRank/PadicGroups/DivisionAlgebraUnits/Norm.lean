@@ -67,7 +67,6 @@ end
 section
 open MeasureTheory Topology Matrix
 open WeilDeligneTheory (Mat)
-set_option linter.unusedSectionVars false
 namespace SimpleTraceFormula.DivisionAlgebraNormShell
 section mat
 variable {G : Type} [Group G] [MeasurableSpace G] {d : ℕ}
@@ -189,7 +188,6 @@ section
 open MeasureTheory Topology AdelicSymplecticBasics
 open SimpleTraceFormula.BoundedConductorFiniteness
 open scoped Classical
-set_option linter.unusedSectionVars false
 namespace SimpleTraceFormula.DivisionAlgebraNormShell
 section
 variable {F : Type} [Field F] [NumberField F] {v : Pl F} {D : Type} [Ring D] [Algebra (Fv F v) D]
@@ -347,7 +345,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open SimpleTraceFormula.BoundedConductorFiniteness
 open WeilDeligneTheory (Mat)
 open scoped Classical
-set_option linter.unusedSectionVars false
 namespace SimpleTraceFormula.DivisionAlgebraNormShell
 theorem r_cont {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {d : ℕ} (r : G →* Mat d ℂ)
     (hr : IsOpen {g | r g = 1}) (i j : Fin d) : Continuous fun x => r x i j := by
@@ -502,7 +499,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open SimpleTraceFormula.BoundedConductorFiniteness
 open WeilDeligneTheory (Mat)
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.DivisionAlgebraNormShell
 section
@@ -685,7 +681,6 @@ open MeasureTheory Filter
 open AdelicSymplecticBasics (Pl Fv)
 open DefiniteUnitaryGroup (LocalAlgebraAt Spl)
 open scoped DefiniteUnitaryGroup
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula
 def RamifiedCompletionProperties : Prop := GlB fun _ E _ _ B _ _ _ _ S => ∀ w : S,
@@ -705,7 +700,6 @@ open MeasureTheory Topology
 open AdelicSymplecticBasics (Pl Fv)
 open SimpleTraceFormula.BoundedConductorFiniteness
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.DivisionAlgebraNormShell
 variable {F : Type} [Field F] [NumberField F] {v : Pl F} {D : Type} [Ring D] [Algebra (Fv F v) D]
@@ -878,7 +872,6 @@ end
 section
 open Topology AdelicSymplecticBasics Filter
 open SimpleTraceFormula.BoundedConductorFiniteness (nm)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula
 namespace IsotypicTrace
@@ -937,7 +930,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open DefiniteUnitaryGroup (LocalAlgebraAt Spl)
 open scoped DefiniteUnitaryGroup
 open SimpleTraceFormula.BoundedConductorFiniteness (nm PrincipalUnitSet)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula
 namespace LocalDivisionCompletion
@@ -1172,7 +1164,6 @@ section
 open MeasureTheory Topology AdelicSymplecticBasics
 open SimpleTraceFormula.BoundedConductorFiniteness
 open scoped Classical ENNReal
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.DivisionAlgebraPoissonSum.FourierProductFactorisation
 section abs

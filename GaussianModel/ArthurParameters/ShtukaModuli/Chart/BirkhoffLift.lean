@@ -4,7 +4,6 @@ import GaussianModel.ArthurParameters.BottSamelson.Birkhoff
 import GaussianModel.Ramanujan.Tube.WittVectors.SquareZero
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArthurParameters.Carrier
 open Matrix Cartan Word Chevalley Ground

@@ -1,6 +1,5 @@
 import AnabelianGeometry.CoveringTowers.Exponent.Adams
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower.Forms.Unimodular
 

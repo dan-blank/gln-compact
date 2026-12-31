@@ -11,8 +11,6 @@ import Functoriality.SmallRank.LFunctions.UnitaryConverse.SemilocalStatements
 import Functoriality.SmallRank.AutomorphicForms.AutomorphicInduction.MixedSignaturePlaces
 section
 open NumberField Matrix
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace DeterminantTwist
 open AutomorphicRepresentationsGL
@@ -78,18 +76,14 @@ theorem detTwist_eq_one_of_mem_compact (z : ℂ) {g : GA k (Fin r)} (h : g ∈ T
 end DeterminantTwist
 end
 end
-section
 namespace TwistedTraceFormula.S
 theorem twInf : TwInf := fun K _ n π z τ _ => DeterminantTwist.inf_z π z τ
 theorem twSat : TwSat := fun K _ n π z v hn s =>
   BaseChangeAndInduction.SupportCharacterSeparation.sat_abs BaseChangeAndInduction.Main.glob π hn z s (AutomorphicTensorProduct.Sl.sph_abs z s)
 end TwistedTraceFormula.S
-end
 section
 open NumberField Matrix
 open AdelicSymplecticBasics (Pl)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.S
 def LevelConstantTermDegree : Prop := ∀ (K : CharactersWithLocalConditions.Fld) [NumberField K] (n : ℕ) (l : UnitaryConverseTheorem.Lev n) (ρ : ∀ i, AutomorphicRepresentationsGL.Cusp K (Fin (l.m i)))
@@ -150,7 +144,6 @@ section
 open NumberField Matrix
 open AdelicSymplecticBasics (Pl)
 open AutomorphicComparison (GLv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TwistedTraceFormula.S
 def CuspidalConstantTermDegree : Prop := ∀ (K : CharactersWithLocalConditions.Fld) [NumberField K] (n : ℕ) (J : ∀ v : Pl K, Subgroup (GLv (Fin n) v))
@@ -210,8 +203,6 @@ section
 open NumberField MeasureTheory
 open AdelicSymplecticBasics (Pl)
 open AutomorphicComparison (GLv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.S
 variable {K : CharactersWithLocalConditions.Fld} [NumberField K] {n : ℕ}
@@ -232,8 +223,6 @@ end
 end
 section
 open NumberField MeasureTheory
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.S
 theorem cuspidalDataOfConstantTerm''_of (hL : LeviBoundedCuspForm) (hT : TSpecS) (hQ : ConstantTermEquivariant) (hR : ConstantTermInheritsProperties) (hZ : InducedExponentsExist) (hC : InducedBoundedDegreeVector) :
@@ -261,9 +250,6 @@ end
 section
 open Matrix Filter Topology MeasureTheory Set NumberField
 open scoped InnerProductSpace ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace TwistedTraceFormula.S.ConstantTermDegree
 open SymplecticTransfer AutomorphicRepresentationsGL LocalHarmonicAnalysis LocalHarmonicAnalysis.NumberFieldFlath EisensteinContinuation.N ContinuousLinearMap

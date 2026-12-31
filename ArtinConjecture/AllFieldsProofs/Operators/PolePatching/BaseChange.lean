@@ -4,7 +4,6 @@ import ArtinConjecture.AllFields.EveryField.PatchedComplexes.ChartFiniteness
 import ArtinConjecture.AllFields.EveryField.Operators.BlockPoles.FarOperators
 import ArtinConjecture.AllFieldsProofs.Operators.StageBaseChange.Charts
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 namespace ArtinAllFieldsProofs.FiniteTypeTowerStage

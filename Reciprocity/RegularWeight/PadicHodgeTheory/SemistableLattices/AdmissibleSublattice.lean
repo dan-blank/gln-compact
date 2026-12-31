@@ -2,7 +2,6 @@ import Reciprocity.RegularWeight.PadicHodgeTheory.SemistablePeriods.Defs
 import Reciprocity.RegularWeight.PadicHodgeTheory.SemistablePeriods.IntegralFrobeniusEigenvalues
 import Reciprocity.RegularWeight.PadicHodgeTheory.CrystallineBox.Statements
 open scoped Matrix Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace SemistableCompatibility.CrystallineLimits
 open SemistableCompatibility

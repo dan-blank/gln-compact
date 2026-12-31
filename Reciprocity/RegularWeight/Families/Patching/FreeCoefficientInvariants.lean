@@ -1,7 +1,6 @@
 import Reciprocity.RegularWeight.Algebra.Patching.TruncatedPowerSeries
 import Reciprocity.RegularWeight.Algebra.Patching.NilpotentTwist
 import Reciprocity.RegularWeight.Families.Patching.TaylorWilesLevel
-section
 
 namespace ChangeOfWeight.FreeInvariantsDescent
 open NormFunctor NormFunctor.PatchingPushPull
@@ -110,8 +109,6 @@ theorem filtOne [IsLocalRing A] {𝔫 : Ideal A} {ϖ : A} {v r b : ℕ} (Φ : Fi
   have := Ideal.mul_mem_left _ t (Φ.mul 0 (by omega) x hx)
   rwa [← mul_assoc, ht, one_mul] at this
 end ChangeOfWeight.FreeInvariantsDescent
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight.FreeInvariantsDescent
@@ -294,8 +291,6 @@ theorem twistFree {A R ι C : Type} [CommRing A] [IsLocalRing A] [CommRing R] [F
     exact annMem (diamondEliminationIdeal δ P) m
 end ChangeOfWeight.FreeInvariantsDescent
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight.FreeInvariantsDescent
@@ -370,8 +365,6 @@ theorem mulLift (X : FiniteCoefficientModule A K) (𝔫 : Ideal A) (N : Submodul
 end
 end ChangeOfWeight.FreeInvariantsDescent
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight.FreeInvariantsDescent
@@ -480,8 +473,6 @@ theorem startMem (X : FiniteCoefficientModule A K) (𝔟 𝔫 : Ideal A) [Finite
 end
 end ChangeOfWeight.FreeInvariantsDescent
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -613,5 +604,4 @@ theorem invFHolds : ChangeOfWeight.T.FreeCoefficientInvariantsAreNorms := by
   rw [e1, ← hcoord, map_sub, hyd]
   rwa [e2] at hd'
 end ChangeOfWeight
-end
 end

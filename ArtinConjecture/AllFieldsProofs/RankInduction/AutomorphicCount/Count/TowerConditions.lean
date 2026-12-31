@@ -3,7 +3,6 @@ import ArtinConjecture.GaloisFields.PadicGroups.EllipticRepresentations.Statemen
 import ArtinConjecture.GaloisFields.Statements.InducedDatum.Approximation
 import ArtinConjecture.GaloisFields.Statements.Automorphy.RamificationBreaks
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.EligibleFormCount.Count
 open ArtinSoluble ArtinSoluble.L NumberField ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.EveryFieldAutomorphy

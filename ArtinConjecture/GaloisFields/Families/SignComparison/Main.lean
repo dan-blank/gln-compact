@@ -7,7 +7,6 @@ import ArtinConjecture.GaloisFields.Families.LevelComparison.ProductLevel
 import ArtinConjecture.GaloisFields.Families.Counting.OperatorsCount
 import ArtinConjecture.GaloisFields.Statements.CohomologyComparison.OccurrenceFiniteOrderPoints
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 800000
 open CategoryTheory Matrix NumberField IsDedekindDomain Filter
 open scoped Classical TensorProduct

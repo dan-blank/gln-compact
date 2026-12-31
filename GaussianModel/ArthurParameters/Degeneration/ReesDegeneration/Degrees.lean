@@ -5,7 +5,6 @@ namespace ArthurParameters.Cut.Carrier
 open RamanujanBound Variety Function Filter
 variable {k : Type} [Field k] [IsAlgClosed k] [Fact (ringChar k).Prime] {X : Variety k} [X.Projective] [IsDomain X.A] [X.Integral] {Γ : Type} [Group Γ]
   {C : X.Covering Γ} [C.Smooth] {T : Bool → Cone k} {𝒦 : Carrier C T}
-set_option linter.unusedSectionVars false
 
 variable (𝒦) in
 def reach (i : Bool) : ℕ := 𝒦.a i * ((T i).spread * (T i).unit)

@@ -7,7 +7,6 @@ import Functoriality.SmallRank.Curves.DiagonalCurves.PlacesAndInertia
 open CharactersWithLocalConditions AutomorphyLiftingStatement Polynomial NumberField
 open EllipticTateModule (ez um IsComplexConjugation₄ SplC normOfPlaceUnder du md zO)
 open scoped Classical Matrix Pointwise Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AbelianSurfaceModularity.LatticeRepresentationDictionary
 variable {l : ℕ} [Fact l.Prime] {s : Rep 2 ℤ_[l]} {H : Subgroup G} {g : G}

@@ -4,7 +4,6 @@ import Functoriality.SmallRank.EllipticCurves.TateModule.GoodReduction
 open scoped Matrix Pointwise Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField Polynomial Filter
 open EllipticTateModule (IsOpenKernelHom ez um IsValuationRingOf SplC)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TotallyRealModularity.NumberFieldModelTransfer
 variable {l : ℕ} [Fact l.Prime]

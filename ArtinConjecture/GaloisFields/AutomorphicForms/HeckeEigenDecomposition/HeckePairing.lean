@@ -2,8 +2,6 @@ import ArtinConjecture.GaloisFields.AutomorphicForms.HeckeEigenDecomposition.Ann
 import Functoriality.SmallRank.PadicGroups.JacquetExponents.PolynomialRoots
 import ArtinConjecture.GaloisFields.Statements.ConditionalForms.Part15
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open NumberField
 open scoped Classical
 noncomputable section

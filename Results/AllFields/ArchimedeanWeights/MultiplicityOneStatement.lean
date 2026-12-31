@@ -1,6 +1,5 @@
 import Results.AllFields.ClassicalForms.Steps
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField IsDedekindDomain Filter Matrix Complex

@@ -3,8 +3,6 @@ import Functoriality.SmallRank.PadicGroups.WhittakerTensorProducts.Uniqueness
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped ComplexConjugate InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.GlobalInducedSections.F
 open SymplecticTransfer LocalHarmonicAnalysis LocalHarmonicAnalysis.StrongMultiplicityOne₂
@@ -94,8 +92,6 @@ end
 end
 section
 open NumberField Matrix Filter Topology Set
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.GlobalInducedSections.F
 open SymplecticTransfer LocalHarmonicAnalysis LocalHarmonicAnalysis.StrongMultiplicityOne₂ UnitaryLift
@@ -245,8 +241,6 @@ end
 end
 section
 open NumberField Matrix Filter Topology Set
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.GlobalInducedSections
 open SymplecticTransfer LocalHarmonicAnalysis LocalHarmonicAnalysis.StrongMultiplicityOne₂ UnitaryLift F

@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.Topology.Subdivision.ChainAlgebra
 import ArtinConjecture.GaloisFields.Topology.CapProduct.CycleGeometry
 import ArtinConjecture.GaloisFields.Statements.RelativeHomology.Subdivision
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinGaloisProofs.SubdivisionArgument
 open ArtinGalois.Z ArtinGalois.FineTriangulation

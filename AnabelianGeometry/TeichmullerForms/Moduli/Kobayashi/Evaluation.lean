@@ -2,7 +2,6 @@ import AnabelianGeometry.TeichmullerForms.Moduli.Kobayashi.Eisenstein
 import AnabelianGeometry.TeichmullerForms.Rigidity.Frames
 import AnabelianGeometry.TeichmullerForms.Rigidity.Translates
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Moduli

@@ -7,7 +7,6 @@ noncomputable section
 namespace TranscendenceDegreeOne.E.ER
 open AbcFoundations HCone HeightLimitLattices HeightLimitLattices.Gr HeightLimitLattices.WF FiniteLengthSystem PeriodBoundConeSystems JetModuleSystems JetModuleSystems.UltrafilterModuleSystem Classical Lf FK
 open MumfordTateTateForms.N (mx Tri)
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 attribute [-instance] CStarMatrix.instHMulOfFintypeOfMulOfAddCommMonoid
 variable {b : Base} {R G : ℕ → Type} [∀ j, CommRing (R j)] [∀ j, Group (G j)] {S : UltrafilterModuleSystem b R G} {ι κ ν : ExponentialSizeIndexSets b} (E : Eqv (ι.mul ν) κ)

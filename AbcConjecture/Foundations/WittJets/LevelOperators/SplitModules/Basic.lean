@@ -5,7 +5,6 @@ public import AbcConjecture.Foundations.WittJets.ExactJets.Submodules
 
 @[expose] public section
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AbcFoundations.WittJets.SplitModules
 open AbcFoundations.JetTheory

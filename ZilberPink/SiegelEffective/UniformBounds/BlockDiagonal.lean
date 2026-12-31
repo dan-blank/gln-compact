@@ -1,7 +1,6 @@
 import ZilberPink.SiegelEffective.UniformBounds.FibrePowerStatements
 import ZilberPink.Siegel.GaloisAction.ThetaSeries
 
-set_option autoImplicit false
 noncomputable section
 namespace SiegelEffective.U.FibrePowerBlockStatement
 open SiegelZilberPink Matrix Complex SiegelZilberPink.ThetaGaloisAction

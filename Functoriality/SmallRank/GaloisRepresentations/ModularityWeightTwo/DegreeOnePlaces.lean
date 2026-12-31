@@ -9,7 +9,6 @@ open PolarisedDeformation (pt Sph HasIwahoriFixedVector UnramifiedWithFrobeniusC
 open AutomorphicTensorProduct (Isob CF cf satI WBC IsWeakAutomorphicInduction)
 open BaseChangeAndInduction (ipI)
 open GaloisComparison (qq)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TotallyRealModularity.TwoFieldGluing
 variable {l : ℕ} [Fact l.Prime] {F : Fld} [NumberField F] {R : Rep 2 (Ol l)} {ι : Ql l ≃+* ℂ}
@@ -114,7 +113,6 @@ open PolarisedDeformation (pt Sph HasIwahoriFixedVector UnramifiedWithFrobeniusC
 open AutomorphicTensorProduct (Isob CF cf satI WBC IsWeakAutomorphicInduction)
 open BaseChangeAndInduction (ipI)
 open GaloisComparison (qq)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TotallyRealModularity.TwoFieldGluing
 variable {l : ℕ} [Fact l.Prime] {F : Fld} [NumberField F] {R : Rep 2 (Ol l)} {ι : Ql l ≃+* ℂ}

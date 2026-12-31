@@ -59,9 +59,7 @@ theorem sum_Ico_divisors_Sols_eq_sigma : ∀ {β : Type u_2} [AddCommMonoid β] 
 
 end TateCurve
 
-set_option autoImplicit false
 
-set_option linter.unusedSectionVars false
 
 namespace TateCurve
 p2m_open "TateCurve"
@@ -71,7 +69,6 @@ open FLT.DivisorConvolution
 variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
 variable {u v : K}
 
-section Bounds
 
 private theorem le_of_mem_divisors_Collapse4 {d M : ℕ} (h : d ∈ M.divisors) : d ≤ M := by
   obtain ⟨h1, h2⟩ := Nat.mem_divisors.mp h
@@ -101,9 +98,7 @@ private theorem bounds_of_mem_diagIdx_Collapse4 {M : ℕ} {q : Σ _ : (Σ _ : �
   have h3 := Finset.mem_Ico.mp h1.2
   exact ⟨h2.1, h2.2, h3.2⟩
 
-end Bounds
 
-section GroupC
 
 set_option maxHeartbeats 12800000 in
 
@@ -528,9 +523,7 @@ theorem groupC_eq_sum_lines (u v : K) (M : ℕ) :
         rw [hsplit1, hsplit2, hsplit3, hyp105, hyp103, hyp104, hyp108, hyp107, hyp109, hyp111,
           hyp112, hyp110]
 
-end GroupC
 
-section FourthGroupXCoeff
 
 private theorem bounds_of_mem_xColIdx_Collapse4 {M : ℕ} {q : Σ _ : (Σ _ : ℕ, ℕ), ℕ}
     (hq : q ∈ ((Finset.Ico 1 M).sigma fun a => a.divisors).sigma
@@ -842,13 +835,10 @@ theorem groupD_xCoeff_eq_sum_lines [CharZero K] (hu0 : u ≠ 0) (hu1 : u ≠ 1) 
                 * tent u d))
     _ = _ := by rw [hsplit, hPVa, hPVb, hPVc, hMXa, hMXb, hMXc]
 
-end FourthGroupXCoeff
 
 end TateCurve
 
-set_option autoImplicit false
 
-set_option linter.unusedSectionVars false
 
 namespace TateCurve
 p2m_open "TateCurve"
@@ -858,7 +848,6 @@ open FLT.DivisorConvolution
 variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
 variable {u v : K}
 
-section Bounds
 
 private theorem bounds_of_mem_divisor_pair_sigma {M : ℕ} {q : Σ _ : (Σ _ : ℕ, ℕ), ℕ}
     (hq : q ∈ ((Finset.Ico 1 M).sigma fun a => a.divisors).sigma
@@ -883,9 +872,7 @@ private theorem bounds_of_mem_divisor_pair_sigma_Ico {M : ℕ}
   have h3 := Finset.mem_Ico.mp h1.2
   exact ⟨h2.1, h2.2.1, h2.2.2.1, h2.2.2.2, h3.2⟩
 
-end Bounds
 
-section FourthGroupTent
 
 set_option maxHeartbeats 12800000 in
 
@@ -1435,13 +1422,10 @@ theorem tentTerms_eq_sum_lines (u v : K) (M : ℕ) :
                   * ((e : K) ^ 2 + ∑ l ∈ Finset.Ico 1 e, ((e - l : ℕ) : K) * Fz u (l : ℤ))))
     _ = _ := by rw [hsplit, hM1, hM2, hM3, hM4, hU1, hU2, hU3, hU4, hU5, hV1]
 
-end FourthGroupTent
 
 end TateCurve
 
-set_option autoImplicit false
 
-set_option linter.unusedSectionVars false
 
 namespace TateCurve
 p2m_open "TateCurve"
@@ -1451,7 +1435,6 @@ open FLT.DivisorConvolution
 variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
 variable {u v : K}
 
-section PerIndex
 
 theorem Fz_mul_Fz_mul_Fz (hu0 : u ≠ 0) (a b c : ℤ) :
     Fz u a * Fz u b * Fz u c
@@ -1490,9 +1473,7 @@ theorem crossFactor_mul_diff_mul_diff (hu0 : u ≠ 0) (hv0 : v ≠ 0) (d b c : �
       - 2 * Fz v b * Fz_mul_Fz hu0 d c - 2 * Fz u c * Fz_mul_Fz hv0 d b
       - 2 * Fz_mul_Fz_mul_Fz hu0 d b c - 2 * Fz_mul_Fz_mul_Fz hv0 d b c
 
-end PerIndex
 
-section Bounds
 
 private theorem bounds_of_mem_divisor_sigma_Sols {M : ℕ}
     {q : Σ _ : (Σ _ : ℕ, ℕ), ℕ × ℕ × ℕ × ℕ}
@@ -1505,9 +1486,7 @@ private theorem bounds_of_mem_divisor_sigma_Sols {M : ℕ}
   have h5 := add_le_of_mem_Sols h1.2
   exact ⟨h3.1, h3.2, Nat.le_of_dvd (by omega) h4, h5⟩
 
-end Bounds
 
-section PureCollapse
 
 set_option maxHeartbeats 6400000 in
 
@@ -1897,9 +1876,7 @@ theorem groupD_diffSq_pure_eq_sum_lines (hu0 : u ≠ 0) (M : ℕ) :
     linear_combination ((q.1.2 : K) * (q.2.1 : K) * (q.2.2.2.1 : K)) * h
   rw [hsplit, hc1, hc2, hc3, hc4, hc5, hc6, hc7, hc8, hc9, hc10, hc11, hc12, hc13]
 
-end PureCollapse
 
-section MixedCollapse
 
 set_option maxHeartbeats 12800000 in
 
@@ -2569,9 +2546,7 @@ theorem groupD_diffSq_mixed_eq_sum_lines (u v : K) (M : ℕ) :
   rw [hsplit, hb1, hb2, hb3, hb4, hb5, hb6, hb7, hb8, hb9, hb10, hb11, hb12, hb13, hb14,
     hb15, hb16, hb17, hb18]
 
-end MixedCollapse
 
-section BlockSplit
 
 set_option maxHeartbeats 3200000 in
 
@@ -2652,7 +2627,6 @@ theorem groupD_diffSq_eq_sum_lines (hu0 : u ≠ 0) (hv0 : v ≠ 0) (M : ℕ) :
     _ = _ := by
         rw [Finset.sum_add_distrib, Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum]
 
-end BlockSplit
 
 end TateCurve
 

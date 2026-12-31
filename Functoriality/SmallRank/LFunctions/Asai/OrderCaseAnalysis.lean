@@ -96,7 +96,6 @@ end
 section
 open NumberField Filter Polynomial
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.A.AsaiOrderAnalysis
 open AutomorphicRepresentationsGL hiding WBC
@@ -198,7 +197,6 @@ end
 section
 open NumberField Filter Polynomial
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.A.AsaiOrderAnalysis
 open AutomorphicRepresentationsGL hiding WBC
@@ -345,7 +343,6 @@ end
 section
 open NumberField Filter Polynomial
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.A
 open AutomorphicRepresentationsGL hiding WBC

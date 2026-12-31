@@ -7,10 +7,8 @@ import ArtinConjecture.AllFields.Monodromy.InitialPointLemmas
 import ArtinConjecture.AllFields.Monodromy.Lemmas
 import ArtinConjecture.SolubleLayers.Algebra.IwasawaAlgebra.Main
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.IwasawaProductBasic
-set_option linter.unusedSectionVars false
 open ArtinSoluble Iwasawa IsLocalRing ArtinAllFields ArtinAllFields.Fld ArtinAllFields.BaseChange₃ ArtinAllFields.EisensteinLadder ArtinAllFields.EisensteinLadder.LinkLocus
 
 variable {p : ℕ} [Fact p.Prime] {E : ImagQuad p} {F : Fld E} {O : Type} [CommRing O] [IsCoef p O] {n : ℕ} {S T U : F.Lev}

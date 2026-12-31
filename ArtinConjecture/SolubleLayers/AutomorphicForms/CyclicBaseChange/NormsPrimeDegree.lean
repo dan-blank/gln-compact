@@ -3,7 +3,6 @@ import ForMathlib.Compatibility.MemLp
 noncomputable section
 open scoped TensorProduct Classical
 open Module
-set_option linter.unusedSectionVars false
 namespace ArtinSoluble.X.CyclicBaseChange₂.PrimeDegreeNorms
 variable {F E M Ω : Type} [Field F] [Field E] [Algebra F E] [Field M] [Algebra F M]
   [Field Ω] [Algebra F Ω] [Algebra M Ω] [IsScalarTower F M Ω]

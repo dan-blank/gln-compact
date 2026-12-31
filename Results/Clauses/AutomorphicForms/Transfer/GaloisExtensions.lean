@@ -3,7 +3,6 @@ import Results.Clauses.AutomorphicForms.Transfer.FinitePlaces
 import Functoriality.SmallRank.AutomorphicForms.TowerBaseChange.PrincipalSeriesQuadraticStep
 import Functoriality.SmallRank.ClassFieldTheory.HeckeCharacters.ArtinCharacters
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Matrix Complex

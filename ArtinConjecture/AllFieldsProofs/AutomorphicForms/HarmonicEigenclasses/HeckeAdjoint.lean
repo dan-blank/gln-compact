@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.AutomorphicForms.HarmonicEigenclasses.Pairing
 import ArtinConjecture.GaloisFields.AutomorphicForms.HarmonicForms.RightTranslationAdjoint
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open NumberField IsDedekindDomain Filter
 open scoped Classical TensorProduct Matrix Kronecker Matrix.Norms.Operator ComplexConjugate
 noncomputable section

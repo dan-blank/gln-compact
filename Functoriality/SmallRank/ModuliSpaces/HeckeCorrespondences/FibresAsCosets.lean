@@ -2,7 +2,6 @@ import Functoriality.SmallRank.ModuliSpaces.UnitaryCorrespondences.InfiniteLevel
 import Functoriality.SmallRank.ModuliSpaces.PELModuli.KottwitzConditionDescent
 import Functoriality.SmallRank.HeckeAlgebras.UnitarySimilitude.SubspaceProjections
 open CategoryTheory Limits AlgebraicGeometry NumberField
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing.HeckeCorrespondence.HeckeCorrLegsFinite
 open _root_.UnitaryShimuraModels (SmallScheme₄ Sp spm AbS IsOrderLinearHom HasQuasiInverse)

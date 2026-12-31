@@ -4,7 +4,6 @@ section
 open MeasureTheory Matrix Filter Topology
 open LocalHarmonicAnalysis
 open scoped InnerProductSpace
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.HarmonicModuleAction
 variable {G A ι κ Gf : Type} [Group G] [TopologicalSpace G] [MeasurableSpace G] [SimpleTraceFormula.LG G]
@@ -32,9 +31,6 @@ section
 open MeasureTheory Filter Topology
 open LocalHarmonicAnalysis SimpleTraceFormula
 open scoped InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace UnitaryBaseChange.HarmonicModuleAction
 section nuc
@@ -124,9 +120,6 @@ section
 open MeasureTheory Filter Topology
 open LocalHarmonicAnalysis SimpleTraceFormula
 open scoped InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace UnitaryBaseChange.HarmonicModuleAction
 variable {G A ι κ : Type} [Group G] [TopologicalSpace G] [MeasurableSpace G] [SimpleTraceFormula.LG G]
@@ -204,9 +197,6 @@ section
 open MeasureTheory Filter Topology
 open LocalHarmonicAnalysis SimpleTraceFormula
 open scoped InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace UnitaryBaseChange.HarmonicModuleAction
 variable {G A ι κ Gf : Type} [Group G] [TopologicalSpace G] [MeasurableSpace G] [SimpleTraceFormula.LG G]
@@ -312,9 +302,6 @@ section
 open MeasureTheory Filter Topology
 open LocalHarmonicAnalysis SimpleTraceFormula
 open scoped InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace UnitaryBaseChange.HarmonicModuleAction
 variable {G A ι κ Gf : Type} [Group G] [TopologicalSpace G] [MeasurableSpace G] [SimpleTraceFormula.LG G]
@@ -388,9 +375,6 @@ section
 open MeasureTheory Filter Topology
 open LocalHarmonicAnalysis SimpleTraceFormula
 open scoped InnerProductSpace Kronecker
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace UnitaryBaseChange.HarmonicModuleAction
 variable {G A ι κ Gf : Type} [Group G] [TopologicalSpace G] [MeasurableSpace G] [SimpleTraceFormula.LG G]

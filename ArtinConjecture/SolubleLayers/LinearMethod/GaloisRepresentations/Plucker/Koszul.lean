@@ -1,6 +1,5 @@
 import ArtinConjecture.SolubleLayers.CharacterMainConjecture.GaloisForms.Plucker
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinSoluble.L.Rep.PluckerModels
 open Matrix Lines
 variable {p : ℕ} [Fact p.Prime] {K : LimitField p} {A R ν ι κ m n : Type} [CommRing A] [CA.IsCNL A] [CommRing R] [Algebra A R]

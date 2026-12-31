@@ -1,8 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.Operators.MeasureConstantTerm
 import ArtinConjecture.AllFields.Complexes.ZetaOperator.ThetaLift.FaceKernel.LastColumn
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical
 namespace ThetaMeasures.ThetaMap

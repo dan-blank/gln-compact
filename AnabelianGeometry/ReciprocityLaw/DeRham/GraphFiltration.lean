@@ -1,7 +1,6 @@
 import AnabelianGeometry.ReciprocityLaw.DeRham.GraphHomology
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedProfiniteNodal.NodalData
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.DeRham.Graph

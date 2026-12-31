@@ -1,8 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.BaseChange.DistinguishedPolynomials.Root
 import Mathlib
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinAllFieldsProofs.DistinguishedPolynomialComparison
 open ArtinSoluble Iwasawa IsLocalRing Polynomial ArtinAllFields

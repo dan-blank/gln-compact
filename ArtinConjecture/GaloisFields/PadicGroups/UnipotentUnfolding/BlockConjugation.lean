@@ -5,7 +5,6 @@ open scoped ENNReal NNReal
 noncomputable section
 namespace ArtinGaloisProofs.z6swap
 open SymplecticTransfer AdelicSymplecticBasics WhittakerFunctionals LocalCorrespondence LocalCorrespondence.LF ArtinGaloisProofs.SupercuspidalFixedPlace
-set_option linter.unusedSectionVars false
 variable {x : LocalCorrespondence.LF} {m : ℕ}
 
 abbrev companionShiftMatrix (t : x.K) : Matrix (Fin (m + 1)) (Fin (m + 1)) x.K :=

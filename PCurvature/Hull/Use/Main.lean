@@ -21,7 +21,6 @@ def lift (Z : Submodule F (m × Fin W → F)) : Submodule F (Jet m Unit W F) := 
 
 variable {Z Z' : Submodule F (m × Fin W → F)} {d : ℝ}
 
-set_option linter.unusedSectionVars false
 
 theorem finrank_lift : finrank F (lift Z) = finrank F Z := LinearEquiv.finrank_map_eq ..
 

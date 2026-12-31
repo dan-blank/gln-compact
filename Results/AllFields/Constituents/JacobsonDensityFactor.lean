@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.PadicGroups.LocalLanglands.InducedEmbeddings
 import Functoriality.Statements.PadicGroups.ParabolicInduction.Exactness
 
-set_option autoImplicit false
 
 open scoped TensorProduct
 

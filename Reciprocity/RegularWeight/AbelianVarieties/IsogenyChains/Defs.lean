@@ -7,7 +7,6 @@ import Functoriality.SmallRank.AbelianVarieties.AbelianSchemes.BaseChange
 import Reciprocity.RegularWeight.Valuations.Determinants.DeterminantValuation
 import Functoriality.SmallRank.AbelianVarieties.AbelianSchemes.UnramifiedAlgebraPoints
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing
 open scoped TensorProduct
 noncomputable section
@@ -76,7 +75,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing
 open scoped TensorProduct Matrix
 noncomputable section
@@ -259,7 +257,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory AlgebraicGeometry IsLocalRing TensorProduct
 noncomputable section
 namespace UnitaryVanishing
@@ -331,7 +328,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory AlgebraicGeometry IsLocalRing TensorProduct
 noncomputable section
 namespace UnitaryVanishing
@@ -452,7 +448,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing
 noncomputable section
 namespace UnitaryVanishing
@@ -495,8 +490,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 noncomputable section
 namespace UnitaryVanishing
@@ -620,7 +613,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing
 noncomputable section
 namespace UnitaryVanishing
@@ -720,8 +712,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 open scoped TensorProduct
 noncomputable section
@@ -844,8 +834,6 @@ end TangentAnnihilationCoordinates
 end UnitaryVanishing
 end
 end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryVanishing
 namespace UniversalTangentRing
@@ -864,9 +852,7 @@ end
 end UniversalTangentRing
 end UnitaryVanishing
 end
-end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 open scoped TensorProduct
 noncomputable section
@@ -935,7 +921,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 open scoped TensorProduct
 noncomputable section
@@ -1010,7 +995,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 open scoped TensorProduct
 noncomputable section
@@ -1100,7 +1084,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing
 open scoped TensorProduct
 noncomputable section

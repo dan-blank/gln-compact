@@ -196,7 +196,6 @@ end
 end RamifiedCharacterConstruction
 end PeriodModule
 end
-section
 
 namespace PeriodModule
 
@@ -204,7 +203,6 @@ theorem ramChr (p : ℕ) [Fact p.Prime] : RamChr p :=
   RamifiedCharacterConstruction.ramChr_of p (EichlerShimuraIwahori.laws_holds p) (EichlerShimuraIwahori.slope1T p) (PhiModuleTheory.T.deRhamBasis_laws p) (chrLw p)
 
 end PeriodModule
-end
 section
 
 open PadicHodge

@@ -9,7 +9,6 @@ section
 
 open Module
 
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace CMBaseChange.ck
@@ -403,7 +402,6 @@ def SmP : Prop := TensorProductLocalParameters.ForallBaseFields fun k _ _ => ∀
 end CMBaseChange
 end
 end
-section
 
 noncomputable section
 namespace CMBaseChange.ck
@@ -622,7 +620,6 @@ theorem clebschGordanCount_le_sum_sum {ι κ : Type} [Fintype ι] [Fintype κ] (
 
 end CMBaseChange.ck
 end
-end
 section
 open NumberField IsDedekindDomain Filter
 open scoped Classical
@@ -642,7 +639,6 @@ section
 open Module Matrix
 open scoped Kronecker
 
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace CMBaseChange.ck
@@ -913,7 +909,6 @@ end
 section
 open Polynomial
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CMBaseChange
 open AutomorphicTensorProduct

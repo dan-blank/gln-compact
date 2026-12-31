@@ -2,7 +2,6 @@ import Functoriality.SmallRank.TraceFormula.SlopeMatrices.UnipotentRadical
 import Functoriality.SmallRank.TraceFormula.OrdinaryFixedPoints.DefiniteGroupStatements
 open scoped NumberField Matrix TensorProduct
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Polynomial Matrix UnitarySimilitudeShimura.B1
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura.ParahoricSlopeMatrices
 section

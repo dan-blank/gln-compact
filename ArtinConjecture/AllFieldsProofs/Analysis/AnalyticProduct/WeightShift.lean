@@ -3,12 +3,10 @@ import ArtinConjecture.AllFields.EveryField.Analysis.Measure.Rules
 import ArtinConjecture.AllFields.EveryField.Operators.LocalMeasure.PowerSeriesUnits
 import ArtinConjecture.AllFieldsProofs.Analysis.AnalyticProduct.ReferenceFunctionRows
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open Filter Topology
 namespace ArtinAllFieldsProofs.DistributionProduct.ProdTwist
 open _root_.ArtinAllFields _root_.ArtinAllFields.EF.An ArtinSoluble ArtinSoluble.L ArtinSoluble.L.Loc ArtinSoluble.L.Vec
-set_option linter.unusedSectionVars false
 
 section
 variable {p N : ℕ} [Fact p.Prime] {K : PField p} [FiniteDimensional ℚ_[p] K] [NeZero N]

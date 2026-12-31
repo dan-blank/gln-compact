@@ -9,7 +9,6 @@ open GaussianFoundations GaussianFoundations.Galois Maass Lin.Sub Filter Topolog
 variable {Ω k : Lin} [Tensor Ω] [Complete Ω] [Tensor k] [ValuedField k] {S : GenericSurface Ω} {f : SitedFieldEmbedding S.const.lin k} {I : Type} {𝒰 : Ultrafilter I}
   [Unbounded (𝒰 : Filter I)] {K : I → Lin} [∀ i, Tensor (K i)] [∀ i, ValuedField (K i)] {P : I → Type} {w : ∀ i, Weight (P i)} (𝒱 : Valued S f 𝒰 K w)
   {α ι : Type} [Finite α] [Finite ι] {θ s t δ ε : ℝ} {T R : Set Site} {k₀ : Lin} [Tensor k₀] [ValuedField k₀] {f₀ : SitedFieldEmbedding S.const.lin k₀} (σ : SitedFieldEmbedding k₀ k)
-set_option linter.unusedSectionVars false
 
 structure IsDeep : Prop where
   le : atTop.curry 𝒰 ≤ 𝒱.l

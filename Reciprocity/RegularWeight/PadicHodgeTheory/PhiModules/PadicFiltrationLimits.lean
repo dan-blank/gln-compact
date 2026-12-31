@@ -2,7 +2,6 @@ import Functoriality.SmallRank.PadicHodgeTheory.PeriodRings.MaxToDeRham
 import Reciprocity.RegularWeight.PadicHodgeTheory.PhiModules.AbstractAnnuli
 import Functoriality.SmallRank.PadicHodgeTheory.PeriodRings.TiltNorm
 import Reciprocity.RegularWeight.PadicHodgeTheory.PhiModules.RootAdjunctionMaps
-section
 
 namespace PhiModuleTheory.C
 namespace PadicFiltrationLimits
@@ -118,7 +117,6 @@ theorem padicFiltration_complete (y : ℕ → BmaxPlusWithCoefficients p C) (h :
 
 end PadicFiltrationLimits
 end PhiModuleTheory.C
-end
 section
 
 open scoped BigOperators
@@ -282,7 +280,6 @@ end KappaDigitEstimate
 end
 end PhiModuleTheory.C
 end
-section
 
 namespace PhiModuleTheory.C
 noncomputable section
@@ -464,8 +461,6 @@ theorem memPadicFiltration_limitExtension (h : Hy g k r) (f : Cl g) {m : ℕ} (h
 end KappaGraphExtension
 end
 end PhiModuleTheory.C
-end
-section
 
 namespace PhiModuleTheory.C
 noncomputable section
@@ -566,7 +561,6 @@ theorem tKap (h1 : T.AnnulusIndexTheory p F) : T.TKap p F :=
 
 end
 end PhiModuleTheory.C
-end
 section
 
 open scoped BigOperators Polynomial

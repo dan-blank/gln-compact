@@ -458,7 +458,6 @@ open PadicHodge Matrix Filter
 
 namespace PhiModuleTheory.T
 noncomputable section
-set_option linter.unusedSectionVars false
 
 namespace SmallSequenceLimit
 
@@ -596,7 +595,6 @@ open PadicHodge Matrix Filter
 
 namespace PhiModuleTheory.T
 noncomputable section
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [Fact p.Prime]
 
 namespace FixedMatricesTower
@@ -726,7 +724,6 @@ open PadicHodge Matrix Filter
 
 namespace PhiModuleTheory.T
 noncomputable section
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [Fact p.Prime]
 
 namespace NormalizedTraceTwist
@@ -1005,7 +1002,6 @@ open PadicHodge Matrix Filter PowerSeries
 
 namespace PhiModuleTheory.T
 noncomputable section
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [Fact p.Prime]
 
 namespace GeneralLinearLift
@@ -1194,7 +1190,6 @@ open PadicHodge Matrix Filter PowerSeries
 
 namespace PhiModuleTheory.T
 noncomputable section
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [Fact p.Prime]
 
 namespace TwistedCocycleCyclotomicFixed

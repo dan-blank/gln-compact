@@ -122,7 +122,6 @@ theorem assemble (hY : ∀ (p : ℕ) [Fact p.Prime] (n₀ m : ℕ), SemistableCo
 end EichlerShimuraIwahori.TupleBaseAssembly
 end
 end
-section
 
 namespace SemistableCompatibility
 
@@ -134,7 +133,6 @@ theorem atPW_semistable_of_localData (hY : ∀ (p : ℕ) [Fact p.Prime] (n₀ m 
 
 end SemistableCompatibility
 
-end
 section
 
 open scoped Matrix Classical

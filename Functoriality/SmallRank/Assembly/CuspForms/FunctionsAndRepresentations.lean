@@ -15,7 +15,6 @@ import Functoriality.SmallRank.RealGroups.LanglandsClassification.SmoothIwasawa
 section
 open NumberField IsDedekindDomain MeasureTheory Matrix Complex Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace RamanujanSelberg
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk
@@ -145,7 +144,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace RamanujanSelberg
 namespace HeckeCosetSatake
@@ -230,7 +228,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace RamanujanSelberg
 namespace HeckeCosetSatake
@@ -345,7 +342,6 @@ end
 section
 open NumberField IsDedekindDomain Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace RamanujanSelberg
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk
@@ -461,7 +457,6 @@ end
 section
 open NumberField IsDedekindDomain Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace RamanujanSelberg
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk
@@ -532,7 +527,6 @@ end
 section
 open NumberField IsDedekindDomain Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace RamanujanSelberg
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk
@@ -632,7 +626,6 @@ end
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace RamanujanSelberg
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk
@@ -657,7 +650,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace RamanujanSelberg
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk
@@ -1089,7 +1081,6 @@ end AdelicModelIsomorphism
 end RamanujanSelberg
 end
 end
-section
 noncomputable section
 namespace RamanujanSelberg
 theorem exists_adelicModelComparison : AdelicModelComparisonExists := fun _ _ _ _ => ⟨AdelicModelIsomorphism.e, AdelicModelIsomorphism.isAdelicModelComparison_productModelEquiv⟩
@@ -1098,12 +1089,9 @@ theorem isoB : AdelicModelComparisonProperties := fun _ _ _ _ _ he =>
 theorem infE : AdelicModelInfCharTransfer := fun _ _ _ _ _ _ φ τ l he => AdelicModelIsomorphism.inf_iff he φ τ l
 end RamanujanSelberg
 end
-end
 section
 open NumberField IsDedekindDomain MeasureTheory Matrix Complex
 open scoped ComplexConjugate InnerProductSpace
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RamanujanSelberg.SquareIntegrableTranslateSpan
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk
@@ -1198,8 +1186,6 @@ end
 section
 open NumberField IsDedekindDomain MeasureTheory Matrix Complex
 open scoped ComplexConjugate InnerProductSpace
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RamanujanSelberg.SquareIntegrableTranslateSpan
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk
@@ -1284,8 +1270,6 @@ end
 section
 open NumberField IsDedekindDomain MeasureTheory Matrix Complex
 open scoped ComplexConjugate InnerProductSpace
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RamanujanSelberg
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk
@@ -1353,8 +1337,6 @@ end
 section
 open NumberField Matrix MeasureTheory
 open scoped ComplexConjugate ContDiff
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RamanujanSelberg.CapelliAdjointVector
 open AutomorphicRepresentationsGL AutomorphicRepresentationsGL.Loc

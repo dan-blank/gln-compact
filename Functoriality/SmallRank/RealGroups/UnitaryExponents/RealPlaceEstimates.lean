@@ -2,8 +2,6 @@ import Functoriality.SmallRank.RealGroups.UnitaryExponents.Statements
 import Functoriality.SmallRank.RealGroups.UnitaryExponents.LanglandsLimit
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate InnerProductSpace ENNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RankinSelbergTheory.H.R
 section

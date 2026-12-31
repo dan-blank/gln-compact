@@ -2,7 +2,6 @@ import Functoriality.SmallRank.Statements.SymplecticTransfer.LocalHypotheses
 import Functoriality.SmallRank.Adeles.AdelicGroups.MatrixGroups
 import Mathlib.LinearAlgebra.Lagrange
 open Matrix Finset
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WhittakerFunctionals
 open SymplecticTransfer

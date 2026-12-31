@@ -1,7 +1,6 @@
 import AnabelianGeometry.CoveringTowers.Iwasawa.Integral
 import AnabelianGeometry.CoveringTowers.Surface.Fox
 
-set_option autoImplicit false
 
 noncomputable section
 

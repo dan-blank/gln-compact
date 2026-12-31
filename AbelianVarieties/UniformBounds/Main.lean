@@ -43,7 +43,6 @@ import AbelianVarieties.UniformBounds.Torsion.Diagonal
 import AbelianVarieties.UniformBounds.Markings.Zarhin
 import AbelianVarieties.UniformBounds.Periods.CoherentResidues
 
-set_option autoImplicit false
 namespace AbelianUniformBounds
 
 theorem xZH : CoherentResidueProperties := P.zh

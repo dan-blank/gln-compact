@@ -4,7 +4,6 @@ open NumberField Polynomial Matrix UniqueFactorizationMonoid
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open SimpleTraceFormula UnitaryBaseChange UnitaryBaseChange.UnitaryTorusNorm UnitaryBaseChange.Ct UnitaryTraceFormula.TwistedConjugacyHermitianForms
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceFormula
 theorem twistedClassesInAdelicClass_holds : TwistedClassesInAdelicClass := by

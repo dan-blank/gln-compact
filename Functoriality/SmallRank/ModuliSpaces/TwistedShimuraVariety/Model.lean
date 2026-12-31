@@ -7,8 +7,6 @@ import Functoriality.SmallRank.ModuliSpaces.PELDatum.GoodPlaces
 import Functoriality.SmallRank.PadicGroups.HyperspecialSubgroups.HermitianMatricesLocalRing
 import Functoriality.SmallRank.ModuliSpaces.UnitaryShimuraModels.PointsWithModels
 import Functoriality.SmallRank.ModuliSpaces.UnitaryShimuraModels.ModelExistence
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 section
@@ -87,9 +85,6 @@ end
 end
 end HilbertGaloisRepresentation
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 section
@@ -355,9 +350,6 @@ end
 end
 end HilbertGaloisRepresentation
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 section
@@ -626,9 +618,6 @@ end
 end
 end HilbertGaloisRepresentation
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 section
@@ -865,9 +854,6 @@ end
 end
 end HilbertGaloisRepresentation
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 section
@@ -931,9 +917,6 @@ end
 end
 end HilbertGaloisRepresentation
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 section
@@ -1143,9 +1126,6 @@ end
 end
 end HilbertGaloisRepresentation
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 section
@@ -1335,5 +1315,4 @@ end TwistedShimuraGeometry
 end
 end
 end HilbertGaloisRepresentation
-end
 end

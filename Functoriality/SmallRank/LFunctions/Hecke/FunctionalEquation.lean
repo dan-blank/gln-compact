@@ -4,7 +4,6 @@ import Functoriality.SmallRank.ClassFieldTheory.Reciprocity.FirstInequality
 section
 open scoped NumberField Classical Topology WithZeroTopology
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory WeilDeligneTheory.F IsDedekindDomain NumberField Filter MeasureTheory WithZero
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ClassFieldsTheory.H
 variable {k : Fld} [NumberField k] {ω : IdeleGroup₄ k →* ℂˣ}
@@ -163,7 +162,6 @@ end
 section
 open scoped NumberField Classical Topology WithZeroTopology
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory WeilDeligneTheory.F IsDedekindDomain NumberField Filter MeasureTheory WithZero
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ClassFieldsTheory.H
 section loc
@@ -295,7 +293,6 @@ end
 section
 open scoped NumberField Classical Topology WithZeroTopology
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory WeilDeligneTheory.F IsDedekindDomain NumberField Filter MeasureTheory WithZero
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ClassFieldsTheory.H
 variable {k : Fld} [NumberField k] {ω : IdeleGroup₄ k →* ℂˣ}

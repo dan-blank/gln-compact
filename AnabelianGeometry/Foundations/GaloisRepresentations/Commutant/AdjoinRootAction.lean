@@ -1,7 +1,6 @@
 import Mathlib
 noncomputable section
 open Classical
-set_option linter.style.haveILetI false
 namespace PadicSections.G.AdjoinRootFinrank
 
 def psi {K V : Type} [Field K] [AddCommGroup V] [Module K V] (q : Polynomial K) (a : Module.End K V)

@@ -2,7 +2,6 @@ import Reciprocity.RegularWeight.GaloisRepresentations.LocalGlobalAtP.Main02
 import Reciprocity.RegularWeight.GaloisRepresentations.LocalGlobalAtP.Statements
 section
 open scoped NumberField Classical Pointwise Matrix
-set_option linter.unusedVariables false
 noncomputable section
 namespace SemistableCompatibility.ConjugatedLocalModel
 
@@ -123,7 +122,6 @@ end
 section
 open scoped NumberField Classical Pointwise
 open NumberField DworkFamily.St IsDedekindDomain
-set_option linter.unusedVariables false
 noncomputable section
 namespace SemistableCompatibility.FullWeilDeligneMatrices
 open RegularReciprocity.SphericalLocalCompatibility (normTwistedCuspForm)
@@ -275,8 +273,6 @@ theorem wd_full (hLg : SemistableCompatibility.Z.FullLocalGlobalAtP) {p : ℕ} [
 end SemistableCompatibility.FullWeilDeligneMatrices
 end
 end
-section
-set_option linter.unusedVariables false
 noncomputable section
 namespace SemistableCompatibility.Z
 
@@ -287,5 +283,4 @@ theorem brFullp : FullLocalGlobalTransfer := by
   exact SemistableCompatibility.FullWeilDeligneMatrices.wd_full hLg ι Pi e σ i ρ r a ε rc hIsL f.pos hF (hlink v σ hloc) hov hiso hra hat
 
 end SemistableCompatibility.Z
-end
 end

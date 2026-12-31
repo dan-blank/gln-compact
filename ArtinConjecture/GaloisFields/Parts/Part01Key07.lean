@@ -1,8 +1,6 @@
 import ArtinConjecture.GaloisFields.Statements.SpectralDecomposition.GeneralizedEigenfunctions
 import ArtinConjecture.GaloisFields.LFunctions.Doubling.FixedVectors
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open NumberField MeasureTheory Filter Topology Set
 open scoped Classical
 noncomputable section

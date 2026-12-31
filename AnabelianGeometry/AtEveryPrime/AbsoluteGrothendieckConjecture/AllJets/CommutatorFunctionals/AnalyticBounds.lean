@@ -14,7 +14,6 @@ noncomputable section
 variable {p : ℕ} [Fact p.Prime]
 variable {F : Type} [Group F] [TopologicalSpace F] [IsTopologicalGroup F] [CompactSpace F] [T2Space F]
   [TotallyDisconnectedSpace F] [ClosedNormalSubgroupData F] {H0 : Subgroup (padicInertiaSubgroup p)} {ρ : H0 →* MulAut F} {V : Subgroup F}
-set_option linter.unusedSectionVars false
 
 theorem analyticBounds_of_lowDegreeFormRelations_atEveryPrime (p : ℕ) [Fact p.Prime] (hT : TensorStep) : CommutatorFunctionalAnalyticBoundsAtEveryPrime p := by
   intro H0 F _ _ _ _ _ _ _ ρ hC V hO g α β hG hg γ hγ a b L hb

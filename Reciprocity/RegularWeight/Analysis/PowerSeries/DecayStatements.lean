@@ -4,7 +4,6 @@ import Mathlib.LinearAlgebra.FreeModule.Finite.Quotient
 import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
 import Mathlib.LinearAlgebra.Determinant
 import Reciprocity.RegularWeight.Families.Classicality.UnipotentSubgroups
-section
 
 namespace PhiModuleTheory.MonomialModuleExistenceStatements
 open Classicality
@@ -12,13 +11,11 @@ open Classicality
 def Red : Prop := T.PtsId → T.ModEx
 
 end PhiModuleTheory.MonomialModuleExistenceStatements
-end
 section
 
 open ChangeOfWeight Filter
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace PhiModuleTheory.LeviHomCells
 section
@@ -50,7 +47,6 @@ section
 open ChangeOfWeight Filter
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 theorem iwahoriLevelBoundsOfInputs_holds : T.IwahoriLevelBoundsOfInputs := by
@@ -70,7 +66,6 @@ section
 open ChangeOfWeight IsLocalRing
 open scoped Classical
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace PhiModuleTheory.LowerSetSubquotientModule
 open Classicality
@@ -225,7 +220,6 @@ section
 open ChangeOfWeight IsLocalRing PhiModuleTheory.LowerSetSubquotientModule
 open scoped Classical
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace PhiModuleTheory.SubquotientExactSequence
 open Classicality
@@ -367,7 +361,6 @@ section
 open ChangeOfWeight Filter IsLocalRing PhiModuleTheory.LowerSetSubquotientModule PhiModuleTheory.SubquotientExactSequence
 open scoped Classical
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace PhiModuleTheory.SubquotientTrivialScalar
 open Classicality
@@ -526,7 +519,6 @@ section
 open ChangeOfWeight IsLocalRing PhiModuleTheory.LowerSetSubquotientModule PhiModuleTheory.SubquotientExactSequence
 open scoped Classical
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace PhiModuleTheory.LowerSetChain
 open Classicality
@@ -644,7 +636,6 @@ section
 open ChangeOfWeight IsLocalRing PhiModuleTheory.LowerSetSubquotientModule PhiModuleTheory.SubquotientExactSequence PhiModuleTheory.SubquotientTrivialScalar PhiModuleTheory.LowerSetChain
 open scoped Classical
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace PhiModuleTheory.MonomialFiltrationDegree
 open Classicality
@@ -759,7 +750,6 @@ theorem wtFil_holds : T.WtFil := by
 end Classicality
 end
 end
-section
 
 namespace PhiModuleTheory
 namespace SmithNormalFormIndex
@@ -843,8 +833,6 @@ theorem snf {J : Type} [Fintype J] [DecidableEq J] (D : Matrix J J ℤ_[p]) (hD 
 
 end SmithNormalFormIndex
 end PhiModuleTheory
-end
-section
 
 namespace Classicality
 namespace UnipotentCohomologyStatements
@@ -870,14 +858,11 @@ theorem cardD_holds : T.LatticeIndexFormula := by
 
 end UnipotentCohomologyStatements
 end Classicality
-end
 section
 
 open ChangeOfWeight CategoryTheory MvPolynomial Matrix
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace PhiModuleTheory
 namespace HeckeEvaluationIntegrality
@@ -1011,8 +996,6 @@ section
 open ChangeOfWeight CategoryTheory MvPolynomial Matrix
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace PhiModuleTheory
 namespace HeckeFiberRepresentatives
@@ -1148,8 +1131,6 @@ section
 open ChangeOfWeight CategoryTheory MvPolynomial Matrix
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace PhiModuleTheory
 namespace HeckeSumEvaluation
@@ -1211,8 +1192,6 @@ section
 open ChangeOfWeight Matrix
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace PhiModuleTheory
 namespace CorestrictionSumInvariance
@@ -1296,8 +1275,6 @@ section
 open ChangeOfWeight CategoryTheory MvPolynomial Matrix
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace PhiModuleTheory
 namespace AlternatingEvaluationVanishing
@@ -2495,7 +2472,6 @@ section
 open Matrix Classicality Classicality.UnipotentCohomologyStatements
 open scoped Classical
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace PhiModuleTheory
 namespace TopDegreeInducedAction
@@ -2852,7 +2828,6 @@ section
 
 open Matrix Classicality ChangeOfWeight
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace PhiModuleTheory
 namespace AdjointExteriorModule
@@ -2932,7 +2907,6 @@ section
 
 open Matrix Classicality ChangeOfWeight CategoryTheory
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace PhiModuleTheory
 namespace InducedFamilyCorrespondence
@@ -2993,7 +2967,6 @@ section
 
 open Matrix Classicality ChangeOfWeight CategoryTheory
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace PhiModuleTheory
 namespace UnipotentCohomologyInduced

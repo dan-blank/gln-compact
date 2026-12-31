@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Siegel.Transformation
 import AnabelianGeometry.TeichmullerForms.Siegel.Theta.Analytic
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Siegel.Theta

@@ -3,7 +3,6 @@ import ArtinConjecture.SolubleLayers.Algebra.CompleteLocalRings.Defs
 import ArtinConjecture.AllFieldsProofs.BaseChange.ProPGroups.SerreLemma
 import ArtinConjecture.AllFieldsProofs.BaseChange.ProPGroups.CentralFiltration
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.ProPGroupOfLevel
 open ArtinSoluble ArtinAllFields ArtinAllFields.EisensteinLadder IsLocalRing

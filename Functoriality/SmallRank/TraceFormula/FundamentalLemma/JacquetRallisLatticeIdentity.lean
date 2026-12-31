@@ -2,7 +2,6 @@ import Mathlib
 section
 open Polynomial
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.Fl
 variable (F : Type) [NormedField F]
@@ -51,7 +50,6 @@ end
 section
 open Polynomial
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.Fl
 variable {F : Type} [NormedField F] {V : Type} [AddCommGroup V] [Module F V]
@@ -142,9 +140,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryTraceFormula.Fl.LatticeVolumeRatio
 open UnitaryTraceFormula.Fl
@@ -410,9 +405,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryTraceFormula.Fl.LatticeVolumeRatio
 open UnitaryTraceFormula.Fl
@@ -698,9 +690,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryTraceFormula.Fl.LatticeVolumeRatio
 open UnitaryTraceFormula.Fl
@@ -916,9 +905,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryTraceFormula.Fl.LatticeVolumeRatio
 open UnitaryTraceFormula.Fl
@@ -1133,9 +1119,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryTraceFormula.Fl.LatticeVolumeRatio
 open UnitaryTraceFormula.Fl
@@ -1256,7 +1239,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.Fl
 
@@ -1276,10 +1258,6 @@ theorem w0 : W0 := by
 end UnitaryTraceFormula.Fl
 end
 end
-section
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryTraceFormula.OrbitalIntegralFormula
 open UnitaryTraceFormula.Fl UnitaryTraceFormula.Fl.LatticeVolumeRatio
@@ -1372,11 +1350,9 @@ lemma schwartzBruhat_of_ball (h : LF F q ϖ) {Φ : E → ℂ} {r R : ℝ} (hr : 
 
 end UnitaryTraceFormula.OrbitalIntegralFormula
 end
-end
 section
 open Polynomial
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.SelfDualFunctionalCount
 open UnitaryTraceFormula.Fl

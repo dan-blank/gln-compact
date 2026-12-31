@@ -1,6 +1,5 @@
 import Results.Clauses.LFunctions.Growth.Statement
 
-set_option autoImplicit false
 
 open NumberField Filter Complex
 open scoped Classical ComplexConjugate

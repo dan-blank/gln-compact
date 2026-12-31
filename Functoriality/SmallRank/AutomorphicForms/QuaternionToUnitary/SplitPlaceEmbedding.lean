@@ -6,7 +6,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open AutomorphyLiftingStatement (conjPlace AdConj)
 open AutomorphicRepresentationsGL (FiniteAdeles₄ Hecke ev)
 open WeilDeligneTheory.F WeilDeligneTheory.A UnitaryTraceComparison.CMClassFieldTheory DefiniteUnitaryGroup
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.UnitaryRestriction
 variable {F L : Type} [Field F] [NumberField F] [Field L] [NumberField L] [IsCMField L] [Algebra F L]

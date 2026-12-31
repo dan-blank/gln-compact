@@ -8,7 +8,6 @@ import Functoriality.SmallRank.RealGroups.LanglandsClassification.ComplexStandar
 section
 open Set Filter Topology MeasureTheory MeasureTheory.Measure
 open scoped Pointwise ENNReal NNReal
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalHarmonicAnalysis.Lr.A
 section
@@ -197,7 +196,6 @@ end
 section
 open MeasureTheory FourierTransform SchwartzMap Complex
 open scoped InnerProductSpace FourierTransform ContDiff Real
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalHarmonicAnalysis.LinearMapModulus
 variable {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] [MeasurableSpace V]
@@ -299,7 +297,6 @@ end
 section
 open Set Filter Topology MeasureTheory MeasureTheory.Measure Matrix
 open scoped Pointwise ENNReal NNReal
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalHarmonicAnalysis.Lr.A
 open SymplecticTransfer AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification LocalHarmonicAnalysis.NumberFieldFlath
@@ -455,7 +452,6 @@ end
 section
 open Set Filter Topology MeasureTheory MeasureTheory.Measure Matrix
 open scoped Pointwise ENNReal NNReal
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalHarmonicAnalysis.Lr.A
 open SymplecticTransfer AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification LocalHarmonicAnalysis.NumberFieldFlath
@@ -566,7 +562,6 @@ end
 section
 open Set Filter Topology MeasureTheory MeasureTheory.Measure Matrix
 open scoped Pointwise ENNReal NNReal
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalHarmonicAnalysis.Lr.A
 open SymplecticTransfer AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification LocalHarmonicAnalysis.NumberFieldFlath
@@ -689,7 +684,6 @@ end
 section
 open Set Filter Topology MeasureTheory MeasureTheory.Measure Matrix
 open scoped Pointwise ENNReal NNReal
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalHarmonicAnalysis.Lr.A
 open SymplecticTransfer AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification LocalHarmonicAnalysis.NumberFieldFlath
@@ -759,7 +753,6 @@ end
 section
 open Set Filter Topology MeasureTheory MeasureTheory.Measure Matrix
 open scoped InnerProductSpace
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalHarmonicAnalysis.LinearMapModulus
 open LocalHarmonicAnalysis.Lr LocalHarmonicAnalysis.Lr.A
@@ -871,7 +864,6 @@ end
 section
 open Set Filter Topology MeasureTheory MeasureTheory.Measure Matrix FourierTransform
 open scoped InnerProductSpace
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalHarmonicAnalysis.LinearMapModulus
 open LocalHarmonicAnalysis.Lr
@@ -967,7 +959,6 @@ end
 section
 open Matrix MeasureTheory Finset Topology Filter
 open scoped InnerProductSpace ComplexConjugate
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalHarmonicAnalysis.Lr.I
 open SymplecticTransfer AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification AutomorphicRepresentationsGL.Loc LocalHarmonicAnalysis.NumberFieldFlath
@@ -1054,7 +1045,6 @@ end
 section
 open Matrix MeasureTheory Finset Topology Filter
 open scoped InnerProductSpace ComplexConjugate
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalHarmonicAnalysis.Lr.I
 open SymplecticTransfer AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification AutomorphicRepresentationsGL.Loc LocalHarmonicAnalysis.NumberFieldFlath L
@@ -1155,7 +1145,6 @@ end
 section
 open Matrix MeasureTheory Finset Topology Filter
 open scoped InnerProductSpace ComplexConjugate
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalHarmonicAnalysis.Lr.I
 open SymplecticTransfer AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification AutomorphicRepresentationsGL.Loc LocalHarmonicAnalysis.NumberFieldFlath L

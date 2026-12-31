@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.EveryField.Automorphy.DualTwist.HeckeOperators
 import ArtinConjecture.AllFieldsProofs.EveryField.Automorphy.CohomologyComparison.LevelStatements
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 namespace ArtinAllFieldsProofs.EfAuto.DualTwistP4

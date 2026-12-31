@@ -3,7 +3,6 @@ import GaussianModel.Varieties.Fibre.FrobeniusGraph.ReductionModPrime
 import GaussianModel.Varieties.WeilCohomology.MapsDefinedByForms
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace GaussianVarieties.Fibre
 open RamanujanBound RamanujanBound.Variety Function Jets Filter Module Contract Finset TensorProduct

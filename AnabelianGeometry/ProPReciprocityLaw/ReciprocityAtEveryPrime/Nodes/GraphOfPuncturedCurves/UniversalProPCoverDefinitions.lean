@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Rigidity.Places
 import AnabelianGeometry.ProPReciprocityLaw.ReciprocityAtEveryPrime.Nodes.PuncturedCurvesAndGraphsOfGroups
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Dyadic.Nodes.Graph
 open Filter Topology MulAction

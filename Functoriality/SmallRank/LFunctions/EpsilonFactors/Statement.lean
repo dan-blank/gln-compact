@@ -1101,7 +1101,6 @@ end
 section
 open scoped NumberField Classical Topology WithZeroTopology
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory WeilDeligneTheory.F IsDedekindDomain NumberField Filter MeasureTheory WithZero
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ClassFieldsTheory.H
 variable {x : Pt} {ψ : AddChar x.K Circle} {dx : Measure x.K}
@@ -1234,7 +1233,6 @@ end
 section
 open scoped NumberField Classical Topology WithZeroTopology
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory WeilDeligneTheory.F IsDedekindDomain NumberField Filter MeasureTheory WithZero
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ClassFieldsTheory.H
 variable {x : Pt} {ψ : AddChar x.K Circle} {dx : Measure x.K} {χ : x.Kˣ →* ℂˣ}
@@ -1373,7 +1371,6 @@ end
 section
 open scoped NumberField Classical Topology WithZeroTopology
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory WeilDeligneTheory.F IsDedekindDomain NumberField Filter MeasureTheory WithZero
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ClassFieldsTheory.H
 variable {x : Pt} {ψ : AddChar x.K Circle} {dx : Measure x.K} {χ α : x.Kˣ →* ℂˣ}
@@ -1491,7 +1488,6 @@ end
 section
 open scoped NumberField Classical Topology WithZeroTopology
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory WeilDeligneTheory.F IsDedekindDomain NumberField Filter MeasureTheory WithZero
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ClassFieldsTheory.H
 lemma int_avg {G Q : Type} [AddCommGroup G] [MeasurableSpace G] [MeasurableAdd G] {μ : Measure G}
@@ -1608,7 +1604,6 @@ end
 section
 open scoped NumberField Classical Topology WithZeroTopology
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory WeilDeligneTheory.F ClassFieldsTheory.H IsDedekindDomain NumberField Filter MeasureTheory WithZero
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ClassFieldsTheory.X
 variable {x : Pt} {ψ ψ' : AddChar x.K Circle} {dx dy : Measure x.K} {χ : x.Kˣ →* ℂˣ}

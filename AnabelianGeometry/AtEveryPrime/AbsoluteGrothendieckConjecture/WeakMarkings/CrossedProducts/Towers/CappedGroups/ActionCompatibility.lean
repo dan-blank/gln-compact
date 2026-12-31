@@ -1,7 +1,6 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.CappedGroups.ActionCompatibility
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.CappedGroups.WeightFunctionTransport
 
-section
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.E3
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.WeakMarkings.U.L0
@@ -23,9 +22,7 @@ end
 
 end AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.E3
 
-end
 
-section
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.E3
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.WeakMarkings.U.L0
@@ -47,9 +44,7 @@ end
 
 end AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.E3
 
-end
 
-section
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.E3
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.WeakMarkings.U.L0
@@ -65,9 +60,7 @@ end
 
 end AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.E3
 
-end
 
-section
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.E3
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.WeakMarkings.U.L0
@@ -114,4 +107,3 @@ end
 
 end AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.E3
 
-end

@@ -395,9 +395,7 @@ theorem smooth_point_of_tame_galois (hTG : T.TameGal) : AutomorphyLifting.T.Smoo
   simp
 end AutomorphyLifting.TameSmoothPoint
 end
-section
 
 theorem AutomorphyLifting.T.suppV_of_copIrr (hI : PolarisedDeformation.C.CopIrr) : AutomorphyLifting.T.SuppV := AutomorphyLifting.TameSmoothPoint.suppV0 hI
 theorem AutomorphyLifting.T.smoothUnramifiedPoint_of_tameGalois (hTG : TameTaylorWilesSystems.T.TameGal) : AutomorphyLifting.T.SmoothUnramifiedPoint := AutomorphyLifting.TameSmoothPoint.smooth_point_of_tame_galois hTG
 
-end

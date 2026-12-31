@@ -141,8 +141,6 @@ section
 
 open ChangeOfWeight Classicality CategoryTheory MvPolynomial
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace ChangeOfWeight
@@ -194,8 +192,6 @@ section
 
 open ChangeOfWeight Classicality CategoryTheory MvPolynomial
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace ChangeOfWeight

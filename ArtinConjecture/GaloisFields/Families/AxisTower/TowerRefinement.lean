@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.Families.AxisTower.Statements
 import ArtinConjecture.GaloisFields.AutomorphicForms.DescentBaseChange.PrimeStep
 import ArtinConjecture.GaloisFields.AutomorphicForms.CyclicTowerBaseChange.CyclicStep
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 set_option maxHeartbeats 800000
 open NumberField
 open scoped Classical Pointwise

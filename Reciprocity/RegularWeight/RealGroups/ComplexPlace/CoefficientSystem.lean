@@ -10,8 +10,6 @@ import Functoriality.SmallRank.RealGroups.ComplexGLnCohomology.ArchimedeanCompon
 section
 open Matrix Complex Module Filter Topology
 open scoped ComplexConjugate Kronecker ContDiff Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.ConjugateCoefficientDerivative
 open AutomorphicRepresentationsGL hiding ev
@@ -135,8 +133,6 @@ end
 section
 open Matrix Complex Module Filter Topology
 open scoped ComplexConjugate Kronecker ContDiff Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.ComplexCoefficientSystem
 open AutomorphicRepresentationsGL hiding ev
@@ -308,8 +304,6 @@ end
 section
 open Matrix UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula Filter Topology NumberField
 open scoped Matrix.Norms.Operator NumberField Kronecker
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.SymmetricSpaceCoefficients
 section mod
@@ -402,8 +396,6 @@ end main
 end AutomorphicCohomology.SymmetricSpaceCoefficients
 end
 end
-section
 namespace AutomorphicCohomology
 theorem generalLinearDatumExists_holds : GeneralLinearDatumExists := SymmetricSpaceCoefficients.generalLinearDatumExists_aux
 end AutomorphicCohomology
-end

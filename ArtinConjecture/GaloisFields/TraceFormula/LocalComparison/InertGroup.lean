@@ -3,7 +3,6 @@ import ArtinConjecture.GaloisFields.PadicGroups.KirillovModel.Integrability
 import ArtinConjecture.GaloisFields.PadicGroups.FormalDegree.KirillovVectors
 import Functoriality.SmallRank.Adeles.AdelicGroups.ProductMeasures
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField MeasureTheory Topology
 open scoped Classical
 noncomputable section

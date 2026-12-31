@@ -2,7 +2,6 @@ import Functoriality.SmallRank.AutomorphicForms.SolubleTransfers.GroupRingCancel
 import Functoriality.SmallRank.LFunctions.RankinSelbergData.NonvanishingRightOfHalf
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SolubleTowers

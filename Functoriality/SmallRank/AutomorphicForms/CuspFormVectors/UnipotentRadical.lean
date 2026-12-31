@@ -6,7 +6,6 @@ import Functoriality.SmallRank.AutomorphicForms.AdelicDefinitionsGL2.Fundamental
 section
 open NumberField IsDedekindDomain MeasureTheory Matrix Complex
 open NumberField.InfinitePlace.Completion
-set_option linter.unusedVariables false
 noncomputable section
 namespace RamanujanSelberg
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk
@@ -144,7 +143,6 @@ end
 end
 section
 open NumberField IsDedekindDomain MeasureTheory Matrix
-set_option linter.unusedVariables false
 noncomputable section
 namespace RamanujanSelberg
 namespace UnipotentRadicalParametrization
@@ -188,7 +186,6 @@ section
 open NumberField IsDedekindDomain MeasureTheory Matrix Complex
 open NumberField.InfinitePlace.Completion
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace RamanujanSelberg
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk

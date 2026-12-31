@@ -526,7 +526,6 @@ theorem expand_of_factorisation (f : Fac) : Exp := by
 end TotallyRealModularity.P.F
 end
 end
-section
 noncomputable section
 namespace TotallyRealModularity.P
 
@@ -537,5 +536,4 @@ theorem fac (d : DivisionPolynomialRootTorsion) : Fac := F.fac' d
 theorem exp' (f : Fac) : Exp := F.expand_of_factorisation f
 
 end TotallyRealModularity.P
-end
 end

@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.PatchedComplexes.ChartFiniteness.BlockMod
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.TotalComplexRank
 import ArtinConjecture.AllFieldsProofs.Finiteness.BlockDegree.BlockFunctor
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 

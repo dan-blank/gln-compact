@@ -2,7 +2,6 @@ import Results.Clauses.AutomorphicForms.LanglandsParameters.BrauerNesbitt
 import Results.Clauses.AutomorphicForms.LanglandsParameters.SymmetricPowerUnitary
 import Results.Clauses.AutomorphicForms.Transfer.Existence
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Matrix

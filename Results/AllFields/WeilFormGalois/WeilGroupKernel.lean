@@ -1,7 +1,6 @@
 import Results.AllFields.WeilFormGalois.ChebotarevDensity
 import Results.AllFields.WeilForm.Main
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Topology

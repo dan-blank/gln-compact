@@ -5,8 +5,6 @@ open scoped NumberField Matrix Topology Classical Matrix.Norms.Operator
 open NumberField MeasureTheory
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (GLv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 open UnitaryBaseChange UnitaryTraceFormula

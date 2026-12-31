@@ -3,7 +3,6 @@ import AbelianVarieties.PadicPeriodBound.SiegelFamilies.ThetaSeries.ClassicalPro
 import AbelianVarieties.PadicPeriodBound.SiegelFamilies.Endomorphisms.FourTermRelation
 import AbelianVarieties.MumfordTate.TateForms.AbelianVarieties.ThetaFrames.HolomorphicBlocks
 
-set_option autoImplicit false
 
 open scoped MatrixGroups UpperHalfPlane
 open Matrix MumfordTateTateForms MumfordTateTateForms.LG MumfordTateTateForms.LG.LevelRing

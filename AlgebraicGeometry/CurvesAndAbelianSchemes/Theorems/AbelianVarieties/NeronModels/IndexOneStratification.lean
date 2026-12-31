@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.NeronModels.AffineChartOfPoint
-section
 
 namespace FermatProofs.IndexOneVanishingIdealClosure
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra TensorProduct
 
@@ -70,10 +68,8 @@ theorem solution
   exact hZ.closure_subset_iff.mpr hAZ hyA
 end IndexOneVanishingIdealClosure
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 p2m_open "CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra~exists_algHom_comap_maximalIdeal_eq_primeIdealOf_of_apply_closedPoint_mem TensorProduct"
 
@@ -97,10 +93,8 @@ theorem NeronModelInfra.mem_vanishingIdeal_closure_of_forall_indexOne_algHom
         ∀ c : Γ(X, U) →ₐ[R] R'', J ≤ (IsLocalRing.maximalIdeal R'').comap c →
           g ∈ (IsLocalRing.maximalIdeal R'').comap c) → g ∈ J := by p2m_exact_reverting @_root_.FermatProofs.IndexOneVanishingIdealClosure.solution
 end
-section
 namespace FermatProofs.SmoothFreeLocusBasicOpen
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra TensorProduct
 
@@ -363,10 +357,8 @@ theorem solution
   · exact GoodLocalises29.core_free (R := R) h J J' hJ' hJle 𝔮' hfr
 end SmoothFreeLocusBasicOpen
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra TensorProduct
 
@@ -404,10 +396,8 @@ theorem NeronModelInfra.isSmoothAt_and_mem_freeLocus_basicOpen_of_isSmoothAt_of_
         Module.freeLocus (Γ(X, X.basicOpen h) ⧸ J')
           ((Γ(X, X.basicOpen h) ⧸ J') ⊗[Γ(X, X.basicOpen h)] Ω[Γ(X, X.basicOpen h)⁄R]) := by p2m_exact_reverting @_root_.FermatProofs.SmoothFreeLocusBasicOpen.solution
 end
-section
 namespace FermatProofs.S_KaehlerDifferential_D_ne_zero_of_forall_pow_ne
 
-set_option autoImplicit false
 
 universe u
 
@@ -547,10 +537,8 @@ theorem solution
   exact this.symm
 end S_KaehlerDifferential_D_ne_zero_of_forall_pow_ne
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 
@@ -559,10 +547,8 @@ theorem KaehlerDifferential.D_ne_zero_of_forall_pow_ne
     (c : k) (hc : ∀ b : k, b ^ p ≠ c) :
     KaehlerDifferential.D (⊥ : Subfield k) k c ≠ 0 := by p2m_exact_reverting @_root_.FermatProofs.S_KaehlerDifferential_D_ne_zero_of_forall_pow_ne.solution
 end
-section
 namespace FermatProofs.S_Algebra_FormallySmooth_linearIndepOn_pow_of_linearIndepOn_id
 
-set_option autoImplicit false
 
 universe u
 
@@ -679,10 +665,8 @@ theorem solution
   exact Algebra.FormallySmooth.linearIndepOn_pow_of_linearIndepOn_id₂ p hp s hs
 end S_Algebra_FormallySmooth_linearIndepOn_pow_of_linearIndepOn_id
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 
@@ -692,10 +676,8 @@ theorem Algebra.FormallySmooth.linearIndepOn_pow_of_linearIndepOn_id
     (s : Finset K) (hs : LinearIndepOn k _root_.id (s : Set K)) :
     LinearIndepOn k (· ^ p) (s : Set K) := by p2m_exact_reverting @_root_.FermatProofs.S_Algebra_FormallySmooth_linearIndepOn_pow_of_linearIndepOn_id.solution
 end
-section
 namespace FermatProofs.S_Algebra_linearIndepOn_pow_localization_atPrime_of_mem_minimalPrimes_of_dense
 
-set_option autoImplicit false
 
 universe u
 
@@ -919,10 +901,8 @@ theorem solution
   exact linearIndepOn_pow_of_aux_condition (Localization.AtPrime 𝔮) hp hRL s hs
 end S_Algebra_linearIndepOn_pow_localization_atPrime_of_mem_minimalPrimes_of_dense
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 
@@ -938,10 +918,8 @@ theorem Algebra.linearIndepOn_pow_localization_atPrime_of_mem_minimalPrimes_of_d
     (s : Finset (Localization.AtPrime 𝔮)) (hs : LinearIndepOn k _root_.id (s : Set (Localization.AtPrime 𝔮))) :
     LinearIndepOn k (· ^ p) (s : Set (Localization.AtPrime 𝔮)) := by p2m_exact_reverting @_root_.FermatProofs.S_Algebra_linearIndepOn_pow_localization_atPrime_of_mem_minimalPrimes_of_dense.solution
 end
-section
 namespace FermatProofs.S_Algebra_isSmoothAt_of_mem_minimalPrimes_of_dense_of_formallySmooth_residueField
 
-set_option autoImplicit false
 
 universe u
 
@@ -1002,10 +980,8 @@ theorem solution
     exact ⟨K, iF, iA, fun t ht => @Algebra.FormallySmooth.linearIndepOn_pow_of_linearIndepOn_id k K _ iF iA hK p hpp _ t ht, hne⟩
 end S_Algebra_isSmoothAt_of_mem_minimalPrimes_of_dense_of_formallySmooth_residueField
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 
@@ -1018,10 +994,8 @@ theorem Algebra.isSmoothAt_of_mem_minimalPrimes_of_dense_of_formallySmooth_resid
     (𝔮 : Ideal B) [𝔮.IsPrime] (h𝔮 : 𝔮 ∈ minimalPrimes B) :
     Algebra.IsSmoothAt k 𝔮 := by p2m_exact_reverting @_root_.FermatProofs.S_Algebra_isSmoothAt_of_mem_minimalPrimes_of_dense_of_formallySmooth_residueField.solution
 end
-section
 namespace FermatProofs.S_Algebra_isOpen_setOf_isSmoothAt_and_mem_freeLocus_and_minimalPrimes_subset
 
-set_option autoImplicit false
 
 open TensorProduct
 
@@ -1059,10 +1033,8 @@ theorem solution
     exact Module.Free.of_divisionRing (Localization.AtPrime 𝔮.asIdeal) _
 end S_Algebra_isOpen_setOf_isSmoothAt_and_mem_freeLocus_and_minimalPrimes_subset
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open TensorProduct
 
@@ -1081,10 +1053,8 @@ theorem Algebra.isOpen_setOf_isSmoothAt_and_mem_freeLocus_and_minimalPrimes_subs
     ∀ 𝔮 : PrimeSpectrum (A ⧸ J), 𝔮.asIdeal ∈ minimalPrimes (A ⧸ J) →
       Algebra.IsSmoothAt k 𝔮.asIdeal ∧ 𝔮 ∈ Module.freeLocus (A ⧸ J) ((A ⧸ J) ⊗[A] M) := by p2m_exact_reverting @_root_.FermatProofs.S_Algebra_isOpen_setOf_isSmoothAt_and_mem_freeLocus_and_minimalPrimes_subset.solution
 end
-section
 namespace FermatProofs.SmoothFreeLocusOpenInClosure
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra TensorProduct
 
@@ -1351,10 +1321,8 @@ theorem solution
       exact ⟨hsm, hfr⟩
 end SmoothFreeLocusOpenInClosure
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 p2m_open "CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra~exists_algHom_comap_maximalIdeal_eq_primeIdealOf_of_apply_closedPoint_mem TensorProduct"
 
@@ -1385,11 +1353,9 @@ theorem NeronModelInfra.exists_opens_inter_closure_eq_setOf_isSmoothAt_and_mem_f
             (⟨𝔮, ‹_›⟩ : PrimeSpectrum (Γ(X, U) ⧸ J)) ∈
               Module.freeLocus (Γ(X, U) ⧸ J) ((Γ(X, U) ⧸ J) ⊗[Γ(X, U)] Ω[Γ(X, U)⁄R])) := by p2m_exact_reverting @_root_.FermatProofs.SmoothFreeLocusOpenInClosure.solution
 end
-section
 
 namespace FermatProofs.IndexOneClosedStratification
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra TensorProduct
 
@@ -1623,10 +1589,8 @@ theorem solution
         (hYk i) U hU h y hyU hyh hgoodU
 end IndexOneClosedStratification
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra TensorProduct
 

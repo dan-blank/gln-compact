@@ -4,8 +4,6 @@ import Functoriality.SmallRank.RepresentationTheory.SchurFunctions.JacobiTrudi
 import Functoriality.SmallRank.Adeles.AdelicGroups.MatrixGroups
 section
 open NumberField IsDedekindDomain Matrix Filter Topology MeasureTheory
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.Four
 open SymplecticTransfer AdelicSymplecticBasics WhittakerFunctionals
@@ -106,8 +104,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology MeasureTheory
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.Four
 open SymplecticTransfer AdelicSymplecticBasics WhittakerFunctionals

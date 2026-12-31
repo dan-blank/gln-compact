@@ -198,8 +198,6 @@ end
 section
 open scoped Matrix
 open PadicHodge PadicHodge.Z PadicHodge.G BreuilKisin BreuilKisin.LimitsOfData SemistableCompatibility.CrystallineLimits.LatticeQuotientNormDivisibility
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SemistableCompatibility.CrystallineLimits.VectorCoordinateSums
 variable {p : ℕ} [Fact p.Prime]
@@ -268,8 +266,6 @@ end
 section
 open scoped Matrix
 open PadicHodge BreuilKisin BreuilKisin.LimitsOfData SemistableCompatibility.CrystallineLimits.LatticeQuotientNormDivisibility SemistableCompatibility.CrystallineLimits.VectorCoordinateSums
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SemistableCompatibility.CrystallineLimits.TorsionLiuBaseCase₂
 variable {p : ℕ} [Fact p.Prime]
@@ -354,8 +350,6 @@ end
 section
 open scoped Matrix
 open PadicHodge BreuilKisin SemistableCompatibility.CrystallineLimits.LatticeQuotientNormDivisibility SemistableCompatibility.CrystallineLimits.TorsionLiuBaseCase₂
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SemistableCompatibility.CrystallineLimits.TorsionLiuLatticeTwist
 variable {p : ℕ} [Fact p.Prime]
@@ -439,11 +433,9 @@ theorem torsionLiu_of_integral_and_rational (hO : SemistableCompatibility.T.Peri
 end SemistableCompatibility.CrystallineLimits.TorsionLiuLatticeTwist
 end
 end
-section
 namespace SemistableCompatibility.CrystallineLimits
 theorem torsionLiuFromParts_holds (p : ℕ) [Fact p.Prime] : TorsionLiuFromParts p := fun _ hO hInt hSq hz hq => TorsionLiuLatticeTwist.torsionLiu_of_integral_and_rational hO hSq hInt hz hq
 end SemistableCompatibility.CrystallineLimits
-end
 section
 open CharactersWithLocalConditions AutomorphyLiftingStatement
 namespace SemistableCompatibility.CrystallineLimits
@@ -949,7 +941,6 @@ theorem weilDeligneOfPeriodMatrix_of_laws (_hE : T.NilpotentExpLaws p) (hC : T.L
 
 end SemistableCompatibility
 end
-section
 
 namespace SemistableCompatibility.A
 
@@ -962,4 +953,3 @@ theorem realN (p : ℕ) [Fact p.Prime] : T.MonodromyDatumPoints p :=
 
 end SemistableCompatibility.A
 
-end

@@ -1,7 +1,6 @@
 import AnabelianGeometry.CoveringTowers.Forms.Unimodular.Splitting
 import AnabelianGeometry.CoveringTowers.Lefschetz.Main
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower.Forms
 

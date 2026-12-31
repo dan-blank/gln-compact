@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.TraceFormula.OrbitalFactorisation.IntegrandD
 import ArtinConjecture.GaloisFields.TraceFormula.OrbitalFactorisation.RankZeroIntegral
 set_option autoImplicit false
 set_option maxHeartbeats 1600000
-set_option linter.unusedSectionVars false
 open NumberField MeasureTheory Matrix IsDedekindDomain
 open scoped Classical ComplexConjugate
 noncomputable section

@@ -1,5 +1,4 @@
 import Functoriality.SmallRank.Analysis.ExponentialPolynomials.Statement
-section
 
 namespace CellEstimates.ExpPolynomialsAndLatticeHeights
 open Complex MeasureTheory Set Filter Topology
@@ -119,8 +118,6 @@ lemma invM_eq (σ : ℝ) (G : ℂ → ℂ) {u : ℝ} (hu : 0 < u) :
   · congr 1; ext y; congr 2 <;> ring
 
 end CellEstimates.ExpPolynomialsAndLatticeHeights
-end
-section
 
 namespace CellEstimates.ExpPolynomialsAndLatticeHeights
 open Complex MeasureTheory Set Filter Topology Asymptotics
@@ -252,4 +249,3 @@ lemma mellinTransform_inverse_of_strip (h : Strip G a b K) {s : ℂ} (h1 : a < s
 
 end Strip
 end CellEstimates.ExpPolynomialsAndLatticeHeights
-end

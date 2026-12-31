@@ -2,7 +2,6 @@ import Functoriality.Statements.ArchimedeanParameters.LocalStatements
 import Functoriality.Statements.ArchimedeanWeilGroups.Structure
 open NumberField Complex Representation
 open scoped Classical Quaternion
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArchimedeanWeilGroup.ArchTensorSymmetricDictionary
 open ArchimedeanLanglandsParameter (W IsSym)

@@ -2,7 +2,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.Products.LiftEstimates.RegularReg
 import GaussianModel.FormsAsCovers.MainTheorem.Products.FirstSlices.SliceChoice
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 

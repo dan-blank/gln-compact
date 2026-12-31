@@ -4,7 +4,6 @@ open AutomorphyLiftingStatement (Ql)
 open LocalLiftingRing (Cf OE)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace PhiModuleTheory.PartialProductPolynomials
 open Classicality

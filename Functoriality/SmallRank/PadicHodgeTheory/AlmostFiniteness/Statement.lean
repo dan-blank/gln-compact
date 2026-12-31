@@ -711,10 +711,7 @@ end AlmostQuasiCoherent
 end
 end PerfectRingCohomology
 end
-section
 
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 namespace PerfectRingCohomology
 namespace ProjectiveMonomialSystems
 variable {A B : Type*} [CommRing A] [CommRing B] {ι : Type*} [Fintype ι] [DecidableEq ι]
@@ -840,7 +837,6 @@ theorem mW_add_eq_mul (h : Coc t J) {a b : ι → ℤ} (hs : ∑ k, a k = 0) (hs
 
 end ProjectiveMonomialSystems
 end PerfectRingCohomology
-end
 section
 
 open CategoryTheory PadicHodge UnitarySimilitudeShimura AlgebraicGeometry
@@ -947,7 +943,6 @@ section
 open CategoryTheory PadicHodge UnitarySimilitudeShimura AlgebraicGeometry
 open scoped TensorProduct
 universe u
-set_option linter.style.haveILetI false
 namespace PerfectRingCohomology
 noncomputable section
 namespace ProjectiveMonomialSystems

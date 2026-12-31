@@ -292,7 +292,6 @@ open ArithmeticGroupCohomology (GLa)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality.GaloisDataExistence
 open Classicality.ScalarMatrixEigenvalues Classicality.UltrafilterThetaScalars Classicality.UltrafilterThetaConstancy Classicality.UnramifiedTwistCharacter Classicality.IntegralCharacterApproximation Classicality.TwistedRepMultiplicativity Classicality.TwistedRepFiniteCoefficients Classicality.TwistedRepSequence Classicality.FrobeniusSeparation Classicality.HeckeValueConvergence Classicality.HeckeEigenvalueField
@@ -347,11 +346,9 @@ theorem Classicality.galExOf_holds (hL : Classicality.T.TwLaw) (hM : Classicalit
   Classicality.GaloisDataExistence.galEx_of hL hM hE hO Classicality.TwistedGaloisDataStatements.twisted_r0_const_eq_rj
 end
 end
-section
 
 namespace Classicality
 namespace UnitTorsionInputs
 theorem galEx : T.GalEx := galExOf_holds twLaw_holds (monoEx_holds monoA_holds) auxiliary_primes_ell_exist opRel_holds
 end UnitTorsionInputs
 end Classicality
-end

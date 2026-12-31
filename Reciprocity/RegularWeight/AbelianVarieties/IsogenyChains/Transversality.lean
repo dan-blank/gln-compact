@@ -18,7 +18,6 @@ import Reciprocity.RegularWeight.HeckeAlgebras.OrdinaryCount.Degrees
 import Reciprocity.RegularWeight.AbelianVarieties.IsogenyChains.SchemeCriteria
 import Reciprocity.RegularWeight.AbelianVarieties.LevelStructures.MovingMarkings
 import Reciprocity.RegularWeight.AbelianVarieties.IsogenyChains.SpecialFibre
-section
 noncomputable section
 namespace UnitaryVanishing
 open Matrix CyclicChainProduct CyclicProductLinearAlgebra
@@ -151,9 +150,7 @@ theorem covZ : CovZ := by
 
 end UnitaryVanishing
 end
-end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 open scoped TensorProduct
 noncomputable section
@@ -405,7 +402,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 open scoped TensorProduct
 noncomputable section
@@ -453,7 +449,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 open scoped TensorProduct
 noncomputable section
@@ -527,7 +522,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 open scoped TensorProduct Matrix
 noncomputable section
@@ -665,7 +659,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 open scoped TensorProduct Matrix
 noncomputable section
@@ -899,8 +892,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 open CategoryTheory Limits AlgebraicGeometry NumberField IsLocalRing
 noncomputable section
 namespace UnitaryVanishing
@@ -993,8 +984,6 @@ end
 end
 section
 open CategoryTheory Limits AlgebraicGeometry NumberField IsLocalRing
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryVanishing
 open IwahoriModel (Rank LocalGL₃)
@@ -1102,8 +1091,6 @@ end
 end
 section
 open CategoryTheory Limits AlgebraicGeometry NumberField IsLocalRing
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryVanishing
 open IwahoriModel (Rank LocalGL₃)
@@ -1238,8 +1225,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing
 noncomputable section
 namespace UnitaryVanishing
@@ -1328,7 +1313,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing
 noncomputable section
 namespace UnitaryVanishing
@@ -1398,7 +1382,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing
 noncomputable section
 namespace UnitaryVanishing

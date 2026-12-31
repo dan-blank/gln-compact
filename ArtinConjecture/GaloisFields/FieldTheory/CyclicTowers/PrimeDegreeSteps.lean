@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.AutomorphicForms.CyclicBaseChange.SatakePara
 import ArtinConjecture.GaloisFields.Assembly.BaseChange.FieldTowers
 import ArtinConjecture.GaloisFields.AutomorphicForms.CyclicDescent.PlacesAbove
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 open NumberField IntermediateField
 noncomputable section
 namespace ArtinGaloisProofs.CyclicTowerBaseChangeForm

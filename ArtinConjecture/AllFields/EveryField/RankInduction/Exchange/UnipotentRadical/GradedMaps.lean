@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.TotalComplex
 noncomputable section
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 namespace ArtinAllFields.EF.RankInduction₂.UnipotentRadical₂
 open CategoryTheory Limits Sh CochainComplex HomComplex

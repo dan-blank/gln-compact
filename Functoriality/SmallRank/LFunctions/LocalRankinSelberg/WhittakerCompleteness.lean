@@ -5,8 +5,6 @@ import Functoriality.SmallRank.PadicGroups.IntertwiningOperators.HeightFunctions
 import Functoriality.SmallRank.PadicGroups.SmoothRepresentations.SeparationLemma
 section
 open NumberField IsDedekindDomain Matrix Filter Topology MeasureTheory
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.Ja
 open SymplecticTransfer AdelicSymplecticBasics SymplecticTransfer.LB MirabolicRankinSelberg Jac
@@ -220,8 +218,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology MeasureTheory
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.Ja
 open SymplecticTransfer AdelicSymplecticBasics WeilRepresentationPresentation SymplecticTransfer.LB AutomorphicRepresentationsGL MirabolicRankinSelberg Jac
@@ -398,8 +394,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology MeasureTheory
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.Ja
 open SymplecticTransfer AdelicSymplecticBasics WeilRepresentationPresentation SymplecticTransfer.LB AutomorphicRepresentationsGL MirabolicRankinSelberg Jac

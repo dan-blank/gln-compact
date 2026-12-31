@@ -2,7 +2,6 @@ import GaussianModel.ArthurParameters.Ramified.Tempered.Generic
 import GaussianModel.ArthurParameters.Ramified.Tempered.DoubleCosetGrowth
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 800000
 noncomputable section
 namespace ArthurParameters.Ramified.Tempered

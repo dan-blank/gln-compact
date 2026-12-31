@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.Operators.TameConstantTerm.LocalVectorProduct
 import ArtinConjecture.AllFields.EveryField.Operators.TameConstantTerm.RationalPoints
 import ArtinConjecture.AllFields.EveryField.Operators.TameConstantTerm.HaarJacobian
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical
 open Matrix Filter NumberField Function IsLocalRing

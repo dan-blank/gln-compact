@@ -2,7 +2,6 @@ import Reciprocity.RegularWeight.NumberFields.CMFields.ConjugatePlaces
 import Functoriality.SmallRank.Statements.UnitaryShimura.HeckePolynomials
 import Functoriality.SmallRank.GaloisRepresentations.UnitaryGroups.Places
 open NumberField IsDedekindDomain Polynomial CharactersWithLocalConditions
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NormFunctor.CompletelySplitPlaces
 

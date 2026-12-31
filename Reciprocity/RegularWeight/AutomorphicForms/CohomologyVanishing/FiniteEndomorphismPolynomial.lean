@@ -114,7 +114,6 @@ open IwahoriModel (Rank)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 namespace HeckeFinitenessDatum
@@ -354,7 +353,6 @@ section
 open CategoryTheory Classicality
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 namespace KernelIdealTransfer
@@ -486,7 +484,6 @@ end KernelIdealTransfer
 end IntegralDuality
 end
 end
-section
 
 namespace IntegralDuality
 
@@ -495,7 +492,6 @@ theorem torsionEndomorphismNilpotence_holds : IntegralDuality.HeckeFinitenessDat
 
 end IntegralDuality
 
-end
 section
 
 open ChangeOfWeight Filter NumberField IsLocalRing
@@ -508,7 +504,6 @@ open IwahoriModel (Rank)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 namespace NormalFiniteIndexLevel
@@ -558,8 +553,6 @@ open NormFunctor (LvJ IsHyperspecialOutsideLevel)
 open IntegralDuality.NormalFiniteIndexLevel (levelOneCongruenceSubgroup)
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality
 namespace InducedPermutationAction
@@ -720,9 +713,7 @@ end InducedPermutationAction
 end IntegralDuality
 end
 end
-section
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 
@@ -732,7 +723,6 @@ theorem kpL : NormalFiniteIndexLevel.KpL := fun hD L _ _ m l _ J S hm hJ G _ _ �
 
 end IntegralDuality
 
-end
 end
 section
 
@@ -746,11 +736,9 @@ open IwahoriModel (Rank)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 namespace SphericalPrimePowerAnnihilation
-set_option linter.unusedSectionVars false
 
 theorem transl_multisetSum_one {𝒢 N : Type} [Group 𝒢] [AddCommGroup N] (X : Multiset 𝒢) (F : 𝒢 → N) :
     transl N (NormFunctor.opS ℤ X) F 1 = (X.map F).sum := by

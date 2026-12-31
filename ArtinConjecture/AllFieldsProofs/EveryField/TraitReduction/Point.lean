@@ -2,7 +2,6 @@ import Mathlib
 import ArtinConjecture.AllFields.EveryField.BlockStep.Idempotent
 import ArtinConjecture.AllFieldsProofs.EveryField.TraitReduction.Words
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.TraitOperators
 open ArtinAllFields.EF.BlockStep₂ IsLocalRing Matrix

@@ -17,7 +17,6 @@ open IwahoriModel (Rank)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace FrameSplitStatements
@@ -143,7 +142,6 @@ open ArithmeticGroupCohomology (GLa)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace BlockEsymmVanishing
@@ -215,7 +213,6 @@ open AutomorphyLiftingStatement (Ql)
 open LocalLiftingRing (Cf OE)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace ConeNonvanishingSwap
@@ -299,7 +296,6 @@ open IwahoriModel.VH (UUq rationalToAdelicUnitary₂ unitaryProductLevel₂)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace FramePointExistence
@@ -405,7 +401,6 @@ open IwahoriModel.VH (UUq rationalToAdelicUnitary₂ unitaryProductLevel₂)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace OccurrenceSwap
@@ -502,7 +497,6 @@ open UnitaryLift (cP)
 open ArithmeticGroupCohomology (GLa localToAdelicGL)
 open NormFunctor (levelAwayFromPrime)
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace DiagonalProductCongruence
@@ -588,7 +582,6 @@ section
 open UnitaryLift (cP)
 open IwahoriModel (Rank)
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 theorem heckeCharacterCongruence_holds : FrameSplitStatements.HeckeCharacterCongruence := by

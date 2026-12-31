@@ -8,7 +8,6 @@ import Functoriality.SmallRank.EllipticCurves.TwistedModularCurve.BigImageStatem
 import Functoriality.SmallRank.EllipticCurves.LocalGlobalCompatibility.LucasSequences
 section
 open WeierstrassCurve IsLocalRing Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TotallyRealModularity.Zz
 section

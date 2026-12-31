@@ -4,7 +4,6 @@ import Functoriality.SmallRank.Statements.SymplecticTransfer.GeneralLinearStatem
 import Functoriality.SmallRank.PadicGroups.LocalSections.FlatSections
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology Finset
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalHarmonicAnalysis.Sph
 open SymplecticTransfer AdelicSymplecticBasics WhittakerFunctionals LocalHarmonicAnalysis.GelfandKazhdan
@@ -200,7 +199,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology Finset
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalHarmonicAnalysis.Sph
 open SymplecticTransfer AdelicSymplecticBasics WhittakerFunctionals LocalHarmonicAnalysis.GelfandKazhdan
@@ -430,7 +428,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology Finset
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalHarmonicAnalysis.Sph
 open SymplecticTransfer AdelicSymplecticBasics WhittakerFunctionals LocalHarmonicAnalysis.GelfandKazhdan
@@ -672,7 +669,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology Finset
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalHarmonicAnalysis.Sph
 open SymplecticTransfer AdelicSymplecticBasics WhittakerFunctionals LocalHarmonicAnalysis.GelfandKazhdan
@@ -905,7 +901,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology Finset Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalHarmonicAnalysis.Sph
 open SymplecticTransfer AdelicSymplecticBasics WhittakerFunctionals LocalHarmonicAnalysis.GelfandKazhdan
@@ -1093,7 +1088,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology Finset Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalHarmonicAnalysis.Sph
 open SymplecticTransfer AdelicSymplecticBasics WhittakerFunctionals LocalHarmonicAnalysis.GelfandKazhdan
@@ -1329,7 +1323,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology Finset
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalHarmonicAnalysis.Sph
 open SymplecticTransfer SymplecticTransfer.G1 AdelicSymplecticBasics WhittakerFunctionals LocalHarmonicAnalysis.GelfandKazhdan

@@ -4,7 +4,6 @@ import ZilberPink.Modular.ConvergentSeries.Main
 import ZilberPink.Modular.ConvergentSeries.WeightedSeries
 import ZilberPink.Modular.ConvergentSeries.WeierstrassDivision
 
-set_option autoImplicit false
 namespace SiegelEffective.C
 open ZilberPinkModular.B
 

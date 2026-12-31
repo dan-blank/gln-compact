@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFields.EveryField.MainConjecture.Propagation.KatzZero
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped Classical
 namespace ArtinAllFields.EF.MC.MainConjecturePropagation.ThetaPropagation.RankOneTheta
 open CategoryTheory Sh _root_.ArtinAllFields.Cx Ch Function

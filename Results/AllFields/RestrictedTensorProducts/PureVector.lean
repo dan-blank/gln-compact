@@ -1,7 +1,6 @@
 import Results.AllFields.RestrictedTensorProducts.Steps
 import Mathlib.LinearAlgebra.Dual.Lemmas
 
-set_option autoImplicit false
 
 open Module Filter
 

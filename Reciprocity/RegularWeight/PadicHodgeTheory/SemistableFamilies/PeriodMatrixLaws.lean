@@ -5,7 +5,6 @@ import Reciprocity.RegularWeight.PadicHodgeTheory.SemistablePeriods.WeilDeligneS
 import Reciprocity.RegularWeight.PadicHodgeTheory.SemistablePeriods.UnramifiedWeilDeligne
 import Reciprocity.RegularWeight.PadicHodgeTheory.SemistableFamilies.PeriodRingInjectivity
 import Functoriality.SmallRank.PadicHodgeTheory.BreuilKisinModules.Integrality
-section
 
 namespace SemistableCompatibility.A
 
@@ -39,7 +38,6 @@ theorem intP1 (p : ℕ) [Fact p.Prime] : T.IntP1 p :=
 
 end SemistableCompatibility.A
 
-end
 section
 
 open Polynomial

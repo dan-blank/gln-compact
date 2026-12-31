@@ -3,7 +3,6 @@ import ForMathlib.Compatibility.MemLp
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.TowersToLine.FormPullback
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.TowersToLine.OpenStabiliserGenerators
 
-section
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.PT
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.KY
@@ -11,7 +10,6 @@ noncomputable section
 
 variable {p : ℕ} [Fact p.Prime] {X : Ctx p} {A : Arith X} {M : Mod X}
 
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in
@@ -84,9 +82,7 @@ theorem hyperplane_point_coordinate_not_constant (hg : CrossedProductTowers.Galo
 
 end
 end AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.PT
-end
 
-section
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.PT
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.KY
@@ -158,9 +154,7 @@ theorem pt_lift_uniq (T : Pre0 A) {n : ℕ} (G : GaussField₂ p n) (io : T.KK �
 
 end
 end AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.PT
-end
 
-section
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.PT
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.KY
@@ -200,9 +194,7 @@ theorem isAlgebraicOverSubfield_of_mem_fixedField (hg : CrossedProductTowers.Gal
 
 end
 end AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.PT
-end
 
-section
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.PT
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.KY
@@ -241,9 +233,7 @@ theorem pt_unif (A : Arith X) (U : Subgroup (padicInertiaSubgroup p)) (hUo : IsO
 
 end
 end AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.PT
-end
 
-section
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.PT
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.KY
@@ -305,4 +295,3 @@ theorem pt_fact (hg : CrossedProductTowers.GaloisTheoryStatement p) (hGs : Gener
 
 end
 end AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.PT
-end

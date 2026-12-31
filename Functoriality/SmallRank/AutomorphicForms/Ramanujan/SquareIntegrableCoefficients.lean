@@ -15,8 +15,6 @@ import Functoriality.SmallRank.LFunctions.LandauSiegelZeros.GlobalStatement
 section
 open NumberField IsDedekindDomain MeasureTheory Matrix Topology Filter
 open scoped Classical ComplexConjugate ENNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace CyclicBaseChange
@@ -106,7 +104,6 @@ end
 section
 open NumberField IsDedekindDomain Filter Matrix
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange
 namespace RamanujanModelWithLevel
@@ -284,8 +281,6 @@ section
 open NumberField IsDedekindDomain Filter Matrix
 open NumberField.InfinitePlace.Completion
 open scoped Classical Topology
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace CyclicBaseChange
@@ -465,7 +460,6 @@ end
 section
 open NumberField MeasureTheory Filter
 open scoped Classical
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace CyclicBaseChange
@@ -518,7 +512,6 @@ end
 section
 open NumberField IsDedekindDomain Filter
 open scoped Classical
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace CyclicBaseChange

@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.Lattices.CoefficientLattices.LatticeIsomorphism
 import ArtinConjecture.GaloisFields.ClassFieldTheory.PadicAvatar.LocalIdeles
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open NumberField IsDedekindDomain Matrix Filter Topology
 noncomputable section
 namespace ArtinGaloisProofs.LatticeSpanEmbeddingMatrix

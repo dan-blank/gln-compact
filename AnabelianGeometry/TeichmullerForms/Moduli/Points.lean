@@ -4,7 +4,6 @@ import AnabelianGeometry.TeichmullerForms.Prym.Henselization
 import AnabelianGeometry.TeichmullerForms.Transfer.IntegralClosure
 import AnabelianGeometry.TeichmullerForms.Rigidity.Statement
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Moduli.GenericCurve

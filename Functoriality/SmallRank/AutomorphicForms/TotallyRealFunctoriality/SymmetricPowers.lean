@@ -5,7 +5,6 @@ import Functoriality.SmallRank.AutomorphicForms.CyclicBaseChange.UnramifiedSuppo
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace TotallyRealFunctoriality
@@ -175,7 +174,6 @@ end
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace TotallyRealFunctoriality

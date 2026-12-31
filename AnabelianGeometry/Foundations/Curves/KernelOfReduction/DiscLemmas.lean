@@ -62,7 +62,6 @@ theorem goodRed_valuation_lt_one_iff_algebraMap (G : GoodRed E O F Fb) (c : E) :
 end Red
 
 
-section Opt
 
 theorem optimalConstantMultiple_of_dimReduction (hDim : K.RCore0_DimRed.{0}) : OptimalConstantMultiple := by
   intro E _ O F _ _ Fb _ _ hC hP G hN f hfA hf1 hfr
@@ -161,10 +160,8 @@ theorem optimalConstantMultiple_of_dimReduction (hDim : K.RCore0_DimRed.{0}) : O
   · rw [goodRed_valuation_lt_one_iff_algebraMap G, map_div₀, map_div₀, hb1, div_one]
     exact ha
 
-end Opt
 
 
-section Unif
 
 theorem discParameterShiftIsUniformizer_of_reduction (hBase : CurveBasicProperties.{0}) (hPl : Api_RedPlace5G.{0}) (hUn : Api_RedUnit5G.{0})
     (hDisc : Api_Disc5G.{0}) : DiscParameterShiftIsUniformizer := by
@@ -229,7 +226,6 @@ theorem discParameterShiftIsUniformizer_of_reduction (hBase : CurveBasicProperti
   rw [hDV, hDV1, zpow_one]
   exact hu.2 a ha
 
-end Unif
 
 end V
 end G

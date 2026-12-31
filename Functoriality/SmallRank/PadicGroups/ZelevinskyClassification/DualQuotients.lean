@@ -6,7 +6,6 @@ import Functoriality.SmallRank.AutomorphicForms.LocalComponents.IsotypicModules
 import Functoriality.SmallRank.AutomorphicForms.CuspidalBasics.AdelicGroup
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
 open scoped TensorProduct Pointwise NNReal
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AutomorphicRepresentationsGL.ZelevinskyClassification

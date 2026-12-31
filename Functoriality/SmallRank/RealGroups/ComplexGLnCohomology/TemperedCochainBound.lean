@@ -3,8 +3,6 @@ import Functoriality.SmallRank.RealGroups.LanglandsClassification.Main
 import Functoriality.SmallRank.RealGroups.EulerPoincareKernels.LocalCalculus
 open Matrix Complex Module
 open scoped ComplexConjugate InnerProductSpace Kronecker Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.ExteriorWeightCohomology
 open SymplecticTransfer

@@ -17,7 +17,6 @@ import Results.AllFields.DeRham.Unions
 import Results.AllFields.DeRham.Double
 import Results.AllFields.DeRham.InjectionIntoDouble
 
-set_option autoImplicit false
 
 namespace MainClauses.ArithmeticGeometry.Mixed
 

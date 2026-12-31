@@ -1,8 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.EveryField.BlockStrata.Parabolic.Defs
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped Classical
 namespace ArtinAllFieldsProofs.StrataBlockAnnihilation
 open Function CategoryTheory ArtinAllFields.Ch ArtinAllFields.Cx ArtinAllFields.Cx.Lc ArtinAllFields.Cx.FlagStrata ArtinAllFields.EF.Sh ArtinAllFields.EF.Sh.Par

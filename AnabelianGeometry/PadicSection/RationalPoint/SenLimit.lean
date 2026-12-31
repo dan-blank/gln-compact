@@ -1,7 +1,6 @@
 import AnabelianGeometry.PadicSection.RationalPoint.TameBasis
 import AnabelianGeometry.PadicSection.RationalPoint.SenEstimate
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.PadicSection.Point.Tame

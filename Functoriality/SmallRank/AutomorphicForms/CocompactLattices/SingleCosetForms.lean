@@ -6,8 +6,6 @@ import Functoriality.SmallRank.TraceFormula.UnitaryAscent.LocalComponents
 import Functoriality.SmallRank.TraceFormula.UnitaryAscent.Statements
 section
 open scoped Topology Classical Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.CocompactLatticeForms
 section fo
@@ -135,8 +133,6 @@ open scoped NumberField TensorProduct Matrix Topology Classical
 open NumberField MeasureTheory Filter
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (V SemilocalCompletion Ov OddUnitaryIndex cP Split LocalOddUnitary chosenPlaceAbove₂)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.CocompactLatticeForms
 open InertHeckeOperators AdelicMatching
@@ -234,8 +230,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (V SemilocalCompletion Ov OddUnitaryIndex cP Split LocalOddUnitary chosenPlaceAbove₂)
 open AutomorphicComparison (Rp)
 open WeilDeligneTheory (Mat)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange
 namespace CocompactLatticeForms

@@ -5,8 +5,6 @@ import Functoriality.SmallRank.PadicGroups.UnitaryIwahori.RankOneData
 import Functoriality.SmallRank.PadicGroups.CasselmanShalika.Transfer
 section
 open NumberField IsDedekindDomain Matrix Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.IwahoriEigenfunctional
 open UnitaryLift.UnitaryCasselmanShalika₂ UnitaryLift.UnitaryCasselmanShalika₂.Fr
@@ -93,8 +91,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.SphericalCriterionAssembly
 open SymplecticTransfer AdelicSymplecticBasics

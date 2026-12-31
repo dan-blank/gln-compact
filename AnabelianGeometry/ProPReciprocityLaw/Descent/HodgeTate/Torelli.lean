@@ -2,7 +2,6 @@ import AnabelianGeometry.TeichmullerForms.Rigidity.Mochizuki.HodgeTateExistence
 import AnabelianGeometry.TeichmullerForms.Rigidity.Mochizuki.Relations
 import AnabelianGeometry.TeichmullerForms.Rigidity.Mochizuki.Specialization
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Descent

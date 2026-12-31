@@ -7,7 +7,6 @@ import Functoriality.SmallRank.TraceFormula.EulerPoincarePairs.EllipticOrbitalIn
 section
 open scoped Topology InnerProductSpace ComplexConjugate ENNReal
 open MeasureTheory Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.HomomorphismConvolutionOperators
 open LocalHarmonicAnalysis SimpleTraceFormula SimpleTraceFormula.SimpleTraceFormulaKernel
@@ -100,7 +99,6 @@ open scoped ComplexConjugate Classical ENNReal SimpleTraceFormula
 open MeasureTheory Filter Matrix Complex NumberField
 open SimpleTraceFormula (cv adj IsTwoSidedHaarMeasure LG Op)
 open AutomorphicRepresentationsGL (GA RP CP FiniteAdeles₄ jR)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.HomomorphismConvolutionOperators
 variable {F : Type} [Field F] [NumberField F] [IsTotallyReal F]
@@ -161,7 +159,6 @@ open scoped ComplexConjugate Classical ENNReal SimpleTraceFormula
 open MeasureTheory Filter Matrix Complex NumberField
 open SimpleTraceFormula (cv adj IsTwoSidedHaarMeasure LG Op)
 open AutomorphicRepresentationsGL (GA RP CP FiniteAdeles₄ jR)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.HomomorphismConvolutionOperators
 variable {F : Type} [Field F] [NumberField F] [IsTotallyReal F]
@@ -223,7 +220,6 @@ open scoped Classical
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (IsIsomorphicRep Fixes Iw)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.HolomorphicFormsSubspace
 variable {F : Type} [Field F] [NumberField F]
@@ -328,7 +324,6 @@ open SimpleTraceFormula (LG opR)
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (IsIsomorphicRep Fixes Iw)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.HolomorphicFormsSubspace
 variable {F : Type} [Field F] [NumberField F]
@@ -422,7 +417,6 @@ end
 section
 open scoped Classical
 open Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.HolomorphicFormsSubspace
 variable {F : Type} [Field F] [NumberField F] (v : AdelicSymplecticBasics.Pl F)
@@ -497,7 +491,6 @@ section
 open scoped ComplexConjugate Classical Topology
 open MeasureTheory Filter Matrix Complex Topology
 open SimpleTraceFormula (cv adj)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.S1
 theorem compactSupport_abelTransform (hS : RealGL2BasicProperties) {f : RealGL2 → ℂ} {m k : ℤ} (h : HasWeightType₂ m k f) : IsContinuousCompactSupport₈ fun x : ℝ × ℝ => AbelTransform₂ f x.1 x.2 :=
@@ -584,7 +577,6 @@ section
 open scoped ComplexConjugate Classical Topology
 open MeasureTheory Filter Matrix Complex Topology
 open SimpleTraceFormula (cv adj)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.S1
 theorem abelTransform_Ga_eq_conj (G : ℝ × ℝ → ℂ) (s r : ℝ) : AbelTransform₂ (fG (A1.ConjReflectFirstVariable G) false) s r = conj (AbelTransform₂ (fG G false) (-s) r) := by

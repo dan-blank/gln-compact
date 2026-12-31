@@ -1,7 +1,6 @@
 import AnabelianGeometry.ReciprocityLaw.Prym.SpecialiseDefs
 import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Part26.Part11.Lemmas.Part30
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Prym.Specialise
 open IntermediateField

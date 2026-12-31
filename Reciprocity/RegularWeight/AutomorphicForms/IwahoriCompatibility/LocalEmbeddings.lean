@@ -291,7 +291,6 @@ end
 end
 section
 
-set_option linter.unusedVariables false
 open scoped Classical
 open NumberField
 open AdelicSymplecticBasics (Pl Fv)
@@ -452,7 +451,6 @@ open IwahoriModel (Rank)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel IxS)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers
 namespace FrameExistence₂
@@ -547,7 +545,6 @@ open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localCompone
 open IwahoriModel (Rank)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel IxS sphericalHeckeMultiset IsSys)
 open scoped Classical Matrix
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.X.P
 section gen
@@ -694,7 +691,6 @@ open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localCompone
 open IwahoriModel (Rank)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel IxS sphericalHeckeMultiset IsSys)
 open scoped Classical Matrix
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.ScalarSurjectivity
 theorem tW_surjective {F : Type} [Field F] [NumberField F] {l : ℕ} {U : Ultrafilter ℕ} {Λ : Classicality.AuxiliaryLocalData F l 0 U} {m : ℕ} {ℋ : Type} [Group ℋ]
@@ -752,7 +748,6 @@ open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localCompone
 open IwahoriModel (Rank)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel IxS sphericalHeckeMultiset IsSys)
 open scoped Classical Matrix
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.FiniteTorsionFreeLattice
 theorem finV {A O X : Type} [CommRing A] [CommRing O] [AddCommGroup X] [Module A X] {d : ℕ} (f : A →+* O) (hf : Function.Surjective f)
@@ -828,8 +823,6 @@ theorem ptOf_holds : PtOf := by
 end NonPolarizableAndCovers.X.P
 end
 end
-section
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.X.P
 namespace EigenEquationExpansion
@@ -930,9 +923,6 @@ theorem eigEq (β : H →+ HC) (hbc : IsBC Λ T' β) (hinj : Function.Injective 
 end EigenEquationExpansion
 end NonPolarizableAndCovers.X.P
 end
-end
-section
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.X.P
 
@@ -984,11 +974,9 @@ theorem algE_holds : IntegralEigenvectorOfComplex := by
 
 end NonPolarizableAndCovers.X.P
 end
-end
 section
 open CategoryTheory
 open ArithmeticGroupCohomology (Level Induces)
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers
 namespace ComplexInducedScalars

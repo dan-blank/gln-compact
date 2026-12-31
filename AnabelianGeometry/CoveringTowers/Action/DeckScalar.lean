@@ -1,7 +1,6 @@
 import AnabelianGeometry.CoveringTowers.Action.GenericFibre
 import AnabelianGeometry.CoveringTowers.Crowell.Hopf
 
-set_option autoImplicit false
 
 noncomputable section
 

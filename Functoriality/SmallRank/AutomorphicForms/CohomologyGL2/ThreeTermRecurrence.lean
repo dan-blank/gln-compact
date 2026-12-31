@@ -108,8 +108,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open UnitaryTraceFormula (A0 StandardMatrixAlgebra e0)
 open ArithmeticGroupCohomology (PGa PGq rationalToAdelicPGL localToAdelicPGL prodSubgroupPGL prodGL IsLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 variable (E : CharactersWithLocalConditions.Fld) [NumberField E] [IsCMField E]
@@ -239,8 +237,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open UnitaryTraceFormula (A0 StandardMatrixAlgebra e0)
 open ArithmeticGroupCohomology (PGa PGq rationalToAdelicPGL localToAdelicPGL prodSubgroupPGL prodGL IsLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace ConstantTermHeckeRecurrence
@@ -287,8 +283,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open UnitaryTraceFormula (A0 StandardMatrixAlgebra e0)
 open ArithmeticGroupCohomology (PGa PGq rationalToAdelicPGL localToAdelicPGL prodSubgroupPGL prodGL IsLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace TemperedConstantTermVanishing
@@ -352,8 +346,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open UnitaryTraceFormula (A0 StandardMatrixAlgebra e0)
 open ArithmeticGroupCohomology (PGa PGq rationalToAdelicPGL localToAdelicPGL prodSubgroupPGL prodGL IsLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace ConstantTermContinuity
@@ -381,7 +373,6 @@ end ConstantTermContinuity
 end LocallySymmetricDeRham
 end
 end
-section
 namespace LocallySymmetricDeRham
 namespace TemperedEigenfunctionCuspidal
 theorem threeTermRecurrenceVanishing_holds : ThreeTermRecurrenceVanishing := fun c w hc hw hs => ThreeTermRecurrence.eq_zero_of_recurrence_of_summable c w hc hw hs
@@ -389,7 +380,6 @@ theorem temperedL2EigenfunctionIsCuspidal_of_rest (hH : HeckeP) (hCo : CoverP) (
   TemperedConstantTermVanishing.temperedL2EigenfunctionIsCuspidal_of threeTermRecurrenceVanishing_holds ConstantTermContinuity.constantTermContinuous_holds hH hCo hS
 end TemperedEigenfunctionCuspidal
 end LocallySymmetricDeRham
-end
 section
 open scoped NumberField TensorProduct Matrix Topology Classical ComplexConjugate Matrix.Norms.Operator
 open NumberField MeasureTheory Filter
@@ -398,8 +388,6 @@ open AutomorphicComparison (Rp GLv)
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open UnitaryTraceFormula (A0 StandardMatrixAlgebra e0)
 open ArithmeticGroupCohomology (PGa PGq rationalToAdelicPGL localToAdelicPGL prodSubgroupPGL prodGL IsLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace CuspidalClassReduction
@@ -425,8 +413,6 @@ open AutomorphicComparison (Rp GLv)
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open UnitaryTraceFormula (A0 StandardMatrixAlgebra e0)
 open ArithmeticGroupCohomology (PGa PGq rationalToAdelicPGL localToAdelicPGL prodSubgroupPGL prodGL IsLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace CodifferentialOrthogonal
@@ -449,8 +435,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (Rp GLv)
 open AutomorphicRepresentationsGL (Cusp)
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange UnitaryBaseChange.MatrixLatticeDatum
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace ArchimedeanCentralAction
@@ -472,8 +456,6 @@ open scoped NumberField TensorProduct Matrix Topology Classical Matrix.Norms.Ope
 open NumberField MeasureTheory Filter
 open AutomorphicRepresentationsGL (Cusp)
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange UnitaryBaseChange.MatrixLatticeDatum
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace ArchimedeanCentralAction
@@ -491,8 +473,6 @@ open scoped NumberField TensorProduct Matrix Topology Classical Matrix.Norms.Ope
 open NumberField MeasureTheory Filter
 open AutomorphicRepresentationsGL (Cusp)
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange UnitaryBaseChange.MatrixLatticeDatum
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace ArchimedeanCentralAction
@@ -555,8 +535,6 @@ open scoped NumberField TensorProduct Matrix Topology Classical Matrix.Norms.Ope
 open NumberField MeasureTheory Filter Matrix
 open AutomorphicRepresentationsGL (Cusp GA scA)
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange UnitaryBaseChange.MatrixLatticeDatum
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace ArchimedeanCentralAction
@@ -623,13 +601,11 @@ end ArchimedeanCentralAction
 end LocallySymmetricDeRham
 end
 end
-section
 noncomputable section
 namespace LocallySymmetricDeRham
 theorem arch2_of_harmonic_cochain (hH : ArchimedeanCentralAction.ArchCoch) : Arch2 :=
   ArchimedeanCentralAction.arch2_of_trivial_action_and_cochain ArchimedeanCentralAction.archTriv ArchimedeanCentralAction.archCent hH ArchimedeanCentralAction.archRep
 end LocallySymmetricDeRham
-end
 end
 section
 open scoped NumberField TensorProduct Matrix Topology Classical ComplexConjugate Matrix.Norms.Operator
@@ -639,8 +615,6 @@ open AutomorphicComparison (Rp GLv)
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open UnitaryTraceFormula (A0 StandardMatrixAlgebra e0)
 open ArithmeticGroupCohomology (PGa PGq rationalToAdelicPGL localToAdelicPGL prodSubgroupPGL prodGL IsLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace CuspidalClassReduction
@@ -711,8 +685,6 @@ open AutomorphicComparison (Rp GLv)
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open UnitaryTraceFormula (A0 StandardMatrixAlgebra e0)
 open ArithmeticGroupCohomology (PGa PGq rationalToAdelicPGL localToAdelicPGL prodSubgroupPGL prodGL IsLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace CuspidalClassReduction
@@ -771,8 +743,6 @@ open AutomorphicComparison (Rp GLv)
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open UnitaryTraceFormula (A0 StandardMatrixAlgebra e0)
 open ArithmeticGroupCohomology (PGa PGq rationalToAdelicPGL localToAdelicPGL prodSubgroupPGL prodGL IsLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace CuspidalClassReduction
@@ -827,8 +797,6 @@ open AutomorphicComparison (Rp GLv)
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open UnitaryTraceFormula (A0 StandardMatrixAlgebra e0)
 open ArithmeticGroupCohomology (PGa PGq rationalToAdelicPGL localToAdelicPGL prodSubgroupPGL prodGL IsLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace CuspidalClassReduction
@@ -876,8 +844,6 @@ open AutomorphicComparison (Rp GLv)
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open UnitaryTraceFormula (A0 StandardMatrixAlgebra e0)
 open ArithmeticGroupCohomology (PGa PGq rationalToAdelicPGL localToAdelicPGL prodSubgroupPGL prodGL IsLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace CuspidalClassReduction
@@ -977,8 +943,6 @@ open AutomorphicComparison (Rp GLv)
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open UnitaryTraceFormula (A0 StandardMatrixAlgebra e0)
 open ArithmeticGroupCohomology (PGa PGq rationalToAdelicPGL localToAdelicPGL prodSubgroupPGL prodGL IsLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace CuspidalClassReduction

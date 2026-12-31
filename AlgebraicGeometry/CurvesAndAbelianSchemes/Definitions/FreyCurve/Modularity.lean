@@ -6,7 +6,6 @@ import Mathlib.AlgebraicGeometry.EllipticCurve.VariableChange
 import Mathlib.Data.Finite.Card
 import Mathlib.Data.ZMod.Basic
 
-set_option autoImplicit false
 
 noncomputable section
 

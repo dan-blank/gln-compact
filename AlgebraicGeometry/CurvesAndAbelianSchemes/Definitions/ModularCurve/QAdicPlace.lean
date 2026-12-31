@@ -1,7 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModularCurve.ModularCurveX0
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.DivisorClassGroup
 
-set_option autoImplicit false
 
 noncomputable section
 

@@ -14,7 +14,6 @@ section
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField IsDedekindDomain IsLocalRing
 open CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup
 open scoped Matrix TensorProduct Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryShimuraModels
 open AbS
@@ -206,7 +205,6 @@ section
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField IsDedekindDomain
 open CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup
 open scoped Matrix TensorProduct Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryShimuraModels
 namespace Tw
@@ -294,7 +292,6 @@ section
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField IsDedekindDomain
 open CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup
 open scoped Matrix TensorProduct Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryShimuraModels
 namespace Tw
@@ -382,7 +379,6 @@ section
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField IsDedekindDomain
 open CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup
 open scoped Matrix TensorProduct Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryShimuraModels
 namespace Tw
@@ -462,7 +458,6 @@ section
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField IsDedekindDomain
 open CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup
 open scoped Matrix TensorProduct Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryShimuraModels
 namespace Tw
@@ -571,7 +566,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.unusedSectionVars false
 open scoped NumberField TensorProduct Matrix Classical
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup
 noncomputable section
@@ -671,7 +665,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.unusedSectionVars false
 open scoped NumberField TensorProduct Matrix Classical
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup
 noncomputable section
@@ -1152,7 +1145,6 @@ end
 section
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 open NumberField IsDedekindDomain IsLocalRing
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryShimuraModels
 namespace GenericFibreUniqueness
@@ -1232,7 +1224,6 @@ end
 section
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 open NumberField IsDedekindDomain IsLocalRing
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryShimuraModels
 namespace GenericFibreUniqueness
@@ -1301,7 +1292,6 @@ end
 end
 section
 open NumberField IsDedekindDomain IsLocalRing
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryShimuraModels
 open CharactersWithLocalConditions AutomorphyLiftingStatement
@@ -1417,7 +1407,6 @@ end
 section
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 open NumberField IsDedekindDomain IsLocalRing
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryShimuraModels
 open CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup

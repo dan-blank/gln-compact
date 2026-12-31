@@ -2,8 +2,6 @@ import Reciprocity.RegularWeight.AutomorphicForms.BoundaryFaces.GeneralLinearFac
 import Reciprocity.RegularWeight.LinearAlgebra.Hermitian.SkewHermitianDimension
 import Reciprocity.RegularWeight.RepresentationTheory.HighestWeight.AdjointCompatibility
 import Reciprocity.RegularWeight.AutomorphicForms.GeneralLinearCohomology.Statements
-section
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace TensorDecompositionStatements
@@ -41,9 +39,6 @@ def CharacterLevelSupercuspidalType : Prop := ∀ [Rank] (F : Fld) [NumberField 
 end TensorDecompositionStatements
 end WeightedShifting
 end
-end
-section
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace CoefficientRingComplexification
@@ -64,9 +59,6 @@ theorem geometricSumRingEvaluation_holds : TensorDecompositionStatements.Geometr
 end CoefficientRingComplexification
 end WeightedShifting
 end
-end
-section
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace RationalRepresentationStatements
@@ -100,10 +92,6 @@ def UnitaryTensorPowerRational : Prop := ∀ [Rank] (B : ℕ) (F : Fld) [NumberF
 end RationalRepresentationStatements
 end WeightedShifting
 end
-end
-section
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace ConjugateBlockEntries
@@ -146,9 +134,6 @@ theorem conj_val (c : AutomorphicRepresentationsGL.CP F) (γ : UUq F) (k l : Fin
 end ConjugateBlockEntries
 end WeightedShifting
 end
-end
-section
-set_option linter.unusedVariables false
 namespace WeightedShifting
 namespace ProductMatrixTensor
 
@@ -200,10 +185,6 @@ theorem tensorProdMultiplicative_holds : TensorProdMultiplicative := by
 
 end WeightedShifting
 
-end
-section
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace StandardDualTensor
@@ -256,10 +237,6 @@ theorem tensorRep_apply_eq_tprod_append {T : Type} {r : ℕ} (s : Fin r → T �
 end StandardDualTensor
 end WeightedShifting
 end
-end
-section
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace MonomialCharacters
@@ -311,10 +288,6 @@ theorem diag_entry_ne_zero_of_isDiag (g : GL (Fin n) ℂ) (h : g.val.IsDiag) (k 
 end MonomialCharacters
 end WeightedShifting
 end
-end
-section
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace TensorDiagonalWeights
@@ -396,10 +369,6 @@ theorem RR_mulVec_single_of_isDiag {r : ℕ} (s : Fin r → T ⊕ T) (a b : Fin 
 end TensorDiagonalWeights
 end WeightedShifting
 end
-end
-section
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace DeterminantPowerPolynomial
@@ -456,10 +425,6 @@ theorem isPolynomialAfterDetPow_inv_entry [DecidableEq T] (c : T) (i j : Fin n) 
 end DeterminantPowerPolynomial
 end WeightedShifting
 end
-end
-section
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace TensorRationality
@@ -496,10 +461,6 @@ theorem polRd {r : ℕ} (s : Fin r → T ⊕ T) (a b : Fin r → ℕ) : Rational
 end TensorRationality
 end WeightedShifting
 end
-end
-section
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace TensorReindexing
@@ -564,10 +525,6 @@ theorem tens_eq {p : ℕ} [Fact p.Prime] (ι : Ql p ≃+* ℂ) (w : Pl F) {r : �
 end TensorReindexing
 end WeightedShifting
 end
-end
-section
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace TensorWeightBound
@@ -623,9 +580,6 @@ theorem wt_bd {r : ℕ} (s : Fin r → T ⊕ T) (hs : Function.Injective s) (a b
 end TensorWeightBound
 end WeightedShifting
 end
-end
-section
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace AlgebraicDecompositionWeights
@@ -690,9 +644,6 @@ theorem decAlg_of (hP : RationalRepresentationStatements.PolDec) (hU : RationalR
 end AlgebraicDecompositionWeights
 end WeightedShifting
 end
-end
-section
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace UnitaryTensorIdentification
@@ -710,5 +661,4 @@ theorem decAlg_holds (hP : RationalRepresentationStatements.PolDec) : TensorDeco
   AlgebraicDecompositionWeights.decAlg_of hP UnitaryTensorIdentification.uTens_holds
 end AlgebraicDecompositionProof
 end WeightedShifting
-end
 end

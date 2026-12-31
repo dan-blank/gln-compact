@@ -8,7 +8,6 @@ open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField Polyno
 open AutomorphicRepresentationsGL (Cusp Hecke)
 open AutomorphicTensorProduct (cf satI und fd)
 open TotallyRealModularity (pl hs sI)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields
 theorem L.baseChangeForLiftingImplication_holds (I : AutomorphicTensorProduct.In) : L.BaseChangeForLiftingImplication := by

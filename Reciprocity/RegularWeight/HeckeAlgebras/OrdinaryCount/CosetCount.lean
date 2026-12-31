@@ -6,7 +6,6 @@ import Functoriality.SmallRank.HeckeAlgebras.UnitarySimilitude.CentralOperators
 import Functoriality.SmallRank.PadicGroups.ParahoricTrace.IwahoriFactorisation
 import Reciprocity.RegularWeight.HeckeAlgebras.OrdinaryCount.Degrees
 section
-set_option linter.unusedSectionVars false
 open NumberField IsDedekindDomain IsLocalRing
 open scoped Matrix
 noncomputable section
@@ -131,7 +130,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField
 open scoped Matrix
 noncomputable section
@@ -221,7 +219,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField
 open scoped Matrix
 noncomputable section
@@ -317,7 +314,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField
 open scoped Matrix Classical
 noncomputable section
@@ -437,7 +433,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField
 open scoped Matrix Classical
 noncomputable section
@@ -540,7 +535,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField
 open scoped Matrix Classical
 noncomputable section
@@ -604,7 +598,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField
 open scoped Matrix Classical
 noncomputable section
@@ -719,7 +712,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField
 open scoped Matrix Classical
 noncomputable section
@@ -795,7 +787,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField
 open scoped Matrix Classical
 noncomputable section
@@ -885,7 +876,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField
 open scoped Matrix Classical
 noncomputable section
@@ -988,7 +978,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField
 open scoped Matrix Classical
 noncomputable section
@@ -1061,7 +1050,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField
 open scoped Matrix Classical
 noncomputable section
@@ -1191,7 +1179,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField
 open scoped Matrix Classical
 noncomputable section
@@ -1250,7 +1237,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField
 open scoped Matrix Classical
 noncomputable section
@@ -1308,7 +1294,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField
 open scoped Matrix Classical
 noncomputable section

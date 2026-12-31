@@ -5,7 +5,6 @@ import ArtinConjecture.GaloisFields.Families.IwasawaAlgebra.LimitMap
 import ArtinConjecture.GaloisFields.Families.SolubleDescent.HeckePolynomialSplitting
 import ArtinConjecture.GaloisFields.Families.SolubleDescent.DegreeOnePlaces
 set_option autoImplicit false
-set_option linter.unusedVariables false
 set_option maxHeartbeats 800000
 open NumberField IsDedekindDomain Filter Polynomial Topology Matrix
 open scoped Classical Pointwise TensorProduct

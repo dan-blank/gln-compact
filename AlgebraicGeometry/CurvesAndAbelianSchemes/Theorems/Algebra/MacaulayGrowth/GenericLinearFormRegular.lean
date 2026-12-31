@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.MacaulayGrowth.GenericLinearFormHyperplaneSection
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.MacaulayGrowth.EventualMaximalGrowth
-section
 namespace FermatProofs.S_MvPolynomial_mem_span_of_linear_mul_mem_of_forall_relation_modulo_mem_span
 
-set_option autoImplicit false
 
 namespace GotzmannLinearColon
 
@@ -219,11 +217,8 @@ theorem _root_.MvPolynomial.mem_span_of_linear_mul_mem_of_forall_relation_modulo
   GotzmannLinearColon.main m g F hF ℓ hℓ hcol hrel k hk f hf h
 end S_MvPolynomial_mem_span_of_linear_mul_mem_of_forall_relation_modulo_mem_span
 end FermatProofs
-end
-section
 namespace FermatProofs.S_MvPolynomial_relation_mem_span_of_linear_of_forall_relation_modulo_mem_span
 
-set_option autoImplicit false
 
 namespace GotzmannRelationLifting
 
@@ -433,11 +428,8 @@ theorem _root_.MvPolynomial.relation_mem_span_of_linear_of_forall_relation_modul
   GotzmannRelationLifting.main m g F hF ℓ hℓ hcol hrel d c hc hcF
 end S_MvPolynomial_relation_mem_span_of_linear_of_forall_relation_modulo_mem_span
 end FermatProofs
-end
-section
 namespace FermatProofs.S_MvPolynomial_exists_skew_eq_sum_mul_X_of_sum_mul_X_eq_zero
 
-set_option autoImplicit false
 
 open scoped TensorProduct
 
@@ -560,11 +552,8 @@ theorem _root_.MvPolynomial.exists_skew_eq_sum_mul_X_of_sum_mul_X_eq_zero
   KoszulSkewSyzygy.K1.main B c hc
 end S_MvPolynomial_exists_skew_eq_sum_mul_X_of_sum_mul_X_eq_zero
 end FermatProofs
-end
-section
 namespace FermatProofs.S_MvPolynomial_relation_mem_span_of_forall_isHomogeneous_mem_span
 
-set_option autoImplicit false
 
 namespace GotzmannHomogeneousRelations
 
@@ -733,11 +722,8 @@ theorem _root_.MvPolynomial.relation_mem_span_of_forall_isHomogeneous_mem_span
   GotzmannHomogeneousRelations.main m g F hF hspan d c hc hcF
 end S_MvPolynomial_relation_mem_span_of_forall_isHomogeneous_mem_span
 end FermatProofs
-end
-section
 namespace FermatProofs.S_MvPolynomial_exists_forall_eval_ne_zero_mem_of_mul_mem_of_finrank_piece_succ_eq_macaulayPow
 
-set_option autoImplicit false
 
 namespace GotzmannRegularityMaximalGrowth
 
@@ -1080,4 +1066,3 @@ p2m_reactivate "FermatProofs.S_MvPolynomial_exists_forall_eval_ne_zero_mem_of_mu
 
 end S_MvPolynomial_exists_forall_eval_ne_zero_mem_of_mul_mem_of_finrank_piece_succ_eq_macaulayPow
 end FermatProofs
-end

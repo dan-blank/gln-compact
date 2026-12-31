@@ -3,7 +3,6 @@ import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.CrystallineComparison.State
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.Reduction.GoodReductionProperties
 import AnabelianGeometry.ProPReciprocityLaw.Family.Varieties.Conjugates
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Two.Hecke

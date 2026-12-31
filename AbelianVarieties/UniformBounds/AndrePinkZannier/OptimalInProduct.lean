@@ -1,6 +1,5 @@
 import AbelianVarieties.UniformBounds.AndrePinkZannier.SliceClosedSets
 
-set_option autoImplicit false
 
 open SiegelZilberPink SiegelEffective SiegelEffective.U AndrePinkZannierTheory AndrePinkZannierTheory.P.Ord in
 theorem AndrePinkZannierTheory.P.opt (lst : AndrePinkZannierTheory.LeastSpecialSubvariety) (ord : AndrePinkZannierTheory.SliceOrderCorrespondence) (gnr : AndrePinkZannierTheory.GenericPointSpecialClosure) (exo : AndrePinkZannierTheory.ExistsOptimalSubvariety) (f : SiegelEffective.SiegelBackgroundResults) : AndrePinkZannierTheory.OptimalityTransfer := by

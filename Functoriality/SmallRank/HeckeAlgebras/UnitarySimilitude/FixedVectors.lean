@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.HeckeAlgebras.UnitarySimilitude.HeckeOperators
 import Functoriality.SmallRank.Statements.UnitaryShimura.TowerCohomology
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura
 namespace HS

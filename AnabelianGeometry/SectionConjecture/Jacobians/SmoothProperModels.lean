@@ -5,7 +5,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothCurves.Fu
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothCurves.FunctionFieldIsCurve
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.FunctionFields.SeparatingTranscendental
 
-set_option autoImplicit false
 
 noncomputable section
 namespace SectionsAndComplements.Jac

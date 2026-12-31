@@ -9,8 +9,6 @@ import Functoriality.SmallRank.AutomorphicForms.CMBaseChange.CyclicChains
 import Functoriality.SmallRank.NumberFields.PlacesInExtensions.Basic
 section
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedVariables false
-set_option linter.style.haveILetI false
 open NumberField Filter
 open scoped Classical Pointwise Matrix
 noncomputable section
@@ -114,7 +112,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedVariables false
 open NumberField Filter
 open scoped Classical Pointwise Matrix
 noncomputable section

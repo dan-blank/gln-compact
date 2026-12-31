@@ -6,7 +6,6 @@ import AnabelianGeometry.TeichmullerForms.Hecke.PowerQuotients
 import AnabelianGeometry.TeichmullerForms.Moduli.Points.Fibres
 import AnabelianGeometry.TeichmullerForms.Prym.Compactification
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Hecke

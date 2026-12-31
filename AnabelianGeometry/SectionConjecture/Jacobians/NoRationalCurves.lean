@@ -4,7 +4,6 @@ import Results.Clauses.AbelianVarieties.GroupSchemes.GroupLaws
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.Rigidity.JacobianLaurentConstantOnMultiplicativeGroup
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.AbelianSchemes.RationalMapExtension
 
-set_option autoImplicit false
 
 noncomputable section
 namespace SectionsAndComplements.Jac

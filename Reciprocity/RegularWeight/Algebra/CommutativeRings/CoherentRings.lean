@@ -1,7 +1,5 @@
 import Mathlib
 import Reciprocity.RegularWeight.Statements.ArithmeticCohomology.FormalProperties
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.NoetherianCoherence
 
@@ -79,9 +77,6 @@ theorem iInf_range_sup_pow_smul_of_noetherian (Λ : Type) [CommRing Λ] [IsNoeth
 
 end IntegralDuality.NoetherianCoherence
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.ValuationDomainAdicSeparation
 open IntegralDuality.NoetherianCoherence
@@ -251,9 +246,6 @@ end
 
 end IntegralDuality.ValuationDomainAdicSeparation
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality
 
@@ -267,12 +259,9 @@ theorem psepV : ValuationAdicallyClosedSubmodules :=
 end IntegralDuality
 
 end
-end
 section
 open CategoryTheory
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality.StratumCoverKilling
 section kil
@@ -432,8 +421,6 @@ end
 section
 open CategoryTheory
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality.FlagStabiliserBoundaryKilling
 open IntegralDuality.StratumCoverKilling
@@ -573,8 +560,6 @@ end
 section
 open CategoryTheory
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 open IntegralDuality.StratumCoverKilling IntegralDuality.FlagStabiliserBoundaryKilling
@@ -595,8 +580,6 @@ section
 open CategoryTheory
 open ArithmeticGroupCohomology (Level)
 open AutomorphicCohomology (coefficientModule coefficientCohomology)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 namespace PrimePowerCoefficientShortExact
@@ -701,8 +684,6 @@ section
 open CategoryTheory
 open ArithmeticGroupCohomology (Level)
 open AutomorphicCohomology (coefficientModule coefficientCohomology)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 namespace PrimePowerDivisibilityTorsion
@@ -826,8 +807,6 @@ section
 open CategoryTheory
 open ArithmeticGroupCohomology (Level)
 open AutomorphicCohomology (coefficientModule coefficientCohomology)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 namespace TrivialLevelCharacter

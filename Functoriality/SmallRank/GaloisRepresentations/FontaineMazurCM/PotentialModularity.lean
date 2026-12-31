@@ -13,7 +13,6 @@ open PolarisedDeformation (pt Sph kp Spl)
 open EllipticTateModule (IsEllipticCurveOver GoodAt TorIso Tate du md)
 open AutomorphicTensorProduct (Isob cf satI)
 open TotallyRealModularity (hp2 pl hs sI sE)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields.PotentialModularityFields
 variable {l : ℕ} [Fact l.Prime]
@@ -128,7 +127,6 @@ open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing I
 open AutomorphicRepresentationsGL (Cusp Hecke)
 open PolarisedDeformation (pt Sph HasIwahoriFixedVector UnramifiedWithFrobeniusCharpoly Lrg kp Spl)
 open TotallyRealModularity (hp2 pl)
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 1000000
 noncomputable section
 namespace ModularityOverCMFields

@@ -142,7 +142,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open scoped Classical Matrix
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace SphericalHeckeProperties
@@ -192,7 +191,6 @@ section
 open scoped Classical
 open AdelicSymplecticBasics (Pl Fv)
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace CentralSphericalIdealizer
@@ -318,8 +316,6 @@ section
 
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace DoubleCosetElementConvolution
@@ -541,8 +537,6 @@ section
 
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace IdealizerQuotientRepresentation
@@ -644,10 +638,6 @@ section
 
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.deprecated false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace Classicality
 namespace RightMultiplicationAction
@@ -779,10 +769,6 @@ open NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (GLv)
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.deprecated false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace Classicality
 namespace IwahoriHeckeBaseAction

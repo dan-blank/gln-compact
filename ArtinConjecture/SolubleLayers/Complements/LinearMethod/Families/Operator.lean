@@ -8,7 +8,6 @@ variable {p : ℕ} [Fact p.Prime] {B : Base p} (𝔰 : Source B) {W : Basic} {L 
 open Op.OperatorSummands Matrix
 open ArtinGalois.Z (auxiliaryObject₂)
 
-set_option synthInstance.maxHeartbeats 200000 in
 theorem op (hW : 0 < W.κ) (bnd s) (fix : IsFix ν) (S) [Fact (IsLevel L.toSubgroup S)] : (𝔰.values W).BoundaryOperatorLaws bnd s ν S := by
   intro hν unr st G D C _ hG hS hk hO
   have hK : G.K = st.K := by rw [← InfiniteGalois.fixedField_fixingSubgroup G.K, ← InfiniteGalois.fixedField_fixingSubgroup st.K]; exact congrArg _ hG

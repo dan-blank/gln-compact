@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.Statements.Slices.SliceMeasureTransport
 import ArtinConjecture.GaloisFields.TraceFormula.TrivialSlices.TruncatedMeasures
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField Filter Topology Complex MeasureTheory
 open scoped Classical
 noncomputable section

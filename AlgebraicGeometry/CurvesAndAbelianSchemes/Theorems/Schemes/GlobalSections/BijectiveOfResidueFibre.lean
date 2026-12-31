@@ -1,5 +1,4 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GlobalSections.BijectiveBaseChange
-section
 namespace FermatProofs.S_AlgebraicGeometry_bijective_appTop_pullback_snd_of_bijective_appTop_fiberToSpecResidueField
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
@@ -68,7 +67,6 @@ theorem solution
   exact FibreGlobalSectionsBijective.bijective_appTop_of_iso_over e.symm _ _ (by rw [Iso.symm_hom, Iso.inv_comp_eq, he]) h2
 end S_AlgebraicGeometry_bijective_appTop_pullback_snd_of_bijective_appTop_fiberToSpecResidueField
 end FermatProofs
-end
 section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

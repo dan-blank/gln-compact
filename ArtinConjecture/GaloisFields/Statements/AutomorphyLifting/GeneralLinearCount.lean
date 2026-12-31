@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.Statements.Automorphy.FormsCorrespondence
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open scoped NumberField Matrix Classical Pointwise
 open NumberField DworkFamily.St ArtinGalois.Data ArtinGalois.BMid
 noncomputable section

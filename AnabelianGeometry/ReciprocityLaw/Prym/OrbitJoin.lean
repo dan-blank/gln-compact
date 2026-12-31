@@ -1,7 +1,6 @@
 import AnabelianGeometry.ReciprocityLaw.Prym.OrbitCover
 import AnabelianGeometry.ReciprocityLaw.Prym.OrbitForm
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Prym.Orbit

@@ -7,7 +7,6 @@ import ArtinConjecture.GaloisFields.HeckeAlgebras.SatakeData.NewtonUniqueness
 set_option autoImplicit false
 set_option maxHeartbeats 800000
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 open NumberField IsDedekindDomain Filter
 open CharactersWithLocalConditions (Fld)
 open scoped Classical

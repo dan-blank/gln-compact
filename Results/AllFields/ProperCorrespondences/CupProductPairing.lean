@@ -3,7 +3,6 @@ import Results.Clauses.EtaleCohomology.SmoothProper.ProperBaseChange
 import Results.Clauses.Motives.ChowCorrespondences.KeyFormula
 import Results.Clauses.Motives.ChowCohomology.CupProduct
 
-set_option autoImplicit false
 
 noncomputable section
 

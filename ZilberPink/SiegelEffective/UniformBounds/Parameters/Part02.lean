@@ -2,7 +2,6 @@ import ZilberPink.SiegelEffective.UniformBounds.MonomialGrowth
 import ZilberPink.SiegelEffective.UniformBounds.Parameters.Part01
 import ZilberPink.SiegelEffective.OptimalSubvarieties.SpecialDimensionCount
 
-set_option autoImplicit false
 noncomputable section
 namespace SiegelEffective.U.GenericTupleParameters
 open SiegelZilberPink Submodule Finset MvPolynomial SiegelEffective.U.FibrePowerGrowthStatement

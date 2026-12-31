@@ -1,6 +1,5 @@
 import Motives.AbelianVarieties.ClassicalResults.Families.VersalFamily.Statements
 
-set_option autoImplicit false
 
 noncomputable section
 namespace AbelianMotives.ClassicalResults₂.ComplexMultiplication

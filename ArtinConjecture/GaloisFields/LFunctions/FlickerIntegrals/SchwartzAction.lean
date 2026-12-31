@@ -1,8 +1,6 @@
 import Functoriality.SmallRank.LFunctions.LocalRankinSelberg.MirabolicEmbeddings
 open NumberField IsDedekindDomain Matrix Filter Topology MeasureTheory
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArtinGaloisProofs.a5_l5
 open SymplecticTransfer AdelicSymplecticBasics SymplecticTransfer.LB LocalHarmonicAnalysis LocalHarmonicAnalysis.WeilRepresentationPresentation LocalHarmonicAnalysis.GelfandKazhdan LocalHarmonicAnalysis.MirabolicRankinSelberg

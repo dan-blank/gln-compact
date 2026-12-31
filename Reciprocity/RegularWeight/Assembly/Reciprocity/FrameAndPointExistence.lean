@@ -8,7 +8,6 @@ open IwahoriModel (Rank)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace ReciprocityAssembly
 open Classicality Classicality.FramePointStatements

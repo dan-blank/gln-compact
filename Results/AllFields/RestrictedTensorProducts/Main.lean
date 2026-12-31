@@ -15,7 +15,6 @@ import Results.AllFields.RestrictedTensorProducts.Factorisation
 import Results.AllFields.RestrictedTensorProducts.FlathUniqueness
 import Results.AllFields.RestrictedTensorProducts.Hypotheses
 
-set_option autoImplicit false
 
 namespace MainClauses.ArithmeticGeometry.FlathDecomposition
 

@@ -1,8 +1,6 @@
 import ArtinConjecture.GaloisFields.Statements.UnramifiedComputations.SphericalLineInert
 import ArtinConjecture.GaloisFields.Adeles.LocalPeriodLift.Main
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open NumberField IsDedekindDomain
 open scoped Classical
 noncomputable section

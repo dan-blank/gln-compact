@@ -18,7 +18,6 @@ variable {K : Type} [Field K] {M : FiniteLengthSystem.{0} K}
 def Splits (A B S : M.Sub Unit) : Prop := S = (S ⊓ A) ⊔ (S ⊓ B)
 
 namespace Subbundle₂
-set_option linter.unusedSectionVars false
 variable {g : Matrix (Fin 2) (Fin 2) K} (hg : g.det ≠ 0) (𝔟 : Subbundle₂ M) (c : Cells M)
 include hg
 theorem length_subbundleGradedFiber : FiniteLengthSystem.lg (𝔟.subbundleGradedFiber g c) = 𝔟.rk := GradedFiberBundle.length_gradedFiber hg 𝔟 c

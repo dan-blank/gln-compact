@@ -3,7 +3,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.Bas
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 namespace FermatProofs.S_AlgebraicGeometry_ProjSpace_isPullback_comp_and_comp_eq_map_of_isScalarTower
 
-set_option autoImplicit false
 
 universe u
 

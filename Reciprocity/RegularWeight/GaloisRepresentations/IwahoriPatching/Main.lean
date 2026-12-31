@@ -57,7 +57,6 @@ section
 
 open scoped Matrix Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing Polynomial
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace FramedDeformation.ZAsLm
@@ -112,7 +111,6 @@ section
 open scoped Matrix Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing
 open PolarisedDeformation hiding IsAttachedIntegerExponent hp hf Rg Known Out Res
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace FramedDeformation.ZAsFn
@@ -193,7 +191,6 @@ end
 section
 
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace FramedDeformation.ZAsPre
@@ -210,7 +207,6 @@ end
 section
 
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
-set_option linter.unusedVariables false
 
 theorem FramedDeformation.IwahoriSelfPatching.multiplicitiesOfEichlerShimura_of_boxLaw (hG : FramedDeformation.IwahoriSelfPatching.T.GlobalDataWithPrescribedPlace) (hW : FramedDeformation.IwahoriSelfPatching.T.TaylorWilesDataExist) (hA : FramedDeformation.IwahoriSelfPatching.T.AutEndU) (hP : FramedDeformation.IwahoriSelfPatching.T.LargePrimeWithTraces)
     (hDS : FramedDeformation.IwahoriSelfPatching.T.DimSum) (hDU : FramedDeformation.IwahoriSelfPatching.T.UnipotentLiftDimensionBound) (hBD : FramedDeformation.IwahoriSelfPatching.T.BoxDim) (hAl : FramedDeformation.IwahoriSelfPatching.T.Alg)
@@ -272,7 +268,6 @@ theorem boxDim : FramedDeformation.IwahoriSelfPatching.T.BoxDim := by
 end FramedDeformation.BoxDimension
 end
 end
-section
 
 namespace FramedDeformation.IwahoriSelfPatching
 theorem boxDim_holds : T.BoxDim := FramedDeformation.BoxDimension.boxDim
@@ -280,7 +275,6 @@ theorem alg_holds : T.Alg := FramedDeformation.PowerTracesOfDiscriminant.alg_all
 theorem frobRc_holds : T.FrobRc := FramedDeformation.BoxFrobenius.frob
 end FramedDeformation.IwahoriSelfPatching
 
-end
 section
 
 open FramedDeformation.PatchedFullnessStatements FramedDeformation.GlobalPatchedRing
@@ -298,7 +292,6 @@ theorem FramedDeformation.IwahoriSelfPatching.largePrimeWithTraces_holds (hE : F
     FramedDeformation.poitouTateModPrimePow_holds
 
 end
-section
 
 namespace FramedDeformation.IwahoriSelfPatching
 theorem multiplicitiesOfEichlerShimura_of_autEnd (h : T.AutEndU) : T.MultiplicitiesOfEichlerShimura :=
@@ -306,7 +299,6 @@ theorem multiplicitiesOfEichlerShimura_of_autEnd (h : T.AutEndU) : T.Multiplicit
     (unipotentLiftDimensionBound_of_algTan (algTan_holds jordanForm_valid regEx_holds minRel_holds)) boxDim_holds alg_holds frobRc_holds
     boxLaw_holds CrystallineBox.crystallineAnyWeight₂ (AutomorphyLifting.X.tameLiftingRingDimension_of_tameGalois _root_.TameTaylorWilesSystems.tameGal)
 end FramedDeformation.IwahoriSelfPatching
-end
 section
 
 open scoped Matrix Classical
@@ -498,7 +490,6 @@ end es
 end FramedDeformation.EichlerShimuraBaseChange
 end
 end
-section
 
 theorem FramedDeformation.HeckeModuleExtensionStatements.extendedActionRelations_holds : FramedDeformation.HeckeModuleExtensionStatements.T.ExtendedActionRelations := by
   intro l _ E m D _ C ι wt R' U₀ w ϖ u φ e q Q n 𝒜 hW hOk polarization_condition hm hRc hCI hQ hDec H act eM hL hWL hext hcomm
@@ -507,7 +498,6 @@ theorem FramedDeformation.HeckeModuleExtensionStatements.extendedActionRelations
   exact ⟨hext, hcomm, hstab, fun x hirr P hP s hs => FramedDeformation.UnipotentBaseChange.baseChange_trace_sub_rank_pow_eq_zero hW hQ hL hinj hrng hix hstab x hirr P hP s hs,
     fun x hirr j hj => FramedDeformation.EichlerShimuraBaseChange.esR hW hQ hL hinj hrng hix hstab x hirr j hj⟩
 
-end
 section
 
 open scoped Matrix Classical NumberField TensorProduct
@@ -808,7 +798,6 @@ theorem FramedDeformation.IwahoriPlaceData.iwahoriOperatorsPreserveFormsAnyRing_
 
 end
 end
-section
 
 theorem FramedDeformation.IwahoriSelfPatching.defSysU_of (hU : AutomorphyLifting.E.UnitaryFormsExistEveryRank) (hGal : AutomorphyLifting.E.GaloisRepresentationExistsEveryRank) : FramedDeformation.IwahoriSelfPatching.T.DefSysU :=
   FramedDeformation.DefiniteIwahoriSystem.defSysU_asm
@@ -829,8 +818,6 @@ theorem FramedDeformation.IwahoriSelfPatching.defSysU_of (hU : AutomorphyLifting
         FramedDeformation.LevelCoinductionStatements.twEx_holds)
       FramedDeformation.HeckeModuleExtensionStatements.extendedActionRelations_holds) FramedDeformation.DefiniteIwahoriStatements.levExU_holds
 
-end
-section
 
 namespace FramedDeformation.IwahoriSelfPatching
 theorem defSysU (hU : AutomorphyLifting.E.UnitaryFormsExistEveryRank) (hGal : AutomorphyLifting.E.GaloisRepresentationExistsEveryRank) : T.DefSysU := defSysU_of hU hGal
@@ -838,10 +825,7 @@ theorem autEndU (hU : AutomorphyLifting.E.UnitaryFormsExistEveryRank) (hGal : Au
   autEndU_of_relU iwahoriGeneratorRelations_holds (defSysU hU hGal) NormFunctor.C.midA_holds (NormFunctor.C.galOfM NormFunctor.C.tame_commutation_holds NormFunctor.C.twLinM) (DefiniteSystemTruncation.lg0_of_representationFromTraces DefiniteSystemTruncation.representationFromTraces_holds) DefiniteSystemTruncation.torsionConditionClosed_holds NormFunctor.C.complete_noetherian_local_of_finite_domain
 theorem nZD (hU : AutomorphyLifting.E.UnitaryFormsExistEveryRank) (hGal : AutomorphyLifting.E.GaloisRepresentationExistsEveryRank) : T.MultiplicitiesOfEichlerShimura := multiplicitiesOfEichlerShimura_of_autEnd (autEndU hU hGal)
 end FramedDeformation.IwahoriSelfPatching
-end
-section
 
 namespace FramedDeformation.IwahoriSelfPatching
 theorem multiplicitiesOfEichlerShimura_holds : T.MultiplicitiesOfEichlerShimura := nZD (AutomorphyLifting.X.udX AutomorphyLifting.spec) AutomorphyLifting.E.gal0Main
 end FramedDeformation.IwahoriSelfPatching
-end

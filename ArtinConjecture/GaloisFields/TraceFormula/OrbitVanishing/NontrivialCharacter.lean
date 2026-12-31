@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.TraceFormula.OrbitVanishing.Stabiliser
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open NumberField MeasureTheory Matrix
 open scoped Classical
 noncomputable section

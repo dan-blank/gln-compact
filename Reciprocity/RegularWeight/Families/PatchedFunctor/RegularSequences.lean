@@ -296,9 +296,7 @@ end LocalVanishingOccurrence
 end Classicality
 end
 end
-section
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace InducedCochainQuotient
@@ -440,10 +438,7 @@ end
 end InducedCochainQuotient
 end Classicality
 end
-end
-section
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace TowerPowerSeriesStructure
@@ -725,10 +720,7 @@ theorem towerOfModuleDatum_holds : ModuleSplittingStatements.TowerOfModuleDatum 
 end TowerPowerSeriesStructure
 end Classicality
 end
-end
-section
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace QuotientModuleSplitting
@@ -953,10 +945,7 @@ theorem spl : ModuleSplittingStatements.PowerSeriesRingSplitting := by
 end QuotientModuleSplitting
 end Classicality
 end
-end
-section
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace PowerSeriesCoefficientExtraction
@@ -1178,11 +1167,8 @@ theorem modP_holds : ModuleSplittingStatements.ModP := by
 end PowerSeriesCoefficientExtraction
 end Classicality
 end
-end
-section
 
 namespace Classicality
 theorem powOfE_holds : T.PowOfE := ModuleSplittingStatements.asm TowerPowerSeriesStructure.towerOfModuleDatum_holds PowerSeriesCoefficientExtraction.modP_holds QuotientModuleSplitting.spl
 end Classicality
 
-end

@@ -1,10 +1,8 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.Basic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_ProjSpace_exists_algHom_away_apply_ratio_eq
 
-set_option autoImplicit false
 
 universe u v
 
@@ -65,7 +63,6 @@ theorem solution
 end
 end S_AlgebraicGeometry_ProjSpace_exists_algHom_away_apply_ratio_eq
 end FermatProofs
-end
 section
 
 universe u v

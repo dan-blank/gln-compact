@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.RankInduction.BlockDiagonalSmooth.Continuity
 import ArtinConjecture.AllFieldsProofs.RankInduction.LocalBlockReduction.SquareZeroExtension
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.BlockDiagonalPoints.Step
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.Smo IsLocalRing ArtinAllFieldsProofs.LocalBlockTriangular.Ext ArtinSoluble.CA

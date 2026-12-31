@@ -3,7 +3,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Eigenforms.Nodes.Fox
 import AnabelianGeometry.ProPReciprocityLaw.Descent.Germs
 import AnabelianGeometry.TeichmullerForms.Moduli.Burnside
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Eigenforms.Nodes

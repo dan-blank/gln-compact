@@ -2,8 +2,6 @@ import ArtinConjecture.GaloisFields.AutomorphicForms.ApproximateIdentity.Archime
 import ArtinConjecture.GaloisFields.AutomorphicForms.LevelConjugation.CompactSubgroupConjugate
 import ArtinConjecture.GaloisFields.Families.LevelSubgroups.ClosedSubmonoid
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open NumberField Filter Topology Set IsDedekindDomain
 open scoped ContDiff Classical
 noncomputable section

@@ -9,7 +9,6 @@ section
 
 open scoped Matrix Kronecker
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SemistableCompatibility.AdjointKroneckerConj
 variable {F : Type} [Field F] [CharZero F]

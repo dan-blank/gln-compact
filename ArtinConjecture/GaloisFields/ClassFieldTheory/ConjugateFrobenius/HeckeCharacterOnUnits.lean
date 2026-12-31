@@ -4,7 +4,6 @@ import ArtinConjecture.GaloisFields.ClassFieldTheory.AxisArtinMap.LocalMain
 import ArtinConjecture.GaloisFields.ClassFieldTheory.AxisArtinMap.EmbeddingRange
 import ArtinConjecture.GaloisFields.AutomorphicForms.InductionSupport.RankOneCharacter
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open scoped NumberField Pointwise
 open IsDedekindDomain
 noncomputable section

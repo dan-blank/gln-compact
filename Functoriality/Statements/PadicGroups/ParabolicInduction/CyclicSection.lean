@@ -5,7 +5,6 @@ import Functoriality.Statements.Statements.LanglandsQuotients.GlobalBlocks
 section
 open NumberField IsDedekindDomain Matrix Filter Topology
 open scoped TensorProduct
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace InducedModule.InductionCyclicSection
 open SymplecticTransfer AdelicSymplecticBasics LocalHarmonicAnalysis.Jac AutomorphicComparison AutomorphicRepresentationsGL.Lc
@@ -103,7 +102,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology
 open scoped TensorProduct
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace InducedModule.InductionCyclicSection
 open SymplecticTransfer AdelicSymplecticBasics LocalHarmonicAnalysis.Jac AutomorphicComparison AutomorphicRepresentationsGL.Lc
@@ -193,7 +191,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology
 open scoped TensorProduct
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace InducedModule.InductionCyclicSection
 open SymplecticTransfer AdelicSymplecticBasics LocalHarmonicAnalysis.Jac AutomorphicComparison AutomorphicRepresentationsGL.Lc
@@ -356,7 +353,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology
 open scoped TensorProduct
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace InducedModule.InductionCyclicSection
 open SymplecticTransfer AdelicSymplecticBasics LocalHarmonicAnalysis.Jac AutomorphicComparison AutomorphicRepresentationsGL.Lc
@@ -482,7 +478,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology
 open scoped TensorProduct
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace InducedModule.InductionCyclicSection
 open SymplecticTransfer AdelicSymplecticBasics LocalHarmonicAnalysis.Jac AutomorphicComparison AutomorphicRepresentationsGL.Lc
@@ -526,7 +521,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology
 open scoped TensorProduct
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace InducedModule.InductionCyclicSection
 open SymplecticTransfer AdelicSymplecticBasics LocalHarmonicAnalysis.Jac AutomorphicComparison AutomorphicRepresentationsGL.Lc

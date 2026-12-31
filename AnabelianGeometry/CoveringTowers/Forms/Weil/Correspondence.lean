@@ -4,7 +4,6 @@ import AnabelianGeometry.ReciprocityLaw.GaloisRepresentations.Density
 import AnabelianGeometry.ReciprocityLaw.GaloisRepresentations.CuspForms
 import AnabelianGeometry.ReciprocityLaw.Motives.WeilTrace
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower.Forms.Weil
 

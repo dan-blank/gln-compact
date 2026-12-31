@@ -3,7 +3,6 @@ import ArtinConjecture.SolubleLayers.TwistPolynomials.Minors
 namespace ArtinSoluble.G.Can
 open Matrix Charts Finset
 
-set_option linter.unusedSectionVars false
 variable {K Q H : Type} [Field K] [Fintype Q] [DecidableEq Q] [Fintype H] [DecidableEq H]
 
 structure Sums {R : Type} [CommRing R] (g : Matrix Q Q R) (G : Matrix (Q × H) (Q × H) R) : Prop where

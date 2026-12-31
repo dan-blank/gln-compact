@@ -1,6 +1,5 @@
 import ArtinConjecture.SolubleLayers.SelmerGroups.PoitouTate.SecondCohomologyCoinvariants
 
-set_option linter.unusedSectionVars false
 
 namespace ArtinSoluble.PoitouTate₃
 namespace Hom

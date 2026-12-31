@@ -5,7 +5,6 @@ import ZilberPink.Siegel.WeaklySpecial.TraceProjector
 import ZilberPink.MumfordTateComplexity.PeriodTheorem.LinearFormsAsTraces
 import ZilberPink.SiegelEffective.EffectiveComplexity.RationalMatrixSpaces
 
-set_option autoImplicit false
 noncomputable section
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 

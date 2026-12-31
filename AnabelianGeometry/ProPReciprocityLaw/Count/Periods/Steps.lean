@@ -3,7 +3,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Index.DiscSteps
 import AnabelianGeometry.ProPReciprocityLaw.Index.MainTheorem
 import AnabelianGeometry.ProPReciprocityLaw.BaseCases.SlowGrowth.Steps
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Count.Periods
 

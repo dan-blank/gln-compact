@@ -5,7 +5,6 @@ import Functoriality.SmallRank.GaloisRepresentations.ConjugateSelfDual.Unramifie
 section
 open NumberField IsDedekindDomain
 open scoped Pointwise
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryShimuraModels
 namespace GenericFibreUniqueness
@@ -68,7 +67,6 @@ end
 section
 open NumberField IsDedekindDomain
 open scoped Pointwise
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryShimuraModels
 open CharactersWithLocalConditions AutomorphyLiftingStatement

@@ -92,7 +92,6 @@ end
 section
 set_option autoImplicit false
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology Finset
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalLanglandsCorrespondence.psi
 open SymplecticTransfer AutomorphicRepresentationsGL LocalHarmonicAnalysis.MirabolicRankinSelberg
@@ -150,7 +149,6 @@ end
 section
 set_option autoImplicit false
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology Finset
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalLanglandsCorrespondence.psi
 open SymplecticTransfer AutomorphicRepresentationsGL LocalHarmonicAnalysis.MirabolicRankinSelberg
@@ -268,7 +266,6 @@ end
 section
 set_option autoImplicit false
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology Finset
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalLanglandsCorrespondence.psi
 open SymplecticTransfer AutomorphicRepresentationsGL LocalHarmonicAnalysis.MirabolicRankinSelberg
@@ -340,7 +337,6 @@ end
 section
 set_option autoImplicit false
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology Finset
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalLanglandsCorrespondence.psi
 open SymplecticTransfer AutomorphicRepresentationsGL LocalHarmonicAnalysis.MirabolicRankinSelberg
@@ -477,7 +473,6 @@ end
 section
 set_option autoImplicit false
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology Finset
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalLanglandsCorrespondence.psi
 open SymplecticTransfer AutomorphicRepresentationsGL LocalHarmonicAnalysis.MirabolicRankinSelberg
@@ -588,7 +583,6 @@ end
 section
 set_option autoImplicit false
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology Finset
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalLanglandsCorrespondence.psi
 open SymplecticTransfer AutomorphicRepresentationsGL LocalHarmonicAnalysis.MirabolicRankinSelberg BaseChangeAndInduction
@@ -755,10 +749,8 @@ theorem LocalLanglandsCorrespondence.psiCh (A : GaloisWeilCharacterProperties) (
   LocalLanglandsCorrespondence.psi.psiCh_of A (LocalLanglandsCorrespondence.psi.dualZetaIntegralMulShift_of_measureShift LocalLanglandsCorrespondence.psi.sdvShift) (LocalLanglandsCorrespondence.psi.zetaE LocalLanglandsCorrespondence.psi.sdvShift) LocalLanglandsCorrespondence.psi.tateRatio
 end
 end
-section
 namespace LocalLanglandsCorrespondence
 open AutomorphicRepresentationsGL
 theorem M.as' : Asm := M.as (psiCh galA M.gb)
 theorem end1_holds : CorrespondenceOfGlobalInputs := fun I => M.supercuspidalCorrespondence_of_addCharChange (psiCh galA M.gb) I
 end LocalLanglandsCorrespondence
-end

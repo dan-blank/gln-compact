@@ -39,7 +39,6 @@ open scoped NumberField TensorProduct Matrix Topology Classical Pointwise
 open IsDedekindDomain NumberField AutomorphyLiftingStatement CharactersWithLocalConditions
 open CellEstimates.HeckeCongruences (forms Place IsHecke cyc)
 
-set_option linter.unusedSectionVars false
 namespace DefiniteUnitaryGroup
 
 theorem coarse {Γ : Type} [Group Γ] [t : TopologicalSpace Γ] [IsTopologicalGroup Γ] (N K : Subgroup Γ)
@@ -236,7 +235,6 @@ section
 open scoped NumberField TensorProduct Matrix Topology Classical
 open IsDedekindDomain NumberField AutomorphyLiftingStatement CharactersWithLocalConditions Filter
 
-set_option linter.unusedSectionVars false
 namespace DefiniteUnitaryGroup
 namespace StrongApproximationClosure
 
@@ -314,7 +312,6 @@ section
 open scoped NumberField TensorProduct Matrix Topology Classical
 open IsDedekindDomain NumberField AutomorphyLiftingStatement CharactersWithLocalConditions Filter
 
-set_option linter.unusedSectionVars false
 namespace DefiniteUnitaryGroup
 namespace StrongApproximationClosure
 

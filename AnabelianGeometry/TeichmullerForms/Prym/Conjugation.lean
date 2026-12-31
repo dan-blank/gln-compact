@@ -3,7 +3,6 @@ import AnabelianGeometry.TeichmullerForms.Prym.FixedTorsion
 import AnabelianGeometry.TeichmullerForms.Prym.TateMatrix
 import AnabelianGeometry.TeichmullerForms.Siegel.ConjugateTorus
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Prym

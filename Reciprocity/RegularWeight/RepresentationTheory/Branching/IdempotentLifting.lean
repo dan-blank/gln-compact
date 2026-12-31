@@ -6,7 +6,6 @@ import Reciprocity.RegularWeight.AutomorphicForms.SiegelParabolic.NormValuationI
 import Functoriality.SmallRank.GaloisRepresentations.UnitaryGroups.Places
 section
 open NumberField IsDedekindDomain
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.J
 namespace IdempotentIteration
@@ -83,7 +82,6 @@ end
 end
 section
 open NumberField IsDedekindDomain
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.J
 namespace IdempotentChineseRemainder
@@ -141,8 +139,6 @@ end IdempotentChineseRemainder
 end NonPolarizableAndCovers.J
 end
 end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.J
 namespace AdicLimitDivisibility
@@ -227,10 +223,8 @@ theorem exists_padic_matrix_limit (M : ℕ → Matrix ι κ ℤ_[p]) (h : ∀ n 
 end AdicLimitDivisibility
 end NonPolarizableAndCovers.J
 end
-end
 section
 open NumberField
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.J
 namespace IdempotentExistence
@@ -302,7 +296,6 @@ end
 end
 section
 open NumberField
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.J
 namespace PadicRegularRepresentation
@@ -357,7 +350,6 @@ end
 end
 section
 open NumberField IsDedekindDomain
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.J
 namespace IdempotentUnitDivision
@@ -469,7 +461,6 @@ end
 section
 open NumberField
 open AutomorphyLiftingStatement (Ql)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.J
 namespace IdempotentPadicNorm
@@ -579,7 +570,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.J
 open IntegerRingLatticeBasis
@@ -670,7 +660,6 @@ open NumberField IsDedekindDomain
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.J
 namespace UnipotentCoordinateMap
@@ -757,7 +746,6 @@ open NumberField IsDedekindDomain
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.J
 namespace MatrixUnitCoordinates
@@ -835,7 +823,6 @@ open NumberField IsDedekindDomain
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.J
 theorem thEx_holds : IntegerRingLatticeBasis.ThEx := by

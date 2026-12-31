@@ -2,7 +2,6 @@ import Functoriality.SmallRank.GaloisRepresentations.HarrisTrick.ChebotarevEleme
 import Reciprocity.RegularWeight.PadicHodgeTheory.PeriodModules.ClosedAndOpen
 import Mathlib.Combinatorics.Colex
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open scoped Matrix
 open Polynomial
 noncomputable section

@@ -6,7 +6,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Smooth.StalkNo
 import Functoriality.SmallRank.ModuliSpaces.PELModuli.Statements
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField
 noncomputable section
 namespace MiddleDegreeVanishing.SG.Hk.HeckeMapGenericPoints
@@ -168,7 +167,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField
 noncomputable section
 namespace MiddleDegreeVanishing.SG.Hk.HeckeMapGenericPoints
@@ -357,7 +355,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField
 noncomputable section
 namespace MiddleDegreeVanishing.SG.Hk.HeckeMapGenericPoints
@@ -569,7 +566,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField
 noncomputable section
 namespace MiddleDegreeVanishing.SG.Hk.HeckeMapGenericPoints

@@ -1,6 +1,5 @@
 import AnabelianGeometry.ProPReciprocityLaw.Motives.JacobiansAnalytic
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Motives.Jacobians

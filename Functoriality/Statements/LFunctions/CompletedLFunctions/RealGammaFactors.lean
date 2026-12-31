@@ -5,7 +5,6 @@ import Functoriality.SmallRank.LFunctions.RankinSelberg.SeparatingWeights
 import Functoriality.SmallRank.RealGroups.LanglandsClassification.Main
 open NumberField Complex Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace CompletedLFunctionTheory.RealGammaFactors
 open AutomorphicRepresentationsGL (restrictRealParameterToComplex RP CP Cusp)

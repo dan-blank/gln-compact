@@ -4,7 +4,6 @@ import AnabelianGeometry.ReciprocityLaw.Layers.Main
 import AnabelianGeometry.ReciprocityLaw.Motives.CurveOfLayers
 import AnabelianGeometry.ReciprocityLaw.GoodReduction.Unconditional
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw
 

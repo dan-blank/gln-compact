@@ -4,8 +4,6 @@ import Functoriality.SmallRank.LFunctions.RankinSelberg.Defs
 section
 open NumberField Matrix MeasureTheory Filter Topology
 open scoped ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.UnitaryUnfolding
 open SymplecticTransfer UnitaryLift
@@ -33,8 +31,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology
 open scoped ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.UnitaryUnfolding
 open SymplecticTransfer UnitaryLift
@@ -61,8 +57,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.UnfoldingIntegrals
 open SymplecticTransfer UnitaryLift UnitaryWhittaker.UnitaryUnfolding

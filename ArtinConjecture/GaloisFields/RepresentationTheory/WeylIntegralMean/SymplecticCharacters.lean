@@ -3,7 +3,6 @@ import Functoriality.SmallRank.RepresentationTheory.ClassicalGroupCharacters.Koi
 import Functoriality.SmallRank.RepresentationTheory.ClassicalGroupCharacters.SymplecticCauchyIdentity
 import Functoriality.SmallRank.RepresentationTheory.SchurFunctions.DualityAndBounds
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open MeasureTheory Complex Filter Topology Matrix
 open scoped Classical ComplexConjugate
 noncomputable section

@@ -3,7 +3,6 @@ import ZilberPink.SiegelEffective.RegularZeros.AreaFormula
 import ZilberPink.ModularCurvesEffective.Khovanskii.ChainBound.Part02
 import ZilberPink.ModularCurvesEffective.Khovanskii.ChainLinear
 
-set_option autoImplicit false
 
 namespace SiegelEffective.AV
 

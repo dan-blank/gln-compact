@@ -1,6 +1,5 @@
 import AnabelianGeometry.CoveringTowers.Action.Splitting
 
-set_option autoImplicit false
 
 noncomputable section
 

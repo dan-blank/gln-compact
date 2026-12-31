@@ -1,10 +1,8 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.IdealSheafModule
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.RelativeCartierDivisor
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_isInvertible_module
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 universe u
@@ -373,10 +371,8 @@ theorem solution {X : AlgebraicGeometry.Scheme.{u}} {I : X.IdealSheafData} (hI :
   exact ⟨U, hxU, ⟨(Scheme.Modules.pullback U.ι).mapIso (moduleIsoToModule I) ≪≫ e⟩⟩
 end S_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_isInvertible_module
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

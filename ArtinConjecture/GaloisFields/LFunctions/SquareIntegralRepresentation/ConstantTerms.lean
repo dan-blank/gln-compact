@@ -7,7 +7,6 @@ noncomputable section
 namespace ArtinGaloisProofs.A6Flat
 open ArtinGalois.AW ArtinGalois.AW.Places ArtinGalois.AW.TowerWithFamilies ArtinGalois.A6 ArtinGalois.LabelledConfigurationBounds ArtinGalois.A9 ArtinGalois.HankelTransformContinuation
 
-set_option linter.unusedSectionVars false
 
 def F1 (P : Places) : Finset (I4 P) := {0}
 def d1 {P : Places} (_ : I4 P) : ℂ := 1

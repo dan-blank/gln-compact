@@ -1,7 +1,6 @@
 import AnabelianGeometry.CoveringTowers.Exact.Translation.Isotropic
 import AnabelianGeometry.CoveringTowers.Exact.Translation.Symbol
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower.Exact.Translation
 

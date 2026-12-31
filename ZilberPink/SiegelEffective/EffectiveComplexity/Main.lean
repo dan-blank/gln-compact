@@ -5,7 +5,6 @@ import ZilberPink.SiegelEffective.EffectiveComplexity.PeriodTheorem
 import ZilberPink.SiegelEffective.EffectiveSizes.IntegralProjector
 import ZilberPink.MumfordTateComplexity.PeriodTheorem.Assembly
 
-set_option autoImplicit false
 noncomputable section
 namespace SiegelZilberPink.MumfordTateComplexityBound
 open Matrix Complex

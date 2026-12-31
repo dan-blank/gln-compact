@@ -13,8 +13,6 @@ open IwahoriModel.VH (UUa unitaryLocalComponent IsLocalUnitaryEmbedding unitaryP
 open Classicality (posB)
 open scoped Classical
 
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 namespace AdelicComponentLevel
@@ -148,8 +146,6 @@ open IwahoriModel.VH (UUa unitaryLocalComponent IsLocalUnitaryEmbedding unitaryP
 open Classicality (posB)
 open scoped Classical
 
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 namespace LevelLocalDecomposition
@@ -289,8 +285,6 @@ open IwahoriModel.VH (UUa unitaryLocalComponent IsLocalUnitaryEmbedding unitaryP
 open Classicality.SectionRestrictionMapDefs (siegelSectionPoint)
 open scoped Classical
 
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 namespace ParabolicFunctionExtension

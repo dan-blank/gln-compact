@@ -2,7 +2,6 @@ import AnabelianGeometry.SectionConjecture.FundamentalGroups.SurfaceGroups
 import AnabelianGeometry.SectionConjecture.UnramifiedOutsideS.Places
 import AnabelianGeometry.SectionConjecture.Places.OrderFunction
 
-set_option autoImplicit false
 
 noncomputable section
 namespace SectionsAndComplements.FunctionField₂.SurfaceGroups₃

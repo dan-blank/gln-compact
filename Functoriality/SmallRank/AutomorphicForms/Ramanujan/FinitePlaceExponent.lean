@@ -11,7 +11,6 @@ import Functoriality.SmallRank.NumberFields.PlacesInExtensions.ResidueDegrees
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.FiniteExponentBound
 open AutomorphicRepresentationsGL hiding WBC
@@ -187,7 +186,6 @@ end
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.FiniteExponentBound
 open AutomorphicRepresentationsGL hiding WBC

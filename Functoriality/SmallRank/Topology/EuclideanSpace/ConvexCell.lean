@@ -1,6 +1,5 @@
 import Mathlib
 import Functoriality.SmallRank.EtaleCohomology.UniformisedVarieties.Statement
-section
 noncomputable section
 namespace UniformisedCohomology
 namespace ConvexOpenCell
@@ -69,9 +68,6 @@ theorem ConvexOpenCell.convexCellAux (V : Type) [NormedAddCommGroup V] [NormedSp
 
 end UniformisedCohomology
 end
-end
-section
 namespace UniformisedCohomology
 theorem convexCell : ConvexCell := fun V _ _ _ U ho hc hne => ConvexOpenCell.convexCellAux V U ho hc hne
 end UniformisedCohomology
-end

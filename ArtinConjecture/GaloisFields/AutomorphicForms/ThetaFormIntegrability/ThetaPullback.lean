@@ -6,7 +6,6 @@ open scoped Classical ComplexOrder ContDiff
 noncomputable section
 namespace ArtinGaloisProofs.OmegaIntegrability
 open ArtinGalois.Z ArtinGalois.QuotientStokesForms ArtinGaloisProofs.StabilizerFiniteness ArtinGaloisProofs.ThetaIntegralHolomorphy
-set_option linter.unusedSectionVars false
 variable {K : Type} [Field K] [NumberField K] {N : ℕ} (X : Setup K N)
 
 lemma bd_iter {E G : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup G] [NormedSpace ℝ G]

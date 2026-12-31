@@ -121,7 +121,6 @@ theorem pi_map_comp {σ τ : Type} [Fintype σ] [Fintype τ] (μ : σ → Measur
   exact (measurePreserving_eval μ (e b)).map_eq
 end General
 
-section Box
 noncomputable abbrev resLaw (u : ℤ) : Measure ℤ := uniformOn (Set.Ico (0 : ℤ) u)
 
 theorem resLaw_prob {u : ℤ} (hu : 1 ≤ u) : IsProbabilityMeasure (resLaw u) :=
@@ -263,6 +262,5 @@ theorem totalVariation_pi_emod_le_sum {σ : Type} [Fintype σ] (z : σ → ℝ) 
   have := fun α => resLaw_prob (u := Q α) (by exact_mod_cast hQ α)
   rw [Measure.pi_map_pi (f := fun α (x : ℤ) => x % (Q α : ℤ)) fun _ => Measurable.of_discrete.aemeasurable]
   exact totalVariation_pi_le _ _
-end Box
 
 end AbcFoundations.Heights

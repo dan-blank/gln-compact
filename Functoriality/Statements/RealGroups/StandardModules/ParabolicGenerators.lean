@@ -1,8 +1,6 @@
 import Functoriality.Statements.RealGroups.StandardModules.SubmoduleValues
 open Matrix Finset
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace InducedModule.ArchimedeanIrreducibilityStep
 open SymplecticTransfer (rt)

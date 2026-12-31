@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.LFunctions.WeightBound.Assembly
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField Complex
 open scoped ComplexConjugate
 noncomputable section

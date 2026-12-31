@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.PeriodBound.Statement
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.TranscendenceDegreeCount.ColumnsAndPeriodBound
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.TranscendenceDegreeCount.Symplectic.Basic
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Two.Count.Periods

@@ -3,8 +3,6 @@ import Functoriality.SmallRank.PadicGroups.LocalSections.FlatSections
 import Functoriality.SmallRank.Adeles.AdelicGroups.HaarMeasures
 open MeasureTheory Filter Topology
 open scoped NNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace SymplecticTransfer.G4
 section ev

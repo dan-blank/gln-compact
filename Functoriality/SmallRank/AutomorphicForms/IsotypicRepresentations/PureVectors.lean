@@ -7,8 +7,6 @@ import Functoriality.SmallRank.RealGroups.LanglandsClassification.Main
 import Functoriality.SmallRank.TraceFormula.UnitaryAscent.InertExponentBound
 section
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace LevelFixedVectors
@@ -177,8 +175,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open UnitaryTraceFormula (A0 StandardMatrixAlgebra e0)
 open ArithmeticGroupCohomology (PGa PGq rationalToAdelicPGL localToAdelicPGL prodSubgroupPGL prodGL IsLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace LevelFixedVectors
@@ -302,8 +298,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange UnitaryBaseChange.UnitaryDescentAscent
 open UnitaryTraceFormula (A0 StandardMatrixAlgebra e0)
 open ArithmeticGroupCohomology (PGa PGq rationalToAdelicPGL localToAdelicPGL prodSubgroupPGL prodGL IsLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace LevelFixedVectors
@@ -480,8 +474,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange UnitaryBaseChange.UnitaryDescentAscent
 open UnitaryTraceFormula (A0 StandardMatrixAlgebra e0)
 open ArithmeticGroupCohomology (PGa PGq rationalToAdelicPGL localToAdelicPGL prodSubgroupPGL prodGL IsLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace LevelFixedVectors
@@ -614,8 +606,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange UnitaryBaseChange.UnitaryDescentAscent
 open UnitaryTraceFormula (A0 StandardMatrixAlgebra e0)
 open ArithmeticGroupCohomology (PGa PGq rationalToAdelicPGL localToAdelicPGL prodSubgroupPGL prodGL IsLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace LevelFixedVectors
@@ -781,11 +771,9 @@ end LevelFixedVectors
 end LocallySymmetricDeRham
 end
 end
-section
 noncomputable section
 namespace LocallySymmetricDeRham
 theorem a2outOf_holds : A2outOf := LevelFixedVectors.a2out
 theorem cuspFormToClassOfInputs_holds₂ : CuspFormToClassOfInputs := LevelFixedVectors.cuspFormToClassOfInputs_holds
 end LocallySymmetricDeRham
-end
 end

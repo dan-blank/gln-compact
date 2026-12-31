@@ -2,7 +2,6 @@ import Reciprocity.LocalLanglands.Conjugates.Propositions
 import Functoriality.SmallRank.PadicGroups.LocalLanglands.MainTheorems
 import Functoriality.SmallRank.GaloisRepresentations.RankOne.ParameterOperations
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open Matrix

@@ -7,8 +7,6 @@ open scoped Classical
 open UnitaryLift (cP)
 open AdelicSymplecticBasics (Pl)
 open TameTaylorWilesSystems (Fv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArithmeticGroupCohomology
 namespace SubquotientLocalLevels
@@ -108,8 +106,6 @@ open AutomorphyLiftingStatement hiding Pl
 open scoped Classical
 open UnitaryLift (cP)
 open TameTaylorWilesSystems (Pl Fv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArithmeticGroupCohomology
 namespace SubquotientLocalLevels
@@ -198,8 +194,6 @@ open AutomorphyLiftingStatement hiding Pl
 open scoped Classical
 open UnitaryLift (cP)
 open TameTaylorWilesSystems (Pl Fv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArithmeticGroupCohomology
 open SubquotientLocalLevels in

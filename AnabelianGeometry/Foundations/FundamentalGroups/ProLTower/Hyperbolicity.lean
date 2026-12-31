@@ -11,7 +11,6 @@ namespace CompositumHyperbolicity
 
 open B HR AffineCurveCorrespondences ConstantCompositumTower CompositumPlaceCompat CompositumOrbitFinite CompositumFunctionField
 
-set_option linter.unusedSectionVars false
 
 variable {K : Type} [Field K] {p : ℕ} [Fact p.Prime] [CharP K p]
 

@@ -25,8 +25,6 @@ namespace DeRhamReciprocity.MonodromyResidualImage.FibreAutomorphy
 open PolarisedDeformation hiding IsAttachedIntegerExponent hp hf Rg Known Out Res HasCongruentHeckePolynomials
 open DworkFamily DworkFamily.F DworkFamily.F.CyclotomicInductionSwitch DworkFamily.ClearedFamilyPolarisation DworkFamily.FontaineMazurAllRanks DworkFamily.FontaineMazurAllRanks.DworkCyclotomicAction
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 
 variable {N n u p l : ℕ} [Fact p.Prime] [Fact l.Prime] {jp : Qb →+* Ql p} {jl : Qb →+* Ql l}
@@ -274,8 +272,6 @@ namespace DeRhamReciprocity.MonodromyResidualImage.FibreAutomorphy
 open PolarisedDeformation hiding IsAttachedIntegerExponent hp hf Rg Known Out Res HasCongruentHeckePolynomials
 open DworkFamily DworkFamily.F DworkFamily.F.CyclotomicInductionSwitch DworkFamily.ClearedFamilyPolarisation DworkFamily.FontaineMazurAllRanks DworkFamily.FontaineMazurAllRanks.DworkCyclotomicAction
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 variable {N n u p l : ℕ} [Fact p.Prime] [Fact l.Prime] {jp : Qb →+* Ql p} {jl : Qb →+* Ql l}
   {ιp : Ql p ≃+* ℂ} {ιl : Ql l ≃+* ℂ} {Jp : Jac p jp} {Jl : Jac l jl}
@@ -466,8 +462,6 @@ namespace DeRhamReciprocity.MonodromyResidualImage.FibreAutomorphy
 open PolarisedDeformation hiding IsAttachedIntegerExponent hp hf Rg Known Out Res HasCongruentHeckePolynomials
 open DworkFamily DworkFamily.F DworkFamily.F.CyclotomicInductionSwitch DworkFamily.ClearedFamilyPolarisation DworkFamily.FontaineMazurAllRanks DworkFamily.FontaineMazurAllRanks.DworkCyclotomicAction
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 variable {N n u p l : ℕ} [Fact p.Prime] [Fact l.Prime] {jp : Qb →+* Ql p} {jl : Qb →+* Ql l}
   {ιp : Ql p ≃+* ℂ} {ιl : Ql l ≃+* ℂ} {Jp : Jac p jp} {Jl : Jac l jl}
@@ -525,7 +519,6 @@ namespace DeRhamReciprocity.MonodromyResidualImage.FibreAutomorphy
 open PolarisedDeformation hiding IsAttachedIntegerExponent hp hf Rg Known Out Res HasCongruentHeckePolynomials
 open DworkFamily DworkFamily.F DworkFamily.F.CyclotomicInductionSwitch DworkFamily.ClearedFamilyPolarisation DworkFamily.FontaineMazurAllRanks DworkFamily.FontaineMazurAllRanks.DworkCyclotomicAction
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedVariables false
 
 theorem eta_range (p n : ℕ) [Fact p.Prime] (j : Qb →+* Ql p) :
     PolarisedDeformation.eta p n j = (Multiset.range n).map fun k : ℕ => (k : ℤ) := by
@@ -593,7 +586,6 @@ theorem fibreAutomorphic_of (clif : DworkFamily.ResidualMatchingAllRanks.Cliffor
 end DeRhamReciprocity.MonodromyResidualImage.FibreAutomorphy
 end
 end
-section
 
 noncomputable section
 namespace DeRhamReciprocity.MonodromyResidualImage
@@ -606,5 +598,4 @@ theorem fibreAutomorphic_holds : FibreAutomorphic :=
 
 end DeRhamReciprocity.MonodromyResidualImage
 
-end
 end

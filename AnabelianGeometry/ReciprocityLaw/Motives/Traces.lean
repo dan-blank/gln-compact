@@ -5,7 +5,6 @@ import AnabelianGeometry.ReciprocityLaw.Motives.WeilTrace
 import AnabelianGeometry.ProPGrothendieckConjecture.Monodromy.MainPart05
 import AnabelianGeometry.ProPGrothendieckConjecture.Monodromy.LemmasPart09.Part12
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Motives

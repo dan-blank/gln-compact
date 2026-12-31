@@ -1,7 +1,6 @@
 import ZilberPink.MumfordTateComplexity.PeriodTheorem.Nondegeneracy
 import ZilberPink.MumfordTateComplexity.PeriodTheorem.Estimate.RationalComponents
 
-set_option autoImplicit false
 noncomputable section
 namespace SiegelZilberPink.MumfordTateComplexityBound
 open Matrix Complex MumfordTateComplexity

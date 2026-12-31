@@ -1,8 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ZeroScheme.VanishingIffSupportMonoidal
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_pullbackSection_ne_zero_of_finrank_pos
 
-set_option autoImplicit false
 
 universe u
 
@@ -152,10 +150,8 @@ theorem solution
   exact eq_zero_of_zeroSchemeIdeal_eq_bot hM _ (Scheme.IdealSheafData.support_eq_top_iff.mp hsupp)
 end S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_pullbackSection_ne_zero_of_finrank_pos
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits MonoidalCategory AlgebraicGeometry
 

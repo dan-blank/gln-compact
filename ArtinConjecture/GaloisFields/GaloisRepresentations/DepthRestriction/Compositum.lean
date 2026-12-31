@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.Statements.RamifiedPlaces.LocalClassFieldThe
 import ArtinConjecture.GaloisFields.GaloisRepresentations.WeilDeligne.WeilGroupInclusion
 import ArtinConjecture.GaloisFields.AutomorphicForms.ParametersAboveP.ExtensionComposition
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace ArtinGaloisProofs.depthResZ
 open Polynomial

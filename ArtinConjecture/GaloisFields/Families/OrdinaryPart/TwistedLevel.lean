@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.Families.OrdinaryPart.InvolutionTwist
 import ArtinConjecture.GaloisFields.Families.OrdinaryPart.LocalNebentypus
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open NumberField IsDedekindDomain
 open scoped Classical
 noncomputable section

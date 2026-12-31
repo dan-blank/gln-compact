@@ -4,7 +4,6 @@ import ArtinConjecture.SolubleLayers.LinearMethod.Blocks.Density
 import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryRing.TorusIdentityTheorem
 open Filter Topology
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinSoluble.L.Crys.CrystallineBlocks
 open Blk Chars
 variable {p : ℕ} [Fact p.Prime] {C A ν : Type} [NormedField C] [NormedAlgebra ℚ_[p] C] [NormedAlgebra (PadicAlgCl p) C]
@@ -108,7 +107,6 @@ theorem dense (gen : χ₀ ∈ S.gen) (s : Bool) {Y} (hY : S.Mostly Y) : ∃ P :
   rw [smul_eq_zero_iff_right d0, BallNeighbourhood.self e, un.mul_right_eq_zero] at this
   exact (congrArg _ (funext₂ fun b k => ((tw b _).trans (congrArg _ (inv b.1 k))).symm)).trans this
 
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in

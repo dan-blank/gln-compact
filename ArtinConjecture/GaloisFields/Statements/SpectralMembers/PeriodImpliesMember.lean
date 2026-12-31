@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.Statements.ThetaSystems.UniformThetaBounds
 import ArtinConjecture.GaloisFields.Statements.ThetaSystems.EllipticParameterShape
 import ArtinConjecture.GaloisFields.Statements.ThetaSystems.FiniteCentralCharacter
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField
 open scoped Classical
 noncomputable section

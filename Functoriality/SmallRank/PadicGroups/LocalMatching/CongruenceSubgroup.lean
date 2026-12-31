@@ -2,7 +2,6 @@ import Functoriality.SmallRank.PadicGroups.LocalMatching.Contraction
 open Matrix Polynomial NumberField
 open scoped Classical
 open UnitaryLift (OddUnitaryIndex ixE)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.LocalMatchingReduction₂
 open UnitaryBaseChange.LocalDoubleCosetMatching SymplecticTransfer AdelicSymplecticBasics LocalHarmonicAnalysis.Jac

@@ -2,7 +2,6 @@ import AnabelianGeometry.ReciprocityLaw.Layers.Examples
 import AnabelianGeometry.ProPReciprocityLaw.Eigenforms.SmoothCase.GeometricallyProPModels
 import AnabelianGeometry.ProPReciprocityLaw.PuncturedCurves.MaximalProPQuotient
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Punctured
 open Function

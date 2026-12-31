@@ -5,10 +5,8 @@ import AnabelianGeometry.Foundations.RigidGeometry.SubstitutionOnTerms.DiscSurje
 import AnabelianGeometry.Foundations.RigidGeometry.SubstitutionOnClasses.Main
 noncomputable section
 open Classical Filter Topology
-set_option linter.unusedSectionVars false
 namespace PadicSections.G.LocalCurveModels
 open PadicSections.B PadicSections.G.SectionDatumSenTheory
-section O6fG0
 
 theorem sum_mapDomain_sub_mapDomain {α M : Type} [AddCommGroup M] (s : α →₀ ℤ) (φ1 φ0 : α → α) (H : α → M) :
     (s.mapDomain φ1 - s.mapDomain φ0).sum (fun q m => m • H q) = s.sum (fun q m => m • (H (φ1 q) - H (φ0 q))) := by
@@ -32,7 +30,6 @@ theorem coeff_neg_eq_zero_of_polarCoeff_eq_zero {r : ℕ} {T K : Type} [NormedCo
   have hk : (((-n - 1).toNat : ℕ) : ℤ) = -n - 1 := Int.toNat_of_nonneg (by omega)
   rwa [hk, show -(-n - 1 + 1) = n by ring] at this
 
-end O6fG0
 
 section O6fG
 variable {l : ℕ} [Fact l.Prime] {k : FinitePadicSubfield l} {ρ : ℝ} {f r r' : ℕ} {R Ω κ : Type} [NormedCommRing R] [Field Ω] [Field κ]

@@ -12,7 +12,6 @@ theorem EigenspaceMatrixDatum.g_some (i : D.ι) : D.g (some i) = D.EigenspaceEqu
   have h := D.freeAlgebraEval_eq_conj (FreeAlgebra.ι F (some i))
   simpa [D1.evW, D1.evK, D1.eigenspaceGeneratorOverK] using h
 
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in
@@ -54,7 +53,6 @@ theorem EigenspaceMatrixDatum.det_eigenspaceMatrixAction (i : D.ι) : LinearMap.
       Matrix.toLin'_apply, Matrix.mulVec_mulVec, D.IntertwiningEquation, Matrix.mulVec_mulVec]
   rw [this, LinearEquiv.conj_apply, LinearMap.comp_assoc, LinearMap.det_conj, LinearMap.det_toLin']
 
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in

@@ -2,8 +2,6 @@ import ArtinConjecture.GaloisFields.AutomorphicForms.DistributionalDerivative.Co
 import ForMathlib.Compatibility.MemLp
 import ArtinConjecture.GaloisFields.AutomorphicForms.ApproximateIdentity.ProductInvariance
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open NumberField Complex Topology MeasureTheory Metric Filter
 open scoped ContDiff Classical
 noncomputable section

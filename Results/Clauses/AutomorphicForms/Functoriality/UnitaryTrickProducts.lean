@@ -4,7 +4,6 @@ import Results.Clauses.LieTheory.MaximalCompactSubgroups.HaarMean
 import Results.Clauses.GaloisRepresentations.SatoTateLaw.WeylCriterionMean
 import Results.Clauses.LieTheory.MaximalCompactSubgroups.SelfAdjointGroups
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open Matrix MeasureTheory

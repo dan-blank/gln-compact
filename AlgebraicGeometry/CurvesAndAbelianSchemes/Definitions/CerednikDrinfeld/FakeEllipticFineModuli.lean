@@ -1,6 +1,5 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CerednikDrinfeld.FakeEllipticExtraLevel
 
-set_option autoImplicit false
 
 noncomputable section
 

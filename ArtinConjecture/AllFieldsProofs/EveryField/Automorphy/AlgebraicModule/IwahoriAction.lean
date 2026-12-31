@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.EveryField.Analysis.WeightCharacter.Basic
 import ArtinConjecture.AllFields.EveryField.Analysis.TestComplex.LocalModules
 import ArtinConjecture.AllFields.EveryField.Analysis.IwahoriHecke.Action
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 open scoped Classical

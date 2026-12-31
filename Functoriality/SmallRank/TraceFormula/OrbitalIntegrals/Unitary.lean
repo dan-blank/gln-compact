@@ -5,8 +5,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.UnitaryOrbitalIntegral
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {𝔅 : Type} [Ring 𝔅] [Algebra E 𝔅] [StarRing 𝔅]

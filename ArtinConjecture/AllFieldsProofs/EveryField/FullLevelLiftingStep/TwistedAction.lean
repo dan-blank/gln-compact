@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.EveryField.FullLevelLiftingStep.DiscreteL
 import ArtinConjecture.AllFieldsProofs.EveryField.FullLevelLiftingStep.ResidualTrivialityInertia
 import ArtinConjecture.AllFieldsProofs.EveryField.FullLevelLiftingStep.TrivialAction
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 namespace ArtinAllFieldsProofs.OrderLiftingStep

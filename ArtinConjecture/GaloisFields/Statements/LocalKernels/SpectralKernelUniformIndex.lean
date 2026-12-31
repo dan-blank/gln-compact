@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.Statements.LocalKernels.SizedKernels
 set_option autoImplicit false
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace ArtinGalois.AutomorphicHeckeAnalysis.L13

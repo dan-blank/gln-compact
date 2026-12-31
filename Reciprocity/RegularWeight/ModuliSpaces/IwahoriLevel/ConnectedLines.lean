@@ -11,8 +11,6 @@ import Functoriality.SmallRank.ModuliSpaces.UnitaryShimuraHecke.HeckeMaps
 import Reciprocity.RegularWeight.ModuliSpaces.IwahoriLevel.TwistedReductionFrobenius
 import Reciprocity.RegularWeight.AbelianVarieties.IsogenyKernels.KernelSpecialisation
 section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup NumberField IsDedekindDomain Matrix
@@ -122,8 +120,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup NumberField IsDedekindDomain IsLocalRing
 open scoped Classical
 noncomputable section
@@ -239,9 +235,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.style.haveILetI false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup NumberField IsDedekindDomain IsLocalRing
 open scoped Classical
 noncomputable section
@@ -363,8 +356,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup NumberField IsDedekindDomain IsLocalRing
 open scoped Classical
 noncomputable section
@@ -497,7 +488,6 @@ end ReciprocityAssembly
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 namespace ReciprocityAssembly
@@ -509,8 +499,6 @@ theorem famMatW : FamMatW := famMatW_of torSec
 end ReciprocityAssembly
 end
 section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open IwahoriModel (Rank)
 open UnitaryShimuraModels UnitaryShimuraModels.AbS NumberField
 open scoped Classical TensorProduct
@@ -621,8 +609,6 @@ end ReciprocityAssembly.TorsionPointsEquiv
 end
 end
 section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open IwahoriModel (Rank)
 open UnitaryShimuraModels UnitaryShimuraModels.AbS NumberField
 open scoped Classical TensorProduct

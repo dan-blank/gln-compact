@@ -3,7 +3,6 @@ import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.PeriodBound.SmallTransports
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.PeriodBound.SmallTransports.PeriodMap
 import AnabelianGeometry.ProPReciprocityLaw.Family.Varieties.Disc
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Two.SmallDisc.Flow

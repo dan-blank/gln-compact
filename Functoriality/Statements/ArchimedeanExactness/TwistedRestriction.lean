@@ -5,7 +5,6 @@ import Functoriality.SmallRank.LFunctions.RankinSelberg.SeparatingWeights
 import Functoriality.SmallRank.ClassFieldTheory.HeckeCharacters.Parameters
 open NumberField Complex Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArchimedeanWeilGroup.TwistedRestrictionIdentity
 open AutomorphicRepresentationsGL hiding WBC
@@ -43,7 +42,6 @@ theorem small3 {X : ComplexParameter₄} (s : ∀ a ∈ X, |a.2.re| < 1 / 2) : �
   obtain ⟨x, hx, rfl⟩ := Multiset.mem_map.1 m
   exact s x hx
 section
-set_option linter.unusedSectionVars false
 variable {F K : Fld} [NumberField F] [NumberField K]
 theorem tensorRealParameter_weilInduction (h5 : W5) (X : RealParameter₃) (c : ℤ × ℂ) : tensorRealParameter₂ X (weilInductionComplexReal {c}) = weilInductionComplexReal (tensorComplexParameter₂ (restrictRealParameterToComplex X) {c}) := by
   have a := h5.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 {c} X

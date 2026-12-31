@@ -7,8 +7,6 @@ import Reciprocity.RegularWeight.HeckeAlgebras.Satake.RamificationBound
 import Functoriality.SmallRank.AutomorphicForms.DefiniteUnitaryGroups.EmbeddingsAndPlaces
 section
 open NumberField Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.CuspidalTypeStatements
 open AdelicSymplecticBasics (Pl Fv)
@@ -43,8 +41,6 @@ end
 end
 section
 open NumberField Matrix WithZero
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.PrincipalCongruenceOpen
 open AdelicSymplecticBasics (Pl Fv)
@@ -106,8 +102,6 @@ end
 end
 section
 open NumberField Matrix WithZero
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.RadicalGroupNormality
 open AdelicSymplecticBasics (Pl Fv)
@@ -168,8 +162,6 @@ end
 end
 section
 open NumberField Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.SiegelLeviUnipotent
 open AdelicSymplecticBasics (Pl Fv)
@@ -245,8 +237,6 @@ end
 end
 section
 open NumberField Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.CuspidalTypeGroup
 open AdelicSymplecticBasics (Pl Fv)
@@ -276,8 +266,6 @@ end
 end
 section
 open NumberField Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.CuspidalTypeCharacter
 open AdelicSymplecticBasics (Pl Fv)
@@ -325,8 +313,6 @@ section
 open scoped NumberField
 open NumberField
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace PrincipalCongruenceIndex
@@ -407,8 +393,6 @@ section
 open NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphyLiftingStatement (Ql Ol)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.ValuationExtensionNorm
 variable {E : Type} [Field E] [NumberField E]

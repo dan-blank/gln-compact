@@ -1,7 +1,6 @@
 import Mathlib
 import ZilberPink.Siegel.SiegelMethodStatements
 import ZilberPink.Siegel.WeaklySpecial.RootsOfUnityInterpolation
-set_option autoImplicit false
 
 namespace SiegelZilberPink
 

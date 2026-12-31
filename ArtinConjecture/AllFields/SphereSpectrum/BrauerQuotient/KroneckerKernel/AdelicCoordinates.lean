@@ -5,7 +5,6 @@ import ArtinConjecture.AllFields.Complexes.KroneckerClass.Basic.Action
 import ArtinConjecture.AllFields.Complexes.KroneckerClass.Basic.Distributions
 noncomputable section
 open Function Matrix
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.SphereSpectrum.BrauerQuotient.K
 open Kron Ch ArtinAllFields.Cx
 variable {p N d : ℕ} {E K L J G : Type} [Field E] [NumberField E] [Field K] [NumberField K] [Field L] [NumberField L] [Algebra E K] [Fintype J]

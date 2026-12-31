@@ -1,6 +1,5 @@
 import Mathlib
 import ZilberPink.Siegel.LieAlgebraStatements
-set_option autoImplicit false
 
 namespace SiegelZilberPink
 

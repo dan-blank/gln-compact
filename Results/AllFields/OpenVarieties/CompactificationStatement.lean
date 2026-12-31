@@ -1,6 +1,5 @@
 import Results.AllFields.OpenVarieties.Statement
 
-set_option autoImplicit false
 
 open NumberField AlgebraicGeometry CategoryTheory
 

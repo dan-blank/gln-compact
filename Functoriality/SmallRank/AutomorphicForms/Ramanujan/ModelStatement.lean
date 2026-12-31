@@ -36,7 +36,6 @@ end
 section
 open NumberField Polynomial Matrix
 open scoped Classical
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace CyclicBaseChange
@@ -145,7 +144,6 @@ end
 section
 open NumberField IsDedekindDomain MeasureTheory Matrix Complex Filter Topology
 open scoped Classical ComplexConjugate ENNReal
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace CyclicBaseChange
@@ -208,7 +206,6 @@ end
 section
 open NumberField IsDedekindDomain MeasureTheory Matrix Complex Filter Topology
 open scoped Classical ComplexConjugate ENNReal
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace CyclicBaseChange

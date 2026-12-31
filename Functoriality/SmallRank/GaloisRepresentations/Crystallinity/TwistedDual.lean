@@ -17,8 +17,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Crystallinity.TwistedDualForm
 theorem tw_val {m : ℕ} {A : Type} [CommRing A] (R : Rep m A) (θ : G → Aˣ) (g : G) :
@@ -108,8 +106,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Crystallinity.TwistedDualForm
 variable {k : Fld} [NumberField k] [IsCMField k] {N p : ℕ} [Fact p.Prime] {ι : Ql p ≃+* ℂ}

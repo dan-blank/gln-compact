@@ -247,7 +247,6 @@ theorem ChangeOfWeight.pathPropagationExists_holds : ChangeOfWeight.T.PathPropag
 end
 
 end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -285,7 +284,6 @@ theorem dResHolds : ChangeOfWeight.T.DeltaFunctorRestrictScalars₂ := by
   rfl
 
 end ChangeOfWeight
-end
 end
 section
 

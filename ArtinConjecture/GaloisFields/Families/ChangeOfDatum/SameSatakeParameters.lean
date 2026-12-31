@@ -5,7 +5,6 @@ import ArtinConjecture.GaloisFields.Families.SimplePoints.UniquePointOfForm
 import ArtinConjecture.GaloisFields.Families.LevelSubgroups.OpenCompact
 
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open NumberField IsDedekindDomain Filter Polynomial
 open scoped Classical
 open DworkFamily.St (Fld Qb Zb Ql AbsGaloisRat)

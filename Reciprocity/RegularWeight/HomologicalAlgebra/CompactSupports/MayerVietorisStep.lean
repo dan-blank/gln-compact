@@ -5,7 +5,6 @@ import Functoriality.SmallRank.Topology.AlexanderSpanier.EquivariantSection
 section
 open Topology Filter CategoryTheory Limits
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.QuotientRepMayerVietoris
 open IntegralDuality.Top
@@ -119,7 +118,6 @@ end
 section
 open Topology Filter CategoryTheory
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.OpenSupportedCocycles
 open IntegralDuality.Top
@@ -217,7 +215,6 @@ end
 section
 open Topology Filter CategoryTheory
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.SmallOpenAcyclic
 open IntegralDuality.Top
@@ -321,7 +318,6 @@ end
 section
 open Topology Filter CategoryTheory
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.SmallOpenInjectivity
 open IntegralDuality.Top
@@ -436,7 +432,6 @@ end
 section
 open Topology Filter CategoryTheory
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.CutoffSplitting
 open IntegralDuality.Top
@@ -559,7 +554,6 @@ end
 section
 open Topology Filter CategoryTheory Limits
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.CompactCocyclesAcyclic
 open IntegralDuality.Top
@@ -634,7 +628,6 @@ end IntegralDuality.CompactCocyclesAcyclic
 
 open Topology Filter CategoryTheory Limits
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.CompactCocyclesAcyclic
 open IntegralDuality.Top
@@ -731,7 +724,6 @@ end
 end
 section
 open Topology Filter CategoryTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.Top
 open IntegralDuality.AveragingCompactCochains IntegralDuality.CompactCochainsAcyclic IntegralDuality.CompactCocyclesAcyclic

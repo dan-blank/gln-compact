@@ -1,7 +1,6 @@
 import Results.Clauses.AutomorphicForms.CuspFormCorrespondence.Statement
 import Results.Clauses.LFunctions.DualFunctionalEquation.Statement
 
-set_option autoImplicit false
 
 open NumberField Filter Complex
 open scoped Classical ComplexConjugate

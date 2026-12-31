@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.Statements.BaseChange.Globalization
 import ArtinConjecture.GaloisFields.GaloisRepresentations.InducedTrace.Main
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open NumberField Polynomial
 open scoped IntermediateField
 set_option backward.isDefEq.respectTransparency false

@@ -8,7 +8,6 @@ import ArtinConjecture.GaloisFields.Assembly.MainTheorems.LocalComponentUniquene
 import ArtinConjecture.GaloisFields.Assembly.MainTheorems.SatakeReciprocity
 import ArtinConjecture.SolubleLayers.AutomorphicForms.Chebotarev.ClassicalStatements
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 open scoped NumberField
 open NumberField DworkFamily.St
 noncomputable section

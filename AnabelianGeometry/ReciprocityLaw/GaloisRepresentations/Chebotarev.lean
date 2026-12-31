@@ -2,7 +2,6 @@ import AnabelianGeometry.ReciprocityLaw.GaloisRepresentations.FrobeniusDense
 import AnabelianGeometry.ReciprocityLaw.GaloisRepresentations.PrimeSums
 import AnabelianGeometry.ReciprocityLaw.GaloisRepresentations.JordanHolder
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Galois

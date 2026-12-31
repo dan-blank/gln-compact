@@ -1,6 +1,5 @@
 import AnabelianGeometry.ProPReciprocityLaw.Bound.Approximate.Liouville
 
-set_option autoImplicit false
 
 open Filter MvPolynomial
 

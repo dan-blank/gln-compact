@@ -4,7 +4,6 @@ import Results.AllFields.AdelicFamilies.HeckeOperators
 import Results.AllFields.EigenvalueQuarter.Main
 import Results.AllFields.ArchimedeanWeights.MultiplicityOneStatement
 
-set_option autoImplicit false
 
 open NumberField IsDedekindDomain Filter Matrix
 open Matrix.GeneralLinearGroup (upperRightHom)

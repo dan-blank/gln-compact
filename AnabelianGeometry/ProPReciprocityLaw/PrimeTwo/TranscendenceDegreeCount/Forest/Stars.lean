@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Count.Forest.Stars
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.TateModule.GaloisRepresentationOnParts
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.TateModule.IndependenceOfEll
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Two.Count.Forest
 open Filter Function ProP.Count

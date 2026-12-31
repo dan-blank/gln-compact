@@ -11,8 +11,6 @@ open SpectralPoints (Bits)
 open W (F)
 open Comp (Lit nv vn nv_vn_of_lt_two_pow nv_lt_two_pow binaryValue_injective binaryValue_eq_sum)
 open Fintype (card)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 
 lemma toLex_lt_toLex_iff {α β : Type} [LT α] [LT β] (a a' : α) (b b' : β) :

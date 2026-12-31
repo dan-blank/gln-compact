@@ -5,7 +5,6 @@ import Functoriality.Statements.AutomorphicForms.IsobaricSums.Defs
 section
 open NumberField Matrix Set Topology
 open scoped Classical Matrix.Norms.Operator ContDiff
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace IsobaricSumTheory.SmoothKFiniteClosure
@@ -190,7 +189,6 @@ end
 section
 open NumberField Matrix Set Topology
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace IsobaricSumTheory
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk

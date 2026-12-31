@@ -1,7 +1,6 @@
 import ArtinConjecture.SolubleLayers.LinearMethod.Purity.LeadingForms.Defs
 import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryRing.TorusIdentityTheorem
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinSoluble.L.Purity₂.PurityLeadingForms
 open Filter Topology Chars
 open Crys (Lead)

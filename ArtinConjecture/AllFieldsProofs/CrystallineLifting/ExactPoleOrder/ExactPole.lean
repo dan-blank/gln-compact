@@ -1,8 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.CrystallineLifting.ExactPoleOrder.TopExteriorPower
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 open scoped TensorProduct Matrix
 open ArtinAllFields.EF ArtinAllFields.EF.EveryFieldAutomorphy ArtinSoluble ArtinSoluble.L PadicHodge

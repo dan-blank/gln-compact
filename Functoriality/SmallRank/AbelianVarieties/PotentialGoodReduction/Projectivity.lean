@@ -8,7 +8,6 @@ import Functoriality.SmallRank.AbelianVarieties.PotentialGoodReduction.AbelianQu
 section
 set_option backward.isDefEq.respectTransparency.types false
 set_option maxHeartbeats 1000000
-set_option linter.style.haveILetI false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 open IsLocalRing NumberField
 noncomputable section
@@ -178,8 +177,6 @@ theorem shProjE (h : GoodRedE) : ShProjE := by
 end Crystallinity
 end
 end
-section
 namespace Crystallinity
 theorem shProj : ShProjE := shProjE (goodRedE etaleIsogeny_auxiliary_statement nerTan (sPp etKer tanLift cnt))
 end Crystallinity
-end

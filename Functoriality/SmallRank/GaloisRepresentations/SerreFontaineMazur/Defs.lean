@@ -188,8 +188,6 @@ def dl (i : ZMod l →+* kl l) (r : Rep 2 (ZMod l)) : Rep 2 (kl l) := fun g => M
   ⟨((r g)⁻¹.val)ᵀ, (r g).valᵀ, by rw [← Matrix.transpose_mul]; simp, by rw [← Matrix.transpose_mul]; simp⟩
 def Uni (K : Fld) (P : Ideal Zb) (σ : Rep 2 (Ol l)) : Prop := ∀ g ∈ Ine P ⊓ Gal K, ((σ g).val - 1) ^ 2 = 0
 namespace T
-set_option linter.unusedVariables false
-set_option linter.dupNamespace false
 def All (p : ∀ (l : ℕ) [Fact l.Prime] (E : Cf l), Fld → Finset (Ideal Zb) → Rep 2 (kl l) → Prop) : Prop :=
   ∀ (l : ℕ) [Fact l.Prime] (E : Cf l) F T ρb, ResidualDeformationData F T E ρb → p l E F T ρb
 def Glob : Prop := All fun _ _ E F T ρb => ∃ (C : CompleteNoetherianLocalAlgebra E) (r : _) (γ : _), IsFr F T ρb C r γ

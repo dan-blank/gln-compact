@@ -3,7 +3,6 @@ import GaussianModel.ArthurParameters.BaseChange.KatoIdentity.OrbitMeans
 import GaussianModel.ArthurParameters.Spectrum.Induction.LocalParabolic
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArthurParameters.Change.KatoIdentity
 open NumberField Matrix Filter Topology Chevalley IsDedekindDomain.HeightOneSpectrum

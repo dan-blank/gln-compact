@@ -4,7 +4,6 @@ import ArtinConjecture.GaloisFields.HeckeAlgebras.SphericalCommutativity.GlobalR
 import ArtinConjecture.GaloisFields.Families.ComparisonMap.HeckeOperators
 set_option autoImplicit false
 set_option maxHeartbeats 800000
-set_option linter.unusedSectionVars false
 open CategoryTheory Matrix NumberField
 open scoped Classical
 noncomputable section

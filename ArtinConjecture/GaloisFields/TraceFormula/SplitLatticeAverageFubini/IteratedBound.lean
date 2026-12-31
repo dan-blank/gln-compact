@@ -5,7 +5,6 @@ open MeasureTheory Matrix Filter Topology
 open scoped ENNReal NNReal
 noncomputable section
 namespace ArtinGaloisProofs.SplitLatticeFubini
-set_option linter.unusedSectionVars false
 
 attribute [local instance 2000] LocalCorrespondence.LF.instMeasurableSpaceSubtypeGeneralLinearGroupFinAdicCompletionRingOfIntegersFVMemSubgroupKO
 local instance instBorelSpaceSubtypeGeneralLinearGroupFinAdicCompletionRingOfIntegersFVMemSubgroupKO {x : LocalCorrespondence.LF} {m : ℕ} : BorelSpace (RamanujanSelberg.KO x.v m) := ⟨rfl⟩

@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.GaloisRepresentations.LiftingRings.FlagStatement
 import Functoriality.SmallRank.GaloisRepresentations.ImprimitiveImage.Arithmetic
 import Functoriality.SmallRank.GaloisRepresentations.LiftingRings.FrobeniusReciprocity
-section
 
 namespace LiftingRingComputation
 
@@ -169,8 +168,6 @@ theorem exists_gens {R : Type u} [CommRing R] [IsLocalRing R] [Algebra E R] (x :
     exact funext (Fintype.linearIndependent_iff.1 e.linearIndependent c this)
 
 end LiftingRingComputation
-end
-section
 
 namespace LiftingRingComputation
 
@@ -258,8 +255,6 @@ theorem Upper.inv {g : GL (Fin m) A} (h : Upper g.val) : Upper (g⁻¹).val := b
 end Up
 
 end LiftingRingComputation
-end
-section
 
 namespace LiftingRingComputation
 
@@ -341,8 +336,6 @@ theorem iwasawa {O E : Type u} [CommRing O] [IsDomain O] [ValuationRing O] [Fiel
   exact ⟨k⁻¹, fun i j hij => by simpa using hk i j j.2 hij⟩
 
 end LiftingRingComputation
-end
-section
 
 namespace LiftingRingComputation
 
@@ -362,8 +355,6 @@ theorem W.conj [Module.Finite E B] {T : G → Matrix (Fin m) (Fin m) B}
   exact W.sum _ fun k => (W.sum _ fun l => (W.const _).mul (h l k)).mul (W.const _)
 
 end LiftingRingComputation
-end
-section
 
 namespace LiftingRingComputation
 
@@ -387,8 +378,6 @@ theorem IsPt.push {O A B : Type u} [CommRing O] [CommRing A] [CommRing B] [Algeb
 variable [TopologicalSpace G] [IsTopologicalGroup G]
 
 end LiftingRingComputation
-end
-section
 
 namespace LiftingRingComputation
 
@@ -525,4 +514,3 @@ theorem SameFlag.map {A B : Type u} [CommRing A] [CommRing B] (φ : A →+* B) {
   exact (congrArg φ (h i j hij)).trans (map_zero φ)
 
 end LiftingRingComputation
-end

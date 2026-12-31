@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.ClassFieldTheory.AlgebraicHeckeCharacters
 import ArtinConjecture.SolubleLayers.AutomorphicForms.LocalFactors.Dual
 import ArtinConjecture.SolubleLayers.ZetaCocycles.Twists
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open Polynomial Filter
 

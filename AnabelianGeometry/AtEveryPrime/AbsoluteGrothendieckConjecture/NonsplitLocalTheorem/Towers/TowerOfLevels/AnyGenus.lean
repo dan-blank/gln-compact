@@ -1,7 +1,6 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Towers.TowerOfLevels.AnyGenus
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Towers.ClassChains.ClassFromTower
 
-section
 
 namespace AbsoluteGrothendieck.CrossedProductExtension.LevelTower
 variable (p : ℕ) [Fact p.Prime]
@@ -10,4 +9,3 @@ theorem visibleClassFromTower_holds₁₃_atEveryPrime (hI : InAtEveryPrime p) :
 
 end AbsoluteGrothendieck.CrossedProductExtension.LevelTower
 
-end

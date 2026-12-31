@@ -3,7 +3,6 @@ import Results.Clauses.EtaleCohomology.SmoothProper.UnramifiedPlaces
 import Results.Clauses.EtaleCohomology.SmoothProper.ProperBaseChange
 import Results.Clauses.Schemes.Modifications.ProjectiveSpaceComparison
 
-set_option autoImplicit false
 
 namespace MainClauses.ArithmeticGeometry.Proper
 

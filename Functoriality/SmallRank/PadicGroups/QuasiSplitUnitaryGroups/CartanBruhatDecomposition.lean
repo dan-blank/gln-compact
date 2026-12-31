@@ -7,8 +7,6 @@ import Functoriality.SmallRank.PadicGroups.JacquetModules.Admissibility
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
 open scoped Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift.Wh
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -170,8 +168,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
 open scoped Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift.Wh
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -354,8 +350,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
 open scoped Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift.Wh
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -484,8 +478,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift
 open AdelicSymplecticBasics (Pl Fv toV)

@@ -2,7 +2,6 @@ import Functoriality.SmallRank.Statements.Functoriality.ArtinAutomorphy
 import Reciprocity.LocalLanglands.GodementJacquet.TensorCharacter
 import Reciprocity.AllWeights.GaloisRepresentations.FrobeniusSemisimplicity.SemisimpleMatrices
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open Matrix Polynomial

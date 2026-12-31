@@ -1,12 +1,10 @@
 import ArtinConjecture.GaloisFields.AutomorphicForms.DistributionalDerivative.ContinuousDerivative
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField Complex Topology MeasureTheory
 open scoped Classical
 noncomputable section
 namespace ArtinGaloisProofs.OneParameterDerivative
 open ArtinGalois.Aut ArtinGalois.Pair ArtinGalois.Par ArtinGalois.AutomorphicAnalyticInputs ArtinGalois.AdelicMeasuresSpectralDensities
-set_option linter.unusedSectionVars false
 variable {k : Type} [Field k] [NumberField k] [IsTotallyComplex k] {r : ℕ}
 def iInf : InfiniteAdeleRing k →ₙ+* RamanujanSelberg.Ad k :=
   { toFun := fun x => (x, 0)

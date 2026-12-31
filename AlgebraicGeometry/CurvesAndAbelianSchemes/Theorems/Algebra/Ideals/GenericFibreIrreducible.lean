@@ -1,10 +1,8 @@
 import ForMathlib.Compatibility.Statements
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.DimensionTheory.KrullHeightDimensionFormula
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.FinitelyGenerated.IrreducibleHypersurfaceModel
-section
 namespace FermatProofs.S_MvPolynomial_exists_ne_zero_and_forall_irreducible_map_of_irreducible_map_algebraicClosure
 
-set_option autoImplicit false
 
 open MvPolynomial
 
@@ -292,7 +290,6 @@ lemma bdd_of_dvd {E : Type w} [Field E] {φ : R →+* E} {F : MvPolynomial σ R}
 
 end Main
 
-section Final
 
 set_option backward.isDefEq.respectTransparency false in
 
@@ -376,7 +373,6 @@ theorem bertiniNoether {R : Type u} [CommRing R] [IsDomain R] [Finite σ]
   rw [← RingHom.comp_apply, hψC] at this
   exact hφ₂ _ _ this
 
-end Final
 
 end BertiniNoetherIrreducibility
 p2m_reactivate "FermatProofs.S_MvPolynomial_exists_ne_zero_and_forall_irreducible_map_of_irreducible_map_algebraicClosure.BertiniNoetherIrreducibility"
@@ -391,10 +387,8 @@ theorem solution
   BertiniNoetherIrreducibility.bertiniNoether F hF
 end S_MvPolynomial_exists_ne_zero_and_forall_irreducible_map_of_irreducible_map_algebraicClosure
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u v w
 
@@ -404,10 +398,8 @@ theorem MvPolynomial.exists_ne_zero_and_forall_irreducible_map_of_irreducible_ma
     ∃ c : R, c ≠ 0 ∧ ∀ (E : Type w) [Field E] (φ : R →+* E), φ c ≠ 0 →
       Irreducible (MvPolynomial.map φ F) := by p2m_exact_reverting @_root_.FermatProofs.S_MvPolynomial_exists_ne_zero_and_forall_irreducible_map_of_irreducible_map_algebraicClosure.solution
 end
-section
 namespace FermatProofs.S_Ideal_natCast_le_ringKrullDim_quotient_of_mem_minimalPrimes_map_of_algebraicIndependent
 
-set_option autoImplicit false
 
 universe u v w
 
@@ -760,10 +752,8 @@ theorem solution
   FibreDimensionBound.main k z hz r hr hint p hrp Q hQ
 end S_Ideal_natCast_le_ringKrullDim_quotient_of_mem_minimalPrimes_map_of_algebraicIndependent
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u v w
 
@@ -777,10 +767,8 @@ theorem Ideal.natCast_le_ringKrullDim_quotient_of_mem_minimalPrimes_map_of_algeb
     (Q : Ideal C) (hQ : Q ∈ (p.map (algebraMap R C)).minimalPrimes) :
     (d : WithBot ℕ∞) ≤ ringKrullDim (C ⧸ Q) := by p2m_exact_reverting @_root_.FermatProofs.S_Ideal_natCast_le_ringKrullDim_quotient_of_mem_minimalPrimes_map_of_algebraicIndependent.solution
 end
-section
 namespace FermatProofs.S_Ideal_exists_ne_zero_and_forall_isMaximal_radical_map_isPrime
 
-set_option autoImplicit false
 
 universe u v w
 
@@ -880,7 +868,6 @@ lemma aeval_optionEquivLeft_symm {C : Type*} [CommRing C] [Algebra R C] {d : ℕ
 
 end OptionEquiv
 
-section General
 
 theorem ringKrullDim_le_of_isIntegral {B S : Type*} [CommRing B] [CommRing S] (f : B →+* S)
     (hf : f.IsIntegral) : ringKrullDim S ≤ ringKrullDim B := by
@@ -926,7 +913,6 @@ theorem comap_mem_minimalPrimes {C : Type*} [CommRing C] (I : Ideal C) {Qb : Ide
     rwa [Ideal.comap_map_of_surjective _ Ideal.Quotient.mk_surjective, ← RingHom.ker_eq_comap_bot,
       sup_eq_left.mpr hker] at h3
 
-end General
 
 section Main
 
@@ -1261,10 +1247,8 @@ theorem solution
   GenericIrreducibilityAffine.main k hgi
 end S_Ideal_exists_ne_zero_and_forall_isMaximal_radical_map_isPrime
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u v w
 

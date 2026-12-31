@@ -11,7 +11,6 @@ open IsDedekindDomain NumberField AutomorphyLiftingStatement CharactersWithLocal
 open AutomorphicComparison (Rp)
 open WeilDeligneTheory (Mat Pt)
 
-set_option linter.unusedSectionVars false
 namespace DefiniteUnitaryGroup
 open WeilDeligneTheory
 variable {W : Type} [Group W] {n : ℕ}
@@ -50,7 +49,6 @@ open IsDedekindDomain NumberField AutomorphyLiftingStatement CharactersWithLocal
 open AutomorphicComparison (Rp)
 open WeilDeligneTheory (Mat Pt)
 
-set_option linter.unusedSectionVars false
 namespace DefiniteUnitaryGroup
 open WeilDeligneTheory AutomorphicRepresentationsGL
 theorem sum_reidx {M : Type} [AddCommMonoid M] {n c : ℕ} (hn : 0 < n) (hc : c.Coprime n) (a : ℕ) (f : ℕ → M)

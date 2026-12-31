@@ -8,8 +8,6 @@ import Functoriality.SmallRank.RealGroups.LanglandsClassification.Main
 section
 open scoped NumberField Matrix Topology Classical ENNReal NNReal InnerProductSpace
 open NumberField MeasureTheory Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.ConjSelfDualComponents
 open SimpleTraceFormula LocalHarmonicAnalysis SymplecticTransfer SimpleTraceFormula.GlobalJacquetLanglandsLemmas
@@ -91,8 +89,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (Cusp)
 open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.ConjSelfDualComponents
 open SimpleTraceFormula LocalHarmonicAnalysis SymplecticTransfer SimpleTraceFormula.GlobalJacquetLanglandsLemmas
@@ -191,8 +187,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (Cusp)
 open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.ConjSelfDualComponents
 open SimpleTraceFormula LocalHarmonicAnalysis SymplecticTransfer SimpleTraceFormula.GlobalJacquetLanglandsLemmas

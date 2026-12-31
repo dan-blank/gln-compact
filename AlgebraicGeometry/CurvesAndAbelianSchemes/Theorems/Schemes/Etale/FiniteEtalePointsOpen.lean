@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_exists_opens_coe_eq_singleton_and_isIso_iota_comp_of_isFinite_of_etale
 
-set_option autoImplicit false
 
 universe u
 
@@ -114,10 +112,8 @@ theorem solution
     exact (RingEquiv.ofBijective Ψ.hom hbij).toCommRingCatIso.isIso_hom
 end S_AlgebraicGeometry_exists_opens_coe_eq_singleton_and_isIso_iota_comp_of_isFinite_of_etale
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

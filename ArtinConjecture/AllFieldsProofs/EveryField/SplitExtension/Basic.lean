@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EveryField.Automorphy.EigenvarietyDefs
 import ArtinConjecture.AllFields.EveryField.Automorphy.RealTowers
 import ArtinConjecture.AllFields.EveryField.BaseField
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.SplitExtensionConditions
 open ArtinSoluble ArtinSoluble.L ArtinAllFields ArtinAllFields.EF ArtinAllFields.Gal

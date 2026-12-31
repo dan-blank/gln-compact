@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFields.EveryField.Operators.ConstantTermRatio.CentralAction
 import ArtinConjecture.AllFieldsProofs.Operators.KappaUniqueness.CongruenceSubgroups
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical
 open Matrix Filter Topology Function IsLocalRing

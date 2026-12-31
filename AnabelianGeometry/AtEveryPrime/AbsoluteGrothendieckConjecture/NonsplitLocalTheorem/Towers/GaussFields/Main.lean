@@ -1,7 +1,6 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Towers.GaussFields.Main
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Towers.GaussFields.InertiaRestriction
 
-section
 
 namespace AbsoluteGrothendieck.CrossedProductExtension.W71
 open AbsoluteGrothendieck.CrossedProductExtension.L0
@@ -11,4 +10,3 @@ theorem w71_Ex_atEveryPrime : GaussPointExistence₃AtEveryPrime p := Ex.ex_main
 
 end AbsoluteGrothendieck.CrossedProductExtension.W71
 
-end

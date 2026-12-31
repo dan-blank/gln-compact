@@ -2,7 +2,6 @@ import Results.Clauses.Motives.Chow.Defs
 import Results.Clauses.Motives.ChowGeometry.SchemeDimension
 import Reciprocity.AllWeights.Schemes.Bertini.ProjectiveSpace
 
-set_option autoImplicit false
 
 open AlgebraicGeometry CategoryTheory ReciprocityAllWeights.EtaleCohomologyOfVarieties
 

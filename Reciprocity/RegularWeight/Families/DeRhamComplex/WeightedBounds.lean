@@ -1,7 +1,6 @@
 import Reciprocity.RegularWeight.Statements.WeightChange.WeightedSubstitution
 import Reciprocity.RegularWeight.RigidGeometry.TateSeries.Derivatives
 import Reciprocity.RegularWeight.Families.DeRhamComplex.CartanHomotopy
-section
 
 noncomputable section
 namespace PhiModuleTheory.O.OffsetWeightedBounds
@@ -87,8 +86,6 @@ end
 
 end PhiModuleTheory.O.OffsetWeightedBounds
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O.OffsetWeightedBounds
@@ -163,8 +160,6 @@ end
 
 end PhiModuleTheory.O.OffsetWeightedBounds
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O.OffsetWeightedBounds
@@ -272,8 +267,6 @@ end
 
 end PhiModuleTheory.O.OffsetWeightedBounds
 end
-end
-section
 
 namespace PhiModuleTheory.O.BasisFormRows
 open ChangeOfWeight.TateRestrictedSeries ChangeOfWeight.NullFamilyForms ChangeOfWeight.RestrictedSeriesDerivative
@@ -413,8 +406,6 @@ theorem basisRestrictedForm_mem (l : ι →₀ ℕ) (K K' : Finset ι) : basisRe
 end
 
 end PhiModuleTheory.O.BasisFormRows
-end
-section
 
 namespace PhiModuleTheory.O.BasisFormRows
 open ChangeOfWeight.TateRestrictedSeries ChangeOfWeight.NullFamilyForms ChangeOfWeight.RestrictedSeriesDerivative
@@ -536,8 +527,6 @@ theorem pullback_affine_chart (ϖ : B) (k₀ : ι → B) (M' : ι → ι → B) 
 end
 
 end PhiModuleTheory.O.BasisFormRows
-end
-section
 
 namespace PhiModuleTheory.O.BasisFormRows
 open ChangeOfWeight.TateRestrictedSeries ChangeOfWeight.NullFamilyForms ChangeOfWeight.RestrictedSeriesDerivative
@@ -700,8 +689,6 @@ theorem homotopy_mul_deRhamMatrix (tgt : C → C) (Rm : Matrix β β B) (affM : 
 end
 
 end PhiModuleTheory.O.BasisFormRows
-end
-section
 
 namespace PhiModuleTheory.O.BasisFormRows
 open ChangeOfWeight.TateRestrictedSeries ChangeOfWeight.NullFamilyForms ChangeOfWeight.RestrictedSeriesDerivative
@@ -842,4 +829,3 @@ theorem hom0 (tgt : C → C) (Rm : Matrix β β B) (affM : C → ι → Restrict
 end
 
 end PhiModuleTheory.O.BasisFormRows
-end

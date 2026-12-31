@@ -3,8 +3,6 @@ import Functoriality.SmallRank.AutomorphicForms.UnitarityOfLifts.WeakInduction
 import Functoriality.SmallRank.AutomorphicForms.TensorProduct.LocalFactorsOnClasses
 open NumberField Filter Polynomial
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace CyclicBaseChange

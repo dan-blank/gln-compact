@@ -9,7 +9,6 @@ import Functoriality.SmallRank.GaloisRepresentations.Automorphy.QuadraticDescent
 section
 open scoped TensorProduct Classical
 open Ideal PadicHodge PadicHodge.O
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalCoefficients.Gal
 variable {p : ℕ} [Fact p.Prime] {E : PadicCoeffField p} [FiniteDimensional ℚ_[p] E] {ϖ : OE E} {f : ℕ}
@@ -218,7 +217,6 @@ end
 section
 open scoped TensorProduct Classical
 open Ideal PadicHodge PadicHodge.O
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalCoefficients.Gal
 variable {p : ℕ} [Fact p.Prime] {E : PadicCoeffField p} [FiniteDimensional ℚ_[p] E] {ϖ : OE E} {f : ℕ}
@@ -410,7 +408,6 @@ end
 section
 open scoped TensorProduct Classical
 open Ideal PadicHodge PadicHodge.O
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalCoefficients.Gal
 theorem twist_abs {R T : Type} [CommRing R] [CommRing T] (β : R →+* T) (Φ : ℕ → R →+* R) (φ : ℕ → T →+* T)
@@ -570,7 +567,6 @@ end
 section
 open scoped NumberField Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory WeilDeligneTheory.F IsDedekindDomain PowerSeries WithZero ClassFieldsTheory ClassFieldsTheory.LT ClassFieldsTheory.LA Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalCoefficients.Gal
 variable {l : ℕ} [Fact l.Prime] {x : Pt} {j : Qb →+* Ql l} {e : x.K →+* Ql l} {p : O x}
@@ -707,7 +703,6 @@ section
 set_option backward.isDefEq.respectTransparency false
 open scoped NumberField Classical TensorProduct
 open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField IsDedekindDomain Filter Topology WeilDeligneTheory WeilDeligneTheory.F WeilDeligneTheory.R WeilDeligneTheory.A AutomorphicRepresentationsGL PadicHodge ClassFieldsTheory ClassFieldsTheory.LA
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalCoefficients.Gal
 variable {l : ℕ} [Fact l.Prime] {x : Pt} {j : Qb →+* Ql l} {e : x.K →+* Ql l}
@@ -848,7 +843,6 @@ section
 set_option backward.isDefEq.respectTransparency false
 open scoped NumberField Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField IsDedekindDomain Filter Topology WeilDeligneTheory WeilDeligneTheory.F WeilDeligneTheory.R WeilDeligneTheory.A AutomorphicRepresentationsGL Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalCoefficients.Det
 open AutomorphicRepresentationsGL.Loc SymplecticTransfer

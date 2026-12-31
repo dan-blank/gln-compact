@@ -5,7 +5,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.KrullDimension
 section
 open IsLocalRing
 open scoped TensorProduct
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryShimuraModels.SmoothnessCriterion
 
@@ -145,7 +144,6 @@ end
 section
 open IsLocalRing KaehlerDifferential
 open scoped TensorProduct
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryShimuraModels.SmoothnessCriterion
 
@@ -292,7 +290,6 @@ end
 section
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing
 open scoped TensorProduct
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryShimuraModels.SmoothnessCriterion
 
@@ -333,7 +330,6 @@ end
 section
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing
 open scoped TensorProduct
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryShimuraModels.SmoothnessCriterion
 
@@ -378,7 +374,6 @@ end
 section
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing
 open scoped TensorProduct
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryShimuraModels.SmoothnessCriterion
 
@@ -471,7 +466,6 @@ end
 end
 section
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryShimuraModels
 

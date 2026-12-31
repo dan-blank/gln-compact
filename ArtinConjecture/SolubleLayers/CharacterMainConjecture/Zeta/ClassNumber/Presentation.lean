@@ -4,7 +4,6 @@ noncomputable section
 namespace ArtinSoluble.C.Zeta.TateFactorsClassNumber
 open Z Filter Topology Function
 open PadicHodge (Γ Qp)
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [Fact p.Prime] {B : Base p} {K : LimitField p} {T : Set (Place p)} {T' : ℕ → Set QPlace}
   {F : ℕ → IntermediateField ℚ Qb} [∀ m, NumberField (F m)] (hF : IsFieldSeq K.toSubgroup fun m => grp (F m))
 variable {V I X : Type} [Fintype V] [Fintype I] [Finite X] {g : V → ℕ → GQ} {v : I → ℕ → QPlace}

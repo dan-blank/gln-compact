@@ -1,7 +1,6 @@
 import Results.Clauses.NumberFields.HasseWeilTransport.Defs
 import Results.Clauses.NumberFields.HasseWeilTransport.EntireHalfPlaneFactors
 
-set_option autoImplicit false
 
 open NumberField IsDedekindDomain Filter Topology Complex InfinitePlace
 open scoped Classical

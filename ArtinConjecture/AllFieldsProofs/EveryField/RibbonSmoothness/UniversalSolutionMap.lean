@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.EveryField.LocalAtP.ParallelSolutions.Points
 import ArtinConjecture.AllFields.EveryField.LocalAtP.ParallelSolutions.Operations
 import ArtinConjecture.AllFields.EveryField.RankInduction.Representability
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.SmoothnessBaseChangeDescent
 open ArtinAllFields.EF ArtinAllFields.EF.RankInduction₂ ArtinAllFields.EF.LocalAtP ArtinSoluble ArtinSoluble.CA

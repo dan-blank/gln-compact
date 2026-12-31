@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.Statements.MassFormula.ResidueIdentity
 import ArtinConjecture.GaloisFields.Statements.ConverseTheorem.AdmissibleTranslations
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField
 open scoped Classical
 noncomputable section

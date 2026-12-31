@@ -26,7 +26,6 @@ import Results.Clauses.IntegralRepresentations.Poles
 import Results.Clauses.IntegralRepresentations.CompletionUniqueness
 import Results.Clauses.IntegralRepresentations.FunctionalEquation
 
-set_option autoImplicit false
 
 namespace MainClauses.IntegralRep
 

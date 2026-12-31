@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_Subalgebra_fg_restrictScalars_and_le_of_fg
 
-set_option autoImplicit false
 
 universe u
 
@@ -23,10 +21,8 @@ theorem solution
     exact Algebra.adjoin_mono Set.subset_union_left
 end S_Subalgebra_fg_restrictScalars_and_le_of_fg
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

@@ -2,7 +2,6 @@ import AnabelianGeometry.ReciprocityLaw.Complements.WeilPairingDuality
 import AnabelianGeometry.ReciprocityLaw.Layers.Constants
 import AnabelianGeometry.ReciprocityLaw.LObject.BranchCycle
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Strong.LocalCurve

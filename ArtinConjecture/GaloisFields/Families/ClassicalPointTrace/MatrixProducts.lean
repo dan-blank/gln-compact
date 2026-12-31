@@ -2,8 +2,6 @@ import ArtinConjecture.GaloisFields.Families.ClassicalPointTrace.Statements
 import ArtinConjecture.GaloisFields.Families.ClassicalPointTrace.ScalarOnSummand
 import ArtinConjecture.GaloisFields.Families.ClassicalPointTrace.MatrixTransport
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 open Matrix
 namespace ArtinGaloisProofs.FiniteLevelHomotopy

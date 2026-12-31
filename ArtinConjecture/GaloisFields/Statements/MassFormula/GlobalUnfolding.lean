@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.Statements.MassFormula.IsotypicProjection
 import ArtinConjecture.GaloisFields.Statements.ThetaSystems.UniformThetaBounds
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField MeasureTheory
 open scoped Classical ComplexConjugate
 noncomputable section

@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_isOpen_setOf_forall_preimage_mem_of_universallyClosed
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
@@ -23,10 +21,8 @@ theorem solution
   exact (V.isOpen.preimage φ.continuous).isClosed_compl
 end S_AlgebraicGeometry_isOpen_setOf_forall_preimage_mem_of_universallyClosed
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 

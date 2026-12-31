@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.BaseChange.Main.InitialPointDefs
 import ArtinConjecture.AllFields.Monodromy.Lemmas
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.TorusComponentRanks
 open ArtinSoluble Iwasawa ArtinAllFields ArtinAllFields.Fld ArtinAllFields.BaseChange₃

@@ -6,7 +6,6 @@ noncomputable section
 open Filter Topology
 open PadicHodge (PadicCoeffField Qp Γ)
 namespace ArtinSoluble.C.Rec.Leg
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [hp : Fact p.Prime] {K E : PadicCoeffField p} [FiniteDimensional ℚ_[p] K] [FiniteDimensional ℚ_[p] E]
   {X : Type} {U : Unif p K} {L : Cover p K (Fin 1)} {D : Disc p (Fin 1) X} {s : Γ p}
 open Disc Disc.ReciprocityFractions

@@ -22,8 +22,6 @@ open scoped Topology Classical
 open MeasureTheory
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.CosetSumOperator
 open SimpleTraceFormula.SmoothConvolutionOperator

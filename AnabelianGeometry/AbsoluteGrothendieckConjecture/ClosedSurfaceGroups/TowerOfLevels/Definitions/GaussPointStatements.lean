@@ -1,6 +1,5 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedSurfaceGroups.TowerOfLevels.Definitions.Notation
 
-section
 
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem.L0
 open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SenDataFromTilt.Stmt AbsoluteGrothendieck.MultivariableSenOperator.Stmt AbsoluteGrothendieck.GaussPointSenTheory.Stmt AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights
@@ -42,9 +41,7 @@ def IsChow {X : Ctx p} {M : Mod X} (z : Pt M) (δ : ℕ)
 
 end
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem.L0
-end
 
-section
 
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem.W77
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SenOperatorDepthTwo.Top AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.CompleteCurveLocalTheorem.L0
@@ -89,9 +86,7 @@ abbrev gl {X : Ctx p} {A : Arith X.toBase} (e : ArithSemidirectProduct A) : padi
 
 end
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem.W77
-end
 
-section
 
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem.TowerFormsPoints
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.CompleteCurveLocalTheorem.L0 AbsoluteGrothendieck.CompleteCurveLocalTheorem.CrossedProductTowers Filter Topology
@@ -103,9 +98,7 @@ def RankFormula : Prop := ∀ (X : Ctx p) (M : Mod X), M.R + 2 * M.V.index = M.V
 
 end
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem.TowerFormsPoints
-end
 
-section
 
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem.W80
 open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SenDataFromTilt.Stmt AbsoluteGrothendieck.MultivariableSenOperator.Stmt AbsoluteGrothendieck.GaussPointSenTheory.Stmt AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights
@@ -129,4 +122,3 @@ end
 
 end
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem.W80
-end

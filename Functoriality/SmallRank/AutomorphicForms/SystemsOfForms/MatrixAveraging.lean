@@ -5,8 +5,6 @@ import Functoriality.SmallRank.GaloisRepresentations.WeilDeligne.CharacterDecomp
 import Functoriality.SmallRank.PadicGroups.LocalLanglands.DeligneGammaFactor
 section
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SolubleTowers.N.FormSystemExactLifts
 variable {H : Type} [Group H] {n m : ℕ}
@@ -113,7 +111,6 @@ end
 section
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers.N
 open AutomorphicRepresentationsGL hiding WBC
@@ -194,7 +191,6 @@ end
 section
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers.N
 open AutomorphicRepresentationsGL hiding WBC
@@ -217,8 +213,6 @@ end
 section
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SolubleTowers.N.FormSystemExactLifts
@@ -308,8 +302,6 @@ end
 section
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SolubleTowers.N.FormSystemExactLifts
@@ -415,8 +407,6 @@ end
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SolubleTowers.GlobalizingLocalExtensions
@@ -508,8 +498,6 @@ end
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SolubleTowers.GlobalizingLocalExtensions

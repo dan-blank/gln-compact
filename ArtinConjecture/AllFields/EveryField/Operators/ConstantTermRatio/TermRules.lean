@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EveryField.Operators.ConstantTermRatio.Defs
 import ArtinConjecture.AllFields.EveryField.Operators.TameConstantTerm.BlockTriangular
 import ArtinConjecture.AllFieldsProofs.Operators.KappaUniqueness.CyclotomicFactorContinuity
 import ArtinConjecture.AllFieldsProofs.Operators.ConstantTermLift.BigCell
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical
 open Filter Topology Function

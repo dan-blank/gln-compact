@@ -1,8 +1,6 @@
 import Functoriality.SmallRank.RealGroups.ComplexGLnCohomology.GelfandInvariantsPrincipalSeries
 section
 open Matrix Module
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.WeylCharacterFormula₂
 open UnitaryBaseChange.Wt
@@ -106,8 +104,6 @@ end
 end
 section
 open Matrix Module
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.WeylCharacterFormula₂
 open UnitaryBaseChange.Wt
@@ -300,8 +296,6 @@ end
 end
 section
 open Matrix Module
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.WeylCharacterFormula₂
 variable {n : ℕ}
@@ -436,8 +430,6 @@ end
 end
 section
 open Matrix Module
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.WeylCharacterFormula₂
 open UnitaryBaseChange.Wt
@@ -553,8 +545,6 @@ end
 end
 section
 open Matrix Module
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.WeylCharacterFormula₂
 variable {n : ℕ} {ι : Type} [Fintype ι] [DecidableEq ι] {x : ι → Fin n → ℤ} {l : Fin n → ℤ} {k0 : ι}
@@ -723,8 +713,6 @@ end
 end
 section
 open Matrix Module
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.WeylCharacterFormula₂
 variable {n : ℕ} {ι : Type} [Fintype ι] [DecidableEq ι] {x : ι → Fin n → ℤ} {l : Fin n → ℤ} {k0 : ι}
@@ -868,8 +856,6 @@ end
 end
 section
 open Matrix Module
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.WeylCharacterFormula₂
 open UnitaryBaseChange.Wt

@@ -2,10 +2,8 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobi
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.EndomorphismExtension
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.FormalGeometry.AdicThickening.MorphismUniqueness
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Projective.SegreEmbedding
-section
 namespace FermatProofs.S_GoodReductionJacobian_lift_comp_mul_eq_of_forall_relativeGroupLaw_adicThickening_of_isAdicComplete
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry GoodReductionJacobian NeronModelInfra
 
@@ -231,10 +229,8 @@ theorem solution
       rw [← Category.assoc, key, (L n).inv_mul_cancel, hιfe]
 end S_GoodReductionJacobian_lift_comp_mul_eq_of_forall_relativeGroupLaw_adicThickening_of_isAdicComplete
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 p2m_open "CategoryTheory CategoryTheory.Limits AlgebraicGeometry~exists_isClosedImmersion_projSpace_pullback_of_isClosedImmersion~eq_of_forall_adicThickening_comp_eq_of_isAdicComplete_of_isClosedImmersion_proj GoodReductionJacobian NeronModelInfra"
 

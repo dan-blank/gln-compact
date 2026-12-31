@@ -3,8 +3,6 @@ import Functoriality.SmallRank.RealGroups.UnitaryCohomology.Statements
 import Functoriality.SmallRank.RealGroups.SymmetricSpaces.Products
 open scoped Matrix Topology Matrix.Norms.Operator
 open MeasureTheory
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange
 open LocalHarmonicAnalysis

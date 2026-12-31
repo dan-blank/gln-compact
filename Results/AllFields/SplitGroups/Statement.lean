@@ -1,6 +1,5 @@
 import GaussianModel.ArthurParameters.Statement.Ramified
 
-set_option autoImplicit false
 namespace SectionsAndComplements.Close.SplitReductiveGroups
 open ArthurParameters NumberField IsDedekindDomain MeasureTheory Matrix
 open scoped AdeleRing

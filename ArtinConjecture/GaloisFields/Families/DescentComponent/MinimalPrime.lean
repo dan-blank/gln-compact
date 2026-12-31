@@ -4,7 +4,6 @@ import ArtinConjecture.GaloisFields.Families.SolubleDescent.PowerRootsTransitivi
 import ArtinConjecture.GaloisFields.Families.SolubleDescent.CoefficientIntegrality
 import ArtinConjecture.GaloisFields.Families.SolubleDescent.ComponentUniqueness
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 set_option maxHeartbeats 800000
 open NumberField Filter Polynomial
 noncomputable section

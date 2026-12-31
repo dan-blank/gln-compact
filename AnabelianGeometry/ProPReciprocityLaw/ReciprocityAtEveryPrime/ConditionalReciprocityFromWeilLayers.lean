@@ -6,7 +6,6 @@ import AnabelianGeometry.ProPReciprocityLaw.ReciprocityAtEveryPrime.Statement
 import AnabelianGeometry.ProPReciprocityLaw.ReciprocityAtEveryPrime.WeilLayerStatements
 import AnabelianGeometry.ProPReciprocityLaw.Eigenforms.Towers.Layers
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Dyadic
 

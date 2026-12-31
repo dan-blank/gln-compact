@@ -1,7 +1,6 @@
 import GaussianModel.Varieties.Contraction.Rounding.FreeSheaves
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace GaussianVarieties.Contract
 open CategoryTheory Limits RamanujanBound Finset Round Function

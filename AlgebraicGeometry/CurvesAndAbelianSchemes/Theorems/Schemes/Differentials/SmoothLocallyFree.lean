@@ -3,10 +3,8 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.LocallyFree.Ra
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SheavesOfModules.BasisFromAffineOpens
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.LocallyFree.FreeOfSectionBasis
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Differentials.KaehlerLocalBasis
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_nonempty_pullback_exteriorPower_iso_exteriorPower_pullback
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 universe u
@@ -88,11 +86,9 @@ theorem solution {X : Scheme.{u}} (n : ℕ) (U : X.Opens) (M : X.Modules) :
   ⟨Scheme.Modules.pullbackExteriorPowerIso n U M⟩
 end S_AlgebraicGeometry_Scheme_Modules_nonempty_pullback_exteriorPower_iso_exteriorPower_pullback
 end FermatProofs
-end
 section
 attribute [-simp] PresheafOfModules.pushforwardNatTrans_app_app_apply
 
-set_option autoImplicit false
 
 universe u
 
@@ -101,10 +97,8 @@ theorem AlgebraicGeometry.Scheme.Modules.nonempty_pullback_exteriorPower_iso_ext
     Nonempty ((Scheme.Modules.pullback U.ι).obj ((Scheme.Modules.exteriorPower X n).obj M) ≅
       (Scheme.Modules.exteriorPower (U : Scheme.{u}) n).obj ((Scheme.Modules.pullback U.ι).obj M)) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_Scheme_Modules_nonempty_pullback_exteriorPower_iso_exteriorPower_pullback.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_nonempty_exteriorPower_free_iso_unit
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 universe u
@@ -414,10 +408,8 @@ theorem solution (X : Scheme.{u}) (n : ℕ) :
   AlgebraicGeometry.Scheme.Modules.nonempty_exteriorPowerFreeIso X n
 end S_AlgebraicGeometry_Scheme_Modules_nonempty_exteriorPower_free_iso_unit
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 
@@ -426,11 +418,9 @@ theorem AlgebraicGeometry.Scheme.Modules.nonempty_exteriorPower_free_iso_unit (X
     Nonempty ((Scheme.Modules.exteriorPower X n).obj (SheafOfModules.free.{u} (ULift.{u} (Fin n))) ≅
       SheafOfModules.unit X.ringCatSheaf) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_Scheme_Modules_nonempty_exteriorPower_free_iso_unit.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_isInvertible_det_of_isLocallyFreeOfRank
 attribute [-simp] PresheafOfModules.pushforwardNatTrans_app_app_apply
 
-set_option autoImplicit false
 
 universe u
 
@@ -446,11 +436,9 @@ theorem solution {X : Scheme.{u}} {n : ℕ} {M : X.Modules}
   exact ⟨U, hxU, ⟨e₁ ≪≫ (Scheme.Modules.exteriorPower (U : Scheme.{u}) n).mapIso e ≪≫ e₂⟩⟩
 end S_AlgebraicGeometry_Scheme_Modules_isInvertible_det_of_isLocallyFreeOfRank
 end FermatProofs
-end
 section
 attribute [-simp] PresheafOfModules.pushforwardNatTrans_app_app_apply
 
-set_option autoImplicit false
 
 universe u
 
@@ -459,11 +447,9 @@ theorem AlgebraicGeometry.Scheme.Modules.isInvertible_det_of_isLocallyFreeOfRank
     (hM : Scheme.Modules.IsLocallyFreeOfRank n M) :
     Scheme.Modules.IsInvertible (Scheme.Modules.det n M) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_Scheme_Modules_isInvertible_det_of_isLocallyFreeOfRank.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Hom_isLocallyFreeOfRank_kaehler_and_topDifferentials_of_smoothOfRelativeDimension
 attribute [-simp] PresheafOfModules.pushforwardNatTrans_app_app_apply
 
-set_option autoImplicit false
 
 open CategoryTheory Opposite AlgebraicGeometry
 
@@ -487,12 +473,10 @@ theorem solution
     (AlgebraicGeometry.Scheme.Modules.isInvertible_det_of_isLocallyFreeOfRank h1)
 end S_AlgebraicGeometry_Scheme_Hom_isLocallyFreeOfRank_kaehler_and_topDifferentials_of_smoothOfRelativeDimension
 end FermatProofs
-end
 section
 attribute [-instance] AlgebraicGeometry.Scheme.Hom.opensMapFinal AlgebraicGeometry.RelPicard.RigidifiedLineBundle.setoid AlgebraicGeometry.RelPicard.RigidifiedLineBundle.instInhabited AlgebraicGeometry.Scheme.PresheafOfModules.symmetricCategory SheafOfModules.instFaithfulRingSheafPModToPMod SheafOfModules.symmetricCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalClosed SheafOfModules.instFullRingSheafPModToPMod SheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.Modules.symmetricCategory SheafOfModules.monoidalClosed SheafOfModules.instIsLocalizationPModRingSheafSheafifyFunctorPresheafW SheafOfModules.sheafifyFunctor_monoidal AlgebraicGeometry.Scheme.Modules.monoidalClosed AlgebraicGeometry.instMonoidalPresheafOfModulesModulesSheafify AlgebraicGeometry.Scheme.Modules.monoidalCategory PresheafOfModules.instMonoidalClosed PresheafOfModules.InternalHom.instModuleCarrierObjOppositeCommRingCatSubtypePiFamilyMemAddSubgroupNaturalFamilies PresheafOfModules.InternalHom.instModuleCarrierObjOppositeRingCatCompCommRingCatForget₂RingHomCarrierCarrierAbPresheaf PresheafOfModules.InternalHom.instSMulCarrierObjOppositeCommRingCatSubtypePiFamilyMemAddSubgroupNaturalFamilies
 attribute [-simp] AlgebraicGeometry.RelPicard.RigidifiedLineBundle.mk.sizeOf_spec AlgebraicGeometry.RelPicard.RigidifiedLineBundle.mk.injEq NeronModelInfra.specGenericFibreInclusion_eq NeronModelInfra.genericFibreRestrict_coe_comp_snd NeronModelInfra.genericFibreRestrict_coe_comp_fst PresheafOfModules.pushforwardNatTrans_app_app_apply SheafOfModules.tensorUnit_eq AlgebraicGeometry.Scheme.Modules.tensorUnit_eq PresheafOfModules.InternalHom.presheaf_map_apply PresheafOfModules.InternalHom.curryFamily_app PresheafOfModules.InternalHom.add_app PresheafOfModules.InternalHom.smul_app PresheafOfModules.InternalHom.zero_app PresheafOfModules.ihomObj_map_val PresheafOfModules.ihomFunctor_map PresheafOfModules.InternalHom.restrict_app PresheafOfModules.InternalHom.postcomp_app PresheafOfModules.InternalHom.neg_app PresheafOfModules.curry'_app_val PresheafOfModules.InternalHom.presheaf_obj PresheafOfModules.ihomFunctor_obj PresheafOfModules.ihomObj_obj PresheafOfModules.InternalHom.sub_app PresheafOfModules.ihomMap_app_val
 
-set_option autoImplicit false
 
 open CategoryTheory Opposite AlgebraicGeometry
 

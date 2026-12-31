@@ -1,7 +1,6 @@
 import Results.AllFields.MaassForms.HolomorphicCuspForms
 import Results.AllFields.MaassForms.RationalFractionalIdeals
 
-set_option autoImplicit false
 
 open NumberField Filter Complex Function CongruenceSubgroup
 open UpperHalfPlane hiding I

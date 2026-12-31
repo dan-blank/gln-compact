@@ -3,7 +3,6 @@ import Motives.AbelianVarieties.Shtukas.FixedLattice.Polynomials
 import Motives.AbelianVarieties.Shtukas.FixedLattice.CharacteristicPolynomial
 
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ShtukaTheory.Speed
 open Polynomial Filter Module
 

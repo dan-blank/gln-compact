@@ -114,18 +114,15 @@ theorem main : UnitaryHeckeCharacterExists := by
 end TotallyRealModularity.Ch
 end
 end
-section
 namespace TotallyRealModularity
 theorem ch2 : UnitaryHeckeCharacterExists := Ch.main
 end TotallyRealModularity
-end
 section
 open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField Matrix
 open scoped Pointwise Classical
 noncomputable section
 namespace EllipticTateModule.UnitaryHeckeCharacterCM
 namespace UnitaryHeckeCharacter
-set_option linter.unusedSectionVars false
 variable {l : ℕ} [Fact l.Prime] {M : Fld}
 def th (θ : G → ℤ_[l]ˣ) (g : G) : (Ol l)ˣ := Units.map (zO l).toMonoidHom (θ g)⁻¹
 
@@ -200,7 +197,6 @@ open scoped Pointwise Classical
 noncomputable section
 namespace EllipticTateModule.UnitaryHeckeCharacterCM
 namespace UnitaryHeckeCharacter
-set_option linter.unusedSectionVars false
 variable {l : ℕ} [Fact l.Prime] {M : Fld} {θ θ' : G → ℤ_[l]ˣ}
 
 def A (θ θ' : G → ℤ_[l]ˣ) (P : Ideal Zb) : Prop := ∀ g ∈ Ine P, θ g = ez l g ∧ θ' g = 1
@@ -261,7 +257,6 @@ open scoped Pointwise Classical
 noncomputable section
 namespace EllipticTateModule.UnitaryHeckeCharacterCM
 namespace UnitaryHeckeCharacter
-set_option linter.unusedSectionVars false
 variable {l : ℕ} [Fact l.Prime] {M : Fld} {θ θ' : G → ℤ_[l]ˣ}
 
 lemma not_forall_inertia_character_eq_one [NumberField M] (ι : Ql l ≃+* ℂ) (hc : IsContinuousPadicChar (Gal M) θ) (hA : Alt θ θ') {P : Ideal Zb} (hP : P.IsMaximal)
@@ -346,7 +341,6 @@ open scoped Pointwise Classical Matrix
 noncomputable section
 namespace EllipticTateModule.UnitaryHeckeCharacterCM
 namespace UnitaryHeckeCharacter
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 variable {l : ℕ} [Fact l.Prime] {L K : Fld} {θ θ' : G → ℤ_[l]ˣ}
 

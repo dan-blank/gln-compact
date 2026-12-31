@@ -2,7 +2,6 @@ import Results.AllFields.WeilForm.Reduction
 import Results.Clauses.LFunctions.RankinSelberg.RiemannHypothesis
 import Reciprocity.LocalLanglands.Consequences.ShapiroParameter
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Matrix Complex

@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.TraceFormula.SpectralMeasure.AveragedDensity
 import ArtinConjecture.GaloisFields.TraceFormula.InertSpectralKernel.LocalStatement
 import ArtinConjecture.GaloisFields.Statements.LocalKernels.SpectralKernelUniformAssembly
 set_option autoImplicit false
-set_option linter.unusedVariables false
 set_option maxHeartbeats 800000
 open NumberField MeasureTheory Topology Filter
 open scoped Classical

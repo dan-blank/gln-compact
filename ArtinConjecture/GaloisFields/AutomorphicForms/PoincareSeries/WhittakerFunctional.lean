@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.AutomorphicForms.PoincareSeries.SpectralSteps
 import ArtinConjecture.GaloisFields.Statements.CuspForms.RankinSelbergHypotheses
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField Filter Topology Complex MeasureTheory
 open scoped Classical
 noncomputable section

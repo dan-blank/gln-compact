@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.AdelicLevels.TypeMultiplicity.IsotypicVectors
 import ArtinConjecture.AllFieldsProofs.RankInduction.AutomorphicCount.Count.UnitaryStatements
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 open scoped NumberField TensorProduct Matrix Topology Classical
 open NumberField
 open AdelicSymplecticBasics (Pl Fv)

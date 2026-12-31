@@ -2,7 +2,6 @@ import Functoriality.SmallRank.HeckeAlgebras.TaylorWilesSystems.IdempotentFactor
 open NumberField IsDedekindDomain
 open scoped Classical
 open TameTaylorWilesSystems (Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.FintzenShinCharacter
 variable {F : Type} [Field F] [NumberField F] {w : HeightOneSpectrum (𝓞 F)} {l : ℕ}

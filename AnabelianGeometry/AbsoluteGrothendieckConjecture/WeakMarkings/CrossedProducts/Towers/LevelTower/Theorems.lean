@@ -20,7 +20,6 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProd
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.LevelTower.CurvePointsInTower
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.LevelTower.ApproximantHyperplanes
 
-section
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.LevelTower
 variable {p : ℕ} [Fact p.Prime]
@@ -60,4 +59,3 @@ theorem towerFieldIsUnionOfCurveFields_holds₇ (hI : In p) : TowerFieldIsUnionO
   T2.t2_T2 hI (limitPointProperties_holds₆ hI) (towerStabiliserGroup_holds₇ hI)
 
 end AbsoluteGrothendieck.WeakMarkings.U.LevelTower
-end

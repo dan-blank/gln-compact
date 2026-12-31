@@ -2,7 +2,6 @@ import GaussianModel.RationalPoints.Construction.FlatSheaf.Product.Chains
 import GaussianModel.RationalPoints.Construction.FlatSheaf.Product.Embedding
 import GaussianModel.RationalPoints.Construction.Restriction.DivisorIntegrals
 
-set_option linter.dupNamespace false
 noncomputable section
 namespace GaussianFoundations.Points.Construction.Flat
 open Lin.Sub Filter Topology Product Finset

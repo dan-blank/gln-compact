@@ -23,7 +23,6 @@ variable {Q : Type} [Divisors Q] {n N d : ℕ} [HasField n] [IsPrincipalIdealRin
   {bad : Finset (Place (Fld n))} {𝔭 : Place (Fld n)} {φ : RamanujanBound.Cusp.GA (frank n) (Fld n) → ℂ} {α : Place (Fld n) → Fin (frank n) → ℂ} {ψ ρ : ℝ → ℝ} {η r L : ℝ}
   {V W R υ υ' : Q → ℝ} {a : ℂ}
 
-set_option linter.unusedSectionVars false
 
 theorem extends_mono {ζ} {F : Lattices n N → ℝ} {σ} (h : Extends pr W ζ F σ) (le : V ≤ W ⊔ 0) : Extends pr V ζ F σ := by
   obtain ⟨a, t, s, valid, ⟨g, splits, carries⟩, rest⟩ := h

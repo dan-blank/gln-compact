@@ -3,7 +3,6 @@ section
 
 open scoped Classical
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace PolarisedDeformation.GreenbergWilesCohomology
 namespace GroupRingCoefficients₂
 variable {Γ : Type} [Group Γ]
@@ -354,7 +353,6 @@ section
 
 open scoped Classical
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace PolarisedDeformation.GreenbergWilesCohomology
 namespace GroupRingCoefficients₂
 open MulAction Finset
@@ -452,7 +450,6 @@ section
 
 open scoped Classical
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace PolarisedDeformation.GreenbergWilesCohomology
 namespace GroupRingCoefficients₂
 open MulAction Finset NBGluingOverComponents

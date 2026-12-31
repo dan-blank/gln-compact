@@ -1,6 +1,5 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedSurfaceGroups.PointBlocks.AveragedSolution
 
-section
 
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem.Pt
 open AbsoluteGrothendieck.CompleteCurveLocalTheorem.L0 AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal
@@ -34,9 +33,7 @@ def eigensectionInKernelExists : Prop := ∀ (X : Ctx p) (M : Mod X) (z : Pt M) 
 
 end
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem.Pt
-end
 
-section
 
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem.Pt
 open AbsoluteGrothendieck.CompleteCurveLocalTheorem.L0 AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal
@@ -55,10 +52,8 @@ theorem pt4_pt (hR : GaussFieldAbelConverse.RestrictionStatement) (hHy : EtaExis
 
 end
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem.Pt
-end
 
 
-section
 
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem.Pt
 open AbsoluteGrothendieck.CompleteCurveLocalTheorem.L0 AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenSplittingMarkedGroup
@@ -122,4 +117,3 @@ theorem pt4_of (hHy : EtaExistsUnique p) (hCL1 : ClassesOfPoint p) (hCl : eigens
 
 end
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem.Pt
-end

@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.Families.HidaLimit.LimitFormula
 import ArtinConjecture.GaloisFields.Families.Approximation.SimpleRoots
 set_option autoImplicit false
 set_option maxHeartbeats 800000
-set_option linter.style.haveILetI false
 open Filter Topology Polynomial
 noncomputable section
 namespace ArtinGaloisProofs.NearbyRootPoints

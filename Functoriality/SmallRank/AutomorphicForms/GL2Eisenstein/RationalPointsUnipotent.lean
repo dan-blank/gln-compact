@@ -9,8 +9,6 @@ open AutomorphicComparison (GLv)
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open UnitaryTraceFormula (A0 StandardMatrixAlgebra e0)
 open ArithmeticGroupCohomology (IsLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace UnipotentInvariantForms
@@ -169,8 +167,6 @@ open AutomorphicComparison (GLv)
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open UnitaryTraceFormula (A0 StandardMatrixAlgebra e0)
 open ArithmeticGroupCohomology (IsLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace UnipotentInvariantForms
@@ -286,8 +282,6 @@ open AutomorphicComparison (GLv)
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open UnitaryTraceFormula (A0 StandardMatrixAlgebra e0)
 open ArithmeticGroupCohomology (IsLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace UnipotentInvariantForms
@@ -391,8 +385,6 @@ open AutomorphicComparison (GLv)
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open UnitaryTraceFormula (A0 StandardMatrixAlgebra e0)
 open ArithmeticGroupCohomology (IsLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace UnipotentInvariantForms
@@ -489,7 +481,6 @@ end UnipotentInvariantForms
 end LocallySymmetricDeRham
 end
 end
-section
 namespace LocallySymmetricDeRham
 namespace GLTwoDatum
 theorem nEx_holds : NEx := fun E _ _ _ _ u C hC =>
@@ -497,4 +488,3 @@ theorem nEx_holds : NEx := fun E _ _ _ _ u C hC =>
     ⟨UnipotentInvariantForms.unipotent_datum_of_level u hJ, UnipotentInvariantForms.open_lev hJ, fun c h h' => UnipotentInvariantForms.form_of_borel_of_unipotent_invariant u hC hJ h h'⟩⟩
 end GLTwoDatum
 end LocallySymmetricDeRham
-end

@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.Operators.PreKernelLift.CompletionIntegers
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 open Matrix Filter NumberField Function IsLocalRing Topology
@@ -9,7 +8,6 @@ open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.Op
 open Ch ArtinAllFields.Cx
 open ArtinSoluble.L.Loc (Curve Model Z2)
 open ArtinSoluble.L.Op (Quad Periods Idx Good)
-set_option linter.unusedSectionVars false
 
 section H
 variable {K : Type} [Field K] [NumberField K] {N : ℕ}

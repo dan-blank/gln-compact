@@ -3,7 +3,6 @@ import ArtinConjecture.AllFieldsProofs.Analysis.AnalyticPairing.TransposedFrame
 import ArtinConjecture.AllFieldsProofs.Analysis.AnalyticPairing.VariableSwapFubini
 import ArtinConjecture.AllFields.EveryField.Analysis.CriticalModule.IntegralBase
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical Polynomial
 namespace ArtinAllFieldsProofs.AnalyticPairing

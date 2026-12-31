@@ -10,7 +10,6 @@ import ArtinConjecture.AllFieldsProofs.BaseChange.TensorPowerTrace.DoldKanTraces
 import ArtinConjecture.AllFieldsProofs.BaseChange.TensorPowerTrace.GammaHomotopy
 
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 
@@ -214,7 +213,6 @@ theorem cohIso_tensMap {n : ℕ} {M Q : SimplicialObject (ModuleCat.{0} W)} [∀
 end Tensor
 
 
-section Alg
 
 theorem binom_inv {A : Type*} [CommRing A] {x y : ℕ → A}
     (h : ∀ m, ∑ k ∈ Finset.range (m + 1), (m.choose k : A) * x k = ∑ k ∈ Finset.range (m + 1), (m.choose k : A) * y k) :
@@ -304,7 +302,6 @@ theorem binom_power_vanish (a t : ℕ → ℕ) (d r : ℕ) (ha : ∀ j, d ≤ j 
   simp only [hz, Pi.zero_apply] at this
   exact_mod_cast this
 
-end Alg
 
 
 section Lef

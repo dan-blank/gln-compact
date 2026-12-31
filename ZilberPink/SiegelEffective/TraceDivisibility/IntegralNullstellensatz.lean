@@ -1,6 +1,5 @@
 import ZilberPink.SiegelEffective.TraceDivisibility.PolynomialSize
 
-set_option autoImplicit false
 noncomputable section
 namespace SiegelEffective.IntegralNullstellensatz
 open MvPolynomial Finset

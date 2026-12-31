@@ -5,8 +5,6 @@ import Functoriality.SmallRank.AutomorphicForms.TotallyRealFunctoriality.Archime
 section
 open NumberField Filter Complex
 open scoped Classical Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace CyclicBaseChange.C.ComplexInductionParameters
@@ -101,8 +99,6 @@ end
 section
 open NumberField Filter Complex
 open scoped Classical Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace CyclicBaseChange.C.ComplexInductionParameters
@@ -185,8 +181,6 @@ end
 section
 open NumberField Filter Complex
 open scoped Classical Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace CyclicBaseChange.C.ComplexInductionParameters
@@ -316,8 +310,6 @@ end
 section
 open NumberField Filter Complex
 open scoped Classical Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace CyclicBaseChange.C
@@ -381,8 +373,6 @@ end
 section
 open NumberField Filter Complex
 open scoped Classical Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace CyclicBaseChange.C.InductionArchimedeanParameters

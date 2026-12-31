@@ -2,7 +2,6 @@ import AutomorphicForms.GeneralLinear.NumberFields.Statements.Complements.Statem
 import Results.Clauses.AutomorphicForms.MaassForms.HeckeOperators
 import Results.Clauses.AutomorphicForms.Newforms.Assembly
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Complex

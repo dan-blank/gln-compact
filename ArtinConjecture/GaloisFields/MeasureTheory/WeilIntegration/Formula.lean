@@ -3,7 +3,6 @@ import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.MeasureTheory.Group.LIntegral
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open Set Topology Pointwise Filter MeasureTheory
 open scoped ENNReal NNReal
 

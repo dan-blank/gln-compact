@@ -1,7 +1,6 @@
 import Results.AllFields.Transfers.TwistedStatement
 import Results.AllFields.LHomomorphisms.ChartLemmas
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 namespace SectionsAndComplements.Close.Gq

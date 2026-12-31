@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.PatchedComplexes.InitialPoints.TopDegree
 import ForMathlib.Compatibility.MemLp
 import ArtinConjecture.AllFields.CharacterSpaces.Measure
-set_option maxHeartbeats 800000
 noncomputable section
 namespace ArtinAllFields.CyclicPatchedModules.Sd
 open CategoryTheory ArtinSoluble ArtinSoluble.CA Iwasawa IsLocalRing Fld.Lev
@@ -44,8 +43,6 @@ theorem letter_of (χ : T.LevelClassGroup →ₜ* Γ) : IsLetter fun g => of O (
 theorem letter_fn (χ : T.LevelClassGroup →ₜ* Γ) {f : T.LevelClassGroup → ℤ_[p]} (hf : Continuous f) : IsLetter fun g => padicIntHom p O (f g) • of O (χ g) := by
   simp only [Algebra.smul_def, map_padicIntHom₂]; exact (isLetter_padicIntHom_comp hf).mul (letter_of χ)
 
-set_option maxSynthPendingDepth 3 in
-set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 1600000 in
 set_option synthInstance.maxHeartbeats 400000 in
 attribute [-instance] IsTopologicalAddTorsor.regularSpace IsTopologicalAddTorsor.t0Space IsTopologicalTorsor.regularSpace IsTopologicalTorsor.t0Space PolynormableSpace.continuousSMul instNontrivialTopologyOfT0SpaceOfNontrivial Ring.HasFiniteQuotients.instFiniteQuotientIdealOfNeZero IsLocalRing.instFiniteQuotientIdealHPowNatMaximalIdealOfIsNoetherianRingOfResidueField instIsMulCommutativeSubtypeMemMinOfIsConcreteLE instIsMulCommutativeSubtypeMemMinOfIsConcreteLE_1 instInfiniteSubtypeMemSubgroupOfIsCyclicOfNontrivial instInfiniteSubtypeMemAddSubgroupOfIsAddCyclicOfNontrivial Matrix.instBorelSpaceOfCountableOfSecondCountableTopology Pi.instCharZero Pi.instExpChar Matrix.instCharZero Matrix.instExpChar Algebra.HasSeparableResidueFieldsAt.isSeparable Algebra.HasSeparableResidueFieldsAt.isSeparable_quotient UniqueFactorizationMonoid.instWfDvdMonoidOfSubsingleton Sigma.isEmpty_fibers CategoryTheory.instIsDiscreteOfSubsingletonOfIsThin CategoryTheory.instLocallySmallOfIsAccessibleCategory in

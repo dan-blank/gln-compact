@@ -4,7 +4,6 @@ import ArtinConjecture.AllFieldsProofs.RankInduction.CoboundaryInflation.GaloisI
 import ArtinConjecture.AllFieldsProofs.RankInduction.CoboundaryInflation.Basic
 import ArtinConjecture.AllFieldsProofs.RankInduction.InvariantDetection.Main
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.TwoBlockLinking
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.RankInduction₂ ArtinAllFields.Gal ArtinAllFields.Gal.Det ArtinSoluble ArtinSoluble.CA Filter IsLocalRing Ideal.Quotient

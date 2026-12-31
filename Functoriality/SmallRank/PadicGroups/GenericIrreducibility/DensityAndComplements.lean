@@ -4,8 +4,6 @@ import Functoriality.SmallRank.PadicGroups.WhittakerAsymptotics.CentralCharacter
 import Mathlib.RingTheory.SimpleModule.Basic
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
 open scoped Pointwise NNReal TensorProduct
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace SymplecticTransfer.GenericIrreducibility
 open AdelicSymplecticBasics G1 G4

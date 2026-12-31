@@ -7,7 +7,6 @@ open scoped ENNReal ContDiff Quaternion RightActions
 namespace Grad
 variable {X Z E F : Type} [MeasurableSpace X] [MeasurableSpace Z] [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E] [NormedAddCommGroup F]
   [NormedSpace ℝ F] [CompleteSpace F] {P : X → Z} {μ : Measure X} {ν : Measure Z} {M : X → E} {N : Z → E} {S : Set Z} {r : ℝ}
-set_option linter.unusedSectionVars false
 
 structure Pushes (P : X → Z) (μ : Measure X) (ν : Measure Z) (S : Set Z) (M : X → E) (N : Z → E) : Prop where
   measurable : Measurable P
@@ -119,7 +118,6 @@ theorem energy {ι σ : Type} [Fintype ι] [Countable σ] {S : σ → Set Z} {v 
 
 end Grad
 
-set_option linter.unusedSectionVars false
 open Grad
 
 variable {X X' X'' κ κ' : Type} [Fintype κ] [Fintype κ'] [TopologicalSpace X] [MeasurableSpace X] [BorelSpace X] [T2Space X] [SigmaCompactSpace X]

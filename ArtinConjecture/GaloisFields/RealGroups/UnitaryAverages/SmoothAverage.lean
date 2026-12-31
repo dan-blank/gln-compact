@@ -5,7 +5,6 @@ import Mathlib.Topology.Algebra.Star.Unitary
 import Mathlib.RingTheory.Finiteness.Subalgebra
 import Mathlib.Topology.Instances.Matrix
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open Matrix MeasureTheory
 open scoped ComplexConjugate ContDiff
 noncomputable section

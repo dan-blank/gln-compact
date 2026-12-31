@@ -1,7 +1,6 @@
 import Results.Clauses.GaloisRepresentations.SatoTateLaw.Steps
 import Results.Clauses.GaloisRepresentations.SatoTateLaw.WeylCriterionMean
 
-set_option autoImplicit false
 
 noncomputable section
 

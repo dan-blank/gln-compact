@@ -7,7 +7,6 @@ import Functoriality.SmallRank.EllipticCurves.LocalGlobalCompatibility.SolubleEx
 import Functoriality.SmallRank.EllipticCurves.LocalGlobalCompatibility.ConstantTraceCosets
 import Functoriality.SmallRank.EllipticCurves.TateModule.Main
 
-set_option autoImplicit false
 
 open NumberField IsDedekindDomain Matrix FontaineMazurTheory.Automorphy.CMFields
 

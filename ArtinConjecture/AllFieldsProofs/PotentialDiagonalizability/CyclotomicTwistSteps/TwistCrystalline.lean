@@ -2,7 +2,6 @@ import Functoriality.SmallRank.PadicHodgeTheory.AdmissibleRepresentations.Unrami
 import ArtinConjecture.AllFieldsProofs.RankInduction.PotentialDiagonalizability.Unbroken.CyclotomicPower
 import ArtinConjecture.AllFieldsProofs.RankInduction.PotentialDiagonalizability.Connection.Twist
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 namespace ArtinAllFieldsProofs.CyclotomicTwistNorm
 open ArtinAllFieldsProofs.PotentialDiagonalisability
 variable {p : ℕ} [Fact p.Prime]

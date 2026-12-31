@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.GaloisRepresentations.AdaptedIntegralModel.A
 import ArtinConjecture.GaloisFields.GaloisRepresentations.AdaptedIntegralModel.ClusterPoint
 import ArtinConjecture.GaloisFields.GaloisRepresentations.AdaptedIntegralModel.MatricesNearIdentity
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open scoped Matrix Topology
 open AutomorphyLiftingStatement
 noncomputable section
@@ -64,12 +63,10 @@ theorem IsNearIdentity.diag_conj {ε : ι → K} (hε : ∀ i, ε i = 1 ∨ ε i
   IsNearIdentity.conj (diag_int hε) (diag_int hε) (diag_sq hε) h
 end Lemmas₂
 
-section pow
 theorem hom_pow {Γ : Type} [Group Γ] {H : Subgroup Γ} {A : Type} [Monoid A] (R : Γ → A) (h1 : R 1 = 1)
     (hR : ∀ a ∈ H, ∀ b ∈ H, R (a * b) = R a * R b) {g : Γ} (hg : g ∈ H) : ∀ k : ℕ, R (g ^ k) = R g ^ k := by
   intro k
   induction k with
   | zero => simp [h1]
   | succ k ih => rw [pow_succ, hR _ (H.pow_mem hg k) _ hg, ih, pow_succ]
-end pow
 end ArtinGaloisProofs.SchurConjugationElimination

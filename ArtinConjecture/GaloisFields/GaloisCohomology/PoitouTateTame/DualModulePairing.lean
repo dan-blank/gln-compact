@@ -1,8 +1,6 @@
 import ArtinConjecture.GaloisFields.GaloisCohomology.PoitouTateTame.PlacesAbovePAndQ
 import ArtinConjecture.SolubleLayers.SelmerGroups.PoitouTate.Pontryagin
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open CharactersWithLocalConditions AutomorphyLiftingStatement ArtinGalois.Newton
 open scoped Pointwise NumberField
 noncomputable section

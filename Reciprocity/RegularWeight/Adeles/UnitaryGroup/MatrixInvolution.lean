@@ -2,11 +2,9 @@ import Reciprocity.RegularWeight.Adeles.UnitaryGroup.FixedPoints
 import Functoriality.SmallRank.TraceFormula.UnitaryBaseChange.GeometricSums
 import Functoriality.SmallRank.Adeles.AlgebrasWithInvolution.StrongApproximation
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open NumberField Matrix
-set_option linter.unnecessarySeqFocus false
 noncomputable section
 namespace IwahoriModel.LandherrSplitUnitary
 theorem splitHermitian_mul_self (A : Type) [CommRing A] : UnitaryLift.EvenFormMatrix Rank.r A * UnitaryLift.EvenFormMatrix Rank.r A = 1 := by
@@ -140,7 +138,6 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open NumberField Matrix

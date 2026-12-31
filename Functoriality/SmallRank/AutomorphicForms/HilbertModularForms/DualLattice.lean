@@ -17,7 +17,6 @@ import Functoriality.SmallRank.AutomorphicForms.CuspidalBasics.AdelicGroup
 section
 open NumberField Matrix Complex Set
 open scoped Classical Real
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SolubleTowers.GaussianPoissonSummation
 open SolubleTowers.H
@@ -179,7 +178,6 @@ end
 section
 open NumberField Matrix Complex Set
 open scoped Classical Real
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SolubleTowers.GaussianPoissonSummation
 open SolubleTowers.H
@@ -330,7 +328,6 @@ end
 section
 open NumberField Matrix Complex Set
 open scoped Classical Real
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SolubleTowers.GaussianPoissonSummation
 open SolubleTowers.H
@@ -423,8 +420,6 @@ end
 section
 open NumberField Matrix Complex Filter
 open scoped Classical InnerProductSpace
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 set_option maxSynthPendingDepth 3
 noncomputable section
 namespace SolubleTowers.H.WeightOneLieAction
@@ -564,8 +559,6 @@ end
 section
 open NumberField Matrix Complex Filter Topology
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 set_option maxSynthPendingDepth 3
 noncomputable section
 namespace SolubleTowers.H.WeightOneLieAction
@@ -707,7 +700,6 @@ end
 section
 open NumberField Matrix Complex Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers.H.WeightOneLieAction
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk
@@ -793,7 +785,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers.H.IwasawaDecomposition
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk
@@ -870,7 +861,6 @@ theorem lev (K₀ : Subgroup (FiniteAdelicGL2₂ F)) (S₀ : Finset (RamanujanSe
 end SolubleTowers.H.IwasawaDecomposition
 end
 end
-section
 namespace SolubleTowers.H
 theorem sA : StrongApproximationReduction := fun _ _ _ _ K hK => ⟨IwasawaDecomposition.sa1 K hK, IwasawaDecomposition.sa2 K hK⟩
 theorem levX : ExistsLevelSubgroup := fun _ _ _ => IwasawaDecomposition.lev
@@ -882,12 +872,9 @@ theorem red : Red := fun F _ _ _ K hK => by
   have e : (dd 1 1 : FiniteAdelicGL2₂ F) = 1 := Units.ext (by simp [dd, Matrix.one_fin_two])
   exact ⟨γ, t, 1, a, b, by rwa [e, one_mul], d⟩
 end SolubleTowers.H
-end
 section
 open NumberField Matrix Complex Filter Topology
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 set_option maxSynthPendingDepth 3
 noncomputable section
 namespace SolubleTowers.H.WeightOneLieAction

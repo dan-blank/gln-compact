@@ -7,8 +7,6 @@ import Reciprocity.RegularWeight.HomologicalAlgebra.CohomologyBounds.CoherentBas
 section
 open CategoryTheory
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 section defs
@@ -57,7 +55,6 @@ end IntegralDuality
 
 open CategoryTheory MonoidalCategory
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.FreeCoinvariantsNaturality
 variable {k Γ : Type} [CommRing k] [Group Γ] (A : Rep.{0} k Γ)
@@ -134,8 +131,6 @@ end IntegralDuality.FreeCoinvariantsNaturality
 end
 end
 end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.TorsionCohomologyVanishing
 open CategoryTheory MonoidalCategory IntegralDuality.TensorShortExact IntegralDuality.CochainMapFunctoriality
@@ -252,9 +247,6 @@ theorem cohVan (hD : _root_.IntegralDuality.Top.Dual) (hH : HomT) (hC : CohFin) 
   exact e.toEquiv.subsingleton
 end IntegralDuality.TorsionCohomologyVanishing
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality
 theorem fpRes (hD : IntegralDuality.Top.Dual) (hP : PiH) (hL : MapLaw) {Γ Y S : Type} [Group Γ] [MulAction Γ Y] [MulAction Γ S]
@@ -269,14 +261,12 @@ theorem cdLe_of_mapLaw_homT_cohFin (hD : IntegralDuality.Top.Dual) (hP : PiH) (h
   exact IntegralDuality.TorsionCohomologyVanishing.cohVan hD hH hC X R Λ N ρ i (by omega)
 end IntegralDuality
 end
-end
 section
 open CategoryTheory
 open ArithmeticGroupCohomology (Level)
 open ArithmeticGroupCohomology.Top (Cos)
 open AutomorphicCohomology (coefficientCohomology coefficientModule)
 open scoped Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.CohomologyFinitePresentation
 open IntegralCochainIdentification CohomologyResolutionIso CosetFunctionCohomology GroupRingExtSplitting
@@ -360,7 +350,6 @@ open CategoryTheory
 open ArithmeticGroupCohomology (Level)
 open ArithmeticGroupCohomology.Top (Cos)
 open AutomorphicCohomology (coefficientCohomology coefficientModule)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.CoefficientChangeNaturality
 open KerImHomotopyInvariance IntegralCochainIdentification CohomologyResolutionIso CosetFunctionCohomology GroupRingExtSplitting
@@ -492,7 +481,6 @@ open CategoryTheory
 open ArithmeticGroupCohomology (Level)
 open ArithmeticGroupCohomology.Top (Cos)
 open AutomorphicCohomology (coefficientCohomology coefficientModule)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.CohomologyBaseChangeLocalization
 open KerImHomotopyInvariance IntegralCochainIdentification CohomologyResolutionIso CosetFunctionCohomology CoefficientChangeNaturality

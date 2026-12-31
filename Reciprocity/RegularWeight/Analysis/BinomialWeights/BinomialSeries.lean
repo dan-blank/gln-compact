@@ -1,5 +1,4 @@
 import Reciprocity.RegularWeight.Analysis.BinomialWeights.AdicLimits
-section
 
 noncomputable section
 namespace ChangeOfWeight.BinomialWeightLine
@@ -65,8 +64,6 @@ theorem evalAt_pow_nat (p e c1 d : ℕ) (ϖ u z : O) (hS : BinSetting p e ϖ u)
 end ChangeOfWeight.BinomialWeightLine
 
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight.AlgebraicCharacterApproximation
@@ -142,8 +139,6 @@ theorem pow_zero_eq (p e c1 d : ℕ) (ϖ u : O) (hS : BinSetting p e ϖ u) (hϖ 
 end ChangeOfWeight.AlgebraicCharacterApproximation
 
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight.AlgebraicCharacterApproximation
@@ -219,5 +214,4 @@ theorem kap_special (p e c1 d : ℕ) (ϖ u : O) (ε : J → G →* Oˣ) (ν0 δ 
 
 end ChangeOfWeight.AlgebraicCharacterApproximation
 
-end
 end

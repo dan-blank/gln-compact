@@ -461,11 +461,9 @@ theorem artEps_main (hE : EpsilonExponentProperties) (hQ : TotallyRealModularity
 end TotallyRealModularity.EllipticConductor.ArtinExponentAdditivity
 end
 end
-section
 namespace TotallyRealModularity.EllipticConductor
 theorem artEpsOf : ArtinEpsilonExponentImplication := ArtinExponentAdditivity.artEps_main
 end TotallyRealModularity.EllipticConductor
-end
 section
 open scoped Classical Pointwise
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory

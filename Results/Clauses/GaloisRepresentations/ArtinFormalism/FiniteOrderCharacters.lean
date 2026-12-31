@@ -3,7 +3,6 @@ import Mathlib.RingTheory.RootsOfUnity.Basic
 import Mathlib.Topology.Algebra.Group.ClosedSubgroup
 import Mathlib.Topology.Algebra.Group.Units
 
-set_option autoImplicit false
 
 namespace MainClauses.ArithmeticGeometry.Formal
 

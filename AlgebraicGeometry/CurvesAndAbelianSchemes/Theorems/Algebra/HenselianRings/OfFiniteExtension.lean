@@ -1,8 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.HenselianRings.FiniteAlgebraLocalDecomposition
-section
 namespace FermatProofs.S_HenselianLocalRing_of_moduleFinite_of_isLocalRing
 
-set_option autoImplicit false
 
 universe u v
 
@@ -190,10 +188,8 @@ theorem solution
   exact { is_henselian := fun f hf a₀ h₁ h₂ => HensFinAux.main R f hf a₀ h₁ h₂ }
 end S_HenselianLocalRing_of_moduleFinite_of_isLocalRing
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u v
 

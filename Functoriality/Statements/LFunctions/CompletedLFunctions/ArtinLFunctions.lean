@@ -6,7 +6,6 @@ import Functoriality.Statements.NumberFields.AdmissibleFields.Models
 import Functoriality.SmallRank.LFunctions.GammaFactors.Telescoping
 open NumberField IsDedekindDomain Complex Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace CompletedLFunctionTheory.ArtinLFunctionFromModel
 open CharactersWithLocalConditions (Fld)

@@ -211,7 +211,6 @@ theorem sq_fin (fd : FiniteDimensional ℚ_[p] E) (hl : 4 * h + 7 ≤ p) {M : Ty
 end LocalGlobalTorsion.FontaineLaffailleDualNumbers₂.FontaineLaffailleSubquotient
 end
 end
-section
 
 namespace LocalGlobalTorsion.FontaineLaffailleDualNumbers₂
 variable (p : ℕ) [Fact p.Prime]
@@ -223,4 +222,3 @@ theorem subquotientClosure_holds : SubquotientClosure p := fun h E => ⟨fun _ _
 theorem finiteSubquotientIsQuotient_holds : FiniteSubquotientIsQuotient p := fun _ _ _ _ _ a fd hl fin H => FontaineLaffailleSubquotient.sq_fin fd hl a fin H
 end LocalGlobalTorsion.FontaineLaffailleDualNumbers₂
 
-end

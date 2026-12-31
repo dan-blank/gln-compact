@@ -4,7 +4,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.FarBound.Lift.GlobalComparison.Gl
 import GaussianModel.FormsAsCovers.MainTheorem.FarBound.TorsionSheavesShort.LocalComparison.UniformSimplicity
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace FormsAsCovers.Summit.Far.Line
 open CategoryTheory RamanujanBound RamanujanBound.Axes Transport Finset Robustness.Ranks

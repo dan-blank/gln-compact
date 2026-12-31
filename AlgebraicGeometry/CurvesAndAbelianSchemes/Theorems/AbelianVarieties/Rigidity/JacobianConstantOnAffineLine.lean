@@ -2,10 +2,8 @@ import ForMathlib.Compatibility.Declarations
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Rigidity.RigidityLemma
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Proper.ExtensionFromLaurent
-section
 namespace FermatProofs.S_AlgebraicGeometry_exists_isProper_twoAffineLineCover
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
@@ -545,15 +543,12 @@ theorem solution (S : Type u) [CommRing S] :
   ProjectiveLineTwoAffineCover.main S
 end S_AlgebraicGeometry_exists_isProper_twoAffineLineCover
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
 universe u
-set_option synthInstance.maxHeartbeats 400000 in
 set_option maxHeartbeats 1600000 in
 
 theorem AlgebraicGeometry.exists_isProper_twoAffineLineCover (S : Type u) [CommRing S] :
@@ -570,10 +565,8 @@ theorem AlgebraicGeometry.exists_isProper_twoAffineLineCover (S : Type u) [CommR
           (Polynomial.toLaurent : Polynomial S →+* LaurentPolynomial S)))) i₀ i₁ ∧
       (IsDomain S → IsIntegral P) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_exists_isProper_twoAffineLineCover.solution
 end
-section
 namespace FermatProofs.S_GoodReductionJacobian_AbelianSchemePropertyBundle_exists_eq_comp_of_hom_spec_polynomial
 
-set_option autoImplicit false
 
 p2m_open "CategoryTheory CategoryTheory.Limits AlgebraicGeometry Polynomial AlgebraicGeometry.Polynomial LaurentPolynomial NeronModelInfra GoodReductionJacobian"
 
@@ -1452,15 +1445,12 @@ theorem solution
   TorusAndAffineLineToAbelianVariety.exists_eq_comp_of_hom_spec_polynomial hA ψ hψ
 end S_GoodReductionJacobian_AbelianSchemePropertyBundle_exists_eq_comp_of_hom_spec_polynomial
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 p2m_open "CategoryTheory CategoryTheory.Limits AlgebraicGeometry~exists_toLaurent_comp_eq_of_isProper~exists_eq_snd_comp_of_comp_eq_const_of_isProper~exists_isProper_twoAffineLineCover NeronModelInfra GoodReductionJacobian"
 
 universe u
-set_option synthInstance.maxHeartbeats 400000 in
 set_option maxHeartbeats 1600000 in
 
 theorem GoodReductionJacobian.AbelianSchemePropertyBundle.exists_eq_comp_of_hom_spec_polynomial

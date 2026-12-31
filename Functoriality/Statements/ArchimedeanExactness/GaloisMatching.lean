@@ -3,7 +3,6 @@ import Functoriality.Statements.ArchimedeanExactness.WeakLifts
 import Functoriality.Statements.ArchimedeanParameters.GaloisRepresentations
 open NumberField Matrix Complex Filter
 open scoped Quaternion
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArchimedeanWeilGroup
 open ArchimedeanLanglandsParameter (W)

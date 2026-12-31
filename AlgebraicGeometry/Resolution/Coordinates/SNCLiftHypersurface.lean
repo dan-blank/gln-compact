@@ -109,7 +109,6 @@ theorem det_deriv_notMem_comap_of_unit_or_mem {R S : Type*} [CommRing R] [CommRi
 
 end JacobianAlgebra
 
-section KaehlerJacobian
 
 theorem basisKaehler_det_eq_jacobian_det (k : Type*) [CommRing k] (ι : Type*) [Fintype ι]
     [DecidableEq ι] (S : Type*) [CommRing S] [Algebra (MvPolynomial ι k) S] [Algebra k S]
@@ -126,9 +125,7 @@ theorem basisKaehler_det_eq_jacobian_det (k : Type*) [CommRing k] (ι : Type*) [
     rw [EtaleCoordinates.partialDeriv_apply]
   rw [Module.Basis.det_apply, hM]
 
-end KaehlerJacobian
 
-section Glue
 
 private theorem primeIdealOf_eq_comap_primeIdealOf {Y Q : Scheme.{u}} (f : Y ⟶ Q) {U : Q.Opens}
     (hU : IsAffineOpen U) (hW : IsAffineOpen (f ⁻¹ᵁ U)) {y : Y} (hy : y ∈ f ⁻¹ᵁ U) :
@@ -300,7 +297,6 @@ private theorem exists_labelEquiv {n m : ℕ} (hnm : m + 1 = n) (j₀ : Fin n) (
     rw [← hσb, Equiv.symm_apply_apply]
   exact congrArg Subtype.val hfin
 
-end Glue
 
 section Descend
 

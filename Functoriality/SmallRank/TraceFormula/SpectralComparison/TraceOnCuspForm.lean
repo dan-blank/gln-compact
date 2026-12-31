@@ -4,8 +4,6 @@ open MeasureTheory Filter Matrix NumberField
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA finitePlaceEmbeddingGL Cusp)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace SimpleTraceFormula.Side
 open SpectralComparison LocalHarmonicAnalysis SimpleTraceFormulaKernel TensorTestFunction

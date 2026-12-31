@@ -559,7 +559,6 @@ noncomputable section
 namespace NearbyCycles
 namespace ChartStructureMap
 open IntegralModel₂ MiddleDegreeVanishing TorsionFreeQuotientAlgebra
-set_option linter.unusedSectionVars false
 variable {O K : Type} [CommRing O] [Field K] [Algebra O K] [Trait O K]
 
 abbrev chartSpecMap (B : IntegralModel₂ O K) (W : B.M.Opens) (hW : IsAffineOpen W) (R : Type) [CommRing R] [Algebra Γ(B.M, W) R] :
@@ -635,7 +634,6 @@ noncomputable section
 namespace NearbyCycles
 namespace TorsionFreeSpecLift
 open IntegralModel₂ MiddleDegreeVanishing TorsionFreeQuotientAlgebra ChartStructureMap
-set_option linter.unusedSectionVars false
 variable {Λ : Type} [CommRing Λ] {O K : Type} [CommRing O] [Field K] [Algebra O K] [Trait O K]
   {ν : TraitValuation O} {A : IntegralModel₂ O K} {J : Type} {Δ : DegreeFunctions ν A J} {S : Finset J} {d : J → ℚ} {μ : ModelModification Λ A}
 
@@ -703,7 +701,6 @@ noncomputable section
 namespace NearbyCycles
 namespace ChartPointCriterion
 open IntegralModel₂ MiddleDegreeVanishing
-set_option linter.unusedSectionVars false
 variable {Λ : Type} [CommRing Λ] {O K : Type} [CommRing O] [Field K] [Algebra O K] [Trait O K]
   {ν : TraitValuation O} {A : IntegralModel₂ O K} {J : Type} {Δ : DegreeFunctions ν A J}
 
@@ -873,7 +870,6 @@ noncomputable section
 namespace NearbyCycles
 namespace DivisibilityOpenLocus
 open IntegralModel₂ MiddleDegreeVanishing
-set_option linter.unusedSectionVars false
 variable {Λ : Type} [CommRing Λ] {O K : Type} [CommRing O] [Field K] [Algebra O K] [Trait O K]
   {ν : TraitValuation O} {A : IntegralModel₂ O K} {J : Type} {Δ : DegreeFunctions ν A J}
 
@@ -961,7 +957,6 @@ noncomputable section
 namespace NearbyCycles
 namespace QuotientSectionExistence
 open IntegralModel₂ MiddleDegreeVanishing TorsionFreeQuotientAlgebra DivisibilityOpenLocus
-set_option linter.unusedSectionVars false
 variable {Λ : Type} [CommRing Λ] {O K : Type} [CommRing O] [Field K] [Algebra O K] [Trait O K]
   {ν : TraitValuation O} {A : IntegralModel₂ O K} {J : Type} {Δ : DegreeFunctions ν A J}
 
@@ -1019,7 +1014,6 @@ noncomputable section
 namespace NearbyCycles
 namespace DivisibilityLocusIso
 open IntegralModel₂ MiddleDegreeVanishing TorsionFreeQuotientAlgebra ChartStructureMap DivisibilityOpenLocus
-set_option linter.unusedSectionVars false
 variable {Λ : Type} [CommRing Λ] {O K : Type} [CommRing O] [Field K] [Algebra O K] [Trait O K]
   {ν : TraitValuation O} {A : IntegralModel₂ O K} {J : Type} {Δ : DegreeFunctions ν A J} {S : Finset J} {d : J → ℚ} {μ : ModelModification Λ A}
 
@@ -1177,7 +1171,6 @@ noncomputable section
 namespace NearbyCycles
 namespace ChartConstantSections
 open IntegralModel₂ MiddleDegreeVanishing TorsionFreeQuotientAlgebra ChartStructureMap DivisibilityOpenLocus
-set_option linter.unusedSectionVars false
 theorem delta_eq_constOn_mul_of_eq {O K : Type} [CommRing O] [Field K] [Algebra O K] {Λ : Type} [CommRing Λ] {ν : TraitValuation O} {A : IntegralModel₂ O K}
     {J : Type} {Δ : DegreeFunctions ν A J} (μ' μ : ModelModification Λ A) {T : SmallScheme₂} (q' : T ⟶ μ'.B.M) (q : T ⟶ μ.B.M)
     (hqa : q' ≫ μ'.a = q ≫ μ.a) (hqf : q' ≫ μ'.B.f = q ≫ μ.B.f) (aj : Δ.I) (j : J) (u : O) (X : Γ(T, ⊤))

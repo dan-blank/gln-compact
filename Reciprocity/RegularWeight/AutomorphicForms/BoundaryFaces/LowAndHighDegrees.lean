@@ -16,7 +16,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (Level)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting.InteriorDegreeStatements
@@ -69,7 +68,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting.InteriorAnnihilatorPower
@@ -114,7 +112,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting.TwoFactorDivisibility
@@ -150,7 +147,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting.InteriorHighDegree
@@ -178,7 +174,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting.ExponentZeroCase
@@ -205,7 +200,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -238,8 +232,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions (Fld)
 open AutomorphyLiftingStatement (Ol)
 open IwahoriModel (Rank)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting.GenericHeckeElement
 theorem mapDomain_dbl {Λ 𝒢 H : Type} [CommRing Λ] [Group 𝒢] [Group H] (j : H →* 𝒢) (K : Subgroup H) (δ : H) :
@@ -306,7 +298,6 @@ open NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open CharactersWithLocalConditions (Fld)
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting.NeatInteriorStatements
 def DeepAtPLevelNeat : Prop := ∀ [IwahoriModel.Rank] (F : Fld) [NumberField F] [IsCMField F] (p : ℕ) [Fact p.Prime] (k : ℕ) (J : AutomorphicCohomology.LocalLevelFamily F)
@@ -329,8 +320,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions (Fld)
 open AutomorphyLiftingStatement (Ol)
 open IwahoriModel (Rank)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical
 namespace WeightedShifting.InteriorLevelShape
@@ -405,8 +394,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions (Fld)
 open AutomorphyLiftingStatement (Ol)
 open IwahoriModel (Rank)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical
 namespace WeightedShifting.InteriorLevelAction
@@ -461,8 +448,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open CharactersWithLocalConditions (Fld)
 open AutomorphyLiftingStatement (Ol)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical
 namespace WeightedShifting
@@ -548,7 +533,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (Level)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting.SiegelDatumStatements
@@ -619,7 +603,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (Level)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting.InteriorLowDegree
@@ -683,7 +666,6 @@ end
 end
 section
 open CategoryTheory CategoryTheory.Limits
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting.ZeroCoefficientCohomology
 theorem fn_subsingleton {S T 𝒢 : Type} [CommRing S] [CommRing T] [Algebra S T] [Group 𝒢] {L : ArithmeticGroupCohomology.Level S 𝒢}

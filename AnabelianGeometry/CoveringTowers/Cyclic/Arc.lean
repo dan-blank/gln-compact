@@ -1,6 +1,5 @@
 import AnabelianGeometry.CoveringTowers.Cyclic.Heights
 
-set_option autoImplicit false
 
 noncomputable section
 

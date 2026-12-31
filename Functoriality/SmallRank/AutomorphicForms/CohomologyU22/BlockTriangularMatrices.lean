@@ -10,8 +10,6 @@ import Functoriality.SmallRank.AutomorphicForms.UnitaryLift.PlacesAndProducts
 section
 open scoped Matrix ComplexConjugate
 open Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham.BlockTriangularGrading
 variable {n : Type} [Fintype n] [DecidableEq n] (w : n → ℤ)
@@ -136,8 +134,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open LocalHarmonicAnalysis.FlathNumberField (AdeleRingProduct)
 open ArithmeticGroupCohomology (UUa UUq unitaryRationalToAdelic unitaryComponent IsUnitaryLocalEmbedding unitaryProductLevel₃ IsLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 def trivialCoefficients {G A ι κ : Type} [Group G] [TopologicalSpace G] [MeasurableSpace G] [LG G] [NormedRing A] [NormedAlgebra ℝ A]
@@ -293,8 +289,6 @@ open AutomorphicComparison (Rp GLv)
 open AutomorphicRepresentationsGL (Cusp)
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open ArithmeticGroupCohomology (UUa UUq unitaryRationalToAdelic unitaryComponent IsUnitaryLocalEmbedding unitaryProductLevel₃ IsLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace IsotypicHarmonicDegree
@@ -353,8 +347,6 @@ open AutomorphicComparison (Rp GLv)
 open AutomorphicRepresentationsGL (Cusp)
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open ArithmeticGroupCohomology (UUa UUq unitaryRationalToAdelic unitaryComponent IsUnitaryLocalEmbedding unitaryProductLevel₃ IsLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace IsotypicHarmonicDegree
@@ -414,8 +406,6 @@ open AutomorphicComparison (Rp GLv)
 open AutomorphicRepresentationsGL (Cusp)
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open ArithmeticGroupCohomology (UUa UUq unitaryRationalToAdelic unitaryComponent IsUnitaryLocalEmbedding unitaryProductLevel₃ IsLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace IsotypicHarmonicDegree
@@ -464,8 +454,6 @@ open AutomorphicComparison (Rp GLv)
 open AutomorphicRepresentationsGL (Cusp)
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open ArithmeticGroupCohomology (UUa UUq unitaryRationalToAdelic unitaryComponent IsUnitaryLocalEmbedding unitaryProductLevel₃ IsLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace GroupAlgebraTransport
@@ -540,8 +528,6 @@ open AutomorphicComparison (Rp GLv)
 open AutomorphicRepresentationsGL (Cusp)
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open ArithmeticGroupCohomology (UUa UUq unitaryRationalToAdelic unitaryComponent IsUnitaryLocalEmbedding unitaryProductLevel₃ IsLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace GroupAlgebraTransport
@@ -645,8 +631,6 @@ section
 open scoped NumberField TensorProduct Matrix Topology Classical Matrix.Norms.Operator
 open NumberField MeasureTheory Filter Matrix
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham.BlockTriangularGrading
 variable {E : CharactersWithLocalConditions.Fld} [NumberField E] [IsCMField E]
@@ -734,8 +718,6 @@ section
 open scoped NumberField TensorProduct Matrix Topology Classical Matrix.Norms.Operator
 open NumberField MeasureTheory Filter Matrix
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham.BlockTriangularGrading
 variable {E : CharactersWithLocalConditions.Fld} [NumberField E] [IsCMField E] (u : UnitaryTwoTwo E)
@@ -834,8 +816,6 @@ section
 open scoped NumberField TensorProduct Matrix Topology Classical Matrix.Norms.Operator
 open NumberField MeasureTheory Filter Matrix
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham.BlockTriangularGrading
 variable {E : CharactersWithLocalConditions.Fld} [NumberField E] [IsCMField E] (u : UnitaryTwoTwo E) {j : ℕ}
@@ -946,8 +926,6 @@ section
 open scoped NumberField TensorProduct Matrix Topology Classical Matrix.Norms.Operator
 open NumberField MeasureTheory Filter Matrix
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham.BlockTriangularGrading
 variable {E : CharactersWithLocalConditions.Fld} [NumberField E] [IsCMField E] (u : UnitaryTwoTwo E) {j : ℕ}
@@ -1103,8 +1081,6 @@ section
 open scoped NumberField TensorProduct Matrix Topology Classical Matrix.Norms.Operator
 open NumberField MeasureTheory Filter Matrix
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham.BlockTriangularGrading
 variable {E : CharactersWithLocalConditions.Fld} [NumberField E] [IsCMField E] (u : UnitaryTwoTwo E)
@@ -1214,8 +1190,6 @@ open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open ArithmeticGroupCohomology (UUa UUq unitaryRationalToAdelic unitaryComponent IsUnitaryLocalEmbedding unitaryProductLevel₃ IsLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham.ReindexWeightContinuity
 section sc
@@ -1311,7 +1285,6 @@ theorem prod_open (hJ : IsLev J) : IsOpen (unitaryProductLevel₃ J : Set (UUa E
   exact (LocalHarmonicAnalysis.NumberFieldFlath.Kf_open.preimage isClosedEmbedding_rU.continuous).inter
     (isOpen_biInter_finset fun w _ => (hJ.1 w).1.preimage (cmp_cont w))
 end top
-section lev
 theorem openLev_of {Gf 𝒢 : Type} [Group Gf] [TopologicalSpace Gf] [Group 𝒢] [TopologicalSpace 𝒢] [IsTopologicalGroup 𝒢]
     (e : Gf ≃ₜ* 𝒢) (L : ArithmeticGroupCohomology.Level ℂ 𝒢) (hc : IsCompact (L.K : Set 𝒢)) (D : Subgroup 𝒢) (ho : IsOpen (D : Set 𝒢))
     (hcD : IsCompact (D : Set 𝒢)) (hDK : D ≤ L.K) (hχ : ∀ x : L.K, x.1 ∈ D → L.χ x = 1) :
@@ -1328,7 +1301,6 @@ theorem openLev_of {Gf 𝒢 : Type} [Group Gf] [TopologicalSpace Gf] [Group 𝒢
   have h2 : ((L.χ (e.toMulEquiv.toMonoidHom.subgroupComap L.K u) : ℂˣ) : ℂ) ^ n = 1 := by
     rw [← Units.val_pow_eq_pow_val, h1]; rfl
   exact Complex.norm_eq_one_of_pow_eq_one h2 n0.ne'
-end lev
 end LocallySymmetricDeRham.ReindexWeightContinuity
 end
 end

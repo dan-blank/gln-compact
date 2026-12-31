@@ -1,7 +1,6 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedSurfaceGroups.FreeModules.Notation
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedSurfaceGroups.FreeModules.PointsAndTransports.Statement
 
-section
 namespace AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.W71.Ex
 open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SenDataFromTilt.Stmt AbsoluteGrothendieck.MultivariableSenOperator.Stmt AbsoluteGrothendieck.GaussPointSenTheory.Stmt AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights
   AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.IwasawaAlgebraModules AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.L0
@@ -22,9 +21,7 @@ theorem cleanPairModuleExists_holds : CleanPairModuleExists p := by
 
 end
 end AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.W71.Ex
-end
 
-section
 namespace AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.W71.Ex
 open AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.L0
 noncomputable section
@@ -39,9 +36,7 @@ theorem freeModule_rank_statement : Rk_Cut p := by
 
 end
 end AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.W71.Ex
-end
 
-section
 
 namespace AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.W71.Ex
 open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SenOperatorRankOne.Stmt AbsoluteGrothendieck.SenDataFromTilt.Stmt AbsoluteGrothendieck.MultivariableSenOperator.Stmt AbsoluteGrothendieck.GaussPointSenTheory.Stmt AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SenOperatorTraceBound
@@ -114,9 +109,7 @@ theorem weight_one_form_mem_span_functionalCoords (hp2 : p ≠ 2) (hP : Pair p X
 
 end
 end AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.W71.Ex
-end
 
-section
 
 namespace AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.W71.Ex
 open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SenOperatorRankOne.Stmt AbsoluteGrothendieck.SenDataFromTilt.Stmt AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.SenSplittingMarkedGroup.HodgeTateAction AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.L0
@@ -140,9 +133,7 @@ theorem weight_one_mem_span_point_coords (hD : Dim_Cut p) {X : Ctx p} {M : Mod X
 
 end
 end AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.W71.Ex
-end
 
-section
 
 namespace AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.W71.Ex
 open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SenOperatorRankOne.Stmt AbsoluteGrothendieck.SenDataFromTilt.Stmt AbsoluteGrothendieck.MultivariableSenOperator.Stmt AbsoluteGrothendieck.GaussPointSenTheory.Stmt AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SenOperatorTraceBound
@@ -185,9 +176,7 @@ theorem weight_one_dimension_statement : Dim_Cut p := by
 
 end
 end AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.W71.Ex
-end
 
-section
 
 namespace AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.W71.Ex
 open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SenDataFromTilt.Stmt AbsoluteGrothendieck.MultivariableSenOperator.Stmt AbsoluteGrothendieck.GaussPointSenTheory.Stmt AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights
@@ -255,9 +244,7 @@ theorem adjoint_statement_of_sen_commutes (hE : AbsoluteGrothendieck.SenSplittin
 
 end
 end AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.W71.Ex
-end
 
-section
 namespace AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.W71.Ex
 open AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.L0
 variable (p : ℕ) [Fact p.Prime]
@@ -266,4 +253,3 @@ theorem ex_main (he : isCompatibleRootsOfUnity p (eps p)) (hG : ∀ g : ℕ, Non
   ex_of p (@cleanPairModuleExists_holds p _) (@freeModule_rank_statement p _) (@weight_one_dimension_statement p _) (@adjoint_statement_of_sen_commutes p _ (senCommutesTwistedEquivariantMap_holds p)) he hG
 
 end AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.W71.Ex
-end

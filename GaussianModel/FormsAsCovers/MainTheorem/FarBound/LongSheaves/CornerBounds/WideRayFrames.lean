@@ -5,7 +5,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.FarBound.Local.Subquotient.Formul
 
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 800000
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace FormsAsCovers.Summit.Far.Wide

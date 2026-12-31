@@ -2,7 +2,6 @@ import ZilberPink.Siegel.GaloisAction.MarkingsExistence
 import ZilberPink.Siegel.AxSchanuel.Assembly.Theta
 import ZilberPink.Siegel.ModularFormStatements
 
-set_option autoImplicit false
 
 noncomputable section
 namespace SiegelZilberPink.ThetaGaloisAction

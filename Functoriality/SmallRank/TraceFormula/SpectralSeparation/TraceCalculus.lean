@@ -8,7 +8,6 @@ section
 open scoped Topology InnerProductSpace ComplexConjugate
 open Filter
 open ContinuousLinearMap (adjoint)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.Sep
 variable {E F E' F' ι : Type} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E]
@@ -159,7 +158,6 @@ section
 open scoped Topology InnerProductSpace ComplexConjugate
 open Filter
 open ContinuousLinearMap (adjoint)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.Sep
 open LocalHarmonicAnalysis SymplecticTransfer

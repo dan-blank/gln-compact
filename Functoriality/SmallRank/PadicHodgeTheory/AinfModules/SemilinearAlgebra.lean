@@ -115,7 +115,6 @@ section
 
 open scoped Matrix
 open Module
-set_option linter.unusedSectionVars false
 namespace PeriodModulesAndTowers.FontainePeriodRegularity
 variable {k B E T G : Type} [Field k] [CommRing B] [Algebra k B] [Field E] [Algebra k E]
   [CommRing T] [Algebra B T] [Algebra E T] [Algebra k T] [IsScalarTower k B T] [IsScalarTower k E T]
@@ -246,7 +245,6 @@ section
 
 open scoped Matrix
 open Module
-set_option linter.unusedSectionVars false
 namespace PeriodModulesAndTowers.FontainePeriodRegularity
 variable {k B E T G : Type} [Field k] [CommRing B] [Algebra k B] [Field E] [Algebra k E]
   [CommRing T] [Algebra B T] [Algebra E T] [Algebra k T] [IsScalarTower k B T] [IsScalarTower k E T]
@@ -409,7 +407,6 @@ section
 
 open scoped Matrix
 open Module
-set_option linter.unusedSectionVars false
 namespace PeriodModulesAndTowers.FontainePeriodRegularity
 variable {E A : Type} [Field E] [Field A] [Algebra E A]
 

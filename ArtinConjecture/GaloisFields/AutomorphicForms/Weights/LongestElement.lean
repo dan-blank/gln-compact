@@ -4,7 +4,6 @@ import ArtinConjecture.GaloisFields.Families.CoefficientLattice.FactorPlaces
 import ArtinConjecture.GaloisFields.Families.HomotopyActions.GaloisCompositionExact
 import Functoriality.SmallRank.ClassFieldTheory.AlgebraicCharacters.HodgeTateCharacters
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open NumberField
 open scoped Classical Matrix
 noncomputable section

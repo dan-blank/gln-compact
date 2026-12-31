@@ -4,7 +4,6 @@ import Results.Clauses.GaloisRepresentations.LGroup.AsaiLifts
 import Results.Clauses.AutomorphicForms.Functoriality.IsobaricOperations
 import Functoriality.SmallRank.AutomorphicForms.Ramanujan.Statement
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Matrix Complex

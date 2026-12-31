@@ -10,7 +10,6 @@ noncomputable section
 namespace AbcFoundations.Tiling
 variable {V P : Type} {X Y : V → Type} [Fintype V] [DecidableEq V] [∀ v, Fintype (X v)] [∀ v, Fintype (Y v)]
 
-set_option linter.unusedSectionVars false
 
 section zfun
 variable (F : PFun P) (y : V → P)

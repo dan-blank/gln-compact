@@ -1,7 +1,6 @@
 import Results.Clauses.PadicHodgeTheory.PeriodRings.WeakAdmissibilityMinors
 import Results.Clauses.PadicHodgeTheory.PeriodRings.WeakAdmissibilitySlopes
 
-set_option autoImplicit false
 
 noncomputable section
 

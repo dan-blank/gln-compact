@@ -6,8 +6,6 @@ import ZilberPink.Tori.Defs
 import ZilberPink.ModularCurvesEffective.Khovanskii.Defs
 import ZilberPink.Khovanskii.IndexedPointStatements
 
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 namespace ModularEffective
 

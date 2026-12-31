@@ -4,7 +4,6 @@ import ZilberPink.Siegel.WeaklySpecial.SymplecticAction
 import ZilberPink.Siegel.WeaklySpecial.TranslationsAndCompacts
 import ZilberPink.Siegel.WeaklySpecial.ThetaTransformation
 
-set_option autoImplicit false
 noncomputable section
 namespace SiegelZilberPink
 open Matrix Complex

@@ -2,7 +2,6 @@ import Functoriality.SmallRank.RealGroups.LanglandsClassification.InducedExponen
 import Functoriality.SmallRank.RealGroups.LanglandsClassification.SmoothIwasawa
 open Matrix MeasureTheory Finset
 open scoped InnerProductSpace ComplexConjugate Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker.ArchimedeanExponentAgreement
 open SymplecticTransfer (rt URep)

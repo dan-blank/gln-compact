@@ -1,7 +1,6 @@
 import AnabelianGeometry.PadicSection.RationalPoint.TameInertia
 import AnabelianGeometry.PadicSection.RationalPoint.TameHomologyBasis
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.PadicSection.Point.Tame

@@ -10,7 +10,6 @@ import Functoriality.SmallRank.PadicGroups.IwahoriSegments.IrreducibleProducts
 section
 open Filter Topology
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange
 namespace GammaExponentUniqueness
@@ -130,7 +129,6 @@ end
 section
 open Filter Topology
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange
 namespace LocalParameterBounds
@@ -620,7 +618,6 @@ end
 section
 open Filter Topology Polynomial
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange
 namespace GammaExponentUniqueness
@@ -764,7 +761,6 @@ end
 section
 open Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange
 namespace GammaExponentUniqueness

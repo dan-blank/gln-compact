@@ -3,8 +3,6 @@ import ArtinConjecture.AllFieldsProofs.Operators.MeasureTwist.UniversalCharacter
 import ArtinConjecture.AllFieldsProofs.Operators.FiniteOrderSeparation.TensorVanishing
 import ArtinConjecture.AllFieldsProofs.Operators.FiniteOrderSeparation.BoundaryRingSeparation
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical TensorProduct
 open Filter Topology Function IsLocalRing

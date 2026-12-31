@@ -3,7 +3,6 @@ import ArtinConjecture.SolubleLayers.FittingIdeals.Layers.SumChart
 import ArtinConjecture.SolubleLayers.FittingIdeals.Cube.Main
 import ArtinConjecture.SolubleLayers.Algebra.PluckerCharts.Basic
 
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace ArtinSoluble.R

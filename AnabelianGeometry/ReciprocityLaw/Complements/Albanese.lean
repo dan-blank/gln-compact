@@ -4,7 +4,6 @@ import AnabelianGeometry.ReciprocityLaw.Jacobians.Values
 import AnabelianGeometry.ReciprocityLaw.Schemes.FieldOfCurve
 import AnabelianGeometry.ReciprocityLaw.Schemes.ModelIntegral
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Complements.WithPoint

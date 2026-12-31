@@ -1,6 +1,5 @@
 import Results.Clauses.Motives.ChowGeometry.SchemeDimension
 
-set_option autoImplicit false
 
 open AlgebraicGeometry CategoryTheory Order Topology TopologicalSpace MainClauses.ArithmeticGeometry.Chow.Dimension
 

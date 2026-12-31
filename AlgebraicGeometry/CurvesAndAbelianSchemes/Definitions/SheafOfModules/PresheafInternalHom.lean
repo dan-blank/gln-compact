@@ -1,6 +1,5 @@
 import ForMathlib.Compatibility.Declarations
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 universe u v' u'

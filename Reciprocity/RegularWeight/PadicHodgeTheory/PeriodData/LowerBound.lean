@@ -73,9 +73,6 @@ end PhiModuleTheory.X
 end
 section
 
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
-set_option linter.unusedSimpArgs false
 
 open scoped Matrix Classical
 
@@ -84,7 +81,6 @@ open PadicHodge
 namespace TwistedActionCalculus
 variable {p : ℕ} [Fact p.Prime] {E : PadicCoeffField p}
 
-section dd
 theorem componentwiseGalois_apply (g : Γ p) (x : DDr E) (σ : Sg E) : componentwiseGaloisAction E g x σ = σDp g (x σ) := rfl
 theorem alg_apply (c : E) (σ : Sg E) : (algebraMap E (DDr E) c) σ = G.fD p (σ c) := rfl
 theorem dvd_apply {a b : DDr E} (h : a ∣ b) (σ : Sg E) : a σ ∣ b σ := by
@@ -96,7 +92,6 @@ theorem dvd_of_apply {a b : DDr E} (h : ∀ σ : Sg E, a σ ∣ b σ) : a ∣ b 
 theorem componentwiseGalois_algebraMap {g : Γ p} (hg : g ∈ conjugatesFixer E) (c : E) : componentwiseGaloisAction E g (algebraMap E (DDr E) c) = algebraMap E (DDr E) c := by
   refine funext fun σ => ?_
   rw [componentwiseGalois_apply, alg_apply, G.galois_algClosureToBdRPlus, hg σ c]
-end dd
 
 variable {B : Type} [CommRing B] [Algebra E B] (R : SemistablePeriodData E B) {ι : Type} [Fintype ι] [DecidableEq ι]
 
@@ -257,9 +252,6 @@ end PhiModuleTheory.X
 end
 section
 
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.style.haveILetI false
 
 open scoped Matrix Classical
 
@@ -376,9 +368,6 @@ end PhiModuleTheory.X
 end
 section
 
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.style.haveILetI false
 
 open scoped Matrix Classical
 
@@ -483,9 +472,6 @@ end PhiModuleTheory.X
 end
 section
 
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.style.haveILetI false
 
 open scoped Matrix Classical
 

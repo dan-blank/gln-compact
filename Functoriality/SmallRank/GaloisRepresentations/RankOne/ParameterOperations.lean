@@ -7,7 +7,6 @@ import Functoriality.SmallRank.LFunctions.AutomorphicLFunctions.AlgebraicPropert
 set_option backward.isDefEq.respectTransparency false
 open scoped NumberField Classical Pointwise
 open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField IsDedekindDomain Filter Topology WeilDeligneTheory WeilDeligneTheory.F WeilDeligneTheory.R WeilDeligneTheory.A AutomorphicRepresentationsGL Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalCoefficients.Det
 open AutomorphicRepresentationsGL.GaloisRepresentationBasics SymmetricPowerDeduction.Loc

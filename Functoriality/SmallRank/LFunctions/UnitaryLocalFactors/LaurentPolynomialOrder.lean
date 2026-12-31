@@ -4,7 +4,6 @@ import Functoriality.SmallRank.Statements.LocalCoefficients.Defs
 import Functoriality.SmallRank.LFunctions.UnitaryZetaIntegrals.Statements02
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryLift.HermitianLaurentSections
 open LocalCoefficientsStatement.LocalCoefficientFormulas
@@ -79,7 +78,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryLift.HermitianLaurentSections
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -214,7 +212,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryLift.HermitianLaurentSections
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -282,7 +279,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryLift.HermitianLaurentSections
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -389,7 +385,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryLift.HermitianLaurentSections
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -463,7 +458,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryLift.HermitianLaurentSections
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -554,7 +548,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace UnitaryLift.HermitianLaurentSections
@@ -678,7 +671,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryLift.HermitianLaurentSections
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -764,7 +756,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryLift.Pk
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -958,7 +949,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryLift.Pk
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -1054,7 +1044,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryLift.Pk
 open AdelicSymplecticBasics (Pl Fv toV)

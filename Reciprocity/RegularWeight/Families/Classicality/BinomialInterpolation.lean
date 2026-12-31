@@ -12,7 +12,6 @@ import Reciprocity.RegularWeight.Families.Classicality.CentralElements
 import Reciprocity.RegularWeight.PadicGroups.Iwahori.IdentityTheorem
 import Reciprocity.RegularWeight.Analysis.PowerSeries.DecayInterpolation
 import Reciprocity.RegularWeight.PadicGroups.Iwahori.UnipotentRadical
-section
 
 noncomputable section
 namespace IntegralDuality.BinomialSeriesDivisibility
@@ -178,8 +177,6 @@ end Classicality
 
 end
 
-end
-section
 
 namespace Classicality
 
@@ -191,7 +188,6 @@ theorem concreteClassicalityData_of_hypotheses (hMk : T.MkP) (hPI : T.PtsId) (hL
 
 end Classicality
 
-end
 section
 
 open Matrix Finset ChangeOfWeight.PolynomialMatrixFunction
@@ -597,7 +593,6 @@ end PolynomialActionHighestWeight
 end Classicality
 
 end
-section
 
 namespace Classicality
 namespace IwahoriTowerComparison
@@ -610,12 +605,9 @@ theorem clS (hA : MinorLattice.ActLat) : Classicality.T.ClS :=
     (IntegralMinorAction.xiPart_holds PolynomialActionHighestWeight.minorModelIrreducible_holds))) (PolynomialActionHighestWeight.off_holds ptsId_holds locIw_holds deep_elements_act_trivially)
 end IwahoriTowerComparison
 end Classicality
-end
-section
 
 namespace Classicality
 theorem classicality_at_place : T.ClS := IwahoriTowerComparison.clS actLat_holds
 theorem concreteClassicalityData_holds : T.ConcreteClassicalityData := IwahoriTowerComparison.concreteClassicalityData_of_cellUnipotentRadicals cellUnipotentRadicals_holds
 theorem concreteClassicality : T.ConcreteClassicalityStatement := IwahoriTowerComparison.ceb cellUnipotentRadicals_holds
 end Classicality
-end

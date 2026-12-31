@@ -2,7 +2,6 @@ import GaussianModel.Varieties.Contraction.ApproximateExactness
 import GaussianModel.Varieties.Fibre.Value.FrameIntersection
 import GaussianModel.Varieties.Fibre.FormalJets.Main
 
-set_option linter.unusedSectionVars false
 set_option maxSynthPendingDepth 5
 noncomputable section
 namespace GaussianVarieties.Contract

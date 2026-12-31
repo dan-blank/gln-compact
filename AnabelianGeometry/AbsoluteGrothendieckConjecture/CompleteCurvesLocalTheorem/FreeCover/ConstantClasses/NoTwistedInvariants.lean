@@ -1,7 +1,6 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheorem.FreeCover.ConstantClasses.Notation
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheorem.FreeCover.ConstantClasses.TateBoundGaussField
 
-section
 
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Up.ConstantClassPlane.Tf
 
@@ -97,4 +96,3 @@ theorem tateBoundNoTwistedInvariants_holds (p : ℕ) [Fact p.Prime] : TateBoundN
   exact ⟨tate_bound_gaussField hp3 s H hH, fun y hy => eq_zero_of_twisted_invariant₂ hp3 s H hH y hy⟩
 
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Up.ConstantClassPlane.Tf
-end

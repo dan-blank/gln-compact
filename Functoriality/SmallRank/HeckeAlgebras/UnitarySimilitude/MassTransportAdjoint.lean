@@ -6,7 +6,6 @@ import Functoriality.SmallRank.Lattices.ClassNumberFiniteness.AdelicLatticeFinit
 import Functoriality.SmallRank.Algebra.CentralSimpleAlgebras.ReducedNormAbsoluteValue
 section
 open scoped Classical ComplexConjugate
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura
 namespace HeckeEigenvectors
@@ -155,7 +154,6 @@ end
 end
 section
 open scoped Classical ComplexConjugate
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura
 namespace HeckeEigenvectors
@@ -265,7 +263,6 @@ end
 section
 open scoped Classical
 open Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura
 namespace HeckeEigenvectors
@@ -409,7 +406,6 @@ end
 section
 open scoped Classical NumberField TensorProduct Matrix Topology
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Polynomial Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura
 namespace HeckeEigenvectors
@@ -566,7 +562,6 @@ end
 section
 open scoped Classical NumberField TensorProduct Matrix Topology
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Polynomial Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura
 namespace HeckeEigenvectors
@@ -687,7 +682,6 @@ end
 section
 open scoped Classical NumberField TensorProduct Matrix Topology
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Polynomial Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura
 namespace HeckeEigenvectors
@@ -779,7 +773,6 @@ end
 section
 open scoped Classical NumberField TensorProduct Matrix Topology
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Polynomial Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura
 namespace HeckeEigenvectors
@@ -876,7 +869,6 @@ end
 section
 open scoped Classical NumberField TensorProduct Matrix Topology
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Polynomial Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura
 namespace HeckeEigenvectors
@@ -958,7 +950,6 @@ end
 section
 open scoped Classical NumberField TensorProduct Matrix Topology ComplexConjugate
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Polynomial Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura
 namespace HeckeEigenvectors
@@ -1046,7 +1037,6 @@ end
 section
 open scoped Classical NumberField TensorProduct Matrix Topology ComplexConjugate
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Polynomial Filter Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura
 namespace HeckeEigenvectors
@@ -1090,7 +1080,6 @@ end
 section
 open scoped Classical NumberField TensorProduct Matrix Topology ComplexConjugate
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Polynomial Filter Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura
 namespace HeckeEigenvectors
@@ -1175,7 +1164,6 @@ end
 section
 open scoped Classical NumberField TensorProduct Matrix Topology ComplexConjugate
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Polynomial Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura
 namespace HeckeEigenvectors

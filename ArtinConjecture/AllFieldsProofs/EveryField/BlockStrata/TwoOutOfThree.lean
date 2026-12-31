@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.EveryField.BlockStrata.Unipotent.Defs
 import ArtinConjecture.AllFields.Complexes.OrdinaryChains.Strata.Annihilators
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 namespace ArtinAllFieldsProofs.StrataBlockAnnihilation

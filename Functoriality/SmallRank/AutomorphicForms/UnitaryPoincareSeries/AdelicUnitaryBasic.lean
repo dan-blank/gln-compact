@@ -2,8 +2,6 @@ import Functoriality.SmallRank.LFunctions.UnitaryZetaIntegrals.Statements
 import Functoriality.SmallRank.AutomorphicForms.PoincareSeries.MinkowskiPairingBruhat
 section
 open NumberField Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.UnipotentIntegralDecay.AdelicUnitaryBasics
 open SymplecticTransfer
@@ -160,8 +158,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.UnipotentIntegralDecay.AdelicUnitaryBasics
 open SymplecticTransfer

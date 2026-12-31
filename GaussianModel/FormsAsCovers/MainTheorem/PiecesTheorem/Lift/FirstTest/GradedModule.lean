@@ -2,7 +2,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.Lift.FirstTest.Modu
 import GaussianModel.FormsAsCovers.MainTheorem.FarBound.Local.Line.DefectRanks
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 

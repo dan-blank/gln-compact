@@ -10,7 +10,6 @@ import Motives.AbelianVarieties.ClassicalResults.ModuliSpaces.SiegelFamily.Theta
 import Motives.AbelianVarieties.ClassicalResults.ModuliSpaces.SiegelFamily.BasePointFree
 import Motives.AbelianVarieties.ClassicalResults.ModuliSpaces.SiegelFamily.Rigidity
 
-set_option autoImplicit false
 
 noncomputable section
 namespace AbelianMotives.ClassicalResults₂.HalfTwist₂.Move1

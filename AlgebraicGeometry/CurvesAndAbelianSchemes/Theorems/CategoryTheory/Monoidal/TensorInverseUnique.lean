@@ -1,9 +1,7 @@
 import Mathlib.CategoryTheory.Monoidal.Braided.Basic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_CategoryTheory_MonoidalCategory_nonempty_iso_of_tensor_iso_tensorUnit
 
-set_option autoImplicit false
 
 universe v u
 
@@ -19,10 +17,8 @@ theorem solution {C : Type u} [Category.{v} C] [MonoidalCategory C] [BraidedCate
     (i ⊗ᵢ Iso.refl N') ≪≫ λ_ N'⟩
 end S_CategoryTheory_MonoidalCategory_nonempty_iso_of_tensor_iso_tensorUnit
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe v u
 

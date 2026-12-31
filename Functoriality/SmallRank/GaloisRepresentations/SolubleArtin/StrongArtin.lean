@@ -190,7 +190,6 @@ end
 section
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers
 open AutomorphicRepresentationsGL hiding WBC
@@ -319,7 +318,6 @@ end
 end
 section
 open scoped Classical Matrix
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers
 namespace MonomialRepresentations
@@ -527,7 +525,6 @@ end
 end
 section
 open scoped Classical Matrix Kronecker
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers
 namespace MonomialRepresentations
@@ -635,7 +632,6 @@ end MonomialRepresentations
 end SolubleTowers
 end
 end
-section
 noncomputable section
 namespace SolubleTowers
 
@@ -645,12 +641,9 @@ theorem vAg (hA : MtA) : VAg := MonomialRepresentations.vAg hA
 
 end SolubleTowers
 end
-end
 section
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SolubleTowers.InductionConfiguration
 open WeilDeligneTheory CharactersWithLocalConditions
@@ -772,7 +765,6 @@ end
 section
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers.SolubleArtinAutomorphy
 open AutomorphicRepresentationsGL hiding WBC
@@ -840,7 +832,6 @@ end
 section
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers.SolubleArtinAutomorphy
 open AutomorphicRepresentationsGL hiding WBC
@@ -968,7 +959,6 @@ end
 section
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SolubleTowers.SolubleArtinAutomorphy
@@ -1177,9 +1167,6 @@ end
 section
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SolubleTowers
@@ -1297,9 +1284,6 @@ end
 section
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SolubleTowers
@@ -1411,16 +1395,13 @@ theorem BrauerQuotientLemmas.brauer_induction_galois (eg : Eig) (mi : MonomialRe
 end SolubleTowers
 end
 end
-section
 namespace SolubleTowers
 theorem brQ (eg : Eig) (mi : MonomialRepresentationOfCocycle) (va : VAg) : BrauerInductionGalois := BrauerQuotientLemmas.brauer_induction_galois eg mi va
 theorem kap (xg : GaloisCharactersWithGivenValues) (tw : TwF) (me : MtE) : Kap := BrauerQuotientLemmas.kap0 xg tw me
 end SolubleTowers
-end
 section
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers
 open AutomorphicRepresentationsGL hiding WBC
@@ -1503,7 +1484,6 @@ end
 section
 open NumberField Filter
 open scoped Classical Pointwise Matrix
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers
 open AutomorphicRepresentationsGL hiding WBC
@@ -1618,7 +1598,6 @@ end
 section
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers
 open AutomorphicRepresentationsGL hiding WBC

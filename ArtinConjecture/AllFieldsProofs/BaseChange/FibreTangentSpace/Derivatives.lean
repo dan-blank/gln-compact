@@ -2,8 +2,6 @@ import ArtinConjecture.AllFields.BaseChange.Main.InitialPointDefs
 import ArtinConjecture.AllFields.BaseChange.IntersectionLength.LocalRing
 import ArtinConjecture.AllFields.Monodromy.InitialPointLemmas
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinAllFieldsProofs.TowerLinkDeterminant
 open ArtinSoluble Iwasawa IsLocalRing ArtinAllFields

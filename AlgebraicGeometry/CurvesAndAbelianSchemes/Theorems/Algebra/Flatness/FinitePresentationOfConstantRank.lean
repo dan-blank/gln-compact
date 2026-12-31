@@ -1,9 +1,7 @@
 import Mathlib.RingTheory.Spectrum.Prime.FreeLocus
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_Module_finitePresentation_of_rankAtStalk_eq
 
-set_option autoImplicit false
 
 universe u v
 
@@ -203,10 +201,8 @@ theorem solution {R : Type u} [CommRing R]
   FPRank.finitePresentation_of_rankAtStalk_eq h
 end S_Module_finitePresentation_of_rankAtStalk_eq
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u v
 

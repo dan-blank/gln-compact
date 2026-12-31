@@ -5,7 +5,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModularCurve.Modula
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModularCurve.LaurentCoefficientBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.DivisorClassGroup
 
-set_option autoImplicit false
 
 noncomputable section
 

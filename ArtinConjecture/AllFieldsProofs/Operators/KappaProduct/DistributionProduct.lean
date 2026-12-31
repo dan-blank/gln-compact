@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.Complexes.OrdinaryChains.AdelicCoordinates
 import ArtinConjecture.AllFields.Complexes.KroneckerClass.Defs
 
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 open scoped Classical

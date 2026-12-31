@@ -2,7 +2,6 @@ import ArtinConjecture.SolubleLayers.TwistPolynomials.SkewPairs.FormalCurves
 import ArtinConjecture.SolubleLayers.TwistPolynomials.SkewPairs.Spanning
 namespace ArtinSoluble.G
 open Matrix Charts
-set_option linter.unusedSectionVars false
 variable {σ σ' ι κ R R' R'' K K' : Type} [CommRing R] [CommRing R'] [CommRing R''] [Field K] [Field K']
 variable [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
 variable {c : ι → ι} {r : ℕ}

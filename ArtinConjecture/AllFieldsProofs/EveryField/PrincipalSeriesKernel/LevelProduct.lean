@@ -6,7 +6,6 @@ import ArtinConjecture.AllFields.Complexes.OrdinaryChains.Hecke.AdelicOperators
 import ArtinConjecture.AllFieldsProofs.EveryField.PrincipalSeriesKernel.LocalKernel
 import ArtinConjecture.AllFieldsProofs.EveryField.PrincipalSeriesKernel.TensorOperators
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical Topology
 namespace ArtinAllFieldsProofs.PrincipalSeriesInjectivity

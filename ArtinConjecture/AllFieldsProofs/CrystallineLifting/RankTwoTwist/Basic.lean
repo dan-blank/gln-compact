@@ -7,7 +7,6 @@ import Functoriality.SmallRank.PadicHodgeTheory.FontaineLaffailleQuotients.Twist
 import ArtinConjecture.SolubleLayers.LinearMethod.LocalModel.UnramifiedQuadraticGenerator
 
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 set_option synthInstance.maxHeartbeats 200000
 
 open PadicHodge
@@ -18,7 +17,6 @@ namespace ArtinAllFieldsProofs.RankTwoTwistBlock
 
 variable {p : ℕ} [Fact p.Prime]
 
-section Field
 
 variable (p) in
 def R0 : IntermediateField ℚ_[p] (PadicAlgCl p) :=
@@ -86,7 +84,6 @@ theorem localCyclotomicCharacter_mem_intermediateField (g : Γ p) (K : Intermedi
     IsScalarTower.algebraMap_apply ℤ_[p] ℚ_[p] (Qp p)]
   exact K.algebraMap_mem _
 
-end Field
 
 variable {H : Subgroup (Γ p)}
 

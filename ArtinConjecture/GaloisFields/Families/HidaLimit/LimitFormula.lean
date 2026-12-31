@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.Families.HidaLimit.DualBasisFormula
 import ArtinConjecture.GaloisFields.Families.HidaLimit.ApproximantValues
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 open Filter Topology Polynomial
 open scoped Classical
 noncomputable section

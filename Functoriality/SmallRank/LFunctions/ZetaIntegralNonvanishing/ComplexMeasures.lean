@@ -5,7 +5,6 @@ import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 import Mathlib.MeasureTheory.Function.LocallyIntegrable
 import Mathlib.Analysis.Complex.Basic
 open MeasureTheory Filter Topology BoundedContinuousFunction Set
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SymplecticTransfer.E5
 variable {X Y : Type} {𝒜 : MeasurableSpace X} [mX : MeasurableSpace X] {μ : Measure X}

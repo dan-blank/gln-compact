@@ -4,7 +4,6 @@ import AnabelianGeometry.CoveringTowers.Exact.Span.Torus
 import AnabelianGeometry.CoveringTowers.Exact.Span.Transvections
 import AnabelianGeometry.CoveringTowers.Exact.Span.Unipotent
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower.Exact
 

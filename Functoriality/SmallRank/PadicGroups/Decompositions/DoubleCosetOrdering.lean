@@ -3,7 +3,6 @@ import Functoriality.SmallRank.PadicGroups.GeometricLemma.SubgroupHaarMeasures
 section
 open Set Filter Topology
 open scoped Pointwise
-set_option linter.unusedSectionVars false
 namespace WhittakerFunctionals
 open SymplecticTransfer SymplecticTransfer.GeometricLemmaDoubleCoset
 variable {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [T2Space G]
@@ -100,7 +99,6 @@ end
 section
 open Set Filter Topology MeasureTheory
 open scoped Pointwise
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WhittakerFunctionals
 open SymplecticTransfer SymplecticTransfer.GeometricLemmaDoubleCoset

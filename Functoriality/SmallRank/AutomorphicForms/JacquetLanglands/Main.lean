@@ -16,13 +16,10 @@ import Functoriality.SmallRank.LFunctions.RankinSelbergData.NonvanishingRightOfH
 import Functoriality.SmallRank.AutomorphicForms.ModerateGrowthGL2.LatticeCuspMeans
 import Functoriality.SmallRank.GaloisRepresentations.HilbertModularForms.FrobeniusApproximation
 import Functoriality.SmallRank.PadicGroups.LocalLanglands.MainTheorems
-section
 namespace QuaternionJacquetLanglands
 theorem gj : QuaternionToGL2Transfer := Z.gjG GT.main
 theorem ji : GL2ToQuaternionTransfer := Z.jiG GT.main
 end QuaternionJacquetLanglands
-end
-section
 namespace HilbertGaloisRepresentation.D
 theorem soft : TwistedShimuraCohomology.StSoft := fun k E₀ _ _ B _ _ _ _ _ N _ C S h => ⟨TwistedShimuraCohomology.TwistedSimilitudeGroup.tg, TwistedShimuraCohomology.TwistedSimilitudeGroup.t2,
   fun w ψ hw => TwistedShimuraCohomology.TwistedSimilitudeGroup.splitW w ψ hw, fun w a hs ha => TwistedShimuraCohomology.TwistedSimilitudeGroup.exists_unique_isTwistedOppositeCentral h.base w a hs ha,
@@ -33,9 +30,6 @@ theorem g1 (h : _root_.UnitarySimilitudeShimura.HasCoh) (sv : TwistedShimuraCoho
   g1_of (geo h sv) (A.adelicUnitaryGroupFacts_of_strongApproximation QuaternionJacquetLanglands.U.hil QuaternionJacquetLanglands.U.uSoft QuaternionJacquetLanglands.U.uRes QuaternionJacquetLanglands.U.uSpan QuaternionJacquetLanglands.U.sa) BaseChangeAndInduction.Main.localJacquetLanglandsTransfer_holds
     (mIff QuaternionJacquetLanglands.U.alg nrm2 matchedCentralizerProperties_holds) (quaternionAlgebraExists_of_parameters_of_embedding exists_quaternion_parameters arEmb)
 end HilbertGaloisRepresentation.D
-end
-section
 namespace HilbertGaloisRepresentation
 theorem galU_of_shimuraVariety (sv : TwistedShimuraCohomology.ShVar) : A.UnitaryGaloisCompatibilityAwayFromL := A.M.galU QuaternionJacquetLanglands.gj QuaternionJacquetLanglands.ji (D.g1 LocalLanglandsCorrespondence.Top.coh sv).1
 end HilbertGaloisRepresentation
-end

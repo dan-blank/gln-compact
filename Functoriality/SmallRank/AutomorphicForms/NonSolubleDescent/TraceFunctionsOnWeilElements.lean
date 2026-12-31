@@ -12,7 +12,6 @@ import Functoriality.SmallRank.TraceFormula.SpectralSeparation.TraceCalculus
 section
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonSolubleDescent
 open AutomorphicRepresentationsGL hiding WBC
@@ -194,8 +193,6 @@ end
 section
 open scoped NumberField Topology ENNReal ComplexConjugate Classical InnerProductSpace
 open MeasureTheory Filter Matrix NumberField
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonSolubleDescent
 open SimpleTraceFormula SimpleTraceFormula.SpectralComparison LocalHarmonicAnalysis SymplecticTransfer EisensteinContinuation.N
@@ -306,8 +303,6 @@ end
 section
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonSolubleDescent
 open AutomorphicRepresentationsGL hiding WBC
@@ -505,9 +500,6 @@ end
 section
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.defProp false
 noncomputable section
 namespace NonSolubleDescent
 open AutomorphicRepresentationsGL hiding WBC
@@ -641,9 +633,6 @@ end
 section
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.defProp false
 noncomputable section
 namespace NonSolubleDescent
 open AutomorphicRepresentationsGL hiding WBC
@@ -777,7 +766,6 @@ end
 section
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonSolubleDescent
 open AutomorphicRepresentationsGL hiding WBC
@@ -1035,8 +1023,6 @@ end
 section
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonSolubleDescent
 open AutomorphicRepresentationsGL hiding WBC
@@ -1200,8 +1186,6 @@ end
 section
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonSolubleDescent
 open AutomorphicRepresentationsGL hiding WBC
@@ -1331,8 +1315,6 @@ end
 section
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonSolubleDescent
 open AutomorphicRepresentationsGL hiding WBC
@@ -1475,9 +1457,6 @@ end
 section
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.defProp false
 noncomputable section
 namespace NonSolubleDescent
 open AutomorphicRepresentationsGL hiding WBC
@@ -1620,9 +1599,6 @@ end
 section
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.defProp false
 noncomputable section
 namespace NonSolubleDescent
 open AutomorphicRepresentationsGL hiding WBC
@@ -1749,9 +1725,6 @@ end
 section
 open scoped Topology InnerProductSpace ComplexConjugate ENNReal
 open MeasureTheory Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.deprecated false
 noncomputable section
 namespace NonSolubleDescent.TwistedIntertwinerConvolution
 open SimpleTraceFormula SimpleTraceFormula.SimpleTraceFormulaKernel LocalHarmonicAnalysis SymplecticTransfer EisensteinContinuation.N

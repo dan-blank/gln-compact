@@ -1,7 +1,6 @@
 import AnabelianGeometry.ReciprocityLaw.GoodReduction.Statements
 import AnabelianGeometry.ReciprocityLaw.Layers.Places
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.DeRham.Specialisation
 

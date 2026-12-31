@@ -2,7 +2,6 @@ import AnabelianGeometry.CoveringTowers.Exact.Image.Transvections
 import AnabelianGeometry.CoveringTowers.Exact.Kernel.Depth
 import AnabelianGeometry.CoveringTowers.Exact.Pairing.Main
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower.Exact.Kernel
 

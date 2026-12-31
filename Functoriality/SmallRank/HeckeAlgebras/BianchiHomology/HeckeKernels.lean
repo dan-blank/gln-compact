@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.Topology.AlexanderSpanier.Statements
 section
 open Topology Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields.HeckeInvariantKernels
 open ArithmeticGroupCohomology ArithmeticGroupCohomology.Top
@@ -261,7 +260,6 @@ end
 end
 section
 open CategoryTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields.CosetChainFunctionals
 open ArithmeticGroupCohomology ArithmeticGroupCohomology.Top
@@ -353,7 +351,6 @@ end
 end
 section
 open CategoryTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields.CosetChainFunctionals
 open ArithmeticGroupCohomology ArithmeticGroupCohomology.Top
@@ -458,7 +455,6 @@ end
 end
 section
 open CategoryTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields.CosetChainFunctionals
 open ArithmeticGroupCohomology ArithmeticGroupCohomology.Top

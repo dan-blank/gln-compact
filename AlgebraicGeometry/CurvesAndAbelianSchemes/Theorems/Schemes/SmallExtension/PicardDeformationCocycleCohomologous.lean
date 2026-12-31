@@ -4,10 +4,8 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.NilpotentThick
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.AffineOpens.IntersectionInSeparated
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SmallExtension.FibreReadingOperations
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SmallExtension.FibreReadingUnique
-section
 namespace FermatProofs.S_AlgebraicGeometry_SmallExtension_sub_mem_range_d_of_isPicDeformationCocycle_of_isPicDeformationCocycle
 
-set_option autoImplicit false
 
 p2m_open "CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing AlgebraicGeometry.SmallExtension AlgebraicGeometry.Scheme.TwoAffineOpenCover Opposite TopologicalSpace"
 
@@ -380,10 +378,8 @@ theorem solution
   rw [map_neg, hd, neg_sub]
 end S_AlgebraicGeometry_SmallExtension_sub_mem_range_d_of_isPicDeformationCocycle_of_isPicDeformationCocycle
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing AlgebraicGeometry.SmallExtension
   Scheme.TwoAffineOpenCover

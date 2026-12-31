@@ -3,7 +3,6 @@ import Functoriality.SmallRank.Assembly.CuspForms.FunctionsAndRepresentations
 import Functoriality.SmallRank.AutomorphicForms.FieldTransport.RamificationResidueDegree
 open NumberField IsDedekindDomain Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk

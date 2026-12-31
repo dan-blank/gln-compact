@@ -14,7 +14,6 @@ section
 open scoped NumberField TensorProduct Matrix Topology Classical
 open NumberField IsDedekindDomain CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup
 open WeilDeligneTheory (Mat)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura.Cl
 variable {k : Fld} [NumberField k] [IsCMField k]
@@ -105,7 +104,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix Topology Classical
 open NumberField IsDedekindDomain CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitarySimilitudeShimura.Cl
 section gen
@@ -187,7 +185,6 @@ open scoped NumberField TensorProduct Matrix Topology Classical
 open NumberField IsDedekindDomain CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup
 open AutomorphicComparison (Rp GLv)
 open WeilDeligneTheory (Mat)
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitarySimilitudeShimura.Cl
 theorem irred_one {H : Type} [Group H] : WeilDeligneTheory.Irred (1 : H →* Mat 1 ℂ) := by
@@ -323,7 +320,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura
 namespace ParahoricTrace₂
@@ -452,7 +448,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix Topology Classical
 open NumberField IsDedekindDomain CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitarySimilitudeShimura
 namespace Cl
@@ -529,7 +524,6 @@ section
 open scoped NumberField TensorProduct Matrix Topology Classical
 open NumberField IsDedekindDomain CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup
 open WeilDeligneTheory (Mat)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura.Cl
 variable {k : Fld} [NumberField k] [IsCMField k]
@@ -654,9 +648,7 @@ theorem UnitarySimilitudeShimura.Cg.cgL (soft : UnitaryBaseChange.UnitaryBasicFa
   UnitarySimilitudeShimura.Cl.cgL_of UnitarySimilitudeShimura.Cl.twistIdentification_holds UnitarySimilitudeShimura.Cl.w0 UnitarySimilitudeShimura.Cl.scal soft s4
 end
 end
-section
 namespace UnitarySimilitudeShimura
 theorem galoisRep_cuspidal_GL_of_unitary (h : GaloisRepWeightZeroUnitary) (ub : UnitaryBaseChangeInputs) (s4 : Cl.Soft4') (i : AutomorphicTensorProduct.In) (f : AutomorphicTensorProduct.Fl) : GaloisRepOfCuspidalGL :=
   galoisRep_cuspidal_GL_of_split (stG0 h (stCong' h ub Cg.uniqH_holds (Cg.cgL ub.soft s4)) ub i fun _ _ _ => unr_of) stQ (baseChangePreservesAdmissible_holds i f) i f crystallineSemisimplificationTwist_holds
 end UnitarySimilitudeShimura
-end

@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.Statements.InducedRepresentation.FieldAndCha
 import ArtinConjecture.GaloisFields.Statements.MainTheorems.ExactToClassical
 import Functoriality.SmallRank.Statements.CuspForms.Defs
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open scoped NumberField Matrix Classical
 open NumberField DworkFamily.St ArtinGalois.Data ArtinGalois.BMid
 noncomputable section

@@ -7,7 +7,6 @@ public import AbcConjecture.Foundations.DiagonalArgument.Splitting.States
 namespace AbcFoundations.Diagonal.Splitting.Cloud
 open Finset SortingNetworks Classical
 open Fintype (card)
-set_option linter.unusedSectionVars false
 noncomputable section
 attribute [local instance] Val.nil
 variable {J E H : Type} [Fintype J] [Fintype E] [Fintype H]

@@ -6,7 +6,6 @@ import ArtinConjecture.AllFields.GaloisPoints.GroupIdentities
 import ArtinConjecture.AllFields.Monodromy.Lemmas
 import ArtinConjecture.AllFieldsProofs.BaseChange.CyclicInduction.PowerSums
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.CyclicColumnMatrices
 open ArtinAllFields ArtinAllFields.EisensteinLadder ArtinSoluble ArtinAllFields.Gal IsLocalRing ArtinAllFields.EisensteinContinuation₃

@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.AutomorphicForms.SliceApproximation.L2ConvolutionBound
 import ArtinConjecture.GaloisFields.AutomorphicForms.SpectralKernel.WhittakerCoefficientLinear
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open ArtinGalois.AutomorphicAnalyticInputs ArtinGalois.AdelicMeasuresSpectralDensities MeasureTheory
 open scoped ENNReal
 noncomputable section

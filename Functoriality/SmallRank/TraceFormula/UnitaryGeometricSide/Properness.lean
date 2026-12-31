@@ -5,8 +5,6 @@ import Functoriality.SmallRank.TraceFormula.UnitaryTori.FinitelyManyPolynomials
 open scoped NumberField TensorProduct Topology Matrix
 open NumberField Polynomial SimpleTraceFormula UnitaryBaseChange
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.TwistedFrameProperness
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {𝔅 : Type} [Ring 𝔅] [Algebra E 𝔅] [StarRing 𝔅]

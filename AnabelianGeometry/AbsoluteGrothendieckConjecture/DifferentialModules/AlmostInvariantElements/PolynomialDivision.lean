@@ -1,6 +1,5 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.DifferentialModules.AlmostInvariantElements.WeierstrassDegree
 
-set_option autoImplicit false
 
 namespace AbsoluteGrothendieck.DifferentialModuleFamily
 open Polynomial

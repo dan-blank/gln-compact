@@ -3,11 +3,9 @@ import ForMathlib.Compatibility.MemLp
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Towers.TowersToLine.FormPullback
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Towers.BranchPoint.ZeroNotConstant
 
-section
 namespace AbsoluteGrothendieck.CrossedProductExtension.W82.Ff
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.CrossedProductExtension.L0 AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers AbsoluteGrothendieck.CrossedProductExtension.TowerFormsPoints Filter Topology AbsoluteGrothendieck.CrossedProductExtension.TowerFormsPoints.KY
 noncomputable section
-set_option autoImplicit false
 variable {p : ℕ} [Fact p.Prime]
 variable {X : Ctx p} {A : Arith X}
 
@@ -75,13 +73,10 @@ theorem exists_tendsto_point_of_tendsto_zero (h : In p) (T : Pre0 A) {V : Subgro
 
 end
 end AbsoluteGrothendieck.CrossedProductExtension.W82.Ff
-end
 
-section
 namespace AbsoluteGrothendieck.CrossedProductExtension.W82.Ff
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.CrossedProductExtension.L0 AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers AbsoluteGrothendieck.CrossedProductExtension.TowerFormsPoints Filter Topology AbsoluteGrothendieck.CrossedProductExtension.TowerFormsPoints.KY
 noncomputable section
-set_option autoImplicit false
 variable {p : ℕ} [Fact p.Prime]
 variable {X : Ctx p} {A : Arith X}
 
@@ -134,19 +129,15 @@ theorem ept_eq_neg_mul_div_sum_scalingFactor (h : In p) (T : Pre A) {z : Pt M} {
   simp only [hold, map_one, one_mul]
 end
 end AbsoluteGrothendieck.CrossedProductExtension.W82.Ff
-end
 
-section
 namespace AbsoluteGrothendieck.CrossedProductExtension.W82.Ff
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.CrossedProductExtension.L0 AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers AbsoluteGrothendieck.CrossedProductExtension.TowerFormsPoints Filter Topology AbsoluteGrothendieck.CrossedProductExtension.TowerFormsPoints.KY
 noncomputable section
-set_option autoImplicit false
 variable {p : ℕ} [Fact p.Prime]
 variable {X : Ctx p} {A : Arith X}
 
 variable {M : Mod X}
 
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in
@@ -188,13 +179,10 @@ theorem exists_isPt_of_sum_theta_eq_zero (h : In p) (T : Pre A) (z : Pt M) (hz :
 
 end
 end AbsoluteGrothendieck.CrossedProductExtension.W82.Ff
-end
 
-section
 namespace AbsoluteGrothendieck.CrossedProductExtension.W82.Ff
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.CrossedProductExtension.L0 AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers AbsoluteGrothendieck.CrossedProductExtension.TowerFormsPoints Filter Topology AbsoluteGrothendieck.CrossedProductExtension.TowerFormsPoints.KY
 noncomputable section
-set_option autoImplicit false
 variable {p : ℕ} [Fact p.Prime]
 variable {X : Ctx p} {A : Arith X}
 
@@ -264,13 +252,10 @@ theorem exists_isPt_tendsto_ept_ne_zero (h : In p) (T : Pre A) {z : Pt M} {z' : 
 
 end
 end AbsoluteGrothendieck.CrossedProductExtension.W82.Ff
-end
 
-section
 namespace AbsoluteGrothendieck.CrossedProductExtension.W82.Ff
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.CrossedProductExtension.L0 AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers AbsoluteGrothendieck.CrossedProductExtension.TowerFormsPoints Filter Topology AbsoluteGrothendieck.CrossedProductExtension.TowerFormsPoints.KY
 noncomputable section
-set_option autoImplicit false
 variable {p : ℕ} [Fact p.Prime]
 variable {X : Ctx p} {A : Arith X}
 
@@ -302,4 +287,3 @@ theorem legendreCurveDensityTheorem_of_placeCase₂ (h : In p) (hpl : placeCase 
 
 end
 end AbsoluteGrothendieck.CrossedProductExtension.W82.Ff
-end

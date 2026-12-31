@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.TildePullback
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_tilde_pullbackSpecIso_unit
 
-set_option autoImplicit false
 
 universe u
 
@@ -36,10 +34,8 @@ theorem solution {R S : CommRingCat.{u}} (φ : R ⟶ S)
 
 end S_AlgebraicGeometry_tilde_pullbackSpecIso_unit
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

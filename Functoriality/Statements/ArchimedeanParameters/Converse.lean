@@ -12,7 +12,6 @@ import Functoriality.SmallRank.AutomorphicForms.FlathNumberField.Main
 section
 open NumberField MeasureTheory Matrix Filter
 open scoped InnerProductSpace ComplexConjugate
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArchimedeanWeilGroup.SquareIntegrabilityConverse
 open CyclicBaseChange.V
@@ -133,8 +132,6 @@ end
 section
 open NumberField IsDedekindDomain MeasureTheory Matrix Topology Filter
 open scoped Classical ComplexConjugate
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace ArchimedeanWeilGroup

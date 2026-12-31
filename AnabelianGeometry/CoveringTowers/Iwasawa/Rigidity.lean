@@ -1,6 +1,5 @@
 import AnabelianGeometry.CoveringTowers.Iwasawa.Transvection
 
-set_option autoImplicit false
 
 noncomputable section
 

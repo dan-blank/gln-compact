@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Hecke.Orbits
 import AnabelianGeometry.TeichmullerForms.Siegel.Transformation
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Hecke

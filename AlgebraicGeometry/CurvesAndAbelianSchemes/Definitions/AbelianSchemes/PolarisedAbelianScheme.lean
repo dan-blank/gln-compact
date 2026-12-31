@@ -4,7 +4,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobi
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.ProjPresentation
 
-set_option autoImplicit false
 
 noncomputable section
 

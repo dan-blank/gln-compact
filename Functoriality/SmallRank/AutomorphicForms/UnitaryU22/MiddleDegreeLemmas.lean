@@ -12,7 +12,6 @@ open scoped Classical
 open UnitaryLift (cP)
 open TameTaylorWilesSystems (Pl Fv)
 open ArithmeticGroupCohomology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocallySymmetricDeRham.ResiduePointsCoeffRing
 variable {l : ℕ} [Fact l.Prime] {F : Fld} [NumberField F] [IsCMField F] {E : Cf l} {q N m : ℕ}
@@ -145,7 +144,6 @@ open scoped Classical
 open UnitaryLift (cP)
 open TameTaylorWilesSystems (Pl Fv)
 open ArithmeticGroupCohomology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocallySymmetricDeRham
 open LocallySymmetricDeRham.ResiduePointsCoeffRing in
@@ -260,7 +258,6 @@ open scoped Classical
 open UnitaryLift (cP)
 open TameTaylorWilesSystems (Pl Fv)
 open ArithmeticGroupCohomology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocallySymmetricDeRham.StratumTorsionChase
 variable {l : ℕ} [Fact l.Prime] {F : CharactersWithLocalConditions.Fld} [NumberField F] [IsCMField F] {E : Cf l} {q N m : ℕ}

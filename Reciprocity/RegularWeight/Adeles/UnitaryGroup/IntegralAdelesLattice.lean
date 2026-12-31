@@ -7,12 +7,10 @@ import Functoriality.SmallRank.Statements.UnitaryShimura.ShimuraVariety
 import Reciprocity.RegularWeight.ModuliSpaces.PELModuli.ForgetLevel
 import Functoriality.SmallRank.Statements.UnitaryShimuraVariety.ComplexAnalysis
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open NumberField Matrix Filter Topology
 open AdelicSymplecticBasics (Pl Fv toV)
-set_option linter.unusedVariables false
 noncomputable section
 namespace IwahoriModel
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]
@@ -125,12 +123,10 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open NumberField Matrix Filter Topology
 open AdelicSymplecticBasics (Pl Fv toV)
-set_option linter.unusedVariables false
 noncomputable section
 namespace IwahoriModel
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]
@@ -275,12 +271,10 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open NumberField Matrix Filter Topology
 open AdelicSymplecticBasics (Pl Fv toV)
-set_option linter.unusedVariables false
 noncomputable section
 namespace IwahoriModel
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]
@@ -383,12 +377,10 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open NumberField Matrix Filter Topology
 open AdelicSymplecticBasics (Pl Fv toV)
-set_option linter.unusedVariables false
 noncomputable section
 namespace IwahoriModel
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]
@@ -520,7 +512,6 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open NumberField Matrix
@@ -545,12 +536,10 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open NumberField Matrix Filter Topology
 open AdelicSymplecticBasics (Pl Fv toV)
-set_option linter.unusedVariables false
 noncomputable section
 namespace IwahoriModel
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]
@@ -634,12 +623,10 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open NumberField Matrix Filter Topology
 open AdelicSymplecticBasics (Pl Fv toV)
-set_option linter.unusedVariables false
 noncomputable section
 namespace IwahoriModel
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]
@@ -744,12 +731,10 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open NumberField Matrix Filter Topology
 open AdelicSymplecticBasics (Pl Fv toV)
-set_option linter.unusedVariables false
 noncomputable section
 namespace IwahoriModel
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]
@@ -853,12 +838,10 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open NumberField Matrix Filter Topology
 open AdelicSymplecticBasics (Pl Fv toV)
-set_option linter.unusedVariables false
 noncomputable section
 namespace IwahoriModel
 open _root_.MiddleDegreeVanishing (ProdAt)
@@ -997,7 +980,6 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open NumberField Matrix
@@ -1029,7 +1011,6 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 section
@@ -1215,7 +1196,6 @@ end
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open NumberField Matrix

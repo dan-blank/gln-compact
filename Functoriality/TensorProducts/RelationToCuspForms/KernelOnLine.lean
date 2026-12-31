@@ -5,8 +5,6 @@ import Functoriality.SmallRank.RealGroups.GodementSections.JacquetIntegral
 import Functoriality.SmallRank.RealGroups.GodementSections.LocalFunctionalEquation
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ENNReal Matrix.Norms.Operator
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace FontaineMazurTheory.Z.Ld
 open LocalHarmonicAnalysis.StrongMultiplicityOne₂ (Cc glL)

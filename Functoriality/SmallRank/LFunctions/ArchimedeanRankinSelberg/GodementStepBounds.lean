@@ -14,8 +14,6 @@ import Functoriality.SmallRank.RealGroups.GodementSections.FiniteDifferences
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped Classical ENNReal NNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.I.GodementUniformBounds
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr ArchimedeanWhittakerTheory ArchimedeanWhittakerTheory.GodementSections ArchimedeanWhittakerTheory.Jac ArchimedeanWhittakerTheory.GaugeTorusIntegral
@@ -120,8 +118,6 @@ end
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped Classical ENNReal NNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.I.GodementUniformBounds
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr ArchimedeanWhittakerTheory ArchimedeanWhittakerTheory.GodementSections ArchimedeanWhittakerTheory.Jac ArchimedeanWhittakerTheory.GaugeTorusIntegral
@@ -250,8 +246,6 @@ end
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ENNReal NNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.I.MirabolicUnfoldingIntegrals
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr ArchimedeanWhittakerTheory.GodementSections ArchimedeanWhittakerTheory
@@ -437,8 +431,6 @@ end
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ENNReal NNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.I.MirabolicUnfoldingIntegrals
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr ArchimedeanWhittakerTheory.GodementSections ArchimedeanWhittakerTheory
@@ -552,8 +544,6 @@ end
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ENNReal NNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.I.MirabolicUnfoldingIntegrals
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr ArchimedeanWhittakerTheory.GodementSections ArchimedeanWhittakerTheory
@@ -742,7 +732,6 @@ end
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ENNReal NNReal
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.I.MirabolicUnfoldingIntegrals
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr ArchimedeanWhittakerTheory.GodementSections ArchimedeanWhittakerTheory

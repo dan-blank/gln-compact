@@ -593,7 +593,6 @@ end GaloisSupCyclotomic
 end SemistableCompatibility
 end
 end
-section
 
 noncomputable section
 namespace SemistableCompatibility
@@ -674,5 +673,4 @@ theorem localHalfStatement_holds : T.LocalHalfStatement := by
       atp := ConjugateTensorAtP.tensor_local_properties_over_p hS (hL p).1 (hL p).2 ι d.pos d.eZ d.baseProduct d.ty d.atb d.locM }⟩
 
 end SemistableCompatibility
-end
 end

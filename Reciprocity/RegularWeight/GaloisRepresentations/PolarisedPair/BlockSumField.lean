@@ -1099,7 +1099,6 @@ theorem logarithmInZariskiLieAlgebra_of (hS : SemisimplePartLogarithm) (hN : Uni
 end DeRhamReciprocity.LieAlgebraVanishingIdeal
 end
 end
-section
 
 namespace DeRhamReciprocity.AlgebraicLieAlgebraParts
 
@@ -1114,4 +1113,3 @@ theorem logarithmInZariskiLieAlgebra_of_parts (hN : DeRhamReciprocity.AlgebraicL
 
 end DeRhamReciprocity.LieAlgebraConclusion
 
-end

@@ -1,6 +1,5 @@
 import Results.AllFields.DeRham.PeriodSheafDefs
 
-set_option autoImplicit false
 
 noncomputable section
 

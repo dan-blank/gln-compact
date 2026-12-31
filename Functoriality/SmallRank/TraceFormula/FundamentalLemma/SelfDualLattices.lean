@@ -4,8 +4,6 @@ import Functoriality.SmallRank.TraceFormula.FundamentalLemma.JacquetRallisInduct
 import Functoriality.SmallRank.TraceFormula.FundamentalLemma.FiniteFourierExpansion
 section
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryTraceFormula.IntegralClosureIndex
 open UnitaryTraceFormula.Fl
@@ -203,8 +201,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryTraceFormula.IntegralClosureIndex
 open UnitaryTraceFormula.Fl
@@ -378,8 +374,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryTraceFormula.IntegralClosureIndex
 open UnitaryTraceFormula.Fl
@@ -534,9 +528,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryTraceFormula.Fl.FiniteFourierExpansion
 open UnitaryTraceFormula.Fl UnitaryTraceFormula.Fl.FourierQuadraticAlgebra
@@ -699,9 +690,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryTraceFormula.Fl.FiniteFourierExpansion
 open UnitaryTraceFormula.Fl UnitaryTraceFormula.Fl.FourierQuadraticAlgebra
@@ -917,9 +905,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryTraceFormula.Fl.FiniteFourierExpansion
 open UnitaryTraceFormula.Fl UnitaryTraceFormula.Fl.FourierQuadraticAlgebra
@@ -1180,10 +1165,6 @@ theorem pg3_core {lam : A →ₗ[F] F} {ψ : AddChar F ℂ} (hl : LF F q ϖ) (h 
 end UnitaryTraceFormula.Fl.FiniteFourierExpansion
 end
 end
-section
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryTraceFormula.Fl.FourierQuadraticAlgebra
 open UnitaryTraceFormula.Fl
@@ -1203,5 +1184,4 @@ theorem pg3 : UnitaryBallDecomposition := by
   exact UnitaryTraceFormula.Fl.FiniteFourierExpansion.pg3_core hF hq hnd hψ (fun r e => hr ⟨r, e⟩) δ hδ φ hS hI
 
 end UnitaryTraceFormula.Fl.FourierQuadraticAlgebra
-end
 end

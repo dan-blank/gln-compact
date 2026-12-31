@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Family.Varieties.Conjugates
 import AnabelianGeometry.ProPReciprocityLaw.Count.Reduction
 import AnabelianGeometry.ProPReciprocityLaw.Reduction.PartSteps
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Family.Varieties

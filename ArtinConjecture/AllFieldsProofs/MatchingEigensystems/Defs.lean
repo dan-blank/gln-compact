@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EveryField.PatchedComplexes.CuspLineDefs
 import ArtinConjecture.AllFieldsProofs.AutomorphicForms.BalancedEigensystems.Main
 import ArtinConjecture.AllFieldsProofs.AutomorphicForms.BettiBound.Defs
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 namespace ArtinAllFieldsProofs.EigensystemMatching

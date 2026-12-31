@@ -1,11 +1,9 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Smooth.StalkRegular
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.IntegralReduced.IntegralOfDomainStalks
-section
 namespace FermatProofs.S_GoodReductionJacobian_AbelianSchemePropertyBundle_isIntegral_of_field
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
-set_option autoImplicit false
 open CategoryTheory AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 universe u
 
@@ -28,11 +26,9 @@ theorem solution {k : Type u} [Field k] {J : Scheme.{u}} {f : J ⟶ Spec (CommRi
       exact IsRegularLocalRing.isDomain _
 end S_GoodReductionJacobian_AbelianSchemePropertyBundle_isIntegral_of_field
 end FermatProofs
-end
 section
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
-set_option autoImplicit false
 
 universe u
 

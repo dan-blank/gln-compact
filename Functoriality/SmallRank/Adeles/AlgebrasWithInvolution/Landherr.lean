@@ -121,7 +121,6 @@ section
 
 open scoped NumberField TensorProduct
 open IsDedekindDomain NumberField AutomorphyLiftingStatement WithZero DefiniteUnitaryGroup Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.LandherrOddDegree
 
@@ -213,7 +212,6 @@ section
 
 open scoped NumberField TensorProduct Matrix
 open IsDedekindDomain NumberField AutomorphyLiftingStatement WithZero DefiniteUnitaryGroup Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.LandherrOddDegree
 
@@ -307,7 +305,6 @@ section
 
 open scoped NumberField TensorProduct Matrix ComplexOrder
 open IsDedekindDomain NumberField AutomorphyLiftingStatement WithZero DefiniteUnitaryGroup Polynomial UnitaryTraceComparison.LandherrPencil
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.LandherrOddDegree
 
@@ -382,7 +379,6 @@ section
 open scoped NumberField TensorProduct Matrix ComplexOrder
 open IsDedekindDomain NumberField AutomorphyLiftingStatement WithZero DefiniteUnitaryGroup Polynomial
 open UnitaryTraceComparison.LandherrPencil (valuation_natCast_le_one₇ valuation_eq_one_of_coprime part IsReducedCharpolyOf)
-set_option linter.unusedSectionVars false
 namespace UnitaryBaseChange.LandherrOddDegree
 
 variable {n : ℕ} {E : Type} [Field E] [NumberField E] [IsCMField E]
@@ -532,7 +528,6 @@ section
 open scoped NumberField TensorProduct Matrix ComplexOrder
 open IsDedekindDomain NumberField AutomorphyLiftingStatement WithZero DefiniteUnitaryGroup Polynomial
 open UnitaryTraceComparison.LandherrPencil (valuation_natCast_le_one₇ IsReducedCharpolyOf exM valuation_root_monic_le_one vB)
-set_option linter.unusedSectionVars false
 namespace UnitaryBaseChange.LandherrOddDegree
 
 variable {n : ℕ} {E : Type} [Field E] [NumberField E] [IsCMField E]
@@ -627,7 +622,6 @@ section
 
 open scoped NumberField TensorProduct Matrix ComplexOrder
 open IsDedekindDomain NumberField AutomorphyLiftingStatement WithZero DefiniteUnitaryGroup Polynomial
-set_option linter.unusedSectionVars false
 namespace UnitaryBaseChange.LandherrOddDegree
 
 variable {E : Type} [Field E] [NumberField E] [IsCMField E]
@@ -701,7 +695,6 @@ section
 open scoped NumberField TensorProduct
 open IsDedekindDomain NumberField AutomorphyLiftingStatement Matrix DefiniteUnitaryGroup
 
-set_option linter.unusedSectionVars false
 
 namespace UnitaryBaseChange.LandherrOddDegree
 variable {E : Type} [Field E] [NumberField E] [IsCMField E]
@@ -814,7 +807,6 @@ section
 open scoped NumberField TensorProduct
 open IsDedekindDomain NumberField AutomorphyLiftingStatement Matrix DefiniteUnitaryGroup
 
-set_option linter.unusedSectionVars false
 
 namespace UnitaryBaseChange.LandherrOddDegree
 variable {E : Type} [Field E] [NumberField E] [IsCMField E]
@@ -888,7 +880,6 @@ section
 open scoped NumberField TensorProduct Topology
 open IsDedekindDomain NumberField AutomorphyLiftingStatement DefiniteUnitaryGroup Filter
 
-set_option linter.unusedSectionVars false
 
 namespace UnitaryBaseChange.LandherrOddDegree
 variable {E : Type} [Field E] [NumberField E] [IsCMField E]
@@ -954,7 +945,6 @@ section
 open scoped NumberField TensorProduct Topology
 open IsDedekindDomain NumberField AutomorphyLiftingStatement DefiniteUnitaryGroup Filter
 
-set_option linter.unusedSectionVars false
 
 namespace UnitaryBaseChange.LandherrOddDegree
 variable {E : Type} [Field E] [NumberField E] [IsCMField E]
@@ -1074,7 +1064,6 @@ section
 open scoped NumberField TensorProduct
 open IsDedekindDomain NumberField AutomorphyLiftingStatement DefiniteUnitaryGroup
 
-set_option linter.unusedSectionVars false
 
 namespace UnitaryBaseChange.LandherrOddDegree
 variable {E : Type} [Field E] [NumberField E] [IsCMField E]

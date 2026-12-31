@@ -5,11 +5,8 @@ import Mathlib.LinearAlgebra.TensorProduct.RightExactness
 import Mathlib.RingTheory.IsTensorProduct
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheaf.IsoOfLocallySurjective
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleIdealSheaves.ModuleInvertible
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_IdealSheafData_pullbackModuleComparison_locallySurjective
 
-set_option autoImplicit false
-set_option maxHeartbeats 4000000
 set_option synthInstance.maxHeartbeats 800000
 
 universe u
@@ -258,10 +255,8 @@ theorem solution {X X' : Scheme.{u}} (f : X' ⟶ X) (I : X.IdealSheafData) :
   AlgebraicGeometry.Scheme.IdealSheafData.pullbackModuleComparison_locallySurjective₂ f I
 end S_AlgebraicGeometry_Scheme_IdealSheafData_pullbackModuleComparison_locallySurjective
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 
@@ -274,10 +269,8 @@ theorem AlgebraicGeometry.Scheme.IdealSheafData.pullbackModuleComparison_locally
         ((I.comap f).module).presheaf.map (homOfLE i).op s ∈
           Set.range ((I.pullbackModuleComparison f).app V) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_Scheme_IdealSheafData_pullbackModuleComparison_locallySurjective.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_isIso_pullbackModuleComparison
 
-set_option autoImplicit false
 
 universe u
 
@@ -291,12 +284,10 @@ theorem solution {X X' : Scheme.{u}} (f : X' ⟶ X) {I : X.IdealSheafData} (hI :
     (Scheme.IdealSheafData.pullbackModuleComparison_locallySurjective f I)
 end S_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_isIso_pullbackModuleComparison
 end FermatProofs
-end
 section
 attribute [-instance] AlgebraicGeometry.Scheme.Hom.opensMapFinal AlgebraicGeometry.RelPicard.RigidifiedLineBundle.setoid AlgebraicGeometry.RelPicard.RigidifiedLineBundle.instInhabited
 attribute [-simp] AlgebraicGeometry.RelPicard.RigidifiedLineBundle.mk.sizeOf_spec AlgebraicGeometry.RelPicard.RigidifiedLineBundle.mk.injEq NeronModelInfra.specGenericFibreInclusion_eq NeronModelInfra.genericFibreRestrict_coe_comp_snd NeronModelInfra.genericFibreRestrict_coe_comp_fst
 
-set_option autoImplicit false
 
 universe u
 

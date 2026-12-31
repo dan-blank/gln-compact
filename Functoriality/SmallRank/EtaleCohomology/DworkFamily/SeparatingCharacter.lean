@@ -1122,7 +1122,6 @@ end DworkPolarisationAlgebra
 end DworkFamily.G
 end
 end
-section
 
 namespace DworkFamily.G
 
@@ -1137,4 +1136,3 @@ theorem symmetrisedLatticeEigenbasis_holds (_h1 : T.EigenProjectorBasicFacts) (h
   exact exists_symmetrisedLattice_eigenbasis h2 h3 j Z hs hZN hZ1 hZm hZL hfr hev
 end DworkFamily.G
 
-end

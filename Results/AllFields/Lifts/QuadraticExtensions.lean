@@ -1,6 +1,5 @@
 import Results.Clauses.GaloisRepresentations.LGroup.Main
 
-set_option autoImplicit false
 
 open scoped Classical
 

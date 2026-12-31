@@ -7,7 +7,6 @@ noncomputable section
 namespace ArtinGaloisProofs.A6Flat
 open ArtinGalois.AW ArtinGalois.AW.Places ArtinGalois.AW.TowerWithFamilies ArtinGalois.A6 ArtinGalois.LabelledConfigurationBounds ArtinGalois.A9 ArtinGalois.HankelTransformContinuation
 
-set_option linter.unusedSectionVars false
 
 theorem core (hMono : ArtinGalois.MeanValueSeriesProperties.Mono) (hMexp : ArtinGalois.MeanValueSeriesProperties.FormalExponentialProperties) (hPoly : ArtinGalois.MeanValueSeriesProperties.Poly) (hMeanStatement : ArtinGalois.MeanValueSeriesProperties.Mean)
     (hPoint : ArtinGalois.MeanValueSeriesProperties.Point) (hMI : ArtinGalois.CoefficientwiseIntegralClaims.MeanInt) (hPI : ArtinGalois.CoefficientwiseIntegralClaims.ProdInt)

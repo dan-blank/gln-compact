@@ -5,7 +5,6 @@ import AnabelianGeometry.ProPGrothendieckConjecture.BigImage.DiscFrameStatements
 import AnabelianGeometry.ProPGrothendieckConjecture.Monodromy.LemmasPart02.Part05
 import AnabelianGeometry.ProPGrothendieckConjecture.Monodromy.LemmasPart05.Part01
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Dyadic.Big

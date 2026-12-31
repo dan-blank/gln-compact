@@ -1,10 +1,8 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Smooth.RelativeDimensionPreconnected
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SmoothRelativeDimension.KrullDimensionLowerBound
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SmoothRelativeDimension.KrullDimensionUpperBound
-section
 namespace FermatProofs.S_AlgebraicGeometry_topologicalKrullDim_preimage_pullback_snd_eq_of_smooth_of_isConnected
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
@@ -86,10 +84,8 @@ theorem solution
   exact @topologicalKrullDim_eq _ _ _ ((pullback.snd f (Spec.map (CommRingCat.ofHom φ))).fiberToSpecResidueField s') n hsm' hne'
 end S_AlgebraicGeometry_topologicalKrullDim_preimage_pullback_snd_eq_of_smooth_of_isConnected
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

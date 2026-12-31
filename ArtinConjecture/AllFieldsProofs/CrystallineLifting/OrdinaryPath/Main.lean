@@ -6,7 +6,6 @@ import ArtinConjecture.AllFieldsProofs.DeformationComponents.Families.Part01
 import ArtinConjecture.AllFieldsProofs.DeformationComponents.Families.Main
 import ArtinConjecture.AllFieldsProofs.DeformationComponents.Corollary.Main
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.ResiduallyTrivialTowers
 open ArtinAllFieldsProofs.CrystallinePath ArtinAllFields.EF ArtinAllFields.EF.EveryFieldAutomorphy ArtinSoluble ArtinSoluble.L ArtinAllFields.Gal

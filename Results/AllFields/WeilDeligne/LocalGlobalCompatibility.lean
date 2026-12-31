@@ -1,7 +1,6 @@
 import Results.AllFields.WeilDeligne.Steps
 import Results.Clauses.NumberFields.HasseWeilTransport.Main
 
-set_option autoImplicit false
 
 open NumberField IsDedekindDomain Matrix
 

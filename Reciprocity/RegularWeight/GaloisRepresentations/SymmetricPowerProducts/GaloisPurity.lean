@@ -4,7 +4,6 @@ import Reciprocity.RegularWeight.GaloisRepresentations.SymmetricPowerProducts.Fr
 import Reciprocity.RegularWeight.GaloisRepresentations.SymmetricPowerProducts.AdjointCubicRelation
 import Reciprocity.RegularWeight.GaloisRepresentations.WeilDeligne.SymmetricPowerMatrix
 import Reciprocity.RegularWeight.GaloisRepresentations.RankTwoBlocks.TameKummerCharacter
-section
 
 noncomputable section
 namespace DeRhamReciprocity.F
@@ -16,7 +15,6 @@ theorem galoisLocalMatrixData_of_upY (hY : LocalFrobeniusWeights.UpY) : GaloisPu
 end GaloisWeightTheorem
 end DeRhamReciprocity.F
 
-end
 end
 section
 
@@ -760,7 +758,6 @@ end DiagonalPurity
 end DeRhamReciprocity.F.GaloisPurity.SymPowerMonodromyPurity
 end
 end
-section
 
 namespace DeRhamReciprocity.F.GaloisPurity.SymPowerMonodromyPurity
 
@@ -770,8 +767,6 @@ theorem diagonalModelMonodromyPure_holds : DiagonalModelMonodromyPure := Diagona
 
 end DeRhamReciprocity.F.GaloisPurity.SymPowerMonodromyPurity
 
-end
-section
 
 namespace DeRhamReciprocity.F
 namespace GaloisPurity
@@ -784,8 +779,6 @@ theorem symPowerMonodromyPure_holds : SymPowerMonodromyPure :=
 end GaloisPurity
 end DeRhamReciprocity.F
 
-end
-section
 
 namespace DeRhamReciprocity.F
 namespace PureMonodromyGeneric
@@ -800,4 +793,3 @@ theorem genericityFromPurity_holds : GenericityFromPurity := genericityFromPurit
 
 end DeRhamReciprocity.F
 
-end

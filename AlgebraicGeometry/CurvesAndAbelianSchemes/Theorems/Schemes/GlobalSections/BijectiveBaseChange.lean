@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_bijective_appTop_pullback_snd_of_bijective_appTop
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TensorProduct
 
@@ -501,15 +499,12 @@ theorem solution
   GlobalSectionsBaseChange.bijective_appTop_snd fX hX A
 end S_AlgebraicGeometry_bijective_appTop_pullback_snd_of_bijective_appTop
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TensorProduct
-set_option synthInstance.maxHeartbeats 400000 in
 set_option maxHeartbeats 1600000 in
 
 theorem AlgebraicGeometry.bijective_appTop_pullback_snd_of_bijective_appTop

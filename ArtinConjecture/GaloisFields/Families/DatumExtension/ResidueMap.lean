@@ -4,7 +4,6 @@ open NumberField IsDedekindDomain
 open DworkFamily.St (Fld Qb Zb AbsGaloisRat Gal DecompositionGroupAt IsFrob)
 open ArtinGalois.Fam (PlaceLiesAbove Lies Base Datum)
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinGaloisProofs.DatumExtensionRelation
 
 theorem asIdeal_eq_comap_of_liesOver {F F' : Fld} (h : F ≤ F') {v' : RamanujanSelberg.Pl F'} {v : RamanujanSelberg.Pl F} (hv : PlaceLiesAbove v' v) :

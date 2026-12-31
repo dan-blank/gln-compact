@@ -3,9 +3,6 @@ import Functoriality.SmallRank.TraceFormula.FundamentalLemma.DifferentSign
 import Functoriality.SmallRank.TraceFormula.FundamentalLemma.JacquetRallisInduction
 section
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryTraceFormula.Fl.FourierQuadraticAlgebra.NormFormValuation
 open UnitaryTraceFormula.Fl UnitaryTraceFormula.IntegralClosureIndex UnitaryTraceFormula.LatticeSignEpsilon FourierIndexRatio UnitaryTraceFormula.OrbitalIntegralFormula
@@ -137,9 +134,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryTraceFormula.Fl.FourierQuadraticAlgebra.NormFormValuation
 open UnitaryTraceFormula.Fl UnitaryTraceFormula.IntegralClosureIndex UnitaryTraceFormula.LatticeSignEpsilon FourierIndexRatio
@@ -305,9 +299,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryTraceFormula.Fl.FourierQuadraticAlgebra.NormFormValuation
 open UnitaryTraceFormula.Fl UnitaryTraceFormula.IntegralClosureIndex UnitaryTraceFormula.LatticeSignEpsilon FourierIndexRatio
@@ -520,9 +511,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryTraceFormula.Fl.FourierQuadraticAlgebra.NormFormValuation
 open UnitaryTraceFormula.Fl UnitaryTraceFormula.IntegralClosureIndex UnitaryTraceFormula.LatticeSignEpsilon FourierIndexRatio
@@ -668,9 +656,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryTraceFormula.Fl.FourierQuadraticAlgebra.NormFormValuation
 open UnitaryTraceFormula.Fl UnitaryTraceFormula.IntegralClosureIndex UnitaryTraceFormula.LatticeSignEpsilon FourierIndexRatio
@@ -789,9 +774,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryTraceFormula.Fl.FourierQuadraticAlgebra.NormFormValuation
 open UnitaryTraceFormula.Fl UnitaryTraceFormula.IntegralClosureIndex UnitaryTraceFormula.LatticeSignEpsilon FourierIndexRatio
@@ -927,9 +909,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryTraceFormula.Fl.FourierQuadraticAlgebra
 namespace NormFormValuation

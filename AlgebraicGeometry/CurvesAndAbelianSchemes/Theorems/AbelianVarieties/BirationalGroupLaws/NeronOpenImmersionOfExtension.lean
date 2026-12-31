@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.BirationalGroupLaws.NeronGraphClosure
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.BirationalGroupLaws.NeronGluingTranslateDenseOpen
-section
 namespace FermatProofs.NeronOpenImmersionOfExtension
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -13,13 +11,11 @@ universe u
 
 namespace DomainExtensionOpenImmersion
 
-section General
 
 theorem eq_univ_of_dense_subset {X : Type*} [TopologicalSpace X] {S C : Set X} (hS : Dense S)
     (hC : IsClosed C) (h : S ⊆ C) : C = Set.univ :=
   Set.eq_univ_of_univ_subset ((hS.closure_eq ▸ closure_minimal h hC :))
 
-end General
 
 section Graph
 
@@ -321,4 +317,3 @@ theorem _root_.NeronModelInfra.isOpenImmersion_lift_and_forall_comp_eq_of_homOfL
 end
 end NeronOpenImmersionOfExtension
 end FermatProofs
-end

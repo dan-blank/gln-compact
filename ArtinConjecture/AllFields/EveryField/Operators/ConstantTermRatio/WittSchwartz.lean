@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EveryField.Operators.ConstantTermRatio.OneChara
 import ArtinConjecture.AllFields.EveryField.Operators.WittRing
 import ArtinConjecture.AllFields.EveryField.Operators.LocalConstantTermIntegral
 import ArtinConjecture.AllFields.EveryField.Operators.ConstantTermRatio.AllCharacters
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical
 open Matrix Filter Topology Function IsLocalRing

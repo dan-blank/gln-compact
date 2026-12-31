@@ -15,8 +15,6 @@ open MeasureTheory Filter Matrix NumberField
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA finitePlaceEmbeddingGL Cusp Fixes)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonSolubleDescent.ProductTestFunction
 open SimpleTraceFormula SimpleTraceFormula.SpectralComparison SimpleTraceFormula.SpectralComparison.UpperFieldFiniteness SimpleTraceFormula.Side LocalHarmonicAnalysis SymplecticTransfer SimpleTraceFormulaKernel TensorTestFunction Soft
@@ -117,8 +115,6 @@ end
 section
 open scoped Topology ComplexConjugate Classical InnerProductSpace
 open MeasureTheory Filter
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonSolubleDescent.Th
 open SimpleTraceFormula SimpleTraceFormula.SpectralComparison LocalHarmonicAnalysis SymplecticTransfer
@@ -285,7 +281,6 @@ end
 section
 open scoped Topology ComplexConjugate Classical InnerProductSpace
 open MeasureTheory Filter
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonSolubleDescent
 open SimpleTraceFormula SimpleTraceFormula.SpectralComparison LocalHarmonicAnalysis SymplecticTransfer Th
@@ -396,8 +391,6 @@ end
 section
 open scoped Topology Classical
 open MeasureTheory Filter
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonSolubleDescent.TwistedOperatorSubspace
 open SimpleTraceFormula SimpleTraceFormula.SpectralComparison LocalHarmonicAnalysis SymplecticTransfer
@@ -488,8 +481,6 @@ end
 section
 open scoped ENNReal Pointwise NNReal
 open MeasureTheory Filter Function Set
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonSolubleDescent.GeometricSideOrbits
 open SimpleTraceFormula
@@ -686,8 +677,6 @@ end
 section
 open NumberField IsDedekindDomain Filter Topology
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonSolubleDescent
 namespace EmbeddingConjugation₂

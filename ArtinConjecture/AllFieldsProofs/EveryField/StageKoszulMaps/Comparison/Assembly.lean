@@ -3,7 +3,6 @@ import ArtinConjecture.AllFieldsProofs.EveryField.StageKoszulMaps.Comparison.Wei
 import ArtinConjecture.AllFieldsProofs.EveryField.StageKoszulMaps.Comparison.TwistedWeightCharacter
 import ArtinConjecture.AllFieldsProofs.EveryField.StageKoszulMaps.Comparison.Defs
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.StageKoszulMapReduction
 open CategoryTheory _root_.ArtinAllFields.Cx ArtinAllFields.EF.Sh ArtinAllFields.EF.BlockStep₂ ArtinAllFields.Zeta ArtinAllFieldsProofs.FineGroupModule ArtinAllFieldsProofs.StepFrameModP

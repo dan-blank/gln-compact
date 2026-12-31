@@ -504,7 +504,6 @@ end
 section
 open scoped NumberField Pointwise Classical Topology
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory WeilDeligneTheory.F ClassFieldsTheory.K IsDedekindDomain NumberField Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ClassFieldsTheory.S
 variable {k L L' : Fld} [NumberField k] {A B : Type} [CommGroup A] [CommGroup B]

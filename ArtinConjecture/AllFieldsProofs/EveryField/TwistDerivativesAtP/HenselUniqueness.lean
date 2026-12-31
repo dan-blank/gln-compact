@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFields.EveryField.LocalAtP.KuriharaDefs
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 namespace ArtinAllFieldsProofs.KuranishiAtP
 open Polynomial IsLocalRing

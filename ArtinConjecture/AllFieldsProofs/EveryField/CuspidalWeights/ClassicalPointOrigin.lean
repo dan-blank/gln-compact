@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.EveryField.PatchedComplexes.Charts
 import ArtinConjecture.AllFieldsProofs.MatchingEigensystems.Defs
 import ArtinConjecture.AllFieldsProofs.EveryField.CuspidalWeights.ContinuousExtension
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 namespace ArtinAllFieldsProofs.ClassicalPointWeights

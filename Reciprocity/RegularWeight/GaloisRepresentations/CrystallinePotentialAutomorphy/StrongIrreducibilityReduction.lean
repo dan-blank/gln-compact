@@ -389,7 +389,6 @@ end LineCharacterProperties
 end DeRhamReciprocity.N
 end
 end
-section
 
 noncomputable section
 namespace DeRhamReciprocity.N
@@ -399,7 +398,6 @@ def ConditionalIntegralLineCharacter : Prop := EllipticTateModule.T.TateModuleEx
 
 end IntegralLineCharacter
 end DeRhamReciprocity.N
-end
 end
 section
 

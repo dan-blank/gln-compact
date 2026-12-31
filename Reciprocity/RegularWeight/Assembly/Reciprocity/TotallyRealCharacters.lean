@@ -444,7 +444,6 @@ theorem thP_of (h25 : WeilDeligneTheory.CMCharacterExistence) (hcf : WeilDeligne
 
 end RegularReciprocity.CyclotomicCharIntegral
 end
-section
 
 namespace RegularReciprocity
 
@@ -456,15 +455,12 @@ theorem thetaP (B : Basic) : ThetaP :=
     (fun F fF A B' hA => PolarisedDeformation.hf.reps_ex F fF A B' hA) B
 
 end RegularReciprocity
-end
-section
 namespace RegularReciprocity
 theorem baseChange_law (B : Basic) : W0.BaseChangeExists₂ := InducedSatakePowerSums.base_change_law_of_weak_base_change B CyclicBaseChange.T.op.bcW
 theorem automorphicInductionExists₂ (B : Basic) : W0.AutomorphicInductionExists := InducedSatakePowerSums.automorphic_induction_exists_of_weak_induction B CyclicBaseChange.T.op.core.gl (InducedSatakePowerSums.coset_decomposition_by_places B) CyclicBaseChange.T.op.aiW
 theorem poleCountFrobeniusReciprocity₂ (B : Basic) : W0.PoleCountFrobeniusReciprocity :=
   InducedSatakePowerSums.poleCountFrobeniusReciprocity_of B CyclicBaseChange.T.op.core.gl (InducedSatakePowerSums.coset_decomposition_by_places B) (CyclicBaseChange.adj CyclicBaseChange.T.op.core.gl BaseChangeAndInduction.Main.poleX)
 end RegularReciprocity
-end
 section
 open scoped NumberField Classical
 noncomputable section
@@ -498,8 +494,6 @@ end
 section
 open scoped NumberField Classical
 open NumberField Filter
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RegularReciprocity
 namespace PrimeDegreeCyclicDescent
@@ -556,8 +550,6 @@ end
 section
 open scoped NumberField Classical
 open NumberField
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RegularReciprocity
 namespace PrimeDegreeCyclicDescent
@@ -617,7 +609,6 @@ end PrimeDegreeCyclicDescent
 end RegularReciprocity
 end
 end
-section
 namespace RegularReciprocity
 theorem w0_fin : W0.ClassFieldCharactersLaw :=
   PrimeDegreeCyclicDescent.locallyFinite₂ SolubleTowers.art SolubleTowers.M.mA SolubleTowers.M.xU SolubleTowers.M.inf00 fun k _ c => (SolubleTowers.twF.2.2.2.2.2.1 k).1 c
@@ -625,12 +616,9 @@ theorem w0_cyc (B : Basic) : W0.CyclicDescentLaw :=
   PrimeDegreeCyclicDescent.cyclic_law_of_strong_multiplicity_one SolubleTowers.M.I B SolubleTowers.M.ac BaseChangeAndInduction.Main.isobaricStrongMultiplicityOne_holds₂ SolubleTowers.twF BaseChangeAndInduction.Main.glob BaseChangeAndInduction.Main.exponentBounds_holds SolubleTowers.art
     fun k _ c => (SolubleTowers.twF.2.2.2.2.2.1 k).1 c
 end RegularReciprocity
-end
 section
 open scoped NumberField Classical
 open NumberField
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RegularReciprocity
 namespace InductionInfinityType
@@ -649,8 +637,6 @@ end
 section
 open scoped NumberField Classical
 open NumberField
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RegularReciprocity
 namespace InductionInfinityType
@@ -680,7 +666,6 @@ end InductionInfinityType
 end RegularReciprocity
 end
 end
-section
 namespace RegularReciprocity
 theorem baseChangeInfinityType₂ (B : Basic) : W0.BaseChangeInfinityType := InductionInfinityType.baseChange_infinity_type B TotallyRealModularity.G.infinitesimalCharWeakBaseChange_holds
 theorem inductionInfinityTypeLaw₂ (B : Basic) : W0.InductionInfinityTypeLaw :=
@@ -688,8 +673,6 @@ theorem inductionInfinityTypeLaw₂ (B : Basic) : W0.InductionInfinityTypeLaw :=
     (DworkFamily.inducedInfinitesimalChar_of_functionalEquation BaseChangeAndInduction.Main.gammaComparisonOverExtensions_holds BaseChangeAndInduction.Main.glob RankinSelbergTheory.Main.fe (fun _ _ _ π => RankinSelbergTheory.WhittakerModels.same_self π) RankinSelbergTheory.Main.gj0 RankinSelbergTheory.Main.ms)
     CyclicBaseChange.T.op.op4.op3.reI'
 end RegularReciprocity
-end
-section
 namespace RegularReciprocity
 theorem basic : Basic :=
   have o := aOps fGal fFrob fAb
@@ -710,4 +693,3 @@ theorem w0Red : W0.Red := World.redOf basic hodge w0Laws
 theorem w0Skel : W0.Skel := World.skelOf basic hodge w0Laws (uniq basic)
 theorem clsUp0 : World.ClsUp := clsUp basic
 end RegularReciprocity
-end

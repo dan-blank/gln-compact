@@ -4,7 +4,6 @@ import Results.Clauses.AutomorphicForms.CuspFormCorrespondence.ArtinRepresentati
 import Results.Clauses.AutomorphicForms.CuspFormCorrespondence.AdicRepresentations
 import Results.Clauses.AutomorphicForms.CuspFormCorrespondence.BoundedVectors
 
-set_option autoImplicit false
 
 open MainClauses.ArithmeticGeometry.Dict in
 theorem MainClauses.ArithmeticGeometry.galois_rep_definitions_comparison_holds : MainClauses.ArithmeticGeometry.GaloisRepDefinitionsComparison := fun k _ =>

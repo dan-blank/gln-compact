@@ -1,8 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.EveryField.BlockStrata.Radical.Defs
 import ArtinConjecture.AllFieldsProofs.EveryField.BlockStrata.TwoOutOfThree
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical
 namespace ArtinAllFieldsProofs.StrataBlockAnnihilation
@@ -523,7 +521,6 @@ end StrataDevissage
 
 variable {p N M : ℕ} [Fact p.Prime] {K : Type} [Field K] [NumberField K]
 
-set_option linter.unusedVariables false in
 theorem dev (X : Side p K) (B : Blk N M K) (le : B.V ⊆ wild p K) {R : Type} [CommRing R] [IsSt p R] [Algebra ℤ_[p] R]
     {S : Set (Pl K)} {δ : Fin N → (Af K)ˣ →* Rˣ} (hδ : IsChar p S δ) {V : Rep.{0} R (GA K M)} (hV : IsSmoothRep V)
     {A₁ A : Set (Pos K)} (s₁ : X.IsSupp S A₁) (sA : X.IsSupp S A) (j₁ : B.Inv X A₁) (jA : B.Inv X A) (le₁ : A₁ ⊆ A)
@@ -541,7 +538,6 @@ theorem dev (X : Side p K) (B : Blk N M K) (le : B.V ⊆ wild p K) {R : Type} [C
   rw [StrataDevissage.phi_top] at H
   exact H
 
-set_option linter.unusedVariables false in
 theorem homologyBound_psi_of_devissage (X : Side p K) (B : Blk N M K) (le : B.V ⊆ wild p K) {R : Type} [CommRing R] [IsSt p R] [Algebra ℤ_[p] R]
     {S : Set (Pl K)} {δ : Fin N → (Af K)ˣ →* Rˣ} (hδ : IsChar p S δ) {V : Rep.{0} R (GA K M)} (hV : IsSmoothRep V)
     {A₁ A : Set (Pos K)} (s₁ : X.IsSupp S A₁) (sA : X.IsSupp S A) (j₁ : B.Inv X A₁) (jA : B.Inv X A) (le₁ : A₁ ⊆ A)

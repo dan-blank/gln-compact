@@ -4,7 +4,6 @@ import Reciprocity.RegularWeight.PadicGroups.LocalLanglands.FiniteExtensions
 import Functoriality.SmallRank.AutomorphicForms.CuspFormVectors.LocalHeckeOperators
 import Functoriality.SmallRank.PadicGroups.JacquetModules.Admissibility
 
-set_option autoImplicit false
 
 namespace MainClauses.ArithmeticGeometry.FlathDecomposition
 

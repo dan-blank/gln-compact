@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.RankInduction.PotentialDiagonalizability.
 import ArtinConjecture.AllFieldsProofs.RankInduction.PotentialDiagonalizability.RationalData.Functoriality
 import ArtinConjecture.AllFieldsProofs.RankInduction.PotentialDiagonalizability.PointData.DatumOfFamily
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.RationalDatumEndFibres
 open PadicHodge ArtinAllFieldsProofs.PotentialDiagonalisability

@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.LFunctions.TestIntegralAtOne.MirabolicElemen
 import ArtinConjecture.GaloisFields.PadicGroups.WhittakerInversion.IndicatorIntegral
 import Reciprocity.RegularWeight.GaloisRepresentations.LocalGlobal.WeilDeligneTwists
 set_option autoImplicit false
-set_option linter.all false
 set_option backward.isDefEq.respectTransparency false
 open MeasureTheory Matrix Filter Metric SymplecticTransfer
 open scoped Classical Topology ENNReal

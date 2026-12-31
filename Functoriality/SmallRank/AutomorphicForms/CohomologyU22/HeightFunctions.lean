@@ -24,8 +24,6 @@ import Functoriality.SmallRank.Lattices.AdelicLatticeDegree.DegreeFunction
 import Functoriality.SmallRank.GaloisRepresentations.Polarisable.Main
 section
 open NumberField Module
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace LinePlaneHeights
@@ -213,8 +211,6 @@ end
 end
 section
 open NumberField Module Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace DiagonalDegreeBounds
@@ -319,8 +315,6 @@ end
 section
 open NumberField Module Matrix
 open LocalHarmonicAnalysis.FlathNumberField (AdeleRingProduct eC eA tG jG φK)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace TorusDirectionDiagonal
@@ -415,8 +409,6 @@ end
 section
 open NumberField Module Matrix
 open LocalHarmonicAnalysis.FlathNumberField (AdeleRingProduct eC eA tG jG φK)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace HeightInvariance₂
@@ -533,8 +525,6 @@ end
 section
 open NumberField Module Matrix Topology Filter
 open LocalHarmonicAnalysis.FlathNumberField (AdeleRingProduct eC eA tG jG φK)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace PairingPreservedHeightRightInvariance
@@ -651,8 +641,6 @@ end
 section
 open NumberField Module Matrix
 open LocalHarmonicAnalysis.FlathNumberField (AdeleRingProduct eC eA tG jG φK)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace HeightGrowthAlongTorus
@@ -794,8 +782,6 @@ end
 section
 open NumberField Module Matrix
 open LocalHarmonicAnalysis.FlathNumberField (AdeleRingProduct eC eA tG jG φK)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace HeightComparison
@@ -914,8 +900,6 @@ end
 section
 open NumberField Module Matrix Topology Filter
 open LocalHarmonicAnalysis.FlathNumberField (AdeleRingProduct ArchimedeanCompletionProduct eC eA tG jG φK)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace HeightLipschitz
@@ -1037,8 +1021,6 @@ end
 section
 open NumberField Module Matrix Topology Filter
 open LocalHarmonicAnalysis.FlathNumberField (AdeleRingProduct ArchimedeanCompletionProduct eC eA tG jG φK)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace DegreeLowerBound₂
@@ -1184,8 +1166,6 @@ end
 section
 open NumberField Module Matrix Topology Filter
 open LocalHarmonicAnalysis.FlathNumberField (AdeleRingProduct ArchimedeanCompletionProduct eC eA tG jG φK)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace TorusBoundFromHeights
@@ -1318,8 +1298,6 @@ end
 section
 open NumberField Module Matrix Topology Filter
 open LocalHarmonicAnalysis.FlathNumberField (AdeleRingProduct ArchimedeanCompletionProduct eC eA tG jG φK)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace SiegelSetHeightCompactness
@@ -1432,9 +1410,6 @@ end SiegelSetHeightCompactness
 end LocallySymmetricDeRham
 end
 end
-section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 open HeightInvariance₂ PairingPreservedHeightRightInvariance HeightGrowthAlongTorus HeightComparison HeightLipschitz DegreeLowerBound₂ SiegelSetHeightCompactness
@@ -1470,13 +1445,10 @@ theorem unitaryTwoTwoHeights_holds : UnitaryTwoTwoHeights := fun h1 h2 hs _ E _ 
     sieg := sieg h1 h2 hd }⟩
 end LocallySymmetricDeRham
 end
-end
 section
 open scoped NumberField TensorProduct Matrix Topology Classical Matrix.Norms.Operator
 open NumberField MeasureTheory Filter Matrix
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham.BlockTriangularGrading
 variable {E : CharactersWithLocalConditions.Fld} [NumberField E] [IsCMField E] (u : UnitaryTwoTwo E)
@@ -1564,8 +1536,6 @@ section
 open scoped NumberField TensorProduct Matrix Topology Classical Matrix.Norms.Operator
 open NumberField MeasureTheory Filter Matrix
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham.BlockTriangularGrading
 variable {E : CharactersWithLocalConditions.Fld} [NumberField E] [IsCMField E] (u : UnitaryTwoTwo E)
@@ -1655,8 +1625,6 @@ section
 open scoped NumberField TensorProduct Matrix Topology Classical Matrix.Norms.Operator
 open NumberField MeasureTheory Filter Matrix
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham.BlockTriangularGrading
 variable {E : CharactersWithLocalConditions.Fld} [NumberField E] [IsCMField E] (u : UnitaryTwoTwo E)
@@ -1743,14 +1711,11 @@ theorem decA (hSg : UnitaryWhittaker.StSieg (UnitaryWhittaker.unitaryDatumH E 2)
 end LocallySymmetricDeRham.BlockTriangularGrading
 end
 end
-section
-set_option linter.unusedVariables false
 namespace LocallySymmetricDeRham
 theorem cusp22_holds : Cusp22 := fun hI hS hH hD E _ _ hU u b hb =>
   ⟨BlockTriangularGrading.cusps u (hI E _ _ (UnitaryWhittaker.unitaryDatumH E 2) hU) (hH E _) hb,
     BlockTriangularGrading.decA u (hS E _ _ (UnitaryWhittaker.unitaryDatumH E 2) hU) (hD E _ _ (UnitaryWhittaker.unitaryDatumH E 2) hU) hb _ fun _ _ => rfl⟩
 end LocallySymmetricDeRham
-end
 section
 open scoped NumberField TensorProduct Matrix Topology Classical Matrix.Norms.Operator
 open NumberField
@@ -1760,8 +1725,6 @@ open AutomorphicComparison (Rp GLv)
 open AutomorphicRepresentationsGL (Cusp)
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open ArithmeticGroupCohomology (UUa UUq unitaryRationalToAdelic unitaryComponent IsUnitaryLocalEmbedding unitaryProductLevel₃)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace InertSplitComponents
@@ -1882,21 +1845,15 @@ end InertSplitComponents
 end LocallySymmetricDeRham
 end
 end
-section
 namespace LocallySymmetricDeRham
 theorem piP_of_noNP : InertSplitComponents.NoOtherDegreeContribution → IsotypicHarmonicDegree.PiP := InertSplitComponents.piP_of_noOtherDegreeContribution
 end LocallySymmetricDeRham
-end
-section
 namespace LocallySymmetricDeRham
 theorem chrOf_holds : ChrOf := IsotypicHarmonicDegree.chrOf_of modelP_holds semisP_holds degP_holds (piP_of_noNP noN_holds)
 theorem chr_of (h : UnitaryTraceFormula.SpectralInputs) (up : UnitaryTraceFormula.Up) : Chr :=
   chrOf_holds deRhamInputs_holds₂ deRhamIsomorphism_holds₂ poincareLemmaSymmetricSpace_holds res_holds retractAcyclic_holds injC_holds surjC_holds UnitaryBaseChange.aut unitaryTwoTwoExists_holds unitaryTwoTwoHeights_holds cusp22_holds
     unitaryTwoTwoCuspidality_holds unitaryTwoTwoSupertrace_holds unitaryTwoTwoBaseChange_holds h up UnitaryTraceFormula.geo UnitaryBaseChange.eulerPoincare_lefschetz_one UnitaryWhittaker.iwasawaDecompositionAll_holds UnitaryWhittaker.tSieg UnitaryWhittaker.tHt UnitaryWhittaker.tMeas' UnitaryWhittaker.tDec' TwistedTraceFormula.C.deg1 TwistedTraceFormula.C.deg2 localUnitaryEmbedding_holds
 end LocallySymmetricDeRham
-end
-section
 namespace LocallySymmetricDeRham
 theorem chr_holds : Chr := chr_of UnitaryTraceFormula.Top.in1 UnitaryTraceFormula.Top.up
 end LocallySymmetricDeRham
-end

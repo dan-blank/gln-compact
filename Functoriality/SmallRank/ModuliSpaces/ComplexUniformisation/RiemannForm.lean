@@ -6,7 +6,6 @@ section
 set_option backward.isDefEq.respectTransparency.types false
 open NumberField Matrix Complex CategoryTheory AlgebraicGeometry NeronModelInfra
 open scoped Real
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace Pres
@@ -207,11 +206,9 @@ theorem presOf_of (un0 : DifferentialInducesHom) (un : UnitarySimilitudeShimura.
 end MiddleDegreeVanishing
 end
 end
-section
 noncomputable section
 namespace MiddleDegreeVanishing
 theorem presJ : UniformisationPresentation := presJ_of UnitarySimilitudeShimura.un0 UnitarySimilitudeShimura.un SG.Done.entry
 theorem presOf : PresOf := presOf_of UnitarySimilitudeShimura.un0 UnitarySimilitudeShimura.un SG.Done.entry
 end MiddleDegreeVanishing
-end
 end

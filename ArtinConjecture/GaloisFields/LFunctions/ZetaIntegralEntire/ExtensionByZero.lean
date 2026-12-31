@@ -5,7 +5,6 @@ open scoped Classical ComplexOrder
 noncomputable section
 namespace ArtinGaloisProofs.ThetaIntegralHolomorphy
 open ArtinGalois.Z ArtinGaloisProofs.StabilizerFiniteness
-set_option linter.unusedSectionVars false
 variable {K : Type} [Field K] [NumberField K] {N : ℕ} (X : Setup K N)
 
 lemma ThC (h1 : T1a) (hP : PullbackHasSum) {P : ∀ σ, Matrix (Fin N) (Fin N) ℂ → Matrix (Fin (X.d σ)) (Fin (X.d σ)) ℂ}

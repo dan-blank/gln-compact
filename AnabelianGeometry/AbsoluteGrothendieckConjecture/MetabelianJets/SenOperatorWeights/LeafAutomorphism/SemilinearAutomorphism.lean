@@ -8,7 +8,6 @@ namespace AbsoluteGrothendieck.TM.OpenSubgroupModule.LeafAutomorphism
 open AbsoluteGrothendieck.OpenSubgroupModule
 open AbsoluteGrothendieck.T0 AbsoluteGrothendieck.L0 AbsoluteGrothendieck.GaussPointSenTheory.Stmt AbsoluteGrothendieck.MultivariableSenOperator.Stmt AbsoluteGrothendieck.IwasawaAlgebraModules AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal MvPowerSeries AbsoluteGrothendieck.OpenSubgroupModule.GaussPointLeaf
 noncomputable section
-set_option autoImplicit false
 variable {p : ℕ} [Fact p.Prime]
 
 def leafRestrictionHomCopy {CC : Type} [NontriviallyNormedField CC] {m h : ℕ} (io : ℂ_[p] →+* CC)

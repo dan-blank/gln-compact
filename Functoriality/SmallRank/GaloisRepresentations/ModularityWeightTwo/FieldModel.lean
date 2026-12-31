@@ -4,7 +4,6 @@ import Functoriality.SmallRank.EllipticCurves.TotallyRealModularity.StatementCom
 import Functoriality.SmallRank.EllipticCurves.TotallyRealModularity.GoodModelTransport
 open scoped Classical
 open NumberField Filter Matrix
-set_option linter.unusedVariables false
 noncomputable section
 namespace TotallyRealModularity.NumberFieldModelTransfer
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk

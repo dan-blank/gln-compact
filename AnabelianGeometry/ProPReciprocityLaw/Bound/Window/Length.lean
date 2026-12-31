@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Bound.Window.Estimates
 import AnabelianGeometry.ProPReciprocityLaw.Bound.Window.Evaluation
 import AbelianVarieties.PadicPeriodBound.TranscendenceDegreeOne.Lattices.LengthsOfValues.Main
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open Filter Topology Fintype NumberField

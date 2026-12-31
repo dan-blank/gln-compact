@@ -13,7 +13,6 @@ open AutomorphicRepresentationsGL (Cusp Hecke IsGaloisCharacterOfHecke)
 
 noncomputable section
 namespace PolarisedDeformation.quotientKrullDim
-set_option linter.unusedSectionVars false
 variable {l : ℕ} [Fact l.Prime] {K : Fld} [NumberField K]
 
 theorem satake_heckeChar_eq_singleton (χ : Hecke K) {v : AutomorphicTensorProduct.Pl K} (u : LocalCoefficients.BaseChangeRankOne.IsUnramifiedLocalChar (χ.loc v)) :

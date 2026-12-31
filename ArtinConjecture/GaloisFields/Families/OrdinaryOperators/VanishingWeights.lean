@@ -3,7 +3,6 @@ import ArtinConjecture.GaloisFields.Families.LevelChange.GlobalConjugation
 import ArtinConjecture.GaloisFields.Families.Nebentypus.CongruenceSubgroup
 import Mathlib.Topology.Algebra.Valued.WithZeroMulInt
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 open NumberField IsDedekindDomain Topology Filter
 open scoped Classical
 noncomputable section

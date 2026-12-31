@@ -468,7 +468,6 @@ open EtaleCohomologyTheory (SmallScheme₂ Sp specMapOfRingHom₂)
 noncomputable section
 namespace UniformisedCompactification
 namespace AlgebraicBranchLifting
-set_option linter.unusedSectionVars false
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]
 theorem actF_mul (g g' : Matrix RankFourIndex RankFourIndex F) (Z : Frame₃ F) : actF (g * g') Z = actF g (actF g' Z) := by
   funext w
@@ -1020,7 +1019,6 @@ end ChartPeriodGap
 end UniformisedCompactification
 end
 end
-section
 noncomputable section
 namespace UniformisedCompactification
 namespace ChartPeriodGap
@@ -1084,7 +1082,6 @@ theorem good_one (Per : (T →ₐ[ℂ] ℂ) → Set ℝ) (hP : ∀ σ, ∀ r ∈
 
 end ChartPeriodGap
 end UniformisedCompactification
-end
 end
 section
 open MvPolynomial
@@ -1253,8 +1250,6 @@ end
 section
 open NumberField Matrix Filter Topology Metric
 noncomputable section
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 namespace UniformisedCompactification.FlatFrameCoordinates
 attribute [local instance] Matrix.normedAddCommGroup Matrix.normedSpace
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]
@@ -1332,8 +1327,6 @@ end
 section
 open NumberField Matrix Filter Topology Metric
 noncomputable section
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 namespace UniformisedCompactification.FlatFrameCoordinates
 attribute [local instance] Matrix.normedAddCommGroup Matrix.normedSpace
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]

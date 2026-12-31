@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFields.BaseChange.SelmerClasses.Links
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.ClassCombinationCoefficients
 open ArtinSoluble ArtinAllFields ArtinAllFields.BaseChange₃ ArtinAllFields.BaseChange₃.UnitsAndCharacters Function Module

@@ -7,21 +7,18 @@ import Functoriality.SmallRank.AutomorphicForms.DefiniteUnitaryGroups.AbstractDa
 import Functoriality.SmallRank.AutomorphicForms.CMBaseChange.CyclicChains
 import Functoriality.SmallRank.GaloisRepresentations.AttachedRepresentations.Main
 import Reciprocity.RegularWeight.NumberFields.CyclicTowers.ResidueBoundSplitField
-section
 namespace EichlerShimuraIwahori
 theorem MonoKill : MonomialNonvanishingStatements.MonoKill := MonomialAnnihilation.monoKill
 theorem NonVan : MonomialNonvanishingStatements.NonVan := TraceCharacterNonvanishing.nonVan
 theorem ChoiceC : MonomialNonvanishingStatements.ChoiceC := PermutationTraceDerangement.choiceC
 theorem farC_holds : MonomialNonvanishingStatements.DistinctInfinityTypeCharactersDiffer := TraceCharacterNonvanishing.farC
 end EichlerShimuraIwahori
-end
 section
 open scoped NumberField Matrix Classical
 open NumberField
 open CharactersWithLocalConditions
 open AutomorphyLiftingStatement hiding Pl
 open AutomorphicComparison (Rp GLv)
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori.IwahoriEigenvalueComparison
 
@@ -63,7 +60,6 @@ open NumberField
 open CharactersWithLocalConditions
 open AutomorphyLiftingStatement hiding Pl
 open AutomorphicComparison (Rp GLv)
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori.IwahoriGaloisOrbit₂
 
@@ -91,7 +87,6 @@ open scoped NumberField Matrix Classical Topology
 open NumberField
 open CharactersWithLocalConditions
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori.ResidualTrivialisation
 variable {p m : ℕ} [Fact p.Prime]
@@ -150,7 +145,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
 open NonPolarizableAndCovers (HasIwahoriEigenvector refinementEigenvalue fundamentalCoweight)
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori.SolubleBaseChangeExistence
 
@@ -282,7 +276,6 @@ open scoped NumberField Classical Pointwise
 open NumberField
 open CharactersWithLocalConditions
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori.GaloisClosureAndConjugation
 
@@ -340,7 +333,6 @@ open scoped NumberField Classical Pointwise
 open NumberField
 open CharactersWithLocalConditions
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori.SolubleFieldPrimeOrbit
 

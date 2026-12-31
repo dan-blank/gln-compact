@@ -287,7 +287,6 @@ open CharactersWithLocalConditions AutomorphyLiftingStatement Polynomial NumberF
 open EllipticTateModule (normOfPlaceUnder)
 open AbelianSurfaceModularity
 open scoped NumberField Classical Topology
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace ModularityOverCMFields.FrobeniusTraceRelation

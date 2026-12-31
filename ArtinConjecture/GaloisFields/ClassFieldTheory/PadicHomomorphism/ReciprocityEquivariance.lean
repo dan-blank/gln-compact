@@ -3,7 +3,6 @@ import Functoriality.SmallRank.NumberFields.QuadraticCMExtensions.GaloisGroups
 import ArtinConjecture.GaloisFields.ClassFieldTheory.PadicHomomorphism.PadicLogarithm
 set_option autoImplicit false
 set_option maxHeartbeats 800000
-set_option linter.unusedSectionVars false
 open scoped NumberField Pointwise
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory WeilDeligneTheory.F WeilDeligneTheory.A WeilDeligneTheory.R IsDedekindDomain NumberField
 noncomputable section

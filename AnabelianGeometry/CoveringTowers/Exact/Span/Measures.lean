@@ -3,7 +3,6 @@ import AnabelianGeometry.CoveringTowers.Exact.Span.Defs
 import AnabelianGeometry.CoveringTowers.Iwasawa.Integral
 import AnabelianGeometry.CoveringTowers.Iwasawa.Kernel
 
-set_option autoImplicit false
 
 noncomputable section
 

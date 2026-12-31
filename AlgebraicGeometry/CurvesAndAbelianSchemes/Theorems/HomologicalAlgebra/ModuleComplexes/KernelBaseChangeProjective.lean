@@ -1,10 +1,8 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.TwoChartCech
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_Module_finite_projective_ker_baseChange_of_forall_exists_isUnit
 
-set_option autoImplicit false
 set_option maxHeartbeats 6400000
 set_option synthInstance.maxHeartbeats 1600000
 
@@ -157,10 +155,8 @@ theorem solution
   exact ⟨hfin, hproj, hrank, hle⟩
 end S_Module_finite_projective_ker_baseChange_of_forall_exists_isUnit
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

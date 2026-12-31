@@ -17,7 +17,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open WeightedShifting (HeckeRingGLAwayS LeviHeckeRing)
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.J
 namespace LeviSatakeHeckeRoots
@@ -80,8 +79,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open WeightedShifting (HeckeRingGLAwayS LeviHeckeRing)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.J
 namespace LeviGenericLocus
@@ -177,8 +174,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open WeightedShifting (HeckeRingGLAwayS HeckeRingUnitaryAwayS)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.J
 namespace UnitaryHeckeAlgebraTwist
@@ -242,8 +237,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open WeightedShifting (HeckeRingGLAwayS HeckeRingUnitaryAwayS)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.J
 namespace TwistGenericLocus
@@ -349,7 +342,6 @@ end TwistGenericLocus
 end NonPolarizableAndCovers.J
 end
 end
-section
 noncomputable section
 namespace NonPolarizableAndCovers.J
 
@@ -360,7 +352,6 @@ theorem genericLocusProperties_holds : GenericLocusProperties := by
     fun b c φ hb hc hG => LeviGenericLocus.gen_blocks_of_gen_comp_satL E hS hpS hℓ j φ hG⟩⟩
 
 end NonPolarizableAndCovers.J
-end
 end
 section
 open scoped NumberField
@@ -429,8 +420,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdelicGL localComponentGL)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.J
 namespace ParahoricLevelMembership
@@ -563,8 +552,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdelicGL localComponentGL)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.J
 namespace LeviProjectionSurjective
@@ -647,8 +634,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (GLa GLq rationalToAdelicGL₅ localComponentGL)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.J
 namespace LeviActionMatrixEntries
@@ -715,8 +700,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (GLa GLq rationalToAdelicGL₅ localComponentGL)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.J
 namespace LeviActionEntryIntegrality
@@ -822,8 +805,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (GLa GLq rationalToAdelicGL₅ localComponentGL)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.J
 namespace IdempotentCoordinateMatrices
@@ -891,8 +872,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (GLa GLq rationalToAdelicGL₅ localComponentGL)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.J
 namespace UnipotentLatticeAction
@@ -985,8 +964,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (GLa GLq rationalToAdelicGL₅ localComponentGL)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.J
 namespace LatticeActionReduction
@@ -1098,8 +1075,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (GLa GLq rationalToAdelicGL₅ localComponentGL)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.J
 namespace PadicCoordinateMultiplication
@@ -1173,8 +1148,6 @@ end
 section
 open scoped NumberField Matrix Classical
 open NumberField
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.J
 namespace EmbeddingMatrixInverse
@@ -1214,8 +1187,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.J
 namespace EmbeddingMatrixRows
@@ -1255,8 +1226,6 @@ end
 section
 open scoped NumberField Matrix Classical
 open NumberField
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.J
 namespace ChangeOfBasisMatrixInverse
@@ -1334,8 +1303,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (GLa GLq rationalToAdelicGL₅ localComponentGL)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.J
 namespace EmbeddingBlockLatticeAction

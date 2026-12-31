@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.LFunctions.LocalZetaIntegrals.LaurentMatrices
 import Functoriality.SmallRank.Statements.SymplecticTransfer.LocalHypotheses
 open Filter LocalFactorsTheory Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SymplecticTransfer.LocalZetaIntegrals
 variable {σ : Type} [Fintype σ] {q : ℝ} {F G A B : (σ → ℂ) → ℂ}

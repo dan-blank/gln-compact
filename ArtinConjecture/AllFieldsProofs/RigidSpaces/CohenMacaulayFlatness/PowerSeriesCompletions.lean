@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.RigidSpaces.CohenMacaulayFlatness.RegularSequenceFlat
 import ArtinConjecture.SolubleLayers.Algebra.IwasawaAlgebra.Main
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 namespace ArtinAllFieldsProofs.RCm3
 open IsLocalRing RingTheory.Sequence
 

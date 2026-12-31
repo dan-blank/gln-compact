@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Prym.Families.BilinearRelations
 import AnabelianGeometry.TeichmullerForms.Prym.Families.CohomologyTransport
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Prym

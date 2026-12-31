@@ -138,7 +138,6 @@ private theorem solve_linear {F : Type} [Field F] {M : ℕ} {t z : F} (c : Fin (
   ring
 
 
-section Bounds
 
 private theorem cube_le_of_polyDominating {a : ℕ} {G : ℕ → ℕ} (hG : IsMonotoneDominating a G) (x : ℕ) : (x + 2) ^ 3 ≤ G x := by
   refine le_trans ?_ (hG.2 x)
@@ -195,7 +194,6 @@ private theorem exponent_add_degree_le {a : ℕ} {G G' : ℕ → ℕ} (hS : Step
   rw [h5] at hfin
   exact hfin.trans (h9.trans (hG' b))
 
-end Bounds
 
 theorem traceImplicitOf_holds : TraceImplicitOf := by
   intro a G G' hS hR N M n k hna hn

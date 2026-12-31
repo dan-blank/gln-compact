@@ -274,7 +274,6 @@ theorem core_hyp (H : Hyp) : RankTwoFactorUnramified := by
 end LocalGlobalTorsion.T.UnramifiedFrobeniusForm
 end
 end
-section
 
 namespace LocalGlobalTorsion.T
 theorem rankTwoFactorUnramified_of_galoisFamilyExists (hext : Ext) (hsep : Sep) (hspl : Spl) (hsrj : SurjectiveOfResidualTraceNe) (hgf : GaloisFamilyExistsUnramified) (hadm : AdmExU) (hcft : RayClassGaloisCharacters) : RankTwoFactorUnramified :=
@@ -282,4 +281,3 @@ theorem rankTwoFactorUnramified_of_galoisFamilyExists (hext : Ext) (hsep : Sep) 
     UnramifiedFrobeniusForm.frobeniusCharacterValues_unramified TwistedTraceFamily.conjF_holds₂, UnramifiedFrobeniusForm.inertiaCharacterValues_unramified TwistedTraceFamily.conjF_holds₂, TwistedTraceFamily.ramEx_holds, UnramifiedFrobeniusForm.traceInertiaInvariance_unramified, TwistedTraceFamily.tOne_holds,
     TwistedTraceFamily.exS_holds⟩
 end LocalGlobalTorsion.T
-end

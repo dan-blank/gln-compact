@@ -28,7 +28,6 @@ open AdelicSymplecticBasics (Pl)
 open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory UnitaryBaseChange
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula
 def GaloisDefiniteAllForms : Prop := AllL fun k _ _ p _ ι => ∀ n (l : AlgebraicWeight₂ (A0 k n)) (D : DefiniteUnitaryForms₂ l) Y, IsLargeCMField k (n + 1) → (∀ w ∈ ovP k p, cP (E := k) w ≠ w) →
@@ -46,7 +45,6 @@ open scoped Classical
 open AutomorphicRepresentationsGL WeilDeligneTheory CharactersWithLocalConditions
 open AutomorphyLiftingStatement hiding Pl
 open LocalHarmonicAnalysis.LinkedSegments (Cl cl supp)
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula
 def GaloisPrincipalSeriesSplit : Prop := AllL fun k _ _ p _ ι => AutomorphicTensorProduct.IsUnramifiedCMField k → ∀ (N : ℕ) (π : Cusp k (Fin N)) (r : Rep N (Ol p)), 0 < N → π.IsRegularAlgebraicConjSelfDual →
@@ -66,8 +64,6 @@ open scoped NumberField Matrix Topology Classical
 open NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.HermitianFormFrame
 variable {E : Type} [Field E] [NumberField E] [IsCMField E]
@@ -127,8 +123,6 @@ open NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.HermitianFormFrame
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {n : ℕ}
@@ -251,8 +245,6 @@ open NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.HermitianFormFrame
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {n : ℕ} {d : DiagonalHermitianEntries E n}
@@ -356,8 +348,6 @@ open NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.HermitianFormFrame
 section gen
@@ -420,8 +410,6 @@ open NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula
 open HermitianFormFrame in
@@ -478,8 +466,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -618,8 +604,6 @@ section
 open scoped NumberField TensorProduct Matrix Topology Classical
 open NumberField MeasureTheory
 open UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula
 theorem CocompactUnitaryLattice.coc' {E : Type} [Field E] [NumberField E] [IsCMField E] {𝔅 : Type} [Ring 𝔅] [Algebra E 𝔅] [StarRing 𝔅]
@@ -646,8 +630,6 @@ open AdelicSymplecticBasics (Pl Fv toV)
 open AutomorphicRepresentationsGL (IdeleGroup₃ FiniteAdeles₄ CP RP principalIdele₂ coE localIdeleEmbedding₂ IntegralFiniteAdeleUnits Uf uC Hecke Cusp)
 open CharactersWithLocalConditions
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula
 open UnramifiedReciprocity CMHeckeCharacter
@@ -745,8 +727,6 @@ open scoped NumberField Classical
 open NumberField IsDedekindDomain
 open AdelicSymplecticBasics (Pl Fv toV)
 open AutomorphicRepresentationsGL (IdeleGroup₃ FiniteAdeles₄ ev principalIdele₂ localIdeleEmbedding₂ IntegralFiniteAdeleUnits Uf)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace Crystallinity
 namespace ResiduallyMultiplicityFree
@@ -937,8 +917,6 @@ open scoped NumberField Classical
 open NumberField IsDedekindDomain
 open AdelicSymplecticBasics (Pl Fv toV)
 open AutomorphicRepresentationsGL (IdeleGroup₃ FiniteAdeles₄ ev principalIdele₂ localIdeleEmbedding₂ IntegralFiniteAdeleUnits Uf)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace Crystallinity
 namespace ResiduallyMultiplicityFree

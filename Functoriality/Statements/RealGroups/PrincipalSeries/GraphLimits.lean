@@ -5,8 +5,6 @@ import Functoriality.SmallRank.RealGroups.LanglandsClassification.OppositeUnipot
 import Functoriality.Statements.AutomorphicForms.InducedModules.OrthogonalProjection
 section
 open Filter Topology
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace InducedModule.LimitsOfGraphs
 variable {V W : Type} [AddCommGroup V] [Module ℂ V] [TopologicalSpace V] [IsTopologicalAddGroup V] [ContinuousSMul ℂ V] [T2Space V]
@@ -162,9 +160,6 @@ theorem lim (𝒰 : Ultrafilter ℝ) (h0 : Tendsto (fun s : ℝ => (s : ℂ)) �
 end InducedModule.LimitsOfGraphs
 end
 end
-section
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace InducedModule.LimitsOfGraphs
 open SymplecticTransfer (rt)
@@ -257,10 +252,6 @@ theorem prj_comm (χ : Fin n → 𝕜 → ℂ) {P' P : Submodule ℂ (GLFunction
   exact sub_eq_zero.1 z
 end InducedModule.LimitsOfGraphs
 end
-end
-section
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace InducedModule.LimitsOfGraphs
 open SymplecticTransfer (rt)
@@ -323,11 +314,8 @@ theorem std_eta {β : SymplecticTransfer.Blocks n} {a a' : Fin β.r → Symmetri
   exact eta_mul_mem_PD _ s (fun x => (key x).1) (fun x => (key x).2) hf
 end InducedModule.LimitsOfGraphs
 end
-end
 section
 open Filter Topology
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace InducedModule.LimitsOfGraphs
 open SymplecticTransfer (rt)

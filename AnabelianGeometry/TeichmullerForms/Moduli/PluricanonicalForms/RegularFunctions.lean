@@ -2,7 +2,6 @@ import AnabelianGeometry.TeichmullerForms.Moduli.Traits
 import AnabelianGeometry.TeichmullerForms.Prym.Henselization
 import AnabelianGeometry.TeichmullerForms.Transfer.Points
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Moduli.Rules

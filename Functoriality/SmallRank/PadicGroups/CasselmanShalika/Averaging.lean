@@ -2,8 +2,6 @@ import Functoriality.SmallRank.PadicGroups.JacquetModules.Admissibility
 import Functoriality.SmallRank.PadicGroups.IntertwiningOperators.TensorRepresentation
 section
 open NumberField IsDedekindDomain Matrix Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift.UnitaryCasselmanShalika₂
 open SymplecticTransfer AdelicSymplecticBasics SymplecticTransfer.LB LocalHarmonicAnalysis.Jac LocalHarmonicAnalysis.CasselmanShalikaSymplectic
@@ -196,7 +194,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryLift.BlockParabolicSections
 open SymplecticTransfer AdelicSymplecticBasics LocalHarmonicAnalysis.Jac
@@ -261,7 +258,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryLift.BlockParabolicSections
 open SymplecticTransfer AdelicSymplecticBasics LocalHarmonicAnalysis.Jac
@@ -333,7 +329,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryLift.BlockParabolicSections
 open SymplecticTransfer AdelicSymplecticBasics LocalHarmonicAnalysis.Jac
@@ -420,7 +415,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryLift.BlockParabolicSections
 open SymplecticTransfer AdelicSymplecticBasics LocalHarmonicAnalysis.Jac

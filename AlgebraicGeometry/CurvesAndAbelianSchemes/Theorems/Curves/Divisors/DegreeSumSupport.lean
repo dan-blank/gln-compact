@@ -1,10 +1,8 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.IsCurveOver
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.AdelicIndex
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicCurve_Divisor_degree_eq_sum_support
 
-set_option autoImplicit false
 set_option maxHeartbeats 3200000
 
 namespace AlgebraicCurve
@@ -58,11 +56,8 @@ theorem solution {K F : Type*} [Field K] [Field F] [Algebra K F] (D : Divisor K 
   AlgebraicCurve.Divisor.degree_eq_sum_support₂ (K := K) (F := F) (D := D)
 end S_AlgebraicCurve_Divisor_degree_eq_sum_support
 end FermatProofs
-end
-section
 
 namespace AlgebraicCurve
 theorem Divisor.degree_eq_sum_support {K F : Type*} [Field K] [Field F] [Algebra K F] (D : Divisor K F) :
     Divisor.degree D = ∑ v ∈ D.support, D v * (v.deg : ℤ) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicCurve_Divisor_degree_eq_sum_support.solution
 end AlgebraicCurve
-end

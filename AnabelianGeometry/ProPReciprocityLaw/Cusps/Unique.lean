@@ -4,7 +4,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Cusps.Gluing
 import AnabelianGeometry.ProPReciprocityLaw.Cusps.Rigid
 import AnabelianGeometry.ProPReciprocityLaw.Cusps.Schemes
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Cusps

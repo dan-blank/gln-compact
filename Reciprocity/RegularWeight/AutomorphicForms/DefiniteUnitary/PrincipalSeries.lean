@@ -13,7 +13,6 @@ section
 
 open scoped Matrix Classical NumberField Kronecker
 open IsDedekindDomain IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
-set_option linter.unusedSectionVars false
 
 namespace FramedDeformation
 namespace AtFPs
@@ -98,7 +97,6 @@ section
 open scoped Matrix Classical NumberField
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace FramedDeformation.AutomorphicFormSpan
 open _root_.TameTaylorWilesSystems (Fac AlgebraicForms₃ IsAdmissibleOpenLevel Gd Ov Apart Gv)

@@ -5,7 +5,6 @@ import Reciprocity.LocalLanglands.WeilGroups.SatakeParameters
 import Results.Clauses.AutomorphicForms.Transfer.FinitePlaces
 import Results.Clauses.LFunctions.Poles.NormCharacters
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Complex

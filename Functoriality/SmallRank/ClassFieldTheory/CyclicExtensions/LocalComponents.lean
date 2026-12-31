@@ -6,7 +6,6 @@ import Functoriality.SmallRank.NumberFields.CharactersWithLocalConditions.Induct
 section
 open NumberField IsDedekindDomain
 open scoped Classical
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AutomorphicTensorProduct
@@ -62,9 +61,7 @@ end
 section
 open NumberField IsDedekindDomain
 open scoped Classical
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace AutomorphicTensorProduct
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory AutomorphicRepresentationsGL

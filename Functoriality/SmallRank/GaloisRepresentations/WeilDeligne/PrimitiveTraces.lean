@@ -4,7 +4,6 @@ import Functoriality.SmallRank.LocalFields.WeilGroup.ChangeOfField
 section
 open scoped Classical
 open Module LinearMap Finset
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeilDeligneTheory.P
 variable {E V : Type} [Field E] [AddCommGroup V] [Module E V] [FiniteDimensional E V]
@@ -219,7 +218,6 @@ end
 section
 open scoped Classical
 open Module LinearMap Finset
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeilDeligneTheory.P
 variable {E V : Type} [Field E] [AddCommGroup V] [Module E V] [FiniteDimensional E V]
@@ -394,7 +392,6 @@ section
 open scoped Classical
 open Module Finset
 open LinearMap hiding range mem_range
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeilDeligneTheory.P
 variable {E V : Type} [Field E] [AddCommGroup V] [Module E V] [FiniteDimensional E V]
@@ -1054,7 +1051,6 @@ end
 section
 open scoped Classical Matrix Kronecker
 open Module Finset CharactersWithLocalConditions
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeilDeligneTheory.P
 section
@@ -1215,7 +1211,6 @@ end
 section
 open scoped Classical Matrix
 open Module Finset CharactersWithLocalConditions
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeilDeligneTheory.P
 section alg
@@ -1440,7 +1435,6 @@ end
 section
 open scoped Classical Matrix
 open Module Finset CharactersWithLocalConditions
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeilDeligneTheory.P
 theorem tri {E : Type} [Field E] [IsAlgClosed E] : ∀ (n : ℕ) (V : Type) [AddCommGroup V] [Module E V]

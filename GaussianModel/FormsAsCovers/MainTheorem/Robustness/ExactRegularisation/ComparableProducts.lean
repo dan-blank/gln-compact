@@ -3,7 +3,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.Robustness.ExactRegularisation.Cy
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 namespace FormsAsCovers.Summit.Robustness.Exact
 open CategoryTheory Limits Finset RamanujanBound RamanujanBound.Axes GenericFibreTheory.Rational Transport Ranks
 open FormsAsCovers.Rate.Fast (Models exists_models)

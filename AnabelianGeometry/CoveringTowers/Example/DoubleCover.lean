@@ -2,7 +2,6 @@ import AnabelianGeometry.CoveringTowers.Example.LineSteps
 import AnabelianGeometry.CoveringTowers.Profinite.Basic
 import AnabelianGeometry.TeichmullerForms.LGroup.Curves.Model
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower.Example.DoubleCover
 

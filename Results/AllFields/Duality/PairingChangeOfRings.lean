@@ -1,6 +1,5 @@
 import Functoriality.SmallRank.EtaleCohomology.WeilCohomology.SkyscraperProducts
 
-set_option autoImplicit false
 
 noncomputable section
 

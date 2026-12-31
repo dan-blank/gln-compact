@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.TraceFormula.OrbitBoundedness.PivotPattern
 import ArtinConjecture.GaloisFields.TraceFormula.OrbitBoundedness.PivotArgument
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField IsDedekindDomain MeasureTheory Matrix Filter
 open scoped Classical ComplexConjugate Topology
 noncomputable section

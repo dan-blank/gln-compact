@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFields.EveryField.Automorphy.TrivialZeros.Periods.Germ
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped Classical Matrix PowerSeries TensorProduct ArtinSoluble.L.Blk.Sen ArtinSoluble.L.Blk.GalAux
 namespace ArtinAllFields.EF.LocalAtP.TrivialZeros₂.FarTwistPeriods
 open ArtinSoluble ArtinSoluble.L Filter Topology ArtinSoluble.L.Blk

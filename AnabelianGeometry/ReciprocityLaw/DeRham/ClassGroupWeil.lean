@@ -1,6 +1,5 @@
 import AnabelianGeometry.ReciprocityLaw.GoodReduction.ClassGroup
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.DeRham
 open NumberField IsDedekindDomain Filter Polynomial Reduction

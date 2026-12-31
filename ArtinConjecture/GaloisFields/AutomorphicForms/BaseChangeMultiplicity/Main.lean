@@ -6,8 +6,6 @@ open scoped NumberField TensorProduct Matrix Topology Classical
 open NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (Rp GLv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 open UnitaryBaseChange UnitaryBaseChange.DefiniteUnitaryForms₃ in
 set_option maxHeartbeats 800000 in

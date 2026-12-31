@@ -7,7 +7,6 @@ open AutomorphyLiftingStatement hiding Pl
 open scoped Classical
 open UnitaryLift (cP)
 open TameTaylorWilesSystems (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.IwahoriHeckeIsoLemmas
 section gen
@@ -66,7 +65,6 @@ open AutomorphyLiftingStatement hiding Pl
 open scoped Classical
 open UnitaryLift (cP)
 open TameTaylorWilesSystems (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.IwahoriHeckeIsoLemmas
 variable {l : ℕ} [Fact l.Prime] {F : Fld} [NumberField F] [IsCMField F] {P : PieceExistenceData l F} {Q : Tq P}
@@ -141,7 +139,6 @@ open AutomorphyLiftingStatement hiding Pl
 open scoped Classical
 open UnitaryLift (cP)
 open TameTaylorWilesSystems (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.IwahoriHeckeIsoLemmas
 variable {l : ℕ} [Fact l.Prime] {F : Fld} [NumberField F] [IsCMField F] {P : PieceExistenceData l F} {Q : Tq P}
@@ -221,7 +218,6 @@ open AutomorphyLiftingStatement hiding Pl
 open scoped Classical
 open UnitaryLift (cP)
 open TameTaylorWilesSystems (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.IwahoriHeckeIsoLemmas
 variable {l : ℕ} [Fact l.Prime] {F : Fld} [NumberField F] [IsCMField F] {P : PieceExistenceData l F} {Q : Tq P}
@@ -320,7 +316,6 @@ open AutomorphyLiftingStatement hiding Pl
 open scoped Classical
 open UnitaryLift (cP)
 open TameTaylorWilesSystems (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.IwahoriHeckeIsoLemmas
 variable {l : ℕ} [Fact l.Prime] {F : Fld} [NumberField F] [IsCMField F] {P : PieceExistenceData l F} {Q : Tq P}

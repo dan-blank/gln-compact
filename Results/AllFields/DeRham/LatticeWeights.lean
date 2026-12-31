@@ -2,7 +2,6 @@ import Results.AllFields.DeRham.UnionDefs
 import Results.AllFields.DeRham.GaloisStableLattice
 import Reciprocity.AllWeights.PadicHodgeTheory.PeriodSheaf.Injectivity
 
-set_option autoImplicit false
 
 noncomputable section
 

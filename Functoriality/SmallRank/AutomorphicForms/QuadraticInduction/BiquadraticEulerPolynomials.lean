@@ -4,7 +4,6 @@ import Functoriality.SmallRank.AutomorphicForms.AutomorphicInduction.GenericClas
 import Functoriality.SmallRank.AutomorphicForms.WeakLifts.EulerPolynomials
 open NumberField Filter Polynomial
 open scoped Classical
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace TotallyRealFunctoriality

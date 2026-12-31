@@ -18,7 +18,6 @@ private theorem Choice.par {k : Cst} {k4 : CstBox} {P : Num} {g : Logs} (h : Cho
     h.d5, h.x1, h.x2, h.x3, h.x4, h.x5, h.x6, h.x7, h.x8, h.x9, h.x10, h.x11, h.x12, h.x13, h.x14, h.x15, h.x16,
     h.x17, h.x18, h.x19, h.x20, h.x21, h.x22, h.x23, h.x24, h.x25, h.x26, h.x27, h.x28, h.endP⟩
 
-set_option linter.unusedVariables false in
 theorem par_exists (k : Cst) (h1 : 1 ≤ k.a) (h2 : 1 ≤ k.e) (h3 : 1 ≤ k.K) : ∃ e', 8 ≤ e' ∧ ∀ k4 : CstBox, k4.e' = e' →
     0 < k4.K → ∃ P, Par k k4 P := by
   obtain ⟨e', e8, H⟩ := exists_choice k h1 h3

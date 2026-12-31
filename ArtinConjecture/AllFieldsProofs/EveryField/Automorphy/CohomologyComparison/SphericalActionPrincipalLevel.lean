@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.EveryField.Automorphy.ArithmeticHypotheses.Statements
 import ArtinConjecture.GaloisFields.AutomorphicForms.TotallyComplexCohomology.InductiveStep
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.EfAuto.SphExistP
 open scoped Classical

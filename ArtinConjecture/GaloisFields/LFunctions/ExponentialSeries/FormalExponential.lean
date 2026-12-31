@@ -7,7 +7,6 @@ noncomputable section
 namespace ArtinGaloisProofs.FormalExponentialFacts
 open ArtinGalois.AW ArtinGalois.AW.Places
 
-set_option linter.unusedSectionVars false
 section ring
 variable {B : Places} {R : Type} [CommRing R] [Algebra ℂ R]
 

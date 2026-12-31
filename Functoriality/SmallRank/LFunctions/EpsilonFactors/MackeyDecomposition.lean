@@ -393,7 +393,6 @@ end
 end
 section
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open scoped NumberField Pointwise Classical Topology Valued
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory WeilDeligneTheory.F WeilDeligneTheory.A IsDedekindDomain NumberField Finset Filter MeasureTheory WithZero
 set_option backward.isDefEq.respectTransparency false
@@ -915,7 +914,6 @@ section
 open scoped NumberField Pointwise Classical Topology
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory WeilDeligneTheory.F ClassFieldsTheory.D IsDedekindDomain NumberField Finset
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ClassFieldsTheory.G
 def IsArtinCharacter (k : Fld) (n : ℕ) (θ : G → ℂ) : Prop := ∃ (ρ : Gal k →* Mat n ℂ) (N : Fld),
@@ -1034,7 +1032,6 @@ section
 open scoped NumberField Pointwise Classical Topology
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory WeilDeligneTheory.F ClassFieldsTheory.D IsDedekindDomain NumberField Finset SymmetricPowerDeduction.Loc
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ClassFieldsTheory.G
 variable {x : Pt} {n : ℕ} {θ : G → ℂ}
@@ -1199,7 +1196,6 @@ section
 open scoped NumberField Pointwise Classical Topology
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory WeilDeligneTheory.F ClassFieldsTheory.D IsDedekindDomain NumberField Finset SymmetricPowerDeduction.Loc
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ClassFieldsTheory.G
 variable {k L : Fld} [NumberField k] [NumberField L] {n : ℕ} {θ : G → ℂ} {s : ℂ}
@@ -1351,7 +1347,6 @@ section
 open scoped NumberField Pointwise Classical Topology
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory WeilDeligneTheory.F ClassFieldsTheory.D IsDedekindDomain NumberField Finset SymmetricPowerDeduction.Loc
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ClassFieldsTheory.G
 open SymmetricPowerDeduction InfinitePlace
@@ -1495,7 +1490,6 @@ section
 open scoped NumberField Pointwise Classical Topology
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory WeilDeligneTheory.F ClassFieldsTheory.D IsDedekindDomain NumberField Finset SymmetricPowerDeduction.Loc
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ClassFieldsTheory.G
 open SymmetricPowerDeduction SymmetricPowerDeduction.AutomorphicData InfinitePlace Filter

@@ -11,8 +11,6 @@ import Functoriality.SmallRank.Assembly.UnitaryShimuraVariety.DiscreteValuationC
 import Functoriality.SmallRank.AbelianVarieties.AbelianSchemes.BaseChange
 import Functoriality.SmallRank.AbelianVarieties.AbelianSchemes.BirigidifiedClasses
 import Functoriality.SmallRank.AbelianVarieties.AbelianSchemes.Rigidity
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 section
@@ -218,7 +216,6 @@ end SG
 
 end
 end
-section
 noncomputable section
 namespace SG
 open _root_.UnitaryShimuraModels
@@ -229,7 +226,6 @@ theorem Act_of_quot_pol (hQ : LevelGroupActionPolarization.Quot) (hP : LevelGrou
 
 end SG
 
-end
 end
 section
 open CategoryTheory AlgebraicGeometry NumberField
@@ -284,9 +280,6 @@ end
 end
 end MiddleDegreeVanishing
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 section
@@ -529,9 +522,6 @@ end
 end
 end MiddleDegreeVanishing
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 section
@@ -588,7 +578,6 @@ end SG
 
 end
 end
-section
 noncomputable section
 namespace SG
 open _root_.UnitaryShimuraModels
@@ -602,7 +591,6 @@ theorem Act_of (bc : AbelianSchemeBaseChangeExists) (hQ : LevelGroupActionPolari
 
 end SG
 
-end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
@@ -628,5 +616,4 @@ end SG
 end
 end
 end MiddleDegreeVanishing
-end
 end

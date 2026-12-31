@@ -17,8 +17,6 @@ section
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField IsLocalRing
 open scoped Matrix
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace ReductionSubspaceTransport
@@ -162,8 +160,6 @@ section
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField IsLocalRing
 open scoped Matrix
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace ReductionSubspaceInclusion
@@ -315,8 +311,6 @@ section
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField IsLocalRing
 open scoped Matrix
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace DualReductionSystem
@@ -459,7 +453,6 @@ end
 end
 section
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace DerivedPatching.TwistFrobeniusVerschiebung
 open MiddleDegreeVanishing _root_.UnitaryShimuraModels _root_.UnitaryShimuraModels.AbS MiddleDegreeVanishing.PlacesAboveResidueChar MiddleDegreeVanishing.OrderActionQuasiInverse MiddleDegreeVanishing.IsogenyDegreeFrobenius MiddleDegreeVanishing.PointsAtPlaceDichotomy
@@ -619,7 +612,6 @@ end
 end
 section
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace DerivedPatching.OrdinaryEtalePointCount
 open MiddleDegreeVanishing _root_.UnitaryShimuraModels _root_.UnitaryShimuraModels.AbS _root_.UnitaryShimuraModels.FiniteSubgroupOrder MiddleDegreeVanishing.PlacesAboveResidueChar MiddleDegreeVanishing.OrderActionQuasiInverse MiddleDegreeVanishing.IsogenyDegreeFrobenius MiddleDegreeVanishing.PointsAtPlaceDichotomy DerivedPatching.TwistFrobeniusVerschiebung MiddleDegreeVanishing.DerivationCotangentSquare MiddleDegreeVanishing.FrobeniusKernelRepresentation
@@ -757,7 +749,6 @@ end
 end
 section
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace DerivedPatching.VerschiebungNilpotence
 open MiddleDegreeVanishing _root_.UnitaryShimuraModels _root_.UnitaryShimuraModels.AbS _root_.UnitaryShimuraModels.FiniteAlgebraDimension MiddleDegreeVanishing.PlacesAboveResidueChar MiddleDegreeVanishing.OrderActionQuasiInverse MiddleDegreeVanishing.IsogenyDegreeFrobenius MiddleDegreeVanishing.PointsAtPlaceDichotomy DerivedPatching.TwistFrobeniusVerschiebung DerivedPatching.OrdinaryEtalePointCount MiddleDegreeVanishing.DifferentialTangentAction
@@ -889,7 +880,6 @@ end
 end
 section
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace DerivedPatching.OrdinarityUnderIsogeny
 open MiddleDegreeVanishing _root_.UnitaryShimuraModels _root_.UnitaryShimuraModels.AbS MiddleDegreeVanishing.PlacesAboveResidueChar MiddleDegreeVanishing.OrderActionQuasiInverse MiddleDegreeVanishing.IsogenyDegreeFrobenius MiddleDegreeVanishing.PointsAtPlaceDichotomy DerivedPatching.TwistFrobeniusVerschiebung DerivedPatching.OrdinaryEtalePointCount DerivedPatching.VerschiebungNilpotence
@@ -992,7 +982,6 @@ end
 end
 section
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace DerivedPatching.SuperspecialConjugatePlace
 open MiddleDegreeVanishing _root_.UnitaryShimuraModels _root_.UnitaryShimuraModels.AbS MiddleDegreeVanishing.PlacesAboveResidueChar MiddleDegreeVanishing.OrderActionQuasiInverse MiddleDegreeVanishing.IsogenyDegreeFrobenius MiddleDegreeVanishing.PointsAtPlaceDichotomy DerivedPatching.TwistFrobeniusVerschiebung DerivedPatching.OrdinaryEtalePointCount DerivedPatching.VerschiebungNilpotence DerivedPatching.OrdinarityUnderIsogeny
@@ -1086,7 +1075,6 @@ end
 end
 section
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace DerivedPatching.IsogenyQuotientAtPlace
 open _root_.UnitaryShimuraModels _root_.UnitaryShimuraModels.AbS MiddleDegreeVanishing MiddleDegreeVanishing.OrderActionQuasiInverse
@@ -1153,7 +1141,6 @@ end
 end
 section
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace DerivedPatching.IsogenyQuotientAtPlace
 open _root_.UnitaryShimuraModels _root_.UnitaryShimuraModels.AbS MiddleDegreeVanishing MiddleDegreeVanishing.OrderActionQuasiInverse MiddleDegreeVanishing.IsogenyDegreeFrobenius MiddleDegreeVanishing.KernelSplittingProjector
@@ -1248,7 +1235,6 @@ end
 end
 section
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace DerivedPatching.IsogenyQuotientAtPlace
 open _root_.UnitaryShimuraModels _root_.UnitaryShimuraModels.AbS MiddleDegreeVanishing MiddleDegreeVanishing.OrderActionQuasiInverse MiddleDegreeVanishing.IsogenyDegreeFrobenius MiddleDegreeVanishing.KernelSplittingProjector
@@ -1355,7 +1341,6 @@ end
 end
 section
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace DerivedPatching.IsogenyQuotientAtPlace
 open _root_.UnitaryShimuraModels _root_.UnitaryShimuraModels.AbS MiddleDegreeVanishing MiddleDegreeVanishing.OrderActionQuasiInverse MiddleDegreeVanishing.IsogenyDegreeFrobenius MiddleDegreeVanishing.KernelSplittingProjector
@@ -1468,7 +1453,6 @@ end
 end
 section
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace DerivedPatching
 open _root_.UnitaryShimuraModels _root_.UnitaryShimuraModels.AbS MiddleDegreeVanishing MiddleDegreeVanishing.OrderActionQuasiInverse MiddleDegreeVanishing.IsogenyDegreeFrobenius DerivedPatching.IsogenyQuotientAtPlace
@@ -1664,7 +1648,6 @@ theorem MiddleDegreeVanishing.SG.polOf_of_calculus (K : MiddleDegreeVanishing.Lo
 
 end
 end
-section
 namespace MiddleDegreeVanishing.LocDone
 theorem localIsogenyCalculus_holds : LocalIsogenyCalculus₂ :=
   have tw := twistCalculus_of_calculus divisibilityAtPlaceCalculus_holds₂ adjointCalculus_holds₂
@@ -1685,4 +1668,3 @@ theorem reductionSystemAtPlace_holds : ReductionSystemSubspaces₂ := reductionS
 theorem rSysEq : RSysEq := reductionSystemEq_of_heckeTypeLattices reductionSystemAtPlace_holds isogenyDeterminedByKernelPoints_holds frobenius_twist_over_field latT
 theorem polOf : SG.PolOf := SG.polOf_of_calculus localIsogenyCalculus_holds height rkCalc
 end MiddleDegreeVanishing.LocDone
-end

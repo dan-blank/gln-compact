@@ -20,8 +20,6 @@ open scoped Classical
 open NumberField IsDedekindDomain Matrix Complex
 open NumberField.InfinitePlace.Completion
 open RamanujanSelberg.FiniteVectorLocalAveraging (tv IsFixedByIntegralGL)
-set_option linter.unusedSimpArgs false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TotallyRealModularity.EllipticConductor
 open AutomorphicRepresentationsGL (Cusp Hecke)

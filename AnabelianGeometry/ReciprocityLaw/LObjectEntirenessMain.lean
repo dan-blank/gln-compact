@@ -4,7 +4,6 @@ import AnabelianGeometry.ReciprocityLaw.LObjectEntireness.Composition
 import AnabelianGeometry.ReciprocityLaw.LObjectEntireness.Pole
 import AnabelianGeometry.ReciprocityLaw.LObjectEntireness.Unramified
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw
 

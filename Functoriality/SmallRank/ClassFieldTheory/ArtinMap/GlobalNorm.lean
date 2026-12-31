@@ -206,8 +206,6 @@ theorem exists_idele_norm (h : k ≤ L) (b : IdeleGroup₄ L) : ∃ a, IsIdeleNo
 end WeilDeligneTheory
 end
 end
-section
 namespace WeilDeligneTheory
 theorem reciprocity_and_hecke_of_classFieldTheory (h : CFT) : T.Rec ∧ T.Psi ∧ T.Hecke ∧ T.TrGood := ⟨rec' h weil, psi', hecke' h weil, trGood⟩
 end WeilDeligneTheory
-end

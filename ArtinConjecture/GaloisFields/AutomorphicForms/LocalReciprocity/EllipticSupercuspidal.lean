@@ -7,7 +7,6 @@ import Functoriality.SmallRank.AutomorphicForms.CuspFormVectors.FiniteVectors
 import Functoriality.SmallRank.PadicGroups.JacquetExponents.Converse
 import Reciprocity.RegularWeight.GaloisRepresentations.LocalGlobal.WeilGroupEmbedding
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open scoped Classical
 open NumberField
 noncomputable section

@@ -2,8 +2,6 @@ import Functoriality.SmallRank.LocalFields.WeilGroup.ChangeOfField
 import Functoriality.SmallRank.LFunctions.EpsilonFactors.DeligneGlobalArgument
 open NumberField Polynomial
 open scoped Classical Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace SolubleTowers.WeilGroupMonotonicity
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory

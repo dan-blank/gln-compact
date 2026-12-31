@@ -30,7 +30,6 @@ open NumberField Polynomial
 open AdelicSymplecticBasics (Pl Fv)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori.RankOneFrobeniusValue
 
@@ -90,7 +89,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori.SphericalCentralCharacter
 variable {k : Fld} [NumberField k]
@@ -142,7 +140,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori.HeckePolynomialDeterminant
 variable {k : Fld} [NumberField k] [IsCMField k] {p : ℕ} [Fact p.Prime]
@@ -189,7 +186,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori.CrystallineDeterminantScalar
 
@@ -248,15 +244,11 @@ theorem frobeniusDeterminantOfInputs_holds : FrobeniusDeterminantOfInputs := by
 end EichlerShimuraIwahori.CrystallineDeterminantScalar
 end
 end
-section
-set_option linter.unusedVariables false
 namespace EichlerShimuraIwahori
 theorem r1T (hr : RDw) (hL : ∀ (l) [Fact l.Prime], Laws l) : R1 := RankOneFrobeniusValue.r1T hr hL
 theorem existsTwoCharactersOfWeight_holds : ExistsTwoCharactersOfWeight := TwoCharactersOfWeightExistence.existsTwoCharactersOfWeight_holds₂
 theorem frobeniusDeterminantOfInputs_true : FrobeniusDeterminantOfInputs := CrystallineDeterminantScalar.frobeniusDeterminantOfInputs_holds
 end EichlerShimuraIwahori
-end
-section
 namespace EichlerShimuraIwahori
 variable (p : ℕ) [Fact p.Prime]
 theorem laws_holds : Laws p := laws p (fixPhi p) (span_holds₂ p)
@@ -265,8 +257,6 @@ theorem semisimplificationKilling_holds : SemisimplificationKilling p := ssT p (
 theorem torsionLimitKeepsRelation_holds : TorsionLimitKeepsRelation p := torsionLimitKeepsRelation_of_fixPhi_span_max p (fixPhi p) (span_holds₂ p) (maxT p)
 theorem r1T' : R1 := r1T rDw fun l _ => laws_holds l
 end EichlerShimuraIwahori
-end
-section
 namespace EichlerShimuraIwahori
 theorem prT (l : ℕ) [Fact l.Prime] (W : UnitarySimilitudeShimura.Coh l) (h : UnitarySimilitudeShimura.WeilCoh W) (h' : PerfectRingCohomology.EtIn W) (h'' : EtT W) : PointRelationTransfer W :=
   crystallineRelationsImplication_holds (sPR matchT) geo rDw l W (inj_of l (locallyZeroVanishing_holds l)) (cRG l (locallyZeroVanishing_holds l)) (formal_properties_unit_frobenius l) (asmK l (fixPhi l) (span_holds₂ l) (maxT l)) (subQ_holds l) h h' h''
@@ -277,18 +267,13 @@ theorem standardDecompositionCrystalline_holds : ConstituentRepEichlerShimura :=
 theorem cuspGaloisCongruence_of (h : EtAll) (hs : Crystallinity.ShVarE) : CuspGaloisCongruence :=
   cuspGaloisImplication_holds (shimuraGaloisImplication_holds weightZeroCongruenceRelation_holds standardDecompositionCrystalline_holds (hasCrystallineWeilCohomology_of h) hs rDw fun l _ => laws_holds l)
 end EichlerShimuraIwahori
-end
-section
 namespace EichlerShimuraIwahori
 theorem torsionLimitEigenvalues_holds (p : ℕ) [Fact p.Prime] : TorsionLimitEigenvalues p := tLE p (torsionLimitKeepsRelation_holds p) (maxT p) (subQ_holds p) (laws_holds p)
 theorem eichlerShimura_limit_holds : EichlerShimuraSemisimpleLimit := semisimpleLimitRelation_of_eigenvalues (fun p _ => torsionLimitEigenvalues_holds p) rDw
 end EichlerShimuraIwahori
-end
-section
 namespace EichlerShimuraIwahori
 theorem slope1T (p : ℕ) [Fact p.Prime] : Slope1 p := slope1 p (fixPhi p) (laws_holds p) rDw
 end EichlerShimuraIwahori
-end
 section
 open scoped NumberField Matrix Classical
 open NumberField Polynomial
@@ -349,7 +334,6 @@ open NumberField Polynomial
 open AdelicSymplecticBasics (Pl)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori.HeckePolynomialIsobaricSum
 variable {k : Fld} [NumberField k] [IsCMField k] {p : ℕ} [Fact p.Prime] {ι : Ql p ≃+* ℂ}
@@ -416,8 +400,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori.EichlerShimuraWeightZero
 open _root_.Crystallinity _root_.Crystallinity.TowerInductionStep
@@ -501,8 +483,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori.EichlerShimuraIsobaricSum
 open _root_.Crystallinity _root_.Crystallinity.TowerInductionStep
@@ -569,8 +549,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori.EichlerShimuraRankStep
 open _root_.Crystallinity _root_.Crystallinity.TowerInductionStep
@@ -646,8 +624,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori.EichlerShimuraInductiveStep
 open _root_.Crystallinity _root_.Crystallinity.TowerInductionStep
@@ -718,7 +694,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
 open Crystallinity (IsPlaceOfEmbedding Free)
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori
 

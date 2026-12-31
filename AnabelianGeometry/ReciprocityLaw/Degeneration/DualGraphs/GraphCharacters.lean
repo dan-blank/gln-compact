@@ -1,7 +1,6 @@
 import AnabelianGeometry.ReciprocityLaw.Degeneration.HomologyCovers.Layers
 import AnabelianGeometry.ReciprocityLaw.GoodPlaces.Action
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Degeneration

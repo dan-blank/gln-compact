@@ -8,8 +8,6 @@ import Functoriality.SmallRank.AutomorphicForms.FieldTransport.Clauses
 section
 open NumberField IsDedekindDomain Matrix
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace RamanujanSelberg
@@ -121,8 +119,6 @@ end
 section
 open NumberField Matrix
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace RamanujanSelberg
@@ -187,8 +183,6 @@ end
 section
 open NumberField Matrix
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace RamanujanSelberg
@@ -228,8 +222,6 @@ end
 section
 open NumberField Matrix
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace RamanujanSelberg

@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.Complexes.ZetaOperator.PoleLemma.SchwartzKernels
 import ArtinConjecture.AllFields.Complexes.ZetaOperator.PoleLemma.NullHomotopy
 import ArtinConjecture.AllFields.Complexes.OrdinaryChains.Transfer
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 600000
 noncomputable section
 open scoped Classical Pointwise TensorProduct

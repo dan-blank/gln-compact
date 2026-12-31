@@ -1,6 +1,5 @@
 import AnabelianGeometry.ProPReciprocityLaw.BaseCases.Symmetry.Taylor
 
-set_option autoImplicit false
 
 open scoped Manifold Topology Real NNReal
 open UpperHalfPlane hiding I

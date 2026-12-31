@@ -1201,11 +1201,9 @@ def ExistsPlaceLabels : Prop := ∀ (p n : ℕ) [Fact p.Prime] (K Y N₀ : Fld) 
 end DeRhamReciprocity.F.FirstFieldsAndLabels
 end
 end
-section
 
 namespace DeRhamReciprocity.F.BlockMonodromySupport
 
 def BlockMonodromyOfLocalGlobal : Prop := DeRhamReciprocity.F.LocY → BlockMonodromyNonzeroIff
 
 end DeRhamReciprocity.F.BlockMonodromySupport
-end

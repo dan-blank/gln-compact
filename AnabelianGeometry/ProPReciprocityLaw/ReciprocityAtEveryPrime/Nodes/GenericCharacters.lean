@@ -3,7 +3,6 @@ import AnabelianGeometry.ProPReciprocityLaw.ReciprocityAtEveryPrime.Nodes.Generi
 import AnabelianGeometry.ProPReciprocityLaw.ReciprocityAtEveryPrime.Nodes.GenericCharacters.FoxCalculusOnCusps
 import AnabelianGeometry.ProPReciprocityLaw.ReciprocityAtEveryPrime.Nodes.PuncturedSurfaceGroups
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Dyadic.Nodes
 open Filter Topology Function MulAction

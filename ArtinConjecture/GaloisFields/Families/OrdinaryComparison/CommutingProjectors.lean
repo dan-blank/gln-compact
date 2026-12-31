@@ -5,7 +5,6 @@ noncomputable section
 namespace ArtinGaloisProofs.cmp0c
 
 section LinearAlgebra₂
-set_option linter.unusedSectionVars false
 variable {K V : Type} [Field K] [IsAlgClosed K] [AddCommGroup V] [Module K V] [FiniteDimensional K V]
 
 theorem isCompl_part (f : Module.End K V) (P : K → Prop) :

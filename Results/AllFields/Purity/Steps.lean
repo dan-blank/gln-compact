@@ -1,6 +1,5 @@
 import Results.AllFields.Purity.Statement
 
-set_option autoImplicit false
 
 open NumberField IsDedekindDomain
 

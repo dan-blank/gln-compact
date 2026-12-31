@@ -9,7 +9,6 @@ open scoped ENNReal NNReal
 noncomputable section
 namespace ArtinGaloisProofs.a5y_fold
 open SymplecticTransfer AdelicSymplecticBasics SymplecticTransfer.G1 WhittakerFunctionals LocalCorrespondence LocalCorrespondence.LF ArtinGaloisProofs.SupercuspidalFixedPlace ArtinGalois.EllipticWhittakerLocal.QL
-set_option linter.unusedSectionVars false
 variable {x : LocalCorrespondence.LF} {n : ℕ} (D : LocalCorrespondence.Ms x)
 
 abbrev pm : Measure (Tri n → x.K) := Measure.pi fun _ => D.dx

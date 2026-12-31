@@ -3,7 +3,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.Robustness.Covers.RelationInLimit
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 namespace FormsAsCovers.Summit.Robustness.Exact
 open CategoryTheory GaussianFoundations GaussianFoundations.Laurent QuaternionForms Grand Grand.Variety RamanujanBound Filter Topology Transport Submodule
 open Grand.Limit (Divisors IsConvex)

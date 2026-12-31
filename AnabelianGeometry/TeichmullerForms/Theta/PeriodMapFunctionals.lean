@@ -2,7 +2,6 @@ import AnabelianGeometry.TeichmullerForms.Theta.Main
 import AnabelianGeometry.TeichmullerForms.Transfer.Analytic.Skoda
 import AnabelianGeometry.TeichmullerForms.Transfer.Division.Sections
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Forms.Transfer
 

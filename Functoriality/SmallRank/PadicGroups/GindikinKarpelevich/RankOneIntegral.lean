@@ -72,7 +72,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Finset
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryLift.RankOneGindikinKarpelevich
 open SymplecticTransfer AdelicSymplecticBasics WhittakerFunctionals
@@ -239,7 +238,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Finset
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryLift.RankOneGindikinKarpelevich
 open SymplecticTransfer AdelicSymplecticBasics WhittakerFunctionals Sum

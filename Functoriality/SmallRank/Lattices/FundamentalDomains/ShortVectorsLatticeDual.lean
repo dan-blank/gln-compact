@@ -4,7 +4,6 @@ import Functoriality.SmallRank.Adeles.AdelicGroups.CompactQuotient
 
 open scoped Matrix Topology NNReal ENNReal
 open MeasureTheory Module Set
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceComparison.AdelicTopologyLemmas
 

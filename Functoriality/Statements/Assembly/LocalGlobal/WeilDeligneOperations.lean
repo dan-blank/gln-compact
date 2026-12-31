@@ -4,7 +4,6 @@ import Reciprocity.RegularWeight.PadicGroups.LocalLanglands.FiniteExtensions
 section
 open scoped Classical Matrix
 open Module Finset LocalCorrespondence LocalCorrespondence.LF
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace WeilDeligneDictionary.WeilDeligneOperationsUnique
@@ -67,7 +66,6 @@ end
 end
 section
 open Polynomial Finset Matrix LocalCorrespondence LocalCorrespondence.LF TotallyRealAndCMFunctoriality
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeilDeligneDictionary.WeilDeligneOperationsUnique
 open WeilDeligneSymmetricPower
@@ -342,10 +340,8 @@ theorem operations (hA : LocalCorrespondence.ModelNonempty) (hE : ModelExtendsAl
 end WeilDeligneDictionary
 end
 end
-section
 namespace WeilDeligneDictionary
 theorem exists_model_extension : ModelExtendsAlong := modelExtendsAlong_holds LocalCorrespondence.Fin0.dw3 LocalCorrespondence.dw4 LocalCorrespondence.Fin0.mv (LocalCorrespondence.Fin0.finite_extension_statement_holds Fin1.ovFact)
 theorem ops : Operations :=
   operations LocalCorrespondence.Fin0.modelNonempty_holds exists_model_extension flat pIso Fin1.parameterTensorCompat_holds Fin1.pDual Fin1.pIrr Fin1.parameterSpecialCompat_holds Fin1.ovFact Fin1.pRes Fin1.pInd opSum opSym
 end WeilDeligneDictionary
-end

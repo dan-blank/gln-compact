@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_exists_toLaurent_comp_eq_of_isProper
 
-set_option autoImplicit false
 
 p2m_open "CategoryTheory CategoryTheory.Limits AlgebraicGeometry FermatProofs.S_AlgebraicGeometry_exists_toLaurent_comp_eq_of_isProper.AlgebraicGeometry Polynomial AlgebraicGeometry.Polynomial"
 
@@ -314,15 +312,12 @@ end
 p2m_reactivate "FermatProofs.S_AlgebraicGeometry_exists_toLaurent_comp_eq_of_isProper.AlgebraicGeometry FermatProofs.S_AlgebraicGeometry_exists_toLaurent_comp_eq_of_isProper.AlgebraicGeometry.ExtGm"
 end S_AlgebraicGeometry_exists_toLaurent_comp_eq_of_isProper
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
 universe u
-set_option synthInstance.maxHeartbeats 400000 in
 set_option maxHeartbeats 1600000 in
 
 theorem AlgebraicGeometry.exists_toLaurent_comp_eq_of_isProper {k : Type u} [Field k] {Z : Scheme.{u}}

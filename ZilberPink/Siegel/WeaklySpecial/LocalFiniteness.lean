@@ -6,7 +6,6 @@ import ZilberPink.Siegel.WeaklySpecial.RationalTransport
 import ZilberPink.Siegel.WeaklySpecial.TranslationsAndCompacts
 import ZilberPink.Siegel.WeaklySpecial.SiegelSetFiniteness
 
-set_option autoImplicit false
 noncomputable section
 namespace SiegelZilberPink
 open Matrix

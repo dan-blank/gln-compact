@@ -5,7 +5,6 @@ import Functoriality.SmallRank.AutomorphicForms.FieldTransport.NumberFieldModels
 import Functoriality.SmallRank.AutomorphicForms.Ramanujan.FormAndRepresentation
 open NumberField IsDedekindDomain Filter
 open scoped Classical
-set_option linter.unusedVariables false
 namespace AdmissibleField
 namespace RamanujanAlgebraicForms
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk

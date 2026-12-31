@@ -6,7 +6,6 @@ import AnabelianGeometry.ReciprocityLaw.HodgeTateWeights.LocalBasic
 import AnabelianGeometry.ReciprocityLaw.DeRham.Restriction
 import AnabelianGeometry.ProPGrothendieckConjecture.CuspidalExtensions.Curves.ConstantExtension
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Strong.LocalCurve

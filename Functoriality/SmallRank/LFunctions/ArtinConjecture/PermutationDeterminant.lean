@@ -4,7 +4,6 @@ section
 open Polynomial Matrix Equiv
 noncomputable section
 namespace ArtinSatoTate.Pd
-set_option linter.unusedSectionVars false
 variable {S : Type} [Fintype S] [DecidableEq S]
 
 def pm (ρ : Perm S) : Matrix S S ℂ := Matrix.of fun i j => if ρ i = j then 1 else 0
@@ -161,7 +160,6 @@ section
 open Matrix Equiv MulAction
 noncomputable section
 namespace ArtinSatoTate.Pd
-set_option linter.unusedSectionVars false
 variable {D X : Type} [Group D] [MulAction D X] (I : Subgroup D)
 
 def q (x : X) : orbitRel.Quotient I X := Quotient.mk _ x

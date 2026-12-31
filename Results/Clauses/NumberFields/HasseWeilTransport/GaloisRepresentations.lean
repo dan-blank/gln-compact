@@ -2,7 +2,6 @@ import Results.Clauses.NumberFields.HasseWeilTransport.Steps
 import Results.Clauses.NumberFields.ReciprocityModels.AdicTransport
 import Results.Clauses.NumberFields.HasseWeilTransport.SerreFactors
 
-set_option autoImplicit false
 
 open NumberField IsDedekindDomain Filter Topology Polynomial
 

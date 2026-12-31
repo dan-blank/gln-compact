@@ -1,7 +1,6 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedSurfaceGroups.SurfaceGroupStatements
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedSurfaceGroups.TowerOfLevels.Classes.ClassesOfPoint
 
-section
 
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem.Pt
 open AbsoluteGrothendieck.CompleteCurveLocalTheorem.L0 AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenSplittingMarkedGroup
@@ -49,10 +48,8 @@ theorem isOpen_abModPowKer {X : Ctx p} (M : Mod X) (hadd : ∀ v ∈ M.V, ∀ w 
 
 end
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem.Pt
-end
 
 
-section
 
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem.Pt
 open AbsoluteGrothendieck.CompleteCurveLocalTheorem.L0 AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenSplittingMarkedGroup
@@ -111,5 +108,4 @@ theorem gHom_ab_comp_of_factorsThroughFiniteQuotient (hR : GaussFieldAbelConvers
 
 end
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem.Pt
-end
 

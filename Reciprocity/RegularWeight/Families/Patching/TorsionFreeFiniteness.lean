@@ -5,7 +5,6 @@ import Reciprocity.RegularWeight.Algebra.LiftingAlgebra.PointHeight
 import Reciprocity.RegularWeight.Statements.WeightChange.EndPoint
 import Reciprocity.RegularWeight.Algebra.CompleteLocalRings.SquareZeroDerivations
 import Reciprocity.RegularWeight.Families.Patching.ChainMapCohomology
-section
 
 noncomputable section
 namespace ChangeOfWeight.TorsionFreeModuleFiniteness
@@ -52,7 +51,6 @@ theorem finDat_of {Tp : Type} [One Tp] {U : Ultrafilter ℕ} (𝔇 : PatchedFunc
 end
 
 end ChangeOfWeight.TorsionFreeModuleFiniteness
-end
 end
 section
 
@@ -177,7 +175,6 @@ theorem pushExHolds : ChangeOfWeight.T.PushEx := by
 end ChangeOfWeight
 
 end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -249,8 +246,6 @@ theorem exists_smul_eq_eta_smul_of_vanishing {T : Type} [CommRing T] {Ob : Type 
 end LocalLengthVanishing
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -301,8 +296,6 @@ theorem oneGoodHolds (_h : T.LongExactEulerVanishing) : T.OneGood := LocalLength
 
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -333,8 +326,6 @@ theorem sup_mono {T : Type} [CommRing T] {Ob : Type 1} (𝒦 : DeltaFunctor T Ob
 end LocalizedSupportMonotone
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -364,8 +355,6 @@ end
 end CohomologyPowerIso
 end ChangeOfWeight
 end
-end
-section
 
 namespace ChangeOfWeight.TorsionFreeFinitenessDatum
 open KilledUltraproductFinite
@@ -419,4 +408,3 @@ theorem exists_bounded_index_ideal_smul_eq_zero (a : FiniteCoefficientModule A �
       exact h3
 
 end ChangeOfWeight.TorsionFreeFinitenessDatum
-end

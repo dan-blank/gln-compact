@@ -11,7 +11,6 @@ open UnitaryLift (cP)
 open AutomorphyLiftingStatement (Ql Ol)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
 open UnitaryTraceFormula UnitaryTraceFormula.MatrixAlgebraLatticeDatum OrbitalEulerProduct UnitaryTraceFormula.UnitaryOrbitalIntegral UnitaryBaseChange.CocompactLatticeForms UnitaryTraceFormula.SplitPlaceFrame UnitaryTraceFormula.SmallMatrixCongruences
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori.HeckeElementsLocal
 theorem pow_bd {p : ℕ} [Fact p.Prime] (ι : Ql p ≃+* ℂ) {G κ κ' : Type} [Fintype κ] [Fintype κ']
@@ -51,8 +50,6 @@ open AutomorphicComparison (Rp GLv)
 open AutomorphyLiftingStatement (Ql Ol)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
 open UnitaryTraceFormula UnitaryTraceFormula.MatrixAlgebraLatticeDatum OrbitalEulerProduct UnitaryTraceFormula.UnitaryOrbitalIntegral UnitaryBaseChange.CocompactLatticeForms UnitaryTraceFormula.SplitPlaceFrame UnitaryTraceFormula.SmallMatrixCongruences
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori
 set_option maxHeartbeats 800000 in
@@ -128,7 +125,6 @@ open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
 open AutomorphyLifting.X (IsCrystallineWeightsIn)
 open Crystallinity (IsPlaceOfEmbedding Free)
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori.FrobeniusTraceCongruence
 open UnitarySimilitudeShimura (hpoly qw)
@@ -226,7 +222,6 @@ open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
 open AutomorphyLifting.X (IsCrystallineWeightsIn)
 open Crystallinity (IsPlaceOfEmbedding Free)
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori.CongruenceRelationMember
 open UnitarySimilitudeShimura (hpoly qw)
@@ -293,7 +288,6 @@ open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
 open AutomorphyLifting.X (IsCrystallineWeightsIn)
 open Crystallinity (IsPlaceOfEmbedding Free)
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori
 open UnitarySimilitudeShimura (hpoly qw)

@@ -2,7 +2,6 @@ import AutomorphicForms.GeneralLinear.NumberFields.Statements.LanglandsGroup.Sha
 
 open NumberField Filter Topology RamanujanSelberg Matrix MeasureTheory Function
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace GeneralLinearForms.MainStatements₂.LanglandsGroupUniqueness
 open Shape

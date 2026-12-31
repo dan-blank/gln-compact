@@ -38,7 +38,6 @@ theorem eventually_away (w : W ∈ (whole P).Div) (m : z ∈ (whole P).Div) (n :
 
 variable {n N : ℕ} [HasField n] [IsPrincipalIdealRing (𝓞 (Fld n))] [NeZero n] [IsGauss (Fld n)] {pr : P → Pair n} {𝔭 : Place (Fld n)} {η t : ℝ} {p : P}
 
-set_option linter.unusedSectionVars false
 
 theorem leg_nonneg (p) : 0 ≤ leg pr 𝔭 p := mul_nonneg (Grand.Chain.zFin_nonneg ..) Graph.GraphBandOrders.step_pos.le
 

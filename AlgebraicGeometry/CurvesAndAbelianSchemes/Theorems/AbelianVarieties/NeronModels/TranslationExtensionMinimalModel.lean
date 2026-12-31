@@ -7,10 +7,8 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.Neron
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.NeronModels.SpecialFibreMaximalPoints
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.NeronModels.ComponentReadingExistence
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.NeronModels.TranslationExtensionFormallySmooth
-section
 namespace FermatProofs.TopFormOrderIndexOne
 
-set_option autoImplicit false
 
 universe u
 
@@ -232,11 +230,8 @@ theorem solution
   linarith
 end TopFormOrderIndexOne
 end FermatProofs
-end
-section
 namespace FermatProofs.TopFormOrderBaseChange₂
 
-set_option autoImplicit false
 
 universe u
 
@@ -372,11 +367,8 @@ theorem solution
   exact ⟨hm, hiff.mp (by rw [hordσ, hm])⟩
 end TopFormOrderBaseChange₂
 end FermatProofs
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_bijective_kaehlerDifferential_map_comp_mapBaseChange_stalk_pullback
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TensorProduct
 
@@ -435,11 +427,8 @@ theorem _root_.AlgebraicGeometry.bijective_kaehlerDifferential_map_comp_mapBaseC
     (⊥ : Submonoid (Z.presheaf.stalk ((pullback.fst z f).base p))) hB 𝔔.primeCompl
 end S_AlgebraicGeometry_bijective_kaehlerDifferential_map_comp_mapBaseChange_stalk_pullback
 end FermatProofs
-end
-section
 namespace FermatProofs.GenericFibrePointMulChart
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 
@@ -630,11 +619,8 @@ theorem _root_.NeronModelInfra.mul_pointGenericFibre_eq_pointGenericFibre_comp_c
   rw [← nat, Category.assoc, ← hτ₀, h1]
 end GenericFibrePointMulChart
 end FermatProofs
-end
-section
 namespace FermatProofs.MinimalComponentStalkHom
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 
@@ -817,14 +803,11 @@ theorem _root_.NeronModelInfra.MinimalComponentData.exists_ringHom_stalk_chart_c
   rw [CommRingCat.ofHom_comp, Spec.map_comp, Category.assoc, (D.C c).hx, NeronModelInfra.schemeHomOverComp_coe]
 end MinimalComponentStalkHom
 end FermatProofs
-end
-section
 
 namespace FermatProofs.MinimalStalkFormallySmooth
 attribute [-instance] NeronModelInfra.isOpenImmersion_specGenericFibreInclusion NeronModelInfra.isLocalizationAway_uniformizer_padicInt
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 open scoped TensorProduct
@@ -1429,14 +1412,11 @@ theorem _root_.NeronModelInfra.exists_n_eq_and_formallySmooth_stalk_of_isOmegaMi
   exact inferInstance
 end MinimalStalkFormallySmooth
 end FermatProofs
-end
-section
 
 namespace FermatProofs.TranslationExtensionMinimalModel
 attribute [-instance] NeronModelInfra.isOpenImmersion_specGenericFibreInclusion NeronModelInfra.isLocalizationAway_uniformizer_padicInt
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 
@@ -1592,4 +1572,3 @@ theorem _root_.NeronModelInfra.forall_nhds_translation_extension_isOpenImmersion
   rw [h2, hcomm.mul_comm]
 end TranslationExtensionMinimalModel
 end FermatProofs
-end

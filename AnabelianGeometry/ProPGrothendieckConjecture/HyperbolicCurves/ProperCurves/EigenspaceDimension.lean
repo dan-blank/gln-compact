@@ -77,7 +77,6 @@ theorem exists_layer_field_genus_of_isProPSurfaceGroup [IsTopologicalGroup Q] [C
         exact h b W δ (by simp) ⟨e, fun z => by rw [← hρ]; exact i z⟩
   refine ⟨L, eL, ?_⟩
   rwa [(genus_eq_iff_ker_le_unramifiedKernel ⟨RingHom.id _⟩ gn (presentation_of_isProPSurfaceGroup sf) r rc rs fun γ => (gr.2.2 γ).2).2 fun γ => (gr.2.2 γ).1]
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in

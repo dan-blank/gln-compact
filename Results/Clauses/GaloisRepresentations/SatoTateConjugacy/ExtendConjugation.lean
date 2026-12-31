@@ -1,7 +1,6 @@
 import Results.Clauses.GaloisRepresentations.SatoTateConjugacy.Steps
 import Results.Clauses.GaloisRepresentations.SatoTateGroups.ComponentConjugations
 
-set_option autoImplicit false
 
 noncomputable section
 

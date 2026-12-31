@@ -7,7 +7,6 @@ open NumberField
 open scoped Classical
 noncomputable section
 namespace ArtinGaloisProofs.ClassFieldTheoryCharacters
-set_option linter.unusedSectionVars false
 variable {F : DworkFamily.St.Fld} [NumberField F] {ρ : DworkFamily.St.AbsGaloisRat → GL (Fin 1) ℂ}
 
 theorem parC_eq_trivial_of_isArtin (hρ : ArtinGalois.Aut.ArtinRep F ρ) {η : AutomorphicRepresentationsGL.Hecke F} (a : AutomorphicRepresentationsGL.IsArt (chi ρ hρ) η) (w : AutomorphicRepresentationsGL.CP F) :

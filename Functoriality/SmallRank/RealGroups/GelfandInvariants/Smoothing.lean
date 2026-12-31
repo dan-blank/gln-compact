@@ -6,8 +6,6 @@ section
 open MeasureTheory Matrix Filter Topology Set
 open LocalHarmonicAnalysis LocalHarmonicAnalysis.IntertwinerWhittakerLemmas
 open scoped InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.BumpSmoothing
 open UnitaryBaseChange UnitaryBaseChange.SmoothVectorEstimates
@@ -312,8 +310,6 @@ section
 open MeasureTheory Matrix Filter Topology Set
 open LocalHarmonicAnalysis LocalHarmonicAnalysis.IntertwinerWhittakerLemmas
 open scoped Matrix.Norms.Operator InnerProductSpace ENNReal NNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.BumpSmoothing
 open UnitaryBaseChange
@@ -433,9 +429,6 @@ section
 open MeasureTheory Matrix Filter Topology Set
 open LocalHarmonicAnalysis LocalHarmonicAnalysis.IntertwinerWhittakerLemmas
 open scoped Kronecker Matrix.Norms.Operator InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace TwistedTraceFormula.BumpSmoothing
 open UnitaryBaseChange UnitaryBaseChange.SmoothVectorEstimates
@@ -502,9 +495,6 @@ section
 open MeasureTheory Matrix Filter Topology Set
 open LocalHarmonicAnalysis LocalHarmonicAnalysis.IntertwinerWhittakerLemmas
 open scoped Kronecker Matrix.Norms.Operator InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace TwistedTraceFormula.BumpSmoothing
 open UnitaryBaseChange UnitaryBaseChange.SmoothVectorEstimates
@@ -586,9 +576,6 @@ section
 open MeasureTheory Matrix Filter Topology Set
 open LocalHarmonicAnalysis LocalHarmonicAnalysis.IntertwinerWhittakerLemmas
 open scoped Kronecker Matrix.Norms.Operator InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace TwistedTraceFormula.BumpSmoothing
 open UnitaryBaseChange UnitaryBaseChange.SmoothVectorEstimates
@@ -690,9 +677,6 @@ section
 open MeasureTheory Matrix Filter Topology Set
 open LocalHarmonicAnalysis LocalHarmonicAnalysis.IntertwinerWhittakerLemmas
 open scoped Kronecker Matrix.Norms.Operator InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace TwistedTraceFormula.BumpSmoothing
 open UnitaryBaseChange UnitaryBaseChange.SmoothVectorEstimates

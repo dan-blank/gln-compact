@@ -213,7 +213,6 @@ theorem rDw' : RDw := by
 end EichlerShimuraIwahori.PowerNormCloseness
 end
 end
-section
 namespace EichlerShimuraIwahori
 theorem formal_properties_unit_frobenius (p : ℕ) [Fact p.Prime] : Nat p where
   prim := FrobeniusSemilinearCohomology.natPrim p
@@ -224,11 +223,8 @@ theorem formal_properties_unit_frobenius (p : ℕ) [Fact p.Prime] : Nat p where
 theorem etT (l : ℕ) [Fact l.Prime] : EtT (EtaleCohomologyTheory.W l) := EllAdicTensorLimit.adicCohomology_eq_tensor_limit l
 theorem rDw : RDw := PowerNormCloseness.rDw'
 end EichlerShimuraIwahori
-end
 section
 open CategoryTheory AlgebraicGeometry CharactersWithLocalConditions NumberField IsDedekindDomain UnitarySimilitudeShimura
-set_option linter.style.haveILetI false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori.ResidueFrobeniusPower
 open EichlerShimuraIwahori.SpecMapSmoothLift
@@ -322,8 +318,6 @@ end
 end
 section
 open CategoryTheory AlgebraicGeometry CharactersWithLocalConditions NumberField IsDedekindDomain UnitarySimilitudeShimura
-set_option linter.style.haveILetI false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori.ReductionPowerVanishing
 open EichlerShimuraIwahori.AffineOpenChartCover EichlerShimuraIwahori.SpecMapSmoothLift
@@ -422,8 +416,6 @@ end
 end
 section
 open CategoryTheory AlgebraicGeometry CharactersWithLocalConditions NumberField IsDedekindDomain UnitarySimilitudeShimura
-set_option linter.style.haveILetI false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori.CoefficientPermutation
 open EichlerShimuraIwahori.AffineOpenChartCover EichlerShimuraIwahori.SpecMapSmoothLift EichlerShimuraIwahori.ReductionPowerVanishing
@@ -505,8 +497,6 @@ end
 end
 section
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry CharactersWithLocalConditions NumberField IsDedekindDomain UnitarySimilitudeShimura
-set_option linter.style.haveILetI false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori.SeparatingFactorPiece
 open EichlerShimuraIwahori.AffineOpenChartCover EichlerShimuraIwahori.SpecMapSmoothLift EichlerShimuraIwahori.ReductionPowerVanishing
@@ -578,8 +568,6 @@ end
 end
 section
 open CategoryTheory AlgebraicGeometry CharactersWithLocalConditions NumberField IsDedekindDomain UnitarySimilitudeShimura MvPolynomial
-set_option linter.style.haveILetI false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori.OrthogonalIdempotentPiece
 open EichlerShimuraIwahori.AffineOpenChartCover EichlerShimuraIwahori.SpecMapSmoothLift
@@ -658,7 +646,6 @@ end
 end
 section
 open CategoryTheory AlgebraicGeometry CharactersWithLocalConditions NumberField IsDedekindDomain UnitarySimilitudeShimura
-set_option linter.style.haveILetI false
 noncomputable section
 namespace EichlerShimuraIwahori
 

@@ -2,7 +2,6 @@ import Results.Clauses.GaloisRepresentations.PureRepresentations.Steps
 import Reciprocity.AllWeights.PadicHodgeTheory.LocalGlobalCompatibility.FormParameters
 import Reciprocity.AllWeights.PadicHodgeTheory.LocalGlobalCompatibility.UnramifiedAwayFromEll
 
-set_option autoImplicit false
 
 set_option backward.isDefEq.respectTransparency false
 

@@ -6,7 +6,6 @@ import Functoriality.SmallRank.EtaleCohomology.Duality.CorrespondenceSpecialisat
 section
 open CategoryTheory Limits AlgebraicGeometry
 open EtaleCohomologyTheory (SmallScheme₂ Sp specMapOfRingHom₂ GPt IsQuasiCompactSeparated)
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryCusps
 namespace CoverProjectivityDimension

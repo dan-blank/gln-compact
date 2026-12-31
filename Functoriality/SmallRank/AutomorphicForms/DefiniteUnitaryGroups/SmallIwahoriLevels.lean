@@ -9,7 +9,6 @@ section
 
 open scoped NumberField Classical Matrix
 open IsDedekindDomain CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
-set_option linter.style.haveILetI false
 
 namespace TameTaylorWilesSystems.A2
 noncomputable section

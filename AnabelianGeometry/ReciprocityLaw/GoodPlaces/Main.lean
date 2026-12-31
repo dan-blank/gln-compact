@@ -4,7 +4,6 @@ import AnabelianGeometry.ReciprocityLaw.GoodPlaces.Frobenius
 import AnabelianGeometry.ReciprocityLaw.LocalToGlobal
 import AnabelianGeometry.ReciprocityLaw.Prym.Words
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.GoodPlaces
 open NumberField Filter Polynomial

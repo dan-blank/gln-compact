@@ -1,6 +1,5 @@
 import ZilberPink.Siegel.AuxiliaryFunction.Basic
 
-set_option autoImplicit false
 noncomputable section
 namespace SiegelZilberPink.ScaleAuxiliaryFunction
 open Polynomial

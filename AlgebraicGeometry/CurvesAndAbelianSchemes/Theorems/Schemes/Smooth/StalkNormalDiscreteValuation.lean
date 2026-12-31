@@ -1,7 +1,5 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Smooth.NormalLocalization
-section
 namespace FermatProofs.S_AlgebraicGeometry_Smooth_isDomain_and_isIntegrallyClosed_stalk_of_isDiscreteValuationRing
-set_option autoImplicit false
 universe u
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
@@ -26,10 +24,8 @@ theorem solution
     (hV.primeIdealOf ⟨x, hxV⟩).asIdeal (T.presheaf.stalk x)
 end S_AlgebraicGeometry_Smooth_isDomain_and_isIntegrallyClosed_stalk_of_isDiscreteValuationRing
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

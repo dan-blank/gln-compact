@@ -2,7 +2,6 @@ import AnabelianGeometry.ReciprocityLaw.GoodReduction.KummerDivisors
 import AnabelianGeometry.ReciprocityLaw.GoodReduction.KummerInertia
 import AnabelianGeometry.ReciprocityLaw.GoodReduction.KummerLimit
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Reduction

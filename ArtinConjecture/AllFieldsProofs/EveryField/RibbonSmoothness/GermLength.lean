@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.RankInduction.Ribbons
 import ArtinConjecture.AllFields.EveryField.RankInduction.Germs
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 namespace ArtinAllFieldsProofs.SmoothnessBaseChangeDescent
 open ArtinAllFields.EF
 

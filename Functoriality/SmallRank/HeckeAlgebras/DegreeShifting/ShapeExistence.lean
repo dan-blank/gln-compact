@@ -8,8 +8,6 @@ open AutomorphyLiftingStatement hiding Pl
 open scoped Classical
 open UnitaryLift (cP)
 open TameTaylorWilesSystems (Pl Fv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArithmeticGroupCohomology.LevelShapeExistence
 variable {F : Fld} [NumberField F] {w : Pl F}
@@ -123,8 +121,6 @@ open AutomorphyLiftingStatement hiding Pl
 open scoped Classical
 open UnitaryLift (cP)
 open TameTaylorWilesSystems (Pl Fv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArithmeticGroupCohomology.LevelShapeExistence
 variable {F : Fld} [NumberField F] {w : Pl F}
@@ -233,8 +229,6 @@ open AutomorphyLiftingStatement hiding Pl
 open scoped Classical
 open UnitaryLift (cP)
 open TameTaylorWilesSystems (Pl Fv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArithmeticGroupCohomology.LevelShapeExistence
 variable {l : ℕ} [Fact l.Prime] {F : Fld} [NumberField F] [IsCMField F] {E : Cf l} {q N m : ℕ}
@@ -338,8 +332,6 @@ open AutomorphyLiftingStatement hiding Pl
 open scoped Classical
 open UnitaryLift (cP)
 open TameTaylorWilesSystems (Pl Fv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArithmeticGroupCohomology.LevelShapeExistence
 variable {l : ℕ} [Fact l.Prime] {F : Fld} [NumberField F] [IsCMField F] {E : Cf l} {q N m : ℕ}
@@ -451,8 +443,6 @@ open AutomorphyLiftingStatement hiding Pl
 open scoped Classical
 open UnitaryLift (cP)
 open TameTaylorWilesSystems (Pl Fv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArithmeticGroupCohomology.LevelShapeExistence
 variable {l : ℕ} [Fact l.Prime] {F : Fld} [NumberField F] [IsCMField F] {E : Cf l} {q N m : ℕ}

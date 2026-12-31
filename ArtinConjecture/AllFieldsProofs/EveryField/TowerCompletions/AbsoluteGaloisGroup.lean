@@ -10,7 +10,6 @@ import ArtinConjecture.SolubleLayers.SelmerGroups.LimitFields.Main
 import ArtinConjecture.SolubleLayers.SelmerGroups.LimitFields.Measures
 
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 open scoped Pointwise NumberField
 noncomputable section

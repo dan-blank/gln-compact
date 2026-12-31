@@ -3,7 +3,6 @@ import AnabelianGeometry.TeichmullerForms.Theta.Tower.DensityZeroMixtures
 import AnabelianGeometry.TeichmullerForms.Theta.Tower.Periods
 import AnabelianGeometry.TeichmullerForms.Theta.LagrangianHalf.Main
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Theta.Tower

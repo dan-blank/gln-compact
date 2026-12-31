@@ -2,7 +2,6 @@ import Mathlib
 
 open scoped Topology Pointwise ENNReal NNReal
 open MeasureTheory Filter Set Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceComparison.RealAlgebraUnitsHaar
 variable {R : Type} [NormedRing R] [NormedAlgebra ℝ R] [FiniteDimensional ℝ R]

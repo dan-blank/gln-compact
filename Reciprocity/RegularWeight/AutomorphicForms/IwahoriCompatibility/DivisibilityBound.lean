@@ -3,8 +3,6 @@ import Mathlib
 section
 
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers
 namespace FormalHeckeSumEvaluation
@@ -91,8 +89,6 @@ end FormalHeckeSumEvaluation
 end NonPolarizableAndCovers
 end
 end
-section
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.X.P
 namespace IntegralEigenvectorSolutions
@@ -219,5 +215,4 @@ theorem valLem {Λ : Type} [CommRing Λ] [IsDomain Λ] [IsDiscreteValuationRing 
 
 end IntegralEigenvectorSolutions
 end NonPolarizableAndCovers.X.P
-end
 end

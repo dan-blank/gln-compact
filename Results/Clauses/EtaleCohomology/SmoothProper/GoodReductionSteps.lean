@@ -1,6 +1,5 @@
 import Results.Clauses.EtaleCohomology.SmoothProper.GoodReductionStatement
 
-set_option autoImplicit false
 
 noncomputable section
 

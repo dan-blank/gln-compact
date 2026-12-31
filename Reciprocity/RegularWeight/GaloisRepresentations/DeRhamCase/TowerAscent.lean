@@ -141,7 +141,6 @@ end DeRhamFieldsAndCharacters
 end DeRhamReciprocity.DeRhamPotentialAutomorphy
 end
 end
-section
 
 noncomputable section
 namespace DeRhamReciprocity.DeRhamPotentialAutomorphy
@@ -152,7 +151,6 @@ theorem fUp_of (hX : DeRhamReciprocity.FrattiniAvoidFieldKeepsJointImage) : FUp 
 end DeRhamFieldsAndCharacters
 end DeRhamReciprocity.DeRhamPotentialAutomorphy
 
-end
 end
 section
 

@@ -9,7 +9,6 @@ noncomputable section
 namespace ArtinGaloisProofs.F8_one
 open ArtinGalois.Fam ArtinSoluble
 open DworkFamily.St (Ql)
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 400000
 variable [CanP] {B : Base} {D : Datum B} {c : Coef B}
 

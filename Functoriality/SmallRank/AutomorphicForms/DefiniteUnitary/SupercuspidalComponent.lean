@@ -10,8 +10,6 @@ open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
 open UnitaryTraceFormula UnitaryTraceFormula.MatrixAlgebraLatticeDatum OrbitalEulerProduct UnitaryTraceFormula.UnitaryOrbitalIntegral UnitaryBaseChange.CocompactLatticeForms
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula
 namespace SplitPlaceFrame

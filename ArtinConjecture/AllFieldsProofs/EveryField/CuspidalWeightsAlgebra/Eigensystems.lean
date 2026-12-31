@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.EveryField.CuspidalWeightsAlgebra.LevelGroup
 import ArtinConjecture.AllFieldsProofs.EveryField.CuspidalWeightsAlgebra.Basic
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.WeightsCommutativeAlgebra
 open ArtinAllFields ArtinAllFields.EF.Sh ArtinAllFields.Gal

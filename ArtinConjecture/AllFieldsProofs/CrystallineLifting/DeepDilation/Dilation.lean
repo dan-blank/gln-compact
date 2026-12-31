@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EveryField.Automorphy.DomainFamilies.Disc
 import ArtinConjecture.AllFieldsProofs.DeformationComponents.Statements.Defs
 import Reciprocity.RegularWeight.GaloisRepresentations.FramedDeformations.Main
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 set_option synthInstance.maxHeartbeats 200000
 noncomputable section
 namespace ArtinAllFieldsProofs.DeepDilation

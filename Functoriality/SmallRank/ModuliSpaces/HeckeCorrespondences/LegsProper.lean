@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.ModuliSpaces.HeckeCorrespondences.PositiveMultiplierIsogeny
 import Functoriality.SmallRank.Schemes.ProjectiveSpace.ProjectiveLineGluing
 import Functoriality.SmallRank.ModuliSpaces.PELModuli.KottwitzConditionDescent
-set_option linter.style.haveILetI false
 open CategoryTheory Limits AlgebraicGeometry IsLocalRing
 noncomputable section
 namespace MiddleDegreeVanishing.HeckeCorrespondence

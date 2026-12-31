@@ -1,6 +1,5 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.PlaceEvaluation
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicCurve_Place_evalAt_mul
 
 open IsLocalRing AlgebraicCurve
@@ -12,7 +11,6 @@ theorem solution {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F)
   rfl
 end S_AlgebraicCurve_Place_evalAt_mul
 end FermatProofs
-end
 section
 
 open AlgebraicCurve

@@ -7,7 +7,6 @@ import Functoriality.SmallRank.RealGroups.LanglandsClassification.Twisting
 open NumberField Matrix Filter
 open scoped Classical
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace AutomorphicRepresentationsGL.ArchimedeanBaseChange
 open CharactersWithLocalConditions AutomorphyLiftingStatement BadulescuRenardClassification Loc ShintaniLocalBaseChange

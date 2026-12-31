@@ -1,7 +1,6 @@
 import ZilberPink.Siegel.HeightBound.GenericPoint.IntegralClosureSpecialisation
 import ZilberPink.Siegel.ThetaNullArithmetic.Valuation.Part01
 
-set_option autoImplicit false
 
 noncomputable section
 namespace SiegelZilberPink.SiegelHeightBound.IntegralClosureSpecialisation

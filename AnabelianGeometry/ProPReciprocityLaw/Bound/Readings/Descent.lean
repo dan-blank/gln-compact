@@ -5,7 +5,6 @@ import AbelianVarieties.PadicPeriodBound.TranscendenceDegreeOne.Families.LocalVa
 import AbelianVarieties.PadicPeriodBound.TranscendenceDegreeOne.Families.Branches.RemainingCentres
 import AbelianVarieties.PadicPeriodBound.TranscendenceDegreeOne.Heights.EqualityCaseToChain.ClassSheets
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open Filter Fintype Matrix

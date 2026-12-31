@@ -3,7 +3,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.Lift.Rounding.MapTo
 import GaussianModel.FormsAsCovers.MainTheorem.Robustness.QuotientComparison.TestFunctional.DirectImageCommutes
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 

@@ -4,7 +4,6 @@ import GaussianModel.FiniteCovers.Algebraicity.Flags.Main
 open scoped FiniteCoverTheory.Flags
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace FiniteCoverTheory.DivisibilityMarkings.Gate
 open Shtuka₂ FiniteCoverTheory.Flags MeasureTheory Real Av

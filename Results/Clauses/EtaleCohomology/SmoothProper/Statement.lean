@@ -1,7 +1,6 @@
 import Reciprocity.AllWeights.PadicHodgeTheory.DeRhamComparison.Statement
 import Reciprocity.AllWeights.PadicHodgeTheory.JannsenWeightMonodromy.Statement
 
-set_option autoImplicit false
 
 noncomputable section
 

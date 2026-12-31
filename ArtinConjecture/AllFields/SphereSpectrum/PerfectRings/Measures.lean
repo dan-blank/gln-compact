@@ -3,7 +3,6 @@ noncomputable section
 namespace ArtinAllFields.SphereSpectrum.PerfectRings
 open Topology Function Filter
 open scoped Classical nonZeroDivisors
-set_option linter.unusedSectionVars false
 variable {U U' U'' X k : Type} [TopologicalSpace U] [TopologicalSpace U'] [TopologicalSpace U''] [TopologicalSpace X] [Field k] [TopologicalSpace k] [DiscreteTopology k]
 
 variable (U k) in

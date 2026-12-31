@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.LFunctions.FamilyFunctionalEquation.Assembly
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField IsDedekindDomain Filter Topology ComplexConjugate
 noncomputable section
 open scoped Classical

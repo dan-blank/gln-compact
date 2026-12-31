@@ -7,7 +7,6 @@ section
 open scoped Matrix Classical NumberField
 open Matrix MulAction IsDedekindDomain
 open scoped WithZero
-set_option linter.unusedSimpArgs false
 namespace TameTaylorWilesSystems.ParahoricHeckeTheory
 noncomputable section
 variable {K : Type} [Field K] [NumberField K] {v : HeightOneSpectrum (𝓞 K)} {a : ℕ}
@@ -140,7 +139,6 @@ section
 open scoped Matrix Classical NumberField
 open Matrix IsDedekindDomain
 open scoped WithZero
-set_option linter.unusedSimpArgs false
 namespace TameTaylorWilesSystems.ParahoricHeckeTheory
 noncomputable section
 variable {K : Type} [Field K] [NumberField K] {v : HeightOneSpectrum (𝓞 K)} {a : ℕ}
@@ -209,7 +207,6 @@ section
 open scoped Matrix Classical NumberField
 open Matrix IsDedekindDomain MulAction
 open scoped WithZero
-set_option linter.unusedSimpArgs false
 namespace TameTaylorWilesSystems.ParahoricHeckeTheory
 noncomputable section
 variable {K : Type} [Field K] [NumberField K] {v : HeightOneSpectrum (𝓞 K)} {a : ℕ}
@@ -294,7 +291,6 @@ section
 open scoped Matrix Classical NumberField
 open Matrix IsDedekindDomain MulAction
 open scoped WithZero
-set_option linter.unusedSimpArgs false
 namespace TameTaylorWilesSystems.ParahoricHeckeTheory
 noncomputable section
 variable {K : Type} [Field K] [NumberField K] {v : HeightOneSpectrum (𝓞 K)} {a : ℕ}
@@ -409,7 +405,6 @@ section
 open scoped Matrix Classical NumberField
 open Matrix IsDedekindDomain MulAction
 open scoped WithZero
-set_option linter.unusedSimpArgs false
 namespace TameTaylorWilesSystems.ParahoricHeckeTheory
 noncomputable section
 variable {K : Type} [Field K] [NumberField K] {v : HeightOneSpectrum (𝓞 K)} {a : ℕ}
@@ -494,7 +489,6 @@ section
 open scoped Matrix Classical NumberField
 open Matrix IsDedekindDomain MulAction
 open scoped WithZero
-set_option linter.unusedSimpArgs false
 namespace TameTaylorWilesSystems.ParahoricHeckeTheory
 noncomputable section
 variable {K : Type} [Field K] [NumberField K] {v : HeightOneSpectrum (𝓞 K)} {a : ℕ}
@@ -586,7 +580,6 @@ section
 open scoped Matrix Classical NumberField
 open Matrix IsDedekindDomain MulAction
 open scoped WithZero
-set_option linter.unusedSimpArgs false
 namespace TameTaylorWilesSystems.ParahoricHeckeTheory
 noncomputable section
 variable {K : Type} [Field K] [NumberField K] {v : HeightOneSpectrum (𝓞 K)} {a : ℕ}
@@ -702,7 +695,6 @@ section
 open scoped Matrix Classical NumberField
 open Matrix IsDedekindDomain MulAction
 open scoped WithZero
-set_option linter.unusedSimpArgs false
 namespace TameTaylorWilesSystems.ParahoricHeckeTheory
 noncomputable section
 variable {K : Type} [Field K] [NumberField K] {v : HeightOneSpectrum (𝓞 K)} {a : ℕ}
@@ -775,8 +767,6 @@ section
 open scoped Matrix Classical NumberField
 open Matrix IsDedekindDomain MulAction
 open scoped WithZero IsMulCommutative
-set_option linter.unusedSimpArgs false
-set_option linter.deprecated false
 namespace TameTaylorWilesSystems.ParahoricHeckeTheory
 noncomputable section
 variable {K : Type} [Field K] [NumberField K] {v : HeightOneSpectrum (𝓞 K)} {a : ℕ}
@@ -825,7 +815,6 @@ section
 open scoped Matrix Classical NumberField
 open Matrix IsDedekindDomain MulAction
 open scoped WithZero IsMulCommutative
-set_option linter.unusedSimpArgs false
 namespace TameTaylorWilesSystems.ParahoricHeckeTheory
 noncomputable section
 variable {K : Type} [Field K] [NumberField K] {v : HeightOneSpectrum (𝓞 K)} {a : ℕ}
@@ -872,7 +861,6 @@ section
 open scoped Matrix Classical NumberField
 open Matrix IsDedekindDomain MulAction
 open scoped WithZero IsMulCommutative
-set_option linter.unusedSimpArgs false
 namespace TameTaylorWilesSystems.ParahoricHeckeTheory
 noncomputable section
 variable {K : Type} [Field K] [NumberField K] {v : HeightOneSpectrum (𝓞 K)} {a : ℕ}
@@ -937,7 +925,6 @@ section
 open scoped Matrix Classical NumberField
 open Matrix IsDedekindDomain MulAction Filter
 open scoped WithZero IsMulCommutative
-set_option linter.unusedSimpArgs false
 namespace TameTaylorWilesSystems.ParahoricHeckeTheory
 noncomputable section
 
@@ -1067,7 +1054,6 @@ theorem tw : T.TaylorWilesLevelResidual := by
 end
 end TameTaylorWilesSystems.ParahoricHeckeTheory
 end
-section
 
 namespace TameTaylorWilesSystems
 
@@ -1077,4 +1063,3 @@ theorem h2 : T.H2 := ParahoricHeckeTheory.h2
 theorem tW : T.TaylorWilesLevelResidual := ParahoricHeckeTheory.tw
 
 end TameTaylorWilesSystems
-end

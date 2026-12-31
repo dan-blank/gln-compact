@@ -2,7 +2,6 @@ import GaussianModel.ArthurParameters.ShtukaModuli.Transfer
 import GaussianModel.ArthurParameters.BottSamelson.Cone.Defs
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 attribute [-simp] zsmul_eq_mul nsmul_eq_mul
 noncomputable section
 namespace ArthurParameters.Carrier

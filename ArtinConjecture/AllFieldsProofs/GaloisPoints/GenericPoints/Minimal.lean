@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.GaloisPoints.GenericPoints.Torus
 import ArtinConjecture.AllFields.GaloisPoints.DimensionByDerivations
 import ArtinConjecture.AllFields.BaseChange.Main.InitialPoints
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.YSeeds
 open ArtinAllFields ArtinAllFields.Gal ArtinSoluble ArtinSoluble.CA IsLocalRing Module

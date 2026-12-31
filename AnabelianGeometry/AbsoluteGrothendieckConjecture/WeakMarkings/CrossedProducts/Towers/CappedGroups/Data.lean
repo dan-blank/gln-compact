@@ -1,7 +1,6 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Notation
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.GaussFields.GaussPointClasses
 
-section
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.GM
 open AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.WeakMarkings.U.L0
@@ -192,9 +191,7 @@ theorem cappedQuotientProjection_coe (u : D.U) : D.cappedQuotientProjection u = 
 end GmDat
 end
 end AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.GM
-end
 
-section
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.GM
 open AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SenOperatorRankOne.Stmt AbsoluteGrothendieck.SenDataFromTilt.Stmt AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.WeakMarkings.U.L0
@@ -335,9 +332,7 @@ theorem hodgeTate_restrict_subgroup {G1 G2 : Subgroup (padicAbsGaloisGroup p)} (
 
 end
 end AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.GM
-end
 
-section
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.GM
 open AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.WeakMarkings.U.L0 Topology Filter
@@ -392,9 +387,7 @@ theorem exists_open_nhds_one_action_preserves (U : Subgroup X.F) (hU : IsOpen (U
 
 end
 end AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.GM
-end
 
-section
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.GM
 open AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SenDataFromTilt.Stmt AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.WeakMarkings.U.L0
@@ -469,4 +462,3 @@ theorem atCusp_capped_quotient : AbsoluteGrothendieck.MagnusFoxCusps.AtCusp p D.
 end GmDat
 end
 end AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.GM
-end

@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.RankInduction.LocalBlockReduction.Splitti
 import ForMathlib.Compatibility.MemLp
 import ArtinConjecture.AllFieldsProofs.RankInduction.DiagonalCondition.Consequences
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.BlockDiagonalPoints
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.RankInduction₂ ArtinSoluble ArtinSoluble.CA ArtinAllFields.Gal IsLocalRing Filter

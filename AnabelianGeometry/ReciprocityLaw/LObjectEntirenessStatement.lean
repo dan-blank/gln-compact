@@ -1,7 +1,6 @@
 import AnabelianGeometry.ReciprocityLaw.EulerProducts
 import AnabelianGeometry.ReciprocityLaw.LObjectStatement
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Extension

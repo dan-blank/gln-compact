@@ -8,7 +8,6 @@ import Functoriality.SmallRank.ClassFieldTheory.HeckeCharacters.CMCharacters
 section
 open scoped NumberField Classical Topology WithZeroTopology
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory WeilDeligneTheory.F IsDedekindDomain NumberField Filter MeasureTheory WithZero
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalCoefficients.GlobalHeckeLFunctions
 open ClassFieldsTheory ClassFieldsTheory.H
@@ -40,7 +39,6 @@ end
 section
 open scoped NumberField Classical Topology WithZeroTopology
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory WeilDeligneTheory.F IsDedekindDomain NumberField Filter MeasureTheory WithZero
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalCoefficients.GlobalHeckeLFunctions
 open ClassFieldsTheory ClassFieldsTheory.H
@@ -57,7 +55,6 @@ end
 section
 open scoped NumberField Classical Topology
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory WeilDeligneTheory.F IsDedekindDomain NumberField Filter SymmetricPowerDeduction.Loc Complex
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace LocalCoefficients.GlobalHeckeLFunctions

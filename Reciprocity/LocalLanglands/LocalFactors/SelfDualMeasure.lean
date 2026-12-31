@@ -3,7 +3,6 @@ import Reciprocity.LocalLanglands.GodementJacquet.Measure
 import Results.Clauses.AutomorphicForms.CuspFormCorrespondence.AdditiveCharacter
 import Functoriality.SmallRank.AutomorphicForms.RankOne.Lemmas
 
-set_option autoImplicit false
 
 open NumberField MeasureTheory
 

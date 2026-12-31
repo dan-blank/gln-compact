@@ -14,7 +14,6 @@ variable {g : ℕ} {I : Type} [Fintype I] {Λ : AddSubgroup (Fin g → ℂ)}
     {w : B.X ⟶ B.X}
   {j : RealVector (Fin g) →+ ValuedPoint B (e.comp (algebraMap M AlgNumbers))} {σ : RingAut ℂ}
 section
-section
 open MvPolynomial
 
 theorem additionLaw_thetaVector {k : Type} [Field k] {r : ℕ} {e : ℚ → k} {θ : RatVector (Fin g) →
@@ -238,7 +237,6 @@ private theorem exists_lattice_of_thetaVector_four_eq_smul (h : IsPeriodMatrix �
     sub_zero] at hp hq
   ext i <;> simp [latticeVector, hp, hq]
 
-end
 
 theorem additionLaw_thetaVector_four (h : IsPeriodMatrix Ω) :
     HasAdditionLaws 2 (thetaCoordinate 4 Ω) := by

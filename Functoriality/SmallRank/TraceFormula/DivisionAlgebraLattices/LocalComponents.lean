@@ -9,8 +9,6 @@ open AdelicSymplecticBasics (Pl)
 open AutomorphicRepresentationsGL (Cusp)
 open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.ConjSelfDualComponents
 open SimpleTraceFormula LocalHarmonicAnalysis SymplecticTransfer SimpleTraceFormula.GlobalJacquetLanglandsLemmas SimpleTraceFormula.SmoothConvolutionOperator

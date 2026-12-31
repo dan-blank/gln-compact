@@ -41,7 +41,6 @@ theorem close_le (T : Fam B Z W V X) (y : V → P) (u : B → Z → W) (θ : B �
   NodeObjects.close_le ψ T y u θ
 theorem exists_placedFunctional_extends (hG : 0 < G) : ∃ F : PFun P, ψ.Extends F id id :=
   NodeObjects.exists_extends_placedFunctional ψ hG
-set_option linter.unusedVariables false in
 theorem val_withList (hG : 0 < G) {T : Fam B Z W V X} (h0 : T ≠ 0) (y : V → P) (node : A → B)
     (pos : A → P) (Mb : B → Finset M) (hM : ∀ b, (Mb b).Nonempty) :
     ψ.val (T.withList node Mb) (Sum.elim y pos) =
@@ -56,7 +55,6 @@ theorem I_tell (hG : 0 < G) {F : PFun P} (hF : ψ.Extends F id id) [Nonempty A] 
     ψ.I b (fun o : Option A => o.elim q pos) ≤
       ψ.I b pos + (F.g (fun o : Option A => o.elim q pos) - F.g pos) :=
   NodeObjects.I_tell ψ hG hF b pos q
-set_option linter.unusedVariables false in
 theorem I_move (hG : 0 < G) {F : PFun P} (hF : ψ.Extends F id id) (b : B) (pos pos' : A → P) :
     ψ.I b pos' ≤ ψ.I b pos + ∑ a, F.d (pos a) (pos' a) :=
   NodeObjects.I_move ψ hF b pos pos'

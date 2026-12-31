@@ -2,7 +2,6 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProd
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.GaussFields.GaussPointClasses
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.CappedGroups.ConjugateTower
 
-section
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.OM
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.WeakMarkings.U.L0 Topology
@@ -61,9 +60,7 @@ theorem logFormPullbackAt_coeff_mem_range_algebraMap₄ (hH : EtaExistsUnique p)
 
 end
 end AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.OM
-end
 
-section
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.OM
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.WeakMarkings.U.L0 Topology
@@ -105,9 +102,7 @@ theorem exists_form_simple_pole_residue_eq₂ (hH : EtaExistsUnique p) (hE : Emb
 
 end
 end AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.OM
-end
 
-section
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.OM
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.WeakMarkings.U.L0 Topology
@@ -185,4 +180,3 @@ theorem differentialOfCharacter_of_galoisTheory₂ (hX : GaussFieldDataExistence
 
 end
 end AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.OM
-end

@@ -7,8 +7,6 @@ import Functoriality.SmallRank.AutomorphicForms.LocalComponents.IsotypicModules
 section
 open Matrix
 open scoped Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace ArchimedeanBlockDecomposition
@@ -28,8 +26,6 @@ end
 section
 open Matrix
 open scoped Matrix.Norms.Operator ContDiff
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace ArchimedeanBlockDecomposition
@@ -50,8 +46,6 @@ end
 section
 open Matrix
 open scoped Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace ArchimedeanBlockDecomposition
@@ -238,8 +232,6 @@ end
 section
 open Matrix
 open scoped Matrix.Norms.Operator ContDiff ComplexOrder
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace ArchimedeanBlockDecomposition
@@ -326,8 +318,6 @@ end
 section
 open Matrix
 open scoped Matrix.Norms.Operator ContDiff ComplexOrder
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace ArchimedeanBlockDecomposition
@@ -405,8 +395,6 @@ end
 section
 open Matrix
 open scoped Matrix.Norms.Operator ContDiff ComplexOrder
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace ArchimedeanBlockDecomposition

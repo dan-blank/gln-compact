@@ -1,6 +1,5 @@
 import Results.Clauses.LFunctions.Growth.FunctionalEquationSteps
 
-set_option autoImplicit false
 
 open Complex
 open scoped ComplexConjugate

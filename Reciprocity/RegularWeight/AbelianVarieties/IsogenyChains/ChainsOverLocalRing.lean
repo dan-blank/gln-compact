@@ -15,8 +15,6 @@ import Reciprocity.RegularWeight.AbelianVarieties.IsogenyChains.EtaleCountsAlong
 section
 open CategoryTheory Limits AlgebraicGeometry NumberField
 open scoped Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryVanishing
 open IwahoriModel (Rank LocalGL₃ VLf AbelianSchemeWithAction SplitPlaceIdempotents IsIntegralLocalVector)
@@ -158,7 +156,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 noncomputable section
 namespace UnitaryVanishing
@@ -241,7 +238,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 open scoped TensorProduct
 noncomputable section

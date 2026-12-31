@@ -9,7 +9,6 @@ namespace TranscendenceDegreeOne.E.Lf
 open AbcFoundations HCone HeightLimitLattices HeightLimitLattices.Gr HeightLimitLattices.WF FiniteLengthSystem PeriodBoundConeSystems JetModuleSystems JetModuleSystems.Vl JetModuleSystems.UltrafilterModuleSystem PP Classical
 open MumfordTateTateForms.N (mx Tri)
 open JetModuleSystems.S.Kv (le_one all')
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 attribute [-instance] CStarMatrix.instHMulOfFintypeOfMulOfAddCommMonoid
 

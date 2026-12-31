@@ -4,10 +4,8 @@ import ArtinConjecture.SolubleLayers.LinearMethod.LimitFieldLemmas
 import ArtinConjecture.AllFieldsProofs.AdelicLevels.TwistingCharacter.ConjugateSelfDualDeterminant
 import ArtinConjecture.AllFieldsProofs.AdelicLevels.TwistingCharacter.DeterminantWeight
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
-set_option linter.unusedSectionVars false
 namespace ArtinAllFieldsProofs.DeterminantTwistingCharacter.DeterminantWeightDivisibility
 open ArtinSoluble ArtinSoluble.L NumberField ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.EveryFieldAutomorphy ArtinAllFieldsProofs.EligibleFormCount
 open Filter Topology

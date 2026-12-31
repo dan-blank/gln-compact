@@ -1,7 +1,6 @@
 import GaussianModel.Varieties.Contraction.IntersectionNumbers.PairingLeftAdjoint
 import GaussianModel.Varieties.Jets.ThickDiagonalColumns
 
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace GaussianVarieties.Contract

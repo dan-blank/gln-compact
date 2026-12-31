@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.LFunctions.KatzArtinFormalism.Statement
 import ArtinConjecture.AllFieldsProofs.Adeles.SubfieldCoordinates.BaseChangeMap
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open NumberField IsDedekindDomain Filter Topology ArtinAllFieldsProofs.Z
 open scoped Classical

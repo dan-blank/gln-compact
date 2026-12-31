@@ -2,7 +2,6 @@ import ArtinConjecture.SolubleLayers.CharacterMainConjecture.Zeta.LimitDistribut
 noncomputable section
 namespace ArtinSoluble.C.Zeta.LimitFieldCharacters
 open Z Filter Topology Ultra
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [Fact p.Prime] {B : Base p} {t : Typ B} {K : LimitField p} {T : Set (Place p)} {N : ℕ}
   {G : ℕ → Subgroup GQ} {S : ℕ → Set QPlace} {f : K.toSubgroup → Ultra ℂ_[p]} {f' : ℕ → GQ → ℂ_[p]}
 

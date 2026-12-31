@@ -4,10 +4,8 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ClosedImmersio
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjPresentation.LinearChangeOfSections
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.LinearMapBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.BaseChange
-section
 namespace FermatProofs.S_AlgebraicGeometry_locallyOfFinitePresentation_of_comp_of_locallyOfFiniteType
 
-set_option autoImplicit false
 
 universe u
 
@@ -48,10 +46,8 @@ theorem solution
 
 end S_AlgebraicGeometry_locallyOfFinitePresentation_of_comp_of_locallyOfFiniteType
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 
@@ -61,11 +57,9 @@ theorem AlgebraicGeometry.locallyOfFinitePresentation_of_comp_of_locallyOfFinite
     {X Y Z : Scheme.{u}} {f : X ⟶ Y} {g : Y ⟶ Z} (h : LocallyOfFinitePresentation (f ≫ g))
     (hg : LocallyOfFiniteType g) : LocallyOfFinitePresentation f := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_locallyOfFinitePresentation_of_comp_of_locallyOfFiniteType.solution
 end
-section
 
 namespace FermatProofs.S_AlgebraicGeometry_FramedPolarisedAbelianScheme_exists_ideal_fg_forall_isPullback_exists_comp_toProj_eq_one_comp_iff_map_eq_bot
 
-set_option autoImplicit false
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
@@ -146,11 +140,9 @@ theorem solution
     · rw [Category.assoc, Y.frame.toProj_π, hg.lift_snd, Category.assoc, P'.toProj_π, (Y.L.one _).2]
 end S_AlgebraicGeometry_FramedPolarisedAbelianScheme_exists_ideal_fg_forall_isPullback_exists_comp_toProj_eq_one_comp_iff_map_eq_bot
 end FermatProofs
-end
 section
 attribute [-simp] AlgebraicGeometry.ProjSpace.linSubst_X AlgebraicGeometry.ProjSpace.linSubst_C
 
-set_option autoImplicit false
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 

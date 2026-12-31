@@ -12,7 +12,6 @@ variable {F : Type} [Group F] [TopologicalSpace F] [IsTopologicalGroup F] [Compa
   [TotallyDisconnectedSpace F] {W N : Subgroup F} {g h : ℕ} {s : ProPSurfaceGroupDuality.Gen g 0 → W} {ab : F → Fin h → ℤ_[p]}
   {ψ : W →* (padicIntMvPowerSeries p h)ˣ} {M : Subgroup F} {k : ℕ} {Ξ : Set (Fin h → ℂ_[p])}
 open AbsoluteGrothendieck.WeightTowerSplitting.ChainComplexLemmas AbsoluteGrothendieck.ProcyclicUniformWeights.UniformWeights₂
-set_option linter.unusedSectionVars false
 
 theorem rank_and_radical_eq_finsum_over_points (hH : sh_H W N g h s ab ψ) (hL : sh_L W ab M k Ξ) :
     Ξ.Finite ∧ Ξ.ncard = M.relIndex W ∧ kap p M N = ∑ᶠ ζ ∈ Ξ, (al p s ab ψ N).kz ζ ∧

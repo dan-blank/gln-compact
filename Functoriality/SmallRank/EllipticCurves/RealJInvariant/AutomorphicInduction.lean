@@ -22,12 +22,10 @@ import Functoriality.SmallRank.EllipticCurves.TateModule.TorsionFields
 import Functoriality.SmallRank.EllipticCurves.TotallyRealModularity.UnitaryHeckeCharacter
 import Functoriality.SmallRank.EllipticCurves.ComplexMultiplication.FieldTransport
 import Functoriality.SmallRank.LFunctions.RankinSelberg.Main
-section
 namespace BaseChangeAndInduction
 theorem automorphicInduction_holds : AI2 := ai2 Main.converseTheorem_holds tate_thesis_unitary_hecke Main.gammaComparisonOverExtensions_holds Main.glob AutomorphicTensorProduct.places Main.wOps Main.uniW
   RankinSelbergTheory.Main.sha RankinSelbergTheory.Main.part RankinSelbergTheory.Main.ent RankinSelbergTheory.Main.localFactorsHaveNoPoles_holds RankinSelbergTheory.Main.fe
 end BaseChangeAndInduction
-end
 section
 open NumberField Complex Finset
 open SymmetricPowerDeduction (RI)
@@ -406,7 +404,6 @@ theorem weightAux : T.HeckeWeightConjSumConstant := fun _ _ _ η a h => exists_w
 end EllipticTateModule.UnitaryHeckeCharacterCM
 end
 end
-section
 noncomputable section
 namespace TotallyRealModularity
 open AutomorphicRepresentationsGL hiding WBC
@@ -414,11 +411,9 @@ open AutomorphicRepresentationsGL hiding WBC
 theorem exS (I : AutomorphicTensorProduct.In) (S : SupercuspidalCorrespondenceExists) (T : LocalLanglandsCorrespondence.ReciprocityTransport) (X : TotallyRealFunctoriality.X2) : ExS := QuadraticExtensionCharacter.exs I S T X
 end TotallyRealModularity
 end
-end
 section
 open WeierstrassCurve CharactersWithLocalConditions AutomorphyLiftingStatement NumberField IsDedekindDomain Filter
 open scoped Classical Matrix Pointwise
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace EllipticTateModule.UnitaryHeckeCharacterCM.CyclicExtensionFrobenius
@@ -499,7 +494,6 @@ theorem asm (hG : T.CMGaloisSplitting) (hH : T.CMHeckeCharacterWeights) (hI : T.
 end EllipticTateModule.UnitaryHeckeCharacterCM
 end
 end
-section
 namespace EllipticTateModule.UnitaryHeckeCharacterCM
 theorem inducedSumInfinitesimalChar_holds : T.InducedSumInfinitesimalChar :=
   inducedSumInfinitesimalChar_of BaseChangeAndInduction.Main.gammaComparisonOverExtensions_holds BaseChangeAndInduction.Main.glob RankinSelbergTheory.Main.fe RankinSelbergTheory.Main.gj0 RankinSelbergTheory.Main.ms oppositeSignHeckeCharsExist₂ (signTwistGammaProduct_of_godementJacquet RankinSelbergTheory.Main.gj0) weightAux
@@ -507,4 +501,3 @@ theorem asm' : T.CMAssemblyOverSubfield :=
   asm (cmGaloisSplitting_of EllipticTateModule.L.pm EllipticTateModule.L.n3 EllipticTateModule.ta EllipticTateModule.L.existenceProperty EllipticTateModule.L.goodReductionBasics₂ EllipticTateModule.L.tateDeterminantCyclotomic_holds EllipticTateModule.L.ordinaryUnramifiedQuotient_holds EllipticTateModule.L.fiveTorsionSplitOrdinary_holds EllipticTateModule.ine EllipticTateModule.L.cheb)
     (hcw EllipticTateModule.L.existenceProperty EllipticTateModule.L.goodReductionBasics₂ EllipticTateModule.L.tateModuleGoodReduction₂ EllipticTateModule.L.tateDeterminantCyclotomic_holds EllipticTateModule.L.ordinaryUnramifiedQuotient_holds) inducedSumInfinitesimalChar_holds EllipticTateModule.L.existenceProperty EllipticTateModule.L.goodReductionBasics₂ EllipticTateModule.L.tateModuleGoodReduction₂ EllipticTateModule.L.tateDeterminantCyclotomic_holds (EllipticTateModule.sel EllipticTateModule.L.cheb) EllipticTateModule.ine
 end EllipticTateModule.UnitaryHeckeCharacterCM
-end

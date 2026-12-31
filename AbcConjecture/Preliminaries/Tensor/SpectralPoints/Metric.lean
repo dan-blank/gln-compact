@@ -6,7 +6,6 @@ public import Mathlib.Analysis.SpecificLimits.Normed
 
 namespace SpectralPoints
 open Finset Filter
-set_option linter.unusedSectionVars false
 
 lemma le_of_pow {x y C : ℝ} (e : ℕ) (hy : 0 < y)
     (h : ∀ n : ℕ, x ^ n ≤ C * ((n:ℝ) + 1) ^ e * y ^ n) : x ≤ y := by

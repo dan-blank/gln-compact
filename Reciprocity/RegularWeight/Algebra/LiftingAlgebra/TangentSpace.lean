@@ -97,7 +97,6 @@ end FramedDeformation.SmoothPointStatements
 
 end
 end
-section
 
 namespace FramedDeformation.SmoothPointConclusion
 
@@ -110,4 +109,3 @@ end FramedDeformation.SmoothPointConclusion
 
 theorem FramedDeformation.smoothPointLift_holds (h : FramedDeformation.T.HtPt) : FramedDeformation.T.SmoothPointLift := FramedDeformation.PointKernel.lift_of h FramedDeformation.SmoothPointConclusion.alg_holds
 
-end

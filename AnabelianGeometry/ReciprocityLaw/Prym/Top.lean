@@ -1,7 +1,6 @@
 import AnabelianGeometry.ReciprocityLaw.LocalToGlobalMain
 import AnabelianGeometry.ReciprocityLaw.Prym.Main
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Prym
 

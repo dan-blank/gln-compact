@@ -98,17 +98,14 @@ end DilationInjective
 end Classicality
 end
 end
-section
 
 theorem Classicality.curve_holds (h1 : Classicality.CurveDefsAssembly.BaseCh) (h2 : Classicality.CurveDefsAssembly.PrimeAvoidingResidueChar) : Classicality.T.Curve :=
   Classicality.CurveDefsAssembly.curve_of h1 Classicality.DilationInjective.dilInj (Classicality.CurveHitting.curveMeetsPoint_of Classicality.CurvePointIntegral.ptInt h2)
 
-end
 section
 
 open ChangeOfWeight Filter CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing PolarisedDeformation Polynomial
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace PolynomialRootEvaluation

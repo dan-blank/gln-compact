@@ -3,7 +3,6 @@ import Reciprocity.RegularWeight.Families.DistributionModules.DoubleCosetContrac
 import Reciprocity.RegularWeight.Families.Distributions.AdicSums
 import Reciprocity.RegularWeight.Families.Distributions.TorsionCokernel
 import Reciprocity.RegularWeight.Families.Distributions.WeightedDegrees
-section
 
 noncomputable section
 namespace PhiModuleTheory.D.DistributionModuleFiltration
@@ -96,8 +95,6 @@ theorem isDistributionModule_dmod (hK : Ker A Δ ϖ 𝔪 B J deg K) :
 
 end PhiModuleTheory.D.DistributionModuleFiltration
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.D
@@ -129,8 +126,6 @@ theorem subQ : SubQ := by
 
 end PhiModuleTheory.D
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.D.KernelRowComposition
@@ -180,8 +175,6 @@ theorem rows_comp [Fintype β] {a : P → P} {W : P → β → β → B} {K : J 
 
 end PhiModuleTheory.D.KernelRowComposition
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.D
@@ -228,5 +221,4 @@ theorem annK : AnnihilatorProperties := by
       (KernelRowComposition.rows_comp ϖ ev (KernelNullFamily.ker_null hK δ) hR hT)
 
 end PhiModuleTheory.D
-end
 end

@@ -12,7 +12,6 @@ import Results.Clauses.IntegralRepresentations.PadicModel
 import Results.Clauses.IntegralRepresentations.Purity
 import Results.Clauses.IntegralRepresentations.RiemannHypothesis
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.IntegralRep

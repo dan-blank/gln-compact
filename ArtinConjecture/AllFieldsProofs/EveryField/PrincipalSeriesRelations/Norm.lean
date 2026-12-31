@@ -1,9 +1,7 @@
 import ArtinConjecture.AllFieldsProofs.EveryField.PrincipalSeriesRelations.TorusAction
 import ArtinConjecture.AllFieldsProofs.PatchedComplexes.ChartLocalOperators.TorusOperatorFormula
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped Classical
 namespace ArtinAllFieldsProofs.PrincipalSeriesBaseFunction
 open CategoryTheory Polynomial _root_.ArtinAllFields.EF.Sh _root_.ArtinAllFields.Cx ArtinAllFieldsProofs.ChartPrincipalSeriesMap

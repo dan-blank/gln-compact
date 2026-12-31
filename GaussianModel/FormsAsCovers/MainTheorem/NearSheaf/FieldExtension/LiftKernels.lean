@@ -4,7 +4,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.NearSheaf.FieldExtension.LargerFi
 import GaussianModel.FormsAsCovers.MainTheorem.NearSheaf.FieldExtension.ProportionalRank
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 

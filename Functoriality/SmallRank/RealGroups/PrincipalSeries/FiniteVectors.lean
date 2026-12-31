@@ -5,8 +5,6 @@ import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
 section
 open Matrix
 open scoped ContDiff
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.S.BorelEquivariantFunctions
 variable {N : ℕ}
@@ -141,8 +139,6 @@ end
 section
 open Matrix
 open scoped ContDiff ComplexOrder
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.S.BorelEquivariantFunctions
 variable {N : ℕ} (p : Fin N → Prop) [DecidablePred p]
@@ -293,8 +289,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.S.BorelEquivariantFunctions
 variable {N : ℕ}
@@ -336,8 +330,6 @@ end
 section
 open Matrix Filter Topology
 open scoped ContDiff
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.S.BlockUnipotentRadical
 open AutomorphicRepresentationsGL (matrixExpGL SmoothG)

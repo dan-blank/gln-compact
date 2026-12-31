@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EveryField.Companions.GlobalTwistDefs
 import ArtinConjecture.AllFields.EveryField.MainConjecture.Descent.Character
 import ArtinConjecture.AllFields.EveryField.MainConjecture.Annihilation
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.RetractionTameTwist.TameCharacterCommonKernel
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.Companions₂ ArtinAllFields.EF.MC

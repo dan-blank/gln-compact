@@ -2,7 +2,6 @@ import AnabelianGeometry.TeichmullerForms.Moduli.Boundary.Canonical
 import AnabelianGeometry.TeichmullerForms.Moduli.Boundary.Inertia
 import AnabelianGeometry.TeichmullerForms.Transfer.Levels
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Moduli.Boundary

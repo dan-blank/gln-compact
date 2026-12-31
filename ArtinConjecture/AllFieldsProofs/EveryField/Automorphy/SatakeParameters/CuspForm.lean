@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.EveryField.Automorphy.SatakeParameters.CuspFormStatement
 import Functoriality.SmallRank.PadicGroups.JacquetExponents.PolynomialRoots
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.EfAuto
 open NumberField Filter

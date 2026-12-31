@@ -6,7 +6,6 @@ import Mathlib.RingTheory.Algebraic.Basic
 import Mathlib.NumberTheory.Divisors
 import Mathlib.Data.Nat.Squarefree
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -102,7 +101,6 @@ theorem qExpandₐ_apply (f : LaurentSeries ℚ) : qExpandₐ N f = qExpand ℚ 
 
 end RatAlgebra
 
-section JFunction
 
 def eisenstein4 : PowerSeries ℤ :=
   PowerSeries.mk fun n => if n = 0 then 1 else 240 * ∑ d ∈ n.divisors, (d : ℤ) ^ 3
@@ -185,11 +183,9 @@ theorem coeff_jQExpansion_of_lt {k : ℤ} (hk : k < -1) : jq.coeff k = 0 := by
 
 theorem jExpansion_ne_zero : jq ≠ 0 := fun h => by simpa [h] using coeff_jQExpansion_neg_one
 
-end JFunction
 
 def jExpansionLevel (N : ℕ) [NeZero N] : LaurentSeries ℚ := qExpand ℚ N jq
 
-section ModularCurveHypotheses
 
 def dedekindPsi (N : ℕ) : ℕ := ∑ d ∈ N.divisors with Squarefree d, N / d
 
@@ -206,7 +202,6 @@ structure ModularPolynomialData (N : ℕ) [NeZero N] : Type where
 
   eval_eq_zero : Φ.eval₂ evalAtJ (jExpansionLevel N) = 0
 
-end ModularCurveHypotheses
 
 section FunctionField
 

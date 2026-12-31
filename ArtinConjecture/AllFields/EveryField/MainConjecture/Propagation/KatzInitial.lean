@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EveryField.MainConjecture.Propagation.Defs
 import ArtinConjecture.AllFields.PatchedComplexes.RingTheory.DirectFactor
 import ArtinConjecture.AllFields.Monodromy.InitialPointLemmas
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped Classical
 namespace ArtinAllFields.EF.MC.MainConjecturePropagation
 open CategoryTheory IsLocalRing Sh _root_.ArtinAllFields.Cx

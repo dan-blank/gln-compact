@@ -3,7 +3,6 @@ import Results.Clauses.NumberFields.HasseWeilTransport.Assembly
 import Results.Clauses.GaloisRepresentations.WeightMonodromy.Main
 import Results.Clauses.EtaleCohomology.SmoothProper.LFunctionMain
 
-set_option autoImplicit false
 
 open NumberField Matrix
 

@@ -7,8 +7,6 @@ open TotallyRealModularity (Good)
 open TotallyRealModularity.ConstantTraceCosets
 open WeilDeligneTheory (ptV Z LocalInertiaGroup)
 open SymmetricPowerDeduction.Loc (ParameterLFactorInv)
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace ModularityOverCMFields.IntegralJLocalFactor
 variable {k : Fld} [NumberField k]

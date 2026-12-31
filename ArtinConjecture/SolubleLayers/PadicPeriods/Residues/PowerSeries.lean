@@ -6,7 +6,6 @@ open Filter Topology
 open scoped Matrix
 namespace ArtinSoluble.P.LubinTateResidues
 open Phase
-set_option linter.unusedSectionVars false
 variable {C σ : Type} [NormedField C] [IsUltrametricDist C] [CompleteSpace C] [Fintype σ] [DecidableEq σ]
   {r r' : ℝ} {a b : MvPowerSeries σ C} {z w : σ → C}
 

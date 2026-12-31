@@ -9,7 +9,6 @@ noncomputable section
 namespace AbcFoundations.Tiling
 variable {V P : Type} {X Y : V → Type} [Fintype V] [DecidableEq V] [∀ v, Fintype (X v)] [∀ v, Fintype (Y v)]
 
-set_option linter.unusedSectionVars false
 
 def HasDec (F : PFun P) (ℓ : ℕ) (G : ℝ) (y : V → P) (T : (∀ v, X v) → ℚ) (r : ℝ) : Prop :=
   ∃ (J : ℕ) (t : Fin J → (∀ v, X v) → ℚ) (m : Fin J → ℤ), (∀ j, PowDvdEntries ℓ (m j) (t j)) ∧ T = ∑ j, t j ∧

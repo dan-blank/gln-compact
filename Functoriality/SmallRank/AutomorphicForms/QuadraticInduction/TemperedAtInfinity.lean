@@ -6,7 +6,6 @@ import Functoriality.SmallRank.AutomorphicForms.AutomorphicInduction.SplitPlaceI
 import Functoriality.SmallRank.ClassFieldTheory.CyclicExtensions.PrimeDegreePlaces
 open NumberField Filter Matrix
 open scoped Classical Topology
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace TotallyRealFunctoriality

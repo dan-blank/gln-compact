@@ -3,7 +3,6 @@ import Motives.Shtukas.AbelianVarieties.Statement.WeilPairingRiemannForm
 import Motives.AbelianVarieties.Shtukas.Shtuka.GaloisLevels
 import Motives.AbelianVarieties.Shtukas.Abelian.Order.CanonicalLifts.HilbertSchmidtNorm
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ShtukaTheory.Abelian.Fixed
 open Matrix TensorProduct _root_.ShtukaTheory.Abelian.Order Reference

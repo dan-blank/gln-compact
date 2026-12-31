@@ -10,7 +10,6 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra Good
 open NumberField IsDedekindDomain IsLocalRing
 open scoped TensorProduct
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryShimuraModels.DrinfeldHomomorphismPoints
 open AbS UnitaryShimuraModels.Lie IsogenyPointLifting
@@ -236,7 +235,6 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra Good
 open NumberField IsDedekindDomain IsLocalRing
 open scoped TensorProduct
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryShimuraModels.DrinfeldHomomorphismPoints
 open AbS UnitaryShimuraModels.Lie IsogenyPointLifting
@@ -411,7 +409,6 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra Good
 open NumberField IsDedekindDomain IsLocalRing
 open scoped TensorProduct
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryShimuraModels.DrinfeldHomomorphismPoints
 open AbS UnitaryShimuraModels.Lie IsogenyPointLifting
@@ -566,7 +563,6 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra Good
 open NumberField IsDedekindDomain IsLocalRing
 open scoped TensorProduct
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryShimuraModels.DrinfeldHomomorphismPoints
 open AbS UnitaryShimuraModels.Lie IsogenyPointLifting Cl
@@ -706,7 +702,6 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra Good
 open NumberField IsDedekindDomain IsLocalRing
 open scoped TensorProduct
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryShimuraModels.DrinfeldHomomorphismPoints
 open AbS UnitaryShimuraModels.Lie IsogenyPointLifting Cl
@@ -795,7 +790,6 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra Good
 open NumberField IsDedekindDomain IsLocalRing
 open scoped TensorProduct
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryShimuraModels.DrinfeldHomomorphismPoints
 open AbS UnitaryShimuraModels.Lie IsogenyPointLifting
@@ -941,7 +935,6 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra Good
 open NumberField IsDedekindDomain IsLocalRing
 open scoped TensorProduct
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryShimuraModels.DrinfeldHomomorphismPoints
 open AbS UnitaryShimuraModels.Lie IsogenyPointLifting
@@ -1123,7 +1116,6 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra Good
 open NumberField IsDedekindDomain IsLocalRing
 open scoped TensorProduct
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryShimuraModels.DrinfeldHomomorphismPoints
 open AbS UnitaryShimuraModels.Lie IsogenyPointLifting
@@ -1191,7 +1183,6 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra Good
 open NumberField IsDedekindDomain IsLocalRing
 open scoped TensorProduct
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryShimuraModels.DrinfeldHomomorphismPoints
 open AbS UnitaryShimuraModels.Lie IsogenyPointLifting Cl

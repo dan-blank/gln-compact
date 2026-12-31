@@ -4,8 +4,6 @@ import Functoriality.SmallRank.AutomorphicForms.FlathSymplectic.IrreducibleFacto
 section
 open Set Filter Topology Function MeasureTheory Matrix
 open scoped ComplexConjugate InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.NumberFieldFlath
 open SymplecticTransfer WhittakerFunctionals LocalHarmonicAnalysis.HarishChandraAdmissibility AutomorphicRepresentationsGL AutomorphicRepresentationsGL.Loc LocalHarmonicAnalysis.GlobalFlathSymplectic
@@ -174,8 +172,6 @@ end
 section
 open Set Filter Topology Function MeasureTheory Matrix
 open scoped ComplexConjugate InnerProductSpace Nat
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.NumberFieldFlath
 open SymplecticTransfer WhittakerFunctionals LocalHarmonicAnalysis.HarishChandraAdmissibility AutomorphicRepresentationsGL AutomorphicRepresentationsGL.Loc LocalHarmonicAnalysis.GlobalFlathSymplectic
@@ -380,8 +376,6 @@ end
 section
 open Set Filter Topology Function MeasureTheory Matrix
 open scoped ComplexConjugate InnerProductSpace Nat
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.NumberFieldFlath
 open SymplecticTransfer WhittakerFunctionals LocalHarmonicAnalysis.HarishChandraAdmissibility AutomorphicRepresentationsGL AutomorphicRepresentationsGL.Loc LocalHarmonicAnalysis.GlobalFlathSymplectic

@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.EveryField.MainConjecture.Ring
 import ArtinConjecture.SolubleLayers.LinearMethod.Blocks.WeilReciprocity
 import ArtinConjecture.SolubleLayers.LinearMethod.Blocks.Rank.EulerCharacteristicTateDuality
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical Matrix
 namespace ArtinAllFieldsProofs.PointsAndUnitNorm

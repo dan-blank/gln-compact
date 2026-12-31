@@ -4,7 +4,6 @@ import ArtinConjecture.SolubleLayers.LinearMethod.LocalModel.ModelCoordinates
 noncomputable section
 namespace ArtinSoluble.L.Crys.WideLevels
 open Filter Topology
-set_option linter.unusedSectionVars false
 open ArtinSoluble.L.Loc
 variable {p : ℕ} [hp : Fact p.Prime] (K : PField p) [FiniteDimensional ℚ_[p] K]
 

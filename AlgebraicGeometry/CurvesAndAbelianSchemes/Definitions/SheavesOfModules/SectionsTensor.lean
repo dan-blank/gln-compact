@@ -1,6 +1,5 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.TensorPowerBasic
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 universe u

@@ -35,7 +35,6 @@ end
 end
 section
 open NumberField IsDedekindDomain
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace LatticeMembershipCriterion
@@ -73,7 +72,6 @@ open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (Level GLa localToAdelicGL dbl)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa unitaryLocalComponent IsLocalUnitaryEmbedding siegel)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -114,8 +112,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (Level GLa prodGL localComponentGL localToAdelicGL dbl)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace ResidueCardinalityCongruence
@@ -295,8 +291,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (Level GLa prodGL localComponentGL localToAdelicGL dbl)
 open IwahoriModel (Rank)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace SphericalDoubleCosetCongruence
@@ -368,8 +362,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (Level GLa prodGL localComponentGL localToAdelicGL dbl)
 open IwahoriModel (Rank)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace UnitarySatakeSum
@@ -407,8 +399,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (Level GLa prodGL localComponentGL localToAdelicGL dbl)
 open IwahoriModel (Rank)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace UnitaryGeneratorCongruence
@@ -526,8 +516,6 @@ open NumberField Matrix
 open UnitaryLift (cP)
 open AdelicSymplecticBasics (Pl Fv)
 open IwahoriModel (Rank)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace DualMatrixConjugation
@@ -583,8 +571,6 @@ end
 end
 section
 open ArithmeticGroupCohomology (Level dbl)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace DoubleCosetIsomorphism
@@ -657,8 +643,6 @@ section
 open NumberField Matrix
 open UnitaryLift (cP)
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace DualHeckeDoubleCoset

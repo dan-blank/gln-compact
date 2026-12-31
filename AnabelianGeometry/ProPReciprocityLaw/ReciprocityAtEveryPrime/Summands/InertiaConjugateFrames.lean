@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.ReciprocityAtEveryPrime.Summands.FontaineComparisonOfEndomorphisms
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.TranscendenceDegreeCount.LocalMapsAreGlobalAtTwo
 
-set_option autoImplicit false
 
 noncomputable section
 

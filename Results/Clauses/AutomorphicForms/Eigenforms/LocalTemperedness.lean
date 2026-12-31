@@ -5,7 +5,6 @@ import Functoriality.SmallRank.AutomorphicForms.TotallyRealFunctoriality.Segment
 import Functoriality.SmallRank.PadicGroups.LocalLanglands.MainTheorems
 import Functoriality.SmallRank.LFunctions.GammaFactors.ClassScalarProduct
 
-set_option autoImplicit false
 
 open NumberField Matrix
 

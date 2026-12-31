@@ -8,7 +8,6 @@ import Reciprocity.RegularWeight.PadicHodgeTheory.ExactWeights.AllPlaces
 section
 open scoped NumberField Polynomial Matrix Pointwise Classical
 open Polynomial NumberField IsDedekindDomain DworkFamily.St
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers
 namespace RankTwoDeterminantWeight
@@ -80,7 +79,6 @@ end
 section
 open scoped NumberField Polynomial Matrix Pointwise Classical
 open Polynomial NumberField IsDedekindDomain DworkFamily.St
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers
 namespace PolarisedTrace
@@ -169,7 +167,6 @@ end
 section
 open scoped NumberField Polynomial Matrix Pointwise Classical
 open Polynomial NumberField IsDedekindDomain DworkFamily.St
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers
 namespace SumOfCharactersCase
@@ -258,7 +255,6 @@ end
 section
 open scoped NumberField Polynomial Matrix Pointwise Classical
 open Polynomial NumberField IsDedekindDomain DworkFamily.St
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers
 namespace DihedralCase
@@ -404,7 +400,6 @@ end
 section
 open scoped NumberField Polynomial Matrix Pointwise Classical
 open Polynomial NumberField IsDedekindDomain DworkFamily.St
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers
 namespace SymmetricSquareCase
@@ -535,7 +530,6 @@ end
 section
 open scoped NumberField Polynomial Matrix Pointwise Classical
 open Polynomial NumberField IsDedekindDomain DworkFamily.St
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers
 namespace PolarisedSquareDimensions

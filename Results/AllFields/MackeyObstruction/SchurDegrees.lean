@@ -4,7 +4,6 @@ import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
 import Mathlib.Algebra.GCDMonoid.IntegrallyClosed
 
-set_option autoImplicit false
 
 open Matrix
 

@@ -10,7 +10,6 @@ open AutomorphicRepresentationsGL (Cusp)
 
 noncomputable section
 namespace PolarisedDeformation.ka
-set_option linter.unusedSectionVars false
 variable {l : ℕ} [Fact l.Prime] {K : Fld} [NumberField K] {n : ℕ}
 
 lemma frob_split {R R' : Rep n (Ol l)} (hR : IsRep (Gal K) R) (hR' : IsRep (Gal K) R') (B : Finset ℕ) {g : G}

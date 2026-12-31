@@ -5,7 +5,6 @@ namespace AlgebraicNumberTheory
 open NumberField Complex
 open scoped Classical
 
-set_option linter.unusedSectionVars false
 
 variable {K : Type} [Field K] [NumberField K]
 

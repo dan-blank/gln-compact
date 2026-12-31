@@ -1,6 +1,5 @@
 import Results.Clauses.AutomorphicForms.Newforms.Statement
 
-set_option autoImplicit false
 
 open NumberField Filter Complex
 

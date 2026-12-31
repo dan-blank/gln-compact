@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.RealGroups.UnitaryExponents.UnitaryQuotient
 section
 open Matrix MeasureTheory Finset Topology Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RankinSelbergTheory.UnitaryExponents
 open SymplecticTransfer AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification AutomorphicRepresentationsGL.Loc LocalHarmonicAnalysis.NumberFieldFlath LocalHarmonicAnalysis LocalHarmonicAnalysis.Lr LocalHarmonicAnalysis.Lr.L
@@ -159,7 +158,6 @@ end
 end
 section
 open Matrix MeasureTheory Finset Topology Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RankinSelbergTheory.UnitaryExponents
 open SymplecticTransfer AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification AutomorphicRepresentationsGL.Loc LocalHarmonicAnalysis.NumberFieldFlath LocalHarmonicAnalysis LocalHarmonicAnalysis.Lr LocalHarmonicAnalysis.Lr.L
@@ -281,7 +279,6 @@ end
 section
 open Matrix MeasureTheory Finset Topology Filter
 open scoped ComplexConjugate
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RankinSelbergTheory.UnitaryExponents
 open SymplecticTransfer AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification AutomorphicRepresentationsGL.Loc LocalHarmonicAnalysis.NumberFieldFlath LocalHarmonicAnalysis LocalHarmonicAnalysis.Lr LocalHarmonicAnalysis.Lr.L

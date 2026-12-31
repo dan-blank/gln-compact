@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.Operators.WildBoundarySums.Contraction
 import ForMathlib.Compatibility.MemLp
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 open Filter Topology Function IsLocalRing
@@ -9,7 +8,6 @@ namespace ArtinAllFieldsProofs.WildPlaceContraction
 open ArtinAllFields.EF.Op
 open ArtinSoluble.C.Rec (Pole)
 open ArtinSoluble.L.Loc (Curve Model Z2)
-set_option linter.unusedSectionVars false
 
 theorem tendsto_prod_pi {p : ℕ} [Fact p.Prime] {P : Type} [Fintype P] {ι : P → Type} {g : ∀ v, ι v → ℂ_[p]}
     (hb : ∀ v i, ‖g v i‖ ≤ 1) (ht : ∀ v, Tendsto (g v) cofinite (𝓝 0)) :

@@ -3,7 +3,6 @@ import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.ClosedSurfa
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.ClosedSurfaceGroups.FreeModules.PointsAndTransports.PairingSenOperatorDuality
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.ClosedSurfaceGroups.FreeModules.PointsAndTransports.WeightOneFormsSpan
 
-section
 
 namespace AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.W71
 open AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.L0
@@ -13,9 +12,7 @@ theorem freeModule_existence_atEveryPrime : MarkedGroupDataExistAtEveryPrime p :
 
 end AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.W71
 
-end
 
-section
 
 namespace AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.W71
 open AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.L0
@@ -27,9 +24,7 @@ theorem freeModule_classesOfPoint_atEveryPrime : ClassesOfPointAtEveryPrime p :=
 
 end AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.W71
 
-end
 
-section
 
 namespace AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.W71
 open AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.L0
@@ -40,4 +35,3 @@ theorem freeModule_dualityThetaCompatibility_atEveryPrime : DualityThetaCompatib
 
 end AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.W71
 
-end

@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.BaseChange.LefschetzFiniteModel.FinitePresentation
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 open CategoryTheory
 namespace ArtinAllFieldsProofs.LefschetzFiniteModelHomology
 namespace ShortComplexElementwise

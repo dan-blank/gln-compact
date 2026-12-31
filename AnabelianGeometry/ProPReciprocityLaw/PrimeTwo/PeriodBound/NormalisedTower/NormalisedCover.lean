@@ -1,6 +1,5 @@
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.PeriodBound.NormalisedTower.BaseOfModel
 
-set_option autoImplicit false
 
 noncomputable section
 

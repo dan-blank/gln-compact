@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.Statements.LocalKernels.MirabolicSubgroup
 import ArtinConjecture.GaloisFields.Statements.LocalKernels.SliceLocalFactor
 import ArtinConjecture.GaloisFields.Statements.SpectralDecomposition.WhittakerDensities
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField MeasureTheory Topology
 open scoped Classical
 noncomputable section

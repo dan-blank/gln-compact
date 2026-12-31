@@ -5,7 +5,6 @@ import Functoriality.SmallRank.LFunctions.QuadraticBaseChangeGL2.SplitLocalIdent
 import Functoriality.SmallRank.LFunctions.ClassConverseTheorem.LocalPadding
 open NumberField Filter
 open scoped Classical Topology
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace TotallyRealFunctoriality

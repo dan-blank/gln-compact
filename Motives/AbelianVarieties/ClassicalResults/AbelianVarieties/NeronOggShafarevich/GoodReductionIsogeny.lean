@@ -1,7 +1,6 @@
 import Motives.AbelianVarieties.ClassicalResults.AbelianVarieties.NeronOggShafarevich.UnramifiedImpliesGood
 import Motives.AbelianVarieties.ClassicalResults.AbelianVarieties.TateModule.FrobeniusSemisimple
 
-set_option autoImplicit false
 
 noncomputable section
 namespace AbelianMotives.ClassicalResults₂.NeronOggShafarevich₂

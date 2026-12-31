@@ -6,7 +6,6 @@ noncomputable section
 namespace JetModuleSystems.S
 open AbcFoundations HCone HeightLimitLattices PeriodBoundConeSystems Classical MvPolynomial Module Vl
 open MumfordTateTateForms.N (mx)
-set_option linter.unusedSectionVars false
 attribute [-instance] CStarMatrix.instHMulOfFintypeOfMulOfAddCommMonoid
 
 variable {b : Base} {V : Type} [Fintype V] {F k : ℕ → Type} [∀ j, Field (F j)] [∀ j, Field (k j)] {W : ∀ j, LeveledPartitionPartyModel (F j)} {ι κ μ ν ν' : ExponentialSizeIndexSets b}

@@ -213,7 +213,6 @@ theorem thetaLift (ui : UnIff) (us : UniformisationSurjective₄) (en : MiddleDe
 end UniformisedCompactification
 end
 end
-section
 noncomputable section
 namespace UniformisedCompactification
 open MiddleDegreeVanishing in
@@ -229,12 +228,9 @@ theorem adaptU (ui : UnIff) (us : UniformisationSurjective₄) (en : MiddleDegre
   adaptU_of_phiData ui us en lc vg (phiUniq phiData) phiData
 end UniformisedCompactification
 end
-end
 section
 open NumberField Matrix Filter Topology
 open AdelicSymplecticBasics (Pl Fv toV)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace MiddleDegreeVanishing
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]
@@ -400,8 +396,6 @@ end
 section
 open NumberField Matrix Filter Topology
 open AdelicSymplecticBasics (Pl Fv toV)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace MiddleDegreeVanishing
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]
@@ -558,10 +552,7 @@ theorem SG.rationalLatticeProperties_holds : MiddleDegreeVanishing.SG.RationalLa
 end MiddleDegreeVanishing
 end
 end
-section
 theorem MiddleDegreeVanishing.SG.lattice_level_holds : MiddleDegreeVanishing.SG.LatLev := MiddleDegreeVanishing.SG.latLev_of MiddleDegreeVanishing.SG.rationalLatticeProperties_holds MiddleDegreeVanishing.SG.boundedElementLevelPropertiesLattice_holds
-end
-section
 
 noncomputable section
 namespace MiddleDegreeVanishing
@@ -606,19 +597,15 @@ theorem weakLefschetzData_of_homSpread_of_period_map (hHS : HomSpread) (hWD : Mi
 end MiddleDegreeVanishing.SG
 
 end
-end
-section
 noncomputable section
 namespace MiddleDegreeVanishing.SG
 theorem weakLefschetzData_of_period_properties (hWD : MiddleDegreeVanishing.PullbackValueWellDefined) (hNe : MiddleDegreeVanishing.PhiNe) (hHol : MiddleDegreeVanishing.PhiHol) (hFR : MiddleDegreeVanishing.FinRed) : WeakLefschetzDataAtPrincipalLevels :=
   weakLefschetzData_of_homSpread_of_period_map homSpread_holds₂ hWD hNe hHol hFR
 end MiddleDegreeVanishing.SG
 end
-end
 section
 open NumberField Matrix CategoryTheory AlgebraicGeometry Complex
 open EtaleCohomologyTheory (Sp specMapOfRingHom₂)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace UniformizationFromData
@@ -696,7 +683,6 @@ section
 open NumberField Matrix CategoryTheory AlgebraicGeometry Complex
 open EtaleCohomologyTheory (Sp specMapOfRingHom₂)
 open scoped TensorProduct
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace FrameDataUniqueness
@@ -790,7 +776,6 @@ end
 section
 open NumberField Matrix CategoryTheory AlgebraicGeometry Complex
 open EtaleCohomologyTheory (Sp specMapOfRingHom₂)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 theorem pullbackValueWellDefined_of_uniformisation (ui : UnIff) (rc : MiddleDegreeVanishing.SG.RelCalc) (un0 : _root_.UnitaryShimuraModels.DifferentialInducesHom) : PullbackValueWellDefined := by
@@ -829,7 +814,6 @@ theorem phiNe (ui : UnIff) (rc : MiddleDegreeVanishing.SG.RelCalc) (un0 : _root_
 end MiddleDegreeVanishing
 end
 end
-section
 noncomputable section
 namespace MiddleDegreeVanishing
 open MiddleDegreeVanishing.SG.Done
@@ -837,10 +821,8 @@ theorem pullbackValueWellDefined_holds : PullbackValueWellDefined := pullbackVal
 theorem phiNe_holds : PhiNe := phiNe uniformisationRelationIff_holds₂ relCalc UnitarySimilitudeShimura.un0 entry
 end MiddleDegreeVanishing
 end
-end
 section
 open NumberField Matrix Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UniformisedCompactification
 namespace DiagonalUnitaryReduction
@@ -1020,7 +1002,6 @@ end
 section
 open NumberField Matrix Filter Topology
 open LocalHarmonicAnalysis.FlathNumberField (AdeleRingProduct ArchimedeanCompletionProduct φK)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UniformisedCompactification
 namespace DiagonalUnitaryReduction
@@ -1105,7 +1086,6 @@ end
 section
 open NumberField Matrix Filter Topology
 open LocalHarmonicAnalysis.FlathNumberField (AdeleRingProduct ArchimedeanCompletionProduct φK)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UniformisedCompactification
 namespace DiagonalUnitaryReduction
@@ -1245,7 +1225,6 @@ section
 open CategoryTheory AlgebraicGeometry NumberField Matrix Complex
 open NeronModelInfra (SchemeHomOver)
 open scoped ComplexOrder TensorProduct
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency.types false
 noncomputable section
 namespace MiddleDegreeVanishing
@@ -1344,7 +1323,6 @@ section
 open CategoryTheory AlgebraicGeometry NumberField Matrix Complex
 open NeronModelInfra (SchemeHomOver)
 open scoped ComplexOrder TensorProduct
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency.types false
 noncomputable section
 namespace MiddleDegreeVanishing
@@ -1452,7 +1430,6 @@ section
 open CategoryTheory AlgebraicGeometry NumberField Matrix Complex
 open NeronModelInfra (SchemeHomOver)
 open scoped ComplexOrder TensorProduct
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency.types false
 noncomputable section
 namespace MiddleDegreeVanishing
@@ -1577,7 +1554,6 @@ section
 open NumberField Matrix CategoryTheory AlgebraicGeometry
 open EtaleCohomologyTheory (Sp specMapOfRingHom₂)
 open MiddleDegreeVanishing MiddleDegreeVanishing.SG.Done
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UniformisedCompactification
 namespace LevelTransferObjects
@@ -1654,7 +1630,6 @@ section
 open NumberField Matrix CategoryTheory AlgebraicGeometry
 open EtaleCohomologyTheory (Sp specMapOfRingHom₂)
 open MiddleDegreeVanishing MiddleDegreeVanishing.SG.Done
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UniformisedCompactification
 namespace LevelTransferObjects
@@ -1720,7 +1695,6 @@ section
 open CategoryTheory AlgebraicGeometry NumberField Matrix Complex
 open NeronModelInfra (SchemeHomOver)
 open scoped ComplexOrder TensorProduct
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency.types false
 noncomputable section
 namespace MiddleDegreeVanishing
@@ -1850,7 +1824,6 @@ end HolomorphicFrameLift
 end MiddleDegreeVanishing
 end
 end
-section
 noncomputable section
 namespace MiddleDegreeVanishing
 theorem period_frames_holomorphic_of_uniformisation (ui : UnIff) (us : UniformisationSurjective₄) (wd : PullbackValueWellDefined) (per : _root_.UnitaryShimuraModels.UniformisationInFamilies) (un0 : _root_.UnitaryShimuraModels.DifferentialInducesHom) : PhiHol := by
@@ -1858,8 +1831,6 @@ theorem period_frames_holomorphic_of_uniformisation (ui : UnIff) (us : Uniformis
   exact HolomorphicFrameLift.main un0 hs pj per (uniformisationExists_of_landherr landherr_rank_four un0 UnitarySimilitudeShimura.un MiddleDegreeVanishing.SG.Done.entry) us ui presCmp wd
 end MiddleDegreeVanishing
 end
-end
-section
 noncomputable section
 namespace MiddleDegreeVanishing.SG
 theorem weakLefschetzData_of_holomorphic (hHol : MiddleDegreeVanishing.PhiHol) : WeakLefschetzDataAtPrincipalLevels :=
@@ -1867,5 +1838,4 @@ theorem weakLefschetzData_of_holomorphic (hHol : MiddleDegreeVanishing.PhiHol) :
 theorem weakLefschetzDataAtPrincipalLevels_holds : WeakLefschetzDataAtPrincipalLevels :=
   weakLefschetzData_of_holomorphic (MiddleDegreeVanishing.period_frames_holomorphic_of_uniformisation MiddleDegreeVanishing.uniformisationRelationIff_holds₂ MiddleDegreeVanishing.uniformisationSurjective_holds₄ MiddleDegreeVanishing.pullbackValueWellDefined_holds _root_.UnitaryShimuraModels.Done.per UnitarySimilitudeShimura.un0)
 end MiddleDegreeVanishing.SG
-end
 end

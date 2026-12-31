@@ -1,7 +1,6 @@
 import Results.Clauses.AbelianVarieties.Statements.GaloisSteps
 import AnabelianGeometry.ProPReciprocityLaw.Count.Members.Eigenbasis
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AbelianCuspForms

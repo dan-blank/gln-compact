@@ -2,7 +2,6 @@ import Functoriality.SmallRank.Statements.UnitaryShimuraVariety.HasseInvariant
 import Functoriality.SmallRank.ModuliSpaces.PELModuli.LocalData
 import Functoriality.SmallRank.Statements.UnitaryShimuraVariety.ComplexAnalysis
 import Reciprocity.RegularWeight.AbelianVarieties.LocalTheory.Defs
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 noncomputable section

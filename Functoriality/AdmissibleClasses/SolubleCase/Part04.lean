@@ -16,13 +16,9 @@ end AdmissibleClasses.P.SO.Sys
 namespace AdmissibleClasses.P
 section
 variable [AdmissibleFieldClass] [NumberFieldClassFrame]
-set_option linter.unusedSectionVars false
 open NumberField
 open Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SO
@@ -154,14 +150,9 @@ end AdmissibleClasses.P.SO
 namespace AdmissibleClasses.P
 section
 variable [AdmissibleFieldClass] [NumberFieldClassFrame]
-set_option linter.unusedSectionVars false
 open NumberField
 open Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.style.haveILetI false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SO.SystemBaseRestriction
@@ -219,14 +210,9 @@ end AdmissibleClasses.P.SO.SystemBaseRestriction
 namespace AdmissibleClasses.P
 section
 variable [AdmissibleFieldClass] [NumberFieldClassFrame]
-set_option linter.unusedSectionVars false
 open NumberField
 open Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.style.haveILetI false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SO.SystemBaseRestriction
@@ -255,7 +241,6 @@ end AdmissibleClasses.P.SO
 namespace AdmissibleClasses.P
 section
 variable [AdmissibleFieldClass] [NumberFieldClassFrame]
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SO
 theorem axB (hX : GaloisCharactersWithGivenValues) (hE : Eig) (hA : MtA) : AxB := fun c => ⟨SystemBaseRestriction.base c, SystemBaseRestriction.res hA c, SystemBaseRestriction.mk hX hE c⟩
@@ -272,13 +257,9 @@ end AdmissibleClasses.P.SO.ArtinCharacterPowers
 namespace AdmissibleClasses.P
 section
 variable [AdmissibleFieldClass] [NumberFieldClassFrame]
-set_option linter.unusedSectionVars false
 open NumberField
 open Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SO.ArtinCharacterPowers

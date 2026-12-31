@@ -5,8 +5,6 @@ import Functoriality.SmallRank.Adeles.AdelicGroups.MatrixGroups
 import Functoriality.SmallRank.AutomorphicForms.StrongMultiplicityOne.SymplecticMatrixDatum
 section
 open NumberField Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker
 namespace FlathDecomposition
@@ -107,8 +105,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker
 namespace FlathDecomposition
@@ -217,8 +213,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology
 open scoped InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker
 namespace FlathDecomposition
@@ -294,8 +288,6 @@ end
 end
 section
 open Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker
 namespace FlathDecomposition
@@ -451,8 +443,6 @@ end
 section
 open Set Filter Topology MeasureTheory Matrix NormedSpace
 open scoped Matrix.Norms.Operator ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker
 namespace RealWhittakerModels
@@ -594,8 +584,6 @@ end
 section
 open Set Filter Topology MeasureTheory Matrix NormedSpace
 open scoped Matrix.Norms.Operator ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker
 namespace RealWhittakerModels
@@ -792,8 +780,6 @@ end
 section
 open Set Filter Topology MeasureTheory Matrix NormedSpace
 open scoped Matrix.Norms.Operator ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker
 namespace RealWhittakerModels
@@ -860,8 +846,6 @@ end
 section
 open Set Filter Topology MeasureTheory Pointwise
 open scoped ENNReal InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker
 namespace RealWhittakerModels
@@ -1016,8 +1000,6 @@ end
 section
 open Set Filter Topology MeasureTheory
 open scoped NNReal ENNReal InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker
 namespace RealWhittakerModels
@@ -1140,8 +1122,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology
 open scoped ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker
 namespace RealWhittakerModels
@@ -1254,8 +1234,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology
 open scoped ComplexConjugate Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker
 namespace RealWhittakerModels
@@ -1424,8 +1402,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology
 open scoped ComplexConjugate Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker
 namespace RealWhittakerModels
@@ -1540,8 +1516,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology
 open scoped ComplexConjugate Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker
 namespace RealWhittakerModels
@@ -1648,8 +1622,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology
 open scoped InnerProductSpace Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker
 namespace IsLocalFunctionFamily

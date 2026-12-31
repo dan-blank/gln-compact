@@ -7,8 +7,6 @@ import Functoriality.SmallRank.PadicGroups.WhittakerFunctionals.PrincipalSeries
 import Functoriality.SmallRank.AutomorphicForms.TemperedForms.IntermediateStatements
 section
 open NumberField Matrix Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift.Cl
 open AdelicSymplecticBasics (Pl Fv)
@@ -139,8 +137,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift.Cl
 open AdelicSymplecticBasics (Pl Fv)
@@ -276,8 +272,6 @@ end
 end
 section
 open NumberField Matrix Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift.Cl
 open AdelicSymplecticBasics (Pl Fv)
@@ -414,8 +408,6 @@ end
 end
 section
 open NumberField Matrix Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift.Cl
 open AdelicSymplecticBasics (Pl Fv)
@@ -479,8 +471,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift
 open AdelicSymplecticBasics (Pl Fv)
@@ -545,8 +535,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift
 open SymplecticTransfer AdelicSymplecticBasics

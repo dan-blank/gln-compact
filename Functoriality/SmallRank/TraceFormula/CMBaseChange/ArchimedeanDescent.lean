@@ -6,8 +6,6 @@ open scoped NumberField Topology ContDiff ENNReal Classical ComplexConjugate
 open MeasureTheory Topology Matrix NumberField
 open scoped Matrix.Norms.Operator
 open AutomorphicRepresentationsGL (RP CP)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.R.BanachComplexificationDescent
 open SimpleTraceFormula SimpleTraceFormula.SpectralComparison
@@ -123,8 +121,6 @@ open scoped NumberField Topology ContDiff ENNReal Classical ComplexConjugate
 open MeasureTheory Topology Matrix NumberField
 open scoped Matrix.Norms.Operator
 open AutomorphicRepresentationsGL (RP CP)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.R
 open SimpleTraceFormula SimpleTraceFormula.SpectralComparison BanachComplexificationDescent

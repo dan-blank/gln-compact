@@ -7,7 +7,6 @@ import Functoriality.SmallRank.NumberFields.PlacesInExtensions.HeckeCharacterCom
 section
 open NumberField Filter Topology
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryConverseTheorem.TwistChoiceAlgebra
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -131,7 +130,6 @@ end
 section
 open NumberField IsDedekindDomain Filter Matrix
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.TwistChoiceAlgebra
 open AutomorphicRepresentationsGL hiding WBC
@@ -215,7 +213,6 @@ end
 section
 open NumberField IsDedekindDomain Filter Topology
 open scoped Classical
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace UnitaryConverseTheorem.TwistChoiceAlgebra

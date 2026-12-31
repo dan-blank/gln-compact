@@ -6,9 +6,6 @@ import Functoriality.SmallRank.RealGroups.LanglandsClassification.InducedExponen
 section
 open Matrix MeasureTheory Complex
 open scoped ContDiff
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule.Flat
 open SymplecticTransfer (rt)
@@ -71,9 +68,6 @@ end
 end
 section
 open Matrix MeasureTheory Complex
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule.Flat
 open SymplecticTransfer (rt)
@@ -137,9 +131,6 @@ end
 end
 section
 open Matrix MeasureTheory Complex
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule.Flat
 open SymplecticTransfer (rt)
@@ -227,9 +218,6 @@ end
 end
 section
 open Matrix MeasureTheory Complex
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule.Flat
 open SymplecticTransfer (rt)

@@ -1,10 +1,8 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.Monoidal
 
-section InlinedTheorems
 
 section SheafOfModulesMonoidalLemmas
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 universe u v' u'
@@ -51,7 +49,6 @@ end SheafOfModulesMonoidalLemmas
 
 section SheafOfModulesTensorLemmas
 
-set_option autoImplicit false
 
 universe u
 
@@ -85,9 +82,7 @@ end
 
 end SheafOfModulesTensorLemmas
 
-end InlinedTheorems
 
-set_option autoImplicit false
 
 universe u
 

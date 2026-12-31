@@ -1,6 +1,5 @@
 import AnabelianGeometry.CoveringTowers.Surface.Approximation
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower.Exact.Example
 

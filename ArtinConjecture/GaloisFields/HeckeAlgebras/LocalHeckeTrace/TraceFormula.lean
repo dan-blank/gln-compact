@@ -8,7 +8,6 @@ import ArtinConjecture.GaloisFields.Families.ComparisonMap.OnCohomology
 import Mathlib.LinearAlgebra.PiTensorProduct.Finite
 set_option autoImplicit false
 set_option maxHeartbeats 800000
-set_option linter.unusedSectionVars false
 open CategoryTheory Matrix NumberField
 open scoped Classical
 noncomputable section

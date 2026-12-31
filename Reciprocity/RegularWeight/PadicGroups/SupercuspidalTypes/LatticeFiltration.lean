@@ -7,8 +7,6 @@ import Functoriality.SmallRank.AutomorphicForms.DefiniteUnitaryGroups.AlgebraicF
 import Functoriality.SmallRank.RepresentationTheory.ClassicalGroupCharacters.HighestWeightFunctions
 section
 open NumberField Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.InterleavedLatticeChain
 open AdelicSymplecticBasics (Pl Fv)
@@ -45,8 +43,6 @@ end
 end
 section
 open NumberField Matrix WithZero
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.RadicalPowerMonotonicity
 open AdelicSymplecticBasics (Pl Fv)
@@ -156,9 +152,6 @@ theorem v_le_iff (x : Fv F w) (m : ℕ) : Valued.v x ≤ exp (-(m : ℤ)) ↔ �
 end AutomorphicCohomology.RadicalPowerMonotonicity
 end
 end
-section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.InterleavedPositionInequalities
 open AutomorphicCohomology.InterleavedLatticeChain
@@ -247,11 +240,8 @@ theorem key_P (a b α : Fin (2 * n)) (m D : ℤ)
 
 end AutomorphicCohomology.InterleavedPositionInequalities
 end
-end
 section
 open NumberField Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.ResidueRetraction
 open AdelicSymplecticBasics (Pl Fv)
@@ -272,8 +262,6 @@ end
 end
 section
 open NumberField Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.RadicalPowerMultiplication
 open AdelicSymplecticBasics (Pl Fv)
@@ -341,8 +329,6 @@ end
 end
 section
 open NumberField Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.RadicalCongruenceSubgroup
 open AdelicSymplecticBasics (Pl Fv)
@@ -434,8 +420,6 @@ end
 end
 section
 open NumberField Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.RadicalLinearFunctional
 open AdelicSymplecticBasics (Pl Fv)
@@ -487,8 +471,6 @@ end
 end
 section
 open NumberField Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.AffineCharacterAdditivity
 open AdelicSymplecticBasics (Pl Fv)
@@ -543,8 +525,6 @@ end
 end
 section
 open NumberField Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.AffineCharacterSurjectivity
 open AdelicSymplecticBasics (Pl Fv)

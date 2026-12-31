@@ -7,7 +7,6 @@ open Matrix NumberField Filter Topology Function
 namespace ArtinSoluble.Z.K.ResidueDiscCover.StandardCover
 open C.Rec (Disc M Emb Pole)
 open scoped C.Rec.Symb
-set_option linter.unusedSectionVars false
 variable {k : Type} [Field k] [NumberField k] {p : ℕ} [Fact p.Prime] {ι : ℂ →+* ℂ_[p]} {n J : Type} [Fintype n] [Fintype J]
   (X : CMTypeData k p) {z : P.Roots p}
 open ProductGroupLogarithms C.Rec.Disc

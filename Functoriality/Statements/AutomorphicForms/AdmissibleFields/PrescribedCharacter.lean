@@ -8,7 +8,6 @@ import Functoriality.SmallRank.GaloisRepresentations.RankOne.LiftingTheorems
 import Functoriality.SmallRank.ClassFieldTheory.CyclicExtensions.GrunwaldPrimeDegree
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AdmissibleField.CharacterRamifiedAtConjugates

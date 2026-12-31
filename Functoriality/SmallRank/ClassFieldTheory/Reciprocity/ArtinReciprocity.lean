@@ -2,7 +2,6 @@ import Functoriality.SmallRank.ClassFieldTheory.Reciprocity.Statement
 import Functoriality.SmallRank.ClassFieldTheory.ArtinMap.LocalNormCompatibility
 import Functoriality.SmallRank.LocalFields.WeilGroup.WildInertia
 import Functoriality.SmallRank.NumberFields.SUnits.Hermite
-section
 namespace ClassFieldsTheory
 open T
 variable (rc : Recip) (wa : WeakApproximation₃) (os : OpenSub) (ni : ExistsIdeleNorm) (ng : NormGroupProperties) (lg : LocGal) (lp : LocPow) (su : SUnitPowerIndex₂)
@@ -15,7 +14,6 @@ theorem locGlob (ln : LocalNormSubgroupOpen) (la : LocAb) : LocGlob :=
   K.locGlob ⟨rc, wa, os, ni, ng⟩ (kummer_second_statement_holds rc wa os ni ng lg lp su) ln la
 theorem realGlob : RealGlob := K.realGlob ⟨rc, wa, os, ni, ng⟩ (kummer_second_statement_holds rc wa os ni ng lg lp su)
 end ClassFieldsTheory
-end
 section
 open scoped NumberField Pointwise Classical Topology
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory WeilDeligneTheory.F IsDedekindDomain NumberField Filter WithZero

@@ -1,7 +1,6 @@
 import AnabelianGeometry.CoveringTowers.Forms.Clifford.Existence
 import AnabelianGeometry.CoveringTowers.Forms.Clifford.Induction
 
-set_option autoImplicit false
 
 noncomputable section
 

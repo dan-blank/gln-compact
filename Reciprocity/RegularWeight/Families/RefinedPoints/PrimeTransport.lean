@@ -19,7 +19,6 @@ open IwahoriModel (Rank)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 theorem a2PerOf_holds : T.A2PerOf := by
@@ -195,7 +194,6 @@ open ArithmeticGroupCohomology (GLa)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace GaloisInputTransport
@@ -224,7 +222,6 @@ open ArithmeticGroupCohomology (GLa)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace GaloisInputTransport
@@ -299,7 +296,6 @@ open ArithmeticGroupCohomology (GLa)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace GaloisInputTransport
@@ -344,7 +340,6 @@ open ArithmeticGroupCohomology (GLa)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace GaloisInputTransport

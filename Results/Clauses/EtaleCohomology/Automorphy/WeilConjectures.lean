@@ -3,7 +3,6 @@ import Reciprocity.AllWeights.EtaleCohomology.DelignePurity.Main
 import Reciprocity.AllWeights.EtaleCohomology.WeightMonodromy.FinitenessContinuity
 import Reciprocity.AllWeights.EtaleCohomology.WeightMonodromy.BrauerNesbitt
 
-set_option autoImplicit false
 
 noncomputable section
 

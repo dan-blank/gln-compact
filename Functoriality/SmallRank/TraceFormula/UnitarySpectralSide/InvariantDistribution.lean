@@ -16,8 +16,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open AutomorphicComparison (Rp)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.TwistedDistributionEigensystem
 section gen
@@ -223,8 +221,6 @@ open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
 open UnitaryTraceFormula UnitaryTraceFormula.MatrixAlgebraLatticeDatum OrbitalEulerProduct
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.TwistedDistributionEigensystem
 section grp
@@ -373,8 +369,6 @@ open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
 open UnitaryTraceFormula UnitaryTraceFormula.MatrixAlgebraLatticeDatum OrbitalEulerProduct
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.TwistedDistributionEigensystem
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {n : ℕ}
@@ -539,8 +533,6 @@ open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
 open UnitaryTraceFormula UnitaryTraceFormula.MatrixAlgebraLatticeDatum OrbitalEulerProduct
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.TwistedDistributionEigensystem
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {n : ℕ}
@@ -722,8 +714,6 @@ open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
 open UnitaryTraceFormula UnitaryTraceFormula.MatrixAlgebraLatticeDatum OrbitalEulerProduct UnitaryTraceFormula.ExpansionSeparation
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.TwistedDistributionEigensystem
 section tm
@@ -818,8 +808,6 @@ open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
 open UnitaryTraceFormula UnitaryTraceFormula.MatrixAlgebraLatticeDatum OrbitalEulerProduct UnitaryTraceFormula.ExpansionSeparation
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.TwistedDistributionEigensystem
 section dd
@@ -948,8 +936,6 @@ open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
 open UnitaryTraceFormula UnitaryTraceFormula.MatrixAlgebraLatticeDatum OrbitalEulerProduct UnitaryTraceFormula.ExpansionSeparation
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.TwistedDistributionEigensystem
 section lev
@@ -1044,8 +1030,6 @@ open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
 open UnitaryTraceFormula UnitaryTraceFormula.MatrixAlgebraLatticeDatum OrbitalEulerProduct UnitaryTraceFormula.ExpansionSeparation
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.TwistedDistributionEigensystem
 theorem flat_prod {α β : Type} (L : List α) (g : α → β) (m : α → ℕ) (e : β → ℂ) :
@@ -1123,8 +1107,6 @@ open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
 open UnitaryTraceFormula UnitaryTraceFormula.MatrixAlgebraLatticeDatum OrbitalEulerProduct UnitaryTraceFormula.ExpansionSeparation
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.TwistedDistributionEigensystem
 section dd
@@ -1327,8 +1309,6 @@ open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
 open UnitaryTraceFormula UnitaryTraceFormula.MatrixAlgebraLatticeDatum OrbitalEulerProduct UnitaryTraceFormula.ExpansionSeparation
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula
 namespace TwistedDistributionEigensystem

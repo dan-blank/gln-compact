@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.EveryField.Operators.Boundary.Kernel
 import ArtinConjecture.AllFields.EveryField.Operators.Zeta
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.Defs
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped Classical TensorProduct
 namespace ArtinAllFields.EF.Op.Bd
 open Matrix Ch ArtinAllFields.Cx Lc

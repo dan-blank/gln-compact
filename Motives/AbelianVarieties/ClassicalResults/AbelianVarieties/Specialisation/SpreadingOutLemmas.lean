@@ -2,7 +2,6 @@ import Motives.AbelianVarieties.ClassicalResults.Motives.HalfTwist.SchemeStateme
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Morphisms.SubalgebraStagesLimit
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.NoetherianApproximation.DescendFinitelyManyMorphisms
 
-set_option autoImplicit false
 
 noncomputable section
 namespace AbelianMotives.ClassicalResults₂.HalfTwist₂

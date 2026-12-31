@@ -16,7 +16,6 @@ open LocalLiftingRing (Cf OE)
 open ArithmeticGroupCohomology (GLa GLq rationalToAdelicGL₅)
 open FramedDeformation (Trc HasRepresentativeNear TaylorWilesPrimes CyclotomicTowerGroup)
 open NormFunctor (TaylorWilesLevelData LvJ levelAwayFromPrime levelArithmeticSubgroup arithmeticSubgroupEmbedding sphericalHeckeMultiset IxS TwOf placesOverSplitPrimes heckeComparisonPlaces₂ AnnihilatesLatticeCohomology IntegersModPrimePow LatOf IsHyperspecialOutsideLevel AdmissibleFieldData IsPrincipalCongruenceLevel IsHeckeEigenvalueOfRep TorsionRepOfLevel TorsionLocalCondition mkT incO elementarySymmetricValue Cmn)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -161,7 +160,6 @@ open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open ArithmeticGroupCohomology (GLa GLq rationalToAdelicGL₅)
 open NormFunctor (LvJ levelArithmeticSubgroup LatOf)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -193,8 +191,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -340,7 +336,6 @@ open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open ArithmeticGroupCohomology (GLa GLq rationalToAdelicGL₅ localComponentGL)
 open NormFunctor (LvJ levelArithmeticSubgroup)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -380,8 +375,6 @@ open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open ArithmeticGroupCohomology (GLa GLq rationalToAdelicGL₅ localComponentGL localToAdelicGL)
 open NormFunctor (LvJ levelArithmeticSubgroup)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -431,7 +424,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -461,7 +453,6 @@ end
 section
 open MvPolynomial
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -537,7 +528,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -592,7 +582,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -645,7 +634,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -804,7 +792,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -872,7 +859,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -947,7 +933,6 @@ end GenericElementStructure
 end WeightedShifting
 end
 end
-section
 noncomputable section
 namespace WeightedShifting
 
@@ -970,5 +955,4 @@ theorem nz_holds : GenericElementStatements.GenericElementNonvanishing₃ := by
 
 end WeightedShifting
 
-end
 end

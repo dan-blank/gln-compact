@@ -14,7 +14,6 @@ import Functoriality.SmallRank.RealGroups.ArchimedeanTransfer.TrivialCharacter
 section
 open MeasureTheory Filter Topology Complex Set NumberField Matrix
 open scoped ENNReal
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace BaseChangeAndInduction.GL2ConverseAnalysis
 open AutomorphicRepresentationsGL
@@ -138,7 +137,6 @@ end
 section
 open MeasureTheory Filter Topology Complex Set NumberField Matrix Polynomial
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace BaseChangeAndInduction.GL2ConverseAnalysis
 open AutomorphicRepresentationsGL RankinSelbergTheory RankinSelbergTheory.LocalIntegrandEulerProduct SymplecticTransfer
@@ -327,7 +325,6 @@ end
 section
 open MeasureTheory Filter Topology Complex Set NumberField Matrix
 open scoped Classical ENNReal
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace BaseChangeAndInduction.GL2ConverseAnalysis
 open AutomorphicRepresentationsGL RankinSelbergTheory
@@ -458,7 +455,6 @@ end
 section
 open MeasureTheory Filter Topology Complex Set NumberField Matrix Polynomial
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace BaseChangeAndInduction.GL2ConverseAnalysis
 open AutomorphicRepresentationsGL hiding WBC

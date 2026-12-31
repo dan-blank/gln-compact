@@ -3,7 +3,6 @@ import ArtinConjecture.GaloisFields.Families.SolubleDescent.DegreeOnePlaces
 import ArtinConjecture.GaloisFields.GaloisRepresentations.BasePoint.PlacesAboveP
 import ArtinConjecture.GaloisFields.LocalFields.Completions.LocalDegree
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 open NumberField IsDedekindDomain
 open scoped Classical Pointwise WithZeroTopology
 noncomputable section

@@ -3,7 +3,6 @@ import Results.Clauses.GaloisRepresentations.WeightMonodromy.FontaineMazurEquiva
 import Results.Clauses.GaloisRepresentations.WeightMonodromy.ArithmeticRepresentations
 import Results.Clauses.IntegralRepresentations.Main
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField IsDedekindDomain Filter Polynomial Matrix

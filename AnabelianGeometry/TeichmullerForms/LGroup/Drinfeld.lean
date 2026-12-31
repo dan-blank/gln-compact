@@ -1,6 +1,5 @@
 import AnabelianGeometry.TeichmullerForms.LGroup.Drinfeld.Pentagon
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.HyperbolicCurveLGroup

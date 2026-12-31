@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Count.Forest.Stars
 import AnabelianGeometry.ProPReciprocityLaw.Count.Forest.Pairs
 import AnabelianGeometry.ProPReciprocityLaw.BaseCases.Place
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Count.Forest
 open Family

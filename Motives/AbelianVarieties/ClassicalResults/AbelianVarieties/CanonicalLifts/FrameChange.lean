@@ -2,7 +2,6 @@ import Motives.AbelianVarieties.ClassicalResults.AbelianVarieties.CanonicalLifts
 import Motives.AbelianVarieties.ClassicalResults.AbelianVarieties.AppellHumbert.SymplecticBasis
 import Motives.AbelianVarieties.ClassicalResults.AbelianVarieties.AppellHumbert.FourierCoefficients
 
-set_option autoImplicit false
 
 noncomputable section
 namespace AbelianMotives.ClassicalResults₂.CanonicalLifts₂

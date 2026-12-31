@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.RepresentationTheory.WeylIntegralMean.UnitaryTorusIntegral
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open MeasureTheory Complex Filter Topology Matrix Finset
 open scoped Classical ComplexConjugate
 noncomputable section

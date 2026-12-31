@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EveryField.Analysis.Measure.Rules
 import ForMathlib.Compatibility.MemLp
 import ArtinConjecture.AllFields.EveryField.Analysis.ThreeCircles.Main
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.OverconvergentValueMap
 open ArtinSoluble ArtinSoluble.L ArtinSoluble.CA ArtinAllFields.EF IsLocalRing

@@ -3,7 +3,6 @@ import ArtinConjecture.SolubleLayers.LinearMethod.LimitFieldLemmas
 noncomputable section
 namespace ArtinSoluble.L.Crys.WideLevels
 open Filter Topology
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [hp : Fact p.Prime]
 
 theorem ev_inf {M : Type} [CommMonoid M] {x y : M} (h : ¬ IsOfFinOrder x ∨ ¬ IsOfFinOrder y) : ∀ᶠ n : ℕ in atTop, ¬ IsOfFinOrder (x * y ^ n) := by

@@ -1374,7 +1374,6 @@ end LocalGlobalTorsion.U
 end
 
 end
-section
 
 namespace LocalGlobalTorsion.T
 
@@ -1386,4 +1385,3 @@ theorem fLtU_holds : LocalGlobalTorsion.T.TorsionFontaineLaffailleUnramified := 
 
 end LocalGlobalTorsion.T
 
-end

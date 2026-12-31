@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Count.Periods.Conjugates
 import AnabelianGeometry.ProPReciprocityLaw.Count.Periods.Steps
 import AnabelianGeometry.ProPReciprocityLaw.Family.Varieties.Products
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Count

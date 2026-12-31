@@ -5,7 +5,6 @@ import Functoriality.SmallRank.EllipticCurves.Conductor.WeilDeligneTrivialLFacto
 import Reciprocity.AllWeights.GaloisRepresentations.IwahoriSemistable.GrothendieckWeilDeligne
 import Reciprocity.AllWeights.PadicHodgeTheory.LocalGlobalCompatibility.UnramifiedAwayFromEll
 
-set_option autoImplicit false
 
 open NumberField IsDedekindDomain Matrix FontaineMazurTheory.Automorphy.CMFields
 

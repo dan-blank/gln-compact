@@ -282,7 +282,6 @@ theorem fldUp : NormFunctor.C.FldUp := by
 end NormFunctor.PreliminaryFieldExtension
 end
 end
-section
 
 namespace NormFunctor.C
 
@@ -291,4 +290,3 @@ theorem preFldM : NormFunctor.C.PreFld := NormFunctor.PreliminaryFieldExistence.
 theorem fldUpM : NormFunctor.C.FldUp := NormFunctor.PreliminaryFieldExtension.fldUp
 
 end NormFunctor.C
-end

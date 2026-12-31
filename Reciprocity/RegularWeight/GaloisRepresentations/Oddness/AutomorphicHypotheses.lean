@@ -5,7 +5,6 @@ import Functoriality.SmallRank.AutomorphicForms.UnitaryDefinitions.Rationality
 section
 open scoped NumberField Polynomial Classical
 open Polynomial NumberField IsDedekindDomain DworkFamily.St
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.AutomorphicGaloisRepresentations
 open St World
@@ -50,7 +49,6 @@ section
 open scoped Matrix Classical
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.LatticeLimitTrace
 open RegularReciprocity.SignApproximation
@@ -105,7 +103,6 @@ section
 open scoped Matrix Classical
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.LatticeLimitTrace
 open RegularReciprocity.SignApproximation
@@ -157,7 +154,6 @@ section
 open scoped Matrix Classical
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.LatticeLimitTrace
 open RegularReciprocity.SignApproximation
@@ -206,7 +202,6 @@ section
 open scoped Matrix Classical
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.LatticeLimitTrace
 open RegularReciprocity.SignApproximation
@@ -251,7 +246,6 @@ open scoped Matrix Classical Topology
 open Filter
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.LatticeLimitTrace
 open RegularReciprocity.SignApproximation
@@ -275,7 +269,6 @@ open scoped NumberField Matrix Classical Polynomial
 open Polynomial
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.SignApproximation
 
@@ -344,7 +337,6 @@ section
 open scoped NumberField Matrix Classical
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.SignApproximation
 
@@ -442,7 +434,6 @@ section
 open scoped NumberField Matrix Classical
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.LatticeLimitTrace
 open RegularReciprocity.SignApproximation
@@ -522,7 +513,6 @@ section
 open scoped NumberField Matrix Classical
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.LatticeLimitTrace
 open RegularReciprocity.SignApproximation
@@ -554,7 +544,6 @@ section
 open scoped NumberField Matrix Classical
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.LatticeLimitTrace
 open RegularReciprocity.SignApproximation
@@ -616,7 +605,6 @@ section
 open scoped NumberField Matrix Classical
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.LatticeLimitTrace
 open RegularReciprocity.SignApproximation RegularReciprocity.HeckeFamilyApproximation
@@ -676,7 +664,6 @@ section
 open scoped NumberField Matrix Classical
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.HeckeFamilyApproximation
 open RegularReciprocity.SignApproximation
@@ -807,7 +794,6 @@ section
 open scoped NumberField Matrix Classical
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.LatticeLimitTrace
 open RegularReciprocity.SignApproximation RegularReciprocity.HeckeFamilyApproximation
@@ -888,7 +874,6 @@ section
 open scoped NumberField Matrix Classical
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.HeckeEigenvalueInterpolation
 open RegularReciprocity.SignApproximation RegularReciprocity.HeckeFamilyApproximation
@@ -927,7 +912,6 @@ section
 open scoped NumberField Matrix Classical
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.LatticeLimitTrace
 open RegularReciprocity.SignApproximation RegularReciprocity.HeckeFamilyApproximation
@@ -964,7 +948,6 @@ section
 open scoped NumberField Matrix Classical
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.LatticeLimitTrace
 open RegularReciprocity.SignApproximation RegularReciprocity.HeckeFamilyApproximation
@@ -1023,7 +1006,6 @@ section
 open scoped NumberField Matrix Classical
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.HeckeEigenvalueInterpolation
 open RegularReciprocity.SignApproximation RegularReciprocity.HeckeFamilyApproximation
@@ -1093,7 +1075,6 @@ section
 open scoped NumberField Matrix Classical
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.LatticeLimitTrace
 open RegularReciprocity.SignApproximation RegularReciprocity.HeckeFamilyApproximation
@@ -1158,7 +1139,6 @@ section
 open scoped NumberField Matrix Classical
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.LatticeLimitTrace
 open RegularReciprocity.SignApproximation RegularReciprocity.HeckeFamilyApproximation

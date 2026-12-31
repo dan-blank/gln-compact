@@ -3,7 +3,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Index.Data.Groups
 import AnabelianGeometry.ProPReciprocityLaw.Count.Relations.Fields
 import AnabelianGeometry.ProPReciprocityLaw.Count.Germs
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Index.Large

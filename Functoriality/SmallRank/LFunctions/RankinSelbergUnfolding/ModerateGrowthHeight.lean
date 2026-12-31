@@ -5,8 +5,6 @@ import Functoriality.SmallRank.LFunctions.EulerProducts.BochnerFactorisation
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.UnfoldingMajorant
 open AutomorphicRepresentationsGL RankinSelbergTheory.C2
@@ -126,8 +124,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.UnfoldingMajorant
 open AutomorphicRepresentationsGL RankinSelbergTheory.C2
@@ -235,8 +231,6 @@ end
 section
 open NumberField MeasureTheory Set Filter
 open scoped ENNReal Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.UnfoldingMajorant
 open AutomorphicRepresentationsGL AutomorphicRepresentationsGL.Loc SymplecticTransfer AdelicSymplecticBasics
@@ -329,8 +323,6 @@ end
 section
 open NumberField MeasureTheory Set Filter
 open scoped ENNReal Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.UnfoldingMajorant
 open AutomorphicRepresentationsGL AutomorphicRepresentationsGL.Loc SymplecticTransfer AdelicSymplecticBasics
@@ -423,8 +415,6 @@ end
 section
 open NumberField MeasureTheory Set Filter
 open scoped ENNReal Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.UnfoldingMajorant
 open AutomorphicRepresentationsGL AutomorphicRepresentationsGL.Loc SymplecticTransfer AdelicSymplecticBasics

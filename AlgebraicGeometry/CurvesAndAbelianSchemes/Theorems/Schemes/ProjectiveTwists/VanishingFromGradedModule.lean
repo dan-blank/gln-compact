@@ -1,12 +1,8 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.Tensor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveTwists.FrameCompatibleExtension
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.TwistTrivialOnChart
-section
 namespace FermatProofs.S_AlgebraicGeometry_OModulePresheaf_subsingleton_HSucc_tensor_twist_of_subsingleton_H_shift_familyFramesGradedModule
 
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 open CategoryTheory AlgebraicGeometry Opposite TopologicalSpace
 
@@ -804,10 +800,8 @@ theorem solution
   GradedModuleRetraction.main (hθ := hθ) (hq k) i hv
 end S_AlgebraicGeometry_OModulePresheaf_subsingleton_HSucc_tensor_twist_of_subsingleton_H_shift_familyFramesGradedModule
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory AlgebraicGeometry
 

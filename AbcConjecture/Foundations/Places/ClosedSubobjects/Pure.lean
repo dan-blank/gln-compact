@@ -140,7 +140,6 @@ theorem exists_chainJoin {A : ℝ → T.Sub ι} (hA : ∀ b, T.Pure (A b)) (anti
     ∃ n ∈ T.L ι, T.IsCSup (Set.range fun b => T.pw (-b) (A b)) n ∧
       T.toNormSys.vol n = ∫ b, (T.rk (A b) - if b < 0 then (Fintype.card ι : ℝ) else 0) :=
   Purity.exists_chainJoin hA anti int
-set_option linter.unusedVariables false in
 theorem isLUB_of_isCSup {A : ℝ → T.Sub ι} (hA : ∀ b, T.Pure (A b)) (anti : Antitone A)
     (top : ∃ b, A b = T.o.pow ι) {n : T.Sub ι} (h : T.IsCSup (Set.range fun b => T.pw (-b) (A b)) n)
     (hn : n ∈ T.L ι) : IsLUB (Set.range fun b => T.pw (-b) (A b)) n := by

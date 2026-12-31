@@ -4,7 +4,6 @@ import ArtinConjecture.AllFields.EveryField.RankInduction.Ribbons
 import ArtinConjecture.AllFields.GaloisPoints.GroupIdentities
 import ArtinConjecture.AllFieldsProofs.RankInduction.TwoFlagSmoothness.Defs
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 namespace ArtinAllFieldsProofs.LocalTurnCompatibility

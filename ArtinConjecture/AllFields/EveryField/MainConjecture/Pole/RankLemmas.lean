@@ -4,7 +4,6 @@ import ArtinConjecture.SolubleLayers.LinearMethod.Blocks.BoundaryBasis
 import ArtinConjecture.SolubleLayers.LinearMethod.Blocks.RestrictionCorestriction
 import ArtinConjecture.SolubleLayers.LinearMethod.Blocks.Galois
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.EF.MC.CohomologyPosition.BoundarySplittingRank
 open ArtinSoluble ArtinSoluble.L ArtinSoluble.L.Blk ArtinSoluble.CA IsLocalRing Filter Topology Function
 open scoped Matrix

@@ -1,6 +1,5 @@
 import AnabelianGeometry.ReciprocityLaw.Prym.LiftingParts
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Prym.Lifting.Divisors
 open Module Polynomial

@@ -4,8 +4,6 @@ import Functoriality.SmallRank.AbelianVarieties.AbelianSchemes.BaseChange
 section
 open CategoryTheory Limits AlgebraicGeometry IsLocalRing
 open scoped TensorProduct
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing.HeckeCorrespondence.HomDifferentials
 open _root_.UnitaryShimuraModels _root_.UnitaryShimuraModels.AbS _root_.UnitaryShimuraModels.Lie
@@ -226,8 +224,6 @@ end
 section
 open CategoryTheory Limits AlgebraicGeometry IsLocalRing
 open scoped TensorProduct
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing.HeckeCorrespondence.StrataDeterminantEquations
 open MiddleDegreeVanishing.HeckeCorrespondence.HomDifferentials
@@ -465,8 +461,6 @@ end
 section
 open CategoryTheory Limits AlgebraicGeometry IsLocalRing
 open scoped TensorProduct
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing.HeckeCorrespondence
 namespace StrataLocallyClosedEquations

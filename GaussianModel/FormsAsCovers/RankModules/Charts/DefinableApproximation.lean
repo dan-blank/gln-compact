@@ -69,7 +69,6 @@ theorem lim_pullback (a : Bdd σ A) (b : Bdd σ B) (f : ∀ i, A i ⟶ N) {g : �
   exact ⟨⟨P, p, c, k, q⟩, by rwa [excess_eq_rank_sub_rank_inf₂, ← q]⟩
 
 variable {𝔽 : Formulas N} {X Y : L.Sub Unit}
-set_option linter.unusedSectionVars false
 
 variable (𝔽) in
 def images : Set (L.Sub Unit) :=

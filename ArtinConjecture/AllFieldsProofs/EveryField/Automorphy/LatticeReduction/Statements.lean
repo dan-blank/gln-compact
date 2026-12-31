@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.EveryField.Automorphy.LatticeReduction.De
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.Chart
 import ArtinConjecture.AllFields.EveryField.Analysis.TestComplex.Ordinary
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 open scoped Classical

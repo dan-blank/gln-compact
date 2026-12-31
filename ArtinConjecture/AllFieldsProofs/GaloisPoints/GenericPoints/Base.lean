@@ -3,7 +3,6 @@ import ForMathlib.Compatibility.MemLp
 import ArtinConjecture.SolubleLayers.Algebra.CompleteLocalRings.Completeness
 import ArtinConjecture.SolubleLayers.Algebra.CohenMacaulay.FlatColonIdeals
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.YSeeds
 open IsLocalRing

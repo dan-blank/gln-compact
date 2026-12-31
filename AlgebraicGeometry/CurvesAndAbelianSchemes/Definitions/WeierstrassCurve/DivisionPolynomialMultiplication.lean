@@ -1,6 +1,5 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.TateCurve.SymmetricAdditionLaw
 
-set_option autoImplicit false
 
 open Polynomial
 

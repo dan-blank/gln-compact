@@ -8,8 +8,6 @@ open MeasureTheory Filter Matrix NumberField
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA finitePlaceEmbeddingGL Cusp IsIsomorphicRep Fixes HeckeM)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace SimpleTraceFormula.SpectralComparison
 section defs
@@ -177,8 +175,6 @@ open MeasureTheory Filter Matrix NumberField
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA finitePlaceEmbeddingGL Cusp IsIsomorphicRep Fixes HeckeM)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace SimpleTraceFormula.SpectralComparison.UpperFieldFiniteness
 open LocalHarmonicAnalysis SymplecticTransfer SimpleTraceFormulaKernel Soft
@@ -327,8 +323,6 @@ section
 open scoped Topology ENNReal Classical
 open MeasureTheory Filter
 open AutomorphicComparison (Rp)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace SimpleTraceFormula.Loct
 section abs
@@ -413,8 +407,6 @@ open scoped NumberField Topology ENNReal ComplexConjugate Classical
 open MeasureTheory Filter Matrix NumberField
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace SimpleTraceFormula.SpectralComparison
 open Loct
@@ -468,8 +460,6 @@ end
 section
 open scoped Topology ENNReal Classical
 open MeasureTheory Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace SimpleTraceFormula.Loct
 section abs

@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Descent.Steps
 import AnabelianGeometry.TeichmullerForms.Rigidity.Unramified
 import AnabelianGeometry.TeichmullerForms.Rigidity.Profinite
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP

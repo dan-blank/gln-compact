@@ -1,6 +1,5 @@
 import AnabelianGeometry.CoveringTowers.Forms.Types
 
-set_option autoImplicit false
 
 noncomputable section
 

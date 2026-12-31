@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.GaloisRepresentations.MackeyFormula.ConjugateEmbedding
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 open NumberField
 open scoped Classical
 noncomputable section

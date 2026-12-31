@@ -1,6 +1,5 @@
 import AnabelianGeometry.ProPReciprocityLaw.ReciprocityAtEveryPrime.Summands.InertiaConjugateFrames
 
-set_option autoImplicit false
 
 noncomputable section
 

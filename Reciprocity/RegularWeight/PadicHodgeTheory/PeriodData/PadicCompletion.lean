@@ -212,7 +212,6 @@ theorem padicCompletionRep_toCompletion (ρ : Representation ℤ Q S) (g : Q) (s
 end rep
 end PhiModuleTheory.X.PadicCompletionUniversal
 end
-section
 
 namespace PhiModuleTheory.X.SeparatedTorsionStructure
 open PadicCompletionUniversal Module
@@ -397,8 +396,6 @@ theorem completedComparisonMap_comp_eq_smul (v) : D.CompletedComparisonMap (D.ph
 end Dat
 end
 end PhiModuleTheory.X.SeparatedTorsionStructure
-end
-section
 
 namespace PhiModuleTheory.X.PadicCompletionFinite
 open PadicCompletionUniversal SeparatedTorsionStructure Module
@@ -559,8 +556,6 @@ theorem ex_dat (e : U ≃+ (Fin d → ℤ_[p])) [Module.Finite ℤ (S ⧸ U)] :
 
 end
 end PhiModuleTheory.X.PadicCompletionFinite
-end
-section
 
 namespace PhiModuleTheory.X.GroupNormTransfer
 noncomputable section
@@ -698,8 +693,6 @@ theorem nBr_transfer (hj : ∀ g s, ρ' g (j s) = j (ρ g s))
 
 end
 end PhiModuleTheory.X.GroupNormTransfer
-end
-section
 
 namespace PhiModuleTheory.X
 namespace TorsionHomBijection
@@ -861,4 +854,3 @@ theorem algZ_of (p : ℕ) [Fact p.Prime] (h : CountingLemmaPadicGroupRing p) : C
   exact hmain
 
 end PhiModuleTheory.X
-end

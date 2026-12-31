@@ -20,7 +20,6 @@ section
 open NumberField
 open CharactersWithLocalConditions WeilDeligneTheory
 open SymplecticTransfer.LB (cv)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -48,7 +47,6 @@ section
 open NumberField
 open CharactersWithLocalConditions WeilDeligneTheory
 open SymplecticTransfer.LB (cv action_sub_mem_coinvariantsKer coinvariantsKer_le₂)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -101,7 +99,6 @@ section
 open AutomorphicComparison (Rp GLv)
 open WeilDeligneTheory (Pt GoodPsi)
 open LocalHarmonicAnalysis.LinkedSegments (Cl cl ClassEmbedsInProduct Cu IsGenericClass Dat IsQuotientOfProduct₂)
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace WeightedShifting.UnlinkedInductionEmbedding
@@ -653,7 +650,6 @@ end ResidueCharacterExistence
 end WeightedShifting
 end
 end
-section
 namespace WeightedShifting
 
 theorem diamondTameCharacters_holds : DiamondTameCharacters := by
@@ -665,10 +661,8 @@ theorem diamondTameCharacters_holds : DiamondTameCharacters := by
 
 theorem blkOne_holds : BlkOne := DiamondBlockOne.blk_one
 end WeightedShifting
-end
 section
 open Matrix
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace SiegelRadicalBlocks
@@ -732,7 +726,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open AutomorphicComparison (Rp GLv)
 open SymplecticTransfer.LB (cv)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -767,8 +760,6 @@ open AutomorphyLiftingStatement hiding Pl
 open AutomorphicComparison (Rp GLv)
 open SymplecticTransfer.LB (cv action_sub_mem_coinvariantsKer)
 open IwahoriModel (Rank)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace BlockGroupAlgebraMap
@@ -813,8 +804,6 @@ open AutomorphyLiftingStatement hiding Pl
 open AutomorphicComparison (Rp GLv)
 open SymplecticTransfer.LB (cv action_sub_mem_coinvariantsKer)
 open IwahoriModel (Rank)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace SiegelJacquetCongruences
@@ -876,14 +865,12 @@ end SiegelJacquetCongruences
 end WeightedShifting
 end
 end
-section
 noncomputable section
 namespace WeightedShifting
 namespace SiegelJacquetModule
 theorem jacquet_of_eigenvectorNotInJacquetKernel (h : SiegelJacquetStatements.EigenvectorNotInJacquetKernel) : SiegelJacquetEigenvector := SiegelJacquetStatements.jacquet_of_notInKernel_of_congruences h SiegelJacquetCongruences.jacquetKernelCongruences_holds
 end SiegelJacquetModule
 end WeightedShifting
-end
 end
 section
 open NumberField
@@ -893,8 +880,6 @@ open AutomorphyLiftingStatement hiding Pl
 open AutomorphicComparison (Rp GLv)
 open SymplecticTransfer.LB (cv fx)
 open IwahoriModel (Rank)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace ContractingElementStatements
@@ -924,8 +909,6 @@ open AutomorphyLiftingStatement hiding Pl
 open AutomorphicComparison (Rp GLv)
 open SymplecticTransfer.LB (cv fx)
 open IwahoriModel (Rank)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace JacquetNonvanishingAssembly
@@ -962,8 +945,6 @@ open AutomorphyLiftingStatement hiding Pl
 open AutomorphicComparison (Rp GLv)
 open SymplecticTransfer.LB (cv fx)
 open IwahoriModel (Rank)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace ContractingElementConjugation
@@ -1045,8 +1026,6 @@ open AutomorphyLiftingStatement hiding Pl
 open AutomorphicComparison (Rp GLv)
 open SymplecticTransfer.LB (cv fx)
 open IwahoriModel (Rank)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace RadicalContraction
@@ -1136,18 +1115,14 @@ end RadicalContraction
 end WeightedShifting
 end
 end
-section
 namespace WeightedShifting
 namespace JacquetNonvanishing
 theorem eigenvectorNotInJacquetKernel_of_heckeSum (h : ContractingElementStatements.HkU) : SiegelJacquetStatements.EigenvectorNotInJacquetKernel := JacquetNonvanishingAssembly.eigenvectorNotInJacquetKernel_of RadicalContraction.integralRadicalContraction_holds h
 end JacquetNonvanishing
 end WeightedShifting
-end
 section
 open scoped Matrix
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace SiegelDiagonalDecomposition
@@ -1231,8 +1206,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open AutomorphicComparison (Rp GLv)
 open IwahoriModel (Rank)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace SiegelRadicalDecomposition
@@ -1269,8 +1242,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open AutomorphicComparison (Rp GLv)
 open IwahoriModel (Rank)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace SiegelHeckeCosets
@@ -1326,8 +1297,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open AutomorphicComparison (Rp GLv)
 open IwahoriModel (Rank)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace BorelRadicalFactors
@@ -1399,13 +1368,10 @@ end BorelRadicalFactors
 end WeightedShifting
 end
 end
-section
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 theorem borelRadicalGeneration_holds : BorelRadicalGeneration := fun x g hu => BorelRadicalFactors.unipotent_eq_radical_mul_blocks x g hu
 theorem diamondEigenvaluesRootsOfUnity_holds : DiamondEigenvaluesRootsOfUnity := fun x M ϖ u K ρ y cδ cU cB hM hT hK he s =>
   BorelRadicalFactors.diamond_eigenvalue_pow_eq_one x M ϖ u K ρ y cδ cU cB hT hK he s
 end WeightedShifting
-end
 end

@@ -5,9 +5,6 @@ import ArtinConjecture.AllFieldsProofs.Operators.FourierRiemannSums.NearbyMatric
 import ArtinConjecture.AllFieldsProofs.Operators.FourierRiemannSums.AdelicCompactOpens
 import ArtinConjecture.SolubleLayers.LinearMethod.ZetaOperator.Kernel.Dual
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedSimpArgs false
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical
 open Matrix Filter NumberField Function IsLocalRing IsDedekindDomain

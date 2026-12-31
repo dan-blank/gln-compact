@@ -7,7 +7,6 @@ import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.WeakMarking
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.CappedGroups.BranchPointSum
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.CappedGroups.AlgebraicClosureForms
 
-section
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers
 open AbsoluteGrothendieck.WeakMarkings.U.W71
@@ -34,4 +33,3 @@ theorem gaussPointLambdaExists_holds_atEveryPrime : GaussPointLambdaExistsAtEver
 
 end AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers
 
-end

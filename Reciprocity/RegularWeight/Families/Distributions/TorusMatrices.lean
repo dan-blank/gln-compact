@@ -1,5 +1,4 @@
 import Reciprocity.RegularWeight.LinearAlgebra.LUDecomposition.IwahoriLocalRing
-section
 
 noncomputable section
 open Matrix ChangeOfWeight.IwahoriLUDecomposition ChangeOfWeight.LowerUpperIntegrality ChangeOfWeight.GoodLowerTriangular
@@ -63,8 +62,6 @@ theorem unitriangularOfCoords_eq_mul {R : Type} [CommRing R] [IsDomain R] {m s :
 
 end PhiModuleTheory.D.TorusPolydiscMatrices
 end
-end
-section
 
 namespace PhiModuleTheory.O.UnipotentInverseDerivation
 open Matrix ChangeOfWeight.IwahoriLUDecomposition ChangeOfWeight.LowerUpperIntegrality ChangeOfWeight.GoodLowerTriangular
@@ -140,8 +137,6 @@ theorem tri_zero [IsDomain K] {b Ay : Matrix (Fin m) (Fin m) K} (hb : ∀ k j, k
 end
 
 end PhiModuleTheory.O.UnipotentInverseDerivation
-end
-section
 
 namespace PhiModuleTheory.O.UnipotentInverseDerivation
 open Matrix
@@ -203,4 +198,3 @@ theorem tri_on {b Ay Ex : Matrix (Fin m) (Fin m) K} (hb : ∀ k j, k < j → b k
 end
 
 end PhiModuleTheory.O.UnipotentInverseDerivation
-end

@@ -4,7 +4,6 @@ import Reciprocity.AllWeights.PadicHodgeTheory.DeRhamComparison.BergerMonodromy
 import Reciprocity.FontaineMazur.Local.Parameters.AtEll.Constants
 import Reciprocity.FontaineMazur.Automorphy.CMFields.PlacesOverEll.Induced
 
-set_option autoImplicit false
 
 noncomputable section
 

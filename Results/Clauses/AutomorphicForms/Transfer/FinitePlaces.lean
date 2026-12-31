@@ -12,7 +12,6 @@ import Functoriality.SmallRank.AutomorphicForms.WeakLifts.EulerPolynomials
 import Functoriality.SmallRank.NumberFields.PlacesInExtensions.ResidueDegrees
 import Functoriality.SmallRank.LFunctions.TensorProduct.StrongMultiplicityOne
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Matrix Complex

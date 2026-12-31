@@ -5,7 +5,6 @@ import Functoriality.SmallRank.LFunctions.GodementJacquet.ArchimedeanFunctionalE
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped ComplexConjugate InnerProductSpace Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RankinSelbergTheory.E5
 open SymplecticTransfer LocalHarmonicAnalysis LocalHarmonicAnalysis.NumberFieldFlath LocalHarmonicAnalysis.GlobalFlathSymplectic AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification EisensteinContinuation.N WhittakerModels

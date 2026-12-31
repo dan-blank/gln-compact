@@ -1,5 +1,4 @@
 import AutomorphicForms.UnramifiedPlaces.BasedRings.BasisCoefficients
-set_option autoImplicit false
 open Filter Topology
 open scoped Classical
 noncomputable section

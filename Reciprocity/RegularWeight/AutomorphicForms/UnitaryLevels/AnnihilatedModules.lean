@@ -10,7 +10,6 @@ open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq siegel)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 namespace KilledModuleQuasiIsoStatements
@@ -51,7 +50,6 @@ open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq siegel)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 namespace InflatedFamilies
@@ -278,7 +276,6 @@ open NormFunctor (IwahoriPowerSubgroupPi piQ diamondElementPi)
 open Classicality Classicality.SectionRestrictionMapDefs Classicality.T
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 namespace RestrictionEquivariance
@@ -427,7 +424,6 @@ open NormFunctor (IwahoriPowerSubgroupPi piQ diamondElementPi)
 open Classicality Classicality.SectionRestrictionMapDefs Classicality.T
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 namespace DiamondLinearity
@@ -532,7 +528,6 @@ open NormFunctor (IwahoriPowerSubgroupPi piQ diamondElementPi)
 open Classicality Classicality.SectionRestrictionMapDefs Classicality.T
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 namespace SatakeOperatorLinearity

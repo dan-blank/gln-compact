@@ -676,7 +676,6 @@ section
 
 open scoped NumberField Classical TensorProduct
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory WeilDeligneTheory.F ClassFieldsTheory ClassFieldsTheory.LT PadicHodge
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace PeriodModule
@@ -1155,7 +1154,6 @@ section
 
 open scoped NumberField Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory WeilDeligneTheory.F ClassFieldsTheory ClassFieldsTheory.LT PadicHodge
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace PeriodModule
@@ -1260,7 +1258,6 @@ end PeriodModule
 
 end
 end
-section
 
 namespace PeriodModule
 
@@ -1272,8 +1269,6 @@ theorem diagLoc_of_diagonalStepGenericFrobenius (p : ℕ) [Fact p.Prime] (hOk : 
 theorem diagLocHolds (p : ℕ) [Fact p.Prime] : DiagLoc p := diagLoc_of_diagonalStepGenericFrobenius p (diagonalStepGenericFrobenius_of_characterProduct p (characterProductRestriction_holds p))
 
 end PeriodModule
-end
-section
 
 namespace PeriodModule
 
@@ -1284,4 +1279,3 @@ theorem atPWCr_holds : SemistableCompatibility.T.CrystallineWeightChangeAtP := a
 
 end PeriodModule
 
-end

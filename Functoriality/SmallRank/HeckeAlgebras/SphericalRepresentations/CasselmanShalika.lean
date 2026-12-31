@@ -2,7 +2,6 @@ import Functoriality.SmallRank.HeckeAlgebras.SphericalRepresentations.Unramified
 import Functoriality.SmallRank.Statements.SymplecticTransfer.ReducedHypotheses02
 import Mathlib.RingTheory.Nullstellensatz
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology Finset
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalHarmonicAnalysis.Sph
 open SymplecticTransfer AdelicSymplecticBasics WhittakerFunctionals LocalHarmonicAnalysis.GelfandKazhdan

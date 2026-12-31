@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.RankInduction.ArtinianLifting.Kernel
 import ArtinConjecture.SolubleLayers.SelmerGroups.Selmer.Reciprocity
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.KernelElementDescent
 open ArtinAllFields ArtinAllFields.Gal ArtinAllFields.Gal.Det ArtinAllFields.Gal.Pres TensorProduct ArtinAllFieldsProofs.BasePointObstruction ArtinAllFieldsProofs.LiftOfKilledObstruction

@@ -3,7 +3,6 @@ import ArtinConjecture.AllFieldsProofs.BaseChange.LefschetzFreeComplexes.Element
 import ArtinConjecture.AllFieldsProofs.BaseChange.LefschetzFreeComplexes.Reduction
 
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 

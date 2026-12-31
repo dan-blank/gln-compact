@@ -1,5 +1,4 @@
 import ZilberPink.Siegel.GaloisAction.Basic
-set_option autoImplicit false
 
 noncomputable section
 namespace SiegelZilberPink.ThetaGaloisAction

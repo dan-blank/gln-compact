@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.AdelicLevels.ResidualEigenform.Model.CoefficientSystem.Defs
 import ArtinConjecture.GaloisFields.RepresentationTheory.WeylModuleLattice.DominanceNormBound
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.ResidualEigenfunction.IntegralHighestWeightModel
 open scoped Matrix

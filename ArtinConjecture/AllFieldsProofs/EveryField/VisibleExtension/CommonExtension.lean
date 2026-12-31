@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.Companions.GlobalTwistDefs
 import ArtinConjecture.AllFields.EveryField.MainConjecture.Annihilation
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.CommonVisibleExtension
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.MC

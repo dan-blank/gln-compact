@@ -8,7 +8,6 @@ import Functoriality.SmallRank.Statements.BaseChangeAndInduction.ConverseTheorem
 section
 open NumberField Filter Matrix
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers
 open AutomorphicRepresentationsGL hiding WBC
@@ -74,9 +73,6 @@ end
 section
 open NumberField Filter IsDedekindDomain
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.deprecated false
 noncomputable section
 namespace SolubleTowers
 open AutomorphicRepresentationsGL hiding WBC IsCusp SCusp blk
@@ -206,9 +202,6 @@ end
 section
 open NumberField Filter IsDedekindDomain
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.deprecated false
 noncomputable section
 namespace SolubleTowers
 open AutomorphicRepresentationsGL hiding WBC IsCusp SCusp blk
@@ -362,9 +355,6 @@ end
 section
 open NumberField Filter IsDedekindDomain
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.deprecated false
 noncomputable section
 namespace SolubleTowers
 open AutomorphicRepresentationsGL hiding WBC IsCusp SCusp blk
@@ -502,7 +492,6 @@ end
 section
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers
 theorem e1 (T : AutomorphicTransferInputs) (I : AutomorphicTensorProduct.In) (m : ModelsInAlgClosure) (hP : PlaceDictionary₃) (hA : AIt) (hW : WXa) (hB : BCt) : E1 := by

@@ -2,8 +2,6 @@ import Results.Clauses.AbelianVarieties.Statements.HomomorphismSteps
 import Results.Clauses.AbelianVarieties.Representations.Eigenspaces
 import Results.Clauses.AbelianVarieties.TateModules.Centre
 
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace MainClauses.AbelianCuspForms

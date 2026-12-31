@@ -12,7 +12,6 @@ section
 open scoped Classical Matrix
 open CharactersWithLocalConditions AutomorphyLiftingStatement PolarisedDeformation.GreenbergWilesCohomology
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace FramedDeformation.GreenbergWiles₄.RootsOfUnityCharacter
 
@@ -88,7 +87,6 @@ section
 open scoped Classical Matrix
 open CharactersWithLocalConditions AutomorphyLiftingStatement PolarisedDeformation.GreenbergWilesCohomology FramedDeformation.GreenbergWiles₄.RootsOfUnityCharacter
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace FramedDeformation.GreenbergWiles₄.DualModulePairing
 
@@ -181,7 +179,6 @@ section
 open scoped Classical Matrix
 open CharactersWithLocalConditions AutomorphyLiftingStatement PolarisedDeformation.GreenbergWilesCohomology FramedDeformation.GreenbergWiles₄.RootsOfUnityCharacter FramedDeformation.GreenbergWiles₄.DualModulePairing
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace FramedDeformation.GreenbergWiles₄.PairingEquivariance
 
@@ -241,7 +238,6 @@ section
 open scoped NumberField Pointwise Classical Matrix
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory WeilDeligneTheory.F WeilDeligneTheory.A NumberField PolarisedDeformation.GreenbergWilesCohomology PolarisedDeformation.GreenbergWilesCohomology.SplittingFieldTranslation FramedDeformation.GreenbergWiles₄.RootsOfUnityCharacter FramedDeformation.GreenbergWiles₄.DualModulePairing FramedDeformation.GreenbergWiles₄.PairingEquivariance
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace FramedDeformation.GreenbergWiles₄.RootOfUnityTwist
 
@@ -277,7 +273,6 @@ section
 open scoped NumberField Pointwise Classical Matrix
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory NumberField PolarisedDeformation.GreenbergWilesCohomology PolarisedDeformation.GreenbergWilesCohomology.SplittingFieldTranslation FramedDeformation.GreenbergWiles₄.RootsOfUnityCharacter FramedDeformation.GreenbergWiles₄.DualModulePairing FramedDeformation.GreenbergWiles₄.PairingEquivariance FramedDeformation.GreenbergWiles₄.RootOfUnityTwist
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace FramedDeformation.GreenbergWiles₄.TorsionDualityFirstPart
 
@@ -331,7 +326,6 @@ open scoped NumberField Pointwise Classical Matrix
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory NumberField PolarisedDeformation.GreenbergWilesCohomology PolarisedDeformation.GreenbergWilesCohomology.SplittingFieldTranslation FramedDeformation.GreenbergWiles₄.RootsOfUnityCharacter FramedDeformation.GreenbergWiles₄.DualModulePairing FramedDeformation.GreenbergWiles₄.PairingEquivariance FramedDeformation.GreenbergWiles₄.RootOfUnityTwist
   FramedDeformation.GreenbergWiles₄.TorsionDualityFirstPart
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace FramedDeformation.GreenbergWiles₄.TorsionDualitySecondPart
 
@@ -702,13 +696,11 @@ theorem chiEx_of (hC : TameCharacterStatements.TameCharacterModPrimePow) (hS : T
 end FramedDeformation.GreenbergWiles₄.TameCharacterExistence
 end
 end
-section
 
 theorem FramedDeformation.GreenbergWiles₄.chiEx_holds (h1 : FramedDeformation.GreenbergWiles₄.TameCharacterStatements.TameCharacterModPrimePow) (h2 : FramedDeformation.GreenbergWiles₄.TameCharacterStatements.Stab) (h3 : FramedDeformation.GreenbergWiles₄.TameCharacterStatements.Inv)
     (h4 : FramedDeformation.GreenbergWiles₄.TameCharacterStatements.Tau) : FramedDeformation.GreenbergWiles₄.ChiEx :=
   FramedDeformation.GreenbergWiles₄.TameCharacterExistence.chiEx_of h1 h2 h3 h4
 
-end
 section
 
 open scoped NumberField Pointwise Classical Topology

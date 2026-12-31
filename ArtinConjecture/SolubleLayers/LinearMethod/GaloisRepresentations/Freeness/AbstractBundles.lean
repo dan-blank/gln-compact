@@ -1,5 +1,4 @@
 import ArtinConjecture.SolubleLayers.LinearMethod.GaloisRepresentations.Freeness.Nakayama
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinSoluble.L.Rep.Free
 open ArtinSoluble.R ArtinSoluble.R.Divides ArtinSoluble.R.Bundle Function Module Charts

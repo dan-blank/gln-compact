@@ -10,7 +10,6 @@ import Functoriality.Statements.AutomorphicForms.ModelComparison.FormalSumsMain
 import Functoriality.Statements.ArchimedeanParameters.ContinuousCharacters
 open NumberField IsDedekindDomain Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace AdmissibleClasses.P
 open AutomorphicRepresentationsGL hiding WBC

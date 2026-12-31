@@ -4,7 +4,6 @@ import Results.AllFields.ProperCorrespondences.TraceMap
 import Results.AllFields.ProperCorrespondences.PoincareDuality
 import Results.AllFields.ProperCorrespondences.InverseAndDirectImages
 
-set_option autoImplicit false
 
 noncomputable section
 

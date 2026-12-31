@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EveryField.LocalAtP.KuriharaDefs
 import ArtinConjecture.AllFieldsProofs.EveryField.TwistDerivativesAtP.GeometricallyIntegral
 import ArtinConjecture.AllFieldsProofs.EveryField.TwistDerivativesAtP.FiniteExtensionTensorDomain
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 namespace ArtinAllFieldsProofs.KuranishiAtP
 open TensorProduct ArtinAllFields.EF.MC ArtinAllFields.EF.LocalAtP
 

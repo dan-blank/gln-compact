@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EveryField.Analysis.LinearForm.Measures
 import ArtinConjecture.AllFields.EveryField.Analysis.Measure.Rules
 import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryRingTheorems
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Polynomial
 namespace ThetaMeasures.MeasureCoefficientBound.cval
@@ -18,7 +17,6 @@ variable {p N : ℕ} [Fact p.Prime] [Fact (7 ≤ p)] {𝔈 : Curve p} {K : PFiel
   {B : Type} [Ring B] [Algebra (NormalClosureIntegers K)[X] B] {P : Par N} {ρ : GL (Fin N) K → B} {Z : (G → Pole p (F.Idx N) → B) →ₗ[(NormalClosureIntegers K)[X]] Λ}
   {θ : E.𝔸 Λ} {z : Kˣ} {ω : Λ}
 
-set_option linter.unusedSectionVars false
 
 omit [IsAdicComplete (IsLocalRing.maximalIdeal Λ) Λ] in
 theorem weakLimit_mul_partial_sums {ι' : Type} {x : ι' → E.𝔸 Λ} {X : E.𝔸 Λ} (hw : HasAdicSumModPowers x X) (l : E.𝔸 Λ) :

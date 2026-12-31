@@ -4,7 +4,6 @@ import Motives.AbelianVarieties.ClassicalResults.AbelianVarieties.CanonicalLifts
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.AlgebraicGroupStructure.JacobianIdentityComponentGeometricallyConnected
 import Mathlib.AlgebraicGeometry.Morphisms.FlatDescent
 
-set_option autoImplicit false
 
 noncomputable section
 namespace AbelianMotives.ClassicalResults₂.NeronOggShafarevich₂

@@ -39,7 +39,6 @@ def Cone.of (R : Weak.Rows K G n F.sec) (g : G u) : Cone K F (n <| · + u) :=
 
 namespace Cone
 variable [F.IsWhole] (R : Cone K F n)
-set_option linter.unusedSectionVars false
 
 local instance {p : Prop} {V : Type} [AddCommGroup V] : AddCommGroup (p → V) := (Equiv.arrowCongr Equiv.plift.symm (.refl V)).addCommGroup
 

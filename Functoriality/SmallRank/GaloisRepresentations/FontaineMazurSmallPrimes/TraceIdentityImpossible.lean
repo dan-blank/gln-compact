@@ -8,7 +8,6 @@ section
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing NumberField
 open scoped Classical
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace DworkFamily.FontaineMazurCoprimeCase
 open DworkFamily.M DworkFamily.DworkMonodromyAllRanks DworkFamily.DworkMonodromyAllRanks.TwistedCountIntegralityAnyRank
@@ -70,7 +69,6 @@ section
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing NumberField
 open scoped Classical
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace DworkFamily.DworkTraceIdentitySmallPrimes
 open DworkFamily.M DworkFamily.DworkMonodromyAllRanks DworkFamily.DworkMonodromyAllRanks.TwistedCountIntegralityAnyRank DworkFamily.FontaineMazurCoprimeCase

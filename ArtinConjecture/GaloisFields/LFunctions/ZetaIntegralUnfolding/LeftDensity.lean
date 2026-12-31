@@ -145,7 +145,6 @@ lemma trace_term_left_equivariant (X : Setup K N) (g : GL (Fin N) K) (x x' : X.H
         ((∏ σ : X.Φ, ((g⁻¹).val.map σ.1).det ^ N) * (∏ σ : X.Φ, ((g⁻¹).val.map σ.1).det ^ (-(N : ℤ)))) := by ring
     _ = _ := by rw [hP, mul_one]
 
-set_option maxHeartbeats 800000 in
 lemma ker_act_left (hDA : DetAct) (X : Setup K N) (g : GL (Fin N) K) (x x' : X.H) (hx : x ∈ X.cone) (hx' : x' ∈ X.cone)
     (l : GL (Fin N) K) (α α' : X.H [⋀^Fin X.q']→L[ℝ] (X.δ → ℂ)) (β : X.H [⋀^Fin X.q]→L[ℝ] (X.δ → ℂ))
     (hα : ∀ v, α' (fun i => X.act g (v i)) = X.ρ true g *ᵥ α v) :

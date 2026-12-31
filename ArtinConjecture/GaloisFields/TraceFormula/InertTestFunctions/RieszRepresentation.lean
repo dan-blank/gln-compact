@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.Statements.UnramifiedComputations.RieszHypotheses
 import ArtinConjecture.GaloisFields.LFunctions.LocalFactors.GammaIsomorphismInvariance
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField MeasureTheory
 open scoped Classical ComplexConjugate
 noncomputable section

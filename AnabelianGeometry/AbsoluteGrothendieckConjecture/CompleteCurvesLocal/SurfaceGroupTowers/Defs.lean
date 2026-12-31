@@ -1,6 +1,5 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocal.SurfaceGroupTowers.Notation
 
-section
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.L0
 noncomputable section
@@ -149,9 +148,7 @@ def ExistsFullTower : Prop := ∀ (X : Base p) (A : Arith X), (∃ T : Pre A, T.
 
 end
 end AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers
-end
 
-section
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.L0
 noncomputable section
@@ -203,4 +200,3 @@ def ConjugationStatement : Prop := ∀ (X : Base p) (A : Arith X) (T : Pre A) (f
 
 end
 end AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers
-end

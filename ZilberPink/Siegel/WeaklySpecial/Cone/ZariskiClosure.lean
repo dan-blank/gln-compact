@@ -9,7 +9,6 @@ import ZilberPink.Siegel.WeaklySpecial.ConeIrreducible
 import ZilberPink.Siegel.WeaklySpecial.ConeImmersion
 import ZilberPink.Siegel.WeaklySpecial.Properness
 
-set_option autoImplicit false
 noncomputable section
 namespace SiegelZilberPink.FillCriterion
 open Matrix Complex MvPolynomial Filter Topology

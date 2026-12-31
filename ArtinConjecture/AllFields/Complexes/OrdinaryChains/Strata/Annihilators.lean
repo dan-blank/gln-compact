@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.Chains.AcyclicCarriers
 import ArtinConjecture.AllFields.Chains.CapProduct
 import ArtinConjecture.AllFields.Chains.Homotopy
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped Classical
 open Function
 namespace ArtinAllFields.Cx.FlagStrata

@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.PatchedComplexes.BruhatCochains.SimpleRoot
 import ArtinConjecture.AllFields.PatchedComplexes.BruhatCochains.Naturality
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped Topology Classical Pointwise TensorProduct
 namespace ArtinAllFields.Cx.BruhatCochains
 open Filter Ch Lc

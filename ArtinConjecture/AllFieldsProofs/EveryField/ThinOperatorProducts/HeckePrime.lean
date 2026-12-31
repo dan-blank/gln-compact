@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.Compressions.FlatRibbon
 import ArtinConjecture.AllFieldsProofs.EveryField.RibbonSmoothness.UniversalSolutionMap
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFields.EF.Rat
 open ArtinSoluble ArtinSoluble.CA Gal RankInduction₂ LocalAtP Filter IsLocalRing

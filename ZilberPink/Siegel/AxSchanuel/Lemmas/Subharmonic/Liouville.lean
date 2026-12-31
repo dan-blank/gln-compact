@@ -1,6 +1,5 @@
 import Mathlib
 import ZilberPink.Siegel.AxSchanuel.Statements.Part01
-set_option autoImplicit false
 noncomputable section
 open Matrix Complex Filter Topology Metric
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra

@@ -1,10 +1,8 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.IsCurveOver
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.PlaceEvaluation
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicCurve_Place_exists_finset_forall_exists_localParam_eq_complex
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -254,7 +252,6 @@ theorem sum_support_eq_zero [IsAlgClosed K] [IsCurveOver K F] (D : Divisor K F)
 
 end Preliminaries₂
 
-section Elementary
 
 theorem exists_pos_forall_le {ι : Type*} (s : Finset ι) (p : ι → ℝ) (hp : ∀ i ∈ s, 0 < p i) :
     ∃ δ : ℝ, 0 < δ ∧ ∀ i ∈ s, δ ≤ p i := by
@@ -268,9 +265,7 @@ theorem exists_pos_forall_le {ι : Type*} (s : Finset ι) (p : ι → ℝ) (hp :
     · exact min_le_right _ _
     · exact (min_le_left _ _).trans (hδs i hi)
 
-end Elementary
 
-section Analytic
 
 theorem exists_analyticAt_pow_eq {h : ℂ → ℂ} (hh : AnalyticAt ℂ h 0) (h0 : h 0 ≠ 0) {e : ℕ}
     (he : 0 < e) :
@@ -382,7 +377,6 @@ theorem exists_finset_preimages_of_meromorphicOrderAt_eq {G : ℂ → ℂ} (hG :
       exact ha0 this.symm
     rw [(hball (σ b) (hσ b hb)).2 hσ0, hψσ b hb, hBmem b hb]
 
-end Analytic
 
 section Family
 
@@ -829,7 +823,6 @@ end Family
 
 end AlgebraicCurve.Place.FiniteCover
 
-set_option linter.unusedVariables false in
 open AlgebraicCurve.Place.FiniteCover in
 
 theorem solution
@@ -850,7 +843,6 @@ theorem solution
 end
 end S_AlgebraicCurve_Place_exists_finset_forall_exists_localParam_eq_complex
 end FermatProofs
-end
 section
 
 open AlgebraicCurve

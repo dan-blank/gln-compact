@@ -192,7 +192,6 @@ theorem int_all : SkInt := by
 end DeRhamReciprocity.MonodromyResidualImage.TorusJacobiSums.JacobiSumIntegrality
 end
 end
-section
 
 namespace DeRhamReciprocity.MonodromyResidualImage.TorusJacobiSums
 
@@ -202,4 +201,3 @@ theorem skInt_holds : SkInt := JacobiSumIntegrality.int_all
 
 end DeRhamReciprocity.MonodromyResidualImage.TorusJacobiSums
 
-end

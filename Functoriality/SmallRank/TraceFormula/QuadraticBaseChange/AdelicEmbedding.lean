@@ -6,8 +6,6 @@ open MeasureTheory Filter Matrix Polynomial NumberField
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA RP CP rationalToAdelicGL₄ scA aI)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.M.QuadraticAdelicEmbedding
 open UnitaryWhittaker.R.CMAdelicEmbedding (centralizerProductEquiv proper_prodMap continuous_hasCompactSupport_prod_mul oi2 twistedOrbitalIntegral_four_factors sep_scal central_zpow_archimedean_commute a_inf centralizer_mul_central₂ subgroup_pred_of_eq twisted_fixed_of_four_components ex_place scal_val hasse')
@@ -90,9 +88,6 @@ open MeasureTheory Filter Matrix Polynomial NumberField
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA RP CP rationalToAdelicGL₄ scA aI)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryWhittaker.M.QuadraticAdelicEmbedding
 open UnitaryWhittaker.R.CMAdelicEmbedding (centralizerProductEquiv proper_prodMap continuous_hasCompactSupport_prod_mul oi2 twistedOrbitalIntegral_four_factors sep_scal central_zpow_archimedean_commute a_inf centralizer_mul_central₂ subgroup_pred_of_eq twisted_fixed_of_four_components ex_place scal_val hasse')
@@ -224,9 +219,6 @@ open MeasureTheory Filter Matrix Polynomial NumberField
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA RP CP rationalToAdelicGL₄ scA aI)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryWhittaker.M.QuadraticAdelicEmbedding
 open UnitaryWhittaker.R.CMAdelicEmbedding (centralizerProductEquiv proper_prodMap continuous_hasCompactSupport_prod_mul oi2 twistedOrbitalIntegral_four_factors sep_scal central_zpow_archimedean_commute a_inf centralizer_mul_central₂ subgroup_pred_of_eq twisted_fixed_of_four_components ex_place scal_val hasse')
@@ -402,9 +394,6 @@ open MeasureTheory Filter Matrix Polynomial NumberField
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA RP CP rationalToAdelicGL₄ scA aI)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryWhittaker.M.QuadraticAdelicEmbedding
 open UnitaryWhittaker.R.CMAdelicEmbedding (centralizerProductEquiv proper_prodMap continuous_hasCompactSupport_prod_mul oi2 twistedOrbitalIntegral_four_factors sep_scal central_zpow_archimedean_commute a_inf centralizer_mul_central₂ subgroup_pred_of_eq twisted_fixed_of_four_components ex_place scal_val hasse')
@@ -537,9 +526,6 @@ open MeasureTheory Filter Matrix Polynomial NumberField
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA RP CP rationalToAdelicGL₄ scA aI)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryWhittaker.M.QuadraticAdelicEmbedding
 open UnitaryWhittaker.R.CMAdelicEmbedding (centralizerProductEquiv proper_prodMap continuous_hasCompactSupport_prod_mul oi2 twistedOrbitalIntegral_four_factors sep_scal central_zpow_archimedean_commute a_inf centralizer_mul_central₂ subgroup_pred_of_eq twisted_fixed_of_four_components ex_place scal_val hasse')
@@ -623,9 +609,6 @@ open MeasureTheory Filter Matrix Polynomial NumberField
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA RP CP rationalToAdelicGL₄ scA aI)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryWhittaker.M.QuadraticAdelicEmbedding
 open UnitaryWhittaker.R.CMAdelicEmbedding (centralizerProductEquiv proper_prodMap continuous_hasCompactSupport_prod_mul oi2 twistedOrbitalIntegral_four_factors sep_scal central_zpow_archimedean_commute a_inf centralizer_mul_central₂ subgroup_pred_of_eq twisted_fixed_of_four_components ex_place scal_val hasse')
@@ -742,9 +725,6 @@ open MeasureTheory Filter Matrix Polynomial NumberField
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA RP CP rationalToAdelicGL₄ scA aI)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryWhittaker.M.QuadraticAdelicEmbedding
 open UnitaryWhittaker.R.CMAdelicEmbedding (centralizerProductEquiv proper_prodMap continuous_hasCompactSupport_prod_mul oi2 twistedOrbitalIntegral_four_factors sep_scal central_zpow_archimedean_commute a_inf centralizer_mul_central₂ subgroup_pred_of_eq twisted_fixed_of_four_components ex_place scal_val hasse')
@@ -896,9 +876,6 @@ open MeasureTheory Filter Matrix Polynomial NumberField
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA RP CP rationalToAdelicGL₄ scA aI)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryWhittaker.M.QuadraticAdelicEmbedding
 open UnitaryWhittaker.R.CMAdelicEmbedding (centralizerProductEquiv proper_prodMap continuous_hasCompactSupport_prod_mul oi2 twistedOrbitalIntegral_four_factors sep_scal central_zpow_archimedean_commute a_inf centralizer_mul_central₂ subgroup_pred_of_eq twisted_fixed_of_four_components ex_place scal_val hasse')

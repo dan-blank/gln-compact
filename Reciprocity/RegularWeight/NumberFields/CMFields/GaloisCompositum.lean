@@ -8,7 +8,6 @@ section
 open scoped Pointwise
 open CharactersWithLocalConditions
 
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace FramedDeformation.FiniteGaloisCompositum
@@ -60,7 +59,6 @@ open IwahoriModel (Rank)
 open FramedDeformation (TaylorWilesPrimes GlobalLiftingData OPt BlockMatrix₃)
 open ChangeOfWeight.PatchingLocalRings
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace ChangeOfWeight.GenericElementStatements₂
 
@@ -119,7 +117,6 @@ open IwahoriModel (Rank)
 open FramedDeformation (TaylorWilesPrimes GlobalLiftingData OPt BlockMatrix₃)
 open ChangeOfWeight.PatchingLocalRings
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace FramedDeformation.GenericStepElement
 
@@ -240,8 +237,6 @@ theorem genericStepElementExists_holds₂ : ChangeOfWeight.GenericElementStateme
 end FramedDeformation.GenericStepElement
 end
 end
-section
 
 theorem ChangeOfWeight.GenericElementStatements₂.genericStepElementExists_holds : ChangeOfWeight.GenericElementStatements₂.GenericStepElementExists := FramedDeformation.GenericStepElement.genericStepElementExists_holds₂
 
-end

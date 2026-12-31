@@ -4,7 +4,6 @@ import ArtinConjecture.AllFieldsProofs.LFunctions.KatzMeasureExistence.SigmaBarA
 import ArtinConjecture.AllFieldsProofs.LFunctions.KatzMeasureRankOne.UniquenessSigma
 import ArtinConjecture.AllFieldsProofs.LFunctions.KatzMeasureRankOne.UniquenessSigmaBar
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 theorem ArtinAllFieldsProofs.C.KatzMeasureRankOne.twist_holds : ArtinAllFieldsProofs.C.KatzMeasureRankOne.Twist :=
   ArtinAllFieldsLemmas.KatzMeasureTwistPullback.twist_of ArtinAllFieldsProofs.C.KatzMeasureRankOne.isKatzAtPrimesOverP_holds ArtinAllFieldsProofs.C.KatzMeasureRankOne.katzPT_holds ArtinAllFieldsProofs.C.KatzMeasureRankOne.uniqueF_holds ArtinAllFieldsProofs.C.KatzMeasureRankOne.uniqueT_holds

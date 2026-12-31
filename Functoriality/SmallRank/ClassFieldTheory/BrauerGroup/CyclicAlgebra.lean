@@ -122,7 +122,6 @@ end
 section
 open scoped TensorProduct
 open Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.ConjugationCharts
 theorem comm_poly {F : Type} [Field F] {n : ℕ} (hn : 0 < n) {G X : Matrix (Fin n) (Fin n) F} (hG : G.charpoly.Separable)

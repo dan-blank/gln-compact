@@ -2,7 +2,6 @@ import Reciprocity.LocalLanglands.Conjugates.Propositions
 import Functoriality.SmallRank.PadicGroups.LocalLanglands.InducedEmbeddings
 import Functoriality.SmallRank.Adeles.AdelicGroups.LocalField
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open PiTensorProduct

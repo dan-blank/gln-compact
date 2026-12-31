@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.TraceFormula.OrbitalFactorisation.CayleyIntegrals
 set_option autoImplicit false
 set_option maxHeartbeats 800000
-set_option linter.unusedSectionVars false
 open NumberField MeasureTheory Matrix IsDedekindDomain Topology Filter
 open scoped Classical ComplexConjugate
 noncomputable section

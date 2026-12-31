@@ -6,7 +6,6 @@ import Motives.AbelianVarieties.Shtukas.Basic.AlmostAll
 import Motives.AbelianVarieties.Shtukas.Basic.Places
 import Motives.AbelianVarieties.Shtukas.State.Defs
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ShtukaTheory.Abelian.Vectors
 open Filter TensorProduct Theta Matrix

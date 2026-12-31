@@ -1,6 +1,5 @@
 import AnabelianGeometry.TeichmullerForms.Transfer.DivisionStatement
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Forms.Transfer
 open MeasureTheory

@@ -577,7 +577,6 @@ theorem spec0G (p : MoretBaillyTheory.PlaceOverPoint₂ (0 : Qb)) :
 end DworkFamily.G.DworkGenericSpecialisation
 end
 end
-section
 noncomputable section
 namespace DworkFamily.G
 namespace T
@@ -587,7 +586,6 @@ def ResidualActionFinitelyDetermined (l : ℕ) [Fact l.Prime] {M : ℕ} (hM : 1 
     DworkFamily.ScalesParameterByRootOfUnity (M + 1) n u h → (∀ y ∈ S, g y = h y) → residualMonodromy hM l j n u g = residualMonodromy hM l j n u h
 end T
 end DworkFamily.G
-end
 end
 section
 open CategoryTheory Limits AlgebraicGeometry MvPolynomial EtaleCohomologyTheory.CoefficientVectorLinearForm CharactersWithLocalConditions AutomorphyLiftingStatement EtaleCohomologyTheory

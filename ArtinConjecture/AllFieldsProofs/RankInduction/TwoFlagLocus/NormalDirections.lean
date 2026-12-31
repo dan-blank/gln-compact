@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFields.EveryField.RankInduction.SmoothMaps
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 namespace ArtinAllFieldsProofs.TwoFlagLocus.L

@@ -10,7 +10,6 @@ section
 open ChangeOfWeight Filter CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace TripleExactSequence
@@ -73,7 +72,6 @@ section
 open ChangeOfWeight Filter CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace TowerModuleExactSequence
@@ -213,7 +211,6 @@ end Classicality
 
 end
 end
-section
 
 namespace Classicality
 
@@ -227,13 +224,11 @@ theorem extEx_holds : T.ExtEx := fun O A Γ _ _ _ _ U R₀ _ _ 𝒳₀ I h0 hI =
 
 end Classicality
 
-end
 section
 
 open ChangeOfWeight Filter CategoryTheory MvPolynomial
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace DepthPiecesDefs
@@ -410,7 +405,6 @@ section
 open ChangeOfWeight Filter MvPolynomial
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace PieceKillingDefs

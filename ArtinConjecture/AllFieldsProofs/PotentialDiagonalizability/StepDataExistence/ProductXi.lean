@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.PotentialDiagonalizability.StepDataExistence.ThetaKernel
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.SpecialFibreStepConstruction
 open PadicHodge BreuilKisin BreuilKisin.PowerSeriesFiltrations PadicHodge.O ArtinAllFieldsProofs.PotentialDiagonalisability

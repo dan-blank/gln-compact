@@ -5,7 +5,6 @@ import ArtinConjecture.GaloisFields.LocalFields.Completions.LocalDegree
 import Reciprocity.RegularWeight.GaloisRepresentations.LocalGlobal.WeilDeligneTwists
 set_option autoImplicit false
 set_option maxHeartbeats 800000
-set_option linter.style.haveILetI false
 open NumberField IsDedekindDomain
 open scoped Classical Pointwise
 noncomputable section

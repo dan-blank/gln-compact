@@ -7,8 +7,6 @@ import Functoriality.SmallRank.LFunctions.Unfolding.CosetRepresentatives
 import Functoriality.SmallRank.AutomorphicForms.GenuineSections.FinitenessAndBounds
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace SymplecticTransfer.GlobalIntertwining
 open AdelicSymplecticBasics
@@ -44,8 +42,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace SymplecticTransfer.GlobalIntertwining
 open AdelicSymplecticBasics
@@ -96,8 +92,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace SymplecticTransfer.GlobalIntertwining
 open AdelicSymplecticBasics

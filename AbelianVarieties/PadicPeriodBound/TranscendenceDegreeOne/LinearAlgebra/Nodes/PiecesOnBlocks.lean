@@ -11,7 +11,6 @@ namespace TranscendenceDegreeOne.E.NodeJetData
 open AbcFoundations HCone HeightLimitLattices PeriodBoundConeSystems JetModuleSystems JetModuleSystems.S Classical MvPolynomial Module Vl
 open MumfordTateTateForms.N (mx)
 open JetModuleSystems.UltrafilterModuleSystem (sM bM quasiInvertible_shiftMatrix quasiInvertible_blockFamily)
-set_option linter.unusedSectionVars false
 attribute [-instance] CStarMatrix.instHMulOfFintypeOfMulOfAddCommMonoid
 section
 variable {k V : Type} [CommRing k] [Fintype V] [DecidableEq V]

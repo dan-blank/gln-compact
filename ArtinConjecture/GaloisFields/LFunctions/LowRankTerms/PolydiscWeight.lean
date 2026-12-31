@@ -3,7 +3,6 @@ import ForMathlib.Compatibility.MemLp
 import ArtinConjecture.GaloisFields.Statements.ConverseTheorem.TestPolynomialMeanBound
 import ArtinConjecture.GaloisFields.LFunctions.RankinSelbergBounds.PoleFactor
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField Filter Topology Complex MeasureTheory
 open scoped Classical
 noncomputable section

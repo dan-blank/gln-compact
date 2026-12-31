@@ -975,7 +975,6 @@ theorem symmetricPowerTransfer_of (hW : AutomorphicTransferInputs₂) (hG : BrG)
 end DeRhamReciprocity.F.SymmetricPowerTransfer
 end
 end
-section
 
 noncomputable section
 namespace DeRhamReciprocity.F.InductionSymmetricAssembly
@@ -985,7 +984,6 @@ theorem inductionSymmetricPowerTransfer_of (hU : InducedUnramifiedAlmostEverywhe
   ⟨DeRhamReciprocity.F.AutomorphicInductionTransfer.inductionTransfer_of hW hG hA hAP hU hP, DeRhamReciprocity.F.SymmetricPowerTransfer.symmetricPowerTransfer_of hW hG hA hC⟩
 
 end DeRhamReciprocity.F.InductionSymmetricAssembly
-end
 end
 section
 
@@ -1316,7 +1314,6 @@ theorem inducedTracePolarised₂ : InducedTracePolarised := by
 end DeRhamReciprocity.F.InductionSymmetricPowerStatements.InducedPolarisation
 end
 end
-section
 
 namespace DeRhamReciprocity.F.InductionSymmetricPowerStatements
 
@@ -1324,7 +1321,6 @@ theorem inducedTracePolarised_holds : InducedTracePolarised := InducedPolarisati
 
 end DeRhamReciprocity.F.InductionSymmetricPowerStatements
 
-end
 section
 
 open scoped Matrix Pointwise Classical

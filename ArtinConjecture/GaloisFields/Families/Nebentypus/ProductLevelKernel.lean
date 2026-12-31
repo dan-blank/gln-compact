@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.Families.Nebentypus.FinitePartCharacter
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 open NumberField IsDedekindDomain Topology Filter
 open scoped Classical
 noncomputable section

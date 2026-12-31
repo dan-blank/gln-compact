@@ -103,7 +103,6 @@ end bc
 end ArtinGaloisProofs.FiniteModelCoefficientChange.OperatorBaseChange
 
 
-set_option autoImplicit false
 open CategoryTheory Matrix NumberField TensorProduct
 open scoped Classical
 noncomputable section
@@ -173,7 +172,6 @@ theorem sep (W0 : BasicWeightData D) (hfree : Module.Free c.O (DescendedBasicLat
 
 end quot
 
-section unit
 theorem not_dvd_Rn {w : RamanujanSelberg.Pl D.K} (hw : D.LiesAbovePlaceSet₂ (D.AuxiliaryPlaceSet₂ n) w) : ¬ B.p ∣ Ideal.absNorm w.asIdeal := by
   intro hd
   have hpp : B.p.Prime := Fact.out
@@ -202,7 +200,6 @@ theorem norm_unit (f : LevelWeightDiamondAlgebra D c n →+* Ql B.p) (hU : ∀ a
   apply hU
   rw [SubringClass.coe_natCast, ← map_natCast (algebraMap ℚ_[B.p] (Ql B.p)), PadicAlgCl.norm_extends]
   exact Padic.norm_natCast_eq_one_iff.2 ((Nat.Prime.coprime_iff_not_dvd Fact.out).2 (not_dvd_Rn hw))
-end unit
 
 section tw
 variable (W0 : BasicWeightData D) (f : LevelWeightDiamondAlgebra D c n →+* Ql B.p) (I : ℕ → Ideal f.range)

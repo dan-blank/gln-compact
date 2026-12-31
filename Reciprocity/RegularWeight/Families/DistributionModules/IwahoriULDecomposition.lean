@@ -1,6 +1,5 @@
 import Reciprocity.RegularWeight.LinearAlgebra.LUDecomposition.IwahoriLocalRing
 import Reciprocity.RegularWeight.Families.DistributionModules.TorusConjugation
-section
 
 noncomputable section
 namespace PhiModuleTheory.IwahoriULDecomposition
@@ -64,8 +63,6 @@ end
 
 end PhiModuleTheory.IwahoriULDecomposition
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.CoordinateTermCoefficients
@@ -143,8 +140,6 @@ theorem clsInit (ϖ : O) {s : ℕ} (hs : 1 ≤ s) {b₀ : Matrix (Fin m) (Fin m)
 
 end PhiModuleTheory.CoordinateTermCoefficients
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.IwahoriCoordinateMatrix
@@ -176,5 +171,4 @@ namespace ChangeOfWeight
 theorem claimMatHolds : ChangeOfWeight.T.ClaimMat := PhiModuleTheory.IwahoriCoordinateMatrix.claimMat
 
 end ChangeOfWeight
-end
 end

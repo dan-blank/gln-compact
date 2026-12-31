@@ -6,7 +6,6 @@ import ArtinConjecture.GaloisFields.HeckeAlgebras.SatakeData.NewtonUniqueness
 import ArtinConjecture.GaloisFields.LFunctions.EpsilonGammaBounds.EpsilonIndependence
 import ArtinConjecture.GaloisFields.AutomorphicForms.GaloisBaseChange.RankOfTwist
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open NumberField MeasureTheory
 open scoped Classical ComplexConjugate
 noncomputable section

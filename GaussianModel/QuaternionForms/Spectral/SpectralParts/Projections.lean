@@ -81,7 +81,6 @@ namespace Act
 section
 variable [VComplete E]
 
-set_option linter.unusedSectionVars false in
 theorem exists_part (m : MeasurableSet V) (p : ρ ⫫ z) : ∃ ρ' ρ'', ρ.IsSummandQuotient ρ' ρ'' ∧ ρ'.measure = ρ.measure.restrict V ∧
     ρ''.measure = ρ.measure.restrict Vᶜ ∧ ρ.proj V * ρ' 1 = ρ' 1 ∧ ρ' 1 * ρ.proj V = ρ.proj V ∧ ρ' ⫫ z ∧ ρ'' ⫫ z := by
   obtain ⟨ρ', ρ'', d, h, k⟩ := exists_exact ρ m

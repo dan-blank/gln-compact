@@ -2,7 +2,6 @@ import Results.Clauses.LFunctions.SerreFactors.Steps
 import Reciprocity.AllWeights.PadicHodgeTheory.LocalGlobalCompatibility.HodgeTateWeights
 import Functoriality.SmallRank.ClassFieldTheory.Reciprocity.Main
 
-set_option autoImplicit false
 
 open NumberField IsDedekindDomain Matrix
 

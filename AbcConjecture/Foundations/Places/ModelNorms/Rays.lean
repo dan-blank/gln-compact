@@ -13,7 +13,6 @@ noncomputable section
 namespace AbcFoundations
 open HCone Hadamard
 set_option warn.classDefReducibility false
-set_option linter.unusedSectionVars false
 universe u
 
 variable {N : Type} [Alphabet N] [DecidableEq N] {Q : LeveledPartitionParty N → Prop} {J f : SysFun N} {Δ : ℕ → SysFun N}
@@ -55,7 +54,6 @@ theorem antitone_ray (hx : Q x) : Antitone (R.ray x) := fun β β' h => by
   rintro _ ⟨t, rfl⟩
   exact (R.ray_le hQ hf hp hx β' t).trans (inf_le_inf_left _ (Closed.uniformizerPow_anti
     (mul_le_mul_of_nonneg_left h (Real.exp_pos t).le) (R.mem _ (hQ.scale hx (Real.exp_pos t)))))
-set_option linter.unusedVariables false in
 theorem ray_scale (hx : Q x) {ξ : ℝ} (hξ : 0 < ξ) (β : ℝ) : R.ray (x.scale ξ) (ξ * β) = R.ray x β := by
   have e : R.rayAt (x.scale ξ) (ξ * β) = R.rayAt x β ∘ fun t => t + Real.log ξ := by
     funext t
@@ -102,7 +100,6 @@ private theorem tendsto_ell_span {ρ κ : Type} [Fintype ρ] [Fintype κ] (v : M
   Closed.tendsto_ell (Closed.span_mem_C v fun i => R.ray_mem hQ hf hp (hy i) _)
     (fun t => Finset.sup_mono_fun fun i _ => PP.Sub.col_mono _ (R.ray_le hQ hf hp (hy i) _ t))
     (Closed.near_span v fun i => R.near_ray hQ hf hp (hy i) _ φ)
-set_option linter.unusedVariables false in
 theorem ell_span_congr {κ₀ : Type} (x x' : κ₀ → LeveledPartitionParty N) (hx : ∀ a, Q (x a)) (hx' : ∀ a, Q (x' a))
     (z : ∃ a, x a = LeveledPartitionParty.zero ∧ x' a = LeveledPartitionParty.zero) (c : ℝ) (hc : 0 < c)
     (e : ∀ {ρ κ : Type} [Fintype ρ] [DecidableEq ρ] [Fintype κ] (v : Matrix ρ κ ℤ) (a : κ → κ₀) (ξ β : κ → ℝ),

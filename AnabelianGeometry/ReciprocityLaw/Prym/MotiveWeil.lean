@@ -3,7 +3,6 @@ import AnabelianGeometry.ReciprocityLaw.Prym.MotiveFrobenius
 import AnabelianGeometry.ReciprocityLaw.Motives.WeilTrace
 import AnabelianGeometry.ReciprocityLaw.GoodReduction.Composition
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Prym.Motive

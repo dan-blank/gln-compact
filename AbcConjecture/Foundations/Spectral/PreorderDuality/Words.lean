@@ -10,7 +10,6 @@ namespace AbcFoundations.OrderDual
 
 open ModOne
 
-set_option linter.unusedSectionVars false
 
 variable {V : Type} {X Y X' Y' : V → Type} [Fintype V] [DecidableEq V] [∀ v, Fintype (X v)] [∀ v, Fintype (Y v)]
   [∀ v, Fintype (X' v)] [∀ v, Fintype (Y' v)]

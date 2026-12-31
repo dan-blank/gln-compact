@@ -157,7 +157,6 @@ end DworkFamily.DworkTraceIdentitySmallPrimes
 
 end
 end
-section
 
 namespace DworkFamily.DworkTraceIdentitySmallPrimes
 
@@ -167,7 +166,6 @@ theorem dworkMonodromyCaseOneTrivialInertia_of (tr : TrIdX0) (kx : KillX0) : Dwo
   exact kx N n u p j J θ e B hpar hp hd2 he hid
 
 end DworkFamily.DworkTraceIdentitySmallPrimes
-end
 section
 
 open scoped Matrix Pointwise Classical commutatorElement

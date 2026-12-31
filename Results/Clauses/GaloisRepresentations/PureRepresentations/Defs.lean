@@ -1,7 +1,6 @@
 import Results.Clauses.GaloisRepresentations.IsobaricSums.Defs
 import Reciprocity.AllWeights.PadicHodgeTheory.LocalGlobalCompatibility.TateTwistDefs
 
-set_option autoImplicit false
 
 open NumberField IsDedekindDomain Matrix Filter
 

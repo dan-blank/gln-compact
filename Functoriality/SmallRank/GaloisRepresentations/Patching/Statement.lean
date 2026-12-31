@@ -15,7 +15,6 @@ open UnitaryLift (cP)
 open AutomorphicRepresentationsGL (Cusp CycExt)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula
 def QuadraticPatching : Prop := ∀ (k : Fld) [NumberField k] (p : ℕ) [Fact p.Prime] (ι : Ql p ≃+* ℂ) (N : ℕ) (H : Ideal Zb → ℂ[X])
@@ -82,7 +81,6 @@ open UnitaryLift (cP)
 open AutomorphicRepresentationsGL (Cusp CycExt)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula
 namespace GaloisPatchingCM
@@ -205,7 +203,6 @@ open UnitaryLift (cP)
 open AutomorphicRepresentationsGL (Cusp CycExt)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula
 namespace GaloisPatchingCM
@@ -343,7 +340,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (Cusp CycExt)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula
 def ImaginaryQuadraticSteps : Prop := ∀ (k : Fld) [NumberField k] [IsTotallyReal k] (R T : Finset ℕ) (X : Fld), FiniteDimensional ℚ X → GalOver k X →
@@ -367,7 +363,6 @@ open UnitaryLift (cP)
 open AutomorphicRepresentationsGL (Cusp CycExt)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula
 namespace GaloisPatchingTotallyReal
@@ -477,8 +472,6 @@ open scoped NumberField Matrix Classical
 open NumberField Polynomial Filter
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceFormula
 namespace GaloisRepBaseChangeInduction
@@ -520,7 +513,6 @@ end
 section
 open scoped Matrix Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory AutomorphicRepresentationsGL AutomorphicRepresentationsGL.GaloisRepresentationBasics UnitarySimilitudeShimura.FromSplitPrimes
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula
 namespace GaloisRepresentationPatching
@@ -630,8 +622,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceFormula.ConjugateSelfDualSatake
 open UnitarySimilitudeShimura UnitarySimilitudeShimura.FromSplitPrimes UnitarySimilitudeShimura.Cg
@@ -723,8 +713,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceFormula.ConjugateSelfDualSatake
 open UnitarySimilitudeShimura UnitarySimilitudeShimura.FromSplitPrimes UnitarySimilitudeShimura.Cg
@@ -785,8 +773,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceFormula.ConjugateSelfDualSatake
 open UnitarySimilitudeShimura UnitarySimilitudeShimura.FromSplitPrimes UnitarySimilitudeShimura.Cg UnitarySimilitudeShimura.SemisimpleMatrixFamilies

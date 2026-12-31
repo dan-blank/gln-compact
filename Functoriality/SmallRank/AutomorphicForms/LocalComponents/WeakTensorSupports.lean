@@ -766,7 +766,6 @@ theorem lg4 (S : da.Sp) (hL : AutomorphicTensorProduct.GammaComparisonOfEqualSat
 end PolarisedDeformation.kd2
 end
 end
-section
 noncomputable section
 namespace PolarisedDeformation
 
@@ -777,5 +776,4 @@ theorem K.lg (S : da.Sp) (hL : AutomorphicTensorProduct.GammaComparisonOfEqualSa
     fun e ϑ e' ϑ' c cm T1 T2 => kd2.lg4 S hL hC hD hK uπ uπ' uA W c cm T1 T2⟩
 
 end PolarisedDeformation
-end
 end

@@ -2,7 +2,6 @@ import Results.AllFields.Lifts.Reduction
 import Results.Clauses.NumberFields.ReciprocityModels.Main
 import Results.Clauses.AutomorphicForms.Functoriality.Main
 
-set_option autoImplicit false
 
 open NumberField Filter Matrix Complex
 

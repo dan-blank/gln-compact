@@ -1,5 +1,4 @@
 import ZilberPink.Siegel.HeightBound.HodgeTensors.HolomorphicEquation
-set_option autoImplicit false
 noncomputable section
 namespace SiegelZilberPink.SiegelHeightBound.HodgeTensorEquation
 open Matrix Complex Filter Topology Metric

@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.BaseCases.Symmetry.Zeros
 import AnabelianGeometry.ProPReciprocityLaw.BaseCases.Symmetry.Matrices
 import AnabelianGeometry.ProPReciprocityLaw.BaseCases.Symmetry.Graded
 
-set_option autoImplicit false
 
 open scoped MatrixGroups ModularForm Topology
 open UpperHalfPlane hiding I

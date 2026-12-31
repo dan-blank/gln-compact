@@ -272,7 +272,6 @@ noncomputable section
 namespace NearbyCycles
 open IntegralModel₂ MiddleDegreeVanishing
 namespace BasicOpenConstants
-set_option linter.unusedSectionVars false
 variable {O K : Type} [CommRing O] [Field K] [Algebra O K] [Trait O K] {Λ : Type} [CommRing Λ]
 
 theorem appLE_comp' {X Y Z : SmallScheme₂} (f : X ⟶ Y) (g : Y ⟶ Z) (U V W e₁ e₂) (s : Γ(Z, U)) :
@@ -412,7 +411,6 @@ noncomputable section
 namespace NearbyCycles
 open IntegralModel₂ MiddleDegreeVanishing BasicOpenConstants
 namespace RegularDivisibilityCut
-set_option linter.unusedSectionVars false
 variable {O K : Type} [CommRing O] [Field K] [Algebra O K] [Trait O K] {Λ : Type} [CommRing Λ]
 
 theorem isLeftRegular_const_of_flat (K : Type) [Field K] [Algebra O K] [Trait O K] {T : SmallScheme₂} (F : T ⟶ Sp O) [Flat F] (W₁ : T.Opens)
@@ -524,7 +522,6 @@ noncomputable section
 namespace NearbyCycles
 open IntegralModel₂ MiddleDegreeVanishing BasicOpenConstants RegularDivisibilityCut
 namespace PushforwardComparisonArrow
-set_option linter.unusedSectionVars false
 variable {Λ : Type} [CommRing Λ]
 
 theorem traitValuation_nonneg {O : Type} [CommRing O] (ν : TraitValuation O) [Nontrivial O] (a : O) (ha : a ≠ 0) : 0 ≤ ν.v a := by

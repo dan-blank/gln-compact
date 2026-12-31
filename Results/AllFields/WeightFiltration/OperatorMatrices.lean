@@ -2,7 +2,6 @@ import Results.AllFields.WeightFiltration.Defs
 import Results.Clauses.GaloisRepresentations.PureRepresentations.Steps
 import Results.Clauses.AutomorphicForms.IsobaricReciprocity.Steps
 
-set_option autoImplicit false
 
 noncomputable section
 

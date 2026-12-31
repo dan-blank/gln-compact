@@ -2,8 +2,6 @@ import Reciprocity.RegularWeight.ModuliSpaces.IwahoriModel.FirstOrderPoints
 import Reciprocity.RegularWeight.ModuliSpaces.IwahoriModel.IntegralEchelonForm
 import Reciprocity.RegularWeight.ModuliSpaces.IwahoriModel.MonogenicCotangent
 section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open IwahoriModel (Rank)
 open UnitaryShimuraModels UnitaryShimuraModels.AbS NumberField
 open scoped Classical TensorProduct
@@ -103,8 +101,6 @@ end NearbyCycles.IsogenyKernelPoints
 end
 end
 section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open IwahoriModel (Rank)
 open UnitaryShimuraModels UnitaryShimuraModels.AbS NumberField
 open scoped Classical TensorProduct
@@ -166,8 +162,6 @@ end NearbyCycles.IsogenyKernelPoints
 end
 end
 section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open IwahoriModel (Rank)
 open UnitaryShimuraModels UnitaryShimuraModels.AbS NumberField
 open scoped Classical TensorProduct
@@ -236,8 +230,6 @@ end NearbyCycles.IsogenyKernelPoints
 end
 end
 section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open IwahoriModel (Rank)
 open IsLocalRing
 noncomputable section
@@ -345,8 +337,6 @@ end NearbyCycles.IsogenyKernelPoints
 end
 end
 section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open IwahoriModel (Rank)
 open UnitaryShimuraModels UnitaryShimuraModels.AbS NumberField
 open scoped Classical TensorProduct
@@ -401,8 +391,6 @@ end NearbyCycles.IsogenyKernelPoints.DerivationSquareZeroHom
 end
 end
 section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open IwahoriModel (Rank)
 open UnitaryShimuraModels UnitaryShimuraModels.AbS NumberField
 open scoped Classical TensorProduct
@@ -474,8 +462,6 @@ end NearbyCycles.IsogenyKernelPoints.DerivationOfIdeals
 end
 end
 section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open IwahoriModel (Rank)
 open UnitaryShimuraModels UnitaryShimuraModels.AbS NumberField
 open scoped Classical TensorProduct
@@ -567,8 +553,6 @@ end NearbyCycles.IsogenyKernelPoints
 end
 end
 section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open IwahoriModel (Rank)
 open UnitaryShimuraModels UnitaryShimuraModels.AbS NumberField
 open scoped Classical TensorProduct

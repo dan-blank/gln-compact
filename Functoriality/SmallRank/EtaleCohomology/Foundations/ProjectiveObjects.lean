@@ -38,7 +38,6 @@ theorem proj_zero_3a (P : A) [Projective P] (K : DerivedCategory A) (m : ℤ) (h
   simp only [f₁] at h3
   rwa [Preadditive.IsIso.comp_left_eq_zero, Preadditive.IsIso.comp_right_eq_zero] at h3
 
-set_option linter.unusedSectionVars false
 variable (P : A) [Projective P] (hP : ∀ F : A, (∀ g : P ⟶ F, g = 0) → IsZero F)
 include hP
 
@@ -227,7 +226,6 @@ section
 open CategoryTheory Limits Pretriangulated
 noncomputable section
 namespace EtaleCohomologyTheory
-set_option linter.unusedSectionVars false
 section tri
 variable {C : Type*} [Category* C] [Preadditive C] [HasZeroObject C] [HasShift C ℤ]
     [∀ n : ℤ, (shiftFunctor C n).Additive] [Pretriangulated C]

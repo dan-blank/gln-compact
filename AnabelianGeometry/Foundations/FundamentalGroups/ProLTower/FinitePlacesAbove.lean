@@ -11,8 +11,6 @@ namespace ConstantFieldPlacesOver
 
 open B HR AffineCurveCorrespondences ConstantCompositumTower FiniteSubfieldFrobenius
 
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 variable {K : Type} [Field K] (p : ℕ) [hp : Fact p.Prime] [CharP (HE.Cl K) p]
 

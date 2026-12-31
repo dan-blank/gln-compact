@@ -2,7 +2,6 @@ import Results.AllFields.RestrictedTensorProducts.Steps
 import Functoriality.Statements.AutomorphicForms.ModelComparison.Archimedean
 import Functoriality.Statements.RealGroups.LanglandsQuotients.SumOfImages
 
-set_option autoImplicit false
 
 open NumberField Filter Matrix PiTensorProduct Module
 open scoped TensorProduct Classical

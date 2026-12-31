@@ -1,6 +1,5 @@
 import AbelianVarieties.UniformBounds.RelativeStatements
 
-set_option autoImplicit false
 open SiegelZilberPink SiegelEffective SiegelEffective.U Matrix in
 theorem AndrePinkZannierTheory.P.leastSpecialSubvariety_of_weaklySpecialAlgebraicity (mov : AndrePinkZannierTheory.FibreSymplecticTranslation) (slc : AndrePinkZannierTheory.BlockSumLieSlices) (fib : AndrePinkZannierTheory.FibreLieAlgebra) (dmn : AndrePinkZannierTheory.SecondProjectionDimension) (l1 : SiegelZilberPink.L1) (l2 : SiegelZilberPink.L2) (l4 : SiegelZilberPink.L4) (al : SiegelZilberPink.WeaklySpecialAlgebraicity) : AndrePinkZannierTheory.LeastSpecialSubvariety := by
   intro g h N lv _ s hs

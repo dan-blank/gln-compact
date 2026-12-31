@@ -4,7 +4,6 @@ import Functoriality.SmallRank.RealGroups.LanglandsClassification.KSections
 import Functoriality.SmallRank.AutomorphicForms.FlathNumberField.CasimirOperator
 section
 open Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.Sy
 variable {n : ℕ}
@@ -132,7 +131,6 @@ end
 section
 open Matrix
 open scoped Matrix.Norms.Operator ComplexOrder
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.Sy
 variable {n : ℕ}
@@ -199,7 +197,6 @@ end
 section
 open Matrix Filter Topology
 open scoped Matrix.Norms.Operator ComplexOrder
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.Sy
 variable {n : ℕ}
@@ -245,7 +242,6 @@ end
 section
 open Matrix Filter Topology
 open scoped ComplexOrder
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.Sy
 variable {n : ℕ}
@@ -333,7 +329,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.Sy
 variable {n : ℕ}
@@ -413,7 +408,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.Sy
 variable {n : ℕ}
@@ -496,7 +490,6 @@ end
 section
 open Matrix Filter Topology
 open scoped Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.Sy
 variable {n : ℕ}
@@ -539,7 +532,6 @@ end
 section
 open Matrix Filter Topology
 open scoped Matrix.Norms.Operator ComplexOrder
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange
 open Sy
@@ -622,7 +614,6 @@ end
 end
 section
 open Matrix Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.Sy
 variable {n : ℕ}
@@ -716,7 +707,6 @@ end
 section
 open Matrix Polynomial
 open scoped Matrix.Norms.Operator ComplexOrder
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.Sy
 variable {n : ℕ}
@@ -772,7 +762,6 @@ end
 section
 open Matrix Polynomial
 open scoped ComplexOrder
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.Sy
 variable {n : ℕ}
@@ -822,7 +811,6 @@ end
 section
 open Matrix Polynomial
 open scoped Matrix.Norms.Operator ComplexOrder
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.Sy
 variable {n : ℕ}
@@ -886,7 +874,6 @@ end
 end
 section
 open Matrix Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.Sy
 variable {n : ℕ}

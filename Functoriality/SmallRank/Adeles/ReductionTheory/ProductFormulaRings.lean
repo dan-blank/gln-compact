@@ -4,7 +4,6 @@ import Functoriality.SmallRank.AutomorphicForms.EisensteinContinuation.Metaplect
 import Functoriality.SmallRank.Adeles.AdelicGroups.CompactQuotient
 section
 open Matrix Set
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalHarmonicAnalysis.Red
 variable {ι : Type} [Fintype ι] [DecidableEq ι]
@@ -249,7 +248,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Set Filter Topology MeasureTheory
 open scoped Pointwise ENNReal
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalHarmonicAnalysis.Red
 open SymplecticTransfer AdelicSymplecticBasics
@@ -430,7 +428,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Set Filter Topology MeasureTheory MeasureTheory.Measure
 open scoped Pointwise ENNReal NNReal
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalHarmonicAnalysis
 open SymplecticTransfer AdelicSymplecticBasics

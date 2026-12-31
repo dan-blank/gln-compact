@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.LFunctions.FamilyEulerProduct.FrobeniusRoots
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField IsDedekindDomain Filter Topology Matrix
 noncomputable section
 open scoped Classical

@@ -264,7 +264,6 @@ theorem jCm_holds : JCm := by
 end DeRhamReciprocity.MultiplicativeJordanDecomposition
 end
 end
-section
 
 namespace DeRhamReciprocity.AlgebraicGroupJordan
 
@@ -274,7 +273,6 @@ theorem jCm_holds : JCm := DeRhamReciprocity.MultiplicativeJordanDecomposition.j
 
 end DeRhamReciprocity.AlgebraicGroupJordan
 
-end
 section
 
 open scoped Matrix
@@ -1135,7 +1133,6 @@ end SimpleOccurrence
 end DeRhamReciprocity
 end
 end
-section
 
 namespace DeRhamReciprocity
 namespace InvariantFormCancellation
@@ -1147,7 +1144,6 @@ theorem of_ab : IsotypicForms.OcA → IsotypicForms.OcB → SimpleSubmoduleOccur
 end InvariantFormCancellation
 end DeRhamReciprocity
 
-end
 section
 
 open scoped Matrix

@@ -1,7 +1,6 @@
 import GaussianModel.FormsAsCovers.MainTheorem.Robustness.FineSheaves.SmallEquations.AnnihilatedSheaves
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 

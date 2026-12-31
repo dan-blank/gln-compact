@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_IsLocalRing_exists_module_residueField_linearMap_range_eq_ker_ringHom_of_mul_maximalIdeal_eq_bot
 
-set_option autoImplicit false
 
 open IsLocalRing
 
@@ -43,10 +41,8 @@ theorem solution
   rw [Submodule.range_subtype, Submodule.restrictScalars_self]
 end S_IsLocalRing_exists_module_residueField_linearMap_range_eq_ker_ringHom_of_mul_maximalIdeal_eq_bot
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open IsLocalRing
 

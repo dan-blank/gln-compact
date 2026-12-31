@@ -6,7 +6,6 @@ open Set Function MeasureTheory Label
 variable {R R' : Type} [OpField R] [OpField R'] {G H K : Type} [Group G] [TopologicalSpace G] [MeasurableSpace G] [CGroup G]
   [Group H] [TopologicalSpace H] [MeasurableSpace H] [CGroup H] [Group K] [TopologicalSpace K] [MeasurableSpace K] [CGroup K]
   {T : Type*} [MeasurableSpace T] {Y Y' : Cover R G} {Z : Cover R H} {φ : R →ₒ R'} {a b : Frame} {u u' : Frame →[Sym] Label R G} {m : Link R G}
-set_option linter.unusedSectionVars false
 
 namespace Cover
 

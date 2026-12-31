@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.AdelicIndex
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicCurve_mem_adeleSpace_iff_mem_repartitions
 
-set_option autoImplicit false
 
 namespace AlgebraicCurve
 p2m_export "AlgebraicCurve" "Place Divisor HasPrincipalDivisors HasPrincipalDivisors.exists_divisor repartitions mem_repartitions_of_forall_le_exp repartitionsOf principalRepartitions mem_principalRepartitions_iff adeleBdd adeleSpace adeleBdd_le_adeleSpace mem_adeleSpace_iff"
@@ -76,11 +74,8 @@ theorem solution {K F : Type*} [Field K] [Field F] [Algebra K F] [HasPrincipalDi
     exact adeleBdd_le_adeleSpace (D := D) hD
 end S_AlgebraicCurve_mem_adeleSpace_iff_mem_repartitions
 end FermatProofs
-end
-section
 
 namespace AlgebraicCurve
 theorem mem_adeleSpace_iff_mem_repartitions {K F : Type*} [Field K] [Field F] [Algebra K F] [HasPrincipalDivisors K F] {α : Place K F → F} :
     α ∈ adeleSpace K F ↔ α ∈ repartitions K F := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicCurve_mem_adeleSpace_iff_mem_repartitions.solution
 end AlgebraicCurve
-end

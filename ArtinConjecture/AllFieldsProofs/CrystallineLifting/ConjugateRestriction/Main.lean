@@ -4,7 +4,6 @@ import ArtinConjecture.AllFieldsProofs.CrystallineLifting.ConjugateRestriction.F
 import ArtinConjecture.AllFieldsProofs.CrystallineLifting.ConjugateRestriction.Restriction
 import Functoriality.SmallRank.PadicHodgeTheory.AdmissibleRepresentations.Main
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 open scoped Matrix Polynomial
 open Polynomial
 noncomputable section

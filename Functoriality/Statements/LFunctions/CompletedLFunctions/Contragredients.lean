@@ -5,7 +5,6 @@ import Functoriality.SmallRank.LFunctions.EulerProducts.FinitePart
 import Functoriality.SmallRank.Analysis.IntegralTransforms.GammaVerticalStrips
 open NumberField IsDedekindDomain Complex Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace CompletedLFunctionTheory.MatchedContragredients
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk Langlands GaloisRepresentationFacts

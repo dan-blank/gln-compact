@@ -3,7 +3,6 @@ import Results.AllFields.Covers.BlockMatrices
 import Results.Clauses.AutomorphicForms.Functoriality.LocalParameterCharacters
 import Results.Clauses.AutomorphicForms.LanglandsParameters.SpecialRepresentation
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Matrix Complex

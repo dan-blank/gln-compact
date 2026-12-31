@@ -8,19 +8,16 @@ import Reciprocity.RegularWeight.HomologicalAlgebra.Towers.AdditiveEquivalences
 import Reciprocity.RegularWeight.HomologicalAlgebra.Towers.AdditiveMaps
 import Reciprocity.RegularWeight.Statements.WeightChange.TorsionPoints
 import Reciprocity.RegularWeight.HomologicalAlgebra.CochainTowers.LongExactSequences
-section
 
 namespace Classicality
 theorem fibNz_holds : Classicality.T.FibNz := FibreNonvanishingInduction.fibNz
 theorem patchedFunctorToTowerLimit_holds : Classicality.T.PatchedFunctorToTowerLimit := LocalVanishingOccurrence.patchedFunctorToTowerLimit_of ConeLimitIsoProof.klIso
 end Classicality
 
-end
 section
 
 open ChangeOfWeight Filter CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing PolarisedDeformation IsLocalRing
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace PowerSeriesSpecialization
@@ -106,7 +103,6 @@ end DegreeShiftVanishing
 end Classicality
 end
 end
-section
 
 noncomputable section
 namespace Classicality
@@ -116,5 +112,4 @@ theorem vShiftM_holds (hCy : VanishingShiftDefs.InducedCochainExact) : ChangeOfW
 
 end Classicality
 
-end
 end

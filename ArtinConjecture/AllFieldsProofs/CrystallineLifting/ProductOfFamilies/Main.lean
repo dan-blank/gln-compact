@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.DeformationComponents.Statements.Componen
 import ArtinConjecture.AllFields.EveryField.Automorphy.DomainFamilies
 import Functoriality.SmallRank.Algebra.PatchingAlgebra.IrreducibleProducts
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.ProductOfFamilies
 open ArtinAllFields.EF ArtinAllFields.EF.EveryFieldAutomorphy ArtinSoluble ArtinSoluble.L CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing LocalLiftingRing.A

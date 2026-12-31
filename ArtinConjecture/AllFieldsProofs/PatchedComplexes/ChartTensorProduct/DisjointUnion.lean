@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.ChartDefs
 import ArtinConjecture.AllFields.IwahoriLevel.PermutationModules
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical TensorProduct
 namespace ArtinAllFieldsProofs.ChartTensorSplitting

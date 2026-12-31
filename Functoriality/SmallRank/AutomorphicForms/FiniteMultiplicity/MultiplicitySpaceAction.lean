@@ -14,7 +14,6 @@ open MeasureTheory Filter
 open AdelicSymplecticBasics (Pl Fv)
 open DefiniteUnitaryGroup (LocalAlgebraAt Spl)
 open scoped DefiniteUnitaryGroup
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula
 namespace BoundedConductorFiniteness
@@ -276,7 +275,6 @@ end
 end
 section
 open scoped InnerProductSpace
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula
 namespace BoundedConductorFiniteness
@@ -314,7 +312,6 @@ open MeasureTheory Filter
 open AdelicSymplecticBasics (Pl Fv)
 open DefiniteUnitaryGroup (LocalAlgebraAt Spl)
 open scoped DefiniteUnitaryGroup
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula
 namespace BoundedConductorFiniteness
@@ -382,7 +379,6 @@ open MeasureTheory Filter
 open AdelicSymplecticBasics (Pl Fv)
 open DefiniteUnitaryGroup (LocalAlgebraAt Spl)
 open scoped DefiniteUnitaryGroup
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula
 namespace BoundedConductorFiniteness
@@ -484,7 +480,6 @@ open MeasureTheory Filter
 open AdelicSymplecticBasics (Pl Fv)
 open DefiniteUnitaryGroup (LocalAlgebraAt Spl)
 open scoped DefiniteUnitaryGroup
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 1000000
 noncomputable section
 namespace SimpleTraceFormula
@@ -551,7 +546,6 @@ open AutomorphicRepresentationsGL (GA)
 open DefiniteUnitaryGroup (LocalAlgebraAt Spl)
 open scoped DefiniteUnitaryGroup
 open scoped SimpleTraceFormula.BoundedConductorFiniteness
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula
 def RamifiedPlaceOperatorsExist : Prop := Cmp fun n E _ _ B _ _ _ A S _ _ μ' _ D' hD' f => ∀ X : SymplecticTransfer.URep (ArchimedeanGL₄ E n × FiniteAdelicGLAwayFrom₂ n S),
@@ -571,7 +565,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open DefiniteUnitaryGroup (LocalAlgebraAt Spl)
 open scoped DefiniteUnitaryGroup
 open WeilDeligneTheory (Mat)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula
 namespace BoundedConductorFiniteness
@@ -652,7 +645,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA)
 open DefiniteUnitaryGroup (LocalAlgebraAt Spl)
 open scoped DefiniteUnitaryGroup
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 1000000
 noncomputable section
 namespace SimpleTraceFormula
@@ -692,7 +684,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA)
 open DefiniteUnitaryGroup (LocalAlgebraAt Spl)
 open scoped DefiniteUnitaryGroup
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 1000000
 noncomputable section
 namespace SimpleTraceFormula
@@ -740,7 +731,6 @@ open AutomorphicRepresentationsGL (GA)
 open DefiniteUnitaryGroup (LocalAlgebraAt Spl)
 open scoped DefiniteUnitaryGroup
 open scoped SimpleTraceFormula.BoundedConductorFiniteness
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula
 namespace BoundedConductorFiniteness

@@ -2,7 +2,6 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.GoodReduction.PoleFuncti
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.GoodReduction.ReductionBases.Main
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.GoodReduction.Integrality.Main
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.PadicSection.Covers.Model

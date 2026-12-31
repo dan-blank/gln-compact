@@ -6,8 +6,6 @@ open scoped Classical ComplexConjugate
 noncomputable section
 namespace ArtinGaloisProofs.SplitOrbitalConvergence
 open ArtinGalois.EllipticWhittakerLocal ArtinGaloisProofs.EntryBoundsBallVolumes
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 abbrev PT (K : Type) (n r j : ℕ) : Type :=
   (Fin (j - r) × Fin r → K) × ((QL.TYd n r j → K) × (((QL.TYk n r j → K) × (Fin r × Fin (n - j - 1) → K)) ×

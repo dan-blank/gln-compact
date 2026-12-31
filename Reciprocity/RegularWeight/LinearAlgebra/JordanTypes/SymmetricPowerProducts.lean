@@ -116,7 +116,6 @@ theorem jordanTypeOfSymProduct_holds : JordanTypeOfSymProduct := by
 end DeRhamReciprocity.N.JordanTypeClauses
 end
 end
-section
 
 namespace DeRhamReciprocity.N
 
@@ -125,7 +124,6 @@ theorem jTt_holds : JTt :=
 
 end DeRhamReciprocity.N
 
-end
 section
 
 open scoped Matrix Pointwise Classical

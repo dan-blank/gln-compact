@@ -4,7 +4,6 @@ import Results.Clauses.LFunctions.SerreFactors.InvolutionsAndEmbeddings
 import AutomorphicForms.GeneralLinear.NumberFields.Statements.Complements.Theorem
 import GaussianModel.RankTwo.CombinedTheorems
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 noncomputable section

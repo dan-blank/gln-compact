@@ -1,7 +1,6 @@
 import Motives.AbelianVarieties.ClassicalResults.AbelianVarieties.CanonicalLifts.Defs
 import Motives.AbelianVarieties.ClassicalResults.AbelianVarieties.CanonicalLifts.HeisenbergLevelThree
 
-set_option autoImplicit false
 
 noncomputable section
 namespace AbelianMotives.ClassicalResults₂.CanonicalLifts₂

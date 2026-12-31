@@ -7,7 +7,6 @@ section
 open scoped Matrix Classical Pointwise NumberField
 open CharactersWithLocalConditions AutomorphyLiftingStatement SymmetricPowerDeduction.Loc WeilDeligneTheory NumberField SymmetricPowerDeduction.AutomorphicData Filter AutomorphicRepresentationsGL AutomorphicRepresentationsGL.CM IsDedekindDomain
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceComparison.Arc
 variable {K : Fld} [NumberField K] [IsCMField K] {n : ℕ}

@@ -4,7 +4,6 @@ import AnabelianGeometry.SectionConjecture.ConstantExtensions.ExtensionOfPlaces
 import AnabelianGeometry.SectionConjecture.CompletionReduction.GenusSeparableConstants
 import AnabelianGeometry.SectionConjecture.OpenCurves.GenusMonotone
 
-set_option autoImplicit false
 
 noncomputable section
 namespace SectionsAndComplements.FunctionField₂

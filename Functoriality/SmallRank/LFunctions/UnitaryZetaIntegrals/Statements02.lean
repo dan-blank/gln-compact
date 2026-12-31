@@ -10,8 +10,6 @@ import Functoriality.SmallRank.AutomorphicForms.GlobalIntertwiningOperator.PureT
 import Functoriality.SmallRank.Adeles.AdelicGroups.ProductHaarMeasure
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -232,8 +230,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -254,7 +250,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryLift.Pk
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -300,8 +295,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift.Sec
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -372,7 +365,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -393,7 +385,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryLift.Gm
 open SymplecticTransfer
@@ -462,7 +453,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter LocalFactorsTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryLift.Gm
 open SymplecticTransfer SymplecticTransfer.LocalZetaIntegrals
@@ -561,7 +551,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter LocalFactorsTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryLift.Gm
 open SymplecticTransfer SymplecticTransfer.LocalZetaIntegrals
@@ -643,7 +632,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter LocalFactorsTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryLift.Gm
 open SymplecticTransfer SymplecticTransfer.LocalZetaIntegrals
@@ -724,7 +712,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter LocalFactorsTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryLift.Gm
 open SymplecticTransfer SymplecticTransfer.LocalZetaIntegrals
@@ -805,7 +792,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter LocalFactorsTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryLift.Gm
 open SymplecticTransfer SymplecticTransfer.LocalZetaIntegrals
@@ -859,7 +845,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter LocalFactorsTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryLift.Gm
 open SymplecticTransfer SymplecticTransfer.LocalZetaIntegrals
@@ -949,7 +934,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter LocalFactorsTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryLift.Gm
 open SymplecticTransfer SymplecticTransfer.LocalZetaIntegrals
@@ -1004,7 +988,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter LocalFactorsTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryLift.Gm
 open SymplecticTransfer SymplecticTransfer.LocalZetaIntegrals
@@ -1078,7 +1061,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter LocalFactorsTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryLift.Gm
 open SymplecticTransfer SymplecticTransfer.LocalZetaIntegrals
@@ -1165,7 +1147,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter LocalFactorsTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryLift.Gm
 open SymplecticTransfer SymplecticTransfer.LocalZetaIntegrals
@@ -1240,7 +1221,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryLift.Pk
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -1311,7 +1291,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryLift.Pk
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -1380,7 +1359,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryLift
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -1397,8 +1375,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift.S0
 open SymplecticTransfer
@@ -1420,8 +1396,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift.UnitaryFunctionalUniqueness
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -1438,7 +1412,6 @@ end
 section
 open Set Filter Topology MeasureTheory MeasureTheory.Measure
 open scoped ENNReal NNReal
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryLift
 open SymplecticTransfer

@@ -6,8 +6,6 @@ open scoped NumberField Classical ComplexConjugate
 open NumberField IsDedekindDomain Filter Topology WithZero
 open AdelicSymplecticBasics (Pl Fv toV)
 open AutomorphicRepresentationsGL (IdeleGroup₃ FiniteAdeles₄ CP RP principalIdele₂ coE localIdeleEmbedding₂ IntegralFiniteAdeleUnits Uf uC)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.CMHeckeCharacter
 open UnitaryTraceFormula.UnramifiedReciprocity
@@ -51,8 +49,6 @@ open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open AutomorphicRepresentationsGL (Cusp)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula
 namespace BoxProductExpansion
@@ -93,7 +89,6 @@ theorem part_pair {τ : ProductTestFunction₅ E (a + b)} {u T Ξ} [Fintype Ξ] 
   rw [finsum_box_term_eq_sum_finsum d hX hY]
   exact Finset.sum_congr rfl fun ξ _ => fs_set _ _ _ _ (finite_support_weightedTerm hX _) (finite_support_weightedTerm hY _)
 
-section sys
 variable (W) in
 def tg (S : Finset (Pl E)) (l : Pl E → Multiset ℂ) : Pl E → Option (Multiset ℂ) :=
   fun w => if w ∈ W.W ∧ w ∉ S then some (l w) else none
@@ -216,7 +211,6 @@ theorem box_part_eq_sum_mul_part {τ : ProductTestFunction₅ E (a + b)} {u T Ξ
     refine hn (Finset.mem_filter.2 ⟨Finset.mem_product.2 ⟨Finset.mem_image.2 ⟨i, (finite_support_weightedTerm hX _).mem_toFinset.2 h1, hi⟩,
       Finset.mem_image.2 ⟨j, (finite_support_weightedTerm hY _).mem_toFinset.2 h2, hj⟩⟩, fun w hw hS => ?_⟩)
     simp [tg, hw, hS, hl w hw hS]
-end sys
 end BoxProductExpansion
 end UnitaryTraceFormula
 end
@@ -229,8 +223,6 @@ open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open AutomorphicRepresentationsGL (Cusp)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula
 namespace BoxProductExpansion
@@ -342,8 +334,6 @@ open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open AutomorphicRepresentationsGL (Cusp)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula
 

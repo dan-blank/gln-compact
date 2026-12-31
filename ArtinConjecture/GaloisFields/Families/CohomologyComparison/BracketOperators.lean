@@ -5,7 +5,6 @@ import ArtinConjecture.GaloisFields.HeckeAlgebras.OperatorExistence.ConvolutionO
 import ArtinConjecture.GaloisFields.LocalFields.CompletionEmbeddings.Uniformizer
 import ArtinConjecture.GaloisFields.LocalFields.CompletionEmbeddings.ResidueDegreeOne
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 800000
 open NumberField IsDedekindDomain CategoryTheory
 open scoped Classical

@@ -2,8 +2,6 @@ import Mathlib
 import ZilberPink.ModularCurvesEffective.Khovanskii.ChainPullback
 import ZilberPink.ModularCurvesEffective.Khovanskii.ChainPolynomials
 
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 namespace ModularCurvesEffective.K.ChainPolynomialLift
 

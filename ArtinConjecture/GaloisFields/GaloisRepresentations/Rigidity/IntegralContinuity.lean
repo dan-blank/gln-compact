@@ -2,8 +2,6 @@ import ArtinConjecture.GaloisFields.GaloisRepresentations.Rigidity.SocleLine
 import ArtinConjecture.GaloisFields.GaloisCohomology.InductiveLift.CongruenceKernel
 
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 open scoped Matrix
 open IsLocalRing LocalLiftingRing CharactersWithLocalConditions AutomorphyLiftingStatement ArtinGalois.Lift
 noncomputable section

@@ -4,7 +4,6 @@ import ZilberPink.MumfordTateComplexity.PeriodTheorem.Estimate.Projectors
 import ZilberPink.MumfordTateComplexity.PeriodTheorem.Estimate.PairMatrices
 import ZilberPink.MumfordTateComplexity.PeriodTheorem.Estimate.Congruences
 
-set_option autoImplicit false
 noncomputable section
 namespace MumfordTateComplexity
 open Matrix Complex

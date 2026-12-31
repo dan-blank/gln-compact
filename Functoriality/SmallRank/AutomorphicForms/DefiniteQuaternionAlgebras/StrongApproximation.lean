@@ -6,7 +6,6 @@ open NumberField Matrix Filter
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (RP FiniteAdeles₄ reE ev)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.QuaternionStrongApproximation
 section elem
@@ -179,7 +178,6 @@ open NumberField Matrix Filter
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (RP FiniteAdeles₄ reE ev upd)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.QuaternionStrongApproximation
 variable {F : Type} [Field F] [NumberField F]
@@ -284,7 +282,6 @@ open NumberField Matrix Filter
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (RP FiniteAdeles₄ reE ev upd)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.QuaternionStrongApproximation
 variable {F : Type} [Field F] [NumberField F]
@@ -391,7 +388,6 @@ open NumberField Matrix Filter
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (RP FiniteAdeles₄ reE ev upd)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.QuaternionStrongApproximation
 variable {F : Type} [Field F] [NumberField F]

@@ -5,8 +5,6 @@ open scoped NumberField Matrix Topology Classical
 open NumberField MeasureTheory
 open AutomorphicRepresentationsGL (GA Cusp)
 open SimpleTraceFormula LocalHarmonicAnalysis
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.MatrixLatticeDatum
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {n : ℕ} {𝔅 : Type} [Ring 𝔅] [Algebra E 𝔅] [StarRing 𝔅]
@@ -45,8 +43,6 @@ open scoped NumberField Matrix Topology Classical
 open NumberField MeasureTheory
 open AutomorphicRepresentationsGL (GA Cusp)
 open SimpleTraceFormula LocalHarmonicAnalysis
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.MatrixLatticeDatum
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {n : ℕ} {𝔅 : Type} [Ring 𝔅] [Algebra E 𝔅] [StarRing 𝔅]
@@ -79,8 +75,6 @@ open scoped NumberField Matrix Topology Classical
 open NumberField MeasureTheory
 open AutomorphicRepresentationsGL (GA Cusp)
 open SimpleTraceFormula LocalHarmonicAnalysis
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.MatrixLatticeDatum
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {n : ℕ} {𝔅 : Type} [Ring 𝔅] [Algebra E 𝔅] [StarRing 𝔅]

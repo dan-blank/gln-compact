@@ -19,7 +19,6 @@ theorem ne_pow_of_lt_one_of_two_le {Γ : Type} [LinearOrderedCommGroupWithZero �
     exact (mul_eq_right₀ h0).1 h.symm
   exact (pow_lt_one₀ zero_le h1 (by omega)).ne this
 
-set_option linter.unusedVariables false in
 theorem dvd_divisor_kummer_generator_off_placesOverSet {k Fb K Fb' : Type} [Field k] [IsAlgClosed k] [Field Fb] [Field K]
     [Field Fb'] [Algebra k Fb] [Algebra k K] [Algebra k Fb'] [Algebra Fb K] [Algebra K Fb']
     [Algebra Fb Fb'] [IsScalarTower k Fb K] [IsScalarTower Fb K Fb'] [IsScalarTower k K Fb']

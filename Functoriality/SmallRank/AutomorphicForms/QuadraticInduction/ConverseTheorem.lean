@@ -4,7 +4,6 @@ import Functoriality.SmallRank.AutomorphicForms.CyclicBaseChange.DegreeOnePlaces
 import Functoriality.SmallRank.AutomorphicForms.LocalComponents.IsobaricSums
 open NumberField Filter Complex
 open scoped Classical
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace BaseChangeAndInduction.QuadraticCharacterInduction

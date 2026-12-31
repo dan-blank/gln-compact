@@ -1,8 +1,6 @@
 import ArtinConjecture.AllFields.RigidSpaces.Riesz.RankModuloIdeal
 import ArtinConjecture.AllFieldsProofs.PatchedComplexes.ChartFiniteness.BlockDefs
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedSimpArgs false
 noncomputable section
 
 namespace ArtinAllFieldsProofs.RankAtLift

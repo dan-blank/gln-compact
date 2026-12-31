@@ -7,7 +7,6 @@ import Functoriality.SmallRank.GaloisRepresentations.TensorProductLifting.LargeS
 import Functoriality.SmallRank.AutomorphicForms.LocalComponents.UnlinkedPrincipalSeries
 import Functoriality.SmallRank.NumberFields.Towers.CMFields
 import Functoriality.SmallRank.GaloisRepresentations.HarrisTrick.Statement
-section
 
 noncomputable section
 namespace DeRhamReciprocity.N
@@ -65,7 +64,6 @@ theorem map_shapeWeight_eq_blockWeights : Finset.univ.val.map (hv μ) = blockWei
 
 end JordanShapeCharacter
 end DeRhamReciprocity.N
-end
 end
 section
 

@@ -569,8 +569,6 @@ section
 open NumberField Matrix Complex Filter
 open NumberField.InfinitePlace NumberField.InfinitePlace.Completion
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWeilGroup
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk Langlands
@@ -627,10 +625,8 @@ theorem conjInf : ArchimedeanLanglandsParameter.ConjInf := by
 end ArchimedeanWeilGroup
 end
 end
-section
 namespace ArchimedeanWeilGroup
 theorem checks : ArchimedeanLanglandsParameter.Checks := ⟨weilCheck, parCheck wAll, stdCheck wAll, discCheck⟩
 theorem mainRep : ArchimedeanLanglandsParameter.ArchimedeanReciprocityForReps :=
   ⟨checks, nonVac, exRep, normRep wAll archimedeanDictionary_holds mods trS cenInf, conjInf, trivRep, exactRep⟩
 end ArchimedeanWeilGroup
-end

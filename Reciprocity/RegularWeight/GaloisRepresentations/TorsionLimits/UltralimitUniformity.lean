@@ -56,13 +56,11 @@ end UltralimitIntegrality
 end Classicality
 end
 end
-section
 
 namespace Classicality
 theorem uLimInt_holds : T.ULimInt := UltralimitIntegrality.ultralimit_integral
 end Classicality
 
-end
 section
 
 open CharactersWithLocalConditions

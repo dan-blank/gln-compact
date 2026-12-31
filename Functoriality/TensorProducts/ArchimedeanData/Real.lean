@@ -2,8 +2,6 @@ import Functoriality.TensorProducts.ArchimedeanData.RealPlace
 import Functoriality.SmallRank.RealGroups.GodementSections.ApproximateIdentity
 open Complex Filter
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace FontaineMazurTheory.Z.RealLocalData
 open AutomorphicRepresentationsGL ArchimedeanWhittakerTheory.GodementSections SymmetricPowerDeduction

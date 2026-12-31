@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.RankInduction.SeriesRings
 import ForMathlib.Compatibility.Lemmas
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.PowerSeriesDerivation.SeriesPartialDeriv
 open ArtinAllFields ArtinAllFields.EF ArtinSoluble ArtinSoluble.CA

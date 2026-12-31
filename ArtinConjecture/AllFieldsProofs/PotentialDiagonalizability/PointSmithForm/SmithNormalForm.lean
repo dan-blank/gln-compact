@@ -3,7 +3,6 @@ import Reciprocity.RegularWeight.GaloisRepresentations.PolarisedPair.ChangeOfBas
 import Functoriality.SmallRank.PadicHodgeTheory.PeriodRings.DeRhamCoefficients
 import ArtinConjecture.AllFieldsProofs.PotentialDiagonalizability.PointSmithForm.ExponentUniqueness
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.SmithFormComponentLift
 open Matrix Finset

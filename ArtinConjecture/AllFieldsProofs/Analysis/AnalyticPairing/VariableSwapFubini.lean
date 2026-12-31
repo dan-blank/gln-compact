@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.Analysis.AnalyticPairing.LocalFamilyVector
 import ArtinConjecture.AllFields.EveryField.Analysis.BoundaryVector.Fubini
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 namespace ArtinAllFieldsProofs.AnalyticPairing

@@ -3,9 +3,6 @@ import Functoriality.SmallRank.AutomorphicForms.CyclicBaseChange.Statement
 import Functoriality.SmallRank.RealGroups.LanglandsClassification.RealExistence
 import Functoriality.SmallRank.RealGroups.ArchimedeanZetaIntegrals.ConeSections
 open Matrix MeasureTheory Complex
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace FontaineMazurTheory.Z.PrincipalSeriesQuotient₂
 open LocalHarmonicAnalysis.Lr LocalHarmonicAnalysis.Lr.D

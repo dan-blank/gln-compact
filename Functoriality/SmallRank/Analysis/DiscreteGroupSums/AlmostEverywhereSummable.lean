@@ -2,8 +2,6 @@ import Functoriality.SmallRank.Statements.SimpleTraceFormula.QuotientIntegrals
 section
 open MeasureTheory Filter Topology SimpleTraceFormula
 open scoped ENNReal Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace TranslateSummability
@@ -140,8 +138,6 @@ end
 section
 open MeasureTheory Filter Topology SimpleTraceFormula
 open scoped ENNReal Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace TranslateSummability
@@ -255,8 +251,6 @@ end
 section
 open MeasureTheory Filter Topology SimpleTraceFormula
 open scoped ENNReal Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace TranslateSummability
@@ -398,8 +392,6 @@ end
 section
 open MeasureTheory Filter Topology SimpleTraceFormula
 open scoped ENNReal Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace TranslateSummability

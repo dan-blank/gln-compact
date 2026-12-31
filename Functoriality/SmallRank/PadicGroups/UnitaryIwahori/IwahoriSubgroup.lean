@@ -7,8 +7,6 @@ open NumberField Matrix
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (V SemilocalCompletion Ov evO ixE Split LocalOddUnitary chosenPlaceAbove₂ mat)
 open AutomorphicComparison (Rp)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryIwahoriSubgroup
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {n : ℕ} {v : V E}
@@ -79,8 +77,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (V SemilocalCompletion Ov evO ixE Split LocalOddUnitary chosenPlaceAbove₂ mat OddFormMatrix)
 open UnitaryLift.UnitaryCasselmanShalika₂ (sw)
 open AutomorphicComparison (Rp)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryIwahoriSubgroup
 section gen
@@ -200,8 +196,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (V SemilocalCompletion Ov evO ixE Split LocalOddUnitary chosenPlaceAbove₂ mat OddFormMatrix mG tA LocalCocharacter)
 open UnitaryLift.UnitaryCasselmanShalika₂ (sw indexSwap_indexSwap)
 open AutomorphicComparison (Rp)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryIwahoriSubgroup
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {n : ℕ} {v : V E}

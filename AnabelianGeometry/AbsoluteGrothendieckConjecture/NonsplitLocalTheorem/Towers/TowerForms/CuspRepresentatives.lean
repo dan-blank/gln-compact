@@ -2,7 +2,6 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Not
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Towers.GaussFields.GaussPointClasses
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Towers.CappedGroups.TowerAction
 
-section
 namespace AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers.LA
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.CrossedProductExtension.L0 AbsoluteGrothendieck.FunctionFieldAdelesRiemannRoch AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers.GA
 noncomputable section
@@ -158,9 +157,7 @@ theorem lb_pow {V V' : Subgroup X.F} (h : V' ≤ V) (hV : IsOpen (V : Set X.F)) 
 
 end
 end AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers.LA
-end
 
-section
 namespace AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers.LA
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.CrossedProductExtension.L0 AbsoluteGrothendieck.FunctionFieldAdelesRiemannRoch AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers.GA
 noncomputable section
@@ -310,4 +307,3 @@ theorem lc_B0 : ∃ B, Reps (placesConjugateUnder₃ T V) (fun O => gn T V O ≠
 
 end
 end AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers.LA
-end

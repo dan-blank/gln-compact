@@ -1,7 +1,6 @@
 import Results.AllFields.WeilDeligne.Steps
 import Functoriality.Statements.ArchimedeanWeilGroups.Structure
 
-set_option autoImplicit false
 
 open NumberField Matrix Polynomial Complex FontaineMazurTheory.Automorphy.CMFields ArchimedeanWeilGroup ArchimedeanWeilGroup.WeilGroupStructure
 

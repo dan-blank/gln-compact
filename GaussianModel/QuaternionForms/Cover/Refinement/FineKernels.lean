@@ -5,7 +5,6 @@ noncomputable section
 namespace QuaternionForms.Refine
 open GaussianFoundations.Laurent Set Function MeasureTheory Filter Topology
 open scoped ENNReal PowerSeries
-set_option linter.unusedSectionVars false
 
 variable {F D D' : Type} [VField F] [VComplete F] [Group D] [TopologicalSpace D] [MeasurableSpace D] [Scaled D]
   [Group D'] [TopologicalSpace D'] [MeasurableSpace D'] [Scaled D'] {T : SeriesSpace F} {S : Scaling F D'} {π : ScaledHom D' D}

@@ -65,7 +65,6 @@ def TateLiftAddHom (X : ModelInDiscsAtInfinity M τ S.C) (T : PicardTorsionBasis
 theorem tateLiftAddHom_at_level (X : ModelInDiscsAtInfinity M τ S.C) (T : PicardTorsionBasis l Ω F) (V : Submodule ℚ_[l] (Fin T.w → ℚ_[l])) (hV : ∀ v ∈ V, T.b v ∈ M.SameDiscClasses)
     (v : V) (n : ℕ) : S.at (TateLiftAddHom X T V hV v) n = X.io ⟨T.b (((l : ℚ_[l]) ^ n)⁻¹ • v.1), hV _ (V.smul_mem _ v.2)⟩ := rfl
 
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 1600000 in
 set_option synthInstance.maxHeartbeats 400000 in

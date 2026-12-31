@@ -1,7 +1,6 @@
 import GaussianModel.ArthurParameters.Trace.Limit.Perturbation
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArthurParameters.Limit
 open Cartan Chevalley Word Function IsLocalRing RamanujanBound Variety

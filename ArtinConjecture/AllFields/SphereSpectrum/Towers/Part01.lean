@@ -4,7 +4,6 @@ import ArtinConjecture.AllFields.SphereSpectrum.LetterDefs
 import ArtinConjecture.AllFields.PatchedComplexes.Points.InitialPoint
 import ArtinConjecture.AllFields.Assembly.GenericStalks
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.SphereSpectrum.CompletedTowers
 open CategoryTheory IsLocalRing ArtinSoluble ArtinSoluble.CA Fld Iwasawa CyclicPatchedModules
 variable {p N : ℕ} [Fact p.Prime] {E : ImagQuad p} {F : Fld E} {S : F.Lev} {O R κ : Type} [CommRing O] [IsCoef p O] [CommRing R]

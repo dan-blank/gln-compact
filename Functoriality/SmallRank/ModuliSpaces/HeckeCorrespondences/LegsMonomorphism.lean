@@ -309,7 +309,6 @@ end
 end
 section
 open CategoryTheory Limits AlgebraicGeometry IsLocalRing
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing.HeckeCorrespondence
 open _root_.UnitaryShimuraModels (SmallScheme₄ Sp spm AbS IsOrderLinearHom HasQuasiInverse orderActionOnPoints IsFrob)

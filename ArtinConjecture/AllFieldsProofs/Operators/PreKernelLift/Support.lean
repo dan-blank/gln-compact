@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.Operators.SiteDefs
 import ArtinConjecture.AllFieldsProofs.Operators.PreKernelLift.BlockTriangular
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 open Matrix Filter NumberField
@@ -9,8 +8,6 @@ namespace ArtinAllFieldsProofs.BoxDecompositionLift
 open ArtinAllFields ArtinAllFields.EF.Op ArtinAllFields.Cx
 
 variable {K : Type} [Field K] [NumberField K] {a b : ℕ}
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 theorem isClosed_blockTriangular₂ : IsClosed {M : Mat K (a + b) (a + b) | BlockTriangular M (side a b)} := by
   have : {M : Mat K (a + b) (a + b) | BlockTriangular M (side a b)} =

@@ -3,7 +3,6 @@ import Results.Clauses.IntegralRepresentations.Assembly
 import Results.Clauses.IntegralRepresentations.AdmissibleSystems
 import Results.Clauses.IntegralRepresentations.RationalPrimeSum
 
-set_option autoImplicit false
 
 namespace MainClauses.AbelianCuspForms
 

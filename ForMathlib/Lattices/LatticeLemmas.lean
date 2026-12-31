@@ -1,9 +1,6 @@
 import Mathlib
 import ForMathlib.Compatibility.MemLp
 
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace LatticeLemmas

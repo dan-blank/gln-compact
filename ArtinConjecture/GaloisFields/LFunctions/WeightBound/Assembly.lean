@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.Statements.ThetaSystems.EllipticParameterShape
 import ArtinConjecture.GaloisFields.Statements.RankinSelberg.EllipticLocal
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField
 noncomputable section
 namespace ArtinGaloisProofs.a12_wt

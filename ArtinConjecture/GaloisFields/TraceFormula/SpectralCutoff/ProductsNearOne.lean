@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.Parts.Part08
 import ForMathlib.Compatibility.MemLp
 import ArtinConjecture.GaloisFields.TraceFormula.SpectralCutoff.EmptyConfiguration
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField Complex MeasureTheory
 open scoped Classical ComplexConjugate
 noncomputable section

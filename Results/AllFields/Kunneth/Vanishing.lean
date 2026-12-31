@@ -1,6 +1,5 @@
 import Results.Clauses.Motives.CorrespondenceRing.ChowMain
 
-set_option autoImplicit false
 
 open AlgebraicGeometry CategoryTheory
 

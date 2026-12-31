@@ -1,8 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.DimensionTheory.AlgebraicHartogs
-section
 namespace FermatProofs.S_AlgebraicGeometry_existsUnique_extension_to_affine_of_isIntegrallyClosed_stalk
 
-set_option autoImplicit false
 
 universe u
 
@@ -148,7 +146,6 @@ theorem existsUnique_extension [IsLocallyNoetherian X] (hX : ∀ x : X, IsIntegr
 
 end Sections
 
-section LocallyIntegral
 
 open IsLocalization in
 
@@ -227,7 +224,6 @@ theorem exists_isDomain_away {B : Type*} [CommRing B] [IsNoetherianRing B] [_roo
   have : NoZeroDivisors C := Function.Injective.noZeroDivisors φ hinj (map_zero φ) (fun x y => map_mul φ x y)
   exact NoZeroDivisors.to_isDomain C
 
-end LocallyIntegral
 
 section Wrapper
 
@@ -296,7 +292,6 @@ theorem ext_of_agree {P Y : Scheme.{u}} [IsIntegral P] [IsAffine Y] (W : P.Opens
 
 end Glue
 
-section Main
 
 theorem hartogs {T Y : Scheme.{u}} [IsLocallyNoetherian T]
     (hT : ∀ x : T, IsDomain (T.presheaf.stalk x) ∧ IsIntegrallyClosed (T.presheaf.stalk x))
@@ -406,7 +401,6 @@ theorem hartogs {T Y : Scheme.{u}} [IsLocallyNoetherian T]
       _ = (V.ι ⁻¹ᵁ U i).ι ≫ v := by rw [← Category.assoc, hg']
   exact ⟨𝒰.glueMorphisms φ hcompat, hglue, fun ψ hψ => huniq _ _ hψ hglue⟩
 
-end Main
 
 end AlgebraicGeometry.HartogsAffine
 p2m_reactivate "FermatProofs.S_AlgebraicGeometry_existsUnique_extension_to_affine_of_isIntegrallyClosed_stalk.AlgebraicGeometry FermatProofs.S_AlgebraicGeometry_existsUnique_extension_to_affine_of_isIntegrallyClosed_stalk.AlgebraicGeometry.HartogsAffine"
@@ -421,10 +415,8 @@ theorem solution
   AlgebraicGeometry.HartogsAffine.hartogs hT V hV v
 end S_AlgebraicGeometry_existsUnique_extension_to_affine_of_isIntegrallyClosed_stalk
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

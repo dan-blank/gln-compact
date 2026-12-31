@@ -1,8 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.HenselianRings.EtaleSectionLift
-section
 namespace FermatProofs.S_HenselianLocalRing_existsUnique_isIdempotentElem_mk_eq_of_moduleFinite
 
-set_option autoImplicit false
 
 open Polynomial
 
@@ -524,7 +522,6 @@ theorem solution
   HenselIdem.existsUnique_isIdempotentElem_mk_eq ē hē
 end S_HenselianLocalRing_existsUnique_isIdempotentElem_mk_eq_of_moduleFinite
 end FermatProofs
-end
 section
 
 universe u v

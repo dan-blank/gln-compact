@@ -4,7 +4,6 @@ import Results.Clauses.AutomorphicForms.Functoriality.RegularFunctions
 import Results.Clauses.GaloisRepresentations.PureRepresentations.FromSemisimplification
 import Results.Clauses.AutomorphicForms.IsobaricReciprocity.BrauerNesbitt
 
-set_option autoImplicit false
 
 open Matrix Kronecker
 

@@ -13,7 +13,6 @@ open scoped Matrix Pointwise Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField Filter
 open AutomorphicRepresentationsGL (Cusp Hecke)
 open TotallyRealModularity (hp2 pl)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields.U
 namespace LevelPreservingTransfer
@@ -135,7 +134,6 @@ open scoped Matrix Pointwise Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField Polynomial Filter
 open AutomorphicRepresentationsGL (Cusp Hecke)
 open TotallyRealModularity (hp2 pl)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields.U
 namespace GenericPrimeChange
@@ -225,7 +223,6 @@ open scoped Matrix Pointwise Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField Polynomial Filter
 open AutomorphicRepresentationsGL (Cusp Hecke)
 open TotallyRealModularity (hp2 pl)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields.U
 namespace GenericPrimeChange
@@ -338,7 +335,6 @@ open scoped Matrix Pointwise Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField Polynomial Filter
 open AutomorphicRepresentationsGL (Cusp Hecke)
 open TotallyRealModularity (hp2 pl)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields.U
 open GenericPrimeChange LevelPreservingTransfer TotallyRealModularity.Se ModularityOverCMFields.L ModularityOverCMFields.ModelFieldAutomorphy

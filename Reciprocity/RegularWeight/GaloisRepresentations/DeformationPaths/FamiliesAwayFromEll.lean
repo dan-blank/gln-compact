@@ -1403,7 +1403,6 @@ end OfFamH
 end FramedDeformation
 end
 end
-section
 
 namespace FramedDeformation
 namespace OfSt
@@ -1413,4 +1412,3 @@ theorem blk_holds : OfSt.Blk := OfFamH.blk_holds
 end OfSt
 end FramedDeformation
 
-end

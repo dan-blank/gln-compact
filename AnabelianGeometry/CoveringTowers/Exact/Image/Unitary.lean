@@ -2,7 +2,6 @@ import AnabelianGeometry.CoveringTowers.Crowell.Fibre
 import AnabelianGeometry.CoveringTowers.Crowell.Transport
 import AnabelianGeometry.CoveringTowers.Exact.Basic.Model
 
-set_option autoImplicit false
 
 noncomputable section
 

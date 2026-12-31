@@ -2,7 +2,6 @@ import Results.Clauses.LFunctions.SerreFactors.Statement
 import Reciprocity.AllWeights.EtaleCohomology.WeightMonodromy.CohomologyStatements
 import Reciprocity.FontaineMazur.Automorphy.HasseWeil.SerreGammaFactor.Defs
 
-set_option autoImplicit false
 
 noncomputable section
 

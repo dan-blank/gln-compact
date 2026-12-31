@@ -2,7 +2,6 @@ import Results.AllFields.Rationality.MatrixCoefficients
 import Results.AllFields.Rationality.SemilinearDescent
 import Reciprocity.AllWeights.AutomorphicForms.GaloisConjugates.Main
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter

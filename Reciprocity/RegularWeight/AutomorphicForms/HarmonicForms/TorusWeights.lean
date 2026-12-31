@@ -8,8 +8,6 @@ import Functoriality.SmallRank.RealGroups.UnitaryCohomology.ProductLaplacians
 section
 open Matrix Complex
 open scoped Kronecker Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.TorusWeightExponents
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis UnitaryBaseChange UnitaryBaseChange.Sy UnitaryBaseChange.ExteriorWeightCohomology UnitaryBaseChange.ExteriorMultiplicationMatrices AutomorphicCohomology.ComplexPlaceStatements
@@ -83,8 +81,6 @@ end
 section
 open Matrix Complex
 open scoped Kronecker Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.TorusWeightDegree
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis UnitaryBaseChange UnitaryBaseChange.Sy UnitaryBaseChange.ExteriorWeightCohomology UnitaryBaseChange.ExteriorMultiplicationMatrices AutomorphicCohomology.ComplexPlaceStatements AutomorphicCohomology.TorusWeightExponents
@@ -148,8 +144,6 @@ end
 section
 open Matrix Complex
 open scoped Kronecker Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.TorusWeightDiagonal
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis UnitaryBaseChange UnitaryBaseChange.Sy UnitaryBaseChange.ExteriorWeightCohomology UnitaryBaseChange.ExteriorMultiplicationMatrices UnitaryTraceFormula.WeylCharacterFormula₂ AutomorphicCohomology.ComplexPlaceStatements AutomorphicCohomology.PermutedWeightBasis AutomorphicCohomology.TorusWeightExponents AutomorphicCohomology.TorusWeightDegree
@@ -211,8 +205,6 @@ end
 section
 open Matrix Complex Module
 open scoped ComplexConjugate InnerProductSpace Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 open UnitaryBaseChange UnitaryBaseChange.Wt AutomorphicCohomology.CasimirEigenKFinite AutomorphicCohomology.CasimirScalarDensity AutomorphicCohomology.GelfandTranspose
 open AutomorphicRepresentationsGL hiding ev
@@ -274,9 +266,6 @@ end
 section
 open Matrix Complex Module Filter Topology MeasureTheory
 open scoped ComplexConjugate Kronecker ContDiff Matrix.Norms.Operator InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace AutomorphicCohomology.GelfandInvariantCochain
 open UnitaryBaseChange UnitaryBaseChange.Wt UnitaryBaseChange.Sy

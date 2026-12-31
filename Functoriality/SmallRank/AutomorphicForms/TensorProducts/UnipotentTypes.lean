@@ -14,8 +14,6 @@ open scoped Matrix Pointwise Classical Kronecker
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField Polynomial
 open AutomorphicRepresentationsGL (Cusp Fixes Hecke)
 
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace CMBaseChange
@@ -223,8 +221,6 @@ open scoped Matrix Pointwise Classical Kronecker
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField Polynomial
 open AutomorphicRepresentationsGL (Cusp Fixes Hecke)
 
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace CMBaseChange
@@ -318,8 +314,6 @@ open scoped Matrix Pointwise Classical Kronecker
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField Polynomial
 open AutomorphicRepresentationsGL (Cusp Fixes Hecke)
 
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace CMBaseChange
@@ -442,8 +436,6 @@ open scoped Matrix Pointwise Classical Kronecker
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField Polynomial
 open AutomorphicRepresentationsGL (Cusp Fixes Hecke)
 
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace CMBaseChange
@@ -599,8 +591,6 @@ open scoped Matrix Pointwise Classical Kronecker
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField Polynomial
 open AutomorphicRepresentationsGL (Cusp Fixes Hecke)
 
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace CMBaseChange
@@ -770,8 +760,6 @@ open scoped Matrix Pointwise Classical Kronecker
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField Polynomial
 open AutomorphicRepresentationsGL (Cusp Fixes Hecke)
 
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace CMBaseChange
@@ -846,8 +834,6 @@ open scoped Matrix Pointwise Classical Kronecker
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField Polynomial
 open AutomorphicRepresentationsGL (Cusp Fixes Hecke)
 
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace CMBaseChange
@@ -980,7 +966,6 @@ end
 section
 open NumberField Filter IsDedekindDomain
 open scoped Classical Pointwise
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CMBaseChange
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory BaseChangeAndInduction AutomorphicTensorProduct PolarisedDeformation PolarisedDeformation.mm2
@@ -1146,7 +1131,6 @@ end
 section
 open NumberField Filter IsDedekindDomain
 open scoped Classical Pointwise
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CMBaseChange
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory BaseChangeAndInduction AutomorphicTensorProduct PolarisedDeformation PolarisedDeformation.mm2
@@ -1501,7 +1485,6 @@ theorem unP' (S : da.Sp) (hBc : K.BaseChangeExistsAlongTower) (hAt : K.At) (hUp 
 end CMBaseChange
 end
 end
-section
 namespace CMBaseChange
 open PolarisedDeformation
 theorem parahoricTensorTransfer_holds (X : ChainHypotheses) (c : M.Core) (s : Seed) (a : AutomorphicTensorProduct.WeakProductFinitePlacesNonunitary) (b : AutomorphicTensorProduct.SupportCharsFromGamma) (p : BaseChangeAndInduction.PatchI) : ParahoricTensorTransfer :=
@@ -1512,4 +1495,3 @@ theorem parahoricTensorTransfer_holds (X : ChainHypotheses) (c : M.Core) (s : Se
     TameTaylorWilesSystems.tameGal X.R.g4 (l2_main X.R.sys2 X.R.rw X.R.flirr X.R.ia) X.hs X.htw X.tensor_lifting_descent_of_inputs c H.p92 irrTMain X.S.kill X.R.cong1 X.R.w2
     X.g s AutomorphicTensorProduct.fl.quad a b AutomorphicTensorProduct.fl.places X.S.glob p X.S.desc X.S.bc X.S.locS X.S.wops X.S.smo
 end CMBaseChange
-end

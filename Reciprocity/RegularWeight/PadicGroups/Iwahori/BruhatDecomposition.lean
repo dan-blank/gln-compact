@@ -7,7 +7,6 @@ section
 
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace PhiModuleTheory.UniformizerMultiples
 section
@@ -72,7 +71,6 @@ section
 open scoped Classical
 open PhiModuleTheory.UniformizerMultiples
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace PhiModuleTheory.EchelonVectors
 section
@@ -164,7 +162,6 @@ section
 open scoped Classical
 open Classicality Classicality.BruhatCellStatements PhiModuleTheory.UniformizerMultiples PhiModuleTheory.EchelonVectors
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace PhiModuleTheory.LocalIwahoriBruhat
 section
@@ -264,7 +261,6 @@ section
 open scoped Classical
 open Classicality Classicality.BruhatCellStatements PhiModuleTheory.UniformizerMultiples PhiModuleTheory.LocalIwahoriBruhat
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace PhiModuleTheory.BlockTriangularClosure
 section
@@ -331,7 +327,6 @@ section
 open scoped Classical
 open Classicality Classicality.BruhatCellStatements PhiModuleTheory.UniformizerMultiples PhiModuleTheory.LocalIwahoriBruhat PhiModuleTheory.BlockTriangularClosure
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace PhiModuleTheory.LocalCellDisjointness
 section
@@ -415,7 +410,6 @@ section
 open scoped Classical
 open Classicality Classicality.BruhatCellStatements PhiModuleTheory.LocalIwahoriBruhat PhiModuleTheory.BlockTriangularClosure PhiModuleTheory.LocalCellDisjointness
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace PhiModuleTheory.SiegelParabolicBlockVanishing
 section
@@ -459,7 +453,6 @@ end
 section
 
 open scoped Classical Matrix
-set_option linter.unusedVariables false
 noncomputable section
 namespace PhiModuleTheory.WeylConjugateParabolic
 open Classicality Classicality.BruhatCellStatements
@@ -585,7 +578,6 @@ end
 section
 
 open scoped Classical Matrix
-set_option linter.unusedVariables false
 noncomputable section
 namespace PhiModuleTheory.CellClosureRowRank
 open Classicality Classicality.BruhatCellStatements PhiModuleTheory.WeylConjugateParabolic PhiModuleTheory.ValuationTriangularUnits PhiModuleTheory.TailCardinalitySplitting
@@ -658,7 +650,6 @@ end
 section
 
 open scoped Classical Matrix
-set_option linter.unusedVariables false
 noncomputable section
 namespace PhiModuleTheory.IwahoriMembershipCriterion
 open Classicality Classicality.BruhatCellStatements PhiModuleTheory.WeylConjugateParabolic PhiModuleTheory.ValuationTriangularUnits PhiModuleTheory.TailCardinalitySplitting PhiModuleTheory.CellClosureRowRank
@@ -712,7 +703,6 @@ end
 section
 
 open scoped Classical Matrix
-set_option linter.unusedVariables false
 noncomputable section
 namespace PhiModuleTheory.CellDownwardStability
 open Classicality Classicality.BruhatCellStatements PhiModuleTheory.WeylConjugateParabolic PhiModuleTheory.ValuationTriangularUnits PhiModuleTheory.TailCardinalitySplitting PhiModuleTheory.CellClosureRowRank PhiModuleTheory.IwahoriMembershipCriterion
@@ -761,7 +751,6 @@ end
 section
 
 open scoped Classical Matrix
-set_option linter.unusedVariables false
 noncomputable section
 namespace PhiModuleTheory.CorrectionMatrix
 open Classicality Classicality.BruhatCellStatements PhiModuleTheory.WeylConjugateParabolic PhiModuleTheory.ValuationTriangularUnits
@@ -854,7 +843,6 @@ end
 section
 
 open scoped Classical Matrix
-set_option linter.unusedVariables false
 noncomputable section
 namespace PhiModuleTheory.TorusConjugateIwahori
 open Classicality Classicality.BruhatCellStatements PhiModuleTheory.WeylConjugateParabolic PhiModuleTheory.IwahoriMembershipCriterion
@@ -901,7 +889,6 @@ end
 section
 
 open scoped Classical Matrix
-set_option linter.unusedVariables false
 noncomputable section
 namespace PhiModuleTheory.CellStability
 open Classicality Classicality.BruhatCellStatements PhiModuleTheory.WeylConjugateParabolic PhiModuleTheory.CellClosureRowRank PhiModuleTheory.IwahoriMembershipCriterion PhiModuleTheory.CorrectionMatrix PhiModuleTheory.TorusConjugateIwahori
@@ -990,7 +977,6 @@ theorem cell_stable_of_localIwahori (hLI : T.LocalIwahoriFactorisation) : T.Cell
 end PhiModuleTheory.CellStability
 end
 end
-section
 
 namespace Classicality
 
@@ -999,7 +985,6 @@ theorem cellPositionSumDecreasesOrStays_holds (hLI : T.LocalIwahoriFactorisation
 theorem cellStabilityCriterion_holds (hLI : T.LocalIwahoriFactorisation) : T.CellStabilityCriterion := PhiModuleTheory.CellStability.cell_stable_of_localIwahori hLI
 
 end Classicality
-end
 section
 
 open ChangeOfWeight Classicality Classicality.BruhatCellStatements
@@ -1035,7 +1020,6 @@ theorem zero_of_div (v : L.V) (x : L.K v) (h : ∀ N : ℕ, x * ((L.ϖ v ^ (-(N 
   rwa [e] at h2
 end val
 
-section perm
 theorem permMatrix_inv_conj_apply {K : Type} [Field K] {n : ℕ} (τ : Fin n ≃ Fin n) (g : GL (Fin n) K) (a b : Fin n) :
     ((pm τ)⁻¹ * g * pm τ).val a b = g.val (τ a) (τ b) := by
   simp only [Units.val_mul]
@@ -1053,7 +1037,6 @@ theorem permMatrix_conj_apply₂ {K : Type} [Field K] {n : ℕ} (τ : Fin n ≃ 
   rw [h1, h2]
   rw [PEquiv.toMatrix_toPEquiv_mul, PEquiv.mul_toMatrix_toPEquiv]
   simp
-end perm
 
 section pat
 variable {p : ℕ} [Fact p.Prime] {O E : Type} [CommRing O] [Field E] [Algebra O E] [Algebra ℚ_[p] E] (L : LocalDataAtPrime p O E)
@@ -1597,7 +1580,6 @@ end
 section
 
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace PhiModuleTheory.LeviMonomialWeight
 open Classicality Classicality.BruhatCellStatements
@@ -1767,9 +1749,7 @@ end wt
 end PhiModuleTheory.LeviMonomialWeight
 end
 end
-section
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace PhiModuleTheory.BlockLUDecomposition
 open Classicality Classicality.BruhatCellStatements PhiModuleTheory.LeviMonomialWeight Matrix
@@ -1874,11 +1854,9 @@ end blk
 
 end PhiModuleTheory.BlockLUDecomposition
 end
-end
 section
 
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace PhiModuleTheory.LowerLeftBlockVanishing
 open Classicality Classicality.BruhatCellStatements PhiModuleTheory.LeviMonomialWeight PhiModuleTheory.BlockLUDecomposition Matrix
@@ -1982,7 +1960,6 @@ end
 section
 
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace PhiModuleTheory.UniformizerExponentUniqueness
 open Classicality
@@ -2125,12 +2102,10 @@ end
 section
 
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace PhiModuleTheory.BlockUnipotentDecomposition
 open Classicality Classicality.BruhatCellStatements PhiModuleTheory.LeviMonomialWeight PhiModuleTheory.BlockLUDecomposition PhiModuleTheory.LowerLeftBlockVanishing PhiModuleTheory.UniformizerExponentUniqueness Matrix
 
-section gen
 theorem unitriangularMatrix_map {S T : Type} [CommRing S] [CommRing T] (f : S →+* T) {n : ℕ} (y : {x : Fin n × Fin n // x.1 < x.2} → S) :
     (upperUnipotentMatrix y).map f = upperUnipotentMatrix (fun x => f (y x)) := by
   ext i j; simp only [upperUnipotentMatrix, map_apply, of_apply]; split_ifs <;> simp
@@ -2147,7 +2122,6 @@ theorem orientedBlock_mul {K : Type} [Field K] {m : ℕ} (ov : Bool) (A B : Matr
   ext i j
   simp only [submatrix_apply, mul_apply, Matrix.add_apply]
   rw [sum_eq_sum_orientedPosition m ov]; simp [add_comm]
-end gen
 
 section ext
 variable {p : ℕ} [Fact p.Prime] {O E : Type} [CommRing O] [Field E] [Algebra O E] [Algebra ℚ_[p] E] (L : LocalDataAtPrime p O E)
@@ -2259,7 +2233,6 @@ end
 section
 
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace PhiModuleTheory.UnitPartProductIdentity
 open Classicality Classicality.BruhatCellStatements PhiModuleTheory.LeviMonomialWeight PhiModuleTheory.BlockLUDecomposition PhiModuleTheory.LowerLeftBlockVanishing PhiModuleTheory.UniformizerExponentUniqueness PhiModuleTheory.BlockUnipotentDecomposition Matrix
@@ -2332,7 +2305,6 @@ end
 section
 
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace PhiModuleTheory.UnitCharacterOnIwahori
 open Classicality Classicality.BruhatCellStatements PhiModuleTheory.LeviMonomialWeight PhiModuleTheory.BlockLUDecomposition PhiModuleTheory.LowerLeftBlockVanishing PhiModuleTheory.UniformizerExponentUniqueness PhiModuleTheory.BlockUnipotentDecomposition PhiModuleTheory.UnitPartProductIdentity Matrix
@@ -2435,7 +2407,6 @@ end
 section
 
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace PhiModuleTheory.LeviMonomialRestriction
 open Classicality Classicality.BruhatCellStatements PhiModuleTheory.LeviMonomialWeight PhiModuleTheory.BlockLUDecomposition PhiModuleTheory.LowerLeftBlockVanishing PhiModuleTheory.UniformizerExponentUniqueness PhiModuleTheory.BlockUnipotentDecomposition PhiModuleTheory.UnitPartProductIdentity PhiModuleTheory.UnitCharacterOnIwahori
@@ -2537,7 +2508,6 @@ end
 section
 
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 open BruhatCellStatements PhiModuleTheory.LeviMonomialWeight PhiModuleTheory.BlockLUDecomposition PhiModuleTheory.LowerLeftBlockVanishing PhiModuleTheory.UniformizerExponentUniqueness PhiModuleTheory.BlockUnipotentDecomposition PhiModuleTheory.UnitPartProductIdentity PhiModuleTheory.UnitCharacterOnIwahori PhiModuleTheory.LeviMonomialRestriction

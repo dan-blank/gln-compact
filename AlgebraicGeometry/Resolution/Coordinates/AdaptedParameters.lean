@@ -9,7 +9,6 @@ open scoped TensorProduct
 namespace Hironaka
 namespace EtaleCoordinates
 
-section Adapted
 
 private theorem exists_section_mod_maximalIdeal_sq (k : Type*) [CommRing k] (A : Type*)
     [CommRing A] [Algebra k A] [IsLocalRing A] [Algebra k (IsLocalRing.ResidueField A)]
@@ -502,7 +501,6 @@ theorem exists_adapted_parameters (k : Type*) [CommRing k] (ι : Type*) [Fintype
       (Localization.Away ((basisKaehler k ι S).det fun i : ι => KaehlerDifferential.D k S (w i)))
       ⟨_, Submonoid.mem_powers _⟩
 
-end Adapted
 
 end EtaleCoordinates
 end Hironaka

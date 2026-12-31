@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.LocalBigMonodromy.GaloisLog
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.LocalBigMonodromy.GaloisLogarithm.HodgeTateGrading
 import AnabelianGeometry.ProPReciprocityLaw.Density.Torelli
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Two

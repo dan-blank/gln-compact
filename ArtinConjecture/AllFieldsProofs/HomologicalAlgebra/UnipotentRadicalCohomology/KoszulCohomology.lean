@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.HomologicalAlgebra.UnipotentRadicalCohomology.KoszulResolutionInvariants
 import ArtinConjecture.AllFieldsProofs.HomologicalAlgebra.UnipotentRadicalCohomology.RadicalAnnihilation
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 noncomputable section
 open ArtinAllFieldsProofs.P3_11 ArtinAllFieldsProofs.P3_11.KosQ ArtinAllFieldsLemmas.CoefficientFunctionModel ArtinAllFieldsLemmas.KoszulResolutionInvariants
 open AutomorphicCohomology.PolynomialFormStatements (PolynomialForms dP)

@@ -5,7 +5,6 @@ section
 open scoped NumberField
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.LocalGlobal₂
 def LocalGlobalSemisimpleAtP₂ : Prop := ∀ (l m : ℕ) [Fact l.Prime] (ι : Ql l ≃+* ℂ) (π : AutomorphicRepresentationsGL.FC m) (r : Rep m (Ol l)) (P : Ideal Zb) (hP : P.IsMaximal)

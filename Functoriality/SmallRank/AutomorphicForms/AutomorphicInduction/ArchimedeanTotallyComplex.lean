@@ -2,7 +2,6 @@ import Functoriality.SmallRank.AutomorphicForms.AutomorphicInduction.CentralChar
 import Functoriality.SmallRank.LFunctions.RankinSelberg.SeparatingWeights
 open NumberField Filter Complex
 open scoped Classical Topology
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace UnitaryConverseTheorem.SolubleBaseChangeInduction

@@ -6,7 +6,6 @@ import AnabelianGeometry.ReciprocityLaw.Statement
 import AnabelianGeometry.ReciprocityLaw.StrongStatement
 import AnabelianGeometry.ReciprocityLaw.HodgeTateWeights.FillingDefs
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Strong
 open NumberField Filter Matrix Weights

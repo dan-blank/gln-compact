@@ -2,7 +2,6 @@ import ZilberPink.Shimura.Transport.Iface
 import ZilberPink.Siegel.AlgebraicityStatements
 import ZilberPink.MumfordTateComplexity.DescentStatements
 
-set_option autoImplicit false
 noncomputable section
 namespace ShimuraZilberPink.GaloisOrbits
 open Matrix Complex MvPolynomial ShimuraZilberPink.LieLatticeDatum

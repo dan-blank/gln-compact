@@ -4,7 +4,6 @@ import AnabelianGeometry.CoveringTowers.First.Symplectic
 import AnabelianGeometry.CoveringTowers.Metabelian.Defs
 import AnabelianGeometry.CoveringTowers.Metabelian.Vanishing
 
-set_option autoImplicit false
 
 noncomputable section
 

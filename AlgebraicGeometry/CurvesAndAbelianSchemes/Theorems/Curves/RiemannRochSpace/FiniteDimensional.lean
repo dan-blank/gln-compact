@@ -5,10 +5,8 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.Divisors.Degree
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.PlaceOrder.PoleOfTranscendental
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.Repartitions.AdeleSpaceDecomposition
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RiemannRochSpace.DimensionDifferenceBound
-section
 namespace FermatProofs.S_AlgebraicCurve_finiteDimensional_lSpace
 
-set_option autoImplicit false
 set_option maxHeartbeats 3200000
 
 namespace AlgebraicCurve
@@ -39,7 +37,6 @@ variable {D : Divisor K F}
 open FermatProofs.S_AlgebraicCurve_Divisor_degree_eq_sum_support.AlgebraicCurve (lSpace_eq_bot_of_degree_neg)
 end AlgebraicCurve
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -67,7 +64,6 @@ end AlgebraicCurve
 
 end
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -98,7 +94,6 @@ end AlgebraicCurve
 
 end
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -129,4 +124,3 @@ theorem _root_.AlgebraicCurve.finiteDimensional_lSpace {K F : Type*} [Field K] [
   FermatProofs.S_AlgebraicCurve_adeleSpace_eq_of_genusReached.AlgebraicCurve.finiteDimensional_lSpace (K := K) (F := F) (D := D)
 end S_AlgebraicCurve_finiteDimensional_lSpace
 end FermatProofs
-end

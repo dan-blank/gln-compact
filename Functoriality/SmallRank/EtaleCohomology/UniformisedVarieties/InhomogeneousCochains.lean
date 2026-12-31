@@ -879,7 +879,6 @@ open CategoryTheory Limits AlgebraicGeometry Opposite EtaleCohomologyTheory
 noncomputable section
 namespace UniformisedCohomology
 namespace BarComplexFibres
-set_option linter.unusedSectionVars false
 variable {Λ : Type} [CommRing Λ] {G D : Type} [Group G] [TopologicalSpace D] [MulAction G D]
 
 structure CompactAnalyticModel (U : UniformisationData₃ Λ G D) where
@@ -967,7 +966,6 @@ def StPt : Prop := ∀ (T : Type) [TopologicalSpace T] [CHaus T] (q : LocalHomeo
   (show goodSub Λ q V from etSec (P Λ q) V s).1 ⟨v, t, hv⟩ = Finsupp.single e 1 →
   (s.res v (evalPoint t) hv).IsCartesianOfDegree
 namespace OpenPartExtension
-set_option linter.unusedSectionVars false
 open BarComplexFibres
 variable {Λ} {G D : Type} [Group G] [TopologicalSpace D] [MulAction G D]
   (hH : StHomeo) (hP : StPtsMap) (hO : Orient G D) {U : UniformisationData₃ Λ G D} (A : CompactAnalyticModel U)
@@ -1031,7 +1029,6 @@ open CategoryTheory Limits AlgebraicGeometry Opposite EtaleCohomologyTheory
 noncomputable section
 namespace UniformisedCohomology
 namespace ExtensionAcyclicity
-set_option linter.unusedSectionVars false
 open BarComplexFibres OpenPartExtension
 variable {Λ : Type} [CommRing Λ] {G D : Type} [Group G] [TopologicalSpace D] [MulAction G D]
   (hH : StHomeo) (hP : StPtsMap) (hO : Orient G D) {U : UniformisationData₃ Λ G D} (A : CompactAnalyticModel U)
@@ -1133,7 +1130,6 @@ open CategoryTheory Limits AlgebraicGeometry Opposite EtaleCohomologyTheory
 noncomputable section
 namespace UniformisedCohomology
 namespace BarChainComplex
-set_option linter.unusedSectionVars false
 open BarComplexFibres OpenPartExtension
 
 structure Hy (Λ : Type) [CommRing Λ] (G D : Type) [Group G] [TopologicalSpace D] [MulAction G D] (n : ℕ) where
@@ -1332,7 +1328,6 @@ open CategoryTheory Limits AlgebraicGeometry Opposite EtaleCohomologyTheory
 noncomputable section
 namespace UniformisedCohomology
 namespace BarCohomologyComparison
-set_option linter.unusedSectionVars false
 open BarComplexFibres OpenPartExtension ExtensionAcyclicity BarChainComplex
 variable {Λ : Type} [CommRing Λ] {G D : Type} [Group G] [TopologicalSpace D] [MulAction G D] {n : ℕ}
   (h : Hy Λ G D n) {U : UniformisationData₃ Λ G D}

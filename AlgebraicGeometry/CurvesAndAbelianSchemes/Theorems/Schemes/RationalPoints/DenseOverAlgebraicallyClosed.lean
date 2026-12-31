@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_dense_setOf_exists_section_of_isAlgClosed
 
-set_option autoImplicit false
 
 universe u
 
@@ -21,10 +19,8 @@ theorem solution
   exact Dense.mono hsub (dense_iff_closure_eq.mpr (closure_closedPoints (X := X)))
 end S_AlgebraicGeometry_dense_setOf_exists_section_of_isAlgClosed
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

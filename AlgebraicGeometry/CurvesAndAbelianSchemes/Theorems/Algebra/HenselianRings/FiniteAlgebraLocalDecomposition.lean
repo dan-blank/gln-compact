@@ -1,8 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.HenselianRings.IdempotentLifting
-section
 namespace FermatProofs.S_HenselianLocalRing_exists_completeOrthogonalIdempotents_forall_isLocalRing_quotient_of_moduleFinite
 
-set_option autoImplicit false
 
 universe u v
 
@@ -209,10 +207,8 @@ theorem solution
     exact hmem m ⟨m', hm'⟩ (fun h => hne (congrArg MaximalSpectrum.asIdeal h).symm)
 end S_HenselianLocalRing_exists_completeOrthogonalIdempotents_forall_isLocalRing_quotient_of_moduleFinite
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u v
 

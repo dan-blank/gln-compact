@@ -1,7 +1,6 @@
 import AnabelianGeometry.CoveringTowers.Cyclic.Deck
 import AnabelianGeometry.CoveringTowers.Cyclic.Discriminant
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower.Cyclic
 

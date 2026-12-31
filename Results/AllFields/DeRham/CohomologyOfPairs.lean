@@ -4,7 +4,6 @@ import Results.AllFields.WeightFiltration.GradedPieces
 import Results.Clauses.LFunctions.DualFunctionalEquation.GeometricDual
 import Results.Clauses.EtaleCohomology.SmoothProper.Main
 
-set_option autoImplicit false
 
 noncomputable section
 

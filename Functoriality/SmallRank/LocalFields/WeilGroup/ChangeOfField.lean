@@ -6,7 +6,6 @@ import Functoriality.SmallRank.NumberFields.SUnits.Hermite
 section
 open scoped NumberField Pointwise
 open CharactersWithLocalConditions AutomorphyLiftingStatement GaloisComparison
-set_option linter.unusedSectionVars false
 namespace WeilDeligneTheory
 variable {k k' : Fld} {P : Ideal Zb} {φ g : G} {n : ℤ}
 

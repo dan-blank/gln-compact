@@ -9,7 +9,6 @@ import Functoriality.SmallRank.ClassFieldTheory.ArtinMap.TraceNormFormulas
 section
 open scoped NumberField Matrix
 open NumberField CharactersWithLocalConditions AutomorphyLiftingStatement Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation.A
 section nrm
@@ -221,7 +220,6 @@ open NumberField CharactersWithLocalConditions AutomorphyLiftingStatement Polyno
 open QuaternionJacquetLanglands (pw)
 open UnitarySimilitudeShimura (GLw KOs SplitE Over CrisBox qw Far)
 open UnitarySimilitudeShimura.Cg (splitE_ne nat_over good_of dense_set)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation.A
 variable (d : CMQuaternionData) {l : ℕ} [Fact l.Prime]
@@ -339,7 +337,6 @@ end
 section
 open NumberField
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation.AuxiliaryQuadraticFields
 open CharactersWithLocalConditions AutomorphyLiftingStatement UnitarySimilitudeShimura.ImaginaryQuadraticFields₂

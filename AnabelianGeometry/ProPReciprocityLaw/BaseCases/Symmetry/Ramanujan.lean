@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.BaseCases.Symmetry.Taylor
 import AnabelianGeometry.ProPReciprocityLaw.BaseCases.Symmetry.Mobius
 import AnabelianGeometry.ProPReciprocityLaw.BaseCases.Symmetry.Graded
 
-set_option autoImplicit false
 
 open scoped MatrixGroups ModularForm Manifold Topology Real
 open UpperHalfPlane hiding I

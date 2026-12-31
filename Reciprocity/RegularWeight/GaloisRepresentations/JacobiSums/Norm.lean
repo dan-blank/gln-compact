@@ -88,7 +88,6 @@ theorem skNorm_of (h1 : SkFin) : SkNorm := by
 end DeRhamReciprocity.MonodromyResidualImage.JacobiSumNorm
 end
 end
-section
 
 namespace DeRhamReciprocity.MonodromyResidualImage.TorusJacobiSums
 
@@ -105,7 +104,6 @@ theorem trOdd_holds : TrOdd :=
 
 end DeRhamReciprocity.MonodromyResidualImage.TraceNontriviality
 
-end
 section
 
 open scoped Classical
@@ -191,7 +189,6 @@ theorem trDir : TrDir := by
 end DeRhamReciprocity.MonodromyResidualImage.TraceNontriviality
 end
 end
-section
 
 namespace DeRhamReciprocity.MonodromyResidualImage
 
@@ -202,7 +199,6 @@ theorem monodromyNontrivialSquarefree_of_trTwoL (ht : TwistingGaloisCharacter.Tr
 
 end DeRhamReciprocity.MonodromyResidualImage
 
-end
 section
 
 open scoped Classical Pointwise Matrix commutatorElement

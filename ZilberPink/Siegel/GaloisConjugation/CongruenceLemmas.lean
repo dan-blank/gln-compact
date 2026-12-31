@@ -1,6 +1,5 @@
 import ZilberPink.Siegel.GaloisConjugation.ProjectorConditions
 
-set_option autoImplicit false
 noncomputable section
 namespace SiegelZilberPink
 open Matrix Complex MvPolynomial

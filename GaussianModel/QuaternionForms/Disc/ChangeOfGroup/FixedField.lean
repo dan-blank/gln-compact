@@ -132,7 +132,6 @@ theorem exists_quot (Δ' : Disc S') (h : Surjective π) : ∃ (F : Type) (_ : VF
   · obtain ⟨b, e⟩ := K.exists_incl (mem_fixedField.2 fun σ o => congrArg 𝒪.val (f σ o))
     exact ⟨.mk b (by rw [← K.v_incl, e]; simp), 𝒪.ext e⟩
 
-set_option linter.unusedSectionVars false in
 theorem exists_move (Δ' : Disc S') (h : S'.NearQuot S φ π) {x y : Point e'} (d : y.depth ≠ 0) (k : ∀ a, x (φ a) = y (φ a)) :
     ∃ σ, π σ = 1 ∧ x = S'.move σ y := by
   have e : x.depth = y.depth := (ENNReal.mul_left_inj h.depth_ne_zero h.depth_ne_top).1 <| by

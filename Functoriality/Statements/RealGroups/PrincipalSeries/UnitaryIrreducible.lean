@@ -3,9 +3,6 @@ import Functoriality.Statements.RealGroups.LanglandsQuotients.AnalyticComparison
 import Functoriality.SmallRank.RealGroups.LanglandsClassification.MeasureLemmas
 open Matrix MeasureTheory Complex
 open scoped ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule.DiscreteSeriesFourierCoeff
 open SymplecticTransfer (rt)

@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.RankInduction.Linking.GaloisRepresentation
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.CoboundaryInflationAlgebra
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.RankInduction₂ ArtinAllFields.Gal ArtinAllFields.Gal.Det ArtinAllFieldsProofs.TwoBlockLinking Polynomial Matrix

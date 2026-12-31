@@ -1,6 +1,5 @@
 import Reciprocity.RegularWeight.Families.Classicality.PoincareStatements
 import Reciprocity.RegularWeight.Families.Classicality.ClassicalQuotient
-section
 
 noncomputable section
 namespace PhiModuleTheory.O
@@ -134,8 +133,6 @@ def ClassicalAnnihilatorChain₂ : Prop := ∀ (F : Type) [Field F] (O : Subring
 
 end PhiModuleTheory.O
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O
@@ -242,8 +239,6 @@ def PartialFormKernelRepresents : Prop := ∀ (F : Type) [Field F] (O : Subring 
 
 end PhiModuleTheory.O
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O
@@ -377,5 +372,4 @@ def PartialFormsFlag : Prop := ∀ (F : Type) [Field F] (O : Subring F) [IsLocal
         IsPart L s S A ϖ 𝔪 B β lam w RA X)
 
 end PhiModuleTheory.O
-end
 end

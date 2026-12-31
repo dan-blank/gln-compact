@@ -1,6 +1,5 @@
 import AutomorphicForms.UnramifiedPlaces.BasedRings.Walls.Reflection
 import AutomorphicForms.UnramifiedPlaces.BasedRings.Walls.Orthogonality
-set_option autoImplicit false
 open Filter Topology MonoidAlgebra
 open scoped Classical
 noncomputable section

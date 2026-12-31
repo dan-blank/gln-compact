@@ -3,7 +3,6 @@ import GaussianModel.AllRanks.Complexes.Devissage
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 namespace FormsAsCovers.Summit.Far.Lift
 open CategoryTheory Limits RamanujanBound RamanujanBound.Axes RamanujanBound.Axes.Large FormsAsCovers.Language Transport Filter Topology GenericFibreTheory.Rational Robustness.Ranks Real
 open FormsAsCovers.Shear (tw sec natural_sec)

@@ -1,7 +1,6 @@
 import Results.Clauses.GaloisRepresentations.PureRepresentations.Defs
 import Reciprocity.AllWeights.EtaleCohomology.WeightMonodromy.Statement
 
-set_option autoImplicit false
 
 open NumberField IsDedekindDomain Matrix Filter AlgebraicGeometry CategoryTheory FontaineMazurTheory.Automorphy.CMFields
 

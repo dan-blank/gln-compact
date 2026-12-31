@@ -10,7 +10,6 @@ open scoped NNReal BigOperators
 noncomputable section
 namespace AbcFoundations.LiftLimit
 open LeveledPartitionParty
-set_option linter.unusedSectionVars false
 
 variable {N : Type} [Alphabet N] [DecidableEq N] {ρ κ ρ' κ' : Type} {I I' : Finset N}
 

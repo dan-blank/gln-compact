@@ -2,7 +2,6 @@ import ArtinConjecture.SolubleLayers.LinearMethod.PerfectoidPolydiscs.ProfiniteC
 import ArtinConjecture.SolubleLayers.LinearMethod.PerfectoidPolydiscs.ProfiniteCovers.ProperQuotient
 import ArtinConjecture.SolubleLayers.LinearMethod.PerfectoidPolydiscs.ProfiniteCovers.EquivariantPartition
 noncomputable section
-set_option linter.unusedSectionVars false
 open Filter Topology Set
 namespace ArtinSoluble.L.BerkovichSpaces.Tr
 open SoftComplexes (meq)

@@ -3,7 +3,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Motives.SubvarietiesGalois
 import AnabelianGeometry.ProPReciprocityLaw.Motives.FaltingsAlgebra
 import AnabelianGeometry.ProPReciprocityLaw.Motives.FaltingsRosati
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Motives

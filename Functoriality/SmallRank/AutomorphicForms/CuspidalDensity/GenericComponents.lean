@@ -1,6 +1,5 @@
 import Functoriality.SmallRank.PadicGroups.UnitaryGeneric.CuspidalComponents
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker.AdelicProductDensity
 open AutomorphicRepresentationsGL AutomorphicRepresentationsGL.Loc LocalHarmonicAnalysis.StrongMultiplicityOne₂ LocalHarmonicAnalysis.GelfandKazhdan

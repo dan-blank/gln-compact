@@ -1,6 +1,5 @@
 import AnabelianGeometry.ProPReciprocityLaw.Eigenforms.Nodes.Conjugates
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Eigenforms.Nodes

@@ -5,11 +5,9 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Tow
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Towers.BranchPoint.EnlargementRamification
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Towers.BranchPoint.SequencesWithSameLimit
 
-section
 
 namespace AbsoluteGrothendieck.CrossedProductExtension.W82.Ls
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.CrossedProductExtension.L0 AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers AbsoluteGrothendieck.CrossedProductExtension.TowerFormsPoints AbsoluteGrothendieck.CrossedProductExtension.TowerFormsPoints.KY Filter Topology
-set_option autoImplicit false
 noncomputable section
 variable {p : ℕ} [Fact p.Prime]
 
@@ -80,13 +78,10 @@ theorem exists_towerAction_of_preservesFormRelations (H : enlargementHypotheses�
 
 end
 end AbsoluteGrothendieck.CrossedProductExtension.W82.Ls
-end
 
-section
 
 namespace AbsoluteGrothendieck.CrossedProductExtension.W82.Ls
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.CrossedProductExtension.L0 AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers AbsoluteGrothendieck.CrossedProductExtension.TowerFormsPoints AbsoluteGrothendieck.CrossedProductExtension.TowerFormsPoints.KY Filter Topology
-set_option autoImplicit false
 noncomputable section
 variable {p : ℕ} [Fact p.Prime]
 
@@ -194,13 +189,10 @@ theorem exists_eq_mul_of_preservesFormRelations₂ (H : enlargementHypotheses₂
 
 end
 end AbsoluteGrothendieck.CrossedProductExtension.W82.Ls
-end
 
-section
 
 namespace AbsoluteGrothendieck.CrossedProductExtension.W82.Ls
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.CrossedProductExtension.L0 AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers AbsoluteGrothendieck.CrossedProductExtension.TowerFormsPoints AbsoluteGrothendieck.CrossedProductExtension.TowerFormsPoints.KY Filter Topology
-set_option autoImplicit false
 noncomputable section
 variable {p : ℕ} [Fact p.Prime]
 
@@ -253,13 +245,10 @@ theorem points_agree_on_curve_up_to_a (H : enlargementHypotheses₂ X A) (T : Pr
 
 end
 end AbsoluteGrothendieck.CrossedProductExtension.W82.Ls
-end
 
-section
 
 namespace AbsoluteGrothendieck.CrossedProductExtension.W82.Ls
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.CrossedProductExtension.L0 AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers AbsoluteGrothendieck.CrossedProductExtension.TowerFormsPoints AbsoluteGrothendieck.CrossedProductExtension.TowerFormsPoints.KY Filter Topology
-set_option autoImplicit false
 noncomputable section
 variable {p : ℕ} [Fact p.Prime]
 
@@ -371,13 +360,10 @@ theorem relation_stabiliser_action_one (h : In p) (H : enlargementHypotheses₂ 
 
 end
 end AbsoluteGrothendieck.CrossedProductExtension.W82.Ls
-end
 
-section
 
 namespace AbsoluteGrothendieck.CrossedProductExtension.W82.Ls
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.CrossedProductExtension.L0 AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers AbsoluteGrothendieck.CrossedProductExtension.TowerFormsPoints AbsoluteGrothendieck.CrossedProductExtension.TowerFormsPoints.KY Filter Topology
-set_option autoImplicit false
 noncomputable section
 variable {p : ℕ} [Fact p.Prime]
 
@@ -428,4 +414,3 @@ theorem left_inl_conj₂ (m : X.F) (e1 : GroupCrossedProduct A) (u : X.H0) (hu :
 
 end
 end AbsoluteGrothendieck.CrossedProductExtension.W82.Ls
-end

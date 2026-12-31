@@ -7,8 +7,6 @@ import Functoriality.SmallRank.RealGroups.GodementSections.IwasawaIntegral
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped Classical ENNReal NNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.I.GodementUniformBounds
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr ArchimedeanWhittakerTheory ArchimedeanWhittakerTheory.GodementSections ArchimedeanWhittakerTheory.GaugeTorusIntegral
@@ -88,8 +86,6 @@ end
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped Classical ENNReal NNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.I.GodementUniformBounds
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr ArchimedeanWhittakerTheory ArchimedeanWhittakerTheory.GodementSections ArchimedeanWhittakerTheory.GaugeTorusIntegral

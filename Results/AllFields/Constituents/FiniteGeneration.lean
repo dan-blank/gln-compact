@@ -1,7 +1,6 @@
 import Functoriality.Statements.AutomorphicForms.IrreducibleQuotient.Main
 import Functoriality.Statements.AutomorphicForms.IsobaricSums.Admissibility
 
-set_option autoImplicit false
 
 open NumberField Filter
 open scoped Classical

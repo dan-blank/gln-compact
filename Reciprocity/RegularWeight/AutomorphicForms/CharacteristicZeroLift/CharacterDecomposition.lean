@@ -8,8 +8,6 @@ open CharactersWithLocalConditions (Fld)
 open AutomorphyLiftingStatement (Ol Ql)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 variable [Rank]

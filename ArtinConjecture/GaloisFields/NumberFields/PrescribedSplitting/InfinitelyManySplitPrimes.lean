@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.NumberFields.PrescribedSplitting.SchurPrimeDivisors
 import ArtinConjecture.GaloisFields.NumberFields.PrescribedSplitting.GaloisSplitCriterion
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 open NumberField Polynomial Ideal IsDedekindDomain
 namespace ArtinGaloisProofs.SplitPrimesGaloisFields
 

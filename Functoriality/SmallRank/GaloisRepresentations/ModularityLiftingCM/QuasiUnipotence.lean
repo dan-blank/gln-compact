@@ -234,14 +234,12 @@ theorem core (hS : T.SplitPrimesBoundedPPart) (hR : ModularityOverCMFields.M.Fro
 end ModularityOverCMFields.AuxiliaryFieldExistence
 end
 end
-section
 noncomputable section
 namespace ModularityOverCMFields.L
 
 theorem fldL : SplitCMExtensionExists := ModularityOverCMFields.AuxiliaryFieldExistence.core EllipticTateModule.L.sel ModularityOverCMFields.M.frobenius_eigenvalue_roots (WeilDeligneTheory.solvableExtPrescribedCompletions_of_cft_of_cheb ClassFieldsTheory.classFieldTheory_of_reciprocity ClassFieldsTheory.chebotarev_holds₂) TotallyRealModularity.chebotarevDegreeOne_holds
 
 end ModularityOverCMFields.L
-end
 end
 section
 open scoped NumberField Pointwise
@@ -393,7 +391,6 @@ theorem decomposedGenericPrimeAvoidsFinite_holds : DecomposedGenericPrimeAvoidsF
 end ModularityOverCMFields.L
 end
 end
-section
 namespace ModularityOverCMFields
 open CyclicBaseChange.T (op)
 theorem sphericalBaseChangeExactCM_holds : SphericalBaseChangeExactCM := exC op.core.gl op.op4.op3.supercuspidalCorrespondenceExists_holds op.op4.op3.recT op.op4.op3.X2'
@@ -403,4 +400,3 @@ theorem modLiftOf (hL : ModularityLiftingOnePlaceBound) : ModLift :=
       (L.bcL op.core.gl op.op4.op3.supercuspidalCorrespondenceExists_holds LocalLanglandsCorrespondence.Top.theoremC op.bcW op.op4.op3.X2' TotallyRealModularity.baseChangeInductionTraces_holds ModularityAssembly.w0 ModularityAssembly.wt sphericalBaseChangeExactCM_holds)
       (Z.localParameterDetOne_of op.op4.op3.supercuspidalCorrespondenceExists_holds)) L.decomposedGenericPrimeAvoidsFinite_holds (ModularityAssembly.potentialModularityGaloisCMField_of_baseChange sphericalBaseChangeExactCM_holds) (ModularityAssembly.cmFieldConclusion_of_sphericalBaseChange sphericalBaseChangeExactCM_holds) imIrr TotallyRealModularity.cc)
 end ModularityOverCMFields
-end

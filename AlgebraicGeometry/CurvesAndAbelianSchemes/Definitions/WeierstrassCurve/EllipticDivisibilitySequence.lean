@@ -853,7 +853,6 @@ end Complement
 
 end Divisibility
 
-section
 
 lemma net_normEDS (p q r s : ℤ) : net (normEDS b c d) p q r s = 0 := by
   rw [normEDS_eq_aeval, ← Function.comp_def, ← map_net,
@@ -896,13 +895,11 @@ lemma redInvar_normEDS (m : ℤ) :
     (b := X (R := ℤ) B) (c := X Param.C) (d := X D) ?_ ?_ m))
   · simpa only [map_redInvarNum, map_mul, map_add, map_pow, map_redInvarDenom, aeval_X] using this
   all_goals exact mem_nonZeroDivisors_of_ne_zero (X_ne_zero _)
-end
 
 end
 
 end EllSequenceBasics
 
-section EllSequenceUniversal
 
 noncomputable section
 
@@ -1080,7 +1077,6 @@ end WeierstrassCurve
 
 end
 
-end EllSequenceUniversal
 
 section EllSequenceDivisionPolynomials
 

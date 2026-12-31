@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.BaseChange.TorusLayers.Procyclic
 import ArtinConjecture.SolubleLayers.SelmerGroups.LimitFields.Main
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.TorusHomComponents
 open ArtinAllFields ArtinAllFields.BaseChange₃ ArtinSoluble Fld

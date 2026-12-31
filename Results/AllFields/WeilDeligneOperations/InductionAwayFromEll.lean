@@ -3,7 +3,6 @@ import Results.AllFields.WeilDeligneOperations.AwayFromEll
 import Results.Clauses.GaloisRepresentations.CompatibleSystems.InducedRepresentation
 import Functoriality.SmallRank.NumberFields.PlacesInExtensions.ResidueDegrees
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Matrix

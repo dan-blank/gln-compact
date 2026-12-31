@@ -1,9 +1,6 @@
 import ArtinConjecture.GaloisFields.PadicGroups.ConjugateTransport.WhittakerModels
 import ArtinConjecture.GaloisFields.Statements.EpsilonFactors.ContinuityPieces
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
 open NumberField IsDedekindDomain MeasureTheory Matrix
 open scoped Classical
 noncomputable section

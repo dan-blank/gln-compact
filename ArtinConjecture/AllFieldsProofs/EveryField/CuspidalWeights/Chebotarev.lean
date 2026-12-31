@@ -4,8 +4,6 @@ import ArtinConjecture.AllFieldsProofs.EveryField.CuspidalWeights.PowerSums
 import ArtinConjecture.AllFieldsProofs.EveryField.PadicComplexNumbers.Isomorphism
 import ArtinConjecture.AllFields.EveryField.MainConjecture.Limit.Euler
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.style.haveILetI false
 noncomputable section
 open scoped Classical
 namespace ArtinAllFieldsProofs.ClassicalPointWeights.FrobeniusValueWeight

@@ -4,7 +4,6 @@ import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Analysis.Complex.RealDeriv
 
-set_option autoImplicit false
 
 noncomputable section
 

@@ -8,7 +8,6 @@ open AbcNumberFields.V.Bounded (homogenizeOption isHomogeneous_homogenizeOption 
   max_mulHeightBound_map_le)
 open Fintype (card)
 
-section Polynomials
 
 theorem bounded_mono {σ : Type} {g g' : ℕ} {P : MvPolynomial σ ℤ} (h : g ≤ g')
     (hP : Bounded g P) : Bounded g' P :=
@@ -97,7 +96,6 @@ theorem sum_abs_coeff_homogenizeOption_le {τ : Type} {g : ℕ} {P : MvPolynomia
         rfl
     _ ≤ 2 ^ g := by exact_mod_cast hnat
 
-end Polynomials
 
 section Quotients
 

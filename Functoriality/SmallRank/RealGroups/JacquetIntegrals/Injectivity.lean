@@ -6,8 +6,6 @@ import Functoriality.SmallRank.AutomorphicForms.WhittakerFunctions.ArchimedeanSu
 section
 open Matrix MeasureTheory Finset
 open scoped Matrix.Norms.Operator NNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.Jac
 open SymplecticTransfer AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification LocalHarmonicAnalysis.Lr
@@ -117,8 +115,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Matrix.Norms.Operator NNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.Jac
 open AutomorphicRepresentationsGL RankinSelbergTheory
@@ -228,8 +224,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Matrix.Norms.Operator ComplexConjugate NNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.JacquetIntegralInjectivity
 open AutomorphicRepresentationsGL RankinSelbergTheory ArchimedeanWhittakerTheory.Jac
@@ -310,8 +304,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Matrix.Norms.Operator NNReal ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.Jac
 open AutomorphicRepresentationsGL RankinSelbergTheory
@@ -430,8 +422,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Matrix.Norms.Operator NNReal ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.Jac
 open AutomorphicRepresentationsGL RankinSelbergTheory
@@ -445,8 +435,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Matrix.Norms.Operator ComplexConjugate NNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.JacquetIntegralInjectivity
 open AutomorphicRepresentationsGL RankinSelbergTheory ArchimedeanWhittakerTheory.Jac
@@ -517,8 +505,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Matrix.Norms.Operator ComplexConjugate NNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.JacquetIntegralInjectivity
 open AutomorphicRepresentationsGL RankinSelbergTheory ArchimedeanWhittakerTheory.Jac

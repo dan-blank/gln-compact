@@ -77,7 +77,6 @@ end
 section
 open scoped Classical
 open MulAction
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation.WeightedOrbitSums
 def wt (T : Type) {X : Type} [Group T] [MulAction T X] (Φ : X → ℂ) (x : X) : ℂ :=
@@ -283,7 +282,6 @@ end
 section
 open scoped Classical
 open MulAction
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation.WeightedOrbitSums
 
@@ -465,7 +463,6 @@ theorem _root_.HilbertGaloisRepresentation.owF : OwF := by
 end HilbertGaloisRepresentation.WeightedOrbitSums
 end
 end
-section
 section
 open scoped Classical
 open MulAction
@@ -732,11 +729,9 @@ theorem orb_indicator_eq_ite_index [J.Normal] [L.Normal] (cen : ∀ t ∈ T, ∀
 end HilbertGaloisRepresentation
 end
 end
-end
 section
 open scoped Classical
 open MulAction UnitarySimilitudeShimura UnitarySimilitudeShimura.OrdinaryPointsDefiniteGroup.Tc
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation.WeightedOrbitSums
 variable {Γ : Type} [Group Γ] {K Δ : Subgroup Γ} {F : Γ → ℂ}
@@ -888,7 +883,6 @@ end
 section
 open scoped Classical
 open MulAction UnitarySimilitudeShimura UnitarySimilitudeShimura.OrdinaryPointsDefiniteGroup.Tc
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation.WeightedOrbitSums
 
@@ -1028,7 +1022,6 @@ end
 section
 open scoped Classical
 open MulAction UnitarySimilitudeShimura UnitarySimilitudeShimura.OrdinaryPointsDefiniteGroup.Tc
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation.WeightedOrbitSums
 variable {Γ : Type} [Group Γ] {K Δ : Subgroup Γ} {F : Γ → ℂ}

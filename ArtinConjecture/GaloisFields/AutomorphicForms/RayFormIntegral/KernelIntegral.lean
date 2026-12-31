@@ -6,7 +6,6 @@ open scoped Classical ContDiff ComplexOrder Topology
 noncomputable section
 namespace ArtinGaloisProofs.RayFormEdgeVectors
 open ArtinGalois.Z ArtinGalois.QuotientStokesForms ArtinGalois.RayForm
-set_option linter.unusedSectionVars false
 
 theorem kerInt : KerInt := by
   intro hTD hH K _ _ N X b φ hφ a a' c hc y hy u v' v

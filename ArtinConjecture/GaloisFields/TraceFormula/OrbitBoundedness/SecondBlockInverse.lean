@@ -1,10 +1,6 @@
 import ArtinConjecture.GaloisFields.TraceFormula.SplitOrbitalConvergence.TestFunctionBound
 import ArtinConjecture.GaloisFields.TraceFormula.SplitOrbitalIntegrals.OrbitBound
 set_option autoImplicit false
-set_option linter.unusedTactic false
-set_option linter.unreachableTactic false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
 open NumberField IsDedekindDomain MeasureTheory Matrix Filter
 open scoped Classical ComplexConjugate Topology
 noncomputable section

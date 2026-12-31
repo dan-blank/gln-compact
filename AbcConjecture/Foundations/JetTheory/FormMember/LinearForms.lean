@@ -7,7 +7,6 @@ import AbcConjecture.Foundations.Preliminaries.ProbabilityLemmas.Support
 
 open Filter Topology MeasureTheory
 open scoped NNReal BigOperators
-set_option linter.dupNamespace false
 noncomputable section
 namespace AbcFoundations.JetTheory
 open HCone Hadamard

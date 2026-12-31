@@ -4,7 +4,6 @@ import ArtinConjecture.GaloisFields.Families.SolubleDescent.UnramifiedCharacterS
 import ArtinConjecture.GaloisFields.HeckeAlgebras.OrdinaryPart.CharacterSumParameters
 
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 800000
 open NumberField IsDedekindDomain Filter Polynomial
 open scoped Classical

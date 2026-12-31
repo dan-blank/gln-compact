@@ -6,7 +6,6 @@ section
 open scoped NumberField TensorProduct Matrix Classical ComplexOrder
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura
 variable {k : Fld} [NumberField k] [IsCMField k] {B : Type} [DivisionRing B] [Algebra k B] [StarRing B]
@@ -140,7 +139,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix Classical
 open CategoryTheory AlgebraicGeometry IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Polynomial Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura
 section hecke
@@ -251,7 +249,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix Classical
 open CategoryTheory AlgebraicGeometry IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Polynomial Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura
 def ParahoricToSphericalLevelPos : Prop := ∀ (k E₀ : Fld) [NumberField k] [IsCMField k] (B : Type) [DivisionRing B] [Algebra k B]
@@ -1039,7 +1036,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix Classical
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura
 namespace B1
@@ -1209,7 +1205,6 @@ end
 section
 open scoped NumberField Matrix Classical
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura
 namespace B1
@@ -1319,7 +1314,6 @@ end
 section
 open scoped NumberField Matrix Classical
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura
 namespace B1
@@ -1388,7 +1382,6 @@ end
 section
 open scoped NumberField Matrix Classical
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura
 namespace B1

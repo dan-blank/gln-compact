@@ -1,7 +1,6 @@
 import AnabelianGeometry.ReciprocityLaw.Prym.LiftingDivisors
 import AnabelianGeometry.ReciprocityLaw.Prym.LiftingSteps
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Prym.Lifting

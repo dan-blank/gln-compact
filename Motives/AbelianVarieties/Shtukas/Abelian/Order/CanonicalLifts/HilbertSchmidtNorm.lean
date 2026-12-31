@@ -1,7 +1,6 @@
 import Motives.AbelianVarieties.Shtukas.Abelian.Order.CanonicalLifts.Defs
 
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ShtukaTheory.Abelian.Order.Lifts
 open Matrix Polynomial
 open scoped RealInnerProductSpace

@@ -1,6 +1,5 @@
 import Mathlib
 import ZilberPink.Siegel.AxSchanuel.Statements.ThetaModel
-set_option autoImplicit false
 
 noncomputable section
 namespace SiegelZilberPink.AxSchanuelOnArc

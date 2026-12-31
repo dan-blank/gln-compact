@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.Families.EigenspaceCount.LocalParts
 import ArtinConjecture.GaloisFields.Statements.CuspidalCohomology.BottomDegree
 import ArtinConjecture.GaloisFields.HeckeAlgebras.AuxiliaryOperators.Compatibility
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 800000
 open Matrix NumberField IsDedekindDomain Filter
 open scoped Classical

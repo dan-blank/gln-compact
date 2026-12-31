@@ -11,7 +11,6 @@ open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open scoped ArtinGalois.ArchimedeanStandardDatum
 attribute [local instance] ArtinGalois.ArchimedeanStandardDatum.loI
 section gen
-set_option linter.unusedSectionVars false
 variable {G Gf ι δ : Type} [Group G] [Group Gf] [TopologicalSpace G] [TopologicalSpace Gf]
 theorem cpt_comb {Γ : Subgroup (G × Gf)} {a b : AutomorphicCohomology.Frm G Gf ι δ} (t : ℂ) (ha : AutomorphicCohomology.HasCompactSupportModLattice Γ a) (hb : AutomorphicCohomology.HasCompactSupportModLattice Γ b) :
     AutomorphicCohomology.HasCompactSupportModLattice Γ (t • a + b) := by

@@ -1,7 +1,6 @@
 import ZilberPink.Siegel.GaloisAction.ThetaDatum
 import ZilberPink.Siegel.GaloisAction.FourierTrigonometricSeries
 import ZilberPink.Siegel.LieAlgebraStatements
-set_option autoImplicit false
 
 noncomputable section
 namespace SiegelZilberPink.ThetaGaloisAction

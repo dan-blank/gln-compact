@@ -9,8 +9,6 @@ open Finset SortingNetworks Classical
 open SpectralPoints (Bits)
 open W (F)
 open Fintype (card)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 
 def rR (G₁ G : Type) [Fintype G₁] [Fintype G] (q : Option (G₁ ⊕ G)) : ℕ :=

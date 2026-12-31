@@ -2,7 +2,6 @@ import Functoriality.SmallRank.LFunctions.Unfolding.FourierExpansion
 import Functoriality.SmallRank.LFunctions.LocalSections.SphericalLine
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
 open scoped ENNReal NNReal
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SymplecticTransfer.E6
 open AdelicSymplecticBasics AbstractUnfolding AdelicThetaCover E4

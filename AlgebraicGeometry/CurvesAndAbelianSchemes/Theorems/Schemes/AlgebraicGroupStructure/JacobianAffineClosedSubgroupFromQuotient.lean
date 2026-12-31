@@ -2,10 +2,8 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobi
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawKernel
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.EndomorphismExtension
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Descent.AffineHom
-section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_pullback_iso_pullback_of_comp_eq_one_iff
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 
@@ -149,10 +147,8 @@ theorem solution
       rw [pullback.lift_snd, pullback.lift_snd]
 end S_GoodReductionJacobian_RelativeGroupLaw_exists_pullback_iso_pullback_of_comp_eq_one_iff
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 
@@ -174,10 +170,8 @@ theorem GoodReductionJacobian.RelativeGroupLaw.exists_pullback_iso_pullback_of_c
           NeronModelInfra.schemeHomOverComp y (⟨i, rfl⟩ : SchemeHomOver (i ≫ f) f) = x) :
     ∃ e : pullback q.1 q.1 ≅ pullback (i ≫ f) f, e.hom ≫ pullback.snd (i ≫ f) f = pullback.snd q.1 q.1 := by p2m_exact_reverting @_root_.FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_pullback_iso_pullback_of_comp_eq_one_iff.solution
 end
-section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_connectedSpace_pullback_of_comp_eq_one_iff
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 
@@ -365,10 +359,8 @@ theorem solution
   infer_instance
 end S_GoodReductionJacobian_RelativeGroupLaw_connectedSpace_pullback_of_comp_eq_one_iff
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 
@@ -393,10 +385,8 @@ theorem GoodReductionJacobian.RelativeGroupLaw.connectedSpace_pullback_of_comp_e
     {M : Scheme.{u}} (j : M ⟶ Q) [IsClosedImmersion j] [ConnectedSpace M] :
     ConnectedSpace ↥(pullback q.1 j) := by p2m_exact_reverting @_root_.FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_connectedSpace_pullback_of_comp_eq_one_iff.solution
 end
-section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_isAffine_isClosedImmersion_of_isAffine_of_comp_eq_one_iff
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 
@@ -556,10 +546,8 @@ theorem solution
       exact ⟨mkP x z hz.symm, toG_mkP x z hz.symm⟩
 end S_GoodReductionJacobian_RelativeGroupLaw_exists_isAffine_isClosedImmersion_of_isAffine_of_comp_eq_one_iff
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 

@@ -2,7 +2,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.Products.NearlyRegular.ComplexRow
 import GaussianModel.FormsAsCovers.MainTheorem.Products.Spans.TwistedMaps
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 

@@ -3,7 +3,6 @@ import GaussianModel.FormsAsCovers.GenericFibre.RationalHeart.CohomologyLimitFun
 import GaussianModel.FormsAsCovers.SheafTests.Complexes.TwistSizes
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace FormsAsCovers.Language.Thick
 open CategoryTheory Limits RamanujanBound RamanujanBound.Axes RamanujanBound.Axes.Large Filter Topology FormsAsCovers.GenericFibreTheory.Rational FormsAsCovers.Tests FormsAsCovers.Tests.Mods

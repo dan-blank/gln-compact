@@ -40,8 +40,6 @@ import Functoriality.SmallRank.ModuliSpaces.UnitaryShimuraHecke.IgusaTangentSpac
 import Functoriality.SmallRank.Assembly.UnitaryShimuraVariety.Main
 import Functoriality.SmallRank.Assembly.UnitaryShimuraVariety.GenericSmoothness
 import Functoriality.SmallRank.Assembly.UnitaryShimuraVariety.CanonicalLifts
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 section
@@ -200,9 +198,6 @@ end
 end
 end HilbertGaloisRepresentation
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 section
@@ -463,9 +458,6 @@ end
 end
 end HilbertGaloisRepresentation
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 section
@@ -642,9 +634,6 @@ end
 end
 end HilbertGaloisRepresentation
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 section
@@ -772,9 +761,6 @@ end
 end
 end HilbertGaloisRepresentation
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 section
@@ -1053,9 +1039,6 @@ end
 end
 end HilbertGaloisRepresentation
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 section
@@ -1230,9 +1213,6 @@ end
 end
 end HilbertGaloisRepresentation
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 section
@@ -1389,12 +1369,8 @@ end
 end
 end HilbertGaloisRepresentation
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
-section
 namespace TwistedShimuraGeometry.Done
 open _root_.UnitaryShimuraModels
 open _root_.UnitaryShimuraModels.Done
@@ -1402,15 +1378,10 @@ export _root_.UnitaryShimuraModels.Done (moduliObjectBaseChange_holds shEx shPro
 theorem genFib : GenFib := genericFibre_of manyW_holds shEx shProj shimuraFieldBaseChange_holds moduliObjectBaseChange_holds
 end TwistedShimuraGeometry.Done
 
-end
 end HilbertGaloisRepresentation
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
-section
 namespace TwistedShimuraGeometry.Done
 open _root_.UnitaryShimuraModels
 open _root_.UnitaryShimuraModels.Done
@@ -1433,8 +1404,6 @@ theorem shVar_of' (br : AlgebraDatumExists) (bd : PELDatumDictionary) (ue : Unif
     manyW_holds shEx
 end TwistedShimuraGeometry.Done
 
-end
-section
 namespace TwistedShimuraGeometry.Done
 open _root_.UnitaryShimuraModels
 open _root_.UnitaryShimuraModels.Done
@@ -1446,8 +1415,6 @@ theorem shVar_of'' (br : AlgebraDatumExists) (bd : PELDatumDictionary) (pe : Per
   shVar_of' br bd uniformisationExists_holds cmPointsAlgebraic_holds pe liftUniq liftEx lieMdl
 end TwistedShimuraGeometry.Done
 
-end
-section
 namespace TwistedShimuraGeometry
 open _root_.UnitaryShimuraModels
 theorem Done.perEx : PerEx :=
@@ -1455,7 +1422,5 @@ theorem Done.perEx : PerEx :=
 theorem shVar : TwistedShimuraCohomology.ShVar := Done.shVar_of'' algebraDatumExists_holds pelDatumDictionary_holds Done.perEx
 end TwistedShimuraGeometry
 
-end
 end HilbertGaloisRepresentation
-end
 end

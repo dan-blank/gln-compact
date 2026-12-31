@@ -147,7 +147,6 @@ section
 
 open scoped NumberField Polynomial Matrix Pointwise Classical
 open Polynomial NumberField IsDedekindDomain DworkFamily.St
-set_option linter.unusedVariables false
 noncomputable section
 namespace DeRhamReciprocity.N.InducedRepProperties.InducedIrreducibleFinite
 open RegularReciprocity RegularReciprocity.St
@@ -207,7 +206,6 @@ section
 
 open scoped NumberField Polynomial Matrix Pointwise Classical
 open Polynomial NumberField IsDedekindDomain DworkFamily.St
-set_option linter.unusedVariables false
 noncomputable section
 namespace DeRhamReciprocity.N.InducedRepProperties.InducedIrreducibleInfinite
 open RegularReciprocity RegularReciprocity.St
@@ -2045,7 +2043,6 @@ theorem thetaMomentExpGeneratingSeries_split (q : ℂ_[p]) (hs : ssk 1 q ≠ 0) 
 end DeRhamReciprocity.TateCurveTheta.ThetaTaylorSeries
 end
 end
-section
 
 namespace DeRhamReciprocity.TateCurveTheta.WeierstrassFormalIdentity
 
@@ -2061,7 +2058,6 @@ theorem gen {S : Type*} [CommRing S] (x a b c y g k v v1 v2 v3 : S) (hx : x ^ 7 
   linear_combination odd_polynomial_identity_of_pow_seven_eq_zero x a b c y hx hy + y * (((x + a * x ^ 3 + b * x ^ 5 + c * x ^ 7) ^ 2 * v3 - 3 * (x + a * x ^ 3 + b * x ^ 5 + c * x ^ 7) * (1 + 3 * a * x ^ 2 + 5 * b * x ^ 4 + 7 * c * x ^ 6) * (6 * a * x + 20 * b * x ^ 3 + 42 * c * x ^ 5) + 2 * (1 + 3 * a * x ^ 2 + 5 * b * x ^ 4 + 7 * c * x ^ 6) ^ 3) + ((x + a * x ^ 3 + b * x ^ 5 + c * x ^ 7) ^ 2 * (6 * a + 60 * b * x ^ 2 + 210 * c * x ^ 4) - 3 * (x + a * x ^ 3 + b * x ^ 5 + c * x ^ 7) * (1 + 3 * a * x ^ 2 + 5 * b * x ^ 4 + 7 * c * x ^ 6) * (6 * a * x + 20 * b * x ^ 3 + 42 * c * x ^ 5) + 2 * (1 + 3 * a * x ^ 2 + 5 * b * x ^ 4 + 7 * c * x ^ 6) ^ 3)) * (1 + a * x ^ 2 + b * x ^ 4 + c * x ^ 6) ^ 2 * hv3
 
 end DeRhamReciprocity.TateCurveTheta.WeierstrassFormalIdentity
-end
 section
 
 open PowerSeries
@@ -2203,7 +2199,6 @@ theorem theta_weierstrass_equation (hL : LaurentSeriesProperties p) (hT : ThetaF
 end DeRhamReciprocity.TateCurveTheta.WeierstrassEquation
 end
 end
-section
 
 namespace DeRhamReciprocity.TateCurveTheta
 
@@ -2215,8 +2210,6 @@ theorem differentialEquation_of_laurent_theta_div (p : ℕ) [Fact p.Prime] (hL :
 
 end DeRhamReciprocity.TateCurveTheta
 
-end
-section
 
 noncomputable section
 namespace DeRhamReciprocity.TateCurveTheta.ThetaMomentBound
@@ -2269,8 +2262,6 @@ theorem sub_half_values : ((-1 : ℂ_[p]) - 1 / 2) = -3 / 2 ∧ ((2 : ℂ_[p]) -
 end ThetaTermExponent
 end DeRhamReciprocity.TateCurveTheta.ThetaMomentBound
 end
-end
-section
 
 noncomputable section
 namespace DeRhamReciprocity.TateCurveTheta.ThetaMomentBound
@@ -2319,8 +2310,6 @@ theorem hasSum_lin (k : ℕ) (x y : ℂ_[p]) :
 end ThetaMomentTerms
 end DeRhamReciprocity.TateCurveTheta.ThetaMomentBound
 end
-end
-section
 
 noncomputable section
 namespace DeRhamReciprocity.TateCurveTheta.ThetaMomentBound
@@ -2357,8 +2346,6 @@ theorem norm_thetaMoment_sub_sub_linear_le (k : ℕ) (x y : ℂ_[p]) (hx : ‖x�
 end ThetaMomentTailBound
 end DeRhamReciprocity.TateCurveTheta.ThetaMomentBound
 end
-end
-section
 
 noncomputable section
 namespace DeRhamReciprocity.TateCurveTheta.ThetaMomentBound
@@ -2369,5 +2356,4 @@ theorem thetaSeriesFirstOrder_holds (p : ℕ) [Fact p.Prime] : ThetaSeriesFirstO
 
 end DeRhamReciprocity.TateCurveTheta.ThetaMomentBound
 
-end
 end

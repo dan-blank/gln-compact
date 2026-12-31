@@ -1,8 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.LocallyFree.ProjectiveSections
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_rankAtStalk_sections_eq_one_of_locallyTrivial
 
-set_option autoImplicit false
 
 universe u
 
@@ -245,14 +243,12 @@ theorem solution
   AlgebraicGeometry.Scheme.Modules.SectRank.rankAtStalk_sections M htriv U 𝔭
 end S_AlgebraicGeometry_Scheme_Modules_rankAtStalk_sections_eq_one_of_locallyTrivial
 end FermatProofs
-end
 section
 
 universe u
 
 open CategoryTheory AlgebraicGeometry
 
-set_option autoImplicit false
 
 theorem AlgebraicGeometry.Scheme.Modules.rankAtStalk_sections_eq_one_of_locallyTrivial
     {X : Scheme.{u}} (M : X.Modules)
@@ -261,14 +257,12 @@ theorem AlgebraicGeometry.Scheme.Modules.rankAtStalk_sections_eq_one_of_locallyT
     (U : X.affineOpens) (𝔭 : PrimeSpectrum Γ(X, U.1)) :
     Module.rankAtStalk (R := Γ(X, U.1)) Γ(M, U.1) 𝔭 = 1 := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_Scheme_Modules_rankAtStalk_sections_eq_one_of_locallyTrivial.solution
 end
-section
 namespace FermatProofs.S_Module_finrank_baseChange_eq_one_of_rankAtStalk_eq_one
 
 universe u
 
 open TensorProduct
 
-set_option autoImplicit false
 
 theorem solution
     {R : Type u} [CommRing R] (P : Type u) [AddCommGroup P] [Module R P]
@@ -283,14 +277,12 @@ theorem solution
   rwa [Module.finrank_baseChange] at hq
 end S_Module_finrank_baseChange_eq_one_of_rankAtStalk_eq_one
 end FermatProofs
-end
 section
 
 universe u
 
 open TensorProduct
 
-set_option autoImplicit false
 
 theorem Module.finrank_baseChange_eq_one_of_rankAtStalk_eq_one
     {R : Type u} [CommRing R] (P : Type u) [AddCommGroup P] [Module R P]
@@ -299,14 +291,12 @@ theorem Module.finrank_baseChange_eq_one_of_rankAtStalk_eq_one
     (K : Type u) [Field K] [Algebra R K] :
     Module.finrank K (K ⊗[R] P) = 1 := by p2m_exact_reverting @_root_.FermatProofs.S_Module_finrank_baseChange_eq_one_of_rankAtStalk_eq_one.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_finrank_baseChange_sections_eq_one_of_locallyTrivial
 
 universe u
 
 open CategoryTheory AlgebraicGeometry TensorProduct
 
-set_option autoImplicit false
 set_option maxHeartbeats 16000000
 
 noncomputable section
@@ -327,14 +317,12 @@ theorem solution
 end
 end S_AlgebraicGeometry_Scheme_Modules_finrank_baseChange_sections_eq_one_of_locallyTrivial
 end FermatProofs
-end
 section
 
 universe u
 
 open CategoryTheory AlgebraicGeometry TensorProduct
 
-set_option autoImplicit false
 
 theorem AlgebraicGeometry.Scheme.Modules.finrank_baseChange_sections_eq_one_of_locallyTrivial
     {X : Scheme.{u}} (M : X.Modules)

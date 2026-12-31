@@ -7,8 +7,6 @@ import Functoriality.SmallRank.PadicGroups.ZelevinskyClassification.Statement02
 section
 open NumberField IsDedekindDomain Matrix Filter
 open scoped TensorProduct
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace LocalHarmonicAnalysis.Ja
@@ -273,8 +271,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Filter Polynomial
 open scoped TensorProduct
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace LocalHarmonicAnalysis.DescendingProductExponents

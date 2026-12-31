@@ -8,7 +8,6 @@ import Functoriality.SmallRank.Statements.JacquetLanglands.Correspondence
 section
 open Polynomial
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers.H
 namespace DeligneSerreLifting
@@ -233,8 +232,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Complex
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SolubleTowers.H.QuadraticGaussSums
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk
@@ -475,8 +472,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Complex
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SolubleTowers.H.QuadraticGaussSums
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk
@@ -624,8 +619,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Complex
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SolubleTowers.H.QuadraticGaussSums
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk
@@ -796,7 +789,6 @@ end
 end
 section
 open Matrix Complex
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers.H
 namespace MatrixExponentialEntries
@@ -851,8 +843,6 @@ end
 section
 open NumberField Matrix Complex
 open scoped Classical ContDiff
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace SolubleTowers.H
 namespace MatrixExponentialEntries
@@ -979,8 +969,6 @@ end
 section
 open NumberField Matrix Complex
 open scoped Classical ContDiff
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace SolubleTowers.H
 namespace MatrixExponentialEntries
@@ -1114,13 +1102,11 @@ end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology
 open scoped nonZeroDivisors
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers.RealEmbeddingTraceNorm
 open AutomorphicRepresentationsGL (RP FiniteAdeles₄ ev reE ev_alg)
 open AdelicSymplecticBasics (Pl Fv toV)
 open SolubleTowers.H
-set_option linter.unusedSectionVars false
 variable {F : Type} [Field F] [NumberField F] [IsTotallyReal F]
 
 theorem emb_bij : Function.Bijective fun w : RP F => (w.1.embedding : F →+* ℂ) := by
@@ -1250,8 +1236,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology
 open scoped Nat
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SolubleTowers.RealEmbeddingTraceNorm
 open AutomorphicRepresentationsGL (RP FiniteAdeles₄ reE)
@@ -1494,8 +1478,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SolubleTowers.RealEmbeddingTraceNorm
 open AutomorphicRepresentationsGL (RP FiniteAdeles₄ reE)

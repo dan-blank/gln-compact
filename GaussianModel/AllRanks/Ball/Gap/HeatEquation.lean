@@ -3,7 +3,6 @@ import GaussianModel.AllRanks.Ball.Gap.Spread
 noncomputable section
 namespace Grand.Ball.Gap
 open MeasureTheory Filter Topology Set
-set_option linter.unusedSectionVars false
 
 variable {n : ℕ} {Q : Type*} [AddCommGroup Q] [Module ℚ Q] [TopologicalSpace Q] [IsTopologicalAddGroup Q] [ContinuousConstSMul ℚ Q]
   [LocallyCompactSpace Q] [T2Space Q] [MeasureSpace Q] [BorelSpace Q] [(volume : Measure Q).IsAddHaarMeasure] [(volume : Measure Q).Regular]

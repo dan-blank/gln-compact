@@ -1,10 +1,8 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.IsCurveOver
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.AdelicIndex
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicCurve_ell_eq_zero_of_degree_neg
 
-set_option autoImplicit false
 set_option maxHeartbeats 3200000
 
 namespace AlgebraicCurve
@@ -61,11 +59,8 @@ theorem solution {K F : Type*} [Field K] [Field F] [Algebra K F] {D : Divisor K 
   AlgebraicCurve.ell_eq_zero_of_degree_neg₂ (K := K) (F := F) (D := D) (hD := hD)
 end S_AlgebraicCurve_ell_eq_zero_of_degree_neg
 end FermatProofs
-end
-section
 
 namespace AlgebraicCurve
 theorem ell_eq_zero_of_degree_neg {K F : Type*} [Field K] [Field F] [Algebra K F] {D : Divisor K F} [IsCurveOver K F] (hD : Divisor.degree D < 0) :
     ell D = 0 := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicCurve_ell_eq_zero_of_degree_neg.solution
 end AlgebraicCurve
-end

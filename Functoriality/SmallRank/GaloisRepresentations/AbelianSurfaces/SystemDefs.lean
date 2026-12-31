@@ -736,10 +736,8 @@ theorem bj : IsIntegralPureCoefficients.StableAxisAlternative := by
 end AbelianSurfaceModularity.CliffordMatrixCases
 end
 end
-section
 theorem AbelianSurfaceModularity.IsIntegralPureCoefficients.bj : AbelianSurfaceModularity.IsIntegralPureCoefficients.StableAxisAlternative := AbelianSurfaceModularity.CliffordMatrixCases.bj
 theorem AbelianSurfaceModularity.IsIntegralPureCoefficients.lf : AbelianSurfaceModularity.IsIntegralPureCoefficients.LF := AbelianSurfaceModularity.CliffordMatrixCases.lf
-end
 section
 open CharactersWithLocalConditions AutomorphyLiftingStatement
 open scoped Matrix

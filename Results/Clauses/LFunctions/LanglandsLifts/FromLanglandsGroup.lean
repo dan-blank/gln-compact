@@ -4,7 +4,6 @@ import Results.Clauses.LFunctions.LanglandsLifts.ArchimedeanParameters
 import Results.Clauses.LFunctions.LanglandsLifts.ArtinFactor
 import Reciprocity.LocalLanglands.Compatibility.LocalGlobal
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Matrix Complex

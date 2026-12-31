@@ -5,7 +5,6 @@ section
 open ChangeOfWeight Filter CategoryTheory MvPolynomial Matrix
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace UnipotentCohomologyStatements
@@ -153,8 +152,6 @@ section
 open ChangeOfWeight Filter CategoryTheory MvPolynomial Matrix
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace UnipotentCohomologyBoundedAcyclic
@@ -259,8 +256,6 @@ section
 open ChangeOfWeight Filter CategoryTheory MvPolynomial Matrix
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace UnipotentGroupKilling
@@ -307,8 +302,6 @@ section
 open ChangeOfWeight Filter CategoryTheory MvPolynomial Matrix
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace UnipotentTopDegree
@@ -376,7 +369,6 @@ section
 open ChangeOfWeight CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace CoefficientChangeCochainExactness
@@ -461,8 +453,6 @@ section
 open ChangeOfWeight Filter CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace KernelRepresentationCoboundary
@@ -583,8 +573,6 @@ section
 open ChangeOfWeight Filter CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace ConstantCoefficientFiniteness
@@ -650,7 +638,6 @@ section
 open ChangeOfWeight Filter
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace UnipotentFixedVector
@@ -720,7 +707,6 @@ theorem topBdd (M : ProfiniteCoefficientModule A P.Δ) (hF : ∀ i, M.F i = ⊤)
 
 end
 
-section
 theorem pGrp {H : Type} [Group H] [Finite H] (p : ℕ) [hp : Fact p.Prime]
     (hs : ∀ m, p.Coprime m → ∀ g : H, ∃ x, x ^ m = g) : IsPGroup p H := by
   rw [IsPGroup.iff_card]
@@ -764,7 +750,6 @@ theorem fixNe {G X : Type} [Group G] [AddCommGroup X] [Finite X] [Nontrivial X] 
   obtain ⟨w, hw⟩ := exists_ne (⟨0, z0⟩ : MulAction.fixedPoints f.range X)
   refine ⟨w.1, fun e => hw (Subtype.ext e), fun g => w.2 ⟨f g, g, rfl⟩⟩
 
-end
 
 section
 variable {p : ℕ} [hp : Fact p.Prime] {Γ Γ' 𝔓 𝒢 σ σ' : Type} [Group Γ] [Group Γ'] [Group 𝔓] [Group 𝒢]
@@ -829,7 +814,6 @@ section
 open ChangeOfWeight Filter
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace FixedSubmoduleBoundedness
@@ -989,7 +973,6 @@ section
 open ChangeOfWeight
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace ConstantFiltrationModule
@@ -1024,7 +1007,6 @@ section
 open ChangeOfWeight CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace KernelRepresentationMaps
@@ -1215,7 +1197,6 @@ section
 open ChangeOfWeight Filter CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace ConstantCochainBijection
@@ -1290,7 +1271,6 @@ end
 section
 
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace UnipotentCohomologyStatements
@@ -1454,7 +1434,6 @@ section
 
 open Matrix
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace UnipotentCohomologyStatements
@@ -1571,7 +1550,6 @@ section
 open ChangeOfWeight
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace GluingSeparationStatements
@@ -1593,8 +1571,6 @@ section
 open ChangeOfWeight Matrix CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace UnipotentCohomologyStatements
@@ -1671,8 +1647,6 @@ section
 open ChangeOfWeight Matrix CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace UnipotentCohomologyStatements
@@ -1761,8 +1735,6 @@ section
 open ChangeOfWeight
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace UnipotentCohomologyStatements
@@ -1825,8 +1797,6 @@ section
 open ChangeOfWeight Matrix
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace UnipotentCohomologyStatements
@@ -1923,8 +1893,6 @@ section
 open ChangeOfWeight Matrix CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace UnipotentCohomologyStatements
@@ -1991,8 +1959,6 @@ section
 open ChangeOfWeight Matrix CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace UnipotentCohomologyStatements
@@ -2066,8 +2032,6 @@ section
 open ChangeOfWeight Matrix CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace UnipotentCohomologyStatements
@@ -2122,7 +2086,6 @@ end UnipotentCohomologyStatements
 end Classicality
 end
 end
-section
 
 namespace Classicality
 namespace UnipotentCohomologyStatements
@@ -2138,14 +2101,11 @@ end UnipotentCohomologyStatements
 
 end Classicality
 
-end
 section
 
 open ChangeOfWeight CategoryTheory Matrix
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace UnipotentCohomologyStatements
@@ -2402,8 +2362,6 @@ section
 open ChangeOfWeight CategoryTheory Matrix
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace UnipotentCohomologyStatements
@@ -2597,8 +2555,6 @@ section
 open ChangeOfWeight CategoryTheory Matrix
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace UnipotentCohomologyStatements
@@ -2753,7 +2709,6 @@ section
 open ChangeOfWeight CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace UnipotentCohomologyStatements
@@ -2997,8 +2952,6 @@ section
 open ChangeOfWeight Filter CategoryTheory MvPolynomial Matrix
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace CompoundMatrixCoefficientAction
@@ -3053,8 +3006,6 @@ section
 open ChangeOfWeight Filter CategoryTheory MvPolynomial Matrix
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace CoefficientPolynomialKilling
@@ -3140,8 +3091,6 @@ section
 open ChangeOfWeight Filter CategoryTheory MvPolynomial Matrix
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace QuotientLevelGoodness

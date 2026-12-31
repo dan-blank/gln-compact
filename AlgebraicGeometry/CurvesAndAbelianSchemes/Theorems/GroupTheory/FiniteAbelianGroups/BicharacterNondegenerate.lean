@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Algebra.TateCohomology
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AddCommGroup_natCard_addMonoidHom_eq_of_isAddCyclic
 
-set_option autoImplicit false
 open CategoryTheory
 
 namespace HomCountAux
@@ -107,20 +105,16 @@ theorem solution {X Y : Type} [AddCommGroup X] [Finite X] [AddCommGroup Y] [Fini
   simp [Nat.card_zmod]
 end S_AddCommGroup_natCard_addMonoidHom_eq_of_isAddCyclic
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory
 theorem AddCommGroup.natCard_addMonoidHom_eq_of_isAddCyclic {X Y : Type} [AddCommGroup X] [Finite X] [AddCommGroup Y] [Finite Y]
     [IsAddCyclic Y] (hX : ∀ x : X, Nat.card Y • x = 0) :
     Nat.card (X →+ Y) = Nat.card X := by p2m_exact_reverting @_root_.FermatProofs.S_AddCommGroup_natCard_addMonoidHom_eq_of_isAddCyclic.solution
 end
-section
 namespace FermatProofs.S_ZMod_card_addMonoidHom_pi_eq_and_bichar_pow_val_of_isUnit_one_sub_pow
 
-set_option autoImplicit false
 
 open scoped BigOperators
 
@@ -212,11 +206,9 @@ theorem solution
     exact FiniteBicharacter.isUnit_of_val ζ hζu _ (Nat.pos_of_ne_zero fun h0 => hh ((ZMod.val_eq_zero _).mp h0)) (ZMod.val_lt _)
 end S_ZMod_card_addMonoidHom_pi_eq_and_bichar_pow_val_of_isUnit_one_sub_pow
 end FermatProofs
-end
 section
 attribute [-simp] Rep.coe_invariantsMap_apply Rep.tateH0Map_mk Rep.coe_tateHNegOneMap_apply Representation.coe_normToInvariants_apply Representation.normBar_mk
 
-set_option autoImplicit false
 
 open scoped BigOperators
 

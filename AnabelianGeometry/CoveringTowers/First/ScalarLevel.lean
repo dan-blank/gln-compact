@@ -1,7 +1,6 @@
 import AnabelianGeometry.CoveringTowers.First.Powerful
 import AnabelianGeometry.CoveringTowers.First.Symplectic
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower.First.ScalarLevel
 

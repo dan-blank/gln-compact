@@ -6,7 +6,6 @@ import Results.AllFields.SatoTateIndependence.PairOfSystems
 import Results.AllFields.SatoTateIndependence.ClassFieldTheory
 import Results.AllFields.SatoTateIndependence.Assembly
 
-set_option autoImplicit false
 
 namespace SectionsAndComplements.Close.Gr
 open Two

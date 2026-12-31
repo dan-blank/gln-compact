@@ -7,7 +7,6 @@ namespace TranscendenceDegreeOne.E
 open AbcFoundations HCone HeightLimitLattices HeightLimitLattices.Gr HeightLimitLattices.WF FiniteLengthSystem PeriodBoundConeSystems JetModuleSystems Classical
 open MumfordTateTateForms.N (mx Tri)
 open JetModuleSystems.S MumfordTateTateForms.LG MumfordTateTateForms.LG.Raw
-set_option linter.unusedSectionVars false
 attribute [-instance] CStarMatrix.instHMulOfFintypeOfMulOfAddCommMonoid
 variable {g δ J : ℕ} [NeZero J] {S S' C : Type} [CommRing S] [CommRing S'] {m : SignedMove} {B B' : Mx g ℤ} {μ : Fin (g + g) → S} {t t' : Mx g S} {u u' : S}
 abbrev FrameShearIndex (g δ : ℕ) := Fin (2 * δ + 1) → Option (Fin (g + g))

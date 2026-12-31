@@ -6,7 +6,6 @@ import ArtinConjecture.AllFieldsProofs.EveryField.HolomorphicForms.CentreBound
 import ArtinConjecture.AllFieldsProofs.EveryField.HolomorphicForms.CoboundaryVanishing
 import ArtinConjecture.AllFieldsProofs.EveryField.HolomorphicForms.GenericBound
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical Matrix PowerSeries
 namespace ArtinAllFieldsProofs.CochainLinearForms

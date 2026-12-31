@@ -1,8 +1,6 @@
 import Reciprocity.RegularWeight.PadicHodgeTheory.NewtonHodge.EigenvalueBound
 open scoped TensorProduct Classical
 open PadicHodge PadicHodge.Z PadicHodge.W
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.FrobeniusEigenvectorNorm
 open NonPolarizableAndCovers.FrobeniusEigenvectorOrder

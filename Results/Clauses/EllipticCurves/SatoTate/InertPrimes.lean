@@ -2,7 +2,6 @@ import Results.Clauses.EllipticCurves.SatoTate.ArithmeticSteps
 import Results.Clauses.GaloisRepresentations.SatoTateLaw.PureRepresentations
 import Reciprocity.FontaineMazur.EllipticCurves.SatoTate.NormalisedTraces
 
-set_option autoImplicit false
 
 noncomputable section
 

@@ -1,7 +1,6 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Algebra.AbstractHeckeOperator
 
-set_option autoImplicit false
 
 open scoped Pointwise
 open Function MulAction

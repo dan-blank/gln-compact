@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Theta.HankelRank.Series
 import AnabelianGeometry.TeichmullerForms.Theta.Nilsequences.Main
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Theta

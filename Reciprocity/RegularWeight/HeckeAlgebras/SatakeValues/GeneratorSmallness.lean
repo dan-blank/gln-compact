@@ -13,7 +13,6 @@ open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace SmallGenerators
@@ -42,7 +41,6 @@ open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace ResidualTorusValues
@@ -74,7 +72,6 @@ open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace BlockSymmetricValues
@@ -115,7 +112,6 @@ open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq siegel)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace WeightSpaceBounds
@@ -148,7 +144,6 @@ open LocalLiftingRing (Cf OE)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace PointCharacterEigenvalues
@@ -174,7 +169,6 @@ open CharactersWithLocalConditions (Fld)
 open LocalLiftingRing (Cf OE)
 open IwahoriModel (Rank)
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace PointValueLimit

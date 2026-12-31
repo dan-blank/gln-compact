@@ -1,8 +1,5 @@
 import ArtinConjecture.GaloisFields.LFunctions.EpsilonTransport.Measures
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
 open NumberField IsDedekindDomain MeasureTheory Matrix
 open scoped Classical
 noncomputable section

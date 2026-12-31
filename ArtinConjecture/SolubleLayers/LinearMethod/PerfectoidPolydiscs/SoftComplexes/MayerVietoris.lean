@@ -1,7 +1,6 @@
 import ArtinConjecture.SolubleLayers.LinearMethod.PerfectoidPolydiscs.CompactSupportCohomology
 open Filter Topology Set
 namespace ArtinSoluble.L.BerkovichSpaces.SoftComplexes
-set_option linter.unusedSectionVars false
 variable {X A : Type} [TopologicalSpace X] [AddCommGroup A] {𝒞 : Cx X A} {Z U V : Set X} {k : ℤ} {a b : A}
 
 theorem open_diff (h : ClosedIn V Z) : OpenIn (Z \ V) Z := let ⟨_, c, e⟩ := h; ⟨_, c.isOpen_compl, by grind⟩

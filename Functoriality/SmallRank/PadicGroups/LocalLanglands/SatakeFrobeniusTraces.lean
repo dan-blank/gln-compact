@@ -5,7 +5,6 @@ import Functoriality.SmallRank.AutomorphicForms.TensorProduct.WeakProductRanks
 import Functoriality.SmallRank.LFunctions.EulerProductComparison.FactorsFromGamma
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace LocalLanglandsCorrespondence

@@ -40,7 +40,6 @@ structure Above : Prop where
   family (i) : IsFamily fun q => pair (π i (ρ q))
 
 namespace Above
-set_option linter.unusedSectionVars false
 
 theorem self (det : ∀ {p q}, b p = b q → (pair p).det = (pair q).det) (h : IsFamily (pair (P := P))) : Above fun x : Twin b => x := by
   refine ⟨det, fun _ => id, fun i => ?_⟩

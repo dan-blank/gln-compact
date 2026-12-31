@@ -2,7 +2,6 @@ import Results.AllFields.WeilFormLifts.Exponents
 import Results.AllFields.WeilFormLifts.GaloisComplexCharacters
 import Results.AllFields.Lifts.Main
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Matrix Complex

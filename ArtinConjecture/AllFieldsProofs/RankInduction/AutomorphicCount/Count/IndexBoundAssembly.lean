@@ -13,7 +13,6 @@ import ArtinConjecture.AllFieldsProofs.RankInduction.AutomorphicCount.Count.Tran
 import ArtinConjecture.AllFieldsProofs.RankInduction.AutomorphicCount.Count.TransportIndex
 import ArtinConjecture.GaloisFields.AutomorphicForms.UnitaryGroupCount.PadicCount
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.EligibleFormCount.Count
 open NumberField

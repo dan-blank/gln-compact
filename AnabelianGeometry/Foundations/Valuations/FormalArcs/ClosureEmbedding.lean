@@ -47,7 +47,6 @@ theorem ne_top (k : K) (hk : k ≠ 0) (hlt : ‖algebraMap K (LaurentSeriesAlgCl
   have := (one_le_inv₀ hpos).2 hlt.le
   linarith [(one_lt_inv₀ hpos).2 hlt]
 
-section res
 
 theorem charP_closure_embedding_field (F : Type) [Field F] (p : ℕ) [CharP F p] : CharP (LaurentSeriesAlgClosure F) p :=
   charP_of_injective_algebraMap (algebraMap F (LaurentSeriesAlgClosure F)).injective p
@@ -125,6 +124,5 @@ theorem resid_alg_K (p : ℕ) [hp : Fact p.Prime] [CharP F p] [Finite F]
   convert hq using 2
   rw [Polynomial.aeval_def]
   exact Polynomial.hom_eval₂ q φF (ClosedUnitBallSubring₁₅ : ValuationSubring (LaurentSeriesAlgClosure F)).subtype _
-end res
 
 end PadicSections.G.FunctionFieldLanglands.ArcValuationRing

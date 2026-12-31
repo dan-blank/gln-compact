@@ -4,10 +4,8 @@ import Reciprocity.RegularWeight.AutomorphicForms.DefiniteUnitary.IwahoriEigenve
 section
 
 open scoped BigOperators
-set_option linter.unusedVariables false
 noncomputable section
 namespace SemistableCompatibility.LocalGlobalCompatOfFlag
-section dig
 
 theorem list_lo (lo : ℤ) : ∀ L : List ℤ, (∀ x ∈ L, lo ≤ x) → (L.length : ℤ) * lo ≤ L.sum
   | [], _ => by simp
@@ -135,7 +133,6 @@ theorem digit {C : ℝ} : ∀ (N : ℕ) (L : ℕ → ℝ) (m : ℕ → ℕ), (N 
     · exact ih l h
     · rw [show l = K by omega, key]
 
-end dig
 end SemistableCompatibility.LocalGlobalCompatOfFlag
 end
 end
@@ -143,7 +140,6 @@ section
 
 open scoped BigOperators Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement PadicHodge
-set_option linter.unusedVariables false
 noncomputable section
 namespace SemistableCompatibility.LocalGlobalCompatOfFlag
 section cp
@@ -239,7 +235,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
 open ComplexEmbedding (conjugate)
-set_option linter.unusedVariables false
 noncomputable section
 namespace SemistableCompatibility.LocalGlobalCompatOfFlag
 section mv
@@ -361,8 +356,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
 open ComplexEmbedding (conjugate)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SemistableCompatibility.LocalGlobalCompatOfFlag
 section it
@@ -495,7 +488,6 @@ end
 section
 
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace SemistableCompatibility.SmallestWeightSum
 

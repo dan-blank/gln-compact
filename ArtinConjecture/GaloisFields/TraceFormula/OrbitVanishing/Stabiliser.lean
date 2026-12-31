@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.Statements.Orbits.StabilizerUnimodular
 import ArtinConjecture.GaloisFields.Adeles.Unimodularity.Unitriangular
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open NumberField MeasureTheory Matrix
 open scoped Classical
 noncomputable section

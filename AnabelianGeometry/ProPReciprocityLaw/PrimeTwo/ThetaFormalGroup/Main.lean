@@ -10,7 +10,6 @@ import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.ThetaFormalGroup.NearbyVari
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.ThetaFormalGroup.NearbyVarieties.UnramifiedTateModules
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.Reduction.ConjugatesAndProducts
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Two.Model
 

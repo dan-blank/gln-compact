@@ -2,7 +2,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.TestFunctionals.Par
 import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.TestFunctionals.NaturalTestLimits
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 

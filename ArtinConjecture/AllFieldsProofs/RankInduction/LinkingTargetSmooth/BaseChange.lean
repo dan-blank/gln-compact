@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EveryField.RankInduction.SmoothMaps
 import ForMathlib.Compatibility.MemLp
 import ArtinConjecture.AllFields.EveryField.RankInduction.Representability.ClosedConditions
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.TargetSmoothness
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.Smo ArtinSoluble ArtinSoluble.CA IsLocalRing Ideal.Quotient Function

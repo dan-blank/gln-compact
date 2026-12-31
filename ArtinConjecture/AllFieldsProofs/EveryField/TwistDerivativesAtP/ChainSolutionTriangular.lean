@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.EveryField.TwistDerivativesAtP.ChainSolutionRepresentation
 import ArtinConjecture.AllFieldsProofs.EveryField.TwistDerivativesAtP.BlockLowerTriangular
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.KuranishiAtP
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.LocalAtP ArtinSoluble ArtinSoluble.CA Gal RankInduction₂ IsLocalRing

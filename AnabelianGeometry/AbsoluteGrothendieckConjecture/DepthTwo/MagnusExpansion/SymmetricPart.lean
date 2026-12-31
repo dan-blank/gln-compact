@@ -125,7 +125,6 @@ theorem stuffleMatrix_fix {h : ℕ} (σ : padicInertiaSubgroup p) (w w' : nonemp
   obtain ⟨n, hn⟩ := stuffleMatrix_nat (p := p) w w'
   rw [hn, g5_smul_nat]
 
-section Deriv
 
 theorem g5_vnorm_nonneg {I : Type} (x : I → ℂ_[p]) : 0 ≤ vectorSupNorm p x :=
   Real.iSup_nonneg fun _ => norm_nonneg _
@@ -240,7 +239,6 @@ theorem commute_senDerivMatrix_of_commute_action {I : Type} [Fintype I] [Decidab
   rw [hN, sub_eq_zero] at hN0
   exact hN0.symm
 
-end Deriv
 
 end
 

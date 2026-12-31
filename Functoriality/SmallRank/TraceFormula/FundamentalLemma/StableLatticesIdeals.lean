@@ -1,8 +1,6 @@
 import Mathlib
 import ForMathlib.Compatibility.Statements
 import Functoriality.SmallRank.TraceFormula.FundamentalLemma.JacquetRallisLatticeIdentity
-section
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.StableLatticeUnit
 
@@ -203,11 +201,8 @@ theorem dual_iff (I : Ideal E) (hI : aI Φ u ≤ I) : DL Φ u (ofI Φ u hO I) �
 end Dual
 end UnitaryTraceFormula.StableLatticeUnit
 end
-end
 section
 open Polynomial UnitaryTraceFormula.Fl
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceFormula.StableLatticeUnit
 
@@ -319,8 +314,6 @@ end
 end
 section
 open Polynomial UnitaryTraceFormula.Fl QuadraticAlgebra
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceFormula.StableLatticeUnit
 
@@ -509,8 +502,6 @@ end
 end
 section
 open Polynomial UnitaryTraceFormula.Fl
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceFormula.StableLatticeUnit
 
@@ -611,8 +602,6 @@ end
 end
 section
 open Polynomial UnitaryTraceFormula.Fl
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceFormula.StableLatticeUnit
 
@@ -711,8 +700,6 @@ end
 end
 section
 open Polynomial UnitaryTraceFormula.Fl
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceFormula.StableLatticeUnit
 
@@ -809,8 +796,6 @@ end
 end
 section
 open Polynomial UnitaryTraceFormula.Fl
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceFormula.StableLatticeUnit
 
@@ -889,8 +874,6 @@ end
 end
 section
 open Polynomial UnitaryTraceFormula.Fl
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceFormula.StableLatticeUnit
 
@@ -951,7 +934,6 @@ end
 end
 section
 open Polynomial UnitaryTraceFormula.Fl UnitaryTraceFormula.StableLatticeUnit
-set_option linter.unusedVariables false
 noncomputable section
 
 theorem UnitaryTraceFormula.Fl.jr2 : JacquetRallisLocalConstancy := by

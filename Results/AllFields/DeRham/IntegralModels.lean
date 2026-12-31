@@ -2,7 +2,6 @@ import Results.AllFields.DeRham.UnionDefs
 import Reciprocity.AllWeights.Schemes.Bertini.GoodModels
 import Reciprocity.AllWeights.EtaleCohomology.KisinLocalConstancy.IntegralCohomologyFunctor
 
-set_option autoImplicit false
 
 open CategoryTheory AlgebraicGeometry Limits ReciprocityAllWeights.EtaleCohomologyOfVarieties ReciprocityAllWeights.EtaleCohomologyOfVarieties.DeRhamComparison
 

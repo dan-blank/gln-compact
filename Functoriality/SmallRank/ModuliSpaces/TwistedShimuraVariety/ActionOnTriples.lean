@@ -21,8 +21,6 @@ import Functoriality.SmallRank.ModuliSpaces.IntegralModels.TorsionPointCount
 import Functoriality.SmallRank.ModuliSpaces.IntegralModels.HodgeBundleAmple
 import Functoriality.SmallRank.Statements.UnitaryShimuraVariety.ShimuraDatum
 import Functoriality.SmallRank.ModuliSpaces.IntegralModels.ModelsAtPlaces
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 section
@@ -99,9 +97,6 @@ end
 end
 end HilbertGaloisRepresentation
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 section
@@ -340,9 +335,6 @@ end
 end
 end HilbertGaloisRepresentation
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 section
@@ -443,9 +435,6 @@ end
 end
 end HilbertGaloisRepresentation
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 section
@@ -631,9 +620,6 @@ end
 end
 end HilbertGaloisRepresentation
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 section
@@ -883,9 +869,6 @@ end
 end
 end HilbertGaloisRepresentation
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 section
@@ -1144,9 +1127,6 @@ end
 end
 end HilbertGaloisRepresentation
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 section
@@ -1213,9 +1193,6 @@ end
 end
 end HilbertGaloisRepresentation
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 section
@@ -1479,9 +1456,6 @@ end
 end
 end HilbertGaloisRepresentation
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 section
@@ -1614,5 +1588,4 @@ end TwistedShimuraGeometry
 end
 end
 end HilbertGaloisRepresentation
-end
 end

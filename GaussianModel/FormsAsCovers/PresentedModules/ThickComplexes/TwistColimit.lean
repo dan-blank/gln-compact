@@ -4,7 +4,6 @@ import GaussianModel.FormsAsCovers.ShearedStability.ProductOfLines.Product
 import GaussianModel.FormsAsCovers.SheafTests.Complexes.IsomorphismClasses
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace FormsAsCovers.Language.Thick
 open CategoryTheory Limits RamanujanBound RamanujanBound.Axes RamanujanBound.Axes.Large Filter Topology Grand.GradedComplexes FormsAsCovers.Near.Inverse

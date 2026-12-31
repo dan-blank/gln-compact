@@ -4,7 +4,6 @@ import Functoriality.SmallRank.LocalFields.WeilGroup.ChangeOfField
 section
 open NumberField IsDedekindDomain Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace AdmissibleField.DominanceSegmentLength
 open AdmissibleField.In
@@ -111,7 +110,6 @@ end
 section
 open NumberField IsDedekindDomain Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace AdmissibleField.DominanceSegmentLength
 open AdmissibleField.In
@@ -269,7 +267,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace AdmissibleField
 open AdmissibleField.In

@@ -3,7 +3,6 @@ import Reciprocity.AllWeights.GaloisRepresentations.AutomorphicToGalois.Uniquene
 import Reciprocity.AllWeights.PadicHodgeTheory.LocalGlobalCompatibility.FormParameters
 import Functoriality.SmallRank.AutomorphicForms.LocalComponents.Basic
 
-set_option autoImplicit false
 
 open NumberField IsDedekindDomain Matrix Kronecker Filter Polynomial
 

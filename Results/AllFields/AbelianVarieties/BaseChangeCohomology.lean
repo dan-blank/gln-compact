@@ -2,7 +2,6 @@ import Results.AllFields.AbelianVarieties.AdicCohomologyBasis
 import Results.Clauses.AbelianVarieties.GroupSchemes.BaseChange
 import Results.Clauses.AbelianVarieties.TateModules.InducedMatrix
 
-set_option autoImplicit false
 
 open CategoryTheory Limits AlgebraicGeometry MonObj EtaleCohomologyTheory Matrix
 

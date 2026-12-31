@@ -2,7 +2,6 @@ import AnabelianGeometry.CoveringTowers.Exact.Basic.MagnusKernel
 import AnabelianGeometry.CoveringTowers.Exact.Basic.Residue
 import AnabelianGeometry.CoveringTowers.Exact.Irreducible.Defs
 
-set_option autoImplicit false
 
 noncomputable section
 

@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.Complexes.ZetaOperator.PoleLemma.KernelClass
 import ArtinConjecture.AllFields.Complexes.ZetaOperator.PoleLemma.NeatStabilisers
 import ArtinConjecture.AllFields.Complexes.ZetaOperator.PoleLemma.Norm
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 800000
 noncomputable section
 open scoped Classical Pointwise

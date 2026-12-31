@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.Statements.KTypes.Basic
 import ArtinConjecture.GaloisFields.RepresentationTheory.TorusWeights.LaurentDensity
 import ArtinConjecture.GaloisFields.RepresentationTheory.TorusWeights.HighestLowestWeight
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open Matrix
 noncomputable section
 namespace ArtinGaloisProofs.TorusLaurentCharacters

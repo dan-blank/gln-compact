@@ -4,7 +4,6 @@ import ArtinConjecture.SolubleLayers.SelmerGroups.Cochains.Continuity
 import ArtinConjecture.AllFields.GaloisPoints.Representability
 import ArtinConjecture.AllFields.GaloisPoints.GroupIdentities
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.YRes1
 open ArtinSoluble ArtinSoluble.CA IsLocalRing Polynomial Filter Topology ArtinAllFields ArtinAllFields.Gal

@@ -166,7 +166,6 @@ open NumberField CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open AdelicSymplecticBasics (Pl)
 open UnitaryLift (cP)
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.SemisimpleCompatibilityAtP
 open RegularReciprocity.RestrictedParameterSupport (plK ptK)
@@ -273,7 +272,6 @@ section
 open scoped NumberField Classical Pointwise Matrix TensorProduct
 open NumberField CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.SemisimpleCompatibilityAtP
 
@@ -318,7 +316,6 @@ section
 open scoped NumberField Classical Pointwise Matrix TensorProduct
 open NumberField CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.SemisimpleCompatibilityAtP
 
@@ -379,7 +376,6 @@ open NumberField CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open AdelicSymplecticBasics (Pl)
 open UnitaryLift (cP)
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.SemisimpleCompatibilityAtP
 
@@ -440,7 +436,6 @@ open NumberField CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open AdelicSymplecticBasics (Pl)
 open UnitaryLift (cP)
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.SemisimpleCompatibilityAtP
 
@@ -484,7 +479,6 @@ section
 open scoped NumberField Classical
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.SemisimpleCompatibilityAtP
 
@@ -502,7 +496,6 @@ end
 section
 open scoped NumberField Polynomial Classical
 open NumberField Polynomial Filter
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity
 namespace IwahoriTwistBaseChange
@@ -578,7 +571,6 @@ open scoped NumberField Classical
 open NumberField CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity
 namespace RankOneCompatibilityAtP
@@ -647,7 +639,6 @@ open scoped NumberField Classical
 open NumberField CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity
 namespace RankOneCompatibilityAtP
@@ -682,7 +673,6 @@ open NumberField CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open AdelicSymplecticBasics (Pl Fv)
 open Polynomial
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity
 namespace RankOneCompatibilityAtP
@@ -741,7 +731,6 @@ open scoped NumberField Classical
 open NumberField CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity
 namespace RankOneCompatibilityAtP

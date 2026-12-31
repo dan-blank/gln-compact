@@ -11,7 +11,6 @@ variable {k KK E H : Type} [Field k] [CharZero k] [Field KK] [Algebra k KK] [Gro
   [TopologicalSpace H] [IsTopologicalGroup H] {af : E →* RingAut KK} {ιH : H →* E} {N N' : Subgroup H}
   [CompactSpace N'] {hk : ∀ f ∈ Set.range (ιH.comp N'.subtype), ∀ c : k, af f (algebraMap k KK c) = algebraMap k KK c}
 
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in

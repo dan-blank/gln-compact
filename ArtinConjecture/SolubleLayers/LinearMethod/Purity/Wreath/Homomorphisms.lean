@@ -3,7 +3,6 @@ import ArtinConjecture.SolubleLayers.LinearMethod.Purity.Defs
 noncomputable section
 namespace ArtinSoluble.L.Purity₂.WreathDefect
 open PadicInt
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [hp : Fact p.Prime] {Γ A A' ι : Type} [Group Γ] [CommRing A] [CommRing A'] [Fintype ι] {D E : Subgroup Γ} {g l γ : Γ}
 
 def Hom (D : Subgroup Γ) (f : Γ → A) : Prop := ∀ a ∈ D, ∀ b ∈ D, f (a * b) = f a + f b

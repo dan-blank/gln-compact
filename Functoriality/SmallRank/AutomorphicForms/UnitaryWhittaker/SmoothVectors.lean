@@ -6,8 +6,6 @@ import Functoriality.SmallRank.AutomorphicForms.UnitaryWhittaker.FlathStatements
 section
 open NumberField Matrix MeasureTheory Filter Topology
 open scoped ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.SmoothedVectors
 open SymplecticTransfer UnitaryLift LocalHarmonicAnalysis.CuspFormDecay
@@ -102,8 +100,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology
 open scoped ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.SmoothedVectors
 open SymplecticTransfer UnitaryLift LocalHarmonicAnalysis.CuspFormDecay
@@ -215,8 +211,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology
 open scoped ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.SmoothedVectors
 open SymplecticTransfer UnitaryLift LocalHarmonicAnalysis.CuspFormDecay

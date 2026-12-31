@@ -185,7 +185,6 @@ theorem FramedDeformation.TameSemisimpleStatements.denseQ_holds : FramedDeformat
   exact hT _ P' h1 h2 P₁ hov₁ _ (Finset.mem_image_of_mem _ (Finset.mem_univ i))
 
 end
-section
 
 noncomputable section
 namespace FramedDeformation.PeriodicComplexDifferential
@@ -249,8 +248,6 @@ theorem dOdd (j : ℕ) (hj : Odd j) (f : (NormFunctor.inhomogeneousCochainComple
 
 end FramedDeformation.PeriodicComplexDifferential
 end
-end
-section
 
 noncomputable section
 namespace FramedDeformation.PeriodicComplexZerothCohomology
@@ -333,15 +330,12 @@ theorem cohomologyAnnihilator_zero (𝔟 : Ideal T) (f : T) :
 
 end FramedDeformation.PeriodicComplexZerothCohomology
 end
-end
-section
 
 theorem FramedDeformation.LevelCoinductionStatements.trivCoh_holds : FramedDeformation.LevelCoinductionStatements.T.TrivCoh := by
   intro T M _ _ _ ρ₀ 𝔟
   exact ⟨⟨FramedDeformation.PeriodicComplexZerothCohomology.hZero ρ₀ 𝔟⟩, fun j hj => (FramedDeformation.PeriodicComplexZerothCohomology.posCase ρ₀ 𝔟 j hj).1, FramedDeformation.PeriodicComplexZerothCohomology.cohomologyAnnihilator_zero ρ₀ 𝔟,
     fun j hj => (FramedDeformation.PeriodicComplexZerothCohomology.posCase ρ₀ 𝔟 j hj).2⟩
 
-end
 section
 
 open scoped Matrix Classical NumberField
@@ -350,7 +344,6 @@ open PolarisedDeformation hiding IsAttachedIntegerExponent hp hf Rg Known Out Re
 open AutomorphyLifting.E (IsAttachedHalfExponent hf)
 open AutomorphicRepresentationsGL (Cusp)
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace FramedDeformation.LevelReduction
 open FramedDeformation.DefiniteUnitaryForms FramedDeformation.AuxiliaryLevelStatements FramedDeformation.DefiniteLevelStatements FramedDeformation.LevelCoinductionStatements
@@ -377,7 +370,6 @@ end T
 end FramedDeformation.LevelReduction
 end
 end
-section
 
 noncomputable section
 namespace FramedDeformation.LevelCompatAnnihilation
@@ -435,8 +427,6 @@ end gen
 
 end FramedDeformation.LevelCompatAnnihilation
 end
-end
-section
 
 noncomputable section
 namespace FramedDeformation.AnnihilatorFiniteness
@@ -483,7 +473,6 @@ theorem fin_of {O A S N HM : Type} [CommRing O] [CommRing A] [CommRing S] [AddCo
   exact ((Set.finite_range F).subset hsub).to_subtype
 
 end FramedDeformation.AnnihilatorFiniteness
-end
 end
 section
 

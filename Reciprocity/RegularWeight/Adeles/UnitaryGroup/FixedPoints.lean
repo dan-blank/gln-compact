@@ -4,7 +4,6 @@ import Reciprocity.RegularWeight.Adeles.UnitaryGroup.Rank
 section
 open NumberField Matrix
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 noncomputable section
@@ -146,7 +145,6 @@ end IwahoriModel.VC
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField Matrix
 noncomputable section
 namespace IwahoriModel
@@ -161,7 +159,6 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open scoped Classical
@@ -295,7 +292,6 @@ end IwahoriModel.AdelicLattices
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open Matrix

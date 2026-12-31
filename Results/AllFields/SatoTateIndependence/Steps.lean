@@ -2,7 +2,6 @@ import Results.AllFields.SatoTateIndependence.Statement
 import Results.Clauses.GaloisRepresentations.SatoTateGroups.Assembly
 import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.SatoTateUniqueness.ImageComparison
 
-set_option autoImplicit false
 
 noncomputable section
 

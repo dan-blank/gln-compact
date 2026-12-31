@@ -1,10 +1,8 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CommutativeAlgebra.RegularFlatLocalAscent
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.RegularRings.KrullDepthEqDimension
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Depth.SystemOfParametersRegular
-section
 namespace FermatProofs.S_Module_flat_of_isLocalHom_of_finite_of_isZero_tor_one_residueField
 
-set_option autoImplicit false
 
 universe u v
 set_option maxHeartbeats 3200000
@@ -646,7 +644,6 @@ theorem solution
     (fun N _ _ hN => torOne_isZero_of_isFiniteLength_restated R M hκ N hN)
 end S_Module_flat_of_isLocalHom_of_finite_of_isZero_tor_one_residueField
 end FermatProofs
-end
 section
 
 universe u v
@@ -663,10 +660,8 @@ theorem Module.flat_of_isLocalHom_of_finite_of_isZero_tor_one_residueField
       (ModuleCat.of R (ResidueField R))).obj (ModuleCat.of R M))) :
     Module.Flat R M := by p2m_exact_reverting @_root_.FermatProofs.S_Module_flat_of_isLocalHom_of_finite_of_isZero_tor_one_residueField.solution
 end
-section
 namespace FermatProofs.S_RingTheory_Sequence_IsWeaklyRegular_isZero_tor_one_quotient_ofList
 
-set_option autoImplicit false
 set_option maxHeartbeats 3200000
 
 universe u
@@ -1039,7 +1034,6 @@ theorem solution
   exact TorRegSeq.tor_isZero_of_iso (Submodule.quotEquivOfEq _ _ heq.symm).toModuleIso 1 h
 end S_RingTheory_Sequence_IsWeaklyRegular_isZero_tor_one_quotient_ofList
 end FermatProofs
-end
 section
 
 universe u
@@ -1052,10 +1046,8 @@ theorem RingTheory.Sequence.IsWeaklyRegular.isZero_tor_one_quotient_ofList
     IsZero (((Tor (ModuleCat.{u} R) 1).obj (ModuleCat.of R (R ⧸ Ideal.ofList rs))).obj
       (ModuleCat.of R M)) := by p2m_exact_reverting @_root_.FermatProofs.S_RingTheory_Sequence_IsWeaklyRegular_isZero_tor_one_quotient_ofList.solution
 end
-section
 namespace FermatProofs.S_Module_Flat_of_isLocalHom_of_isRegularLocalRing_of_ringKrullDim_quotient_eq_zero
 
-set_option autoImplicit false
 
 open IsLocalRing CategoryTheory CategoryTheory.Limits
 
@@ -1176,11 +1168,9 @@ theorem solution
   MiracleFlatness.main R S exists_place_above₆ hdim
 end S_Module_Flat_of_isLocalHom_of_isRegularLocalRing_of_ringKrullDim_quotient_eq_zero
 end FermatProofs
-end
 section
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
-set_option autoImplicit false
 
 open IsLocalRing
 

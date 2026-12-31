@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.RankInduction.PotentialDiagonalizability.
 import Functoriality.SmallRank.PadicHodgeTheory.PotentialDiagonalisability.DiagonalPoint
 import Functoriality.SmallRank.PadicHodgeTheory.BreuilKisinModules.Filtrations
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.KummerTowerFixesReductions
 open PadicHodge

@@ -3,7 +3,6 @@ import ArtinConjecture.AllFieldsProofs.PatchedComplexes.ArithmeticHomologyFinite
 import ArtinConjecture.AllFieldsProofs.PatchedComplexes.ArithmeticHomologyFiniteness.GroupHomology.InfiniteCyclic
 import ArtinConjecture.AllFieldsProofs.PatchedComplexes.ArithmeticHomologyFiniteness.GroupHomology.FiniteGroups
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 

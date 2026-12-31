@@ -5,9 +5,6 @@ import Functoriality.SmallRank.AutomorphicForms.CohomologyGL2.ThreeTermRecurrenc
 section
 open Matrix Module Filter Topology MeasureTheory
 open scoped ComplexConjugate InnerProductSpace Kronecker
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace LocallySymmetricDeRham.CommutingSl2Cochains
 open UnitaryBaseChange UnitaryBaseChange.SmoothVectorEstimates UnitaryBaseChange.FlathDecompositionLemmas LocalHarmonicAnalysis SimpleTraceFormula
@@ -71,9 +68,6 @@ open Matrix Module Filter Topology MeasureTheory
 open scoped ComplexConjugate InnerProductSpace Matrix.Norms.Operator NumberField
 open NumberField
 open AutomorphicRepresentationsGL (Cusp CP)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace LocallySymmetricDeRham.CommutingSl2Cochains
 open UnitaryBaseChange UnitaryBaseChange.Wt UnitaryBaseChange.SmoothVectorEstimates UnitaryBaseChange.FlathDecompositionLemmas LocalHarmonicAnalysis SimpleTraceFormula
@@ -109,9 +103,6 @@ open Matrix Module Filter Topology MeasureTheory
 open scoped ComplexConjugate InnerProductSpace Matrix.Norms.Operator NumberField
 open NumberField
 open AutomorphicRepresentationsGL (Cusp CP)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace CommutingSl2Cochains

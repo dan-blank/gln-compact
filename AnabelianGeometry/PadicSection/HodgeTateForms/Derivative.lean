@@ -1,7 +1,6 @@
 import AnabelianGeometry.PadicSection.Basic.Order
 import AnabelianGeometry.PadicSection.Basic.Genus
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.PadicSection.Forms

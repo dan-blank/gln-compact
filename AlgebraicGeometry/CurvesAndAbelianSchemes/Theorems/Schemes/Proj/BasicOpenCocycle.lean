@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_Proj_exists_cocycle_basicOpen_eq_inf_of_mem_of_pos
 
-set_option autoImplicit false
 
 open CategoryTheory AlgebraicGeometry TopologicalSpace Opposite HomogeneousLocalization
 
@@ -101,10 +99,8 @@ theorem solution
       IsAffineOpen.opensRange_fromSpec]
 end S_AlgebraicGeometry_Proj_exists_cocycle_basicOpen_eq_inf_of_mem_of_pos
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory AlgebraicGeometry TopologicalSpace Opposite HomogeneousLocalization
 

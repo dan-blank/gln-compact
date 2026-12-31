@@ -303,7 +303,6 @@ open scoped NumberField Matrix Classical
 open NumberField Polynomial Filter
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula
 open SquareRootSplitting in
@@ -368,8 +367,6 @@ theorem qFT : ImaginaryQuadraticSteps := by
     rwa [map_natCast]
 end UnitaryTraceFormula
 end
-end
-section
 end
 section
 open NumberField IsDedekindDomain Polynomial

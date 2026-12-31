@@ -7,7 +7,6 @@ section
 open ChangeOfWeight CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace FreeModelCochainExactness
@@ -92,7 +91,6 @@ section
 open ChangeOfWeight CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace InducedCoefficientExactness
@@ -158,7 +156,6 @@ section
 open ChangeOfWeight Filter CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace CochainExactnessCoefficient
@@ -200,7 +197,6 @@ section
 open ChangeOfWeight Filter CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace ReindexedTower
@@ -282,7 +278,6 @@ end ReindexedTower
 end Classicality
 end
 end
-section
 
 noncomputable section
 namespace Classicality
@@ -373,8 +368,6 @@ theorem exists_ideal_finite_quotient (A T M : Type) [CommRing A] [IsNoetherianRi
 end KilledGeneratorsFiniteQuotient
 end Classicality
 end
-end
-section
 
 namespace Classicality
 
@@ -384,13 +377,11 @@ theorem intPt_holds (hK : AnnihilatorSmallness.SmallOnImageAnnihilator) : Classi
 
 end Classicality
 
-end
 section
 
 open ChangeOfWeight CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace CellRestrictionHeckeOperator
@@ -440,7 +431,6 @@ section
 open ChangeOfWeight CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace CellRestrictionMaps

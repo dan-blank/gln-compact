@@ -137,7 +137,6 @@ open ArithmeticGroupCohomology (GLa GLq rationalToAdelicGL₅ localToAdelicGL lo
 open CharactersWithLocalConditions
 open AutomorphyLiftingStatement hiding Pl
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.J
 namespace AdelicNormCharacter

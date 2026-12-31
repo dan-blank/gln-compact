@@ -11,8 +11,6 @@ open SpectralPoints (Bits)
 open W (F)
 open Comp (Lit nv vn nv_vn_of_lt_two_pow nv_lt_two_pow binaryValue_injective binaryValue_eq_sum)
 open Fintype (card)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 
 theorem layout {𝓛 : CellLayout} {x : ℕ} (P : Prog 𝓛 x) (hψ : 𝓛.IsValidPlacement) (hb : 𝓛.H + 1 ≤ 2 ^ 𝓛.b) (E : (𝓛.WindowVariable → F) → WeightRing)

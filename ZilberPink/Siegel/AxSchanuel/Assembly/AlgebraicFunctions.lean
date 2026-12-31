@@ -1,8 +1,6 @@
 import Mathlib
 import ZilberPink.Siegel.AxSchanuel.Assembly.SymmetricCoordinates
 import ZilberPink.Siegel.AxSchanuel.Statements.Part06
-set_option autoImplicit false
-set_option linter.deprecated false
 noncomputable section
 namespace SiegelZilberPink.AxSchanuelOnArc
 open Matrix Complex Filter Topology Metric

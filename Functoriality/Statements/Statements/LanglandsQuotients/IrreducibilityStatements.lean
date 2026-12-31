@@ -1,7 +1,6 @@
 import Functoriality.Statements.Statements.LanglandsQuotients.UnitaryConstituents
 open NumberField Matrix Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule
 open SymplecticTransfer (rt)

@@ -8,7 +8,6 @@ import Functoriality.Statements.RealGroups.LanglandsQuotients.Uniqueness
 import Functoriality.SmallRank.GaloisRepresentations.UnitaryGroups.Main
 import Functoriality.SmallRank.PadicGroups.LocalLanglands.MainTheorems
 
-set_option autoImplicit false
 
 theorem MainClauses.ArithmeticGeometry.FlathDecomposition.inputs : AutomorphicRepresentation.Admissibility ∧ (∃ a ε rec, LocalCorrespondence.IsLocalLanglandsData a ε rec) ∧ AutomorphicRepresentation.AllRec ∧ AutomorphicRepresentation.RecUnique ∧ AutomorphicRepresentation.LocUnique ∧ LanglandsQuotient.StdAll :=
   have g := UnitarySimilitudeShimura.galoisRepWeightZeroUnitary_of_cohomology LocalLanglandsCorrespondence.Top.coh

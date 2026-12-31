@@ -2,7 +2,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.Diagonal.LatticeTranslates.NoComm
 import GaussianModel.FormsAsCovers.MainTheorem.Diagonal.Graded.GradedPiece
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 

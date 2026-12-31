@@ -1,6 +1,5 @@
 import Functoriality.SmallRank.AutomorphicForms.FlathNumberField.Main
 open NumberField Set Filter Topology
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule.TypeSpaceFiniteDim
 open SymplecticTransfer AutomorphicRepresentationsGL LocalHarmonicAnalysis.GlobalFlathSymplectic LocalHarmonicAnalysis.NumberFieldFlath

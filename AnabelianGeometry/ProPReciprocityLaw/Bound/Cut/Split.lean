@@ -1,7 +1,6 @@
 import AbelianVarieties.MumfordTate.TateForms.Heights.TruncatedSeries.Splitting
 import AbelianVarieties.MumfordTate.TateForms.Heights.TruncatedSections.Terms
 
-set_option autoImplicit false
 
 open MvPolynomial
 

@@ -3,7 +3,6 @@ import ArtinConjecture.GaloisFields.Families.EigenspaceCount.RightTranslations
 import ArtinConjecture.GaloisFields.AutomorphicForms.LocalComponents.Irreducibility
 import ArtinConjecture.GaloisFields.LocalFields.CompletionEmbeddings.Uniformizer
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 800000
 open Matrix NumberField IsDedekindDomain Filter
 open scoped Classical

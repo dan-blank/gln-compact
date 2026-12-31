@@ -5,7 +5,6 @@ import ArtinConjecture.AllFieldsProofs.RankInduction.ArtinianLifting.LocalLifts
 import ArtinConjecture.AllFields.GaloisPoints.LargeLevels
 import ArtinConjecture.AllFields.EveryField.RankInduction.Representability.DeformationProblems
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.SquareZeroCorrection
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.RankInduction₂ ArtinAllFields.Gal ArtinAllFields.Gal.Det ArtinAllFields.Gal.Pres ArtinSoluble ArtinSoluble.CA DiscreteCohomology Dual Filter IsLocalRing TensorProduct ArtinAllFieldsProofs.BasePointObstruction ArtinAllFieldsProofs.LiftOfKilledObstruction

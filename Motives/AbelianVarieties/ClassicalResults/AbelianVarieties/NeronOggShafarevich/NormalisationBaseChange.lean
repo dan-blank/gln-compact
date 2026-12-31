@@ -1,7 +1,6 @@
 import Motives.AbelianVarieties.ClassicalResults.AbelianVarieties.NeronOggShafarevich.StepStatements
 import Motives.AbelianVarieties.ClassicalResults.AbelianVarieties.NeronOggShafarevich.NormalisationFlatBaseChange
 
-set_option autoImplicit false
 
 namespace AbelianMotives.ClassicalResults₂.NeronOggShafarevich₂
 

@@ -13,7 +13,6 @@ open ArithmeticGroupCohomology (GLa GLq)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel MaximalCompactAtQ IwahoriPowerSubgroupPi GQ)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace HeckeProductPreservesTrace
@@ -38,7 +37,6 @@ open ArithmeticGroupCohomology (GLa GLq)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel MaximalCompactAtQ IwahoriPowerSubgroupPi GQ)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace PrefixProductPreservesTrace
@@ -107,7 +105,6 @@ open ArithmeticGroupCohomology (GLa GLq)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel MaximalCompactAtQ IwahoriPowerSubgroupPi GQ)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace CoefficientCastHom
@@ -168,8 +165,6 @@ open ArithmeticGroupCohomology (GLa GLq)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel MaximalCompactAtQ IwahoriPowerSubgroupPi GQ HyperspecialFactorData)
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace BottomLevelComparison
@@ -270,7 +265,6 @@ open ArithmeticGroupCohomology (GLa GLq)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel MaximalCompactAtQ IwahoriPowerSubgroupPi GQ)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace GlobalOperatorPreservesTrace
@@ -299,8 +293,6 @@ open ArithmeticGroupCohomology (GLa GLq localComponentGL)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel MaximalCompactAtQ IwahoriPowerSubgroupPi GQ diamondElementPi diagonalUnitAt)
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace DiamondPreservesTrace
@@ -392,8 +384,6 @@ open CharactersWithLocalConditions (Fld)
 open ArithmeticGroupCohomology (GLa GLq localComponentGL)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel MaximalCompactAtQ IwahoriPowerSubgroupPi GQ)
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace LocalComponentTraceComparison
@@ -460,8 +450,6 @@ open ArithmeticGroupCohomology (GLa GLq)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel MaximalCompactAtQ IwahoriPowerSubgroupPi GQ piQ)
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace HeckeProductTraceSums

@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.PatchedComplexes.ArithmeticHomologyFinite
 import ArtinConjecture.AllFields.Chains.CapProduct
 import ArtinConjecture.AllFieldsProofs.PatchedComplexes.ArithmeticHomologyFiniteness.FullSupport.Domination
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 

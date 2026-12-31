@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.Analysis.LinearForm.Measures
 import ArtinConjecture.SolubleLayers.LinearMethod.Families.Coefficients.Laurent
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ThetaMeasures.MeasureCoefficientBound.WeakSum
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.An ArtinSoluble ArtinSoluble.L ArtinSoluble.L.Loc Filter Topology IsLocalRing

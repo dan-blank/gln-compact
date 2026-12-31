@@ -4,8 +4,6 @@ import ArtinConjecture.GaloisFields.Families.GermRepresentation.CrystallineScala
 import ArtinConjecture.GaloisFields.Statements.Rigidity.OneStepLemma
 
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 open scoped Matrix
 open IsLocalRing LocalLiftingRing CharactersWithLocalConditions AutomorphyLiftingStatement ArtinGalois.Loc ArtinGalois.Lift ArtinGalois.Newton ArtinGalois.BNodes33
 noncomputable section

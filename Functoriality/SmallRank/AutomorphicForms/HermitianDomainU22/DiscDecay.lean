@@ -126,7 +126,6 @@ section
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UniformisedCompactification
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]
 namespace DiscMaximumDecay
@@ -180,7 +179,6 @@ end
 section
 open NumberField Matrix Filter Topology
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UniformisedCompactification
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]
 namespace DiscMaximumDecay
@@ -265,7 +263,6 @@ end
 section
 open NumberField Matrix Filter Topology
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UniformisedCompactification
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]
 namespace DiscMaximumDecay
@@ -492,7 +489,6 @@ section
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UniformisedCompactification
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]
 
@@ -568,7 +564,6 @@ section
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UniformisedCompactification
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]
 namespace AutomorphyFactorAction
@@ -724,7 +719,6 @@ section
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UniformisedCompactification
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]
 namespace AutomorphyFactorAction
@@ -854,7 +848,6 @@ section
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UniformisedCompactification
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]
 namespace AutomorphyFactorAction
@@ -995,7 +988,6 @@ section
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UniformisedCompactification
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]
 namespace AutomorphyFactorAction
@@ -1084,7 +1076,6 @@ section
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UniformisedCompactification
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]
 namespace AutomorphyFactorAction
@@ -1282,7 +1273,6 @@ section
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UniformisedCompactification
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]
 namespace AutomorphyFactorAction

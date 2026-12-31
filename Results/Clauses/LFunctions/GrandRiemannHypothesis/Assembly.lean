@@ -6,7 +6,6 @@ import Reciprocity.AllWeights.GaloisRepresentations.AutomorphicToGalois.Infinite
 import Functoriality.SmallRank.ClassFieldTheory.Reciprocity.Main
 import Functoriality.SmallRank.AutomorphicForms.SymmetricPowerDeduction.ParameterAlgebra
 
-set_option autoImplicit false
 
 open NumberField Filter Complex Matrix
 open scoped Classical ComplexConjugate

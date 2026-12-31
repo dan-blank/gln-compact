@@ -1,6 +1,5 @@
 import Results.Clauses.Motives.ChowCohomology.ProjectiveSpaceProducts
 
-set_option autoImplicit false
 
 noncomputable section
 

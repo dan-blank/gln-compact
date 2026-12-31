@@ -1,7 +1,6 @@
 import Mathlib
 section
 open MeasureTheory Set Filter Topology Polynomial
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.RankinSelbergArchimedeanGL2
 theorem rho_cont {ξ : ℝ → ℝ} (hc : Continuous ξ) (hs : HasCompactSupport ξ) :
@@ -184,7 +183,6 @@ end
 end
 section
 open MeasureTheory Set Filter Topology
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.RankinSelbergArchimedeanGL2
 theorem integral_complexSubordinationKernel (ψ : ℂ → ℂ) (s : ℂ) (p v : ℝ) :
@@ -280,7 +278,6 @@ end
 end
 section
 open MeasureTheory Set Filter Topology Polynomial
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.SignTwist₂
 open RankinSelbergTheory.RankinSelbergArchimedeanGL2 (lerch_laplace_injective one_div_cpow')

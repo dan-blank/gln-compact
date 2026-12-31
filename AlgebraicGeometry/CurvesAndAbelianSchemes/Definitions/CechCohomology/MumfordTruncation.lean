@@ -3,7 +3,6 @@ import Mathlib.LinearAlgebra.Quotient.Basic
 import Mathlib.RingTheory.Finiteness.Cardinality
 import Mathlib.Algebra.Module.Projective
 
-set_option autoImplicit false
 
 noncomputable section
 

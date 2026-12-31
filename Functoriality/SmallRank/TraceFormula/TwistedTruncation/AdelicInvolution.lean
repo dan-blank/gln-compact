@@ -11,8 +11,6 @@ import Functoriality.SmallRank.Adeles.UnitaryGroups.Basic
 section
 open NumberField Matrix Module
 open scoped Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C
@@ -132,8 +130,6 @@ end
 section
 open NumberField Matrix Module Pointwise
 open scoped Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C
@@ -223,8 +219,6 @@ end
 section
 open NumberField Matrix Module Finset
 open scoped Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C
@@ -356,8 +350,6 @@ end
 section
 open NumberField Matrix Module Filter Topology MeasureTheory
 open scoped Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C
@@ -485,8 +477,6 @@ end
 section
 open NumberField Matrix Module Set
 open AdelicSymplecticBasics (Pl Fv toV)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.C.Cv
 open LocalHarmonicAnalysis.FlathNumberField Ch Cl

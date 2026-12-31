@@ -6,7 +6,6 @@ import Functoriality.SmallRank.Adeles.UnitarySimilitudeGroup.OppositePlaces
 section
 open scoped NumberField TensorProduct Matrix Classical Topology
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryShimuraModels.PELDatumExistence
 variable {k E₀ : Fld} [NumberField k] [IsCMField k] {B : Type} [DivisionRing B] [Algebra k B] [StarRing B]
@@ -36,7 +35,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix Classical Topology
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryShimuraModels.PELDatumExistence
 variable {k : Type} [Field k] [NumberField k] [IsCMField k]
@@ -172,7 +170,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix Classical Topology
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryShimuraModels.PELDatumExistence
 variable {k : Type} [Field k] [NumberField k] [IsCMField k]
@@ -297,7 +294,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix Classical Topology
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryShimuraModels.PELDatumExistence
 variable {k : Type} [Field k] [NumberField k] [IsCMField k] {B : Type} [DivisionRing B] [Algebra k B]
@@ -521,7 +517,6 @@ end
 section
 open scoped NumberField ComplexConjugate
 open NumberField IsDedekindDomain CharactersWithLocalConditions AutomorphyLiftingStatement
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryShimuraModels.PELDatumExistence.PELFormApproximation
 variable {k : Fld} [NumberField k] [IsCMField k]
@@ -631,7 +626,6 @@ end
 section
 open scoped NumberField ComplexConjugate
 open NumberField IsDedekindDomain CharactersWithLocalConditions AutomorphyLiftingStatement
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryShimuraModels.PELDatumExistence.PELFormApproximation
 
@@ -853,7 +847,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix Classical Topology
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryShimuraModels.PELDatumLattice
 open UnitaryShimuraModels.PELDatumExistence UnitaryShimuraModels UnitarySimilitudeShimura
@@ -925,7 +918,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix Classical Topology
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryShimuraModels.PELDatumLattice
 open UnitaryShimuraModels.PELDatumExistence UnitaryShimuraModels UnitarySimilitudeShimura.AdelicSimilitudeGroup
@@ -1064,7 +1056,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix Classical Topology
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryShimuraModels.PELDatumLattice
 open UnitaryShimuraModels.PELDatumExistence UnitaryShimuraModels UnitarySimilitudeShimura.AdelicSimilitudeGroup UnitarySimilitudeShimura

@@ -1,6 +1,5 @@
 import ZilberPink.ShimuraEffective.SizeBounds.PolynomialMaps
 
-set_option autoImplicit false
 noncomputable section
 namespace ShimuraEffective.K
 open Finset SizeClosure Matrix P

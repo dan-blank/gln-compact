@@ -1,6 +1,5 @@
 import ZilberPink.Siegel.ThetaHeightComparison.LocalLemmas
 
-set_option autoImplicit false
 
 noncomputable section
 namespace SiegelZilberPink.Match

@@ -1,7 +1,6 @@
 import Functoriality.Statements.ArchimedeanWeilGroups.Structure
 open NumberField Matrix Complex Representation
 open scoped Quaternion Classical TensorProduct DirectSum
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArchimedeanWeilGroup.WeilRepClassProperties
 open ArchimedeanLanglandsParameter (W tw)

@@ -3,7 +3,6 @@ import Functoriality.SmallRank.AutomorphicForms.TotallyRealFunctoriality.Archime
 section
 open NumberField IsDedekindDomain Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace CyclicBaseChange
@@ -32,7 +31,6 @@ end
 section
 open NumberField IsDedekindDomain Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace CyclicBaseChange

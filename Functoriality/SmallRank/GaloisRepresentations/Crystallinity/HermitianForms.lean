@@ -6,8 +6,6 @@ section
 open scoped NumberField TensorProduct Matrix Topology Classical
 open NumberField
 open UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace Crystallinity.HermitianTwoPlaceSignature
 open UnitaryTraceFormula UnitaryTraceFormula.HermitianFormFrame
@@ -137,8 +135,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix Topology Classical ENNReal NNReal Matrix.Norms.Operator
 open NumberField MeasureTheory Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace Crystallinity.EvenRankHermitianForm
 section
@@ -240,8 +236,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix Topology Classical ENNReal NNReal Matrix.Norms.Operator
 open NumberField MeasureTheory Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace Crystallinity.HermitianTwoPlaceSignature
 section
@@ -363,7 +357,6 @@ section
 open scoped NumberField Matrix Classical
 open NumberField
 open UnitaryBaseChange UnitaryTraceFormula
-set_option linter.unusedVariables false
 noncomputable section
 namespace Crystallinity
 theorem frameTwoNegativePlaces₂ : FrameTwoNegativePlaces := fun E _ _ _ hU b i₀ i₁ h => HermitianTwoPlaceSignature.frm hU b i₀ i₁ h

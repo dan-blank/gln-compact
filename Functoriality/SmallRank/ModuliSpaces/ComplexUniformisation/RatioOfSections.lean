@@ -150,7 +150,6 @@ theorem rho_ne (hs : IsFrameOn s U) (ht : IsFrameOn t U') (h : ⊤ ≤ P ⁻¹�
   left_ne_zero_of_mul_eq_one (((rat_rho ht s h h').trans (rat_rho hs t h' h)).uniq hs (Rat.refl h s))
 end UnitarySimilitudeShimura.LineBundleFrames
 end
-section
 namespace UnitarySimilitudeShimura.LineBundleFrames
 variable {g : ℕ} {Λ : Submodule ℤ (Fin g → ℂ)}
 
@@ -275,7 +274,6 @@ theorem Coc.zero_of_eight (hl : IsLat Λ) (h : Coc Λ A 8 (-1) 0) : ∀ a ∈ Λ
   rw [key a ha]
   exact (norm_sub_le _ _).trans (by linarith [all (x + a), all x])
 end UnitarySimilitudeShimura.LineBundleFrames
-end
 section
 open Complex Metric Filter Topology
 namespace UnitarySimilitudeShimura.LineBundleFrames

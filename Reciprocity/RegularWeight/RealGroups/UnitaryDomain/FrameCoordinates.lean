@@ -7,12 +7,9 @@ import Functoriality.SmallRank.ModuliSpaces.ComplexUniformisation.Ampleness
 import Functoriality.SmallRank.ModuliSpaces.ComplexUniformisation.RingValuedPoints
 import Functoriality.SmallRank.Analysis.SeveralComplexVariables.Osgood
 section
-set_option linter.unusedSectionVars false
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
 noncomputable section
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 namespace UnitaryCusps.FrameCoordinateChange
 variable [IwahoriModel.Rank]
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]
@@ -107,11 +104,8 @@ end UnitaryCusps.FrameCoordinateChange
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField Matrix Filter Topology Metric
 noncomputable section
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 namespace UnitaryCusps.FrameCoordinateChange
 variable [IwahoriModel.Rank]
 attribute [local instance] Matrix.normedAddCommGroup Matrix.normedSpace
@@ -193,11 +187,8 @@ end UnitaryCusps.FrameCoordinateChange
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField Matrix Filter Topology Metric
 noncomputable section
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 namespace UnitaryCusps.FrameCoordinateChange
 variable [IwahoriModel.Rank]
 open UniformisedCompactification (Osgood)
@@ -264,14 +255,11 @@ end UnitaryCusps.FrameCoordinateChange
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory AlgebraicGeometry NumberField Matrix Filter Topology Metric
 open UnitaryShimuraModels (Coc evalAt)
 open EtaleCohomologyTheory (SmallScheme₂ Sp specMapOfRingHom₂)
 open UnitarySimilitudeShimura.AutomorphicAmpleness (ComplexPointsOver In ev algOn jpA evA rho)
 noncomputable section
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 namespace UnitaryCusps.FrameCoordinateChange
 variable [IwahoriModel.Rank]
 open UniformisedCompactification (Osgood)
@@ -350,14 +338,11 @@ end UnitaryCusps.FrameCoordinateChange
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory AlgebraicGeometry NumberField Matrix Filter Topology Metric
 open UnitaryShimuraModels (Coc evalAt)
 open EtaleCohomologyTheory (SmallScheme₂ Sp specMapOfRingHom₂)
 open UnitarySimilitudeShimura.AutomorphicAmpleness (ComplexPointsOver In ev)
 noncomputable section
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 namespace UnitaryCusps.FrameCoordinateChange
 variable [IwahoriModel.Rank]
 attribute [local instance] Matrix.normedAddCommGroup Matrix.normedSpace
@@ -411,14 +396,11 @@ end UnitaryCusps.FrameCoordinateChange
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory AlgebraicGeometry NumberField Matrix Filter Topology Metric
 open UnitaryShimuraModels (Coc evalAt)
 open EtaleCohomologyTheory (SmallScheme₂ Sp specMapOfRingHom₂)
 open UnitarySimilitudeShimura.AutomorphicAmpleness (ComplexPointsOver In ev)
 noncomputable section
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 namespace UnitaryCusps.FrameCoordinateChange
 variable [IwahoriModel.Rank]
 open UniformisedCompactification (Osgood)
@@ -462,14 +444,11 @@ end UnitaryCusps.FrameCoordinateChange
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory AlgebraicGeometry NumberField Matrix Filter Topology Metric
 open UnitaryShimuraModels (Coc evalAt)
 open EtaleCohomologyTheory (SmallScheme₂ Sp specMapOfRingHom₂)
 open UnitarySimilitudeShimura.AutomorphicAmpleness (ComplexPointsOver In ev)
 noncomputable section
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 namespace UnitaryCusps.FrameCoordinateChange
 variable [IwahoriModel.Rank]
 open UniformisedCompactification (Osgood)
@@ -543,23 +522,17 @@ theorem alTop (ho : Osgood) : UniformisationContinuousOpen := by
 end UnitaryCusps
 end
 end
-section
-set_option linter.unusedSectionVars false
 namespace UnitaryCusps
 variable [IwahoriModel.Rank]
 open UniformisedCompactification (osgood)
 theorem alTop' : UniformisationContinuousOpen := alTop osgood
 end UnitaryCusps
-end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory AlgebraicGeometry NumberField Matrix Filter Topology Metric
 open UnitaryShimuraModels (Coc evalAt)
 open EtaleCohomologyTheory (SmallScheme₂ Sp specMapOfRingHom₂)
 open UnitarySimilitudeShimura.AutomorphicAmpleness (ComplexPointsOver In ev)
 noncomputable section
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 namespace UnitaryCusps
 variable [IwahoriModel.Rank]
 open UniformisedCompactification (Osgood)
@@ -626,21 +599,16 @@ theorem piHol (ho : Osgood) : PiHol := by
 end UnitaryCusps
 end
 end
-section
-set_option linter.unusedSectionVars false
 namespace UnitaryCusps
 variable [IwahoriModel.Rank]
 open UniformisedCompactification (osgood)
 theorem piHol' : PiHol := piHol osgood
 end UnitaryCusps
-end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory AlgebraicGeometry Filter Topology NumberField Matrix
 open UnitaryShimuraModels (Coc evalAt)
 open EtaleCohomologyTheory (SmallScheme₂ Sp specMapOfRingHom₂ IsQuasiCompactSeparated)
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UnitaryCusps
 variable [IwahoriModel.Rank]
 namespace SectionsAsForms

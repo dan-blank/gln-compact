@@ -2,7 +2,6 @@ import Reciprocity.RegularWeight.Families.SiegelStratum.TwistedDatum
 
 open ChangeOfWeight Filter CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing PolarisedDeformation IsLocalRing
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace UnitarySideUnfolded

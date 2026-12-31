@@ -2,7 +2,6 @@ import ArtinConjecture.SolubleLayers.LinearMethod.FamilySlices.Blocks
 import ArtinConjecture.SolubleLayers.Complements.LinearMethod.Slices.Ramified
 set_option maxHeartbeats 2000000
 set_option synthInstance.maxHeartbeats 200000
-set_option synthInstance.maxHeartbeats 200000
 noncomputable section
 namespace ArtinSoluble.L.Cut
 open Filter Topology Polynomial Ultra Main.LayerFamilies

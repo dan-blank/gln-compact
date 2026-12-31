@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.Family.Varieties.Centre.Path
 import AnabelianGeometry.ProPReciprocityLaw.Family.Varieties.Specialise
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Family.Varieties

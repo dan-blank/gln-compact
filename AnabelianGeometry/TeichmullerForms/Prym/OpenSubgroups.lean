@@ -1,6 +1,5 @@
 import AnabelianGeometry.TeichmullerForms.Rigidity.SurfaceGroups
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Forms.Prym
 open Rigidity Function Multiplicative

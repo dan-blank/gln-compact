@@ -2,7 +2,6 @@ import Reciprocity.FontaineMazur.Automorphy.HasseWeil.EulerFactors.Statement
 import Reciprocity.FontaineMazur.WeightMonodromyStatement
 import Reciprocity.AllWeights.AutomorphicForms.GaloisConjugates.Main
 
-set_option autoImplicit false
 
 open NumberField IsDedekindDomain Polynomial Matrix
 

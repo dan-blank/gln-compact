@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.RepresentationTheory.LocalPolynomials.SplitHolomorphy
 import ForMathlib.Compatibility.MemLp
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField MeasureTheory Complex Filter Topology Matrix Finset
 open scoped Classical ComplexConjugate
 noncomputable section

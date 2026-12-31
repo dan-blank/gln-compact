@@ -2,10 +2,8 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.Birat
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Smooth.FiniteEtalePointHenselian
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.BirationalGroupLaws.NeronGluingTranslateBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Descent.ClosedImmersionFiniteTypeModel
-section
 namespace FermatProofs.NeronEtaleTranslationDomain
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -15,7 +13,6 @@ universe u v
 
 namespace TranslationDomainPiece
 
-section General
 
 theorem dense_fibre_of_isPullback {P Y P₂ Y₂ : Scheme.{u}} (f : P ⟶ Y) (f₂ : P₂ ⟶ Y₂) (π : P₂ ⟶ P)
     (p : Y₂ ⟶ Y) (sq : IsPullback π f₂ f p) (S : Set P) (x₂ : Y₂)
@@ -36,7 +33,6 @@ theorem eq_of_comp_ι_eq {X Z S : Scheme.{u}} [IsReduced X] (s : Z ⟶ S) [IsSep
   have : IsDominant W.ι := ⟨by rw [DenseRange, Scheme.Opens.range_ι]; exact hW⟩
   exact ext_of_isDominant_of_isSeparated s hs W.ι h
 
-end General
 
 section Setup
 
@@ -954,11 +950,8 @@ theorem _root_.NeronModelInfra.exists_opens_forall_range_subset_of_comp_translat
 end
 end NeronEtaleTranslationDomain
 end FermatProofs
-end
-section
 namespace FermatProofs.NeronDomainFromTranslations
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -1703,7 +1696,6 @@ p2m_reactivate "FermatProofs.NeronDomainFromTranslations.TranslationDomainDefini
 end TranslationDomainDefinition
 p2m_reactivate "FermatProofs.NeronDomainFromTranslations.TranslationDomainDefinition.Cx FermatProofs.NeronDomainFromTranslations.TranslationDomainDefinition"
 
-set_option linter.unusedVariables false in
 theorem _root_.NeronModelInfra.exists_opens_forall_mem_of_mem_range_of_forall_exists_translation_of_henselianLocalRing
     {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] [HenselianLocalRing R]
     {Y : Scheme.{u}} (y : Y ⟶ Spec (CommRingCat.of R))
@@ -1853,4 +1845,3 @@ theorem _root_.NeronModelInfra.exists_opens_forall_mem_of_mem_range_of_forall_ex
 end
 end NeronDomainFromTranslations
 end FermatProofs
-end

@@ -21,7 +21,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (Cusp)
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdelicGL localComponentGL prodGL IsLev)
 open FramedDeformation (Trc HasRepresentativeNear TaylorWilesPrimes CyclotomicTowerGroup BlockMatrix₃ GlobalLiftingData BlockLocalCondition OPt)
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace NormFunctor.HodgeTateWeightBound
@@ -120,7 +119,6 @@ section
 
 open scoped NumberField Classical Polynomial
 open NumberField Polynomial
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace NormFunctor.AbsoluteValueTwist

@@ -1,11 +1,8 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.LocalResidue
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.PlaceCompletion
 
-set_option autoImplicit false
 
-set_option autoImplicit false
 set_option maxHeartbeats 1600000
-set_option linter.unusedSectionVars false
 
 open LinearMap Submodule
 
@@ -70,11 +67,8 @@ end ModularCurve.TateResidue
 
 end
 
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
 
 set_option synthInstance.maxHeartbeats 800000
-set_option maxHeartbeats 1600000
 
 noncomputable section
 
@@ -102,7 +96,6 @@ end AlgebraicCurve
 
 end
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -129,7 +122,6 @@ end AlgebraicCurve
 
 end
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -153,10 +145,6 @@ end AlgebraicCurve
 
 end
 
-set_option autoImplicit false
-set_option maxHeartbeats 1600000
-set_option synthInstance.maxHeartbeats 800000
-set_option linter.unusedSectionVars false
 
 open AlgebraicCurve AlgebraicCurve.Place IsDedekindDomain
 
@@ -205,10 +193,6 @@ end CompletionTraceSum
 
 end AlgebraicCurve
 
-set_option autoImplicit false
-set_option maxHeartbeats 1600000
-set_option synthInstance.maxHeartbeats 800000
-set_option linter.unusedSectionVars false
 
 open AlgebraicCurve AlgebraicCurve.Place LinearMap Submodule
 open ModularCurve.TateResidue
@@ -308,10 +292,6 @@ end ModularCurve.TateResidue
 
 end
 
-set_option autoImplicit false
-set_option maxHeartbeats 1600000
-set_option synthInstance.maxHeartbeats 800000
-set_option linter.unusedSectionVars false
 
 open AlgebraicCurve AlgebraicCurve.Place FunctionField KaehlerDifferential
 
@@ -340,9 +320,6 @@ end Mint
 
 end ModularCurve.ResidueTraceCompletion
 
-set_option autoImplicit false
-set_option maxHeartbeats 1600000
-set_option linter.unusedSectionVars false
 
 noncomputable section
 
@@ -373,9 +350,6 @@ end AlgebraicCurve
 
 end
 
-set_option autoImplicit false
-set_option maxHeartbeats 1600000
-set_option linter.unusedSectionVars false
 
 noncomputable section
 

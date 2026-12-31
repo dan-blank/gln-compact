@@ -14,7 +14,6 @@ theorem sectionTwo_lemma9 (x y) : lg0 S (x + y) = lg0 S x + lg0 S y := r_ext (pr
   rw [← r_th, map_add (S.V.lg γ), map_add Λ.P.θ, r_th, r_th, map_add]; rfl
 variable {Φ Φ'} (bf : ObstructionBilinear) (lk : LinkingTerms Φ Φ')
 include bf lk
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option synthInstance.maxHeartbeats 200000 in
 set_option maxHeartbeats 3200000 in

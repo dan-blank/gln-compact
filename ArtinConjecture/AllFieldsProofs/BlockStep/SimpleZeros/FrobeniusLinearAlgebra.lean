@@ -3,8 +3,6 @@ import ArtinConjecture.SolubleLayers.SelmerGroups.SelmerBundles.SelmerVanishing
 import ArtinConjecture.SolubleLayers.FittingIdeals.Slice.MatrixLemmas
 import ArtinConjecture.AllFieldsProofs.BlockStep.SimpleZeros.ConstituentLinearAlgebra
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace ArtinAllFieldsProofs.CharacterZeros
@@ -260,7 +258,6 @@ theorem cyclotomicCharacter_eq_one_of_toLevelGroup_eq_one {τ : F.G} (h : toG S 
   exact Units.ext (by simpa [hu] using one_of_pow_eq_one F.odd hu1 hm0 hum)
 
 
-section Constituent
 
 theorem isCont_zero' {A T' X : Type} [CommRing A] [TopologicalSpace T'] [AddCommGroup X] [Module A X] :
     IsCont A fun _ : T' => (0 : X) :=
@@ -437,7 +434,6 @@ theorem decomp (pair : IsPair S ρ χ) : ∀ (k : ℕ) (σ : MatRep F.G (Fin k) 
       · show Matrix.fromBlocks (σ₁ h) 0 0 (σa h) = 1
         rw [k1 h (ker h e).2, (ker h e).1, Matrix.fromBlocks_one]
 
-end Constituent
 
 theorem exists_constituent (f1 : F.F1) (large : S.Large) (deep : S.IsDeep) (pair : IsPair S ρ χ) (reg : IsReg S ρ χ g)
     (sp : (ρ g).charpoly.Splits) (zero : der χ (xi S ρ) 1 = 0) (sm : Smooth χ (xi S ρ)) :

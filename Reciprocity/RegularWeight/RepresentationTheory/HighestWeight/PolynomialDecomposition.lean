@@ -7,8 +7,6 @@ import Reciprocity.RegularWeight.RepresentationTheory.HighestWeight.AdjointCompa
 section
 open CategoryTheory
 open ArithmeticGroupCohomology (Level)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace CoefficientShortComplex
@@ -43,8 +41,6 @@ end
 section
 open CategoryTheory
 open ArithmeticGroupCohomology (Level)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace QuotientCoefficientAnnihilation
@@ -114,8 +110,6 @@ end
 section
 open CategoryTheory
 open ArithmeticGroupCohomology (Level)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace ScalarReductionEquivariance
@@ -163,8 +157,6 @@ end
 section
 open CategoryTheory
 open ArithmeticGroupCohomology (Level)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace ProductAnnihilationDevissage
@@ -220,8 +212,6 @@ theorem devis_holds : SphericalLevelStatements.Devis := by
 end AutomorphicCohomology
 end
 end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicCohomology
 namespace HeckeGeneratorCommutation
@@ -282,7 +272,6 @@ theorem actDesc_holds : LocalEigenvalueStatements.ActDesc := by
   exact ⟨b, fun x => by rw [hb x, sub_self]; exact zero_mem _⟩
 end AutomorphicCohomology
 end
-end
 section
 open scoped NumberField Matrix Classical
 open NumberField
@@ -292,8 +281,6 @@ open CharactersWithLocalConditions (Fld)
 open AutomorphyLiftingStatement (Ol Ql)
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdelicGL prodGL dbl IsLev)
 open WeightedShifting (cong)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace HeckeEvaluationDescent
@@ -346,8 +333,6 @@ end HeckeEvaluationDescent
 end AutomorphicCohomology
 end
 end
-section
-set_option linter.unusedVariables false
 noncomputable section
 open scoped Matrix
 namespace AutomorphicCohomology
@@ -394,12 +379,9 @@ theorem asm (hD : RationalRepTensorDecomposition) (hW : HighestWeightTorusBound)
 end TensorProductIrreducibleStatements
 end AutomorphicCohomology
 end
-end
 section
 open scoped Matrix
 open Matrix
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicCohomology
 namespace TensorProductWeights
@@ -622,7 +604,6 @@ theorem single_mem {T : Type} [Fintype T] [DecidableEq T] {n : ℕ} (X : T → H
 end MatrixCoefficientSpan
 end AutomorphicCohomology
 end
-section
 namespace AutomorphicCohomology
 namespace TensorProductIrreducibility
 
@@ -646,11 +627,8 @@ theorem ttIrr_holds : AutomorphicCohomology.TensorProductIrreducibleStatements.T
 end TensorProductIrreducibility
 end AutomorphicCohomology
 
-end
 section
 open Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.IsotypicTensorInjectivity
 open AutomorphicCohomology.AlgebraicSchurLemma AutomorphicCohomology.HighestWeightReduction AutomorphicCohomology.TensorProductIrreducibleStatements
@@ -700,8 +678,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.DirectFactorGluing
 open AutomorphicCohomology.HighestWeightReduction AutomorphicCohomology.TensorProductIrreducibleStatements
@@ -751,8 +727,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.SummandProjection
 open AutomorphicCohomology.AlgebraicSchurLemma AutomorphicCohomology.HighestWeightReduction AutomorphicCohomology.DecompositionInduction AutomorphicCohomology.TensorProductIrreducibleStatements AutomorphicCohomology.DirectFactorGluing
@@ -863,8 +837,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace DecompositionConjugation
@@ -913,9 +885,7 @@ end TensorProductDecomposition
 end AutomorphicCohomology
 end
 end
-section
 namespace AutomorphicCohomology
 theorem polDec_holds : WeightedShifting.RationalRepresentationStatements.PolDec :=
   TensorProductIrreducibleStatements.asm (TensorProductDecomposition.rationalRepTensorDecomposition_holds TensorProductIrreducibility.ttIrr_holds) TensorProductWeights.wtP
 end AutomorphicCohomology
-end

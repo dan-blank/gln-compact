@@ -14,7 +14,6 @@ import Functoriality.SmallRank.GaloisCohomology.GreenbergWiles.Main
 import Functoriality.SmallRank.GaloisRepresentations.Patching.MinimalLifting
 import Functoriality.SmallRank.GaloisRepresentations.Patching.PowerSeriesQuotients
 import Functoriality.SmallRank.PadicHodgeTheory.CrystallineLiftingRings.Dimension
-section
 
 namespace PolarisedDeformation
 theorem patch_of (h : GreenbergWilesCohomology.GreenbergWilesInequality) : GaloisPatchingTheorem :=
@@ -22,8 +21,6 @@ theorem patch_of (h : GreenbergWilesCohomology.GreenbergWilesInequality) : Galoi
 theorem khareWintenbergerGaloisForm_of_greenbergWiles (h : GreenbergWilesCohomology.LiftingObstructions) : KhareWintenbergerGaloisForm :=
   kW0 D.univ D.frm (D.rel D.schur D.tWb D.adEx C.cop h) D.tWb C.cop C.copIrr C.ptEx
 end PolarisedDeformation
-end
-section
 
 namespace PolarisedDeformation
 theorem patchMain : GaloisPatchingTheorem := patch_of GreenbergWilesCohomology.greenberg_wiles_inequality
@@ -33,4 +30,3 @@ theorem l1_main (h : MinimalTaylorWilesSystem) (hw : TameTaylorWilesSystems.T.In
 theorem l1r_of_minimalTaylorWilesSystem (h : MinimalTaylorWilesSystem) (hw : TameTaylorWilesSystems.T.InducedCharacterLiftingRing) : L1r :=
   l1r patchMain h C.copIrr hw PerfectRingCohomology.boxCrystallineQuotientExists_holds PerfectRingCohomology.boxEta PerfectRingCohomology.dimLe
 end PolarisedDeformation
-end

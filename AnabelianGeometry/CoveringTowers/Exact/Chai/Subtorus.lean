@@ -2,7 +2,6 @@ import AnabelianGeometry.CoveringTowers.Exact.Chai.Logarithm
 import AnabelianGeometry.CoveringTowers.Exact.Chai.Multipliers
 import AnabelianGeometry.CoveringTowers.Iwasawa.Rigidity
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower.Exact.ChaiPart1
 

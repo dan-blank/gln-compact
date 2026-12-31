@@ -16,7 +16,6 @@ open LocalGlobalTorsion LocalGlobalTorsion.AdmissibleCharacterExistence DerivedP
 
 noncomputable section
 namespace DerivedPatching.W.AdmissibleCharacterUnramifiedPrime
-set_option linter.unusedSectionVars false
 variable {l : ℕ} [Fact l.Prime] {E E' : Cf l} {F : Fld} [NumberField F] [IsCMField F] {D : PGL2HeckeData F E}
 
 theorem prime_w {ρb : Rep 2 (kl l)} {N : Fld} (fd : FiniteDimensional ℚ N) (h : Res F E ρb) (hpe : PrimeEx)
@@ -139,8 +138,6 @@ open LocalGlobalTorsion LocalGlobalTorsion.AdmissibleCharacterExistence
 
 noncomputable section
 namespace DerivedPatching.W.AdmissibleCharacterUnramifiedPrime
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 
 def ThetaW : Prop := ∀ (l : ℕ) [Fact l.Prime] (ι : Ql l ≃+* ℂ) (E E' : Cf l) (F : Fld) [NumberField F] [IsCMField F]
   (D : PGL2HeckeData F E) (ρb : Rep 2 (kl l)) (c : Pc D E') (w₀ : Pl F) (X Z Av : Finset (Pl F)) (χ : ∀ w : Pl F, Fv w → (OE E')ˣ)

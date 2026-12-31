@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.RepresentationTheory.TorusWeights.CharacterInjective
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open Matrix
 open scoped Kronecker
 noncomputable section
@@ -34,7 +33,6 @@ theorem piMat_diag (v : ∀ i, β i → ℂ) : piMat (fun i => diagonal (v i)) =
     exact Finset.prod_eq_zero (Finset.mem_univ i) (diagonal_apply_ne _ hi)
 end pim
 
-section posit
 def Pos {n : ℕ} (d : Fin n → ℤ) : Prop := ∀ f : Fin n → ℤ, Antitone f → 0 ≤ UnitaryTraceFormula.WeylCharacterFormula₂.pr d f
 
 theorem pos_of_le {n : ℕ} {a b : Fin n → ℤ} (h : ∀ f : Fin n → ℤ, Antitone f → UnitaryTraceFormula.WeylCharacterFormula₂.pr a f ≤ UnitaryTraceFormula.WeylCharacterFormula₂.pr b f) :
@@ -67,5 +65,4 @@ theorem pos_dom {n : ℕ} {d : Fin n → ℤ} (h : Pos d) : (∑ a, d a = 0) ∧
     dsimp only; split_ifs with h4 h5 <;> first | exact le_rfl | omega)
   simp only [UnitaryTraceFormula.WeylCharacterFormula₂.pr, mul_ite, mul_one, mul_zero] at h3
   rwa [Finset.sum_ite, Finset.sum_const_zero, add_zero] at h3
-end posit
 end ArtinGaloisProofs.TorusLaurentCharacters

@@ -260,7 +260,6 @@ theorem connects_tensorRep {k : Fld} {P : Ideal Zb} {σ σ' : Rep m (Ol l)} {w w
     exact connected_tensorRep Q.a g (h1 hl) (h3 hl) fun _ _ _ _ _ _ => trivial
 end PolarisedDeformation.kf
 end
-section
 
 namespace PolarisedDeformation
 
@@ -273,4 +272,3 @@ theorem K.sim : K.Sim := by
   exact kf.deRham_diagonal_characters t χ rw
 
 end PolarisedDeformation
-end

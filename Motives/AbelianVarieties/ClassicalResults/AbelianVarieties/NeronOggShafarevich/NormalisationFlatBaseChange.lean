@@ -3,7 +3,6 @@ import Mathlib.AlgebraicGeometry.Morphisms.Finite
 import Mathlib.RingTheory.Localization.Integral
 import Mathlib.RingTheory.Localization.BaseChange
 
-set_option autoImplicit false
 
 noncomputable section
 namespace AbelianMotives.ClassicalResults₂.NeronOggShafarevich₂.Normal

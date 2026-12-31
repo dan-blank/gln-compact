@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.Statements.TestFunctions.LocalTestFunctions
 import ArtinConjecture.GaloisFields.RealGroups.SymmetricSpaceMinors.DeterminantBound
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField Matrix MeasureTheory Topology
 open scoped ComplexConjugate
 noncomputable section

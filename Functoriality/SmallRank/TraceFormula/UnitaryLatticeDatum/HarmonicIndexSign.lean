@@ -4,8 +4,6 @@ import Functoriality.SmallRank.AutomorphicForms.EisensteinContinuation.CuspidalU
 open scoped Matrix Topology Kronecker
 open MeasureTheory Matrix
 open LocalHarmonicAnalysis SimpleTraceFormula
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange
 namespace HarmonicCochainDegreeSign

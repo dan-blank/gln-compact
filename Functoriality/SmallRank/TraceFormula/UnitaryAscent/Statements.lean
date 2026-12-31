@@ -7,8 +7,6 @@ open NumberField Filter
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (V cP Split LocalOddUnitary chosenPlaceAbove₂)
 open AutomorphicComparison (Rp GLv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange
 def LocalComponentsIsomorphismInvariant : Prop := ∀ (E : Type) [Field E] [NumberField E] [IsCMField E] (n : ℕ) (𝔅 : Type) [Ring 𝔅] [Algebra E 𝔅]
@@ -37,7 +35,6 @@ open NumberField MeasureTheory Filter
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (V SemilocalCompletion Ov OddUnitaryIndex ixE cP Split LocalOddUnitary chosenPlaceAbove₂ uEig)
 open AutomorphicComparison (Rp GLv)
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange
 def ExistsTypeProjector : Prop := Soft → AdelicMatchingOfLocalMatching → InertPointwiseMatching → InertHeckeMultiplicativity → SimpleTraceFormula.SupercuspidalCoefficients → AllF fun E _ _ _ n 𝔅 _ _ _ _ _ _ Z =>
@@ -60,8 +57,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix Topology Classical
 open NumberField MeasureTheory Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange
 
@@ -108,7 +103,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (V cP Split)
 open AutomorphicComparison (Rp GLv)
 open WeilDeligneTheory (Mat)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange
 def ExistsFormWithTypes : Prop := ∀ (E : Type) [Field E] [NumberField E] [IsCMField E] (n : ℕ) (𝔅 : Type) [Ring 𝔅] [Algebra E 𝔅]
@@ -127,8 +121,6 @@ open scoped Topology Classical InnerProductSpace
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula
 open ContinuousLinearMap (adjoint)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 
 namespace UnitaryBaseChange.FlathDecompositionLemmas
@@ -197,8 +189,6 @@ open scoped Topology Classical InnerProductSpace
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula SymplecticTransfer
 open ContinuousLinearMap (adjoint)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 
 namespace UnitaryBaseChange.FlathDecompositionLemmas
@@ -340,8 +330,6 @@ open scoped Topology Classical InnerProductSpace
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula SymplecticTransfer
 open ContinuousLinearMap (adjoint)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 
 open scoped Kronecker
@@ -383,8 +371,6 @@ open scoped Topology Classical InnerProductSpace
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula SymplecticTransfer
 open ContinuousLinearMap (adjoint)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 
 open EisensteinContinuation.N
@@ -453,8 +439,6 @@ open scoped Topology Classical InnerProductSpace
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula SymplecticTransfer
 open ContinuousLinearMap (adjoint)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 
 namespace UnitaryBaseChange.FlathDecompositionLemmas
@@ -562,8 +546,6 @@ open scoped Topology Classical InnerProductSpace
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula SymplecticTransfer
 open ContinuousLinearMap (adjoint)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 
 open scoped Kronecker
@@ -640,8 +622,6 @@ open scoped Topology Classical InnerProductSpace
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula SymplecticTransfer
 open ContinuousLinearMap (adjoint)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 
 open scoped Kronecker
@@ -724,8 +704,6 @@ open scoped Topology Classical InnerProductSpace
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula SymplecticTransfer
 open ContinuousLinearMap (adjoint)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 
 open scoped Kronecker

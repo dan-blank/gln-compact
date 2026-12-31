@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.Families.ComparisonMap.DiagonalConjugation
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 800000
 open NumberField IsDedekindDomain CategoryTheory
 open scoped Classical

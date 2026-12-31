@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Index.MainTheorem
 import AnabelianGeometry.ProPReciprocityLaw.Index.Data.Factors
 import AnabelianGeometry.ProPReciprocityLaw.Index.Data.Groups
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Index
 open Filter Family Family.Varieties ProP.Count

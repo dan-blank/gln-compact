@@ -89,11 +89,9 @@ theorem preFld2 : NormFunctor.C.PreFld2 := by
 end NormFunctor.SplitPreliminaryField
 end
 end
-section
 
 namespace NormFunctor.C
 
 theorem preFld2M : NormFunctor.C.PreFld2 := NormFunctor.SplitPreliminaryField.preFld2
 
 end NormFunctor.C
-end

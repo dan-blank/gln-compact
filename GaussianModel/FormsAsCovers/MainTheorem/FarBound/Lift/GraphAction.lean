@@ -4,7 +4,6 @@ import Mathlib.CategoryTheory.Linear.FunctorCategory
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 namespace FormsAsCovers.Summit.Far.Lift.Bridge
 open CategoryTheory Limits RamanujanBound RamanujanBound.Slicing RamanujanBound.Axes RamanujanBound.Axes.Large FormsAsCovers.Language Transport GenericFibreTheory.Rational Robustness.Ranks
 open Language.Thick (coh)

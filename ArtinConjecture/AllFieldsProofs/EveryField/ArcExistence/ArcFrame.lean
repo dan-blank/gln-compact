@@ -5,7 +5,6 @@ import ArtinConjecture.AllFields.EveryField.RankInduction.Representability
 import ArtinConjecture.AllFieldsProofs.EveryField.ArcExistence.TriangularDeterminant
 import ArtinConjecture.AllFieldsProofs.EveryField.ArcExistence.NewtonMethod
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical Matrix PowerSeries
 namespace ArtinAllFieldsProofs.ArcExistence

@@ -1,7 +1,6 @@
 import AnabelianGeometry.CoveringTowers.Exact.Basic.Spanning
 import AnabelianGeometry.CoveringTowers.Exact.Image.Unitary
 
-set_option autoImplicit false
 
 noncomputable section
 

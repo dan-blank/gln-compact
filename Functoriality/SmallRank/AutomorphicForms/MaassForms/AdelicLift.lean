@@ -6,7 +6,6 @@ import Functoriality.SmallRank.AutomorphicForms.MaassForms.HeckeEigenvalueBound
 section
 open NumberField IsDedekindDomain UpperHalfPlane Matrix MeasureTheory Topology
 open scoped MatrixGroups
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MaassForm
 open SymplecticTransfer AdelicSymplecticBasics

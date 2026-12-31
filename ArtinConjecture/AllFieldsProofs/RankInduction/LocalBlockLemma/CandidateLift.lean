@@ -3,7 +3,6 @@ import ArtinConjecture.AllFieldsProofs.RankInduction.LocalBlockLemma.ErasingMap
 import ArtinConjecture.AllFieldsProofs.RankInduction.ErasingExistence.Surjectivity
 
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 namespace ArtinAllFieldsProofs.BlockCountTangentBound

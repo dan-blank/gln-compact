@@ -16,7 +16,6 @@ import Results.Clauses.EtaleCohomology.Mixed.ExcisionTowers
 import Results.Clauses.EtaleCohomology.Mixed.BaseChange
 import Results.Clauses.EtaleCohomology.Mixed.Devissage
 
-set_option autoImplicit false
 
 open MainClauses.ArithmeticGeometry.Mixed
 

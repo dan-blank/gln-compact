@@ -1,6 +1,5 @@
 import Results.Clauses.PadicHodgeTheory.PeriodRings.OperatorLaws
 
-set_option autoImplicit false
 
 noncomputable section
 

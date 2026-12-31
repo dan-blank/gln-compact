@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.EveryField.Automorphy.SatakeParameters.UnitarityStatement
 import Functoriality.SmallRank.AutomorphicForms.TensorProduct.WeakProductRanks
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.EfAuto
 open NumberField

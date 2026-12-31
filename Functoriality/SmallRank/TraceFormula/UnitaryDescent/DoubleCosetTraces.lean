@@ -11,8 +11,6 @@ open UnitaryLift (V SemilocalCompletion Ov OddUnitaryIndex ixE cP Split LocalOdd
 open AutomorphicComparison (Rp GLv)
 open UnitaryTraceComparison (dc)
 open AutomorphicRepresentationsGL (Cusp)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.FixedVectorTrace₂
 open UnitaryDescentAscent InertHeckeOperators SimpleTraceFormula SimpleTraceFormula.SmoothConvolutionOperator
@@ -74,8 +72,6 @@ open UnitaryLift (V SemilocalCompletion Ov OddUnitaryIndex ixE cP Split LocalOdd
 open AutomorphicComparison (Rp GLv)
 open UnitaryTraceComparison (dc)
 open AutomorphicRepresentationsGL (Cusp)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryDescentAscent
 open SimpleTraceFormula SimpleTraceFormula.SmoothConvolutionOperator FixedVectorTrace₂

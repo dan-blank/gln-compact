@@ -1,7 +1,6 @@
 import AnabelianGeometry.ReciprocityLaw.GaloisRepresentations.ModularityHypotheses
 import AnabelianGeometry.ReciprocityLaw.GaloisRepresentations.Main
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw
 

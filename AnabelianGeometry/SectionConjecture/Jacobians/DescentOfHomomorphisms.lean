@@ -1,7 +1,6 @@
 import AnabelianGeometry.SectionConjecture.Jacobians.Defs
 import Results.Clauses.AbelianVarieties.Endomorphisms.GaloisDescent
 
-set_option autoImplicit false
 
 noncomputable section
 namespace SectionsAndComplements.Jac

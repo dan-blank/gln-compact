@@ -1,6 +1,5 @@
 import Reciprocity.RegularWeight.HeckeAlgebras.TaylorWilesLevel.FreeModule
 import Reciprocity.RegularWeight.Algebra.Patching.LimitOfModels
-section
 
 noncomputable section
 namespace FramedDeformation.LevelProperties₃
@@ -10,8 +9,6 @@ theorem levA_prop : FramedDeformation.DefiniteUnitaryForms.T.AbstractLevelCompar
 
 end FramedDeformation.LevelProperties₃
 end
-end
-section
 
 noncomputable section
 namespace FramedDeformation.DefiniteSystemAssembly
@@ -24,5 +21,4 @@ theorem defSysOf_sub (hI : FramedDeformation.DefiniteUnitaryForms.T.Idx) (hB : F
 
 end FramedDeformation.DefiniteSystemAssembly
 
-end
 end

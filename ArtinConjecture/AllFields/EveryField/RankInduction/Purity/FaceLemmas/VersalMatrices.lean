@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.EveryField.RankInduction.Purity.FaceLemmas.Germ
 import ArtinConjecture.AllFields.EveryField.RankInduction.Purity.FaceLemmas.TameTwists
 import ArtinConjecture.AllFields.GaloisPoints.Versality
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.EF.RankInduction₂.Purity₃.FaceLemmas
 open ArtinSoluble ArtinSoluble.CA Gal EisensteinContinuation₃.SelmerMatrixPencil Iwasawa IsLocalRing
 open Fld.Lev (isFn_one isFn_dε isFn_of_mem)

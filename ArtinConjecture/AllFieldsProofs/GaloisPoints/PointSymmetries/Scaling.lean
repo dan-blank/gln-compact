@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.GaloisPoints.FreePoints
 
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.YSymm
 open ArtinAllFields ArtinAllFields.Gal ArtinSoluble ArtinSoluble.CA Finset

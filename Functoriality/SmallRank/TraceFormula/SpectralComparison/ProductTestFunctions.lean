@@ -16,8 +16,6 @@ open MeasureTheory Filter Matrix NumberField
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA finitePlaceEmbeddingGL Cusp)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace SimpleTraceFormula.Side
 open SpectralComparison LocalHarmonicAnalysis SimpleTraceFormulaKernel TensorTestFunction
@@ -121,8 +119,6 @@ open MeasureTheory Filter Matrix NumberField
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA finitePlaceEmbeddingGL Cusp)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace SimpleTraceFormula.Side
 open SpectralComparison LocalHarmonicAnalysis SimpleTraceFormulaKernel TensorTestFunction
@@ -256,8 +252,6 @@ open MeasureTheory Filter Matrix NumberField
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA finitePlaceEmbeddingGL Cusp)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace SimpleTraceFormula.Side
 open SpectralComparison LocalHarmonicAnalysis SimpleTraceFormulaKernel TensorTestFunction
@@ -382,8 +376,6 @@ end
 section
 open scoped Topology ENNReal ComplexConjugate InnerProductSpace
 open MeasureTheory Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace SimpleTraceFormula.SpectralComparison.UpperFieldFiniteness
 open LocalHarmonicAnalysis SimpleTraceFormulaKernel TensorTestFunction
@@ -481,8 +473,6 @@ open MeasureTheory Filter Matrix NumberField
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA finitePlaceEmbeddingGL Cusp IsIsomorphicRep Fixes HeckeM)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace SimpleTraceFormula.SpectralComparison.UpperFieldFiniteness
 open LocalHarmonicAnalysis SymplecticTransfer SimpleTraceFormulaKernel TensorTestFunction Side
@@ -630,8 +620,6 @@ open MeasureTheory Filter Matrix NumberField
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA finitePlaceEmbeddingGL Cusp IsIsomorphicRep Fixes HeckeM)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace SimpleTraceFormula.SpectralComparison.UpperFieldFiniteness
 open LocalHarmonicAnalysis SymplecticTransfer SimpleTraceFormulaKernel TensorTestFunction Side
@@ -759,8 +747,6 @@ open MeasureTheory Filter Matrix NumberField
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA finitePlaceEmbeddingGL Cusp IsIsomorphicRep Fixes HeckeM)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace SimpleTraceFormula.SpectralComparison.UpperFieldFiniteness
 open LocalHarmonicAnalysis SymplecticTransfer SimpleTraceFormulaKernel TensorTestFunction Side

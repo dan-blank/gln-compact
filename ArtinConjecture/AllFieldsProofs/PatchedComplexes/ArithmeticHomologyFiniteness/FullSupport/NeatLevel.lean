@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.PatchedComplexes.ArithmeticHomologyFinite
 import ArtinConjecture.AllFields.Complexes.OrdinaryChains.Local
 import ArtinConjecture.SolubleLayers.LinearMethod.ZetaOperator.FiniteDomination
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 open Topology Matrix

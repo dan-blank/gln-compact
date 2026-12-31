@@ -1,6 +1,5 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_IsLocalRing_ringKrullDim_quotient_span_singleton_add_one_of_forall_minimalPrimes_notMem
 
 open IsLocalRing RingTheory
@@ -56,7 +55,6 @@ theorem solution
   RegularLocalRingBasic.No4PatchingCore.ringKrullDim_quotient_span_singleton_succ_eq_of_forall_notMem_minimalPrimes hx hxmin
 end S_IsLocalRing_ringKrullDim_quotient_span_singleton_add_one_of_forall_minimalPrimes_notMem
 end FermatProofs
-end
 section
 
 open IsLocalRing
@@ -65,10 +63,8 @@ theorem IsLocalRing.ringKrullDim_quotient_span_singleton_add_one_of_forall_minim
     (hx : x ∈ maximalIdeal R) (hxmin : ∀ p ∈ minimalPrimes R, x ∉ p) :
     ringKrullDim (R ⧸ Ideal.span {x}) + 1 = ringKrullDim R := by p2m_exact_reverting @_root_.FermatProofs.S_IsLocalRing_ringKrullDim_quotient_span_singleton_add_one_of_forall_minimalPrimes_notMem.solution
 end
-section
 namespace FermatProofs.S_Ideal_height_map_quotientMk_span_singleton_add_one
 
-set_option autoImplicit false
 
 universe u
 
@@ -136,10 +132,8 @@ theorem solution
   exact_mod_cast hdim
 end S_Ideal_height_map_quotientMk_span_singleton_add_one
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

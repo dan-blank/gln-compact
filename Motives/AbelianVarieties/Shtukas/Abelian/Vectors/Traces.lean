@@ -2,7 +2,6 @@ import Motives.AbelianVarieties.Shtukas.Abelian.Vectors.Transfer
 import Motives.AbelianVarieties.Shtukas.Abelian.Vectors.RootFixingSymmetries
 import Motives.AbelianVarieties.Shtukas.Basic.AlmostAllPlaces
 
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace ShtukaTheory.Abelian.Vectors

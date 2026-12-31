@@ -3,7 +3,6 @@ import Functoriality.SmallRank.GaloisRepresentations.Patching.IharaAvoidance
 
 open scoped Matrix
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing PolarisedDeformation PolarisedDeformation.th3
-set_option linter.unusedSectionVars false
 
 namespace TotallyRealModularity.FontaineLaffaille.c
 variable {l : ℕ} [Fact l.Prime]

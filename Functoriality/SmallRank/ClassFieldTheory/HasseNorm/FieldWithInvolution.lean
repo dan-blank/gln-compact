@@ -6,7 +6,6 @@ import Functoriality.SmallRank.NumberFields.Landherr.ReducedCharacteristicPolyno
 section
 open scoped NumberField TensorProduct ComplexOrder
 open IsDedekindDomain NumberField AutomorphyLiftingStatement WithZero DefiniteUnitaryGroup UnitaryTraceComparison.LandherrPencil
-set_option linter.unusedSectionVars false
 namespace UnitaryBaseChange.Sf
 variable {E : Type} [Field E] [NumberField E] [IsCMField E]
 
@@ -109,7 +108,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix ComplexConjugate
 open NumberField Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.Sf
 variable {E : Type} [Field E] [NumberField E] [IsCMField E]
@@ -176,7 +174,6 @@ end
 section
 open scoped NumberField
 open NumberField IsDedekindDomain AutomorphyLiftingStatement UnitaryTraceComparison.LandherrPencil
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.Sf
 variable {E : Type} [Field E] [NumberField E] [IsCMField E]
@@ -265,7 +262,6 @@ end
 section
 open scoped NumberField ComplexConjugate
 open NumberField IsDedekindDomain AutomorphyLiftingStatement UnitaryTraceComparison.LandherrPencil NumberField.mixedEmbedding
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.Sf
 variable {E : Type} [Field E] [NumberField E] [IsCMField E]
@@ -391,7 +387,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix ComplexConjugate
 open NumberField Matrix IsDedekindDomain AutomorphyLiftingStatement
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.Sf
 variable {E : Type} [Field E] [NumberField E] [IsCMField E]
@@ -452,7 +447,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix ComplexConjugate ComplexOrder
 open NumberField Matrix IsDedekindDomain AutomorphyLiftingStatement UnitaryTraceComparison.LandherrPencil
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.Sf
 variable {E : Type} [Field E] [NumberField E] [IsCMField E]
@@ -550,7 +544,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix ComplexConjugate
 open NumberField Matrix Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.Sf
 variable {E : Type} [Field E] [NumberField E] [IsCMField E]
@@ -644,7 +637,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix ComplexConjugate Topology
 open NumberField Matrix Polynomial IsDedekindDomain AutomorphyLiftingStatement UnitaryTraceComparison.LandherrPencil
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.Sf
 variable {E : Type} [Field E] [NumberField E] [IsCMField E]

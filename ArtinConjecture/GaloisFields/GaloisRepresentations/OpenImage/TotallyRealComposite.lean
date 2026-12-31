@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.GaloisRepresentations.OpenImage.CoordinateImage
 import ArtinConjecture.SolubleLayers.Algebra.IwasawaAlgebra.Main
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 open NumberField IsDedekindDomain
 open scoped Pointwise Topology
 noncomputable section

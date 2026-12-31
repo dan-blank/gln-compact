@@ -4,7 +4,6 @@ import Results.Clauses.AutomorphicForms.Functoriality.PowerEigenvalues
 import Results.Clauses.AutomorphicForms.Functoriality.FormalProperties
 import Results.Clauses.AutomorphicForms.Functoriality.InducedWeilDeligne
 
-set_option autoImplicit false
 
 open MainClauses.ArithmeticGeometry.FunctorialOperations in
 theorem MainClauses.ArithmeticGeometry.exactLiftsMore : Words ∧ OperationsAndLiftsProperties :=

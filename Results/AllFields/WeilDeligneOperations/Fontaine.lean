@@ -5,7 +5,6 @@ import Functoriality.SmallRank.AutomorphicForms.CMFields.GlobalInduction
 import Reciprocity.AllWeights.PadicHodgeTheory.LocalGlobalCompatibility.UnramifiedAwayFromEll
 import Reciprocity.FontaineMazur.Automorphy.CMFields.Geometric
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 noncomputable section

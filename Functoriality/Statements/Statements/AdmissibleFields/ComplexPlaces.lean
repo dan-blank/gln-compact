@@ -3,7 +3,6 @@ import Functoriality.SmallRank.Statements.CMFields.TensorSymmetricPowers
 import Functoriality.SmallRank.AutomorphicForms.SolubleTransfers.GroupRingCancellation
 open NumberField IsDedekindDomain Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace AdmissibleField.In
 open AutomorphicRepresentationsGL hiding WBC

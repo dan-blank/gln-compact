@@ -3,7 +3,6 @@ import AnabelianGeometry.Foundations.RigidGeometry.TiltMap.Uniqueness
 import AnabelianGeometry.Foundations.RigidGeometry.SubstitutionOnClasses.PointClass
 noncomputable section
 open Classical Filter Topology
-set_option linter.unusedSectionVars false
 namespace PadicSections.G.LocalCurveModels
 open PadicSections.B PadicSections.G.SectionDatumSenTheory
 section U5Dv

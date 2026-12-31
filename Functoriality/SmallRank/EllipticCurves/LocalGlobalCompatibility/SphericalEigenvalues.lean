@@ -7,7 +7,6 @@ import Functoriality.SmallRank.AutomorphicForms.RankOne.Lemmas
 section
 open scoped Matrix Classical NumberField
 open IsDedekindDomain
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields.LocalGLTwoMatrices
 open TameTaylorWilesSystems
@@ -55,7 +54,6 @@ end
 section
 open scoped Matrix Classical NumberField
 open IsDedekindDomain
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields.LocalGLTwoMatrices
 open TameTaylorWilesSystems
@@ -157,7 +155,6 @@ end
 section
 open scoped Matrix Classical NumberField
 open IsDedekindDomain
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields.LocalGLTwoMatrices
 open TameTaylorWilesSystems
@@ -217,8 +214,6 @@ end
 section
 open scoped Matrix Classical NumberField
 open IsDedekindDomain
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace ModularityOverCMFields.LocalGLTwoMatrices
 open TameTaylorWilesSystems
@@ -275,8 +270,6 @@ open scoped Matrix Classical NumberField
 open IsDedekindDomain CharactersWithLocalConditions AutomorphyLiftingStatement
 open AutomorphicRepresentationsGL (Cusp Hecke)
 open PolarisedDeformation (pt Sph)
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace ModularityOverCMFields.LocalGLTwoMatrices
 open TameTaylorWilesSystems

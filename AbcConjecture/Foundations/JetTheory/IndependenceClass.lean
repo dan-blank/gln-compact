@@ -20,7 +20,6 @@ theorem Blk.inN (B : Blk) : InInvariantPolarCone (B.top W) ∧ InInvariantPolarC
   refine ⟨party_inN_F_of_plus ?_, (party_inN_F_of_plus ⟨B.I, LeveledPartitionParty.isOn_variablePartition le_top⟩).g B.g⟩
   rw [Blk.var, ← LeveledPartitionParty.move_F]
   exact LeveledPartitionParty.Plus.move ⟨B.I, LeveledPartitionParty.isOn_F le_rfl⟩ B.g.2
-set_option linter.unusedVariables false in
 theorem inInvariantPolarCone_smul_box_smul {x x' : W.M.F} (h : InInvariantPolarCone x) (h' : InInvariantPolarCone x') (h'' : InInvariantPolarCone (x ⊞₂ x'))
     (h0 : ∀ p : W.M.F, IsRenamingInvariant p → ip x p = 0 ∧ ip x' p = 0) (a b : ℝ≥0) : InInvariantPolarCone (a • x ⊞₂ b • x') := fun p hp => by
   have := h'' p hp

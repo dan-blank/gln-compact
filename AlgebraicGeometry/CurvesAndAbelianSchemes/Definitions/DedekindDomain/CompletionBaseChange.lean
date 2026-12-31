@@ -5,7 +5,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.TopologicalAlgebra.
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Algebra.TensorProductRightActions
 
 set_option maxHeartbeats 1200000
-set_option synthInstance.maxHeartbeats 400000
 
 set_option maxSynthPendingDepth 3
 set_option Elab.async false
@@ -206,7 +205,6 @@ lemma Module.Basis.rightBaseChange_apply [DecidableEq ι] (b : Basis ι R A) (i)
 
 end Basis
 
-section Finrank
 
 namespace TensorProduct
 
@@ -224,7 +222,6 @@ lemma finrank_rightAlgebra [Module.Finite R A] [Module.Free R A] :
 
 end TensorProduct
 
-end Finrank
 
 namespace IsDedekindDomain.HeightOneSpectrum
 
@@ -453,7 +450,6 @@ instance : ContinuousSMul (adicCompletion K v) (adicCompletion L w.1) := by
 
 end Extension
 
-section shortcut_instances
 
 private noncomputable instance instValuedAdicCompletionWithZeroMultiplicativeInt : Valued (v.adicCompletion K) ℤᵐ⁰ := inferInstance
 private noncomputable instance instFieldAdicCompletion : Field (v.adicCompletion K) := inferInstance
@@ -487,7 +483,6 @@ private noncomputable instance instAlgebraForallAdicCompletionValEqUnder : Algeb
 private instance instIsTopologicalRingForallAdicCompletionValEqUnder : IsTopologicalRing (Π w : v.Extension B, w.1.adicCompletion L) := inferInstance
 private instance instIsTopologicalAddGroupForallAdicCompletionValEqUnder : IsTopologicalAddGroup (Π w : v.Extension B, w.1.adicCompletion L) := inferInstance
 
-end shortcut_instances
 
 namespace adicCompletion
 

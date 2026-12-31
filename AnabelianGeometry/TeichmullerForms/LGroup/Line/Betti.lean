@@ -1,6 +1,5 @@
 import AnabelianGeometry.TeichmullerForms.LGroup.Line.DenseMonodromy
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.HyperbolicCurveLGroup.Line
@@ -15,7 +14,6 @@ variable {k Ω : Type} [Field k] [Field Ω] [Algebra k[X] Ω] [Algebra (RatFunc 
   {μ : (Ω ≃ₐ[RatFunc k] Ω) →ₜ* ProSurface 0 (r + 1)} {μ' : (Ω' ≃ₐ[RatFunc k'] Ω') →ₜ* ProSurface 0 (r + 1)}
   {p q : Point k Ω} {p' q' : Point k' Ω'} {ℓ : I → ℂ} {γ δ : Ω ≃ₐ[RatFunc k] Ω}
 
-set_option linter.unusedSectionVars false
 
 namespace Betti
 

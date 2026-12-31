@@ -15,7 +15,6 @@ variable {p : ℕ} [Fact p.Prime]
 variable {F : Type} [Group F] [TopologicalSpace F] [IsTopologicalGroup F] [CompactSpace F] [T2Space F]
   [TotallyDisconnectedSpace F] [ClosedNormalSubgroupData F] {H0 : Subgroup (padicInertiaSubgroup p)} {ρ : H0 →* MulAut F}
   {T : Module.End ℂ_[p] (F → ℂ_[p])} {V : Subgroup F} {k : ℕ} {D : Set (ℕ × ℕ)}
-set_option linter.unusedSectionVars false
 variable {l : (F → ℂ_[p]) →ₗ[ℂ_[p]] ℂ_[p]} {j b : ℕ}
 
 theorem correctedDerivative_mem_levelFunctionalsSubmodule_atEveryPrime (hC : CtxAtEveryPrime p ρ) (hV : IsOpenNormalOverN V) (hM : IsOpenNormalOverN (st_M p V k)) (hT : TlA p ρ T (st_M p V k))

@@ -5,7 +5,6 @@ open Filter Topology
 namespace ArtinSoluble.L.Loc.LocalModelAction
 open C.Rec
 open scoped C.Rec.Symb
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [hp : Fact p.Prime] (𝔈 : Curve p) {ι κ ν Y : Type} [Fintype ι] [Fintype κ] [Fintype ν] {ρ : ℝ}
 
 theorem rad_eq (x : 𝔈.X) : 𝔈.D.rad x = ‖𝔈.D.T x () 1‖ := pi_norm_const (ι := Unit) (𝔈.D.T x () 1)

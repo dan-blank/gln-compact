@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFields.EveryField.Operators.InvariantMeasures.AnalyticLemmas
 import ArtinConjecture.AllFields.EveryField.Operators.InvariantMeasures.LimitsOfProducts
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical
 open Filter Topology Function IsLocalRing

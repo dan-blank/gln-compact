@@ -488,7 +488,6 @@ theorem dilatedTraceCore_of_chart (hCh : Chart) (hRp : RepresentationFromDensePo
 end ChangeOfWeight.ZariskiDensePoints
 end
 end
-section
 
 theorem ChangeOfWeight.dilatedTraceCore_holds : ChangeOfWeight.T.DilatedTraceCore :=
   ChangeOfWeight.ZariskiDensePoints.dilatedTraceCore_of_chart FramedDeformation.GlobalPatchedRing.chart_holds
@@ -497,7 +496,6 @@ theorem ChangeOfWeight.dilatedTraceCore_holds : ChangeOfWeight.T.DilatedTraceCor
         FramedDeformation.PseudoRepRealisationStatements.val_holds)
       FramedDeformation.PseudoRepRealisationStatements.invertiblePairingChoice_holds FramedDeformation.PseudoRepIdentityAtPoints.ptId FramedDeformation.PseudoRepAdjugateGluing.glue) FramedDeformation.GlobalPatchedRing.generalLinearRigidity_holds)
     FramedDeformation.GlobalPatchedRing.centraliserOverDomain_holds
-end
 section
 
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing PolarisedDeformation FramedDeformation FramedDeformation.GlobalPatchedRing FramedDeformation.PatchedFullnessStatements
@@ -826,7 +824,6 @@ theorem ChangeOfWeight.parameterRescaling_holds : ChangeOfWeight.T.ParameterResc
   simpa [Y] using this
 end
 end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -861,7 +858,6 @@ theorem clLocRHolds (h : T.DeltaFunctorVanishing) : T.ClLocR := by
     exact genVanHolds h A Δ _ 𝒦 ξ _ hS (fun M hM => vsm M ξ hξ hM) K hK j
 
 end ChangeOfWeight
-end
 end
 section
 
@@ -1309,7 +1305,6 @@ theorem heckeBOf (hS : T.DensityOverDenseParameters) (hV : T.DeltaFunctorVanishi
 end ChangeOfWeight
 end
 end
-section
 
 namespace ChangeOfWeight
 theorem fullComponentCore_holds : T.FullComponentCore := fuCoreHolds dilatedTraceCore_holds
@@ -1327,4 +1322,3 @@ theorem heckeB_holds : T.HeckeB := heckeBOf densSHolds (dVanHolds eulHolds longE
 theorem concreteWeightStep_holds : T.ConcreteWeightStep := concreteWeightStep_of_heckeB heckeB_holds
 theorem primeUniqueness_holds : T.P2C := primeUniqueness_of_heckeStatement heckeB_holds
 end ChangeOfWeight
-end

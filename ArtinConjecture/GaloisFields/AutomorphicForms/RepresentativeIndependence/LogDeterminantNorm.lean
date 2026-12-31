@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.AutomorphicForms.RepresentativeIndependence.FinitePart
 import ArtinConjecture.GaloisFields.AutomorphicForms.DeterminantTwist.Twist
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open NumberField IsDedekindDomain Filter
 open scoped Classical TensorProduct Matrix Kronecker Matrix.Norms.Operator
 noncomputable section

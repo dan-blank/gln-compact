@@ -7,8 +7,6 @@ import ArtinConjecture.AllFields.EveryField.PatchedComplexes.ChainsExact
 import ArtinConjecture.AllFields.EveryField.BlockStep.PatchedFunctors.StageFunctors
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.ParabolicInduction.ParabolicGroup
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace ArtinAllFieldsProofs.DiscComplexOpenFace
 open CategoryTheory Limits ArtinAllFields.Cx ArtinAllFields.EF.Sh ArtinAllFields.EF.BlockStep₂

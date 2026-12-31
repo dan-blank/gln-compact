@@ -3,7 +3,6 @@ import AnabelianGeometry.ReciprocityLaw.LFunctions.Composition
 import AnabelianGeometry.ReciprocityLaw.LFunctions.Partial
 import AnabelianGeometry.ReciprocityLaw.GaloisRepresentations.Unconditional
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.LFunctions
 

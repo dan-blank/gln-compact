@@ -1,7 +1,6 @@
 import Results.AllFields.LGroups.ShapiroUnitarianTrick
 import Results.AllFields.Covers.Main
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Matrix Complex

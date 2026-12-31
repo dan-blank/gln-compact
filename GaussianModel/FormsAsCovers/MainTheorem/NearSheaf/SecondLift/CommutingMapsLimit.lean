@@ -4,7 +4,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.Products.Correspondences.TwistedE
 import GaussianModel.FormsAsCovers.MainTheorem.Transport.FreeAction.Matrices
 import GaussianModel.FormsAsCovers.MainTheorem.Transport.ThinSheafRoofs.MonomialCombinations
 
-set_option linter.unusedSectionVars false
 
 noncomputable section
 

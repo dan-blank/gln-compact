@@ -3,7 +3,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Family.Dictionary
 import AnabelianGeometry.ProPReciprocityLaw.Count.Defs
 import AbelianVarieties.MumfordTate.TateForms.AbelianVarieties.ThetaQuotients.DerivativeSpan
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Comparison.Rational

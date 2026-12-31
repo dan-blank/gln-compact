@@ -17,7 +17,6 @@ import Reciprocity.RegularWeight.GaloisRepresentations.RankTwoBlocks.TraceDiffer
 import Reciprocity.RegularWeight.NumberFields.CMFields.BiquadraticExtension
 import Reciprocity.RegularWeight.GaloisRepresentations.PolarisedPair.RegularAdjoint
 import Reciprocity.RegularWeight.GaloisRepresentations.RankTwoBlocks.WeightMultisets
-section
 
 namespace DeRhamReciprocity
 namespace CenterExponentGroupTheory
@@ -125,7 +124,6 @@ theorem all_mem {Γ : Type} [Group Γ] (p : ℕ) [Fact p.Prime] (S H F : Subgrou
 
 end CenterExponentGroupTheory
 end DeRhamReciprocity
-end
 section
 
 open scoped Matrix
@@ -1204,7 +1202,6 @@ end CMBaseAuxiliary
 end DeRhamReciprocity
 end
 end
-section
 
 namespace DeRhamReciprocity
 
@@ -1214,8 +1211,6 @@ theorem jDc_holds : JDc := CMBaseAuxiliary.cmBase_third_statement
 
 end DeRhamReciprocity
 
-end
-section
 
 namespace DeRhamReciprocity
 
@@ -1236,8 +1231,6 @@ theorem parts (ut2 : UninducingTransfer) : Parts :=
 
 theorem bigAutomorphicHodgeTateRegular_of (h0 : FramedDeformation.T.PolarisedLiftingPotCrystalline) : BigAutomorphicHodgeTateRegular := regAd_holds sharedTransferHypotheses_holds (latticesWithEqualReductions_holds True) crBox h0
 end DeRhamReciprocity
-end
-section
 
 namespace DeRhamReciprocity.F.TateModuleStatements
 
@@ -1246,4 +1239,3 @@ theorem curveModularityBaseChange_of_modE (h : CurveModularityPolarisation.Ellip
 
 end DeRhamReciprocity.F.TateModuleStatements
 
-end

@@ -17,8 +17,6 @@ open NumberField Filter
 open AdelicSymplecticBasics (Pl Fv toV)
 open AutomorphicRepresentationsGL (CP coE ev)
 open LocalHarmonicAnalysis.FlathNumberField (AdeleRingProduct φK)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham.AdeleStrongApproximation
 variable {K : Type} [Field K] [NumberField K] [IsCMField K]
@@ -142,8 +140,6 @@ open AdelicSymplecticBasics (Pl Fv toV)
 open AutomorphicRepresentationsGL (CP coE ev GA rationalToAdelicGL₄)
 open LocalHarmonicAnalysis.FlathNumberField (AdeleRingProduct φK jG tG ComapUnipotentRadical)
 open LocalHarmonicAnalysis.CuspFormDecay (uX mk wc)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham.UnipotentCuspVanishing
 variable {K : Type} [Field K] [NumberField K] [IsCMField K]
@@ -228,8 +224,6 @@ open AutomorphicRepresentationsGL (CP coE ev GA rationalToAdelicGL₄)
 open LocalHarmonicAnalysis.FlathNumberField (AdeleRingProduct φK jG tG ComapUnipotentRadical eC)
 open LocalHarmonicAnalysis.CuspFormDecay (uX mk wc)
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham.FixedFunctionVanishing
 section gen
@@ -302,8 +296,6 @@ open NumberField MeasureTheory Filter
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (Cusp GA CP IdeleGroup₃ scA coE principalIdele₂ Hecke)
 open UnitaryBaseChange SimpleTraceFormula LocalHarmonicAnalysis
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham.ScalarActionOnClosure
 theorem archParameter_eq_of_entryMultiset_rho {φ : Multiset (ℤ × ℂ)} (p : AutomorphicRepresentationsGL.pz φ = UnitaryBaseChange.entryMultiset (fun j : Fin 2 => -(((0 : ℤ) : ℂ) + AutomorphicRepresentationsGL.rhoB 2 j)))
@@ -388,8 +380,6 @@ open NumberField MeasureTheory Filter
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (Cusp GA CP IdeleGroup₃ scA coE principalIdele₂ Hecke)
 open UnitaryBaseChange SimpleTraceFormula LocalHarmonicAnalysis
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham.HeckeWeightCentralChar
 theorem hecke_fin {K : Type} [Field K] [NumberField K] (ω : Hecke K) (hf : ∀ z : IdeleGroup₃ K, z.1 = 1 → ω.χ z = 1) (z : IdeleGroup₃ K) : ω.χ z = 1 := by
@@ -499,8 +489,6 @@ end
 section
 open scoped NumberField Matrix Topology Classical Matrix.Norms.Operator
 open UnitaryBaseChange Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham.ExteriorAdjointBlocks
 section lam
@@ -598,8 +586,6 @@ end
 section
 open scoped NumberField Matrix Topology Classical Matrix.Norms.Operator Kronecker
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham.CochainCompactFixed
 variable {G A ι κ Gf δ : Type} [Group G] [TopologicalSpace G] [MeasurableSpace G] [LG G]
@@ -732,8 +718,6 @@ end
 section
 open scoped Matrix Classical
 open UnitaryBaseChange UnitaryBaseChange.EulerPoincareKernelHomotopy Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham.CommutingWedgeOperators
 variable {ι : Type} [Fintype ι] [LinearOrder ι] {V : Type} [AddCommGroup V] [Module ℂ V]
@@ -840,8 +824,6 @@ open scoped NumberField Matrix Topology Classical Matrix.Norms.Operator Kronecke
 open NumberField MeasureTheory Filter
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula Matrix
 open AutomorphicRepresentationsGL (CP)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham.ExpStabiliserFixed
 variable {E : CharactersWithLocalConditions.Fld} [NumberField E] [IsCMField E] [LG (LocallySymmetricDeRham.GiTwo E)] [LG (LocallySymmetricDeRham.GLTwoFiniteAdelic E)]
@@ -975,8 +957,6 @@ open scoped NumberField Matrix Topology Classical Matrix.Norms.Operator Kronecke
 open NumberField MeasureTheory Filter
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula Matrix
 open AutomorphicRepresentationsGL (CP)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham.CochainDegreeLowerBound
 variable {E : CharactersWithLocalConditions.Fld} [NumberField E] [IsCMField E] [LG (LocallySymmetricDeRham.GiTwo E)] [LG (LocallySymmetricDeRham.GLTwoFiniteAdelic E)]
@@ -1019,8 +999,6 @@ open NumberField MeasureTheory Filter
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula Matrix
 open AutomorphicRepresentationsGL (CP)
 open LocallySymmetricDeRham.CommutingWedgeOperators (ac)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham.DegreeZeroCochains
 section gen
@@ -1090,8 +1068,6 @@ open NumberField MeasureTheory Filter
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula Matrix
 open AutomorphicRepresentationsGL (CP)
 open LocallySymmetricDeRham.CommutingWedgeOperators (ac)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham.CohomologyDegreeRange
 theorem contr_at {ι : Type} [Fintype ι] [LinearOrder ι] (v : ι → ℝ) (P Q : Finset ι) : LocallySymmetricDeRham.contr v P Q = ((UnitaryBaseChange.EulerPoincareKernelHomotopy.io v P Q : ℝ) : ℂ) := by
@@ -1185,20 +1161,15 @@ theorem rng : LocallySymmetricDeRham.DegreeRangeGLTwo := by
 end LocallySymmetricDeRham.CohomologyDegreeRange
 end
 end
-section
 namespace LocallySymmetricDeRham
 theorem rng2_holds : DegreeRangeGLTwo := CohomologyDegreeRange.rng
 theorem weightStatementGL2_holds : WeightStatementGL2 := HeckeWeightCentralChar.wt2
 end LocallySymmetricDeRham
-end
 section
 open Matrix Module Filter Topology MeasureTheory
 open scoped ComplexConjugate InnerProductSpace Matrix.Norms.Operator NumberField
 open NumberField
 open AutomorphicRepresentationsGL (Cusp CP)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace LocallySymmetricDeRham.CommutingSl2Cochains
 open UnitaryBaseChange UnitaryBaseChange.Wt UnitaryBaseChange.SmoothVectorEstimates LocalHarmonicAnalysis SimpleTraceFormula
@@ -1261,9 +1232,6 @@ end
 section
 open Matrix Module Filter Topology MeasureTheory
 open scoped ComplexConjugate InnerProductSpace Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace LocallySymmetricDeRham.CommutingSl2Cochains
 open UnitaryBaseChange UnitaryBaseChange.Wt UnitaryBaseChange.SmoothVectorEstimates LocalHarmonicAnalysis SimpleTraceFormula
@@ -1350,9 +1318,6 @@ end
 section
 open Matrix Module Filter Topology MeasureTheory
 open scoped ComplexConjugate InnerProductSpace Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace LocallySymmetricDeRham.CommutingSl2Cochains
 open UnitaryBaseChange UnitaryBaseChange.Wt UnitaryBaseChange.SmoothVectorEstimates LocalHarmonicAnalysis SimpleTraceFormula
@@ -1479,9 +1444,6 @@ end
 section
 open Matrix Module Filter Topology MeasureTheory
 open scoped ComplexConjugate InnerProductSpace Kronecker
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace LocallySymmetricDeRham.CommutingSl2Cochains
 open UnitaryBaseChange UnitaryBaseChange.SmoothVectorEstimates UnitaryBaseChange.UCs LocalHarmonicAnalysis
@@ -1569,9 +1531,6 @@ open Matrix Module Filter Topology MeasureTheory
 open scoped ComplexConjugate InnerProductSpace Matrix.Norms.Operator NumberField
 open NumberField
 open AutomorphicRepresentationsGL (Cusp CP)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace LocallySymmetricDeRham.CommutingSl2Cochains
 open UnitaryBaseChange UnitaryBaseChange.Wt UnitaryBaseChange.SmoothVectorEstimates LocalHarmonicAnalysis SimpleTraceFormula
@@ -1642,9 +1601,6 @@ open Matrix Module Filter Topology MeasureTheory
 open scoped ComplexConjugate InnerProductSpace Matrix.Norms.Operator NumberField
 open NumberField
 open AutomorphicRepresentationsGL (Cusp CP)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace LocallySymmetricDeRham.CommutingSl2Cochains
 open UnitaryBaseChange UnitaryBaseChange.Wt UnitaryBaseChange.SmoothVectorEstimates LocalHarmonicAnalysis SimpleTraceFormula

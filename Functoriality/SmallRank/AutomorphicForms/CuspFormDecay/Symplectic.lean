@@ -5,8 +5,6 @@ import Functoriality.SmallRank.Heights.RationalPoints.BoundedHeightCount
 import Functoriality.SmallRank.AutomorphicForms.PoincareSeries.MinkowskiPairingBruhat
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology Pointwise
 open scoped ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.CuspFormDecay
 open SymplecticTransfer AdelicSymplecticBasics AdelicThetaCover EisensteinContinuation.K EisensteinContinuation.C

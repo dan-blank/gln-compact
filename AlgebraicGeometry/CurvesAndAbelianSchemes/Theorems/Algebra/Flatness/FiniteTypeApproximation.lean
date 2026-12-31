@@ -1,11 +1,9 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Flatness.FlatLocusOpen
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Flatness.LocalFiniteTypeApproximation
-section
 namespace FermatProofs.S_Module_Flat_exists_fg_subalgebra_flat_tensorProduct
 
 open TensorProduct
 
-set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 800000
 
 noncomputable section
@@ -469,7 +467,6 @@ theorem solution
   FlatDescentGlobal.general_case s
 end S_Module_Flat_exists_fg_subalgebra_flat_tensorProduct
 end FermatProofs
-end
 section
 
 open TensorProduct

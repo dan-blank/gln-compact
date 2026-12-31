@@ -294,7 +294,6 @@ end TracePropertyIdentities
 end WeightedShifting
 end
 end
-section
 noncomputable section
 namespace WeightedShifting
 theorem taylorZ_holds : TaylorZ := by
@@ -302,7 +301,6 @@ theorem taylorZ_holds : TaylorZ := by
   obtain ⟨ρ, h1, h2, -⟩ := TaylorPseudorepresentation.core T (TracePropertyIdentities.ceZ H) (TracePropertyIdentities.h1Z H) (TracePropertyIdentities.grZ H) (TracePropertyIdentities.nwZ H)
   exact ⟨ρ, h1, h2⟩
 end WeightedShifting
-end
 end
 section
 open AutomorphyLiftingStatement hiding Pl
@@ -385,7 +383,6 @@ end NullSequencePrimeIdeal
 end WeightedShifting
 end
 end
-section
 namespace WeightedShifting
 
 theorem ultraO_holds : UltraO := by
@@ -398,7 +395,6 @@ theorem ultraO_holds : UltraO := by
 
 end WeightedShifting
 
-end
 section
 open NumberField Polynomial
 open AdelicSymplecticBasics (Pl Fv)
@@ -406,7 +402,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -477,7 +472,6 @@ section
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace CoprimeUnitDecomposition
@@ -514,7 +508,6 @@ section
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace CharpolyEquality

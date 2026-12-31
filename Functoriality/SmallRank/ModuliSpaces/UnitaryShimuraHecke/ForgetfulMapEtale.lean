@@ -55,7 +55,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 noncomputable section
 namespace UnitaryShimuraModels.HeckeMaps
@@ -138,7 +137,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField
 noncomputable section
 namespace UnitaryShimuraModels.HeckeMaps
@@ -278,7 +276,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField
 noncomputable section
 namespace UnitaryShimuraModels.HeckeMaps
@@ -393,7 +390,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField
 noncomputable section
 namespace UnitaryShimuraModels

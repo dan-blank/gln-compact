@@ -2,7 +2,6 @@ import Reciprocity.RegularWeight.EtaleCohomology.NearbyCycleOperators.ModelsAndP
 import Functoriality.SmallRank.Schemes.Correspondences.ResidueFieldsFiniteFibres
 import Reciprocity.RegularWeight.EtaleCohomology.IwahoriCells.CornerCell
 import Reciprocity.RegularWeight.EtaleCohomology.IwahoriCells.IwahoriModelModification
-section
 noncomputable section
 namespace NearbyCycles
 namespace TransportedCounts
@@ -81,7 +80,6 @@ theorem correspondence_finite_fibres {A' A : IntegralModel₂ O K} (γ : ModelCo
   ⟨TransportedCounts.fin_aux γ.c₂ γ.o₂ γ.d₂ γ.w₂ hg, TransportedCounts.fin_aux γ.c₁ γ.o₁ γ.d₁ γ.w₁ hg⟩
 end
 end NearbyCycles
-end
 end
 section
 open CategoryTheory Limits AlgebraicGeometry EtaleCohomologyTheory
@@ -869,7 +867,6 @@ open CategoryTheory Limits AlgebraicGeometry EtaleCohomologyTheory IsLocalRing
 noncomputable section
 namespace NearbyCycles
 open IntegralModel₂ MiddleDegreeVanishing MvPolynomial
-set_option linter.unusedSectionVars false
 namespace ReducedRelationSupport
 variable {Λ : Type} [CommRing Λ] {O K : Type} [CommRing O] [Field K] [Algebra O K] [Trait O K] {ν : TraitValuation O} {n q B r : ℕ}
 
@@ -910,7 +907,6 @@ open CategoryTheory Limits AlgebraicGeometry EtaleCohomologyTheory IsLocalRing
 noncomputable section
 namespace NearbyCycles
 open IntegralModel₂ MiddleDegreeVanishing MvPolynomial
-set_option linter.unusedSectionVars false
 namespace CountSupportInjectivity
 variable {Λ : Type} [CommRing Λ] {O K : Type} [CommRing O] [Field K] [Algebra O K] [Trait O K] {ν : TraitValuation O} {n q B r : ℕ}
 variable {l : ℕ} [CharZero K] (h : NearbyCycleOperatorFacts Λ l) (hl : IsUnit (l : O)) (hL : LiftP O K)
@@ -985,7 +981,6 @@ open CategoryTheory Limits AlgebraicGeometry EtaleCohomologyTheory IsLocalRing
 noncomputable section
 namespace NearbyCycles
 open IntegralModel₂ MiddleDegreeVanishing MvPolynomial
-set_option linter.unusedSectionVars false
 namespace CountSupportEvaluation
 variable {Λ : Type} [CommRing Λ] {O K : Type} [CommRing O] [Field K] [Algebra O K] [Trait O K] {ν : TraitValuation O} {n q B r : ℕ}
 variable {l : ℕ} [CharZero K] (h : NearbyCycleOperatorFacts Λ l) (hl : IsUnit (l : O)) (hL : LiftP O K)
@@ -1024,7 +1019,6 @@ open CategoryTheory Limits AlgebraicGeometry EtaleCohomologyTheory IsLocalRing
 noncomputable section
 namespace NearbyCycles
 open IntegralModel₂ MiddleDegreeVanishing MvPolynomial
-set_option linter.unusedSectionVars false
 namespace CountInversion
 
 theorem coverInverseSwapRelation_holds (Λ : Type) [CommRing Λ] (l : ℕ) (h : NearbyCycleOperatorFacts Λ l) (h1 : StA1 Λ l) : CoverInverseSwapRelation Λ l := by

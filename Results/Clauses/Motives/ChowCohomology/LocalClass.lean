@@ -1,7 +1,6 @@
 import Results.Clauses.Motives.Correspondences.CohomologicalSteps
 import Results.Clauses.Motives.ChowGeometry.StandardChart
 
-set_option autoImplicit false
 
 noncomputable section
 

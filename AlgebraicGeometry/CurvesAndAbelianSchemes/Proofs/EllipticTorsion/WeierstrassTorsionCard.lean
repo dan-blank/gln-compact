@@ -29,7 +29,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.WeierstrassCurve.El
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 namespace FermatProofs.S_WeierstrassCurve_card_torsion_of_isAlgClosed
 
-section TorsionMultiplicationFormula
 
 namespace Deep
 
@@ -54,9 +53,7 @@ end Engine
 
 end Deep
 
-end TorsionMultiplicationFormula
 
-section EllipticNetIdentities
 
 namespace Deep
 namespace Gen
@@ -116,9 +113,7 @@ theorem isCoprime_ΨSq_succ [W.IsElliptic] (n : ℕ) :
 
 end Deep.Gen
 
-end EllipticNetIdentities
 
-section DivisionPolynomialInduction
 
 namespace Deep
 namespace Gen
@@ -179,9 +174,7 @@ theorem smul_formula_or_zero [W.IsElliptic] {n : ℕ} (_hn : 0 < n) {x₀ y₀ :
 
 end Deep.Gen
 
-end DivisionPolynomialInduction
 
-section MultiplicationFormula₂
 
 namespace Deep
 namespace Gen
@@ -266,9 +259,7 @@ theorem smul_eq_zero_of_ΨSq_eval_eq_zero [W.IsElliptic] {n : ℕ} (hn : 0 < n)
 
 end Deep.Gen
 
-end MultiplicationFormula₂
 
-section TorsionCardViaFibers
 
 namespace Deep
 namespace Gen
@@ -876,9 +867,7 @@ end AlgClosed
 
 end Deep.Gen
 
-end TorsionCardViaFibers
 
-section TorsionCard
 
 namespace Deep
 namespace Gen
@@ -903,9 +892,7 @@ end
 
 end Deep.Gen
 
-end TorsionCard
 
-section TorsionCardAllOrders
 
 namespace Deep
 namespace Gen
@@ -1294,7 +1281,6 @@ end
 
 end Deep.Gen
 
-end TorsionCardAllOrders
 
 open WeierstrassCurve WeierstrassCurve.Affine WeierstrassCurve.Affine.Point
 

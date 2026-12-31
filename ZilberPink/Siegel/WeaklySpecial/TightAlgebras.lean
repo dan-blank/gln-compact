@@ -5,7 +5,6 @@ import ZilberPink.Siegel.WeaklySpecial.RationalSubspaces
 import ZilberPink.Siegel.WeaklySpecial.RealSpan
 import ZilberPink.Siegel.WeaklySpecial.TraceProjector
 import ZilberPink.Siegel.WeaklySpecial.DomainsThroughPoint
-set_option autoImplicit false
 
 namespace SiegelZilberPink
 open Matrix

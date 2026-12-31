@@ -4,7 +4,6 @@ import AnabelianGeometry.ProPReciprocityLaw.BaseCases.SlowGrowth.Krull
 import AnabelianGeometry.ProPReciprocityLaw.BaseCases.SlowGrowth.Rigidity
 import AnabelianGeometry.ProPReciprocityLaw.BaseCases.SlowGrowth.Schur
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Seeds.Slow

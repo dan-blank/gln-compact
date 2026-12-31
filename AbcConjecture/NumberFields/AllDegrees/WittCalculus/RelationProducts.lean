@@ -433,7 +433,6 @@ theorem splitPt_monomial_grid (hn : 0 < n) {k : ℕ} (z : ι → Witt p) (ρ : �
     _ = _ := by ring
 end mono
 
-section main
 
 theorem mem_aWord_sups {τ V : Type} [Fintype τ] [DecidableEq τ] (p : ℕ) [Fact p.Prime] (dep : τ → ℕ) (N : ℝ)
     (y : V → τ → Witt p) (x₀ : LatticeWord (Letter τ V)) (l : List (LatticeWord (Letter τ V)))
@@ -455,7 +454,6 @@ theorem sum_split {τ K S : Type} [CommRing K] [CommRing S] [Algebra K S] (σ : 
   refine Finset.sum_congr rfl fun a _ => ?_
   rw [show monomial a (G.coeff a) = G.coeff a • monomial a (1 : K) by rw [smul_monomial, smul_eq_mul, mul_one],
     map_smul]
-end main
 
 end RelStage
 

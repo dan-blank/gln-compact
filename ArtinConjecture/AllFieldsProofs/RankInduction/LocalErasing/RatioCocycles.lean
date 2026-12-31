@@ -3,7 +3,6 @@ import ArtinConjecture.SolubleLayers.SelmerGroups.Duality.TatePairingLocalDualit
 import ArtinConjecture.AllFieldsProofs.RankInduction.LocalPresentation.GeneratorValues
 
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 namespace ArtinAllFieldsProofs.LocalErasingSmoothness

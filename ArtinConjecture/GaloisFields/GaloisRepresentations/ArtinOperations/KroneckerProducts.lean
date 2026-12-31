@@ -1,8 +1,6 @@
 import ArtinConjecture.GaloisFields.GaloisRepresentations.ArtinOperations.Restriction
 import ArtinConjecture.GaloisFields.Statements.BaseChange.RanksAndTraces
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 open Polynomial NumberField
 noncomputable section
 namespace ArtinGaloisProofs.ArtinFamilyOperations

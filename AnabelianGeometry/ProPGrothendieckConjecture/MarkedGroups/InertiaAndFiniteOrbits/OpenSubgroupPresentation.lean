@@ -9,7 +9,6 @@ open AbsoluteGrothendieck.LevelTreeComparison (Op)
 open AbsoluteGrothendieck.ProfiniteSurfaceGroupLocal (Up QuotientKernel ListsCuspDoubleCosets Img)
 variable {p : ℕ} [Fact p.Prime] {Q Q' G G' : Type} [Group Q] [TopologicalSpace Q] [IsTopologicalGroup Q] [Group Q'] [TopologicalSpace Q'] [IsTopologicalGroup Q']
   [Group G] [TopologicalSpace G] [Group G'] [TopologicalSpace G'] {N V : Subgroup Q}
-set_option linter.unusedSectionVars false
 
 theorem mem_pResidual_iff (u : N) : u.1 ∈ Op p N ↔ ∀ W : Subgroup N, W.Normal → IsOpen (W : Set N) → (∃ a, W.index = p ^ a) → u ∈ W :=
   (Subgroup.mem_map_iff_mem N.subtype_injective).trans (Subgroup.mem_iInf.trans ⟨fun h W a b c => h ⟨W, a, b, c⟩, fun h W => h W.1 W.2.1 W.2.2.1 W.2.2.2⟩)

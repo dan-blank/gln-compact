@@ -11,7 +11,6 @@ import Functoriality.SmallRank.GaloisRepresentations.IwahoriInertia.RootsOfUnity
 import Functoriality.SmallRank.NumberFields.RootsOfUnity.PowerSumCongruence
 import Functoriality.SmallRank.AutomorphicForms.IwahoriCongruences.Main
 import Functoriality.SmallRank.AutomorphicForms.UnitaryDefinitions.ConjugatePlace
-section
 
 namespace LocalGlobalTorsion
 namespace T
@@ -24,7 +23,6 @@ theorem galoisIwahoriU1EigenvectorWeilRep_holds : GaloisIwahoriU1EigenvectorWeil
 
 end T
 end LocalGlobalTorsion
-end
 section
 open scoped Matrix Classical NumberField
 open IsDedekindDomain IsLocalRing CharactersWithLocalConditions LocalLiftingRing
@@ -147,10 +145,8 @@ theorem iwahoriInertiaTraceCongruence_ok (hfs : FsI) : IwahoriInertiaTraces.Iwah
 end LocalGlobalTorsion.T
 end
 end
-section
 
 namespace LocalGlobalTorsion.T
 theorem galoisInertiaSeparatedBlocks_main : GaloisInertiaSeparatedBlocks :=
   galoisInertiaSeparatedBlocks_of ModularityOverCMFields.rtU inertiaEigenvaluesRootsOfUnity_holds (iwahoriInertiaTraceCongruence_ok (ModularityOverCMFields.fsI UnitaryTraceFormula.Top.in1 UnitaryTraceFormula.cAR UnitaryTraceFormula.Top.up UnitaryTraceFormula.Top.down))
 end LocalGlobalTorsion.T
-end

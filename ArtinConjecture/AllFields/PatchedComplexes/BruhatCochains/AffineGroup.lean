@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.PatchedComplexes.BruhatCochains.KoszulExtension
 import ArtinConjecture.AllFields.PatchedComplexes.BruhatCochains.Period
 import ArtinConjecture.AllFields.Complexes.OrdinaryChains.Local.Integration
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped Topology Classical
 namespace ArtinAllFields.Cx.BruhatCochains
 open Filter Kron.EulerLocalisation Lc

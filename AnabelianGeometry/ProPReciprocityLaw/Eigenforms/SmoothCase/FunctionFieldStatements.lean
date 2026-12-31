@@ -1,6 +1,5 @@
 import AnabelianGeometry.ProPReciprocityLaw.Eigenforms.NodesAndBigMonodromy
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Eigenforms.Smooth
 open AnabelianReciprocityLaw

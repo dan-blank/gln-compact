@@ -2,7 +2,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.Bas
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.OrderedAffineCover
 import Mathlib.AlgebraicGeometry.Morphisms.Affine
 
-set_option autoImplicit false
 
 noncomputable section
 

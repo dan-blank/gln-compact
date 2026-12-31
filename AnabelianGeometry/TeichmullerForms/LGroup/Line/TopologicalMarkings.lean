@@ -2,7 +2,6 @@ import AnabelianGeometry.TeichmullerForms.LGroup.Line.Betti
 import AnabelianGeometry.TeichmullerForms.LGroup.Line.Action
 import AnabelianGeometry.TeichmullerForms.LGroup.Line.Existence
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.HyperbolicCurveLGroup.Line
@@ -16,7 +15,6 @@ variable {k Ω : Type} [Field k] [Field Ω] [Algebra k[X] Ω] [Algebra (RatFunc 
   {r : ℕ} {j : k →+* ℂ} {j' : k' →+* ℂ} {S : Fin r → k} {ι : k →+* k'} {J : Ω →+* Ω'}
   {μ ν : (Ω ≃ₐ[RatFunc k] Ω) →ₜ* ProSurface 0 (r + 1)}
 
-set_option linter.unusedSectionVars false
 
 def onIntegral (h : Semilinear ι J) : integralClosure k[X] Ω →+* integralClosure k'[X] Ω' :=
   J.restrict _ _ fun _ hx => IsIntegral.map_of_comp_eq (mapRingHom ι) J (RingHom.ext fun p => (h p).symm) hx

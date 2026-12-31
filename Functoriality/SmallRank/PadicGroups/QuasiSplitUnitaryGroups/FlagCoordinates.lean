@@ -3,8 +3,6 @@ import Functoriality.SmallRank.PadicGroups.GelfandKazhdan.SphericalWhittaker
 import Functoriality.SmallRank.LFunctions.UnitaryZetaIntegrals.Statements02
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
 open scoped Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift.Wh
 open AdelicSymplecticBasics (Pl Fv toV)

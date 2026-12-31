@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.AutomorphicForms.SliceApproximation.ConvolutionSeries
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open ArtinGalois.AutomorphicAnalyticInputs ArtinGalois.AdelicMeasuresSpectralDensities MeasureTheory Filter Topology
 open scoped ENNReal
 noncomputable section

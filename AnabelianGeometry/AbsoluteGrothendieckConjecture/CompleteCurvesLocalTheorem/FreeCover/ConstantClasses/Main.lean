@@ -9,7 +9,6 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheor
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheorem.FreeCover.ConstantClasses.NoTwistedInvariants
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheorem.FreeCover.ConstantClasses.ConstantClassData
 
-section
 
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Up.ConstantClassPlane
 open AbsoluteGrothendieck.ClosedSurfaceClasses.Up.L0
@@ -18,4 +17,3 @@ variable (p : ℕ) [Fact p.Prime]
 theorem baseOverPointProperties_holds : BaseOverPointProperties p := Bp.baseOverPointProperties_of_tateBound p Axg.ax_lemma_isometry_group (Tf.tateBoundNoTwistedInvariants_holds p)
 
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Up.ConstantClassPlane
-end

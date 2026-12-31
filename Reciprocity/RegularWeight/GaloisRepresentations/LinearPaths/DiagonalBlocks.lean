@@ -463,7 +463,6 @@ theorem exists_powerSeries_extension_points (B : CompleteNoetherianLocalAlgebra 
 end FramedDeformation.CiA3
 end
 end
-section
 
 noncomputable section
 namespace FramedDeformation.ChainStatements
@@ -478,7 +477,6 @@ theorem pSer_holds : PowerSeriesCompleteLocalDomain := fun _ _ _ B fd hB => CiA3
 
 end FramedDeformation.ChainStatements
 
-end
 end
 section
 
@@ -1355,7 +1353,6 @@ theorem gal_le_gal_realSubfield_of_embeddingProblem {p : ℕ} {L M : Fld} {Γ₁
 end FramedDeformation.GaloisGroupInclusions
 end
 end
-section
 
 namespace FramedDeformation.LpScSt3
 
@@ -1369,4 +1366,3 @@ def SolvableLieImageIrreducible : Prop := ∀ (l : ℕ) [Fact l.Prime] (K : Type
   ∃ U : Subgroup K, U.FiniteIndex ∧ ∀ u ∈ U, ∀ x, LpScSt2.ComponentwiseAdjoint ρ u (φ x) = φ x
 
 end FramedDeformation.LpScSt3
-end

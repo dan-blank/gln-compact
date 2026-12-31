@@ -4,7 +4,6 @@ import Functoriality.SmallRank.PadicHodgeTheory.CharacterPeriods.GaloisFrobenius
 
 open scoped NumberField Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory WeilDeligneTheory.F IsDedekindDomain PowerSeries WithZero ClassFieldsTheory ClassFieldsTheory.LT ClassFieldsTheory.LA Filter Topology LocalCoefficients.Gal
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace ArtinAllFieldsProofs.LubinTateCrystallineCharacter

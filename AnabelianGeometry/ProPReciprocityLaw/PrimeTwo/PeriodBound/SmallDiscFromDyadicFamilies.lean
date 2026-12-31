@@ -8,7 +8,6 @@ import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.PeriodBound.OneDisc.BoundNe
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.PeriodBound.Rescaling.OverconvergentModelExists
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.ThetaFormalGroup.Main
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Two.SmallDisc
 

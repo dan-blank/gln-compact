@@ -1,8 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Subalgebras.KrullAkizuki
-section
 namespace FermatProofs.S_IsNoetherianRing_of_ringKrullDim_le_one_of_finiteDimensional_subalgebra
 
-set_option autoImplicit false
 
 universe u v w
 
@@ -19,10 +17,8 @@ theorem solution
   exact ⟨hN, Ring.krullDimLE_iff.mp (inferInstance : Ring.KrullDimLE 1 ↥B)⟩
 end S_IsNoetherianRing_of_ringKrullDim_le_one_of_finiteDimensional_subalgebra
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u v w
 

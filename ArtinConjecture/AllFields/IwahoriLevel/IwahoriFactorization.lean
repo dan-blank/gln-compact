@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.IwahoriLevel.Membership
 import ArtinConjecture.AllFields.IwahoriLevel.BruhatIwasawa
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.Loc.IwahoriGroup₂
 variable {ι : Type} [Fintype ι] [DecidableEq ι] {F : Type} [NormedField F] {U : Subgroup Fˣ}
 variable [LinearOrder ι] [IsUltrametricDist F]

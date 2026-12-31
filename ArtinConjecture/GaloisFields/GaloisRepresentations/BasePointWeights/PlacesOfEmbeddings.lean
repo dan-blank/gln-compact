@@ -3,7 +3,6 @@ import ArtinConjecture.GaloisFields.GaloisRepresentations.BasePoint.Decompositio
 import Functoriality.SmallRank.PadicHodgeTheory.AdmissibleRepresentations.DecompositionGroup
 
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open scoped Classical Pointwise NumberField
 open NumberField DworkFamily.St
 open ArtinGalois.Data (LieOverSamePlace Over Cosets stepWeights IsCMSubfield UnrIn I1 I2 I3 I4 I5 I6 I7 I8)

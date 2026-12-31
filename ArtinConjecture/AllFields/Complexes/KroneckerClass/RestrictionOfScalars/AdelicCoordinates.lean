@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFields.Complexes.KroneckerClass.RestrictionOfScalars.FiniteAdeles
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.Kron.RestrictionOfScalars
 open NumberField Matrix
 open ArtinSoluble.Z.K (Af Pl idem)

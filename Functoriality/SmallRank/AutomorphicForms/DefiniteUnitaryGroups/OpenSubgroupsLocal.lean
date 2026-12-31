@@ -7,7 +7,6 @@ open Matrix
 
 namespace DefiniteUnitaryGroup.UnitaryClosureOpenness
 variable {k : Type} [Field k] [CharZero k] {ι : Type} [Fintype ι] [DecidableEq ι]
-set_option linter.unusedSectionVars false
 
 structure Good (L g : Set (Matrix ι ι k)) : Prop where
   gen : ∀ (P : Matrix ι ι k → Prop) (m : ℕ), m ≠ 0 → (∀ a b, P a → P b → P (a * b)) →
@@ -166,7 +165,6 @@ open Matrix
 
 namespace DefiniteUnitaryGroup.UnitaryClosureOpenness
 variable {k : Type} [Field k] [CharZero k] [StarRing k] {ι : Type} [Fintype ι] [DecidableEq ι]
-set_option linter.unusedSectionVars false
 
 def hf (x y : ι → k) : k := star x ⬝ᵥ y
 theorem hermitianForm_add_left₃ (x y z : ι → k) : hf (x + y) z = hf x z + hf y z := by simp [hf]
@@ -350,7 +348,6 @@ open Matrix
 
 namespace DefiniteUnitaryGroup.UnitaryClosureOpenness
 variable {k : Type} [Field k] [CharZero k] [StarRing k] {ι : Type} [Fintype ι] [DecidableEq ι]
-set_option linter.unusedSectionVars false
 
 noncomputable def iv (a b : ι) (θ : k) : ι → k := Pi.single a 1 + θ • Pi.single b 1
 theorem hermitianForm_twoCoordinateVector (a b : ι) (θ : k) (y : ι → k) : hf (iv a b θ) y = y a + star θ * y b := by
@@ -567,7 +564,6 @@ structure Fil (A : Type) [Ring A] [TopologicalSpace A] where
 
 variable {A : Type} [Ring A] [Algebra ℚ A] [TopologicalSpace A] [IsTopologicalRing A] [T2Space A]
   (F : Fil A)
-set_option linter.unusedSectionVars false
 namespace Fil
 
 def q (k : ℕ) : ℚ := (F.m : ℚ) ^ k
@@ -689,7 +685,6 @@ open Filter Topology
 namespace DefiniteUnitaryGroup.UnitaryClosureOpenness
 variable {A : Type} [Ring A] [Algebra ℚ A] [TopologicalSpace A] [IsTopologicalRing A] [T2Space A]
   (F : Fil A) {Γ : Type} [Group Γ] (ρ : Γ →* A)
-set_option linter.unusedSectionVars false
 namespace Fil
 
 def Tan (H : Subgroup Γ) : AddSubmonoid A where
@@ -874,7 +869,6 @@ namespace DefiniteUnitaryGroup.UnitaryClosureOpenness
 variable {A : Type} [Ring A] [Algebra ℚ A] [TopologicalSpace A] [IsTopologicalRing A] [T2Space A]
   {F : Fil A} {Γ : Type} [Group Γ] [TopologicalSpace Γ] [IsTopologicalGroup Γ] {ρ : Γ →* A}
   {G H K : Subgroup Γ}
-set_option linter.unusedSectionVars false
 namespace Fil
 
 theorem cl_of (hρ : Continuous ρ) (hH : H ≤ G) (Hc : IsClosed (H : Set Γ)) (Kc : IsCompact (K : Set Γ))
@@ -992,7 +986,6 @@ namespace DefiniteUnitaryGroup.UnitaryClosureOpenness
 variable {I : Type} [Fintype I] [DecidableEq I] {k : I → Type} [∀ i, Field (k i)] [∀ i, CharZero (k i)]
   [∀ i, TopologicalSpace (k i)] [∀ i, IsTopologicalRing (k i)] [∀ i, T2Space (k i)]
   {ι : Type} [Fintype ι] [DecidableEq ι]
-set_option linter.unusedSectionVars false
 
 def mkFil (O : ∀ i, Subring (k i)) (ho : ∀ i, IsOpen (O i : Set (k i))) (hc : ∀ i, IsCompact (O i : Set (k i)))
     (m : ℕ) (m0 : m ≠ 0) (sm : ∀ i, Tendsto (fun j : ℕ => (m : k i) ^ j) atTop (𝓝 0)) :
@@ -1119,7 +1112,6 @@ section
 open scoped NumberField TensorProduct WithZeroTopology
 open IsDedekindDomain NumberField AutomorphyLiftingStatement Matrix WithZero Filter Topology
 
-set_option linter.unusedSectionVars false
 
 namespace DefiniteUnitaryGroup.UnitaryClosureOpenness
 variable {n : ℕ} {E : Type} [Field E] [NumberField E] [IsCMField E]

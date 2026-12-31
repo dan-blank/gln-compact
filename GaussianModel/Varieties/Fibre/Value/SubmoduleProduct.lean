@@ -1,6 +1,5 @@
 import GaussianModel.Varieties.Fibre.Cubic.Defect
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace GaussianVarieties.Fibre
 open Filter Topology Module RamanujanBound Function Finset

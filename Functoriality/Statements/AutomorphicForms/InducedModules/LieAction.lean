@@ -3,7 +3,6 @@ import Functoriality.Statements.AutomorphicForms.CentralCharacter.DeterminantTwi
 import Functoriality.SmallRank.RealGroups.LanglandsClassification.KSections
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule.Stab
 open SymplecticTransfer (rt)

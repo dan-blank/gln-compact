@@ -2,8 +2,6 @@ import Functoriality.SmallRank.GaloisRepresentations.LocalLiftingRings.TameRelat
 import Functoriality.SmallRank.GaloisRepresentations.LocalLiftingRings.UniversalProperty
 set_option autoImplicit false
 set_option maxHeartbeats 800000
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing Polynomial
 noncomputable section
 namespace ArtinGaloisProofs.B3large

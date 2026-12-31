@@ -4,11 +4,9 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.QuasiFinite.Kr
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Flatness.KrullMiracleFlatness
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SmoothRelativeDimension.KrullDimensionLowerBound
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SmoothRelativeDimension.KrullDimensionUpperBound
-section
 namespace FermatProofs.S_AlgebraicGeometry_isFinite_and_flat_and_surjective_of_locallyQuasiFinite_of_smoothOfRelativeDimension
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
-set_option autoImplicit false
 
 universe u
 
@@ -320,12 +318,10 @@ theorem solution
   QFFlatSurj.main fX fY g φ hφ
 end S_AlgebraicGeometry_isFinite_and_flat_and_surjective_of_locallyQuasiFinite_of_smoothOfRelativeDimension
 end FermatProofs
-end
 section
 attribute [-instance] instTopologicallyFGOfFiniteType
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
-set_option autoImplicit false
 
 universe u
 

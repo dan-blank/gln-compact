@@ -5,8 +5,6 @@ import Functoriality.SmallRank.PadicGroups.BernsteinZelevinsky.UnlinkedSegments
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
 open scoped TensorProduct Pointwise NNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace LocalHarmonicAnalysis.ClassTwistDual
@@ -182,8 +180,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
 open scoped TensorProduct Pointwise NNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace LocalHarmonicAnalysis.ClassTwistDual
@@ -355,8 +351,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
 open scoped TensorProduct Pointwise NNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace LocalHarmonicAnalysis.ClassTwistDual
@@ -509,8 +503,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
 open scoped TensorProduct Pointwise NNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace LocalHarmonicAnalysis.ClassTwistDual

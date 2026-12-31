@@ -10,7 +10,6 @@ import Functoriality.SmallRank.ClassFieldTheory.ArtinMap.StandardAdditiveCharact
 import Functoriality.SmallRank.LFunctions.EpsilonFactors.DeligneTheorems
 section
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalLanglandsCorrespondence.tr
 open WeilDeligneTheory CharactersWithLocalConditions AutomorphyLiftingStatement
@@ -91,7 +90,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalLanglandsCorrespondence.tr
 open WeilDeligneTheory CharactersWithLocalConditions AutomorphyLiftingStatement MeasureTheory

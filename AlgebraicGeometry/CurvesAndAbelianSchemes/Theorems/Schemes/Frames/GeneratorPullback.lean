@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_bijective_smul_unit_app_of_bijective_smul
 
-set_option autoImplicit false
 
 universe u
 
@@ -204,7 +202,6 @@ theorem solution
   AlgebraicGeometry.Scheme.Modules.FramePullback.main p M σ hσ W' hW'
 end S_AlgebraicGeometry_Scheme_Modules_bijective_smul_unit_app_of_bijective_smul
 end FermatProofs
-end
 section
 
 universe u

@@ -2,7 +2,6 @@ import Results.AllFields.Lifts.Operations
 import Results.AllFields.Lifts.QuadraticExtensions
 import Results.AllFields.BlockLifts.Main
 
-set_option autoImplicit false
 
 open NumberField Filter Matrix Complex
 open scoped Classical

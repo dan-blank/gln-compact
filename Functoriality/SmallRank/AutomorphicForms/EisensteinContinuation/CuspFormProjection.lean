@@ -2,7 +2,6 @@ import Functoriality.SmallRank.AutomorphicForms.EisensteinContinuation.AdelicCov
 import Functoriality.SmallRank.AutomorphicForms.CuspFormSeparation.BumpPoincareSeries
 import Functoriality.SmallRank.AutomorphicForms.EisensteinContinuation.Basic
 open MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EisensteinContinuation.D
 open SymplecticTransfer

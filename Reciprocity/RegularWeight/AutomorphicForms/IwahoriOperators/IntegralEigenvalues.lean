@@ -213,7 +213,6 @@ theorem intU_of (hU : AutomorphyLifting.E.UnitaryFormsExistEveryRank) (hL : Fram
 end FramedDeformation.IwahoriEigenvalueIntegrality
 end
 end
-section
 
 theorem FramedDeformation.IwahoriPlaceInputs.iwahoriPlaceFactor_holds : FramedDeformation.IwahoriPlaceInputs.T.IwahoriPlaceFactor₂ := FramedDeformation.LocalFactorisationAtPlace.iwahoriPlaceFactor
 
@@ -221,4 +220,3 @@ theorem FramedDeformation.IwahoriPlaceInputs.intU_holds (hU : AutomorphyLifting.
     (hF : PolarisedDeformation.K.Fl) : FramedDeformation.IwahoriPlaceInputs.T.IwahoriEigenvaluesIntegral :=
   FramedDeformation.IwahoriEigenvalueIntegrality.intU_of hU hL hS hF
 
-end

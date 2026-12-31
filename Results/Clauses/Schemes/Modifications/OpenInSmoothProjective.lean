@@ -2,7 +2,6 @@ import Results.Clauses.EtaleCohomology.Mixed.GeometricSteps
 import Results.Clauses.Schemes.Modifications.ChowResolutionCover
 import Results.Clauses.EtaleCohomology.SmoothProper.Dimension
 
-set_option autoImplicit false
 
 noncomputable section
 

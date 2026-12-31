@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPGrothendieckConjecture.MarkedGroups.WeightOneDefs
 import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Statements.Part10
 import AnabelianGeometry.ProPGrothendieckConjecture.Monodromy.StatementPart02
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Dyadic.Weights
 

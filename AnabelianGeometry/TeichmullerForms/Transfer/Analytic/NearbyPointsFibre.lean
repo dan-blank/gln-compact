@@ -2,7 +2,6 @@ import AnabelianGeometry.TeichmullerForms.Transfer.Analytic.Leaves
 import AnabelianGeometry.TeichmullerForms.Transfer.Analytic.ConnectedSets
 import AnabelianGeometry.TeichmullerForms.Transfer.Equivalence
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Transfer.Analytic

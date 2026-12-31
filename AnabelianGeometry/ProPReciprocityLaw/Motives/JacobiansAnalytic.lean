@@ -3,7 +3,6 @@ import AnabelianGeometry.TeichmullerForms.Prym.ZeroSums
 import AnabelianGeometry.TeichmullerForms.Siegel.ConjugateTorus.Torsion
 import AnabelianGeometry.TeichmullerForms.Siegel.Galois.Existence
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Motives.Jacobians

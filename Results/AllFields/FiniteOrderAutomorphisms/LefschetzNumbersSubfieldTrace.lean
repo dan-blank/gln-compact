@@ -5,7 +5,6 @@ import Results.AllFields.ProperMotives.TraceVanishing
 import Results.AllFields.ProperMotives.EulerLefschetzNumbers
 import Results.AllFields.ProperMotives.PeriodicTraces
 
-set_option autoImplicit false
 
 noncomputable section
 

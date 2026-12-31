@@ -6,7 +6,6 @@ import Motives.AbelianVarieties.ClassicalResults.ModuliSpaces.SiegelFamily.Main
 import Motives.AbelianVarieties.ClassicalResults.Curves.InAbelianSchemes.Main
 import Motives.AbelianVarieties.ClassicalResults.Curves.DivisionTower.Main
 
-set_option autoImplicit false
 
 namespace AbelianMotives.ClassicalResults₂.PeriodTheorem
 

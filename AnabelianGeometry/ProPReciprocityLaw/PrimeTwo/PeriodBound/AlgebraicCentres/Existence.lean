@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.PeriodBound.ChartStatements
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.PeriodBound.AlgebraicCentres.TaylorSums
 import AnabelianGeometry.ProPReciprocityLaw.Family.Varieties.Specialise
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Two.SmallDisc

@@ -4,7 +4,6 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.FundamentalGroupGenerato
 namespace AbsoluteGrothendieck.CurveFundamentalGroupGenerators.De
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.FunctionFieldAdelesRiemannRoch Polynomial
 noncomputable section
-set_option linter.style.haveILetI false
 
 theorem finite_quotient_descends_to_galois_extension : Desc_Cut := by
   intro k _ _ _ M _ _ _ _ _ Ω _ _ _ Q _ _ φ S hlc hsurj hine

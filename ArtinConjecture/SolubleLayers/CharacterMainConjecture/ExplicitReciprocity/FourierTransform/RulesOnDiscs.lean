@@ -2,7 +2,6 @@ import ArtinConjecture.SolubleLayers.LinearMethod.LocalModel.MeromorphicFraction
 import ArtinConjecture.SolubleLayers.CharacterMainConjecture.ExplicitReciprocity.MultiplicativeGroup.Logarithm
 noncomputable section
 open Filter Topology
-set_option linter.unusedSectionVars false
 namespace ArtinSoluble.C.Rec.Disc.ReciprocityFractions
 variable {p : ℕ} [hp : Fact p.Prime] {ι κ X Y V : Type} [Fintype ι] [Fintype κ] [DecidableEq ι]
   [TopologicalSpace V] {D : Disc p ι X} {f f' t : ι → X → ℂ_[p]} {v : V → X} {Ψ Ψ' : V → ℂ_[p]} {e k g u w : X → ℂ_[p]}

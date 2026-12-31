@@ -25,7 +25,6 @@ import Functoriality.SmallRank.Adeles.UnitarySimilitudes.PrincipalLevels
 section
 open NumberField Matrix Complex
 open scoped ComplexConjugate ComplexOrder
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing.CMPointFrame
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]
@@ -97,7 +96,6 @@ section
 set_option backward.isDefEq.respectTransparency.types false
 open NumberField Matrix CategoryTheory AlgebraicGeometry Complex
 open scoped ComplexConjugate
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing.CMPointFrame
 open _root_.UnitaryShimuraModels _root_.UnitaryShimuraModels.AbS
@@ -496,7 +494,6 @@ open EtaleCohomologyTheory (Sp specMapOfRingHom₂)
 open MiddleDegreeVanishing.HeckeCorrespondence
 open MiddleDegreeVanishing.SG (Dat InfiniteLevelPoint₃ Rel IsImageAtLevel₃ Lev NaiveModuliObject₃ OvL Sh LevelStructureCalculus)
 open scoped ComplexOrder
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace MiddleDegreeVanishing.ComplexFramePoints
@@ -823,8 +820,6 @@ theorem isCorrU (uh : UniformisedHolomorphicIsogeny) (ui : UnIff) (us : Uniformi
 end MiddleDegreeVanishing
 end
 end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace MarkingRealMap
@@ -1040,9 +1035,6 @@ end
 end MarkingRealMap
 end MiddleDegreeVanishing
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace MarkingRealMap
@@ -1272,9 +1264,6 @@ end
 end MarkingRealMap
 end MiddleDegreeVanishing
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace MarkingRealMap
@@ -1477,9 +1466,6 @@ end
 end MarkingRealMap
 end MiddleDegreeVanishing
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace MarkingRealMap
@@ -1696,8 +1682,6 @@ theorem uniformisedHolomorphicIsogeny_of_exists (ue : UniformisationExists₃) :
 end
 end MiddleDegreeVanishing
 end
-end
-section
 noncomputable section
 namespace MiddleDegreeVanishing
 open MiddleDegreeVanishing.SG.Done
@@ -1712,5 +1696,4 @@ theorem shimura_smooth_holds : SmU := shimura_smooth_of_orbitDense_of_invariance
 theorem hermitianDomainQuotientInputs_holds : HermitianDomainQuotientInputs := vbU uniformisationRelationIff_holds₂ uniformisationSurjective_holds₄ uniformisationExists_holds₄ entry levelStructureCalculus_holds₃ relCalc (localUniformisation_of_lifts_of_relation_of_smooth uniformisationHolomorphicLifts_holds uniformisationRelationIff_holds₂ shimura_smooth_holds)
 theorem orb_holds₃ : Orb := orb hermitianDomainQuotientInputs_holds uniformisationRelationIff_holds₂ uniformisationExists_holds₄
 end MiddleDegreeVanishing
-end
 end

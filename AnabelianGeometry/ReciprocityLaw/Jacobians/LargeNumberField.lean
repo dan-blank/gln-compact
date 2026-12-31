@@ -1,7 +1,6 @@
 import AnabelianGeometry.ReciprocityLaw.Jacobians.TateBasis
 import AnabelianGeometry.ReciprocityLaw.Jacobians.Action
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Jacobians

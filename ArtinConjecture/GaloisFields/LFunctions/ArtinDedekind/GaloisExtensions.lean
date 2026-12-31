@@ -2,7 +2,6 @@ import Functoriality.SmallRank.Assembly.SolubleTransfers.EulerFactorInduction
 import Functoriality.SmallRank.LFunctions.ArtinConjecture.ArtinDedekind
 import ArtinConjecture.GaloisFields.Statements.MainTheorems.StrongArtinDedekind
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 open NumberField IsDedekindDomain
 open scoped Classical Pointwise

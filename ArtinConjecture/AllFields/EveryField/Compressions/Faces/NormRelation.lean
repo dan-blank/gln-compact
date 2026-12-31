@@ -4,7 +4,6 @@ import ArtinConjecture.AllFields.EveryField.RankInduction.Purity.ModulusChange.P
 import ArtinConjecture.AllFields.EveryField.RankInduction.Purity.Measures.MatrixCoefficients
 import ArtinConjecture.AllFields.EveryField.RankInduction.Purity.ThetaPoles
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped Classical
 namespace ArtinAllFields.EF.Rat.CompressionFaces.FiniteModuleMeasureLift
 open CategoryTheory ArtinSoluble.CA Gal RankInduction₂ Purity₃ Filter IsLocalRing

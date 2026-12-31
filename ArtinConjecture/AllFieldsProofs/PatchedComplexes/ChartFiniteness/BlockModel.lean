@@ -3,7 +3,6 @@ import ArtinConjecture.AllFieldsProofs.PatchedComplexes.ChartFiniteness.CompactI
 import ArtinConjecture.AllFieldsProofs.PatchedComplexes.ChartFiniteness.BlockModelProP
 import ArtinConjecture.AllFieldsProofs.Finiteness.BlockModelRank.FactorRank
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 

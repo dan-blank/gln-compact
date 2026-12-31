@@ -6,7 +6,6 @@ import ArtinConjecture.GaloisFields.TraceFormula.SliceIntegrand.Integrability
 import ArtinConjecture.GaloisFields.Adeles.Fubini.Main
 import ArtinConjecture.GaloisFields.AutomorphicForms.ThetaConvergence.ArchimedeanRegularity
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField MeasureTheory
 open scoped Classical
 noncomputable section

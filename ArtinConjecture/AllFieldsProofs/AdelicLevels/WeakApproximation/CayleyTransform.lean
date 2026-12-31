@@ -2,10 +2,8 @@ import ArtinConjecture.AllFieldsProofs.AdelicLevels.UnitaryWeakApproximation.Def
 import Functoriality.SmallRank.AutomorphicForms.ConstantTerms.FiniteDifferences
 import Functoriality.SmallRank.AutomorphicForms.CuspidalBasics.AdelicGroup
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 open NumberField Matrix Filter Topology
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ThetaMeasures.WeakApproximationDensity
 section an

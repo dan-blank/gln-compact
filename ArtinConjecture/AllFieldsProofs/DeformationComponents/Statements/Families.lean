@@ -2,8 +2,6 @@ import ArtinConjecture.AllFieldsProofs.DeformationComponents.Families.Statements
 import ArtinConjecture.AllFieldsProofs.DeformationComponents.Statements.Component
 import Reciprocity.RegularWeight.PadicHodgeTheory.PeriodModules.Defs
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArtinAllFieldsProofs.CrystallinePath
 open ArtinAllFields.EF ArtinAllFields.EF.EveryFieldAutomorphy ArtinSoluble ArtinSoluble.L ArtinAllFields.Gal

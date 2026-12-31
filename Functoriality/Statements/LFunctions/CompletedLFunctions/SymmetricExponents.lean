@@ -8,7 +8,6 @@ import Functoriality.Statements.LFunctions.CompletedLFunctions.Part01
 section
 open NumberField IsDedekindDomain Complex Filter
 open scoped Classical ComplexConjugate
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace CompletedLFunctionTheory
@@ -103,7 +102,6 @@ end
 section
 open NumberField IsDedekindDomain Complex Filter
 open scoped Classical ComplexConjugate
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace CompletedLFunctionTheory
@@ -205,7 +203,6 @@ end
 section
 open NumberField IsDedekindDomain Complex Filter Topology
 open scoped Classical ComplexConjugate
-set_option linter.unusedVariables false
 noncomputable section
 namespace CompletedLFunctionTheory
 namespace SymmetricExponents
@@ -289,7 +286,6 @@ end
 section
 open NumberField IsDedekindDomain Complex Filter Topology
 open scoped Classical ComplexConjugate
-set_option linter.unusedVariables false
 noncomputable section
 namespace CompletedLFunctionTheory
 namespace SymmetricExponents

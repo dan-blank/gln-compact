@@ -2,8 +2,6 @@ import ArtinConjecture.GaloisFields.TraceFormula.ColumnMoveIntegrability.Measura
 set_option autoImplicit false
 set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 400000
-set_option linter.unusedSimpArgs false
-set_option linter.unusedSectionVars false
 open MeasureTheory Matrix
 open scoped Classical ComplexConjugate
 noncomputable section

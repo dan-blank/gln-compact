@@ -1,7 +1,6 @@
 import AnabelianGeometry.ReciprocityLaw.Motives.Cohomology
 import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.ThirdPart.Part05.Part01
 
-set_option autoImplicit false
 
 noncomputable section
 namespace ProPGrothendieck.MotivicMarkedExtensions.ProPCurves.L

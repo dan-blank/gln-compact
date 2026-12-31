@@ -3,7 +3,6 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.CurveGroupPresentation.S
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.CurveGroupPresentation.CoversOfLine.OpenSubgroupOfLine
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.FunctionFieldTheorems
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Degeneration.Curve

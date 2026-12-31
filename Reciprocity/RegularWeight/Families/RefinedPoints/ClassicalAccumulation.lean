@@ -1,5 +1,4 @@
 import Reciprocity.RegularWeight.Statements.WeightChange.LocalFamily
-section
 
 namespace ChangeOfWeight
 namespace LoAn
@@ -40,8 +39,6 @@ theorem add_one_le_wtN_sub_wtN {Em : Type} {m r' : ℕ} (h : ℕ) (ν₀ : Em �
 
 end LoAn
 end ChangeOfWeight
-end
-section
 
 namespace ChangeOfWeight
 namespace LoAn
@@ -135,8 +132,6 @@ theorem accNHolds : ChangeOfWeight.T.ClassicalIndexAccumulation := by
         exact le_trans (LoAn.nat_big p h r' _ _ _ hp2 hP) (Nat.le_add_left _ _)
 
 end ChangeOfWeight
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -189,8 +184,6 @@ theorem longExact_bijective_of_subsingleton (L : LongExactSequence₂ T) (j : �
 end LocalLengthIsomorphism
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -234,5 +227,4 @@ theorem latIsoHolds : ChangeOfWeight.T.LatIso := by
   refine ⟨iso, fun m d => LocalLengthIsomorphism.goodIff K M V (fun P _ j => LocalLengthIsomorphism.localLength_eq_of_linearEquiv P (iso j).some) m d⟩
 
 end ChangeOfWeight
-end
 end

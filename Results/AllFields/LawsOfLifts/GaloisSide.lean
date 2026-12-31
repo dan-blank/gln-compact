@@ -5,7 +5,6 @@ import Results.Clauses.GaloisRepresentations.LGroup.Main
 import Results.Clauses.LFunctions.Growth.ExponentsAndPoles
 import Results.Clauses.GaloisRepresentations.CompatibleSystems.IsobaricSum
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Matrix Complex Function

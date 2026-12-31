@@ -2,7 +2,6 @@ import AnabelianGeometry.ReciprocityLaw.Prym.LiftingSteps
 import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Part06.Part10
 import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Part08.Part06
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Prym.Lifting.Kummer

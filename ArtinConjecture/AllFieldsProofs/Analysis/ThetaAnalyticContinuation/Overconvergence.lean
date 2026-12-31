@@ -3,7 +3,6 @@ import ArtinConjecture.AllFieldsProofs.Analysis.ThetaAnalyticContinuation.ZetaMe
 import ArtinConjecture.AllFieldsProofs.Analysis.ThetaAnalyticContinuation.MeasureCoefficientBound
 import ArtinConjecture.AllFieldsProofs.Analysis.ThetaAnalyticContinuation.WeakLimitOverconvergence
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Polynomial
 namespace ThetaMeasures.MeasureCoefficientBound

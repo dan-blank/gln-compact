@@ -9,7 +9,6 @@ import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Part26.Part11.Lemm
 import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Part26.Part05.Lemmas.Part10
 import AnabelianGeometry.ProPGrothendieckConjecture.PartOne.Sublemmas.Main
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Prym.GoodReduction

@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.AutomorphicForms.ThetaComponents.Reduction
 import ArtinConjecture.GaloisFields.AutomorphicForms.ThetaComponents.DecompositionUniqueness
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField
 open scoped Classical
 noncomputable section

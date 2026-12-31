@@ -2,7 +2,6 @@ import Results.Clauses.GaloisRepresentations.PureRepresentations.Statement
 import Results.Clauses.GaloisRepresentations.PureRepresentations.Steps
 import Reciprocity.AllWeights.GaloisRepresentations.WeightMonodromy.PurePairs
 
-set_option autoImplicit false
 
 open NumberField
 

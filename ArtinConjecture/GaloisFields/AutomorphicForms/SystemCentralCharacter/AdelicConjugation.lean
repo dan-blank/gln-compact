@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.AutomorphicForms.SystemCentralCharacter.FiniteInfiniteSplitting
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open NumberField IsDedekindDomain Filter
 open NumberField.InfinitePlace.Completion
 open scoped Classical ComplexConjugate

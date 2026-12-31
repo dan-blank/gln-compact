@@ -3,7 +3,6 @@ import Mathlib.AlgebraicGeometry.Morphisms.Finite
 import Mathlib.AlgebraicGeometry.PullbackCarrier
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CartierDivisors.Functor
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits Opposite
 

@@ -10,7 +10,6 @@ open AutomorphicComparison (Rp GLv)
 open WeilDeligneTheory (Mat)
 open DefiniteUnitaryGroup (FiniteAdelicUnitaryGroup₄ LocalUnitarySubgroup₂ RationalPoints prG jG Datum Frame Hyp Spl Comp Const HasNonzeroFixedVector IsHighestWeightRep act IsUnramifiedTwist IsConjugateRep)
 open AutomorphicRepresentationsGL (Cusp)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange
 def IsConjugateSelfDual₂ {E : Type} [Field E] [NumberField E] [IsCMField E] {N : ℕ} (τ : Cusp E (Fin N)) : Prop :=

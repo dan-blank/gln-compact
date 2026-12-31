@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.Algebra.TwistedTrace.FreenessStatements
 import ArtinConjecture.GaloisFields.Algebra.SemilinearTrace.GeometricPoints
 
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 
 open scoped BigOperators
 

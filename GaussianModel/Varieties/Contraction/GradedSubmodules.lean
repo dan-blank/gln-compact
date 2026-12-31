@@ -1,7 +1,6 @@
 import GaussianModel.Varieties.Contraction.GradedRepresentation
 import GaussianModel.Varieties.Fibre.Cubic.BoundedFamily
 
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace GaussianVarieties.Contract

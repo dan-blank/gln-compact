@@ -2,7 +2,6 @@ import GaussianModel.Varieties.Fibre.LargePlace.PermutationVanishing
 import GaussianModel.Cohomology.Rank.Action
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace GaussianVarieties.Fibre
 open Filter Topology RamanujanBound Function Finset GaussianCohomology GaussianFoundations.Laurent Contract MulOpposite

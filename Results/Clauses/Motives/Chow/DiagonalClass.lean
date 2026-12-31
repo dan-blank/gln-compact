@@ -1,7 +1,6 @@
 import Results.Clauses.Motives.CorrespondenceRing.CompositionSteps
 import Results.Clauses.Motives.ChowCohomology.ProjectiveBundleRelation
 
-set_option autoImplicit false
 
 noncomputable section
 

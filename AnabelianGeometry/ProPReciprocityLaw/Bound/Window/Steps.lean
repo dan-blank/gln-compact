@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Bound.Presentation
 import AbelianVarieties.PadicPeriodBound.TranscendenceDegreeOne.Heights.SmallIndexReductions.Statement
 import AbelianVarieties.PadicPeriodBound.TranscendenceDegreeOne.Families.DegreeOnePoint.GradedSumOfCopies
 
-set_option autoImplicit false
 
 open Filter Fintype NumberField
 open scoped NNReal

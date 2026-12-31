@@ -1,5 +1,4 @@
 import ZilberPink.Siegel.ShortGeneratorsPunctures.CoveringSections
-set_option autoImplicit false
 noncomputable section
 namespace SiegelZilberPink.SiegelHeightBound
 open Matrix Complex Filter Topology Metric

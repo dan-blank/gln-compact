@@ -217,7 +217,6 @@ end MoretBaillyTheory
 
 end
 end
-section
 namespace TotallyRealModularity
 theorem P.glob : P.Glob :=
   have f := P.fac P.divisionPolynomialRootTorsion_proof
@@ -226,9 +225,6 @@ theorem P.glob : P.Glob :=
   P.globOf n (P.dat (P.der f e P.two) P.unr) P.unr (P.krasner_step P.divisionPolynomialRootTorsion_proof e n) (P.sgn n (P.monodromySquareDet_of_square P.sq)) (MoretBaillyTheory.redI P.unr)
 theorem curveA : CurveA := MoretBaillyTheory.curveAOf P.glob MoretBaillyTheory.yq
 end TotallyRealModularity
-end
-section
 namespace TotallyRealModularity
 theorem shapeO : ShapeO := P.shapeO P.unr
 end TotallyRealModularity
-end

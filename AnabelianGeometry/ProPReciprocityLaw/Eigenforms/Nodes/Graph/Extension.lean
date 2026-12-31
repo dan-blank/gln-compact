@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Eigenforms.Nodes.Graph.DualGraph
 import AnabelianGeometry.ProPReciprocityLaw.Eigenforms.Nodes.Graph.Gluing
 import AnabelianGeometry.ProPReciprocityLaw.Eigenforms.Nodes.Graph.Residues
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Eigenforms.Nodes.Graph
 open AbsoluteGrothendieck.MarkedGraphOfGroups Finset

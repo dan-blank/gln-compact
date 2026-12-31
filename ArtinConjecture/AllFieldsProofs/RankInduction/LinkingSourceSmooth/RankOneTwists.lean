@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.RankInduction.Linking.Defs
 import ArtinConjecture.AllFieldsProofs.RankInduction.TwistSmoothness.Main
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.SourceSmoothness
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.RankInduction₂ ArtinAllFields.Gal ArtinSoluble ArtinSoluble.CA Filter IsLocalRing

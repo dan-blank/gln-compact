@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.AutomorphicForms.LocalReciprocity.SatakeParameters
 import ArtinConjecture.GaloisFields.Statements.LocalGlobalCompatibility.LocalReciprocity
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open scoped Classical
 open NumberField Matrix
 noncomputable section

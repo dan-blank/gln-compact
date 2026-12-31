@@ -5,10 +5,8 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjPresentati
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Frames.FrameOfLinearCombination
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjPresentation.ExistsFrame
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Frames.LocalGenerator
-section
 namespace FermatProofs.S_AlgebraicGeometry_FramedPolarisedAbelianScheme_exists_isReframe
 
-set_option autoImplicit false
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
@@ -131,11 +129,9 @@ theorem solution
   ExistsReframe.exists_isChangeOfFrame X U hU
 end S_AlgebraicGeometry_FramedPolarisedAbelianScheme_exists_isReframe
 end FermatProofs
-end
 section
 attribute [-simp] AlgebraicGeometry.Scheme.Modules.tensorPow_zero AlgebraicGeometry.Scheme.Modules.tensorPow_succ AlgebraicGeometry.Scheme.Modules.tensorSections_zero_right AlgebraicGeometry.Scheme.Modules.map_unitSection AlgebraicGeometry.Scheme.Modules.tensorSectionsBilin_apply AlgebraicGeometry.Scheme.Modules.tensorPowSection_zero AlgebraicGeometry.Scheme.Modules.tensorSections_zero_left
 
-set_option autoImplicit false
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 

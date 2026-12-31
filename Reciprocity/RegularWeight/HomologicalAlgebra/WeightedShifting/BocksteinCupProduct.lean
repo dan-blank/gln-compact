@@ -6,8 +6,6 @@ section
 open CategoryTheory groupCohomology
 open AutomorphicCohomology (coefficientModule coefficientCohomology)
 open ArithmeticGroupCohomology (IsCoc IsCob headProd)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace BocksteinCupClass
@@ -85,7 +83,6 @@ end
 end
 section
 open CategoryTheory groupCohomology
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace CupProductIdealAction
@@ -132,7 +129,6 @@ end
 end
 section
 open CategoryTheory groupCohomology
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace FiltrationQuotientMaps
@@ -201,7 +197,6 @@ end
 end
 section
 open CategoryTheory groupCohomology
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace GradedPieceAnnihilation
@@ -253,7 +248,6 @@ end
 end
 section
 open CategoryTheory groupCohomology
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace CupClassInjectivity
@@ -352,7 +346,6 @@ end
 end
 section
 open CategoryTheory groupCohomology
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace DoubleProductPolynomial
@@ -389,16 +382,12 @@ end DoubleProductPolynomial
 end WeightedShifting
 end
 end
-section
 namespace WeightedShifting
 theorem alphaInj_of (h1 : SemilinearLongExactAnnihilation) (h2 : WtKill) : AlphaInj := CupClassInjectivity.alphaInjAux h1 h2
 end WeightedShifting
-end
 section
 open CategoryTheory
 open AutomorphicCohomology (coefficientModule)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace MultiplicationShortExact
@@ -497,8 +486,6 @@ end
 section
 open CategoryTheory groupCohomology
 open AutomorphicCohomology (coefficientModule coefficientCohomology)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace ConstantCochainBockstein
@@ -613,8 +600,6 @@ end
 section
 open CategoryTheory groupCohomology
 open AutomorphicCohomology (coefficientModule coefficientCohomology)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace BocksteinCupFormula
@@ -679,7 +664,6 @@ end
 end
 section
 open CategoryTheory groupCohomology
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 

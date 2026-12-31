@@ -1,10 +1,8 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.CoverComap
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_exists_iso_pullback_snd_specMap_quotient_comp_fst_fst_eq_id
 
-set_option autoImplicit false
 
 universe u
 
@@ -121,10 +119,8 @@ theorem solution
     (Scheme.Modules.pullbackComp (Φ ≫ pullback.fst ϖ σ) _).app N ≪≫ (Scheme.Modules.pullbackCongr hs).app N⟩
 end S_AlgebraicGeometry_Scheme_exists_iso_pullback_snd_specMap_quotient_comp_fst_fst_eq_id
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

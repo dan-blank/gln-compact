@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.PadicGroups.LocalIdentity.SplitMean
 import ArtinConjecture.GaloisFields.LFunctions.LatticeAverages.PreservedProperties
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 attribute [-instance] AutomorphicRepresentationsGL.matrixMeasurableSpace SymplecticTransfer.fvMeas
 open MeasureTheory Matrix Filter ArtinGalois.EllipticWhittakerLocal ArtinGaloisProofs.a5x_avg
 open scoped Classical Topology

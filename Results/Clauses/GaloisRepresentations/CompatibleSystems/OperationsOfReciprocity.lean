@@ -3,7 +3,6 @@ import Results.Clauses.GaloisRepresentations.CompatibleSystems.TensorProduct
 import Results.Clauses.GaloisRepresentations.CompatibleSystems.Restriction
 import Results.Clauses.GaloisRepresentations.CompatibleSystems.CliffordRestriction
 
-set_option autoImplicit false
 
 namespace MainClauses.ArithmeticGeometry.System
 

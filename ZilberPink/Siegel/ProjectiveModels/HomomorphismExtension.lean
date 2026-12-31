@@ -1,6 +1,5 @@
 import Mathlib
 import ZilberPink.Siegel.CommutativeAlgebraStatements
-set_option autoImplicit false
 
 private theorem exists_ringHom_comp_eq_of_isIntegral {A C Ω : Type} [CommRing A] [CommRing C] [Field Ω] [IsAlgClosed Ω]
     [Algebra A C] [Algebra.IsIntegral A C] (hinj : Function.Injective (algebraMap A C))

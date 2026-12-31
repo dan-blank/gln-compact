@@ -1,6 +1,5 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.DiscClasses.BoundedPoles.LimitsModuloIdeals
 
-set_option autoImplicit false
 
 namespace AbsoluteGrothendieck.DiscClassDeformation.BoundedPoles
 open AbsoluteGrothendieck.T0 AbsoluteGrothendieck.DiscClassDeformation AbsoluteGrothendieck.OpenSubgroupModule.GaussPointLeaf AbsoluteGrothendieck.OpenSubgroupModule.CoboundaryClassNorm

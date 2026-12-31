@@ -6,7 +6,6 @@ import Functoriality.SmallRank.LFunctions.EulerProducts.FinitePart
 import Functoriality.SmallRank.LFunctions.RankinSelberg.FunctionalEquation
 open NumberField Filter Polynomial Complex
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace CompletedLFunctionTheory.EulerProductNonvanishing₂
 open LocalHarmonicAnalysis.MirabolicRankinSelberg (lR ev_lR)

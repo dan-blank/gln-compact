@@ -5,7 +5,6 @@ import ArtinConjecture.SolubleLayers.SelmerGroups.Duality.SelmerAtPoints
 import Mathlib.LinearAlgebra.LinearIndependent.BaseChange
 
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 

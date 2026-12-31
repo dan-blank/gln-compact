@@ -4,7 +4,6 @@ import ArtinConjecture.AllFields.GaloisPoints.SelmerMatrix
 import Mathlib.Algebra.DualNumber
 
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 

@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.TraceFormula.NonsplitOrbitalRegularity.LeftInverse
 import ArtinConjecture.GaloisFields.TraceFormula.InertOrbitalIntegrals.PointwiseReduction
 set_option autoImplicit false
-set_option linter.all false
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 800000
 open Matrix

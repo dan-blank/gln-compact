@@ -10,7 +10,6 @@ import AnabelianGeometry.TeichmullerForms.Siegel.LargeDerivatives
 import AnabelianGeometry.TeichmullerForms.Theta.PeriodMapFunctionals
 import AnabelianGeometry.TeichmullerForms.Transfer.Main
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Forms
 

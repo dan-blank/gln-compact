@@ -1,6 +1,5 @@
 import Functoriality.SmallRank.Statements.ArtinConjecture.Statement
 
-set_option autoImplicit false
 
 open NumberField Complex ArtinSatoTate
 

@@ -1,10 +1,8 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.TwoAffineOpenCover
 import Mathlib.LinearAlgebra.TensorProduct.Prod
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_TwoAffineOpenCover_exists_baseChangeIsos_structureSheaf
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -387,7 +385,6 @@ theorem solution
 end
 end S_AlgebraicGeometry_Scheme_TwoAffineOpenCover_exists_baseChangeIsos_structureSheaf
 end FermatProofs
-end
 section
 
 universe u

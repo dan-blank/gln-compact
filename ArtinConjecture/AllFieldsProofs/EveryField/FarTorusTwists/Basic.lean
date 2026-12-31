@@ -3,8 +3,6 @@ import ArtinConjecture.AllFields.EveryField.Analysis.Continuation.IdentityPrinci
 import ArtinConjecture.SolubleLayers.LinearMethod.Multivectors.Boundary.AnalyticCoordinates
 noncomputable section
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 800000
 open scoped Classical
 namespace ArtinAllFieldsProofs.LocalTorusFarTwists

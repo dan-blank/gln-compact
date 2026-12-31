@@ -15,8 +15,6 @@ open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open UnitaryTraceFormula (A0 StandardMatrixAlgebra e0)
 open ArithmeticGroupCohomology (Level LocalisationVanishes GLa GLq rationalToAdelicGL₅ localToAdelicGL prodGL IsLev)
 open LocallySymmetricDeRham (ParabolicData Cusps latticeImage OpenLev IsIsotypicVector pullLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 attribute [local instance] TwistedTraceFormula.complexPlaceLinearOrder
 namespace AutomorphicCohomology.FormFunctionStatements
@@ -54,8 +52,6 @@ open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open UnitaryTraceFormula (A0 StandardMatrixAlgebra e0)
 open ArithmeticGroupCohomology (Level LocalisationVanishes GLa GLq rationalToAdelicGL₅ localToAdelicGL prodGL IsLev)
 open LocallySymmetricDeRham (OpenLev pullLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 attribute [local instance] TwistedTraceFormula.complexPlaceLinearOrder
 namespace AutomorphicCohomology.LevelIntersection
@@ -108,8 +104,6 @@ open AutomorphicComparison (Rp GLv)
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open UnitaryTraceFormula (A0 StandardMatrixAlgebra e0)
 open ArithmeticGroupCohomology (Level GLa localToAdelicGL localComponentGL)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 attribute [local instance] TwistedTraceFormula.complexPlaceLinearOrder
 namespace AutomorphicCohomology
@@ -168,8 +162,6 @@ open scoped NumberField Matrix Topology Classical Kronecker Matrix.Norms.Operato
 open NumberField MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open LocallySymmetricDeRham (ParabolicData Cusps latticeImage OpenLev IsIsotypicVector pullLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 attribute [local instance] TwistedTraceFormula.complexPlaceLinearOrder
@@ -208,8 +200,6 @@ open NumberField MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open UnitaryTraceFormula (A0 StandardMatrixAlgebra e0)
 open LocallySymmetricDeRham (ParabolicData Cusps latticeImage OpenLev IsIsotypicVector pullLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 attribute [local instance] TwistedTraceFormula.complexPlaceLinearOrder
 namespace AutomorphicCohomology

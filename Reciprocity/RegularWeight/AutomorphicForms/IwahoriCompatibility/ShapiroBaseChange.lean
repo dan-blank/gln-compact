@@ -10,7 +10,6 @@ import Reciprocity.RegularWeight.HomologicalAlgebra.IntegralDuality.PerfectPairi
 section
 open CategoryTheory
 open ArithmeticGroupCohomology (Level Induces)
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers
 namespace X
@@ -117,7 +116,6 @@ open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localCompone
 open IwahoriModel (Rank)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel IxS sphericalHeckeMultiset IsSys)
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.LevelEvaluationMap
 section
@@ -213,7 +211,6 @@ open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localCompone
 open IwahoriModel (Rank)
 open NormFunctor (LvJ IxS sphericalHeckeMultiset)
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.LevelEvaluationHeckeSums
 open NonPolarizableAndCovers.LevelEvaluationMap

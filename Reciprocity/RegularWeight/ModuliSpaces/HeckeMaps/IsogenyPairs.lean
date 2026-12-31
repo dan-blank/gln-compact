@@ -3,7 +3,6 @@ import Reciprocity.RegularWeight.ModuliSpaces.HeckeMaps.GraphClosureQuasiFinite
 import Functoriality.SmallRank.ModuliSpaces.UnitaryShimuraModels.ValuativeReduction
 import Reciprocity.RegularWeight.ModuliSpaces.HeckeMaps.DedekindStatement
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 set_option backward.isDefEq.respectTransparency.types false
@@ -100,7 +99,6 @@ end IwahoriModel.SG.QuasiInversePairBaseChange
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 set_option backward.isDefEq.respectTransparency.types false
@@ -226,11 +224,9 @@ end IwahoriModel.SG.LevelIsoBaseChangeTransport
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField
 noncomputable section
 namespace IwahoriModel.SG
@@ -357,7 +353,6 @@ end IwahoriModel.SG
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 set_option backward.isDefEq.respectTransparency.types false

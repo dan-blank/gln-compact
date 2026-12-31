@@ -6,7 +6,6 @@ section
 open scoped Matrix Pointwise Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField
 open TotallyRealModularity.Se
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TotallyRealModularity.StableLatticeIwasawa
 variable {F : Type} [Field F] [NumberField F] {k : Fld} [NumberField k] {σ : k ≃+* F}

@@ -191,7 +191,6 @@ section
 
 open scoped Matrix
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing PolarisedDeformation PolarisedDeformation.th3
-set_option linter.unusedSectionVars false
 
 namespace RankTwoModularityLifting.DefiniteUnitaryCore
 variable {l : ℕ} [Fact l.Prime] {a : ℕ}
@@ -286,7 +285,6 @@ section
 
 open scoped Matrix Classical NumberField
 open IsDedekindDomain CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing TameTaylorWilesSystems IsLocalRing
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace RankTwoModularityLifting
@@ -417,7 +415,6 @@ section
 
 open scoped Matrix Classical NumberField
 open IsDedekindDomain CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing TameTaylorWilesSystems IsLocalRing
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace RankTwoModularityLifting

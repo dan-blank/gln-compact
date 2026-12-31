@@ -2,7 +2,6 @@ import GaussianModel.Varieties.Rounding.Main
 import GaussianModel.Varieties.Contraction.Defect
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace GaussianVarieties.Contract
 open CategoryTheory Limits RamanujanBound Finset Round Function

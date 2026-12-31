@@ -11,7 +11,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Motives.Assembly
 import AnabelianGeometry.ProPReciprocityLaw.Motives.Subvarieties
 import AnabelianGeometry.ProPReciprocityLaw.Motives.Uniformisation
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Motives
 open AnabelianReciprocityLaw.DeRham

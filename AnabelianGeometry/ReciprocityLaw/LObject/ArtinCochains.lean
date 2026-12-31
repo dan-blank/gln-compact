@@ -2,7 +2,6 @@ import AnabelianGeometry.ReciprocityLaw.LObjectArtinStatement
 import AnabelianGeometry.ReciprocityLaw.LObject.Statements
 import AnabelianGeometry.ReciprocityLaw.LObject.ArtinIntegration
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.LObject.Artin

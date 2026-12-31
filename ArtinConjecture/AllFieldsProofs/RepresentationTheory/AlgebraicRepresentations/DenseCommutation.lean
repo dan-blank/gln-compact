@@ -5,8 +5,6 @@ open scoped NumberField Matrix Topology Classical Kronecker
 open NumberField Matrix
 open ArithmeticGroupCohomology (GLq)
 open AutomorphicCohomology.HighestWeightReduction AutomorphicCohomology.RationalRepDecomposition₂ AutomorphicCohomology.DecompositionBaseCase
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArtinAllFieldsLemmas.ProductGLRepDecomposition
 variable {E : CharactersWithLocalConditions.Fld} [NumberField E] {N : ℕ} {δ : Type} [Fintype δ] [DecidableEq δ]

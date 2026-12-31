@@ -9,8 +9,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (V SemilocalCompletion Ov OddUnitaryIndex ixE cP Split LocalOddUnitary chosenPlaceAbove₂ uEig orb)
 open AutomorphicComparison (Rp GLv)
 open UnitaryTraceComparison (dc)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.SeC
 open AdelicMatching InertHeckeOperators UnitaryBaseChange.UnitaryDescentAscent
@@ -111,8 +109,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (V SemilocalCompletion Ov OddUnitaryIndex ixE cP Split LocalOddUnitary chosenPlaceAbove₂ uEig orb)
 open AutomorphicComparison (Rp GLv)
 open UnitaryTraceComparison (dc)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange
 open AdelicMatching InertHeckeOperators UnitaryBaseChange.UnitaryDescentAscent UnitaryBaseChange.SeC

@@ -5,7 +5,6 @@ import Reciprocity.RegularWeight.GaloisRepresentations.LocalGlobalAtP.RegularGeo
 open scoped NumberField Classical
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 noncomputable section
 namespace SemistableCompatibility.FullCompatibilityAtP
 

@@ -3,7 +3,6 @@ import AnabelianGeometry.TeichmullerForms.Prym.Defs
 import AnabelianGeometry.TeichmullerForms.Prym.Characters
 import AnabelianGeometry.TeichmullerForms.Prym.Induction
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Prym

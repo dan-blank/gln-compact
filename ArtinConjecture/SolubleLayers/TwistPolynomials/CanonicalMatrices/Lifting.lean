@@ -6,7 +6,6 @@ import ArtinConjecture.SolubleLayers.TwistPolynomials.Gauge
 namespace ArtinSoluble.G.Can
 open Matrix Charts Finset TwistRankBound
 
-set_option linter.unusedSectionVars false
 variable {K K' K'' Q H H' ι κ σ : Type} [Field K] [Field K'] [Field K''] [Fintype Q] [DecidableEq Q] [Fintype H]
   [DecidableEq H] [Group H] [Fintype H'] [DecidableEq H'] [Group H'] [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
 

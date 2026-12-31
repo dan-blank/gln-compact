@@ -490,9 +490,7 @@ theorem ord : T.ORD := fun S l _ h => ⟨⟨rp h l, wt h l⟩, fun hO => ⟨fun 
 end AbelianSurfaceModularity.GaloisSystemConsequences
 end
 end
-section
 namespace AbelianSurfaceModularity
 theorem ok2 : T.SystemConsequencesHold := GaloisSystemConsequences.ok2
 theorem ord : T.ORD := GaloisSystemConsequences.ord
 end AbelianSurfaceModularity
-end

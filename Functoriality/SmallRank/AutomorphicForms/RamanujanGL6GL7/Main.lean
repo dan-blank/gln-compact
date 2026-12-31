@@ -24,7 +24,6 @@ import Functoriality.SmallRank.LFunctions.LandauSiegelZeros.ArchimedeanShift
 import Functoriality.SmallRank.LFunctions.Asai.DualsAndTwists
 import Functoriality.SmallRank.LFunctions.LandauSiegelZeros.NineEulerProducts
 import Functoriality.SmallRank.AutomorphicForms.Ramanujan.SquareIntegrableCoefficients
-section
 namespace CyclicBaseChange
 namespace RamanujanGL6
 theorem mA : MeanA := meanA ordC (ordI ordC) jM
@@ -40,7 +39,6 @@ end RamanujanGL6
 theorem ramanujanRankLeSix₂ : RamanujanRankLeSix := RamanujanGL6.ramanujanRankLeSix_of_model model RamanujanGL6.k6'
 theorem ramanujanEssentiallySelfDualGL7₂ : RamanujanEssentiallySelfDualGL7 := RamanujanGL6.ramanujanEssentiallySelfDualGL7_of_model model RamanujanGL6.k7'
 end CyclicBaseChange
-end
 section
 open NumberField Filter
 namespace CyclicBaseChange
@@ -75,7 +73,6 @@ theorem ram67Sol : RamanujanLowRankSolubleSubfield := by
   exact ⟨c, x2, by rw [x1]; exact h3⟩
 end CyclicBaseChange
 end
-section
 namespace CyclicBaseChange
 namespace L
 theorem lc : CuspidalClassCharacterExponents := locC gamF ordB lvlN
@@ -90,4 +87,3 @@ end L
 theorem noSiegelThm : NoSiegel := L.noSiegel L.auxiliaryCondition_holds
 theorem noSiegel6Thm : NoSiegelZeroRankLeSix := L.noSiegel6 noSiegelThm ramanujanRankLeSix₂
 end CyclicBaseChange
-end

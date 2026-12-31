@@ -3,14 +3,12 @@ import ArtinConjecture.AllFields.EveryField.LocalAtP.GoodPosition.DevissageCocyc
 import ArtinConjecture.SolubleLayers.LinearMethod.Blocks.SecondCohomology
 import ArtinConjecture.AllFields.EveryField.LocalAtP.GoodPosition.Eigenperiods.ScalarChange
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical Matrix
 namespace ArtinAllFieldsProofs.CochainLinearForms.CramerAux
 open ArtinAllFields.EF ArtinSoluble ArtinSoluble.L ArtinSoluble.L.Blk Module
 
 section coh
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [Fact p.Prime] {K : PField p} [FiniteDimensional ℚ_[p] K] {C ν n m : Type}
   [NormedField C] [NormedAlgebra (PadicAlgCl p) C] [IsUltrametricDist C] [CompleteSpace C]
   [Fintype ν] [DecidableEq ν] [Fintype n] [DecidableEq n] [Fintype m] [DecidableEq m]

@@ -2,7 +2,6 @@ import Functoriality.SmallRank.LFunctions.Asai.FamilyIntegral
 set_option autoImplicit false
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ENNReal ComplexOrder
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArtinGaloisProofs.a12_as
 open AutomorphicRepresentationsGL RankinSelbergTheory CMBaseChange

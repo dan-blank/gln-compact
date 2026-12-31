@@ -5,7 +5,6 @@ import ArtinConjecture.AllFieldsProofs.GaloisPoints.RestrictionOfPoints.Evaluati
 import ArtinConjecture.AllFieldsProofs.GaloisPoints.RestrictionOfPoints.EigenvalueInertia
 
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 namespace ArtinAllFieldsProofs.YRes2

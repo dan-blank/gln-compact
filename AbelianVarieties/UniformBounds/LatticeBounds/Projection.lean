@@ -5,7 +5,6 @@ import ZilberPink.Siegel.WeaklySpecial.RealSpan
 import ZilberPink.SiegelEffective.EffectiveComplexity.RationalMatrixSpaces
 import ZilberPink.MumfordTateComplexity.PeriodTheorem.LinearFormsAsTraces
 
-set_option autoImplicit false
 noncomputable section
 namespace AbelianUniformBounds.P.Prj
 open Matrix

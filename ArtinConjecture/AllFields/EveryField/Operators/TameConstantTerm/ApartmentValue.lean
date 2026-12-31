@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.Operators.TameConstantTerm.CocycleInBasis
 import ArtinConjecture.AllFields.EveryField.Operators.TameConstantTerm.ThetaIntegral
 import ArtinConjecture.AllFields.EveryField.Operators.TameConstantTerm.BlockTriangular
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical
 open Matrix Filter NumberField Function IsLocalRing

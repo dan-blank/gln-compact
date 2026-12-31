@@ -42,8 +42,6 @@ import Functoriality.SmallRank.ModuliSpaces.PELModuli.ShimuraVarietyExistence
 import Functoriality.SmallRank.ModuliSpaces.PELModuli.AdmissibleLocusClopen
 import Functoriality.SmallRank.ModuliSpaces.PELModuli.HodgeBundle
 import Functoriality.SmallRank.ModuliSpaces.PELModuli.TestPoints
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 section
@@ -91,7 +89,6 @@ end SG
 
 end
 end
-section
 namespace SG
 open _root_.UnitaryShimuraModels
 def DescInjK : Prop := ∀ (k : Type) [Field k] [NumberField k] (D : Dat k) (i : Lev D) (T : Type) [CommRing T]
@@ -103,7 +100,6 @@ theorem injective_descent_of_kernel_descent₂ (hK : DescInjK) : DescInj := fun 
   ⟨PELObjectBaseChange.kottwitz_descent D i T s u hok H, hK k D i T s u hok H⟩
 end SG
 
-end
 section
 set_option backward.isDefEq.respectTransparency.types false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry GoodReductionJacobian NeronModelInfra
@@ -139,12 +135,8 @@ end
 end
 end MiddleDegreeVanishing
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
-section
 namespace SG.Done
 open _root_.UnitaryShimuraModels
 open _root_.UnitaryShimuraModels.Done
@@ -158,15 +150,11 @@ theorem act : Act := act_holds₂
 theorem shEx : ShEx := shimura_exists_of_moduli_exists modEx object_baseChange_holds₂ injective_descent_holds₂ admissible_locus_clopen levelStructureCalculus_holds₃ clos_holds
 end SG.Done
 
-end
-section
 namespace SG.Done
 open _root_.UnitaryShimuraModels
 open _root_.UnitaryShimuraModels.Done
 theorem etFor : EtFor := EtFor_pf3 bcEx_holds bcHom_holds glue_holds₂ levelStructureCalculus_holds₃ entry relCalc
 end SG.Done
 
-end
 end MiddleDegreeVanishing
-end
 end

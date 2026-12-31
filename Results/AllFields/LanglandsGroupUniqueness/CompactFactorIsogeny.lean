@@ -2,7 +2,6 @@ import Results.AllFields.LanglandsGroupUniqueness.Splittings
 import Results.AllFields.LanglandsGroupUniqueness.Quotient
 import Results.Clauses.GaloisRepresentations.SatoTateConjugacy.CompactLanglandsGroup
 
-set_option autoImplicit false
 
 noncomputable section
 

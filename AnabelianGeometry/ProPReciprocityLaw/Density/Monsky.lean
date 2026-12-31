@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Density.Iwasawa
 import AnabelianGeometry.ProPReciprocityLaw.Descent.Generic
 import AnabelianGeometry.CoveringTowers.Iwasawa.Monsky
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Density

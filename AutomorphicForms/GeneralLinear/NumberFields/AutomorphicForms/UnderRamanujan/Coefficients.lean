@@ -38,9 +38,7 @@ end GeneralLinearForms.Link.A
 end
 end
 
-section
 namespace GeneralLinearForms.Link
 open A
 theorem allowedExponents_of_halfIntegral : A.Alw := s_allowed (cowling_haagerup_howe_bound s_space s_theta s_one_s (s_dense s_space)) s_smooth s_place s_cls s_ker s_pair
 end GeneralLinearForms.Link
-end

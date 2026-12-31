@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.GaloisRepresentations.CoefficientExtension.JacobsonRadical
 set_option autoImplicit false
 set_option maxHeartbeats 800000
-set_option linter.unusedSectionVars false
 open scoped Matrix Classical Pointwise
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing ArtinGalois.Loc ArtinGalois.Lift ArtinGalois.Newton ArtinGalois.Data ArtinGalois.BMid IsLocalRing
 noncomputable section

@@ -1,7 +1,6 @@
 import Results.Clauses.GaloisRepresentations.SatoTateLaw.CorollarySteps
 import Reciprocity.FontaineMazur.Automorphy.Galois.Reduction
 
-set_option autoImplicit false
 
 noncomputable section
 

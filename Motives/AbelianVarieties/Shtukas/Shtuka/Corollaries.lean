@@ -3,7 +3,6 @@ import Motives.AbelianVarieties.Shtukas.Shtuka.Frames
 import Motives.AbelianVarieties.Shtukas.Shtuka.TraceForm
 import Motives.AbelianVarieties.Shtukas.Noise.Basic
 
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace ShtukaTheory.Shtuka

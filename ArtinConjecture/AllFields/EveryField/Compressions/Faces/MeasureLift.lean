@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.RankInduction.Purity.ModulusChange.EulerFactorCancellation
 import ArtinConjecture.AllFields.EveryField.MainConjecture.Theta.Measure
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped Classical
 namespace ArtinAllFields.EF.Rat.CompressionFaces.FiniteModuleMeasureLift
 open ArtinSoluble ArtinSoluble.CA ArtinSoluble.Iwasawa Filter IsLocalRing

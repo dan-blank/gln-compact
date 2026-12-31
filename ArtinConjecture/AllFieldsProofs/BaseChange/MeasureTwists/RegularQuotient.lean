@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.BaseChange.IntersectionLength.RegularIwasawaAlg
 import ArtinConjecture.AllFields.BaseChange.ConicCount.CohenMacaulay
 import ArtinConjecture.AllFields.BaseChange.IntersectionLength.Rank
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.LargeLevelJetDerivation
 open ArtinAllFields ArtinAllFields.BaseChange₃ ArtinSoluble Iwasawa Fld IsLocalRing

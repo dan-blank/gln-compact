@@ -1,7 +1,6 @@
 import Functoriality.Statements.Statements.LanglandsQuotients.GlobalBlocks
 open NumberField
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule.TypeSpaceFiniteDim
 open SymplecticTransfer (rt)

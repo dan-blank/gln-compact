@@ -13,7 +13,6 @@ noncomputable section
 namespace UniformisedCohomology
 namespace GermFibreAcyclic
 open GermRingSpectrum GermFibreProduct
-set_option linter.unusedSectionVars false
 variable {Λ : Type} [CommRing Λ]
 theorem subsingleton_of_injective₂ {α β : Type*} {f : α → β} (hf : Function.Injective f) (h : Subsingleton β) : Subsingleton α :=
   ⟨fun a b => hf (h.elim _ _)⟩

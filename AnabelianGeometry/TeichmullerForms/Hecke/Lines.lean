@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Hecke.Branches
 import ZilberPink.Siegel.WeaklySpecial.BoundedModel
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Hecke

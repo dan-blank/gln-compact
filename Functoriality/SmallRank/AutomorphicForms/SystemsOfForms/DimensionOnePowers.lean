@@ -3,8 +3,6 @@ import Functoriality.SmallRank.AutomorphicForms.DworkAutomorphy.FiniteOrderTwist
 section
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SolubleTowers.N
@@ -119,13 +117,10 @@ theorem SystemCharacterLevels.gP0 (I : AutomorphicTensorProduct.In) (Ws : WsA) (
 end SolubleTowers.N
 end
 end
-section
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers.N
 theorem gMul (I : AutomorphicTensorProduct.In) (Ws : WsA) (Sc : SyA) (Ar : ArtinReciprocityForCharacters) (De : DeepEx) (Iu : InvariantsOfInductionProduct) : GMul := SystemCharacterLevels.gMul0 I Ws Sc Ar De Iu
 theorem gP (I : AutomorphicTensorProduct.In) (Ws : WsA) (Sc : SyA) : InductionOfFlatSystems := SystemCharacterLevels.gP0 I Ws Sc
 theorem allFlatSystemBase_of_hypotheses (Ws : WsA) (Sc : SyA) (Ar : ArtinReciprocityForCharacters) (Eg : Eig) (Mo : MonomialRepresentationOfCocycle) (At : StrongArtinTotallyComplex) (Xv : VirtualRealizationExact) : AllFlatSystemBase := SystemCharacterLevels.flat_system_base Ws Sc Ar Eg Mo At Xv
 end SolubleTowers.N
-end
 end

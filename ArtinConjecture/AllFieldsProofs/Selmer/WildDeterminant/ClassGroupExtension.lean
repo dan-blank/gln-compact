@@ -3,7 +3,6 @@ import ArtinConjecture.AllFieldsProofs.Selmer.WildDeterminant.ClassGroupTorsion
 import ArtinConjecture.AllFieldsProofs.Selmer.WildDeterminant.ModPExtension
 import ArtinConjecture.AllFieldsProofs.Selmer.WildDeterminant.AlgebraicExtension
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.DeterminantWildPart
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.EveryFieldAutomorphy ArtinSoluble ArtinSoluble.L ArtinAllFields.Gal IsLocalRing ArtinAllFieldsProofs.EventuallyVersal

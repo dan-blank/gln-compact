@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.BaseChange.Koszul
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.KoszulPermutation
 open CategoryTheory Limits _root_.ArtinAllFields.EF.Sh

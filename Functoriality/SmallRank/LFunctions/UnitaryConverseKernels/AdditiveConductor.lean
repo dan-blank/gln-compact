@@ -6,8 +6,6 @@ import Functoriality.SmallRank.Adeles.AdelicGroups.LocalField
 import Functoriality.SmallRank.Adeles.AdelicGroups.Topology
 import Functoriality.SmallRank.AutomorphicForms.CellEstimates.SUnitCharacters
 open NumberField IsDedekindDomain Matrix Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem
 namespace KernelLocalCharacters

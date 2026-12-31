@@ -26,7 +26,6 @@ open scoped NumberField Matrix Classical Pointwise
 open NumberField Filter
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.GroupRingAntiInvolution
 open RegularReciprocity.LocalGlobal₂ RegularReciprocity.SignApproximation
@@ -160,7 +159,6 @@ open scoped NumberField Matrix Classical Pointwise
 open NumberField Filter
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.GroupRingAntiInvolution
 open RegularReciprocity.LocalGlobal₂ RegularReciprocity.SignApproximation
@@ -288,7 +286,6 @@ open scoped NumberField Matrix Classical Pointwise
 open NumberField Filter
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.GroupRingAntiInvolution
 open RegularReciprocity.LocalGlobal₂ RegularReciprocity.SignApproximation
@@ -332,7 +329,6 @@ theorem sep_X {m : ℕ} (C : Matrix (Fin m) (Fin m) (Ql p)) (hd : C.det ≠ 0) (
 
 end
 
-section
 
 theorem skSymOf (h : PhiModuleTheory.N.SymmetricSkewProductInseparable) : SkSym := by
   intro p _ F m r c χ X hm hC hM hXs hdet hP y z hy hz hty htz
@@ -363,12 +359,9 @@ theorem skAltOf (h : PhiModuleTheory.N.AlternatingSkewProductSeparable) : SkAlt 
       rA_sk_eq_of_skew hC hψ hPs h1 hy h0 ey', rA_sk_eq_of_skew hC hψ hPs h1 hz h0 ez', blk_mul, blk_charpoly]
     exact sep_X _ hdAB hsep
 
-end
 end RegularReciprocity.GroupRingAntiInvolution
 end
 end
-section
-set_option linter.unusedVariables false
 namespace RegularReciprocity.GroupRingAntiInvolution
 
 theorem skSym (h : PhiModuleTheory.N.SymmetricSkewProductInseparable) : SignApproximation.SkSym := skSymOf h
@@ -381,11 +374,9 @@ theorem skAlt_closed : SignApproximation.SkAlt := skAlt PhiModuleTheory.N.altern
 
 end RegularReciprocity.GroupRingAntiInvolution
 
-end
 section
 open scoped Matrix Classical Polynomial
 open Polynomial
-set_option linter.unusedVariables false
 noncomputable section
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
@@ -474,7 +465,6 @@ end
 section
 open scoped Matrix Classical Polynomial
 open Polynomial
-set_option linter.unusedVariables false
 noncomputable section
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
@@ -537,7 +527,6 @@ end
 end
 section
 open scoped Matrix Classical
-set_option linter.unusedVariables false
 noncomputable section
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
@@ -580,7 +569,6 @@ end
 end
 section
 open scoped Matrix Classical
-set_option linter.unusedVariables false
 noncomputable section
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
@@ -628,7 +616,6 @@ end
 section
 open scoped Matrix Classical
 open Filter
-set_option linter.unusedVariables false
 noncomputable section
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
@@ -709,7 +696,6 @@ end
 section
 open scoped Matrix Classical
 open Filter
-set_option linter.unusedVariables false
 noncomputable section
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
@@ -804,7 +790,6 @@ section
 open scoped Matrix Classical
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.LatticeLimitTrace
 open RegularReciprocity.SignApproximation
@@ -879,8 +864,6 @@ end RegularReciprocity.LatticeLimitTrace
 end
 
 end
-section
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.SignNoAlternatingForm
 
@@ -895,9 +878,6 @@ theorem sgnCOf_i (hOA : HeckeFamilyApproximation.InertUnramifiedApproximation) (
       (SignApproximation.oLs_of RegularReciprocity.basic RegularReciprocity.LatticeLimitTrace.latP (SignApproximation.splitDense_of RegularReciprocity.basic hS1))) hIn)
 end RegularReciprocity.LocalGlobal₂
 end
-end
-section
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.LocalGlobal₂
 
@@ -906,12 +886,9 @@ theorem sgnCOf_final : SgnCOf := sgnCOf_i (HeckeFamilyApproximation.inertUnramif
 end RegularReciprocity.LocalGlobal₂
 end
 
-end
-section
 namespace RegularReciprocity.ReciprocityAssembly₂
 open St
 theorem sgnC (i : GaloisRepresentationIrreducible) : LocalGlobal₂.ConjugateSelfDualPairingSymmetric := LocalGlobal₂.sgnCOf_final i
 theorem odd {k : Kind} (i : GaloisRepresentationIrreducible) (l4 : FontaineMazurIrreducible k) : OddSign k ∧ OddTwo k ∧ LocalGlobal₂.OddCases k :=
   ⟨(oddSign (sgnC i) l4).1, oddTwo l4, (oddSign (sgnC i) l4).2⟩
 end RegularReciprocity.ReciprocityAssembly₂
-end

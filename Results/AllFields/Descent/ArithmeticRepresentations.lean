@@ -1,7 +1,6 @@
 import Results.AllFields.Descent.Reduction
 import Results.Clauses.NumberFields.HasseWeilTransport.GaloisRepresentations
 
-set_option autoImplicit false
 
 open NumberField IsDedekindDomain Filter
 

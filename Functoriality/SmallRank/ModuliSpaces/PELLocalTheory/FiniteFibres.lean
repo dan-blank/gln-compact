@@ -1,13 +1,11 @@
 import Functoriality.SmallRank.EtaleCohomology.HeckeOperatorsOnStrata.SuperspecialStep
 import Functoriality.SmallRank.EtaleCohomology.HeckeOperatorsOnStrata.HeckeBaseChange
-section
 noncomputable section
 namespace MiddleDegreeVanishing
 
 theorem finFib_holds : FinFib := fun O K _ _ _ _ n A c p hfin => finFib_core O K n A c p hfin
 
 end MiddleDegreeVanishing
-end
 end
 section
 open CategoryTheory Limits AlgebraicGeometry EtaleCohomologyTheory IsLocalRing

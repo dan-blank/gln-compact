@@ -6,7 +6,6 @@ import Functoriality.SmallRank.LFunctions.UnitaryZetaIntegrals.UnipotentDecompos
 import Functoriality.SmallRank.RepresentationTheory.ClassicalGroupCharacters.KoikeCauchyDeterminant
 section
 open Matrix Finset Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryLift.SymplecticWeylCharacter
 open SymplecticTransfer WhittakerFunctionals
@@ -142,7 +141,6 @@ end
 end
 section
 open Matrix Finset Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryLift.SymplecticWeylCharacter
 open SymplecticTransfer WhittakerFunctionals
@@ -259,17 +257,14 @@ theorem symplecticCauchyIdentity_aux : SymplecticCauchyIdentity := by
 end UnitaryLift.SymplecticWeylCharacter
 end
 end
-section
 noncomputable section
 namespace UnitaryLift
 theorem symplecticWeylCharacterFormula_holds₂ : SymplecticWeylCharacterFormula := SymplecticWeylCharacter.symplecticWeylCharacterFormula_holds
 theorem symplecticCauchyIdentity_holds : SymplecticCauchyIdentity := SymplecticWeylCharacter.symplecticCauchyIdentity_aux
 end UnitaryLift
 end
-end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryLift.UnramifiedZetaComputation₂
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -298,7 +293,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryLift.UnramifiedZetaComputation₂
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -361,7 +355,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryLift.UnramifiedZetaComputation₂
 open AdelicSymplecticBasics (Pl Fv toV)

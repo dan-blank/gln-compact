@@ -2,7 +2,6 @@ import AnabelianGeometry.TeichmullerForms.Siegel.Theta.SymplecticForm
 import AbelianVarieties.UniformBounds.Periods.CoherentResidues
 import ZilberPink.Siegel.GaloisAction.MarkingsExistence
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Siegel.Galois

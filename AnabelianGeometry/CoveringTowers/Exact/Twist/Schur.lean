@@ -1,7 +1,6 @@
 import AnabelianGeometry.CoveringTowers.Algebra.Burnside
 import AnabelianGeometry.CoveringTowers.Exact.Twist.Defs
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower.Exact.Twist.Schur
 

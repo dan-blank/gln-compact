@@ -6,8 +6,6 @@ import Functoriality.SmallRank.RealGroups.GelfandInvariants.Smoothing
 section
 open Matrix
 open scoped Matrix.Norms.Frobenius
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.MatrixFrobeniusNorm
 open UnitaryBaseChange.Sy
@@ -83,8 +81,6 @@ section
 open MeasureTheory Matrix Filter Topology Set
 open LocalHarmonicAnalysis LocalHarmonicAnalysis.IntertwinerWhittakerLemmas
 open scoped Kronecker Matrix.Norms.Operator ContDiff
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.RingValuedConvolution
 open UnitaryBaseChange
@@ -174,8 +170,6 @@ end
 end
 section
 open MeasureTheory
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 theorem kAlg : ∀ N, ChainMapKernelAlgebra (N := N) := fun N δ _ _ w μ hμ => by
@@ -192,8 +186,6 @@ end
 section
 open MeasureTheory Matrix Filter Topology Set
 open scoped Kronecker Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.KernelL1Norm
 open UnitaryBaseChange
@@ -279,8 +271,6 @@ end
 section
 open Matrix Filter Topology MeasureTheory
 open scoped Kronecker Matrix.Norms.Operator ContDiff
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.ChainKernelAnalysis
 open UnitaryBaseChange UnitaryBaseChange.Sy TwistedTraceFormula.RingValuedConvolution
@@ -383,8 +373,6 @@ end
 section
 open Matrix Filter Topology MeasureTheory
 open scoped Kronecker Matrix.Norms.Operator ContDiff
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.ChainKernelAnalysis
 open UnitaryBaseChange UnitaryBaseChange.Sy TwistedTraceFormula.RingValuedConvolution
@@ -494,8 +482,6 @@ end
 section
 open Matrix Filter Topology MeasureTheory
 open scoped Kronecker Matrix.Norms.Operator ContDiff
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.ChainKernelAnalysis
 open UnitaryBaseChange UnitaryBaseChange.Sy TwistedTraceFormula.RingValuedConvolution
@@ -595,8 +581,6 @@ end
 section
 open Matrix Filter Topology MeasureTheory LocalHarmonicAnalysis
 open scoped Kronecker Matrix.Norms.Operator ContDiff InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.ChainKernelAnalysis
 open UnitaryBaseChange UnitaryBaseChange.Sy TwistedTraceFormula.RingValuedConvolution
@@ -659,8 +643,6 @@ end
 section
 open Matrix Filter Topology MeasureTheory LocalHarmonicAnalysis
 open scoped Kronecker Matrix.Norms.Operator ContDiff InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.ChainKernelAnalysis
 open UnitaryBaseChange UnitaryBaseChange.Sy TwistedTraceFormula.RingValuedConvolution
@@ -735,8 +717,6 @@ end
 section
 open MeasureTheory Matrix Filter Topology LocalHarmonicAnalysis
 open scoped Kronecker Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.ChainKernelAnalysis
 open UnitaryBaseChange UnitaryBaseChange.Sy TwistedTraceFormula.RingValuedConvolution
@@ -754,8 +734,6 @@ end
 section
 open MeasureTheory Matrix Filter Topology
 open scoped Kronecker Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.ChainKernelAnalysis
 open UnitaryBaseChange UnitaryBaseChange.Sy TwistedTraceFormula.RingValuedConvolution
@@ -769,8 +747,6 @@ end
 section
 open Matrix Filter Topology
 open scoped Kronecker Matrix.Norms.Operator ContDiff
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.ChainKernelAnalysis.MatrixFrobeniusNorm
 open UnitaryBaseChange UnitaryBaseChange.Sy TwistedTraceFormula.RingValuedConvolution UnitaryTraceFormula.MatrixFrobeniusNorm
@@ -827,8 +803,6 @@ end
 section
 open Matrix Filter Topology
 open scoped Kronecker Matrix.Norms.Operator ContDiff
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.ChainKernelAnalysis.MatrixFrobeniusNorm
 open UnitaryBaseChange UnitaryBaseChange.Sy TwistedTraceFormula.RingValuedConvolution UnitaryTraceFormula.MatrixFrobeniusNorm
@@ -961,8 +935,6 @@ end
 section
 open MeasureTheory Matrix Filter Topology
 open scoped Kronecker Matrix.Norms.Operator ContDiff
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.ChainKernelAnalysis.MatrixFrobeniusNorm
 open UnitaryBaseChange UnitaryBaseChange.Sy TwistedTraceFormula.RingValuedConvolution UnitaryTraceFormula.MatrixFrobeniusNorm
@@ -1068,8 +1040,6 @@ end
 section
 open MeasureTheory Matrix Filter Topology
 open scoped Kronecker Matrix.Norms.Operator ContDiff
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.ChainKernelAnalysis.MatrixFrobeniusNorm
 open UnitaryBaseChange UnitaryBaseChange.Sy TwistedTraceFormula.RingValuedConvolution UnitaryTraceFormula.MatrixFrobeniusNorm
@@ -1124,8 +1094,6 @@ end
 section
 open MeasureTheory Matrix Filter Topology
 open scoped Kronecker Matrix.Norms.Operator ContDiff
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.ChainKernelAnalysis.MatrixFrobeniusNorm
 open UnitaryBaseChange UnitaryBaseChange.Sy TwistedTraceFormula.RingValuedConvolution UnitaryTraceFormula.MatrixFrobeniusNorm
@@ -1218,8 +1186,6 @@ end
 section
 open MeasureTheory Matrix Filter Topology
 open scoped Kronecker Matrix.Norms.Operator ContDiff
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.ChainKernelAnalysis
 open UnitaryBaseChange UnitaryBaseChange.Sy TwistedTraceFormula.RingValuedConvolution UnitaryTraceFormula.MatrixFrobeniusNorm TwistedTraceFormula.ChainKernelAnalysis.MatrixFrobeniusNorm
@@ -1313,8 +1279,6 @@ end
 section
 open MeasureTheory Matrix Filter Topology
 open scoped Kronecker Matrix.Norms.Operator ContDiff
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.ChainKernelAnalysis.QuadraticBumpIntegrability
 open UnitaryBaseChange UnitaryBaseChange.Sy TwistedTraceFormula.RingValuedConvolution TwistedTraceFormula.ChainKernelAnalysis.MatrixFrobeniusNorm
@@ -1414,8 +1378,6 @@ end
 section
 open MeasureTheory Matrix Filter Topology
 open scoped Kronecker Matrix.Norms.Operator ContDiff
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.ChainKernelAnalysis
 open UnitaryBaseChange UnitaryBaseChange.Sy TwistedTraceFormula.RingValuedConvolution TwistedTraceFormula.ChainKernelAnalysis.MatrixFrobeniusNorm TwistedTraceFormula.ChainKernelAnalysis.QuadraticBumpIntegrability

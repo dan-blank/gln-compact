@@ -6,8 +6,6 @@ import Functoriality.SmallRank.AbelianVarieties.ComplexUniformization.CountablyM
 import Functoriality.SmallRank.AbelianVarieties.AbelianSchemes.WeilPairingCalculus
 import Functoriality.SmallRank.AbelianVarieties.AbelianSchemes.Rigidity
 import Functoriality.SmallRank.AbelianVarieties.AbelianSchemes.BirigidifiedClasses
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 section
@@ -107,9 +105,6 @@ end
 end
 end MiddleDegreeVanishing
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 section
@@ -234,9 +229,6 @@ end
 end
 end MiddleDegreeVanishing
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 section
@@ -371,9 +363,6 @@ end
 end
 end MiddleDegreeVanishing
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 section
@@ -560,9 +549,6 @@ end
 end
 end MiddleDegreeVanishing
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 section
@@ -658,9 +644,6 @@ end
 end
 end MiddleDegreeVanishing
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 section
@@ -829,9 +812,6 @@ end
 end
 end MiddleDegreeVanishing
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 section
@@ -959,9 +939,6 @@ end
 end
 end MiddleDegreeVanishing
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 section
@@ -1201,9 +1178,6 @@ end
 end
 end MiddleDegreeVanishing
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing.SG
 open _root_.UnitaryShimuraModels _root_.UnitaryShimuraModels.AbS
@@ -1274,5 +1248,4 @@ theorem conj_mem {M : ℕ} (hM : 0 < M) {δ : D.G} (hδ : ∀ y ∈ D.Λ, M • 
 
 end HeckeMapPointExt
 end MiddleDegreeVanishing.SG
-end
 end

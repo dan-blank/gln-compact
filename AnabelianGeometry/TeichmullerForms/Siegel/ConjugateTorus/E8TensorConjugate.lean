@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Siegel.E8TensorConstruction
 import AnabelianGeometry.TeichmullerForms.Siegel.Galois.Products
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Siegel.ConjugateTorus

@@ -1,6 +1,4 @@
 import Mathlib
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryModuleCohomology
 def RealMajorisation : Prop := ∀ (N : ℕ) (C B : ℝ), ∃ K : ℝ, ∀ (ι : Type) [Fintype ι] [DecidableEq ι], Fintype.card ι = N →
@@ -10,7 +8,6 @@ def RealMajorisation : Prop := ∀ (N : ℕ) (C B : ℝ), ∃ K : ℝ, ∀ (ι :
   ∑ i, (a + k * (e i : ℕ)) ^ 2 ≤ ∑ i, x i ^ 2 + B * k →
   ∃ w : ι ≃ ι, ∀ i, (x i - (a + k * (e (w i) : ℕ))) ^ 2 ≤ K * k
 end UnitaryBaseChange.UnitaryModuleCohomology
-end
 end
 section
 open Finset

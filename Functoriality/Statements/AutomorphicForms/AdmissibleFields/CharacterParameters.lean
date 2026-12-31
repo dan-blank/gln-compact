@@ -23,7 +23,6 @@ import Functoriality.Statements.AutomorphicForms.AdmissibleFields.HalfLevelMulti
 section
 open NumberField IsDedekindDomain Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AdmissibleField.CharacterValuedParameters
@@ -151,8 +150,6 @@ end
 section
 open NumberField IsDedekindDomain Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AdmissibleField.CharacterValuedParameters
@@ -282,8 +279,6 @@ end
 section
 open NumberField IsDedekindDomain Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AdmissibleField.CharacterValuedParameters
@@ -452,7 +447,6 @@ theorem dominanceOverSolubleExtension_holds (H : Prerequisites₂) (hTL : In.Ten
 end AdmissibleField
 end
 end
-section
 namespace AdmissibleField.AdmissibleFieldTransfers
 open AdmissibleField.In
 variable (H : Prerequisites₂)
@@ -463,4 +457,3 @@ theorem tensorExactOfMonodromyZero_holds₃ : TensorExactOfMonodromyZero := clau
 theorem oneFinite : TemperedOfOneFinitePlace := oneFin H (dominance_on_unramified_lines H)
 theorem topInf (O : BaseFieldArchimedeanResults) : ComplexExponentBound := top_statement_of_exact_lifts H O (lift H) (exactA H ArchimedeanWeilGroup.infAll)
 end AdmissibleField.AdmissibleFieldTransfers
-end

@@ -2,7 +2,6 @@ import Results.Clauses.AutomorphicForms.LanglandsParameters.ComparisonSteps
 import Results.Clauses.AutomorphicForms.LanglandsParameters.DecompositionGroup
 import Results.Clauses.AutomorphicForms.LanglandsParameters.UnitQuaternions
 
-set_option autoImplicit false
 
 open NumberField Matrix Complex Topology
 open scoped ComplexConjugate

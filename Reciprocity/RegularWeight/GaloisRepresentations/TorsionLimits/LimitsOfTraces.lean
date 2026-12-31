@@ -8,7 +8,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open scoped Classical Matrix
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace SequenceLimitDefs
@@ -415,10 +414,8 @@ end ChebotarevAlongSequence
 end Classicality
 end
 end
-section
 
 namespace Classicality
 theorem seqLim_holds : Classicality.T.SeqLim := SequenceLimitAssembly.asm ChebotarevAlongSequence.seqCheb LimitCharacterConstruction.limChar
 end Classicality
 
-end

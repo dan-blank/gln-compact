@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.LGroup.Markings.Semilinear
 import AnabelianGeometry.TeichmullerForms.LGroup.SurfaceType
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.HyperbolicCurveLGroup.Markings

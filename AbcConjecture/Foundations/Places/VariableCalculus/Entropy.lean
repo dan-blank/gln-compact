@@ -66,7 +66,6 @@ theorem eq_of_H_le {f : A → α} {g : A → β} (h : ∀ a a', f a = f a' → g
 
 end Finite
 
-set_option linter.unusedSectionVars false
 variable {N : Type} [Alphabet N] [DecidableEq N] {I I' : Finset N} {Y Y' : Var N}
 
 theorem fine_extend (I : Finset N) (ω : Omega N) : fine I (extend I fun n => ω n) ω :=

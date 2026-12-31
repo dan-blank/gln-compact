@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.GaloisRepresentations.AdaptedIntegralModel.UnipotentReduction
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open scoped Matrix Classical
 open AutomorphyLiftingStatement ArtinGalois.Lift Polynomial
 noncomputable section

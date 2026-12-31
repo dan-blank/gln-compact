@@ -1,6 +1,5 @@
 import AutomorphicForms.UnramifiedPlaces.BasedRings.WithPoints.BasisExistence
 import AutomorphicForms.UnramifiedPlaces.BasedRings.Chamber.SymmetricGroup
-set_option autoImplicit false
 open Filter Topology MeasureTheory MonoidAlgebra
 open scoped Classical ComplexConjugate ComplexOrder
 noncomputable section

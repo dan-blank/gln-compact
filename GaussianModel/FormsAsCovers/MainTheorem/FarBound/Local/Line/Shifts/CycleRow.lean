@@ -2,7 +2,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.FarBound.Local.Line.Shifts.LineCo
 import GaussianModel.FormsAsCovers.MainTheorem.FarBound.Local.Line.Shifts.StableRankResolution
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 800000
 
 noncomputable section
@@ -188,7 +187,6 @@ theorem count {k : ℕ} (lt : k < n) (w : hi - lo = (k + 1) * t) :
     simp only [each, Finset.sum_const, Finset.card_univ, ZMod.card, nsmul_eq_mul, ← e, w]; field_simp; ring
   rw [eq _ _ rfl, mul_add]; exact add_le_add le_rfl ((mul_le_of_le_one_left (by positivity) (GaussianFoundations.Laurent.rank_le_one _)).trans (by gcongr))
 
-set_option maxHeartbeats 800000 in
 theorem middle {k : ℕ} {D' lo' hi' a O'} (w : hi - lo = (k + 1) * t) (le : lo + t ≤ lo' ∧ hi' + t ≤ hi) (deg : a = δ + (hi' • U - lo' • V))
     (first : ∀ j, (F j).deg D' = δ ∧ (F j).set D' ⊆ periodicSlab T i (lo' + x j) (hi' + x j)) {α : ∀ j, ((G j).mod W).obj D ⟶ _} {β : ∀ j, ((G j).mod W).obj D ⟶ _}
     (incl : ∀ j, α j ≫ (F j).incl W D = (G j).incl W D ≫ by' W _ _ (scalar Z u 0) ∧ β j ≫ (F (j + 1)).incl W D = (G j).incl W D ≫ by' W _ _ (scalar Z u t))

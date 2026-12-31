@@ -3,7 +3,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.Lift.Matrices.Matri
 import GaussianModel.FormsAsCovers.MainTheorem.Model.WeakModule.MeanGenerators
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 

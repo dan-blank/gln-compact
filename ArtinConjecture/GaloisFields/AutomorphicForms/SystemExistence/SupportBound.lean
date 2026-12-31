@@ -1,7 +1,5 @@
 import ArtinConjecture.GaloisFields.AutomorphicForms.SystemExistence.Size
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open NumberField Matrix IsDedekindDomain Filter WithZeroMulInt
 open scoped Classical NNReal
 noncomputable section

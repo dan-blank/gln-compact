@@ -3,8 +3,6 @@ import Functoriality.SmallRank.RealGroups.JacquetIntegrals.FourierInjectivity
 import Functoriality.SmallRank.RealGroups.ArchimedeanWhittaker.RealComplexStatement
 section
 open Matrix MeasureTheory Filter Topology Set
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.BlockSchurComplement
 variable {𝕜 : Type} [RCLike 𝕜] {N s : ℕ}
@@ -146,8 +144,6 @@ end
 end
 section
 open Matrix MeasureTheory Filter Topology Set
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.BlockSchurComplement
 variable {𝕜 : Type} [RCLike 𝕜] {N s n : ℕ}
@@ -287,8 +283,6 @@ end
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped NNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.BlockSchurComplement
 open ArchimedeanWhittakerTheory.Jac
@@ -460,8 +454,6 @@ end
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped NNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.BlockSchurComplement
 open ArchimedeanWhittakerTheory.Jac
@@ -560,8 +552,6 @@ end
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped NNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.BlockSchurComplement
 open ArchimedeanWhittakerTheory.Jac
@@ -700,8 +690,6 @@ end
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped Real
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.BlockSchurComplement
 open Complex in
@@ -786,8 +774,6 @@ end
 section
 open MeasureTheory Filter Topology Set Complex
 open scoped Real FourierTransform Nat
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.BlockSchurComplement
 
@@ -900,8 +886,6 @@ end
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped Real NNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.BlockSchurComplement
 open ArchimedeanWhittakerTheory.Jac
@@ -1079,8 +1063,6 @@ end
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped Real
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.BlockSchurComplement
 open ArchimedeanWhittakerTheory.Jac
@@ -1221,8 +1203,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Real
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.BlockSchurComplement
 open AutomorphicRepresentationsGL RankinSelbergTheory ArchimedeanWhittakerTheory ArchimedeanWhittakerTheory.R
@@ -1352,8 +1332,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Real ComplexConjugate Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.BlockSchurComplement
 open AutomorphicRepresentationsGL RankinSelbergTheory ArchimedeanWhittakerTheory ArchimedeanWhittakerTheory.R ArchimedeanWhittakerTheory.Jac

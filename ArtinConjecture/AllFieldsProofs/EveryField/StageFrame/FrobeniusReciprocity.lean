@@ -1,8 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.EveryField.StageFrame.FrobeniusReciprocitySupport
 import ArtinConjecture.AllFieldsProofs.EveryField.StageFrame.FrobeniusReciprocitySurjective
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical
 namespace ArtinAllFieldsProofs.StepFrameModP

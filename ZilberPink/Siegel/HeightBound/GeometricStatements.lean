@@ -1,6 +1,5 @@
 import ZilberPink.Siegel.HeightBound.PunctureStatements
 import ZilberPink.Siegel.AuxiliaryStatements
-set_option autoImplicit false
 noncomputable section
 namespace SiegelZilberPink.SiegelHeightBound
 open Matrix Complex Filter Topology Metric

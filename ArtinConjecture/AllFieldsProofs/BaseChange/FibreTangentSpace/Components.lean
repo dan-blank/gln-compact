@@ -7,7 +7,6 @@ import ArtinConjecture.AllFields.BaseChange.Towers.Torus
 import ArtinConjecture.AllFields.Monodromy.InitialPointLemmas
 import ArtinConjecture.AllFieldsProofs.BaseChange.FibreTangentSpace.Derivatives
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinAllFieldsProofs.TowerLinkDeterminant
 open ArtinSoluble Iwasawa ArtinAllFields ArtinAllFields.Fld ArtinAllFields.BaseChange₃
 variable {p : ℕ} [Fact p.Prime] {E : ImagQuad p} {F F' : Fld E} {S : F.Lev} {A : Type} [CommRing A] {ψ ξ η : F.G → ℤ_[p]}

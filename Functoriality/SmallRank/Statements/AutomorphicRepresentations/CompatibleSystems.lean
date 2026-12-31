@@ -45,7 +45,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicRepresentationsGL.LB
 open AutomorphyLiftingStatement

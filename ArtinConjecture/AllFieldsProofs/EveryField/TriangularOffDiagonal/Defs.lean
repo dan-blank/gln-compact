@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.Automorphy.DomainFamiliesDefs
 import ArtinConjecture.AllFields.EveryField.RankInduction.Defs
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.TriangularFamilyFilling
 open ArtinSoluble ArtinSoluble.L ArtinAllFields ArtinAllFields.Gal ArtinAllFields.EF.EveryFieldAutomorphy

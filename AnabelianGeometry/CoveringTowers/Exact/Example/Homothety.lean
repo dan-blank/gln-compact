@@ -2,7 +2,6 @@ import AnabelianGeometry.CoveringTowers.Exact.Example.Approximation
 import AnabelianGeometry.CoveringTowers.Exact.Example.Obstruction
 import AnabelianGeometry.CoveringTowers.Surface.Covers
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower.Exact.Example
 

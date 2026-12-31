@@ -1,7 +1,6 @@
 import ZilberPink.Siegel.ThetaNullArithmetic.NumberField.ComplexAutomorphisms
 import ZilberPink.Siegel.HeightBound.ArithmeticStatements
 
-set_option autoImplicit false
 
 noncomputable section
 namespace SiegelZilberPink.ThetaNullArithmetic

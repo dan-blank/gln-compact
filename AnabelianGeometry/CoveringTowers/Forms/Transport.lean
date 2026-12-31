@@ -1,7 +1,6 @@
 import AnabelianGeometry.CoveringTowers.Forms.Families
 import AnabelianGeometry.CoveringTowers.Profinite.Cover
 
-set_option autoImplicit false
 
 noncomputable section
 

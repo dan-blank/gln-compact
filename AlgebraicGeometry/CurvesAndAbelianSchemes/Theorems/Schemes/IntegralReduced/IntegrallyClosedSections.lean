@@ -1,8 +1,6 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_IsIntegral_isIntegrallyClosed_sections_of_forall_isIntegrallyClosed_stalk
-set_option autoImplicit false
 
 universe u
 
@@ -40,9 +38,7 @@ theorem solution {X : Scheme.{u}} [IsIntegral X]
     exact isIntegrallyClosed_of_subsingleton _
 end S_AlgebraicGeometry_IsIntegral_isIntegrallyClosed_sections_of_forall_isIntegrallyClosed_stalk
 end FermatProofs
-end
 section
-set_option autoImplicit false
 
 universe u
 

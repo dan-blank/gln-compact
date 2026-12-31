@@ -291,7 +291,6 @@ end TameMonodromyAssembly
 end DeRhamReciprocity.N
 end
 end
-section
 
 namespace DeRhamReciprocity.N
 namespace GenericityFromMonodromy
@@ -303,7 +302,6 @@ theorem tensorSymMatrix_pure_of_tensorProductPure (hT : TensorProductPure) : TmN
 end GenericityFromMonodromy
 end DeRhamReciprocity.N
 
-end
 section
 
 open scoped Matrix Pointwise Classical

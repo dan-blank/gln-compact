@@ -1,7 +1,6 @@
 import AnabelianGeometry.SectionConjecture.Statement.Main
 import AnabelianGeometry.SectionConjecture.OpenCurves.Composition
 
-set_option autoImplicit false
 
 theorem SectionsAndComplements.FunctionField₂.openForm_and_birationalForm : OpenForm ∧ BirationalForm :=
   have hRR := RiemannRochCurve.rr RiemannRochCurve.lib

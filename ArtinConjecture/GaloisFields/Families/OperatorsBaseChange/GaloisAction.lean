@@ -5,7 +5,6 @@ import ArtinConjecture.GaloisFields.Families.GaloisAction.LevelStability
 import ArtinConjecture.GaloisFields.Families.GaloisAction.PermutationIntertwines
 import ArtinConjecture.GaloisFields.LocalFields.LocalNorm.Main
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open NumberField IsDedekindDomain CategoryTheory
 open scoped Classical
 noncomputable section

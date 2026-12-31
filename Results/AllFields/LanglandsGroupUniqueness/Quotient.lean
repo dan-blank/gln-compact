@@ -4,7 +4,6 @@ import Results.AllFields.SatoTateIndependence.ImagesOverGalois
 import Results.AllFields.SatoTateIndependence.RigidImages
 import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.LanglandsGroupIsogeny.Main
 
-set_option autoImplicit false
 
 noncomputable section
 

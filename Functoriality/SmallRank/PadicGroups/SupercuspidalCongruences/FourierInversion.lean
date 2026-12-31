@@ -4,7 +4,6 @@ import Mathlib.Analysis.Fourier.ZMod
 section
 open scoped Matrix Classical Topology
 open AutomorphyLiftingStatement UnitarySimilitudeShimura.Cl
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceFormula.SmallMatrixCongruences
 variable {l : ℕ} [Fact l.Prime] {ι : Ql l ≃+* ℂ} {G Γ κ : Type} [Group G] [Group Γ] [Fintype κ] [DecidableEq κ]
@@ -126,7 +125,6 @@ end
 section
 open scoped Matrix Classical Topology
 open AutomorphyLiftingStatement UnitarySimilitudeShimura.Cl
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceFormula.SmallMatrixCongruences
 variable {l : ℕ} [Fact l.Prime] {ι : Ql l ≃+* ℂ} {G Γ κ κ' : Type} [Group G] [Group Γ] [Fintype κ] [DecidableEq κ]
@@ -266,8 +264,6 @@ end
 end
 section
 open scoped Matrix Classical Topology
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryTraceFormula.RationalDefiniteModel
 open UnitaryTraceFormula.SmallMatrixCongruences
@@ -346,7 +342,6 @@ end
 section
 open scoped Matrix Classical Topology
 open AutomorphyLiftingStatement UnitarySimilitudeShimura.Cl UnitaryTraceFormula.SmallMatrixCongruences
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Crystallinity.HeckeEigenvalueField₂
 variable {l : ℕ} [Fact l.Prime] {ι : Ql l ≃+* ℂ} {G Γ κ κ' : Type} [Group G] [Group Γ] [Fintype κ] [DecidableEq κ]

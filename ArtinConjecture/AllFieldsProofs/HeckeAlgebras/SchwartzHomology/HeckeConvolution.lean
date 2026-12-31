@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.HeckeAlgebras.SchwartzHomology.PlacesAbovePrime
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open scoped Pointwise TensorProduct Topology
 open NumberField
 noncomputable section

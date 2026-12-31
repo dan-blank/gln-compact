@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_Module_Grassmannian_exists_injective_and_bijective_of_span_eq_top
 
-set_option autoImplicit false
 
 open scoped TensorProduct
 open TensorProduct
@@ -70,10 +68,8 @@ theorem solution
   GrassmannianChartCover.cover g hg N
 end S_Module_Grassmannian_exists_injective_and_bijective_of_span_eq_top
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open scoped TensorProduct
 

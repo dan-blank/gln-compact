@@ -3,7 +3,6 @@ import AnabelianGeometry.CoveringTowers.Forms.Unimodular.Adams
 import AnabelianGeometry.CoveringTowers.Forms.Unimodular.Determinant
 import AnabelianGeometry.CoveringTowers.Forms.Unimodular.Kronecker
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower.Forms.Unimodular
 

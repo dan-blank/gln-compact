@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.PadicGroups.WhittakerPeriods.MirabolicSupport
 import ForMathlib.Compatibility.MemLp
 set_option autoImplicit false
-set_option linter.all false
 open NumberField IsDedekindDomain MeasureTheory Matrix Filter
 open scoped Classical
 noncomputable section

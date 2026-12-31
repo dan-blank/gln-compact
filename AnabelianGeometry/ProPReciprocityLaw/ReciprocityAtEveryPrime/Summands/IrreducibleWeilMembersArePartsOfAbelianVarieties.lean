@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.ReciprocityAtEveryPrime.WeilLayerSta
 import AnabelianGeometry.ProPReciprocityLaw.Eigenforms.AbelianSummands.MembersInTateModules
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.TateModule.Motives
 
-set_option autoImplicit false
 
 noncomputable section
 

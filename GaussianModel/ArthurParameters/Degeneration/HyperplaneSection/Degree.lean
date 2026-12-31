@@ -7,7 +7,6 @@ namespace ArthurParameters.Cut
 open RamanujanBound Variety Carrier Total Glue Covering
 open Test (twist)
 variable {k : Type} [Field k] {X Y W : Variety k} {Γ H : Type} [Group Γ] [AddCommGroup H] [Module ℂ H] {C : X.Covering Γ} {ρ : Representation ℂ Γ H}
-set_option linter.unusedSectionVars false
 
 theorem Hyper.exists_hom {D : Y.Covering Γ} {E : W.Covering Γ} (f : D.Hom C) (F : E.Hom C) (g : Map W Y) (e : f.toMap.comp g = F.toMap) :
     ∃ g' : E.Hom D, g'.toMap = g ∧ f.comp g' = F :=

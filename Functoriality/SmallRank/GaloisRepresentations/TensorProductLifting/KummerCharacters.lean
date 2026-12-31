@@ -8,8 +8,6 @@ open scoped Matrix Pointwise Classical Kronecker
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField Polynomial
 open AutomorphicRepresentationsGL (Cusp Fixes Hecke)
 
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace PolarisedDeformation
@@ -160,8 +158,6 @@ open scoped Matrix Pointwise Classical Kronecker
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField Polynomial
 open AutomorphicRepresentationsGL (Cusp Fixes Hecke)
 
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace PolarisedDeformation
@@ -259,8 +255,6 @@ open scoped Matrix Pointwise Classical Kronecker
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField Polynomial
 open AutomorphicRepresentationsGL (Cusp Fixes Hecke)
 
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace PolarisedDeformation
@@ -445,8 +439,6 @@ open scoped Matrix Pointwise Classical Kronecker
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField Polynomial
 open AutomorphicRepresentationsGL (Cusp Fixes Hecke)
 
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace PolarisedDeformation
@@ -574,8 +566,6 @@ open scoped Matrix Pointwise Classical Kronecker
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField Polynomial
 open AutomorphicRepresentationsGL (Cusp Fixes Hecke)
 
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace PolarisedDeformation
@@ -685,8 +675,6 @@ open scoped Matrix Pointwise Classical Kronecker
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField Polynomial
 open AutomorphicRepresentationsGL (Cusp Fixes Hecke)
 
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace PolarisedDeformation
@@ -923,8 +911,6 @@ open scoped Matrix Pointwise Classical Kronecker
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField Polynomial
 open AutomorphicRepresentationsGL (Cusp Fixes Hecke)
 
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace PolarisedDeformation
@@ -1070,8 +1056,6 @@ open scoped Matrix Pointwise Classical Kronecker
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField Polynomial
 open AutomorphicRepresentationsGL (Cusp Fixes Hecke)
 
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace PolarisedDeformation
@@ -1233,8 +1217,6 @@ open scoped Matrix Pointwise Classical Kronecker
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField Polynomial
 open AutomorphicRepresentationsGL (Cusp Fixes Hecke)
 
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace PolarisedDeformation
@@ -1351,8 +1333,6 @@ open scoped Matrix Pointwise Classical Kronecker
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField Polynomial
 open AutomorphicRepresentationsGL (Cusp Fixes Hecke)
 
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace PolarisedDeformation

@@ -7,7 +7,6 @@ import AbcConjecture.Foundations.Heights.ProductLaws.BoxLaw
 
 open Filter Topology Asymptotics MeasureTheory
 open scoped NNReal BigOperators
-set_option linter.unusedSectionVars false
 
 namespace AbcFoundations.Heights
 

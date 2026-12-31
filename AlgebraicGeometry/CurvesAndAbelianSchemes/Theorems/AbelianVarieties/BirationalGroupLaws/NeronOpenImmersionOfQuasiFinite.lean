@@ -2,10 +2,8 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobi
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Smooth.Reduced
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Smooth.StalkNormalDiscreteValuation
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.QuasiFinite.OpenImmersionOverNormal
-section
 namespace FermatProofs.NeronOpenImmersionOfQuasiFinite
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -15,7 +13,6 @@ universe u
 
 namespace QuasiFiniteShearOpenImmersion
 
-section Topology
 
 theorem dense_of_forall_dense_fibre {X Z : Type*} [TopologicalSpace X] (p : X → Z) (S : Set X)
     (h : ∀ z : Z, Dense ((Subtype.val : {x : X // p x = z} → X) ⁻¹' S)) : Dense S := by
@@ -46,7 +43,6 @@ theorem dense_of_forall_maximal_mem {X : Type*} [TopologicalSpace X] [QuasiSober
     exact hx'gen.eq hη
   exact ⟨η, hηo.mem_open hO ho, hW η hηmax⟩
 
-end Topology
 
 section Charts
 
@@ -780,10 +776,8 @@ theorem solution
 end
 end NeronOpenImmersionOfQuasiFinite
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 

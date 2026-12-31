@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.AutomorphicForms.RepresentativeIndependence.ExteriorMultiplication
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open Filter
 open scoped Topology Kronecker Matrix ContDiff
 open Matrix

@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.BoundaryValueDefs
 import ArtinConjecture.AllFields.EveryField.BlockStep.XiMeasureDefs
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.TruncatedTwistedDatum
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.BlockStep₂ ArtinAllFields.EF.Sh

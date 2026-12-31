@@ -1,7 +1,6 @@
 import ArtinConjecture.SolubleLayers.Algebra.Normality.Nagata
 import ArtinConjecture.SolubleLayers.Algebra.IwasawaAlgebra.Main
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 namespace ArtinAllFieldsProofs.CompleteLocalDomainArc
 open ArtinSoluble ArtinSoluble.CA IsLocalRing
 

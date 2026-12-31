@@ -12,7 +12,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.Cano
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.FunctionFields.SeparatingTranscendental
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.CanonicalLocalResidue
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.AlgebraicCurves.ResidueTheoremRationalFunctions
-section
 namespace FermatProofs.S_KaehlerDifferential_span_D_eq_top_of_transcendental
 
 noncomputable section
@@ -73,8 +72,6 @@ theorem _root_.KaehlerDifferential.span_D_eq_top_of_transcendental (K : Type*) [
 end
 end S_KaehlerDifferential_span_D_eq_top_of_transcendental
 end FermatProofs
-end
-section
 namespace FermatProofs.S_KaehlerDifferential_D_ne_zero_of_transcendental
 
 noncomputable section
@@ -100,15 +97,10 @@ theorem _root_.KaehlerDifferential.D_ne_zero_of_transcendental (K : Type*) [Fiel
 end
 end S_KaehlerDifferential_D_ne_zero_of_transcendental
 end FermatProofs
-end
-section
 namespace FermatProofs.S_AlgebraicCurve_hasCanonicalDivisor_of_isCurveOver
 
-set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 1600000
 set_option maxHeartbeats 6400000
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 open IsDedekindDomain
 namespace AlgebraicCurve
@@ -705,7 +697,6 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_hasCanonicalDivisor_of_isCurveOver
 
 noncomputable section
 
-set_option linter.unusedSectionVars false
 
 namespace AlgebraicCurve
 p2m_export "AlgebraicCurve" "HasPrincipalDivisors.exists_divisor Place.FiniteResidue.finite"
@@ -1264,7 +1255,6 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_hasCanonicalDivisor_of_isCurveOver
 end
 end S_AlgebraicCurve_hasCanonicalDivisor_of_isCurveOver
 end FermatProofs
-end
 section
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion
 attribute [-simp] AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.Divisor.pushforward_single AlgebraicCurve.Place.coe_restrictInclusion AlgebraicCurve.Place.mem_fiber AlgebraicCurve.Place.restrict_toValuationSubring AlgebraicCurve.Divisor.degree_pushforward AlgebraicCurve.Place.restrictResidueMap_residue AlgebraicCurve.Pic0.coe_pushforwardDegZeroHom AlgebraicCurve.Pic0.coe_pullbackDegZeroHom

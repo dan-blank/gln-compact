@@ -3,7 +3,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Descent.HodgeTate.Torelli
 import AnabelianGeometry.ProPReciprocityLaw.Descent.Rigid
 import AnabelianGeometry.ProPReciprocityLaw.Descent.Germs
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Descent

@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.CrystallineComparison.HeatE
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.HeckeTranslates.ThetaRecurrenceStatements
 import AbelianVarieties.PadicPeriodBound.SiegelFamilies.Endomorphisms.Immersion
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Two.SmallDisc

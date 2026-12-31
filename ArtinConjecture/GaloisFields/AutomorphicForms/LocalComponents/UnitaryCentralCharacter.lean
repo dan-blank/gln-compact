@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.AutomorphicForms.CentralCharacterLaws.SplitPlace
 import ArtinConjecture.GaloisFields.PadicGroups.CompactInduction.EllipticSupercuspidal
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField
 noncomputable section
 namespace ArtinGaloisProofs.CentralCharacterFromLocal

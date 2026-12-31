@@ -1,10 +1,8 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafDescent.EffectiveOverAffine
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafDescent.ModulesStackOpenCover
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafDescent.FullyFaithful
-section
 namespace FermatProofs.S_CategoryTheory_Pseudofunctor_DescentData_exists_iso_toDescentData_obj_of_isStackFor_of_forall_exists_iso_pullFunctor_obj
 
-set_option autoImplicit false
 
 universe t v' u' v u
 
@@ -844,7 +842,6 @@ theorem solution
   CategoryTheory.Pseudofunctor.DescentData.LocalEffectivity.exists_iso_toDescentData_obj F f P hP hP' u hS hZ hf D hD
 end S_CategoryTheory_Pseudofunctor_DescentData_exists_iso_toDescentData_obj_of_isStackFor_of_forall_exists_iso_pullFunctor_obj
 end FermatProofs
-end
 section
 
 universe t v' u' v u
@@ -872,11 +869,9 @@ theorem CategoryTheory.Pseudofunctor.DescentData.exists_iso_toDescentData_obj_of
     ∃ L : F.obj (.mk (op S)), (∀ i, P ((F.map (u i).op.toLoc).toFunctor.obj L)) ∧
       Nonempty ((F.toDescentData (fun _ : Unit => f)).obj L ≅ D) := by p2m_exact_reverting @_root_.FermatProofs.S_CategoryTheory_Pseudofunctor_DescentData_exists_iso_toDescentData_obj_of_isStackFor_of_forall_exists_iso_pullFunctor_obj.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_iso_toDescentData_of_isAffineHom_of_flat_of_surjective
 attribute [-simp] AlgebraicGeometry.tilde.functorCompPullbackSpecIso_app Algebra.DescentCofaces.i₁_apply Algebra.DescentCofaces.i₂_apply Algebra.DescentCofaces.c₁₂_tmul Algebra.DescentCofaces.c₂₃_tmul Algebra.DescentCofaces.c₁₃_tmul
 
-set_option autoImplicit false
 
 universe u
 
@@ -956,7 +951,6 @@ theorem solution
   exact ⟨L, isInvertible_of_forall_affineOpens L hL, e⟩
 end S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_iso_toDescentData_of_isAffineHom_of_flat_of_surjective
 end FermatProofs
-end
 section
 attribute [-simp] AlgebraicGeometry.tilde.functorCompPullbackSpecIso_app Algebra.DescentCofaces.i₁_apply Algebra.DescentCofaces.i₂_apply Algebra.DescentCofaces.c₁₂_tmul Algebra.DescentCofaces.c₂₃_tmul Algebra.DescentCofaces.c₁₃_tmul
 

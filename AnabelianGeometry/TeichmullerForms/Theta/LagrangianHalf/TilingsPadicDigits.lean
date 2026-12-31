@@ -1,6 +1,5 @@
 import AnabelianGeometry.TeichmullerForms.Theta.States.Basic
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Theta.Half

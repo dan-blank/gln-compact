@@ -2,7 +2,6 @@ import AnabelianGeometry.ReciprocityLaw.Complements.UniquenessMaps
 import AnabelianGeometry.ReciprocityLaw.Layers.FundamentalGroupComparison
 import AnabelianGeometry.ProPGrothendieckConjecture.ProSigmaHomConjecture.Main
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Complements
 open Uniqueness

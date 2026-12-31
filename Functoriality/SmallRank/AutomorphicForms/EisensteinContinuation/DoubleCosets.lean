@@ -1,6 +1,5 @@
 import Functoriality.SmallRank.Adeles.AdelicGroups.MatrixGroups
 open Matrix Module
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EisensteinContinuation.L
 open SymplecticTransfer AdelicSymplecticBasics

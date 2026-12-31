@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.Count.Members.Parts
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.Reduction.LocallyIrreducibleParts
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Dyadic.Summands
 

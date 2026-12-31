@@ -7,7 +7,6 @@ import Functoriality.Statements.AutomorphicForms.CuspidalRepresentations.Transfe
 section
 open NumberField IsDedekindDomain Complex Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace CompletedLFunctionTheory
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk Langlands GaloisRepresentationFacts
@@ -122,7 +121,6 @@ end
 section
 open NumberField IsDedekindDomain Complex Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace CompletedLFunctionTheory
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk Langlands GaloisRepresentationFacts
@@ -247,7 +245,6 @@ end
 section
 open NumberField IsDedekindDomain Complex Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace CompletedLFunctionTheory
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk Langlands GaloisRepresentationFacts

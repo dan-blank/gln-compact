@@ -4,8 +4,6 @@ import Functoriality.SmallRank.RealGroups.UnitaryDiscreteSeries.Basic
 section
 open Matrix Polynomial UnitaryWhittaker
 open scoped ComplexOrder
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace UnitaryBaseChange.IndefiniteUnitarySymmetricSpace
 variable {N : ℕ} (sg : Fin N → ℤˣ)
@@ -135,8 +133,6 @@ end
 section
 open Matrix UnitaryWhittaker Filter Topology
 open scoped Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace UnitaryBaseChange.IndefiniteUnitarySymmetricSpace
 variable {N : ℕ} (sg : Fin N → ℤˣ)

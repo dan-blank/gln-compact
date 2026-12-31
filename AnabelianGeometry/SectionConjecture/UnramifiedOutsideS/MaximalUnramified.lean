@@ -1,8 +1,6 @@
 import AnabelianGeometry.SectionConjecture.Statement.FundamentalGroups
 import AnabelianGeometry.SectionConjecture.UnramifiedOutsideS.Places
 
-set_option autoImplicit false
-set_option linter.style.haveILetI false
 
 noncomputable section
 namespace SectionsAndComplements.FunctionField₂

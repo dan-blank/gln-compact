@@ -3,7 +3,6 @@ import Mathlib.Topology.Algebra.ClopenNhdofOne
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import Mathlib.FieldTheory.Galois.Profinite
 
-set_option autoImplicit false
 
 open NumberField Function
 

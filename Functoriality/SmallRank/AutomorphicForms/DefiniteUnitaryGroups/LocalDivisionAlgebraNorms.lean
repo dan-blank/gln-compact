@@ -14,7 +14,6 @@ variable {k D : Type} [NontriviallyNormedField k] [IsUltrametricDist k] [ProperS
   (hρ : ∀ a, ρ.red (inc D a) = algebraMap F κ (r.red a))
   (H1 : ∀ x : D, ‖x‖ ≤ 1 → ∀ i, ‖(minpoly k x).coeff i‖ ≤ 1) {n : ℕ}
 
-set_option linter.unusedSectionVars false
 
 include hρ H1 in
 theorem exists_min' (hn : 0 < n) (u : closedUnitBallSubring₉ k) (a : κ) (hd : (minpoly F a).natDegree = n)

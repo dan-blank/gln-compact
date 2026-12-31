@@ -11,8 +11,6 @@ import Functoriality.SmallRank.LFunctions.RankinSelberg.Statements
 import Functoriality.SmallRank.TraceFormula.JacquetLanglandsSpectral.Statement
 open NumberField MeasureTheory Matrix Complex
 open scoped ComplexConjugate Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.RotationCasimirLemmas
 open AutomorphicRepresentationsGL hiding IsCusp

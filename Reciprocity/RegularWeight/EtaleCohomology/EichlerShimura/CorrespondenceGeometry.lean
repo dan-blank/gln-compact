@@ -5,8 +5,6 @@ import Reciprocity.RegularWeight.EtaleCohomology.EichlerShimura.RelativeFrobeniu
 section
 open CategoryTheory Limits AlgebraicGeometry EtaleCohomologyTheory IsLocalRing
 noncomputable section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 namespace EichlerShimuraIwahori
 namespace CorrespondenceClosedImmersion
 open NearbyCycles NearbyCycles.IntegralModel₂ MiddleDegreeVanishing ResidueFrobeniusLeg
@@ -75,8 +73,6 @@ end
 section
 open CategoryTheory Limits AlgebraicGeometry EtaleCohomologyTheory IsLocalRing
 noncomputable section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 namespace EichlerShimuraIwahori
 namespace FrobeniusLegTarget
 open NearbyCycles NearbyCycles.IntegralModel₂ MiddleDegreeVanishing ResidueFrobeniusLeg CorrespondenceClosedImmersion
@@ -123,8 +119,6 @@ end
 section
 open CategoryTheory Limits AlgebraicGeometry EtaleCohomologyTheory IsLocalRing
 noncomputable section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 namespace EichlerShimuraIwahori
 namespace FrobeniusArrowPoint
 open FrobeniusArrowDerived FrobeniusNatTransEtale FrobeniusArrowComposition
@@ -162,8 +156,6 @@ end
 section
 open CategoryTheory Limits AlgebraicGeometry EtaleCohomologyTheory IsLocalRing
 noncomputable section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 namespace EichlerShimuraIwahori
 namespace FrobeniusCorrespondenceArrows
 open NearbyCycles NearbyCycles.IntegralModel₂ MiddleDegreeVanishing ResidueFrobeniusLeg CorrespondenceClosedImmersion FrobeniusNatTransEtale
@@ -207,8 +199,6 @@ end
 section
 open CategoryTheory Limits AlgebraicGeometry EtaleCohomologyTheory IsLocalRing
 noncomputable section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 namespace EichlerShimuraIwahori
 namespace FrameHypotheses
 open NearbyCycles NearbyCycles.IntegralModel₂ MiddleDegreeVanishing ResidueFrobeniusLeg CorrespondenceClosedImmersion FrobeniusCorrespondenceArrows FramePrecomposition
@@ -263,8 +253,6 @@ end
 section
 open CategoryTheory Limits AlgebraicGeometry EtaleCohomologyTheory IsLocalRing
 noncomputable section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 namespace EichlerShimuraIwahori
 namespace FrobeniusCorrespondenceOperator
 open NearbyCycles NearbyCycles.IntegralModel₂ MiddleDegreeVanishing ResidueFrobeniusLeg CorrespondenceClosedImmersion FrobeniusNatTransEtale FrobeniusCorrespondenceArrows
@@ -314,8 +302,6 @@ end
 section
 open CategoryTheory Limits AlgebraicGeometry EtaleCohomologyTheory IsLocalRing
 noncomputable section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 namespace EichlerShimuraIwahori
 namespace CorrespondenceLegPoint
 open NearbyCycles NearbyCycles.IntegralModel₂ MiddleDegreeVanishing ResidueFrobeniusLeg CorrespondenceClosedImmersion FrobeniusNatTransEtale FrobeniusCorrespondenceArrows FrobeniusLegTarget FrobeniusArrowPoint FrameHypotheses
@@ -352,8 +338,6 @@ end
 section
 open CategoryTheory Limits AlgebraicGeometry EtaleCohomologyTheory IsLocalRing
 noncomputable section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 namespace EichlerShimuraIwahori
 namespace FrameCompatibilityAtPoint
 open NearbyCycles NearbyCycles.IntegralModel₂ MiddleDegreeVanishing ResidueFrobeniusLeg CorrespondenceClosedImmersion FrobeniusNatTransEtale FrobeniusCorrespondenceArrows FrobeniusCorrespondenceOperator FrobeniusLegTarget FrameHypotheses CorrespondenceLegPoint

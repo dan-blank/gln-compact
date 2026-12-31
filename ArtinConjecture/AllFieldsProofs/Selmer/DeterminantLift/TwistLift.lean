@@ -6,7 +6,6 @@ import ArtinConjecture.AllFieldsProofs.Selmer.DeterminantTwist.FreeComplementLif
 import ArtinConjecture.AllFieldsProofs.Selmer.DeterminantLift.ProductContinuity
 import ArtinConjecture.AllFieldsProofs.Selmer.DeterminantLift.ConstantSeriesContinuity
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.DeterminantCharacterLift
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.EveryFieldAutomorphy ArtinSoluble ArtinSoluble.L ArtinAllFields.Gal IsLocalRing ArtinAllFieldsProofs.EventuallyVersal

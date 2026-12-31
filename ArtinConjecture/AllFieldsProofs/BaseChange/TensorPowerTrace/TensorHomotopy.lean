@@ -2,7 +2,6 @@ import Mathlib
 import ArtinConjecture.AllFieldsProofs.BaseChange.TensorPowerTrace.TensorDefs
 
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 
@@ -72,7 +71,6 @@ def tensHomotopy (f g : ∀ i, X i ⟶ Y i) (i₀ : ι) (hfg : ∀ i, i ≠ i₀
 
 end Homotopy
 
-section Shift
 
 def tensShift (r : ℕ) (X : SimplicialObject (ModuleCat.{0} R)) :
     tens (fun _ : Fin (r + 1) => X) ⟶ tens (fun _ : Fin (r + 1) => X) where
@@ -104,6 +102,5 @@ theorem tensShift_naturality (r : ℕ) {X Y : SimplicialObject (ModuleCat.{0} R)
     ((tensShift r Y).app n).hom (((tensMap (fun _ => φ)).app n).hom (⨂ₜ[R] i, x i))
   rw [tensShift_app_tprod, tensMap_app_tprod, tensMap_app_tprod, tensShift_app_tprod]
 
-end Shift
 
 end ArtinAllFieldsProofs.DoldKanSimplicialTraces

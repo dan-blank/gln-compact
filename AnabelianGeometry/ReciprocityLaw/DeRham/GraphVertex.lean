@@ -2,7 +2,6 @@ import AnabelianGeometry.ReciprocityLaw.DeRham.GraphVertexHomology
 import AnabelianGeometry.ReciprocityLaw.HodgeTateWeights.CurvePlace
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.CurveGroupPresentation.SurfaceGroupStructure.CanonicalGeneratorsModels
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.DeRham.Graph

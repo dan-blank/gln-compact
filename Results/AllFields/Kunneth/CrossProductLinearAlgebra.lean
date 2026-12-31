@@ -1,6 +1,5 @@
 import Results.AllFields.Kunneth.PerfectPairings
 
-set_option autoImplicit false
 
 open TensorProduct
 

@@ -3,7 +3,6 @@ import Functoriality.SmallRank.Adeles.DivisionAlgebra.ArchimedeanData
 open scoped NumberField TensorProduct Topology Pointwise DefiniteUnitaryGroup
 open MeasureTheory Filter Polynomial
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace SimpleTraceFormula.JacquetLanglandsGeometricSide
 theorem cover {H : Type} [Group H] [TopologicalSpace H] [MeasurableSpace H] [LG H] (Γ : Subgroup H)
     (fin : ∀ Q : Set H, IsCompact Q → (Q ∩ Γ : Set H).Finite) {D Q₀ : Set H} (DQ : D ⊆ Q₀) (cQ : IsCompact Q₀)

@@ -22,7 +22,6 @@ noncomputable def fixingAlgEquivHom (S : W4Base p Cp G) (H : Subgroup G) :
     show ((σ : G) * τ) • x = (σ : G) • ((τ : G) • x)
     exact mul_smul _ _ _
 
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in

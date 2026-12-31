@@ -31,7 +31,6 @@ import Functoriality.SmallRank.PadicGroups.QuasiSplitUnitaryGroups.Topology
 import Reciprocity.RegularWeight.GaloisRepresentations.Oddness.AutomorphicHypotheses
 section
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity
 namespace DeterminantSign
@@ -113,7 +112,6 @@ end
 section
 open scoped NumberField Classical
 open NumberField DworkFamily.St
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity
 namespace DeterminantSign
@@ -171,7 +169,6 @@ end
 section
 open scoped NumberField Classical
 open NumberField DworkFamily.St
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity
 namespace DeterminantSign
@@ -246,7 +243,6 @@ end
 section
 open scoped NumberField Classical
 open NumberField DworkFamily.St
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity
 namespace DeterminantSign
@@ -283,7 +279,6 @@ end
 section
 open scoped NumberField
 open NumberField
-set_option linter.style.haveILetI false
 noncomputable section
 namespace RegularReciprocity
 namespace NilpotentOfCharpoly
@@ -314,7 +309,6 @@ end
 section
 open scoped NumberField Classical
 open NumberField Filter Topology
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity
 namespace NilpotentOfCharpoly
@@ -389,7 +383,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open AdelicSymplecticBasics (Pl)
 open UnitaryLift (cP)
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity
 namespace NilpotentOfCharpoly
@@ -422,7 +415,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open AdelicSymplecticBasics (Pl)
 open UnitaryLift (cP)
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity
 namespace NilpotentOfCharpoly
@@ -472,7 +464,6 @@ end
 section
 open scoped NumberField Classical Matrix
 open NumberField DworkFamily.St
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity
 open St
@@ -584,7 +575,6 @@ end
 section
 open scoped NumberField Classical
 open NumberField
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity
 namespace DeterminantSign
@@ -684,7 +674,6 @@ end
 section
 open scoped NumberField
 open NumberField DworkFamily.St
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity
 open St
@@ -699,8 +688,6 @@ end RegularReciprocity
 
 end
 end
-section
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity
 namespace NilpotentOfCharpoly
@@ -710,11 +697,8 @@ end NilpotentOfCharpoly
 theorem LocalGlobal₂.iwahoriLocalGlobalSemisimple_of (h : WeightedShifting.IwahoriCuspGaloisRepresentation) : LocalGlobal₂.IwahoriLocalGlobalSemisimple := NilpotentOfCharpoly.iwahoriLocalGlobalSemisimple_core basic UnitaryTraceFormula.pLC NilpotentOfCharpoly.decLe NilpotentOfCharpoly.ccP h
 end RegularReciprocity
 end
-end
-section
 namespace RegularReciprocity.AutomorphicGaloisRepresentations
 
 theorem oG : SignApproximation.AttachedIrreducibleRep := oddGaloisRep_of w0Laws
 
 end RegularReciprocity.AutomorphicGaloisRepresentations
-end

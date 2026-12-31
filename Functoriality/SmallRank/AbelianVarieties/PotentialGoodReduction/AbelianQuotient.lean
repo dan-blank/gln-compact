@@ -4,8 +4,6 @@ import Functoriality.SmallRank.AbelianVarieties.AbelianSchemes.GoodReduction
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.MultiplicationMap.JacobianDivisibilityOfPoints
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 noncomputable section
 namespace Crystallinity
@@ -121,8 +119,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 noncomputable section
 namespace Crystallinity

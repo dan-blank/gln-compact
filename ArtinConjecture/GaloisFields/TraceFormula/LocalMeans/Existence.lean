@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.TraceFormula.LocalMeans.Statement
 import ArtinConjecture.GaloisFields.Statements.LocalKernels.BoundedLocalFactor
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField MeasureTheory
 open scoped Classical
 noncomputable section

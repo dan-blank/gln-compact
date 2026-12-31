@@ -2,7 +2,6 @@ import AnabelianGeometry.SectionConjecture.RiemannRoch.FromHypotheses
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.FunctionFields.CurveOfAlgebraicallyClosed
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RiemannRoch.AlgebraicallyClosed
 
-set_option autoImplicit false
 
 namespace SectionsAndComplements.FunctionField₂.RiemannRochCurve
 

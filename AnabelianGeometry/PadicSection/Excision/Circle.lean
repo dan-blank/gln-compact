@@ -1,7 +1,6 @@
 import AnabelianGeometry.PadicSection.Excision.Berkovich
 import AnabelianGeometry.PadicSection.Excision.MayerVietoris
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.PadicSection.Excision

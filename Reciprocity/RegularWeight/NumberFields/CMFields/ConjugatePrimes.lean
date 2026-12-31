@@ -45,7 +45,6 @@ open ChangeOfWeight Classicality Filter NumberField IsLocalRing CharactersWithLo
 open IwahoriModel (Rank)
 open scoped Classical Pointwise
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace ReciprocityAssembly.A.BlockSequenceApproximation
 open ReciprocityAssembly.A.PatchedPointBlock
@@ -131,7 +130,6 @@ open ChangeOfWeight Classicality Filter NumberField IsLocalRing CharactersWithLo
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace ReciprocityAssembly.A.FrobeniusSequence
 open ReciprocityAssembly.A.PatchedPointBlock ReciprocityAssembly.A.PatchedBlockUnramified
@@ -211,7 +209,6 @@ open ChangeOfWeight Classicality Filter NumberField IsLocalRing CharactersWithLo
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace ReciprocityAssembly.A.DeterminantSequence
 open ReciprocityAssembly.A.PatchedPointBlock ReciprocityAssembly.A.PatchedBlockUnramified
@@ -419,7 +416,6 @@ open ChangeOfWeight Classicality Filter NumberField IsLocalRing CharactersWithLo
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace ReciprocityAssembly.A
 

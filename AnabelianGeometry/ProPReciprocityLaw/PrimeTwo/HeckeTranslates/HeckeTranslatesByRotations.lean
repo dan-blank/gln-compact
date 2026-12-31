@@ -9,7 +9,6 @@ import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.HeckeTranslates.ReturnOfTra
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.HeckeTranslates.UnitaryEndomorphisms
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.Reduction.ConjugatesAndProducts
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Two.Hecke
 

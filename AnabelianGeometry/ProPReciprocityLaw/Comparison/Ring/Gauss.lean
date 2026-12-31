@@ -1,6 +1,5 @@
 import AnabelianGeometry.ProPReciprocityLaw.Comparison.Ring.Infinitesimal
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Comparison.BMax.LocalData

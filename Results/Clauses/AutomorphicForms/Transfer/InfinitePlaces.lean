@@ -4,7 +4,6 @@ import Reciprocity.LocalLanglands.Consequences.BaseChange
 import Reciprocity.LocalLanglands.Archimedean.GammaFactors
 import Reciprocity.LocalLanglands.WeilGroups.LocalMaps
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Complex

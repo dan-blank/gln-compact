@@ -4,7 +4,6 @@ import ArtinConjecture.AllFields.EveryField.MainConjecture.MeasureSystem
 import ArtinConjecture.AllFieldsProofs.EveryField.TwistDerivativesAtP.IntegralLeibnizRule
 import ArtinConjecture.AllFieldsProofs.EveryField.TwistDerivativesAtP.DeterminantVanishing
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.KuranishiAtP
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.LocalAtP ArtinSoluble ArtinSoluble.CA Gal RankInduction₂ Filter IsLocalRing

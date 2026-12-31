@@ -5,8 +5,6 @@ import Functoriality.SmallRank.Adeles.ReductionTheory.ProductFormulaRings
 import Functoriality.SmallRank.Adeles.AdelicGroups.CompactQuotient
 section
 open NumberField Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker
 open SymplecticTransfer UnitaryLift
@@ -174,8 +172,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology
 open scoped ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.Hh
 open UnitaryLift
@@ -408,8 +404,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology
 open scoped ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.Hh
 open UnitaryLift SymplecticTransfer.GodementMeasure
@@ -538,8 +532,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology
 open scoped ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.Hh
 open UnitaryLift SymplecticTransfer.GodementMeasure
@@ -656,8 +648,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology
 open scoped ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.Hh
 open UnitaryLift SymplecticTransfer.GodementMeasure
@@ -787,8 +777,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker
 open UnitaryLift Hh

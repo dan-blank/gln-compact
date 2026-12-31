@@ -2,7 +2,6 @@ import Results.AllFields.ProperMotives.Defs
 import Results.Clauses.EtaleCohomology.SmoothProper.EulerCharacteristicSteps
 import Results.Clauses.EtaleCohomology.SmoothProper.EulerCharacteristic
 
-set_option autoImplicit false
 
 noncomputable section
 

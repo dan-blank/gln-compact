@@ -5,7 +5,6 @@ import Functoriality.SmallRank.EtaleCohomology.CupProduct.TensorProduct
 import Functoriality.SmallRank.EtaleCohomology.ProperBaseChange.AffineSpace
 import Functoriality.SmallRank.EtaleCohomology.Foundations.ArrowCalculus
 
-set_option autoImplicit false
 
 noncomputable section
 

@@ -20,7 +20,6 @@ end
 section
 open scoped NumberField Classical Topology Pointwise
 open WeierstrassCurve CharactersWithLocalConditions AutomorphyLiftingStatement NumberField IsDedekindDomain EllipticTateModule WeilDeligneTheory WeilDeligneTheory.F WeilDeligneTheory.R Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields.ResidualCharacterComparison
 variable {l : ℕ} [Fact l.Prime] {k : Fld} [NumberField k]
@@ -83,7 +82,6 @@ end
 section
 open scoped NumberField Classical Topology Pointwise
 open WeierstrassCurve CharactersWithLocalConditions AutomorphyLiftingStatement NumberField IsDedekindDomain EllipticTateModule WeilDeligneTheory WeilDeligneTheory.F WeilDeligneTheory.R Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields.ResidualCharacterComparison
 variable {l : ℕ} [Fact l.Prime] {k : Fld} [NumberField k]
@@ -170,7 +168,6 @@ end
 section
 open scoped NumberField Classical Topology Pointwise
 open WeierstrassCurve CharactersWithLocalConditions AutomorphyLiftingStatement NumberField IsDedekindDomain EllipticTateModule WeilDeligneTheory WeilDeligneTheory.F WeilDeligneTheory.R Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields.ResidualCharacterComparison
 variable {l : ℕ} [Fact l.Prime] {k : Fld} [NumberField k]
@@ -274,7 +271,6 @@ end
 section
 open scoped NumberField Classical Topology Pointwise
 open WeierstrassCurve CharactersWithLocalConditions AutomorphyLiftingStatement NumberField IsDedekindDomain EllipticTateModule WeilDeligneTheory WeilDeligneTheory.F WeilDeligneTheory.R Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields.ResidualCharacterComparison
 variable {l : ℕ} [Fact l.Prime] {k : Fld} [NumberField k]
@@ -396,7 +392,6 @@ end
 section
 open scoped NumberField Classical Topology Pointwise
 open WeierstrassCurve CharactersWithLocalConditions AutomorphyLiftingStatement NumberField IsDedekindDomain EllipticTateModule WeilDeligneTheory WeilDeligneTheory.F WeilDeligneTheory.R Filter ModularityOverCMFields.ResidualCharacterComparison
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields.ResidualCharacterComparison
 lemma residueCharacter_eq_one {l : ℕ} [Fact l.Prime] {M : Type} [Group M] {f : M →* (Ql l)ˣ} {hf : ∀ a, ‖(f a : Ql l)‖ = 1} {a : M}

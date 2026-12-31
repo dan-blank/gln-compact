@@ -8,7 +8,6 @@ noncomputable section
 namespace ArtinGaloisProofs.A6Flat
 open ArtinGalois.AW ArtinGalois.AW.Places ArtinGalois.AW.TowerWithFamilies ArtinGalois.A6 ArtinGalois.LabelledConfigurationBounds ArtinGalois.A9 ArtinGalois.HankelTransformContinuation
 
-set_option linter.unusedSectionVars false
 
 theorem fam_int {P : Places} {U : Type} [MeasurableSpace U] {m : Measure U} {G : U → ℂ} {a : U → P.P → ℂ} {L : ℝ}
     (hF : ArtinGalois.CoefficientwiseIntegralClaims.Fam m G a L) (μ : P.P →₀ ℕ) : Integrable (fun t => G t * mono (a t) μ) m := by

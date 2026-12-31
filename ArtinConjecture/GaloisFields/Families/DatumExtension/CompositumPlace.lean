@@ -1,7 +1,5 @@
 import ArtinConjecture.GaloisFields.Families.DatumExtension.SplitCompletely
 set_option autoImplicit false
-set_option linter.style.haveILetI false
-set_option linter.unusedSectionVars false
 open NumberField IsDedekindDomain
 open scoped Pointwise
 noncomputable section

@@ -1,7 +1,6 @@
 import Results.Clauses.AutomorphicForms.MaassForms.EigenvaluesAndCoefficients
 import Results.Clauses.AutomorphicForms.MaassForms.AdelicEigenforms
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Complex Polynomial

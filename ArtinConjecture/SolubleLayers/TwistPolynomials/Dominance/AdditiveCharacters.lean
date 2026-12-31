@@ -6,7 +6,6 @@ import ArtinConjecture.SolubleLayers.FittingIdeals.BasicData
 noncomputable section
 namespace ArtinSoluble.G.CharacterDominance
 open R
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [Fact p.Prime] {D : Setting p} {L L' : LimitField p} {σ : Type} {v x : Place p} {S S' W Q F : Set (Place p)} {g h : 𝔾 p}
   {a : 𝔾 p → ℤ_[p]}
 

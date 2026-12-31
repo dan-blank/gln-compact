@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.Heights.WellRoundedCells.ProperDiscontinuity
 import ArtinConjecture.GaloisFields.AutomorphicForms.DeRhamCutoff.Exponential
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 noncomputable section
 open NumberField Matrix Filter IsDedekindDomain
 open scoped Classical

@@ -11,7 +11,6 @@ open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField IsDede
 open UnitaryLift (cP)
 open scoped Pointwise
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 
 namespace LocalGlobalTorsion.T.UnramifiedGluing
 variable {F : Fld} [NumberField F] [IsCMField F]
@@ -161,8 +160,6 @@ open LocalGlobalTorsion LocalGlobalTorsion.AdmissibleCharacterExistence
 
 noncomputable section
 namespace LocalGlobalTorsion.UnramifiedAdmissibleExistence
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 variable {l : ℕ} [Fact l.Prime] {E E' : Cf l} {F : Fld} [NumberField F] [IsCMField F] {D : PGL2HeckeData F E}
 
 theorem res_of {ι : Ql l ≃+* ℂ} {ρb : Rep 2 (kl l)} {ab : Pl F → kl l} {c : Pc D E'} {w₀ : Pl F} {X : Finset (Pl F)}
@@ -244,7 +241,6 @@ end
 section
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing
 open scoped Matrix Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalGlobalTorsion.T.UnramifiedUntwistWeights
 variable {l : ℕ} [Fact l.Prime]

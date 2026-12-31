@@ -13,8 +13,6 @@ import Functoriality.SmallRank.AutomorphicForms.RamanujanSelbergGL2.StatementCom
 section
 open Matrix Complex NumberField Filter Topology
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.KFiniteVectors₂
 open AutomorphicRepresentationsGL (Cusp jR lieDerivativeAlong matrixExpGL IsRightTranslationFinite StandardMaximalCompactAdelic IsGKModuleMap SmoothG RP GA)
@@ -151,8 +149,6 @@ section
 open Matrix Complex NumberField Filter Topology
 open scoped Classical
 open NumberField.InfinitePlace.Completion
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.KFiniteVectors₂
 open AutomorphicRepresentationsGL (Cusp jR lieDerivativeAlong matrixExpGL IsRightTranslationFinite StandardMaximalCompactAdelic IsGKModuleMap SmoothG RP GA)
@@ -411,8 +407,6 @@ end
 section
 open Matrix Complex NumberField
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.KFiniteVectors₂
 open AutomorphicRepresentationsGL (Cusp jR GA RP)

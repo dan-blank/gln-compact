@@ -1,7 +1,6 @@
 import Motives.AbelianVarieties.ClassicalResults.ModuliSpaces.HermitianDomain.ClassicalThetaSeries
 import Motives.AbelianVarieties.ClassicalResults.ModuliSpaces.SiegelFamily.ThetaTransformationLemmas
 
-set_option autoImplicit false
 
 noncomputable section
 namespace AbelianMotives.ClassicalResults₂.HalfTwist₂

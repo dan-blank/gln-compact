@@ -26,7 +26,6 @@ section
 open scoped Matrix Classical Pointwise NumberField
 open CharactersWithLocalConditions AutomorphyLiftingStatement SymmetricPowerDeduction.Loc WeilDeligneTheory
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicRepresentationsGL.CM
 variable {k k' : Fld} [NumberField k] [NumberField k'] {s : G} {σ : k' ≃+* k'} {η : Hecke k} {n m : ℕ}
@@ -146,7 +145,6 @@ section
 open scoped Matrix Classical Pointwise NumberField
 open CharactersWithLocalConditions AutomorphyLiftingStatement SymmetricPowerDeduction.Loc WeilDeligneTheory NumberField
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicRepresentationsGL.CM
 variable {k k' : Fld} [NumberField k] [NumberField k'] {s : G} {σ : k' ≃+* k'} {η : Hecke k} {n m : ℕ}
@@ -242,7 +240,6 @@ section
 open scoped Matrix Classical Pointwise NumberField
 open CharactersWithLocalConditions AutomorphyLiftingStatement SymmetricPowerDeduction.Loc WeilDeligneTheory NumberField SymmetricPowerDeduction.AutomorphicData
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicRepresentationsGL
 namespace CM

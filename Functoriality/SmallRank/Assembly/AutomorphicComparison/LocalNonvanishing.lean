@@ -6,7 +6,6 @@ import Functoriality.SmallRank.AutomorphicForms.SymmetricPowerDeduction.Padding
 section
 open NumberField Matrix
 open scoped TensorProduct
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicComparison
 open SymmetricPowerDeduction SymmetricPowerDeduction.Loc SymmetricPowerDeduction.AutomorphicData

@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.RankInduction.AutomorphicCount.Count.Defs
 import ArtinConjecture.GaloisFields.AutomorphicForms.GeneralLinearCount.ConjugatePlaceMultiplicity
 import ArtinConjecture.GaloisFields.AutomorphicForms.CongruentFormsLowerBound.Main
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 set_option maxHeartbeats 800000
 noncomputable section
 namespace ArtinAllFieldsProofs.CountingFamily

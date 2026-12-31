@@ -7,7 +7,6 @@ import Functoriality.SmallRank.LFunctions.EulerProducts.FinitePart
 import Functoriality.SmallRank.LFunctions.RankinSelberg.FunctionalEquation
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.GodementJacquetArchimedean
 open AutomorphicRepresentationsGL SymplecticTransfer RankinSelbergTheory.SphericalWhittaker RankinSelbergTheory.E5 RankinSelbergTheory.LocalMatrixFourier

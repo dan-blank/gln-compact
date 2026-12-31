@@ -10,7 +10,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 def Cg (p : ℕ) [Fact p.Prime] (K : ℕ) (x y : Ql p) : Prop := ‖x - y‖ ≤ ‖(p : Ql p)‖ ^ K
@@ -70,7 +69,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 section defs
@@ -249,7 +247,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace BlockTraceLimitStatements
@@ -296,7 +293,6 @@ section
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 def LosUniformVanishing : Prop := ∀ (p : ℕ) [Fact p.Prime] (U : Ultrafilter ℕ) [(ultrafilterNullIdeal p U).IsPrime], (U : Filter ℕ) ≤ Filter.cofinite →
@@ -322,7 +318,6 @@ open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open WeightedShifting.BlockTraceLimitStatements
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 structure SeqPt {p : ℕ} [Fact p.Prime] (U : Ultrafilter ℕ) [(ultrafilterNullIdeal p U).IsPrime] {E : Cf p} {ι : ℕ → Type} (P : ∀ n, ι n → Prop)
@@ -369,7 +364,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace MatricesFromTraceStatements
@@ -402,7 +396,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 def MCg {A : Type} [CommRing A] {m : ℕ} (π : A) (X Y : Matrix (Fin m) (Fin m) A) : Prop := ∀ i j, π ∣ X i j - Y i j
@@ -442,7 +435,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 def SymmetricBoundaryPoint : Prop := ∀ (m B : ℕ) (F : Fld) [NumberField F] [IsCMField F] (p : ℕ) [Fact p.Prime] (ι : Ql p ≃+* ℂ) (E₀ : Fld)
@@ -482,7 +474,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace BoundaryFaceLevel
@@ -565,7 +556,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace SatakeDivisibilityStatements
@@ -597,7 +587,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace FaceAnnihilationBlock
@@ -647,7 +636,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace LeviSatakeGenericElements
@@ -697,7 +685,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace FaceAnnihilatorMembership
@@ -790,7 +777,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace FaceVariableSupport
@@ -907,7 +893,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace PrimePowerAnnihilation
@@ -943,7 +928,6 @@ section
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace TruncationZeroCriterion
@@ -1008,7 +992,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace GaloisTraceStatements
@@ -1120,7 +1103,6 @@ section
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace CongruenceTwistCharacter
@@ -1159,7 +1141,6 @@ section
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace MatrixReductionTrace
@@ -1285,7 +1266,6 @@ section
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace ReductionTraceMap
@@ -1347,7 +1327,6 @@ section
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 open ReductionTraceMap in
@@ -1383,9 +1362,7 @@ theorem charpolyFromTracesOfNewton_holds : GaloisTraceStatements.CharpolyFromTra
 end WeightedShifting
 end
 end
-section
 namespace WeightedShifting
 theorem lGp_of (hg : GaloisTraceStatements.Glue) (ht : GaloisTraceStatements.GalTOf) : LocalGlobalPointOfInputs :=
   GaloisTraceStatements.lGp_of_sub hg ht recAOf_holds charpolyFromTracesOfNewton_holds cmpTr_holds
 end WeightedShifting
-end

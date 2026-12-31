@@ -4,8 +4,6 @@ import Functoriality.SmallRank.PadicGroups.TransportOfStructure.TwistsAndDuals
 import Functoriality.SmallRank.AutomorphicForms.QuadraticInduction.CharacterLPolynomials
 open NumberField Filter Matrix
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace BaseChangeAndInduction.ConjugateUnramifiedTwist

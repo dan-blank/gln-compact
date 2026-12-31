@@ -1,7 +1,6 @@
 import GaussianModel.Varieties.Fibre.LargePlace.ExactDirectImage
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace GaussianVarieties.Fibre
 open Filter Module RamanujanBound RamanujanBound.Variety Function Finset GaussianCohomology GaussianFoundations.Laurent Jets

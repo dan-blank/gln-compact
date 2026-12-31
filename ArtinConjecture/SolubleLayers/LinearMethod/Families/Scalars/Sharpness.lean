@@ -8,7 +8,6 @@ namespace ArtinSoluble.L.Fam.Scal
 open Filter Topology Ultra
 open Loc (integerWeights)
 open scoped Nat
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [hp : Fact p.Prime]
 
 theorem exists_ball {G : Type} [CommGroup G] [TopologicalSpace G] [IsFiniteZpModule p G] {δ : ℕ → Chars G ℂ_[p]} {δ₀ : Chars G ℂ_[p]}

@@ -78,7 +78,6 @@ theorem sel : TaylorWilesStatements.SelmerChebotarevTamePrimes := by
 end FramedDeformation.GreenbergWiles₄.TaylorWilesSubstatementProofs
 end
 end
-section
 
 namespace FramedDeformation
 
@@ -87,8 +86,6 @@ theorem existsTaylorWilesPrimes_holds : FramedDeformation.T.ExistsTaylorWilesPri
 
 end FramedDeformation
 
-end
-section
 
 namespace FramedDeformation
 open GreenbergWiles₄
@@ -104,4 +101,3 @@ theorem poitouTateModPrimePow_holds : T.PoitouTateModPrimePow :=
 
 end FramedDeformation
 
-end

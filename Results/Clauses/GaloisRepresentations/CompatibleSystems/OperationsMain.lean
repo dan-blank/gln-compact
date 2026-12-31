@@ -1,6 +1,5 @@
 import Results.Clauses.GaloisRepresentations.CompatibleSystems.OperationsOfReciprocity
 import Results.Clauses.AutomorphicForms.IsobaricReciprocity.Main
 
-set_option autoImplicit false
 
 theorem MainClauses.ArithmeticGeometry.operations : MainClauses.ArithmeticGeometry.Operations := MainClauses.ArithmeticGeometry.System.operations_of MainClauses.ArithmeticGeometry.isobaricReciprocity

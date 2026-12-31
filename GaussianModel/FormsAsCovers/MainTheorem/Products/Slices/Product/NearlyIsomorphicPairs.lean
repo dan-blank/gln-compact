@@ -99,7 +99,6 @@ theorem test_near (a : 𝒟.Def g I) (b : 𝒟.Def g J) (near : OnGrid q fun o =
   (a.under b s.wide one near).bound_mul (cost_errorConstant_mul_nonneg bounds) ((a.tendsto_test_limUnder bounds).sub (b.tendsto_test_limUnder bounds)).abs ((a.flaws _).add (b.flaws _)) fun _ =>
     (bounds.near ..).trans (mul_le_mul_of_nonneg_left (add_le_add le_rfl (apart_le_far ..)) (cost_errorConstant_mul_nonneg bounds))
 
-set_option linter.unusedSectionVars false in
 theorem test_module (h : 𝒟.Def g I) (Z : W.Sub) : letI w := grid q 1 1 1
     |I.test τ q g - test τ w g Z| ≤ F.cost (grid q 1 1 1) * A * (I.spanIrregularity q g + quotientIrregularity w g Z + ∑ o ∈ F.wideBox w, gap (g + o) (𝒟.span o I) ↓Z) :=
   have a := trend h s.fine

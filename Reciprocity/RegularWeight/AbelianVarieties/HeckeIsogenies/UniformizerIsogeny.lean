@@ -8,9 +8,6 @@ import Reciprocity.RegularWeight.AbelianVarieties.HeckeIsogenies.IsogenyPoints
 import Functoriality.SmallRank.AbelianVarieties.AbelianSchemes.UnramifiedAlgebraPoints
 import Functoriality.SmallRank.Assembly.UnitaryShimuraVariety.HeckeMapsAndModels
 import Reciprocity.RegularWeight.ModuliSpaces.IwahoriModel.FrobeniusCosetAdjustment
-section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.CentralMultiplierArithmetic
 open UnitaryShimuraModels UnitaryShimuraModels.LocalAnnihilatorLattice UnitaryShimuraModels.HeckeRelationCalculus NumberField IsDedekindDomain IwahoriModel.IwahoriLevelModel₂.TorsionValuationIsogeny
@@ -67,10 +64,6 @@ theorem core_gen (l : Loc D w) (A : D.V →+ D.V) (hAz : ∀ (z : D.Z) (v : D.V)
 
 end NonPolarizableAndCovers.CentralMultiplierArithmetic
 end
-end
-section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.CentralMultiplierArithmetic
 open UnitaryShimuraModels UnitaryShimuraModels.LocalAnnihilatorLattice UnitaryShimuraModels.HeckeRelationCalculus NumberField IsDedekindDomain IwahoriModel.IwahoriLevelModel₂.TorsionValuationIsogeny
@@ -159,7 +152,6 @@ theorem arithPi_holds : NonPolarizableAndCovers.ArithPi := by
     exact hz0Λ v hv
 
 end NonPolarizableAndCovers
-end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
@@ -318,7 +310,6 @@ end NonPolarizableAndCovers
 end
 end
 section
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency.types false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup NumberField IsDedekindDomain
 noncomputable section
@@ -401,8 +392,6 @@ end NonPolarizableAndCovers
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup NumberField IsDedekindDomain Matrix

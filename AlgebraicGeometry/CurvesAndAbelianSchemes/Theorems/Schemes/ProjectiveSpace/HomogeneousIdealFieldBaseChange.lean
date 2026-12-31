@@ -5,11 +5,8 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpac
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.ModuliSpaces.HilbertFunctor.UniformCover
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ClosedImmersions.DualNumberCriterion
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.AwaySectionRestriction
-section
 namespace FermatProofs.S_AlgebraicGeometry_ProjSpace_mem_map_iff_forall_app_awayToSection_eq_zero_of_baseChange_field
 
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
 
 universe u
 
@@ -393,4 +390,3 @@ theorem _root_.AlgebraicGeometry.ProjSpace.mem_map_iff_forall_app_awayToSection_
     exact h2 u
 end S_AlgebraicGeometry_ProjSpace_mem_map_iff_forall_app_awayToSection_eq_zero_of_baseChange_field
 end FermatProofs
-end

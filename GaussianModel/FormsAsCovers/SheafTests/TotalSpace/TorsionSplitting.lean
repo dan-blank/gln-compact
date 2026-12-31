@@ -18,7 +18,6 @@ variable {G B S : Type} [AddCommGroup G] [DecidableEq G] [Ring B] [SetLike S B] 
   {r : ℕ} {𝔸 : Axes 𝒜 r} [Module ℝ G] {R : Type} [Ring R] [BigLength R] {y w : Form 𝒜} {X : 𝔸.Large R} {E : Big 𝔸 R}
 
 namespace Big
-set_option linter.unusedSectionVars false
 
 def Has (Q : 𝔸.Large R → Prop) (E : Big 𝔸 R) : Prop := ∀ X, mk X = E → Q X
 

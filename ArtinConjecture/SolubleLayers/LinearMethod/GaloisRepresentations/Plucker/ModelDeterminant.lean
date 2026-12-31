@@ -1,7 +1,6 @@
 import ArtinConjecture.SolubleLayers.LinearMethod.GaloisRepresentations.GaloisForms.Defs
 import ArtinConjecture.SolubleLayers.SelmerGroups.Lines.GaloisNumbers
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinSoluble.L.Rep.PluckerModels
 open Matrix Lines
 variable {p : ℕ} [Fact p.Prime] {K : LimitField p} {A R N ν ι κ m n m' n' : Type} [CommRing A] [CommRing R] [Algebra A R]

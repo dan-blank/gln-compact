@@ -2,7 +2,6 @@ import Mathlib
 import ForMathlib.Compatibility.MemLp
 import ArtinConjecture.AllFields.EveryField.BlockStep.LetterPolynomialDefs
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.TraitOperators
 open ArtinAllFields.EF.BlockStep₂

@@ -8,7 +8,6 @@ import ArtinConjecture.AllFieldsProofs.BlockStep.LimitCore.Lemmas
 import ArtinConjecture.AllFieldsProofs.BlockStep.LimitCore.KummerLetterCombination
 import ArtinConjecture.AllFieldsProofs.BlockStep.LimitCore.LimitOperator
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.ClassFunctionLimit
 open ArtinAllFields CategoryTheory _root_.ArtinAllFields.Cx ArtinAllFields.EF.Sh ArtinAllFields.EF.BlockStep₂ IsLocalRing

@@ -4,7 +4,6 @@ import Functoriality.SmallRank.LieTheory.WignerLemma.Statement
 import Functoriality.SmallRank.AutomorphicForms.Definitions.ArchimedeanPlaces
 section
 open Matrix Finset
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.Wt
 def SatisfiesGlRelations {ι A : Type} [Ring A] [DecidableEq ι] (E : Matrix ι ι A) : Prop := ∀ x y a b,
@@ -94,7 +93,6 @@ end
 end
 section
 open Matrix Complex
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.Wt
 variable {ι A : Type} [Fintype ι] [DecidableEq ι] [Ring A] [Algebra ℂ A] (D : Matrix ι ι ℂ →ₗ[ℝ] A)
@@ -190,7 +188,6 @@ end
 end
 section
 open Matrix Complex
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.Wt
 variable {ι A : Type} [Fintype ι] [DecidableEq ι] [Ring A] [Algebra ℂ A]
@@ -295,7 +292,6 @@ end
 end
 section
 open Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.Wt
 def ProdOneSubMulX₂ (N : Multiset ℂ) : ℂ[X] := (N.map fun c => 1 - C c * X).prod

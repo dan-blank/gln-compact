@@ -16,8 +16,6 @@ open AutomorphicRepresentationsGL (finitePlaceEmbeddingGL pj tG dK)
 open LocalHarmonicAnalysis.NumberFieldFlath (cA cA_jF_eq_self cA_jF_eq_one_of_ne isLocalProductRight_finitePlace)
 open UnitaryConverseTheorem (LeviCuspRealisation)
 open UnitaryConverseTheorem.B (SplitCentreHom keyQ inParabolicWithLeviPart_localEmbedding mul_localEmbedding_comm_of_component_eq_one logDet_localEmbedding₂ r_s sL det_s r_cont)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.InducedLocalComponent
 variable {K : CharactersWithLocalConditions.Fld} [NumberField K] {n : ℕ}
@@ -93,8 +91,6 @@ open AutomorphicRepresentationsGL (finitePlaceEmbeddingGL pj tG dK)
 open LocalHarmonicAnalysis.NumberFieldFlath (cA cA_jF_eq_self cA_jF_eq_one_of_ne isLocalProductRight_finitePlace)
 open UnitaryConverseTheorem (LeviCuspRealisation)
 open UnitaryConverseTheorem.B (SplitCentreHom keyQ inParabolicWithLeviPart_localEmbedding mul_localEmbedding_comm_of_component_eq_one logDet_localEmbedding₂ r_s sL det_s r_cont)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.InducedLocalComponent
 variable {K : CharactersWithLocalConditions.Fld} [NumberField K] {n : ℕ}
@@ -178,13 +174,11 @@ theorem loc_of (hT : TwistedTraceFormula.S.IsInducedRepresentationElement l z R 
 end UnitaryTraceFormula.InducedLocalComponent
 end
 end
-section
 namespace TwistedTraceFormula.S
 theorem satakeOfConstantTerm_holds : SatakeOfConstantTerm := fun K _ n l ρ z R Φ v c hT hK hH => by
   obtain ⟨f0, hf, n0, fK, fH⟩ := UnitaryTraceFormula.InducedLocalComponent.loc_of hT v c hK hH
   exact UnitaryTraceFormula.InducedLocalComponent.loc_sat l.e (fun i => (ρ i).loc v) (fun i => RankinSelbergTheory.GammaVerticalStrips.good (ρ i) v) z hf n0 fK c fH
 end TwistedTraceFormula.S
-end
 section
 open NumberField Matrix
 open TwistedTraceFormula.S (BlockDiagonalMatrices₃ BlockDiagonalCommutingPoints blockIndexEmbedding blkEq blockGLEmbedding bI halfModulusExponent₃ eA IsInducedRepresentationElement)
@@ -192,8 +186,6 @@ open UnitaryConverseTheorem (HasLeviComponent₂)
 open UnitaryConverseTheorem.B (InParabolicWithLeviPart keyQ r_val)
 open LocalHarmonicAnalysis.FlathNumberField (jG adeleRingProduct_ext)
 open AutomorphicRepresentationsGL (jR jC pj tG dK adelicDet abI)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.ArchimedeanBlockInduction
 section loc
@@ -331,8 +323,6 @@ open TwistedTraceFormula.S (BlockDiagonalMatrices₃ BlockDiagonalCommutingPoint
 open UnitaryConverseTheorem (HasLeviComponent₂)
 open UnitaryConverseTheorem.B (InParabolicWithLeviPart keyQ)
 open AutomorphicRepresentationsGL (jR jC pj tG dK adelicDet abI)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.ArchimedeanBlockInduction
 variable {K : CharactersWithLocalConditions.Fld} [NumberField K] {n : ℕ}
@@ -456,8 +446,6 @@ open TwistedTraceFormula.S (BlockDiagonalMatrices₃ BlockDiagonalCommutingPoint
 open UnitaryConverseTheorem (HasLeviComponent₂)
 open UnitaryConverseTheorem.B (InParabolicWithLeviPart keyQ)
 open AutomorphicRepresentationsGL (jR jC pj tG dK adelicDet abI)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.ArchimedeanBlockInduction
 variable {K : CharactersWithLocalConditions.Fld} [NumberField K] {n : ℕ}
@@ -536,8 +524,6 @@ section
 open NumberField Matrix
 open AdelicSymplecticBasics (Pl)
 open AutomorphicComparison (GLv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.S.ArchimedeanLocalInduction
 open LeviLieAction UnitaryTraceFormula.ArchimedeanBlockInduction
@@ -656,8 +642,6 @@ open scoped ContDiff
 open TwistedTraceFormula.S (BlockDiagonalMatrices₃ blkEq blockGLEmbedding bI halfModulusExponent₃ IsInducedRepresentationElement)
 open AutomorphicRepresentationsGL (jR jC)
 open UnitaryTraceFormula.ArchimedeanBlockInduction (x_R x_C lev_R lev_C conj_blk bI_mul kap_eq blockGLEmbedding_val)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.FiniteSmoothVectors
 theorem rep_mul_apply₂ {H : Type} [Group H] [TopologicalSpace H] (B : SymplecticTransfer.URep H) (a b : H) (v : B.E) :
@@ -768,7 +752,6 @@ end
 end
 section
 open Finset Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceFormula.BlockDiagonalMatrices
 open TwistedTraceFormula.S

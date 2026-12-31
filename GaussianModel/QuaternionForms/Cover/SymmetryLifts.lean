@@ -7,7 +7,6 @@ import GaussianModel.QuaternionForms.ValuedFieldLimits.Theorems
 noncomputable section
 namespace QuaternionForms
 open GaussianFoundations.Laurent Set Function Filter Topology
-set_option linter.unusedSectionVars false
 
 variable {F L E D G : Type} [VField F] [VField E] [Group D] [TopologicalSpace D] [MeasurableSpace D] [Scaled D]
   [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G]

@@ -5,7 +5,6 @@ section
 
 open Classicality
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace ChangeOfWeight
 namespace T
@@ -97,7 +96,6 @@ section
 
 open Classicality CategoryTheory
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace ChangeOfWeight
 namespace T
@@ -183,7 +181,6 @@ section
 
 open Classicality
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace ChangeOfWeight
 namespace T
@@ -275,7 +272,6 @@ end T
 end ChangeOfWeight
 end
 end
-section
 
 namespace ChangeOfWeight
 namespace T
@@ -285,4 +281,3 @@ theorem opGen_holds : OpGen := OperatorGeneration.opGen_of LaurentSubstitution.s
 end T
 end ChangeOfWeight
 
-end

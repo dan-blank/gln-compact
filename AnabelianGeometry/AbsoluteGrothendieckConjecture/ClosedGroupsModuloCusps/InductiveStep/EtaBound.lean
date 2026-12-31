@@ -19,7 +19,6 @@ def etaAtNearClass : Prop := ∀ (X : Ctx p) (M M' : Mod X) (z : Pt M), ∃ c C 
 def etaAtNearClassOfHypotheses : Prop := EtaExistsUnique p → EtaEmbeddingNaturality p → EtaBoundByIndex p → ClassesOfPoint p → etaAtNearClass p
 end
 
-section
 noncomputable section
 variable {p : ℕ} [Fact p.Prime]
 
@@ -91,9 +90,7 @@ theorem exists_map_fibres_in_classStabilizer_cosets (hC : ClassesOfPoint p) {x :
   exact h3
 end
 end
-end
 
-section
 noncomputable section
 variable {p : ℕ} [Fact p.Prime]
 
@@ -217,7 +214,6 @@ theorem etaAtNearClassOfHypotheses_holds (p : ℕ) [Fact p.Prime] : etaAtNearCla
   · simpa [apply_ite z'.G.io] using key i (s.ι j)
   · have h0 : ∀ k, l ≠ s.ι k := fun k h => hl' ⟨k, h.symm⟩
     simpa [h0] using key i l
-end
 end
 
 end AbsoluteGrothendieck.ClosedSurfaceClasses.EigensectionInduction

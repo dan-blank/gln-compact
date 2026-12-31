@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.Selmer.ContinuousSections.MatrixSection
 import ArtinConjecture.AllFields.EveryField.RankInduction.SmoothMaps
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.LocalSurjectionJacobsonRadical
 open IsLocalRing ArtinSoluble ArtinAllFields.Gal ArtinAllFields.EF

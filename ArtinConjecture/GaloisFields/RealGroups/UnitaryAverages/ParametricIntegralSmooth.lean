@@ -3,7 +3,6 @@ import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Topology.MetricSpace.Thickening
 import Mathlib.MeasureTheory.Function.LocallyIntegrable
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open MeasureTheory Metric Topology Filter Set
 open scoped ContDiff
 

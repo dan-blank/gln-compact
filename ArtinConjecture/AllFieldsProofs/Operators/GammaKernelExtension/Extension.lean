@@ -3,7 +3,6 @@ import ArtinConjecture.AllFieldsProofs.Operators.GammaKernelExtension.LatticeInd
 import ArtinConjecture.AllFieldsProofs.Operators.GammaKernelExtension.ConstantTermCount
 import ArtinConjecture.AllFieldsProofs.Operators.GammaKernelExtension.BlockDecomposition
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 
 namespace ArtinAllFieldsProofs.BlockIntegralLattice

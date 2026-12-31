@@ -4,7 +4,6 @@ import GaussianModel.Ramanujan.LengthCategory.Freyd.Sections
 import GaussianModel.Ramanujan.Field.Spaces.SplitCategories
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 
 namespace FormsAsCovers.Hall.Glue
 

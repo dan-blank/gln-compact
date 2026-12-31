@@ -2,7 +2,6 @@ import AbelianVarieties.UniformBounds.LatticeMarkingStatements
 import ZilberPink.SiegelEffective.EffectiveBound
 import ZilberPink.SiegelEffective.ClassicalForms.Statement
 
-set_option autoImplicit false
 noncomputable section
 namespace AbelianUniformBounds.P
 open SiegelZilberPink SiegelZilberPink.MumfordTateComplexityBound SiegelZilberPinkAssembly Matrix Complex IntermediateField

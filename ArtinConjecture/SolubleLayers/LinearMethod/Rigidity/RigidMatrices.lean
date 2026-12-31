@@ -3,7 +3,6 @@ import ArtinConjecture.SolubleLayers.LinearMethod.Rigidity.Defs
 namespace ArtinSoluble.L.GaugeRigidity
 open Matrix Charts G G.Can Finset
 
-set_option linter.unusedSectionVars false
 variable {K Q H ι : Type} [Field K] [Fintype Q] [DecidableEq Q] [Fintype ι] [DecidableEq ι] [Fintype H] [DecidableEq H]
   [Group H] {g : Matrix Q Q K} {G : Matrix (Q × H) (Q × H) K}
 

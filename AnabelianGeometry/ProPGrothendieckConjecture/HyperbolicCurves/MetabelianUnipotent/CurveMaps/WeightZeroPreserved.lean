@@ -29,7 +29,6 @@ theorem mu_mv {u x : X.Ω} (hu : Transcendental (Qb p) u) (hx : Transcendental (
   obtain ⟨θ, e⟩ := exists_algEquiv_extending_of_isAlgebraic (Qb p)⟮x⟯.val (Qb p)⟮u⟯.val ((RatFunc.algEquivOfTranscendental u hu).symm.trans (RatFunc.algEquivOfTranscendental x hx))
     (by rw [fieldRange_val]; exact isAlgebraic_adjoin_transcendental hx) (by rw [fieldRange_val]; exact isAlgebraic_adjoin_transcendental hu)
   exact ⟨θ, by simpa using e (RatFunc.algEquivOfTranscendental u hu RatFunc.X)⟩
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in

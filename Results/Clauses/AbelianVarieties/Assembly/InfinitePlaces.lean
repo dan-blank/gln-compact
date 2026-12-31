@@ -6,7 +6,6 @@ import Results.Clauses.AbelianVarieties.InfinitePlaces.ProductFormula
 import Results.Clauses.AbelianVarieties.InfinitePlaces.DeterminantValuation
 import Results.Clauses.AbelianVarieties.InfinitePlaces.HodgeNumbers
 
-set_option autoImplicit false
 
 namespace MainClauses.AbelianCuspForms
 

@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.CurveTowers.FamilyAssembly
 import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Part23.Part40
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Eigenforms.Smooth
 open ProPGrothendieck.TowerLevels₃

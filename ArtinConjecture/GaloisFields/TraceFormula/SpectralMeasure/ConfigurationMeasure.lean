@@ -1,8 +1,6 @@
 import ArtinConjecture.GaloisFields.TraceFormula.SpectralMeasure.ConfigurationStabiliser
 import ForMathlib.Compatibility.MemLp
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open NumberField MeasureTheory Complex
 noncomputable section
 open scoped Classical

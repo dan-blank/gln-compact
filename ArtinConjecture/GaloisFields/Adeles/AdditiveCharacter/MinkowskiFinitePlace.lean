@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.Adeles.AdditiveCharacter.SmallSequence
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open NumberField IsDedekindDomain Filter Topology NumberField.mixedEmbedding
 open scoped nonZeroDivisors
 noncomputable section

@@ -2,7 +2,6 @@ import ZilberPink.SiegelEffective.ThetaStatements
 import ZilberPink.Siegel.AxSchanuel.ThetaModel.ThetaSeries.LatticeExponentialSum
 import ZilberPink.Siegel.AxSchanuel.ThetaModel.ThetaSeries.SymmetricMatrix
 
-set_option autoImplicit false
 noncomputable section
 namespace SiegelEffective.P.M
 open SiegelZilberPink Matrix Complex Filter Topology SiegelZilberPink.AxSchanuelOnArc.LatticeExpSum SiegelZilberPink.AxSchanuelOnArc.SymMatrix

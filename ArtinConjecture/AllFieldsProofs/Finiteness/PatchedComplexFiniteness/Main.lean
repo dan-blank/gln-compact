@@ -4,7 +4,6 @@ import ArtinConjecture.AllFieldsProofs.PatchedComplexes.ChartFiniteness.Ordinary
 import ArtinConjecture.AllFieldsProofs.PatchedComplexes.ChartFiniteness.BlockStages
 import ArtinConjecture.AllFieldsProofs.PatchedComplexes.ChartFiniteness.KoszulStages
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 

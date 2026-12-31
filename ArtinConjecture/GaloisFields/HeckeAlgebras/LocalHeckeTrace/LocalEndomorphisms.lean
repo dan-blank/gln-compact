@@ -5,7 +5,6 @@ import ArtinConjecture.GaloisFields.HeckeAlgebras.SelectedVectors.GlobalOperator
 import ArtinConjecture.GaloisFields.Families.CuspidalPoints.SemilinearEigenclasses
 set_option autoImplicit false
 set_option maxHeartbeats 800000
-set_option linter.unusedSectionVars false
 open CategoryTheory Matrix NumberField TensorProduct
 open scoped Classical
 noncomputable section

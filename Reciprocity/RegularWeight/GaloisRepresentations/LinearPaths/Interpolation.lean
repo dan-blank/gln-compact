@@ -807,7 +807,6 @@ theorem spanW : FramedDeformation.LinearPaths.FirstBlockSpansLieAlgebra := fun _
 end FramedDeformation.LpInW2
 end
 end
-section
 
 theorem FramedDeformation.LinearPaths.interp_holds : FramedDeformation.LinearPaths.Interp := by
   intro m O _ x N pol e a r r' hu hu' hs hs' hx
@@ -820,4 +819,3 @@ theorem FramedDeformation.LinearPaths.spanOfLifts_holds : FramedDeformation.Line
 
 theorem FramedDeformation.LinearPaths.firstBlockSpansLieAlgebra_holds : FramedDeformation.LinearPaths.FirstBlockSpansLieAlgebra := FramedDeformation.LpInW2.spanW
 
-end

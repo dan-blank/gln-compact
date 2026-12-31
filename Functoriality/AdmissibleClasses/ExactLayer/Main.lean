@@ -2,8 +2,6 @@ import Functoriality.AdmissibleClasses.ExactLayer.StrongArtin
 import Functoriality.AdmissibleClasses.ExactLayer.Sphericity
 import Functoriality.AdmissibleClasses.ExactLayer.TotallyComplexFields
 import Functoriality.AdmissibleClasses.ExactLayer.Induction
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 section

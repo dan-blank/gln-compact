@@ -8,7 +8,6 @@ open Finset SpectralPoints TensorPlane
 
 namespace AbcFoundations.Extend
 
-set_option linter.unusedSectionVars false
 
 variable {K V J : Type} [Field K] [Fintype V] [DecidableEq V] [Inhabited V] [Fintype J] [DecidableEq J]
 

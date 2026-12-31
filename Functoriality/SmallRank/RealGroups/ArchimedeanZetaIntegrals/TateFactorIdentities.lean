@@ -203,7 +203,6 @@ end
 section
 open NumberField Matrix Finset
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker.ArchimedeanExponentAgreement
 open AutomorphicRepresentationsGL RankinSelbergTheory ArchimedeanWhittakerTheory ArchimedeanWhittakerTheory.R
@@ -295,7 +294,6 @@ end
 section
 open NumberField Matrix Finset Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker.ArchimedeanExponentAgreement
 open AutomorphicRepresentationsGL RankinSelbergTheory ArchimedeanWhittakerTheory ArchimedeanWhittakerTheory.R BaseChangeAndInduction
@@ -419,7 +417,6 @@ end
 section
 open NumberField Matrix Finset Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker.ArchimedeanExponentAgreement
 open AutomorphicRepresentationsGL RankinSelbergTheory ArchimedeanWhittakerTheory ArchimedeanWhittakerTheory.R BaseChangeAndInduction

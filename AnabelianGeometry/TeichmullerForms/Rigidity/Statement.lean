@@ -1,6 +1,5 @@
 import AnabelianGeometry.TeichmullerForms.Statement
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Forms
 open scoped ENNReal

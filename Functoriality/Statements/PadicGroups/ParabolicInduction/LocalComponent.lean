@@ -6,8 +6,6 @@ import Functoriality.SmallRank.PadicGroups.LocalLanglands.InducedEmbeddings
 section
 open NumberField IsDedekindDomain Matrix Complex Filter Topology
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace InducedModule.IsotypicModuleQuotient
 open SymplecticTransfer (rt)
@@ -36,8 +34,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology
 open scoped Classical TensorProduct
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace InducedModule.IsotypicModuleQuotient
 open SymplecticTransfer (rt)
@@ -72,8 +68,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology
 open scoped Classical TensorProduct
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace InducedModule
 open SymplecticTransfer (rt)

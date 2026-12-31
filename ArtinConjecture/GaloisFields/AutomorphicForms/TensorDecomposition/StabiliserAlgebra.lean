@@ -3,7 +3,6 @@ set_option autoImplicit false
 set_option maxHeartbeats 800000
 open NumberField IsDedekindDomain Filter
 open scoped Classical TensorProduct
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinGaloisProofs.p2
 open ArtinGalois.Fam ArtinGalois.CohomologicalHeckeSystems ArtinGalois.Aut ArtinGalois.CuspidalCohomologyInputs

@@ -2,7 +2,6 @@ import AnabelianGeometry.TeichmullerForms.Theta.Leaves.Integrals
 import AnabelianGeometry.TeichmullerForms.Theta.Leaves.Coordinates
 import AnabelianGeometry.TeichmullerForms.Siegel.Transformation
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Theta.Leaves

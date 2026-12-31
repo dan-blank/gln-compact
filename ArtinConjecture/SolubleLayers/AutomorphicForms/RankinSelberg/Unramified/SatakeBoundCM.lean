@@ -4,7 +4,6 @@ import ArtinConjecture.GaloisFields.HeckeAlgebras.SphericalVectors.SatakeBound
 import ArtinConjecture.GaloisFields.TraceFormula.LocalWeights.UnramifiedSplitValue
 import ArtinConjecture.GaloisFields.AutomorphicForms.IsobaricExponents.Main
 import Functoriality.SmallRank.Assembly.EndTheorems.ImplicationsPart01
-set_option autoImplicit false
 set_option maxHeartbeats 800000
 open NumberField MeasureTheory
 open scoped Classical ComplexConjugate

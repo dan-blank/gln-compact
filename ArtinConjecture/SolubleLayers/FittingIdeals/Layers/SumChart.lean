@@ -1,7 +1,6 @@
 import ArtinConjecture.SolubleLayers.FittingIdeals.Layers.Gluing
 import ArtinConjecture.SolubleLayers.FittingIdeals.ConditionAtP.FixedVectors
 
-set_option linter.unusedSectionVars false
 
 namespace ArtinSoluble.R.Bundle
 open IsLocalRing

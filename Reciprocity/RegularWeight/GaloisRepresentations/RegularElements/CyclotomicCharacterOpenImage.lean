@@ -6,7 +6,6 @@ import Functoriality.SmallRank.Statements.UnitaryShimura.WeilCohomology
 section
 
 open PadicHodge
-set_option linter.unusedSectionVars false
 
 namespace EichlerShimuraIwahori.CyclotomicCharacterOpen
 noncomputable section
@@ -131,7 +130,6 @@ theorem eps_open (U0 : Subgroup (Γ p)) (hU : IsOpen (U0 : Set (Γ p))) :
 end
 end EichlerShimuraIwahori.CyclotomicCharacterOpen
 end
-section
 noncomputable section
 namespace EichlerShimuraIwahori.LocalRingAssociatedPowers
 
@@ -184,8 +182,6 @@ theorem ne_R {D S : Type} [CommRing D] [IsDomain D] [CommRing S] [Algebra D S] [
 
 end EichlerShimuraIwahori.LocalRingAssociatedPowers
 end
-end
-section
 noncomputable section
 namespace EichlerShimuraIwahori.UniformizerPrimeInStalk
 
@@ -241,7 +237,6 @@ theorem prime_R {D S : Type} [CommRing D] [IsDomain D] [IsDiscreteValuationRing 
     (Set.disjoint_left.mpr fun x hx hxJ => hx (hJp hxJ))
 
 end EichlerShimuraIwahori.UniformizerPrimeInStalk
-end
 end
 section
 open CategoryTheory AlgebraicGeometry

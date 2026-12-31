@@ -3,7 +3,6 @@ import Functoriality.SmallRank.AutomorphicForms.CuspFormVectors.LocalHeckeOperat
 import Functoriality.SmallRank.TraceFormula.TwistedSpectralSide.CuspidalData
 import Functoriality.SmallRank.TraceFormula.TwistedSpectralSide.IteratedConstantTerms
 open NumberField ArtinGalois.AdelicMeasuresSpectralDensities ArtinGalois.AutomorphicAnalyticInputs MeasureTheory MulAction
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinSoluble.X.A12.CapelliOperator
 section gen

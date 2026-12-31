@@ -6,7 +6,6 @@ import Functoriality.SmallRank.AutomorphicForms.LocalComponents.IsotypicModules
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule.InducedIrreducibleQuotient
 open SymplecticTransfer (rt)
@@ -70,7 +69,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule.InducedIrreducibleQuotient
 open SymplecticTransfer (rt)

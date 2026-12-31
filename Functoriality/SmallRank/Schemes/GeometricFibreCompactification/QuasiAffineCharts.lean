@@ -834,8 +834,6 @@ end UniformisedCompactification
 end
 end
 section
-set_option linter.style.haveILetI false
-set_option linter.unusedSectionVars false
 open CategoryTheory Limits AlgebraicGeometry TopologicalSpace
 open EtaleCohomologyTheory (SmallScheme₂ Sp specMapOfRingHom₂ GPt IsQuasiCompactSeparated)
 noncomputable section
@@ -915,7 +913,6 @@ end
 section
 open CategoryTheory Limits AlgebraicGeometry TopologicalSpace
 open EtaleCohomologyTheory (SmallScheme₂ Sp specMapOfRingHom₂ GPt IsQuasiCompactSeparated)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields.QuasiAffineCharts
 variable {Z Zb : SmallScheme₂} (j : Z ⟶ Zb) [IsOpenImmersion j] {W : Zb.Opens} {U : Z.Opens}
@@ -1310,15 +1307,12 @@ theorem assemblyAffine_holds : UniformisedCompactification.NonvanishingLocusIsAf
 end DerivedPatching
 end
 end
-section
 namespace UniformisedCompactification
 theorem assemble_of (hY : InvariantSectionsSchemeProperties) : Assemble :=
   DerivedPatching.assemble_of_projectiveNormalisation (normalisation_projectiveSpace DerivedPatching.assemblyRationality_holds) DerivedPatching.assemblyAffine_holds ModularityOverCMFields.quasiAffineChart_auxStatement_holds ModularityOverCMFields.chart_property_holds
     (assemblyCore_of_spreadingOut galoisDataBaseChange_holds galois_cover_sections_invariants_finite DerivedPatching.hartogsDepthOfQuasiAffineRing_holds DerivedPatching.ring_depth_holds ModularityOverCMFields.invariantNeighbourhoodExists_holds ModularityOverCMFields.galoisCover_auxStatement_holds (ringHypothesis_of_etale rEt_holds) hY)
 theorem spread_of (hG : FibreConditionIsGeneric) : Spread := DerivedPatching.spread_of_descends_of_chevalley descendsToFgSubring_holds spreading_to_fibre_holds hG ModularityOverCMFields.generic_fibre_chevalley
 end UniformisedCompactification
-end
-section
 namespace UniformisedCompactification
 theorem gIsoAll : SectionsCommuteWithGenericBaseChange := generic_iso_of_flatBaseChange_depth_hartogs flatBaseChangeSections_holds generic_le_holds (gAff_of_chevalleyPointsOverGenericPoints ModularityOverCMFields.generic_fibre_chevalley) ModularityOverCMFields.generic_fibre_regularity DerivedPatching.ring_depth_holds DerivedPatching.hartogsDepthOfQuasiAffineRing_holds DerivedPatching.hartogsExtension_holds
   (generic_iso_affine_of_chevalley ModularityOverCMFields.generic_fibre_chevalley)
@@ -1328,4 +1322,3 @@ theorem assembleAll : Assemble := assemble_of (schemeHypothesis_of_galois_free_e
 theorem mainAbs_core (h : CoreC) : MainAbs := mainAbs_of h spreadAll assembleAll
 theorem cmpAll : Cmp := quasiProjective_open_immersion_finite_holds
 end UniformisedCompactification
-end

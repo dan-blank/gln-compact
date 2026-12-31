@@ -34,7 +34,6 @@ structure IsSmall (f : Lattices n N → ℝ) (σ : ℝ) : Prop where
 namespace IsFibre
 variable {c : P → Chain n} {τ : P → ℝ → ℝ} (h : IsFibre N c τ S) (K : Charts Ω c τ N)
 include h
-set_option linter.unusedSectionVars false
 
 theorem window {u} (lin : reframe u ∈ linearGL n) : IsFibre N (fun p => inWindow u (c p)) (fun p s => τ p (s - Real.log (absDet u))) S where
   units := h.units.smul _

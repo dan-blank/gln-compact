@@ -10,7 +10,6 @@ open TranscendenceDegreeOne.E.Cx hiding X
 open MumfordTateTateForms.N (mx)
 attribute [-instance] CStarMatrix.instHMulOfFintypeOfMulOfAddCommMonoid
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 def XiQ : Prop := AllJ fun {_ _ _ _ _ _ _ _ _ _ _ _ _ _ c _ _ _ _ _ r _ _} _ 𝒥 _ => ∀ p o a, Fil' p o r.a a → ∀ ι, c.S.AsymptoticMatrixCondition (xi 𝒥.D p o r.a ι a)
 theorem thn (X : XiQ) (T : MoveTrivialOffSmallPart) : ThinMapOnBranches := fun k A dg 𝒮 𝒮₁ => (X k A dg 𝒮 𝒮₁).mono fun _ X _ _ _ _ K _ _ δ _ _ _ c e₁ e₂ e₃ e₄ e₅ _ _ N e d₁ d₂ d₃ d₄ s _ _ _ _ r i _ 𝒥 H d₅ p o a F G => by
   have q := X _ _ _ _ _ _ _ _ c e₁ e₂ e₃ e₄ e₅ N e d₁ d₂ d₃ d₄ s _ _ _ _ r i _ 𝒥 H d₅ p o a F

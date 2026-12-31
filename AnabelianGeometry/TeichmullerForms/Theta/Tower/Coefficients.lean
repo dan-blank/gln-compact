@@ -2,7 +2,6 @@ import AnabelianGeometry.TeichmullerForms.Siegel.Relations
 import AnabelianGeometry.TeichmullerForms.Theta.Tower.DensityZeroMixtures
 import AnabelianGeometry.TeichmullerForms.Transfer.Points
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Theta.Tower

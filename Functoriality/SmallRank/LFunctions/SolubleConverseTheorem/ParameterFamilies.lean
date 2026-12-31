@@ -19,7 +19,6 @@ import Functoriality.SmallRank.AutomorphicForms.QuadraticBaseChange.SphericalCom
 section
 open NumberField Filter Complex
 open scoped Classical Pointwise Topology
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers.Cv.ParameterFamilies
 open AutomorphicRepresentationsGL hiding WBC
@@ -136,7 +135,6 @@ end
 section
 open NumberField Filter Complex
 open scoped Classical Pointwise Topology
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers.Cv.ParameterFamilies
 open AutomorphicRepresentationsGL hiding WBC
@@ -177,7 +175,6 @@ end
 section
 open NumberField Filter Complex
 open scoped Classical Pointwise Topology
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers.Cv.ParameterFamilies
 open AutomorphicRepresentationsGL hiding WBC
@@ -287,7 +284,6 @@ end
 section
 open NumberField Filter Complex
 open scoped Classical Pointwise Topology
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers.Cv.ParameterFamilies
 open AutomorphicRepresentationsGL hiding WBC
@@ -413,7 +409,6 @@ end
 section
 open NumberField Filter Complex
 open scoped Classical Pointwise Topology
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers.Cv.ParameterFamilies
 open AutomorphicRepresentationsGL hiding WBC
@@ -474,7 +469,6 @@ end
 section
 open NumberField Filter Complex
 open scoped Classical Pointwise Topology
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers.Cv.ParameterFamilies
 open AutomorphicRepresentationsGL hiding WBC
@@ -601,7 +595,6 @@ end
 end
 section
 open NumberField Filter
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers.Cv
 theorem converseRankGeThree_of_functionalEquation (hCP : CogdellPiatetskiShapiroConverseUnitary) (hP : CvP) (hD : SmallParameterDatumExists) (hT : TpS) (hG : GlobalFunctionalEquationOfPair) (hM : MonomialLocalFactor) (hS : SupportsToSystems) (hC : ArchimedeanWhittakerTheory.R.ComplexArchimedeanFactorCodiscrete) (hS0 : SimpleTraceFormula.SimpleSupercuspidalProperties) (hTw : SolubleTowers.TwF) : ConverseRankGeThree :=

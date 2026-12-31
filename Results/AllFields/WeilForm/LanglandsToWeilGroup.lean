@@ -4,7 +4,6 @@ import Results.Clauses.AutomorphicForms.JointSatoTate.ImageClosureGroups
 import AutomorphicForms.GeneralLinear.NumberFields.ClassFieldTheory.WeilForms.Lifts
 import AutomorphicForms.GeneralLinear.NumberFields.ClassFieldTheory.WeilForms.HeckeCharacters
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Matrix Complex

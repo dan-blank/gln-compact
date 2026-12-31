@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.Statements.LocalKernels.LocalAveraging
 import ArtinConjecture.GaloisFields.PadicGroups.WhittakerFunctions.LatticeAveraging
 import ArtinConjecture.GaloisFields.AutomorphicForms.PoincareSeries.SpectralSteps
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField MeasureTheory Topology Filter
 open scoped Classical
 noncomputable section

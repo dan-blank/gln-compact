@@ -97,7 +97,6 @@ open FramedDeformation (TaylorWilesPrimes GlobalLiftingData OPt BlockMatrix₃)
 open FramedDeformation.GlobalPatchedRing (PatchedRingCoordinates Raw IsUltrafilterLimit IsSequenceInSubgroup)
 open ChangeOfWeight.PatchingLocalRings
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace ChangeOfWeight
 namespace PatchingBaseLevels
@@ -290,7 +289,6 @@ open IwahoriModel (Rank)
 open ReciprocityAssembly.A (hyperspecialSubgroup hyperspecialAtResidueCharLevel)
 open ChangeOfWeight.PatchingLocalRings
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace ChangeOfWeight
 namespace PatchingBaseLevels
@@ -584,7 +582,6 @@ open IwahoriModel (Rank)
 open FramedDeformation (TaylorWilesPrimes GlobalLiftingData OPt BlockMatrix₃)
 open FramedDeformation.GlobalPatchedRing FramedDeformation.GlobalPatchedRing.PowerSeriesUniversalProperty₃ FramedDeformation.GlobalPatchedRing.NilpotentCoefficientSetting
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace ChangeOfWeight
 namespace PatchingBaseLevels
@@ -649,8 +646,6 @@ section
 open scoped Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField
 
-set_option linter.unusedVariables false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace NearbyCycles
 namespace ComplexConjugationCM₂
@@ -722,8 +717,6 @@ section
 open scoped Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement
 
-set_option linter.unusedVariables false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace ChangeOfWeight
 namespace PatchingBaseLevels
@@ -760,7 +753,6 @@ open ArithmeticGroupCohomology (GLa GLq rationalToAdelicGL₅)
 open IwahoriModel (Rank)
 open FramedDeformation (TaylorWilesPrimes GlobalLiftingData OPt BlockMatrix₃)
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace NearbyCycles
 namespace BadPrimeIndexSet
@@ -846,7 +838,6 @@ open FramedDeformation (TaylorWilesPrimes GlobalLiftingData OPt BlockMatrix₃)
 open FramedDeformation.GlobalPatchedRing (PatchedRingCoordinates Raw IsUltrafilterLimit IsSequenceInSubgroup)
 open ChangeOfWeight.PatchingLocalRings
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace ChangeOfWeight
 namespace PatchingBaseLevels

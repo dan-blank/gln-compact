@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EveryField.RankInduction.BlockSpace
 import ArtinConjecture.AllFieldsProofs.RankInduction.GaugeRegularParameters.TangentVectors
 import ArtinConjecture.AllFieldsProofs.RankInduction.GaugeRegularParameters.TriangularCommutators
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 namespace ArtinAllFieldsProofs.RegularParameterCommutators
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.RankInduction₂ ArtinAllFields.Gal ArtinSoluble ArtinSoluble.CA IsLocalRing
 variable {p : ℕ} [Fact p.Prime] {O : Type} [CommRing O] [IsScal p O] {D : Setting p} {𝔩 : Ideal (𝔹 O D)}

@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Prym.ComplexPoints
 import AnabelianGeometry.TeichmullerForms.Rigidity.RiemannRoch
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Hecke.AbelPrym

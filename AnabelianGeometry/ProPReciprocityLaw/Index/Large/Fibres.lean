@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Index.Large.Frames
 import AnabelianGeometry.ProPReciprocityLaw.Index.Large.Endomorphisms
 import AnabelianGeometry.ProPReciprocityLaw.Index.Data.Groups
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Index.Large

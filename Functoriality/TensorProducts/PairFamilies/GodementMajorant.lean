@@ -3,8 +3,6 @@ import Functoriality.SmallRank.RealGroups.GodementSections.IwasawaCoordinates
 import Functoriality.SmallRank.LFunctions.ArchimedeanRankinSelberg.GodementStepBounds
 open Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ENNReal Matrix.Norms.Operator
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace FontaineMazurTheory.Z.P
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr ArchimedeanWhittakerTheory.GodementSections SymplecticTransfer

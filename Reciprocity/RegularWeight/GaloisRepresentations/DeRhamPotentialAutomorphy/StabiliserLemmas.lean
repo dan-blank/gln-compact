@@ -213,7 +213,6 @@ end DeRhamPairBase
 end DeRhamReciprocity.DeRhamPotentialAutomorphy
 end
 end
-section
 
 namespace DeRhamReciprocity.DeRhamPotentialAutomorphy.DeRhamInducedPairSetup
 
@@ -221,8 +220,6 @@ theorem inducedPairNodupBase_holds : InducedPairNodupBase := DeRhamReciprocity.D
 
 end DeRhamReciprocity.DeRhamPotentialAutomorphy.DeRhamInducedPairSetup
 
-end
-section
 
 noncomputable section
 namespace DeRhamReciprocity.DeRhamPotentialAutomorphy
@@ -246,5 +243,4 @@ end DeRhamInducedPairPreparation
 theorem oneOf_holds : OneOf := DeRhamOneStepAssembly.conclusion_of_preparation_beta DeRhamInducedPairPreparation.oneFillerPreparation_holds DeRhamInducedPairPreparation.deRhamAuxiliaryFormFromTensorForm_holds
 
 end DeRhamReciprocity.DeRhamPotentialAutomorphy
-end
 end

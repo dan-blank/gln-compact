@@ -3,7 +3,6 @@ import ArtinConjecture.GaloisFields.Algebra.PowerSeriesNormality.FlatnessAndCond
 import ArtinConjecture.GaloisFields.Families.CompletedUltrapower.TensorProducts
 set_option autoImplicit false
 set_option maxHeartbeats 800000
-set_option linter.style.haveILetI false
 open scoped TensorProduct nonZeroDivisors
 open ArtinGalois.Fam
 noncomputable section

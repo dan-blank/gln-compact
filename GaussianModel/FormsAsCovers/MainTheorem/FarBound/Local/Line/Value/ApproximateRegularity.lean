@@ -2,7 +2,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.FarBound.Local.Line.Value.FreeMod
 import GaussianModel.FormsAsCovers.MainTheorem.FarBound.Local.Line.Value.Families
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 set_option synthInstance.maxHeartbeats 100000
 
 noncomputable section

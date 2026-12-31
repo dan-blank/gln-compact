@@ -7,7 +7,6 @@ import ArtinConjecture.AllFieldsProofs.BaseChange.ComponentChains.FrobeniusGener
 import ArtinConjecture.AllFieldsProofs.BaseChange.ComponentChains.ClosedFibreComponents
 import ArtinConjecture.AllFieldsProofs.BaseChange.ComponentChains.IndependentClasses
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.GoodComponentLevelChain
 open ArtinSoluble Iwasawa ArtinAllFields ArtinAllFields.Fld ArtinAllFields.BaseChange₃ IsLocalRing

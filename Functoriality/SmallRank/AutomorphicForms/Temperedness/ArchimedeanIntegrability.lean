@@ -5,8 +5,6 @@ import Functoriality.SmallRank.RealGroups.Capelli.KFiniteVectors
 section
 open NumberField Set Filter Topology Function MeasureTheory Matrix
 open scoped ComplexConjugate InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RamanujanSelberg.StandardModuleCoefficientBound
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk
@@ -128,7 +126,6 @@ theorem archimedeanAlmostSquareIntegrable_of_xi (hR : XiL ℝ) (hC : XiL ℂ) : 
 end RamanujanSelberg.StandardModuleCoefficientBound
 end
 end
-section
 namespace RamanujanSelberg.StandardModuleCoefficientBound
 open RamanujanSelberg.HarishChandraXiIntegrability
 def Sub (𝕜 : Type) [RCLike 𝕜] : Prop :=
@@ -138,4 +135,3 @@ theorem xiL {𝕜 : Type} [RCLike 𝕜] (h : Sub 𝕜) : XiL 𝕜 := by
   exact j a (e (d c)) (i f g) b
 theorem archimedeanAlmostSquareIntegrable_of_sub (h : ∀ (𝕜 : Type) [RCLike 𝕜], Sub 𝕜) : L2I := archimedeanAlmostSquareIntegrable_of_xi (xiL (h ℝ)) (xiL (h ℂ))
 end RamanujanSelberg.StandardModuleCoefficientBound
-end

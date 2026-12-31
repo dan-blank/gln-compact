@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.Eigenforms.Nodes.Restriction
 import AnabelianGeometry.ProPReciprocityLaw.Eigenforms.Nodes.Sums
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Eigenforms.Nodes

@@ -9,7 +9,6 @@ import Functoriality.SmallRank.PadicHodgeTheory.PerfectRings.Defs
 section
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian AlgebraicGeometry Ideal PadicHodge PerfectRingCohomology
 open scoped TensorProduct Matrix Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori
 variable {p : ℕ} [Fact p.Prime]
@@ -101,7 +100,6 @@ end
 section
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry CharactersWithLocalConditions AutomorphyLiftingStatement NumberField IsDedekindDomain UnitarySimilitudeShimura Polynomial
 open scoped TensorProduct Matrix Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori
 section

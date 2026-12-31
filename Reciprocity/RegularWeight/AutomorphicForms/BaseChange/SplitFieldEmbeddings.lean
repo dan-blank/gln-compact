@@ -5,7 +5,6 @@ import Functoriality.SmallRank.GaloisRepresentations.LocalLiftingRings.Unramifie
 import Functoriality.SmallRank.NumberFields.CharactersWithLocalConditions.InertiaLifting
 open scoped NumberField Pointwise Classical
 open NumberField
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers
 namespace SplitFieldEmbeddingCount

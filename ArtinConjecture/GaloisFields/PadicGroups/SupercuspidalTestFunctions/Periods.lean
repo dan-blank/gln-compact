@@ -8,7 +8,6 @@ open scoped ComplexConjugate
 noncomputable section
 namespace ArtinGaloisProofs.SupercuspidalFixedPlace
 open SymplecticTransfer AdelicSymplecticBasics SymplecticTransfer.G1 WhittakerFunctionals LocalCorrespondence LocalCorrespondence.LF
-set_option linter.unusedSectionVars false
 variable {x : LocalCorrespondence.LF} {m n : ℕ}
 
 theorem uni_det {u : x.G n} (h : UniT u) : u.val.det = 1 := by

@@ -1,5 +1,4 @@
 import Reciprocity.RegularWeight.Families.DistributionModules.KernelDefs
-section
 
 noncomputable section
 namespace PhiModuleTheory.O
@@ -53,8 +52,6 @@ theorem quoTors {Tp : Type} [One Tp] {U : Ultrafilter ℕ} (𝔇 : PatchedFuncto
 end ClassicalExactSequences
 end PhiModuleTheory.O
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O
@@ -110,8 +107,6 @@ theorem shortExact_range_ker {q : ProfiniteCoefficientModule.Hom D0 Q} (ι : Pro
 end ClassicalExactSequences
 end PhiModuleTheory.O
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O
@@ -156,8 +151,6 @@ theorem artinRees_strict_mod_range (𝔪 : Ideal A) (ι : ProfiniteCoefficientMo
 end ClassicalExactSequences
 end PhiModuleTheory.O
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O
@@ -243,5 +236,4 @@ theorem torsion_pow_smul_act_mem_image_ker (ι : ProfiniteCoefficientModule.Hom 
 
 end ClassicalExactSequences
 end PhiModuleTheory.O
-end
 end

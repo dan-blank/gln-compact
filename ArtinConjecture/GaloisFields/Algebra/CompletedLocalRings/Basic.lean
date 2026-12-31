@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.Algebra.Excellence.CompletionDefs
 import ForMathlib.Compatibility.MemLp
 import ArtinConjecture.GaloisFields.Algebra.CompletedLocalRings.CompleteNakayama
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinGaloisProofs.AdicCompletionFacts
 open IsLocalRing ArtinGalois.ReciprocityTheoremAssembly

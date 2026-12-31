@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.AutomorphicForms.FlickerPeriods.RationalPoin
 import Functoriality.SmallRank.LFunctions.MirabolicIntegrals.ConjugationBasic
 import Functoriality.SmallRank.AutomorphicForms.CuspidalBasics.IdeleClassCompactness
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open NumberField Topology Matrix
 noncomputable section
 namespace ArtinGaloisProofs.ConjugationFixedRationalPoints

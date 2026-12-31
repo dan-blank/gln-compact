@@ -2,8 +2,6 @@ import Functoriality.SmallRank.LFunctions.RankinSelbergPoles.SeparationOfVariabl
 import Functoriality.SmallRank.AutomorphicForms.WhittakerFunctions.ArchimedeanSubgroup
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.PoleAnalysis
 open scoped Classical ComplexConjugate ComplexOrder ENNReal NNReal Matrix.Norms.Operator
@@ -102,8 +100,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped ContDiff
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.PoleAnalysis.MirabolicBlockInduction
 open scoped Classical ComplexOrder Matrix.Norms.Operator ComplexConjugate
@@ -215,8 +211,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped ContDiff
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.PoleAnalysis.MirabolicBlockInduction
 open scoped Classical ComplexOrder Matrix.Norms.Operator ComplexConjugate
@@ -351,8 +345,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped ContDiff
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.PoleAnalysis.MirabolicBlockInduction
 open scoped Classical ComplexOrder Matrix.Norms.Operator ComplexConjugate

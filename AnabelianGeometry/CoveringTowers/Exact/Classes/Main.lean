@@ -2,7 +2,6 @@ import AnabelianGeometry.CoveringTowers.Exact.Classes.Mass
 import AnabelianGeometry.CoveringTowers.Exact.Fixed.Main
 import AnabelianGeometry.CoveringTowers.Exact.Irreducible.Main
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower.Exact
 

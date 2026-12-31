@@ -2,7 +2,6 @@ import Results.AllFields.WeilDeligne.Steps
 import Functoriality.Statements.ArchimedeanWeilGroups.ClassDeterminesRepresentation
 import Functoriality.Statements.ArchimedeanParameters.SumsTensorsSymmetricPowers
 
-set_option autoImplicit false
 
 open NumberField
 

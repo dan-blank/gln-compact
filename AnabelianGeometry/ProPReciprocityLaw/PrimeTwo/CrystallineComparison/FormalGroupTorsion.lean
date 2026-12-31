@@ -3,7 +3,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Comparison.Fontaine.Points
 import AnabelianGeometry.ProPReciprocityLaw.Comparison.Fontaine.Residues
 import AnabelianGeometry.ProPReciprocityLaw.Comparison.PeriodSteps
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Two.Comparison

@@ -6,7 +6,6 @@ import Functoriality.SmallRank.AutomorphicForms.DefiniteUnitaryGroups.AbstractDa
 
 open scoped Matrix Classical NumberField
 open IsDedekindDomain IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing TameTaylorWilesSystems TameTaylorWilesSystems.HeckeEigensystems
-set_option linter.unusedSectionVars false
 
 namespace RankTwoModularityLifting
 namespace PairOfPatchingSystems

@@ -16,7 +16,6 @@ namespace CompositumFixedPlaces
 
 open B HR AffineCurveCorrespondences ConstantCompositumTower CompositumOrbitFinite TowerPreservesConstants TowerAutomorphismLift Polynomial
 
-set_option linter.unusedSectionVars false
 
 variable {K : Type} [Field K] {p : ℕ} [hp : Fact p.Prime] [CharP K p]
 

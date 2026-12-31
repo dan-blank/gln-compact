@@ -2,7 +2,6 @@ import Mathlib
 section
 
 open MeasureTheory Set Function
-set_option linter.style.haveILetI false
 namespace UnitaryTraceComparison.G1
 
 theorem equivChoice {Γ Y Z : Type*} [Group Γ] [MulAction Γ Y] [MulAction Γ Z] (R : Y → Z → Prop)
@@ -33,8 +32,6 @@ end
 section
 
 open MeasureTheory Set Function
-set_option linter.style.haveILetI false
-set_option linter.unusedSectionVars false
 namespace UnitaryTraceComparison.G1
 section
 variable {Γ H : Type} [Group Γ] [StarMul Γ] [Group H] (ρ : Γ →* H) (dg : H → H) (φ : H → ℂ) (Ψ : H → H → ℂ)
@@ -90,8 +87,6 @@ end
 section
 
 open MeasureTheory Set Function
-set_option linter.style.haveILetI false
-set_option linter.unusedSectionVars false
 namespace UnitaryTraceComparison.G1
 section
 variable {Γ H : Type} [Group Γ] [StarMul Γ] [Group H] {ρ : Γ →* H} {dg : H → H} {φ : H → ℂ} {Ψ : H → H → ℂ}

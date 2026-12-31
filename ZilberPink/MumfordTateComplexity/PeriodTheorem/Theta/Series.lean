@@ -1,7 +1,6 @@
 import ZilberPink.MumfordTateComplexity.DescentStatements
 import ZilberPink.Siegel.GaloisAction.ThetaSeries
 
-set_option autoImplicit false
 noncomputable section
 namespace SiegelZilberPink.MumfordTateComplexityBound
 open Matrix Complex SiegelZilberPink.ThetaGaloisAction

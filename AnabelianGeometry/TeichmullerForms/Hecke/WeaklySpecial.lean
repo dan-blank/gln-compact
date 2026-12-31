@@ -1,6 +1,5 @@
 import AnabelianGeometry.TeichmullerForms.Hecke.Blocks
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Hecke

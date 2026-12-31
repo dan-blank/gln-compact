@@ -5,7 +5,6 @@ import Functoriality.Statements.AutomorphicForms.IsobaricSums.CapelliOperator
 section
 open NumberField IsDedekindDomain MeasureTheory Matrix Complex Filter
 open scoped Classical
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AutomorphicRepComparison.V.C2
@@ -15,7 +14,6 @@ open SymplecticTransfer (rt)
 open InducedModule (AdelicLevi AdelicLeviFunction adelicBlockDiagonal₂ slc dlt)
 open LeviCentreFiniteness (leviEmbedding_mul₄ leviEmbedding_one₂ hasAdelicLeviComponent_leviEmbedding leviModulus_ne_zero₃ fin_add fin_smul)
 variable {K : Type} [Field K] [NumberField K] {n r : ℕ} {m : Fin r → ℕ}
-section ats
 theorem at3 {P Q R S : ∀ (𝕜 : Type) [RCLike 𝕜], (GLFin n 𝕜 →* GK K n) → Prop}
     (h : ∀ (𝕜 : Type) [RCLike 𝕜] (j : GLFin n 𝕜 →* GK K n), P 𝕜 j → Q 𝕜 j → R 𝕜 j → S 𝕜 j)
     (a : AtI P) (b : AtI Q) (c : AtI R) : AtI S :=
@@ -23,7 +21,6 @@ theorem at3 {P Q R S : ∀ (𝕜 : Type) [RCLike 𝕜], (GLFin n 𝕜 →* GK K 
     fun w => ⟨h _ _ (a.2 w).1 (b.2 w).1 (c.2 w).1, h _ _ (a.2 w).2 (b.2 w).2 (c.2 w).2⟩⟩
 theorem atInfinitePlaces_smooth : AtI (K := K) (n := n) fun _ _ j => ∀ φ : Fa K n, Fin' φ → SmoothAt j φ :=
   ⟨fun w φ h => Cen.smoothAt_jR h.sm w, fun w => ⟨fun φ h => Cen.smoothAt_jC h.sm w, fun φ h => RamanujanSelberg.CapelliAlongHomomorphism.smoothAt_comp_conjGL (Cen.smoothAt_jC h.sm w)⟩⟩
-end ats
 theorem isCuspidalFunction_smul (c : ℂ) {φ : Fa K n} (h : IsCuspidalFunction φ) : IsCuspidalFunction (c • φ) := fun g U hU ν E hq b => by
   show ∫ u in E, c * AutomorphicRepresentationsGL.res1 (rt g φ) (u.1 * b) ∂ν = 0
   rw [integral_const_mul, h g U hU ν E hq b, mul_zero]
@@ -144,7 +141,6 @@ end
 section
 open NumberField Matrix
 open scoped Classical
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AutomorphicRepComparison.V

@@ -572,8 +572,6 @@ end
 section
 
 open scoped Classical
-set_option linter.unusedSimpArgs false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace NormFunctor.CoefficientFunctionIso
@@ -650,8 +648,6 @@ end
 section
 
 open scoped Classical
-set_option linter.unusedSimpArgs false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace NormFunctor.ParahoricLineConstancy
@@ -819,7 +815,6 @@ section
 open scoped Classical NumberField
 open IsDedekindDomain
 open TameTaylorWilesSystems (Fv Gv IwahoriSubgroup₃ Kx)
-set_option linter.unusedSimpArgs false
 
 noncomputable section
 namespace NormFunctor.ParahoricSwapGeneration
@@ -1002,7 +997,6 @@ theorem hCoindM (h' : NormFunctor.C.HExact) : NormFunctor.C.HCoind := by
 end NormFunctor.C
 end
 end
-section
 
 namespace NormFunctor
 open C
@@ -1011,4 +1005,3 @@ theorem hLevel_holds : HLevel := hLevelM hExactM
 theorem hCoind_holds : HCoind := hCoindM hExactM
 theorem hAsm_holds : LevelDiamondHeckeModule := hAsm_of_hMany_of_hExact_of_hLevel_of_hCoind hMany_holds hExactM hLevel_holds hCoind_holds
 end NormFunctor
-end

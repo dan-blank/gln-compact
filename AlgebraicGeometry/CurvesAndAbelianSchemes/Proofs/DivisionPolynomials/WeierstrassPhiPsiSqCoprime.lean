@@ -30,7 +30,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.WeierstrassCurve.El
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 namespace FermatProofs.S_WeierstrassCurve_isCoprime_Phi_PsiSq
 
-section EllipticNetIdentities
 
 namespace Deep
 namespace Gen
@@ -90,9 +89,7 @@ theorem isCoprime_ΨSq_succ [W.IsElliptic] (n : ℕ) :
 
 end Deep.Gen
 
-end EllipticNetIdentities
 
-section DivisionPolynomialInduction
 
 namespace Deep
 namespace Gen
@@ -106,9 +103,7 @@ variable (W : WeierstrassCurve F)
 
 end Deep.Gen
 
-end DivisionPolynomialInduction
 
-section MultiplicationFormula₂
 
 namespace Deep
 namespace Gen
@@ -181,7 +176,6 @@ p2m_export "Deep.Gen" "isCoprime_Φ_ΨSq"
 
 end Deep.Gen
 
-end MultiplicationFormula₂
 
 section DivisionPolynomialCoprime
 

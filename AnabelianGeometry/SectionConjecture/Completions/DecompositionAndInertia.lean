@@ -2,7 +2,6 @@ import AnabelianGeometry.SectionConjecture.Completions.DenseSubfields
 import AnabelianGeometry.SectionConjecture.Completions.FinitePlaces
 import AnabelianGeometry.SectionConjecture.UnramifiedOutsideS.ConjugateValuationRings
 
-set_option autoImplicit false
 
 noncomputable section
 namespace SectionsAndComplements.FunctionField₂.CompletionDecomposition

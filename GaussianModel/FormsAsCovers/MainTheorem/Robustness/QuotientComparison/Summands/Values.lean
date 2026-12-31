@@ -2,7 +2,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.Robustness.QuotientComparison.Uni
 import GaussianModel.FormsAsCovers.MainTheorem.Robustness.QuotientComparison.Sums.Main
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 
 namespace FormsAsCovers.Summit.Prime.Inner
 

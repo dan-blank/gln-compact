@@ -3,7 +3,6 @@ import Reciprocity.RegularWeight.GaloisRepresentations.PolarisedPair.BlockSumFie
 import Reciprocity.RegularWeight.RepresentationTheory.InvariantForms.RightTranslation
 import Reciprocity.RegularWeight.GaloisRepresentations.PolarisedPair.IsomorphismInvariance
 import Reciprocity.RegularWeight.RepresentationTheory.InvariantForms.FormsOnIsotypicSums
-section
 
 namespace DeRhamReciprocity.AlgebraicLieAlgebraParts
 
@@ -20,7 +19,6 @@ theorem logarithmInZariskiLieAlgebra_holds : LogarithmInZariskiLieAlgebra :=
 
 end DeRhamReciprocity
 
-end
 section
 
 open scoped Matrix
@@ -259,7 +257,6 @@ end SemisimpleNormalFormStatements
 end DeRhamReciprocity
 end
 end
-section
 
 namespace DeRhamReciprocity
 namespace InvariantFormAssembly
@@ -270,8 +267,6 @@ theorem normalForm_uniqueness_of_parts (ha : SemisimpleNormalFormStatements.NFa)
 end InvariantFormAssembly
 end DeRhamReciprocity
 
-end
-section
 
 namespace DeRhamReciprocity
 namespace NormalFormCharTwoSplit
@@ -288,4 +283,3 @@ theorem nFu_holds : NFu := InvariantFormAssembly.normalForm_uniqueness_of_parts 
 
 end DeRhamReciprocity
 
-end

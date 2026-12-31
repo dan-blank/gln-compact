@@ -4,7 +4,6 @@ import Results.Clauses.LFunctions.DualFunctionalEquation.Semisimple
 import Results.Clauses.LFunctions.SerreFactors.UnitaryTwist
 import Results.Clauses.LFunctions.Poles.NormCharacters
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Matrix Complex

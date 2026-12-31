@@ -853,7 +853,6 @@ theorem L.nat (hAC : L.ChartCohomologyComparison p) (hT : L.TorAll p) (hV : L.Ro
 end
 end PerfectRingCohomology
 end
-section
 
 namespace PerfectRingCohomology.L
 variable {p : ℕ} [Fact p.Prime]
@@ -861,4 +860,3 @@ theorem nvRep' : RootNerveCorepresented p := nvRep ac
 theorem cmp' : Cmp p := cmp p ac torAll nvRep' lcF
 theorem nat' : Nat p := nat p ac torAll nvRep' lcF
 end PerfectRingCohomology.L
-end

@@ -455,7 +455,6 @@ end CharpolySmul
 end WeightedShifting
 end
 end
-section
 namespace WeightedShifting
 namespace PadicValuationBound
 
@@ -514,7 +513,6 @@ theorem not_dvd (l q c m k : ℕ) [hl : Fact l.Prime] (hdiv : ¬ l ∣ q → l �
 
 end PadicValuationBound
 end WeightedShifting
-end
 section
 open Polynomial
 noncomputable section
@@ -572,7 +570,6 @@ end
 end
 section
 open MvPolynomial
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -701,7 +698,6 @@ end ElementarySymmetricVieta
 end WeightedShifting
 end
 end
-section
 noncomputable section
 namespace WeightedShifting
 namespace EsymmExponentIdentity
@@ -747,7 +743,6 @@ theorem pow_mul_eq_es_inv {m : ℕ} {K : Type} [Field K] (q : K) (hq : q ≠ 0) 
 
 end EsymmExponentIdentity
 end WeightedShifting
-end
 end
 section
 open Polynomial

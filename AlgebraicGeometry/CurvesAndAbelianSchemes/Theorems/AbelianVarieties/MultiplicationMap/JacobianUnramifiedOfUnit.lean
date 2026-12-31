@@ -1,9 +1,7 @@
 import ForMathlib.Compatibility.Declarations
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.MultiplicationMap.JacobianUnramifiedSquareZeroCriterion
-section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_formallyUnramified_schemeNsmul_of_isUnit_of_isLocalRing
 
-set_option autoImplicit false
 set_option maxHeartbeats 3200000
 
 p2m_open "CategoryTheory AlgebraicGeometry NeronModelInfra GoodReductionJacobian FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_formallyUnramified_schemeNsmul_of_isUnit_of_isLocalRing.GoodReductionJacobian"
@@ -700,7 +698,6 @@ theorem solution
         G n hn R' S' φ hφ hker t k hk hnk)
 end S_GoodReductionJacobian_RelativeGroupLaw_formallyUnramified_schemeNsmul_of_isUnit_of_isLocalRing
 end FermatProofs
-end
 section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian

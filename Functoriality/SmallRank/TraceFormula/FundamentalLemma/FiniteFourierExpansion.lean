@@ -2,9 +2,6 @@ import Functoriality.SmallRank.TraceFormula.FundamentalLemma.JacquetRallisLattic
 import Functoriality.SmallRank.TraceFormula.FundamentalLemma.ResidueField
 section
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryTraceFormula.Fl.FiniteFourierExpansion
 open UnitaryTraceFormula.Fl UnitaryTraceFormula.Fl.LatticeVolumeRatio
@@ -167,7 +164,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.Fl.FourierQuadraticAlgebra
 
@@ -216,10 +212,6 @@ def UnitaryBallDecomposition : Prop := AllF fun F _ q ϖ a b A _ _ lam ψ => ¬ 
 end UnitaryTraceFormula.Fl.FourierQuadraticAlgebra
 end
 end
-section
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryTraceFormula.OrbitalIntegralFormula
 open UnitaryTraceFormula.Fl UnitaryTraceFormula.Fl.LatticeVolumeRatio
@@ -317,11 +309,8 @@ theorem four_comp (h : LF F q ϖ) (hb : Good β) (hψ : HasUnitConductor₂ ϖ �
 
 end UnitaryTraceFormula.OrbitalIntegralFormula
 end
-end
 section
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceFormula.Fl.FourierQuadraticAlgebra
 open UnitaryTraceFormula.Fl UnitaryTraceFormula.Fl.LatticeVolumeRatio
@@ -378,9 +367,6 @@ lemma bU_mul_mul_of_mem_Un (lam : A →ₗ[F] F) (h : A) {t : (QuadraticBaseChan
 end UnitaryTraceFormula.Fl.FourierQuadraticAlgebra
 end
 end
-section
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceFormula.Fl.FourierQuadraticAlgebra
 open UnitaryTraceFormula.Fl UnitaryTraceFormula.Fl.LatticeVolumeRatio
@@ -480,10 +466,8 @@ theorem four_comp2 (h : LF F q ϖ) (hb : Good β) (hb' : Good β') (hψ : HasUni
 
 end UnitaryTraceFormula.Fl.FourierQuadraticAlgebra
 end
-end
 section
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.SelfDualFunctionalCount
 open UnitaryTraceFormula.Fl
@@ -658,7 +642,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.SelfDualFunctionalCount
 open UnitaryTraceFormula.Fl
@@ -740,7 +723,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.SelfDualFunctionalCount
 open UnitaryTraceFormula.Fl
@@ -868,7 +850,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.SelfDualFunctionalCount
 open UnitaryTraceFormula.Fl
@@ -1054,7 +1035,6 @@ end
 section
 open Polynomial
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.SelfDualFunctionalCount
 open UnitaryTraceFormula.Fl
@@ -1213,7 +1193,6 @@ end
 section
 open Polynomial
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.SelfDualFunctionalCount
 open UnitaryTraceFormula.Fl
@@ -1281,7 +1260,6 @@ end
 section
 open Polynomial
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.SelfDualFunctionalCount
 open UnitaryTraceFormula.Fl
@@ -1362,7 +1340,6 @@ end
 section
 open Polynomial
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.SelfDualFunctionalCount
 open UnitaryTraceFormula.Fl

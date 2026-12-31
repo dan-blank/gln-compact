@@ -4,7 +4,6 @@ import Functoriality.SmallRank.AutomorphicForms.BaseChangeGL1.NormLift
 section
 open NumberField IsDedekindDomain
 open scoped Classical
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AutomorphicTensorProduct
@@ -26,7 +25,6 @@ end
 section
 open NumberField IsDedekindDomain
 open scoped Classical
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AutomorphicTensorProduct
@@ -68,7 +66,6 @@ end
 section
 open NumberField IsDedekindDomain
 open scoped Classical
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AutomorphicTensorProduct
@@ -152,7 +149,6 @@ end
 section
 open NumberField IsDedekindDomain NumberField.ComplexEmbedding
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicTensorProduct
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory AutomorphicRepresentationsGL
@@ -239,7 +235,6 @@ end
 section
 open NumberField IsDedekindDomain
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicTensorProduct
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory AutomorphicRepresentationsGL
@@ -322,7 +317,6 @@ end
 section
 open NumberField IsDedekindDomain
 open scoped Classical
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AutomorphicTensorProduct
@@ -373,7 +367,6 @@ end
 section
 open NumberField IsDedekindDomain
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicTensorProduct
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory AutomorphicRepresentationsGL

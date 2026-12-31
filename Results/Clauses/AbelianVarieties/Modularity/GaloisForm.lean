@@ -4,7 +4,6 @@ import Results.Clauses.EtaleCohomology.Automorphy.CommonIsobaricSum
 import Results.Clauses.AbelianVarieties.Representations.DirectSums
 import Reciprocity.AllWeights.EtaleCohomology.WeightMonodromy.BrauerNesbitt
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 noncomputable section

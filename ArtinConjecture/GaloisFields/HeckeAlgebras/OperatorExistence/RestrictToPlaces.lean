@@ -146,7 +146,6 @@ theorem localComponent_mem_congruenceSubgroup_outsideP {n cc : ℕ} {u : FiniteA
   | mul x y _ _ hx hy => rw [map_mul]; exact congruenceSubgroup_mul_mem₂ hx hy
   | inv x _ hx => rw [map_inv]; exact congruenceSubgroup_inv_mem₂ hx
 
-section mask
 abbrev ev (w : RamanujanSelberg.Pl D.K) : FiniteAdeleRing (𝓞 D.K) D.K →+* w.adicCompletion D.K := RestrictedProduct.evalRingHom _ w
 
 theorem localComponent_val_eq_map_eval (w : RamanujanSelberg.Pl D.K) (g : FiniteAdelicGL₁₁ D) : (atW D w g).val = g.val.map (ev D w) := rfl
@@ -205,6 +204,5 @@ theorem localComponent_adelicRestrictToPlaces (C : RamanujanSelberg.Pl D.K → P
     rw [localComponent_val_eq_map_eval, Units.val_one]
     show (matrixRestrictToPlaces D C u.val).map (ev D w) = _
     rw [matrixRestrictToPlaces_map_eval, if_neg hC]
-end mask
 
 end ArtinGaloisProofs.LocalLevelHeckeOperator

@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.Complexes.ZetaOperator.ResidueFormula.Invariant
 import ArtinConjecture.AllFields.Complexes.ZetaOperator.ResidueFormula.AlternatingForms
 import ArtinConjecture.AllFields.PatchedComplexes.Frames.Defs
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped Classical
 namespace ArtinAllFields.Zeta.ResidueFormula
 open ArtinSoluble.Z.K (cob cob_sum)

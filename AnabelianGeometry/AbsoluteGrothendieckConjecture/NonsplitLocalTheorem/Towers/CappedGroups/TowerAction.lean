@@ -1,7 +1,6 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Notation
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Towers.GaussFields.GaussPointClasses
 
-section
 
 namespace AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers.GA
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.CrossedProductExtension.L0
@@ -62,9 +61,7 @@ theorem fixedField_antitone₄ {V V' : Subgroup X.F} (h : V' ≤ V) {z : T.KK} (
 
 end
 end AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers.GA
-end
 
-section
 
 namespace AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers.GA
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.CrossedProductExtension.L0
@@ -130,9 +127,7 @@ theorem infToGaloisGroup_injective : Function.Injective (infToGaloisGroup T V) :
 
 end
 end AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers.GA
-end
 
-section
 
 namespace AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers.GA
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.CrossedProductExtension.L0 Topology
@@ -202,9 +197,7 @@ theorem existsUnique_algEquiv_eq_action (hV : IsOpen (V : Set X.F)) (γ : T.KK �
 
 end
 end AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers.GA
-end
 
-section
 
 namespace AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers.GA
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.CrossedProductExtension.L0
@@ -270,9 +263,7 @@ def fixedIntermediateFieldEquiv₂ {V V' : Subgroup X.F} (h : V' ≤ V) : fixedI
 
 end
 end AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers.GA
-end
 
-section
 
 namespace AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers.GA
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.CrossedProductExtension.L0
@@ -321,9 +312,7 @@ theorem exists_open_mem_fixedField₄ (z : T.KK) : ∃ V' : Subgroup X.F, IsOpen
 
 end
 end AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers.GA
-end
 
-section
 
 namespace AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers.GA
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.CrossedProductExtension.L0
@@ -355,9 +344,7 @@ theorem proP_galoisGroup_fixedField₂ (hV : IsOpen (V : Set X.F)) : ProP p (T.K
 
 end
 end AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers.GA
-end
 
-section
 
 namespace AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers.GA
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.CrossedProductExtension.L0 AbsoluteGrothendieck.FunctionFieldAdelesRiemannRoch Polynomial
@@ -429,4 +416,3 @@ theorem same_trace_iff_exists_moves₃ (hV : IsOpen (V : Set X.F)) (O O' : Place
 
 end
 end AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers.GA
-end

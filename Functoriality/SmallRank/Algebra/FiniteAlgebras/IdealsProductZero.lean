@@ -10,8 +10,6 @@ import Functoriality.SmallRank.RealGroups.LocallySymmetricDeRham.Convolution
 import Functoriality.SmallRank.AutomorphicForms.GL2Eisenstein.BottomRowHeight
 section
 open scoped Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace FiniteAlgebraHoms
@@ -157,8 +155,6 @@ section
 open NumberField Matrix Module Filter
 open AdelicSymplecticBasics (Pl Fv toV)
 open TwistedTraceFormula.C TwistedTraceFormula.C.MinorNorms
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace RightConvolutionHeight
@@ -244,8 +240,6 @@ open AutomorphicComparison (GLv)
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open UnitaryTraceFormula (A0 StandardMatrixAlgebra e0)
 open ArithmeticGroupCohomology (IsLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace GLTwoDatum
@@ -407,8 +401,6 @@ section
 open scoped NumberField Topology Classical
 open NumberField Filter
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace GLTwoDatum
@@ -507,8 +499,6 @@ section
 open Matrix Filter Topology MeasureTheory
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open scoped ContDiff Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace LineAverageCartanFormula
@@ -626,8 +616,6 @@ section
 open Matrix Filter Topology MeasureTheory
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open scoped ContDiff Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace LineAverageCartanFormula
@@ -776,8 +764,6 @@ section
 open Matrix Filter Topology MeasureTheory
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open scoped ContDiff Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace LineAverageCartanFormula
@@ -893,8 +879,6 @@ section
 open Matrix Filter Topology MeasureTheory
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open scoped ContDiff Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace LineAverageCartanFormula
@@ -1037,8 +1021,6 @@ end
 section
 open Matrix Filter Topology MeasureTheory
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace GLTwoDatum
@@ -1072,8 +1054,6 @@ open NumberField MeasureTheory Filter
 open AdelicSymplecticBasics (Pl Fv)
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open UnitaryTraceFormula (A0 StandardMatrixAlgebra e0)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace GLTwoDatum
@@ -1193,8 +1173,6 @@ open AutomorphicComparison (GLv)
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open UnitaryTraceFormula (A0 StandardMatrixAlgebra e0)
 open ArithmeticGroupCohomology (IsLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace BottomRowHeight
@@ -1257,8 +1235,6 @@ open AutomorphicComparison (GLv)
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open UnitaryTraceFormula (A0 StandardMatrixAlgebra e0)
 open ArithmeticGroupCohomology (IsLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace BottomRowHeight
@@ -1348,8 +1324,6 @@ open AutomorphicComparison (GLv)
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open UnitaryTraceFormula (A0 StandardMatrixAlgebra e0)
 open ArithmeticGroupCohomology (IsLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace BottomRowHeight

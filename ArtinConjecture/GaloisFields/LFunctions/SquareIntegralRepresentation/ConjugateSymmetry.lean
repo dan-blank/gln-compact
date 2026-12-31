@@ -7,7 +7,6 @@ noncomputable section
 namespace ArtinGaloisProofs.A6Flat
 open ArtinGalois.AW ArtinGalois.AW.Places
 
-set_option linter.unusedSectionVars false
 variable {P : Places}
 
 theorem bar_of_split {p : P.P} (h : P.split p.1.1) : bar p = ⟨(p.1.1, !p.1.2.1, p.1.2.2), fun _ => h⟩ := dif_pos h

@@ -4,7 +4,6 @@ import Functoriality.SmallRank.RealGroups.LanglandsClassification.SmoothIwasawa
 section
 open Matrix MeasureTheory
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule
 open SymplecticTransfer (rt)
@@ -39,8 +38,6 @@ end
 section
 open Matrix Module Complex
 open scoped ContDiff ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule.QuotientMapComposite
 open SymplecticTransfer (rt)
@@ -146,8 +143,6 @@ end
 end
 section
 open Matrix Module Complex
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule.QuotientMapComposite
 open SymplecticTransfer (rt)

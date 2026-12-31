@@ -69,7 +69,6 @@ section
 open scoped NumberField TensorProduct Matrix Topology Classical
 open IsDedekindDomain NumberField AutomorphyLiftingStatement CharactersWithLocalConditions Filter DefiniteUnitaryGroup DefiniteUnitaryGroup.StrongApproximationClosure
 
-set_option linter.unusedSectionVars false
 namespace TameTaylorWilesSystems.SupercuspidalCongruence
 variable {n : ℕ} {E : Type} [Field E] [NumberField E] [IsCMField E]
   {B : Type} [DivisionRing B] [Algebra E B] [StarRing B] [StarModule E B] [FiniteDimensional E B]
@@ -238,7 +237,6 @@ section
 open scoped NumberField TensorProduct Matrix Topology Classical
 open IsDedekindDomain NumberField AutomorphyLiftingStatement CharactersWithLocalConditions Filter DefiniteUnitaryGroup DefiniteUnitaryGroup.StrongApproximationClosure
 
-set_option linter.unusedSectionVars false
 namespace TameTaylorWilesSystems.SupercuspidalCongruence
 namespace StrongApproximationProof
 variable {n : ℕ} {E : Type} [Field E] [NumberField E] [IsCMField E]
@@ -354,7 +352,6 @@ section
 open scoped NumberField TensorProduct WithZeroTopology
 open IsDedekindDomain NumberField AutomorphyLiftingStatement Matrix WithZero DefiniteUnitaryGroup
 
-set_option linter.unusedSectionVars false
 
 namespace TameTaylorWilesSystems.SupercuspidalCongruence
 section
@@ -434,7 +431,6 @@ section
 open scoped NumberField TensorProduct WithZeroTopology Topology
 open IsDedekindDomain NumberField AutomorphyLiftingStatement Matrix WithZero Filter DefiniteUnitaryGroup DefiniteUnitaryGroup.StrongApproximationClosure DefiniteUnitaryGroup.UnitaryClosureOpenness
 
-set_option linter.unusedSectionVars false
 namespace TameTaylorWilesSystems.SupercuspidalCongruence
 
 variable {n : ℕ} {E : Type} [Field E] [NumberField E] [IsCMField E]
@@ -569,7 +565,6 @@ section
 open scoped NumberField TensorProduct Matrix Topology Classical
 open IsDedekindDomain NumberField AutomorphyLiftingStatement CharactersWithLocalConditions Filter DefiniteUnitaryGroup DefiniteUnitaryGroup.StrongApproximationClosure
 
-set_option linter.unusedSectionVars false
 namespace TameTaylorWilesSystems.SupercuspidalCongruence
 namespace StrongApproximationProof
 variable {n : ℕ} {E : Type} [Field E] [NumberField E] [IsCMField E]

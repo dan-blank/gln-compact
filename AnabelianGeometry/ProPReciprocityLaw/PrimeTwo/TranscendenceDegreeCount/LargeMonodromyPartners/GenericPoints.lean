@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Index.Variation.Periods
 import AnabelianGeometry.ProPReciprocityLaw.Index.Steps
 import AnabelianGeometry.TeichmullerForms.Prym.Embeddings
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Two.Count.Partners

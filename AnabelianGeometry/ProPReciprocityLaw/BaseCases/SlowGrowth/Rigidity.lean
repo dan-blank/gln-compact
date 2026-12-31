@@ -1,6 +1,5 @@
 import AnabelianGeometry.ProPReciprocityLaw.BaseCases.SlowGrowth.Maximum
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Seeds.Slow

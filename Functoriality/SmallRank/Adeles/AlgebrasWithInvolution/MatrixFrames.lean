@@ -6,7 +6,6 @@ section
 open scoped NumberField TensorProduct Matrix Topology Classical
 open NumberField
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {n : ℕ}
@@ -30,7 +29,6 @@ open scoped NumberField TensorProduct Matrix Topology Classical
 open NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (V SemilocalCompletion Ov OddUnitaryIndex OddFormMatrix evO ixE orb cP Split)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {n : ℕ}
@@ -102,7 +100,6 @@ open scoped NumberField TensorProduct Matrix Topology Classical
 open NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (V SemilocalCompletion Ov OddUnitaryIndex OddFormMatrix evO ixE orb cP Split)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.MatrixAlgebraFrames
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {n : ℕ}
@@ -177,7 +174,6 @@ open scoped NumberField TensorProduct Matrix Topology Classical
 open NumberField Filter
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (V SemilocalCompletion Ov OddUnitaryIndex OddFormMatrix evO ixE orb cP Split)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.MatrixAlgebraFrames
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {n : ℕ}
@@ -261,7 +257,6 @@ open NumberField Filter
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (GLv)
 open UnitaryLift (V SemilocalCompletion Ov OddUnitaryIndex OddFormMatrix evO ixE orb cP Split)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.MatrixAlgebraFrames
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {n : ℕ} (so : SimpleTraceFormula.Soft E (2 * n + 1))
@@ -325,7 +320,6 @@ open NumberField Filter
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (GLv)
 open UnitaryLift (V SemilocalCompletion Ov OddUnitaryIndex OddFormMatrix evO ixE orb cP Split)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.MatrixAlgebraFrames
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {n : ℕ} (so : SimpleTraceFormula.Soft E (2 * n + 1))
@@ -419,7 +413,6 @@ open scoped NumberField TensorProduct Matrix Topology Classical ComplexConjugate
 open NumberField Filter Matrix
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (V SemilocalCompletion Ov OddUnitaryIndex EvenUnitaryIndex OddFormMatrix evO ixE orb cP Split)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.MatrixAlgebraFrames
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {n : ℕ}
@@ -469,7 +462,6 @@ open scoped NumberField TensorProduct Matrix Topology Classical ComplexConjugate
 open NumberField Filter Matrix
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (V SemilocalCompletion Ov OddUnitaryIndex EvenUnitaryIndex OddFormMatrix evO ixE orb cP Split)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.MatrixAlgebraFrames
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {n : ℕ}
@@ -556,7 +548,6 @@ open scoped NumberField TensorProduct Matrix Topology Classical
 open NumberField Filter Matrix
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (V SemilocalCompletion Ov OddUnitaryIndex EvenUnitaryIndex OddFormMatrix evO ixE orb cP Split)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.MatrixAlgebraFrames
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {n : ℕ}

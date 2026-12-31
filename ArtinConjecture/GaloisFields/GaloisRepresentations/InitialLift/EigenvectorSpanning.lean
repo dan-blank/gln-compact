@@ -4,7 +4,6 @@ open scoped Matrix
 noncomputable section
 namespace ArtinGaloisProofs.InitialLiftForm
 
-set_option linter.unusedSectionVars false
 section eig
 variable {K V : Type} [Field K] [AddCommGroup V] [Module K V] {p : ℕ} [Fact p.Prime] {ζ : K}
 

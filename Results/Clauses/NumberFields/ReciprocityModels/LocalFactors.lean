@@ -2,7 +2,6 @@ import Results.Clauses.NumberFields.ReciprocityModels.Steps
 import Results.Clauses.LFunctions.GrandRiemannHypothesis.Assembly
 import Functoriality.Statements.LFunctions.CompletedLFunctions.Contragredient
 
-set_option autoImplicit false
 
 open NumberField Matrix Complex
 open scoped Classical

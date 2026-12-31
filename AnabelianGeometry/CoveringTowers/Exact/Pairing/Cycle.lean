@@ -1,7 +1,6 @@
 import AnabelianGeometry.CoveringTowers.Surface.Covers
 import AnabelianGeometry.CoveringTowers.Surface.Relator
 
-set_option autoImplicit false
 
 noncomputable section
 

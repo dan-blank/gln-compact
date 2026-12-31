@@ -22,7 +22,6 @@ def ext (ρ : Γ p → Module.End (Qp p) U) (c : Γ p → U) : Γ p → Module.E
 def WtAll (μ : Γ p → (Qp p)ˣ) (P : ℤ → Prop) : Prop := ∀ s, ∃ m : ℤ, P m ∧ wt μ s = m
 end Coh
 
-section Nodes7
 def CrystallineExtensionPositiveWeights : Prop :=
   ∀ (f : ℕ) (H : Subgroup (Γ p)) (U : Type) [AddCommGroup U] [Module (Qp p) U] [FiniteDimensional (Qp p) U]
     (ρ : Γ p → Module.End (Qp p) U) (n : ℕ) (η : Fin n → Γ p → (Qp p)ˣ),
@@ -30,7 +29,6 @@ def CrystallineExtensionPositiveWeights : Prop :=
     (∀ i, Generic H (ofChar (η i))) → (∀ i, WtAll (η i) (0 < ·)) →
       ∀ c ∈ Z1 H ρ, IsCrys H (ext ρ c)
 
-end Nodes7
 
 section Sub
 open Classical
@@ -43,10 +41,8 @@ def Stable (H : Subgroup (Γ p)) (ρ : Γ p → Module.End (Qp p) V) (W : Submod
   ∀ g ∈ H, ∀ x ∈ W, ρ g x ∈ W
 end Sub
 
-section P93
 def ball {σ : Type} (r : ℝ) : Set (Chars p σ) := {χ | ∀ i, ‖coord χ i‖ ≤ r}
 
-end P93
 
 end
 end ArtinGalois.DeRhamFamilies

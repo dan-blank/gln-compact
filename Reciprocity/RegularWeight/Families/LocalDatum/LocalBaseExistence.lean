@@ -6,7 +6,6 @@ import Reciprocity.RegularWeight.Statements.WeightChange.LocalFamily
 import Reciprocity.RegularWeight.Families.LocalDatum.MatrixGroupComparison
 import Reciprocity.RegularWeight.Statements.WeightChange.LocalBase
 import Reciprocity.RegularWeight.Analysis.BinomialWeights.BinomialSeries
-section
 
 noncomputable section
 open IsLocalRing
@@ -14,7 +13,6 @@ open IsLocalRing
 namespace ChangeOfWeight.LoLb
 
 section
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [hp : Fact p.Prime] {O E : Type} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O] [Field E]
   [Algebra O E] [Algebra ℚ_[p] E] (LC : Classicality.LocalDataAtPrime p O E) (m : ℕ) (hi : Function.Injective (algebraMap O E))
   {ϖ : O} (hϖ : Irreducible ϖ)
@@ -79,8 +77,6 @@ end
 
 end ChangeOfWeight.LoLb
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -100,5 +96,4 @@ theorem locBExHolds : ChangeOfWeight.T.LocBEx := by
 
 end ChangeOfWeight
 
-end
 end

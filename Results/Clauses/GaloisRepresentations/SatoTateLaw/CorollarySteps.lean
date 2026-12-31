@@ -1,7 +1,6 @@
 import Results.Clauses.GaloisRepresentations.SatoTateLaw.ArithmeticSteps
 import Results.Clauses.GaloisRepresentations.SatoTateLaw.Statement
 
-set_option autoImplicit false
 
 open NumberField IsDedekindDomain FontaineMazurTheory.SatoTate
 

@@ -12,10 +12,8 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Subalgebras.Kr
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.FreyCurve.Ramification
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.FrobeniusOnPic0
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Valuations.DecompositionInertia.DiscreteFrobeniusConjugationWildInertia
-section
 namespace FermatProofs.S_ValuationSubring_henselianLocalRing_comap_of_forall_comap_eq_imp_eq
 
-set_option autoImplicit false
 
 universe u
 
@@ -249,11 +247,8 @@ theorem _root_.ValuationSubring.henselianLocalRing_comap_of_forall_comap_eq_imp_
     exact A.nonunits.neg_mem hα
 end S_ValuationSubring_henselianLocalRing_comap_of_forall_comap_eq_imp_eq
 end FermatProofs
-end
-section
 namespace FermatProofs.S_ValuationSubring_exists_smul_eq_of_forall_algebraMap_mem_iff_of_isGalois
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -319,11 +314,8 @@ theorem _root_.ValuationSubring.exists_smul_eq_of_forall_algebraMap_mem_iff_of_i
 
 end S_ValuationSubring_exists_smul_eq_of_forall_algebraMap_mem_iff_of_isGalois
 end FermatProofs
-end
-section
 namespace FermatProofs.S_ValuationSubring_eq_of_comap_eq_of_forall_mem_decompositionSubgroup
 
-set_option autoImplicit false
 
 open scoped Pointwise
 
@@ -521,11 +513,8 @@ theorem _root_.ValuationSubring.eq_of_comap_eq_of_forall_mem_decompositionSubgro
   rw [← ValuationSubring.mem_comap, ← ValuationSubring.mem_comap, hB]
 end S_ValuationSubring_eq_of_comap_eq_of_forall_mem_decompositionSubgroup
 end FermatProofs
-end
-section
 namespace FermatProofs.S_Ideal_ramificationIdx_under_eq_one_and_inertiaDeg_under_eq_one_of_isGaloisGroup_stabilizer
 
-set_option autoImplicit false
 
 universe u
 
@@ -611,17 +600,13 @@ theorem _root_.Ideal.ramificationIdx_under_eq_one_and_inertiaDeg_under_eq_one_of
   exact ⟨Nat.eq_one_of_mul_eq_one_right h11, Nat.eq_one_of_mul_eq_one_left h11⟩
 end S_Ideal_ramificationIdx_under_eq_one_and_inertiaDeg_under_eq_one_of_isGaloisGroup_stabilizer
 end FermatProofs
-end
-section
 namespace FermatProofs.S_ValuationSubring_integralClosure_le_and_exists_ideal_mem_iff_mem_nonunits_and_mem_iff_exists_of_isDiscreteValuationRing
 
-set_option autoImplicit false
 
 universe u
 
 open scoped Pointwise
 
-set_option linter.unusedSectionVars false
 
 namespace IntegralClosureCenter₂
 
@@ -777,11 +762,8 @@ p2m_reactivate "FermatProofs.S_ValuationSubring_integralClosure_le_and_exists_id
 
 end S_ValuationSubring_integralClosure_le_and_exists_ideal_mem_iff_mem_nonunits_and_mem_iff_exists_of_isDiscreteValuationRing
 end FermatProofs
-end
-section
 namespace FermatProofs.S_IsDedekindDomain_exists_zpow_mul_div_of_ramificationIdx_eq_one
 
-set_option autoImplicit false
 
 universe u
 
@@ -849,11 +831,8 @@ theorem _root_.IsDedekindDomain.exists_zpow_mul_div_of_ramificationIdx_eq_one
   field_simp
 end S_IsDedekindDomain_exists_zpow_mul_div_of_ramificationIdx_eq_one
 end FermatProofs
-end
-section
 namespace FermatProofs.S_ValuationSubring_exists_ne_zero_and_div_mem_of_forall_smul_eq_imp_apply_eq
 
-set_option autoImplicit false
 
 universe u
 
@@ -1080,11 +1059,8 @@ theorem _root_.ValuationSubring.exists_ne_zero_and_div_mem_of_forall_smul_eq_imp
     exact mul_mem hSV (ValuationDivisionMembership.inv_mem_of_not_mem_nonunits V hBbnu)
 end S_ValuationSubring_exists_ne_zero_and_div_mem_of_forall_smul_eq_imp_apply_eq
 end FermatProofs
-end
-section
 namespace FermatProofs.S_ValuationSubring_isDiscreteValuationRing_comap_of_forall_exists_div_mem_units
 
-set_option autoImplicit false
 
 universe u
 
@@ -1218,11 +1194,8 @@ theorem _root_.ValuationSubring.isDiscreteValuationRing_comap_of_forall_exists_d
     exact isUnit_iff_exists_inv.mpr ⟨a', by rwa [mul_comm] at h2⟩
 end S_ValuationSubring_isDiscreteValuationRing_comap_of_forall_exists_div_mem_units
 end FermatProofs
-end
-section
 namespace FermatProofs.S_ValuationSubring_isDiscreteValuationRing_comap_of_forall_isSeparable_of_forall_smul_eq
 
-set_option autoImplicit false
 
 open scoped Pointwise
 
@@ -1369,11 +1342,8 @@ theorem _root_.ValuationSubring.isDiscreteValuationRing_comap_of_forall_isSepara
     rwa [map_mul, map_inv₀, hzΩ, hLN] at this
 end S_ValuationSubring_isDiscreteValuationRing_comap_of_forall_isSeparable_of_forall_smul_eq
 end FermatProofs
-end
-section
 namespace FermatProofs.S_ValuationSubring_mem_decompositionSubgroup_of_forall_apply_eq_of_mem_inf_fixedField
 
-set_option autoImplicit false
 set_option maxHeartbeats 800000
 
 open scoped Pointwise
@@ -1426,11 +1396,8 @@ theorem _root_.ValuationSubring.mem_decompositionSubgroup_of_forall_apply_eq_of_
   exact hfix
 end S_ValuationSubring_mem_decompositionSubgroup_of_forall_apply_eq_of_mem_inf_fixedField
 end FermatProofs
-end
-section
 namespace FermatProofs.S_ValuationSubring_mem_decompositionSubgroup_of_forall_mem_fixedField_inf_separableClosure_imp_eq
 
-set_option autoImplicit false
 
 open scoped Pointwise
 
@@ -1557,11 +1524,8 @@ theorem _root_.ValuationSubring.mem_decompositionSubgroup_of_forall_mem_fixedFie
     exact h1
 end S_ValuationSubring_mem_decompositionSubgroup_of_forall_mem_fixedField_inf_separableClosure_imp_eq
 end FermatProofs
-end
-section
 namespace FermatProofs.S_ValuationSubring_isDiscreteValuationRing_of_algebraMap_mem_of_finite
 
-set_option autoImplicit false
 
 namespace KrullAkizukiDiscreteValuationRing
 
@@ -1622,11 +1586,8 @@ end KrullAkizukiDiscreteValuationRing
 
 end S_ValuationSubring_isDiscreteValuationRing_of_algebraMap_mem_of_finite
 end FermatProofs
-end
-section
 namespace FermatProofs.S_ValuationSubring_exists_intermediateField_le_isDiscreteValuationRing_henselianLocalRing_comap_of_finiteDimensional
 
-set_option autoImplicit false
 
 open scoped Pointwise
 
@@ -1727,4 +1688,3 @@ theorem _root_.ValuationSubring.exists_intermediateField_le_isDiscreteValuationR
     exact σ.commutes (⟨x, hx⟩ : ↥Kh)
 end S_ValuationSubring_exists_intermediateField_le_isDiscreteValuationRing_henselianLocalRing_comap_of_finiteDimensional
 end FermatProofs
-end

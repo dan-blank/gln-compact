@@ -2,7 +2,6 @@ import AnabelianGeometry.CoveringTowers.Generic.Main
 import AnabelianGeometry.CoveringTowers.Lifts.Descent
 import AnabelianGeometry.CoveringTowers.Unique.Rigidity
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower
 

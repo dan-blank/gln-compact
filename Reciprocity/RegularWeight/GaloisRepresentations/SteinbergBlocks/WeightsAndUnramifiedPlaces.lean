@@ -18,8 +18,6 @@ open AutomorphicComparison (Rp GLv)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SemistableCompatibility.SteinbergAutomorphicWeights
 variable {k : Fld} [NumberField k] [IsCMField k] {p : ℕ} [Fact p.Prime]

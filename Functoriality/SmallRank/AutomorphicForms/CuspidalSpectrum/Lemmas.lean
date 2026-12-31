@@ -3,7 +3,6 @@ import Functoriality.SmallRank.AutomorphicForms.FlathSymplectic.Lemmas
 import Functoriality.SmallRank.RepresentationTheory.UnitaryRepresentations.AbstractFlath
 open scoped Topology InnerProductSpace ENNReal
 open MeasureTheory Filter ContinuousLinearMap
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.CuspidalSpectrum
 open LocalHarmonicAnalysis SymplecticTransfer EisensteinContinuation.N

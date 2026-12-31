@@ -8,7 +8,6 @@ import Functoriality.SmallRank.AutomorphicForms.WhittakerFunctions.Factorisation
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical Matrix.Norms.Operator ComplexConjugate ComplexOrder ENNReal
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory
 open AutomorphicRepresentationsGL
@@ -89,7 +88,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical Matrix.Norms.Operator ComplexConjugate ComplexOrder ENNReal
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory
 open AutomorphicRepresentationsGL
@@ -129,7 +127,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical Matrix.Norms.Operator ComplexConjugate ComplexOrder ENNReal
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory
 open AutomorphicRepresentationsGL
@@ -173,7 +170,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical Matrix.Norms.Operator ComplexConjugate ComplexOrder ENNReal
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory
 open AutomorphicRepresentationsGL
@@ -201,7 +197,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical Matrix.Norms.Operator ComplexConjugate ComplexOrder ENNReal
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory
 namespace EqualRankIntegral
@@ -225,8 +220,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.ArchimedeanUnfolding₂
 open Real
@@ -444,7 +437,6 @@ end
 section
 open MeasureTheory Set Filter Topology
 open LanglandsTunnell.ArchBessel
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.RankinSelbergArchimedeanGL2
 theorem scaledBesselK_eq_besselKernel (μ : ℂ) (y : ℝ) : ScaledBesselK μ y = besselKernel μ (4 * Real.pi * y) := by
@@ -550,7 +542,6 @@ end
 end
 section
 open MeasureTheory Set Filter Topology
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.RankinSelbergArchimedeanGL2
 theorem one_sub_exp_le {x : ℝ} (hx : 0 ≤ x) : 1 - Real.exp (-x) ≤ x := by
@@ -669,8 +660,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology
 open scoped ComplexOrder
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.GlobalIntegralRelations
 open SymplecticTransfer AutomorphicRepresentationsGL
@@ -720,8 +709,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology
 open scoped ComplexOrder ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.GlobalIntegralRelations
 open SymplecticTransfer AutomorphicRepresentationsGL LocalHarmonicAnalysis.StrongMultiplicityOne₂
@@ -758,8 +745,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology
 open scoped ComplexOrder ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.GlobalIntegralRelations
 open SymplecticTransfer AutomorphicRepresentationsGL LocalHarmonicAnalysis.StrongMultiplicityOne₂
@@ -860,7 +845,6 @@ end
 section
 open MeasureTheory Set Filter Topology
 open LanglandsTunnell.ArchBessel
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.SignTwist₂
 open RankinSelbergTheory.RankinSelbergArchimedeanGL2 (scaledBesselK_eq_besselKernel exists_KB_ne_zero norm_KB_le_mul_rpow_neg)
@@ -999,8 +983,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped ComplexConjugate InnerProductSpace Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.WhittakerModels
 open SymplecticTransfer LocalHarmonicAnalysis LocalHarmonicAnalysis.StrongMultiplicityOne₂

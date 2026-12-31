@@ -6,8 +6,6 @@ import Functoriality.SmallRank.LFunctions.LocalRankinSelberg.WhittakerCompletene
 section
 open NumberField Matrix MeasureTheory Filter Topology
 open scoped Classical ENNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 set_option synthInstance.maxHeartbeats 200000
 noncomputable section
 namespace CyclicBaseChange.E
@@ -21,7 +19,6 @@ abbrev LocalGL₅ (v : Pl K) (k : ℕ) : Type := GLv (Fin k) v
 def IsUnipotentInvariantFiniteTorusSupport (f : LocalGL₅ v k → ℂ) : Prop := Continuous f ∧ (∀ u, SymplecticTransfer.UniT u → ∀ g, f (u * g) = f g) ∧
   ∃ T : Set (Fin k → ℤ), T.Finite ∧ ∀ μ ∉ T, ∀ κ ∈ SymplecticTransfer.IntegralGLSubgroup v (Fin k), f (SymplecticTransfer.tμ k v μ * κ) = 0
 set_option maxHeartbeats 800000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem IsUnipotentInvariantFiniteTorusSupport.int {f : LocalGL₅ v k → ℂ} (h : IsUnipotentInvariantFiniteTorusSupport f) : Integrable f (mN k v) := by
   obtain ⟨c, n, T, hT, z⟩ := h
   refine ⟨c.aestronglyMeasurable, ?_⟩

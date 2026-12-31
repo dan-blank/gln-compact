@@ -2,7 +2,6 @@ import AnabelianGeometry.PadicSection.Basic.Sections
 import AnabelianGeometry.PadicSection.Basic.Genus
 import AnabelianGeometry.SectionConjecture.HypothesisComparison.KrullTopology
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.PadicSection.Curve

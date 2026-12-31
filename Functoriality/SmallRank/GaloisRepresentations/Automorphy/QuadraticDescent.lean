@@ -10,7 +10,6 @@ section
 open NumberField IsDedekindDomain Matrix Filter
 open scoped Pointwise Classical
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace AutomorphicRepresentationsGL
 open CharactersWithLocalConditions AutomorphyLiftingStatement AutomorphyLiftingStatement.World WeilDeligneTheory SymmetricPowerDeduction.Loc
 variable {m l : ℕ} [Fact l.Prime]
@@ -56,7 +55,6 @@ section
 open NumberField IsDedekindDomain Matrix Filter
 open scoped Pointwise Classical
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace AutomorphicRepresentationsGL
 open CharactersWithLocalConditions AutomorphyLiftingStatement AutomorphyLiftingStatement.World WeilDeligneTheory SymmetricPowerDeduction.Loc
 theorem aut_ext_aux (A M N : Type) [Field A] [CharZero A] [Algebra.IsAlgebraic ℚ A] [Field M] [Field N]
@@ -85,7 +83,6 @@ section
 open NumberField IsDedekindDomain Matrix Filter
 open scoped Pointwise Classical
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace AutomorphicRepresentationsGL
 open CharactersWithLocalConditions AutomorphyLiftingStatement AutomorphyLiftingStatement.World WeilDeligneTheory SymmetricPowerDeduction.Loc
 variable {m l : ℕ} [Fact l.Prime]
@@ -191,7 +188,6 @@ section
 open NumberField IsDedekindDomain Matrix Filter
 open scoped Pointwise Classical
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace AutomorphicRepresentationsGL
 open CharactersWithLocalConditions AutomorphyLiftingStatement AutomorphyLiftingStatement.World WeilDeligneTheory SymmetricPowerDeduction.Loc
 variable {m l : ℕ} [Fact l.Prime]
@@ -223,7 +219,6 @@ section
 open NumberField IsDedekindDomain Matrix Filter
 open scoped Pointwise Classical
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace AutomorphicRepresentationsGL
 open CharactersWithLocalConditions AutomorphyLiftingStatement AutomorphyLiftingStatement.World WeilDeligneTheory SymmetricPowerDeduction.Loc
 structure Ctx : Prop where
@@ -296,7 +291,6 @@ section
 open NumberField IsDedekindDomain Matrix Filter
 open scoped Pointwise Classical
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace AutomorphicRepresentationsGL
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory SymmetricPowerDeduction.Loc
 open SymmetricPowerDeduction (TotallyRealSubfield PrimeWithPadicComplexIso MatrixGaloisRep GG TotallyRealFieldFinitePlace TotallyRealFieldInfinitePlace Dv)
@@ -374,7 +368,6 @@ section
 open NumberField IsDedekindDomain Matrix Filter
 open scoped Pointwise Classical
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace AutomorphicRepresentationsGL
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory SymmetricPowerDeduction.Loc
 open SymmetricPowerDeduction (TotallyRealSubfield PrimeWithPadicComplexIso MatrixGaloisRep GG TotallyRealFieldFinitePlace TotallyRealFieldInfinitePlace Dv)

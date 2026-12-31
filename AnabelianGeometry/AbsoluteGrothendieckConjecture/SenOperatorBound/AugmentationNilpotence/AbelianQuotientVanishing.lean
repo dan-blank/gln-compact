@@ -1,7 +1,6 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.SenOperatorBound.AugmentationNilpotence.ReductionKernel
 import ForMathlib.Compatibility.MemLp
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.SenOperatorBound.AugmentationNilpotence.CommutativeIdealPowers
-set_option linter.deprecated false
 namespace AbsoluteGrothendieck.SenOperatorTraceBound.AugmentationNilpotence
 open MonoidAlgebra
 open scoped Pointwise

@@ -3,7 +3,6 @@ import Functoriality.Statements.Statements.LanglandsQuotients.ParameterUniquenes
 import Functoriality.SmallRank.RealGroups.LanglandsClassification.InducedExponents
 section
 open Finset
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace InducedModule.LanglandsDataUniqueness
 open SymplecticTransfer AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification AutomorphicRepresentationsGL.Loc LocalHarmonicAnalysis.Lr LocalHarmonicAnalysis.Lr.G LocalHarmonicAnalysis.Lr.L
@@ -102,7 +101,6 @@ end
 section
 open NumberField Matrix
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule.LanglandsDataUniqueness
 open SymplecticTransfer (rt)

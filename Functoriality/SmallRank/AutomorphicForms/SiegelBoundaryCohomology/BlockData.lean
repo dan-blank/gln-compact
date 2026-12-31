@@ -1,6 +1,4 @@
 import Functoriality.SmallRank.AutomorphicForms.SiegelBoundaryCohomology.EmbeddingStatements
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 namespace BlockSegmentData
@@ -178,10 +176,8 @@ theorem PartialBlockData.cons_block_eq_or_exists {p m n : ℕ} {x : Fin σ} (G :
 end BlockSegmentData
 end ArithmeticGroupCohomology
 end
-end
 section
 open Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 namespace BlockSegmentData
@@ -310,7 +306,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 namespace BlockSegmentData
@@ -404,7 +399,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 namespace BlockSegmentData

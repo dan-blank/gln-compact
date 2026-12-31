@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.Selmer.LiftingObstruction.Defs
 import ArtinConjecture.AllFieldsProofs.RankInduction.VersalDeformation.Defs
 import ArtinConjecture.AllFieldsProofs.Selmer.LayerCorrections.FiniteSolutions
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.FiniteLayerSolutions
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.EveryFieldAutomorphy ArtinSoluble ArtinSoluble.L ArtinAllFields.Gal IsLocalRing ArtinAllFieldsProofs.EventuallyVersal ArtinAllFieldsProofs.SquareZeroLiftDefects

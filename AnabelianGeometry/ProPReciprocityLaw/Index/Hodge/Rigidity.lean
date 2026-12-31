@@ -1,6 +1,5 @@
 import AnabelianGeometry.ProPReciprocityLaw.Index.Hodge.Superharmonic
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Index

@@ -3,7 +3,6 @@ import Results.AllFields.LawsOfLifts.CompositionFactors
 import Results.Clauses.AutomorphicForms.Functoriality.Main
 import Results.Clauses.AutomorphicForms.Functoriality.FormalProperties
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open Matrix Filter

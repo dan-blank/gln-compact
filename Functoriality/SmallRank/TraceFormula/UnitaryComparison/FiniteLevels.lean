@@ -7,7 +7,6 @@ section
 
 open scoped NumberField TensorProduct Matrix Topology Classical
 open IsDedekindDomain NumberField AutomorphyLiftingStatement MeasureTheory DefiniteUnitaryGroup Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceComparison.AdelicTopologyLemmas
 variable {n : ℕ} {E : Type} [Field E] [NumberField E] [IsCMField E]
@@ -28,7 +27,6 @@ section
 
 open scoped NumberField TensorProduct Matrix Topology Classical
 open IsDedekindDomain NumberField AutomorphyLiftingStatement MeasureTheory DefiniteUnitaryGroup Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceComparison.AdelicTopologyLemmas
 variable {n : ℕ} {E : Type} [Field E] [NumberField E] [IsCMField E]

@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.LFunctions.LocalDuality.MatrixFourierInversi
 import ArtinConjecture.GaloisFields.GaloisRepresentations.OperationsExistence.TensorDualSum
 import ArtinConjecture.GaloisFields.LFunctions.FactorComparison.FamilyFactors
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open MeasureTheory Matrix Complex LocalCorrespondence ArtinGalois.AutZ ArtinGalois.SchwartzMatrixEquivariantMap ArtinGalois.Z
 open scoped Classical Topology
 noncomputable section

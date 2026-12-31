@@ -3,7 +3,6 @@ import ArtinConjecture.AllFieldsProofs.Analysis.AnalyticPairing.LocalValueSeries
 import ArtinConjecture.AllFieldsProofs.Analysis.AnalyticPairing.LocalValueFrame
 import ArtinConjecture.AllFieldsProofs.Analysis.AnalyticPairing.LocalValueFarTwists
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Polynomial
 namespace ArtinAllFieldsProofs.AnalyticPairing

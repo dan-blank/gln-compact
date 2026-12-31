@@ -6,9 +6,7 @@ namespace AbsoluteGrothendieck.ProfiniteSurfaceGroupLocal.CompactGroupGalois
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.ProfiniteSurfaceGroupLocal AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal
 open AbsoluteGrothendieck.L0 (Qb)
 noncomputable section
-set_option linter.style.haveILetI false
 
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in

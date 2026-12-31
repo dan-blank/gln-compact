@@ -1,6 +1,5 @@
 import AnabelianGeometry.ProPReciprocityLaw.Count.Germs
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Count.Forest
 open Filter Matrix Germs

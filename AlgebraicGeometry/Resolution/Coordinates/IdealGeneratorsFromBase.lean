@@ -9,7 +9,6 @@ open scoped TensorProduct
 namespace Hironaka
 namespace EtaleCoordinates
 
-section IdealGenerators
 
 private theorem algebraMap_mem_map_of_mul_mem {S : Type*} [CommRing S] (G : S) (T : Type*)
     [CommRing T] [Algebra S T] [IsLocalization (Submonoid.powers G) T] (J : Ideal S) (g r x : S)
@@ -86,7 +85,6 @@ theorem exists_away_map_ideal_eq {S : Type*} [CommRing S] (q : Ideal S) [q.IsPri
     exact algebraMap_mem_map_of_mul_mem G (Localization.Away G) I (gJ v)
       ((∏ u ∈ tI, gI u) * ∏ z ∈ tJ.erase v, gJ z) v hGeq (hgJu v hvJ)
 
-end IdealGenerators
 
 end EtaleCoordinates
 end Hironaka

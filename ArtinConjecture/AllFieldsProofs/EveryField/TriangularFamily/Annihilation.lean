@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.EveryField.TriangularFamily.WeightedGrading
 import ArtinConjecture.AllFieldsProofs.EveryField.TriangularFamily.Evaluation
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.WeightedGradedCompletion
 open ArtinSoluble.CA IsLocalRing MvPowerSeries

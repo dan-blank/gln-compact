@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Theta.LagrangianHalf.TilingsPadicDigits
 import AnabelianGeometry.TeichmullerForms.Theta.Defs
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Theta.Half

@@ -1,6 +1,5 @@
 import AnabelianGeometry.CoveringTowers.Forms.Layers.Quotient
 
-set_option autoImplicit false
 
 noncomputable section
 

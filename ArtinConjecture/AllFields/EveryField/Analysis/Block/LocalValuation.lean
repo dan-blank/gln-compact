@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.EveryField.Analysis.WeightCharacter.SmallLattic
 import ArtinConjecture.AllFields.Complexes.OrdinaryChains.Basic.BorelIwasawa
 import ArtinConjecture.AllFields.Monodromy.PointsAndMoments
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped Classical
 namespace ArtinAllFields.EF.An.BlockExistence
 open _root_.ArtinAllFields.Cx _root_.ArtinAllFields.Cx.Lc Function

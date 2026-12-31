@@ -1,6 +1,5 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_smoothOfRelativeDimension_of_irreducibleSpace
 
 universe u
@@ -97,7 +96,6 @@ theorem solution (n : ℕ) {X Y : Scheme.{u}} (f : X ⟶ Y) [IrreducibleSpace X]
 end
 end S_AlgebraicGeometry_smoothOfRelativeDimension_of_irreducibleSpace
 end FermatProofs
-end
 section
 
 universe u

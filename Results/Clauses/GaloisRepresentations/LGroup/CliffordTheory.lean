@@ -6,7 +6,6 @@ import Results.Clauses.AutomorphicForms.Transfer.FormalProperties
 import Results.Clauses.AutomorphicForms.Transfer.GaloisExtensions
 import Functoriality.SmallRank.AutomorphicForms.Ramanujan.Statement
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Matrix Complex

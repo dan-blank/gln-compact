@@ -18,15 +18,10 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechFiniteness
 import Mathlib.RingTheory.Noetherian.Basic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.HomologicalAlgebra.DoubleComplex.TotalCohomologyOfExactRows
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Projective.SegreEmbedding
-section
 namespace FermatProofs.S_AlgebraicGeometry_ChowDatum_nonempty
 
-set_option autoImplicit false
 set_option maxHeartbeats 6400000
 set_option synthInstance.maxHeartbeats 1600000
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
 
 noncomputable section
 
@@ -787,16 +782,10 @@ end
 p2m_reactivate "FermatProofs.S_AlgebraicGeometry_ChowDatum_nonempty.AlgebraicGeometry.ChowLemma FermatProofs.S_AlgebraicGeometry_ChowDatum_nonempty.AlgebraicGeometry"
 end S_AlgebraicGeometry_ChowDatum_nonempty
 end FermatProofs
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_ChowDatumProj_nonempty_of
 
-set_option autoImplicit false
 set_option maxHeartbeats 6400000
 set_option synthInstance.maxHeartbeats 1600000
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
 
 noncomputable section
 
@@ -1506,11 +1495,8 @@ end
 p2m_reactivate "FermatProofs.S_AlgebraicGeometry_ChowDatumProj_nonempty_of.AlgebraicGeometry.ProjSpace FermatProofs.S_AlgebraicGeometry_ChowDatumProj_nonempty_of.AlgebraicGeometry.ProjSpace.Segre FermatProofs.S_AlgebraicGeometry_ChowDatumProj_nonempty_of.AlgebraicGeometry"
 end S_AlgebraicGeometry_ChowDatumProj_nonempty_of
 end FermatProofs
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_OModulePresheaf_Leray_nonempty_HTot_equiv
 
-set_option autoImplicit false
 
 universe u
 
@@ -1518,7 +1504,6 @@ p2m_open "CategoryTheory AlgebraicGeometry FermatProofs.S_AlgebraicGeometry_OMod
 
 noncomputable section
 
-set_option autoImplicit false
 
 section
 
@@ -1842,11 +1827,8 @@ theorem solution
   ⟨⟨Stair.HTotZeroEquiv p πZ K K'⟩, fun n => ⟨Stair.HTotSuccEquiv p πZ K K' n⟩⟩
 end S_AlgebraicGeometry_OModulePresheaf_Leray_nonempty_HTot_equiv
 end FermatProofs
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_OModulePresheaf_Leray_nonempty_E2I_equiv
 
-set_option autoImplicit false
 
 universe u
 
@@ -2006,13 +1988,10 @@ theorem solution
   ⟨fun b => ⟨SecondPageZeroEquivH0 p πZ K K' b⟩, fun a b => ⟨SecondPageSuccEquivHSucc p πZ K K' a b⟩⟩
 end S_AlgebraicGeometry_OModulePresheaf_Leray_nonempty_E2I_equiv
 end FermatProofs
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_OModulePresheaf_cechFinite_unit_of_isIntegral_of_ih
 attribute [-instance] ProjSpaceCech.GradedModule.H.module ProjSpaceCech.GradedModule.H.addCommGroup ProjSpaceCech.GradedModule.sec.instAdd ProjSpaceCech.GradedModule.sec.instNeg ProjSpaceCech.GradedModule.addCommGroup₂ ProjSpaceCech.GradedModule.Frac.setoid ProjSpaceCech.GradedModule.modR ProjSpaceCech.GradedModule.sec.instModule ProjSpaceCech.GradedModule.sec.instAddCommGroup ProjSpaceCech.GradedModule.sec.instZero ProjSpaceCech.GradedModule.Presentation.fJ ProjSpaceCech.GradedModule.sec.instSMul ProjSpaceCech.Twist.H.module ProjSpaceCech.Idx.instFintype ProjSpaceCech.Twist.H.addCommGroup ProjSpaceCech.Idx.instDecidableEq ProjSpaceCech.Twist.Mon.instDecidableEq ProjSpaceCech.Twist.cochain.instAddCommGroup ProjSpaceCech.Twist.cochain.instModule AlgebraicGeometry.OModulePresheaf.instSubsingletonObjZero
 attribute [-simp] ProjSpaceCech.GradedModule.mk.injEq ProjSpaceCech.GradedModule.mk.sizeOf_spec ProjSpaceCech.GradedModule.Frac.mk.sizeOf_spec ProjSpaceCech.GradedModule.Presentation.mk.injEq ProjSpaceCech.GradedModule.Frac.mk.injEq ProjSpaceCech.GradedModule.Presentation.mk.sizeOf_spec ProjSpaceCech.GradedModule.Hom.shift_toLinearMap ProjSpaceCech.GradedModule.Hom.mk.sizeOf_spec ProjSpaceCech.GradedModule.Hom.mk.injEq AlgebraicGeometry.OModulePresheaf.prod_obj AlgebraicGeometry.OModulePresheaf.restrOpen_obj AlgebraicGeometry.OModulePresheaf.DevissageStep.mk.injEq AlgebraicGeometry.OModulePresheaf.pushforward_obj AlgebraicGeometry.OModulePresheaf.im_obj AlgebraicGeometry.OModulePresheaf.pow_obj AlgebraicGeometry.OModulePresheaf.fstHom_app AlgebraicGeometry.OModulePresheaf.ker_obj AlgebraicGeometry.OModulePresheaf.coker_obj AlgebraicGeometry.OModulePresheaf.DevissageStep.mk.sizeOf_spec AlgebraicGeometry.Scheme.OrderedAffineCover.preimage_U AlgebraicGeometry.OModulePresheaf.sndHom_app
 
-set_option autoImplicit false
 
 universe u
 
@@ -2103,4 +2082,3 @@ end AlgebraicGeometry.OModulePresheaf.Leray
 
 end S_AlgebraicGeometry_OModulePresheaf_cechFinite_unit_of_isIntegral_of_ih
 end FermatProofs
-end

@@ -2,7 +2,6 @@ import AnabelianGeometry.TeichmullerForms.Transfer.FinitePlaces.PeakFunctions
 import AnabelianGeometry.TeichmullerForms.Transfer.FinitePlaces.LargeJacobians
 import AnabelianGeometry.TeichmullerForms.Transfer.FinitePlaces.VanishingOrder
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Transfer.Nonarch.Level

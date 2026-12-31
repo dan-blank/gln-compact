@@ -4,7 +4,6 @@ import Functoriality.SmallRank.HeckeAlgebras.SphericalOperators.SphericalUniquen
 import Functoriality.SmallRank.TraceFormula.OrbitalIntegrals.TransferInvariance
 import Functoriality.SmallRank.AutomorphicForms.UnitaryDefinitions.SpectralExpansions
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open scoped Classical
 open NumberField
 open AutomorphicComparison (Rp)

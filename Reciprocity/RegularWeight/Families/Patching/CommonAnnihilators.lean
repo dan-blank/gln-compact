@@ -1,5 +1,4 @@
 import Reciprocity.RegularWeight.Families.Patching.HeckeActionTransfer
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -28,8 +27,6 @@ theorem sum_range_eq (f : ℕ → ℤ) (a b : ℕ) (ha : ∀ j, a ≤ j → f j 
 end PlainFunctorLocalLength
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -47,7 +44,6 @@ end PlainFunctorLocalLength
 
 end ChangeOfWeight
 
-end
 end
 section
 
@@ -584,7 +580,6 @@ end T
 end ChangeOfWeight
 end
 end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -670,8 +665,6 @@ end
 end LengthUnderSaturation
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -759,8 +752,6 @@ end
 end LengthUnderSaturation
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -812,5 +803,4 @@ theorem lengthAtPrime_localizationAway_eq_of_comap_eq {G R : Type} [CommRing G] 
 end LengthUnderSaturation
 
 end ChangeOfWeight
-end
 end

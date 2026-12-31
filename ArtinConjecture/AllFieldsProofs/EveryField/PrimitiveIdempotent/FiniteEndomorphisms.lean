@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFields.RigidSpaces.RieszProjector
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 namespace ArtinAllFieldsProofs.ComplexEndomorphismFinite
 open CategoryTheory ArtinAllFields.OperatorCalculus ArtinAllFields.OperatorCalculus.Mod
 

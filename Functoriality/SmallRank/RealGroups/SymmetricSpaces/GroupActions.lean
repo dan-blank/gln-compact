@@ -5,7 +5,6 @@ section
 open NumberField Matrix
 open scoped ComplexOrder
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 variable {E : Type} [Field E] [NumberField E] [IsCMField E]
@@ -78,7 +77,6 @@ end
 end
 section
 open NumberField Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 namespace FreeActionOrbits
@@ -229,7 +227,6 @@ end
 end
 section
 open NumberField Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 namespace FreeActionOrbits
@@ -392,7 +389,6 @@ end
 end
 section
 open NumberField Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 def KlingenSiegelGenerate : Prop := ∀ (E : Type) [Field E] [NumberField E] [IsCMField E], klingen E ⊔ siegel E = ⊤
@@ -404,7 +400,6 @@ end
 end
 section
 open NumberField Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 namespace FreeActionOrbits
@@ -457,7 +452,6 @@ section
 open NumberField Matrix
 open scoped ComplexOrder
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 namespace HeightRationalInvariance
@@ -540,7 +534,6 @@ section
 open NumberField Matrix IsDedekindDomain
 open scoped ComplexOrder
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 namespace HeightRationalInvariance
@@ -657,7 +650,6 @@ end
 section
 open NumberField Matrix
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 namespace FreeActionOrbits
@@ -864,7 +856,6 @@ end
 section
 open NumberField Matrix
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 open HeightRationalInvariance
@@ -908,7 +899,6 @@ end
 section
 open NumberField Matrix IsDedekindDomain
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.HeightProductBounds
 variable {E : Type} [Field E] [NumberField E] {ι : Type} [Fintype ι] [DecidableEq ι]
@@ -981,7 +971,6 @@ end
 section
 open Matrix
 open scoped ComplexOrder MatrixOrder
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 namespace UnitaryAdelicTopology
@@ -1044,7 +1033,6 @@ end
 end
 section
 open NumberField Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 namespace IsotropicPlaneSwap
@@ -1150,7 +1138,6 @@ end
 end
 section
 open NumberField Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 namespace IsotropicPlaneSwap
@@ -1328,7 +1315,6 @@ end
 end
 section
 open NumberField Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 namespace IsotropicPlaneSwap
@@ -1363,8 +1349,6 @@ end IsotropicPlaneSwap
 end ArithmeticGroupCohomology
 end
 end
-section
-set_option linter.unusedSectionVars false
 namespace ArithmeticGroupCohomology
 open IsotropicPlaneSwap in
 theorem linePlaneIncidenceUnitary_of (hH : HtU) (hW : WittIsotropicPairUnitary) (hP : HtP) : LinePlaneIncidenceUnitary := by
@@ -1372,7 +1356,6 @@ theorem linePlaneIncidenceUnitary_of (hH : HtU) (hW : WittIsotropicPairUnitary) 
   exact ⟨clause1, clause2, clause3, clause4 hH hW, clause5,
     fun ℓ ℓ' hne g x h1 => clause6 hP ℓ ℓ' hne g x h1⟩
 end ArithmeticGroupCohomology
-end
 section
 open NumberField Matrix
 noncomputable section

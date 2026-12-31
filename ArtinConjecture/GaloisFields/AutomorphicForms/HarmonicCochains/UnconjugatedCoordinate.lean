@@ -5,7 +5,6 @@ import ArtinConjecture.GaloisFields.AutomorphicForms.DeRhamAugmentation.Archimed
 import Functoriality.SmallRank.AutomorphicForms.LocalComponents.AdelicTopology
 set_option autoImplicit false
 set_option maxHeartbeats 800000
-set_option linter.unusedSectionVars false
 open NumberField IsDedekindDomain Filter Topology
 open scoped Classical Matrix Matrix.Norms.Operator
 noncomputable section

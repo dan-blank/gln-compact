@@ -5,8 +5,6 @@ import Functoriality.SmallRank.LFunctions.RankinSelberg.SeparatingWeights
 import Functoriality.SmallRank.Assembly.SimpleTraceFormula.Main
 import Functoriality.SmallRank.TraceFormula.UnitaryDescent.Main
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option maxHeartbeats 800000
 open scoped Classical Matrix UnitaryBaseChange
 open NumberField

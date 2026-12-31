@@ -8,7 +8,6 @@ import Functoriality.SmallRank.RealGroups.UnitaryCohomology.ProductLaplacians
 section
 open Matrix Complex
 open scoped Kronecker Matrix.Norms.Operator
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.ComplexPlaceStatements
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis UnitaryBaseChange UnitaryBaseChange.Sy UnitaryBaseChange.ExteriorWeightCohomology
@@ -43,8 +42,6 @@ end
 section
 open Matrix Complex Module
 open scoped Kronecker Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.PrincipalSeriesWeightVector
 open SymplecticTransfer
@@ -145,8 +142,6 @@ end
 section
 open Matrix Complex Module
 open scoped Kronecker Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.FrobeniusReciprocityComplex
 open SymplecticTransfer
@@ -229,9 +224,6 @@ end
 section
 open Matrix Complex Module Filter Topology
 open scoped ComplexConjugate Kronecker ContDiff Matrix.Norms.Operator InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace AutomorphicCohomology.GelfandInvariantValues
 open UnitaryBaseChange UnitaryBaseChange.Wt AutomorphicCohomology.KroneckerCoefficientDerivative
@@ -304,7 +296,6 @@ end
 section
 open Matrix Complex
 open scoped Kronecker Matrix.Norms.Operator
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.CoefficientCasimirProof
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis UnitaryBaseChange UnitaryBaseChange.Sy UnitaryBaseChange.Wt AutomorphicCohomology.ComplexPlaceStatements
@@ -351,9 +342,6 @@ section
 open MeasureTheory Matrix Filter Topology
 open LocalHarmonicAnalysis LocalHarmonicAnalysis.IntertwinerWhittakerLemmas
 open scoped Kronecker InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace LaplacianCasimirEntries

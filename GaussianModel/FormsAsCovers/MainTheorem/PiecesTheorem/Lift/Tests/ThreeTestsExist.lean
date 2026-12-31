@@ -3,7 +3,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.Lift.LiftData.Facto
 import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.StrongRank.GeometricRank.RayChoiceProperties
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 
 namespace FormsAsCovers.Summit.Prime.Lift
 

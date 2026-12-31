@@ -4,7 +4,6 @@ import AnabelianGeometry.ReciprocityLaw.Complements.GenusConstants
 import AnabelianGeometry.ReciprocityLaw.Complements.Points
 import AnabelianGeometry.ReciprocityLaw.Layers.Constants
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.HyperbolicCurveLGroup.Parameters

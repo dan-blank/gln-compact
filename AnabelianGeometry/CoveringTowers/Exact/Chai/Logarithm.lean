@@ -1,6 +1,5 @@
 import AnabelianGeometry.CoveringTowers.Iwasawa.FreeModule
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower.Exact.ChaiPart1
 

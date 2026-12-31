@@ -13,8 +13,6 @@ open AutomorphyLiftingStatement (Ql)
 open LocalLiftingRing (Cf OE)
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace CoefficientChangeMatrices
@@ -123,7 +121,6 @@ section
 open ChangeOfWeight Filter CategoryTheory IsLocalRing
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace PointExtensionRetraction
@@ -262,7 +259,6 @@ section
 open ChangeOfWeight IsLocalRing
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace MonomialCoefficientMap
@@ -326,8 +322,6 @@ section
 open ChangeOfWeight Filter MvPolynomial IsDedekindDomain NumberField IsLocalRing
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace RetractionAutomorphism
@@ -437,8 +431,6 @@ section
 open ChangeOfWeight Filter MvPolynomial IsDedekindDomain NumberField IsLocalRing
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace PolynomialMapComposition
@@ -522,7 +514,6 @@ open IwahoriModel (Rank)
 open NormFunctor (LvJ)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace UnitPointStatements
@@ -554,8 +545,6 @@ open LocalLiftingRing (Cf OE)
 open ArithmeticGroupCohomology (Level dbl localToAdelicGL GLa)
 open IwahoriModel (Rank)
 open NormFunctor (LvJ)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace GlobalOperatorUnits
@@ -619,7 +608,6 @@ open IwahoriModel (Rank)
 open NormFunctor (LvJ)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace CoefficientSequence

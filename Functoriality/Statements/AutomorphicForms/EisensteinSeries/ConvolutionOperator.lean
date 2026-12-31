@@ -2,7 +2,6 @@ import Functoriality.Statements.AutomorphicForms.IsobaricSums.Defs
 import Functoriality.SmallRank.AutomorphicForms.GenuineSections.Levels
 open NumberField MeasureTheory Matrix Filter Topology Set
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
 noncomputable section
 namespace IsobaricSumTheory
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk

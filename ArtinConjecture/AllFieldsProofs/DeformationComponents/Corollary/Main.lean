@@ -5,7 +5,6 @@ import ArtinConjecture.AllFieldsProofs.DeformationComponents.Corollary.Control
 import ArtinConjecture.AllFieldsProofs.DeformationComponents.Components.Part03
 import ArtinConjecture.AllFieldsProofs.DeformationComponents.Components.ProductFamily
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.CrystallinePath
 variable {p : ℕ} [Fact p.Prime]

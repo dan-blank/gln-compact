@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFields.Complexes.ZetaOperator.PoleLemma.SoftFiltration
 import ArtinConjecture.AllFields.Complexes.ZetaOperator.PoleLemma.TrivialLineBundles
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical
 namespace ArtinAllFields.Zeta.Pol.Lines

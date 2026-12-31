@@ -7,7 +7,6 @@ import Results.Clauses.LFunctions.LanglandsLifts.Main
 import Results.Clauses.LFunctions.SerreFactors.Main
 import Functoriality.SmallRank.EllipticCurves.Conductor.LevelEqualsConductor
 
-set_option autoImplicit false
 
 theorem MainClauses.ArithmeticGeometry.grand_riemann_hypothesis_holds : MainClauses.ArithmeticGeometry.Grand :=
   MainClauses.ArithmeticGeometry.Grand.glue MainClauses.ArithmeticGeometry.Grand.euler MainClauses.ArithmeticGeometry.Grand.order TotallyRealModularity.CasselmanNewVector₂.epsilonExponentArtinConductor_holds (Collection.Top.langlandsGroup.2.1.imp fun _ h => h.1)

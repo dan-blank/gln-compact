@@ -15,7 +15,6 @@ open PolarisedDeformation (PS)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace LimitRepresentationStatements
@@ -59,7 +58,6 @@ open PolarisedDeformation (PS)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace UltrametricSequenceLimit
@@ -129,7 +127,6 @@ end UltrametricSequenceLimit
 end Classicality
 end
 end
-section
 
 noncomputable section
 namespace Classicality
@@ -139,7 +136,6 @@ theorem a2LimOf_holds (hM : CuspFormRepAtSphericalPlace) (hU : GaloisUltralimitE
   intro hC hUC hG hL hS hSL hRC hPE hRF
   exact UltrametricSequenceLimit.refinedPointLimit_holds hSL hRC (fun p _ => (hL p).2) (hE hD) h0 (hP hM hU hC hUC hG (fun p _ => (hL p).1) hS (hE hD)) (hR hPE hRF)
 end Classicality
-end
 end
 section
 
@@ -152,7 +148,6 @@ open PolarisedDeformation (PS)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace RefinedPointStatements
@@ -276,7 +271,6 @@ open PolarisedDeformation (PS)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace RefinedPointGaloisRank
@@ -387,7 +381,6 @@ open LocalLiftingRing (Cf OE)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace PointReducibility

@@ -3,8 +3,6 @@ import Functoriality.SmallRank.RealGroups.UnitaryDiscreteSeries.Defs
 import Functoriality.SmallRank.LFunctions.UnitaryConverse.SemilocalStatements
 import Functoriality.SmallRank.PadicGroups.LocalLanglands.HarrisTaylorStatement
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift
 open AdelicSymplecticBasics (Pl Fv toV)

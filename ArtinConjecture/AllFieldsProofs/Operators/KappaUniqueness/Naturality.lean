@@ -1,8 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.Operators.KappaUniqueness.Main
 import ArtinConjecture.AllFields.EveryField.Operators.LocalMeasure.WittCoefficients
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical
 open Function Matrix Topology Filter IsLocalRing

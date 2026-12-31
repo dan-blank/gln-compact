@@ -28,7 +28,6 @@ end DeRhamReciprocity
 
 end
 end
-section
 
 namespace DeRhamReciprocity
 
@@ -41,7 +40,6 @@ theorem extSym_holds : ExtSym := SymmetricMonodromyExtension.extSym
 
 end DeRhamReciprocity
 
-end
 section
 
 open scoped Pointwise
@@ -559,7 +557,6 @@ end ChebotarevPlaceExistence
 end DeRhamReciprocity.F.BlockFamilyStatements
 end
 end
-section
 
 noncomputable section
 namespace DeRhamReciprocity.F.BlockFamilyStatements
@@ -578,7 +575,6 @@ theorem auxiliaryPlaceExists_holds : AuxiliaryPlaceExists := by
 
 end DeRhamReciprocity.F.BlockFamilyStatements
 
-end
 end
 section
 

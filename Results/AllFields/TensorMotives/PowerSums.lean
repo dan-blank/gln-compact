@@ -1,6 +1,5 @@
 import Results.Clauses.Motives.Projectors.NewtonIdentities
 
-set_option autoImplicit false
 
 open Module LinearMap Polynomial TensorProduct
 

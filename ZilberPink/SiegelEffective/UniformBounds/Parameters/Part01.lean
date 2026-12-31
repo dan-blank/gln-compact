@@ -1,7 +1,6 @@
 import ZilberPink.SiegelEffective.UniformBounds.FibrePowerStatements
 import ZilberPink.SiegelEffective.AtypicalForm.BoundedDegreeForms
 
-set_option autoImplicit false
 noncomputable section
 namespace SiegelEffective.U
 open SiegelZilberPink MvPolynomial

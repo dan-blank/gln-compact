@@ -2,7 +2,6 @@ import AnabelianGeometry.SectionConjecture.UnramifiedOutsideS.MaximalUnramified
 import AnabelianGeometry.SectionConjecture.FundamentalGroups.SurfaceGroups
 import AnabelianGeometry.PadicSection.Defs
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.PadicSection.Convolution

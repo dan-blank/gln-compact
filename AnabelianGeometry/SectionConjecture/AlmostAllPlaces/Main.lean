@@ -23,7 +23,6 @@ import AnabelianGeometry.SectionConjecture.HypothesisComparison.GroupHypotheses
 import AnabelianGeometry.SectionConjecture.HypothesisComparison.Models
 import AnabelianGeometry.SectionConjecture.AlmostAllPlaces.LocalPointsAndRamification
 
-set_option autoImplicit false
 
 namespace SectionsAndComplements.FunctionField₂
 open MainClauses.AnabelianReciprocity Filter Topology NumberField IsDedekindDomain

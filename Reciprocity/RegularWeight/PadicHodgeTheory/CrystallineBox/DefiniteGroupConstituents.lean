@@ -13,8 +13,6 @@ open AutomorphicRepresentationsGL (Cusp coE CP Hecke chC rhoB)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace FramedDeformation.CrystallineBox.CrystallineLimit₂.CrystallineWeightTwist
 open _root_.Crystallinity _root_.Crystallinity.CrystallineWeightTwist
@@ -165,7 +163,6 @@ theorem crystallineAnyWeight_of_semisimpleLimit (I : SpectralInputs) (hU : Up) (
     (CrystallineLimit₂.CrystallineLimitInduction.cRI I hU hD hL hG h11 ex2 ev fk fe ga residuallyMultFree_holds (crystallineLimitMultFree_of_semisimpleLimit h))) k p ι n P a r n0 rc wt hr ss trivial fr
 end FramedDeformation.CrystallineBox
 end
-section
 namespace FramedDeformation.CrystallineBox
 open UnitaryTraceFormula
 namespace DefiniteGroupConstituents
@@ -176,8 +173,6 @@ theorem crystallineAnyWeight_holds : CrystallineAnyWeight := crystallineAnyWeigh
 end DefiniteGroupConstituents
 theorem crystallineAnyWeight₂ : CrystallineAnyWeight := DefiniteGroupConstituents.crystallineAnyWeight_holds _root_.Crystallinity.spec _root_.Crystallinity.crystalline_of_supercuspidal_place
 end FramedDeformation.CrystallineBox
-end
-section
 namespace FramedDeformation.CrystallineBox
 open UnitaryTraceFormula
 theorem crLimW : CrystallineWeightLimit := crystallineWeightLimitOf_holds mU2 eXC crLimS
@@ -187,4 +182,3 @@ theorem crystallineDefiniteBox_of_supercuspidalPlace (s : TwistedSpectralExpansi
 end DefiniteGroupConstituents
 theorem crystallineDefiniteBox_holds : CrystallineDefiniteBox := DefiniteGroupConstituents.crystallineDefiniteBox_of_supercuspidalPlace _root_.Crystallinity.spec _root_.Crystallinity.crystalline_of_supercuspidal_place
 end FramedDeformation.CrystallineBox
-end

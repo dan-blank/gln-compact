@@ -11,11 +11,9 @@ end AdmissibleClasses.P.SO
 namespace AdmissibleClasses.P
 section
 variable [AdmissibleFieldClass] [NumberFieldClassFrame]
-set_option linter.unusedSectionVars false
 open NumberField
 open Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
 noncomputable section
 namespace SO.SystemTensorProducts
 open _root_.AutomorphicRepresentationsGL hiding WBC
@@ -98,11 +96,9 @@ end AdmissibleClasses.P.SO.SystemTensorProducts
 namespace AdmissibleClasses.P
 section
 variable [AdmissibleFieldClass] [NumberFieldClassFrame]
-set_option linter.unusedSectionVars false
 open NumberField
 open Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
 noncomputable section
 namespace SO
 open _root_.AutomorphicRepresentationsGL hiding WBC
@@ -196,13 +192,9 @@ end AdmissibleClasses.P.SO.ArtinCharacterPowers
 namespace AdmissibleClasses.P
 section
 variable [AdmissibleFieldClass] [NumberFieldClassFrame]
-set_option linter.unusedSectionVars false
 open NumberField
 open Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SO.ArtinCharacterPowers
@@ -296,13 +288,9 @@ end AdmissibleClasses.P.SO
 namespace AdmissibleClasses.P
 section
 variable [AdmissibleFieldClass] [NumberFieldClassFrame]
-set_option linter.unusedSectionVars false
 open NumberField
 open Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SO
@@ -357,11 +345,9 @@ end AdmissibleClasses.P.SO
 namespace AdmissibleClasses.P
 section
 variable [AdmissibleFieldClass] [NumberFieldClassFrame]
-set_option linter.unusedSectionVars false
 open NumberField
 open Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SO.AdmissibleCyclicExtensions

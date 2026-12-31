@@ -3,7 +3,6 @@ import ZilberPink.Siegel.LieAlgebraStatements
 import ZilberPink.Siegel.WeaklySpecial.ComplexStructure
 import ZilberPink.Siegel.WeaklySpecial.BoundedModel
 import ZilberPink.Siegel.WeaklySpecial.TangentSlice
-set_option autoImplicit false
 
 noncomputable section
 namespace SiegelZilberPink.TraceForm

@@ -2,8 +2,6 @@ import Functoriality.SmallRank.LFunctions.UnitaryConverse.WhittakerLaws
 import Functoriality.SmallRank.AutomorphicForms.ConstantTerms.CosetCoefficients
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -158,8 +156,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -276,8 +272,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -448,8 +442,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem
 open AdelicSymplecticBasics (Pl Fv toV)

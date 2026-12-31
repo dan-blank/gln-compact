@@ -5,7 +5,6 @@ import Results.Clauses.GaloisRepresentations.SatoTateLaw.Eigenvalues
 import Results.Clauses.GaloisRepresentations.SatoTateLaw.GeometricRepresentations
 import Results.Clauses.AutomorphicForms.IsobaricReciprocity.Main
 
-set_option autoImplicit false
 
 namespace MainClauses.ArithmeticGeometry.SatoTateMaximalCompact
 

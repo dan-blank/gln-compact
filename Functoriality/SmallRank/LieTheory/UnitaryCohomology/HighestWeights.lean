@@ -5,7 +5,6 @@ import Functoriality.SmallRank.RealGroups.UnitaryDiscreteSeries.MatrixCoefficien
 import Functoriality.SmallRank.LieTheory.UnitaryCohomology.Statement
 section
 open Matrix Module
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.CoefficientHighestWeights
 open UnitaryBaseChange.UnitaryModuleCohomology
@@ -50,7 +49,6 @@ end
 section
 open Matrix Module
 open scoped Kronecker
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.CoefficientHighestWeights
 open UnitaryBaseChange.UnitaryModuleCohomology
@@ -158,7 +156,6 @@ end
 section
 open Matrix Module
 open scoped Kronecker
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.CoefficientHighestWeights
 open UnitaryBaseChange.UnitaryModuleCohomology
@@ -258,7 +255,6 @@ end
 section
 open Matrix Module
 open scoped Kronecker
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.CoefficientHighestWeights
 open UnitaryBaseChange.UnitaryModuleCohomology
@@ -357,7 +353,6 @@ end
 section
 open Matrix Module
 open scoped Kronecker
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.CoefficientHighestWeights
 open UnitaryBaseChange.UnitaryModuleCohomology
@@ -485,7 +480,6 @@ end
 end
 section
 open Matrix Module
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.CoefficientHighestWeights
 open UnitaryBaseChange.UnitaryModuleCohomology
@@ -616,7 +610,6 @@ end
 section
 open Matrix Module
 open scoped Kronecker
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.CoefficientHighestWeights
 open UnitaryBaseChange.UnitaryModuleCohomology
@@ -722,7 +715,6 @@ end
 end
 section
 open Finset
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.CoefficientHighestWeights
 open UnitaryBaseChange.UnitaryModuleCohomology
@@ -811,7 +803,6 @@ end
 end
 section
 open Finset
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.CoefficientHighestWeights
 open UnitaryBaseChange.UnitaryModuleCohomology
@@ -914,7 +905,6 @@ end
 section
 open Matrix Module
 open scoped Kronecker
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.CoefficientHighestWeights
 open UnitaryBaseChange.UnitaryModuleCohomology
@@ -964,7 +954,6 @@ end
 section
 open Matrix Module
 open scoped Kronecker
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.CoefficientHighestWeights
 open UnitaryBaseChange.UnitaryModuleCohomology
@@ -1094,7 +1083,6 @@ end
 section
 open Matrix Module
 open scoped Kronecker
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.CoefficientHighestWeights
 open UnitaryBaseChange.UnitaryModuleCohomology
@@ -1155,7 +1143,6 @@ end
 section
 open Matrix Module
 open scoped Kronecker
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.CoefficientHighestWeights
 open UnitaryBaseChange.UnitaryModuleCohomology
@@ -1250,7 +1237,6 @@ end
 end
 section
 open Finset
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.CoefficientHighestWeights
 open UnitaryBaseChange.UnitaryModuleCohomology
@@ -1337,7 +1323,6 @@ end
 section
 open Matrix Module
 open scoped Kronecker
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.CoefficientHighestWeights
 open UnitaryBaseChange.UnitaryModuleCohomology
@@ -1390,7 +1375,6 @@ end
 section
 open Matrix Module
 open scoped Kronecker
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.CoefficientHighestWeights
 open UnitaryBaseChange.UnitaryModuleCohomology

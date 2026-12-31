@@ -3,7 +3,6 @@ import Results.Clauses.AutomorphicForms.Functoriality.Main
 import Results.Clauses.AutomorphicForms.CuspFormCorrespondence.Main
 import Results.Clauses.AutomorphicForms.JointSatoTate.MeansOverPlaces
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Complex Matrix

@@ -8,7 +8,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace HeckeReductionSmallness
@@ -98,7 +97,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace TraceCloseness
@@ -131,7 +129,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace TraceApproximationStep
@@ -186,7 +183,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace CharpolyCloseness
@@ -227,7 +223,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 open IntegerNormCongruence HeckeReductionSmallness TraceCloseness TraceApproximationStep CharpolyCloseness

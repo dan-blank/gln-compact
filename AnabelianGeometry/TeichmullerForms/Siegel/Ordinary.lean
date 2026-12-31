@@ -2,7 +2,6 @@ import AnabelianGeometry.TeichmullerForms.Siegel.Family
 import AnabelianGeometry.TeichmullerForms.Siegel.Ordinary.ThetaSeries
 import AnabelianGeometry.TeichmullerForms.Siegel.Relations
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Siegel

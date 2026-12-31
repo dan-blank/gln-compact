@@ -1,9 +1,5 @@
 import ArtinConjecture.GaloisFields.LieTheory.WeylIntegrationSpecialUnitary.ConstantTerm
 set_option autoImplicit false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedTactic false
-set_option linter.unreachableTactic false
-set_option linter.unnecessarySeqFocus false
 open MeasureTheory Complex
 noncomputable section
 namespace ArtinGaloisProofs.SpecialUnitaryWeylMoments

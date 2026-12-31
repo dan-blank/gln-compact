@@ -1,6 +1,5 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.DivisorClassGroup
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -122,7 +121,6 @@ def finitePlace {p : K[X]} (hp : Irreducible p) : Place K (RatFunc K) :=
 theorem finitePlace_def {p : K[X]} (hp : Irreducible p) :
     finitePlace K hp = Place.ofHeightOneSpectrum (heightOneSpectrumOfIrreducible K hp) := rfl
 
-section ResidueDegree
 
 theorem algebraMap_mem_ofHeightOneSpectrum (w : HeightOneSpectrum K[X]) (q : K[X]) :
     algebraMap K[X] (RatFunc K) q ∈
@@ -230,7 +228,6 @@ theorem deg_finitePlace {p : K[X]} (hp : Irreducible p) :
     (finitePlace K hp).deg = p.natDegree :=
   deg_ofHeightOneSpectrum K (heightOneSpectrumOfIrreducible_asIdeal K hp)
 
-end ResidueDegree
 
 def placeOfPoint (a : K) : Place K (RatFunc K) :=
   finitePlace K (irreducible_X_sub_C a)

@@ -7,7 +7,6 @@ noncomputable section
 namespace ArtinGaloisProofs.A6Flat
 open ArtinGalois.AW ArtinGalois.AW.Places
 
-set_option linter.unusedSectionVars false
 variable {P : Places}
 
 theorem len_le_len_add_inner (hnm : ∀ p : P.P, 1 ≤ nm p) (k a b c d : P.P →₀ ℕ) :

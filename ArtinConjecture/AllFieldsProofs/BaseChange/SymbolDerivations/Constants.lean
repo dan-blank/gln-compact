@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.BaseChange.SymbolDerivations.DerivationEx
 import ArtinConjecture.AllFields.Monodromy.CharacterPoints
 noncomputable section
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 namespace ArtinAllFieldsProofs.DerivationDualNumbers
 open IsLocalRing ArtinSoluble Iwasawa ArtinAllFields
 

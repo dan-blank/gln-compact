@@ -2,7 +2,6 @@ import Functoriality.SmallRank.AutomorphicForms.TensorProduct.WeakProductRanks
 import Functoriality.SmallRank.AutomorphicForms.LocalComponents.SphericalComponents
 open NumberField IsDedekindDomain Filter Matrix
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicTensorProduct
 open AutomorphicRepresentationsGL hiding WBC

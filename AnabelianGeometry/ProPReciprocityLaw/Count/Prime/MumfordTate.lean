@@ -5,7 +5,6 @@ import AbelianVarieties.MumfordTate.ThetaModels.HodgeTateValue
 import AbelianVarieties.MumfordTate.ThetaModels.TateTensorRationality
 import AbelianVarieties.MumfordTate.TateForms.GaloisRepresentations.MumfordTateGroup.ZariskiClosure
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Count.Prime

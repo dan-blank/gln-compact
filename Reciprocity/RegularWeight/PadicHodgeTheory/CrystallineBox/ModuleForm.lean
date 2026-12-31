@@ -107,13 +107,11 @@ theorem algBox (hT : ∀ (p : ℕ) [Fact p.Prime], TorsionCrystallineLiu p) : Al
 end FramedDeformation.CrystallineBox.ModuleAlgebraBox
 end
 end
-section
 namespace FramedDeformation.CrystallineBox
 theorem placeBoxAndLocalBox_holds : PlaceBoxAndLocalBox := fun p _ N lo hi k P r a _ j hj =>
   ⟨WeightBoxEquivalence₂.wt_of_box hj, WeightBoxEquivalence₂.box_of_wt a hj⟩
 theorem moduleBoxOfTorsionLiu_holds : ModuleBoxOfTorsionLiu := fun hT _ => ⟨ModuleAlgebraBox.modBox hT, ModuleAlgebraBox.algBox hT⟩
 end FramedDeformation.CrystallineBox
-end
 section
 open scoped Matrix Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement
@@ -278,7 +276,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
-set_option linter.unusedVariables false
 noncomputable section
 namespace FramedDeformation.CrystallineBox
 def CrystallineWeightLimit : Prop := AllL fun k _ _ p _ ι => ∀ (n : ℕ) (a : (k →+* ℂ) → Fin (n + 1) → ℤ) (r : Rep (n + 1) (Ol p))

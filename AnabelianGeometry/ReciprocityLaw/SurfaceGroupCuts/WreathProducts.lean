@@ -1,6 +1,5 @@
 import Mathlib
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Cuts.Wreath
 open RegularWreathProduct

@@ -1,5 +1,4 @@
 import ArtinConjecture.SolubleLayers.SelmerGroups.PoitouTate.ClassicalDuality
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinSoluble.PoitouTate₃
 open Filter

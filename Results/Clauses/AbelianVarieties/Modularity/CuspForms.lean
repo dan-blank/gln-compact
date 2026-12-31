@@ -6,7 +6,6 @@ import Results.Clauses.Motives.Projectors.PureFrobeniusSystem
 import Results.Clauses.LFunctions.DualFunctionalEquation.Pure
 import AutomorphicForms.GeneralLinear.NumberFields.Statements.Complements.Theorem
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 noncomputable section

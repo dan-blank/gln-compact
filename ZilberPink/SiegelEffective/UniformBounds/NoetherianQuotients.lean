@@ -1,7 +1,6 @@
 import Mathlib
 import ZilberPink.Siegel.CommutativeAlgebraStatements
 import ZilberPink.SiegelEffective.OptimalSubvarieties.NoetherianQuotients
-set_option autoImplicit false
 
 namespace SiegelZilberPink.F
 

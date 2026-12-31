@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.TraceFormula.LocalCancellation.SliceClasses
 import ArtinConjecture.GaloisFields.TraceFormula.LocalCancellation.SplitAndInert
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField MeasureTheory Polynomial Topology
 open scoped Classical
 noncomputable section

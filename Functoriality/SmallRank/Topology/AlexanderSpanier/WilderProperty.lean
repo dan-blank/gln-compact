@@ -3,7 +3,6 @@ import Functoriality.SmallRank.Topology.AlexanderSpanier.Statements
 import Functoriality.SmallRank.Topology.AlexanderSpanier.StarShapedExhaustion
 section
 open Topology Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.WilderProperty
 open ArithmeticGroupCohomology.Top
@@ -139,7 +138,6 @@ end
 section
 open Topology Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.WilderProperty
 open ArithmeticGroupCohomology.Top
@@ -292,7 +290,6 @@ end
 section
 open Topology Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.WilderProperty
 open ArithmeticGroupCohomology.Top
@@ -468,7 +465,6 @@ end
 end
 section
 open Topology Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.WilderProperty
 open ArithmeticGroupCohomology.Top
@@ -674,7 +670,6 @@ end
 end
 section
 open Topology Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.WilderProperty
 open ArithmeticGroupCohomology.Top
@@ -762,7 +757,6 @@ end
 end
 section
 open Topology Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.WilderProperty
 open ArithmeticGroupCohomology.Top
@@ -887,7 +881,6 @@ end
 end
 section
 open Topology Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.WilderProperty
 open ArithmeticGroupCohomology.Top
@@ -1021,7 +1014,6 @@ end
 end
 section
 open Topology Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.WilderProperty
 open ArithmeticGroupCohomology.Top
@@ -1088,8 +1080,6 @@ theorem wild_of_box (hX : Box) : Wild := wild_of acyc hX
 end ArithmeticGroupCohomology.Top
 end
 end
-section
 namespace ArithmeticGroupCohomology.Top
 theorem wild : Wild := wild_of_box box
 end ArithmeticGroupCohomology.Top
-end

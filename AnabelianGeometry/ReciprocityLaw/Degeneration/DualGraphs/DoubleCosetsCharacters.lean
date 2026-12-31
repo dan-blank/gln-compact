@@ -1,6 +1,5 @@
 import AnabelianGeometry.ReciprocityLaw.Degeneration.HomologyCovers.SubgroupCusps
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Degeneration.AtPlace

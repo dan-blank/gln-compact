@@ -2,7 +2,6 @@ import Results.AllFields.LGroups.ReciprocityLHomomorphisms
 import Results.Clauses.LFunctions.SerreFactors.UnitaryTwist
 import Results.Clauses.LFunctions.SerreFactors.InvolutionsAndEmbeddings
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Matrix Complex

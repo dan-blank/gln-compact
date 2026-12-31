@@ -4,7 +4,6 @@ import AnabelianGeometry.CoveringTowers.Cyclic.Persistence
 import AnabelianGeometry.CoveringTowers.Cyclic.Reduction
 import AnabelianGeometry.CoveringTowers.Steps
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower
 

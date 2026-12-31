@@ -28,7 +28,6 @@ end AdmissibleClasses.P.CuspidalityCriteria₃.R
 namespace AdmissibleClasses.P
 section
 variable [AdmissibleFieldClass] [ClassCuspidalityHypotheses]
-set_option linter.unusedSectionVars false
 set_option synthInstance.maxHeartbeats 400000
 set_option maxHeartbeats 800000
 section
@@ -62,7 +61,6 @@ end AdmissibleClasses.P.CuspidalityCriteria₃.R.RepSymPowerGaloisComparison
 namespace AdmissibleClasses.P
 section
 variable [AdmissibleFieldClass] [ClassCuspidalityHypotheses]
-set_option linter.unusedSectionVars false
 set_option synthInstance.maxHeartbeats 400000
 set_option maxHeartbeats 800000
 section
@@ -206,7 +204,6 @@ end AdmissibleClasses.P.CuspidalityCriteria₃.SelfTwistInduction
 namespace AdmissibleClasses.P
 section
 variable [AdmissibleFieldClass] [ClassCuspidalityHypotheses]
-set_option linter.unusedSectionVars false
 set_option synthInstance.maxHeartbeats 400000
 set_option maxHeartbeats 800000
 section
@@ -378,7 +375,6 @@ end AdmissibleClasses.P.CuspidalityCriteria₃
 namespace AdmissibleClasses.P
 section
 variable [AdmissibleFieldClass] [ClassCuspidalityHypotheses]
-set_option linter.unusedSectionVars false
 set_option synthInstance.maxHeartbeats 400000
 set_option maxHeartbeats 800000
 section

@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.GaloisRepresentations.SolubleArtin.MonomialObjects
 open scoped Classical
 open MulAction
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers.L6
 variable {Γ : Type} [Group Γ] {X : Type} [MulAction Γ X] {Ω : Type} [MulAction Γ Ω]

@@ -5,7 +5,6 @@ import ArtinConjecture.AllFields.EisensteinDivisor.AllTwists.Main
 import ArtinConjecture.AllFields.EisensteinDivisor.Continuation.Conormal.UnitsStep
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinAllFieldsProofs.DistinguishedPolynomialComparison.ConjugationInvariance₂
 open ArtinSoluble ArtinAllFields

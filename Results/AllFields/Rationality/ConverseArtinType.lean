@@ -3,7 +3,6 @@ import Results.Clauses.AutomorphicForms.LanglandsParameters.ArchimedeanPlaces
 import Reciprocity.AllWeights.AutomorphicForms.GaloisConjugates.Main
 import Reciprocity.AllWeights.GaloisRepresentations.AutomorphicToGalois.InfinitesimalCharacter
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter MeasureTheory Topology

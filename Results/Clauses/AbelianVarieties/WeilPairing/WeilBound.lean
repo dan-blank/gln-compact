@@ -2,7 +2,6 @@ import Results.Clauses.AbelianVarieties.Statements.SubgroupSteps
 import Results.Clauses.AbelianVarieties.GroupSchemes.GroupLaws
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ModulePullback.TensorPowerMonoidal
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AbelianCuspForms

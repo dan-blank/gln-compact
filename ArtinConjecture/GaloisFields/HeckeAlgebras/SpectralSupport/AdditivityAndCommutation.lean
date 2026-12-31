@@ -2,8 +2,6 @@ import ArtinConjecture.GaloisFields.HeckeAlgebras.SpectralSupport.HeckeAdjoint
 import ArtinConjecture.GaloisFields.AutomorphicForms.ConvolutionKernel.RationalPointCounting
 import ArtinConjecture.GaloisFields.AutomorphicForms.SpectralKernel.WhittakerCoefficientLinear
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 set_option synthInstance.maxHeartbeats 400000
 set_option maxHeartbeats 800000
 open NumberField MeasureTheory

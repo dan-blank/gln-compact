@@ -2,7 +2,6 @@ import Mathlib.AlgebraicGeometry.Pullbacks
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.EndomorphismExtension
 
-set_option autoImplicit false
 
 noncomputable section
 

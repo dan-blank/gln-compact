@@ -9,7 +9,6 @@ import Functoriality.SmallRank.AutomorphicForms.ArthurClozel.StrongLifting
 section
 open NumberField Filter
 open scoped Classical SimpleTraceFormula.SpectralComparison
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace BaseChangeAndInduction
 open AutomorphicRepresentationsGL hiding WBC
@@ -168,7 +167,6 @@ end
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace BaseChangeAndInduction
 open AutomorphicRepresentationsGL hiding WBC
@@ -320,7 +318,6 @@ end
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace BaseChangeAndInduction
 open AutomorphicRepresentationsGL hiding WBC
@@ -417,7 +414,6 @@ end
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace BaseChangeAndInduction
 open AutomorphicRepresentationsGL hiding WBC

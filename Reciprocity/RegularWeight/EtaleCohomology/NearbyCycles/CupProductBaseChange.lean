@@ -679,8 +679,6 @@ noncomputable section
 namespace NearbyCycles
 namespace SmoothGenericModel
 open IntegralModel₂ MiddleDegreeVanishing
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 variable {Λ : Type} [CommRing Λ] {O K : Type} [CommRing O] [Field K] [Algebra O K] [Trait O K]
 
 section gen
@@ -723,8 +721,6 @@ noncomputable section
 namespace NearbyCycles
 namespace PreimageSubmodel
 open IntegralModel₂ MiddleDegreeVanishing SmoothGenericModel ModificationOverBasic
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 variable {Λ : Type} [CommRing Λ] {O K : Type} [CommRing O] [Field K] [Algebra O K] [Trait O K]
 variable {A U : IntegralModel₂ O K} {μ μ' : ModelModification Λ A} (o : μ'.Over μ) (V : μ.B.M.Opens) (e : U.M ≅ V)
   (he : e.hom ≫ V.ι ≫ μ.B.f = U.f) (hN : TopologicalSpace.NoetherianSpace μ'.B.M)
@@ -795,8 +791,6 @@ noncomputable section
 namespace NearbyCycles
 namespace RestrictedModification
 open IntegralModel₂ MiddleDegreeVanishing SmoothGenericModel PreimageSubmodel ModificationOverBasic
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 variable {Λ : Type} [CommRing Λ] {O K : Type} [CommRing O] [Field K] [Algebra O K] [Trait O K]
 variable {A U : IntegralModel₂ O K} {μ μ' : ModelModification Λ A} (o : μ'.Over μ) (V : μ.B.M.Opens) (e : U.M ≅ V)
   (he : e.hom ≫ V.ι ≫ μ.B.f = U.f) (hN : TopologicalSpace.NoetherianSpace μ'.B.M)

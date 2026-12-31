@@ -1,6 +1,5 @@
 import Mathlib
 
-set_option autoImplicit false
 namespace SiegelEffective.IntegralNullstellensatz
 open MvPolynomial Finset
 variable {σ τ : Type}

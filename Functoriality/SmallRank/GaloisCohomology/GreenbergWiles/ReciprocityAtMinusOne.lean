@@ -6,7 +6,6 @@ section
 open scoped NumberField Pointwise Classical Topology
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory WeilDeligneTheory.F IsDedekindDomain NumberField Filter
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace PolarisedDeformation.GreenbergWilesCohomology
 namespace ContinuousAuxiliaryCharacter
@@ -153,7 +152,6 @@ end
 section
 
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace PolarisedDeformation.GreenbergWilesCohomology.U
 variable {Γ Γ₁ Γ₂ : Type} [Group Γ] [Group Γ₁] [Group Γ₂] {σ : Γ →* Γ₁} {π : Γ₂ →* Γ₁}
@@ -283,7 +281,6 @@ section
 
 open scoped NumberField Pointwise Classical Topology
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory WeilDeligneTheory.F WeilDeligneTheory.A IsDedekindDomain NumberField Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace PolarisedDeformation.GreenbergWilesCohomology.U
 variable {l : ℕ} {E : Dat l} (O : Obj E)

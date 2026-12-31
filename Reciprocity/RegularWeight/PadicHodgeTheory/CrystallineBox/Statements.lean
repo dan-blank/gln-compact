@@ -14,7 +14,6 @@ import Functoriality.SmallRank.PadicHodgeTheory.AdmissibleRepresentations.Unrami
 import Functoriality.SmallRank.PadicHodgeTheory.AdmissibleRepresentations.DeRhamLaws
 section
 open scoped Matrix Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace FramedDeformation.CrystallineBox
 section loc
@@ -434,18 +433,14 @@ theorem core : RationalTorsionLiuOfLattices p := by
 end FramedDeformation.CrystallineBox.DivisibilityFamily
 end
 end
-section
 namespace FramedDeformation.CrystallineBox
 theorem subLat_holds (p : ℕ) [Fact p.Prime] : SubLat p := PrimePowerNonzero.core p
 theorem admissibleLatticeSum_holds (p : ℕ) [Fact p.Prime] : AdmissibleLatticeSum p := BlockRelationExistence.core p
 theorem rationalTorsionLiuOfLattices_holds (p : ℕ) [Fact p.Prime] : RationalTorsionLiuOfLattices p := DivisibilityFamily.core p
 end FramedDeformation.CrystallineBox
-end
 section
 open scoped Matrix Classical
 open PadicHodge BreuilKisin BreuilKisin.LimitsOfData
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace FramedDeformation.CrystallineBox.AdmissibleRankRepresentation
 variable {p : ℕ} [Fact p.Prime]
@@ -619,7 +614,6 @@ end
 section
 open scoped Matrix Classical
 open PadicHodge BreuilKisin BreuilKisin.LimitsOfData
-set_option linter.unusedVariables false
 noncomputable section
 namespace FramedDeformation.CrystallineBox.DualQuotient
 open FramedDeformation.CrystallineBox.AdmissibleRankRepresentation
@@ -677,7 +671,6 @@ end
 section
 open scoped Matrix Classical
 open PadicHodge BreuilKisin BreuilKisin.LimitsOfData
-set_option linter.unusedVariables false
 noncomputable section
 namespace FramedDeformation.CrystallineBox
 
@@ -692,8 +685,6 @@ end
 section
 open scoped Matrix
 open PadicHodge BreuilKisin BreuilKisin.LimitsOfData
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace FramedDeformation.CrystallineBox.NormDivisibilityMatrices
 variable {p : ℕ} [Fact p.Prime]
@@ -808,8 +799,6 @@ end
 section
 open scoped Matrix
 open PadicHodge PadicHodge.Z PadicHodge.G BreuilKisin BreuilKisin.LimitsOfData FramedDeformation.CrystallineBox.NormDivisibilityMatrices
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace FramedDeformation.CrystallineBox.AdmissiblePushforward
 variable {p : ℕ} [Fact p.Prime]
@@ -891,8 +880,6 @@ end
 section
 open scoped Matrix
 open PadicHodge BreuilKisin BreuilKisin.LimitsOfData FramedDeformation.CrystallineBox.NormDivisibilityMatrices FramedDeformation.CrystallineBox.AdmissiblePushforward
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace FramedDeformation.CrystallineBox.TorsionLiuBaseCase
 variable {p : ℕ} [Fact p.Prime]
@@ -976,8 +963,6 @@ end
 section
 open scoped Matrix
 open PadicHodge BreuilKisin FramedDeformation.CrystallineBox.NormDivisibilityMatrices FramedDeformation.CrystallineBox.TorsionLiuBaseCase
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace FramedDeformation.CrystallineBox.TorsionLiuTwist
 variable {p : ℕ} [Fact p.Prime]
@@ -1060,11 +1045,9 @@ theorem torsionCrystallineLiu_of_integral_rational (hz : TLz p) (hq : TLq p) : T
 end FramedDeformation.CrystallineBox.TorsionLiuTwist
 end
 end
-section
 namespace FramedDeformation.CrystallineBox
 theorem torsionLiuOfIntegralRational_holds (p : ℕ) [Fact p.Prime] : TorsionLiuOfIntegralRational p := fun hz hq => TorsionLiuTwist.torsionCrystallineLiu_of_integral_rational hz hq
 end FramedDeformation.CrystallineBox
-end
 section
 open scoped Matrix
 open CharactersWithLocalConditions AutomorphyLiftingStatement LarsenPink PadicHodge

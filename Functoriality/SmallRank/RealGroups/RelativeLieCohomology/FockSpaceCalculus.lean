@@ -2,8 +2,6 @@ import Functoriality.SmallRank.RealGroups.EulerPoincareKernels.Defs
 section
 open Matrix
 open UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace FockNumberOperators
@@ -198,8 +196,6 @@ end
 end
 section
 open Matrix UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace CliffordFockStar

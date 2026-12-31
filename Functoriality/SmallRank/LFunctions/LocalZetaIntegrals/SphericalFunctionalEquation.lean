@@ -2,7 +2,6 @@ import Functoriality.SmallRank.LFunctions.LocalZetaIntegrals.TrilinearForm
 import Functoriality.SmallRank.LFunctions.LocalZetaIntegrals.UnramifiedComputation
 import Functoriality.SmallRank.LFunctions.LocalFactors.TubeRationality
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter LocalFactorsTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SymplecticTransfer.SphericalLaurentFactors
 open AdelicSymplecticBasics

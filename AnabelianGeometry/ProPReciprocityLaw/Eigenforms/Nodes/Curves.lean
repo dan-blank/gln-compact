@@ -9,7 +9,6 @@ import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.NodalFib
 import AnabelianGeometry.ProPGrothendieckConjecture.CurvesOverTowers.OpenMaps.TargetCurve
 import AnabelianGeometry.ProPGrothendieckConjecture.HyperbolicCurves.MetabelianUnipotent.OpenCurves.HomomorphismsDetectCusps
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Eigenforms.Nodes.Library

@@ -2,7 +2,6 @@ import Functoriality.Statements.Statements.AutomorphicRepresentations.Cuspidalit
 section
 open Matrix
 open scoped TensorProduct DirectSum
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicRepComparison
 namespace TransferUniqueness₂
@@ -181,7 +180,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicRepComparison
 namespace TransferUniqueness₂

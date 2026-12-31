@@ -4,7 +4,6 @@ import AnabelianGeometry.Foundations.FinitenessOfRationalPoints.DivisorClasses.A
 import AnabelianGeometry.Foundations.FundamentalGroups.FrobeniusEigenvectors.PicardTorsion
 import AnabelianGeometry.ReciprocityLaw.Degeneration.CoversOfLine.ResidueKummer
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Degeneration.Line.Residue

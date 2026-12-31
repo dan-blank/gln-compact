@@ -3,7 +3,6 @@ import Functoriality.SmallRank.Adeles.AdelicGroups.StrongApproximation
 import Mathlib.Analysis.Distribution.SchwartzSpace.Fourier
 open MeasureTheory Filter Topology Matrix SchwartzMap
 open scoped ContDiff
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalHarmonicAnalysis.RealWeilRepresentation
 variable {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]

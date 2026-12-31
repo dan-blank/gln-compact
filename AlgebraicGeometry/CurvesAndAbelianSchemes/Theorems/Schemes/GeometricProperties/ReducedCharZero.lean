@@ -1,8 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GeometricProperties.ReducedPerfectField
-section
 namespace FermatProofs.S_AlgebraicGeometry_geometricallyReduced_pullback_snd_specMap_of_isReduced_of_charZero
 
-set_option autoImplicit false
 
 universe u
 
@@ -53,10 +51,8 @@ theorem solution
   exact AlgebraicGeometry.GeometricallyReduced.of_isReduced_of_perfectField _
 end S_AlgebraicGeometry_geometricallyReduced_pullback_snd_specMap_of_isReduced_of_charZero
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 
@@ -68,10 +64,8 @@ theorem AlgebraicGeometry.geometricallyReduced_pullback_snd_specMap_of_isReduced
     (𝒳₀ : Scheme.{u}) (f₀ : 𝒳₀ ⟶ Spec (CommRingCat.of 𝒪₀)) [IsReduced 𝒳₀] [LocallyOfFiniteType f₀] :
     GeometricallyReduced (Limits.pullback.snd f₀ (Spec.map (CommRingCat.ofHom (algebraMap 𝒪₀ K₀)))) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_geometricallyReduced_pullback_snd_specMap_of_isReduced_of_charZero.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_geometricallyReduced_of_isReduced_of_charZero
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
@@ -95,10 +89,8 @@ theorem solution
   exact (MorphismProperty.cancel_left_of_respectsIso _ _ _).1 h1
 end S_AlgebraicGeometry_geometricallyReduced_of_isReduced_of_charZero
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 p2m_open "CategoryTheory CategoryTheory.Limits AlgebraicGeometry~geometricallyReduced_pullback_snd_specMap_of_isReduced_of_charZero"
 

@@ -6,7 +6,6 @@ section
 open CharactersWithLocalConditions
 open AutomorphyLiftingStatement hiding Pl
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace TwistCharacterDivisibility
@@ -82,7 +81,6 @@ open CharactersWithLocalConditions
 open AutomorphyLiftingStatement hiding Pl
 open AdelicSymplecticBasics (Pl)
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace ContinuityFrobeniusExistence
@@ -130,7 +128,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace GenericTraceApproximation
@@ -185,7 +182,6 @@ section
 open CharactersWithLocalConditions
 open AutomorphyLiftingStatement hiding Pl
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace GramDeterminantLowerBound
@@ -264,7 +260,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace ClassDeterminantNonvanishing
@@ -369,7 +364,6 @@ open CharactersWithLocalConditions
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace CongruenceNondivisibility
@@ -505,7 +499,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace PlacesOverPrimeAgreement
@@ -561,7 +554,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace TraceAgreementReduction
@@ -684,7 +676,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 

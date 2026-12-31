@@ -5,7 +5,6 @@ import ArtinConjecture.GaloisFields.Families.AxisWeight.NormOneUnits
 
 set_option autoImplicit false
 set_option maxHeartbeats 800000
-set_option linter.style.haveILetI false
 open NumberField
 noncomputable section
 namespace ArtinGaloisProofs.HeckeWeakInduction

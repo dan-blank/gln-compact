@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.PadicGroups.LocalIdentity.InertMean
 import Functoriality.SmallRank.LFunctions.LocalRankinSelberg.EpsilonMonomial
 import Functoriality.SmallRank.Adeles.AdelicGroups.IwasawaDecomposition
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 attribute [-instance] AutomorphicRepresentationsGL.matrixMeasurableSpace SymplecticTransfer.fvMeas
 open MeasureTheory Matrix Filter ArtinGalois.EllipticWhittakerLocal
 open scoped Classical Topology

@@ -4,7 +4,6 @@ import ArtinConjecture.GaloisFields.AutomorphicForms.UnitaryGroups.IntegralForms
 import ArtinConjecture.GaloisFields.PadicGroups.EllipticRepresentations.Statement
 import Reciprocity.RegularWeight.Statements.EndStatements.ReciprocityFullCompatibility
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open scoped NumberField Matrix Classical Pointwise
 open NumberField DworkFamily.St ArtinGalois.Data ArtinGalois.Loc ArtinGalois.Lift ArtinGalois.Newton ArtinGalois.BMid ArtinGalois.DeformationLinkStatements
 noncomputable section

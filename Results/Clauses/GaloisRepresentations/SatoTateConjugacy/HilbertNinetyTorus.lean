@@ -1,6 +1,5 @@
 import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.LanglandsGroupIsogeny.Steps
 
-set_option autoImplicit false
 
 noncomputable section
 

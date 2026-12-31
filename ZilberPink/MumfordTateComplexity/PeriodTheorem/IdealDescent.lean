@@ -1,6 +1,5 @@
 import ZilberPink.MumfordTateComplexity.DescentStatements
 
-set_option autoImplicit false
 noncomputable section
 namespace SiegelZilberPink.MumfordTateComplexityBound
 open Matrix Complex

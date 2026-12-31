@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFields.EveryField.Operators.ConstantTermRatio.ClassicalVectors
 import ArtinConjecture.AllFields.EveryField.Operators.Measure
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical
 open Matrix Filter Topology Function IsLocalRing

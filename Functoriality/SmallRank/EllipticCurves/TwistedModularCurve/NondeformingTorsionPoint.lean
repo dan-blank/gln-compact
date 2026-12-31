@@ -435,10 +435,8 @@ theorem dat' (hd : Der) : Dat := by
 end TotallyRealModularity.P.T
 end
 end
-section
 namespace TotallyRealModularity.P
 
 theorem dat (x : Der) (u : Unr) : Dat := T.dat' x
 
 end TotallyRealModularity.P
-end

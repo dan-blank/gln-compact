@@ -1030,7 +1030,6 @@ noncomputable section
 namespace NearbyCycles
 open IntegralModel₂ MiddleDegreeVanishing
 namespace OpenPullbackFunctions
-set_option linter.unusedSectionVars false
 variable {O K : Type} [CommRing O] [Field K] [Algebra O K] [Trait O K] {Λ : Type} [CommRing Λ]
 
 theorem fn_comp' {X Y Z : SmallScheme₂} (a : X ⟶ Y) (b : Y ⟶ Z) (s : Γ(Z, ⊤)) : fn a (fn b s) = fn (a ≫ b) s := by

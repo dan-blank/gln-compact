@@ -2,7 +2,6 @@ import AnabelianGeometry.CoveringTowers.Iwasawa.Characters
 import AnabelianGeometry.CoveringTowers.Profinite.Level
 import AnabelianGeometry.CoveringTowers.Traces.Eigenspace
 
-set_option autoImplicit false
 
 noncomputable section
 

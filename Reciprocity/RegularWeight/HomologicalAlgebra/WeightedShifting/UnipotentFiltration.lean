@@ -7,8 +7,6 @@ import Reciprocity.RegularWeight.AutomorphicForms.SiegelParabolic.LeviProjection
 import Reciprocity.RegularWeight.HeckeAlgebras.IwahoriFaces.CellFiltration
 section
 open scoped Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace ExtendedWeightFiltration
@@ -62,8 +60,6 @@ section
 open ArithmeticGroupCohomology (headProd IsCoc IsCob)
 open AutomorphicCohomology (coefficientModule coefficientRepresentation)
 open scoped Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace KappaBilinearScalars
@@ -117,8 +113,6 @@ section
 open ArithmeticGroupCohomology (headProd IsCoc IsCob)
 open AutomorphicCohomology (coefficientModule coefficientRepresentation)
 open scoped Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace CupAlphaFormula
@@ -192,8 +186,6 @@ open CategoryTheory groupCohomology
 open ArithmeticGroupCohomology (headProd IsCoc IsCob)
 open AutomorphicCohomology (coefficientModule coefficientRepresentation)
 open scoped Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace CupAlphaCoboundary
@@ -307,8 +299,6 @@ open CategoryTheory groupCohomology
 open ArithmeticGroupCohomology (headProd IsCoc IsCob)
 open AutomorphicCohomology (coefficientModule coefficientRepresentation)
 open scoped Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace CupAlphaConclusion
@@ -390,8 +380,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions (Fld)
 open AutomorphyLiftingStatement (Ol)
 open ArithmeticGroupCohomology (GLa GLq rationalToAdelicGL₅ prodGL localComponentGL IsLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace IwahoriLevelMembership
@@ -433,8 +421,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions (Fld)
 open AutomorphyLiftingStatement (Ol)
 open ArithmeticGroupCohomology (GLa GLq rationalToAdelicGL₅ prodGL localComponentGL IsLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace IwahoriLevelIntersection

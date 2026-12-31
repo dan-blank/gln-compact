@@ -4,7 +4,6 @@ import Functoriality.SmallRank.RealGroups.ArchimedeanWhittaker.Main
 import Functoriality.SmallRank.RealGroups.ArchimedeanWhittaker.Defs
 open NumberField Complex Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArchimedeanWeilGroup.GammaFactorSeparation
 open AutomorphicRepresentationsGL hiding WBC

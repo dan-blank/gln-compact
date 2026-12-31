@@ -1,7 +1,6 @@
 import Results.AllFields.WeilFormLifts.Steps
 import Results.AllFields.Lifts.InfinitePlaces
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Complex Topology

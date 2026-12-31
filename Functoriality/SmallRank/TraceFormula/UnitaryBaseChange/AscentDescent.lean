@@ -10,8 +10,6 @@ open UnitaryLift (V SemilocalCompletion Ov OddUnitaryIndex ixE cP Split LocalOdd
 open AutomorphicComparison (Rp GLv)
 open AutomorphicRepresentationsGL (Cusp)
 open WeilDeligneTheory (Mat)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {n : ℕ}
@@ -122,8 +120,6 @@ open UnitaryLift (V SemilocalCompletion Ov OddUnitaryIndex ixE cP Split LocalOdd
 open AutomorphicComparison (Rp GLv)
 open AutomorphicRepresentationsGL (Cusp)
 open LocalHarmonicAnalysis SimpleTraceFormula
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange
 def RegularVanishing : Prop := Soft → AdelicMatchingOfLocalMatching → InertPointwiseMatching → EllipticOrbitsProper → SimpleTraceFormula.SupercuspidalCoefficients → AllF fun E _ _ _ n 𝔅 _ _ _ _ _ A Z =>

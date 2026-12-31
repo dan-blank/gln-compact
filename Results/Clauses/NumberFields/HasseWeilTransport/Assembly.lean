@@ -5,7 +5,6 @@ import Results.Clauses.LFunctions.Growth.Families
 import Results.Clauses.AutomorphicForms.Transfer.Main
 import Results.Clauses.LFunctions.DualFunctionalEquation.Main
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField IsDedekindDomain Filter

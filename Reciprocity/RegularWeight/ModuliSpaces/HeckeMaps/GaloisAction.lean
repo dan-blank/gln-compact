@@ -18,7 +18,6 @@ import Reciprocity.RegularWeight.ModuliSpaces.HeckeMaps.IsogenyPairs
 import Reciprocity.RegularWeight.AbelianVarieties.LocalTheory.HasseMatrixIsogeny
 import Reciprocity.RegularWeight.ModuliSpaces.HeckeMaps.GraphClosureQuasiFinite
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 set_option backward.isDefEq.respectTransparency.types false
@@ -160,7 +159,6 @@ end IwahoriModel.SG
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField
@@ -225,7 +223,6 @@ end IwahoriModel.SG
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 set_option backward.isDefEq.respectTransparency.types false
@@ -389,7 +386,6 @@ end IwahoriModel.SG.HeckeLevelMaps.HeckeMapGenericPoints
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 set_option backward.isDefEq.respectTransparency.types false
@@ -580,7 +576,6 @@ end IwahoriModel.SG.HeckeLevelMaps.HeckeMapGenericPoints
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 set_option backward.isDefEq.respectTransparency.types false
@@ -794,7 +789,6 @@ end IwahoriModel.SG.HeckeLevelMaps.HeckeMapGenericPoints
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 set_option backward.isDefEq.respectTransparency.types false
@@ -874,7 +868,6 @@ end IwahoriModel.SG
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField
@@ -926,7 +919,6 @@ end IwahoriModel.SG
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField
@@ -946,7 +938,6 @@ end IwahoriModel.SG
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 set_option backward.isDefEq.respectTransparency.types false
@@ -1075,7 +1066,6 @@ end IwahoriModel.SG.HeckeLevelMaps.TorsionChartForget
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 set_option backward.isDefEq.respectTransparency.types false
@@ -1169,7 +1159,6 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 set_option backward.isDefEq.respectTransparency.types false

@@ -1,7 +1,6 @@
 import Motives.AbelianVarieties.ClassicalResults.Families.VersalFamily.Statements
 import Results.Clauses.AbelianVarieties.Endomorphisms.LatticeCoordinates
 
-set_option autoImplicit false
 
 noncomputable section
 namespace AbelianMotives.ClassicalResults₂.VersalFamily

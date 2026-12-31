@@ -6,8 +6,6 @@ open AutomorphicComparison (Rp GLv)
 open WeilDeligneTheory (Pt)
 open LocalHarmonicAnalysis.LinkedSegments (cl pts)
 open Matrix (GeneralLinearGroup)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace TameTaylorWilesSystems.PrincipalSeriesSupport

@@ -2,7 +2,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.Products.NearlyRegular.SpanAndCon
 import GaussianModel.FormsAsCovers.MainTheorem.Products.NearlyRegular.ComplexValues
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 

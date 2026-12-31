@@ -3,7 +3,6 @@ import ArtinConjecture.SolubleLayers.LinearMethod.KuriharaNumbers.Symmetry
 noncomputable section
 namespace ArtinSoluble.L.SliceTheory.SliceFunctionalEquation
 open Function KuriharaNumbers
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [Fact p.Prime] {D : Setting p} {X : R.Slice D.toR} {O ι σ : Type} [CommRing O] [Fintype ι] [DecidableEq ι] [Fintype σ]
   {L L' : LimitField p} [D.B.Over L.toSubgroup] [D.B.Over L'.toSubgroup] {S S' : KuriharaLevel D.K} {T : KuriharaLevel L} {T' : KuriharaLevel L'} {Z Z' : Set (Place p)} {g u : 𝔾 p}
 

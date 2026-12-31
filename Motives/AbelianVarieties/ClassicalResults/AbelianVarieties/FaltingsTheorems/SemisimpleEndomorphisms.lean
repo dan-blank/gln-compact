@@ -2,7 +2,6 @@ import Motives.AbelianVarieties.ClassicalResults.Families.VersalFamily.Statement
 import Motives.AbelianVarieties.ClassicalResults.AbelianVarieties.Rosati.TraceForm
 import Results.Clauses.AbelianVarieties.Endomorphisms.EndomorphismRing
 
-set_option autoImplicit false
 
 noncomputable section
 namespace AbelianMotives.ClassicalResults₂.FaltingsTheorems

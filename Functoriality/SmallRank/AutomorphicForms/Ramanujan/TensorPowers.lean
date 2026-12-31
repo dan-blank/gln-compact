@@ -3,7 +3,6 @@ import Functoriality.SmallRank.AutomorphicForms.Temperedness.IsobaricTensorProdu
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange
 namespace TwistShiftChains
@@ -90,7 +89,6 @@ end
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange
 namespace TwistShiftChains
@@ -244,7 +242,6 @@ end
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange
 namespace TwistShiftChains

@@ -1,6 +1,5 @@
 import AnabelianGeometry.ReciprocityLaw.SurfaceGroupCuts.LoopOrders
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Cuts.Gluing
 open List

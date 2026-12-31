@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationRosati
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.RigidifiedLineBundles.PicardIsomorphismFromOpenCover
-section
 namespace FermatProofs.S_AlgebraicGeometry_Polarisation_nonempty_iso_of_locIsoOnBase_of_pullback_iso_unit_of_forall_bijective
 
-set_option autoImplicit false
 
 universe u
 
@@ -100,10 +98,8 @@ theorem solution
   P2LocIso.core h e he hH0 M M' hM hM' hloc α α'
 end S_AlgebraicGeometry_Polarisation_nonempty_iso_of_locIsoOnBase_of_pullback_iso_unit_of_forall_bijective
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.Polarisation
 open scoped TensorProduct

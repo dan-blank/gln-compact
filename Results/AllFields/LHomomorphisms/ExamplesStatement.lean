@@ -1,7 +1,6 @@
 import Results.AllFields.LGroups.Statement
 import Results.Clauses.Statements.Definitions.ChosenObjects
 
-set_option autoImplicit false
 
 open NumberField Filter Matrix Complex Kronecker
 open scoped Classical Pointwise

@@ -328,10 +328,8 @@ namespace PhiModuleTheory.X
 namespace CyclotomicInvariantDimension
 open PadicHodge NormedDualRepresentation
 noncomputable section
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [Fact p.Prime] {E : PadicCoeffField p}
 
-section chiS
 theorem chi_ne (g : Γ p) : cyclotomicCharacterCoeffField E g ≠ 0 := by
   have h : cyclotomicCharacterCoeffField E g * cyclotomicCharacterCoeffField E g⁻¹ = 1 := by
     rw [← DeRhamTensorComponents.cyclotomicCharacterCoeffField_mul, mul_inv_cancel, DeRhamTensorComponents.cyclotomicCharacterCoeffField_one]
@@ -344,7 +342,6 @@ theorem continuityCondition_cyclotomic_sub_one (H : Subgroup (Γ p)) : TendsToZe
   rw [sub_self] at this
   refine Tendsto.congr' ?_ this
   exact Eventually.of_forall fun g => by simp only [map_sub, map_one]
-end chiS
 
 section acS
 variable {B : Type} [CommRing B] [Algebra E B] (R : GeneralPeriodData E B) {κ : Type} [Fintype κ]
@@ -463,7 +460,6 @@ namespace PhiModuleTheory.X
 namespace CocycleFamilyIndependence₂
 open PadicHodge NormedDualRepresentation CyclotomicInvariantDimension
 noncomputable section
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [Fact p.Prime] {E : PadicCoeffField p} {B : Type} [CommRing B] [Algebra E B] (R : GeneralPeriodData E B)
   {ι : Type} [Fintype ι] [DecidableEq ι] {H : Subgroup (Γ p)} {V : Γ p → Matrix ι ι E} {s : ℕ}
   {y : Fin s → Γ p → ι → E}
@@ -613,7 +609,6 @@ namespace PhiModuleTheory.X
 namespace CoordinateCocycles
 open PadicHodge NormedDualRepresentation CyclotomicInvariantDimension CocycleFamilyIndependence₂
 noncomputable section
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [Fact p.Prime] {E : PadicCoeffField p} {ι : Type} [Fintype ι] [DecidableEq ι] {H : Subgroup (Γ p)}
   {V : Γ p → Matrix ι ι E} {s : ℕ} {y : Fin s → Γ p → ι → E}
 
@@ -703,7 +698,6 @@ namespace PhiModuleTheory.X
 namespace CoboundaryRankCount
 open PadicHodge
 noncomputable section
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [Fact p.Prime] {E : PadicCoeffField p} {ι : Type} [Fintype ι] [DecidableEq ι] {H : Subgroup (Γ p)}
   {V : Γ p → Matrix ι ι E}
 

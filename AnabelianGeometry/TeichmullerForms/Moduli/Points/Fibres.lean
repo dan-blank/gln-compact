@@ -4,7 +4,6 @@ import AnabelianGeometry.TeichmullerForms.Moduli.MarkedCurves
 import AnabelianGeometry.TeichmullerForms.Moduli.SliceExistence
 import AnabelianGeometry.TeichmullerForms.Transfer.Points
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Moduli.Points

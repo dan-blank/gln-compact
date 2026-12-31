@@ -2,9 +2,6 @@ import Functoriality.SmallRank.RealGroups.EulerPoincareKernels.LocalCalculus
 open Matrix Filter Topology
 open LocalHarmonicAnalysis LocalHarmonicAnalysis.IntertwinerWhittakerLemmas
 open scoped Kronecker
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace UnitaryBaseChange.UCs
 open UnitaryBaseChange.SmoothVectorEstimates

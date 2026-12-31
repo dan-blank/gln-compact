@@ -1,7 +1,6 @@
 import GaussianModel.FormsAsCovers.MainTheorem.Robustness.QuotientComparison.Modules.KoszulHomology
 import GaussianModel.FormsAsCovers.MainTheorem.Model.Algebra
 
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 
 namespace FormsAsCovers.Summit.Robustness.Link

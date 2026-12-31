@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_SmoothOfRelativeDimension_of_isPullback_of_flat_of_surjective
 
-set_option autoImplicit false
 
 universe u
 
@@ -181,10 +179,8 @@ theorem solution (n : ℕ)
 
 end S_AlgebraicGeometry_SmoothOfRelativeDimension_of_isPullback_of_flat_of_surjective
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

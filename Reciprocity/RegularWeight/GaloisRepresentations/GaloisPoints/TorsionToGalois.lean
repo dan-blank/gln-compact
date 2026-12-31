@@ -12,7 +12,6 @@ section
 open scoped Matrix Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing PolarisedDeformation IsLocalRing NumberField Filter
 open FramedDeformation (BlockMatrix₃ Trc HasRepresentativeNear GlobalLiftingData TaylorWilesPrimes IsBlockInducedHom UnrO GalPt TrLim AutIn OPt dgp BlockLocalCondition)
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace NormFunctor
@@ -94,7 +93,6 @@ open scoped Matrix Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing PolarisedDeformation IsLocalRing NumberField Filter
 open FramedDeformation (BlockMatrix₃ Trc)
 
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace NormFunctor.CoefficientInclusionUnipotent
@@ -244,7 +242,6 @@ open scoped Matrix Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing PolarisedDeformation IsLocalRing NumberField Filter
 open FramedDeformation (BlockMatrix₃ Trc HasRepresentativeNear GlobalLiftingData IsBlockInducedHom IsContinuousLift dgp SplitSymmetricForm)
 open NormFunctor.CoefficientInclusionUnipotent
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace NormFunctor.ResidueSubringTruncation
@@ -381,7 +378,6 @@ open scoped Matrix Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing PolarisedDeformation IsLocalRing NumberField Filter
 open FramedDeformation (BlockMatrix₃ Trc HasRepresentativeNear GlobalLiftingData IsBlockInducedHom IsContinuousLift dgp FramedPlace)
 open NormFunctor.CoefficientInclusionUnipotent NormFunctor.ResidueSubringTruncation
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace NormFunctor.LocalHomsToTruncation
@@ -452,7 +448,6 @@ open scoped Matrix Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing PolarisedDeformation IsLocalRing NumberField Filter
 open FramedDeformation (BlockMatrix₃ Trc)
 open NormFunctor.CoefficientInclusionUnipotent NormFunctor.ResidueSubringTruncation NormFunctor.LocalHomsToTruncation
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace NormFunctor.LimitPointOfLocalHoms
@@ -551,7 +546,6 @@ open scoped Matrix Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing PolarisedDeformation IsLocalRing NumberField Filter Topology
 open FramedDeformation (BlockMatrix₃ Trc GlobalLiftingData IsBlockInducedHom IsContinuousLift dgp FramedPlace BlockLocalCondition)
 open NormFunctor.CoefficientInclusionUnipotent NormFunctor.ResidueSubringTruncation NormFunctor.LocalHomsToTruncation NormFunctor.LimitPointOfLocalHoms
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace NormFunctor.CommonReductionLimitPoint
@@ -645,7 +639,6 @@ open scoped Matrix Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing PolarisedDeformation IsLocalRing NumberField Filter
 open FramedDeformation (BlockMatrix₃ Trc HasRepresentativeNear GlobalLiftingData IsBlockInducedHom TaylorWilesPrimes TaylorWilesRelation)
 open NormFunctor.CoefficientInclusionUnipotent
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace NormFunctor.UniformTaylorWilesTameConstants
@@ -697,7 +690,6 @@ open scoped Matrix Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing PolarisedDeformation IsLocalRing NumberField Filter
 open FramedDeformation (BlockMatrix₃ Trc HasRepresentativeNear GlobalLiftingData IsBlockInducedHom TaylorWilesPrimes TaylorWilesRelation)
 open NormFunctor.CoefficientInclusionUnipotent NormFunctor.ResidueSubringTruncation NormFunctor.UniformTaylorWilesTameConstants
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace NormFunctor.TaylorWilesLevelGalois
@@ -771,7 +763,6 @@ open scoped Matrix Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing PolarisedDeformation IsLocalRing NumberField Filter
 open FramedDeformation (BlockMatrix₃ Trc HasRepresentativeNear GlobalLiftingData IsBlockInducedHom TaylorWilesPrimes TaylorWilesRelation dgp)
 open NormFunctor.CoefficientInclusionUnipotent NormFunctor.ResidueSubringTruncation NormFunctor.LocalHomsToTruncation NormFunctor.LimitPointOfLocalHoms
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace NormFunctor.C

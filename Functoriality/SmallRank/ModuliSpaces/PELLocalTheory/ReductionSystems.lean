@@ -208,8 +208,6 @@ section
 open NumberField IsDedekindDomain IsLocalRing
 open scoped Matrix
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace DegreeOnePlaceValuation
@@ -378,8 +376,6 @@ section
 open NumberField IsDedekindDomain IsLocalRing
 open scoped Matrix
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace AdaptedIntegralMatrices
@@ -604,8 +600,6 @@ section
 open NumberField IsDedekindDomain IsLocalRing
 open scoped Matrix
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace DiagonalLatticeDivisibility
@@ -732,8 +726,6 @@ section
 open NumberField IsDedekindDomain IsLocalRing
 open scoped Matrix
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace TorsionPointCardinality

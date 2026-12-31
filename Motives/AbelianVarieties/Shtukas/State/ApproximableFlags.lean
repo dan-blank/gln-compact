@@ -2,7 +2,6 @@ import Motives.AbelianVarieties.Shtukas.State.Basic
 import Motives.AbelianVarieties.Shtukas.State.AsymptoticMultiplicativity
 open scoped FiniteCoverTheory.Flags
 
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace ShtukaTheory.State

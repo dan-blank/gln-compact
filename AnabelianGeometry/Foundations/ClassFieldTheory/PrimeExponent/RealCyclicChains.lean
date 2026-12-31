@@ -2,7 +2,6 @@ import Mathlib
 import AnabelianGeometry.Foundations.AutomorphicForms.ProModularity.Shifts
 import AnabelianGeometry.Foundations.AutomorphicForms.HilbertModularity.NarrowClassRepresentatives
 
-set_option linter.unusedVariables false
 
 noncomputable section
 

@@ -127,7 +127,6 @@ section
 open CategoryTheory Limits AlgebraicGeometry Opposite EtaleCohomologyTheory
 noncomputable section
 namespace UniformisedCohomology
-set_option linter.unusedSectionVars false
 variable {T T' : Type} [TopologicalSpace T] [CHaus T] [TopologicalSpace T'] [CHaus T']
 structure PullMap (φ : C(T', T)) (q : LocalHomeoOver T) (q' : LocalHomeoOver T') where
   c : (q.pull φ).E → q'.E
@@ -241,7 +240,6 @@ section
 open CategoryTheory Limits AlgebraicGeometry Opposite EtaleCohomologyTheory
 noncomputable section
 namespace UniformisedCohomology
-set_option linter.unusedSectionVars false
 variable {T T' : Type} [TopologicalSpace T] [CHaus T] [TopologicalSpace T'] [CHaus T'] {Λ : Type} [CommRing Λ]
 namespace PullbackUnitCoherence
 theorem pbComp_inv_comp_pbId_hom_left {X Y : SmallScheme₂} (f : X ⟶ Y) (G : Sh Λ Y) (h : 𝟙 X ≫ f = f) :
@@ -294,7 +292,6 @@ section
 open CategoryTheory Limits AlgebraicGeometry Opposite EtaleCohomologyTheory
 noncomputable section
 namespace UniformisedCohomology
-set_option linter.unusedSectionVars false
 variable {T T' T'' : Type} [TopologicalSpace T] [CHaus T] [TopologicalSpace T'] [CHaus T']
   [TopologicalSpace T''] [CHaus T''] {Λ : Type} [CommRing Λ]
 namespace CoefficientMapComposition
@@ -388,7 +385,6 @@ section
 open CategoryTheory Limits AlgebraicGeometry Opposite EtaleCohomologyTheory
 noncomputable section
 namespace UniformisedCohomology
-set_option linter.unusedSectionVars false
 variable {T T' : Type} [TopologicalSpace T] [CHaus T] [TopologicalSpace T'] [CHaus T'] {Λ : Type} [CommRing Λ]
 namespace RhoArrowAcyclicity
 theorem fib_bijOn {q₁ q₂ : LocalHomeoOver T} (c : q₁.E → q₂.E) (hb : Function.Bijective c) (hq : ∀ x, q₂.q (c x) = q₁.q x)
@@ -464,7 +460,6 @@ open CategoryTheory Limits AlgebraicGeometry Opposite EtaleCohomologyTheory Topo
 open scoped unitInterval
 noncomputable section
 namespace UniformisedCohomology
-set_option linter.unusedSectionVars false
 namespace CylinderHomotopyInvariance
 open OnePointHomotopy
 variable {D H : Type} [TopologicalSpace D] [CHaus (OnePoint D)] [T2Space D] [Group H] [TopologicalSpace H]

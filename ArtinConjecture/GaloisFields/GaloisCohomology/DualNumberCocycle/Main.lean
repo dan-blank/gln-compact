@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.GaloisCohomology.DualNumberCocycle.IntegralCocycle
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open scoped Matrix Classical
 noncomputable section
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing ArtinGalois.Loc ArtinGalois.Lift ArtinGalois.Newton ArtinGalois.BImp ArtinGalois.Sel

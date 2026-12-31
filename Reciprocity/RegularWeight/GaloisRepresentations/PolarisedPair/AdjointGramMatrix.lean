@@ -938,6 +938,4 @@ end WitnessLinearAlgebra
 end DeRhamReciprocity
 end
 end
-section
 
-end

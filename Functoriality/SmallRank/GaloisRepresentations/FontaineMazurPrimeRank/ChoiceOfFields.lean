@@ -67,7 +67,6 @@ noncomputable section
 namespace DworkFamily.F.ChoiceOfFields
 open PolarisedDeformation DworkFamily DworkFamily.ClearedFamilyPolarisation
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 variable {l n : ℕ} [Fact l.Prime]
 
 theorem tower_d (hFl : PolarisedDeformation.K.Fl) {K N₀ X : Fld} {S Z : Set (Ideal Zb)} {B : Finset ℕ} (hK : Fd K)

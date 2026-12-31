@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.Statements.Automorphy.FormsCorrespondence
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open scoped Classical
 open NumberField
 noncomputable section

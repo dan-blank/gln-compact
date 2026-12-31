@@ -13,9 +13,6 @@ section
 open scoped NumberField Matrix Topology Classical InnerProductSpace
 open ContinuousLinearMap (adjoint)
 open NumberField MeasureTheory Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace AutomorphicCohomology.HarmonicModuleWeights
 open UnitaryBaseChange UnitaryBaseChange.FlathDecompositionLemmas LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange.HarmonicDataCorrespondence
@@ -80,10 +77,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open UnitaryTraceFormula (A0 StandardMatrixAlgebra e0)
 open LocallySymmetricDeRham (ParabolicData Cusps latticeImage OpenLev IsIsotypicVector pullLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace AutomorphicCohomology.WeightValuesAtPlace
 open UnitaryBaseChange.FlathDecompositionLemmas UnitaryBaseChange.SP
@@ -119,10 +112,6 @@ open NumberField MeasureTheory Filter
 open AutomorphicRepresentationsGL (Cusp)
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open UnitaryTraceFormula (A0 StandardMatrixAlgebra e0)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace AutomorphicCohomology.InfinityTypeDegree
 open UnitaryBaseChange.FlathDecompositionLemmas UnitaryBaseChange.SP AutomorphicCohomology.WeightValuesAtPlace
@@ -225,10 +214,6 @@ open NumberField MeasureTheory Filter
 open AutomorphicRepresentationsGL (Cusp)
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open UnitaryTraceFormula (A0 StandardMatrixAlgebra e0)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace AutomorphicCohomology.HalfSumEmbeddings
 section iso
@@ -329,10 +314,6 @@ open NumberField MeasureTheory Filter
 open AutomorphicRepresentationsGL (Cusp)
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open UnitaryTraceFormula (A0 StandardMatrixAlgebra e0)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace AutomorphicCohomology.ArchimedeanComponent
 open UnitaryBaseChange.FlathDecompositionLemmas UnitaryBaseChange.SP AutomorphicCohomology.WeightValuesAtPlace AutomorphicCohomology.InfinityTypeDegree AutomorphicCohomology.HalfSumEmbeddings
@@ -412,12 +393,10 @@ theorem arch (hP : CuspFormPurity) (hL : TemperedPrincipalSeriesCochains) (u : G
 end AutomorphicCohomology.ArchimedeanComponent
 end
 end
-section
 noncomputable section
 namespace AutomorphicCohomology
 theorem wtN_holds : WtN := fun hP hL E _ _ n _ _ l u Zs Pi y cor y0 hy =>
   ⟨InfinityTypeDegree.wt_of u cor y0 hy, fun p hp => InfinityTypeDegree.deg hP hL u cor y0 hy p hp⟩
 theorem archN_holds : GeneralLinearArchimedeanComponent := fun hP hL E _ _ n _ _ l u Pi hw => ArchimedeanComponent.arch hP hL u hw
 end AutomorphicCohomology
-end
 end

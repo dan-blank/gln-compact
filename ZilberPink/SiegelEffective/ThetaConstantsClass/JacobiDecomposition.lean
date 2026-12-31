@@ -1,6 +1,5 @@
 import Mathlib
 
-set_option autoImplicit false
 noncomputable section
 namespace SiegelEffective.PfaffianBoxChart
 open Finset Matrix

@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.LFunctions.FamilyEulerProduct.TensorData
 import ArtinConjecture.GaloisFields.GaloisRepresentations.ProjectionFormula.TensorLinearAlgebra
 import ArtinConjecture.GaloisFields.LFunctions.SatakePowerSums.Main
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField IsDedekindDomain Filter Topology Matrix
 noncomputable section
 open scoped Classical Kronecker

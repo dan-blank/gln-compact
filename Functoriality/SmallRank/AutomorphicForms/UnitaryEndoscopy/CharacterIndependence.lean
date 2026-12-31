@@ -7,8 +7,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (Rp GLv)
 open SimpleTraceFormula (IsLocallyConstantCompactSupport₂ BiInv doubleCosetIndicator₄ CuspLoc)
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.CharacterIndependence
 section
@@ -144,8 +142,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (Rp GLv)
 open SimpleTraceFormula (IsLocallyConstantCompactSupport₂ BiInv doubleCosetIndicator₄ CuspLoc)
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.CharacterIndependence
 section loc
@@ -226,8 +222,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (Rp GLv)
 open SimpleTraceFormula (IsLocallyConstantCompactSupport₂ BiInv doubleCosetIndicator₄ CuspLoc)
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.CharacterIndependence
 variable {E : CharactersWithLocalConditions.Fld} [NumberField E] [IsCMField E] {N : ℕ} {W : UnitaryTraceComparison.Half E} {ι κ : Type} {c : ι → ℂ}

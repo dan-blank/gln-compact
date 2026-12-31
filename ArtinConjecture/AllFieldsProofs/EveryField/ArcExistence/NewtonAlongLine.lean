@@ -6,7 +6,6 @@ import ArtinConjecture.AllFields.EveryField.LocalAtP.Tripod.SummandTwists.Newton
 import ArtinConjecture.AllFieldsProofs.EveryField.ArcExistence.UnitBallField
 import ArtinConjecture.AllFieldsProofs.EveryField.ArcExistence.CentreClosedPoint
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 set_option synthInstance.maxHeartbeats 200000
 noncomputable section
 open scoped Classical Matrix PowerSeries

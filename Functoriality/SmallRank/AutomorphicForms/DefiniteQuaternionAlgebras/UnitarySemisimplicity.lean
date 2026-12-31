@@ -1,8 +1,5 @@
 import Mathlib
 open scoped MonoidAlgebra
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace QuaternionJacquetLanglands.UnitarySmoothSemisimple
 variable {G V : Type} [Group G] [AddCommGroup V] [Module ℂ V] (π : Representation ℂ G V)

@@ -2,7 +2,6 @@ import Functoriality.SmallRank.PadicGroups.GelfandKazhdan.SemidefiniteForms
 import Functoriality.SmallRank.PadicGroups.JacquetModules.ParabolicSubgroups
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology Set
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalHarmonicAnalysis.GelfandKazhdan
 open SymplecticTransfer AdelicSymplecticBasics WhittakerFunctionals Polynomial
@@ -234,7 +233,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology Set
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalHarmonicAnalysis.Ms
 open SymplecticTransfer AdelicSymplecticBasics LocalHarmonicAnalysis.GelfandKazhdan
@@ -349,7 +347,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology Set
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalHarmonicAnalysis.BernsteinZelevinskyTheory
 open SymplecticTransfer AdelicSymplecticBasics LocalHarmonicAnalysis.GelfandKazhdan

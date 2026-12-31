@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.ThetaFormalGroup.NearbyVari
 import AnabelianGeometry.ProPReciprocityLaw.Comparison.Analytic
 import AnabelianGeometry.ProPReciprocityLaw.Family.Varieties.Basic
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Two.Model.Nearby

@@ -10,7 +10,6 @@ set_option maxHeartbeats 800000
 set_option backward.isDefEq.respectTransparency false
 open scoped NumberField Classical
 open NumberField Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinGaloisProofs.SystemAlgebraicCentralCharacter
 open ArtinGalois.Fam

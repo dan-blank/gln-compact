@@ -11,8 +11,6 @@ import AbelianVarieties.IsogenyEstimate.Lifting.Statements
 import ZilberPink.ModularCurves.GeneralField.EmbeddingExtension
 import ZilberPink.Modular.AxSchanuel.Statement
 
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 namespace ZilberPinkModular.Z.MainReduction₂
 

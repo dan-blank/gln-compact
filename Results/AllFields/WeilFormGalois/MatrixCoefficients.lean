@@ -2,7 +2,6 @@ import Results.Clauses.GaloisRepresentations.LGroup.GeometricMatrixCoefficients
 import Results.Clauses.GaloisRepresentations.LGroup.ParameterExtension
 import Results.Clauses.GaloisRepresentations.PureRepresentations.FromSemisimplification
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open Matrix

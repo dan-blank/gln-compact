@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.TraceFormula.SpectralMeasure.DensityUniquene
 import ArtinConjecture.GaloisFields.TraceFormula.SplitSpectralKernel.Main
 import ArtinConjecture.GaloisFields.Statements.LocalKernels.SpectralKernelUniformAssembly
 set_option autoImplicit false
-set_option linter.unusedVariables false
 set_option maxHeartbeats 800000
 open NumberField MeasureTheory Topology Filter ArtinGaloisProofs.SplitPairEmbedding
 open ArtinGalois.AutomorphicAnalyticInputs ArtinGalois.AdelicMeasuresSpectralDensities ArtinGalois.AsaiFamilyMasses ArtinGalois.SliceCentralCharacter ArtinGalois.EllipticWhittakerLocal DworkFamily.St ArtinGalois.FieldTowers ArtinGalois.AW ArtinGalois.PW ArtinGalois.AW.Places ArtinGalois.BaseChangeLemmaOfInputs ArtinGalois.Aut ArtinGalois.Pair ArtinGalois.Par

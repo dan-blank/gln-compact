@@ -112,7 +112,6 @@ end GramDeterminantNorm
 end WeightedShifting
 end
 end
-section
 namespace WeightedShifting
 
 theorem boxT_holds : TwistedTorsionConditionTransfer := by
@@ -121,7 +120,6 @@ theorem boxT_holds : TwistedTorsionConditionTransfer := by
 
 end WeightedShifting
 
-end
 section
 open CharactersWithLocalConditions AutomorphyLiftingStatement
 open LocalLiftingRing (Cf OE)

@@ -14,7 +14,6 @@ import Functoriality.SmallRank.Assembly.Ramanujan.Main
 import Functoriality.SmallRank.AutomorphicForms.NonSolubleDescent.Main
 import Functoriality.SmallRank.Curves.MoretBailly.CongruentUnits
 section
-section
 open Filter NumberField
 set_option backward.isDefEq.respectTransparency false
 namespace RamanujanSelberg
@@ -25,7 +24,6 @@ theorem _root_.ClosedImplications.LowRankResults.StrongMultiplicityOne₄.jac (h
     ⟨M, s, SegmentExponentVanishing.segment_exponent_zero_of_casselmanBound (x := WeilDeligneTheory.ptV k v) π.2.1 (LocalHarmonicAnalysis.locAll.1 k _ π.1.2 v).1.1 h (AutomorphicTensorProduct.cc_unit π.2.2 v) s⟩
 end RamanujanSelberg
 end
-section
 namespace CyclicBaseChange
 namespace T
 theorem _root_.ClosedImplications.AutomorphicImplications.T.op (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : TotallyRealFunctoriality.Open := (ModusPonensForm.LL.LocalLanglandsConsequences.op hG)
@@ -38,7 +36,6 @@ theorem _root_.ClosedImplications.AutomorphicImplications.tb0 (hG : _root_.Unita
   (bcF (ClosedImplications.AutomorphicImplications.T.op hG).core.gl) (ClosedImplications.AutomorphicImplications.T.one hG)
 theorem _root_.ClosedImplications.AutomorphicImplications.cuspBC (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : BaseChangeCuspidalPrimeRank := cuspidalBaseChangeConclusion_holds RamanujanSelberg.tr RamanujanSelberg.mod RamanujanSelberg.dnF RamanujanSelberg.up (brC (ModusPonensForm.ConditionalMainTheorem.parU hG) RamanujanSelberg.parS RamanujanSelberg.unramifiedParameterRestriction_holds (ClosedImplications.AutomorphicImplications.tb0 hG))
 end CyclicBaseChange
-end
 section
 open NumberField
 namespace CyclicBaseChange
@@ -55,9 +52,6 @@ theorem _root_.ClosedImplications.AutomorphicImplications.trichotomy (hG : _root
 theorem _root_.ClosedImplications.AutomorphicImplications.satoTate2 (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : SatoTateGL2 := (ClosedImplications.AutomorphicImplications.gl2 hG).2
 end CyclicBaseChange
 end
-end
-section
-section
 namespace SolubleTowers.M
 open UnitaryConverseTheorem.SolubleBaseChangeInduction
 theorem _root_.ClosedImplications.SO.M.O (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : TotallyRealFunctoriality.Open := (ModusPonensForm.LL.LocalLanglandsConsequences.op hG)
@@ -85,8 +79,6 @@ theorem _root_.ClosedImplications.SO.M.tpt (hG : _root_.UnitarySimilitudeShimura
 theorem _root_.ClosedImplications.SO.M.tpu (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : TPu := tPu (ClosedImplications.SO.M.I hG) (ClosedImplications.SO.M.assembled_auxiliary_statement hG) (ClosedImplications.SO.M.tpt hG)
 theorem _root_.ClosedImplications.SO.M.c4 (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : C4g := c4g (ClosedImplications.SO.M.I hG) (wXt (ClosedImplications.SO.M.I hG))
 end SolubleTowers.M
-end
-section
 namespace SolubleTowers.M
 theorem _root_.ClosedImplications.SO.M.mA (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : MtA := Sh.mtA (ClosedImplications.SO.M.I hG)
 theorem _root_.ClosedImplications.SO.M.mB (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : MtB := Sh.mtB (ClosedImplications.SO.M.I hG)
@@ -105,8 +97,6 @@ theorem _root_.ClosedImplications.SO.M.artin_statement_of_hypothesis (hG : _root
 theorem _root_.ClosedImplications.SO.M.strongArtinTotallyReal_of_hypothesis (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : StrongArtinSolubleTotallyReal := strongArtinTotallyReal_of_weakInduction (ClosedImplications.SO.M.artin_statement_of_hypothesis hG) (brQ eig monI (ClosedImplications.SO.M.vg hG)) (ClosedImplications.SO.M.O hG).aiW (ClosedImplications.SO.M.mB hG) (ClosedImplications.SO.M.vg hG) (ClosedImplications.SO.M.v1 hG)
 theorem _root_.ClosedImplications.SO.M.inf00 (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : ArtinInfinityTypeOfMatching := infinitesimalChar_zero_of_baseChange (ClosedImplications.SO.M.I hG) (ClosedImplications.SO.M.bct hG) twF (ClosedImplications.SO.M.mA hG) (ClosedImplications.SO.M.mB hG) (ClosedImplications.SO.M.O hG).bcW (TotallyRealFunctoriality.real_place_restriction (ClosedImplications.SO.M.hx hG) ArchimedeanWhittakerTheory.HeckeCharacterDensity.heckeInfinityTypeDensity_holds RankinSelbergTheory.Main.ms (ClosedImplications.SO.M.O hG).aiW (ClosedImplications.SO.M.O hG).op4.op3.reI')
 end SolubleTowers.M
-end
-section
 namespace SolubleTowers
 open M
 theorem _root_.ClosedImplications.SO.M.ab (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : ContragredientTransport := contragredientTransport_of_hypotheses automorphicTransferInputs_holds (ClosedImplications.SO.M.xU hG) (lFac (ClosedImplications.SO.M.I hG) (ModusPonensForm.LL.LocalLanglandsConsequences.supercuspidalCorrespondenceExists_holds₃ hG)) (ClosedImplications.SO.M.mA hG) mtE (ModusPonensForm.ArtinDedekindSatoTate.intL hG) ArtinSatoTate.frobeniusContragredientCompat₂ (ArtinSatoTate.nonTriv ArtinSatoTate.openKer (ArtinSatoTate.indep ArtinSatoTate.profiniteHilbertTheory_holds)) ArtinSatoTate.openKer
@@ -116,24 +106,17 @@ theorem _root_.ClosedImplications.SO.towers (hG : _root_.UnitarySimilitudeShimur
     e5 (ClosedImplications.SO.M.ab hG) (modelsInAlgClosure_of_towers twF) (ClosedImplications.SO.M.artin_statement_of_hypothesis hG) (ClosedImplications.SO.M.v1 hG) (ClosedImplications.SO.M.vg hG) (ClosedImplications.SO.M.inf00 hG) twF F K h⟩
 theorem _root_.ClosedImplications.SO.radical' (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : Radical := radical (ClosedImplications.SO.M.ab hG) (modelsInAlgClosure_of_towers twF) (ClosedImplications.SO.M.strongArtinTotallyReal_of_hypothesis hG) (ClosedImplications.SO.M.inf00 hG)
 end SolubleTowers
-end
-section
 namespace SolubleTowers
 open M
 theorem _root_.ClosedImplications.SO.baseChange (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : BaseChange := fun K K' _ _ _ _ _ a =>
   ⟨e1 automorphicTransferInputs_holds (ClosedImplications.SO.M.I hG) (modelsInAlgClosure_of_towers twF) (plD (ClosedImplications.SO.M.I hG)) (aIt (ClosedImplications.SO.M.ac hG) (ClosedImplications.SO.M.auxiliary_statement_of_hypothesis hG) twF) (wXa (ClosedImplications.SO.M.I hG)) (ClosedImplications.SO.M.bct hG) K K' a, fun g p =>
     ⟨e2 automorphicTransferInputs_holds (ClosedImplications.SO.M.I hG) (modelsInAlgClosure_of_towers twF) (plD (ClosedImplications.SO.M.I hG)) (ClosedImplications.SO.M.ac hG) K K' a g p, fib automorphicTransferInputs_holds (ClosedImplications.SO.M.I hG) (modelsInAlgClosure_of_towers twF) (plD (ClosedImplications.SO.M.I hG)) (ClosedImplications.SO.M.ac hG) K K' a g p⟩⟩
 end SolubleTowers
-end
-section
 namespace SolubleTowers
 theorem _root_.ClosedImplications.SO.artinIn (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : ArtinInside := artinInside (noInvR (ClosedImplications.SO.radical' hG)) indL
 theorem _root_.ClosedImplications.SO.dedekindIn (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : DedekindInside := dedekindInside (noInvR (ClosedImplications.SO.radical' hG)) indL
 theorem _root_.ClosedImplications.SO.main (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : BaseChange ∧ Towers ∧ Radical ∧ ArtinInside ∧ DedekindInside := ⟨(ClosedImplications.SO.baseChange hG), (ClosedImplications.SO.towers hG), (ClosedImplications.SO.radical' hG), (ClosedImplications.SO.artinIn hG), (ClosedImplications.SO.dedekindIn hG)⟩
 end SolubleTowers
-end
-end
-section
 section
 open NumberField
 open scoped Classical
@@ -264,7 +247,6 @@ theorem _root_.ClosedImplications.AutomorphicImplications.oneFin_of (hG : _root_
   exact M.tmp (o k tr π ⟨pl v, ((ClosedImplications.AutomorphicImplications.jacT hG) k π _ (M.jp _ v hv)).1⟩)
 end CyclicBaseChange
 end
-section
 namespace CyclicBaseChange
 namespace Top
 theorem _root_.ClosedImplications.AutomorphicImplications.Top.nonunitaryTensorDominance_of_hypothesis (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : NonunitaryTensorAtSplitPrincipalSeries := CyclicBaseChange.nonunitaryTensorDominance_of_tensorDominance (ClosedImplications.AutomorphicImplications.Top.o2 hG).core (CMBaseChange.w2I (ClosedImplications.AutomorphicImplications.Top.o2 hG).core (ClosedImplications.AutomorphicImplications.Top.o2 hG).tt2)
@@ -278,8 +260,6 @@ end Top
 theorem _root_.ClosedImplications.AutomorphicImplications.bound (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : Bound := (ClosedImplications.AutomorphicImplications.bound_of hG) (ClosedImplications.AutomorphicImplications.Top.fourth_consequence_of_closed_hypothesis hG)
 theorem _root_.ClosedImplications.AutomorphicImplications.quarter (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : Quarter := (ClosedImplications.AutomorphicImplications.quarter_of hG) (ClosedImplications.AutomorphicImplications.Top.fourth_consequence_of_closed_hypothesis hG)
 end CyclicBaseChange
-end
-section
 namespace CyclicBaseChange
 namespace Top
 theorem _root_.ClosedImplications.AutomorphicImplications.Top.noT1 (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : NoQuarterExponents := CyclicBaseChange.noQuarterExponents_holds (ClosedImplications.AutomorphicImplications.Top.redP hG) (ClosedImplications.AutomorphicImplications.Top.upX hG) (noTypeOneFinitePlace_of_tensorDominance (ClosedImplications.AutomorphicImplications.Top.inn hG) (AutomorphicTensorProduct.finalT1 (ClosedImplications.AutomorphicImplications.Top.o2 hG).core) (ClosedImplications.AutomorphicImplications.Top.sym hG) (ClosedImplications.AutomorphicImplications.Top.sh hG) (ClosedImplications.AutomorphicImplications.Top.delT hG) (ClosedImplications.AutomorphicImplications.Top.invF hG) (ClosedImplications.AutomorphicImplications.Top.exponentDictionary_of_hypothesis hG) (ClosedImplications.AutomorphicImplications.Top.nonunitaryTensorDominance_of_hypothesis hG))
@@ -287,11 +267,9 @@ theorem _root_.ClosedImplications.AutomorphicImplications.Top.oneF (hG : _root_.
 end Top
 theorem _root_.ClosedImplications.AutomorphicImplications.oneFin (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : OneFin := (ClosedImplications.AutomorphicImplications.oneFin_of hG) (ClosedImplications.AutomorphicImplications.Top.oneF hG)
 end CyclicBaseChange
-end
 section
 open NumberField MeasureTheory Filter
 open scoped Classical
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace CyclicBaseChange
@@ -341,13 +319,11 @@ theorem _root_.ClosedImplications.AutomorphicImplications.oneL2 (hG : _root_.Uni
 end CyclicBaseChange
 end
 end
-section
 namespace CyclicBaseChange
 theorem _root_.ClosedImplications.AutomorphicImplications.ramL2' (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : RamanujanTemperedOfSquareIntegrableCoefficient := (ClosedImplications.AutomorphicImplications.ramL2 hG) (ClosedImplications.AutomorphicImplications.Top.pFin hG)
 theorem _root_.ClosedImplications.AutomorphicImplications.oneL2' (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : TemperedOfTemperedAtOnePlace := (ClosedImplications.AutomorphicImplications.oneL2 hG) (ClosedImplications.AutomorphicImplications.Top.oneF hG)
 theorem _root_.ClosedImplications.AutomorphicImplications.boundU' (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : HeckeUEigenvalueBound := boundU (ClosedImplications.AutomorphicImplications.Top.inn hG) (ClosedImplications.AutomorphicImplications.Top.tGx hG) (ramanujanBoundAE_of_inputs (ClosedImplications.AutomorphicImplications.Top.inn hG) (ClosedImplications.AutomorphicImplications.Top.delT hG) (ClosedImplications.AutomorphicImplications.Top.exE hG)) (ClosedImplications.AutomorphicImplications.Top.exponentDictionary_of_hypothesis hG) (ClosedImplications.AutomorphicImplications.Top.topC hG)
 end CyclicBaseChange
-end
 section
 open NumberField Filter
 namespace CyclicBaseChange
@@ -355,21 +331,17 @@ theorem _root_.ClosedImplications.AutomorphicImplications.gl3 (hG : _root_.Unita
   satoTateGL3Reduction_holds (ClosedImplications.AutomorphicImplications.sysEx hG) basic pieri (systemLevelInductionOfBasedRing_holds basedRingLevelInduction_holds pieri basic) (sym2L_of_symmetricSquareAdjointLiftsGL3 h) pnt plN placeCountRealVersusNatural_holds (weyl3A pieri schurCharacterOrthogonalityGL3_holds dense3)
 end CyclicBaseChange
 end
-section
 namespace CyclicBaseChange
 theorem _root_.ClosedImplications.AutomorphicImplications.exactCalculus_of_tensor_dual (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) (t : A.TensorProductExists₃) (d : A.Dua) : ForallTotallyRealOrCM fun F _ _ => ExactCalculus F := xEx t d RamanujanSelberg.tr modQ (ModusPonensForm.ConditionalMainTheorem.main hG) (ClosedImplications.AutomorphicImplications.temperedCalculus_of hG) temperedCalculusTransport_holds
 theorem _root_.ClosedImplications.AutomorphicImplications.exact23 (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) (t : A.TensorProductExists₃) (d : A.Dua) : SymExact ∧ LiftExact :=
   ⟨symmetricPowerExactnessReduction_holds ((ClosedImplications.AutomorphicImplications.exactCalculus_of_tensor_dual hG) t d) RamanujanSelberg.dnF RamanujanSelberg.up RamanujanSelberg.rkL, schurLiftExactnessReduction_holds ((ClosedImplications.AutomorphicImplications.exactCalculus_of_tensor_dual hG) t d) RamanujanSelberg.dnF RamanujanSelberg.up RamanujanSelberg.upS' RamanujanSelberg.rkL pieri pieriA⟩
 end CyclicBaseChange
-end
-section
 namespace CyclicBaseChange
 theorem _root_.ClosedImplications.AutomorphicImplications.exactAll (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : SymExact ∧ LiftExact := (ClosedImplications.AutomorphicImplications.exact23 hG) (A.tensorProductExists_of_hypotheses (ModusPonensForm.LL.LocalLanglandsConsequences.op hG)) A.dual_cusp_form_properties
 theorem _root_.ClosedImplications.AutomorphicImplications.symExact (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : SymExact := (ClosedImplications.AutomorphicImplications.exactAll hG).1
 theorem _root_.ClosedImplications.AutomorphicImplications.liftExact (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : LiftExact := (ClosedImplications.AutomorphicImplications.exactAll hG).2
 theorem _root_.ClosedImplications.AutomorphicImplications.exclusiveThm (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : Exclusive := exclusive (ClosedImplications.AutomorphicImplications.sysEx hG) basic
 end CyclicBaseChange
-end
 section
 open NumberField IsDedekindDomain Filter
 open scoped Classical
@@ -387,12 +359,9 @@ theorem _root_.ClosedImplications.AutomorphicImplications.A.FieldModels.auxiliar
 end CyclicBaseChange.A
 end
 end
-section
 namespace CyclicBaseChange.A
 theorem _root_.ClosedImplications.AutomorphicImplications.A.tm5 (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) (h : TotallyRealFunctoriality.C3T) : TemperedRankAtMostFive := (ClosedImplications.AutomorphicImplications.A.FieldModels.auxiliary_implication_of_hypotheses hG) h
 end CyclicBaseChange.A
-end
-section
 namespace CyclicBaseChange
 open A
 theorem _root_.ClosedImplications.AutomorphicImplications.A.op (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : TotallyRealFunctoriality.Open := (ModusPonensForm.LL.LocalLanglandsConsequences.op hG)
@@ -400,17 +369,11 @@ theorem _root_.ClosedImplications.AutomorphicImplications.A.asFMain (hG : _root_
 theorem _root_.ClosedImplications.AutomorphicImplications.sym2GL3 (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : SymmetricSquareAdjointLiftsGL3 := A.sym2GL3 (a1' (ClosedImplications.AutomorphicImplications.A.op hG)) ((ClosedImplications.AutomorphicImplications.A.tm5 hG) (ClosedImplications.AutomorphicImplications.A.op hG).op4.op3.op2.tensorSymmetricClause_cmField) dual_cusp_form_properties plK' corrEx modF
 theorem _root_.ClosedImplications.AutomorphicImplications.frobSchur (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : FrobSchur := A.frobSchur (fS' (ClosedImplications.AutomorphicImplications.A.op hG)) dual_cusp_form_properties plK' meanB corrEx modF
 end CyclicBaseChange
-end
-end
-section
-section
 namespace CyclicBaseChange
 theorem _root_.ClosedImplications.AutomorphicImplications.levelStep (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : LevelStep := ((ClosedImplications.AutomorphicImplications.gl3 hG) (ClosedImplications.AutomorphicImplications.sym2GL3 hG)).1
 theorem _root_.ClosedImplications.AutomorphicImplications.sym3GL3 (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : SymmetricCubeLiftGL3 := ((ClosedImplications.AutomorphicImplications.gl3 hG) (ClosedImplications.AutomorphicImplications.sym2GL3 hG)).2.1
 theorem _root_.ClosedImplications.AutomorphicImplications.dichotomy3 (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : SatoTateDichotomyGL3 := ((ClosedImplications.AutomorphicImplications.gl3 hG) (ClosedImplications.AutomorphicImplications.sym2GL3 hG)).2.2
 end CyclicBaseChange
-end
-section
 namespace CyclicBaseChange
 namespace RamanujanGL6
 theorem _root_.ClosedImplications.AutomorphicImplications.AuxiliarySystems.bcw (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : TotallyRealFunctoriality.WeakBaseChangeRealOrCM := (ModusPonensForm.LL.LocalLanglandsConsequences.op hG).bcW
@@ -421,7 +384,6 @@ end RamanujanGL6
 theorem _root_.ClosedImplications.AutomorphicImplications.ramanujan_gl_rank_le_six (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : RamanujanRankLeSix := RamanujanGL6.ramanujanRankLeSix_of_model (ClosedImplications.AutomorphicImplications.model hG) (ClosedImplications.AutomorphicImplications.AuxiliarySystems.k6' hG)
 theorem _root_.ClosedImplications.AutomorphicImplications.ramanujan_essentiallySelfDual_gl_seven (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : RamanujanEssentiallySelfDualGL7 := RamanujanGL6.ramanujanEssentiallySelfDualGL7_of_model (ClosedImplications.AutomorphicImplications.model hG) (ClosedImplications.AutomorphicImplications.AuxiliarySystems.k7' hG)
 end CyclicBaseChange
-end
 section
 open NumberField
 namespace CyclicBaseChange
@@ -483,7 +445,6 @@ variable {F : Type} [Field F] [NumberField F]
 end CyclicBaseChange
 end
 end
-section
 namespace CyclicBaseChange
 theorem _root_.ClosedImplications.AutomorphicImplications.main1 (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : (RamAlg ∧ RamSq ∧ Bound ∧ Quarter ∧ OneFin ∧ RamanujanRankLeSix ∧ RamanujanEssentiallySelfDualGL7 ∧ BaseChangeCuspidalPrimeRank) ∧ (RamanujanTemperedOfSquareIntegrableCoefficient ∧ TemperedOfTemperedAtOnePlace ∧ HeckeUEigenvalueBound ∧ RamAlgSol) ∧
     (PrimeIdeal ∧ Trichotomy ∧ SatoTateGL2 ∧ LevelStep ∧ SymmetricCubeLiftGL3 ∧ SatoTateDichotomyGL3) ∧ (SymExact ∧ LiftExact ∧ Exclusive) ∧
@@ -492,34 +453,24 @@ theorem _root_.ClosedImplications.AutomorphicImplications.main1 (hG : _root_.Uni
     ⟨primeIdealThm, (ClosedImplications.AutomorphicImplications.trichotomy hG), (ClosedImplications.AutomorphicImplications.satoTate2 hG), (ClosedImplications.AutomorphicImplications.levelStep hG), (ClosedImplications.AutomorphicImplications.sym3GL3 hG), (ClosedImplications.AutomorphicImplications.dichotomy3 hG)⟩, ⟨(ClosedImplications.AutomorphicImplications.symExact hG), (ClosedImplications.AutomorphicImplications.liftExact hG), (ClosedImplications.AutomorphicImplications.exclusiveThm hG)⟩,
     (ClosedImplications.AutomorphicImplications.sym2GL3 hG), (ClosedImplications.AutomorphicImplications.frobSchur hG)⟩
 end CyclicBaseChange
-end
-section
 namespace CyclicBaseChange
 open A
 theorem _root_.ClosedImplications.AutomorphicImplications.asaiPole (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : AsaiPole := A.asaiPole (ClosedImplications.AutomorphicImplications.A.asFMain hG) corrEx A.modQ plK'
 theorem _root_.ClosedImplications.AutomorphicImplications.signL_of (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) (h : ExtSq) : OrthogonalSymplecticDichotomy := A.orthogonalSymplecticDichotomy_of_frobeniusSchurSign h (fS' (ClosedImplications.AutomorphicImplications.A.op hG)) ip' dual_cusp_form_properties plK' logEulerProductOrderEqMean_holds meanB corrEx modF
 end CyclicBaseChange
-end
-section
 namespace CyclicBaseChange
 theorem _root_.ClosedImplications.AutomorphicImplications.signL (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : OrthogonalSymplecticDichotomy := (ClosedImplications.AutomorphicImplications.signL_of hG) extSq
 theorem _root_.ClosedImplications.AutomorphicImplications.asaiPole_extSq_sign (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : AsaiPole ∧ ExtSq ∧ ExtSqSharp ∧ OrthogonalSymplecticDichotomy := ⟨(ClosedImplications.AutomorphicImplications.asaiPole hG), extSq, extSqSharp, (ClosedImplications.AutomorphicImplications.signL hG)⟩
 end CyclicBaseChange
-end
-section
 namespace CyclicBaseChange
 open A A.AsaiPoleEmbedding
 theorem _root_.ClosedImplications.AutomorphicImplications.asaiPoleAll (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) (hE : ∀ (K L : Type) [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L],
     Module.finrank K L = 2 → Nonempty (CMBaseChange.Emb K L)) : AsaiPoleAll :=
   asaiPole' (twistedAsaiOrdersAnyBase_of (ClosedImplications.AutomorphicImplications.A.op hG).core.gl (asaiPoleAnyBase_of_flicker_distinction hE (globP dominatedFamilyContinuation_holds) (dist hkE)) (unramifiedHeckeExtensionAnyBase_of hE (SolubleTowers.extC SolubleTowers.extA)) (splitStrongMultiplicityOneAnyBase_of (SolubleTowers.splitC (ClosedImplications.AutomorphicImplications.A.op hG).core.gl))) corrEx quadraticModelAnyBase_holds
 end CyclicBaseChange
-end
-section
 namespace CyclicBaseChange
 theorem _root_.ClosedImplications.AutomorphicImplications.asaiPoleAll_and_signPole (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : AsaiPoleAll ∧ SignPole := ⟨(ClosedImplications.AutomorphicImplications.asaiPoleAll hG) embAll, signPole (ClosedImplications.AutomorphicImplications.signL hG) (ClosedImplications.AutomorphicImplications.frobSchur hG) extSqSharp⟩
 end CyclicBaseChange
-end
-section
 namespace CyclicBaseChange
 namespace Top
 theorem _root_.ClosedImplications.AutomorphicImplications.Top.mb (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : TensorProductLocalParameters.StrongMultiplicityOnePair := CMBaseChange.ArchimedeanSeparation.aux_statement_of_cm_statement (ClosedImplications.AutomorphicImplications.Top.o2 hG).mb
@@ -533,8 +484,6 @@ end Top
 theorem _root_.ClosedImplications.AutomorphicImplications.boundInf' (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : BoundInf := boundInf (ClosedImplications.AutomorphicImplications.Top.hy hG) (ClosedImplications.AutomorphicImplications.model hG) (ClosedImplications.AutomorphicImplications.Top.tGx hG) (ramanujanBoundAE_of_inputs (ClosedImplications.AutomorphicImplications.Top.inn hG) (ClosedImplications.AutomorphicImplications.Top.delT hG) (ClosedImplications.AutomorphicImplications.Top.exE hG)) (ClosedImplications.AutomorphicImplications.Top.topI hG)
 theorem _root_.ClosedImplications.AutomorphicImplications.boundInf2' (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : InfinitePlaceBoundTowardRamanujan := boundInf2 (ClosedImplications.AutomorphicImplications.Top.hy hG) (ClosedImplications.AutomorphicImplications.model hG) (ClosedImplications.AutomorphicImplications.Top.tGx hG) (ramanujanBoundAE_of_inputs (ClosedImplications.AutomorphicImplications.Top.inn hG) (ClosedImplications.AutomorphicImplications.Top.delT hG) (ClosedImplications.AutomorphicImplications.Top.exE hG)) (ClosedImplications.AutomorphicImplications.Top.topI hG)
 end CyclicBaseChange
-end
-section
 namespace CyclicBaseChange
 namespace Top
 theorem _root_.ClosedImplications.AutomorphicImplications.Top.domI (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) (tz : FinitePartVanishesToPoleOrder) : MultiplicityDominanceAtPlace := CyclicBaseChange.dominance_at_infinity_of_density (ClosedImplications.AutomorphicImplications.Top.o2 hG).core ArchimedeanWhittakerTheory.HeckeCharacterDensity.heckeInfinityTypeDensity_holds (dominance_at_infinity_zero_of_nonvanishing (ClosedImplications.AutomorphicImplications.Top.o2 hG).core
@@ -544,7 +493,6 @@ theorem _root_.ClosedImplications.AutomorphicImplications.Top.oneI (hG : _root_.
 end Top
 theorem _root_.ClosedImplications.AutomorphicImplications.oneInf_of (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) (tz : FinitePartVanishesToPoleOrder) : OneInf := oneInf (ClosedImplications.AutomorphicImplications.model hG) ((ClosedImplications.AutomorphicImplications.Top.oneI hG) tz)
 end CyclicBaseChange
-end
 section
 open NumberField
 theorem _root_.ClosedImplications.AutomorphicImplications.t4A (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : ∀ (K : CharactersWithLocalConditions.Fld) [NumberField K], SolubleTowers.Adm K → ∀ π : AutomorphicRepresentationsGL.UC K, CMBaseChange.IsTemperedAlmostEverywhere₃ {TotallyRealFunctoriality.ofUnitaryCusp π} → TotallyRealAndCMFunctoriality.Tempered π :=
@@ -624,8 +572,6 @@ theorem _root_.ClosedImplications.AutomorphicImplications.ramTwist (hG : _root_.
     exact s2
 end CyclicBaseChange
 end
-end
-section
 section
 open NumberField Filter
 open scoped Classical
@@ -695,13 +641,10 @@ theorem _root_.ClosedImplications.AutomorphicImplications.boundEven (hG : _root_
 end CyclicBaseChange
 end
 end
-section
 namespace CyclicBaseChange
 theorem _root_.ClosedImplications.AutomorphicImplications.ramanujan_cases_and_bounds (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : RamanujanLowRankSolubleSubfield ∧ RamTwist ∧ BoundEven ∧ BoundInf ∧ InfinitePlaceBoundTowardRamanujan :=
   ⟨(ClosedImplications.AutomorphicImplications.ram67Sol hG), (ClosedImplications.AutomorphicImplications.ramTwist hG) fun K _ a π h => (ClosedImplications.AutomorphicImplications.temperedAERankSixSeven_of hG) K a π (.inl h), (ClosedImplications.AutomorphicImplications.boundEven hG), (ClosedImplications.AutomorphicImplications.boundInf' hG), (ClosedImplications.AutomorphicImplications.boundInf2' hG)⟩
 end CyclicBaseChange
-end
-section
 namespace CyclicBaseChange
 open V
 theorem _root_.ClosedImplications.AutomorphicImplications.oneAny_of (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) (o : OneInf) : OneAny := fun F _ _ hF f hE ht => by
@@ -718,18 +661,13 @@ theorem _root_.ClosedImplications.AutomorphicImplications.oneAny_of (hG : _root_
   obtain ⟨p, e⟩ := s v a h
   rw [← e]; exact s' v p
 end CyclicBaseChange
-end
-section
 namespace CyclicBaseChange
 theorem _root_.ClosedImplications.AutomorphicImplications.oneInfAll (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : OneInf := (ClosedImplications.AutomorphicImplications.oneInf_of hG) finite_part_vanishes_to_pole_order
 end CyclicBaseChange
-end
 section
 open NumberField IsDedekindDomain Filter Matrix
 open NumberField.InfinitePlace.Completion
 open scoped Classical Topology
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace CyclicBaseChange
@@ -771,7 +709,6 @@ end
 section
 open NumberField IsDedekindDomain Filter
 open scoped Classical
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace CyclicBaseChange
@@ -844,7 +781,6 @@ end L
 end CyclicBaseChange
 end
 end
-section
 namespace CyclicBaseChange
 namespace L
 theorem _root_.ClosedImplications.AutomorphicImplications.L.cb (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : ConductorControlBasic := conductorControlBasic_of (ClosedImplications.AutomorphicImplications.Top.inn hG) ls lc
@@ -855,17 +791,13 @@ end L
 theorem _root_.ClosedImplications.AutomorphicImplications.noSiegelThm (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : NoSiegel := (ClosedImplications.AutomorphicImplications.L.noSiegel hG) (ClosedImplications.AutomorphicImplications.L.fifth_consequence_of_closed_hypothesis hG)
 theorem _root_.ClosedImplications.AutomorphicImplications.noSiegel6Thm (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : NoSiegelZeroRankLeSix := L.noSiegel6 (ClosedImplications.AutomorphicImplications.noSiegelThm hG) (ClosedImplications.AutomorphicImplications.ramanujan_gl_rank_le_six hG)
 end CyclicBaseChange
-end
-section
 namespace CyclicBaseChange
 theorem _root_.ClosedImplications.AutomorphicImplications.oneAny (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : OneAny := (ClosedImplications.AutomorphicImplications.oneAny_of hG) (ClosedImplications.AutomorphicImplications.oneInfAll hG)
 theorem _root_.ClosedImplications.AutomorphicImplications.main6 (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : OneInf ∧ OneAny ∧ NoSiegel ∧ NoSiegelZeroRankLeSix := ⟨(ClosedImplications.AutomorphicImplications.oneInfAll hG), (ClosedImplications.AutomorphicImplications.oneAny hG), (ClosedImplications.AutomorphicImplications.noSiegelThm hG), (ClosedImplications.AutomorphicImplications.noSiegel6Thm hG)⟩
 end CyclicBaseChange
-end
 section
 open NumberField
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.C
 open AutomorphicRepresentationsGL hiding WBC
@@ -884,8 +816,6 @@ theorem _root_.ClosedImplications.AutomorphicImplications.C.baseChange_totallyCo
 end CyclicBaseChange.C
 end
 end
-end
-section
 section
 open NumberField
 namespace CyclicBaseChange.C
@@ -923,7 +853,6 @@ end
 section
 open NumberField
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.C.InductionArchimedeanParameters
 open AutomorphicRepresentationsGL hiding WBC
@@ -970,7 +899,6 @@ theorem _root_.ClosedImplications.AutomorphicImplications.inductionQ (hGA : _roo
 end CyclicBaseChange
 end
 end
-section
 namespace CyclicBaseChange
 theorem _root_.ClosedImplications.AutomorphicImplications.main (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) :
     ((RamAlg ∧ RamSq ∧ Bound ∧ Quarter ∧ OneFin ∧ RamanujanRankLeSix ∧ RamanujanEssentiallySelfDualGL7 ∧ BaseChangeCuspidalPrimeRank) ∧ (RamanujanTemperedOfSquareIntegrableCoefficient ∧ TemperedOfTemperedAtOnePlace ∧ HeckeUEigenvalueBound ∧ RamAlgSol) ∧
@@ -980,8 +908,6 @@ theorem _root_.ClosedImplications.AutomorphicImplications.main (hG : _root_.Unit
     CyclicBaseChangeTotallyComplex ∧ QuadraticInductionTotallyComplex :=
   ⟨(ClosedImplications.AutomorphicImplications.main1 hG), (ClosedImplications.AutomorphicImplications.asaiPole_extSq_sign hG), (ClosedImplications.AutomorphicImplications.asaiPoleAll_and_signPole hG), (ClosedImplications.AutomorphicImplications.ramanujan_cases_and_bounds hG), (ClosedImplications.AutomorphicImplications.main6 hG), (ClosedImplications.AutomorphicImplications.baseChangeC hG), (ClosedImplications.AutomorphicImplications.inductionQ hG)⟩
 end CyclicBaseChange
-end
-section
 namespace NonSolubleDescent.B
 theorem _root_.ClosedImplications.AuxiliaryAutomorphy.B.O (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : TotallyRealFunctoriality.Open := (ModusPonensForm.LL.LocalLanglandsConsequences.op hG)
 theorem _root_.ClosedImplications.AuxiliaryAutomorphy.B.I (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : AutomorphicTensorProduct.In := (ClosedImplications.AuxiliaryAutomorphy.B.O hG).core.gl
@@ -995,8 +921,6 @@ theorem _root_.ClosedImplications.AuxiliaryAutomorphy.B.rd (hG : _root_.UnitaryS
 theorem _root_.ClosedImplications.AuxiliaryAutomorphy.B.desc (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) (hT : TwistedTraceFormulaCriterion) : CuspFormDescent₂ := cuspFormDescent_holds A.desc A.crc (ClosedImplications.AuxiliaryAutomorphy.B.ins hG) (inR (hilbertNinetyDichotomy_of_extC (SolubleTowers.extC SolubleTowers.extA)) ((ClosedImplications.AuxiliaryAutomorphy.B.rd hG) hT) fsA fsR (ClosedImplications.AuxiliaryAutomorphy.B.au hG) hCj fl (ClosedImplications.AuxiliaryAutomorphy.B.I hG) (ClosedImplications.AuxiliaryAutomorphy.B.I hG).smo)
   (modEx fsA) invariantCharNormTimesFiniteOrder_holds fsA fsR (ClosedImplications.AuxiliaryAutomorphy.B.au hG) ag hCj fl
 end NonSolubleDescent.B
-end
-section
 namespace NonSolubleDescent
 namespace C
 open B
@@ -1008,5 +932,3 @@ theorem _root_.ClosedImplications.AuxiliaryAutomorphy.C.eT (hG : _root_.UnitaryS
 end C
 theorem _root_.ClosedImplications.AuxiliaryAutomorphy.main (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : NonSolubleDescentTheorem := fun F L _ _ _ _ _ _ h => ⟨(ClosedImplications.AuxiliaryAutomorphy.C.eD hG) F L h, (ClosedImplications.AuxiliaryAutomorphy.C.eT hG) F L h, (ClosedImplications.AuxiliaryAutomorphy.C.eF hG) F L h⟩
 end NonSolubleDescent
-end
-end

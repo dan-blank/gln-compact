@@ -4,9 +4,6 @@ import ArtinConjecture.AllFieldsProofs.EveryField.KoszulRegularity.NegativeCohom
 import ArtinConjecture.AllFieldsProofs.EveryField.KoszulRegularity.KoszulAnnihilators
 import ArtinConjecture.AllFieldsProofs.PatchedComplexes.ChartPrincipalSeries.Defs
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedSectionVars false
-set_option linter.deprecated false
 noncomputable section
 open scoped Classical
 namespace ArtinAllFieldsProofs.KoszulCohomologyAnnihilator

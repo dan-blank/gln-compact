@@ -4,7 +4,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Density.Defs
 import AnabelianGeometry.ProPReciprocityLaw.Descent.Germs
 import AnabelianGeometry.ProPReciprocityLaw.Reduction.Parts
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Count.Members

@@ -1,7 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.FormalGroupAlongSection
 
-set_option autoImplicit false
 
 noncomputable section
 

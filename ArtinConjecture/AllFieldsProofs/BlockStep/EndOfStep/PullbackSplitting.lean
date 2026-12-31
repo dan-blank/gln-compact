@@ -1,7 +1,5 @@
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.PatchingDefs
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace ArtinAllFieldsProofs.DiscComplexOpenFace
 open CategoryTheory Limits

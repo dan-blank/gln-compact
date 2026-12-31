@@ -2,7 +2,6 @@ import Reciprocity.RegularWeight.Statements.WeightChange.OneParameterDatum
 import Reciprocity.RegularWeight.Families.Patching.KonigLemma
 import Reciprocity.RegularWeight.Statements.WeightChange.FullComponents
 import Reciprocity.RegularWeight.Families.GaloisDeformations.DepthIdeals
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -62,8 +61,6 @@ def IntertwinerRelations : Prop := ∀ (A Δ Tp : Type) [CommRing A] [Monoid Δ]
 end T
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -117,8 +114,6 @@ theorem indAnti (m k : ℕ) : Antitone (T.initialIndicator m k) := by
 end AdjacentRelabelling
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -190,8 +185,6 @@ end
 end AdjacentRelabelling
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -228,13 +221,10 @@ theorem zAct {T F : Type} [CommRing T] [Field F] (M : ℕ → Type) [∀ j, AddC
 end AdjacentRelabelling
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
 namespace IndicatorCocharacter
-set_option linter.unusedSectionVars false
 
 theorem initialIndicator_anti (m k : ℕ) : Antitone (T.initialIndicator m k) := by
   intro a b hab
@@ -330,7 +320,6 @@ theorem dom_split {m : ℕ} (i : Fin m) (hi : (i : ℕ) + 1 < m) (w : (Fin m →
 end
 end IndicatorCocharacter
 end ChangeOfWeight
-end
 end
 section
 

@@ -2,7 +2,6 @@ import Reciprocity.LocalLanglands.Conjugates.Statement
 import Functoriality.SmallRank.PadicGroups.DivisionAlgebraRepresentations.SupercuspidalConjugation
 import Functoriality.SmallRank.PadicGroups.LocalLanglands.HarrisTaylorStatement
 
-set_option autoImplicit false
 
 open NumberField IsDedekindDomain Filter MeasureTheory
 

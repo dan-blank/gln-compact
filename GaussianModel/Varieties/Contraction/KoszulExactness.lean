@@ -1,7 +1,6 @@
 import GaussianModel.Varieties.Contraction.FixedCoordinates
 import GaussianModel.Varieties.Fibre.FormalJets.OmegaSequence
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace GaussianVarieties.Contract
 open Module RamanujanBound Function Finset Local Local.Value

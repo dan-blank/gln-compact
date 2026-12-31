@@ -1,8 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.DimensionTheory.KrullHeightDimensionFormula
-section
 namespace FermatProofs.S_AlgebraicGeometry_SmoothOfRelativeDimension_le_topologicalKrullDim
 
-set_option autoImplicit false
 
 universe u
 
@@ -97,10 +95,8 @@ theorem solution
   SmoothKrullDimLowerBound.le_topologicalKrullDim f n
 end S_AlgebraicGeometry_SmoothOfRelativeDimension_le_topologicalKrullDim
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Theta.TheoremOfTheCube.Curvature
 import AnabelianGeometry.TeichmullerForms.Theta.ZhangInequality.Inequality
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Theta.Zhang

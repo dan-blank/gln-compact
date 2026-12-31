@@ -2,7 +2,6 @@ import ZilberPink.Siegel.GaloisConjugation.ThetaDescent
 import ZilberPink.Siegel.GaloisConjugation.ConjugateDomains
 import ZilberPink.Siegel.ModularFormStatements
 
-set_option autoImplicit false
 noncomputable section
 namespace SiegelZilberPink
 open Matrix Complex MvPolynomial

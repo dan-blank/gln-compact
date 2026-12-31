@@ -3,7 +3,6 @@ import Functoriality.SmallRank.AutomorphicForms.WeightCongruences.FrobeniusDensi
 section
 open scoped NumberField Matrix
 open CharactersWithLocalConditions AutomorphyLiftingStatement Polynomial NumberField
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura.Cg
 open UnitarySimilitudeShimura.FromSplitPrimes
@@ -95,7 +94,6 @@ section
 open scoped NumberField Matrix
 open CharactersWithLocalConditions AutomorphyLiftingStatement Polynomial NumberField
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura
 open UnitarySimilitudeShimura.FromSplitPrimes UnitarySimilitudeShimura.Cg

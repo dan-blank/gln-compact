@@ -1,6 +1,5 @@
 import Mathlib.RingTheory.MvPowerSeries.Basic
 import Mathlib.RingTheory.Ideal.Span
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -91,8 +90,6 @@ theorem setVariablesZero_X (V : Finset σ) (s : σ) [DecidableEq σ] :
 end ShiftedPointRestriction
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -147,8 +144,6 @@ theorem mem_span_X_of_setVariablesZero_eq_zero [DecidableEq σ] (V : Finset σ) 
 end ShiftedPointRestriction
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -246,5 +241,4 @@ theorem variable_coeff_X_mul (y : σ) (k : ℕ) (f : MvPowerSeries σ O) :
 
 end VariableZeroRestriction
 end ChangeOfWeight
-end
 end

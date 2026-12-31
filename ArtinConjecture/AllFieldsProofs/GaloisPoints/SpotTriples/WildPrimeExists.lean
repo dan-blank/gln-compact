@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.GaloisPoints.SpotTriples.LevelChange
 import ArtinConjecture.AllFields.Monodromy.Lemmas
 import ArtinConjecture.SolubleLayers.SelmerGroups.Duality.SelmerAtPoints
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 open ArtinSoluble ArtinSoluble.CA ArtinAllFields ArtinAllFields.Gal
 
 namespace ArtinAllFieldsProofs.TripleLevelChange

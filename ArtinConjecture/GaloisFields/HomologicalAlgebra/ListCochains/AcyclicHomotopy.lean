@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.Statements.DeRhamDuality.WhitneyForms
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open NumberField Matrix
 open scoped Classical
 noncomputable section

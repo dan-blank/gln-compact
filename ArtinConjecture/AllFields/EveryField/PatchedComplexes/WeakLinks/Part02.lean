@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.WeakLinks.Part01
 import ForMathlib.Compatibility.MemLp
 noncomputable section
-section
 namespace ArtinAllFields.Common
 open IsLocalRing ArtinSoluble CA Iwasawa Function Fld.Lev
 variable {p : ℕ} [Fact p.Prime] {E : ImagQuad p} {F : Fld E} {S : F.Lev} {N : ℕ} {O A R Γ : Type} [CommRing O] [IsCoef p O]
@@ -228,9 +227,7 @@ theorem isPair (hU : S.HasSplitArtinAndInjectiveUnits) (hN : 0 < N) {μ c : Iwas
 
 end WeakLowering
 end ArtinAllFields.Common
-end
 
-section
 namespace ArtinAllFields
 open AdicCompletionLimits
 open ArtinSoluble Iwasawa IsLocalRing Fld.Lev
@@ -313,4 +310,3 @@ theorem on_iff (hx : S.NearWeakSeed x) {g : R →+* R'} (hg : S.NilpotentAtWeakS
 
 end Ends.WeakAtLevel
 end ArtinAllFields
-end

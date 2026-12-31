@@ -12,7 +12,6 @@ open AbcFoundations HCone HeightLimitLattices HeightLimitLattices.Gr HeightLimit
 open MumfordTateTateForms.N (mx Tri)
 open JetModuleSystems.S MumfordTateTateForms.LG MumfordTateTateForms.LG.Raw JetModuleSystems.Vl JetModuleSystems.UltrafilterModuleSystem MvPolynomial MumfordTateTateForms.LU
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 attribute [-instance] CStarMatrix.instHMulOfFintypeOfMulOfAddCommMonoid
 theorem mulCoeff_map_and_entry {O L V ι κ : Type} [CommRing O] [CommRing L] [Fintype V] [DecidableEq V] (f : O →+* L) {e e' : V → ℕ} (t : Matrix κ ι (MvPolynomial V O)) :
     truncatedMulMatrix e' e (t.map (MvPolynomial.map f)) = (truncatedMulMatrix e' e t).map f ∧ ∀ y x, truncatedMulMatrix e' e t y x = 0 ∨ ∃ μ, truncatedMulMatrix e' e t y x = (t y.1 x.1).coeff μ := by

@@ -4,7 +4,6 @@ import Results.Clauses.LieTheory.MaximalCompactSubgroups.BurnsideBlocks
 import Results.Clauses.GaloisRepresentations.SatoTateLaw.CentralProduct
 import Results.Clauses.LieTheory.MaximalCompactSubgroups.SelfAdjointGroups
 
-set_option autoImplicit false
 
 open Matrix Complex
 open scoped ComplexOrder MatrixOrder Matrix.Norms.L2Operator

@@ -3,7 +3,6 @@ import Functoriality.Statements.Statements.AutomorphicRepresentations.ParameterE
 import Functoriality.Statements.Statements.LanglandsQuotients.FinitePlaces
 open NumberField Matrix
 open scoped ComplexConjugate
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicRepComparison
 open SymplecticTransfer (rt)

@@ -1,10 +1,8 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.LinearRestriction
 import Mathlib.Algebra.Module.LocalizedModule.Basic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_OModulePresheaf_isLocalizedModule_res_of_isQuasicoherent
 
-set_option autoImplicit false
 
 universe u
 
@@ -41,7 +39,6 @@ theorem solution
     rwa [smul_sub, sub_eq_zero] at hn
 end S_AlgebraicGeometry_OModulePresheaf_isLocalizedModule_res_of_isQuasicoherent
 end FermatProofs
-end
 section
 
 universe u

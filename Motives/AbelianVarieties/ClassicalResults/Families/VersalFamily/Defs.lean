@@ -2,7 +2,6 @@ import Motives.AbelianVarieties.ClassicalResults.Families.Properties.Defs
 import Results.Clauses.AbelianVarieties.GroupSchemes.GroupLaws
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationType
 
-set_option autoImplicit false
 
 noncomputable section
 namespace AbelianMotives.ClassicalResults₂.VersalFamily

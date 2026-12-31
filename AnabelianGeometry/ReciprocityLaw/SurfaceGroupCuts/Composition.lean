@@ -1,7 +1,6 @@
 import AnabelianGeometry.ReciprocityLaw.SurfaceGroupCuts.IntermediateStatements
 import AnabelianGeometry.ReciprocityLaw.IntermediateStatements
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Cuts
 open NumberField Filter

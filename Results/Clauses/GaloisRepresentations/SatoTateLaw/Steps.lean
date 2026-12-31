@@ -2,7 +2,6 @@ import Results.Clauses.LieTheory.MaximalCompactSubgroups.Defs
 import Reciprocity.FontaineMazur.SatoTate.Mean
 import Reciprocity.FontaineMazur.Character.Trace.Defs
 
-set_option autoImplicit false
 
 noncomputable section
 

@@ -6,8 +6,6 @@ import Functoriality.SmallRank.LieTheory.CommutingSL2.CochainAlgebra
 section
 open Matrix Complex Module
 open scoped ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham.CommutingSl2Cochains
 open UnitaryBaseChange UnitaryBaseChange.Wt
@@ -93,9 +91,6 @@ end
 section
 open Matrix Complex Module
 open scoped ComplexConjugate InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace LocallySymmetricDeRham.CommutingSl2Cochains
 open UnitaryBaseChange UnitaryBaseChange.Wt
@@ -225,9 +220,6 @@ end
 section
 open Matrix Module Filter Topology MeasureTheory
 open scoped ComplexConjugate InnerProductSpace Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace LocallySymmetricDeRham.CommutingSl2Cochains
 open UnitaryBaseChange UnitaryBaseChange.Wt UnitaryBaseChange.SmoothVectorEstimates LocalHarmonicAnalysis
@@ -287,9 +279,6 @@ end
 section
 open Matrix Module Filter Topology MeasureTheory
 open scoped ComplexConjugate InnerProductSpace Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace LocallySymmetricDeRham.CommutingSl2Cochains
 open UnitaryBaseChange UnitaryBaseChange.Wt UnitaryBaseChange.SmoothVectorEstimates LocalHarmonicAnalysis
@@ -365,9 +354,6 @@ end
 section
 open Matrix Module Filter Topology MeasureTheory
 open scoped ComplexConjugate InnerProductSpace Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace LocallySymmetricDeRham.CommutingSl2Cochains
 open UnitaryBaseChange UnitaryBaseChange.Wt UnitaryBaseChange.SmoothVectorEstimates LocalHarmonicAnalysis
@@ -489,9 +475,6 @@ end
 section
 open Matrix Module Filter Topology MeasureTheory
 open scoped ComplexConjugate InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace LocallySymmetricDeRham.CommutingSl2Cochains
 open UnitaryBaseChange UnitaryBaseChange.Wt UnitaryBaseChange.SmoothVectorEstimates LocalHarmonicAnalysis
@@ -594,9 +577,6 @@ end
 section
 open Matrix Module Filter Topology MeasureTheory
 open scoped ComplexConjugate InnerProductSpace Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace LocallySymmetricDeRham.CommutingSl2Cochains
 open UnitaryBaseChange UnitaryBaseChange.Wt UnitaryBaseChange.SmoothVectorEstimates LocalHarmonicAnalysis
@@ -662,9 +642,6 @@ end
 section
 open Matrix Module Filter Topology MeasureTheory
 open scoped ComplexConjugate InnerProductSpace Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace LocallySymmetricDeRham.CommutingSl2Cochains
 open UnitaryBaseChange UnitaryBaseChange.Wt UnitaryBaseChange.SmoothVectorEstimates LocalHarmonicAnalysis
@@ -720,9 +697,6 @@ end
 section
 open Matrix Module Filter Topology MeasureTheory
 open scoped ComplexConjugate InnerProductSpace Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace LocallySymmetricDeRham.CommutingSl2Cochains
 open UnitaryBaseChange UnitaryBaseChange.Wt UnitaryBaseChange.SmoothVectorEstimates LocalHarmonicAnalysis
@@ -821,9 +795,6 @@ end
 section
 open Matrix Module Filter Topology MeasureTheory
 open scoped ComplexConjugate InnerProductSpace Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace LocallySymmetricDeRham.CommutingSl2Cochains
 open UnitaryBaseChange UnitaryBaseChange.Wt UnitaryBaseChange.SmoothVectorEstimates LocalHarmonicAnalysis

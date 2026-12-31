@@ -1,11 +1,9 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_Module_Flat_exists_ne_zero_flat_localization_tensorProduct
 
 open TensorProduct
 
-set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 800000
 
 noncomputable section
@@ -566,8 +564,6 @@ theorem solution
   GenericFlatness.genericFlatness
 end S_Module_Flat_exists_ne_zero_flat_localization_tensorProduct
 end FermatProofs
-end
-section
 
 open TensorProduct in
 
@@ -577,4 +573,3 @@ theorem Module.Flat.exists_ne_zero_flat_localization_tensorProduct
     [Module.Finite B M] :
     ∃ a : A, a ≠ 0 ∧
       Module.Flat A (Localization (Submonoid.powers (algebraMap A B a)) ⊗[B] M) := by p2m_exact_reverting @_root_.FermatProofs.S_Module_Flat_exists_ne_zero_flat_localization_tensorProduct.solution
-end

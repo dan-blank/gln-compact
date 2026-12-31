@@ -2,7 +2,6 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Not
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Towers.CappedGroups.Defs
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Towers.CappedGroups.CuspClass
 
-section
 
 namespace AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers.GM
 open AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.CrossedProductExtension.L0
@@ -166,9 +165,7 @@ theorem gm_cap (hEx : GaussPointExistence₃ p) (ht : HomologyIsHodgeTate D.gm_�
 end GmDat
 end
 end AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers.GM
-end
 
-section
 
 namespace AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers.GM
 open AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.CrossedProductExtension.L0
@@ -247,4 +244,3 @@ theorem cap_main (hEx : GaussPointExistence₃ p) (hCus : Cus_Cut p) : QuotientB
 
 end
 end AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers.GM
-end

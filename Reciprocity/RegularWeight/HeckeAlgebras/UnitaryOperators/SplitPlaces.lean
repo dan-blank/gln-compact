@@ -9,8 +9,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa unitaryLocalComponent unitaryProductLevel₂ IsLocalUnitaryEmbedding)
 open ArithmeticGroupCohomology (Level dbl)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace SplitHeckeIdealCommutation
@@ -86,8 +84,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa unitaryLocalComponent unitaryProductLevel₂ IsLocalUnitaryEmbedding)
 open ArithmeticGroupCohomology (Level dbl)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace SplitHeckePlaceCommutation
@@ -185,8 +181,6 @@ open CharactersWithLocalConditions (Fld)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa unitaryLocalComponent unitaryProductLevel₂)
 open ArithmeticGroupCohomology (Level dbl)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 variable [Rank]

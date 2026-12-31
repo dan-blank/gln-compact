@@ -1,7 +1,6 @@
 import Results.AllFields.ProperMotives.SubquotientCharpoly
 import Results.Clauses.AutomorphicForms.IsobaricReciprocity.BrauerNesbitt
 
-set_option autoImplicit false
 
 noncomputable section
 

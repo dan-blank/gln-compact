@@ -4,7 +4,6 @@ import Functoriality.SmallRank.AutomorphicForms.QuadraticBaseChange.Statement
 section
 open NumberField Filter Complex Polynomial
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace BaseChangeAndInduction.QuadraticBaseChangeDatum
 open AutomorphicRepresentationsGL hiding WBC
@@ -70,7 +69,6 @@ end
 section
 open NumberField Filter Complex Polynomial
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace BaseChangeAndInduction.QuadraticBaseChangeDatum
 open AutomorphicRepresentationsGL hiding WBC
@@ -168,7 +166,6 @@ end
 section
 open NumberField Filter Complex Polynomial
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace BaseChangeAndInduction.QuadraticBaseChangeDatum
 open AutomorphicRepresentationsGL hiding WBC
@@ -204,7 +201,6 @@ end
 section
 open NumberField Filter Complex Polynomial
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace BaseChangeAndInduction.QuadraticBaseChangeDatum
 open AutomorphicRepresentationsGL hiding WBC

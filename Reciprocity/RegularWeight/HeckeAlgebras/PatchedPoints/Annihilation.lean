@@ -13,7 +13,6 @@ section
 open ChangeOfWeight Filter IsLocalRing
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace PrincipalIdealNilpotence
@@ -247,8 +246,6 @@ section
 open IsDedekindDomain NumberField
 open NormFunctor (GQ IwahoriPowerSubgroupPi HyperspecialFactorData)
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace CommutingDoubleCosets

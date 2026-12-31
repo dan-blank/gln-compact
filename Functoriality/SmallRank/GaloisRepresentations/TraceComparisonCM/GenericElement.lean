@@ -11,7 +11,6 @@ open LocalGlobalTorsion LocalGlobalTorsion.AdmissibleCharacterExistence LocalGlo
 
 noncomputable section
 namespace DerivedPatching.W.ChebotarevSecondField
-set_option linter.unusedSectionVars false
 variable {l : ℕ} [Fact l.Prime] {E E' : Cf l} {F : Fld} [NumberField F] [IsCMField F] {D : PGL2HeckeData F E}
 
 theorem cheb_w {F : Fld} [NumberField F] {N M : Fld} (fdN : FiniteDimensional ℚ N) (hNF : Gal N ≤ Gal F) (hNM : Gal N ≤ Gal M)
@@ -194,7 +193,6 @@ open LocalGlobalTorsion LocalGlobalTorsion.AdmissibleCharacterExistence LocalGlo
 
 noncomputable section
 namespace DerivedPatching.W.ChebotarevSecondField
-set_option linter.unusedSectionVars false
 variable {l : ℕ} [Fact l.Prime] {E E' : Cf l} {F : Fld} [NumberField F] [IsCMField F] {D : PGL2HeckeData F E}
 
 theorem gen_w {ι : Ql l ≃+* ℂ} {ρb : Rep 2 (kl l)} {c : Pc D E'} {w₀ : Pl F} {X : Finset (Pl F)} {θ : RC F (OE E')}

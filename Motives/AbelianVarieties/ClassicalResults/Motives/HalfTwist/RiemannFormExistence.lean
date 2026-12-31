@@ -5,7 +5,6 @@ import Motives.AbelianVarieties.ClassicalResults.Families.VersalFamily.KernelCar
 import Results.Clauses.AbelianVarieties.GroupSchemes.Polarisation
 import Results.Clauses.AbelianVarieties.GroupSchemes.LineBundleSections
 
-set_option autoImplicit false
 
 noncomputable section
 namespace AbelianMotives.ClassicalResults₂.HalfTwist₂

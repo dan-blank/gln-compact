@@ -1,7 +1,6 @@
 import Reciprocity.RegularWeight.Statements.WeightChange.WeightedSubstitution
 import Reciprocity.RegularWeight.Families.Distributions.ProductSums
 import Reciprocity.RegularWeight.Families.DistributionModules.KernelDefs
-section
 
 namespace PhiModuleTheory.D.WeightedCoefficientBounds
 open ChangeOfWeight ChangeOfWeight.TateRestrictedSeries
@@ -153,8 +152,6 @@ theorem coBd_null (hfin : ∀ n, {j : ι →₀ ℕ | weightedDegree w j ≤ n}.
 
 end
 end PhiModuleTheory.D.WeightedCoefficientBounds
-end
-section
 
 namespace PhiModuleTheory.D.SeriesLiftLimit
 open ChangeOfWeight ChangeOfWeight.TateRestrictedSeries PhiModuleTheory.D.WeightedCoefficientBounds
@@ -295,8 +292,6 @@ theorem restrictedEval_renameMapSeries {I : Ideal R} {I' : Ideal R'} [IsAdicComp
   exact nsum_eq_of_isNull_of_isLimSum (lim_null h) h
 end
 end PhiModuleTheory.D.SeriesLiftLimit
-end
-section
 
 namespace PhiModuleTheory.D.KernelRepresentation
 open ChangeOfWeight ChangeOfWeight.TateRestrictedSeries PhiModuleTheory.D.WeightedCoefficientBounds PhiModuleTheory.D.SeriesLiftLimit
@@ -372,8 +367,6 @@ theorem kerOf_repr [IsAdicComplete (Ideal.span {π}) B] (a : P → P) (W : P →
     · rw [Finset.sum_empty, evGen, if_neg (fun h => hc ((ha p).symm.trans h)), mul_zero]
 end
 end PhiModuleTheory.D.KernelRepresentation
-end
-section
 
 namespace PhiModuleTheory.D.RestrictedLimitIdentity
 open ChangeOfWeight ChangeOfWeight.TateRestrictedSeries PhiModuleTheory.D.WeightedCoefficientBounds PhiModuleTheory.D.SeriesLiftLimit PhiModuleTheory.D.KernelRepresentation
@@ -420,8 +413,6 @@ theorem ident {B : Type} [CommRing B] [IsDomain B] {π : B} [IsAdicComplete (Ide
   rw [map_zero] at this
   exact this
 end PhiModuleTheory.D.RestrictedLimitIdentity
-end
-section
 
 namespace PhiModuleTheory.D.AffineSubstitutionBounds
 open ChangeOfWeight ChangeOfWeight.TateRestrictedSeries PhiModuleTheory.D.WeightedCoefficientBounds PhiModuleTheory.D.SeriesLiftLimit
@@ -530,8 +521,6 @@ theorem restrictedEval_affineSeries [IsAdicComplete I R] {X : Type} [Fintype X] 
   rw [restricted_eval_add (isRes_C k) (hs _).1, restricted_eval_C, (hs _).2]
 end
 end PhiModuleTheory.D.AffineSubstitutionBounds
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.D.WeightedKernelRepresentation
@@ -642,8 +631,6 @@ theorem repr_unique
 end PhiModuleTheory.D.WeightedKernelRepresentation
 
 end
-end
-section
 
 namespace PhiModuleTheory.D
 open ChangeOfWeight.TateRestrictedSeries PhiModuleTheory.D.ProductIndexAdicSums PhiModuleTheory.D.WeightedKernelRepresentation
@@ -695,4 +682,3 @@ theorem ptK : PtK := by
     exact isLimSum_nsum (prod_null hlev (hKw δ) j l)
 
 end PhiModuleTheory.D
-end

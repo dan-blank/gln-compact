@@ -1,7 +1,6 @@
 import AnabelianGeometry.ReciprocityLaw.Defs
 import AnabelianGeometry.ReciprocityLaw.Degeneration.HomologyCovers.MagnusChains
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Degeneration.Magnus

@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.RepresentationTheory.TorusWeights.TwistedDiagonalAction
 import Mathlib.Analysis.Real.Pi.Irrational
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open Matrix
 noncomputable section
 namespace ArtinGaloisProofs.TorusLaurentCharacters

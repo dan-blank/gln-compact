@@ -1,6 +1,5 @@
 import Functoriality.SmallRank.PadicGroups.QuasiSplitUnitaryGroups.CompactSubgroupsHaarMeasures
 open NumberField IsDedekindDomain Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryLift.S0
 open AdelicSymplecticBasics (Pl Fv)

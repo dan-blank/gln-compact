@@ -151,7 +151,6 @@ section
 open scoped Matrix Classical NumberField
 open IsDedekindDomain CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
 
-set_option linter.unusedSectionVars false
 namespace TameTaylorWilesSystems
 noncomputable section
 variable {K : Fld} [NumberField K] {v : HeightOneSpectrum (𝓞 K)} {a : ℕ}
@@ -175,7 +174,6 @@ section
 open scoped Matrix Classical NumberField
 open IsDedekindDomain Polynomial CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
 
-set_option linter.unusedSectionVars false
 namespace TameTaylorWilesSystems.SphericalHeckeEigenvalues₂
 noncomputable section
 variable {K : Fld} [NumberField K] {a : ℕ}
@@ -259,7 +257,6 @@ section
 open scoped Matrix Classical NumberField
 open IsDedekindDomain CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
 
-set_option linter.unusedSectionVars false
 namespace TameTaylorWilesSystems.HeckeCosetRepresentatives₃
 
 theorem reps_uniq {H : Type} [Group H] {U : Subgroup H} {t : H} {J : Finset H} (h : DefiniteUnitaryGroup.IsReps U t J) {x : H}

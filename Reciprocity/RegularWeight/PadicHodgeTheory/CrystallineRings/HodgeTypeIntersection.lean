@@ -129,7 +129,6 @@ theorem tan : BoxLawStatements.BoxTangentSpaces := fun l _ m lo hi hlh k P σ h 
 
 end FramedDeformation.BoxTangentBound
 end
-section
 
 namespace FramedDeformation
 theorem boxCutOutByIdeal_holds : BoxLawStatements.BoxCutOutByIdeal := BoxCuttingElement.cut
@@ -138,7 +137,6 @@ theorem boxLaw_holds : T.BoxLaw :=
   BoxLawStatements.boxLaw_of BoxLawStatements.boxIsoInvariant_holds BoxLawStatements.trB_holds boxCutOutByIdeal_holds BoxLawStatements.boxClosedUnderTorsionLimits_holds boxTangentSpaces_holds
 end FramedDeformation
 
-end
 section
 
 open scoped Matrix Classical
@@ -186,7 +184,6 @@ theorem conjugationStepJoined_of (h1 : CrystallineStepStatements.T.Fam) (h2 : Cr
 end FramedDeformation.CrystallineStepAssembly
 end
 end
-section
 
 namespace FramedDeformation.CrystallineStepStatements
 
@@ -197,8 +194,6 @@ theorem conjugationStepJoined_holds : FramedDeformation.ChainStepStatements.Conj
 
 end FramedDeformation.CrystallineStepStatements
 
-end
-section
 
 namespace FramedDeformation
 namespace ChainOfDilation
@@ -214,7 +209,6 @@ theorem chainAt_of_dil (hD : DilationGlobalStatements.Dil) : CrystallineJoinStat
 end ChainOfDilation
 end FramedDeformation
 
-end
 section
 
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing Ideal

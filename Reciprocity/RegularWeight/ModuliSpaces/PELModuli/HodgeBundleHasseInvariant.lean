@@ -4,7 +4,6 @@ import Reciprocity.RegularWeight.AutomorphicForms.UnitaryCusps.UniformisedVariet
 import Functoriality.SmallRank.ModuliSpaces.BailyBorel.UniformisedVarieties
 import Reciprocity.RegularWeight.ModuliSpaces.PELModuli.ForgetLevel
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField IsLocalRing
@@ -128,7 +127,6 @@ end IwahoriModel.SG
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField
@@ -179,7 +177,6 @@ end IwahoriModel.SG
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField
@@ -206,7 +203,6 @@ end IwahoriModel.SG
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField
@@ -238,7 +234,6 @@ end IwahoriModel.SG
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 set_option backward.isDefEq.respectTransparency.types false
@@ -384,7 +379,6 @@ end IwahoriModel.SG
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 set_option backward.isDefEq.respectTransparency.types false
@@ -510,7 +504,6 @@ end IwahoriModel.SG
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open NumberField
@@ -612,7 +605,6 @@ theorem IwahoriModel.SG.levFin_holds : IwahoriModel.SG.LevFin := fun _ _ _ _ i i
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory Limits AlgebraicGeometry NumberField

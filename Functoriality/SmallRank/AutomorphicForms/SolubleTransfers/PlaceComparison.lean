@@ -8,9 +8,6 @@ import Functoriality.SmallRank.AutomorphicForms.SolubleTransfers.TowerInduction
 section
 open NumberField Filter Polynomial
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace SolubleTowers
 open AutomorphicRepresentationsGL hiding WBC

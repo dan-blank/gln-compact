@@ -3,7 +3,6 @@ import Functoriality.Statements.LFunctions.CompletedLFunctions.FiniteFactors
 import Functoriality.Statements.Assembly.LocalLanglands.TransposeInverse
 open NumberField Complex Filter
 open scoped Classical Quaternion
-set_option linter.unusedVariables false
 noncomputable section
 namespace CompletedLFunctionTheory
 namespace LocalAdjointLifts

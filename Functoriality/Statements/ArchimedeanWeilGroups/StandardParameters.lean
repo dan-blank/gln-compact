@@ -1,7 +1,6 @@
 import Functoriality.Statements.ArchimedeanWeilGroups.Structure
 open NumberField Matrix Complex Representation
 open scoped Quaternion Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArchimedeanWeilGroup.StandardParameterSorting
 open ArchimedeanLanglandsParameter (W tw IsRealParameterOf IsComplexParameterOf IsOrderedWeightBasis)

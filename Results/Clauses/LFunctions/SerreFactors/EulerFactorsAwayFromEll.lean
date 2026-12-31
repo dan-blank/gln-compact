@@ -3,7 +3,6 @@ import Reciprocity.AllWeights.PadicHodgeTheory.LocalGlobalCompatibility.Unramifi
 import Functoriality.SmallRank.LocalFields.WeilGroup.NilpotentExpLog
 import Reciprocity.FontaineMazur.Automorphy.HasseWeil.EulerFactors.Places
 
-set_option autoImplicit false
 
 open NumberField IsDedekindDomain Polynomial Matrix FontaineMazurTheory.Automorphy.CMFields
 

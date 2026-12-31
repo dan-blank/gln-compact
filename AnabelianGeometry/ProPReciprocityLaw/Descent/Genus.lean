@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Descent.Universal
 import AnabelianGeometry.TeichmullerForms.Rigidity.Mochizuki.Covers
 import AnabelianGeometry.TeichmullerForms.Rigidity.Mochizuki.TateInvariants
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP

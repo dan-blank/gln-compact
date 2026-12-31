@@ -17,7 +17,6 @@ open MumfordTateTateForms.AW (VI)
 open MumfordTateTateForms.AS (hd)
 attribute [-instance] CStarMatrix.instHMulOfFintypeOfMulOfAddCommMonoid
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 variable {K₀ : IntermediateField ℚ ℂ} {n g : ℕ} {Φ : Raw K₀ n g} {K : IntermediateField ℚ ℂ} [NumberField K]
   {A : Arith} {l k δ : ℕ} [Fact l.Prime] {Ax : Type} [Fintype Ax] [DecidableEq Ax] {c : Cx A Φ K l k δ Ax}
   {v : Win c.F} {a a₀ q : BoxSides c.b c.V} {N : c.PartialDegreeName c.V c.σU} {ν : ExponentialSizeIndexSets c.b} {u : ℕ → Ren}

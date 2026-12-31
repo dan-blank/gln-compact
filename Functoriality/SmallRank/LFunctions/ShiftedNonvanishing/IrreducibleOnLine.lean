@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.LFunctions.UnitaryLocalFactors.LaurentPolynomialOrder
 import Functoriality.SmallRank.LFunctions.UnitaryLocalFactors.GoodPlaceRelation
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace UnitaryWhittaker.ShiftedLocalZetaOrder

@@ -6,7 +6,6 @@ section
 
 open ChangeOfWeight Filter CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing PolarisedDeformation
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace AnnihilatorSmallness
@@ -71,7 +70,6 @@ section
 open ChangeOfWeight Filter CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace DegreewiseTowerProperties
@@ -117,7 +115,6 @@ section
 open ChangeOfWeight Filter
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace LadderCalculusIsogeny
@@ -328,7 +325,6 @@ section
 open ChangeOfWeight Filter
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace CellFiltration
@@ -346,7 +342,6 @@ section
 open ChangeOfWeight Filter
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace CellFiltrationAssembly
@@ -417,7 +412,6 @@ section
 open ChangeOfWeight CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace CellFiltrationInjSurj

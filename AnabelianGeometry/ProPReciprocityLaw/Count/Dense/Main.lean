@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Count.Dense.Blocks
 import AnabelianGeometry.ProPReciprocityLaw.Count.Dense.Remez
 import AnabelianGeometry.ProPReciprocityLaw.Count.Dense.Vertices
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Count

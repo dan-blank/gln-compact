@@ -28,7 +28,6 @@ section
 open scoped NumberField Matrix Topology
 open NumberField Matrix
 open UnitaryLift (V SemilocalCompletion Ov OddUnitaryIndex OddFormMatrix evO ixE orb cP Split)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.LocalMatchingReduction₂
 open scoped Classical
@@ -100,7 +99,6 @@ section
 open scoped NumberField Matrix
 open NumberField Matrix
 open UnitaryLift (OddUnitaryIndex ixE)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.LocalMatchingReduction₂
 variable {E : Type} [Field E] [NumberField E] [IsCMField E]
@@ -208,7 +206,6 @@ section
 open scoped NumberField Matrix Topology
 open NumberField Matrix
 open UnitaryLift (V SemilocalCompletion Ov OddUnitaryIndex OddFormMatrix evO ixE orb cP Split)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.LocalMatchingReduction₂
 open scoped Classical

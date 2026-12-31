@@ -2,8 +2,6 @@ import ArtinConjecture.GaloisFields.TraceFormula.GeometricSide.ComplexDensityUni
 import ForMathlib.Compatibility.MemLp
 import ArtinConjecture.GaloisFields.LFunctions.Moments.DirichletPolynomialTerms
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open NumberField Filter Topology Complex MeasureTheory
 open scoped ENNReal
 noncomputable section

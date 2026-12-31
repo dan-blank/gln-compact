@@ -10,8 +10,6 @@ import Functoriality.SmallRank.AutomorphicForms.DefiniteUnitaryGroups.AbstractDa
 import Functoriality.SmallRank.HeckeAlgebras.DegreeShifting.Statements
 import Functoriality.SmallRank.AutomorphicForms.PGL2Cohomology.SmallLevelSystem
 import Functoriality.SmallRank.HeckeAlgebras.DegreeShifting.OperatorExistence
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 section
@@ -51,9 +49,6 @@ end
 end
 end MiddleDegreeVanishing
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 section
@@ -167,9 +162,6 @@ end
 end
 end MiddleDegreeVanishing
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 section
@@ -259,9 +251,6 @@ end
 end
 end MiddleDegreeVanishing
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 section
@@ -307,9 +296,6 @@ end
 end
 end MiddleDegreeVanishing
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 section
@@ -463,9 +449,6 @@ end
 end
 end MiddleDegreeVanishing
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 section
@@ -505,9 +488,6 @@ end
 end
 end MiddleDegreeVanishing
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 section
@@ -625,9 +605,6 @@ end
 end
 end MiddleDegreeVanishing
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 section
@@ -749,9 +726,6 @@ end
 end
 end MiddleDegreeVanishing
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 section
@@ -857,9 +831,6 @@ end
 end
 end MiddleDegreeVanishing
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 section
@@ -921,9 +892,6 @@ end
 end
 end MiddleDegreeVanishing
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 section
@@ -1042,9 +1010,6 @@ end
 end
 end MiddleDegreeVanishing
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 section
@@ -1149,9 +1114,6 @@ end
 end
 end MiddleDegreeVanishing
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 section
@@ -1220,9 +1182,6 @@ end
 end
 end MiddleDegreeVanishing
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 section
@@ -1374,9 +1333,6 @@ end
 end
 end MiddleDegreeVanishing
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 section
@@ -1508,9 +1464,6 @@ end
 end
 end MiddleDegreeVanishing
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 section
@@ -1616,5 +1569,4 @@ end VH
 end
 end
 end MiddleDegreeVanishing
-end
 end

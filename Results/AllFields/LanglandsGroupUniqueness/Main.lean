@@ -4,7 +4,6 @@ import Results.AllFields.LanglandsGroupUniqueness.Quotient
 import Results.AllFields.LanglandsGroupUniqueness.FrobeniusClassesCriterion
 import Results.AllFields.LanglandsGroupUniqueness.MapsToWeilGroup
 
-set_option autoImplicit false
 
 namespace SectionsAndComplements.Close.Gr
 open Two

@@ -1,7 +1,6 @@
 import AnabelianGeometry.ReciprocityLaw.Local.Statements
 import AnabelianGeometry.ReciprocityLaw.HodgeTateWeights.CurvePlaceFields
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Local

@@ -1,7 +1,6 @@
 import Motives.AbelianVarieties.Shtukas.Shtuka.AverageOfMarks
 open scoped FiniteCoverTheory.Flags
 
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace ShtukaTheory.Shtuka

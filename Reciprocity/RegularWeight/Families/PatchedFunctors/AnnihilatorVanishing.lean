@@ -2,7 +2,6 @@ import Reciprocity.RegularWeight.Families.PatchedFunctor.Defs
 import Reciprocity.RegularWeight.Statements.WeightChange.AbstractStep
 import Reciprocity.RegularWeight.Families.Patching.FiniteSlopeFunctor
 import Reciprocity.RegularWeight.Families.Patching.AnnihilatorPullback
-section
 
 noncomputable section
 namespace EichlerShimuraIwahori
@@ -80,8 +79,6 @@ end
 end PatchedUnitActsTrivially
 end EichlerShimuraIwahori
 end
-end
-section
 
 noncomputable section
 namespace EichlerShimuraIwahori
@@ -113,8 +110,6 @@ end
 end ValuesFromLevels
 end EichlerShimuraIwahori
 end
-end
-section
 
 noncomputable section
 namespace EichlerShimuraIwahori
@@ -195,7 +190,6 @@ end
 end NonvanishingValueProduct
 end EichlerShimuraIwahori
 end
-end
 section
 
 open Classicality ChangeOfWeight ChangeOfWeight.PatchedChainMapClasses Filter
@@ -268,8 +262,6 @@ section
 
 open ChangeOfWeight Classicality CategoryTheory MvPolynomial
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace ReciprocityAssembly
@@ -313,8 +305,6 @@ section
 
 open ChangeOfWeight Classicality CategoryTheory MvPolynomial
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace ReciprocityAssembly
@@ -385,8 +375,6 @@ section
 
 open ChangeOfWeight Classicality CategoryTheory MvPolynomial
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace ReciprocityAssembly
@@ -426,8 +414,6 @@ section
 
 open ChangeOfWeight Classicality CategoryTheory MvPolynomial
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace ReciprocityAssembly

@@ -12,8 +12,6 @@ open LocalGlobalTorsion LocalGlobalTorsion.AdmissibleCharacterExistence
 
 noncomputable section
 namespace LocalGlobalTorsion.UnramifiedAdmissibleExistence
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 variable {l : ℕ} [Fact l.Prime] {E E' : Cf l} {F : Fld} [NumberField F] [IsCMField F] {D : PGL2HeckeData F E}
 
 

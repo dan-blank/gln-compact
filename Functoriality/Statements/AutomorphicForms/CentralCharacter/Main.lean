@@ -2,7 +2,6 @@ import Functoriality.Statements.AutomorphicForms.CentralCharacter.Schur
 import Functoriality.SmallRank.AutomorphicForms.CuspidalBasics.IdeleClassCompactness
 open NumberField Matrix Set Topology
 open scoped Classical Matrix.Norms.Operator ContDiff
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AutomorphicRepComparison

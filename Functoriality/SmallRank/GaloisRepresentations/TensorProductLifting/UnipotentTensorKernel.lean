@@ -6,7 +6,6 @@ section
 
 open Module
 
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace PolarisedDeformation.mt1
@@ -232,7 +231,6 @@ section
 open Module Matrix
 open scoped Kronecker
 
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace PolarisedDeformation.mt1
@@ -419,7 +417,6 @@ section
 open Module Matrix Polynomial
 open scoped Kronecker
 
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace PolarisedDeformation.mt1
@@ -545,7 +542,6 @@ section
 open Module Matrix Polynomial
 open scoped Kronecker
 
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace PolarisedDeformation.mt1
@@ -1004,8 +1000,6 @@ open scoped Matrix Pointwise Classical Kronecker
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField Polynomial
 open AutomorphicRepresentationsGL (Cusp Fixes Hecke)
 
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace PolarisedDeformation
@@ -1228,8 +1222,6 @@ open scoped Matrix Pointwise Classical Kronecker
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField Polynomial
 open AutomorphicRepresentationsGL (Cusp Fixes Hecke)
 
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace PolarisedDeformation
@@ -1343,8 +1335,6 @@ open scoped Matrix Pointwise Classical Kronecker
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField Polynomial
 open AutomorphicRepresentationsGL (Cusp Fixes Hecke)
 
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace PolarisedDeformation
@@ -1461,8 +1451,6 @@ open scoped Matrix Pointwise Classical Kronecker
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField Polynomial
 open AutomorphicRepresentationsGL (Cusp Fixes Hecke)
 
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace PolarisedDeformation

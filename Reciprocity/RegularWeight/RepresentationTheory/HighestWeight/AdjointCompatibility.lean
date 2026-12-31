@@ -10,8 +10,6 @@ import Functoriality.SmallRank.RealGroups.ComplexGLnCohomology.CasimirTensors
 section
 open Matrix Complex
 open scoped ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.UnitaryStarCompatibility
 open UnitaryBaseChange.Wt UnitaryTraceFormula.WeylCharacterFormula₂
@@ -125,8 +123,6 @@ end
 section
 open Matrix
 open scoped ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.AlgebraicSchurLemma
 variable {ι : Type} [Fintype ι] [DecidableEq ι]
@@ -211,8 +207,6 @@ end
 section
 open Matrix
 open scoped ComplexConjugate Kronecker
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.IntertwinerOrthonormalBasis
 open AutomorphicCohomology.AlgebraicSchurLemma
@@ -281,8 +275,6 @@ end
 section
 open Matrix
 open scoped ComplexConjugate Kronecker
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.IrreducibleSubrepresentation
 open AutomorphicCohomology.AlgebraicSchurLemma AutomorphicCohomology.IntertwinerOrthonormalBasis
@@ -339,8 +331,6 @@ end
 section
 open Matrix
 open scoped ComplexConjugate Kronecker
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.IsotypicTensorDecomposition
 open AutomorphicCohomology.AlgebraicSchurLemma AutomorphicCohomology.IntertwinerOrthonormalBasis AutomorphicCohomology.IrreducibleSubrepresentation
@@ -443,8 +433,6 @@ end
 section
 open Matrix
 open scoped ComplexConjugate Kronecker
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.HighestWeightReduction
 open AutomorphicCohomology.AlgebraicSchurLemma
@@ -548,8 +536,6 @@ end
 section
 open Matrix
 open scoped ComplexConjugate Kronecker
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.DecompositionBaseCase
 open AutomorphicCohomology.AlgebraicSchurLemma AutomorphicCohomology.IsotypicTensorDecomposition AutomorphicCohomology.HighestWeightReduction
@@ -618,8 +604,6 @@ end
 section
 open Matrix
 open scoped ComplexConjugate Kronecker
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.DecompositionConsStep
 open AutomorphicCohomology.AlgebraicSchurLemma AutomorphicCohomology.IsotypicTensorDecomposition AutomorphicCohomology.HighestWeightReduction AutomorphicCohomology.DecompositionBaseCase
@@ -674,8 +658,6 @@ end
 section
 open Matrix
 open scoped ComplexConjugate Kronecker
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.DecompositionInduction
 open AutomorphicCohomology.AlgebraicSchurLemma AutomorphicCohomology.IsotypicTensorDecomposition AutomorphicCohomology.HighestWeightReduction AutomorphicCohomology.DecompositionBaseCase AutomorphicCohomology.DecompositionConsStep
@@ -749,8 +731,6 @@ end
 section
 open Matrix
 open scoped ComplexConjugate Kronecker
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.RationalRepDecomposition₂
 open AutomorphicCohomology.AlgebraicSchurLemma AutomorphicCohomology.HighestWeightReduction AutomorphicCohomology.DecompositionBaseCase AutomorphicCohomology.DecompositionInduction
@@ -884,7 +864,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicCohomology
 namespace TensorRepresentationSummand
@@ -954,7 +933,6 @@ end
 section
 open Matrix
 open scoped ComplexOrder
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicCohomology
 namespace TensorStarCompatibility

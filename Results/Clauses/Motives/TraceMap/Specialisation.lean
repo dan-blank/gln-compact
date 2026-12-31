@@ -1,6 +1,5 @@
 import Results.Clauses.Motives.TraceMap.SpecialisationLimit
 
-set_option autoImplicit false
 
 noncomputable section
 

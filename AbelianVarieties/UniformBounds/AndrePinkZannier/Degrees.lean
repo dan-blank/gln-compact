@@ -1,6 +1,5 @@
 import AbelianVarieties.UniformBounds.RelativeStatements
 import AbelianVarieties.UniformBounds.AndrePinkZannier.DegreesLemmas
-set_option autoImplicit false
 noncomputable section
 open MvPolynomial SiegelZilberPink SiegelEffective
 open AbelianUniformBounds.P.MarkedBlockSum (ee)

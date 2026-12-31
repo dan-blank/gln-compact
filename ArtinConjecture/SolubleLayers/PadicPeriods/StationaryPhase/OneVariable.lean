@@ -2,7 +2,6 @@ import ArtinConjecture.SolubleLayers.PadicPeriods.StationaryPhase.Weights
 import ArtinConjecture.SolubleLayers.PadicPeriods.StationaryPhase.Lipschitz
 
 open Filter Finset
-set_option linter.unusedSectionVars false
 
 namespace ArtinSoluble.P.Phase
 open LevelWeights LT

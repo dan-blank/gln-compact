@@ -3,7 +3,6 @@ import ArtinConjecture.GaloisFields.AutomorphicForms.CongruentFormsLowerBound.Li
 import ArtinConjecture.SolubleLayers.AutomorphicForms.Chebotarev.ClassicalStatements
 import ArtinConjecture.AllFieldsProofs.AdelicLevels.LinkedPlaces.Basic
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.EligibleFormCount.Count
 open ArtinSoluble ArtinSoluble.L NumberField ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.EveryFieldAutomorphy

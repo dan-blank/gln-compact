@@ -17,8 +17,6 @@ section
 open ArithmeticGroupCohomology (Level LocalisationVanishes GLa GLq rationalToAdelicGL₅ localToAdelicGL prodGL IsLev)
 open NumberField
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace ParabolicPrincipalLevel
@@ -120,8 +118,6 @@ section
 open ArithmeticGroupCohomology (Level LocalisationVanishes GLa GLq rationalToAdelicGL₅ localToAdelicGL prodGL IsLev)
 open NumberField
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace ParabolicInductionStep
@@ -214,8 +210,6 @@ open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open UnitaryTraceFormula (A0 StandardMatrixAlgebra e0)
 open ArithmeticGroupCohomology (Level LocalisationVanishes GLa GLq rationalToAdelicGL₅ localToAdelicGL prodGL IsLev)
 open LocallySymmetricDeRham (ParabolicData Cusps latticeImage OpenLev IsIsotypicVector pullLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 variable (E : CharactersWithLocalConditions.Fld) [NumberField E] [IsCMField E] (n : ℕ)
@@ -328,7 +322,6 @@ end
 section
 open Matrix Complex
 open scoped Kronecker Matrix.Norms.Operator
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.LocalComponentAssembly
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis UnitaryBaseChange UnitaryBaseChange.Sy UnitaryBaseChange.ExteriorWeightCohomology AutomorphicCohomology.ComplexPlaceStatements
@@ -366,7 +359,6 @@ end
 end
 section
 open Matrix Complex
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.WeightPuritySorting
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis UnitaryBaseChange UnitaryBaseChange.ExteriorWeightCohomology AutomorphicCohomology.ComplexPlaceStatements
@@ -433,12 +425,10 @@ theorem cuspFormPurity_of_symU (hS : UnitaryInfinitesimalHermitian) : CuspFormPu
 end AutomorphicCohomology.WeightPuritySorting
 end
 end
-section
 namespace AutomorphicCohomology
 theorem purN_proof : CuspFormPurity := WeightPuritySorting.cuspFormPurity_of_symU CasimirSymmetry.symU_holds
 theorem temperedPrincipalSeriesCochains_holds : TemperedPrincipalSeriesCochains := LocalComponentAssembly.temperedPrincipalSeriesCochains_of FrobeniusReciprocityComplex.complexFrobeniusReciprocity_holds TorusWeightDiagonal.wtA_holds CoefficientCasimirProof.casimirEigenvalueCoefficients_holds CasimirSymmetry.casimir_statement_holds
 end AutomorphicCohomology
-end
 section
 open scoped NumberField Matrix Topology Classical Kronecker Matrix.Norms.Operator
 open NumberField MeasureTheory Filter
@@ -446,8 +436,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open UnitaryTraceFormula (A0 StandardMatrixAlgebra e0)
 open LocallySymmetricDeRham (ParabolicData Cusps latticeImage)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace GeneralLinearCuspStatements
@@ -511,8 +499,6 @@ open scoped NumberField Matrix Topology Classical Kronecker Matrix.Norms.Operato
 open NumberField MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open LocallySymmetricDeRham (ParabolicData Cusps latticeImage OpenLev IsIsotypicVector pullLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 attribute [local instance] TwistedTraceFormula.complexPlaceLinearOrder

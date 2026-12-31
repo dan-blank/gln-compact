@@ -4,7 +4,6 @@ import AnabelianGeometry.ReciprocityLaw.UnrestrictedRamification.HodgeTateDeterm
 import AnabelianGeometry.ReciprocityLaw.UnrestrictedRamification.MultiplierComposition
 import AnabelianGeometry.ReciprocityLaw.StrongStatement
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Strong
 open NumberField Weights Matrix PullBack

@@ -9,7 +9,6 @@ open AutomorphicRepresentationsGL (Cusp Hecke IsGaloisCharacterOfHecke)
 noncomputable section
 namespace DworkFamily.AutomorphicInductionAllRanks
 namespace HalfExponentHeckeCharacter
-set_option linter.unusedSectionVars false
 variable {l : ℕ} [Fact l.Prime] {K : Fld} [NumberField K]
 open PolarisedDeformation PolarisedDeformation.quotientKrullDim
 

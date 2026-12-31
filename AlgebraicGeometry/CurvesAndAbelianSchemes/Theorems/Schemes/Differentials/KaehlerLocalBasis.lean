@@ -1,8 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Differentials.KaehlerAffineSections
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Hom_exists_basis_kaehler_of_isAffineOpen_of_smoothOfRelativeDimension
 
-set_option autoImplicit false
 
 open CategoryTheory Opposite AlgebraicGeometry TopologicalSpace TensorProduct
 
@@ -131,10 +129,8 @@ theorem solution
   KaehlerAffineBasis.main f d x
 end S_AlgebraicGeometry_Scheme_Hom_exists_basis_kaehler_of_isAffineOpen_of_smoothOfRelativeDimension
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory Opposite AlgebraicGeometry
 

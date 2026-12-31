@@ -1,6 +1,5 @@
 import Results.AllFields.WeilDeligneOperations.CompletionExtensions
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Matrix

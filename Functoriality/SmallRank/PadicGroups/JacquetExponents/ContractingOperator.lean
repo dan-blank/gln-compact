@@ -4,7 +4,6 @@ import Functoriality.SmallRank.PadicGroups.TemperedGL2.LocalField
 import Functoriality.SmallRank.PadicGroups.TemperedGL2.AtkinOperatorPrincipalSeries
 section
 open Matrix
-set_option linter.unusedVariables false
 noncomputable section
 namespace RamanujanSelberg
 namespace UnipotentHeckeOperator
@@ -203,7 +202,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix
-set_option linter.unusedVariables false
 noncomputable section
 namespace RamanujanSelberg
 namespace UnipotentHeckeOperator

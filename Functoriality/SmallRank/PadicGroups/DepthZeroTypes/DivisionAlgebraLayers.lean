@@ -3,7 +3,6 @@ import Functoriality.SmallRank.PadicGroups.TameDivisionAlgebra.CliffordTheory
 section
 open scoped NumberField TensorProduct Matrix Topology Classical Pointwise
 open IsDedekindDomain NumberField AutomorphyLiftingStatement CharactersWithLocalConditions Polynomial DefiniteUnitaryGroup
-set_option linter.unusedSectionVars false
 namespace BaseChangeAndInduction.SelfTwistMultiplicities
 def NormExponent₂ (Q n : ℕ) : ℕ := ∑ i ∈ Finset.range n, Q ^ i
 theorem Sx_mul_add_one_eq_add_pow (Q n : ℕ) : NormExponent₂ Q n * Q + 1 = NormExponent₂ Q n + Q ^ n := by
@@ -92,7 +91,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix Topology Classical Pointwise
 open IsDedekindDomain NumberField AutomorphyLiftingStatement CharactersWithLocalConditions Polynomial DefiniteUnitaryGroup
-set_option linter.unusedSectionVars false
 namespace BaseChangeAndInduction.SelfTwistMultiplicities
 variable {n : ℕ} {E : Type} [Field E] [NumberField E] [IsCMField E]
   {B : Type} [DivisionRing B] [Algebra E B] [StarRing B] [StarModule E B] [FiniteDimensional E B]
@@ -158,7 +156,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix Topology Classical Pointwise
 open IsDedekindDomain NumberField AutomorphyLiftingStatement CharactersWithLocalConditions Polynomial DefiniteUnitaryGroup
-set_option linter.unusedSectionVars false
 namespace BaseChangeAndInduction.SelfTwistMultiplicities
 theorem le_pred {a : WithZero (Multiplicative ℤ)} {k : ℤ} (h : a < WithZero.exp k) : a ≤ WithZero.exp (k - 1) := by
   rcases eq_or_ne a 0 with rfl | h0
@@ -239,7 +236,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix Topology Classical Pointwise
 open IsDedekindDomain NumberField AutomorphyLiftingStatement CharactersWithLocalConditions Polynomial DefiniteUnitaryGroup
-set_option linter.unusedSectionVars false
 namespace BaseChangeAndInduction.SelfTwistMultiplicities
 variable {n : ℕ} {E : Type} [Field E] [NumberField E] [IsCMField E]
   {B : Type} [DivisionRing B] [Algebra E B] [StarRing B] [StarModule E B] [FiniteDimensional E B]
@@ -304,7 +300,6 @@ section
 open scoped NumberField TensorProduct Matrix Topology Classical Pointwise WithZeroTopology
 open IsDedekindDomain NumberField AutomorphyLiftingStatement CharactersWithLocalConditions Polynomial DefiniteUnitaryGroup
 open WeilDeligneTheory (Mat Irred)
-set_option linter.unusedSectionVars false
 namespace BaseChangeAndInduction.SelfTwistMultiplicities
 section
 variable {G : Type} [Group G] {d : ℕ} (ρ : G →* Mat d ℂ) (hi : Irred ρ)

@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.RankInduction.AutomorphicCount.Count.Towe
 import ArtinConjecture.AllFieldsProofs.RankInduction.AutomorphicCount.Count.UnitaryGroup
 import ArtinConjecture.GaloisFields.Statements.AutomorphyLifting.GeneralLinearCountLemmas
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.EligibleFormCount.Count
 open ArtinSoluble ArtinSoluble.L NumberField ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.EveryFieldAutomorphy

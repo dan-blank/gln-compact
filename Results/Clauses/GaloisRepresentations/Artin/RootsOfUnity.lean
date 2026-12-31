@@ -1,7 +1,6 @@
 import Results.Clauses.GaloisRepresentations.Artin.Steps
 import Results.Clauses.LFunctions.RankinSelberg.ArchimedeanParameters
 
-set_option autoImplicit false
 
 open Matrix Module
 open scoped Classical

@@ -1,7 +1,6 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.FormalGroup.Inverse
 
-set_option autoImplicit false
 
 noncomputable section
 

@@ -2,7 +2,6 @@ import AnabelianGeometry.CoveringTowers.First.Symplectic
 import AnabelianGeometry.CoveringTowers.Iwasawa.Characters
 import AnabelianGeometry.CoveringTowers.Iwasawa.Logarithm
 
-set_option autoImplicit false
 
 noncomputable section
 

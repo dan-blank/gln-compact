@@ -9,8 +9,6 @@ import Functoriality.SmallRank.HeckeAlgebras.UnitarySimilitude.SubspaceProjectio
 import Functoriality.SmallRank.HomologicalAlgebra.ArithmeticGroupCohomology.RestrictionLemmas
 section
 open CategoryTheory
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace MiddleDegreeVanishing
 open ArithmeticGroupCohomology
@@ -795,8 +793,6 @@ end
 end
 section
 open CategoryTheory
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace MiddleDegreeVanishing
 open ArithmeticGroupCohomology
@@ -1027,7 +1023,6 @@ end
 end
 section
 open CategoryTheory groupCohomology ArithmeticGroupCohomology ArithmeticGroupCohomology.HochschildSerrePairMaps
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace MiddleDegreeVanishing.FunctionModuleTranslation
@@ -1131,7 +1126,6 @@ end
 end
 section
 open CategoryTheory groupCohomology ArithmeticGroupCohomology ArithmeticGroupCohomology.HochschildSerrePairMaps MiddleDegreeVanishing.FunctionModuleTranslation
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace MiddleDegreeVanishing.CosetTrivialization
@@ -1236,7 +1230,6 @@ end
 end
 section
 open CategoryTheory groupCohomology ArithmeticGroupCohomology ArithmeticGroupCohomology.HochschildSerrePairMaps MiddleDegreeVanishing.FunctionModuleTranslation MiddleDegreeVanishing.CosetTrivialization
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace MiddleDegreeVanishing.FunctionAnnihilationDescent

@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.Statements.SimpleTraceFormula.QuotientIntegrals
 section
 open scoped Pointwise Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.Fn
 theorem fg_sub {B : Type} [CommGroup B] [Group.FG B] (S : Subgroup B) : S.FG := by
@@ -124,7 +123,6 @@ end
 end
 section
 open scoped Pointwise Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.Fn
 section grp

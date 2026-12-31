@@ -3,8 +3,6 @@ import Functoriality.SmallRank.AutomorphicForms.WhittakerFunctions.ArchimedeanSu
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical Matrix.Norms.Operator ComplexConjugate ComplexOrder ENNReal ContDiff FourierTransform
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.Ker
 open AutomorphicRepresentationsGL RankinSelbergTheory RankinSelbergTheory.A1
@@ -149,8 +147,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical Matrix.Norms.Operator ComplexConjugate ComplexOrder ENNReal ContDiff FourierTransform
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.Ker
 open AutomorphicRepresentationsGL RankinSelbergTheory RankinSelbergTheory.A1

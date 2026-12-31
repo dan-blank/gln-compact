@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.AutomorphicForms.QuadraticDescent.InertiaAnd
 import ArtinConjecture.GaloisFields.LocalFields.Completions.LocalDegree
 import Functoriality.SmallRank.NumberFields.CharactersWithLocalConditions.InertiaLifting
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 open NumberField IsDedekindDomain
 noncomputable section
 namespace ArtinGaloisProofs.DescentAtP

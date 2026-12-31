@@ -4,7 +4,6 @@ import Functoriality.SmallRank.AbelianVarieties.ComplexUniformization.RiemannFor
 import Reciprocity.RegularWeight.ModuliSpaces.Uniformisation.ComplexTorusLattice
 import Reciprocity.RegularWeight.ModuliSpaces.Uniformisation.MajorantPositivity
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open NumberField Matrix Complex
@@ -77,7 +76,6 @@ end IwahoriModel.CMPointFrame
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 set_option backward.isDefEq.respectTransparency.types false
@@ -200,7 +198,6 @@ theorem IwahoriModel.cmPt (hs : IwahoriModel.UniformisationSurjective) (un0 : _r
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open NumberField Matrix CategoryTheory AlgebraicGeometry Complex

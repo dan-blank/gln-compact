@@ -4,7 +4,6 @@ import ArtinConjecture.AllFields.EveryField.Analysis.TestComplex.Existence
 import ArtinConjecture.AllFields.EveryField.Analysis.MatrixCoefficients.BoundedChains.Koszul
 
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 open scoped Classical Polynomial

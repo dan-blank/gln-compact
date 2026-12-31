@@ -2,7 +2,6 @@ import Results.Clauses.AutomorphicForms.AbstractNumberField.Statement
 import Results.Clauses.NumberFields.ReciprocityModels.AdicDefs
 import Results.Clauses.AutomorphicForms.IsobaricReciprocity.Statement
 
-set_option autoImplicit false
 
 open NumberField Filter
 

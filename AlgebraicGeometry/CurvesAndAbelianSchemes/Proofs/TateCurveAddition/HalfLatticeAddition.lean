@@ -2,7 +2,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.TateCurve.Symmetric
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.TateCurveAddition.SeriesIdentitiesPart01
 namespace FermatProofs.TateHalfLatticeAddition
 
-set_option linter.unusedSectionVars false
 
 open scoped NNReal
 p2m_open "TateCurve FermatProofs.TateHalfLatticeAddition.TateCurve FLT.DivisorConvolution FLT.DivisorConvolution.BesgeCertificateIdentityProof Finset"
@@ -68,7 +67,6 @@ lemma addX_sub_addX_negY_mul_sq {F : Type*} [Field F] {W : WeierstrassCurve F} [
 
 end WeierstrassCurve.Affine
 
-set_option linter.unusedSectionVars false
 
 p2m_open "WeierstrassCurve.Affine FermatProofs.TateHalfLatticeAddition.WeierstrassCurve.Affine"
 
@@ -100,7 +98,6 @@ lemma point_inv_eq_neg (hq0 : q ≠ 0) (hq : ‖q‖₊ < 1) (hu0 : u ≠ 0) (hu
 
 end TateCurve
 
-set_option linter.unusedSectionVars false
 
 p2m_open "WeierstrassCurve.Affine FermatProofs.TateHalfLatticeAddition.WeierstrassCurve.Affine"
 
@@ -114,7 +111,6 @@ variable {q u v w ζ : K} {p : ℕ}
 
 end TateCurve
 
-set_option linter.unusedSectionVars false
 
 p2m_open "WeierstrassCurve.Affine FermatProofs.TateHalfLatticeAddition.WeierstrassCurve.Affine"
 
@@ -268,7 +264,6 @@ lemma pointX_ne_of_norm_ne (hq0 : q ≠ 0) (hq : ‖q‖ < 1) {a b : K} (ha0 : a
   · exact hne (by rw [h])
   · exact hprod (by rw [h, norm_one])
 
-section TwoTorsionCase
 
 theorem diff_identity_of_sq_eq_zpow (hq0 : q ≠ 0) (hq : ‖q‖ < 1)
     (hp : AddParams q u v) {k : ℤ} (hk : u ^ 2 = q ^ k) :
@@ -511,7 +506,6 @@ theorem symAdd_sum_of_offLocus_of_sq_eq_zpow (hq0 : q ≠ 0) (hq : ‖q‖ < 1)
       rw [hXcollapse, hpt.1]
       linear_combination hsumGoal - ((pointX q u - pointX q v) ^ 2) * hAeqB
 
-end TwoTorsionCase
 
 variable (q τ) in
 
@@ -682,7 +676,6 @@ lemma exists_sqrt_of_isAlgClosed [IsAlgClosed K] (q : K) : ∃ τ : K, τ ^ 2 = 
 
 end TateCurve
 
-set_option linter.unusedSectionVars false
 
 p2m_open "WeierstrassCurve.Affine FermatProofs.TateHalfLatticeAddition.WeierstrassCurve.Affine"
 

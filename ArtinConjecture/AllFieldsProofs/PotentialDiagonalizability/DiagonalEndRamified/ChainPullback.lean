@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.RankInduction.PotentialDiagonalizability.DiagonalEnds.SubdivisionDefs
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.RamifiedFibreCount
 open PadicHodge ArtinAllFieldsProofs.PotentialDiagonalisability

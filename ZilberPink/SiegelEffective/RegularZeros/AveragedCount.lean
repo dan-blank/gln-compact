@@ -2,7 +2,6 @@ import Mathlib
 import ZilberPink.SiegelEffective.RegularZeros.Rolle
 import ZilberPink.SiegelEffective.RegularZeros.AveragedCountBase
 
-set_option autoImplicit false
 
 namespace SiegelEffective.AV
 

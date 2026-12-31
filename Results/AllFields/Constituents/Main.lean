@@ -1,6 +1,5 @@
 import Results.AllFields.Constituents.Defs
 
-set_option autoImplicit false
 
 open NumberField AlgebraicGeometry CategoryTheory
 

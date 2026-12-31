@@ -2,7 +2,6 @@ import Results.AllFields.Constituents.Defs
 import Results.AllFields.Constituents.JordanHolderFactors
 import Results.Clauses.AutomorphicForms.IsobaricReciprocity.SemisimpleDecomposition
 
-set_option autoImplicit false
 
 open scoped Classical
 

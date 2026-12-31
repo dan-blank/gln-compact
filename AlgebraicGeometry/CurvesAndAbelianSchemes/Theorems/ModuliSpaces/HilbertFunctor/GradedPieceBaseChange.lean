@@ -1,10 +1,8 @@
 import ForMathlib.Compatibility.Declarations
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.HilbertFunctor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_HilbertFunctor_exists_linearEquiv_baseChange_piece_map
 
-set_option autoImplicit false
 
 open MvPolynomial AlgebraicGeometry.HilbertFunctor
 open scoped TensorProduct
@@ -311,10 +309,8 @@ theorem solution
     ⟨HilbPieceBC.equiv I d hI, fun p hp => HilbPieceBC.equiv_tmul_mk I d hI p hp⟩⟩
 end S_AlgebraicGeometry_HilbertFunctor_exists_linearEquiv_baseChange_piece_map
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open MvPolynomial AlgebraicGeometry.HilbertFunctor
 open scoped TensorProduct

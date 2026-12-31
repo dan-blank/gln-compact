@@ -3,7 +3,6 @@ import Functoriality.SmallRank.ModuliSpaces.PELDatum.Statements
 import Functoriality.SmallRank.ModuliSpaces.ComplexUniformisation.ComplexStructure
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.unusedSectionVars false
 open NumberField Matrix Complex Multiplicative IsDedekindDomain CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup
 noncomputable section
 namespace MiddleDegreeVanishing
@@ -112,7 +111,6 @@ end MiddleDegreeVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField Matrix Complex
 noncomputable section
 namespace MiddleDegreeVanishing
@@ -216,11 +214,9 @@ end UniformisationExists₃
 end MiddleDegreeVanishing
 end
 end
-section
 noncomputable section
 namespace MiddleDegreeVanishing
 theorem uniformisationExists_of_landherr (land : LandherrRankFour) (un0 : _root_.UnitaryShimuraModels.DifferentialInducesHom) (un : UnitarySimilitudeShimura.AbelianUniformisation) (ent : MiddleDegreeVanishing.SG.Entry) : MiddleDegreeVanishing.UniformisationExists₃ :=
   UniformisationExists₃.uniformisationExists_of_steps land (UniformisationExists₃.pointAnalyticDataExists_of un0 un ent) UniformisationExists₃.riemannFormIsTraceForm_holds₂ UniformisationExists₃.levelStructureIsSimilitude_holds UniformisationExists₃.realIsomorphismExtension_holds UniformisationExists₃.kottwitzRiemannSignature_holds
 end MiddleDegreeVanishing
-end
 end

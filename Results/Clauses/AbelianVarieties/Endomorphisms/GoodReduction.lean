@@ -1,6 +1,5 @@
 import Results.Clauses.AbelianVarieties.Endomorphisms.GoodReductionLemmas
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AbelianCuspForms

@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.PadicGroups.WhittakerAverage.LeftEquivariance
 import ArtinConjecture.GaloisFields.TraceFormula.LocalComparison.InertGroup
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open MeasureTheory Topology Filter
 noncomputable section
 namespace ArtinGaloisProofs.InertKernelAdjoint

@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.HomologicalAlgebra.UnipotentRadicalCohomology.ResolutionStatements
 set_option autoImplicit false
-set_option linter.unusedVariables false
 set_option maxHeartbeats 800000
 noncomputable section
 namespace ArtinAllFieldsLemmas.PolynomialResolutionData

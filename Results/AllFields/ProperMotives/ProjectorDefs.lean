@@ -1,6 +1,5 @@
 import Reciprocity.AllWeights.EtaleCohomology.WeightMonodromy.CohomologyStatements
 
-set_option autoImplicit false
 
 noncomputable section
 

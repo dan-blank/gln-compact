@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.AutomorphicForms.SliceSquareIntegrability.UnipotentApproximation
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NumberField.AdelicBox
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField MeasureTheory
 noncomputable section
 namespace ArtinGaloisProofs.SliceL2Bound

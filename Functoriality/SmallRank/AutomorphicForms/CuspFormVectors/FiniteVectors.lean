@@ -8,7 +8,6 @@ import Functoriality.SmallRank.Assembly.CuspForms.FunctionsAndRepresentations
 section
 open NumberField IsDedekindDomain Matrix Topology
 open scoped ComplexConjugate
-set_option linter.unusedVariables false
 noncomputable section
 namespace RamanujanSelberg
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk
@@ -90,7 +89,6 @@ section
 open NumberField IsDedekindDomain Filter
 open NumberField.InfinitePlace NumberField.InfinitePlace.Completion
 open scoped Classical ComplexConjugate
-set_option linter.unusedVariables false
 noncomputable section
 namespace RamanujanSelberg
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk

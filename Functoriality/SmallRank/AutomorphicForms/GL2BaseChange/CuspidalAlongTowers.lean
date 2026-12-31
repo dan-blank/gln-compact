@@ -39,8 +39,6 @@ import Functoriality.SmallRank.AutomorphicForms.SolubleTransfers.CyclicPatching
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.E.TowerPatching
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk WBC
@@ -163,8 +161,6 @@ end
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.E.TowerPatching
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk WBC
@@ -261,8 +257,6 @@ end
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.E.TowerPatching
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk WBC
@@ -483,7 +477,6 @@ end
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.E.GL2BaseChangeComposition
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk WBC
@@ -559,7 +552,6 @@ end
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.E.GL2BaseChangeComposition
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk WBC
@@ -624,9 +616,6 @@ end
 section
 open NumberField IsDedekindDomain Filter Topology
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace CyclicBaseChange.E.PrescribedDecompositionChoice
@@ -688,9 +677,6 @@ end
 section
 open NumberField IsDedekindDomain Filter Topology
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace CyclicBaseChange.E.PrescribedDecompositionChoice
@@ -783,9 +769,6 @@ end
 section
 open NumberField IsDedekindDomain Filter Topology
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace CyclicBaseChange.E.PrescribedDecompositionChoice
@@ -911,11 +894,9 @@ theorem fld : PrescribedDecompositionFields := by
 end CyclicBaseChange.E.PrescribedDecompositionChoice
 end
 end
-section
 namespace CyclicBaseChange.E
 theorem fld : PrescribedDecompositionFields := PrescribedDecompositionChoice.fld
 end CyclicBaseChange.E
-end
 section
 open NumberField
 namespace CyclicBaseChange.E
@@ -927,8 +908,6 @@ end
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.style.haveILetI false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace CyclicBaseChange.E.GL2BaseChangeComposition
@@ -951,9 +930,7 @@ variable {k K : Fld} [NumberField k] [NumberField K]
 end CyclicBaseChange.E.GL2BaseChangeComposition
 end
 end
-section
 namespace CyclicBaseChange.E
 theorem chr : CharacterBaseChange₂ := GL2BaseChangeComposition.characterBaseChange_holds
 theorem fam (f : PrescribedDecompositionFields) (t : TowerTranslation) (d : BaseChangeDichotomy) (c : BaseChangeToSplittingField) : BaseChangeFamilyExists := GL2BaseChangeComposition.baseChangeFamilyExists_of_dichotomy f t d c
 end CyclicBaseChange.E
-end

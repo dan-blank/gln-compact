@@ -2,7 +2,6 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Not
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Towers.GaussFields.GaussPointClasses
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Towers.ClassChains.Decomposition
 
-section
 namespace AbsoluteGrothendieck.CrossedProductExtension.LevelTower.Nl
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SenOperatorDepthTwo.Top AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.CrossedProductExtension.L0
   AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers Filter Topology Matrix
@@ -99,9 +98,7 @@ theorem levelMatrix_succ_iota₂ (l : ℕ) {e : GroupCrossedProduct A} (he : e �
 
 end
 end AbsoluteGrothendieck.CrossedProductExtension.LevelTower.Nl
-end
 
-section
 namespace AbsoluteGrothendieck.CrossedProductExtension.LevelTower.Nl
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SenOperatorDepthTwo.Top AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.CrossedProductExtension.L0
   AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers Filter Topology Matrix
@@ -239,4 +236,3 @@ theorem levelMatricesCocycle_of_In (hI : In p) : LevelMatricesCocycle p := by
 
 end
 end AbsoluteGrothendieck.CrossedProductExtension.LevelTower.Nl
-end

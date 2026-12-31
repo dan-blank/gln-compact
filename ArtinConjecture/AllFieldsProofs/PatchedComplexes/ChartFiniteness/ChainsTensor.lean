@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EveryField.PatchedComplexes.InducedModules
 import ArtinConjecture.AllFieldsProofs.Finiteness.ChainsTensor.Basic
 import ArtinConjecture.AllFieldsProofs.Finiteness.ChainsBaseChange.Main
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 

@@ -1,7 +1,6 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Notation
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.CappedGroups.BranchPointRepresentatives
 
-section
 namespace AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.LA
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.FunctionFieldAdelesRiemannRoch AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.GA
 noncomputable section
@@ -142,9 +141,7 @@ theorem sum_exponent_over_cusp_eq_index_mul (hC : Cus_Cut p) (hD : HomomorphismF
 
 end
 end AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.LA
-end
 
-section
 namespace AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.LA
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.FunctionFieldAdelesRiemannRoch AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.GA
 noncomputable section
@@ -319,4 +316,3 @@ theorem lam_main (hG : GaloisTheoryStatement p) (hD : HomomorphismFormsExist p) 
 
 end
 end AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.LA
-end

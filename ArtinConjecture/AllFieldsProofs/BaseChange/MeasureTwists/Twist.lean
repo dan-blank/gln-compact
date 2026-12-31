@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.BaseChange.ConicCount.Defs
 import ArtinConjecture.AllFields.Monodromy.InitialPointLemmas
 import ArtinConjecture.AllFields.Monodromy.Lemmas
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.LargeLevelJetDerivation
 open ArtinAllFields ArtinAllFields.BaseChange₃ ArtinSoluble Iwasawa Fld IsLocalRing

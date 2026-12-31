@@ -151,7 +151,6 @@ theorem twF_holds : TwF := by
 end DeRhamReciprocity.N.InducedRepProperties
 end
 end
-section
 
 namespace DeRhamReciprocity.N
 
@@ -160,8 +159,6 @@ theorem weightsSymmetricTwistProductHyp_holds : WeightsSymmetricTwistProduct :=
     InducedRepProperties.twist_potCrystalline_holds InducedRepProperties.twI_holds InducedRepProperties.twF_holds InducedRepProperties.uniformizerNormProd_holds
 
 end DeRhamReciprocity.N
-end
-section
 
 namespace DeRhamReciprocity.N
 
@@ -171,4 +168,3 @@ theorem inducedRepProperties_holds : InducedRepresentationProperties₂ :=
 
 end DeRhamReciprocity.N
 
-end

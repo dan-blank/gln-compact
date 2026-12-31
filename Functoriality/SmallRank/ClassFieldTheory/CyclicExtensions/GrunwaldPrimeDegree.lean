@@ -132,8 +132,6 @@ end
 section
 open NumberField IsDedekindDomain
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace AutomorphicTensorProduct
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory AutomorphicRepresentationsGL
@@ -228,8 +226,6 @@ end
 section
 open NumberField IsDedekindDomain
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace AutomorphicTensorProduct
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory AutomorphicRepresentationsGL
@@ -339,8 +335,6 @@ end
 section
 open NumberField IsDedekindDomain
 open scoped Classical Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace AutomorphicTensorProduct
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory AutomorphicRepresentationsGL
@@ -412,7 +406,6 @@ end
 section
 open NumberField IsDedekindDomain
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicTensorProduct
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory AutomorphicRepresentationsGL
@@ -431,7 +424,6 @@ end
 section
 open NumberField IsDedekindDomain
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicTensorProduct
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory AutomorphicRepresentationsGL
@@ -492,7 +484,6 @@ end
 section
 open NumberField IsDedekindDomain
 open scoped Classical Pointwise
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicTensorProduct.GrunwaldSplitAuxiliaryPlaces
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory
@@ -600,7 +591,6 @@ end
 section
 open NumberField IsDedekindDomain
 open scoped Classical Pointwise
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicTensorProduct.GrunwaldSplitAuxiliaryPlaces
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory AutomorphicRepresentationsGL
@@ -694,7 +684,6 @@ end
 section
 open NumberField IsDedekindDomain
 open scoped Classical Pointwise
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicTensorProduct.GrunwaldSplitAuxiliaryPlaces
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory WeilDeligneTheory.A AutomorphicRepresentationsGL
@@ -763,7 +752,6 @@ end
 section
 open NumberField IsDedekindDomain
 open scoped Classical Pointwise
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicTensorProduct.GrunwaldSplitAuxiliaryPlaces
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory WeilDeligneTheory.A AutomorphicRepresentationsGL
@@ -836,7 +824,6 @@ end
 section
 open NumberField IsDedekindDomain Filter Topology
 open scoped Classical Pointwise
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicTensorProduct.GrunwaldSplitAuxiliaryPlaces
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory WeilDeligneTheory.A AutomorphicRepresentationsGL
@@ -958,7 +945,6 @@ end
 section
 open NumberField IsDedekindDomain
 open scoped Classical Pointwise
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicTensorProduct.GrunwaldSplitAuxiliaryPlaces
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory WeilDeligneTheory.A AutomorphicRepresentationsGL
@@ -1033,7 +1019,6 @@ end
 section
 open NumberField IsDedekindDomain Filter Topology
 open scoped Classical Pointwise
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 800000
 noncomputable section
 namespace AutomorphicTensorProduct

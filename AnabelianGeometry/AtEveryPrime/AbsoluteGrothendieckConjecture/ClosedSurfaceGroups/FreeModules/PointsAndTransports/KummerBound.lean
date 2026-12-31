@@ -3,7 +3,6 @@ import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.ClosedSurfa
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.ClosedSurfaceGroups.FreeModules.Notation
 
 
-section
 
 namespace AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.PointsSpecialisationsForms.X2
 open AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.L0 AbsoluteGrothendieck.GaussFields.HyodoTheorem Polynomial
@@ -72,4 +71,3 @@ end
 
 end AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.PointsSpecialisationsForms.X2
 
-end

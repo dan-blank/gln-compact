@@ -1,5 +1,4 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.GradedRings.HomogeneousPrimeAvoidance
-section
 namespace FermatProofs.S_AlgebraicGeometry_exists_isAffineOpen_forall_mem_of_isAffineHom_proj
 
 universe u v
@@ -71,7 +70,6 @@ theorem solution
     fun x hx => hmem _ (Finset.mem_image_of_mem _ hx)⟩
 end S_AlgebraicGeometry_exists_isAffineOpen_forall_mem_of_isAffineHom_proj
 end FermatProofs
-end
 section
 
 universe u v

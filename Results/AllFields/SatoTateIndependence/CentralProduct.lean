@@ -1,7 +1,6 @@
 import Results.AllFields.SatoTateIndependence.Steps
 import Results.AllFields.SatoTateIndependence.SurjectivePullback
 
-set_option autoImplicit false
 
 noncomputable section
 

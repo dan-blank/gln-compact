@@ -12,7 +12,6 @@ set_option backward.isDefEq.respectTransparency false
 open scoped NumberField Matrix Classical
 open NumberField Filter CategoryTheory
 open ArithmeticGroupCohomology (Level GLa localToAdelicGL localComponentGL prodGL dbl)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinGaloisProofs.WeightModelMaximalCompact
 open ArtinGalois.Fam ArtinGalois.CohomologicalHeckeSystems ArtinGalois.Aut ArtinGalois.CuspidalCohomologyInputs ArtinGalois.HarmonicCochainModel ArtinGaloisProofs.c1

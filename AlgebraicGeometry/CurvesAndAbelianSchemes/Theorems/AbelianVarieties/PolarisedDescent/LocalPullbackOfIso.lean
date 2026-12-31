@@ -1,11 +1,9 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisedAbelianScheme
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Ideals.FiniteBasicOpenCover
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ModulePullback.CompLocalSection
-section
 
 namespace FermatProofs.S_AlgebraicGeometry_PolarisedAbelianScheme_exists_cover_isPullback_of_isPullback_of_iso
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 
@@ -86,11 +84,9 @@ theorem solution
       (Scheme.Modules.pullbackComp k ((v.f ⁻¹ᵁ U j).ι ≫ e.hom)).app w.pol ≪≫ polIso
 end S_AlgebraicGeometry_PolarisedAbelianScheme_exists_cover_isPullback_of_isPullback_of_iso
 end FermatProofs
-end
 section
 attribute [-simp] AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_zero AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_sub AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_add
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 

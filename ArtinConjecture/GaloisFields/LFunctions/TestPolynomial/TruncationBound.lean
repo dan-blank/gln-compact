@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.LFunctions.TestPolynomial.Majorant
 import ForMathlib.Compatibility.MemLp
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open Filter MeasureTheory
 open scoped Classical
 noncomputable section

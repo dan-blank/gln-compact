@@ -1,6 +1,5 @@
 import ZilberPink.Siegel.ThetaNullArithmetic.Valuation.Part02
 
-set_option autoImplicit false
 
 noncomputable section
 namespace SiegelZilberPink.ThetaNullArithmetic

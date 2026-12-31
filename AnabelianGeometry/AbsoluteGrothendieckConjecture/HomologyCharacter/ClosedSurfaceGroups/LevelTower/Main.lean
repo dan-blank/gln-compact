@@ -179,7 +179,6 @@ namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheo
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.X.CompleteCurveLocalTheorem.LevelTower.TowerIndexBound
 
 
-section
 
 namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.X.CompleteCurveLocalTheorem.LevelTower
 variable {p : ℕ} [Fact p.Prime]
@@ -217,4 +216,3 @@ theorem towerFieldIsUnionOfCurveFields_holds₆ (hI : In p) : TowerFieldIsUnionO
   LevelTowerGeneration.t2_T2 hI (limitPointProperties_holds₅ hI) (towerStabiliserGroup_holds₆ hI)
 
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.X.CompleteCurveLocalTheorem.LevelTower
-end

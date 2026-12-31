@@ -2,7 +2,6 @@ import AnabelianGeometry.ReciprocityLaw.SurfaceGroupCuts.CuspExponentMultiplier
 import AnabelianGeometry.ReciprocityLaw.UnrestrictedRamification.HodgeTateRepresentations
 import AnabelianGeometry.ReciprocityLaw.HodgeTateWeights.FillingExists
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Cuts

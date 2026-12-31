@@ -88,7 +88,6 @@ section
 open scoped Matrix Pointwise Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField Polynomial
 open TotallyRealModularity (pl)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields.DualFrobeniusEigenvalues
 
@@ -200,7 +199,6 @@ end
 section
 open scoped Matrix Pointwise Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields.DualFrobeniusEigenvalues
 

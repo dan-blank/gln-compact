@@ -2,7 +2,6 @@ import GaussianModel.ArthurParameters.Ramified.CouplingGaps
 import GaussianModel.ArthurParameters.Ramified.TemperedCoupling
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArthurParameters.Ramified
 open Cartan Chevalley NumberField Filter Module

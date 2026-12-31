@@ -5,7 +5,6 @@ import ArtinConjecture.AllFields.Complexes.ZetaOperator.ResidueFormula.LatticeCo
 import ArtinConjecture.AllFields.Complexes.ZetaOperator.AmalgamCycle.SlantProduct
 import ArtinConjecture.AllFields.Complexes.OrdinaryChains.Basic
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped Classical
 namespace ArtinAllFields.Zeta.ResidueFormula
 open Matrix Ch ArtinAllFields.Cx Lc AmalgamFibre Edge

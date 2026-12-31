@@ -7,7 +7,6 @@ import Functoriality.SmallRank.AutomorphicForms.SatakeForm.UnramifiedParameters
 import Functoriality.SmallRank.AutomorphicForms.Temperedness.GlobalConverse
 import Functoriality.SmallRank.PadicGroups.JacquetExponents.Converse
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Matrix MeasureTheory

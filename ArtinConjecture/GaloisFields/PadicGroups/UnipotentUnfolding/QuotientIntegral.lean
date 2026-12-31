@@ -5,7 +5,6 @@ open scoped ENNReal NNReal
 noncomputable section
 namespace ArtinGaloisProofs.z6swap
 open SymplecticTransfer AdelicSymplecticBasics WhittakerFunctionals LocalCorrespondence LocalCorrespondence.LF ArtinGaloisProofs.SupercuspidalFixedPlace
-set_option linter.unusedSectionVars false
 variable {x : LocalCorrespondence.LF} {n : ℕ}
 
 def Lam (x : LocalCorrespondence.LF) (n : ℕ) (φ : GL (Fin n) x.K → ℝ≥0∞) : ℝ≥0∞ := ∑' a, ENNReal.ofReal (δnh x.v a ^ 2)⁻¹ *

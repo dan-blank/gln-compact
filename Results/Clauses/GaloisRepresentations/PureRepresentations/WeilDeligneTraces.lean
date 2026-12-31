@@ -4,7 +4,6 @@ import Reciprocity.AllWeights.PadicHodgeTheory.LocalGlobalCompatibility.FormPara
 import Reciprocity.AllWeights.PadicHodgeTheory.LocalGlobalCompatibility.TateTwist
 import Reciprocity.FontaineMazur.Automorphy.CMFields.FinitePlaces.Pure
 
-set_option autoImplicit false
 
 open Matrix ReciprocityAllWeights.EtaleCohomologyOfVarieties.Extension
 

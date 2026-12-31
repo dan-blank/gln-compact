@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.Descent.Converse.BaseChange
 import AnabelianGeometry.ProPReciprocityLaw.Descent.Converse.Specialization
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP
 open Descent Descent.Converse

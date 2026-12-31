@@ -980,7 +980,6 @@ open CategoryTheory Limits AlgebraicGeometry Opposite EtaleCohomologyTheory Topo
 open scoped unitInterval OnePoint
 noncomputable section
 namespace UniformisedCohomology
-set_option linter.unusedSectionVars false
 variable {D H : Type} [TopologicalSpace D] [Group H] [TopologicalSpace H] [IsTopologicalGroup H] [MulAction H D]
   [ContinuousSMul H D]
 namespace OnePointHomotopy

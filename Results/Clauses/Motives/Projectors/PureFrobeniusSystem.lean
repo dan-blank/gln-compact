@@ -6,7 +6,6 @@ import Results.Clauses.LFunctions.Varieties.EulerFactors
 import Results.Clauses.LFunctions.DualFunctionalEquation.WeightMonodromy
 import Results.Clauses.AutomorphicForms.IsobaricReciprocity.Statement
 
-set_option autoImplicit false
 
 noncomputable section
 

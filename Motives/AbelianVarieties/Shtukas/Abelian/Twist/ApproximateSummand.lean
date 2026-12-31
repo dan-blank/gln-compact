@@ -7,7 +7,6 @@ namespace ShtukaTheory.Abelian.Twist
 open Matrix Polynomial Filter Gauge IsLocalRing
 open scoped Matrix.Norms.Elementwise
 
-set_option linter.unusedSectionVars false
 
 variable {ι κ δ K L E : Type} [Fintype ι] [Fintype κ] [Fintype δ] [DecidableEq ι] [DecidableEq κ] [DecidableEq δ]
   [NormedField K] [NormedField L] [NormedAlgebra K L] [Ring E] [Algebra K E] [FiniteDimensional K E] {G : Gauge}

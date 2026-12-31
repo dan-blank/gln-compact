@@ -2,7 +2,6 @@ import Results.AllFields.NonSemisimple.Steps
 import Results.AllFields.Constituents.ZelevinskyOrderRealExponents
 import Functoriality.SmallRank.AutomorphicForms.RankOne.Lemmas
 
-set_option autoImplicit false
 
 namespace SectionsAndComplements.Close.Gs
 open SymmetricPowerDeduction.Loc (sup parameterDim)

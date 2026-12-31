@@ -256,9 +256,7 @@ end JordanTypeOverP
 end DeRhamReciprocity.DeRhamPotentialAutomorphy
 end
 end
-section
 
-end
 section
 
 open scoped Matrix Pointwise Classical

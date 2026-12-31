@@ -12,7 +12,6 @@ import Functoriality.SmallRank.LFunctions.TateThesis.ComplexPrincipalSeries
 import Functoriality.SmallRank.LFunctions.SolubleConverseTheorem.ComplexPlaces
 import Functoriality.SmallRank.LFunctions.SolubleConverseTheorem.TateMethod
 import Functoriality.SmallRank.LFunctions.SolubleConverseTheorem.TotallyComplexSums
-section
 namespace SolubleTowers.N
 open SolubleTowers.M SolubleTowers.Cv UnitaryConverseTheorem.SolubleBaseChangeInduction
 theorem converse_auxiliary_statement_holds : TpS := tpS fieldX tpInf infO tU tB automorphic_induction_statement_holds bco locEx (CMBaseChange.ramanujan_almost_all_rank_le_five O.core) t4f t4i I LocalLanglandsCorrespondence.Top.localLanglands_supercuspidal
@@ -27,9 +26,6 @@ theorem conv' : Conv :=
     (converseRankTwo_of_functionalEquation I LocalLanglandsCorrespondence.Top.localLanglands_supercuspidal converseTheoremRankTwoUnitary_holds BaseChangeAndInduction.psc (cvp W X Y D) (cvD LocalLanglandsCorrespondence.Top.localLanglands_supercuspidal) (globalFunctionalEquationOfPair_holds₂ W) (monomialLocalFactor_holds LocalLanglandsCorrespondence.Top.localLanglands_supercuspidal) (supportsToSystems_of_correspondence I LocalLanglandsCorrespondence.Top.localLanglands_supercuspidal W) xH W Y twF)
 theorem conv1A (A : G1A) : ConverseTheoremRankOne := converseRankOne_of_hypotheses I LocalLanglandsCorrespondence.Top.localLanglands_supercuspidal A (cvp W X Y D) (globalFunctionalEquationOfPair_holds₂ W) W xH twF
 end SolubleTowers.N
-end
-section
 namespace SolubleTowers.N
 theorem g1A : SolubleTowers.Cv.G1A := SolubleTowers.RankOneConverseTate.trans (SolubleTowers.RankOneConverseTate.tM SolubleTowers.RankOneConverseTate.totallyComplexSumsConverge_holds (SolubleTowers.RankOneConverseTate.fEn SolubleTowers.RankOneConverseTate.eul SolubleTowers.RankOneConverseTate.fourier_rapid_decay_of_test_function) SolubleTowers.RankOneConverseTate.fourier_rapid_decay_of_test_function)
 end SolubleTowers.N
-end

@@ -3,7 +3,6 @@ set_option autoImplicit false
 open MeasureTheory
 noncomputable section
 namespace ArtinGaloisProofs.LocalAdjointness
-set_option linter.unusedSectionVars false
 
 variable {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [LocallyCompactSpace G] [T2Space G]
   [SecondCountableTopology G] [MeasurableSpace G] [BorelSpace G]

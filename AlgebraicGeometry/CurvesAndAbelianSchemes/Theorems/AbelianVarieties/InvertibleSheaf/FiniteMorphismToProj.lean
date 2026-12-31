@@ -4,10 +4,8 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.RationalPoints
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.TensorPowerMonoidal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ZeroScheme.VanishingIffSupportMonoidal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.LineBundles.CubeSectionSupportMonoidal
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Hom_exists_isClosed_irreducible_subset_fiber_of_not_quasiFiniteAt_monoidalV2
 
-set_option autoImplicit false
 
 universe u
 
@@ -117,10 +115,8 @@ theorem solution
     exact subset_closure rfl
 end S_AlgebraicGeometry_Scheme_Hom_exists_isClosed_irreducible_subset_fiber_of_not_quasiFiniteAt_monoidalV2
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 
@@ -137,7 +133,6 @@ theorem AlgebraicGeometry.Scheme.Hom.exists_isClosed_irreducible_subset_fiber_of
 end
 section
 
-set_option autoImplicit false
 
 universe u
 
@@ -152,7 +147,6 @@ theorem AlgebraicGeometry.Scheme.subset_basicOpen_or_disjoint_of_isProper_of_isI
     (Z : Set X) (hZ : IsClosed Z) (hZ' : IsIrreducible Z) (U : X.Opens) (hZU : Z ⊆ U) (g : Γ(X, U)) :
     Z ⊆ X.basicOpen g ∨ Disjoint Z (X.basicOpen g) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_Scheme_subset_basicOpen_or_disjoint_of_isProper_of_isIrreducible_monoidalV2.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_ProjPresentation_subset_support_zeroSchemeIdeal_or_disjoint_monoidalV2
 
 namespace AlgebraicGeometry p2m_export "AlgebraicGeometry" "Scheme.basicOpen_res Scheme.Modules.Hom.app_smul Surjective IsProper Proj.opensRange_awayι Scheme.Hom Scheme.Modules.Hom.comp_app Scheme.Modules.Hom Spec Scheme Proj.awayι Scheme.Modules.Hom.id_app Proj Scheme.mem_zeroLocus_iff Proj.basicOpen Scheme.Modules Scheme.Opens Scheme.Hom.mem_opensRange Scheme.Opens.ι_image_top Scheme.IdealSheafData.mem_support_iff_of_mem Scheme.Modules.map_smul Scheme.IdealSheafData Scheme.Modules.IsInvertible ProjSpace.X_mem_one ProjSpace.affineOpenCover Scheme.Modules.zeroSchemeIdeal Scheme.Modules.IsInvertible.exists_restrict_iso Scheme.subset_basicOpen_or_disjoint_of_isProper_of_isIrreducible_monoidalV2 Scheme.Modules.IsInvertible.isFrameOn_app_of_disjoint_support_zeroSchemeIdeal_monoidalV2 Scheme.Modules.IsInvertible.coeffIdeal_le_and_ideal_zeroSchemeIdeal_eq_monoidalV2" namespace Scheme p2m_export "AlgebraicGeometry.Scheme" "basicOpen_res Modules.Hom.app_smul basicOpen_of_isUnit Hom.id_app Hom Γ Modules.Hom.comp_app Modules.Hom topIso Modules.Hom.id_app affineOpenCover mem_zeroLocus_iff Hom.comp_app basicOpen Modules Opens Hom.mem_opensRange Opens.ι_image_top IdealSheafData.mem_support_iff_of_mem Modules.map_smul basicOpen_le restrict IdealSheafData" end Scheme end AlgebraicGeometry
@@ -164,7 +158,6 @@ alias AlgebraicGeometry.Scheme.Modules.IsInvertible.isFrameOn_app_of_disjoint_su
 p2m_open_scoped "AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.Scheme.Modules AlgebraicGeometry.Scheme.Modules.IsInvertible" in
 alias AlgebraicGeometry.Scheme.Modules.IsInvertible.coeffIdeal_le_and_ideal_zeroSchemeIdeal_eq := AlgebraicGeometry.Scheme.Modules.IsInvertible.coeffIdeal_le_and_ideal_zeroSchemeIdeal_eq_monoidalV2
 
-set_option autoImplicit false
 
 universe u
 
@@ -366,10 +359,8 @@ theorem solution
     exact Set.disjoint_left.mp h hz (keyA z (hZU hz) hzs)
 end S_AlgebraicGeometry_Scheme_Modules_ProjPresentation_subset_support_zeroSchemeIdeal_or_disjoint_monoidalV2
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 
@@ -387,10 +378,8 @@ theorem AlgebraicGeometry.Scheme.Modules.ProjPresentation.subset_support_zeroSch
     (hZy : Z ⊆ 𝔓.toProj.base ⁻¹' {y}) (s : 𝟙_ X.Modules ⟶ M) :
     Z ⊆ (Scheme.Modules.zeroSchemeIdeal s).support ∨ Disjoint Z (Scheme.Modules.zeroSchemeIdeal s).support := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_Scheme_Modules_ProjPresentation_subset_support_zeroSchemeIdeal_or_disjoint_monoidalV2.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_forall_mem_iff_of_subset_union_preimage_or_disjoint_monoidalV2
 
-set_option autoImplicit false
 
 universe u
 
@@ -593,10 +582,8 @@ theorem solution
   AlgebraicGeometry.Scheme.TranslateCore.main D hD hD' Z hZ hZ' h z z' hz hz' d
 end S_AlgebraicGeometry_Scheme_forall_mem_iff_of_subset_union_preimage_or_disjoint_monoidalV2
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 
@@ -622,7 +609,6 @@ theorem AlgebraicGeometry.Scheme.forall_mem_iff_of_subset_union_preimage_or_disj
     (d : Over.mk (𝟙 (Spec (CommRingCat.of k))) ⟶ Over.mk t) :
     d.left.base (IsLocalRing.closedPoint k) ∈ D ↔ (d * (z⁻¹ * z')).left.base (IsLocalRing.closedPoint k) ∈ D := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_Scheme_forall_mem_iff_of_subset_union_preimage_or_disjoint_monoidalV2.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_ProjPresentation_isFinite_toProj_of_finite_setOf_forall_pullbackSection_eq_zero_iff_monoidalV2
 attribute [-instance] PresheafOfModules.PullbackMonoidal.pullback_monoidal PresheafOfModules.PullbackMonoidal.isIso_δ PresheafOfModules.pushforward_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_η PresheafOfModules.free_monoidal PresheafOfModules.restrictScalars_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_pullback_oplax_tensorator PresheafOfModules.pullback_oplaxMonoidal PresheafOfModules.PullbackMonoidal.instPreservesColimitsOfSizeCompOppositeCommRingCatRingCatForget₂RingHomCarrierCarrierPb PresheafOfModules.pullback_monoidal' AlgebraicGeometry.Scheme.Modules.preservesBinaryProducts_opensMap AlgebraicGeometry.Scheme.Modules.pullback_monoidal AlgebraicGeometry.Scheme.Modules.sheafify_isLocalization' AlgebraicGeometry.Scheme.Modules.preservesTerminal_opensMap AlgebraicGeometry.Scheme.Modules.pullback₀_monoidal AlgebraicGeometry.Scheme.Modules.preservesFiniteProducts_opensMap AlgebraicGeometry.Scheme.Modules.instLiftingPresheafOfModulesSheafifyPresheafWOpensCarrierCarrierCommRingCatGrothendieckTopologyObjFunctorOppositeIsSheafSheafCompPullback₀Pullback
 attribute [-simp] PresheafOfModules.freeεIso_hom_app PresheafOfModules.freeμIso_hom_app AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_zero AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_sub AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_add
@@ -651,7 +637,6 @@ namespace AlgebraicGeometry p2m_export "AlgebraicGeometry" "IsProper Scheme.Modu
 p2m_open_scoped "AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.Scheme.Modules" in
 alias AlgebraicGeometry.Scheme.Modules.exists_hom_tensorPow_three_support_zeroSchemeIdeal_eq := AlgebraicGeometry.Scheme.Modules.exists_hom_tensorPow_three_support_zeroSchemeIdeal_eq_monoidalV2
 
-set_option autoImplicit false
 
 universe u
 
@@ -777,12 +762,10 @@ theorem solution
   exact hZne (eq_singleton_of_finite_inter_closedPoints hZc hZi hZfin hxZ hxc)
 end S_AlgebraicGeometry_Scheme_Modules_ProjPresentation_isFinite_toProj_of_finite_setOf_forall_pullbackSection_eq_zero_iff_monoidalV2
 end FermatProofs
-end
 section
 attribute [-instance] PresheafOfModules.PullbackMonoidal.pullback_monoidal PresheafOfModules.PullbackMonoidal.isIso_δ PresheafOfModules.pushforward_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_η PresheafOfModules.free_monoidal PresheafOfModules.restrictScalars_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_pullback_oplax_tensorator PresheafOfModules.pullback_oplaxMonoidal PresheafOfModules.PullbackMonoidal.instPreservesColimitsOfSizeCompOppositeCommRingCatRingCatForget₂RingHomCarrierCarrierPb PresheafOfModules.pullback_monoidal' AlgebraicGeometry.Scheme.Modules.preservesBinaryProducts_opensMap AlgebraicGeometry.Scheme.Modules.pullback_monoidal AlgebraicGeometry.Scheme.Modules.sheafify_isLocalization' AlgebraicGeometry.Scheme.Modules.preservesTerminal_opensMap AlgebraicGeometry.Scheme.Modules.pullback₀_monoidal AlgebraicGeometry.Scheme.Modules.preservesFiniteProducts_opensMap AlgebraicGeometry.Scheme.Modules.instLiftingPresheafOfModulesSheafifyPresheafWOpensCarrierCarrierCommRingCatGrothendieckTopologyObjFunctorOppositeIsSheafSheafCompPullback₀Pullback
 attribute [-simp] PresheafOfModules.freeεIso_hom_app PresheafOfModules.freeμIso_hom_app AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_zero AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_sub AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_add
 
-set_option autoImplicit false
 
 universe u
 

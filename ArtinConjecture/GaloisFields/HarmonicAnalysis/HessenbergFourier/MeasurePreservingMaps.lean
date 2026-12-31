@@ -3,7 +3,6 @@ import ForMathlib.Compatibility.Lemmas
 import Mathlib.MeasureTheory.Group.Prod
 import Mathlib.MeasureTheory.Group.Pointwise
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open MeasureTheory
 open scoped Classical
 noncomputable section

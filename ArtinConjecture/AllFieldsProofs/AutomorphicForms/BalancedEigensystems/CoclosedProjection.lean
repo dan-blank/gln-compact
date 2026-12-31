@@ -5,8 +5,6 @@ open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open LocallySymmetricDeRham (complexify₂ contr ParabolicData Cusps latticeImage Repr OpenLev IsIsotypicVector)
 open LocallySymmetricDeRham.CodifferentialOrthogonal (FiniteHilbertPower QuotientL2Space rightTranslateL2 matOp mOp_apply inner_hc)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArtinAllFieldsLemmas.CoclosedProjection
 open AutomorphicCohomology

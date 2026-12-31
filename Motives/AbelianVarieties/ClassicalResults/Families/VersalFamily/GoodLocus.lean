@@ -1,7 +1,6 @@
 import Motives.AbelianVarieties.ClassicalResults.Families.VersalFamily.Statements
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.FramedPolarised.PullbackExists
 
-set_option autoImplicit false
 
 noncomputable section
 namespace AbelianMotives.ClassicalResults₂.VersalFamily

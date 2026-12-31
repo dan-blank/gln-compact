@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.RankInduction.ErasingExistence.EquationCo
 import ArtinConjecture.AllFieldsProofs.RankInduction.ErasingExistence.JacobianCriterion
 
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 namespace ArtinAllFieldsProofs.ErasingExistenceDerivation

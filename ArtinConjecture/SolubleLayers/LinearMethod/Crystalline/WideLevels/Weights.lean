@@ -5,7 +5,6 @@ import ArtinConjecture.SolubleLayers.LinearMethod.LocalClassFieldTheory
 noncomputable section
 namespace ArtinSoluble.L.Crys.WideLevels
 open Filter Topology
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [hp : Fact p.Prime] {D : Setting p} (s : D.Seed) {v : Place p}
 
 theorem κ_ge (D : Setting p) : 3 ≤ D.basic.κ := by have := Nat.le_of_dvd D.κ_pos D.dvd_κ; have := Nat.pow_le_pow_left D.seven_le 2; omega

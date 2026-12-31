@@ -9,7 +9,6 @@ open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.Multiplica
 open AbsoluteGrothendieck.L0 (Qb)
 noncomputable section
 open AbsoluteGrothendieck.ProfiniteSurfaceGroupLocal.QuotientComparison
-set_option linter.style.haveILetI false
 
 theorem exists_place_comap_eq_of_valuationSubring {k M KK Ω : Type} [Field k] [Field M] [Algebra k M] [Field KK] [Algebra k KK] [Field Ω] [Algebra M Ω]
     (j : M →ₐ[k] KK) (ι : KK →+* Ω) (h : ∀ a : M, ι (j a) = algebraMap M Ω a) {V : Place k M}

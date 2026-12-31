@@ -1,8 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Immersions.ClosedVanishingLocus
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_exists_opens_forall_range_subset_iff_eq_univ_of_forall_isOpen
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
@@ -131,10 +129,8 @@ theorem solution
   O0.main U hUopen hU
 end S_AlgebraicGeometry_Scheme_exists_opens_forall_range_subset_iff_eq_univ_of_forall_isOpen
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 
@@ -151,10 +147,8 @@ theorem AlgebraicGeometry.Scheme.exists_opens_forall_range_subset_iff_eq_univ_of
       ∀ (R : Type u) [CommRing R] (s : Spec (CommRingCat.of R) ⟶ E),
         Set.range s.base ⊆ (V : Set E) ↔ U R s = Set.univ := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_Scheme_exists_opens_forall_range_subset_iff_eq_univ_of_forall_isOpen.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_exists_isOpenImmersion_isClosedImmersion_forall_exists_comp_eq_iff_of_ideal_of_isOpen
 
-set_option autoImplicit false
 
 universe u
 
@@ -328,10 +322,8 @@ theorem solution
     exact ⟨z₄, by rw [← ez₃, ← hz₄, Category.assoc]⟩
 end S_AlgebraicGeometry_Scheme_exists_isOpenImmersion_isClosedImmersion_forall_exists_comp_eq_iff_of_ideal_of_isOpen
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

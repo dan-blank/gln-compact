@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.PatchedComplexes.Stages.Characters
 import ArtinConjecture.AllFields.Complexes.ZetaOperator.RankOneChains.Operators
 import ArtinConjecture.AllFields.Complexes.ZetaOperator.RankOneChains.LatticeCoefficients
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped Classical
 namespace ArtinAllFields.Pat.RankOne₂
 open Ch ArtinAllFields.Cx Zeta Zeta.RankOneChains Lc

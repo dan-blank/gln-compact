@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.HeckeAlgebras.OrdinaryLine.IwasawaBounds
 import ForMathlib.Compatibility.MemLp
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 400000
 open AdelicSymplecticBasics (Pl Fv)
 open SymplecticTransfer Matrix

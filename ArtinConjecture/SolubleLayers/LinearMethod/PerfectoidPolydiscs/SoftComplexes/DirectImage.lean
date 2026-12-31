@@ -3,7 +3,6 @@ import ArtinConjecture.SolubleLayers.LinearMethod.PerfectoidPolydiscs.SoftComple
 import ArtinConjecture.SolubleLayers.LinearMethod.PerfectoidPolydiscs.BerkovichSpectrum
 open Filter Topology Set
 namespace ArtinSoluble.L.BerkovichSpaces.SoftComplexes
-set_option linter.unusedSectionVars false
 variable {X Y A : Type} [TopologicalSpace X] [TopologicalSpace Y] [AddCommGroup A] {𝒞 : Cx X A} {Z U V K : Set X} {k : ℤ} {a b : A} {g : X → Y} {y : Y}
 
 variable (𝒞 Z k) in

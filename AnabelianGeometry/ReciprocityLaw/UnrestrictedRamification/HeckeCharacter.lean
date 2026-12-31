@@ -2,7 +2,6 @@ import AnabelianGeometry.ReciprocityLaw.Defs
 import AnabelianGeometry.ReciprocityLaw.UnrestrictedRamification.HeckeReciprocity
 import AnabelianGeometry.ProPGrothendieckConjecture.NumberFieldCase.CharactersAndWeights.WeightExistence
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Strong.Hecke

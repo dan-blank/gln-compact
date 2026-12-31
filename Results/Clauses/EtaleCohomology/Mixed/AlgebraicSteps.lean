@@ -1,7 +1,6 @@
 import Results.Clauses.EtaleCohomology.Mixed.Defs
 import Functoriality.SmallRank.EtaleCohomology.WeilCohomology.ExtFunctoriality
 
-set_option autoImplicit false
 
 noncomputable section
 

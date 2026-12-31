@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.Kunneth.RowProductModule
 noncomputable section
 open scoped Classical TensorProduct
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.EF.Sh.PatchedKunneth.Row
 open CategoryTheory Ch _root_.ArtinAllFields.Cx
 attribute [local instance] Dat.a Dat.m Dat.a₁ Dat.m₁ Dat.a₂ Dat.m₂

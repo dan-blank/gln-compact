@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.LinearAlgebra.Minors.MatrixMultiplicationMap
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open NumberField IsDedekindDomain MeasureTheory Matrix Filter Topology
 noncomputable section
 namespace ArtinGaloisProofs.AdelicQuotientIntegral

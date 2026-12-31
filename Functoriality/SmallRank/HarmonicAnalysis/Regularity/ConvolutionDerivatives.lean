@@ -7,9 +7,6 @@ section
 open MeasureTheory Matrix Filter Topology Set
 open LocalHarmonicAnalysis LocalHarmonicAnalysis.IntertwinerWhittakerLemmas
 open scoped Kronecker Matrix.Norms.Operator ContDiff InnerProductSpace ComplexConjugate ENNReal Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace UnitaryTraceFormula.RegularRepresentationPairing
 open UnitaryBaseChange UnitaryBaseChange.SmoothVectorEstimates TwistedTraceFormula TwistedTraceFormula.RingValuedConvolution TwistedTraceFormula.GelfandInvariantAction₂ TwistedTraceFormula.BumpSmoothing TwistedTraceFormula.NelsonBound TwistedTraceFormula.CompactAveragingDensity
@@ -162,9 +159,6 @@ section
 open MeasureTheory Matrix Filter Topology Set
 open LocalHarmonicAnalysis LocalHarmonicAnalysis.IntertwinerWhittakerLemmas
 open scoped Kronecker Matrix.Norms.Operator ContDiff InnerProductSpace ComplexConjugate ENNReal Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace UnitaryTraceFormula.RegularRepresentationPairing
 open UnitaryBaseChange UnitaryBaseChange.SmoothVectorEstimates TwistedTraceFormula TwistedTraceFormula.RingValuedConvolution TwistedTraceFormula.GelfandInvariantAction₂ TwistedTraceFormula.BumpSmoothing TwistedTraceFormula.NelsonBound TwistedTraceFormula.CompactAveragingDensity
@@ -288,8 +282,6 @@ open scoped InnerProductSpace NumberField Matrix Topology Classical Matrix.Norms
 open NumberField MeasureTheory Filter LocalHarmonicAnalysis
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (GLv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.RegularRepresentationPairing
 section pull

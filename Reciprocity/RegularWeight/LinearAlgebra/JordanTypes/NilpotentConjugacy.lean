@@ -939,7 +939,6 @@ theorem jInd_of (hU : GrothendieckUnipotentInertia) (hE : ExpRk) (hRk : RkBlk) :
 end DeRhamReciprocity.F.JordanTypeRanks
 end
 end
-section
 
 noncomputable section
 namespace DeRhamReciprocity.F.JordanTypeRanks
@@ -969,5 +968,4 @@ end NilpotentConjugacy
 theorem nilpotentConjOfRanks_holds : NilpotentConjOfRanks := fun _ _ _ X X' hX _ h => NilpotentConjugacy.conj_of_nil X X' hX h
 
 end DeRhamReciprocity.F.JordanTypeRanks
-end
 end

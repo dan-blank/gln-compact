@@ -5,7 +5,6 @@ import Results.Clauses.Motives.ChowCorrespondences.GradedGaloisOrbit
 import Results.Clauses.Motives.ChowCorrespondences.GradedCompositionOverBase
 import Results.Clauses.Motives.Chow.HomologicalMotives
 
-set_option autoImplicit false
 
 open AlgebraicGeometry CategoryTheory
 

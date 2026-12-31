@@ -1,6 +1,5 @@
 import ArtinConjecture.SolubleLayers.SelmerGroups.Cochains.ContinuousCocycles
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 open Topology Filter
 namespace ArtinAllFieldsProofs.TriangularFamilyFilling
 variable {A : Type} [CommRing A] {T : Type} [TopologicalSpace T]

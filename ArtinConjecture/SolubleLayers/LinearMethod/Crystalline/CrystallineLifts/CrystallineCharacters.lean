@@ -2,7 +2,6 @@ import ArtinConjecture.SolubleLayers.LinearMethod.Crystalline.CrystallineLifts.F
 import ArtinConjecture.SolubleLayers.LinearMethod.Crystalline.CrystallineLifts.PolarParts
 import ArtinConjecture.SolubleLayers.LinearMethod.LocalClassFieldTheory
 import Functoriality.SmallRank.PadicHodgeTheory.CharacterPeriods.GaloisFrobeniusEquation
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinSoluble.L.Crys.CrystallineLifts
 open PadicHodge (Γ Qp algClosureTensorMap σB epsL)

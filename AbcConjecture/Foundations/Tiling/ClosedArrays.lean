@@ -50,7 +50,6 @@ theorem abs_closed_le {ord : V → ℕ} {h : ℝ} (hT : HasSequentialSubprobabil
   push_cast
   rfl
 
-set_option linter.unusedVariables false in
 theorem closed_split (F : Flat) (y : V → E2) (hT : Integral T) (h0 : T ≠ 0) {Y : (∀ v, Zi v × Wo v) → ℚ}
     (hY : Integral Y) {N : ℕ} (hN : ∀ x, ∃ n : ℤ, T x - Y x = N * n) {η κ : ℝ} (hη : 0 ≤ η) (hκ : κ ∈ Set.Icc 0 1)
     (hF : Y ≠ 0 → F.val (at' Y y) ≤ F.val (at' T y) - η) (m R : ℕ) :

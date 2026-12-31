@@ -150,5 +150,3 @@ theorem infChar_baseChange_and_induction (LG : GammaComparisonOverExtensions) (g
 end BaseChangeAndInduction
 end
 end
-section
-end

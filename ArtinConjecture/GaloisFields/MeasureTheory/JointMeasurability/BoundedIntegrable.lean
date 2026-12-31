@@ -4,7 +4,6 @@ import ArtinConjecture.GaloisFields.LFunctions.AsaiGrowth.QuotientForm
 import ArtinConjecture.GaloisFields.Adeles.Conjugation.FixedPointIsomorphism
 import ArtinConjecture.GaloisFields.TraceFormula.KernelUnfolding.Assembly
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField MeasureTheory
 open scoped Classical ComplexConjugate Pointwise
 noncomputable section

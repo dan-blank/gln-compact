@@ -1,7 +1,6 @@
 import AnabelianGeometry.PadicSection.Index.TameCharacters
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.SteinbergSymbols.CupProductNonvanishing.HilbertNinety
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.PadicSection.Index

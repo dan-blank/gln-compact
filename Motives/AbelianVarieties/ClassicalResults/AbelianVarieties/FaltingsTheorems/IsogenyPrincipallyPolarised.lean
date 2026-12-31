@@ -2,7 +2,6 @@ import Motives.AbelianVarieties.ClassicalResults.AbelianVarieties.PeriodTheorem.
 import Motives.AbelianVarieties.ClassicalResults.Motives.HalfTwist.RiemannFormExistence
 import Motives.AbelianVarieties.ClassicalResults.Families.WeilPairing.AdicSymplecticBasis
 
-set_option autoImplicit false
 
 noncomputable section
 namespace AbelianMotives.ClassicalResults₂.FaltingsTheorems

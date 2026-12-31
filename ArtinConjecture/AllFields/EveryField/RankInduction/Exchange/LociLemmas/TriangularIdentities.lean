@@ -5,7 +5,6 @@ noncomputable section
 open scoped Classical
 namespace ArtinAllFields.EF.RankInduction₂.LociLemmas
 open ArtinSoluble ArtinSoluble.CA Gal Filter IsLocalRing Ideal.Quotient
-set_option linter.unusedSectionVars false
 open ArtinAllFields.Gal.Count (pos out_iff pos_inj pos_le)
 variable {n : ℕ} {A A' B G : Type} [Ring A] [Ring A'] [CommRing B] {u : Bool} {x y : Mat n B} {i k : Fin (n + 1)}
 

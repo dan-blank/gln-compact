@@ -4,8 +4,6 @@ import Functoriality.SmallRank.LFunctions.LocalRankinSelberg.QuotientIntegral
 open NumberField IsDedekindDomain Matrix Filter Topology MeasureTheory LocalCorrespondence LocalCorrespondence.LF
 open scoped NNReal
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalCorrespondence
 namespace ZetaIntegralConvergence

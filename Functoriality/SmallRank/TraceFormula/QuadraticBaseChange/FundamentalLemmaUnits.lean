@@ -5,7 +5,6 @@ open Matrix Filter Polynomial MeasureTheory NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (GLv)
 open AutomorphicRepresentationsGL (GA RP CP)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker.M.Unit
 open SimpleTraceFormula SimpleTraceFormula.SpectralComparison SimpleTraceFormula.Unit

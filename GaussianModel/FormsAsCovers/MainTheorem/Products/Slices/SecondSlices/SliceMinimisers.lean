@@ -10,7 +10,6 @@ variable {P ι : Type} [Divisors P] {d : ℕ} [NeZero d] {X : Summit.Model P d} 
 
 local notation "𝐟" => Dir.by Dir.two 1
 
-set_option linter.unusedSectionVars false
 
 structure Within (𝒟 : Family W) (g : Point) (I J N : W.Part) : Prop where
   isDef : 𝒟.Def g N

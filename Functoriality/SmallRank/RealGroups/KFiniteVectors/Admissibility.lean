@@ -3,8 +3,6 @@ import ForMathlib.Compatibility.ShortNames
 import Functoriality.SmallRank.AutomorphicForms.FlathNumberField.Main
 open Set Filter Topology Function MeasureTheory Matrix
 open scoped ComplexConjugate InnerProductSpace ContDiff Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace KFiniteVectors.HarishChandraIrreducibility
 open SymplecticTransfer WhittakerFunctionals LocalHarmonicAnalysis LocalHarmonicAnalysis.HarishChandraAdmissibility AutomorphicRepresentationsGL LocalHarmonicAnalysis.GlobalFlathSymplectic LocalHarmonicAnalysis.NumberFieldFlath ContinuousLinearMap

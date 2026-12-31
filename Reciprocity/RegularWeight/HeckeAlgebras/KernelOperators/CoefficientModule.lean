@@ -17,7 +17,6 @@ open PolarisedDeformation (PS)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent unitaryProductLevel₂)
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace NearbyCycles
 namespace QuotientModuleTorsion
@@ -193,7 +192,6 @@ open PolarisedDeformation (PS)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent unitaryProductLevel₂)
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace NearbyCycles
 namespace LocalCharacterDepth
@@ -309,7 +307,6 @@ open PolarisedDeformation (PS)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent unitaryProductLevel₂)
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace NearbyCycles
 namespace InducedGlobalDatumOperators

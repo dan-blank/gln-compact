@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.EveryField.Automorphy.Assembly.Statements
 import ArtinConjecture.SolubleLayers.LinearMethod.Families.LimitFields.HeckeCharacters
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.EfAuto
 open ArtinSoluble ArtinSoluble.L

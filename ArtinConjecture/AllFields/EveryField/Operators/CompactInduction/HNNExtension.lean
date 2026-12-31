@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.Operators.CompactInduction.Telescopes
 import ForMathlib.Compatibility.MemLp
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.ParabolicInduction.CompactSection
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical Pointwise
 namespace ArtinAllFields.EF.Op.Th

@@ -16,7 +16,6 @@ import Reciprocity.RegularWeight.RealGroups.UnitaryDomain.AxisLineCharts
 import Reciprocity.RegularWeight.AutomorphicForms.UnitaryCusps.StabiliserUnit
 import Reciprocity.RegularWeight.AutomorphicForms.UnitaryCusps.AdelicToComplexMatrices
 section
-set_option linter.unusedSectionVars false
 open Filter Topology Metric Set
 noncomputable section
 namespace UnitaryCusps
@@ -152,11 +151,9 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UnitaryCusps
 variable [IwahoriModel.Rank]
 namespace BoundaryValueHolomorphy
@@ -414,11 +411,9 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField Matrix Filter Topology Metric
 open scoped ComplexOrder
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UnitaryCusps
 variable [IwahoriModel.Rank]
 namespace BoundaryValueHolomorphy
@@ -481,11 +476,9 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField Matrix Filter Topology Metric
 open scoped ComplexOrder
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UnitaryCusps
 variable [IwahoriModel.Rank]
 namespace BoundaryValueHolomorphy
@@ -577,7 +570,6 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField
 noncomputable section
 namespace UnitaryCusps
@@ -590,11 +582,9 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UnitaryCusps.InteriorPlaneRigidity
 variable [IwahoriModel.Rank]
 open UnitaryCusps.SeriesNonvanishing UnitaryCusps.MajorantFreeAction
@@ -736,7 +726,6 @@ end UnitaryCusps.InteriorPlaneRigidity
 end
 end
 section
-set_option linter.unusedSectionVars false
 open Complex Set
 noncomputable section
 namespace UnitaryCusps
@@ -800,7 +789,6 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField Matrix
 open scoped ComplexOrder
 noncomputable section
@@ -849,7 +837,6 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField Matrix
 noncomputable section
 namespace UnitaryCusps
@@ -904,7 +891,6 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField Matrix
 open scoped ComplexOrder
 noncomputable section
@@ -1001,7 +987,6 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField Matrix
 noncomputable section
 namespace UnitaryCusps
@@ -1097,7 +1082,6 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField Matrix
 open scoped ComplexOrder
 noncomputable section
@@ -1195,11 +1179,8 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace UnitaryCusps
 variable [IwahoriModel.Rank]
@@ -1325,11 +1306,8 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace UnitaryCusps
 variable [IwahoriModel.Rank]
@@ -1450,11 +1428,8 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace UnitaryCusps
 variable [IwahoriModel.Rank]
@@ -1644,7 +1619,6 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField
 namespace UnitaryCusps
 variable [IwahoriModel.Rank]
@@ -1660,15 +1634,10 @@ end SeriesAnalysisAssembly
 open SeriesAnalysisAssembly
 end UnitaryCusps
 end
-section
-set_option linter.unusedSectionVars false
 namespace UnitaryCusps
 variable [IwahoriModel.Rank]
 theorem eisensteinSeriesBoundaryValues_holds : EisensteinSeriesBoundaryValues := eisensteinSeriesBoundaryValues_of_forall (fun _ _ _ _ => SeriesAnalysisAssembly.eisensteinModerateGrowth_of_growth stabiliserUnit_growth) (fun _ _ _ _ => SeriesAnalysisAssembly.bvF klingen_boundaryValue_holomorphic)
 end UnitaryCusps
-end
-section
-set_option linter.unusedSectionVars false
 namespace UnitaryCusps
 variable [IwahoriModel.Rank]
 theorem monAll (F : Type) [Field F] [NumberField F] [NumberField.IsCMField F] : DiscMonodromyDichotomy F :=
@@ -1677,16 +1646,10 @@ theorem cuspFormArcDecay_holds : CuspFormArcDecay := cuspFormArcDecay_of_forall 
   arc_of_monodromy_of_boundaryValues_of_eisenstein F (uniformArcDecay_of_bound_growth (majorant_polynomial_growth_along_disc F) (monAll F) wittIsotropicSubspaceIsCusp_holds (htInfA F) hS (exists_stripBound_of_monodromy (monAll F)) (growth_of_monodromy (monAll F))) (monAll F)
     (stdShortA F) (SeriesAnalysisAssembly.bvF klingen_boundaryValue_holomorphic) (SeriesAnalysisAssembly.eisensteinModerateGrowth_of_growth stabiliserUnit_growth) hS
 end UnitaryCusps
-end
-section
-set_option linter.unusedSectionVars false
 namespace UnitaryCusps
 variable [IwahoriModel.Rank]
 theorem existsAdaptedSeries_holds : ExistsAdaptedSeries := existsAdaptedSeries_of_forall fun F _ _ _ => SeriesAnalysisAssembly.nzF (SeriesNonvanishing.klingenUniqueLargestTerm_holds F)
 end UnitaryCusps
-end
-section
-set_option linter.unusedSectionVars false
 namespace UnitaryCusps
 variable [IwahoriModel.Rank]
 theorem nzIAll (F : Type) [Field F] [NumberField F] [NumberField.IsCMField F] : InteriorNonvanishingSeparation F :=
@@ -1695,4 +1658,3 @@ theorem seriesFamilyNoCommonZero_holds : SeriesFamilyNoCommonZero := seriesFamil
   exists_family_products_of_series F (SeriesAnalysisAssembly.eisensteinModerateGrowth_of_growth stabiliserUnit_growth) (SeriesAnalysisAssembly.bvF klingen_boundaryValue_holomorphic) (SeriesAnalysisAssembly.nzF (SeriesNonvanishing.klingenUniqueLargestTerm_holds F)) (nzIAll F)
     (stdA F (htInfA F) wittIsotropicSubspaceIsCusp_holds) wittIsotropicSubspaceIsCusp_holds (free_and_properly_discontinuous F)
 end UnitaryCusps
-end

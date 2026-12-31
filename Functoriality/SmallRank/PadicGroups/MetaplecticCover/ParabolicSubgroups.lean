@@ -2,8 +2,6 @@ import Functoriality.SmallRank.Statements.SymplecticTransfer.PrimitiveLocalState
 import Functoriality.SmallRank.Adeles.AdelicGroups.StrongApproximation
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
 open scoped Pointwise ENNReal NNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace SymplecticTransfer.G1
 open AdelicSymplecticBasics

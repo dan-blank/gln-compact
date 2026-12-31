@@ -5,7 +5,6 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheor
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheorem.FreeCover.DualityAndTransport.TwistGroup
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheorem.FreeCover.DualityAndTransport.TransportedMatrices
 
-section
 
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Up.TransportRankOne
 open AbsoluteGrothendieck.ClosedSurfaceClasses.Up.L0
@@ -14,4 +13,3 @@ variable (p : ℕ) [Fact p.Prime]
 theorem transportedAction_holds₃ : TransportedAction p := Tra.transportedActionReduction_holds₂ p SenSplittingMarkedGroup.galoisDataGivesSenOperator_holds (SenSplittingMarkedGroup.senCommutesTwistedEquivariantMap_holds p)
 
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Up.TransportRankOne
-end

@@ -1,7 +1,6 @@
 import AnabelianGeometry.PadicSection.Index.Action
 import AnabelianGeometry.PadicSection.Index.Hilbert90
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.PadicSection.Index
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.CurvePicardCorrespondences AbsoluteGrothendieck.FunctionFieldAdelesRiemannRoch

@@ -1,5 +1,4 @@
 import ArtinConjecture.SolubleLayers.LinearMethod.Crystalline.CrystallineLifts.HodgeFiltration
-set_option linter.unusedSectionVars false
 open TensorProduct Matrix
 noncomputable section
 namespace ArtinSoluble.L.Crys.CrystallineLifts

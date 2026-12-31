@@ -6,7 +6,6 @@ import Functoriality.SmallRank.AutomorphicForms.DefiniteUnitaryGroups.AlgebraicF
 section
 open Matrix Complex Module
 open scoped ComplexConjugate
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.Wt
 open AutomorphicRepresentationsGL hiding ev
@@ -102,8 +101,6 @@ end
 section
 open Matrix Complex Module
 open scoped ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.Wt
 section gen
@@ -248,8 +245,6 @@ end
 section
 open Matrix Complex Module
 open scoped ComplexConjugate ContDiff
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.Wt
 open AutomorphicRepresentationsGL hiding ev
@@ -339,8 +334,6 @@ end
 section
 open Matrix Complex Module
 open scoped ComplexConjugate Kronecker
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.Wt
 open AutomorphicRepresentationsGL hiding ev
@@ -395,8 +388,6 @@ end
 section
 open Matrix Complex Module
 open scoped ComplexConjugate Kronecker
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.Wt
 open AutomorphicRepresentationsGL hiding ev

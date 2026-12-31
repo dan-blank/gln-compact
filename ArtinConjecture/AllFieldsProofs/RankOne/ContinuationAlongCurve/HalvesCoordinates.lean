@@ -7,7 +7,6 @@ import ArtinConjecture.AllFields.EveryField.MainConjecture.XiElement
 import ArtinConjecture.AllFields.EveryField.MainConjecture.MeasureSystem
 import ArtinConjecture.AllFields.EveryField.MainConjecture.Transfer.LocalForms
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical Matrix PowerSeries
 namespace ArtinAllFieldsProofs.RankOneLaplace

@@ -1,7 +1,6 @@
 import Results.AllFields.WeilForm.Reduction
 import Functoriality.SmallRank.GaloisRepresentations.WeilDeligne.CharacterDecomposition
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open scoped Classical

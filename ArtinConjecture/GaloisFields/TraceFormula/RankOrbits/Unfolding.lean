@@ -1,8 +1,6 @@
 import ArtinConjecture.GaloisFields.TraceFormula.RankOrbits.RationalPointsSum
 import ArtinConjecture.GaloisFields.Statements.ConditionalForms.Part26
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open NumberField Matrix MeasureTheory
 open scoped Classical ENNReal
 noncomputable section

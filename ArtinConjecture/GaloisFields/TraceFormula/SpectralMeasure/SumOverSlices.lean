@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.TraceFormula.SpectralMeasure.Statement
 import ArtinConjecture.GaloisFields.TraceFormula.SpectralMeasure.ComplexMeasureSum
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField MeasureTheory Filter Topology
 noncomputable section
 namespace ArtinGaloisProofs.SliceSpectralMeasureAssembly

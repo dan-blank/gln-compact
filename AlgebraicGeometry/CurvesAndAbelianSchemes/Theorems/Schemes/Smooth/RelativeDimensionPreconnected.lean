@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_Smooth_exists_smoothOfRelativeDimension_of_preconnectedSpace
 
-set_option autoImplicit false
 
 universe u
 
@@ -131,7 +129,6 @@ theorem solution
   R1NeronObjE7.exists_smoothOfRelativeDimension_of_preconnectedSpace f
 end S_AlgebraicGeometry_Smooth_exists_smoothOfRelativeDimension_of_preconnectedSpace
 end FermatProofs
-end
 section
 
 open AlgebraicGeometry CategoryTheory

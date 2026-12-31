@@ -3,8 +3,6 @@ import Functoriality.SmallRank.LFunctions.GodementJacquet.PrimalIntegral
 import Functoriality.SmallRank.RealGroups.LanglandsClassification.MeasureLemmas
 section
 open NumberField Matrix MeasureTheory
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.UnfoldingMajorants.ArchimedeanIwasawaIntegral
 open AutomorphicRepresentationsGL hiding WBC
@@ -115,8 +113,6 @@ end
 section
 open NumberField Matrix MeasureTheory Measure Multiplicative
 open scoped ENNReal NNReal Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.UnfoldingMajorants.ArchimedeanIwasawaIntegral
 open AutomorphicRepresentationsGL hiding WBC
@@ -224,8 +220,6 @@ end
 section
 open NumberField Matrix MeasureTheory Multiplicative
 open scoped ENNReal NNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.UnfoldingMajorants
 namespace ArchimedeanIwasawaIntegral

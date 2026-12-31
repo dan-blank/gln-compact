@@ -2,7 +2,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.Products.Slices.Rounding.Defs
 import GaussianModel.FormsAsCovers.MainTheorem.Products.FirstSlices.HilbertFunctionLinearity
 
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace FormsAsCovers.Summit.Products.Second
 open CategoryTheory GaussianFoundations.Laurent QuaternionForms Grand Grand.Limit RamanujanBound Filter Topology Finset Products.Lat Products.Lat.Stage First Tests.Filtration
 open Order.Ideal (principal)

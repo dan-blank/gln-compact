@@ -7,8 +7,6 @@ import Functoriality.SmallRank.RealGroups.LanglandsClassification.SmoothIwasawa
 section
 open NumberField Filter MeasureTheory Complex Matrix
 open scoped Classical ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.UnfoldingMajorants
 open AutomorphicRepresentationsGL hiding WBC
@@ -31,8 +29,6 @@ end
 end
 section
 open Matrix MeasureTheory
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.UnfoldingMajorants.ArchimedeanIwasawaIntegral
 open LocalHarmonicAnalysis.Lr (G MaximalCompactGL dI)

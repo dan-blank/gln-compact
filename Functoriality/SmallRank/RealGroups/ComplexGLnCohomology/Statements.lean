@@ -5,8 +5,6 @@ import Functoriality.SmallRank.RealGroups.EulerPoincareKernels.LocalCalculus
 section
 open scoped NumberField Matrix.Norms.Operator
 open NumberField MeasureTheory
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.Wt
 def W3S : Prop := W1 → ∀ (N d : ℕ) (a : Fin N → ℤ) (ξ : GL (Fin N) ℂ →* WeilDeligneTheory.Mat d ℂ) (hξ : DefiniteUnitaryGroup.IsHighestWeightRep a ξ) (Y : SymplecticTransfer.URep (GL (Fin N) ℂ)),
@@ -32,8 +30,6 @@ open scoped NumberField Matrix Topology Classical ENNReal NNReal
 open NumberField MeasureTheory
 open AdelicSymplecticBasics (Pl)
 open AutomorphicRepresentationsGL (Cusp)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange
 open SimpleTraceFormula
@@ -92,8 +88,6 @@ end
 section
 open scoped NumberField Matrix Topology Classical
 open NumberField MeasureTheory
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange
 open SimpleTraceFormula

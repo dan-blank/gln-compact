@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ThetaGroups.AdaptedFrame
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.BaseChange
-section
 namespace FermatProofs.S_AlgebraicGeometry_FramedPolarisedAbelianScheme_iso_symm
 
-set_option autoImplicit false
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
@@ -81,10 +79,8 @@ theorem solution
   FramedIso31.iso_symm X X' h
 end S_AlgebraicGeometry_FramedPolarisedAbelianScheme_iso_symm
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 

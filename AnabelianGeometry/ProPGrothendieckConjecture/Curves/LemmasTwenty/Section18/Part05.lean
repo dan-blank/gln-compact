@@ -39,7 +39,6 @@ theorem exists_mul_eq_one_add_prime_mul {n : ℕ} (h : ¬ p ∣ n) : ∃ a b : �
   exact ⟨_, b, hb⟩
 variable {K : IntermediateField ℚ_[p] (Qb p)} {E : ℕ} {ϖ : Qb p} (ba : Ba K E ϖ) {F F₁ : IntermediateField K (Qb p)} {l : ℝ}
 include ba
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in

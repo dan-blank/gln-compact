@@ -3,7 +3,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Cusps.LocalCover
 import AnabelianGeometry.ProPReciprocityLaw.Cusps.Models
 import AnabelianGeometry.ProPReciprocityLaw.Cusps.Weil
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Cusps

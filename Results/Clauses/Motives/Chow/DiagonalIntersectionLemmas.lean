@@ -1,7 +1,6 @@
 import Results.Clauses.Motives.Correspondences.AdicCoefficientSteps
 import Reciprocity.AllWeights.Schemes.Bertini.ProjectiveSpace
 
-set_option autoImplicit false
 
 noncomputable section
 

@@ -4,7 +4,6 @@ import Functoriality.SmallRank.ClassFieldTheory.CyclicExtensions.GrunwaldPrimeDe
 import Functoriality.SmallRank.PadicGroups.QuasiSplitUnitaryGroups.Topology
 section
 open NumberField IsDedekindDomain WithZero
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryLift.PsiA
 open AutomorphyLiftingStatement DefiniteUnitaryGroup WeilDeligneTheory.F WeilDeligneTheory.A
@@ -79,7 +78,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryLift.PsiM
 open SymplecticTransfer AdelicSymplecticBasics

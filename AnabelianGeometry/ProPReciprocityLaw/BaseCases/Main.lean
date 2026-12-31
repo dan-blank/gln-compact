@@ -8,7 +8,6 @@ import AnabelianGeometry.ProPReciprocityLaw.BaseCases.Transport.Main
 import AnabelianGeometry.ProPReciprocityLaw.BaseCases.Span
 import AbelianVarieties.PadicPeriodBound.SiegelFamilies.Discs.Classes
 
-set_option autoImplicit false
 
 open MumfordTateTateForms.LG.LevelRing
 

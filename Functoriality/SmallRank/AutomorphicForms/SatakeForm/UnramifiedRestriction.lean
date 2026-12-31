@@ -4,7 +4,6 @@ section
 open NumberField IsDedekindDomain
 open scoped Classical Pointwise
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RamanujanSelberg
 namespace UnramifiedParameterRestriction

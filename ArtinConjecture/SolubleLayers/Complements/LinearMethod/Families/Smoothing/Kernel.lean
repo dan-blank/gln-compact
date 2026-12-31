@@ -17,7 +17,6 @@ variable {K : IntermediateField ℚ Qb} [NumberField K] {N : ℕ} {S T : Set (Ra
 
 end
 
-set_option synthInstance.maxHeartbeats 200000 in
 open Fam Classical in
 theorem exists_ker {B : Base p} (𝔰 : Source B) {W : Basic} (hW : 0 < W.κ) {L : LimitField p} [B.Over L.toSubgroup] {S : Set (Place p)}
     [Fact (IsLevel L.toSubgroup S)] (s : Bool) {ν : Fam.Ch L} (fix : IsFix ν) (C : Coef p) (hν : ∀ g, (ν g : ℂ_[p]) ∈ C.Br) (unr : Z.UnrOut S ν)

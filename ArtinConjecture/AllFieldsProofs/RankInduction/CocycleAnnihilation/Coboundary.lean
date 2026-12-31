@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.RankInduction.CocycleAnnihilation.FormVanishing
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.CyclotomicCocycle
 open ArtinAllFields.Gal ArtinAllFields.Gal.Det

@@ -1,15 +1,10 @@
 import Mathlib.AlgebraicGeometry.Morphisms.Separated
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.CoverOfOpen
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_OrderedAffineCoverOf_aug_injective
 
 set_option maxHeartbeats 6400000
 set_option synthInstance.maxHeartbeats 1600000
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
-set_option autoImplicit false
 
 p2m_open "AlgebraicGeometry FermatProofs.S_AlgebraicGeometry_Scheme_OrderedAffineCoverOf_aug_injective.AlgebraicGeometry CategoryTheory TopologicalSpace Opposite"
 
@@ -63,7 +58,6 @@ theorem solution {R : Type u} [CommRing R] {V : Scheme.{u}} (π : V ⟶ Spec (.o
   Scheme.OrderedAffineCoverOf.Acyclic.aug_injective π K
 end S_AlgebraicGeometry_Scheme_OrderedAffineCoverOf_aug_injective
 end FermatProofs
-end
 section
 
 open AlgebraicGeometry

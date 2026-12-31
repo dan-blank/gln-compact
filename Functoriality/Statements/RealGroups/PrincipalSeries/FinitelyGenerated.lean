@@ -5,7 +5,6 @@ import Functoriality.SmallRank.RealGroups.LanglandsClassification.OppositeUnipot
 import Functoriality.SmallRank.RealGroups.LanglandsClassification.MeasureLemmas
 open Matrix MeasureTheory
 open scoped ComplexConjugate
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace InducedModule.PrincipalSeriesFinGen
 open SymplecticTransfer AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification AutomorphicRepresentationsGL.Loc LocalHarmonicAnalysis.NumberFieldFlath LocalHarmonicAnalysis.Lr

@@ -4,7 +4,6 @@ import AnabelianGeometry.CoveringTowers.Exact.Pairing.Cup
 import AnabelianGeometry.CoveringTowers.Lefschetz.Multiplier
 import AnabelianGeometry.CoveringTowers.Profinite.Level
 
-set_option autoImplicit false
 
 noncomputable section
 

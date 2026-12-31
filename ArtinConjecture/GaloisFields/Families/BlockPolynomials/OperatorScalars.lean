@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.Families.BlockPolynomials.Existence
 import ArtinConjecture.GaloisFields.Families.BlockPolynomials.EigenspaceScalars
 set_option autoImplicit false
 set_option maxHeartbeats 400000
-set_option linter.unusedSectionVars false
 open NumberField IsDedekindDomain Filter Topology
 open scoped Classical
 noncomputable section

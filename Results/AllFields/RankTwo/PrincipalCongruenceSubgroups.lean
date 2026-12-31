@@ -2,7 +2,6 @@ import Results.Clauses.AutomorphicForms.Eigenforms.GL2Steps
 import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.Examples.SatakeParametersRankTwo
 import Functoriality.SmallRank.AutomorphicForms.CuspFormVectors.LatticeQuotientMeasure
 
-set_option autoImplicit false
 
 open NumberField IsDedekindDomain Filter Topology Matrix
 open scoped Classical

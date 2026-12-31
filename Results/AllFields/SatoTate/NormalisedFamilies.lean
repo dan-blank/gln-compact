@@ -1,7 +1,6 @@
 import Results.AllFields.SatoTate.Reduction
 import Results.AllFields.SatoTate.SplitCentre
 
-set_option autoImplicit false
 
 open NumberField Filter
 

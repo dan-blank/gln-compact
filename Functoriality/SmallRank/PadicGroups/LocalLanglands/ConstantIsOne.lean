@@ -118,7 +118,6 @@ open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing N
 open AutomorphicRepresentationsGL (Cusp Hecke CycExt incl IsGaloisCharacterOfHecke)
 open AutomorphicTensorProduct (Isob WBC IsWeakAutomorphicInduction isobaricSupport satI SphI und fd cf localComponentClass eulerPolynomial₂)
 open PolarisedDeformation PolarisedDeformation.da
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace LocalLanglandsCorrespondence.nonNormalInduction_of_inputs
@@ -230,7 +229,6 @@ open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing N
 open AutomorphicRepresentationsGL (Cusp Hecke CycExt incl IsGaloisCharacterOfHecke)
 open AutomorphicTensorProduct (Isob WBC IsWeakAutomorphicInduction isobaricSupport satI SphI und fd cf localComponentClass eulerPolynomial₂)
 open PolarisedDeformation PolarisedDeformation.da
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace LocalLanglandsCorrespondence.nonNormalInduction_of_inputs
@@ -336,7 +334,6 @@ open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing N
 open AutomorphicRepresentationsGL (Cusp Hecke CycExt incl IsGaloisCharacterOfHecke)
 open AutomorphicTensorProduct (Isob WBC IsWeakAutomorphicInduction isobaricSupport satI SphI und fd cf localComponentClass eulerPolynomial₂)
 open PolarisedDeformation PolarisedDeformation.da
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace LocalLanglandsCorrespondence.nonNormalInduction_of_inputs
@@ -491,7 +488,6 @@ theorem nonNormalInduction_of_inputs (I : GlobalFamilyInputs) (hDe : PolarisedDe
 end LocalLanglandsCorrespondence
 end
 end
-section
 namespace LocalLanglandsCorrespondence.M
 open AutomorphicRepresentationsGL
 theorem gb : GaloisDeligneFactorProperties := galB galA
@@ -515,4 +511,3 @@ theorem good (I : GlobalFamilyInputs) (x : WeilDeligneTheory.Pt) : Good x := goo
 theorem as (Q : AddCharChange) : Asm := asm galA gb is ce (cst galA gb is) Q
 theorem supercuspidalCorrespondence_of_addCharChange (Q : AddCharChange) (I : GlobalFamilyInputs) : SupercuspidalCorrespondenceExists := supercuspidalCorrespondenceExists_of_good (as Q) (good I)
 end LocalLanglandsCorrespondence.M
-end

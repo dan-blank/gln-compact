@@ -68,7 +68,6 @@ theorem ShowsFrom.exists_grows_koszulLength (x : ShowsFrom q ε n V Z c) {y : Fi
 
 end FormsAsCovers.Summit.Fibres.Finer.FibreRefinement
 
-set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace FormsAsCovers.Summit.Fibres.Finer.FibreRefinement
 open GaussianFoundations GaussianFoundations.Laurent QuaternionForms RamanujanBound Ram Grand Grand.Variety Filter Topology Products Products.Rough Prime.Yoneda

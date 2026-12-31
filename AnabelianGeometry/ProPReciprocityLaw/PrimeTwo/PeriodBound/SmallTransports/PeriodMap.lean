@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.PeriodBound.SmallTransports.SumsAlongPaths
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.PeriodBound.Disc.Basic
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Two.SmallDisc.Flow

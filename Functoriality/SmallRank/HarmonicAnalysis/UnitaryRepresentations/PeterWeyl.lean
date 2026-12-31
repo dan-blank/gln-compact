@@ -3,7 +3,6 @@ import Mathlib.Analysis.InnerProductSpace.Spectrum
 import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
 open Set Filter Topology MeasureTheory MeasureTheory.Measure BoundedContinuousFunction
 open scoped BoundedContinuousFunction
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WhittakerFunctionals
 open SymplecticTransfer

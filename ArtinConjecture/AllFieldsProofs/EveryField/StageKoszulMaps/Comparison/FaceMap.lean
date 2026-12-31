@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EveryField.Compressions.Rigidity.FaceComparison
 import ArtinConjecture.AllFieldsProofs.EveryField.StageKoszulMaps.Comparison.SignAndUnit
 import ArtinConjecture.AllFieldsProofs.EveryField.StageKoszulMaps.Comparison.EndMapHomotopy
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical Pointwise TensorProduct
 open Matrix Function Topology Filter

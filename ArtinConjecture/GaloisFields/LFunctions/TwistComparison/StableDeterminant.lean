@@ -62,7 +62,6 @@ theorem eps_eq {n : ℕ} (ε : LocalCorrespondence.EpsilonFactorFunction) (V : W
 def IntertwinesMatrices {ι κ : Type*} [Fintype ι] [Fintype κ] (e : (ι → ℂ) ≃ₗ[ℂ] (κ → ℂ)) (A : Matrix ι ι ℂ) (B : Matrix κ κ ℂ) : Prop :=
   ∀ f, e (A *ᵥ f) = B *ᵥ e f
 
-set_option linter.unusedSectionVars false
 section intw
 variable {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ] (e : (ι → ℂ) ≃ₗ[ℂ] (κ → ℂ))
 

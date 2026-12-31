@@ -6,8 +6,6 @@ section
 
 open scoped NumberField TensorProduct Matrix Topology Classical ComplexConjugate ComplexOrder
 open IsDedekindDomain NumberField AutomorphyLiftingStatement MeasureTheory DefiniteUnitaryGroup Polynomial
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryTraceComparison.G1
 variable {n : ℕ} {E : Type} [Field E] [NumberField E] [IsCMField E]
@@ -25,8 +23,6 @@ section
 
 open scoped NumberField TensorProduct Matrix Topology Classical ComplexConjugate ComplexOrder
 open IsDedekindDomain NumberField AutomorphyLiftingStatement MeasureTheory DefiniteUnitaryGroup Polynomial
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryTraceComparison.G1
 variable {n : ℕ} {E : Type} [Field E] [NumberField E] [IsCMField E]

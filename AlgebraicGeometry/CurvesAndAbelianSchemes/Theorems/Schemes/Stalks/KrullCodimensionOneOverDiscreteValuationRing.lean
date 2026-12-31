@@ -1,8 +1,6 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_mem_of_ringKrullDim_stalk_le_one_of_isDiscreteValuationRing
-set_option autoImplicit false
 set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 80000
 universe u
@@ -105,10 +103,8 @@ theorem solution
   exact hsp.mem_open V.isOpen hyV
 end S_AlgebraicGeometry_mem_of_ringKrullDim_stalk_le_one_of_isDiscreteValuationRing
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

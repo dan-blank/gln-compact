@@ -11,8 +11,6 @@ import Functoriality.SmallRank.TraceFormula.GlobalCochains.DiagonalBlockSum
 section
 open Matrix Finset PowerSeries
 open scoped Kronecker Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.S.PerelomovPopovSequence
 open UnitaryBaseChange UnitaryBaseChange.Wt AutomorphicRepresentationsGL.Loc TwistedTraceFormula.HighestWeightScalars
@@ -74,8 +72,6 @@ end
 end
 section
 open NumberField
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.S.BorelEquivariantFunctions
 open UnitaryBaseChange UnitaryBaseChange.MatrixLatticeDatum UnitaryTraceFormula S
@@ -112,8 +108,6 @@ end
 section
 open NumberField Matrix
 open UnitaryBaseChange UnitaryTraceFormula LocalHarmonicAnalysis SymplecticTransfer EisensteinContinuation.N
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.S
 namespace CentralScalarGelfand
@@ -165,8 +159,6 @@ end
 end
 section
 open NumberField
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 open UnitaryBaseChange UnitaryTraceFormula S
@@ -191,8 +183,6 @@ end
 section
 open Matrix Finset
 open scoped Kronecker Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.S
 def CWGenR : Prop := ∀ (N d : ℕ) (ξ : GL (Fin N) ℂ →* WeilDeligneTheory.Mat d ℂ) (a : Fin N → ℤ) (hw : DefiniteUnitaryGroup.IsHighestWeightRep a ξ),
@@ -269,8 +259,6 @@ open Finset NumberField
 open scoped NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (GLv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 open UnitaryBaseChange UnitaryTraceFormula S
@@ -370,15 +358,11 @@ theorem S.infNear_of (ho : RealComplexGeneralLinearLieAction) (hP : GelfandTrace
 end TwistedTraceFormula
 end
 end
-section
 namespace TwistedTraceFormula
 theorem S.infNear : S.InfNear := S.infNear_of S.opsRC S.gtrPoly S.prinNe S.jLink
 end TwistedTraceFormula
-end
 section
 open MeasureTheory
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 open UnitaryBaseChange UnitaryTraceFormula S

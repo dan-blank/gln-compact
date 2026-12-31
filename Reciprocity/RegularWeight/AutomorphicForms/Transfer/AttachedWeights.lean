@@ -83,7 +83,6 @@ end DeRhamReciprocity.F.AttachedFormPolarisationWeights
 
 end
 end
-section
 
 namespace DeRhamReciprocity.F
 
@@ -91,7 +90,6 @@ theorem trA_holds : TrA := AutomorphicPolarisationAssembly.transfer_of₂ Attach
 
 end DeRhamReciprocity.F
 
-end
 section
 
 open scoped Matrix Pointwise Classical

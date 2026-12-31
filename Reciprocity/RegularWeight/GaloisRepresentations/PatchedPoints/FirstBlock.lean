@@ -300,7 +300,6 @@ theorem heckeClauseFirstBlock_of_zLim (hZL : ZLim) : HeckeClauseFirstBlock := by
 end IntegralDuality
 end
 end
-section
 
 namespace IntegralDuality
 
@@ -308,7 +307,6 @@ theorem hkCl_holds : HeckeClauseFirstBlock := heckeClauseFirstBlock_of_zLim zLim
 
 end IntegralDuality
 
-end
 section
 open ChangeOfWeight Classicality Filter NumberField IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing PolarisedDeformation FramedDeformation FramedDeformation.GlobalPatchedRing FramedDeformation.PatchedFullnessStatements
 open IwahoriModel (Rank)

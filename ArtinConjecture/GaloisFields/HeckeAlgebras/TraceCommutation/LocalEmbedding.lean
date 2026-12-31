@@ -4,7 +4,6 @@ import ArtinConjecture.GaloisFields.Families.LevelSubgroups.LocalElements
 import ArtinConjecture.GaloisFields.HeckeAlgebras.AuxiliaryOperators.Compatibility
 import ArtinConjecture.GaloisFields.Families.BlockPolynomials.DegreeOnePlaces
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 800000
 open NumberField IsDedekindDomain
 open scoped Classical

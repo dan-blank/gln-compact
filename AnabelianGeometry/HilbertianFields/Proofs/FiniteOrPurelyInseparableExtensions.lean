@@ -1,5 +1,4 @@
 import AnabelianGeometry.HilbertianFields.RootlessEquivalenceStatement
-set_option autoImplicit false
 namespace HilbertianFields.HilbertianProofs
 
 theorem hilbertianFiniteOrPurelyInseparable_of_tiedRange (hilbertianOfTiedRange_of_hilbertianOfTied : HilbertianFields.HilbertianOfTiedRange) : HilbertianFields.HilbertianFiniteOrPurelyInseparable := by

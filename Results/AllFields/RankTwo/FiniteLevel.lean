@@ -1,7 +1,6 @@
 import Results.AllFields.RankTwo.ContinuousFactor
 import Results.AllFields.RankTwo.PrincipalCongruenceSubgroups
 
-set_option autoImplicit false
 
 open NumberField IsDedekindDomain Filter Topology Matrix MeasureTheory
 open Matrix.GeneralLinearGroup (upperRightHom)

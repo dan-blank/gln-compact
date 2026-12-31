@@ -6,8 +6,6 @@ import Functoriality.SmallRank.LFunctions.EulerProducts.BochnerFactorisation
 section
 open NumberField MeasureTheory Set Filter
 open scoped ENNReal NNReal Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.Eu
 open AutomorphicRepresentationsGL AutomorphicRepresentationsGL.Loc SymplecticTransfer AdelicSymplecticBasics WhittakerFunctionals
@@ -63,8 +61,6 @@ end
 section
 open MeasureTheory Set Filter Topology
 open scoped ENNReal NNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.GodementJacquetTestFunction₂
 section haar
@@ -178,8 +174,6 @@ end
 section
 open NumberField MeasureTheory Set Filter Matrix
 open scoped ENNReal NNReal Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.Eu
 open AutomorphicRepresentationsGL AutomorphicRepresentationsGL.Loc SymplecticTransfer AdelicSymplecticBasics WhittakerFunctionals
@@ -219,8 +213,6 @@ end
 section
 open NumberField MeasureTheory Set Filter Matrix
 open scoped ENNReal NNReal Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.Eu
 open AutomorphicRepresentationsGL AutomorphicRepresentationsGL.Loc SymplecticTransfer AdelicSymplecticBasics WhittakerFunctionals
@@ -289,8 +281,6 @@ end
 section
 open NumberField MeasureTheory Set Filter
 open scoped ENNReal NNReal Classical Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.Eu
 open AutomorphicRepresentationsGL AutomorphicRepresentationsGL.Loc SymplecticTransfer AdelicSymplecticBasics WhittakerFunctionals
@@ -327,8 +317,6 @@ end
 section
 open NumberField MeasureTheory Set Filter
 open scoped ENNReal NNReal Classical Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.Eu
 open AutomorphicRepresentationsGL AutomorphicRepresentationsGL.Loc SymplecticTransfer AdelicSymplecticBasics WhittakerFunctionals
@@ -413,8 +401,6 @@ end
 section
 open NumberField MeasureTheory Set Filter
 open scoped ENNReal NNReal Classical Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.Eu
 open AutomorphicRepresentationsGL AutomorphicRepresentationsGL.Loc SymplecticTransfer AdelicSymplecticBasics WhittakerFunctionals
@@ -474,10 +460,8 @@ theorem mid : _root_.RankinSelbergTheory.IntegralFactorisation.Mid := by
 end RankinSelbergTheory.Eu
 end
 end
-section
 noncomputable section
 namespace RankinSelbergTheory.Eu
 theorem euler : _root_.RankinSelbergTheory.Euler := _root_.RankinSelbergTheory.IntegralFactorisation.euler mid
 end RankinSelbergTheory.Eu
-end
 end

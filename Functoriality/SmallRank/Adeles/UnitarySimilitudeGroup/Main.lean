@@ -4,7 +4,6 @@ import Functoriality.SmallRank.Adeles.UnitarySimilitudeGroup.GoodPlaces
 import Functoriality.SmallRank.Adeles.UnitarySimilitudeGroup.LevelDecomposition
 open scoped NumberField TensorProduct Classical Topology
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura
 

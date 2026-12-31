@@ -6,7 +6,6 @@ import Functoriality.SmallRank.Assembly.UnitaryShimuraVariety.HeckeMapsAndModels
 import Reciprocity.RegularWeight.ModuliSpaces.IwahoriModel.IntegralEchelonForm
 import Functoriality.SmallRank.ModuliSpaces.ShimuraIntegralModels.SplitPlaces
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup NumberField IsDedekindDomain Matrix
 open scoped Classical
@@ -64,7 +63,6 @@ end IwahoriModel.IwahoriLevelModel₂
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup NumberField IsDedekindDomain Matrix
 open scoped Classical
@@ -160,8 +158,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup NumberField IsDedekindDomain Matrix
@@ -208,8 +204,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
@@ -312,8 +306,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
@@ -378,8 +370,6 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open IwahoriModel (Rank)
 variable [Rank]
 open NumberField IsDedekindDomain Matrix
@@ -451,8 +441,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup NumberField IsDedekindDomain Matrix
@@ -560,8 +548,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup NumberField IsDedekindDomain Matrix

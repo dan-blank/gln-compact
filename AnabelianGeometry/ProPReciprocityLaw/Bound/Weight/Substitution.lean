@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.Bound.Weight.Operations
 import AnabelianGeometry.ProPReciprocityLaw.Bound.Weight.Cauchy
 
-set_option autoImplicit false
 
 open MvPolynomial
 

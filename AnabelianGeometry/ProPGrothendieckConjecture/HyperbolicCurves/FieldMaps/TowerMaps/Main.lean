@@ -1,6 +1,5 @@
 import AnabelianGeometry.ProPGrothendieckConjecture.HyperbolicCurves.FieldMaps.TowerMaps.ClosedSubfield
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ProPGrothendieck.HyperbolicCurves
 open IntermediateField
@@ -153,7 +152,6 @@ theorem n4_core (n3p : N3') (fs : ProjectivelyMultiplicativeMap) (ki : ConstantO
     refine towerMapRelation_unique n3p H ((hT z).1 (hL z.2)) ⟨Ω', _, _, inferInstance, .id K Ω', θ', ∅, z, ⟨fun a c h => (congrArg θ' h).trans (b1 c), fun s _ t h a b ha hb => ?_⟩, rfl, b2 z⟩
       (a1 z ((hT z).1 (hL z.2)))
     exact (congrArg θ' (hb.trans (n4_eq H (h.symm.trans (b3 s _ (ρ2 s)).symm) ha))).trans (ρ2 s a)
-set_option linter.unusedVariables false in
 theorem n4_of (hY : CharacterDiscOfFreeGroup ∧ ProperRingLawsAndGerms ∧ ProperSmallGrowthVanishing ∧ AnalyticAlgebraDomainProperties ∧ TT ∧ SL ∧ GaloisActionAndLayers ∧ WeightsZeroAndOne₂ ∧ KoszulCocycleRows ∧ KernelValuesFinrank) (gs : SubPadicGaloisFieldClass) (sm : TrivialCentraliserInfiniteImageUp) (n3p : N3') (fs : ProjectivelyMultiplicativeMap) (ki : ConstantOfAllPPowerRoots) : N4 := by
   intro p _ P K Ω Ω' E _ _ _ _ _ _ _ _ L _ L' _ N e _ _ _ _ φ j a1 a2 a3 a4 a5 a6 a7 a8 a9 b1 b2 _ b3 b4
   subst b3

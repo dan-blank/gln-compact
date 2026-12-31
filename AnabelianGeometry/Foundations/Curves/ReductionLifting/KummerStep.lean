@@ -10,7 +10,6 @@ namespace PadicSections
 namespace G
 open Polynomial PadicSections.B PadicSections.V IntermediateField
 
-set_option linter.unusedVariables false in
 theorem tower_lift_degree_prime_step (hL : DivisibleDivisorFunctionLifting) (hS : KummerStepGoodReduction) (hN : ReductionOfNonPowerIsNonPower)
     (hD : UnramifiedLTowerHasGoodReduction) (E : Type) [Field E] (O : ValuationSubring E)
     (F : Type) [Field F] [Algebra E F] (Fb : Type) [Field Fb]

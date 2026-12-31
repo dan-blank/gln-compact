@@ -5,7 +5,6 @@ import Functoriality.Statements.ArchimedeanParameters.CuspidalRepresentationStat
 import Functoriality.SmallRank.AutomorphicForms.RamanujanInfinitePlaces.CyclicSubspaces
 open NumberField Complex Filter Matrix
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArchimedeanWeilGroup
 open AutomorphicRepresentationsGL hiding WBC

@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.GaloisRepresentations.AdaptedIntegralModel.SchurLemma
 import ArtinConjecture.GaloisFields.GaloisRepresentations.AdaptedIntegralModel.TwistedConjugation
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open scoped Matrix Classical
 open ArtinGalois.Lift
 noncomputable section

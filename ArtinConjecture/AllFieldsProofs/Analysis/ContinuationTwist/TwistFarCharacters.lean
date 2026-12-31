@@ -1,12 +1,10 @@
 import ArtinConjecture.AllFieldsProofs.Analysis.ContinuationTwist.TwistContinuation
 import ArtinConjecture.SolubleLayers.LinearMethod.Multivectors.BalancedPairs.Basic
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.ContinuationTwist.RulesTwistFar
 open _root_.ArtinAllFields _root_.ArtinAllFields.EF _root_.ArtinAllFields.EF.An ArtinSoluble ArtinSoluble.L Filter Topology
 open ArtinSoluble.L.Loc (Curve Model Z2)
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [Fact p.Prime] {𝔈 : Curve p} {K : PField p} [FiniteDimensional ℚ_[p] K]
 
 theorem isFar_mul {j : ℕ} {x : Vec.Pt K} (h : Vec.IsFar 𝔈 j x) (k : ℤ)

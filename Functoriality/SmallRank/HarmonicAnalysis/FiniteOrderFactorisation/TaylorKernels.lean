@@ -3,8 +3,6 @@ import Functoriality.SmallRank.MeasureTheory.HaarMeasure.RealAlgebraUnits
 section
 open scoped Topology ContDiff
 open MeasureTheory Filter Set
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.R.FiniteOrderFactorisation
 def pp : ℕ → ℝ → ℝ
@@ -142,8 +140,6 @@ end
 section
 open scoped Topology ContDiff
 open MeasureTheory Filter Set
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.R.FiniteOrderFactorisation
 variable {R : Type} [NormedRing R] [NormedAlgebra ℝ R] [FiniteDimensional ℝ R]
@@ -206,8 +202,6 @@ end
 section
 open scoped Topology ContDiff
 open MeasureTheory Filter Set
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.R.FiniteOrderFactorisation
 theorem fubini_integral_fin_succ_eq_integral_cons {j : ℕ} {F : (Fin (j + 1) → ℝ) → ℂ} (hF : Integrable F) :
@@ -324,8 +318,6 @@ end
 section
 open scoped Topology ContDiff
 open MeasureTheory Filter Set
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.R.FiniteOrderFactorisation
 variable {R : Type} [NormedRing R] [NormedAlgebra ℝ R] [FiniteDimensional ℝ R]
@@ -386,8 +378,6 @@ end
 section
 open scoped Topology ContDiff
 open MeasureTheory Filter Set
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.R.FiniteOrderFactorisation
 variable {R : Type} [NormedRing R] [NormedAlgebra ℝ R] [FiniteDimensional ℝ R] [Nontrivial R]

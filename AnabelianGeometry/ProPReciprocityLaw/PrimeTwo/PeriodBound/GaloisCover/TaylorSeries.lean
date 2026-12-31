@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.PeriodBound.ChartStatements
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.PeriodBound.GaloisCover.TorsionTower
 
-set_option autoImplicit false
 
 noncomputable section
 

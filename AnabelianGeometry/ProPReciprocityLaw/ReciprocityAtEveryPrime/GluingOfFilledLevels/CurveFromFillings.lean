@@ -3,7 +3,6 @@ import AnabelianGeometry.ReciprocityLaw.Layers.Examples
 import AnabelianGeometry.ProPReciprocityLaw.ReciprocityAtEveryPrime.GluingOfFilledLevels.DivisibilityOfJacobians
 import AnabelianGeometry.ProPReciprocityLaw.ReciprocityAtEveryPrime.GluingOfFilledLevels.ConditionalCurveFromFillings
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Dyadic
 

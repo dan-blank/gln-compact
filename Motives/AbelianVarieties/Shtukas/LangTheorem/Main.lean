@@ -5,7 +5,6 @@ import Motives.AbelianVarieties.Shtukas.Shtuka.GaloisLevels
 import Motives.AbelianVarieties.Shtukas.Statement.LangTheorem
 
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ShtukaTheory.Lang
 open Filter Function Fibre Finset Module Shtuka
 

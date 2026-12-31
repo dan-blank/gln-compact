@@ -3,7 +3,6 @@ import ArtinConjecture.AllFieldsProofs.EveryField.BlockStrata.Shapiro
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.ParabolicInduction.ParabolicGroup
 import ArtinConjecture.AllFields.Complexes.OrdinaryChains.Strata.Main
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 namespace ArtinAllFieldsProofs.StrataBlockAnnihilation

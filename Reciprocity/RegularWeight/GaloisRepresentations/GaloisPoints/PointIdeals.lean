@@ -23,7 +23,6 @@ open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing P
 open DerivedPatching (Cx cc)
 open ArithmeticGroupCohomology (Level)
 open TameTaylorWilesSystems (firstS)
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace NormFunctor.IdealProductCondition
@@ -94,7 +93,6 @@ open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing P
 open DerivedPatching (Cx cc)
 open ArithmeticGroupCohomology (Level)
 open TameTaylorWilesSystems (firstS)
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace NormFunctor.IdealProductTorsionPoint
@@ -191,7 +189,6 @@ open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing P
 open DerivedPatching (Cx cc)
 open ArithmeticGroupCohomology (Level)
 open TameTaylorWilesSystems (firstS)
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace NormFunctor.MapToZeroRing
@@ -490,7 +487,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (Cusp)
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdelicGL localComponentGL prodGL IsLev)
 open FramedDeformation (Trc HasRepresentativeNear TaylorWilesPrimes CyclotomicTowerGroup BlockMatrix₃ GlobalLiftingData BlockLocalCondition OPt)
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace NormFunctor
@@ -810,12 +806,10 @@ open NumberField IsDedekindDomain
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (Cusp)
 open ArithmeticGroupCohomology (GLa GLq rationalToAdelicGL₅ localComponentGL prodGL IsLev)
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace NormFunctor.SphericalLevelExistence
 variable {L : CharactersWithLocalConditions.Fld} [NumberField L]
-set_option linter.unusedSectionVars false
 
 def PlacesOverPrimes₂ (L : CharactersWithLocalConditions.Fld) [NumberField L] (B : Finset ℕ) : Set (Pl L) :=
   {w | ∃ p ∈ B, p.Prime ∧ (p : 𝓞 L) ∈ w.asIdeal}
@@ -1012,7 +1006,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (Cusp)
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdelicGL localComponentGL prodGL IsLev)
 open FramedDeformation (Trc HasRepresentativeNear TaylorWilesPrimes CyclotomicTowerGroup BlockMatrix₃ GlobalLiftingData BlockLocalCondition OPt)
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace NormFunctor.ConjugateBoxCondition
@@ -1164,7 +1157,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (Cusp)
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdelicGL localComponentGL prodGL IsLev)
 open FramedDeformation (Trc HasRepresentativeNear TaylorWilesPrimes CyclotomicTowerGroup BlockMatrix₃ GlobalLiftingData BlockLocalCondition OPt)
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace NormFunctor

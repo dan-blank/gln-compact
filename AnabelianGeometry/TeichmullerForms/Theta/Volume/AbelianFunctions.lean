@@ -2,7 +2,6 @@ import AnabelianGeometry.TeichmullerForms.Theta.Volume.Scalars
 import AnabelianGeometry.TeichmullerForms.Theta.Volume.Descent
 import AnabelianGeometry.TeichmullerForms.Theta.Volume.DegreeGrowth
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Theta.Volume

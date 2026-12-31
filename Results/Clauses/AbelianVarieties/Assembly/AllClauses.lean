@@ -1,7 +1,6 @@
 import Results.Clauses.AbelianVarieties.Assembly.Chebotarev
 import Results.Clauses.AbelianVarieties.Parts.Central
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AbelianCuspForms

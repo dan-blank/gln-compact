@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Transfer.FinitePlaces.GenericDisc
 import AnabelianGeometry.TeichmullerForms.Transfer.Norms
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Transfer.Nonarch

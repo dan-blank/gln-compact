@@ -2,7 +2,6 @@ import AnabelianGeometry.PadicSection.EigenvalueCount.DiscChart
 import AnabelianGeometry.PadicSection.EigenvalueCount.Statements
 import AnabelianGeometry.PadicSection.EigenvalueCount.Weierstrass
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.PadicSection.Count

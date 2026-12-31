@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.MacaulayGrowth.MacaulayBound
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.GradedRings.MacaulayHyperplaneRestriction
-section
 namespace FermatProofs.S_MvPolynomial_exists_forall_eval_ne_zero_mem_of_mul_mem_and_finrank_piece_sup_eq_macaulayPow
 
-set_option autoImplicit false
 
 namespace GotzmannGenericLinearForm
 
@@ -345,10 +343,8 @@ theorem solution
   GotzmannGenericLinearForm.main n m K J hJ hmax
 end S_MvPolynomial_exists_forall_eval_ne_zero_mem_of_mul_mem_and_finrank_piece_sup_eq_macaulayPow
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 p2m_open "MvPolynomial~finrank_piece_succ_le_macaulayPow~exists_forall_eval_ne_zero_macaulayPow_finrank_piece_sup_add_le AlgebraicGeometry.HilbertFunctor"
 

@@ -19,15 +19,12 @@ import Reciprocity.RegularWeight.GaloisRepresentations.WeightedPoints.PurityBoun
 import Reciprocity.RegularWeight.NumberFields.Places.ComplexConjugation
 import Reciprocity.RegularWeight.HeckeAlgebras.Satake.HeckeEigenvalues
 import Reciprocity.RegularWeight.GaloisRepresentations.TraceLimits.GramBound
-section
 namespace WeightedShifting
 theorem dnS_main : DnS := dnS_holds placeProjectionOrbitDecomposition_holds
 theorem killAOf_holds (hG : ∀ n, 0 < n → DeepLevelClassesAllTwists n) (hA : DnA) : KillAOf :=
   fun hHG hDX hTQ hTF hNu hAQ hAG hMC hTV hDQ hDS hGO =>
     AnnihilationAssembly.idealPowersAnnihilateCohomology_of_actions hG hA hHG hDX hTQ hTF hNu hAQ hAG hMC hTV hDQ hDS hGO
 end WeightedShifting
-end
-section
 namespace WeightedShifting
 theorem deepX_of_int (hI : ∀ n, 0 < n → DeepLevelInteriorClasses n) : ∀ n, 0 < n → DeepLevelAllClasses n :=
   deepXOf_holds (flagStabiliserKilledByPower_main) hI IntegralDuality.bdK nilI_holds IntegralDuality.shP IntegralDuality.partGL flagStd_holds
@@ -41,4 +38,3 @@ theorem degreeShiftingLocalGlobalCharpoly_of_hGx (hH : ∀ n, 0 < n → HGx n) (
 theorem iwahoriSemistableGaloisRep_of_hGx_autB (hH : ∀ n, 0 < n → HGx n) (hI : ∀ n, 0 < n → DeepLevelInteriorClasses n) (hP : WeightedPointsKillIdeal) (hA : SemistableCompatibility.T.IwahoriCuspFormGaloisRep) : SemistableCompatibility.T.IwahoriSemistableGaloisRep :=
   dslgsofp_holds (dSp_of (idealPowersAnnihilateCohomology_of_deepLevel hH (deepX_of_int hI)) hP) hA (goodOf_holds)
 end WeightedShifting
-end

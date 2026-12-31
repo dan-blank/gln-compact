@@ -676,7 +676,6 @@ end PhiModuleTheory.G.TensorSquarePurity
 
 end
 end
-section
 
 namespace PhiModuleTheory.G
 
@@ -685,4 +684,3 @@ theorem matOf : SemistableCompatibility.T.MatOf := by
   exact PhiModuleTheory.G.TensorSquarePurity.exists_pureZeroMonodromy_of_spherical T C Tw L E W D ι hn fd A irr hP hl hs hj
 
 end PhiModuleTheory.G
-end

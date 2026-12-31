@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.Families.DatumExtension.CompositumPlace
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 open NumberField IsDedekindDomain
 
 theorem ArtinGaloisProofs.rks_one.places_holds : ArtinGaloisProofs.rks_one.Places := by

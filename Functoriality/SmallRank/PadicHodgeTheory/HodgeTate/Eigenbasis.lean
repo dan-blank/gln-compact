@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.PadicHodgeTheory.AdmissibleRepresentations.Statements
 open scoped TensorProduct Matrix Classical
 open Finset PadicHodge
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeilDeligneTheory.S
 variable {p : ℕ} [Fact p.Prime]

@@ -8,8 +8,6 @@ open scoped NumberField TensorProduct Matrix Topology Classical
 open NumberField MeasureTheory Polynomial Filter
 open AutomorphicComparison (Rp)
 open LocalHarmonicAnalysis SimpleTraceFormula
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange
 structure Glob (G Gf : Type) [Group G] [TopologicalSpace G] [MeasurableSpace G] [Group Gf] [TopologicalSpace Gf]
@@ -141,7 +139,6 @@ end
 section
 open scoped Topology Pointwise
 open SimpleTraceFormula
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.ConjugationProperness
 variable {H : Type} [Group H] [TopologicalSpace H] [IsTopologicalGroup H] [StarMul H]
@@ -177,7 +174,6 @@ end
 end
 section
 open scoped Topology Pointwise
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.ConjugationProperness
 variable {X G : Type} [Group X] [TopologicalSpace X] [IsTopologicalGroup X] [StarMul X] [Group G] [StarMul G]
@@ -227,7 +223,6 @@ end
 section
 open scoped Topology Pointwise
 open SimpleTraceFormula Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.ConjugationProperness
 variable {X G H : Type} [Group X] [TopologicalSpace X] [IsTopologicalGroup X] [StarMul X] [Group G] [StarMul G]
@@ -291,7 +286,6 @@ end
 section
 open scoped Topology Pointwise
 open SimpleTraceFormula Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.ConjugationProperness
 variable {X G H : Type} [Group X] [TopologicalSpace X] [IsTopologicalGroup X] [StarMul X] [Group G] [StarMul G]
@@ -365,7 +359,6 @@ end
 section
 open scoped Topology Matrix
 open Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.ConjugationProperness
 variable {N : ℕ}
@@ -407,7 +400,6 @@ end
 section
 open scoped Topology Pointwise
 open SimpleTraceFormula
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.ConjugationProperness
 variable {H : Type} [Group H] [TopologicalSpace H] [IsTopologicalGroup H] [StarMul H]
@@ -447,7 +439,6 @@ end
 section
 open scoped NumberField TensorProduct Topology Pointwise
 open NumberField Polynomial SimpleTraceFormula
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.ConjugationProperness
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {𝔅 : Type} [Ring 𝔅] [Algebra E 𝔅] [StarRing 𝔅]
@@ -492,9 +483,6 @@ section
 open MeasureTheory Matrix Filter Topology
 open LocalHarmonicAnalysis
 open scoped Kronecker InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace UnitaryBaseChange.HarmonicModuleAction
 variable {G A ι κ Gf : Type} [Group G] [TopologicalSpace G] [MeasurableSpace G] [SimpleTraceFormula.LG G]
@@ -617,9 +605,6 @@ section
 open MeasureTheory Matrix Filter Topology
 open LocalHarmonicAnalysis
 open scoped Kronecker InnerProductSpace Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace UnitaryBaseChange.HarmonicModuleAction
 section proj
@@ -653,7 +638,6 @@ theorem P1 (U : Subgroup Gf) (x : G) (v : g.π.E) :
     (LevelFixedVectors₄ g U).starProjection (g.π.ρ (g.j1 x) v) = g.π.ρ (g.j1 x) ((LevelFixedVectors₄ g U).starProjection v) :=
   proj_comm _ (g.π.ρ (g.j1 x)) (fun v hv => (CI_FU g U).2 x v hv) (fun v hv => by
     rw [symm_eq, ← map_inv]; exact (CI_FU g U).2 x⁻¹ v hv) v
-section cpt
 theorem opW {W : Submodule ℂ g.π.E} (hW : g.π1.IsClosedInvariant W) {a : G → ℂ} (ha : Integrable a g.μG) (v : W) :
     ((g.π1.sub hW).op g.μG ha v : g.π.E) = g.π1.op g.μG ha v := by
   haveI := hW.1.completeSpace_coe
@@ -707,9 +691,7 @@ theorem trans {a : G → ℂ} (ha : Integrable a g.μG) (hc : Continuous a) (hs 
       rw [mul_div_assoc', div_le_iff₀ (by positivity)]; nlinarith
     calc g.μG.real C * (δ * ‖v‖) = (g.μG.real C * δ) * ‖v‖ := by ring
       _ ≤ ε * ‖v‖ := mul_le_mul_of_nonneg_right this (norm_nonneg _)
-end cpt
 
-section cpt2
 theorem cptU (U : Subgroup Gf) (hUo : IsOpen (U : Set Gf)) {a : G → ℂ} (ha : Integrable a g.μG) (hc : Continuous a)
     (hs : HasCompactSupport a) : IsCompactOperator ((LevelFixedVectors₄ g U).starProjection ∘L g.π1.op g.μG ha) := by
   have := g.hG
@@ -761,7 +743,6 @@ theorem isCompactOperator_sub_op (U : Subgroup Gf) (hUo : IsOpen (U : Set Gf)) {
   rw [opW g hW ha v]
   rw [ (LevelFixedVectors₄ g U).starProjection_eq_self_iff.2 (hWU hv),
     show g.π1.op g.μG ha v.1 = ((⟨_, hv⟩ : W) : g.π.E) from rfl, W.orthogonalProjectionOnto_mem_subspace_eq_self]
-end cpt2
 end UnitaryBaseChange.HarmonicModuleAction
 end
 end
@@ -769,9 +750,6 @@ section
 open MeasureTheory Matrix Filter Topology
 open LocalHarmonicAnalysis
 open scoped Kronecker InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace UnitaryBaseChange.HarmonicModuleAction
 variable {G A ι κ Gf : Type} [Group G] [TopologicalSpace G] [MeasurableSpace G] [SimpleTraceFormula.LG G]
@@ -879,9 +857,6 @@ section
 open MeasureTheory Matrix Filter Topology
 open LocalHarmonicAnalysis
 open scoped Kronecker InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace UnitaryBaseChange.HarmonicModuleAction
 variable {G A ι κ Gf : Type} [Group G] [TopologicalSpace G] [MeasurableSpace G] [SimpleTraceFormula.LG G]
@@ -1012,8 +987,6 @@ end
 section
 open MeasureTheory Matrix Filter Topology
 open LocalHarmonicAnalysis
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.HarmonicModuleAction
 variable {G A ι κ Gf : Type} [Group G] [TopologicalSpace G] [MeasurableSpace G] [SimpleTraceFormula.LG G]
@@ -1037,7 +1010,6 @@ end
 section
 open MeasureTheory Matrix Filter Topology
 open LocalHarmonicAnalysis
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.HarmonicModuleAction
 variable {G A ι κ Gf : Type} [Group G] [TopologicalSpace G] [MeasurableSpace G] [SimpleTraceFormula.LG G]
@@ -1086,9 +1058,6 @@ section
 open MeasureTheory Matrix Filter Topology
 open LocalHarmonicAnalysis SymplecticTransfer EisensteinContinuation.N SimpleTraceFormula
 open scoped Kronecker InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace UnitaryBaseChange.HarmonicModuleAction
 variable {G A ι κ Gf : Type} [Group G] [TopologicalSpace G] [MeasurableSpace G] [SimpleTraceFormula.LG G]
@@ -1200,9 +1169,6 @@ section
 open MeasureTheory Filter Topology
 open LocalHarmonicAnalysis SimpleTraceFormula
 open scoped InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace UnitaryBaseChange.HarmonicModuleAction
 section lim

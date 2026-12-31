@@ -1,6 +1,5 @@
 import Results.AllFields.NormalCone.ZeroSection
 
-set_option autoImplicit false
 
 noncomputable section
 

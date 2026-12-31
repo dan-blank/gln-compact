@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.PatchedComplexes.ChartLocalOperators.TorusOperatorFormula
 import ArtinConjecture.AllFields.Complexes.OrdinaryChains.Local.Components
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 namespace ArtinAllFieldsProofs.ChartTorusOperatorsCommute

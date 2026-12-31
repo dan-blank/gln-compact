@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_HenselianLocalRing_exists_algHom_lift_of_etale
 
-set_option autoImplicit false
 
 universe u
 
@@ -116,7 +114,6 @@ theorem solution
   EtaleResidueSectionLift.etale_residueSection_exists_of_henselianLocalRing S φ
 end S_HenselianLocalRing_exists_algHom_lift_of_etale
 end FermatProofs
-end
 section
 
 universe u

@@ -5,7 +5,6 @@ import ArtinConjecture.AllFields.EveryField.Operators.Cocycle
 import ArtinConjecture.AllFields.Complexes.OrdinaryChains.Local.Integration
 import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryVectors.TensorRules
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped Classical
 open Matrix Filter Topology Function
 namespace ArtinAllFields.EF.Op.EulerCycleRatio.GaussianSeries₂

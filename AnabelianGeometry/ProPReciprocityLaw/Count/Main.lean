@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Count.Assembly
 import AnabelianGeometry.ProPReciprocityLaw.Count.Periods.Main
 import AnabelianGeometry.ProPReciprocityLaw.Count.Prime.Parts
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Count
 

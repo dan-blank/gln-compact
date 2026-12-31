@@ -485,7 +485,6 @@ theorem JordanTypeOverP.crJ_holds : CrJ := fun hL p _ _ _ _ _ _ hP hp _ μ hc =>
 end DeRhamReciprocity.DeRhamPotentialAutomorphy
 end
 end
-section
 
 noncomputable section
 namespace DeRhamReciprocity.DeRhamPotentialAutomorphy
@@ -496,5 +495,4 @@ theorem jTp_of (hL : SemistableCompatibility.T.SemistableLocalLaws) (hg : Galois
 
 end DeRhamReciprocity.DeRhamPotentialAutomorphy
 
-end
 end

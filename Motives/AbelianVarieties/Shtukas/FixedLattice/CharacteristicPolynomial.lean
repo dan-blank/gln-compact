@@ -2,7 +2,6 @@ import Motives.AbelianVarieties.Shtukas.FixedLattice.OrdinaryFrobenius
 import Motives.AbelianVarieties.Weights.Representation.Eigenvalues
 
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ShtukaTheory.Speed
 open Polynomial Module Weights.Rep TensorProduct
 

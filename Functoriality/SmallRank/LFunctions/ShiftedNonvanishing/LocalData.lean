@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.LFunctions.ShiftedNonvanishing.OrderOfVanishing
 import Functoriality.SmallRank.LFunctions.UnitaryLocalFactors.ReferenceChoice
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker.ShiftedLocalZetaOrder
 open AdelicSymplecticBasics (Pl Fv toV)

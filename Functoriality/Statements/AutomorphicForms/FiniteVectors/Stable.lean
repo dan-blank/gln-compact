@@ -4,7 +4,6 @@ import Functoriality.SmallRank.RealGroups.Capelli.KFiniteVectors
 import Functoriality.SmallRank.AutomorphicForms.CuspidalBasics.DualConjugateTwist
 open NumberField IsDedekindDomain MeasureTheory Matrix Complex Filter Topology
 open scoped Classical ComplexConjugate ContDiff Matrix.Norms.Operator
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicRepComparison.FiniteVectorStability
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk

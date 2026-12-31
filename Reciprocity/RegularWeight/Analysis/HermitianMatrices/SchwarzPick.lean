@@ -6,7 +6,6 @@ import Reciprocity.RegularWeight.Lattices.GeometryOfNumbers.ShortVectorsTheorem
 import Functoriality.SmallRank.AutomorphicForms.HermitianDomainU22.BorelElements
 import Functoriality.SmallRank.AutomorphicForms.HermitianDomainU22.InteriorSummability
 section
-set_option linter.unusedSectionVars false
 open Metric Set
 noncomputable section
 namespace UnitaryCusps.DiscMajorantBound
@@ -213,7 +212,6 @@ end UnitaryCusps.DiscMajorantBound
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
 noncomputable section
@@ -435,7 +433,6 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
 noncomputable section
@@ -630,7 +627,6 @@ end UnitaryCusps.CuspProjectorGeometry
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
 noncomputable section
@@ -828,7 +824,6 @@ end UnitaryCusps.CuspProjectorGeometry
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
 noncomputable section
@@ -927,7 +922,6 @@ end UnitaryCusps.CuspProjectorGeometry
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
 noncomputable section
@@ -1110,8 +1104,6 @@ end UnitaryCusps.CuspProjectorGeometry
 end
 end
 section
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
 noncomputable section

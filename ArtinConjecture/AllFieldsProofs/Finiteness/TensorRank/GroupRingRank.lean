@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.PatchedComplexes.ChartFiniteness.BlockDefs
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 open scoped Classical
@@ -31,7 +30,6 @@ theorem cosetRepresentativeAction_smul (j : Jg) (q : Jg ⧸ H) : cosetRepresenta
   rw [MulAction.Quotient.smul_mk, quotientAction_mk hW, quotientAction_mk hW, smul_eq_mul, map_mul]
 end gact
 
-section phi
 variable (H) in
 def cosetOrbitMap (W : Rep.{0} A Jg) (w : W) : ((Jg ⧸ H) →₀ A) →ₗ[A] W :=
   Finsupp.linearCombination A (fun q => cosetRepresentativeAction₂ H W q w)
@@ -83,7 +81,6 @@ def phi (W : Rep.{0} A Jg) (hW : ∀ x ∈ H, W.ρ x = 1) (w : W) : Rep.ofMulAct
 theorem phi_apply (W : Rep.{0} A Jg) (hW : ∀ x ∈ H, W.ρ x = 1) (w : W) (f : MonoidAlgebra A (Jg ⧸ H)) :
     (phi H W hW w).hom f = phiLin H W w f := rfl
 
-end phi
 end ArtinAllFieldsProofs.GroupRingTensorRank
 
 namespace ArtinAllFieldsProofs.GroupRingTensorRank

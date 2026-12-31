@@ -6,7 +6,6 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Tow
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Towers.ClassChains.FormDetection
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Towers.TowerOfLevels.ConjugationEquivariance
 
-section
 namespace AbsoluteGrothendieck.CrossedProductExtension.LevelTower.Fi
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SenOperatorDepthTwo.Top AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.CrossedProductExtension.L0
   AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers Filter Topology Matrix
@@ -38,9 +37,7 @@ theorem lift_invariant_of_matrix_fixed₂ (hI : In p) (S : Sc A) (l : ℕ) {d : 
 
 end
 end AbsoluteGrothendieck.CrossedProductExtension.LevelTower.Fi
-end
 
-section
 namespace AbsoluteGrothendieck.CrossedProductExtension.LevelTower.Fi
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SenOperatorDepthTwo.Top AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.CrossedProductExtension.L0
   AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers Filter Topology Matrix
@@ -71,9 +68,7 @@ theorem exists_form_ne_zero_of_ab_ne_zero₂ (hI : In p) {M : L0.Mod X} (z : Pt 
 
 end
 end AbsoluteGrothendieck.CrossedProductExtension.LevelTower.Fi
-end
 
-section
 namespace AbsoluteGrothendieck.CrossedProductExtension.LevelTower.Fi
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SenOperatorDepthTwo.Top AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.CrossedProductExtension.L0
   AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers Filter Topology Matrix
@@ -161,9 +156,7 @@ theorem form_kills_centre_chain_key (hI : In p) (Φ : Fam A) {G : ℤ_[p] → X.
 
 end
 end AbsoluteGrothendieck.CrossedProductExtension.LevelTower.Fi
-end
 
-section
 namespace AbsoluteGrothendieck.CrossedProductExtension.LevelTower.Fi
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SenOperatorDepthTwo.Top AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.CrossedProductExtension.L0
   AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers Filter Topology Matrix
@@ -245,4 +238,3 @@ theorem ramifiedCentresFinite_of_bound (hI : In p) (hyy : LimitPointProperties p
 
 end
 end AbsoluteGrothendieck.CrossedProductExtension.LevelTower.Fi
-end

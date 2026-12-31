@@ -4,9 +4,6 @@ section
 open MeasureTheory Filter Topology
 open LocalHarmonicAnalysis SimpleTraceFormula
 open scoped InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace TwistedTraceFormula.S
 open UnitaryBaseChange UnitaryBaseChange.HarmonicModuleAction
@@ -84,9 +81,6 @@ section
 open MeasureTheory Filter Topology
 open LocalHarmonicAnalysis SimpleTraceFormula
 open scoped InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace TwistedTraceFormula.S
 open UnitaryBaseChange UnitaryBaseChange.HarmonicModuleAction
@@ -161,8 +155,6 @@ section
 open MeasureTheory Filter Topology
 open LocalHarmonicAnalysis SimpleTraceFormula
 open scoped InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.S
 open UnitaryBaseChange UnitaryBaseChange.HarmonicModuleAction
@@ -211,8 +203,6 @@ section
 open MeasureTheory Filter Topology
 open LocalHarmonicAnalysis SimpleTraceFormula
 open scoped InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.S
 open UnitaryBaseChange UnitaryBaseChange.HarmonicModuleAction

@@ -5,7 +5,6 @@ import Reciprocity.LocalLanglands.Weights.CircleInSU2
 import Reciprocity.LocalLanglands.EulerFactors.Segments
 import Reciprocity.LocalLanglands.Weights.SymmetricPowerTrace
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Matrix Complex

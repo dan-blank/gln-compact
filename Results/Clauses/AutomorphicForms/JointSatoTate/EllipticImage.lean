@@ -1,7 +1,6 @@
 import Results.Clauses.AutomorphicForms.JointSatoTate.ImageClosureGroups
 import Results.Clauses.AutomorphicForms.JointSatoTate.FrobeniusEigenvalues
 
-set_option autoImplicit false
 
 noncomputable section
 

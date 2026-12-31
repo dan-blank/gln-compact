@@ -538,7 +538,6 @@ theorem selmerClassGivesDualLift_of (hW : LieAlgebraBasisCoordinates) : SelmerCl
 end FramedDeformation.DualNumberFramedLift
 end
 end
-section
 
 namespace FramedDeformation.DerivationSelmerStatements
 
@@ -546,7 +545,6 @@ theorem selmerClassGivesDualLift_holds : SelmerClassGivesDualLift := FramedDefor
 
 end FramedDeformation.DerivationSelmerStatements
 
-end
 section
 
 open scoped Matrix Classical
@@ -908,13 +906,11 @@ end FramedDeformation.DerivationSelmerStatements
 
 end
 end
-section
 
 theorem FramedDeformation.GlobalPatchedRing.derivationsEqSelmer_holds (h : FramedDeformation.GreenbergWiles₄.QTr) : FramedDeformation.GlobalPatchedRing.DerivationsEqSelmer :=
   FramedDeformation.DerivationSelmerStatements.asm h FramedDeformation.DerivationSelmerStatements.selOf_holds FramedDeformation.DerivationReconstruction.rec_holds FramedDeformation.FiniteDualNumbers.existsDualNumberCNL_holds FramedDeformation.DerivationSelmerStatements.selmerClassGivesDualLift_holds
     FramedDeformation.DerivationSelmerStatements.derFrom_holds
 
-end
 section
 
 open scoped Matrix Classical
@@ -1188,7 +1184,6 @@ theorem blockRepresentationFromTraces_of_rigidity (hR : RepOne) (hRig : FramedDe
 end FramedDeformation.BlockRepresentationExistence
 end
 end
-section
 
 namespace FramedDeformation.GlobalPatchedRing
 
@@ -1196,7 +1191,6 @@ theorem blockRepresentationFromTraces_of_generalLinear (h : RepOne) : BlockRepre
 
 end FramedDeformation.GlobalPatchedRing
 
-end
 section
 
 open scoped Matrix Classical

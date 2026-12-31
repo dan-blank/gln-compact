@@ -4,8 +4,6 @@ import Functoriality.SmallRank.PadicHodgeTheory.AinfModules.Spanning
 import Functoriality.SmallRank.PadicHodgeTheory.AdmissibleRepresentations.MainTheorems
 set_option autoImplicit false
 set_option maxHeartbeats 800000
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 open scoped Matrix
 open PadicHodge
 

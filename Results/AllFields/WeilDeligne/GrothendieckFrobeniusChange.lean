@@ -1,7 +1,6 @@
 import Results.AllFields.LHomomorphisms.ChartLemmas
 import Results.Clauses.EtaleCohomology.SmoothProper.WeightMonodromySummands
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Matrix Topology Filter

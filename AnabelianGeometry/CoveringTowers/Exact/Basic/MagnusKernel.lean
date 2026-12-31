@@ -1,7 +1,6 @@
 import AnabelianGeometry.CoveringTowers.Exact.Basic.Characters
 import AnabelianGeometry.CoveringTowers.Exact.Basic.Surface
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower.Exact
 

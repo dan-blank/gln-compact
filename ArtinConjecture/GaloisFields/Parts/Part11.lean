@@ -65,7 +65,6 @@ def cmpOf (Zc : (base l hl).GoodFamilyComponent C J) : Cmp D c where
 
 end cmp
 
-section pts
 
 theorem evF_unique {n : ℕ} {χ : Arith D} {φ : RamanujanSelberg.G D.K D.N → ℂ} (hF : IsForm n χ φ)
     {f f' : AbstractLevelHeckeAlgebra D c n →+* Ql B.p} (h : EvF n χ φ f) (h' : EvF n χ φ f') : f = f' := by
@@ -113,6 +112,5 @@ theorem isOldFormLimitPoint_mem {χ : Arith D} {φ : RamanujanSelberg.G D.K D.N 
   have hc : IsClosed (Oof B c.Ep : Set (Ql B.p)) := (ArtinGaloisProofs.F8R_O.compact_Oof c.Ep).isClosed
   exact hc.mem_of_tendsto (hl t) (by filter_upwards [hf] with n hn using hO n (f n) hn.2 (t n))
 
-end pts
 
 end ArtinGaloisProofs.f2_21xa

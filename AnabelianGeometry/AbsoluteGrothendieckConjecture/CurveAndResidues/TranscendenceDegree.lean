@@ -187,7 +187,6 @@ theorem curveAndResidues_lemma7 (hK : isDiscretelyValuedNorm K) [Algebra K HH]
   push_cast
   rfl
 
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in

@@ -69,7 +69,6 @@ import Functoriality.SmallRank.TraceFormula.UnitaryBaseChange.Main
 import Functoriality.SmallRank.Assembly.UnitaryGroups.ConvergenceNonvanishing
 import Functoriality.SmallRank.AutomorphicForms.Ramanujan.ModifiedFunctionalEquation
 import Functoriality.SmallRank.LFunctions.ArchimedeanRankinSelberg.ThreeCircles
-section
 namespace AutomorphicTensorProduct.CoreHypothesesAssembly
 theorem rankinSelberg_first_hypothesis : _root_.RankinSelbergTheory.Sha := (RankinSelbergTheory.Main.all).2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 theorem globalization_holds₂ : _root_.BaseChangeAndInduction.Glob := BaseChangeAndInduction.CuspFormLocalComponents₂.glob' rankinSelberg_first_hypothesis
@@ -79,12 +78,9 @@ theorem rankinSelberg_auxiliary_hypothesis : _root_.RankinSelbergTheory.Archimed
 theorem rankinSelberg_second_hypothesis : _root_.RankinSelbergTheory.H2 := RankinSelbergTheory.UnitaryExponents.h2 rankinSelberg_auxiliary_hypothesis
 theorem unitaryDatum_lattice_holds : _root_.TameTaylorWilesSystems.UnitaryDatumConstruction₂.Lat := TameTaylorWilesSystems.UnitaryDatumConstruction₂.lat
 end AutomorphicTensorProduct.CoreHypothesesAssembly
-end
 section
 open NumberField Filter Polynomial
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace CyclicBaseChange.UnramifiedBlockEpsilon
@@ -206,8 +202,6 @@ end
 section
 open NumberField Filter Polynomial
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace CyclicBaseChange

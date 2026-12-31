@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.DeformationComponents.Families.Statements
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Polynomial
 open ArtinAllFields.EF ArtinSoluble ArtinSoluble.L

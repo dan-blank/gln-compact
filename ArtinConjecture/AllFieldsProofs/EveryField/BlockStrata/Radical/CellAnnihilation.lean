@@ -3,10 +3,8 @@ import ArtinConjecture.AllFieldsProofs.EveryField.BlockStrata.Fibres.ParabolicFi
 import ArtinConjecture.AllFieldsProofs.EveryField.BlockStrata.Fibres.StratumEvaluation
 import ArtinConjecture.AllFieldsProofs.EveryField.BlockStrata.Fibres.SemilinearPower
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
-set_option linter.unusedSectionVars false
 namespace ArtinAllFieldsProofs.StrataBlockAnnihilation
 namespace UnipotentRadicalQuotient
 open Function Set ArtinAllFields.Ch ArtinAllFields.Cx ArtinAllFields.Cx.FlagStrata ArtinAllFields.Cx.Ind ArtinAllFields.Ch.Sys ArtinAllFields.Ch.DifferentialGrading

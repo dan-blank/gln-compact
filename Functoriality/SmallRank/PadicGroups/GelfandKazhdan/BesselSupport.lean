@@ -73,7 +73,6 @@ end
 section
 open Set Filter Topology MeasureTheory
 open scoped Pointwise
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalHarmonicAnalysis.GelfandKazhdan
 open SymplecticTransfer SymplecticTransfer.GeometricLemmaDoubleCoset
@@ -184,7 +183,6 @@ end
 section
 open Set Filter Topology MeasureTheory
 open scoped Pointwise
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalHarmonicAnalysis.GelfandKazhdan
 open SymplecticTransfer SymplecticTransfer.GeometricLemmaDoubleCoset
@@ -328,7 +326,6 @@ end
 section
 open Set Filter Topology MeasureTheory
 open scoped Pointwise
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalHarmonicAnalysis.GelfandKazhdan
 open SymplecticTransfer SymplecticTransfer.GeometricLemmaDoubleCoset
@@ -514,7 +511,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
 open scoped Pointwise
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalHarmonicAnalysis.GelfandKazhdan
 open SymplecticTransfer SymplecticTransfer.G1 SymplecticTransfer.G2 SymplecticTransfer.G4 AdelicSymplecticBasics WhittakerFunctionals
@@ -662,7 +658,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
 open scoped Pointwise
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalHarmonicAnalysis.GelfandKazhdan
 open SymplecticTransfer SymplecticTransfer.G1 SymplecticTransfer.G2 SymplecticTransfer.G4 AdelicSymplecticBasics WhittakerFunctionals
@@ -865,7 +860,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology MeasureTheory Set
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalHarmonicAnalysis.GelfandKazhdan
 open SymplecticTransfer SymplecticTransfer.G1 SymplecticTransfer.GeometricLemmaDoubleCoset AdelicSymplecticBasics WhittakerFunctionals

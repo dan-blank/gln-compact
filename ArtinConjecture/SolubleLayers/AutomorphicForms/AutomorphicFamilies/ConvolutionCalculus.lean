@@ -2,7 +2,6 @@ import ArtinConjecture.SolubleLayers.AutomorphicForms.RankinSelberg.SpectralTheo
 import ArtinConjecture.SolubleLayers.AutomorphicForms.RankinSelberg.SpectralTheory.Capelli.Eigenfunctions
 import ArtinConjecture.GaloisFields.Statements.ConverseTheorem.HeckeCalculus
 open NumberField MeasureTheory ArtinGalois.AdelicMeasuresSpectralDensities ArtinGalois.Aut ArtinGalois.Pair ArtinGalois.Par ArtinGalois.AutomorphicAnalyticInputs ArtinGalois.AutomorphicHeckeAnalysis.HeckeFunctionalCalculus ArtinSoluble.X.A12
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinSoluble.X.Fr.CalcR
 theorem inner_eq {X : Type} [MeasurableSpace X] {μ : Measure X} {a b : Lp ℂ 2 μ} {f g : X → ℂ} (ha : a =ᵐ[μ] f) (hb : b =ᵐ[μ] g) :

@@ -12,7 +12,6 @@ section
 open ChangeOfWeight Filter MvPolynomial IsLocalRing
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace CellAssemblyLemmas
@@ -202,7 +201,6 @@ section
 open ChangeOfWeight Filter MvPolynomial IsLocalRing
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace MonicPolynomialTwist
@@ -360,7 +358,6 @@ section
 open ChangeOfWeight Filter MvPolynomial IsLocalRing
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace CellAssembly
@@ -488,20 +485,17 @@ end CellAssembly
 end Classicality
 end
 end
-section
 
 namespace Classicality
 theorem abstractClassicalityOfInputs_holds : T.AbstractClassicalityOfInputs := fun hC hHS hCo hCA hUG hUGG hUT hUF hMo hWF hRe =>
   CellAssembly.abstractClassicality_of_parts hC hHS hCo hCA hUG hUGG hUT hUF hMo hWF hRe
 end Classicality
 
-end
 section
 
 open ChangeOfWeight Filter MvPolynomial IsLocalRing
 open scoped Classical Matrix
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace BruhatCellStatements
@@ -633,7 +627,6 @@ section
 open ChangeOfWeight Filter MvPolynomial IsLocalRing
 open scoped Classical Matrix
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace CellWeightAssembly
@@ -794,7 +787,6 @@ section
 
 open scoped Classical Matrix
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace BlockProjectionSection
@@ -931,7 +923,6 @@ section
 
 open scoped Classical Matrix
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace BlockSectionIwahori
@@ -1010,7 +1001,6 @@ section
 open ChangeOfWeight Filter MvPolynomial IsLocalRing
 open scoped Classical Matrix
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace T
@@ -1033,7 +1023,6 @@ section
 open Filter IsLocalRing
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace CongruenceLimitExistence
@@ -1122,7 +1111,6 @@ section
 open Filter IsLocalRing
 open scoped Classical Matrix
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace TorusUnitCloseness
@@ -1183,7 +1171,6 @@ section
 open Filter IsLocalRing
 open scoped Classical Matrix
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace ConjugateSectionScalar
@@ -1256,7 +1243,6 @@ section
 open Filter IsLocalRing
 open scoped Classical Matrix
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace CongruenceProductLimit
@@ -1325,7 +1311,6 @@ section
 open Filter IsLocalRing
 open scoped Classical Matrix
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace WeightPieceCauchy
@@ -1391,7 +1376,6 @@ section
 open Filter IsLocalRing
 open scoped Classical Matrix
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace WeightInterpolationPart
@@ -1461,7 +1445,6 @@ section
 open Filter IsLocalRing
 open scoped Classical Matrix
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace WeightPieceLimitAssembly
@@ -1513,7 +1496,6 @@ section
 open ChangeOfWeight Filter MvPolynomial IsLocalRing
 open scoped Classical Matrix
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace UpperLowerDecomposition
@@ -1690,7 +1672,6 @@ section
 open ChangeOfWeight Filter MvPolynomial IsLocalRing
 open scoped Classical Matrix
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace WeightRelationMultiplicative
@@ -1907,7 +1888,6 @@ section
 open ChangeOfWeight Filter MvPolynomial IsLocalRing
 open scoped Classical Matrix
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace LeviBlockDecomposition
@@ -2070,7 +2050,6 @@ section
 open ChangeOfWeight Filter MvPolynomial IsLocalRing
 open scoped Classical Matrix
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace IwahoriTorusDiagonal
@@ -2193,7 +2172,6 @@ section
 open ChangeOfWeight IsLocalRing
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace DeepTriangularDecomposition

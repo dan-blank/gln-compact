@@ -3,7 +3,6 @@ import Mathlib.MeasureTheory.Integral.Bochner.Set
 import Mathlib.MeasureTheory.Group.Integral
 import Mathlib.MeasureTheory.Measure.Haar.Basic
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open Set Topology Pointwise Filter MeasureTheory
 
 namespace ArtinGaloisProofs.a12_weil

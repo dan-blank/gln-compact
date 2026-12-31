@@ -1,6 +1,5 @@
 import AnabelianGeometry.CoveringTowers.Exact.Classes.Clifford
 
-set_option autoImplicit false
 
 noncomputable section
 

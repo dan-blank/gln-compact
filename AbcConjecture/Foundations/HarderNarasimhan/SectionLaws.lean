@@ -209,13 +209,11 @@ theorem hFam_sat (e : ℕ) : (D.hFam e).Sat := fun α β e' h => by
   rw [hFam, hFam, add_right_comm e' 1, PP.Sub.comap_comap, comm, ← PP.Sub.comap_comap,
     ← D.comap_generatedSections_inf h (D.min_le_add e he'), PP.Sub.comap_inf, comap_linearFormProduct_Gam, inf_top_eq]
 
-set_option linter.unusedSectionVars false in
 theorem hFam_mono : Monotone D.hFam := fun e₁ e₂ h e' => by
   rcases eq_or_ne e' 0 with rfl | he'
   · exact (PP.Sub.eq_of_isEmpty _ _).le
   · exact PP.Sub.comap_mono _ (D.generatedSections_mono (min_le_min_right _ h) (D.min_le_add e₂ he'))
 
-set_option linter.unusedSectionVars false in
 theorem hFam_zero (e' : ℕ) : D.hFam 0 e' = ⊥ := by
   have bot : D.GeneratedSections 0 (e' + 2 * D.RR) = ⊥ :=
     (congrArg (SectionSpans.span · _) (PP.Sub.eq_of_isEmpty (D.Gam 0) ⊥)).trans (SectionSpans.span_bot _ _)
@@ -330,7 +328,6 @@ theorem labelWordSubbundle_le {e : ℕ} {𝔟 : Subbundle₂ M} (h : D.Gam e ≤
   exact PP.Sub.comap_mono _ ((SectionSpans.span_mono (below _ (min_le_left _ _)) _).trans
     (SectionSpans.span_le_of_mul 𝔟.sat.mul (D.min_le_add e he')))
 
-set_option linter.unusedSectionVars false in
 theorem word_hFam {𝒰 : Set (M.Sub Unit)} (h : ∀ v a, PP.Word 𝒰 Unit ((D.z v).step a)) (e e' : ℕ) :
     PP.Word 𝒰 (Fin e') (D.hFam e e') ∧ PP.Word 𝒰 (Fin e') (D.Gam e') := by
   have word : ∀ n, PP.Word 𝒰 (Fin n) (D.Gam n) := fun n =>

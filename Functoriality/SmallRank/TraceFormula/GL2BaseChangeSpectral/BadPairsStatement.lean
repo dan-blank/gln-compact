@@ -5,8 +5,6 @@ import Functoriality.SmallRank.LFunctions.LocalRankinSelberg.EpsilonMonomial
 section
 open NumberField Matrix MeasureTheory Filter Topology
 open scoped Classical ComplexConjugate ContDiff
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.E.S
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk WBC SC
@@ -30,8 +28,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.E.S.LocalVanishingLemmas
 open AutomorphicComparison (GLv Rp)

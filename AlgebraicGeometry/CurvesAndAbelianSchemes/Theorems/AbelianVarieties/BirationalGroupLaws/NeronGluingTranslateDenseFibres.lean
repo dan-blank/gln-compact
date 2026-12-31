@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.NeronTranslateGluingDenseFibres
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -13,7 +11,6 @@ universe u
 
 namespace BirationalGroupLaw
 
-section Topology
 
 theorem mem_of_dense_of_forall_specializes {X : Type*} [TopologicalSpace X] [QuasiSober X]
     [NoetherianSpace X] {W : Set X} (hWo : IsOpen W) (hWd : Dense W) (x : X)
@@ -94,7 +91,6 @@ theorem dense_subtype_fibre_of_dense_fiber {X Y : Scheme.{u}} (f : X ⟶ Y) (y :
   rintro _ ⟨ξ, hξ, rfl⟩
   exact hξ
 
-end Topology
 
 section Engine
 
@@ -818,10 +814,8 @@ theorem solution
 end
 end NeronTranslateGluingDenseFibres
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 

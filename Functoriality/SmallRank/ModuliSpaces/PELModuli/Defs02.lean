@@ -194,8 +194,6 @@ abbrev Sh.f {i : Lev D} {R : Type} [CommRing R] {s₀ : 𝓞 k →+* R} (S : Sh 
 end MiddleDegreeVanishing.SG
 end
 end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 section
@@ -250,5 +248,4 @@ end SG.TorsionPointEntries
 end
 end
 end MiddleDegreeVanishing
-end
 end

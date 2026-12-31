@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.DeformationComponents.Statements.Families
 import ArtinConjecture.AllFieldsProofs.CrystallineLifting.DualCrystallinePeriods.Lemmas
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open PadicHodge ArtinAllFields.EF ArtinAllFields.EF.EveryFieldAutomorphy ArtinSoluble ArtinSoluble.L ArtinAllFields.Gal
 open scoped Matrix

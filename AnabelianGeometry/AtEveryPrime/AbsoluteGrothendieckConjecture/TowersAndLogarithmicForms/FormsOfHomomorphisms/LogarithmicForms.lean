@@ -50,7 +50,6 @@ theorem simple_poles_iff_mem_hodgeTateJetWeights_branch_atEveryPrime (hGal : Gal
     · rw [if_neg hb] at h1
       exact ⟨by omega, fun _ => h1⟩
 
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in

@@ -7,7 +7,6 @@ import Functoriality.SmallRank.PadicHodgeTheory.AdmissibleRepresentations.Unrami
 open scoped Matrix Pointwise Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField Polynomial
 open PolarisedDeformation (kp Spl)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields.PotentialModularityFields
 variable {l : ℕ} [Fact l.Prime]

@@ -67,7 +67,6 @@ section
 
 open NumberField IsDedekindDomain Filter Topology
 open scoped Classical
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SemistableCompatibility.CharacterWeightZero
@@ -204,7 +203,6 @@ section
 
 open NumberField IsDedekindDomain Filter Topology
 open scoped Classical
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SemistableCompatibility.FrobeniusAbsoluteValue
@@ -256,7 +254,6 @@ section
 
 open NumberField IsDedekindDomain
 open scoped Classical
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SemistableCompatibility.MultiplierCharacterPower
@@ -344,7 +341,6 @@ section
 
 open NumberField IsDedekindDomain
 open scoped Classical
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SemistableCompatibility.SplitPlaceExistence

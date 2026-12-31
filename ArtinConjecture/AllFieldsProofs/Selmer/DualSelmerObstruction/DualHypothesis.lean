@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.Selmer.DualSelmerObstruction.DualCocycleL
 import ArtinConjecture.AllFieldsProofs.Selmer.DualSelmerObstruction.UnramifiedAtTamePrime
 import ArtinConjecture.AllFieldsProofs.Selmer.DualSelmerObstruction.FrobeniusAtTamePrime
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 
 

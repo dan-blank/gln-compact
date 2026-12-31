@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.Operators.PreKernelBoxes.CutIndependence
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 open ArtinAllFields.EF.Op ArtinAllFields.Ch ArtinAllFields.Cx
 theorem part_val' {K : Type} [Field K] [NumberField K] {B : Type} [Ring B] [Algebra (Af K) B] (T : Set (ArtinSoluble.Z.K.Pl K)) (g : Bˣ) :
   ((part T g : Bˣ) : B) = ArtinSoluble.Z.K.idem T • (g : B) + ArtinSoluble.Z.K.idem Tᶜ • (1 : B) := rfl

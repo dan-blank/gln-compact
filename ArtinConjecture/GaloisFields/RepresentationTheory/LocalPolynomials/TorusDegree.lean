@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.RepresentationTheory.LocalPolynomials.BoundedLaurentPolynomials
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField MeasureTheory Complex Filter Topology Matrix
 open scoped Classical ComplexConjugate
 noncomputable section

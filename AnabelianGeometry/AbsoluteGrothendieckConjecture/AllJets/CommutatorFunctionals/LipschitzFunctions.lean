@@ -10,7 +10,6 @@ noncomputable section
 variable {p : ℕ} [Fact p.Prime]
 variable {F : Type} [Group F] [TopologicalSpace F] [IsTopologicalGroup F] [CompactSpace F] [T2Space F]
   [TotallyDisconnectedSpace F] [ClosedNormalSubgroupData F] {H0 : Subgroup (padicInertiaSubgroup p)} {ρ : H0 →* MulAut F} {V : Subgroup F}
-set_option linter.unusedSectionVars false
 
 variable (p V) in
 def levelCosetRep (k : ℕ) (w : V) : V := (Quotient.mk (QuotientGroup.rightRel ((st_M p V k).subgroupOf V)) w).out

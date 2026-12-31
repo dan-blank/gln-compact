@@ -185,7 +185,6 @@ open scoped Matrix
 open Module.End
 
 namespace DeRhamReciprocity.N.Sl2TripleBijection
-set_option linter.unusedSectionVars false
 variable {K : Type*} [Field K] [CharZero K] {n : ℕ}
 variable {E F H : Matrix (Fin n) (Fin n) K}
 

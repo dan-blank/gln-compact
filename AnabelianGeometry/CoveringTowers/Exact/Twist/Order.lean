@@ -2,7 +2,6 @@ import AnabelianGeometry.CoveringTowers.Exact.Twist.FixedVector
 import AnabelianGeometry.CoveringTowers.Exact.Twist.Growth
 import AnabelianGeometry.CoveringTowers.Exact.Twist.Scalar
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower.Exact.Twist
 

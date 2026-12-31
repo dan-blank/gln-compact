@@ -1,7 +1,6 @@
 import Results.AllFields.Kunneth.PerfectPairings
 import Mathlib.Algebra.DirectSum.Module
 
-set_option autoImplicit false
 
 noncomputable section
 

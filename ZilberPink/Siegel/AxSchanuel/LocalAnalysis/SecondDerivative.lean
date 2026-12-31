@@ -1,6 +1,5 @@
 import Mathlib
 import ZilberPink.Siegel.AxSchanuel.Statements.Part01
-set_option autoImplicit false
 namespace SiegelZilberPink.AxSchanuelOnArc
 
 open Complex Filter Topology Metric

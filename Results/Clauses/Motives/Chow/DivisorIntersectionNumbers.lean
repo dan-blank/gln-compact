@@ -1,6 +1,5 @@
 import Results.Clauses.Motives.Correspondences.AdicCoefficientSteps
 
-set_option autoImplicit false
 
 noncomputable section
 

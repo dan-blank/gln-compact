@@ -6,8 +6,6 @@ import Functoriality.SmallRank.AutomorphicForms.FlathNumberField.AdeleRing
 set_option autoImplicit false
 set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 200000
-set_option linter.style.haveILetI false
-set_option linter.unusedSectionVars false
 open NumberField Filter MeasureTheory Topology Set
 open scoped Classical Matrix.Norms.Operator
 noncomputable section

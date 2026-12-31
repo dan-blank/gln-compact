@@ -14,7 +14,6 @@ open PeriodBoundJetGap (Fld)
 open MumfordTateTateForms.N (mx Tri)
 open JetModuleSystems.S MumfordTateTateForms.LG MumfordTateTateForms.LG.Raw Rc Pw
 open MumfordTateTateForms.LU.S (Tiny Shows zi shiftedRename jt)
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 attribute [-instance] CStarMatrix.instHMulOfFintypeOfMulOfAddCommMonoid
 namespace SA

@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.PartialAction
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.AlgebraicGroupStructure.JacobianIdentityComponentFiniteIndex
-section
 namespace FermatProofs.S_AlgebraicGeometry_exists_mem_and_iota_comp_eq_of_forall_specMap_quotient_maximalIdeal_pow_comp_eq
 
-set_option autoImplicit false
 
 p2m_open "CategoryTheory CategoryTheory.Limits AlgebraicGeometry FermatProofs.S_AlgebraicGeometry_exists_mem_and_iota_comp_eq_of_forall_specMap_quotient_maximalIdeal_pow_comp_eq.AlgebraicGeometry TopologicalSpace Opposite"
 
@@ -188,10 +186,8 @@ theorem solution
   AlgebraicGeometry.InfinitesimalRigidity.exists_mem_and_ι_comp_eq f g x h
 end S_AlgebraicGeometry_exists_mem_and_iota_comp_eq_of_forall_specMap_quotient_maximalIdeal_pow_comp_eq
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
@@ -206,10 +202,8 @@ theorem AlgebraicGeometry.exists_mem_and_iota_comp_eq_of_forall_specMap_quotient
           (IsLocalRing.maximalIdeal (X.presheaf.stalk x) ^ n))) ≫ X.fromSpecStalk x ≫ g) :
     ∃ U : X.Opens, x ∈ U ∧ U.ι ≫ f = U.ι ≫ g := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_exists_mem_and_iota_comp_eq_of_forall_specMap_quotient_maximalIdeal_pow_comp_eq.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_eq_of_forall_specMap_quotient_maximalIdeal_pow_comp_eq_of_isSchemeTheoreticallyDominant
 
-set_option autoImplicit false
 
 p2m_open "CategoryTheory CategoryTheory.Limits AlgebraicGeometry FermatProofs.S_AlgebraicGeometry_eq_of_forall_specMap_quotient_maximalIdeal_pow_comp_eq_of_isSchemeTheoreticallyDominant.AlgebraicGeometry TopologicalSpace Opposite"
 
@@ -273,10 +267,8 @@ theorem solution
   AlgebraicGeometry.InfinitesimalRigidityGlobal.eq_of_forall_jets_eq hX f g s hs x h
 end S_AlgebraicGeometry_eq_of_forall_specMap_quotient_maximalIdeal_pow_comp_eq_of_isSchemeTheoreticallyDominant
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
@@ -293,11 +285,9 @@ theorem AlgebraicGeometry.eq_of_forall_specMap_quotient_maximalIdeal_pow_comp_eq
           (IsLocalRing.maximalIdeal (X.presheaf.stalk x) ^ n))) ≫ X.fromSpecStalk x ≫ g) :
     f = g := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_eq_of_forall_specMap_quotient_maximalIdeal_pow_comp_eq_of_isSchemeTheoreticallyDominant.solution
 end
-section
 namespace FermatProofs.S_GoodReductionJacobian_PartialAction_eq_one_of_forall_act_jet_eq_of_subsingleton
 attribute [-simp] GoodReductionJacobian.RelativeGroupLaw.nsmul_zero GoodReductionJacobian.RelativeGroupLaw.mem_torsionSubset GoodReductionJacobian.RelativeGroupLaw.nsmul_succ
 
-set_option autoImplicit false
 
 p2m_open "CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian FermatProofs.S_GoodReductionJacobian_PartialAction_eq_one_of_forall_act_jet_eq_of_subsingleton.GoodReductionJacobian"
 open Topology
@@ -365,7 +355,6 @@ theorem isSchemeTheoreticallyDominant_ι {P S Y : Scheme.{u}} (p : P ⟶ Spec (C
 
 end OnePoint
 
-section Jets
 
 theorem exists_jet_factor {X P : Scheme.{u}} (π : X ⟶ P) (ξ : ↥X) (y : ↥P) (hy : π ξ = y)
     (n : ℕ) :
@@ -405,7 +394,6 @@ theorem exists_jet_factor {X P : Scheme.{u}} (π : X ⟶ P) (ξ : ↥X) (y : ↥
     _ = _ := Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk
         (IsLocalRing.maximalIdeal (X.presheaf.stalk ξ) ^ n))) ≫= e2
 
-end Jets
 
 section Law
 
@@ -759,11 +747,9 @@ theorem solution
   GoodReductionJacobian.PartialAction.JetFaithfulness.main f L p V ι hι a hc P₀ t x hx
 end S_GoodReductionJacobian_PartialAction_eq_one_of_forall_act_jet_eq_of_subsingleton
 end FermatProofs
-end
 section
 attribute [-simp] GoodReductionJacobian.RelativeGroupLaw.nsmul_zero GoodReductionJacobian.RelativeGroupLaw.mem_torsionSubset GoodReductionJacobian.RelativeGroupLaw.nsmul_succ
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 

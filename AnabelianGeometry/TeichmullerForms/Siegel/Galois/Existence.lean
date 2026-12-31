@@ -2,7 +2,6 @@ import AnabelianGeometry.TeichmullerForms.Siegel.Galois.Conjugate
 import ZilberPink.Siegel.ThetaHeightComparison.Conjugate
 import ZilberPink.Siegel.WeaklySpecial.SymplecticAction
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Siegel.Galois

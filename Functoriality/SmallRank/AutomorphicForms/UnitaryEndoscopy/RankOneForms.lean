@@ -16,8 +16,6 @@ section
 open NumberField IsDedekindDomain Filter Matrix
 open NumberField.InfinitePlace.Completion
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace UnitaryTraceFormula
@@ -123,8 +121,6 @@ open UnitaryLift (cP)
 open AutomorphicRepresentationsGL (Cusp CycExt Hecke iC CP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceFormula
 namespace GaloisRepBaseChangeInduction
@@ -220,8 +216,6 @@ open UnitaryLift (cP)
 open AutomorphicRepresentationsGL (Cusp CycExt Hecke iC CP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceFormula
 namespace GaloisRepBaseChangeInduction
@@ -304,8 +298,6 @@ open UnitaryLift (cP)
 open AutomorphicRepresentationsGL (Cusp CycExt Hecke iC CP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceFormula
 namespace GaloisRepBaseChangeInduction
@@ -438,8 +430,6 @@ end
 section
 open NumberField IsDedekindDomain Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace UnitaryTraceFormula
@@ -516,8 +506,6 @@ end
 section
 open NumberField IsDedekindDomain Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace UnitaryTraceFormula

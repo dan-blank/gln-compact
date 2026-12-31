@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Dimension.QuotientTranscendenceDegree
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.DimensionTheory.HeightUnderIntegralExtension
-section
 namespace FermatProofs.S_AlgHom_injective_of_finite_of_isFractionRing
 
-set_option autoImplicit false
 
 universe u
 
@@ -60,7 +58,6 @@ theorem solution {k A B K : Type u} [Field k]
   exact lt_irrefl _ hlt
 end S_AlgHom_injective_of_finite_of_isFractionRing
 end FermatProofs
-end
 section
 
 universe u
@@ -71,10 +68,8 @@ theorem AlgHom.injective_of_finite_of_isFractionRing {k A B K : Type u} [Field k
     [Algebra B K] [IsFractionRing B K] [IsScalarTower k B K]
     (φ : A →ₐ[k] B) (hφ : φ.toRingHom.Finite) : Function.Injective φ := by p2m_exact_reverting @_root_.FermatProofs.S_AlgHom_injective_of_finite_of_isFractionRing.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_ringKrullDim_stalk_eq_of_isFinite_endomorphism
 
-set_option autoImplicit false
 
 universe u
 
@@ -187,10 +182,8 @@ theorem solution
   FiniteEndomorphismStalkDim.main h hov x
 end S_AlgebraicGeometry_ringKrullDim_stalk_eq_of_isFinite_endomorphism
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

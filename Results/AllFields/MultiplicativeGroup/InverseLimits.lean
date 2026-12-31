@@ -2,7 +2,6 @@ import Results.AllFields.WeightFiltration.Defs
 import Results.Clauses.EtaleCohomology.Mixed.InverseLimits
 import Results.Clauses.EtaleCohomology.SmoothProper.InverseLimitRetraction
 
-set_option autoImplicit false
 
 noncomputable section
 

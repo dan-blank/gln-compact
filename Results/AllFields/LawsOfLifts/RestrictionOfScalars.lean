@@ -1,7 +1,6 @@
 import Results.AllFields.LawsOfLifts.SatakeElements
 import Results.AllFields.LHomomorphisms.Criterion
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Matrix Complex

@@ -4,7 +4,6 @@ import ArtinConjecture.AllFields.EveryField.MainConjecture.Determinant.Forms
 import ArtinConjecture.SolubleLayers.SelmerGroups.Kurihara.GaloisNumbers
 import ArtinConjecture.AllFields.EveryField.MainConjecture.MeasureSystem
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical Matrix
 namespace ArtinAllFieldsProofs.RetractionZeroLocus.Univ

@@ -12,7 +12,6 @@ variable {F : Type} [Group F] [TopologicalSpace F] [IsTopologicalGroup F] [Compa
   [TotallyDisconnectedSpace F] {W N : Subgroup F} {g h : ℕ} {s : ProPSurfaceGroupDuality.Gen g 0 → W} {ab : F → Fin h → ℤ_[p]}
   {ψ : W →* (padicIntMvPowerSeries p h)ˣ} {M : Subgroup F} {k : ℕ} {Ξ : Set (Fin h → ℂ_[p])}
 open AbsoluteGrothendieck.WeightTowerSplitting.ChainComplexLemmas
-set_option linter.unusedSectionVars false
 
 def sh_f (hC : Chr p W ab ψ) : W →* Multiplicative (Fin h → ℤ_[p]) :=
   MonoidHom.mk' (fun v => Multiplicative.ofAdd (ab v)) fun a b => by

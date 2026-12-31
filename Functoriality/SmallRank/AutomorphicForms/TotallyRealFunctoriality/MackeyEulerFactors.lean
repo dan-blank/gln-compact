@@ -6,7 +6,6 @@ import Functoriality.SmallRank.ClassFieldTheory.CyclicExtensions.GrunwaldPrimeDe
 section
 open NumberField Filter Polynomial
 open scoped Classical
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace TotallyRealFunctoriality
@@ -114,7 +113,6 @@ end
 section
 open NumberField Filter Polynomial
 open scoped Classical Pointwise
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace TotallyRealFunctoriality
@@ -235,7 +233,6 @@ end
 section
 open NumberField Filter Polynomial
 open scoped Classical Pointwise
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace TotallyRealFunctoriality
@@ -366,7 +363,6 @@ end
 section
 open NumberField Filter Polynomial
 open scoped Classical Pointwise
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace TotallyRealFunctoriality

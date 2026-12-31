@@ -1,7 +1,6 @@
 import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.Lift.Constants.UncountableExchange
 import GaussianModel.FormsAsCovers.MainTheorem.Diagonal.Sheaves.BaseChange
 
-set_option linter.unusedSectionVars false
 
 noncomputable section
 

@@ -8,8 +8,6 @@ import Functoriality.SmallRank.AutomorphicForms.ConstantTerms.UnitriangularMatri
 section
 open MeasureTheory Filter Topology Pointwise
 open scoped ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.CuspFormDecay
 open SymplecticTransfer EisensteinContinuation.K
@@ -215,8 +213,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.CuspFormDecay
 open SymplecticTransfer AdelicSymplecticBasics EisensteinContinuation.K
@@ -351,8 +347,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.CuspFormDecay
 open SymplecticTransfer AdelicSymplecticBasics EisensteinContinuation.K EisensteinContinuation.C AdelicThetaCover
@@ -407,8 +401,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
 open scoped ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.Four
 open SymplecticTransfer AdelicSymplecticBasics WhittakerFunctionals CellEstimates.MirabolicSeriesAndConstantTerms

@@ -468,7 +468,6 @@ theorem adjointLRegularAtOne_iff_regular : LocalCorrespondence.ModelNonempty →
 end WeilDeligneDictionary
 end
 end
-section
 namespace WeilDeligneDictionary
 theorem mainOf (S : AutomorphicRepresentationsGL.SupercuspidalCorrespondenceExists) (m : LocalCorrespondence.MOD) : Main := ⟨ops, fun a ε r h =>
   have d := LocalCorrespondence.Fin0.modelNonempty_holds
@@ -476,10 +475,7 @@ theorem mainOf (S : AutomorphicRepresentationsGL.SupercuspidalCorrespondenceExis
   ⟨satake S d m Fin1.pUnr a ε r h, g, fun x n σ =>
     (g x n σ).trans (adjointLRegularAtOne_iff_regular d flat pIso Fin1.parameterTensorCompat_holds Fin1.pDual Fin1.pLE (pReg flat) x n _).symm⟩⟩
 end WeilDeligneDictionary
-end
-section
 namespace WeilDeligneDictionary
 theorem main_of_supercuspidalCorrespondence (S : AutomorphicRepresentationsGL.SupercuspidalCorrespondenceExists) : Main := mainOf S (LocalCorrespondence.MOD_of_supercuspidalCorrespondenceExists S)
 theorem checksS (S : AutomorphicRepresentationsGL.SupercuspidalCorrespondenceExists) : Checks := fun a ε r h => ⟨((main_of_supercuspidalCorrespondence S).2 a ε r h).1, ((main_of_supercuspidalCorrespondence S).2 a ε r h).2.1⟩
 end WeilDeligneDictionary
-end

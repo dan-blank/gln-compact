@@ -347,7 +347,6 @@ open IwahoriModel (Rank)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers
 def ComparedGroupsIsomorphic : Prop := ∀ [Rank] (l : ℕ) [Fact l.Prime] (E E' : Cf l) (L : Fld) [NumberField L] [IsCMField L] (q : ℕ) (U : Ultrafilter ℕ)
@@ -404,7 +403,6 @@ section
 open ChangeOfWeight Classicality IsLocalRing Matrix
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers
 namespace StandardModuleMatrixAction

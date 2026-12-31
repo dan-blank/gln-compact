@@ -33,7 +33,6 @@ def reflect (f : C_c(Γ, ℝ)) : C_c(Γ, ℝ) := ⟨⟨fun g => f g⁻¹, by fun
 
 variable [MeasurableSpace Γ] [BorelSpace Γ] [LocallyCompactSpace Γ] [SecondCountableTopology Γ] (ν : Measure Γ) [ν.IsHaarMeasure] [IsCont π] [CompleteSpace H]
   (f h : C_c(Γ, ℝ))
-set_option linter.unusedSectionVars false
 
 theorem integrable_smul {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] {F : Γ → V} (c : Continuous F) : Integrable (fun g => f g • F g) ν :=
   (f.continuous.smul c).integrable_of_hasCompactSupport f.2.smul_right

@@ -4,7 +4,6 @@ import ArtinConjecture.SolubleLayers.Complements.LinearMethod.Multivectors.BaseC
 import ArtinConjecture.SolubleLayers.Complements.ZetaCocycles.InducedUnramified
 set_option maxHeartbeats 2000000
 set_option synthInstance.maxHeartbeats 200000
-set_option synthInstance.maxHeartbeats 200000
 namespace ArtinSoluble.L.Fam.LimitFormBaseChange
 open Z (Form)
 open Purity₂ (Reach)

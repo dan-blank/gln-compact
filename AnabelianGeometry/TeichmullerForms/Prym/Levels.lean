@@ -5,7 +5,6 @@ import AnabelianGeometry.TeichmullerForms.Prym.SmoothTorelli
 import AnabelianGeometry.TeichmullerForms.Prym.VanishingCycles
 import AnabelianGeometry.TeichmullerForms.Moduli.ChartTangent
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Prym

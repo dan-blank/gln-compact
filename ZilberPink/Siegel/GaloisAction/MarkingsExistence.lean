@@ -1,6 +1,5 @@
 import ZilberPink.Siegel.GaloisAction.TransformationLaw
 import ZilberPink.Siegel.GaloisAction.ThetaConstantRelations
-set_option autoImplicit false
 
 noncomputable section
 namespace SiegelZilberPink.ThetaGaloisAction

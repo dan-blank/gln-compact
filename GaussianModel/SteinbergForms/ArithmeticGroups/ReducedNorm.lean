@@ -9,7 +9,6 @@ namespace SteinbergForms
 
 open Module TensorProduct Topology
 
-set_option linter.unusedSectionVars false
 
 variable [Base] (B : Type) [DivisionRing B] [Algebra F B] [Cyclic B]
 

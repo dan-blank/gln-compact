@@ -6,7 +6,6 @@ import AnabelianGeometry.CoveringTowers.Forms.Families
 import AnabelianGeometry.CoveringTowers.Forms.Germs
 import AnabelianGeometry.CoveringTowers.Forms.Layers.Homology
 
-set_option autoImplicit false
 
 noncomputable section
 

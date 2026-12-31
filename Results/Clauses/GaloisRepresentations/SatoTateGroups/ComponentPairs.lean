@@ -2,7 +2,6 @@ import Results.Clauses.GaloisRepresentations.SatoTateGroups.Steps
 import Results.Clauses.GaloisRepresentations.SatoTateGroups.ZariskiClosureNeighbourhoods
 import Results.Clauses.GaloisRepresentations.SatoTateLaw.MixedAssembly
 
-set_option autoImplicit false
 
 noncomputable section
 

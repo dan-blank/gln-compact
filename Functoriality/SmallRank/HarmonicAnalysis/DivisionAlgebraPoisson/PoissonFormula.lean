@@ -9,7 +9,6 @@ open AdelicSymplecticBasics (Pl)
 open scoped DefiniteUnitaryGroup
 open DefiniteUnitaryGroup (LocalAlgebraAt Spl)
 open scoped SimpleTraceFormula.BoundedConductorFiniteness
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.DivisionAlgebraPoissonSum
 theorem split_units {B : Type} [DivisionRing B] (F : B → ℂ) (hF : Summable F) :
@@ -88,7 +87,6 @@ open AdelicSymplecticBasics (Pl)
 open scoped DefiniteUnitaryGroup
 open DefiniteUnitaryGroup (LocalAlgebraAt Spl)
 open scoped SimpleTraceFormula.BoundedConductorFiniteness
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.DivisionAlgebraPoissonSum
 theorem poissonOperatorIdentity_of_inputs (so : AdelicGroupProperties) (hJ : ModulusEqDetPow) (hS : ModulusRamifiedNorm) (hP : LocalTraceCharactersBoundedConductor) (hT : PoissonTestFunctions) (hG : GodementJacquetIntegrable) (hF : FourierTransformFactorisation) (hA : AdelicModulusProperties) : PoissonOperatorIdentity.AdelicModulusPoissonSummation := by

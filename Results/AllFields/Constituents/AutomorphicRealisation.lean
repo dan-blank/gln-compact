@@ -1,7 +1,6 @@
 import Results.AllFields.NonSemisimple.IwahoriFixedVectors
 import Results.Clauses.NumberFields.HasseWeilTransport.Main
 
-set_option autoImplicit false
 
 open NumberField Matrix Filter
 open scoped Classical

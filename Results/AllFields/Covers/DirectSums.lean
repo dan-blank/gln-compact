@@ -2,7 +2,6 @@ import Results.Clauses.AutomorphicForms.LanglandsParameters.Statement
 import Results.Clauses.AutomorphicForms.IsobaricReciprocity.SemisimpleDecomposition
 import Results.Clauses.AutomorphicForms.IsobaricReciprocity.BrauerNesbitt
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open Matrix Complex

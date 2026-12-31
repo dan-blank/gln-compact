@@ -2,7 +2,6 @@ import Mathlib
 import ArtinConjecture.GaloisFields.Statements.CochainOperators.GaloisOperators
 import ArtinConjecture.GaloisFields.Families.GaloisAction.FactorIdentities
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open NumberField IsDedekindDomain
 open scoped Classical
 noncomputable section

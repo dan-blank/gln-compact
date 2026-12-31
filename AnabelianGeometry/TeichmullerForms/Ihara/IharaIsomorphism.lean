@@ -2,7 +2,6 @@ import AnabelianGeometry.GrothendieckTeichmuller.Assembly.GrothendieckTeichmulle
 import AnabelianGeometry.TeichmullerForms.LGroup.SplitExtension
 import AnabelianGeometry.TeichmullerForms.Ihara.Action
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Forms.HyperbolicCurveLGroup
 

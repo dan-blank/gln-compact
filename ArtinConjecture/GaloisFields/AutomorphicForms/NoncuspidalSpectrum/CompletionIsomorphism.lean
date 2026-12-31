@@ -7,7 +7,6 @@ noncomputable section
 open NumberField IsDedekindDomain WithZero Filter Topology
 
 namespace ArtinGaloisProofs.ValuedCompletionMap
-set_option linter.unusedSectionVars false
 
 section Valued
 variable {R S : Type} [Field R] [Field S] [Valued R ℤᵐ⁰] [Valued S ℤᵐ⁰]

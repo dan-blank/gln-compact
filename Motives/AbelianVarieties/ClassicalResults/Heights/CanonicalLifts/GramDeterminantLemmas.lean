@@ -4,7 +4,6 @@ import Mathlib.FieldTheory.IsAlgClosed.Spectrum
 import Motives.AbelianVarieties.Shtukas.Abelian.Prime
 import Motives.AbelianVarieties.ClassicalResults.AbelianVarieties.ComplexMultiplication.TraceForm
 
-set_option autoImplicit false
 
 noncomputable section
 namespace AbelianMotives.ClassicalResults₂.CanonicalLiftHeight

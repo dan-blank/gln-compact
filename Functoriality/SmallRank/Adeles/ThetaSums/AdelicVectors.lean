@@ -2,8 +2,6 @@ import Functoriality.SmallRank.AutomorphicForms.SmoothCuspForms.PeriodicMeanZero
 import Functoriality.SmallRank.AutomorphicForms.CellEstimates.GaussExpansion
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory
 open AutomorphicRepresentationsGL

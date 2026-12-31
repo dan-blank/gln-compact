@@ -16,7 +16,6 @@ import Functoriality.SmallRank.GaloisRepresentations.LiftingEveryRank.Crystallin
 import Functoriality.SmallRank.AutomorphicForms.DefiniteUnitaryEveryRank.Existence
 import Functoriality.SmallRank.GaloisRepresentations.Basics.ArchimedeanWeights
 import Functoriality.SmallRank.GaloisRepresentations.LiftingEveryRank.Purity
-section
 
 namespace AutomorphyLifting.E
 open AutomorphicTensorProduct.TensorProductFromCohomology
@@ -48,4 +47,3 @@ theorem tower_descent : TowerDescentEveryRank := towerDescentEveryRank_of_wtOps 
 theorem automorphy_lifting_split : LiftB := liftB_of_attachedPropertiesHalfExponent (second_lifting_theorem_of_spectral s) (congruenceWeightZero_holds s) (tower_descent s) (galoisRepresentationExistsEveryRank_holds s) potentiallyIwahoriLevel_holds bf tw DworkFamily.T.grothendieckQuasiUnipotence_holds DworkFamily.T.ju
   _root_.TameTaylorWilesSystems.tameGal at' lifting_auxiliary_third_holds lifting_auxiliary_first_holds lifting_first_hypotheses_hold.kill fieldConstructions_unconditional PolarisedDeformation.H.imUp
 end AutomorphyLifting.E
-end

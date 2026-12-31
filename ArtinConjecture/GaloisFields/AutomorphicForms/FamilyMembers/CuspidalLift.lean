@@ -3,7 +3,6 @@ import ForMathlib.Compatibility.MemLp
 import ArtinConjecture.GaloisFields.LFunctions.SatakePowerSums.Main
 import ArtinConjecture.GaloisFields.Statements.TestFunctions.LocalDataLift
 set_option autoImplicit false
-set_option linter.unusedVariables false
 set_option maxHeartbeats 800000
 open NumberField
 open scoped Classical

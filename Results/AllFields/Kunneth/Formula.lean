@@ -1,7 +1,6 @@
 import Results.AllFields.Kunneth.Fubini
 import Results.AllFields.Kunneth.CrossProductIntegrals
 
-set_option autoImplicit false
 
 open AlgebraicGeometry CategoryTheory
 

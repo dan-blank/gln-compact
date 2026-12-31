@@ -12,7 +12,6 @@ open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open SymplecticTransfer SymplecticTransfer.LB LocalHarmonicAnalysis.Jac AutomorphicRepresentationsGL SimpleTraceFormula SimpleTraceFormula.Iw
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori.RefinementOfIwahoriFixedVector
 theorem hasIwahoriEigenvector_of_fix (E : CharactersWithLocalConditions.Fld) [NumberField E] (w : Pl E) (N : ℕ) (ρ : Rp (GLv (Fin N) w)) (g : ρ.Good)

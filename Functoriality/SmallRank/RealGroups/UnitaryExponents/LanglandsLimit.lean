@@ -3,7 +3,6 @@ import Functoriality.SmallRank.RealGroups.LanglandsClassification.SphericalFunct
 section
 open Matrix MeasureTheory Finset Topology Filter
 open scoped InnerProductSpace ComplexConjugate
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RankinSelbergTheory.LanglandsLimit
 open SymplecticTransfer AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification AutomorphicRepresentationsGL.Loc LocalHarmonicAnalysis.NumberFieldFlath LocalHarmonicAnalysis LocalHarmonicAnalysis.Lr LocalHarmonicAnalysis.Lr.L LocalHarmonicAnalysis.Lr.G
@@ -106,7 +105,6 @@ end
 section
 open MeasureTheory Matrix
 open scoped ENNReal
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RankinSelbergTheory.H
 open LocalHarmonicAnalysis.Lr AutomorphicRepresentationsGL SymplecticTransfer AutomorphicRepresentationsGL.BadulescuRenardClassification LocalHarmonicAnalysis.NumberFieldFlath

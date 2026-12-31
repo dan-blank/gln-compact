@@ -189,7 +189,6 @@ theorem tameR_of (hP : FramedDeformation.IwahoriEigenformStatements.T.Place) (hI
 end FramedDeformation.UOperatorProductTameRelation
 end
 end
-section
 
 theorem FramedDeformation.TameSemisimpleStatements.tameR_holds (hP : FramedDeformation.IwahoriEigenformStatements.T.Place) (hI : FramedDeformation.IwahoriEigenformStatements.T.IwahoriEigenformExists) : FramedDeformation.IwahoriEigenformStatements.TameWithNonzeroUEigenvalues :=
   FramedDeformation.UOperatorProductTameRelation.tameR_of hP hI
@@ -198,7 +197,6 @@ theorem FramedDeformation.TameSemisimpleStatements.tame_holds (hP : FramedDeform
   intro l _ E m D _ C iw ι wt R' q Q n 𝒜 hy act hr x hx lam i hw hXi hU
   exact FramedDeformation.TameSemisimpleStatements.tameR_holds hP hI l E m D C iw ι wt R' q Q n 𝒜 hy act hr x hx lam i hU hw hXi
 
-end
 section
 
 open scoped Matrix Classical NumberField TensorProduct
@@ -853,7 +851,6 @@ section
 open scoped Matrix Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace FramedDeformation.HeckePushforwardCommute
 variable {l : ℕ} [Fact l.Prime] {E : Cf l} {Γ : Type} [Group Γ] {ι : Type} [Fintype ι] [DecidableEq ι]
@@ -916,7 +913,6 @@ section
 open scoped Matrix Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace FramedDeformation.SphericalCosetBijection
 variable {F L : Fld} [NumberField L] {T : Finset (Ideal Zb)} {a : ℕ} {Γ : Type} [Group Γ] {U : Subgroup Γ}
@@ -1037,7 +1033,6 @@ section
 open scoped Matrix Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace FramedDeformation.SphericalHeckeEquality
 open FramedDeformation.SphericalCosetBijection
@@ -1080,7 +1075,6 @@ open PolarisedDeformation hiding IsAttachedIntegerExponent hp hf Rg Known Out Re
 open AutomorphyLifting.E (IsAttachedHalfExponent hf)
 open AutomorphicRepresentationsGL (Cusp)
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace FramedDeformation.SphericalHeckeAction₂
 variable {l : ℕ} [Fact l.Prime] {m : ℕ} {E : Cf l} {D : GlobalLiftingData l E m} [NumberField D.L] {C : LocalRepCondition l m} {iw : Prop}
@@ -1128,7 +1122,6 @@ theorem sphericalHeckeEigenvalue_holds : FramedDeformation.FormsPushforward.T.Sp
 end FramedDeformation.SphericalHeckeAction₂
 end
 end
-section
 
 namespace FramedDeformation.HeckeBaseChangeStatements
 
@@ -1139,7 +1132,6 @@ theorem sphericalHeckeEigenvalue_holds : FramedDeformation.FormsPushforward.T.Sp
 
 end FramedDeformation.HeckeBaseChangeStatements
 
-end
 section
 
 open CharactersWithLocalConditions AutomorphyLiftingStatement Topology

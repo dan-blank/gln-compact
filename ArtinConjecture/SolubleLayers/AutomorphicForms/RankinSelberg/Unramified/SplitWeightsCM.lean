@@ -1,6 +1,5 @@
 import ArtinConjecture.SolubleLayers.AutomorphicForms.RankinSelberg.Unramified.SatakeBoundCM
 import ArtinConjecture.GaloisFields.TraceFormula.LocalWeights.Split
-set_option autoImplicit false
 set_option maxHeartbeats 800000
 open NumberField MeasureTheory
 open scoped Classical ComplexConjugate

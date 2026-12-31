@@ -6,7 +6,6 @@ import AnabelianGeometry.TeichmullerForms.Prym.Nash
 import AnabelianGeometry.TeichmullerForms.Prym.ProjectiveModel
 import AnabelianGeometry.TeichmullerForms.Moduli.SliceExistence
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Prym

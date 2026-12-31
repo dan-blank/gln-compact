@@ -1,7 +1,6 @@
 import ZilberPink.Siegel.SiegelMethodStatements
 import ZilberPink.Siegel.CommutativeAlgebraStatements
 
-set_option autoImplicit false
 noncomputable section
 namespace SiegelZilberPink
 open Matrix Complex MvPolynomial

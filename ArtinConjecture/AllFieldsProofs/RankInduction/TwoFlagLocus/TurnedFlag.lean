@@ -4,7 +4,6 @@ import ArtinConjecture.AllFieldsProofs.RankInduction.TwoFlagLocus.Basic
 import ArtinConjecture.AllFieldsProofs.RankInduction.TwoFlagLocus.Blocks
 import ArtinConjecture.AllFieldsProofs.RankInduction.TwoFlagLocus.AdjoinEquations
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.SmoothAdjoinEquations
 open ArtinAllFields.EF ArtinAllFields.EF.RankInduction₂ ArtinAllFields.Gal ArtinSoluble ArtinSoluble.CA IsLocalRing Matrix

@@ -4,8 +4,6 @@ import Functoriality.SmallRank.RealGroups.JacquetIntegrals.TorusScaling
 import Functoriality.SmallRank.RealGroups.JacquetIntegrals.BlockStatement
 section
 open MeasureTheory Filter Topology Set
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryWhittaker.AJacB
 
@@ -218,8 +216,6 @@ end
 end
 section
 open MeasureTheory Filter Topology Set
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryWhittaker.AJacB
 variable {S : Type} [Fintype S] [DecidableEq S]
@@ -357,8 +353,6 @@ end
 end
 section
 open Matrix MeasureTheory
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.AJacB
 variable {n : ℕ}
@@ -537,8 +531,6 @@ end
 end
 section
 open Matrix MeasureTheory
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.AJacB
 open SymplecticTransfer AutomorphicRepresentationsGL AutomorphicRepresentationsGL.Loc LocalHarmonicAnalysis.Lr LocalHarmonicAnalysis.Lr.L ArchimedeanWhittakerTheory.Jac UnitaryWhittaker.AJac0

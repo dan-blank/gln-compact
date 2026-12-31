@@ -4,7 +4,6 @@ noncomputable section
 open Classical Filter
 namespace PadicSections.G.LocalCurveModels
 
-section U8C4
 theorem chordFunctionFactorisation_of_unit_root (hL : L1) (hN : N1) (hU : BoundedSeriesUnitCriterion) (hR : WeierstrassPreparationDegreeOne) : ChordFunctionFactorisation := by
   intro l f _ k ρ R Ω κ _ _ _ P b a ε E xs x y hxs1 hxs2 hxs3 hco hxA hyA hEq x₀ y₀ x₁ y₁ hx0 hy0 hx hy hne
   obtain ⟨-, hSs, -⟩ := E.ok
@@ -212,5 +211,4 @@ theorem chordFunctionFactorisation_of_unit_root (hL : L1) (hN : N1) (hU : Bounde
     have hl : e2 / w ^ 2 - x₀ = m * (-e2 / w ^ 3 + y₀) := mul_left_cancel₀ hw3 (i1.trans (hkey.trans i2.symm))
     rw [hl, ← hmy]; ring
 
-end U8C4
 end PadicSections.G.LocalCurveModels

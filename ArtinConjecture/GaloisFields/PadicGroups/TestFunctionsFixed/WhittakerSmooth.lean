@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.PadicGroups.TestFunctionsFixed.CharacterTwist
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField Matrix Filter Topology
 open scoped Classical
 noncomputable section

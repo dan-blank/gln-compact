@@ -54,7 +54,6 @@ theorem exists_isGalois_hom_etale (E : Type) [Field E] (V : (Sp E).Etale) (v : V
 end EtaleCohomologyTheory
 end
 end
-section
 noncomputable section
 namespace EtaleCohomologyTheory
 
@@ -68,7 +67,6 @@ theorem hilbert90_exists_coboundary (K L : Type) [Field K] [Field L] [Algebra K 
   simpa [AlgEquiv.smul_units_def] using this.symm
 
 end EtaleCohomologyTheory
-end
 end
 section
 open CategoryTheory Limits AlgebraicGeometry Opposite Abelian

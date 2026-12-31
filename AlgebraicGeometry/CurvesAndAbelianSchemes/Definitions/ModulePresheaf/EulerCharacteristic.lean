@@ -2,7 +2,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.Orde
 import Mathlib.LinearAlgebra.Dimension.Finrank
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 
-set_option autoImplicit false
 
 noncomputable section
 

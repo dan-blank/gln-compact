@@ -3,7 +3,6 @@ import Functoriality.Statements.Statements.CompletedLFunctions.PolesConductorsRo
 import Functoriality.Statements.LocalFields.WeilDeligneConductor.Defs
 open NumberField IsDedekindDomain Complex Filter Matrix
 open scoped Classical ComplexConjugate
-set_option linter.unusedVariables false
 noncomputable section
 namespace CompletedLFunctionTheory
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk Langlands GaloisRepresentationFacts WBC

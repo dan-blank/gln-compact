@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.AutomorphicForms.CyclicTowerBaseChange.UnramifiedAction
 set_option autoImplicit false
-set_option linter.all false
 set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 80000
 open IsDedekindDomain Filter Matrix

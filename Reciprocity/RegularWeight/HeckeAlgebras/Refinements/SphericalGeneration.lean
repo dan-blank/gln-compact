@@ -3,7 +3,6 @@ import Reciprocity.RegularWeight.Statements.WeightChange.PatchedFunctors
 import Reciprocity.RegularWeight.HeckeAlgebras.IwahoriHecke.RelationsAndIntertwiners
 import Reciprocity.RegularWeight.RepresentationTheory.InvariantForms.FormsOnIsotypicSums
 import Reciprocity.RegularWeight.GaloisRepresentations.PolarisedPair.ChangeOfBasis
-section
 
 noncomputable section
 namespace EichlerShimuraIwahori
@@ -26,8 +25,6 @@ theorem ihSphT_of (h : SphThF) : ChangeOfWeight.T.SphericalGenerationOverTorus :
 end SphericalThetaGeneration
 end EichlerShimuraIwahori
 end
-end
-section
 
 namespace EichlerShimuraIwahori
 
@@ -36,7 +33,6 @@ theorem SphericalGenerationOverTorus (h : IwahoriHeckeStatements.IwahoriHeckeKer
 
 end EichlerShimuraIwahori
 
-end
 section
 open scoped Matrix
 open CharactersWithLocalConditions AutomorphyLiftingStatement

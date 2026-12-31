@@ -11,7 +11,6 @@ variable {D : Type*} [Category D] [Preadditive D] [HasZeroObject D] [HasShift D 
 def RightCont (σ : Stability D) : Prop := ∀ ⦃θ E⦄, σ.above θ E → ∀ ε > 0, ∃ w ∈ Ioc (0 : ℝ) (1 / 2), σ.mass (σ.lo (θ + w) E) ≤ ε
 
 namespace Perfect
-set_option linter.unusedSectionVars false
 
 variable (P M) in
 structure Sections where

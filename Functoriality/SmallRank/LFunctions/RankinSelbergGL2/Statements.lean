@@ -9,7 +9,6 @@ import Functoriality.SmallRank.AutomorphicForms.WhittakerFunctions.Factorisation
 section
 open NumberField Matrix MeasureTheory Filter Topology Set Polynomial
 open scoped Classical ComplexConjugate
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.GlobalIntegralRelations
 open AutomorphicRepresentationsGL
@@ -77,8 +76,6 @@ end
 section
 open NumberField Matrix Filter Topology Finset
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.UnramifiedPrincipalSeriesFamily
 open AutomorphicRepresentationsGL
@@ -223,8 +220,6 @@ end
 end
 section
 open NumberField Matrix Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.UnramifiedPrincipalSeriesFamily
 open AutomorphicRepresentationsGL RankinSelbergTheory.EisensteinWhittakerGL2
@@ -351,8 +346,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology
 open scoped Classical RestrictedProduct
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.UnramifiedPrincipalSeriesFamily
 open AutomorphicRepresentationsGL RankinSelbergTheory.EisensteinWhittakerGL2
@@ -463,8 +456,6 @@ end
 end
 section
 open NumberField Matrix Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.UnramifiedPrincipalSeriesFamily
 open AutomorphicRepresentationsGL RankinSelbergTheory.EisensteinWhittakerGL2

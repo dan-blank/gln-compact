@@ -2,7 +2,6 @@ import AnabelianGeometry.TeichmullerForms.Prym.Families.Cocycles
 import AnabelianGeometry.TeichmullerForms.Prym.Families.Retraction
 import AnabelianGeometry.TeichmullerForms.Moduli.NodalFibre
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Prym.Families.Etale

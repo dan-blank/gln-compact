@@ -20,8 +20,6 @@ open ArithmeticGroupCohomology (GLa GLq)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel MaximalCompactAtQ IwahoriPowerSubgroupPi GQ)
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace TraceRelationPreservation
@@ -102,8 +100,6 @@ open ArithmeticGroupCohomology (GLa GLq)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel MaximalCompactAtQ IwahoriPowerSubgroupPi GQ)
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace LaurentTracePreservation
@@ -162,7 +158,6 @@ open ArithmeticGroupCohomology (GLa GLq)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel MaximalCompactAtQ IwahoriPowerSubgroupPi GQ)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace TraceRelationsAtQ
@@ -194,8 +189,6 @@ open ArithmeticGroupCohomology (GLa GLq)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel MaximalCompactAtQ IwahoriPowerSubgroupPi GQ)
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace UOperatorRecursion
@@ -237,8 +230,6 @@ open ArithmeticGroupCohomology (GLa GLq)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel MaximalCompactAtQ IwahoriPowerSubgroupPi GQ)
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace TracePreservationProducts
@@ -337,8 +328,6 @@ open ArithmeticGroupCohomology (GLa GLq)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel MaximalCompactAtQ IwahoriPowerSubgroupPi GQ)
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace TracePreservationSums
@@ -433,8 +422,6 @@ open ArithmeticGroupCohomology (GLa GLq localComponentGL)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel MaximalCompactAtQ IwahoriPowerSubgroupPi GQ diamondElementPi diagonalUnitAt)
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace IwahoriRelationsPreservation
@@ -486,7 +473,6 @@ open ArithmeticGroupCohomology (GLa GLq)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel MaximalCompactAtQ IwahoriPowerSubgroupPi GQ)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace IwahoriRelationsExistential
@@ -524,7 +510,6 @@ open NumberField
 open NormFunctor (IwahoriPowerSubgroupPi GQ MaximalCompactAtQ IwQ)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace BruhatTransversal
@@ -646,7 +631,6 @@ open NumberField
 open NormFunctor (IwahoriPowerSubgroupPi GQ MaximalCompactAtQ IwQ)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace TransversalPushforward
@@ -691,7 +675,6 @@ end TransversalPushforward
 end Classicality
 end
 end
-section
 
 namespace Classicality
 namespace IwahoriRepresentativeSystems
@@ -699,7 +682,6 @@ theorem bruhatTransversalProduct_holds : BruhatTransversalProduct := Classicalit
 theorem embeddingMapsTransversals_holds : EmbeddingMapsTransversals := Classicality.TransversalPushforward.embeddingMapsTransversals_holds
 end IwahoriRepresentativeSystems
 end Classicality
-end
 section
 
 open ChangeOfWeight Filter NumberField MvPolynomial CategoryTheory
@@ -709,7 +691,6 @@ open ArithmeticGroupCohomology (GLa GLq)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel MaximalCompactAtQ IwahoriPowerSubgroupPi GQ IwQ)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace IwahoriHeckeTrace
@@ -764,7 +745,6 @@ open ArithmeticGroupCohomology (GLa GLq)
 open NormFunctor (IwahoriPowerSubgroupPi GQ MaximalCompactAtQ IwQ)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace IwahoriSupportCast
@@ -841,7 +821,6 @@ open NumberField
 open NormFunctor (IwahoriPowerSubgroupPi GQ MaximalCompactAtQ IwQ)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace IwahoriHeckeSum
@@ -914,7 +893,6 @@ open ArithmeticGroupCohomology (GLa GLq)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel MaximalCompactAtQ IwahoriPowerSubgroupPi GQ IwQ)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace IwahoriHeckeAssembly
@@ -996,7 +974,6 @@ end IwahoriHeckeAssembly
 end Classicality
 end
 end
-section
 
 namespace Classicality
 namespace IwahoriRepresentativeSystems
@@ -1012,8 +989,6 @@ theorem weylIwahoriTraceOfNormLift_holds : WeylIwahoriTraceOfNormLift := Iwahori
 end IwahoriTrace
 end Classicality
 
-end
-section
 
 namespace Classicality
 namespace TraceRelations
@@ -1028,4 +1003,3 @@ theorem iwGenE_holds : IwahoriTraceRelationsExist := IwahoriRelationsExistential
 end IwahoriTrace
 end Classicality
 
-end

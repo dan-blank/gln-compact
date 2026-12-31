@@ -1,6 +1,5 @@
 import Results.Clauses.AbelianVarieties.Modularity.Statement
 
-set_option autoImplicit false
 
 noncomputable section
 

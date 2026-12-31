@@ -5,7 +5,6 @@ import Results.Clauses.PadicHodgeTheory.PeriodRings.FiltrationComponents
 import Reciprocity.AllWeights.PadicHodgeTheory.PeriodRingComparison.DeRham
 import Reciprocity.AllWeights.PadicHodgeTheory.PeriodRingComparison.LabelledHodgeTateWeights
 
-set_option autoImplicit false
 
 noncomputable section
 

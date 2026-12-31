@@ -4,7 +4,6 @@ import ArtinConjecture.AllFieldsProofs.RigidSpaces.AuslanderBuchsbaum.Resolution
 import ArtinConjecture.AllFieldsProofs.RigidSpaces.AuslanderBuchsbaum.StablyFree
 import ArtinConjecture.AllFieldsProofs.RigidSpaces.AuslanderBuchsbaum.StablyFreeIdealPrincipal
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 namespace ArtinAllFieldsProofs.RRegular2
 open IsLocalRing RingTheory.Sequence
@@ -138,7 +137,6 @@ theorem prime_head (hDom : ∀ (R : Type) [CommRing R] [IsRegularLocalRing R], I
 
 end primehead
 
-section main
 
 theorem projective_of_localizations_principal {B : Type} [CommRing B] [IsDomain B]
     [IsNoetherianRing B] (I : Ideal B)
@@ -264,6 +262,5 @@ theorem ufd_of
     (A : Type) [CommRing A] [IsRegularLocalRing A] : UniqueFactorizationMonoid A :=
   ufd_aux hDom hReg hCM _ A rfl
 
-end main
 
 end ArtinAllFieldsProofs.RRegular2

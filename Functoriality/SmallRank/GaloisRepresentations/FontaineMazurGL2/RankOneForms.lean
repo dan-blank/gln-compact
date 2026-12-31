@@ -2,7 +2,6 @@ import Functoriality.SmallRank.GaloisRepresentations.FontaineMazurGL2.Statement
 import Functoriality.SmallRank.EllipticCurves.TotallyRealModularity.ChebotarevDegreeOne
 open NumberField Polynomial
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TotallyRealModularity.BaseChangeInfinitesimalCharacter
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing

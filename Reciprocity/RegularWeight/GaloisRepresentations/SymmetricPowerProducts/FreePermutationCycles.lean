@@ -7,9 +7,7 @@ import Mathlib.FieldTheory.Separable
 import Reciprocity.RegularWeight.GaloisRepresentations.RankTwoBlocks.Statements
 import Reciprocity.RegularWeight.GaloisRepresentations.WeilDeligne.SymmetricPowerMatrix
 import Reciprocity.RegularWeight.EllipticCurves.CMBase.PlaneCubicPointCounts
-section
 
-set_option linter.unusedSectionVars false
 
 namespace DeRhamReciprocity.F.FreePermutationCycles
 
@@ -78,10 +76,7 @@ theorem pos_apply {π : Equiv.Perm I} (h : PowersFixedPointFree π) (u : I) :
     rw [hc', pow_orderOf_eq_one, pow_zero]
 
 end DeRhamReciprocity.F.FreePermutationCycles
-end
-section
 
-set_option linter.unusedSectionVars false
 
 namespace DeRhamReciprocity.F.BlockMonomialMatrix
 open DeRhamReciprocity.F.FreePermutationCycles Matrix Polynomial
@@ -121,10 +116,7 @@ theorem cycleProduct_orderOf (π : Equiv.Perm I) (A : I → Matrix (Fin d) (Fin 
   simp [pf]
 
 end DeRhamReciprocity.F.BlockMonomialMatrix
-end
-section
 
-set_option linter.unusedSectionVars false
 
 namespace DeRhamReciprocity.F.BlockMonomialEigenvectors
 open DeRhamReciprocity.F.FreePermutationCycles DeRhamReciprocity.F.BlockMonomialMatrix Matrix Polynomial
@@ -180,10 +172,7 @@ theorem isRoot {π : Equiv.Perm I} (h : PowersFixedPointFree π) {A : I → Matr
   simp [Matrix.scalar_apply, mulVec_diagonal]
 
 end DeRhamReciprocity.F.BlockMonomialEigenvectors
-end
-section
 
-set_option linter.unusedSectionVars false
 
 namespace DeRhamReciprocity.F.BlockMonomialRoots
 open DeRhamReciprocity.F.FreePermutationCycles DeRhamReciprocity.F.BlockMonomialMatrix DeRhamReciprocity.F.BlockMonomialEigenvectors Matrix Polynomial
@@ -230,10 +219,7 @@ theorem mem_roots_X_pow_sub_C [DecidableEq F] [CharZero F] {c : ℕ} (hc : 0 < c
     eval_C, sub_eq_zero]
 
 end DeRhamReciprocity.F.BlockMonomialRoots
-end
-section
 
-set_option linter.unusedSectionVars false
 
 namespace DeRhamReciprocity.F.BlockMonomialSeparable
 open DeRhamReciprocity.F.FreePermutationCycles DeRhamReciprocity.F.BlockMonomialMatrix DeRhamReciprocity.F.BlockMonomialEigenvectors DeRhamReciprocity.F.BlockMonomialRoots Matrix Polynomial
@@ -307,10 +293,7 @@ theorem separable_charpoly_bm [CharZero F] [IsAlgClosed F] {π : Equiv.Perm I} (
   exact L.nodup
 
 end DeRhamReciprocity.F.BlockMonomialSeparable
-end
-section
 
-set_option linter.unusedSectionVars false
 
 namespace DeRhamReciprocity.F.CycleScalarChoice
 open DeRhamReciprocity.F.FreePermutationCycles DeRhamReciprocity.F.BlockMonomialMatrix Matrix Polynomial
@@ -370,10 +353,7 @@ theorem prod_mem {α : Type} [Monoid α] (G : Set α) (hG : ∀ y z, y ∈ G →
     exact hG _ _ (hL a (List.mem_cons_self ..)) (ih (fun b hb => hL b (List.mem_cons_of_mem _ hb)) z hz)
 
 end DeRhamReciprocity.F.CycleScalarChoice
-end
-section
 
-set_option linter.unusedSectionVars false
 
 namespace DeRhamReciprocity.F.CycleProductChoice
 open DeRhamReciprocity.F.FreePermutationCycles DeRhamReciprocity.F.BlockMonomialMatrix Matrix
@@ -409,8 +389,6 @@ theorem cycleProd_choice {F : Type} [Field F] {I : Type} [Fintype I] [DecidableE
     rw [hpos i (by omega), if_neg (by omega)]
 
 end DeRhamReciprocity.F.CycleProductChoice
-end
-section
 
 namespace DeRhamReciprocity.F
 open DeRhamReciprocity.F.FreePermutationCycles DeRhamReciprocity.F.BlockMonomialMatrix DeRhamReciprocity.F.BlockMonomialSeparable DeRhamReciprocity.F.CycleScalarChoice DeRhamReciprocity.F.CycleProductChoice Matrix Polynomial
@@ -441,7 +419,6 @@ theorem regM_holds : BlockMonomialRegularity := by
 
 end DeRhamReciprocity.F
 
-end
 section
 
 open scoped Matrix Pointwise Classical Topology

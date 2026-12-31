@@ -6,8 +6,6 @@ open CategoryTheory MeasureTheory Filter Function
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open LocallySymmetricDeRham (OpenLev IsStarShapedChart Disc)
 open LocallySymmetricDeRham.BasicFormResolution (BasicForms dG)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArtinGaloisProofs.c2a
 open AutomorphicCohomology AutomorphicCohomology.PointwiseExactness AutomorphicCohomology.CoefficientDeRhamExactness AutomorphicCohomology.CoefficientFormAcyclicity AutomorphicCohomology.DeRhamHeckeComparison

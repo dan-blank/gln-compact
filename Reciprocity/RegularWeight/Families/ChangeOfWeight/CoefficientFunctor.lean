@@ -91,7 +91,6 @@ end KillingAfterLocalization
 end ChangeOfWeight
 end
 end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -192,8 +191,6 @@ end
 end SnakeConnectingMap
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -273,8 +270,6 @@ end
 end SnakeConnectingMap
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -340,8 +335,6 @@ end
 end SnakeConnectingMap
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -375,7 +368,6 @@ theorem snake_lemma_holds : ChangeOfWeight.Pk.T.Snake := by
 
 end ChangeOfWeight
 
-end
 end
 section
 
@@ -429,7 +421,6 @@ theorem limit_exact_holds : ChangeOfWeight.Pk.T.LimEx := by
 
 end ChangeOfWeight
 end
-section
 
 noncomputable section
 namespace ChangeOfWeight.LocalizedPlainLimit
@@ -455,7 +446,6 @@ theorem locPow (w : LocalizedModule (Submonoid.powers π) L) : ∃ (k : ℕ) (x 
     exact LocalizedModule.mk_cancel s x
 end
 
-section
 theorem exFin {A P X : Type} [CommRing A] [AddCommGroup P] [Module A P] [AddCommGroup X] [Module A X]
     [IsNoetherian A X] (Ψ : P →ₗ[A] X) :
     ∃ s : Finset P, ∀ g, ∃ q ∈ Submodule.span A (s : Set P), Ψ g = Ψ q := by
@@ -485,7 +475,6 @@ theorem finSum {A T K ι : Type} [CommRing A] [CommRing T] [AddCommGroup K] [Mod
     (fun y => α (c y) • g y)]
   refine Finset.sum_congr rfl fun z _ => Finset.sum_congr rfl fun i hi => ?_
   rw [(Finset.mem_filter.1 hi).2]
-end
 
 theorem killSpan {A T V : Type} [CommRing A] [CommRing T] [AddCommGroup V] [Module T V] [Module A V]
     (α : A →+* T) (hc : ∀ (a : A) (v : V), a • v = α a • v) (θ : T) (S : Set V) (h0 : ∀ y ∈ S, θ • y = 0)
@@ -542,8 +531,6 @@ theorem ringFin {A T I ι : Type} {L : ι → Type} [CommRing A] [CommRing T] [I
 
 end ChangeOfWeight.LocalizedPlainLimit
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight.LocalizedPlainLimit
@@ -585,8 +572,6 @@ end
 
 end ChangeOfWeight.LocalizedPlainLimit
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -677,8 +662,6 @@ theorem fin0Holds : ChangeOfWeight.T.Fin0 := by
 
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -756,8 +739,6 @@ end
 end CoefficientFunctorFiniteness
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -816,8 +797,6 @@ end
 end CoefficientFunctorFiniteness
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -875,8 +854,6 @@ end
 end CoefficientFunctorFiniteness
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -948,8 +925,6 @@ theorem limit_cofinal_holds : ChangeOfWeight.Pk.T.LimCof := by
 end ChangeOfWeight
 
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -1017,8 +992,6 @@ end CoefficientFunctorFiniteness
 
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -1053,8 +1026,6 @@ theorem plainLimit_finite_holds : T.PlainLimitFinite := by
 
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -1119,8 +1090,6 @@ end
 end AnchoredKilling
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -1203,8 +1172,6 @@ theorem length_eq_of_long_exact_vanishing (𝔭 : Ideal T) [𝔭.IsPrime] (L : L
 end CoefficientFunctorAuxiliary
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -1239,8 +1206,6 @@ end CoefficientFunctorAuxiliary
 end ChangeOfWeight
 
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight.FiniteLengthDegreeBounds
@@ -1351,8 +1316,6 @@ end
 
 end ChangeOfWeight.FiniteLengthDegreeBounds
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight.FiniteLengthDegreeBounds
@@ -1463,8 +1426,6 @@ end
 
 end ChangeOfWeight.FiniteLengthDegreeBounds
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight.FiniteLengthDegreeBounds
@@ -1484,8 +1445,6 @@ end
 
 end ChangeOfWeight.FiniteLengthDegreeBounds
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight.FiniteLengthDegreeBounds
@@ -1534,8 +1493,6 @@ end
 
 end ChangeOfWeight.FiniteLengthDegreeBounds
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight.FiniteLengthDegreeBounds
@@ -1555,8 +1512,6 @@ end
 
 end ChangeOfWeight.FiniteLengthDegreeBounds
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight.FiniteLengthDegreeBounds
@@ -1626,8 +1581,6 @@ end
 
 end ChangeOfWeight.FiniteLengthDegreeBounds
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight.FiniteLengthDegreeBounds
@@ -1727,8 +1680,6 @@ end
 
 end ChangeOfWeight.FiniteLengthDegreeBounds
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -1810,8 +1761,6 @@ end
 end IwahoriHeckeAction
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -1869,8 +1818,6 @@ end
 end IwahoriHeckeAction
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -1916,8 +1863,6 @@ end
 end IwahoriHeckeAction
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -1975,8 +1920,6 @@ end
 end IwahoriHeckeAction
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -2034,8 +1977,6 @@ end
 end IwahoriHeckeAction
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -2085,8 +2026,6 @@ end
 end IwahoriHeckeAction
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -2131,8 +2070,6 @@ end
 end IwahoriHeckeAction
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -2187,7 +2124,6 @@ theorem levelHecke_eq_add_smul {W : Pk.OpenStableSubmodule V} (hW : IsStableOpen
 end
 end IwahoriHeckeAction
 end ChangeOfWeight
-end
 end
 section
 
@@ -2365,7 +2301,6 @@ end InducedFunctionInclusion
 end ChangeOfWeight
 end
 end
-section
 
 noncomputable section
 namespace ChangeOfWeight.AnchoredIntegrality
@@ -2391,7 +2326,6 @@ theorem locPow (w : LocalizedModule (Submonoid.powers π) L) : ∃ (k : ℕ) (x 
     exact LocalizedModule.mk_cancel s x
 end
 
-section
 theorem exFin {A P X : Type} [CommRing A] [AddCommGroup P] [Module A P] [AddCommGroup X] [Module A X]
     [IsNoetherian A X] (Ψ : P →ₗ[A] X) :
     ∃ s : Finset P, ∀ g, ∃ q ∈ Submodule.span A (s : Set P), Ψ g = Ψ q := by
@@ -2421,11 +2355,8 @@ theorem finSum {A T K ι : Type} [CommRing A] [CommRing T] [AddCommGroup K] [Mod
     (fun y => α (c y) • g y)]
   refine Finset.sum_congr rfl fun z _ => Finset.sum_congr rfl fun i hi => ?_
   rw [(Finset.mem_filter.1 hi).2]
-end
 end ChangeOfWeight.AnchoredIntegrality
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight.AnchoredIntegrality
@@ -2503,8 +2434,6 @@ theorem ringFin2 {A T I ι : Type} {L : ι → Type} [CommRing A] [CommRing T] [
 
 end ChangeOfWeight.AnchoredIntegrality
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight.AnchoredIntegrality
@@ -2546,8 +2475,6 @@ end
 
 end ChangeOfWeight.AnchoredIntegrality
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -2607,8 +2534,6 @@ theorem anchored_integral_holds : ChangeOfWeight.T.AnchoredIntegralFiniteness :=
 end ChangeOfWeight
 
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight.FiniteExactDegreeBounds
@@ -2659,8 +2584,6 @@ end
 
 end ChangeOfWeight.FiniteExactDegreeBounds
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight.FiniteExactDegreeBounds
@@ -2737,8 +2660,6 @@ end
 
 end ChangeOfWeight.FiniteExactDegreeBounds
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight.FiniteExactDegreeBounds
@@ -2813,8 +2734,6 @@ end
 
 end ChangeOfWeight.FiniteExactDegreeBounds
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight.FiniteExactDegreeBounds
@@ -2896,8 +2815,6 @@ theorem oneDegFHolds : ChangeOfWeight.T.OneDegF := by
 
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -2992,8 +2909,6 @@ end
 end FinitelySupportedKernelOperator
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight.FibreDimensionFiniteness
@@ -3021,8 +2936,6 @@ theorem finite_of_fibre_dim_le {T : Type} [CommRing T] {Ob : Type 1} (𝒦 : Del
 end ChangeOfWeight.FibreDimensionFiniteness
 
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -3106,8 +3019,6 @@ theorem stepDHolds (h1 : ChangeOfWeight.T.LongExactEulerVanishing) (h2 : ChangeO
 end ChangeOfWeight
 
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -3149,8 +3060,6 @@ theorem mem_of_kills_chi {T : Type} [CommRing T] {Ob : Type 1} (𝒦 : DeltaFunc
 end GaloisRingLocalization
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -3188,8 +3097,6 @@ theorem ascent (hH : T.HerbrandParameterLift) {T : Type} [CommRing T] {Ob : Type
 end GaloisRingLocalization
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -3257,8 +3164,6 @@ theorem descent (hD : T.ParameterDescent) {T : Type} [CommRing T] {Ob : Type 1} 
 end GaloisRingLocalization
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -3322,8 +3227,6 @@ theorem cut_sup {T : Type} [CommRing T] {Ob : Type 1} (𝒦 : DeltaFunctor T Ob)
 end GaloisRingLocalization
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -3401,7 +3304,6 @@ theorem fibre_down {T : Type} [CommRing T] {Ob : Type 1} (𝒦 : DeltaFunctor T 
 
 end GaloisRingLocalization
 end ChangeOfWeight
-end
 end
 section
 
@@ -3483,7 +3385,6 @@ end GaloisRingLocalization
 end ChangeOfWeight
 end
 end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -3579,8 +3480,6 @@ end
 end LocalizedEulerCharacteristic
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -3653,7 +3552,6 @@ theorem finiteLength_comap_iff (hDL : ChangeOfWeight.T.DResLen) (P : Ideal T) [P
 end
 end LocalizedEulerCharacteristic
 end ChangeOfWeight
-end
 end
 section
 
@@ -4099,7 +3997,6 @@ end PatchedNakayamaKilling
 end ChangeOfWeight
 end
 end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -4160,7 +4057,6 @@ theorem exists_common_finiteModIdeal {T : Type} [CommRing T] {Ob : Type 1} (𝒦
 
 end PatchedNakayamaKilling
 end ChangeOfWeight
-end
 end
 section
 

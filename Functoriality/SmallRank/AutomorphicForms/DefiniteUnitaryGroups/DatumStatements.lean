@@ -58,7 +58,6 @@ open NumberField CharactersWithLocalConditions AutomorphyLiftingStatement LocalL
 open scoped DefiniteUnitaryGroup UnitaryBaseChange
 open AutomorphicRepresentationsGL (Cusp)
 
-set_option linter.unusedSectionVars false
 namespace TameTaylorWilesSystems
 noncomputable section
 namespace UnitaryDatumConstruction₂
@@ -198,7 +197,6 @@ open NumberField CharactersWithLocalConditions AutomorphyLiftingStatement LocalL
 open scoped DefiniteUnitaryGroup UnitaryBaseChange
 open AutomorphicRepresentationsGL (Cusp)
 
-set_option linter.unusedSectionVars false
 namespace TameTaylorWilesSystems
 noncomputable section
 namespace UnitaryDatumConstruction₂
@@ -266,7 +264,6 @@ open scoped NumberField TensorProduct Matrix Topology Classical Pointwise
 open NumberField CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsDedekindDomain
 open scoped DefiniteUnitaryGroup UnitaryBaseChange
 
-set_option linter.unusedSectionVars false
 namespace TameTaylorWilesSystems
 noncomputable section
 namespace UnitaryDatumConstruction₂
@@ -463,7 +460,6 @@ section
 open scoped NumberField TensorProduct Matrix Topology Classical Pointwise Kronecker
 open NumberField CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsDedekindDomain
 open scoped DefiniteUnitaryGroup UnitaryBaseChange
-set_option linter.unusedSectionVars false
 
 namespace TameTaylorWilesSystems
 noncomputable section

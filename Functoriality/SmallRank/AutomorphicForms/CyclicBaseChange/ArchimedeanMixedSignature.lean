@@ -3,7 +3,6 @@ import Functoriality.SmallRank.AutomorphicForms.CyclicBaseChange.CentralCharacte
 section
 open NumberField Filter Complex
 open scoped Classical Topology
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace UnitaryConverseTheorem.SolubleBaseChangeInduction.NormCharacterParameters
@@ -115,7 +114,6 @@ end
 section
 open NumberField Filter Complex
 open scoped Classical Topology
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace UnitaryConverseTheorem.SolubleBaseChangeInduction.NormCharacterParameters
@@ -277,7 +275,6 @@ end
 section
 open NumberField Filter Complex
 open scoped Classical Topology
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace UnitaryConverseTheorem.SolubleBaseChangeInduction

@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EveryField.RankInduction.Representability
 import ArtinConjecture.AllFields.EveryField.RankInduction.Levels
 import ArtinConjecture.AllFields.Selmer.Statements
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.BasePointObstruction
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.RankInduction₂ ArtinAllFields.Gal ArtinSoluble ArtinSoluble.CA Filter IsLocalRing

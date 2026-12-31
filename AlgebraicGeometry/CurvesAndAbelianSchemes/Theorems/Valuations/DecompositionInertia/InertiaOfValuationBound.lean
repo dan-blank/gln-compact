@@ -1,7 +1,6 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.FreyCurve.Ramification
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_ValuationSubring_mem_inertiaSubgroupIn_of_valuation_sub_lt_one
 
 open scoped Pointwise
@@ -21,7 +20,6 @@ theorem solution {K L : Type*} [Field K] [Field L] [Algebra K L]
   exact h a a.2
 end S_ValuationSubring_mem_inertiaSubgroupIn_of_valuation_sub_lt_one
 end FermatProofs
-end
 section
 
 open scoped Pointwise

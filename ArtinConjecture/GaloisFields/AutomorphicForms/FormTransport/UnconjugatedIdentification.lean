@@ -3,7 +3,6 @@ import ArtinConjecture.GaloisFields.AutomorphicForms.DeRhamAugmentation.Archimed
 import ArtinConjecture.GaloisFields.AutomorphicForms.ParabolicCohomology.ParabolicSubgroups
 set_option autoImplicit false
 set_option maxHeartbeats 800000
-set_option linter.unusedSectionVars false
 open NumberField IsDedekindDomain Filter
 open scoped Classical TensorProduct Matrix Matrix.Norms.Operator
 noncomputable section

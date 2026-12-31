@@ -46,7 +46,6 @@ theorem tendsto_tail (A : ℝ≥0) :
 end StageUltrapower
 end Ultra
 variable [IsAlgClosed K]
-set_option linter.unusedSectionVars false
 theorem tendsto_sR {N : I → FiniteLengthSystem.{0} K} {Ω} (U : UP 𝒰 N Ω) (h : ∀ i, (N i).mass = 1)
     (z : OnePoint (ZMod p) → ∀ i, (N i).F) (hz : ∀ s, Tight 𝒰 (z s)) :
     Tendsto (fun i => sR fun s => z s i) 𝒰 (𝓝 (sR fun s => U.lim (z s))) := by

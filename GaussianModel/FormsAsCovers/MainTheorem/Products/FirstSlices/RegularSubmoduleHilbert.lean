@@ -1,7 +1,6 @@
 import GaussianModel.FormsAsCovers.MainTheorem.Products.FirstSlices.SummandTotals
 import GaussianModel.FormsAsCovers.MainTheorem.Products.Spans.Defs
 
-set_option linter.unusedSectionVars false
 
 noncomputable section
 

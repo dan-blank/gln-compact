@@ -9,8 +9,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open LocallySymmetricDeRham (ParabolicData Cusps latticeImage OpenLev IsIsotypicVector pullLev)
 open ArithmeticGroupCohomology (Level LocalisationVanishes GLa GLq rationalToAdelicGL₅ localToAdelicGL prodGL IsLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArtinAllFieldsProofs.P3_11
 open AutomorphicCohomology (tN pulledBackGeneralLinearLevel Form dExt dCod SqI formSmoothing IsOrthogonalToCuspForms heckeActionForm Calc SmoothingProperties)

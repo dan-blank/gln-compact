@@ -21,7 +21,6 @@ import ZilberPink.SiegelEffective.EffectiveHeightGeometry.Main
 import ZilberPink.SiegelEffective.ThetaDerivatives.Jets
 import ZilberPink.SiegelEffective.ThetaDerivatives.Moments
 
-set_option autoImplicit false
 namespace SiegelEffective.J
 open SiegelZilberPink SiegelZilberPinkAssembly
 

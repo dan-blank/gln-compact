@@ -11,31 +11,9 @@ import Functoriality.SmallRank.EtaleCohomology.Limits.Basic
 import Functoriality.SmallRank.EtaleCohomology.Foundations.ArrowCalculus
 import Functoriality.SmallRank.EtaleCohomology.Limits.ProetaleBaseChange
 import Functoriality.SmallRank.EtaleCohomology.Limits.ClopenCover
-section
-end
-section
-end
-section
-end
-section
-end
-section
-end
-section
 
-end
-section
 
-end
-section
 
-end
-section
 
-end
-section
 
-end
-section
 
-end

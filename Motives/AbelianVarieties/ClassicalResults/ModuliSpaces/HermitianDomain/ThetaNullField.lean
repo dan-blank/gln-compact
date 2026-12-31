@@ -1,7 +1,6 @@
 import Motives.AbelianVarieties.ClassicalResults.ModuliSpaces.HermitianDomain.ThetaNullFractionField
 import Motives.AbelianVarieties.ClassicalResults.ModuliSpaces.HermitianDomain.ThetaNullRing
 
-set_option autoImplicit false
 
 noncomputable section
 namespace AbelianMotives.ClassicalResults₂.HalfTwist₂

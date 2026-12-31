@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.RepresentationTheory.WeylModule.LowestWeightVector
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open scoped Classical
 noncomputable section
 namespace ArtinGaloisProofs.WeylModuleTensorBasis

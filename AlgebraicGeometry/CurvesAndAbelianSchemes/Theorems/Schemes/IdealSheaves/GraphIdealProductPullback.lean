@@ -2,10 +2,8 @@ import Mathlib.AlgebraicGeometry.Morphisms.Separated
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CartierDivisors.SumOfPoints
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RelativeCartierDivisors.PointDivisorPullback
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.IdealSheaves.ComapProduct
-section
 namespace FermatProofs.S_AlgebraicGeometry_prodKerGraph_comap_mapOnProdOver
 
-set_option autoImplicit false
 
 universe u
 
@@ -52,10 +50,8 @@ theorem solution
   AlgebraicGeometry.ProdKerGraphNaturality.prodKerGraph_comap a ha φ hφ
 end S_AlgebraicGeometry_prodKerGraph_comap_mapOnProdOver
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

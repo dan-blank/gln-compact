@@ -1,6 +1,5 @@
 import AnabelianGeometry.ProPReciprocityLaw.Cusps.ModelCover
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Cusps

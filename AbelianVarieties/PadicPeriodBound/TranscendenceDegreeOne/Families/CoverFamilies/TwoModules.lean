@@ -8,7 +8,6 @@ noncomputable section
 namespace TranscendenceDegreeOne.E
 open AbcFoundations HCone HeightLimitLattices HeightLimitLattices.Gr HeightLimitLattices.WF FiniteLengthSystem PeriodBoundConeSystems JetModuleSystems JetModuleSystems.Vl JetModuleSystems.UltrafilterModuleSystem PP
 open MumfordTateTateForms.N (mx Tri)
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 attribute [-instance] CStarMatrix.instHMulOfFintypeOfMulOfAddCommMonoid
 def FiniteRankModule.md {k S V ν : Type} [CommRing k] [CommRing S] [Fintype ν] [DecidableEq ν] {y : MvPolynomial V k →+* S} (ψ : FiniteRankModule (y.comp C) ν) : PolynomialModuleStructure V k ν :=

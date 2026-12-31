@@ -5,7 +5,6 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.SteinbergSymbols.Critica
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.SteinbergSymbols.CupProductNonvanishing.Main
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.SteinbergSymbols.MooreUniqueness.Main
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.PadicSection.Index

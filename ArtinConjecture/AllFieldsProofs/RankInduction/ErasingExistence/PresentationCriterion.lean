@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.RankInduction.Smoothness.JacobianCriterion
 
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 namespace ArtinAllFieldsProofs.ErasingExistenceDerivation

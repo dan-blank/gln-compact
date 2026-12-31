@@ -2,7 +2,6 @@ import AnabelianGeometry.ReciprocityLaw.LObject.Statements
 import AnabelianGeometry.ReciprocityLaw.GaloisRepresentations.InductionPlaces
 import AnabelianGeometry.ReciprocityLaw.Layers.Levels
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.LObject

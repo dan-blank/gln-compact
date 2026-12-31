@@ -4,7 +4,6 @@ import ArtinConjecture.AllFieldsProofs.EveryField.ContinuationAlongMaps.ScalarCa
 import ArtinConjecture.AllFieldsProofs.EveryField.ContinuationAlongMaps.ScalarRules
 import ArtinConjecture.AllFieldsProofs.EveryField.ContinuationAlongMaps.ArcContinuation
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical Matrix PowerSeries
 namespace ArtinAllFieldsProofs.OverconvergentValueMap

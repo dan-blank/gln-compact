@@ -3,7 +3,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Index.Specialise.Torsion
 import AnabelianGeometry.ProPReciprocityLaw.Index.Specialise.Endomorphisms
 import AnabelianGeometry.ProPReciprocityLaw.Family.Varieties.Tate
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Index

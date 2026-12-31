@@ -3,7 +3,6 @@ import Functoriality.SmallRank.AutomorphicForms.UnitarityOfLifts.GaloisActionOnP
 import Functoriality.SmallRank.AutomorphicForms.TensorProduct.WeakProductRanks
 open NumberField Filter Polynomial
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CMBaseChange
 open AutomorphicRepresentationsGL hiding WBC

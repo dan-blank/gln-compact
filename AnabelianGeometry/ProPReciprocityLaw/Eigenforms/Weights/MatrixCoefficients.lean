@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.Eigenforms.Weights.DualityStatement
 import AnabelianGeometry.ReciprocityLaw.HodgeTateWeights.AbelianWeights
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Eigenforms.Weights

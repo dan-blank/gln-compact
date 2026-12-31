@@ -1,5 +1,4 @@
 import Mathlib
-section
 noncomputable section
 namespace UniformisedCohomology
 namespace ChainGluing
@@ -43,8 +42,6 @@ theorem chain (Hf : ℝ → ℝ → ℝ → ℝ → Prop)
 end ChainGluing
 end UniformisedCohomology
 end
-end
-section
 noncomputable section
 namespace UniformisedCohomology
 def Rect (a b p q : ℝ) : Set ℂ := {z | a < z.re ∧ z.re < b ∧ p < z.im ∧ z.im < q}
@@ -118,8 +115,6 @@ def StInf : Prop := ∀ (N : ℕ) (ι : Type) [Finite ι] (U : ι → Set ℂ) (
     (∃ (k : ℕ) (C ρ' : ℝ), ∀ c, ρ' ≤ ‖c‖ → ‖f a₀ c‖ ≤ C * ‖c‖ ^ k) ∧ ∃ a c, c ∈ U a \ (R' : Set ℂ) ∧ f a c ≠ 0
 end UniformisedCohomology
 end
-end
-section
 noncomputable section
 namespace UniformisedCohomology
 namespace LocalFrameMonotone
@@ -149,8 +144,6 @@ theorem loc_has {R : Finset ℂ} (hc : IsMatrixCocycle U R g) {S : Set ℂ} {e :
 end LocalFrameMonotone
 end UniformisedCohomology
 end
-end
-section
 noncomputable section
 namespace UniformisedCohomology
 namespace RectangleCauchyFormula
@@ -302,8 +295,6 @@ theorem cauchy {a b p q : ℝ} (hab : a < b) (hpq : p < q) {f : ℂ → ℂ} (hc
 end RectangleCauchyFormula
 end UniformisedCohomology
 end
-end
-section
 noncomputable section
 namespace UniformisedCohomology
 namespace RationalApproxIntegral
@@ -448,8 +439,6 @@ theorem appr_integral {K : Set ℂ} (hK : IsCompact K) {u v : ℝ} (huv : u ≤ 
 end RationalApproxIntegral
 end UniformisedCohomology
 end
-end
-section
 noncomputable section
 namespace UniformisedCohomology
 namespace RectangleRationalApprox
@@ -606,8 +595,6 @@ theorem appr_rect {K : Set ℂ} (hK : IsCompact K) {a b p q : ℝ} (hab : a ≤ 
 end RectangleRationalApprox
 end UniformisedCohomology
 end
-end
-section
 noncomputable section
 namespace UniformisedCohomology
 namespace AnnulusRationalApprox
@@ -685,8 +672,6 @@ theorem appr_circle {K : Set ℂ} (hK : IsCompact K) {ρ : ℝ} {f : ℂ → ℂ
 end AnnulusRationalApprox
 end UniformisedCohomology
 end
-end
-section
 noncomputable section
 namespace UniformisedCohomology
 namespace MatrixRationalApprox
@@ -829,8 +814,6 @@ theorem stRatA : StRatA := fun _ _ _ _ _ hr hrR hV hK hτ _ hε =>
 
 end UniformisedCohomology
 end
-end
-section
 noncomputable section
 namespace UniformisedCohomology
 namespace HolomorphicOnClosed
@@ -932,8 +915,6 @@ theorem det_ne_zero_near {N : ℕ} {A : Matrix (Fin N) (Fin N) ℂ}
 end HolomorphicOnClosed
 end UniformisedCohomology
 end
-end
-section
 noncomputable section
 namespace UniformisedCohomology
 namespace CartanNeumannIteration
@@ -1149,8 +1130,6 @@ theorem stNeu : CartanOfBoundedSplittingNeumann := by
 
 end UniformisedCohomology
 end
-end
-section
 noncomputable section
 namespace UniformisedCohomology
 namespace RectangleInBall
@@ -1206,5 +1185,4 @@ theorem sweep_of (hR : StGlueR) (hV : StGlueV) : FrameOverEverySquare := by
       (by linarith) M (by linarith) (-M) M (by linarith) (by linarith) (by linarith)
   exact LocalFrameMonotone.has_mono col (rect_mono le_rfl le_rfl (by linarith) le_rfl)
 end UniformisedCohomology
-end
 end

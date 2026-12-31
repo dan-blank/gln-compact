@@ -2,7 +2,6 @@ import Reciprocity.AllWeights.AutomorphicForms.GaloisConjugates.Statement
 import Reciprocity.AllWeights.GaloisRepresentations.WeightMonodromy.PurityDefs
 import Functoriality.SmallRank.Statements.AutomorphicRepresentations.PotentialAutomorphy
 
-set_option autoImplicit false
 
 open NumberField IsDedekindDomain Filter
 

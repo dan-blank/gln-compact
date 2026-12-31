@@ -3,7 +3,6 @@ import Results.Clauses.GaloisRepresentations.CompatibleSystems.InducedDeRham
 import Results.Clauses.GaloisRepresentations.CompatibleSystems.InducedRepresentation
 import Results.Clauses.AutomorphicForms.CuspFormCorrespondence.AdicRepresentations
 
-set_option autoImplicit false
 
 open NumberField Matrix
 open scoped MonoidAlgebra

@@ -2,7 +2,6 @@ import Results.AllFields.Descent.Reduction
 import Results.AllFields.Descent.GaloisConjugation
 import Results.Clauses.AutomorphicForms.Functoriality.IsobaricOperations
 
-set_option autoImplicit false
 
 namespace MainClauses.ArithmeticGeometry.DescentOverNumberFields
 open CharactersWithLocalConditions (Fld)

@@ -2,7 +2,6 @@ import AnabelianGeometry.ReciprocityLaw.LFunctions.Main
 import AnabelianGeometry.ReciprocityLaw.LFunctions.Unconditional
 import AnabelianGeometry.ReciprocityLaw.Main
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw
 

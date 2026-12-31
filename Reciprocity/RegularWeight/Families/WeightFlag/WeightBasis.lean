@@ -1,7 +1,6 @@
 import Reciprocity.RegularWeight.Families.WeightFlag.MonomialSpan
 import ForMathlib.Compatibility.MemLp
 import Reciprocity.RegularWeight.Families.Classicality.TwistedExponents
-section
 
 noncomputable section
 namespace PhiModuleTheory.O.UnipotentLeftTranslation
@@ -76,8 +75,6 @@ def wtEq : spanV D lam O ≃ₗ[O] O × ((ν : wtSet D lam) → monomialWeightBl
 
 end PhiModuleTheory.O.UnipotentLeftTranslation
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O.UnipotentLeftTranslation
@@ -182,8 +179,6 @@ theorem weightSortKey_indexWeight_pos (j : weightBasisIndex D lam hP) (hj : j �
 
 end PhiModuleTheory.O.UnipotentLeftTranslation
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O.UnipotentLeftTranslation
@@ -243,8 +238,6 @@ theorem coe_algebraicWeightCharacter (lam : L.Emb → Fin L.m → ℤ) (u : D ×
 
 end PhiModuleTheory.O.UnipotentLeftTranslation
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O.UnipotentLeftTranslation
@@ -298,8 +291,6 @@ theorem minorRowCount_top_rev (hlam : ∀ e, Antitone (lam e)) (e : D) (j : Fin 
 
 end PhiModuleTheory.O.UnipotentLeftTranslation
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O.UnipotentLeftTranslation
@@ -374,8 +365,6 @@ theorem ratio_const (hh : Hyp L s) (hU : LowUp L s D) (hlam : ∀ e, Antitone (l
 
 end PhiModuleTheory.O.UnipotentLeftTranslation
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O.UnipotentLeftTranslation
@@ -441,8 +430,6 @@ theorem diag_id (hh : Hyp L s) (hU : LowUp L s D) (hlam : ∀ e, Antitone (lam e
 
 end PhiModuleTheory.O.UnipotentLeftTranslation
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O.UnipotentLeftTranslation
@@ -526,8 +513,6 @@ theorem omap_pinv_eq_inv (q : Pt L s D) (e : D) : omap O L.m (pointMatrixIntegra
 
 end PhiModuleTheory.O.UnipotentLeftTranslation
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O.UnipotentLeftTranslation
@@ -589,5 +574,4 @@ theorem prod_monomial_mul_eq_sum_cauchyBinetCoeff {R : Type} [CommRing R] (b G :
   rw [Finset.prod_mul_distrib, cauchyBinetCoeff]
 
 end PhiModuleTheory.O.UnipotentLeftTranslation
-end
 end

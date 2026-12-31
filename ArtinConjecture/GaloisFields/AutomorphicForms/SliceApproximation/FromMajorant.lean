@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.AutomorphicForms.SliceApproximation.Dominate
 import ArtinConjecture.GaloisFields.AutomorphicForms.SliceApproximation.CutoffFunctions
 import ArtinConjecture.GaloisFields.Statements.TestFunctions.StandardSystems
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField MeasureTheory Filter Topology
 open scoped Classical ENNReal
 noncomputable section

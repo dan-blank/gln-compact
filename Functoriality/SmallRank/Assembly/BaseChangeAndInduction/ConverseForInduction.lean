@@ -96,7 +96,6 @@ theorem ai0 (conv : ConverseTheoremClassForm) (i1 : I1c) (ssc : SimpleTraceFormu
 end BaseChangeAndInduction
 end
 end
-section
 namespace BaseChangeAndInduction.Main
 open RankinSelbergTheory.Main
 theorem arch' : Arch := arch h2 gj0 ms
@@ -112,4 +111,3 @@ theorem cm : BCw ∧ AIw ∧ Desc ∧ WeakLiftSplitExactness := cm_all (ai0 C) (
 theorem locBC2 : LocBC2 := BaseChangeAndInduction.locBC2 gammaComparisonOverExtensions_holds glob wOps p1 AutomorphicTensorProduct.places supercuspidalGlobalisation_holds₃ (cm C).1 (cm C).2.1
 theorem localBaseChange_holds : LocalBaseChangeOfSupports := BaseChangeAndInduction.localBaseChange_of_gammaComparison gammaComparisonOverExtensions_holds glob wOps p1 AutomorphicTensorProduct.places supercuspidalGlobalisation_holds₃ (cm C).1 (cm C).2.1
 end BaseChangeAndInduction.Main
-end

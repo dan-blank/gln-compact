@@ -1,6 +1,5 @@
 import Mathlib
 import ForMathlib.Compatibility.ShortNames
-section
 noncomputable section
 namespace WeightedShifting
 namespace LyingOverStatements
@@ -13,8 +12,6 @@ def FactorCoefficientsIntegral : Prop := ∀ a b : ℕ, ∃ D : ℕ, ∀ (R : Ty
 end LyingOverStatements
 end WeightedShifting
 end
-end
-section
 noncomputable section
 open Polynomial
 namespace WeightedShifting
@@ -65,8 +62,6 @@ theorem convolution_zero_eq_one {R : Type} [CommRing R] (a b : ℕ) (u v : ℕ �
 end UniversalFactorCoefficients
 end WeightedShifting
 end
-end
-section
 noncomputable section
 open Polynomial
 namespace WeightedShifting
@@ -143,8 +138,6 @@ theorem uFac_holds : FactorCoefficientsIntegral := by
 end UniversalFactorIntegrality
 end WeightedShifting
 end
-end
-section
 noncomputable section
 open Polynomial
 namespace WeightedShifting
@@ -186,8 +179,6 @@ theorem piInt {R : ℕ → Type} [∀ n, CommRing (R n)] (T : ∀ n, Subring (R 
 end ProductIntegrality
 end WeightedShifting
 end
-end
-section
 noncomputable section
 namespace WeightedShifting
 namespace AbstractLyingOver
@@ -220,7 +211,6 @@ theorem lyAbs : LyingOverKillingIdeal := by
     rw [Ideal.Quotient.eq_zero_iff_mem.2 (hJQ hb), map_zero]
 end AbstractLyingOver
 end WeightedShifting
-end
 end
 section
 open Polynomial

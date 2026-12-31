@@ -2,7 +2,6 @@ import AnabelianGeometry.TeichmullerForms.Prym.Kummer
 import AnabelianGeometry.TeichmullerForms.Prym.RiemannSurface
 import AbcConjecture.NumberFields.Torelli.Jacobian.Main
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Prym.TorsionClasses

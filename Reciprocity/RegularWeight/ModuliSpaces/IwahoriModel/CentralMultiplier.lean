@@ -12,8 +12,6 @@ import Reciprocity.RegularWeight.ModuliSpaces.IwahoriModel.DoubleCosetSum
 import Reciprocity.RegularWeight.ModuliSpaces.IwahoriModel.IntegralPointUniqueness
 import Reciprocity.RegularWeight.ModuliSpaces.IwahoriModel.LocalScalars
 section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField IsDedekindDomain
 open scoped Classical
 noncomputable section
@@ -45,8 +43,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup NumberField IsDedekindDomain Matrix
 open scoped Classical
 noncomputable section
@@ -195,9 +191,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.style.haveILetI false
 open scoped NumberField TensorProduct Matrix Classical
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup
 noncomputable section
@@ -253,9 +246,6 @@ end IwahoriModel.IwahoriLevelModel₂.ShimuraVarietyModelAssembly
 end
 end
 section
-set_option linter.style.haveILetI false
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency.types false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing NumberField IsDedekindDomain
 open scoped Matrix
@@ -363,7 +353,6 @@ end IwahoriModel.IwahoriLevelModel₂.ModelFamilyExistence
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup NumberField IsDedekindDomain Matrix
 open scoped Classical
@@ -481,7 +470,6 @@ end IwahoriModel.DegreeCellExistence
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup NumberField IsDedekindDomain Matrix
 open scoped Classical
@@ -668,7 +656,6 @@ end IwahoriModel.DegreeCellExistence
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup NumberField IsDedekindDomain Matrix NearbyCycles
 open scoped Classical
@@ -733,7 +720,6 @@ end IwahoriModel.DegreeCellExistence
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup NumberField IsDedekindDomain Matrix EtaleCohomologyTheory NearbyCycles
 open scoped Classical

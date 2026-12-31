@@ -2,7 +2,6 @@ import ArtinConjecture.SolubleLayers.CharacterMainConjecture.Zeta.ClassNumber.Ra
 noncomputable section
 namespace ArtinSoluble.C.Zeta.TateFactorsClassNumber
 open Matrix Sum
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [Fact p.Prime] {μ E U : Type} [Fintype μ] [DecidableEq μ] [Fintype E] [DecidableEq E]
 
 section

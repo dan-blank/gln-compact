@@ -2,7 +2,6 @@ import AnabelianGeometry.PadicSection.MiddleConvolution.Punctured
 import AnabelianGeometry.PadicSection.MiddleConvolution.Kummer
 import AnabelianGeometry.PadicSection.MiddleConvolution.Heisenberg
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.PadicSection.Convolution

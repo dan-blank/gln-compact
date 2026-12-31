@@ -6,7 +6,6 @@ open NumberField Polynomial Filter Matrix IsDedekindDomain
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open SimpleTraceFormula UnitaryBaseChange UnitaryBaseChange.UnitaryTorusNorm
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceFormula.TwistedConjugacyHermitianForms
 variable {N : ℕ}

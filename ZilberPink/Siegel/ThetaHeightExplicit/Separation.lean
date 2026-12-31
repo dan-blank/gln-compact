@@ -5,7 +5,6 @@ import AbelianVarieties.ThetaSpan.ThetaProductsSpanReduced
 import AbelianVarieties.ThetaSpan.LeadingCoefficientDominance
 import AbelianVarieties.ThetaSpan.TorsionPointsDense
 
-set_option autoImplicit false
 
 noncomputable section
 namespace SiegelZilberPink.N

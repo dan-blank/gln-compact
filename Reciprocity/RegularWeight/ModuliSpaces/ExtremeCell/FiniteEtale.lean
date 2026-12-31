@@ -5,7 +5,6 @@ import Functoriality.SmallRank.Schemes.Correspondences.ResidueFieldsFiniteFibres
 import Reciprocity.RegularWeight.ModuliSpaces.ParahoricCells.ChainTypeLocal
 import Reciprocity.RegularWeight.ModuliSpaces.HeckeMaps.GaloisAction
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory Limits AlgebraicGeometry
@@ -44,7 +43,6 @@ end IwahoriModel.ExtremeCellEtale
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory Limits AlgebraicGeometry NumberField IsLocalRing
@@ -158,7 +156,6 @@ end IwahoriModel.ExtremeCellEtale
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory Limits AlgebraicGeometry NumberField IsLocalRing
@@ -420,7 +417,6 @@ end IwahoriModel.ExtremeCellEtale
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory Limits AlgebraicGeometry
@@ -436,7 +432,6 @@ theorem extFin_of (hK : UnitaryVanishing.ModuliProblemHypotheses) (hDK : Unitary
 end IwahoriModel
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 set_option backward.isDefEq.respectTransparency.types false

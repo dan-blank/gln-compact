@@ -6,7 +6,6 @@ import ArtinConjecture.AllFields.BaseChange.Towers.ZetaChangeOfLevel
 import ArtinConjecture.AllFieldsProofs.BaseChange.CyclicInduction.FrobeniusOrder
 import ArtinConjecture.AllFieldsProofs.BaseChange.CyclicInduction.SingleEffacement
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.CyclicColumnMatrices
 open ArtinAllFields ArtinAllFields.Gal ArtinAllFields.EisensteinLadder ArtinSoluble IsLocalRing ArtinAllFields.EisensteinContinuation₃

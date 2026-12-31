@@ -460,18 +460,14 @@ theorem unipotentLiftDimensionBound_of_tame (hA : FramedDeformation.IwahoriSelfP
 end FramedDeformation.IwahoriTangentDimension
 end
 end
-section
 
 theorem FramedDeformation.IwahoriSelfPatching.unipotentLiftsAreTame_holds : FramedDeformation.IwahoriSelfPatching.T.UnipotentLiftsAreTame := FramedDeformation.TameDerivationVanishing.unipotentLiftsAreTame₂
 
 theorem FramedDeformation.IwahoriSelfPatching.unipotentLiftDimensionBound_of_algTan (hA : FramedDeformation.IwahoriSelfPatching.T.AlgTan) : FramedDeformation.IwahoriSelfPatching.T.UnipotentLiftDimensionBound :=
   FramedDeformation.IwahoriTangentDimension.unipotentLiftDimensionBound_of_tame hA FramedDeformation.IwahoriSelfPatching.unipotentLiftsAreTame_holds
 
-end
-section
 
 theorem FramedDeformation.IwahoriSelfPatching.autEndU_of_relU (hR : FramedDeformation.HeckeGeneratorFamilies.IwahoriGeneratorRelations) (hD : FramedDeformation.IwahoriSelfPatching.T.DefSysU) (hM : NormFunctor.C.MidA) (hG : NormFunctor.C.GalOf)
     (hL : FramedDeformation.DefiniteSystemTruncation.T.LG0) (hC : FramedDeformation.DefiniteSystemTruncation.T.TorsionConditionClosed) (hN : NormFunctor.C.FiniteDomainCompleteLocal) : FramedDeformation.IwahoriSelfPatching.T.AutEndU :=
   FramedDeformation.IwahoriAutomorphicEnd.autEndU_asm FramedDeformation.IwahoriGaloisRepresentation.galoisRepExtendedIndex_holds hR hD hM hG hL hC hN
 
-end

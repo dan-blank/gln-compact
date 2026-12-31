@@ -1,11 +1,9 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Flatness.GenericFlatness
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Flatness.LocalCriterion
-section
 namespace FermatProofs.S_Module_Flat_isOpen_setOf_flat_localization_atPrime
 
 open TensorProduct
 
-set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 800000
 
 noncomputable section
@@ -458,11 +456,8 @@ theorem solution {A B : Type*} [CommRing A] [CommRing B] [Algebra A B] [IsNoethe
   OpenFlatLocus.isOpen_flatLocus
 end S_Module_Flat_isOpen_setOf_flat_localization_atPrime
 end FermatProofs
-end
-section
 
 theorem Module.Flat.isOpen_setOf_flat_localization_atPrime
     {A B : Type*} [CommRing A] [CommRing B] [Algebra A B] [IsNoetherianRing A]
     [Algebra.FiniteType A B] :
     IsOpen {Q : PrimeSpectrum B | Module.Flat A (Localization.AtPrime Q.asIdeal)} := by p2m_exact_reverting @_root_.FermatProofs.S_Module_Flat_isOpen_setOf_flat_localization_atPrime.solution
-end

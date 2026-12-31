@@ -2,7 +2,6 @@ import GaussianModel.Varieties.Contraction.SpecialCycles
 import GaussianModel.Varieties.Contraction.Span
 import GaussianModel.Varieties.Contraction.IntersectionNumbers.ThickDiagonal
 
-set_option linter.unusedSectionVars false
 set_option maxSynthPendingDepth 5
 noncomputable section
 namespace GaussianVarieties.Contract

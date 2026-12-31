@@ -2,7 +2,6 @@ import Mathlib
 section
 
 open scoped Matrix Classical
-set_option linter.unusedSimpArgs false
 namespace TameTaylorWilesSystems.ParahoricHeckeTheory
 noncomputable section
 variable {F Γ : Type} [Field F] [LinearOrderedCommGroupWithZero Γ] (w : Valuation F Γ) {a : ℕ}
@@ -147,7 +146,6 @@ section
 
 open scoped Matrix Classical
 open Matrix
-set_option linter.unusedSimpArgs false
 namespace TameTaylorWilesSystems.ParahoricHeckeTheory
 noncomputable section
 variable {F Γ : Type} [Field F] [LinearOrderedCommGroupWithZero Γ] {w : Valuation F Γ} {a : ℕ}
@@ -305,7 +303,6 @@ section
 
 open scoped Matrix Classical
 open Matrix
-set_option linter.unusedSimpArgs false
 namespace TameTaylorWilesSystems.ParahoricHeckeTheory
 noncomputable section
 variable {F Γ : Type} [Field F] [LinearOrderedCommGroupWithZero Γ] {w : Valuation F Γ} {a : ℕ}
@@ -396,7 +393,6 @@ section
 
 open scoped Matrix Classical
 open Matrix
-set_option linter.unusedSimpArgs false
 namespace TameTaylorWilesSystems.ParahoricHeckeTheory
 noncomputable section
 variable {F Γ : Type} [Field F] [LinearOrderedCommGroupWithZero Γ] {w : Valuation F Γ} {a : ℕ}
@@ -524,7 +520,6 @@ section
 
 open scoped Matrix Classical
 open Matrix MulAction
-set_option linter.unusedSimpArgs false
 namespace TameTaylorWilesSystems.ParahoricHeckeTheory
 noncomputable section
 
@@ -609,7 +604,6 @@ section
 
 open scoped Matrix Classical
 open Matrix MulAction
-set_option linter.unusedSimpArgs false
 namespace TameTaylorWilesSystems.ParahoricHeckeTheory
 noncomputable section
 variable {F Γ : Type} [Field F] [LinearOrderedCommGroupWithZero Γ] {w : Valuation F Γ} {a : ℕ}
@@ -674,7 +668,6 @@ section
 
 open scoped Matrix Classical
 open Matrix MulAction
-set_option linter.unusedSimpArgs false
 namespace TameTaylorWilesSystems.ParahoricHeckeTheory
 noncomputable section
 variable {F Γ : Type} [Field F] [LinearOrderedCommGroupWithZero Γ] {w : Valuation F Γ} {a : ℕ}

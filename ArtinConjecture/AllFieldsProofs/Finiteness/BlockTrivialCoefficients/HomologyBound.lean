@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EveryField.PatchedComplexes.ResidualFiniteness
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.BaseChange.Chains
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.Multiplicities.Semicontinuity
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 

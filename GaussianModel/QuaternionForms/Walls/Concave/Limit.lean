@@ -5,7 +5,6 @@ namespace QuaternionForms.Walls.Concave
 open Set Function Filter Topology MeasureTheory
 open scoped ENNReal NNReal
 
-set_option linter.unusedSectionVars false
 
 theorem exists_perm {ι β : Type} [Fintype ι] {f g : ι → β} (e : Finset.univ.val.map f = Finset.univ.val.map g) : ∃ σ : Equiv.Perm ι, g ∘ σ = f := by
   classical

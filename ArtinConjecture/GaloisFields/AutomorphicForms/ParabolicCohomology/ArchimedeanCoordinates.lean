@@ -9,8 +9,6 @@ open LocallySymmetricDeRham (latticeImage)
 open AutomorphicRepresentationsGL (GA rationalToAdelicGL₄ scA aI coE)
 open AutomorphicCohomology (GfN standardParabolic)
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArtinGaloisProofs.cohn
 attribute [local instance] ArtinGalois.ArchimedeanStandardDatum.loI

@@ -5,7 +5,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CommutativeAlgebra.
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Depth.KrullAssociatedPrimeBound
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Depth.QuotientRing
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Depth.RegularElementQuotient
-section
 namespace FermatProofs.S_IsLocalRing_isRegular_of_systemOfParameters
 
 open IsLocalRing RingTheory
@@ -237,7 +236,6 @@ p2m_reactivate "FermatProofs.S_IsLocalRing_isRegular_of_systemOfParameters.Depth
 
 section
 
-set_option autoImplicit false
 set_option maxHeartbeats 3200000
 set_option synthInstance.maxHeartbeats 1600000
 
@@ -441,7 +439,6 @@ p2m_reactivate "FermatProofs.S_IsLocalRing_isRegular_of_systemOfParameters.Depth
 
 section
 
-set_option autoImplicit false
 set_option maxHeartbeats 3200000
 set_option synthInstance.maxHeartbeats 1600000
 
@@ -481,4 +478,3 @@ theorem _root_.IsLocalRing.isRegular_of_systemOfParameters
     DepthRegularRingsAndInertia.IsLocalRing.cmUnmixednessHypothesis_holds d R hCM hdim xs hlen hmem hsop
 end S_IsLocalRing_isRegular_of_systemOfParameters
 end FermatProofs
-end

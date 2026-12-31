@@ -4,7 +4,6 @@ import Results.Clauses.EtaleCohomology.SmoothProper.DirectSummandSteps
 import Results.Clauses.EtaleCohomology.SmoothProper.DisjointUnionSteps
 import Functoriality.SmallRank.Schemes.TopForms.Statement
 
-set_option autoImplicit false
 
 noncomputable section
 

@@ -6,10 +6,8 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.PlaceOrder.Pole
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.Repartitions.AdeleSpaceDecomposition
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RiemannRoch.IndexOfSpecialtyFormula
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RiemannRochSpace.FiniteDimensional
-section
 namespace FermatProofs.S_AlgebraicCurve_exists_genus_riemannIndex_of_stichtenothGenusExists
 
-set_option autoImplicit false
 set_option maxHeartbeats 3200000
 
 namespace AlgebraicCurve
@@ -40,7 +38,6 @@ variable {D : Divisor K F}
 open FermatProofs.S_AlgebraicCurve_Divisor_degree_eq_sum_support.AlgebraicCurve (lSpace_eq_bot_of_degree_neg)
 end AlgebraicCurve
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -68,7 +65,6 @@ end AlgebraicCurve
 
 end
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -99,7 +95,6 @@ end AlgebraicCurve
 
 end
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -151,7 +146,6 @@ end AlgebraicCurve
 
 end
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -167,7 +161,6 @@ end AlgebraicCurve
 
 end
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -183,7 +176,6 @@ end AlgebraicCurve
 
 end
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -199,7 +191,6 @@ end AlgebraicCurve
 
 end
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -239,4 +230,3 @@ theorem _root_.AlgebraicCurve.exists_genus_riemannIndex_of_stichtenothGenusExist
   AlgebraicCurve.exists_genus_riemannIndex_of_stichtenothGenusExists₂ (K := K) (F := F) (h := h)
 end S_AlgebraicCurve_exists_genus_riemannIndex_of_stichtenothGenusExists
 end FermatProofs
-end

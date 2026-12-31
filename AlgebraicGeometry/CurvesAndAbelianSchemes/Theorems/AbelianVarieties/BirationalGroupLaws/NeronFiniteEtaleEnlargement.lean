@@ -1,10 +1,8 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.BirationalGroupLaws.NeronGluingTranslateBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.BirationalGroupLaws.NeronDomainFromTranslations
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SmoothRelativeDimension.OfGenericFibre
-section
 namespace FermatProofs.NeronDenseFibreGroupLawRestriction
 
-set_option autoImplicit false
 
 universe u
 
@@ -879,12 +877,8 @@ theorem _root_.NeronModelInfra.exists_forall_dense_preimage_fibre_comp_eq_comp_o
     exact RestrictedAssociativity.restrict_clause f W m X' U hUW hU₂ w a b ha hb
 end NeronDenseFibreGroupLawRestriction
 end FermatProofs
-end
-section
 namespace FermatProofs.NeronFiniteEtaleTranslationEnlargement
 
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 
@@ -892,7 +886,6 @@ universe u
 
 namespace BirationalLawFiniteIteration
 
-section Algebra
 
 theorem exists_ringHom_comp_eq {A B K : Type u} [CommRing A] [IsLocalRing A] [CommRing B] [IsLocalRing B]
     [Algebra A B] [Module.Finite A B] [Field K] [IsAlgClosed K]
@@ -933,7 +926,6 @@ theorem exists_ringHom_comp_eq {A B K : Type u} [CommRing A] [IsLocalRing A] [Co
     change ψ' (IsLocalRing.residue B x) = 0
     rw [(IsLocalRing.residue_eq_zero_iff x).mpr hx, map_zero]
 
-end Algebra
 
 section Main
 
@@ -1790,11 +1782,8 @@ theorem _root_.NeronModelInfra.exists_finite_etale_isOpenImmersion_forall_exists
   BirationalLawFiniteIteration.main y U m ⟨hU₁, hU₂, hΦ, hΦ₁, hΦ₂, hΨ, hΨ₁, hΨ₂, hassoc, hUK⟩ hYk
 end NeronFiniteEtaleTranslationEnlargement
 end FermatProofs
-end
-section
 namespace FermatProofs.NeronFiniteEtaleRangeEnlargement
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 
@@ -1827,7 +1816,6 @@ theorem exists_maximal_specializes {X : Scheme.{u}} (S : Set X) (hS : IsClosed S
 end MaximalGeneralizationInClosed
 
 open MaximalGeneralizationInClosed in
-set_option linter.unusedVariables false in
 theorem _root_.NeronModelInfra.exists_finite_etale_isOpenImmersion_forall_mem_of_mem_range_of_forall_dense_preimage_fibre_of_henselianLocalRing
     {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] [HenselianLocalRing R]
     (K : Type u) [Field K] [Algebra R K] [IsFractionRing R K]
@@ -2010,4 +1998,3 @@ theorem _root_.NeronModelInfra.exists_finite_etale_isOpenImmersion_forall_mem_of
     rw [Category.assoc, hm''m']; exact e₃
 end NeronFiniteEtaleRangeEnlargement
 end FermatProofs
-end

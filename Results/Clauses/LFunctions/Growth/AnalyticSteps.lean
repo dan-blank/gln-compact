@@ -1,6 +1,5 @@
 import Results.Clauses.LFunctions.Growth.SelbergClassDefs
 
-set_option autoImplicit false
 
 open Complex Filter Asymptotics Topology
 open scoped ComplexConjugate

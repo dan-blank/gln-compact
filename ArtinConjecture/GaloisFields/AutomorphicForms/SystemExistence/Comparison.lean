@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.Statements.TestFunctions.LocalTestFunctions
 import ArtinConjecture.GaloisFields.LFunctions.SatakePowerSums.ConjugatePlaces
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField IsDedekindDomain WithZeroMulInt
 open scoped NNReal
 noncomputable section

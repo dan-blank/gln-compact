@@ -7,7 +7,6 @@ import Functoriality.SmallRank.AutomorphicForms.ConstantTerms.BlockAlgebra
 section
 open NumberField IsDedekindDomain Matrix Set Filter Topology MeasureTheory
 open scoped Pointwise ENNReal
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalHarmonicAnalysis.Red
 open SymplecticTransfer AdelicSymplecticBasics
@@ -109,7 +108,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Set Filter Topology MeasureTheory
 open scoped Pointwise ENNReal
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalHarmonicAnalysis.Red
 open SymplecticTransfer AdelicSymplecticBasics
@@ -251,8 +249,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
 open scoped ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.Four
 open SymplecticTransfer AdelicSymplecticBasics WhittakerFunctionals
@@ -432,8 +428,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
 open scoped ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.Four
 open SymplecticTransfer AdelicSymplecticBasics WhittakerFunctionals EisensteinContinuation.L

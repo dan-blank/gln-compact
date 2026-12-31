@@ -2,7 +2,6 @@ import AnabelianGeometry.TeichmullerForms.Moduli.Generic
 import AnabelianGeometry.TeichmullerForms.Prym.OpenSubgroups
 import AnabelianGeometry.TeichmullerForms.Prym.VanishingCycles.DualGraph
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Prym

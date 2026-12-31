@@ -3,7 +3,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.Products.NearlyRegular.ComplexVal
 import GaussianModel.FormsAsCovers.MainTheorem.Robustness.Hodge.ThickComplexes
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 

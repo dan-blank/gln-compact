@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.GaloisCohomology.LevelCocycles.DifferenceCoc
 set_option autoImplicit false
 set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 200000
-set_option linter.unusedSimpArgs false
 open scoped Matrix Classical
 open IsLocalRing LocalLiftingRing CharactersWithLocalConditions AutomorphyLiftingStatement ArtinGalois.Loc ArtinGalois.Lift ArtinGalois.Newton ArtinGalois.Data ArtinGalois.B8 ArtinGalois.BImp ArtinGalois.BNodes ArtinGalois.BNodes3 ArtinGalois.BNodes33
 open ArtinGaloisProofs.RigidityModEta ArtinGaloisProofs.RigidityLimitStep Filter

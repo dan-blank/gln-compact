@@ -10,7 +10,6 @@ import Reciprocity.RegularWeight.ModuliSpaces.PELModuli.RelationCalculus
 import Reciprocity.RegularWeight.ModuliSpaces.PELModuli.ModuliExistence
 import Reciprocity.RegularWeight.ModuliSpaces.PELModuli.Statement
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 noncomputable section
@@ -63,7 +62,6 @@ end SG
 
 end
 end
-section
 namespace SG
 open _root_.UnitaryShimuraModels
 
@@ -72,7 +70,6 @@ theorem admissible_clopen_of_marking (hWD : Adm.MarkingWellDefined) (hSp : Adm.M
 
 end SG
 
-end
 section
 set_option backward.isDefEq.respectTransparency.types false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
@@ -202,7 +199,6 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 noncomputable section
@@ -273,7 +269,6 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 noncomputable section
@@ -363,7 +358,6 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 noncomputable section

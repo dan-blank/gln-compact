@@ -4,7 +4,6 @@ import ArtinConjecture.GaloisFields.Families.LevelComparison.CoefficientStabilit
 import ArtinConjecture.GaloisFields.Families.CoefficientLattice.FinitelyGenerated
 import ArtinConjecture.GaloisFields.Families.FibreComparison.Dimension
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open CategoryTheory NumberField Matrix
 open scoped Classical
 noncomputable section

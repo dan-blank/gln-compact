@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFields.EveryField.Operators.TameConstantTerm.ClassicalVector
 import ArtinConjecture.AllFields.EveryField.Operators.CubeLemmas
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical
 open Matrix Function MvPolynomial

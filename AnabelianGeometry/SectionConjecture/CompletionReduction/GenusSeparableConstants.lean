@@ -1,7 +1,6 @@
 import AnabelianGeometry.SectionConjecture.ConstantExtensions.RegularDifferentials
 import AnabelianGeometry.SectionConjecture.UnramifiedOutsideS.Places
 
-set_option autoImplicit false
 
 noncomputable section
 namespace SectionsAndComplements.FunctionField₂.CompletionGoodReduction

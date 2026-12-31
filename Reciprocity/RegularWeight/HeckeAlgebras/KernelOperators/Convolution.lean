@@ -10,7 +10,6 @@ section
 open ChangeOfWeight CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace NearbyCycles
 namespace KernelConvolutionAlgebra
@@ -158,7 +157,6 @@ section
 open ChangeOfWeight CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace NearbyCycles
 namespace KernelFunctoriality
@@ -271,7 +269,6 @@ section
 open ChangeOfWeight CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace NearbyCycles
 namespace KernelPolynomialAction
@@ -359,7 +356,6 @@ section
 open ChangeOfWeight CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace NearbyCycles
 namespace BoundaryAnnihilation
@@ -511,7 +507,6 @@ section
 open ChangeOfWeight CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace NearbyCycles
 namespace PointwiseInducedEquivalence
@@ -559,7 +554,6 @@ open PolarisedDeformation (PS)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace NearbyCycles
 namespace KernelScalarExtension
@@ -612,7 +606,6 @@ open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace NearbyCycles
 namespace KernelMapDecomposition
@@ -638,7 +631,6 @@ section
 open ChangeOfWeight CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace NearbyCycles
 namespace KernelTwoSides
@@ -751,7 +743,6 @@ open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace NearbyCycles
 namespace KernelIdealSides
@@ -828,7 +819,6 @@ open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace InteriorCohomologyKernel

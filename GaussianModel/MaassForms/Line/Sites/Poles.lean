@@ -3,7 +3,6 @@ import GaussianModel.MaassForms.Line.Sites.VanishingOrders
 noncomputable section
 namespace Maass.Line
 open Adelic Filter Topology
-set_option linter.unusedSectionVars false
 variable {ℓ : ℕ} [Fact ℓ.Prime] {σ : Scale} {m r : σ → ℤ} {w : ℝ} {ι κ : σ → Type}
 
 abbrev Slots {α : Type} (n : α →₀ ℕ) := {p : α × ℕ // p.2 < n p.1}

@@ -5,7 +5,6 @@ import Functoriality.SmallRank.HeckeAlgebras.UnitarySimilitude.SubspaceProjectio
 import Functoriality.SmallRank.PadicGroups.QuasiSplitUnitaryGroups.Topology
 section
 open NumberField IsDedekindDomain
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicCohomology
 namespace SplitPlacesConjugationFree
@@ -104,7 +103,6 @@ end
 end
 section
 open NumberField IsDedekindDomain
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicCohomology
 namespace ConjugatePlacePairs
@@ -139,8 +137,6 @@ end
 section
 open scoped NumberField Classical
 open NumberField
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace ConjugatePairRepresentatives
@@ -184,7 +180,6 @@ open NumberField Matrix
 open AdelicSymplecticBasics (Pl Fv)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa unitaryLocalComponent unitaryProductLevel₂ ix4 IsLocalUnitaryEmbedding)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicCohomology
 namespace ComponentCommutation
@@ -265,7 +260,6 @@ open NumberField Matrix
 open AdelicSymplecticBasics (Pl Fv)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa unitaryLocalComponent unitaryProductLevel₂ ix4 IsLocalUnitaryEmbedding)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicCohomology
 namespace SplitPlaceConjugateComponent

@@ -3,7 +3,6 @@ import Functoriality.SmallRank.ModuliSpaces.PELModuli.KottwitzConditionDescent
 open CategoryTheory Limits AlgebraicGeometry IsLocalRing
 open scoped TensorProduct Matrix
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace MiddleDegreeVanishing.HeckeCorrespondence
 open _root_.UnitaryShimuraModels (SmallScheme₄ Sp spm AbS)

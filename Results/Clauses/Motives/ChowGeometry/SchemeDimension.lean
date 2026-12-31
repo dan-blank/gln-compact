@@ -1,6 +1,5 @@
 import Results.Clauses.Motives.ChowGeometry.KrullDimension
 
-set_option autoImplicit false
 
 open AlgebraicGeometry CategoryTheory Order Topology TopologicalSpace
 

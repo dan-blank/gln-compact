@@ -7,7 +7,6 @@ import AlgebraicGeometry.Resolution.Blowup.NoSuperfluous
 import AlgebraicGeometry.Resolution.Coordinates.CoordSubscheme
 import AlgebraicGeometry.Resolution.Coordinates.SNCEmpty
 
-set_option autoImplicit false
 
 noncomputable section
 

@@ -3,7 +3,6 @@ import AnabelianGeometry.ReciprocityLaw.Layers.Levels
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.CurveGroupPresentation.Theorems
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ProfiniteSurfaceGroupLocalTheorem.OpenSubgroupType.Main
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Weights

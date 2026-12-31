@@ -23,12 +23,10 @@ import Functoriality.SmallRank.TraceFormula.OrbitalIntegrals.TransferInvariance
 import Functoriality.SmallRank.AutomorphicForms.UnitaryDefinitions.AscentDescent
 import Functoriality.SmallRank.GaloisRepresentations.UnitaryGroups.Places
 import Functoriality.SmallRank.LFunctions.DedekindConjecture.LocalStatements
-section
 namespace WeightedShifting
 theorem deepLevelUnipotentCoordinateHom_holds : DeepLevelUnipotentCoordinateHom := DeepLevelCoordinateReduction.deepLevelUnipotentCoordinateHom_of_yc unipotentCoordinateC_holds
 theorem parKillG_of_sat (hSat : GlobalSatakeParabolic) : ParKillG := parKillG_holds faceKill_proved deepLevelUnipotentCoordinateHom_holds hSat
 end WeightedShifting
-end
 section
 open NumberField Matrix
 open AdelicSymplecticBasics (Pl Fv)
@@ -38,8 +36,6 @@ open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (GLa GLq rationalToAdelicGL₅ localComponentGL)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent siegel)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -143,8 +139,6 @@ open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localComponentGL)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent unitaryProductLevel₂ siegel)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -217,8 +211,6 @@ open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localComponentGL)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent unitaryProductLevel₂ siegel)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -310,7 +302,6 @@ open NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open CharactersWithLocalConditions (Fld)
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 def DenseJ : Prop := ∀ [IwahoriModel.Rank] (E : Fld) [NumberField E] [IsCMField E] (p : ℕ) [Fact p.Prime] (S₀ S : Finset (Pl E))
@@ -330,7 +321,6 @@ open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localComponentGL)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent siegel)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -379,7 +369,6 @@ end
 end
 section
 open Matrix Module NumberField
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting.SiegelIsotropicStabilizer
 variable [IwahoriModel.Rank]
@@ -431,7 +420,6 @@ end
 end
 section
 open Matrix Module NumberField
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 
@@ -469,7 +457,6 @@ end
 end
 section
 open CategoryTheory groupCohomology
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace InteriorAnnihilationCongruenceProof
@@ -517,7 +504,6 @@ section
 open NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open CharactersWithLocalConditions (Fld)
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace FacePadding
@@ -538,7 +524,6 @@ section
 open CategoryTheory
 open ArithmeticGroupCohomology (Level IsCoc IsCob IsLatticeSubgroup headProd Induces Fn)
 open AutomorphicCohomology (coefficientCohomology coefficientModule)
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 def CupInjL : Prop := ∀ (T Λ Γ Q : Type) [CommRing T] [CommRing Λ] [Group Γ] [Group Q] (π : Γ →* Q) (R b q : ℕ)
@@ -660,7 +645,6 @@ section
 open CategoryTheory
 open ArithmeticGroupCohomology (IsCoc IsCob headProd)
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace LerayHirschCupInjectivity
@@ -719,7 +703,6 @@ end LerayHirschCupInjectivity
 end WeightedShifting
 end
 end
-section
 namespace WeightedShifting
 
 theorem cupInjT_of (h1 : TopDegreeLerayHirsch) (h2 : MonoPerm) (h3 : DeterminantCochainIsCocycle) : CupInjT :=
@@ -729,7 +712,6 @@ theorem cupInjL_of (h1 : TopDegreeLerayHirsch) (h2 : MonoPerm) (h3 : Determinant
   LerayHirschCupInjectivity.cupProduct_injective_of_lerayHirsch h1 h2 h3
 
 end WeightedShifting
-end
 section
 open NumberField
 open AdelicSymplecticBasics (Pl Fv)
@@ -737,8 +719,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions (Fld)
 open AutomorphyLiftingStatement (Ol)
 open IwahoriModel (Rank)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical
 namespace WeightedShifting.WeightedLevelShape
@@ -786,8 +766,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions (Fld)
 open AutomorphyLiftingStatement (Ol)
 open IwahoriModel (Rank)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical
 namespace WeightedShifting.WeightedLevelActions
@@ -832,7 +810,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace TensorIndexCount
@@ -966,8 +943,6 @@ open ArithmeticGroupCohomology (GLq)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUq rationalToAdelicUnitary₂ unitaryLocalComponent siegel)
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace BlockIndexEntries

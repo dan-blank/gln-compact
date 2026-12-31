@@ -25,7 +25,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (Cusp)
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdelicGL localComponentGL prodGL IsLev)
 open FramedDeformation (Trc HasRepresentativeNear TaylorWilesPrimes CyclotomicTowerGroup)
-set_option linter.unusedVariables false
 
 attribute [local instance 2000] PadicHodge.instAlgebraPadicIntAinf PadicHodge.instCommRingBdR PadicHodge.instAlgebraBdRpBdR PadicHodge.instAlgebraPadicIntBdR PadicHodge.instAlgebraAinfPBdRp PadicHodge.instIsLocalizationBdRpDeRhamSubmonoidBdR
 noncomputable section
@@ -161,7 +160,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (Cusp)
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdelicGL localComponentGL prodGL IsLev)
 open FramedDeformation (Trc HasRepresentativeNear TaylorWilesPrimes CyclotomicTowerGroup BlockMatrix₃ GlobalLiftingData BlockLocalCondition OPt)
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace NormFunctor
@@ -334,7 +332,6 @@ open scoped Matrix Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing NumberField
 open ArithmeticGroupCohomology (GLq rationalToAdelicGL₅ localComponentGL IsLev)
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NormFunctor.RationalModelExistence
 variable {L : Fld} [NumberField L] [IsCMField L] {m l : ℕ} [Fact l.Prime]

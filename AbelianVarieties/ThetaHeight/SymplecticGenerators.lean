@@ -2,7 +2,6 @@ module
 
 public import AbelianVarieties.ThetaHeight.ReductionStatements
 
-set_option autoImplicit false
 
 @[expose] public section
 

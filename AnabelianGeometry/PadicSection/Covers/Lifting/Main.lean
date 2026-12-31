@@ -4,7 +4,6 @@ import AnabelianGeometry.PadicSection.Basic.Order
 import AnabelianGeometry.PadicSection.Basic.Padic
 import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Part26.CurvesPositiveCharacteristic.Assembly.Part02
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.PadicSection.Covers
 open SectionsAndComplements.FunctionField₂ IsLocalRing Forms ProPGrothendieck.MotivicMarkedExtensions.T1 Curve

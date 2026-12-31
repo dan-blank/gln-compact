@@ -8,7 +8,6 @@ import Functoriality.SmallRank.Assembly.GaloisComparison.NonScalarImage
 section
 open scoped TensorProduct Matrix Classical
 open Finset PadicHodge CharactersWithLocalConditions AutomorphyLiftingStatement
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeilDeligneTheory.S
 variable {p : ℕ} [Fact p.Prime]
@@ -28,7 +27,6 @@ end
 section
 open scoped Matrix Classical Pointwise
 open PadicHodge CharactersWithLocalConditions AutomorphyLiftingStatement TensorProductLifting
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeilDeligneTheory.A
 variable {l : ℕ} [Fact l.Prime] {k k' : Fld} {P : Ideal Zb} {H : Subgroup G}

@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.Monodromy.Lemmas
 import ArtinConjecture.AllFields.Monodromy.PointsAndMoments
 import ArtinConjecture.AllFields.Monodromy.InitialPointLemmas
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.EffacementAlongTower
 open ArtinAllFields ArtinAllFields.EisensteinLadder ArtinSoluble IsLocalRing

@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.Assembly.StrongArtin.FinitePlaces
 import ArtinConjecture.GaloisFields.Assembly.StrongArtin.InfinitePlaces
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 open NumberField Matrix
 open scoped Classical Quaternion

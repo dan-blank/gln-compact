@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.RigidSpaces.Summand.Rank
 
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 namespace ArtinAllFieldsProofs.BasicTestFiniteness.DevissageHomological
 open CategoryTheory

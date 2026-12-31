@@ -327,7 +327,6 @@ theorem le_one {ρ : AutomorphicComparison.Rp (AutomorphicComparison.GLv (Fin n)
   · exact ⟨a.1.1, a.2.1.1⟩
   · exact ⟨a.1.1, a.2.1.1⟩
 end tr
-section one
 theorem det_ne {A : Mat 1} (h : A 0 0 ≠ 0) (S : Submodule ℂ (Fin 1 → ℂ)) : WeilDeligneTheory.detOn A S ≠ 0 := by
   have e : ∀ a : Fin 1 → ℂ, A.mulVecLin a = A 0 0 • a := fun a => by
     funext i
@@ -362,7 +361,6 @@ theorem eps_one (pt : WeilDeligneTheory.Pt) (V : WeilDeligneTheory.WeilDeligneRe
     simp only [Matrix.smul_apply, smul_eq_mul]
     exact mul_ne_zero (neg_ne_zero.2 (by simp [Complex.cpow_eq_zero_iff, q0])) u
   rw [WeilDeligneTheory.WeilDeligneRep₂.eps, e, div_self (det_ne a _), mul_one]
-end one
 section gl
 variable (M : LocalFieldModel x)
 abbrev un (M : LocalFieldModel x) : M.pt.Kˣ →* x.Kˣ := Units.map M.c.toRingHom.toMonoidHom
@@ -629,7 +627,6 @@ end
 section
 open NumberField Matrix MeasureTheory LocalCorrespondence LocalCorrespondence.LF CharactersWithLocalConditions SymmetricPowerDeduction.Loc
 open scoped Pointwise
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace LocalCorrespondence
@@ -1126,7 +1123,6 @@ theorem generic_induced_data_holds : GenericInducedData where
 end LocalCorrespondence
 end
 end
-section
 namespace LocalCorrespondence
 structure Dic : Prop where
   iso : WeilDeligneParameterBijection
@@ -1170,8 +1166,6 @@ theorem exR (R : RR) : ∃ a ε r, IsLocalLanglandsData a ε r :=
   exL R Fin0.modelNonempty_holds (Fin0.are d.ov) (Fin0.artin_reciprocity_aux_holds d.ov) (ei d) (first_epsilon_factor_property d) (first_local_langlands_property d) (second_local_langlands_property d) d.iso generic_induced_data_holds
 end Fin1
 end LocalCorrespondence
-end
-section
 namespace LocalCorrespondence
 theorem dic : Dic := ⟨WeilDeligneDictionary.pIso, WeilDeligneDictionary.Fin1.pSum, WeilDeligneDictionary.Fin1.parameterTensorCompat_holds, WeilDeligneDictionary.Fin1.pDual, WeilDeligneDictionary.Fin1.pSp, WeilDeligneDictionary.Fin1.pRes, WeilDeligneDictionary.Fin1.pInd,
   WeilDeligneDictionary.Fin1.pLE, WeilDeligneDictionary.flat, WeilDeligneDictionary.Fin1.parameterTwistCompat_holds, WeilDeligneDictionary.Fin1.pEps, WeilDeligneDictionary.Fin1.ovFact, WeilDeligneDictionary.indep, fun F K _ _ _ _ _ => (WeilDeligneDictionary.gExt F K).1⟩
@@ -1179,8 +1173,6 @@ theorem rrS (S : AutomorphicRepresentationsGL.SupercuspidalCorrespondenceExists)
 theorem MOD_of_supercuspidalCorrespondenceExists (S : AutomorphicRepresentationsGL.SupercuspidalCorrespondenceExists) : MOD := Fin1.MOD_of_RR dic (rrS S)
 theorem exAll' : CompatibleModelsExist := Fin0.exAll dic.ov
 end LocalCorrespondence
-end
-section
 namespace LocalCorrespondence
 theorem local_langlands_of_supercuspidal_correspondence (S : AutomorphicRepresentationsGL.SupercuspidalCorrespondenceExists) : LLC :=
   llc_of_henniartUniqueness Fin0.all (Fin1.san dic) (Fin1.exR dic (rrS S)) (MOD_of_supercuspidalCorrespondenceExists S) (rrS S) Fin0.modelNonempty_holds dic.iso (Fin0.artin_reciprocity_aux_holds dic.ov) (Fin1.second_epsilon_factor_property dic)
@@ -1188,8 +1180,6 @@ theorem local_langlands_of_supercuspidal_correspondence (S : AutomorphicRepresen
       (Fin1.llcParameterUniqueness_holds dic) (Fin1.auxiliary_local_property₂ dic))
     (natural (rrS S) (MOD_of_supercuspidalCorrespondenceExists S) Fin0.modelNonempty_holds exAll' (Fin0.exc dic.ov) (Fin1.einv dic) dic.res Fin0.ex1 Fin0.dw3 dic.indep generic_induced_data_holds)
 end LocalCorrespondence
-end
-section
 namespace RegularReciprocity.WeilDeligneComparison₂
 theorem locExM : LocEx :=
   locEx_of RamanujanSelberg.down RamanujanSelberg.satakeLocalComponentProperties_holds RamanujanSelberg.hkL RamanujanSelberg.linkedFormLocalComparison_holds RamanujanSelberg.exists_adelicModelComparison RamanujanSelberg.isoB RamanujanSelberg.sanDom RamanujanSelberg.isoD RamanujanSelberg.bdd RamanujanSelberg.upH
@@ -1306,4 +1296,3 @@ end RegularReciprocity.LocalGlobal₂
 namespace RegularReciprocity.LocalGlobal₂
 theorem localGlobalImplications_holds : LocalGlobalImplications := RegularReciprocity.WeilDeligneComparison₂.local_global_comparison RegularReciprocity.WeilDeligneComparison₂.wdAt_holds
 end RegularReciprocity.LocalGlobal₂
-end

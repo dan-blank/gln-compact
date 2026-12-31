@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.GaloisRepresentations.LiftingTower.Restriction
 
 set_option autoImplicit false
-set_option linter.unusedVariables false
 set_option maxHeartbeats 800000
 open scoped Matrix Classical Pointwise
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing ArtinGalois.Loc ArtinGalois.Lift ArtinGalois.DeformationLinkStatements

@@ -2,7 +2,6 @@ import ZilberPink.Siegel.ThetaHeightComparison.Defs
 import ZilberPink.Siegel.ThetaHeightComparison.LocalLemmas
 import AbcConjecture.NumberFields.ThetaHeights.ThetaImage.ThetaCone.Statement
 
-set_option autoImplicit false
 
 noncomputable section
 namespace SiegelZilberPink.Bridge

@@ -2,7 +2,6 @@ import Functoriality.SmallRank.HeckeAlgebras.HeckePolynomials.HeckeSumIntegral
 import Functoriality.SmallRank.Statements.UnitaryShimura.HeckePolynomials
 section
 open NumberField IsDedekindDomain Finset Polynomial
-set_option linter.unusedSectionVars false
 open scoped Classical
 noncomputable section
 namespace UnitarySimilitudeShimura.HeckePolynomialTransfer
@@ -32,7 +31,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Finset
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura.HeckePolynomialTransfer
 open SymplecticTransfer AdelicSymplecticBasics LocalHarmonicAnalysis.Sph

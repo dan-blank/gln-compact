@@ -9,8 +9,6 @@ open MeasureTheory Filter
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (Rp GLv)
 open SimpleTraceFormula (IsLocallyConstantCompactSupport₂ BiInv opR trR finiteRankTrace₃)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.LocalRepresentationTraces
 section gen
@@ -67,7 +65,6 @@ theorem reps_one {K : Subgroup G} {z : G} (hz : ∀ g, z * g = g * z) : Definite
   have : z⁻¹ * (u * z * v) = u * v := by rw [← hz u]; simp [mul_assoc]
   rw [this]; exact mul_mem hu hv
 end gen
-section esym
 theorem esymm_inv {N k : ℕ} (hk : k ≤ N) (α : Fin N → ℂ) (h0 : ∀ i, α i ≠ 0) :
     ((AutomorphicRepresentationsGL.ms α).map (·⁻¹)).esymm k = (AutomorphicRepresentationsGL.ms α).esymm (N - k) * ((AutomorphicRepresentationsGL.ms α).esymm N)⁻¹ := by
   have e : (AutomorphicRepresentationsGL.ms α).map (·⁻¹) = AutomorphicRepresentationsGL.ms fun i => (α i)⁻¹ := by simp [AutomorphicRepresentationsGL.ms, Multiset.map_map, Function.comp_def]
@@ -89,7 +86,6 @@ theorem esymm_inv {N k : ℕ} (hk : k ≤ N) (α : Fin N → ℂ) (h0 : ∀ i, �
     have a0 : ∏ i ∈ S, α i ≠ 0 := Finset.prod_ne_zero_iff.2 fun i _ => h0 i
     have a1 : ∏ i ∈ Sᶜ, α i ≠ 0 := Finset.prod_ne_zero_iff.2 fun i _ => h0 i
     field_simp
-end esym
 section hecke
 variable {E : CharactersWithLocalConditions.Fld} [NumberField E] {N : ℕ} {w : Pl E}
 theorem heckeElement_eq_diagonalPowerOnSet (k : ℕ) : tk w N k = TameTaylorWilesSystems.diagonalPowerOnSet (SymplecticTransfer.unif w) (TameTaylorWilesSystems.firstS N k) := by

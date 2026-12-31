@@ -4,7 +4,6 @@ public import AbcConjecture.Foundations.Tiling.Thickening.Support
 
 @[expose] public section
 
-set_option linter.unusedSectionVars false
 
 open Finset
 noncomputable section

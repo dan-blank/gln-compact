@@ -1,7 +1,6 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Notation
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Towers.GaussFields.GaussPointClasses
 
-section
 namespace AbsoluteGrothendieck.CrossedProductExtension.TowerFormsPoints.KY
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.CrossedProductExtension.L0 AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers Filter Topology
 noncomputable section
@@ -123,9 +122,7 @@ theorem exists_limit_elt_fixing_place (T : Pre0 A) {V : Subgroup X.F} (hV : IsOp
 
 end
 end AbsoluteGrothendieck.CrossedProductExtension.TowerFormsPoints.KY
-end
 
-section
 namespace AbsoluteGrothendieck.CrossedProductExtension.TowerFormsPoints.KY
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.CrossedProductExtension.L0 AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers Filter Topology
 noncomputable section
@@ -186,9 +183,7 @@ theorem exists_WK_descend_of_vanish {X Y : Ctx p} {A : Arith X} {A' : Arith Y} {
 
 end
 end AbsoluteGrothendieck.CrossedProductExtension.TowerFormsPoints.KY
-end
 
-section
 namespace AbsoluteGrothendieck.CrossedProductExtension.TowerFormsPoints.KY
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.CrossedProductExtension.L0 AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers Filter Topology
 noncomputable section
@@ -289,9 +284,7 @@ end
 
 end
 end AbsoluteGrothendieck.CrossedProductExtension.TowerFormsPoints.KY
-end
 
-section
 namespace AbsoluteGrothendieck.CrossedProductExtension.TowerFormsPoints.KY
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.CrossedProductExtension.L0 AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers Filter Topology
 noncomputable section
@@ -317,9 +310,7 @@ theorem OmZ_scale₂ (hg : CrossedProductTowers.GaloisTheoryStatement p) (ho : D
 
 end
 end AbsoluteGrothendieck.CrossedProductExtension.TowerFormsPoints.KY
-end
 
-section
 namespace AbsoluteGrothendieck.CrossedProductExtension.TowerFormsPoints.KY
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.CrossedProductExtension.L0 AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers Filter Topology
 noncomputable section
@@ -372,9 +363,7 @@ theorem m_sum_theta_eq_zero (h : In p) {Y : Ctx p} {M : Mod Y} (z : Pt M) (hl : 
 
 end
 end AbsoluteGrothendieck.CrossedProductExtension.TowerFormsPoints.KY
-end
 
-section
 namespace AbsoluteGrothendieck.CrossedProductExtension.TowerFormsPoints.KY
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.CrossedProductExtension.L0 AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers Filter Topology
 noncomputable section
@@ -404,4 +393,3 @@ theorem frm_hy_mul_theta_eq_mul_deriv (h : In p) (hsp : AlgebraicFormsSpan p) (T
 
 end
 end AbsoluteGrothendieck.CrossedProductExtension.TowerFormsPoints.KY
-end

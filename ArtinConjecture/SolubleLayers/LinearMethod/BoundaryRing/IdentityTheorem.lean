@@ -3,7 +3,6 @@ import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryRing.Specialisation
 import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryRing.DominantTerm
 import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryRing.Annulus
 open Filter Topology IsLocalRing
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinSoluble.L.Edge
 open Iwasawa Chars

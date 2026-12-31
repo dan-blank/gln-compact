@@ -5,7 +5,6 @@ import AnabelianGeometry.ReciprocityLaw.Layers.RiemannExistence
 import AnabelianGeometry.ReciprocityLaw.GoodReduction.HomologyField
 import AnabelianGeometry.ReciprocityLaw.GoodReduction.KummerField
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.DeRham.Specialisation

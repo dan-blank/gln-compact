@@ -18,7 +18,6 @@ namespace AbcFoundations.Heights
 open HCone
 
 variable {K : Type} [Field K] [Infinite K] {M : FiniteLengthSystem.{0} K} {k : ℕ} (hM : M.mass = 1)
-set_option linter.unusedSectionVars false
 
 private theorem apart_nodeMat {a b : OnePoint K} (h : a ≠ b) :
     HarderNarasimhan.nodeMat a 0 0 * HarderNarasimhan.nodeMat b 0 1 ≠ HarderNarasimhan.nodeMat a 0 1 * HarderNarasimhan.nodeMat b 0 0 := by
@@ -40,7 +39,6 @@ private theorem injective_nodes (D : HarderNarasimhan.Data M k) {N : Fin k → O
   simp only [hc, hc', e, Pi.smul_apply, smul_eq_mul]
   ring
 
-set_option linter.unusedVariables false in
 theorem hI_eq (D : HarderNarasimhan.Data M k) (N : Fin k → OnePoint K) (hg : ∀ v, ∃ c : K, D.g v 0 = c • HarderNarasimhan.nodeMat (N v) 0)
     {s : K × K} (hs : s ≠ 0) : hI hM N D.z s = (D.h hM).fib s := by
   have ex : ∃ D' : HarderNarasimhan.Data M k, (∀ v, D'.g v = HarderNarasimhan.nodeMat (N v)) ∧ D'.z = D.z :=

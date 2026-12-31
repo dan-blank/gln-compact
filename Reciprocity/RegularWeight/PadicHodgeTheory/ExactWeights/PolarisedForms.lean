@@ -15,7 +15,6 @@ import Reciprocity.RegularWeight.AutomorphicForms.NonPolarizable.IntegralModelGe
 import Reciprocity.RegularWeight.AutomorphicForms.NonPolarizable.LevelsAndLattices
 import Reciprocity.RegularWeight.AutomorphicForms.BaseChange.RegularAlgebraicCuspForm
 import Reciprocity.RegularWeight.AutomorphicForms.IwahoriTower.DeterminantTwist
-section
 namespace NonPolarizableAndCovers
 open UnitaryTraceFormula RegularReciprocity RegularReciprocity.St
 theorem worldLaws_holds : WorldLaws W0 := ⟨RegularReciprocity.basic, RegularReciprocity.hodge, RegularReciprocity.hPart _, RegularReciprocity.w0Laws, RegularReciprocity.w0Calc⟩
@@ -37,16 +36,12 @@ theorem geoPol_of (e : PolarisedWeightsProgressionFree W0) : GeoPol := by
   intro k _ _ p _ ι n P a r
   exact geoPolR_of s k p ι n P a r trivial
 end NonPolarizableAndCovers
-end
-section
 namespace NonPolarizableAndCovers
 open UnitaryTraceFormula RegularReciprocity RegularReciprocity.St
 theorem endW2 (h : W0.FontaineMazur₂ .pcr Nice fun _ _ _ _ _ F ρ => IrrInf F ρ ∧ Pol F ρ) : PolarisedWeightsProgressionFree W0 :=
   exactWeightsConclusion_holds W0 worldLaws_holds (exactWeightsAuxiliary_holds RegularReciprocity.basic RegularReciprocity.hodge pureC2_holds) signIndependentOfConjugation_holds symAltSquareProperties_holds tensorIrreducibility_holds (toC h)
 theorem geoPol (pa : W0.PotentialAutomorphyPolarised .pcr) : GeoPol := geoPol_of (endW2 (ReciprocityAssembly₂.fontaine_mazur_irrInf_pol_of_potential_automorphy pa))
 end NonPolarizableAndCovers
-end
-section
 namespace NonPolarizableAndCovers
 open UnitaryTraceFormula RegularReciprocity RegularReciprocity.St
 theorem polarised_tower_holds : RegularAlgebraicBaseChange True := tower_true_of_laws worldLaws_holds
@@ -84,8 +79,6 @@ theorem geometric_deRham_of (l : SemistableCompatibility.T.LocalGlobalIwahoriDef
     geometricCM_of_geometricInRank fun n => (geoSt_of gn hI l pa d n (fontaineMazur_below_rank_of_irreducible (ReciprocityAssembly₂.fontaineMazur_of_potentialAutomorphy l3 p1) n)).2⟩
 end
 end NonPolarizableAndCovers
-end
-section
 namespace NonPolarizableAndCovers
 open RegularReciprocity RegularReciprocity.St
 theorem crystalline_spherical (d : J.DsB True) : W0.CrisC := crystalline_spherical_of_descent J.geometricBoxOfLimit_holds d
@@ -103,4 +96,3 @@ theorem geometric_potSemistable_and_deRham (pa : W0.PotentialAutomorphyPolarised
   geometric_deRham_of J.geometricRegularOfLimit_holds hI l pa d l3 p1
 end
 end NonPolarizableAndCovers
-end

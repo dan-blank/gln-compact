@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.BaseChange.Koszul
 import ArtinConjecture.AllFieldsProofs.Analysis.KoszulPermutation.KoszulRescaling
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.KoszulPermutation.KosTriK
 open CategoryTheory Limits CochainComplex mappingCone ArtinAllFields.EF.Sh.PatchedBaseChange

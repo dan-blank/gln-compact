@@ -8,7 +8,6 @@ import Functoriality.SmallRank.AutomorphicForms.QuadraticInduction.CharacterLPol
 section
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalLanglandsCorrespondence
 open AutomorphicRepresentationsGL hiding WBC
@@ -86,7 +85,6 @@ end
 section
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalLanglandsCorrespondence
 open AutomorphicRepresentationsGL hiding WBC

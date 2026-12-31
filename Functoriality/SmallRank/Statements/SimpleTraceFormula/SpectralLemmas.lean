@@ -7,7 +7,6 @@ section
 open scoped Topology
 open MeasureTheory Filter
 open AutomorphicComparison (Rp)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula
 open LocalHarmonicAnalysis SymplecticTransfer
@@ -43,7 +42,6 @@ end
 section
 open scoped Topology
 open MeasureTheory Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.TensorProductTrace
 open LocalHarmonicAnalysis SymplecticTransfer SimpleTraceFormulaKernel
@@ -201,7 +199,6 @@ end
 section
 open scoped Topology InnerProductSpace
 open MeasureTheory Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.TensorProductTrace
 open LocalHarmonicAnalysis SymplecticTransfer
@@ -338,7 +335,6 @@ end
 section
 open scoped Topology InnerProductSpace ComplexConjugate
 open MeasureTheory Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.JacquetLanglandsIdentity
 open LocalHarmonicAnalysis SymplecticTransfer EisensteinContinuation.N SimpleTraceFormula.Sep SimpleTraceFormulaKernel TensorTestFunction

@@ -3,7 +3,6 @@ import ForMathlib.Compatibility.MemLp
 import ArtinConjecture.GaloisFields.AutomorphicForms.ExactBaseChange.Main
 import ArtinConjecture.GaloisFields.PadicGroups.LocalParameters.SumParameterComparison
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 open scoped Classical
 open NumberField
 noncomputable section

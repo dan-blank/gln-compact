@@ -9,7 +9,6 @@ import Results.Clauses.AutomorphicForms.TwistedDescent.UnitaryCase
 import Results.Clauses.AutomorphicForms.TwistedDescent.GeneralCase
 import Results.Clauses.AutomorphicForms.Functoriality.Main
 
-set_option autoImplicit false
 
 open MainClauses.ArithmeticGeometry.Twist in
 theorem MainClauses.ArithmeticGeometry.twistedDescent : Words ∧ Transfers ∧ Twist.Tate ∧ Twist.Descent :=

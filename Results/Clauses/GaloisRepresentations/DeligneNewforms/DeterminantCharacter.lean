@@ -4,7 +4,6 @@ import Reciprocity.LocalLanglands.Compatibility.LocalGlobal
 import Reciprocity.AllWeights.GaloisRepresentations.AutomorphicToGalois.InfinitesimalCharacter
 import GaussianModel.RankTwo.CombinedTheorems
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Matrix Complex

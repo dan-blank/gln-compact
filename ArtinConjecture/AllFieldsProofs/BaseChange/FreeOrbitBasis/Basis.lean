@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFields.BaseChange.LefschetzCongruence.Lefschetz.Defs
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.FreeOrbitRepresentatives
 open ArtinAllFields ArtinAllFields.Tr

@@ -329,14 +329,12 @@ theorem ConstantModuleKilling.constKill_holds : PieceKillingDefs.ConstKill := by
 end Classicality
 end
 end
-section
 
 namespace Classicality
 theorem lev_holds : T.Lev :=
   LevelOfPieces.lev_of_pieces (PiecesAssembly.pieces_of CofinalKilling.cofKill_holds ZeroActionKilling.zeroKill_holds ConstantModuleKilling.constKill_holds)
 end Classicality
 
-end
 section
 
 open ChangeOfWeight Filter CategoryTheory MvPolynomial

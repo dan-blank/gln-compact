@@ -8,7 +8,6 @@ import Functoriality.SmallRank.LFunctions.GL2ConverseTheorem.WhittakerBounds
 import Functoriality.SmallRank.LFunctions.TateThesis.HeckeCharacters
 import Functoriality.SmallRank.LFunctions.QuadraticBaseChangeGL2.WhittakerFamily
 import Functoriality.SmallRank.LFunctions.QuadraticBaseChangeGL2.ConverseTheoremClasses
-section
 namespace BaseChangeAndInduction
 theorem converseTheorem_of_hypotheses (hs : UnitaryConverseTheorem.LeviDiscreteSpectrumComponents) (ha : UnitaryConverseTheorem.ExistsCuspidalRealisation₂) (hb : UnitaryConverseTheorem.HeckeRelationsLocalMaps₂) (hA : Cp.WhittakerSeriesConverges) (hB : Cp.WhittakerSeriesLowerUnipotentInvariant) (hF : Cp.WhittakerSpanIsLocalFamily)
     (hE : Cp.ClassE) : CPS2 :=
@@ -16,9 +15,6 @@ theorem converseTheorem_of_hypotheses (hs : UnitaryConverseTheorem.LeviDiscreteS
 theorem converseTheorem_of_parts (hA : Cp.WhittakerSeriesConverges) (hB : Cp.WhittakerSeriesLowerUnipotentInvariant) (hF : Cp.WhittakerSpanIsLocalFamily) (hE : Cp.ClassE) : CPS2 :=
   converseTheorem_of_hypotheses UnitaryConverseTheorem.tSpec UnitaryConverseTheorem.existsCuspidalRealisation UnitaryConverseTheorem.heckeRelationsLocalMaps hA hB hF hE
 end BaseChangeAndInduction
-end
-section
 namespace BaseChangeAndInduction.Main
 theorem converseTheorem_holds : CPS2 := BaseChangeAndInduction.converseTheorem_of_parts (Cp.whittakerSeriesConverges_of_localFamily AutomorphicTensorProduct.whittaker_local_family_holds) (Cp.lowB tate_thesis_unitary_hecke AutomorphicTensorProduct.whittaker_local_family_holds) AutomorphicTensorProduct.whittaker_local_family_holds AutomorphicTensorProduct.classe
 end BaseChangeAndInduction.Main
-end

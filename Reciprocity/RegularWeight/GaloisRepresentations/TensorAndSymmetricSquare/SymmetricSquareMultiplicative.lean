@@ -215,7 +215,6 @@ end
 end
 section
 open scoped Matrix Kronecker
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers
 namespace TensorSquareSymAltSplitting
@@ -348,7 +347,6 @@ end
 end
 section
 open scoped Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers
 namespace SquareWeightsDistinct
@@ -609,7 +607,6 @@ end
 end
 section
 open scoped Matrix Kronecker
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers
 namespace PolarisedTensorSquare
@@ -714,7 +711,6 @@ end PolarisedTensorSquare
 end NonPolarizableAndCovers
 end
 end
-section
 noncomputable section
 namespace NonPolarizableAndCovers
 open SymmetricAlternatingReps PolarisedTensorSquare TensorSquareSymAltSplitting SquareWeightsDistinct
@@ -727,5 +723,4 @@ theorem symAltSquareProperties_holds : SqA := by
     fun m σ τ s χ ht hs h1 h2 => isPolarisedOfSign_tensor hK ht hs h1 h2⟩
 
 end NonPolarizableAndCovers
-end
 end

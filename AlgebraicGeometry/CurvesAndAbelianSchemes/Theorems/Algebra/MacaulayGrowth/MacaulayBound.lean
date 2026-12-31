@@ -2,10 +2,8 @@ import ForMathlib.Compatibility.Statements
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CommutativeAlgebra.MacaulayPower
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.HilbertFunctor
-section
 namespace FermatProofs.S_Finsupp_card_le_macaulayPow_card_of_forall_sub_single_mem
 
-set_option autoImplicit false
 
 namespace MacaulayClementsLindstromBound
 
@@ -977,21 +975,15 @@ theorem solution
   exact (Finset.card_le_card hCsub).trans (main (n + 1) le_rfl d hd B hBW)
 end S_Finsupp_card_le_macaulayPow_card_of_forall_sub_single_mem
 end FermatProofs
-end
-section
 
-set_option autoImplicit false
 
 theorem Finsupp.card_le_macaulayPow_card_of_forall_sub_single_mem
     (n d : ℕ) (hd : 1 ≤ d) (B : Finset (Fin (n + 1) →₀ ℕ)) (hB : ∀ m ∈ B, m.degree = d)
     (C : Finset (Fin (n + 1) →₀ ℕ)) (hC : ∀ u ∈ C, u.degree = d + 1)
     (hCB : ∀ u ∈ C, ∀ i : Fin (n + 1), 1 ≤ u i → u - Finsupp.single i 1 ∈ B) :
     C.card ≤ Nat.macaulayPow d B.card := by p2m_exact_reverting @_root_.FermatProofs.S_Finsupp_card_le_macaulayPow_card_of_forall_sub_single_mem.solution
-end
-section
 namespace FermatProofs.S_MvPolynomial_finrank_piece_succ_le_macaulayPow
 
-set_option autoImplicit false
 
 namespace MacaulayRed
 
@@ -1196,10 +1188,8 @@ theorem solution
     rwa [Finsupp.sub_add_single_one_cancel (by omega)] at this
 end S_MvPolynomial_finrank_piece_succ_le_macaulayPow
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open MvPolynomial AlgebraicGeometry.HilbertFunctor
 

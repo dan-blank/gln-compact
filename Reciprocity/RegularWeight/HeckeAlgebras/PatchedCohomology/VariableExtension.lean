@@ -6,7 +6,6 @@ section
 
 open ChangeOfWeight Classicality CategoryTheory
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality.InducedCoefficientMaps
 section ind
@@ -96,7 +95,6 @@ section
 
 open ChangeOfWeight Classicality CategoryTheory
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality.LevelKilledModules
 variable {A Γ : Type} [CommRing A] [Group Γ] {U : Ultrafilter ℕ} {R : ℕ → Type} [∀ n, CommRing (R n)] {𝒳 : PrimeToPFunctor A Γ U R}
@@ -197,7 +195,6 @@ section
 
 open ChangeOfWeight Classicality CategoryTheory IntegralDuality.InducedCoefficientMaps IntegralDuality.LevelKilledModules
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality.PatchedVariableExtension
 section values

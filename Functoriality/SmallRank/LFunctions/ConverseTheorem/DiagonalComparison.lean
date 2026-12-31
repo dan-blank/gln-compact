@@ -5,8 +5,6 @@ import Functoriality.SmallRank.LFunctions.EulerProducts.AdditiveEulerProduct
 import Functoriality.SmallRank.RealGroups.ArchimedeanWhittaker.WhittakerInjectivity
 open NumberField Filter MeasureTheory Complex Matrix
 open scoped Classical ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.UnfoldingMajorants
 open AutomorphicRepresentationsGL hiding WBC

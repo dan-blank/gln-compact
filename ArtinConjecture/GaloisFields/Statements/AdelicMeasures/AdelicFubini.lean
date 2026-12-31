@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.Statements.AdelicMeasures.WeilFormulaCutoff
 import ArtinConjecture.GaloisFields.Statements.GammaFactors.CapelliHypotheses
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField MeasureTheory IsDedekindDomain
 open scoped Classical
 noncomputable section

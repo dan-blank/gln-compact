@@ -83,7 +83,6 @@ end DegreeOneSplitChebotarev
 end FramedDeformation
 end
 end
-section
 
 namespace Classicality
 
@@ -91,15 +90,12 @@ theorem chebotarevSplitPlaces₃ : Classicality.GaloisRepresentationStatements.C
 
 end Classicality
 
-end
-section
 
 namespace Classicality
 
 theorem adjoinVariable_point_holds : AdjoinVariableDefs.AdjPt := FramedDeformation.AdjoinedPoint.adjPt
 
 end Classicality
-end
 section
 
 open NumberField Filter
@@ -218,7 +214,6 @@ end GaloisRepresentationAssembly
 end Classicality
 end
 end
-section
 
 noncomputable section
 namespace Classicality
@@ -229,8 +224,6 @@ theorem galU_of_chebotarevSplitPlaces (hC : GaloisRepresentationStatements.Chebo
 end Classicality
 
 end
-end
-section
 
 namespace Classicality
 namespace UnitTorsionInputs
@@ -242,4 +235,3 @@ theorem intAdj : T.IntAdj := intAdj_holds adjoinVariables_tower adjoinVariable_p
 theorem galU : T.LimitCuspFormGaloisRep := galU_of_chebotarevSplitPlaces chebotarevSplitPlaces₃
 end UnitTorsionInputs
 end Classicality
-end

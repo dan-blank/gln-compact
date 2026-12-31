@@ -4,7 +4,6 @@ import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Part26.CurvesPosit
 import AnabelianGeometry.ProPGrothendieckConjecture.PartOne.Sublemmas.Part17
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.GoodReduction.ReductionBases.SimpleExtensionIndependence
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.PadicSection.Covers.Model

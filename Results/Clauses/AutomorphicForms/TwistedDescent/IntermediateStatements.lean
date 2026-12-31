@@ -2,7 +2,6 @@ import Results.Clauses.AutomorphicForms.TwistedDescent.Statement
 import Results.Clauses.AutomorphicForms.Transfer.CharacterMultiplicity
 import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.LanglandsGroupIsogeny.Steps
 
-set_option autoImplicit false
 
 open NumberField Function
 

@@ -142,7 +142,6 @@ section
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UniformisedCompactification
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]
 
@@ -279,7 +278,6 @@ section
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UniformisedCompactification
 namespace BoundaryValueTerms
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]
@@ -494,7 +492,6 @@ section
 open NumberField Matrix Filter Topology Polynomial
 open scoped ComplexOrder
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UniformisedCompactification
 namespace BoundaryValueTerms
 
@@ -561,7 +558,6 @@ section
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UniformisedCompactification
 namespace BoundaryValueTerms
 
@@ -730,7 +726,6 @@ section
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UniformisedCompactification
 namespace BoundaryValueTerms
 
@@ -836,7 +831,6 @@ section
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UniformisedCompactification
 namespace BoundaryValueTerms
 open MajorantStandardSequence
@@ -972,7 +966,6 @@ section
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UniformisedCompactification
 namespace BoundaryValueTerms
 open MajorantStandardSequence
@@ -1069,7 +1062,6 @@ section
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UniformisedCompactification
 namespace BoundaryValueTerms
 open MajorantStandardSequence
@@ -1202,7 +1194,6 @@ section
 open NumberField Matrix Filter Topology Metric
 open scoped ComplexOrder
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UniformisedCompactification
 namespace BoundedHolomorphicLimit
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]
@@ -1366,7 +1357,6 @@ section
 open NumberField Matrix Filter Topology Metric
 open scoped ComplexOrder
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UniformisedCompactification
 namespace BoundedHolomorphicLimit
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]
@@ -1464,7 +1454,6 @@ section
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UniformisedCompactification.EisensteinHermitianForm
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]
 
@@ -1515,7 +1504,6 @@ section
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UniformisedCompactification.EisensteinHermitianForm
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]
 

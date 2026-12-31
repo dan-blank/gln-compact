@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.LFunctions.WeightBound.ArchimedeanBound
 import ForMathlib.Compatibility.MemLp
 import ArtinConjecture.GaloisFields.GaloisRepresentations.OperationsExistence.Uniqueness
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField Complex Filter Topology Set
 open scoped ComplexConjugate
 noncomputable section

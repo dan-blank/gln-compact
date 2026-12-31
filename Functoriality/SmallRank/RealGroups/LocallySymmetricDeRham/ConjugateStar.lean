@@ -3,8 +3,6 @@ section
 open scoped Matrix Topology Classical ComplexConjugate
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace ConjugateHodgeStar
@@ -168,8 +166,6 @@ section
 open scoped Matrix Topology Classical ComplexConjugate
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace ConjugateHodgeStar
@@ -325,8 +321,6 @@ section
 open scoped Matrix Topology Classical ComplexConjugate
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace ConjugateHodgeStar
@@ -480,8 +474,6 @@ section
 open scoped Matrix Topology Classical ComplexConjugate
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace ConjugateHodgeStar
@@ -620,8 +612,6 @@ section
 open scoped Matrix Topology Classical ComplexConjugate
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace ConjugateHodgeStar
@@ -763,8 +753,6 @@ section
 open scoped Matrix Topology Classical ComplexConjugate
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace ConjugateHodgeStar
@@ -921,8 +909,6 @@ section
 open scoped Matrix Topology Classical ComplexConjugate
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace ConjugateHodgeStar
@@ -1051,8 +1037,6 @@ section
 open scoped Matrix Topology Classical ComplexConjugate
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace BelowMiddleDegree

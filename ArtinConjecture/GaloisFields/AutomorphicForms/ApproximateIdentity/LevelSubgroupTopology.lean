@@ -1,8 +1,6 @@
 import ArtinConjecture.GaloisFields.AutomorphicForms.ApproximateIdentity.LevelSubgroup
 import ArtinConjecture.GaloisFields.Families.LevelSubgroups.ClosedSubmonoid
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open NumberField MeasureTheory Filter Topology Set
 open scoped Classical
 noncomputable section

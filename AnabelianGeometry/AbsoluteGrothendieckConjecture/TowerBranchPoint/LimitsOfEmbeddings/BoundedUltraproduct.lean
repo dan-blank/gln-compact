@@ -3,7 +3,6 @@ import Mathlib
 namespace AbsoluteGrothendieck.W82.Ff
 open Filter Topology
 noncomputable section
-set_option autoImplicit false
 variable {CC : Type} [NormedField CC] (𝒰 : Ultrafilter ℕ)
 
 def ffB : Subring (ℕ → CC) where

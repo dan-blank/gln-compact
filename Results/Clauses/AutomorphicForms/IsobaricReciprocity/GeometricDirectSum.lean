@@ -3,7 +3,6 @@ import Reciprocity.AllWeights.PadicHodgeTheory.LocalGlobalCompatibility.PeriodFr
 import Reciprocity.FontaineMazur.Automorphy.CMFields.FinitePlaces.AwayFromEll
 import Reciprocity.FontaineMazur.Automorphy.CMFields.Geometric
 
-set_option autoImplicit false
 
 open NumberField IsDedekindDomain Matrix Filter Topology TensorProduct
 

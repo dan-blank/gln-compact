@@ -7,7 +7,6 @@ noncomputable section
 namespace ArtinGaloisProofs.A6Flat
 open ArtinGalois.AW ArtinGalois.AW.Places ArtinGalois.AW.TowerWithFamilies ArtinGalois.A6 ArtinGalois.LabelledConfigurationBounds ArtinGalois.A9 ArtinGalois.HankelTransformContinuation
 
-set_option linter.unusedSectionVars false
 
 theorem mul_four_double_sums_eq_double_sum {α β : Type} (s : Finset α) (s' : Finset β) (c₀ c₁ c₂ c₃ : ℂ) (g₁ g₂ g₃ g₄ : α → β → ℂ) :
     c₀ * (c₁ * (∑ a ∈ s, ∑ b ∈ s', g₁ a b) - c₂ * (∑ a ∈ s, ∑ b ∈ s', g₂ a b) - c₃ * (∑ a ∈ s, ∑ b ∈ s', g₃ a b) +

@@ -3,10 +3,8 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.MacaulayGrowth
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.MacaulayGrowth.MonomialIdealMaximalGrowth
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.MacaulayGrowth.HilbertFunctionPolynomialBound
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.ModuliSpaces.HilbertFunctor.IdealOfClosedSubscheme
-section
 namespace FermatProofs.S_MvPolynomial_finrank_piece_add_two_eq_macaulayPow_of_finrank_piece_succ_eq_macaulayPow
 
-set_option autoImplicit false
 
 namespace GotzmannPersistenceStep
 
@@ -574,11 +572,8 @@ p2m_reactivate "FermatProofs.S_MvPolynomial_finrank_piece_add_two_eq_macaulayPow
 
 end S_MvPolynomial_finrank_piece_add_two_eq_macaulayPow_of_finrank_piece_succ_eq_macaulayPow
 end FermatProofs
-end
-section
 namespace FermatProofs.S_MvPolynomial_finrank_piece_eq_of_maximal_growth
 
-set_option autoImplicit false
 
 namespace GotzmannPersistence
 
@@ -854,4 +849,3 @@ p2m_reactivate "FermatProofs.S_MvPolynomial_finrank_piece_eq_of_maximal_growth.G
 
 end S_MvPolynomial_finrank_piece_eq_of_maximal_growth
 end FermatProofs
-end

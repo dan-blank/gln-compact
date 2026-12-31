@@ -7,16 +7,12 @@ import Reciprocity.RegularWeight.GaloisRepresentations.AutomorphyLifting.SecondB
 import Reciprocity.RegularWeight.GaloisRepresentations.AutomorphyLifting.CrystallineLifting
 import Functoriality.SmallRank.GaloisRepresentations.LiftingEveryRank.LiftingTheorems
 import Functoriality.SmallRank.Assembly.TensorProduct.FromCohomology
-section
 
 namespace FramedDeformation
 theorem famCr : T.CrystallineFamilies := CrystallineFamilyGluing.famCr_of_glue boxLaw_holds (GluingFromLocalFamily.glue_of_loc (locHolds boxLaw_holds))
 theorem crystallineLinks_holds : T.CrystallineLinks := crystallineLinks_of_crystallineFamilies atPGen_holds boxLaw_holds famCr
 end FramedDeformation
-end
-section
 
 namespace FramedDeformation
 theorem polarisedLiftingPotCrystalline_of_abstract (h : T.PZeroC) : T.PolarisedLiftingPotCrystalline := pZero_of h crystallineLinks_holds boxLaw_holds CrystallineBox.crystallineAnyWeight₂
 end FramedDeformation
-end

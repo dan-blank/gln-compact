@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.RankInduction.Complexes.FiniteTriangle
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.UniversalComplex
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.EF.RankInduction₂.NumberedRootTwist
 open CategoryTheory CochainComplex Sh _root_.ArtinAllFields.Cx InductionComplexes
 variable {p N M : ℕ} [Fact p.Prime] {A Λ : Type} [CommRing A] [CommRing Λ] {R R' : ℕ → Type} [∀ j, CommRing (R j)] [∀ j, CommRing (R' j)]

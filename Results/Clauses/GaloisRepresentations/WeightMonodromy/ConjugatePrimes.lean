@@ -2,7 +2,6 @@ import Results.Clauses.GaloisRepresentations.WeightMonodromy.Steps
 import Reciprocity.AllWeights.PadicHodgeTheory.LocalGlobalCompatibility.EmbeddingIndependence
 import Reciprocity.AllWeights.PadicHodgeTheory.LocalGlobalCompatibility.UnramifiedAwayFromEll
 
-set_option autoImplicit false
 
 noncomputable section
 

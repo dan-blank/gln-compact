@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_exists_descentData_obj_eq_of_cocycle_of_isPullback
 
-set_option autoImplicit false
 
 universe u
 
@@ -247,10 +245,8 @@ theorem solution
     LDescDatumAux.datum_obj c a₁ a₂ ha b₁₂ b₁₃ b₂₃ h₁ h₂ h₃ hb L' ψ hψ⟩
 end S_AlgebraicGeometry_Scheme_Modules_exists_descentData_obj_eq_of_cocycle_of_isPullback
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

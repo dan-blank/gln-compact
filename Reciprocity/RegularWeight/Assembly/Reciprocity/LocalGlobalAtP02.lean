@@ -37,7 +37,6 @@ section
 open scoped NumberField Classical
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.SemisimpleCompatibilityAtP
 
@@ -181,7 +180,6 @@ open NumberField CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open AdelicSymplecticBasics (Pl)
 open UnitaryLift (cP)
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.IwahoriTwistBaseChange
 open RegularReciprocity.RestrictedParameterSupport (plK ptK)
@@ -234,7 +232,6 @@ open NumberField CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open AdelicSymplecticBasics (Pl)
 open UnitaryLift (cP)
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.IwahoriTwistBaseChange
 open RegularReciprocity.RestrictedParameterSupport (plK ptK)
@@ -304,7 +301,6 @@ open scoped NumberField Classical Pointwise Matrix
 open NumberField CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open AdelicSymplecticBasics (Pl)
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.IwahoriTwistBaseChange
 
@@ -368,7 +364,6 @@ open scoped NumberField Classical Pointwise
 open NumberField CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open AdelicSymplecticBasics (Pl)
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.IwahoriTwistBaseChange
 
@@ -392,7 +387,6 @@ open scoped NumberField Classical
 open NumberField CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity
 namespace RankOneCompatibilityAtP
@@ -446,10 +440,8 @@ end RankOneCompatibilityAtP
 end RegularReciprocity
 end
 end
-section
 namespace RegularReciprocity
 theorem LocalGlobal₂.localGlobalSemisimpleAtP₂_of (l3 : St.GaloisRepExistsAlmostEverywhere) (ps : St.GaloisRepPotSemistable) (iw : NonPolarizableAndCovers.X.SemistableRefinementFlag) : LocalGlobal₂.LocalGlobalSemisimpleAtP₂ :=
   SemisimpleCompatibilityAtP.localGlobalSemisimpleAtP_of_weilDeligneLaws (fun p _ => SemistableCompatibility.A.weilDeligneLaws_holds p) iw (RamifiedCyclicExtension.potentiallySemistableAtP_of_potSemistable ps) RamifiedCyclicExtension.fldP (IwahoriTwistBaseChange.bcP l3) RankOneCompatibilityAtP.rk1
 theorem ReciprocityAssembly₂.semisimple_local_global_at_p_of_potSemistable (l3 : St.GaloisRepExistsAlmostEverywhere) (ps : St.GaloisRepPotSemistable) (iw : NonPolarizableAndCovers.X.SemistableRefinementFlag) : St.LocalGlobalSemisimpleAtP := LocalGlobal₂.localGlobalAtPImplication_holds l3 (LocalGlobal₂.localGlobalSemisimpleAtP₂_of l3 ps iw)
 end RegularReciprocity
-end

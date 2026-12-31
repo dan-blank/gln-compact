@@ -11,7 +11,6 @@ open AbcFoundations HCone HeightLimitLattices PeriodBoundConeSystems JetModuleSy
 open JetModuleSystems.S MumfordTateTateForms.LG Rc JetModuleSystems.Vl MvPolynomial
 open MumfordTateTateForms.AW (Fil FD)
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 attribute [-instance] CStarMatrix.instHMulOfFintypeOfMulOfAddCommMonoid
 section
 variable {O S V β W : Type} [CommRing O] [CommRing S] [Fintype β] (y : MvPolynomial V O →+* S) (fr : β → S)

@@ -1,6 +1,5 @@
 import Reciprocity.RegularWeight.Families.DistributionModules.KernelDefs
 import Reciprocity.RegularWeight.RigidGeometry.TateSeries.IdentityTheorem
-section
 
 namespace PhiModuleTheory.D.NullSectionSums
 open ChangeOfWeight.TateRestrictedSeries
@@ -59,8 +58,6 @@ theorem adicSum_adicSum_swap_eq_prod {g : α × β → A} (hg : IsNull I g) :
   exact (adicSum_adicSum_eq_prod hs).trans (adicSum_comp_equiv _ hg)
 
 end PhiModuleTheory.D.NullSectionSums
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.D.NullProductSums
@@ -105,5 +102,4 @@ theorem rowNull {A : Type} [CommRing A] {Δ : Type} [Monoid Δ] {ϖ : A} {𝔪 :
     exact Ideal.pow_le_pow_right (by simp at h; omega) this
 
 end PhiModuleTheory.D.NullProductSums
-end
 end

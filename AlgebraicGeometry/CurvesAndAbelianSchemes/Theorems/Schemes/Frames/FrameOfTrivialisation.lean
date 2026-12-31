@@ -1,13 +1,11 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.SectionsTensor
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_exists_isFrameOn_of_pullback_iso_unit
 
 universe u
 
 p2m_open "CategoryTheory CategoryTheory.MonoidalCategory AlgebraicGeometry FermatProofs.S_AlgebraicGeometry_Scheme_Modules_exists_isFrameOn_of_pullback_iso_unit.AlgebraicGeometry"
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 p2m_open "CategoryTheory CategoryTheory.MonoidalCategory CategoryTheory.Limits CategoryTheory.MonoidalCategory.Limits"
@@ -164,10 +162,8 @@ theorem solution {X : Scheme.{u}} {M : X.Modules} (U : X.Opens)
   AlgebraicGeometry.Scheme.Modules.exists_isFrameOn_of_pullback_iso_unit U eU
 end S_AlgebraicGeometry_Scheme_Modules_exists_isFrameOn_of_pullback_iso_unit
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

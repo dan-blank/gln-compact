@@ -2,7 +2,6 @@ import Mathlib.RingTheory.AdjoinRoot
 import Mathlib.RingTheory.Polynomial.Basic
 import Mathlib.RingTheory.Localization.FractionRing
 
-set_option autoImplicit false
 
 open Polynomial
 

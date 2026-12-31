@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.RelativeCartierDivisor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_pow
 
-set_option autoImplicit false
 
 universe u
 
@@ -20,10 +18,8 @@ theorem solution {X : Scheme.{u}} {I : X.IdealSheafData} (hI : I.IsInvertible) (
     exact ih.mul hI
 end S_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_pow
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

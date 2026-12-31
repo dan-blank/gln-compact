@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.RankInduction.PotentialDiagonalizability.AuxiliaryFields.Frame
 import Functoriality.SmallRank.PadicHodgeTheory.PeriodRings.AinfWithCoefficients
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.RamifiedEmbeddingCount
 open PadicHodge ArtinAllFieldsProofs.PotentialDiagonalisability

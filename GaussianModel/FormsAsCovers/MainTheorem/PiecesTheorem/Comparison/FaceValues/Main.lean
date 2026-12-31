@@ -3,7 +3,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.Lift.Tests.ValueFro
 import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.Lift.Matrices.Corners
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace FormsAsCovers.Summit.Prime.Inner.Folding.AdaptedToRay
 open GaussianFoundations GaussianFoundations.Laurent QuaternionForms Grand Grand.Variety Filter Topology Finset Maass Matrix Summit.Prime.Strong Summit.Weak.Cone

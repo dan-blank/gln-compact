@@ -5,7 +5,6 @@ import ArtinConjecture.AllFieldsProofs.PatchedComplexes.ChartFiniteness.GroupRin
 import ArtinConjecture.AllFieldsProofs.PatchedComplexes.ChartFiniteness.BlockTensorRank
 import ArtinConjecture.AllFieldsProofs.Finiteness.BlockModelProP.Main
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 

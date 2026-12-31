@@ -3,7 +3,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.Products.FirstSlices.DefinableMod
 import GaussianModel.FormsAsCovers.MainTheorem.Products.Slices.Product.ClosedSubspaces
 
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace FormsAsCovers.Summit.Products.Second
 open Grand.Limit Finset Products.Lat Products.Lat.Stage First
 

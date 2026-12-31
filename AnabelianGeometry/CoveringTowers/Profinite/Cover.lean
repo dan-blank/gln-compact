@@ -1,6 +1,5 @@
 import AnabelianGeometry.CoveringTowers.Profinite.Level
 
-set_option autoImplicit false
 
 noncomputable section
 

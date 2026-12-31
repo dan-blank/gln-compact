@@ -1,7 +1,6 @@
 import Results.Clauses.GaloisRepresentations.SatoTateGroups.Steps
 import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.LanglandsGroupUniqueness.FirstPart
 
-set_option autoImplicit false
 
 noncomputable section
 

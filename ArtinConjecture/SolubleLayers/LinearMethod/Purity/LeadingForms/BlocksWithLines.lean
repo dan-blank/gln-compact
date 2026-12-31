@@ -2,7 +2,6 @@ import ArtinConjecture.SolubleLayers.LinearMethod.Purity.LeadingForms.Order
 import ArtinConjecture.SolubleLayers.LinearMethod.Purity.GenericTwist.PolynomialWitnesses
 import ArtinConjecture.SolubleLayers.LinearMethod.Purity.LinesDefs
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinSoluble.L.Purity₂.PurityLeadingForms
 open PreBlocks
 variable {k Γ Y W : Type} [Field k] [Group Γ] [MulAction Γ Y] {B : Blocks k Γ} {K L : Subgroup Γ} {χ : Γ → kˣ} {N M : Subgroup K} {η θ : K → kˣ}

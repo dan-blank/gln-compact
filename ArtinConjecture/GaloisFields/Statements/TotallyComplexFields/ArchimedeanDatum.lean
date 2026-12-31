@@ -5,8 +5,6 @@ open scoped NumberField Matrix Topology Classical
 open NumberField MeasureTheory Matrix
 open AutomorphicRepresentationsGL (GA RP CP FiniteAdeles₄ rationalToAdelicGL₄ scA aI coE)
 open SimpleTraceFormula LocalHarmonicAnalysis UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArtinGalois.ArchimedeanStandardDatum
 structure Arc {E : Type} [Field E] (𝔅 : Type) [Ring 𝔅] [Algebra E 𝔅] (N : ℕ) where

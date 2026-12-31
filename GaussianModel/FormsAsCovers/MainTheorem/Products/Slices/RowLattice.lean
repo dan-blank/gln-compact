@@ -11,7 +11,6 @@ open Grand.Limit Stage Row
 variable {P ι : Type} [Divisors P] {d : ℕ} [NeZero d] {X : Summit.Model P d} {H : (convex P).Convex} {F : Frame ι X H} {W : Stage F} {𝒟 : Family W} {Δ : Deform F}
   [fits : Δ.Fits 𝒟] {g g' e s : Point} {R : ℕ} {u v : ℚ≥0} {η τ ζ : ℝ}
 
-set_option linter.unusedSectionVars false
 
 namespace Slices
 

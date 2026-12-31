@@ -7,9 +7,6 @@ open scoped Matrix Topology Classical ComplexConjugate Kronecker InnerProductSpa
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange EisensteinContinuation.N SymplecticTransfer LocallySymmetricDeRham.SmoothRepresentativeWeakClosed LocallySymmetricDeRham.SmoothParametricIntegrals
 open LocallySymmetricDeRham (complexify₂ contr ParabolicData Cusps latticeImage Repr OpenLev IsIsotypicVector)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace AutomorphicCohomology
 namespace WeakClosednessCoefficients
@@ -114,9 +111,6 @@ open scoped Matrix Topology Classical ComplexConjugate Kronecker InnerProductSpa
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange UnitaryBaseChange.SmoothVectorEstimates UnitaryBaseChange.HarmonicModuleAction LocallySymmetricDeRham.NearUniformOrthogonality AutomorphicCohomology.WeakDifferentialPrimitive AutomorphicCohomology.WeakClosednessCoefficients
 open LocallySymmetricDeRham (complexify₂ contr ParabolicData Cusps latticeImage Repr OpenLev IsIsotypicVector)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace AutomorphicCohomology
 namespace WeakPrimitiveOrthogonality
@@ -219,9 +213,6 @@ open scoped Matrix Topology Classical ComplexConjugate InnerProductSpace Pointwi
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange EisensteinContinuation.N SymplecticTransfer LocallySymmetricDeRham.SmoothRepresentativeWeakClosed LocallySymmetricDeRham.SmoothParametricIntegrals AutomorphicCohomology.WeakClosednessCoefficients
 open LocallySymmetricDeRham (complexify₂ contr ParabolicData Cusps latticeImage Repr OpenLev IsIsotypicVector)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace AutomorphicCohomology
 namespace SmoothedPrimitiveDecay
@@ -360,9 +351,6 @@ open scoped Matrix Topology Classical ComplexConjugate InnerProductSpace Pointwi
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange EisensteinContinuation.N SymplecticTransfer LocallySymmetricDeRham.SmoothRepresentativeWeakClosed LocallySymmetricDeRham.SmoothParametricIntegrals AutomorphicCohomology.WeakClosednessCoefficients AutomorphicCohomology.SmoothedPrimitiveDecay
 open LocallySymmetricDeRham (complexify₂ contr ParabolicData Cusps latticeImage Repr OpenLev IsIsotypicVector)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace AutomorphicCohomology
 namespace ChainOperatorIdentity
@@ -505,9 +493,6 @@ open scoped Matrix Topology Classical ComplexConjugate InnerProductSpace Pointwi
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange EisensteinContinuation.N SymplecticTransfer LocallySymmetricDeRham.SmoothRepresentativeWeakClosed LocallySymmetricDeRham.SmoothParametricIntegrals AutomorphicCohomology.WeakClosednessCoefficients AutomorphicCohomology.SmoothedPrimitiveDecay AutomorphicCohomology.ChainOperatorIdentity
 open LocallySymmetricDeRham (complexify₂ contr ParabolicData Cusps latticeImage Repr OpenLev IsIsotypicVector)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace AutomorphicCohomology
 namespace SmoothedPrimitiveRepresentative
@@ -615,8 +600,6 @@ end SmoothedPrimitiveRepresentative
 end AutomorphicCohomology
 end
 end
-section
-set_option linter.unusedVariables false
 namespace AutomorphicCohomology
 theorem hodge_holds : Hodge := by
   intro hE hCa hSm hHR G A ι κ Gf δ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ S w hLG g M i hSmt hH h hh L Kf m C hDec hOL Φ hΦ c k hc hk hB hd
@@ -626,14 +609,11 @@ theorem hodge_holds : Hodge := by
     (fun a ca ha p => WeakClosednessCoefficients.weak_core w hc.2 hd hv ha ca p) horth
   exact SmoothedPrimitiveRepresentative.rep_core hΦ hDec hOL hc hv h1 h2 h3
 end AutomorphicCohomology
-end
 section
 open scoped Matrix Topology Classical ComplexConjugate Kronecker
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open LocallySymmetricDeRham (complexify₂ contr ParabolicData Cusps latticeImage Repr OpenLev IsIsotypicVector)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace HeckeCutoffForms
@@ -718,8 +698,6 @@ open scoped Matrix Topology Classical ComplexConjugate Kronecker
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open LocallySymmetricDeRham (complexify₂ contr ParabolicData Cusps latticeImage Repr OpenLev IsIsotypicVector)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace MayerVietorisForms
@@ -841,8 +819,6 @@ open scoped Matrix Topology Classical ComplexConjugate Kronecker
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open LocallySymmetricDeRham (complexify₂ contr ParabolicData Cusps latticeImage Repr OpenLev IsIsotypicVector)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace MayerVietorisBaseCases

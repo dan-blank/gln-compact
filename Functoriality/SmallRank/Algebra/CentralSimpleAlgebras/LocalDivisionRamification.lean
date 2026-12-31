@@ -12,7 +12,6 @@ variable {k D : Type} [NontriviallyNormedField k] [IsUltrametricDist k] [ProperS
   (H1 : ∀ x : D, ‖x‖ ≤ 1 → ∀ i, ‖(minpoly k x).coeff i‖ ≤ 1) {n : ℕ}
   (H2 : ∀ x : D, (minpoly k x).natDegree ≤ n)
 
-set_option linter.unusedSectionVars false
 
 include H1 in
 theorem min_lift (x : closedUnitBallSubring₉ D) : ∃ p : (closedUnitBallSubring₉ k)[X], p.map (closedUnitBallSubring₉ k).subtype = minpoly k (x : D) ∧
@@ -199,7 +198,6 @@ variable {k D : Type} [NontriviallyNormedField k] [IsUltrametricDist k] [ProperS
   (hρ : ∀ a, ρ.red (inc D a) = algebraMap F κ (r.red a))
   (H1 : ∀ x : D, ‖x‖ ≤ 1 → ∀ i, ‖(minpoly k x).coeff i‖ ≤ 1) {n : ℕ}
 
-set_option linter.unusedSectionVars false
 
 include hρ in
 theorem hensel (g : (closedUnitBallSubring₉ k)[X]) (a : κ) (h0 : aeval a (g.map r.red) = 0)

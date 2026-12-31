@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Comparison.Steps
 import AnabelianGeometry.ProPReciprocityLaw.Family.Varieties.Conjugates
 import AbelianVarieties.PadicPeriodBound.SiegelFamilies.Parts.Rows
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Family.Varieties

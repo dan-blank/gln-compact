@@ -1,6 +1,5 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.CechTwist
 
-set_option autoImplicit false
 
 noncomputable section
 

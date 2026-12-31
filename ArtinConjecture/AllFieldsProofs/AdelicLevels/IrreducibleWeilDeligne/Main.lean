@@ -3,7 +3,6 @@ import ArtinConjecture.SolubleLayers.AutomorphicForms.AutomorphicFamilies.LocalC
 import Reciprocity.RegularWeight.GaloisRepresentations.LocalGlobal.WeilDeligneTwists
 import ArtinConjecture.AllFieldsProofs.RepresentationTheory.Burnside.MatrixAlgebras
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.IrreducibleWeilDeligneParameter
 open ArtinSoluble ArtinSoluble.L NumberField Polynomial

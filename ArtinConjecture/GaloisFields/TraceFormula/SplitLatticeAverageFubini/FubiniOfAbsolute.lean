@@ -5,7 +5,6 @@ open NumberField MeasureTheory Matrix Filter
 open scoped Classical ComplexConjugate ENNReal
 noncomputable section
 namespace ArtinGaloisProofs.SplitLatticeFubini
-set_option linter.unusedSectionVars false
 open ArtinGalois.EllipticWhittakerLocal LocalCorrespondence LocalCorrespondence.LF ArtinGalois.EllipticWhittakerLocal.QS
 
 variable {F k : Type} [Field F] [NumberField F] [Field k] [NumberField k] [Algebra F k]

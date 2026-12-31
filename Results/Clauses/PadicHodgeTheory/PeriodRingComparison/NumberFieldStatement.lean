@@ -3,7 +3,6 @@ import Reciprocity.FontaineMazur.DeRham.StatementNonnegativeWeights
 import Reciprocity.FontaineMazur.HodgeTateWeights.Statement
 import Reciprocity.FontaineMazur.Automorphy.HasseWeil.SerreGammaFactor.HodgeTate.Defs
 
-set_option autoImplicit false
 
 noncomputable section
 

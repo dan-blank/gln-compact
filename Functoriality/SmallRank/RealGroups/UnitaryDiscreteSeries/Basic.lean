@@ -8,7 +8,6 @@ import Mathlib.RingTheory.Polynomial.Vieta
 import Mathlib.Algebra.FreeAlgebra
 section
 open MeasureTheory Matrix Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker
 open SymplecticTransfer LocalHarmonicAnalysis
@@ -180,7 +179,6 @@ end
 section
 open Matrix Set
 open scoped InnerProductSpace ComplexOrder
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker.Adm
 open SymplecticTransfer LocalHarmonicAnalysis
@@ -419,7 +417,6 @@ end
 end
 section
 open Matrix Set
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker.Adm
 open SymplecticTransfer LocalHarmonicAnalysis MvPolynomial
@@ -631,7 +628,6 @@ end
 section
 open Matrix Set
 open scoped InnerProductSpace
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker.Adm
 open SymplecticTransfer LocalHarmonicAnalysis
@@ -865,7 +861,6 @@ end
 section
 open Matrix Set
 open scoped InnerProductSpace
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker.Adm
 open SymplecticTransfer LocalHarmonicAnalysis

@@ -9,7 +9,6 @@ import Functoriality.SmallRank.Statements.IndependentRestatements.CuspFormsGLn
 section
 open NumberField MeasureTheory Matrix Filter
 open scoped InnerProductSpace ComplexConjugate
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.V
 namespace GlobalToHilbertCoefficient
@@ -67,7 +66,6 @@ end
 section
 open NumberField MeasureTheory Matrix Filter
 open scoped InnerProductSpace ComplexConjugate
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.V
 theorem coe : Coe := fun hU hM K _ _ π f h of => by

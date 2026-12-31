@@ -3,7 +3,6 @@ import AnabelianGeometry.Foundations.RigidGeometry.LaurentSubstitution.Coefficie
 import AnabelianGeometry.Foundations.RigidGeometry.LaurentSeries.CoefficientMap
 noncomputable section
 open Classical Filter Topology
-set_option linter.unusedSectionVars false
 namespace PadicSections.G.LocalCurveModels
 section O6fC
 variable {r : ℕ} {T K : Type} [NormedCommRing T] [NormedCommRing K] (L : Lr r T K)

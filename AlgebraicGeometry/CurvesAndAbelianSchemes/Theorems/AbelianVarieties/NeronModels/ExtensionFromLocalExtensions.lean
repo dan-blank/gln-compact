@@ -1,8 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.NeronModels.GenericFibreRestrictionInjective
-section
 namespace FermatProofs.ExtensionFromLocalExtensions
 
-set_option autoImplicit false
 
 universe u
 
@@ -241,10 +239,8 @@ theorem solution
       rw [uK.2, pullback.lift_snd, Category.comp_id]
 end ExtensionFromLocalExtensions
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

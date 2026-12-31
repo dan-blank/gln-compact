@@ -5,8 +5,6 @@ import Functoriality.SmallRank.LFunctions.UnitaryUnfolding.FourierExpansionState
 import Functoriality.SmallRank.Adeles.ThetaSums.MellinTransforms
 section
 open NumberField Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.UnitaryUnfolding
 open SymplecticTransfer UnitaryLift
@@ -62,8 +60,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology
 open scoped ENNReal NNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker
 namespace Cv
@@ -115,8 +111,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology
 open scoped ENNReal NNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker
 namespace Cv
@@ -143,8 +137,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology
 open scoped ENNReal NNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker
 namespace Cv
@@ -163,8 +155,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.Four
 open SymplecticTransfer UnitaryLift
@@ -348,8 +338,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology
 open scoped ComplexConjugate Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.Four
 open SymplecticTransfer UnitaryLift UnitaryWhittaker.UnitaryUnfolding
@@ -487,8 +475,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology
 open scoped ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.Four
 open SymplecticTransfer UnitaryLift UnitaryWhittaker.UnitaryUnfolding
@@ -616,8 +602,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology
 open scoped ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.Four
 open SymplecticTransfer UnitaryLift UnitaryWhittaker.UnitaryUnfolding
@@ -676,8 +660,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.UnitaryUnfolding
 open SymplecticTransfer UnitaryLift
@@ -757,8 +739,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.UnitaryUnfolding
 open SymplecticTransfer UnitaryLift

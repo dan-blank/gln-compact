@@ -11,7 +11,6 @@ import Functoriality.SmallRank.AbelianVarieties.AbelianSchemes.BaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Valuations.ValuationExtensions.ResidueFieldAlgebraicallyClosed
 import Reciprocity.RegularWeight.ModuliSpaces.PELModuli.HomomorphismBaseChange
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing
 noncomputable section
 namespace UnitaryVanishing
@@ -54,7 +53,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing
 noncomputable section
 namespace UnitaryVanishing
@@ -90,7 +88,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing
 open scoped TensorProduct Matrix
 noncomputable section
@@ -180,7 +177,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing
 noncomputable section
 namespace UnitaryVanishing
@@ -202,7 +198,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing
 open scoped TensorProduct
 noncomputable section
@@ -279,7 +274,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing
 noncomputable section
 namespace UnitaryVanishing
@@ -313,7 +307,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing
 open scoped Matrix
 noncomputable section
@@ -392,7 +385,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing
 noncomputable section
 namespace UnitaryVanishing

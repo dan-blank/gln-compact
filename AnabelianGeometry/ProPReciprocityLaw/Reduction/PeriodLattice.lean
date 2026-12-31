@@ -1,6 +1,5 @@
 import AnabelianGeometry.ProPReciprocityLaw.Reduction.PadicExtension
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Reduction
 open Matrix Filter Topology

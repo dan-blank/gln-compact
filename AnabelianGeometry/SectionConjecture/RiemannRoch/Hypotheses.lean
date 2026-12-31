@@ -1,6 +1,5 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.RiemannRoch
 
-set_option autoImplicit false
 
 namespace SectionsAndComplements.FunctionField₂.RiemannRochCurve
 

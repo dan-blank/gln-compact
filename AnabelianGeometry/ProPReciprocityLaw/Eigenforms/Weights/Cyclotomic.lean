@@ -7,7 +7,6 @@ import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.SectionOne.Part34
 import AnabelianGeometry.ProPGrothendieckConjecture.CurvesBelowTowers.Statements
 import AnabelianGeometry.ProPGrothendieckConjecture.MarkedExtensions.AffineModels.Part03
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Eigenforms.Weights

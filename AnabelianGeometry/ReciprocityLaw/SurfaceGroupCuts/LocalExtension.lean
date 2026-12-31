@@ -3,7 +3,6 @@ import AnabelianGeometry.ReciprocityLaw.UnrestrictedRamification.HodgeTateCondit
 import AnabelianGeometry.ReciprocityLaw.HodgeTateWeights.LocalWeights
 import AnabelianGeometry.ProPGrothendieckConjecture.MarkedGroups.NodalGraph.Main
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Cuts

@@ -3,7 +3,6 @@ import Functoriality.SmallRank.Adeles.AdelicGroups.HaarMeasures
 section
 open scoped Topology InnerProductSpace ComplexConjugate ENNReal
 open MeasureTheory Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula
 open LocalHarmonicAnalysis SymplecticTransfer EisensteinContinuation.N
@@ -178,8 +177,6 @@ end
 section
 open scoped Topology InnerProductSpace ComplexConjugate ENNReal
 open MeasureTheory Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace SimpleTraceFormula.SimpleTraceFormulaKernel
 open LocalHarmonicAnalysis SymplecticTransfer EisensteinContinuation.N UnitaryTraceComparison.Tr
@@ -290,9 +287,6 @@ end
 section
 open scoped Topology InnerProductSpace ComplexConjugate ENNReal BoundedContinuousFunction Pointwise
 open MeasureTheory Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.deprecated false
 noncomputable section
 namespace SimpleTraceFormula.SimpleTraceFormulaKernel
 open LocalHarmonicAnalysis SymplecticTransfer EisensteinContinuation.N UnitaryTraceComparison.Tr
@@ -481,9 +475,6 @@ end
 section
 open scoped Topology InnerProductSpace ComplexConjugate ENNReal BoundedContinuousFunction Pointwise
 open MeasureTheory Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.deprecated false
 noncomputable section
 namespace SimpleTraceFormula.SimpleTraceFormulaKernel
 open LocalHarmonicAnalysis SymplecticTransfer EisensteinContinuation.N UnitaryTraceComparison.Tr
@@ -716,8 +707,6 @@ end
 section
 open scoped Topology InnerProductSpace ComplexConjugate ENNReal
 open MeasureTheory Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace SimpleTraceFormula.Glob
 open LocalHarmonicAnalysis SymplecticTransfer EisensteinContinuation.N SimpleTraceFormulaKernel UnitaryTraceComparison.Tr
@@ -790,7 +779,6 @@ end
 section
 open scoped Topology InnerProductSpace
 open MeasureTheory Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.SpectralComparison.UpperFieldFiniteness
 open LocalHarmonicAnalysis

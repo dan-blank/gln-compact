@@ -112,8 +112,6 @@ section
 open scoped TensorProduct Matrix
 open PadicHodge PadicHodge.Z PadicHodge.G Ideal Matrix
 
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 namespace BreuilKisin.LimitsOfData
 noncomputable section
 variable {p : ℕ} [Fact p.Prime]
@@ -305,8 +303,6 @@ section
 open scoped TensorProduct Matrix
 open PadicHodge PadicHodge.Z PadicHodge.G Ideal Matrix
 
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 namespace BreuilKisin.LimitsOfData
 noncomputable section
 variable {p : ℕ} [Fact p.Prime] {A : Type} [CommRing A] [Algebra ℤ_[p] A] {d n : ℕ}
@@ -1296,8 +1292,6 @@ section
 open scoped TensorProduct Matrix
 open PadicHodge PadicHodge.Z PadicHodge.G Ideal Matrix
 
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 namespace BreuilKisin.LimitsOfData
 noncomputable section
 variable {p : ℕ} [Fact p.Prime]

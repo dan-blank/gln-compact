@@ -3,7 +3,6 @@ import ArtinConjecture.AllFieldsProofs.Analysis.CoefficientValues.UnitMeasures
 import ArtinConjecture.AllFieldsProofs.Analysis.CoefficientValues.SymmetryScalarChange
 import ArtinConjecture.AllFieldsProofs.Analysis.CoefficientValues.UniversalSymmetry
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Polynomial
 namespace ArtinAllFieldsProofs.AnalyticCoefficientValues

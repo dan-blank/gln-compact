@@ -25,8 +25,6 @@ import Functoriality.SmallRank.RealGroups.UnitaryExponents.PartialSums
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.RootExchange₂
 open AutomorphicRepresentationsGL
@@ -65,7 +63,6 @@ theorem exch : RootExchange₃ := rootExchange_of_hypotheses L2.inv scInt
 end RankinSelbergTheory.RootExchange₂
 end
 end
-section
 namespace RankinSelbergTheory.Core0
 theorem cuspidalUnfolding_holds : CuspidalUnfolding := C2.unf_of_decay A2.decay
 theorem globalIntegralEntire₂ : GlobalIntegralEntire := C2.ient' A2.decay
@@ -78,11 +75,8 @@ theorem conjugateRankinSelbergEntire_of_kirillovKernel (s : WhittakerModels.ScOf
 theorem fe (s : WhittakerModels.ScOf) (d : KirillovDualProductForm) (e : KirillovKernelEqualRank) : GlobalFunctionalEquation₂ := C4.fe (dualLt s d) (dualEq s e) (conjugateRankinSelbergEntire_of_kirillovKernel s e) (WhittakerModels.facEx s) HeckeEigenvalueBound.crude_holds₂
 theorem js (s : WhittakerModels.ScOf) (e : KirillovKernelEqualRank) : JacquetShalikaBound₂ := HeckeEigenvalueBound.js (conjugateRankinSelbergEntire_of_kirillovKernel s e) (WhittakerModels.facEx s)
 end RankinSelbergTheory.Core0
-end
 section
 open NumberField Matrix MeasureTheory ComplexConjugate Complex Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.HeckeEigenvalueBound
 open AutomorphicRepresentationsGL SymplecticTransfer Polynomial
@@ -142,17 +136,13 @@ theorem part (hE : ConjugateRankinSelbergEntire) (hF : FacEx) (hNV : Nonvanishin
 end RankinSelbergTheory.HeckeEigenvalueBound
 end
 end
-section
 namespace RankinSelbergTheory.PrimeSeriesDivergence
 theorem part (hE : ConjugateRankinSelbergEntire) (hF : FacEx) : Part := HeckeEigenvalueBound.part hE hF (nv hE hF)
 theorem ent' (hE : ConjugateRankinSelbergEntire) (hF : FacEx) : Ent := ent hE hF (part hE hF)
 end RankinSelbergTheory.PrimeSeriesDivergence
-end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped ComplexConjugate InnerProductSpace Matrix.Norms.Operator Pointwise Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.WhittakerModels
 open SymplecticTransfer LocalHarmonicAnalysis LocalHarmonicAnalysis.StrongMultiplicityOne₂ LocalHarmonicAnalysis.GlobalFlathSymplectic
@@ -231,8 +221,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped ComplexConjugate InnerProductSpace Matrix.Norms.Operator Pointwise Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.WhittakerModels
 open SymplecticTransfer LocalHarmonicAnalysis LocalHarmonicAnalysis.StrongMultiplicityOne₂ LocalHarmonicAnalysis.GlobalFlathSymplectic
@@ -323,8 +311,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped ComplexConjugate InnerProductSpace Matrix.Norms.Operator Pointwise Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.WhittakerModels
 open SymplecticTransfer LocalHarmonicAnalysis LocalHarmonicAnalysis.StrongMultiplicityOne₂ LocalHarmonicAnalysis.GlobalFlathSymplectic
@@ -399,8 +385,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped ComplexConjugate InnerProductSpace Matrix.Norms.Operator Pointwise Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.WhittakerModels
 open SymplecticTransfer LocalHarmonicAnalysis LocalHarmonicAnalysis.StrongMultiplicityOne₂ LocalHarmonicAnalysis.GlobalFlathSymplectic
@@ -444,7 +428,6 @@ theorem factorizableArchWhittaker (sc : ScOf) : FactorizableArchWhittaker₂ := 
 end RankinSelbergTheory.WhittakerModels
 end
 end
-section
 namespace RankinSelbergTheory.Core1
 open Core0
 variable (s : WhittakerModels.ScOf) (e : KirillovKernelEqualRank)
@@ -462,8 +445,6 @@ theorem archMultiplicativityGLnGL2_of_eisenstein (b : MaassFixedVectorBesselFact
   GlobalIntegralRelations.archMultiplicativityGLnGL2_of_global (genDual s A1.kirillovDualProductForm_holds) b (WhittakerModels.facEx s) HeckeEigenvalueBound.crude_holds₂ (conjugateRankinSelbergEntire_of_kirillovKernel s e) (C2.fourierCoefficientMajorant_of_decay A2.decay) E
 theorem multiplicativityGL2GL2_of_eisenstein (g : GenDualE) (b : MaassWhittakerBesselFactorisation) (E : EisensteinWithArchWhittaker) : BaseChangeAndInduction.Mul22 := GlobalIntegralRelations.multiplicativityGL2GL2_of_global g b (WhittakerModels.facEx s) HeckeEigenvalueBound.crude_holds₂ (conjugateRankinSelbergEntire_of_kirillovKernel s e) E
 end RankinSelbergTheory.Core1
-end
-section
 namespace RankinSelbergTheory.Main
 theorem sc : WhittakerModels.ScOf := S1.scOf
 theorem facEx : FacEx := WhittakerModels.facEx sc
@@ -481,4 +462,3 @@ theorem avg : Avg := RankinSelbergTheory.avg
 theorem dens : Dens := RankinSelbergTheory.dens
 theorem ms0 : CrudeArchimedeanBound := UnitaryExponents.ms0
 end RankinSelbergTheory.Main
-end

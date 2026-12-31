@@ -4,7 +4,6 @@ import ArtinConjecture.GaloisFields.AutomorphicForms.InductionLocalGlobal.Infini
 import ArtinConjecture.GaloisFields.LFunctions.FunctionalFamilies.GammaQuotient
 import ArtinConjecture.SolubleLayers.ZetaCocycles.BaseChange
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 open NumberField Complex Filter Polynomial IsDedekindDomain ArtinSoluble ArtinSoluble.Z ArtinGalois ArtinGalois.Z ArtinGalois.ZZ
 open scoped Classical

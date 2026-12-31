@@ -3,7 +3,6 @@ import Functoriality.SmallRank.RealGroups.ArchimedeanZetaIntegrals.InducingExpon
 section
 open NumberField Filter Complex
 open scoped Classical Topology
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace UnitaryConverseTheorem.SolubleBaseChangeInduction.MixedSignatureInduction
@@ -172,7 +171,6 @@ end
 section
 open NumberField Filter Complex
 open scoped Classical Topology
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace UnitaryConverseTheorem.SolubleBaseChangeInduction.MixedSignatureInduction

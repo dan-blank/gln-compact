@@ -135,8 +135,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryDescentAscent
 variable {Y : Type} [AddCommGroup Y] [Module ℂ Y] {V U : Submodule ℂ Y} {A B P : Module.End ℂ Y}
@@ -267,8 +265,6 @@ end
 section
 open scoped Classical
 open AutomorphicComparison (Rp)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryDescentAscent
 variable {G : Type} [Group G] {M : Rp G}
@@ -392,8 +388,6 @@ end
 section
 open scoped Classical
 open AutomorphicComparison (Rp)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryDescentAscent
 variable {G : Type} [Group G] {M : Rp G} {N N' N₀ Y D V : Submodule ℂ M.Y} {f f' B : Module.End ℂ M.Y}
@@ -541,8 +535,6 @@ section
 open scoped Classical TensorProduct
 open AutomorphicComparison (Rp)
 open UnitaryTraceComparison (dc)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryDescentAscent
 variable {Γ G : Type} [Group Γ] [Group G] {ρ : Rp Γ} {M : Rp G} {i : Γ →* G}
@@ -664,8 +656,6 @@ section
 open scoped Classical
 open AutomorphicComparison (Rp)
 open UnitaryTraceComparison (dc)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryDescentAscent
 variable {Γ G : Type} [Group Γ] [Group G]

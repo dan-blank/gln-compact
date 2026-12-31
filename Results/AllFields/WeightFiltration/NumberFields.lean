@@ -2,7 +2,6 @@ import Results.AllFields.OpenVarieties.SpacesWithOperators
 import Results.AllFields.Purity.Companions
 import Results.Clauses.EtaleCohomology.Mixed.Filtrations
 
-set_option autoImplicit false
 
 open NumberField AlgebraicGeometry CategoryTheory Filter
 

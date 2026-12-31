@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.Statements.SpectralTheory.SpectralComparison
 import ArtinConjecture.GaloisFields.Statements.SpectralDecomposition.EquivariantMapDerivatives
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField Complex
 open scoped Classical
 noncomputable section

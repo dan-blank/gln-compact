@@ -1,7 +1,6 @@
 import Results.Clauses.GaloisRepresentations.DeligneNewforms.DeterminantCharacter
 import Results.Clauses.AutomorphicForms.IsobaricReciprocity.AlmostEverywhereMatching
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Matrix Topology

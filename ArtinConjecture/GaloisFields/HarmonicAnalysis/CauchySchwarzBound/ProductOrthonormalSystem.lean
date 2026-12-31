@@ -2,7 +2,6 @@ import Mathlib
 set_option autoImplicit false
 open MeasureTheory Complex
 open scoped ComplexConjugate Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinGaloisProofs.hCS
 section fin

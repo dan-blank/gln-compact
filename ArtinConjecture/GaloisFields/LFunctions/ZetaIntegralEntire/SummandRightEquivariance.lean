@@ -87,7 +87,6 @@ end ArtinGaloisProofs.ThetaIntegralHolomorphy
 
 namespace ArtinGaloisProofs.ThetaIntegralHolomorphy
 open ArtinGalois.Z ArtinGaloisProofs.StabilizerFiniteness
-set_option linter.unusedSectionVars false
 variable {K : Type} [Field K] [NumberField K] {N : ℕ} (X : Setup K N)
 
 lemma det_left (M : X.ι → X.Φ → Matrix (Fin N) (Fin N) ℂ) (G : X.Φ → Matrix (Fin N) (Fin N) ℂ) :
@@ -147,7 +146,6 @@ end ArtinGaloisProofs.ThetaIntegralHolomorphy
 
 namespace ArtinGaloisProofs.ThetaIntegralHolomorphy
 open ArtinGalois.Z ArtinGaloisProofs.StabilizerFiniteness
-set_option linter.unusedSectionVars false
 variable {K : Type} [Field K] [NumberField K] {N : ℕ} (X : Setup K N)
 
 abbrev κ : Type := Unit ⊕ Fin X.q' ⊕ X.ι ⊕ Fin X.q

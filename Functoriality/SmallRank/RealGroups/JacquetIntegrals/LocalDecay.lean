@@ -2,8 +2,6 @@ import Functoriality.SmallRank.RealGroups.JacquetIntegrals.HadamardInequality
 import ForMathlib.Compatibility.MemLp
 open Matrix MeasureTheory Finset
 open scoped Matrix.Norms.Operator NNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.Jac
 open SymplecticTransfer AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification LocalHarmonicAnalysis.Lr

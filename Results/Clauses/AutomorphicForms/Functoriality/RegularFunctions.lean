@@ -8,7 +8,6 @@ import Results.Clauses.AutomorphicForms.IsobaricReciprocity.SemisimpleDecomposit
 import Results.Clauses.AutomorphicForms.IsobaricReciprocity.GeometricDirectSum
 import Reciprocity.FontaineMazur.Comparison.DeRham.Examples
 
-set_option autoImplicit false
 
 open NumberField Matrix FontaineMazurTheory.Checks.DeRhamExamples
 

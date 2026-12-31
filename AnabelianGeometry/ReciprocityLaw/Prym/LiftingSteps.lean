@@ -2,7 +2,6 @@ import AnabelianGeometry.ReciprocityLaw.Prym.LiftingParts
 import AnabelianGeometry.ReciprocityLaw.Prym.Tails
 import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Part06.Statement
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Prym.Lifting

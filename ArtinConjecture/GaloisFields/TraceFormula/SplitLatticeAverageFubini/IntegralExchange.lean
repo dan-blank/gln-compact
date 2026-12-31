@@ -5,7 +5,6 @@ open MeasureTheory Matrix Filter
 open scoped ENNReal
 noncomputable section
 namespace ArtinGaloisProofs.SplitLatticeFubini
-set_option linter.unusedSectionVars false
 variable {x : LocalCorrespondence.LF} {m : ℕ} (D : LocalCorrespondence.Ms x)
 
 def wt (x : LocalCorrespondence.LF) (μ : Fin m → ℤ) : ℂ := ∏ i, (x.q : ℂ) ^ (((m : ℤ) - 1 - 2 * i.val) * μ i)

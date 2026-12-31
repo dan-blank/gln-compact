@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_MvPolynomial_exists_finset_sum_mul_eq_of_isHomogeneous_of_mem_span
 
-set_option autoImplicit false
 
 open MvPolynomial
 
@@ -58,10 +56,7 @@ theorem solution
       homogeneousComponent_mul_of_mem_right (a G) ((mem_homogeneousSubmodule (e G) G).mpr (he G (ht hG))) d]
 end S_MvPolynomial_exists_finset_sum_mul_eq_of_isHomogeneous_of_mem_span
 end FermatProofs
-end
-section
 
-set_option autoImplicit false
 
 theorem MvPolynomial.exists_finset_sum_mul_eq_of_isHomogeneous_of_mem_span
     {σ A : Type} [CommRing A] (J₀ : Set (MvPolynomial σ A))
@@ -71,4 +66,3 @@ theorem MvPolynomial.exists_finset_sum_mul_eq_of_isHomogeneous_of_mem_span
       ↑s ⊆ J₀ ∧
       (∀ G ∈ s, e G ≤ d ∧ G.IsHomogeneous (e G) ∧ (c G).IsHomogeneous (d - e G)) ∧
       F = ∑ G ∈ s, c G * G := by p2m_exact_reverting @_root_.FermatProofs.S_MvPolynomial_exists_finset_sum_mul_eq_of_isHomogeneous_of_mem_span.solution
-end

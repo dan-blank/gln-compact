@@ -3,7 +3,6 @@ import ArtinConjecture.SolubleLayers.LinearMethod.Purity.GluingLines.ConjugateLi
 import ArtinConjecture.SolubleLayers.LinearMethod.Purity.GluingLines.UniqueLift
 namespace ArtinSoluble.L.Purity₂.GluingLines
 open Matrix Lin
-set_option linter.unusedSectionVars false
 variable {k σ ι m n : Type} [Field k] [CharZero k] [IsAlgClosed k] [Fintype σ] [Fintype ι] [DecidableEq ι] [Fintype m] [DecidableEq m]
   [Fintype n] [DecidableEq n] {r : m → σ} {c : n → σ} {f ζ ζ' : Matrix m n k → (ι → k) → k}
 

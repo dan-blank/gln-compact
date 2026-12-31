@@ -3,13 +3,11 @@ import Functoriality.SmallRank.PadicHodgeTheory.PeriodRings.TiltNorm
 import Functoriality.SmallRank.PadicHodgeTheory.PeriodRings.AinfCompleteness
 import Functoriality.SmallRank.PadicHodgeTheory.PeriodRings.MaxToDeRham
 import Functoriality.SmallRank.PadicHodgeTheory.PeriodRings.DeRhamCoefficients
-section
 
 namespace PhiModuleTheory.C
 namespace PositiveSlopeEigenvectors₂
 open PadicHodge Ideal AnnulusPeriodRelation
 
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [Fact p.Prime] {C : Type} [CommRing C] [Algebra ℤ_[p] C]
   {F : Type} [NontriviallyNormedField F] {al : Fl p →+* F} {A : AnnulusRings p F} {w : C}
 
@@ -175,8 +173,6 @@ theorem tBrid (p : ℕ) [Fact p.Prime] (F : Type) [NontriviallyNormedField F] [I
   exact ⟨hm, e1, by rw [← he]; exact e2⟩
 
 end PhiModuleTheory.C
-end
-section
 
 namespace PhiModuleTheory.C
 namespace XiDivisibilityLimit
@@ -459,8 +455,6 @@ theorem lim_xi (y : ℕ → BdRPlus p) (h : ∀ κ, aD p (xi p) ^ κ ∣ y (κ +
 
 end XiDivisibilityLimit
 end PhiModuleTheory.C
-end
-section
 
 namespace PhiModuleTheory.C
 namespace DeRhamDigitTerms
@@ -551,8 +545,6 @@ theorem cmp_real (x r q : ℝ) (i n : ℕ) (e : ℤ) (hr : 0 < r) (hq : 0 < q)
 
 end DeRhamDigitTerms
 end PhiModuleTheory.C
-end
-section
 
 namespace PhiModuleTheory.C
 namespace DeRhamTermEstimate
@@ -700,8 +692,6 @@ theorem key [IsUltrametricDist F] (A : AnnulusRings p F) (al : Fl p →+* F) (j 
 
 end DeRhamTermEstimate
 end PhiModuleTheory.C
-end
-section
 
 namespace PhiModuleTheory.C
 namespace DeRhamLimitExtension
@@ -891,8 +881,6 @@ end
 
 end DeRhamLimitExtension
 end PhiModuleTheory.C
-end
-section
 
 namespace PhiModuleTheory.C
 namespace DeRhamEmbeddingExists
@@ -1010,4 +998,3 @@ theorem tIo (p : ℕ) [Fact p.Prime] (F : Type) [NontriviallyNormedField F] [IsU
   fun al A j hal hb => DeRhamEmbeddingExists.main A al j hal hb
 
 end PhiModuleTheory.C
-end

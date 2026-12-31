@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.AutomorphicForms.PeterssonProduct.HeckeAdjoint
 import ArtinConjecture.GaloisFields.AutomorphicForms.TransposeInverse.SatakeParameters
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField MeasureTheory Matrix
 open scoped Classical ComplexConjugate
 noncomputable section

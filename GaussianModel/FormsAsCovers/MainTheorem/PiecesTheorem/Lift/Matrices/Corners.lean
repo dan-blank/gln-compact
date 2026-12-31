@@ -3,7 +3,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.Matrices.Presentati
 import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.TestFunctionals.Cells.Charts
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 

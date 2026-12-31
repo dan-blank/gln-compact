@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.AdicCompletion.Noetherian
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.QuasicoherentPresheaves.Kernel
-section
 namespace FermatProofs.S_Ideal_exists_forall_pow_smul_top_inf_ker_le_pow_smul_ker_of_forall_ker_eq_pow_smul_top
 
-set_option autoImplicit false
 
 universe u v w
 
@@ -339,10 +337,8 @@ theorem solution
   AdicKernelArtinRees.main J G F γ hγs hγk φ hφk θ hθs hθc
 end S_Ideal_exists_forall_pow_smul_top_inf_ker_le_pow_smul_ker_of_forall_ker_eq_pow_smul_top
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u v w
 
@@ -360,10 +356,8 @@ theorem Ideal.exists_forall_pow_smul_top_inf_ker_le_pow_smul_ker_of_forall_ker_e
     ∃ c : ℕ, ∀ k n : ℕ, k + c ≤ n →
       (J ^ n • (⊤ : Submodule B (G n))) ⊓ LinearMap.ker (θ n) ≤ J ^ k • LinearMap.ker (θ n) := by p2m_exact_reverting @_root_.FermatProofs.S_Ideal_exists_forall_pow_smul_top_inf_ker_le_pow_smul_ker_of_forall_ker_eq_pow_smul_top.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_OModulePresheaf_exists_forall_range_eq_ker_of_forall_ker_eq_pow_smul_top
 
-set_option autoImplicit false
 
 universe u
 
@@ -1120,10 +1114,8 @@ theorem solution
   AdicSystemKernel.main I G F hGc hGq hFc hFq γ hγs hγk φ hφs hφk θ hθs hθc
 end S_AlgebraicGeometry_OModulePresheaf_exists_forall_range_eq_ker_of_forall_ker_eq_pow_smul_top
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory AlgebraicGeometry
 

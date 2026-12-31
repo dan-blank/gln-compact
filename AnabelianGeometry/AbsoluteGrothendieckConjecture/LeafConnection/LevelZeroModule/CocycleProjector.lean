@@ -2,7 +2,6 @@ import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.Tactic
 
-set_option autoImplicit false
 
 namespace AbsoluteGrothendieck.LeafAlmostInvariantDescent.LevelZeroModule
 open Matrix

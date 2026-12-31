@@ -6,7 +6,6 @@ section
 open scoped NumberField Topology Classical
 open IsDedekindDomain NumberField Filter
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.CompletionExtension₄
 variable {F L : Type} [Field F] [NumberField F] [Field L] [NumberField L] [Algebra F L]
@@ -58,7 +57,6 @@ section
 open scoped NumberField Topology Classical WithZeroTopology
 open IsDedekindDomain NumberField Filter Ideal
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.CompletionExtension₄
 variable {F L : Type} [Field F] [NumberField F] [Field L] [NumberField L] [Algebra F L]
@@ -137,7 +135,6 @@ section
 open scoped NumberField Topology Classical Pointwise
 open IsDedekindDomain NumberField Filter Ideal
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.CompletionExtension₄
 variable {F L : Type} [Field F] [NumberField F] [Field L] [NumberField L] [Algebra F L]
@@ -186,7 +183,6 @@ section
 open scoped NumberField Topology Classical
 open IsDedekindDomain NumberField Filter Ideal
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.CompletionExtension₄
 variable {F L : Type} [Field F] [NumberField F] [Field L] [NumberField L] [Algebra F L]
@@ -247,7 +243,6 @@ section
 open scoped NumberField Topology Classical
 open IsDedekindDomain NumberField Filter Ideal
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.CompletionExtension₄
 variable {F L : Type} [Field F] [NumberField F] [Field L] [NumberField L] [Algebra F L] [IsGalois F L]
@@ -328,7 +323,6 @@ section
 open scoped NumberField Topology Classical
 open IsDedekindDomain NumberField Filter Ideal
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.CompletionExtension₄
 variable {F L : Type} [Field F] [NumberField F] [Field L] [NumberField L] [Algebra F L]
@@ -414,7 +408,6 @@ section
 open scoped NumberField Topology Classical WithZeroTopology
 open IsDedekindDomain NumberField Filter Ideal
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.CompletionExtension₄
 variable {F L : Type} [Field F] [NumberField F] [Field L] [NumberField L] [Algebra F L]
@@ -465,7 +458,6 @@ section
 open scoped NumberField Topology Classical
 open IsDedekindDomain NumberField Filter Ideal
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.CompletionExtension₄
 variable {F L : Type} [Field F] [NumberField F] [Field L] [NumberField L] [Algebra F L]
@@ -568,7 +560,6 @@ end
 section
 open scoped NumberField Topology Classical
 open NumberField NumberField.InfinitePlace
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.CompletionExtension₄
 variable {F L : Type} [Field F] [NumberField F] [Field L] [NumberField L] [Algebra F L]
@@ -627,7 +618,6 @@ end
 section
 open scoped NumberField Topology Classical ComplexConjugate
 open NumberField NumberField.InfinitePlace
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.CompletionExtension₄
 def IsIdOrConj (f : ℂ →+* ℂ) : Prop := f = RingHom.id ℂ ∨ f = starRingEnd ℂ
@@ -719,7 +709,6 @@ section
 open scoped NumberField Topology Classical
 open IsDedekindDomain NumberField
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.CompletionExtension₄
 def glE {A B : Type} [CommRing A] [CommRing B] [TopologicalSpace A] [TopologicalSpace B] (n : ℕ) (ρ : A ≃+* B)
@@ -778,7 +767,6 @@ open scoped NumberField Topology Classical
 open IsDedekindDomain NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (GLv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.CompletionExtension₄
 variable {F : Type} [Field F] [NumberField F] {n : ℕ}
@@ -834,7 +822,6 @@ open scoped NumberField Topology Classical
 open IsDedekindDomain NumberField NumberField.InfinitePlace
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (GLv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.CompletionExtension₄
 variable {F L : Type} [Field F] [NumberField F] [Field L] [NumberField L] [Algebra F L] [IsGalois F L]
@@ -883,7 +870,6 @@ open scoped NumberField Topology Classical
 open IsDedekindDomain NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (GLv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.CompletionExtension₄
 variable {F L : Type} [Field F] [NumberField F] [Field L] [NumberField L] [Algebra F L] [IsGalois F L]
@@ -975,7 +961,6 @@ open scoped NumberField Topology Classical
 open IsDedekindDomain NumberField Filter
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (GLv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.CompletionExtension₄
 theorem mem_trivialAt_iff_component_eq_one {K : Type} [Field K] [NumberField K] {n : ℕ} {S : Finset (Pl K)} {g : GF K n} :
@@ -1013,7 +998,6 @@ open scoped NumberField Topology Classical
 open IsDedekindDomain NumberField Filter
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (GLv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.CompletionExtension₄
 variable {F L : Type} [Field F] [NumberField F] [Field L] [NumberField L] [Algebra F L]
@@ -1057,7 +1041,6 @@ open scoped NumberField Topology Classical
 open IsDedekindDomain NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (GLv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.CompletionExtension₄
 variable {F L : Type} [Field F] [NumberField F] [Field L] [NumberField L] [Algebra F L] [IsGalois F L]
@@ -1095,7 +1078,6 @@ open scoped NumberField Topology Classical
 open IsDedekindDomain NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (GLv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.CompletionExtension₄
 variable {F L : Type} [Field F] [NumberField F] [Field L] [NumberField L] [Algebra F L] [IsGalois F L]
@@ -1162,7 +1144,6 @@ open scoped NumberField Topology Classical
 open IsDedekindDomain NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (GLv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.CompletionExtension₄
 variable {F L : Type} [Field F] [NumberField F] [Field L] [NumberField L] [Algebra F L] [IsGalois F L]
@@ -1208,7 +1189,6 @@ section
 open scoped NumberField Topology Classical
 open IsDedekindDomain NumberField
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula
 theorem lf : AdelicGroupProperties → LF := by

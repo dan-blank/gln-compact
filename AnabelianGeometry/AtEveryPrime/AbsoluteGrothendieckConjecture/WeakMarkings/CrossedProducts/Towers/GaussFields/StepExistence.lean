@@ -2,7 +2,6 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProd
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.GaussFields.AlgebraicForms
 
 
-section
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.W72
 open AbsoluteGrothendieck.WeakMarkings.U.L0
@@ -13,4 +12,3 @@ theorem stepsExist_of_embeddings_of_transports_atEveryPrime (hE : GaussFieldData
 
 end AbsoluteGrothendieck.WeakMarkings.U.W72
 
-end

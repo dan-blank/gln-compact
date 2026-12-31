@@ -4,8 +4,6 @@ import Functoriality.SmallRank.Adeles.AdelicGroups.StrongApproximation
 import Functoriality.SmallRank.Adeles.AdelicGroups.IwasawaDecomposition
 import Functoriality.SmallRank.LFunctions.LocalFactors.LaurentEntire
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace SymplecticTransfer
 open AdelicSymplecticBasics

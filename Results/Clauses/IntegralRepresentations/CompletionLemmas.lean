@@ -1,6 +1,5 @@
 import Results.Clauses.IntegralRepresentations.FunctionalEquationStatements
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.IntegralRep.CompletionLemmas

@@ -1,7 +1,6 @@
 import ZilberPink.SiegelEffective.ThetaAsymptotics.PointwiseCalculus
 import ZilberPink.Siegel.AxSchanuel.ThetaModel.ExponentialSums
 
-set_option autoImplicit false
 noncomputable section
 namespace SiegelEffective.E
 open SiegelZilberPink Matrix Complex Filter Topology SiegelEffective.P Finset

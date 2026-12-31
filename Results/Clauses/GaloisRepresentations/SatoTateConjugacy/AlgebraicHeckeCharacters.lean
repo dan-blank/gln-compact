@@ -3,7 +3,6 @@ import Results.Clauses.GaloisRepresentations.SatoTateConjugacy.InfinityTypeExten
 import Reciprocity.AllWeights.GaloisRepresentations.AutomorphicToGalois.InfinitesimalCharacter
 import Reciprocity.AllWeights.AutomorphicForms.GaloisConjugates.Main
 
-set_option autoImplicit false
 
 noncomputable section
 

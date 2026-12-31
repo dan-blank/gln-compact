@@ -6,7 +6,6 @@ import Reciprocity.AllWeights.EtaleCohomology.DelignePurity.SpectralMapping
 import Functoriality.SmallRank.NumberFields.PlacesInExtensions.ResidueDegrees
 import Reciprocity.FontaineMazur.DeRham.Purity.FrobeniusPolynomials
 
-set_option autoImplicit false
 
 open NumberField IsDedekindDomain Matrix Filter
 open scoped Pointwise

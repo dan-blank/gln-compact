@@ -9,8 +9,6 @@ open AutomorphicCohomology (GfN standardParabolic)
 open ArtinGalois.ArchimedeanStandardDatum (A0 GiN GeneralLinearDatum₂)
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open scoped ArtinGalois.ArchimedeanStandardDatum
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArtinGaloisProofs.cohn
 attribute [local instance] ArtinGalois.ArchimedeanStandardDatum.loI

@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.AutomorphicForms.DistributionalDerivative.OneParameterSubgroups
 import ArtinConjecture.GaloisFields.AutomorphicForms.DistributionalDerivative.Assembly
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField Complex Topology MeasureTheory Metric
 open scoped Classical
 noncomputable section

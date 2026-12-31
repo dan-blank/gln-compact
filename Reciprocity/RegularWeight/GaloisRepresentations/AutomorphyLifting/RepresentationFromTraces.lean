@@ -477,13 +477,11 @@ theorem gamId : FramedDeformation.PseudoRepStatements.T.GamId := by
 
 end FramedDeformation.AdjugateGramIdentity
 end
-section
 
 theorem FramedDeformation.PseudoRepStatements.adjOne_holds : FramedDeformation.PseudoRepStatements.T.AdjOne := FramedDeformation.AdjugateRankOne.adjOne
 
 theorem FramedDeformation.PseudoRepStatements.gamId_holds : FramedDeformation.PseudoRepStatements.T.GamId := FramedDeformation.AdjugateGramIdentity.gamId
 
-end
 section
 
 open Polynomial
@@ -677,7 +675,6 @@ theorem hankelScaledCharpolyCoeff_trace_eq_dsc_mul (B : Matrix (Fin m) (Fin m) K
 end FramedDeformation.HankelCayleyHamiltonProof
 end
 end
-section
 
 theorem FramedDeformation.PseudoRepStatements.adjExp_holds : FramedDeformation.PseudoRepStatements.T.AdjExp := by
   intro K _ m B t
@@ -687,7 +684,6 @@ theorem FramedDeformation.PseudoRepStatements.hankelCayleyHamilton_holds : Frame
   intro K _ m B i
   exact FramedDeformation.HankelCayleyHamiltonProof.hankelScaledCharpolyCoeff_trace_eq_dsc_mul B i
 
-end
 section
 
 open scoped Matrix Classical
@@ -1214,12 +1210,9 @@ theorem setup_main : T.Setup := by
 end FramedDeformation.PseudoRepSetup
 end
 end
-section
 
 theorem FramedDeformation.PseudoRepStatements.setup_holds : FramedDeformation.PseudoRepStatements.T.Setup := FramedDeformation.PseudoRepSetup.setup_main
 
-end
-section
 
 namespace FramedDeformation.RepresentationFromTracesOfSetup
 
@@ -1233,4 +1226,3 @@ end FramedDeformation.RepresentationFromTracesOfSetup
 
 theorem FramedDeformation.DefiniteSystemTruncation.representationFromTraces_holds : FramedDeformation.DefiniteSystemTruncation.T.RepresentationFromTraces := FramedDeformation.RepresentationFromTracesOfSetup.representationFromTraces_of_setup FramedDeformation.PseudoRepStatements.setup_holds
 
-end

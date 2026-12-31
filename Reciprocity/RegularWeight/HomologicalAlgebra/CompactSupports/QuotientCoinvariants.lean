@@ -5,7 +5,6 @@ import Functoriality.SmallRank.Topology.AlexanderSpanier.InvariantCutoffs
 import Functoriality.SmallRank.Topology.AlexanderSpanier.EquivariantSection
 section
 open CategoryTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.CompactSupportCoinvariants
 open ArithmeticGroupCohomology.Top (AlexanderSpanierCochain₂ IsFibrewiseOpen Cpc sat Nice IsSec Small IsBox StarHull)
@@ -131,7 +130,6 @@ end
 end
 section
 open Topology Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.CompactSupportCoinvariants
 open ArithmeticGroupCohomology.Top (AlexanderSpanierCochain₂ IsFibrewiseOpen Cpc sat Nice IsSec Small IsBox StarHull)
@@ -315,7 +313,6 @@ end
 end
 section
 open Topology Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.CompactSupportCoinvariants
 open ArithmeticGroupCohomology.Top (AlexanderSpanierCochain₂ IsFibrewiseOpen Cpc sat Nice IsSec Small IsBox StarHull)
@@ -466,7 +463,6 @@ end
 end
 section
 open Topology Filter CategoryTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.CompactSupportCoinvariants
 open ArithmeticGroupCohomology.Top (AlexanderSpanierCochain₂ IsFibrewiseOpen Cpc sat Nice IsSec Small IsBox StarHull)
@@ -602,7 +598,6 @@ end
 end
 section
 open Topology Filter CategoryTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.CompactSupportCoinvariants
 open ArithmeticGroupCohomology.Top (AlexanderSpanierCochain₂ IsFibrewiseOpen Cpc sat Nice IsSec Small IsBox StarHull)
@@ -729,7 +724,6 @@ end
 end
 section
 open Topology Filter CategoryTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.CompactSupportCoinvariants
 open ArithmeticGroupCohomology.Top (AlexanderSpanierCochain₂ IsFibrewiseOpen Cpc sat Nice IsSec Small IsBox StarHull)
@@ -876,7 +870,6 @@ end
 end
 section
 open Topology Filter CategoryTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.CompactSupportCoinvariants
 open ArithmeticGroupCohomology.Top (AlexanderSpanierCochain₂ IsFibrewiseOpen Cpc sat Nice IsSec Small IsBox StarHull)
@@ -1032,7 +1025,6 @@ end
 end
 section
 open Topology Filter CategoryTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.CompactSupportCoinvariants
 open ArithmeticGroupCohomology.Top (AlexanderSpanierCochain₂ IsFibrewiseOpen Cpc sat Nice IsSec Small IsBox StarHull)
@@ -1196,7 +1188,6 @@ end
 end
 section
 open Topology Filter CategoryTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.CompactSupportCoinvariants
 open ArithmeticGroupCohomology.Top (AlexanderSpanierCochain₂ IsFibrewiseOpen Cpc sat Nice IsSec Small IsBox StarHull)
@@ -1361,7 +1352,6 @@ end
 end
 section
 open Topology Filter CategoryTheory groupHomology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.CompactSupportCoinvariants
 open ArithmeticGroupCohomology.Top (AlexanderSpanierCochain₂ IsFibrewiseOpen Cpc sat Nice IsSec Small IsBox StarHull)
@@ -1534,7 +1524,6 @@ section
 open Topology Filter
 open ArithmeticGroupCohomology.Top (AlexanderSpanierCochain₂)
 open scoped Classical Pointwise
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.LineCountFiltration
 open IntegralDuality.Top
@@ -1624,7 +1613,6 @@ section
 open Topology Filter
 open ArithmeticGroupCohomology.Top (AlexanderSpanierCochain₂)
 open scoped Classical Pointwise
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.FiltrationGluing
 open IntegralDuality.Top IntegralDuality.LineCountFiltration
@@ -1734,7 +1722,6 @@ section
 open Topology Filter
 open ArithmeticGroupCohomology.Top (AlexanderSpanierCochain₂ IsSec)
 open scoped Classical Pointwise
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.PrismHomotopyBase
 open IntegralDuality.Top IntegralDuality.LineCountFiltration
@@ -1886,7 +1873,6 @@ section
 open Topology Filter
 open ArithmeticGroupCohomology.Top (AlexanderSpanierCochain₂ IsSec StarHull)
 open scoped Classical Pointwise
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.RelativeExactnessInduction
 open IntegralDuality.Top IntegralDuality.LineCountFiltration IntegralDuality.FiltrationGluing IntegralDuality.PrismHomotopyBase
@@ -2047,7 +2033,6 @@ theorem main (hAl : Alg) (hAc : Acyc) (hE : Eqv) (hε : 0 < ε) (hε1 : ε ≤ 1
 end IntegralDuality.RelativeExactnessInduction
 end
 end
-section
 noncomputable section
 namespace IntegralDuality.Top
 
@@ -2056,5 +2041,4 @@ theorem nvA_of_alg_of_acyc_of_eqv (hAl : Alg) (hA : Acyc) (hE : Eqv) : NvA := by
   exact IntegralDuality.RelativeExactnessInduction.main X ρ ε hAl hA hE hε hε1
 
 end IntegralDuality.Top
-end
 end

@@ -1,6 +1,5 @@
 import AnabelianGeometry.ReciprocityLaw.Jacobians.Defs
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Jacobians

@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.EveryField.Automorphy.CohomologyCompariso
 import ArtinConjecture.AllFieldsProofs.EveryField.Automorphy.ArithmeticHypotheses.Statements
 import ArtinConjecture.GaloisFields.Assembly.BaseChange.ParametersAllPlaces
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 namespace ArtinAllFieldsProofs.EfAuto.CohomologyComparison

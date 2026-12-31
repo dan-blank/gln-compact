@@ -6,8 +6,6 @@ open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open SymplecticTransfer hiding IndS dualP
 open SymplecticTransfer.LB LocalHarmonicAnalysis.Jac AutomorphicRepresentationsGL
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace FramedDeformation.ParahoricProPRadical
 variable {F : Type} [Field F] [NumberField F] {v : Pl F} {ι : Type} [Fintype ι] [DecidableEq ι] {μ : ι → ℤ}
@@ -84,8 +82,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open SymplecticTransfer hiding IndS dualP
 open SymplecticTransfer.LB LocalHarmonicAnalysis.Jac AutomorphicRepresentationsGL
 open FramedDeformation.ParahoricProPRadical (PP mem_proPRadical isCompact_proPRadical₂ conj_mem_proPRadical₃ proPRadical_le_integralGL)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace FramedDeformation.RadicalFixedVectorTranslation
 variable {F : Type} [Field F] [NumberField F] {v : Pl F} {ι : Type} [Fintype ι] [DecidableEq ι] {μ : ι → ℤ}
@@ -143,8 +139,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open SymplecticTransfer hiding IndS dualP
 open SymplecticTransfer.LB LocalHarmonicAnalysis.Jac AutomorphicRepresentationsGL
 open FramedDeformation.ParahoricProPRadical (PP mem_proPRadical isCompact_proPRadical₂ conj_mem_proPRadical₃ proPRadical_le_integralGL)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace FramedDeformation.RadicalCosetMatrices
 variable {F : Type} [Field F] [NumberField F] {v : Pl F} {ι : Type} [Fintype ι] [DecidableEq ι] {μ : ι → ℤ}
@@ -224,8 +218,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open SymplecticTransfer hiding IndS dualP
 open SymplecticTransfer.LB LocalHarmonicAnalysis.Jac AutomorphicRepresentationsGL
 open FramedDeformation.ParahoricProPRadical (PP mem_proPRadical isCompact_proPRadical₂ conj_mem_proPRadical₃ proPRadical_le_integralGL)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace FramedDeformation.RadicalDecomposition
 variable {F : Type} [Field F] [NumberField F] {v : Pl F} {ι : Type} [Fintype ι] [DecidableEq ι] {μ : ι → ℤ}
@@ -290,8 +282,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open SymplecticTransfer hiding IndS dualP
 open SymplecticTransfer.LB LocalHarmonicAnalysis.Jac AutomorphicRepresentationsGL
 open FramedDeformation.ParahoricProPRadical (PP mem_proPRadical isCompact_proPRadical₂ conj_mem_proPRadical₃ proPRadical_le_integralGL)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace FramedDeformation.RadicalWeightMoves
 variable {F : Type} [Field F] [NumberField F] {v : Pl F} {ι : Type} [Fintype ι] [DecidableEq ι] {μ : ι → ℤ}
@@ -356,8 +346,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open SymplecticTransfer hiding IndS dualP
 open SymplecticTransfer.LB LocalHarmonicAnalysis.Jac AutomorphicRepresentationsGL
 open FramedDeformation.ParahoricProPRadical (PP mem_proPRadical isCompact_proPRadical₂ conj_mem_proPRadical₃ proPRadical_le_integralGL)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace FramedDeformation.RadicalJacquetInjectivity
 variable {F : Type} [Field F] [NumberField F] {v : Pl F} {ι : Type} [Fintype ι] [DecidableEq ι] {μ : ι → ℤ}
@@ -449,8 +437,6 @@ open SymplecticTransfer hiding IndS dualP
 open SymplecticTransfer.LB LocalHarmonicAnalysis.Jac AutomorphicRepresentationsGL
 open AutomorphicRepresentationsGL.Lc PiTensorProduct
 open FramedDeformation.ParahoricProPRadical (PP mem_proPRadical isCompact_proPRadical₂ conj_mem_proPRadical₃ proPRadical_le_integralGL)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace FramedDeformation.RadicalLeviFactorization
 variable {F : Type} [Field F] [NumberField F] {v : Pl F} {n : ℕ} {ι : Type} [Fintype ι] [DecidableEq ι] {μ : ι → ℤ}
@@ -522,8 +508,6 @@ open SymplecticTransfer hiding IndS dualP
 open SymplecticTransfer.LB LocalHarmonicAnalysis.Jac AutomorphicRepresentationsGL
 open AutomorphicRepresentationsGL.Lc PiTensorProduct
 open FramedDeformation.ParahoricProPRadical (PP mem_proPRadical isCompact_proPRadical₂ conj_mem_proPRadical₃ proPRadical_le_integralGL)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace FramedDeformation.RadicalMackeyTheory
 variable {F : Type} [Field F] [NumberField F] {v : Pl F} {n : ℕ}
@@ -563,8 +547,6 @@ open SymplecticTransfer.LB AutomorphicRepresentationsGL AutomorphicRepresentatio
 open WeilDeligneTheory (Pt GoodPsi)
 open LocalHarmonicAnalysis.LinkedSegments (Cl cl supp Cu dm cl_eq dm_class_eq_card Dat ClassEmbedsInProduct)
 open FramedDeformation.ParahoricProPRadical (PP)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace FramedDeformation.RadicalFixedCuspidal

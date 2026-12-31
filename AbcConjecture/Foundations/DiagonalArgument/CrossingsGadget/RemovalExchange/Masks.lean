@@ -11,7 +11,6 @@ open W (F)
 open Comp (Lit)
 open Fintype (card)
 noncomputable section
-set_option linter.unusedSectionVars false
 variable [Val] {R J K M A ι Λ : Type} {D i w s : ℕ}
 
 lemma ind_one_iff {p : Prop} : (ind p : F) = 1 ↔ p := by by_cases q : p <;> simp [q]

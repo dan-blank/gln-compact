@@ -5,8 +5,6 @@ import ArtinConjecture.SolubleLayers.Algebra.IwasawaAlgebra.Kernel
 import ArtinConjecture.SolubleLayers.Algebra.IwasawaAlgebra.ZpModules
 import ArtinConjecture.SolubleLayers.Algebra.IwasawaAlgebra.UniversalProperty
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 open ArtinGalois.Fam
 open DworkFamily.St (Ql)
 open scoped Classical

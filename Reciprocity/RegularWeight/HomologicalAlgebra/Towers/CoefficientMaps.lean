@@ -210,7 +210,6 @@ theorem KernelTowerIsomorphism.kerIso : KernelTowerReindexing.T.KerIso := by
 end Classicality
 end
 end
-section
 
 namespace Classicality
 
@@ -219,7 +218,6 @@ theorem towerLongExactSequence_holds : Classicality.T.TowerLongExactSequence :=
 
 end Classicality
 
-end
 section
 
 open ChangeOfWeight Filter
@@ -305,7 +303,6 @@ end IteratedConeSwap
 end Classicality
 end
 end
-section
 
 namespace Classicality
 theorem varH_holds : Classicality.T.PowerSeriesConeNonvanishing := VariableChangeKernelCokernel.powerSeriesConeNonvanishing_of_limit PowerSeriesLimitStructure.lim
@@ -314,7 +311,6 @@ theorem conesCommute_holds : Classicality.T.ConesCommute := fun _ _ U =>
   ⟨fun T θ θ' j => IteratedConeSwap.swap U T θ θ' j, fun _ _ _ _ θ hθ ⟨P⟩ => ⟨ConePowerSeriesStructure.conePow P θ hθ⟩⟩
 end Classicality
 
-end
 section
 
 open ChangeOfWeight Filter

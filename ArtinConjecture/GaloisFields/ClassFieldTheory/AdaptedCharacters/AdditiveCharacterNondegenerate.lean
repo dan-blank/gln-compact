@@ -60,7 +60,6 @@ open WeilDeligneTheory.F
 
 section transport
 variable {K L : Type} [Field K] [NumberField K] [Field L] [NumberField L]
-set_option linter.unusedSectionVars false
 
 def placeUnderRingEquiv (c : K ≃+* L) (u : HeightOneSpectrum (𝓞 L)) : HeightOneSpectrum (𝓞 K) where
   asIdeal := u.asIdeal.comap (RingOfIntegers.mapRingHom c.toRingHom)

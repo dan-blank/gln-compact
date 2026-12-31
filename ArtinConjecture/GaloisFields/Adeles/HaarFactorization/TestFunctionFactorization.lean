@@ -3,8 +3,6 @@ import ArtinConjecture.GaloisFields.TraceFormula.HybridData.SobolevBound
 import ArtinConjecture.GaloisFields.AutomorphicForms.ThetaConvergence.ArchimedeanDecay
 import ArtinConjecture.GaloisFields.LFunctions.SatakePowerSums.ConjugatePlaces
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open NumberField MeasureTheory IsDedekindDomain
 open scoped Classical
 noncomputable section

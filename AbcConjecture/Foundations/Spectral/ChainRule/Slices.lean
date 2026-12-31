@@ -8,7 +8,6 @@ open Finset
 
 namespace AbcFoundations.Chain
 
-set_option linter.unusedSectionVars false
 
 variable {V : Type} {X : V → Type} [Fintype V] [DecidableEq V] [∀ v, Fintype (X v)]
   {M : Type} [Fintype M] [DecidableEq M] {P : Type} (F : PFun P)

@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Moduli.TowerComponents.CuspForms
 import AnabelianGeometry.TeichmullerForms.Moduli.TowerComponents.Tower
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Moduli

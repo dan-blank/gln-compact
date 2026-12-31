@@ -5,7 +5,6 @@ noncomputable section
 namespace FormsAsCovers.Language.Thick
 open CategoryTheory Limits RamanujanBound Filter Topology
 open FormsAsCovers.Shear.Good (Short)
-set_option linter.unusedSectionVars false
 
 section
 variable {C : Type*} [Category C] [Abelian C] [SemiLength C] {W X Y Z : C}

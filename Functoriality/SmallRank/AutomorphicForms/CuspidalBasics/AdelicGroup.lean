@@ -3,7 +3,6 @@ import Functoriality.SmallRank.AutomorphicForms.CuspidalBasics.GroupIsomorphismT
 import Functoriality.SmallRank.AutomorphicForms.ConstantTerms.FiniteDifferences
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicRepresentationsGL
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -202,7 +201,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology WithZero
 open scoped WithZeroTopology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicRepresentationsGL
 open AdelicSymplecticBasics (Pl Fv toV)

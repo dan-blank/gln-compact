@@ -1,7 +1,6 @@
 import Reciprocity.RegularWeight.EtaleCohomology.UnitaryVanishing.GroupCohomologyStatement
 import Reciprocity.RegularWeight.EtaleCohomology.UnitaryVanishing.GeometricData02
 import Functoriality.SmallRank.Statements.VanishingBelowMiddleDegree.Statement
-set_option linter.unusedSectionVars false
 open NumberField
 open AdelicSymplecticBasics (Pl Fv)
 noncomputable section

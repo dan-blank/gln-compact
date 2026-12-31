@@ -1,7 +1,6 @@
 import AnabelianGeometry.SectionConjecture.Hurwitz.CanonicalDivisors
 import AnabelianGeometry.SectionConjecture.Hurwitz.Local
 
-set_option autoImplicit false
 
 noncomputable section
 namespace SectionsAndComplements.FunctionField₂

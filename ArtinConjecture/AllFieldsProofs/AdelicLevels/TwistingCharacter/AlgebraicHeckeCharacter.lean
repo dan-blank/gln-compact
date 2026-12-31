@@ -5,12 +5,10 @@ import ArtinConjecture.AllFieldsProofs.AdelicLevels.TwistingCharacter.ConjugateS
 import ArtinConjecture.AllFieldsProofs.AdelicLevels.TwistingCharacter.DeterminantWeight
 import ArtinConjecture.AllFieldsProofs.AdelicLevels.TwistingCharacter.WeightDivisibility
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.DeterminantTwistingCharacter.AlgebraicHeckeCharacterData
 open ArtinSoluble ArtinSoluble.L NumberField ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.EveryFieldAutomorphy ArtinAllFieldsProofs.EligibleFormCount
 open C.Zeta (emb grp)
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [Fact p.Prime] {C : Const p} {k : DworkFamily.St.Fld} [NumberField k] [IsCMField k] {w : ℕ}
   {ι : PadicAlgCl p ≃+* ℂ} {f : RamanujanSelberg.Form k} {r : DworkFamily.St.Rep p C.N}
 

@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.EveryField.Torus.FreeQuotient
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 set_option synthInstance.maxHeartbeats 400000
 set_option maxHeartbeats 400000

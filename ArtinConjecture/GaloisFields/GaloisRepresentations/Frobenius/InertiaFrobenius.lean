@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.Statements.KTypes.FrobeniusReciprocity02
 import Reciprocity.RegularWeight.RealGroups.ComplexPlace.MatrixCoefficients
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open Matrix Complex Module
 open scoped Kronecker Matrix.Norms.Operator
 noncomputable section

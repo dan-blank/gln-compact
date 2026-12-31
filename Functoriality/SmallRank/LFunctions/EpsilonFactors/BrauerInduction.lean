@@ -3,7 +3,6 @@ import Functoriality.SmallRank.AutomorphicForms.SymmetricPowerDeduction.Paramete
 section
 open scoped Classical Matrix
 open Finset CharactersWithLocalConditions AutomorphyLiftingStatement MeasureTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeilDeligneTheory.E
 variable {x y : Pt}
@@ -129,7 +128,6 @@ section
 open scoped Classical Matrix
 open Finset hiding sup
 open CharactersWithLocalConditions AutomorphyLiftingStatement MeasureTheory SymmetricPowerDeduction.Loc
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeilDeligneTheory.E
 variable {x y : Pt} {s : G}

@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.HeckeAlgebras.SphericalRepresentations.ShintaniFormula
 import Mathlib.RingTheory.Polynomial.IsIntegral
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology Finset Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalHarmonicAnalysis.Sph
 open SymplecticTransfer SymplecticTransfer.G1 AdelicSymplecticBasics WhittakerFunctionals LocalHarmonicAnalysis.GelfandKazhdan

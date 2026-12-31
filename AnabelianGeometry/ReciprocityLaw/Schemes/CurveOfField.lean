@@ -1,7 +1,6 @@
 import AnabelianGeometry.ReciprocityLaw.Schemes.Defs
 import AnabelianGeometry.ReciprocityLaw.Schemes.ModelComplete
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Schemes
 open CategoryTheory AlgebraicGeometry Model

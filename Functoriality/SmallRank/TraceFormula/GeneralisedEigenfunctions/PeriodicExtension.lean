@@ -4,8 +4,6 @@ import Mathlib.MeasureTheory.Integral.Prod
 section
 open MeasureTheory Filter Topology Set
 open scoped Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace S
@@ -59,8 +57,6 @@ end
 section
 open MeasureTheory Filter Topology Set
 open scoped ENNReal Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace S
@@ -106,8 +102,6 @@ end
 section
 open MeasureTheory Filter Topology Set
 open scoped ENNReal NNReal Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace S
@@ -229,8 +223,6 @@ end
 section
 open MeasureTheory Filter Topology Set
 open scoped ENNReal NNReal Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace S
@@ -311,8 +303,6 @@ end
 section
 open MeasureTheory Filter Topology Set
 open scoped ENNReal NNReal Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace S

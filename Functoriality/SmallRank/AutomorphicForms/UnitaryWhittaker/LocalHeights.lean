@@ -11,8 +11,6 @@ import Functoriality.SmallRank.AutomorphicForms.FlathNumberField.KFiniteVectors
 import Functoriality.SmallRank.AutomorphicForms.WhittakerFunctions.Factorisation
 section
 open NumberField Matrix Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker
 open SymplecticTransfer UnitaryLift
@@ -36,8 +34,6 @@ end
 end
 section
 open NumberField Matrix Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker
 open SymplecticTransfer UnitaryLift
@@ -123,8 +119,6 @@ end
 end
 section
 open NumberField Matrix Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker
 open SymplecticTransfer UnitaryLift
@@ -190,8 +184,6 @@ end
 section
 open NumberField Matrix Filter Topology MeasureTheory
 open scoped ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker
 open SymplecticTransfer UnitaryLift
@@ -301,8 +293,6 @@ end
 end
 section
 open NumberField Matrix Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker
 open SymplecticTransfer UnitaryLift
@@ -341,8 +331,6 @@ end
 end
 section
 open NumberField Matrix Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker
 open SymplecticTransfer UnitaryLift
@@ -453,8 +441,6 @@ end
 end
 section
 open NumberField Matrix Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker
 open SymplecticTransfer UnitaryLift
@@ -539,8 +525,6 @@ end
 end
 section
 open NumberField Matrix Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker
 open SymplecticTransfer UnitaryLift
@@ -650,8 +634,6 @@ end
 end
 section
 open NumberField Matrix Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker
 open SymplecticTransfer UnitaryLift
@@ -749,8 +731,6 @@ end
 end
 section
 open NumberField Matrix Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker
 open SymplecticTransfer UnitaryLift
@@ -875,8 +855,6 @@ end
 end
 section
 open NumberField Matrix Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker
 open SymplecticTransfer UnitaryLift
@@ -916,8 +894,6 @@ end
 end
 section
 open NumberField Matrix Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker
 open SymplecticTransfer UnitaryLift
@@ -996,8 +972,6 @@ end
 section
 open NumberField Matrix Filter Topology
 open scoped Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker
 open SymplecticTransfer UnitaryLift
@@ -1090,8 +1064,6 @@ end
 end
 section
 open NumberField Matrix Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker
 open SymplecticTransfer UnitaryLift
@@ -1148,8 +1120,6 @@ end
 end
 section
 open NumberField Matrix Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker
 open SymplecticTransfer UnitaryLift
@@ -1208,8 +1178,6 @@ end
 end
 section
 open NumberField Matrix Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker
 open SymplecticTransfer UnitaryLift
@@ -1292,8 +1260,6 @@ end
 end
 section
 open NumberField Matrix Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker
 open SymplecticTransfer UnitaryLift
@@ -1365,8 +1331,6 @@ end
 end
 section
 open NumberField Matrix Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker
 open SymplecticTransfer UnitaryLift
@@ -1451,8 +1415,6 @@ end
 end
 section
 open NumberField Matrix Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker
 open SymplecticTransfer UnitaryLift
@@ -1496,8 +1458,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped ComplexConjugate InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.GlobalInducedSections.F
 open SymplecticTransfer LocalHarmonicAnalysis LocalHarmonicAnalysis.StrongMultiplicityOne₂ EisensteinContinuation.N
@@ -1631,8 +1591,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped ComplexConjugate InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.GlobalInducedSections.F
 open SymplecticTransfer LocalHarmonicAnalysis LocalHarmonicAnalysis.StrongMultiplicityOne₂

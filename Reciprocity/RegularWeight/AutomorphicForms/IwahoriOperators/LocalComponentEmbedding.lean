@@ -566,7 +566,6 @@ end FramedDeformation.LevelAwayFromPlace
 
 end
 end
-section
 
 noncomputable section
 namespace FramedDeformation.GeneratedOperatorAlgebra
@@ -699,8 +698,6 @@ theorem compose (ρ : Representation ℂ H Y) (A : H → Module.End F M) (N : Su
 
 end FramedDeformation.GeneratedOperatorAlgebra
 end
-end
-section
 
 noncomputable section
 namespace FramedDeformation.SemilinearEquivariantEmbedding
@@ -789,14 +786,11 @@ theorem _root_.FramedDeformation.LevelAwayFromPlace.stableSubspaceContainsEmbedd
 end FramedDeformation.SemilinearEquivariantEmbedding
 
 end
-end
-section
 
 theorem FramedDeformation.IwahoriPlaceInputs.iwahoriJointEigenformExists_holds : FramedDeformation.IwahoriPlaceInputs.T.IwahoriJointEigenformExists :=
   FramedDeformation.IwahoriSeedAssembly.iwahoriJointEigenformExists_of_embedding (FramedDeformation.LocalEmbeddingAssembly.emb_asm FramedDeformation.FormSubspaceEmbedding.awayLevelSubspaceNonzeroStable_holds FramedDeformation.LevelAwayFromPlace.stableSubspaceContainsEmbedding_holds)
     FramedDeformation.LevelDecomposition.dec_holds FramedDeformation.LevelAwayFromPlace.hecke_statement_holds
 
-end
 section
 
 open scoped Matrix Classical NumberField TensorProduct Pointwise

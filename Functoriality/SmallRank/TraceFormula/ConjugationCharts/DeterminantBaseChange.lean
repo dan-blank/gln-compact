@@ -3,7 +3,6 @@ import Mathlib
 section
 open scoped TensorProduct
 open Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.ConjugationCharts
 section good
@@ -193,7 +192,6 @@ end
 section
 open Matrix Polynomial
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.EllipticCentraliserCocompact
 open SimpleTraceFormula.SupercuspidalOrbitalVanishing (cm)

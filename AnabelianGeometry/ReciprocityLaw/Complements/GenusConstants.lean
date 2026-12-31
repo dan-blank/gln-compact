@@ -1,7 +1,6 @@
 import AnabelianGeometry.ReciprocityLaw.Complements.GenusForms
 import AnabelianGeometry.ReciprocityLaw.Schemes.ModelIntegral
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Complements.Genus

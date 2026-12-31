@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.ReciprocityAtEveryPrime.BigMonodromy
 import AnabelianGeometry.ProPReciprocityLaw.ReciprocityAtEveryPrime.BigMonodromy.BigImageStatements
 import AnabelianGeometry.ProPReciprocityLaw.Eigenforms.BigImage.GenericMembersAreBig
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Dyadic.Big
 open Filter Topology Module AnabelianReciprocityLaw

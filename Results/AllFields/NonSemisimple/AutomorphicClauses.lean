@@ -1,7 +1,6 @@
 import Results.AllFields.NonSemisimple.LocalParameter
 import Functoriality.Statements.AutomorphicForms.ConstantTerm.Admissibility
 
-set_option autoImplicit false
 
 open NumberField IsDedekindDomain Matrix Filter
 

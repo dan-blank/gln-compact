@@ -3,7 +3,6 @@ import AnabelianGeometry.PadicSection.MiddleConvolution.Diagonal
 import AnabelianGeometry.PadicSection.MiddleConvolution.Punctured
 import AnabelianGeometry.PadicSection.MiddleConvolution.SpecialisationFields
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.PadicSection.Convolution

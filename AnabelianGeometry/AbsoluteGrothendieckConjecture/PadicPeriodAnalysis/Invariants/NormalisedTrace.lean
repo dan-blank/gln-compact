@@ -107,7 +107,6 @@ theorem fixedFieldTrace_base (S : W4Base p Cp G) (H : Subgroup G) (y : Cp) (hy :
   rw [this, Algebra.trace_algebraMap, map_nsmul, nsmul_eq_mul]
   rfl
 
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in

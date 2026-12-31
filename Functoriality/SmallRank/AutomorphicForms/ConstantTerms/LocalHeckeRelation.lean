@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.AutomorphicForms.ConstantTerms.HeckeIntegralRelation
 import Functoriality.SmallRank.AutomorphicForms.ConstantTerms.FixedComponents
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SymplecticTransfer.HeckeIntegralRelation
 open AdelicSymplecticBasics

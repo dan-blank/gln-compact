@@ -1501,7 +1501,6 @@ end TorusSchurOrthogonality
 end CyclicBaseChange
 end
 end
-section
 namespace CyclicBaseChange
 
 theorem schurCharacterOrthogonalityGL3_holds : SchurCharacterOrthogonalityGL3 := TorusSchurOrthogonality.orth
@@ -1509,7 +1508,6 @@ theorem schurCharacterOrthogonalityGL3_holds : SchurCharacterOrthogonalityGL3 :=
 theorem weyl3A : Weyl3A := TorusSchurOrthogonality.weyl
 
 end CyclicBaseChange
-end
 section
 open Filter Topology Set
 open scoped Classical ComplexConjugate

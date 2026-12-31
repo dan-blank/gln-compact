@@ -1,8 +1,6 @@
 import Functoriality.SmallRank.AutomorphicForms.NonSolubleDescent.TraceFunctionFormalism
 section
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonSolubleDescent
 namespace PoleCountFunctional
@@ -190,7 +188,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonSolubleDescent
 namespace GoodExtensionStep
@@ -367,7 +364,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonSolubleDescent
 namespace GoodExtensionStep
@@ -533,7 +529,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonSolubleDescent
 namespace PoleCountFunctional
@@ -613,7 +608,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonSolubleDescent
 

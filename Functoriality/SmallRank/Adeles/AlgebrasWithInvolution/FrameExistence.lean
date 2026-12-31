@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.Adeles.AlgebrasWithInvolution.Discreteness
 open scoped NumberField TensorProduct Matrix Topology Classical
 open NumberField MeasureTheory Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange
 theorem soft : Soft := fun _ _ _ _ _ _ _ _ _ _ _ A hN =>

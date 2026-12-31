@@ -6,7 +6,6 @@ import AnabelianGeometry.CoveringTowers.Metabelian.Main
 import AnabelianGeometry.ReciprocityLaw.GaloisRepresentations.ModularityHypotheses
 import AnabelianGeometry.ReciprocityLaw.Main
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower
 

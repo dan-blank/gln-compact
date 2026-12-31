@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.Statements.TestFunctions.SystemExistencePieces
 import ArtinConjecture.GaloisFields.Families.FamilyCount.UnramifiedCharacter
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField Matrix
 open scoped Classical ComplexConjugate
 noncomputable section

@@ -2,8 +2,6 @@ import Functoriality.SmallRank.LFunctions.Asai.Statement
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ENNReal ComplexOrder
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RankinSelbergTheory.AsC
 open AutomorphicRepresentationsGL RankinSelbergTheory CMBaseChange
@@ -96,8 +94,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ENNReal ComplexOrder
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RankinSelbergTheory.AsC
 open AutomorphicRepresentationsGL RankinSelbergTheory CMBaseChange
@@ -220,8 +216,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ENNReal ComplexOrder
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RankinSelbergTheory.AsC
 open AutomorphicRepresentationsGL RankinSelbergTheory CMBaseChange
@@ -347,8 +341,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ENNReal ComplexOrder ComplexConjugate
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RankinSelbergTheory.AsC
 open AutomorphicRepresentationsGL RankinSelbergTheory CMBaseChange

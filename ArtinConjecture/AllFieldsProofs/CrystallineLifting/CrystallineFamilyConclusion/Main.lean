@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.DeformationComponents.Statements.Families
 import ArtinConjecture.AllFields.EveryField.Automorphy.DomainFamilies
 import Reciprocity.RegularWeight.GaloisRepresentations.CongruenceRelation.Main
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.PointDescent
 open ArtinAllFields.EF ArtinAllFields.EF.EveryFieldAutomorphy ArtinSoluble ArtinSoluble.L ArtinAllFields.Gal

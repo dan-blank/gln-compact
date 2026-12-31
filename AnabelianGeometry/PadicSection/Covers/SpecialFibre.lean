@@ -3,7 +3,6 @@ import AnabelianGeometry.PadicSection.Covers.Basic
 import AnabelianGeometry.PadicSection.Basic.Places
 import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Part26.CurvesPositiveCharacteristic.Assembly.Part02
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.PadicSection.Covers

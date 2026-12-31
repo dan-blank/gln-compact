@@ -9,7 +9,6 @@ open scoped RamanujanBound.Pairing.Corner
 
 noncomputable section
 
-set_option linter.unusedSectionVars false
 
 variable {k : Type} [Field k] {q : ℕ} {X P : Variety k} {𝔏 ℜ : (base k q).Alg} {𝒜 : X.Alg} {R : Type} [Ring R]
 

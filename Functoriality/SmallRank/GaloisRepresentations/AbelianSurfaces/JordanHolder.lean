@@ -13,7 +13,6 @@ section
 open CharactersWithLocalConditions AutomorphyLiftingStatement Polynomial Module
 open scoped Matrix
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace AbelianSurfaceModularity.RepresentationJordanHolderBlocks
 variable {l n m : ℕ} [Fact l.Prime]
 
@@ -196,7 +195,6 @@ section
 open CharactersWithLocalConditions AutomorphyLiftingStatement Polynomial Module
 open scoped Matrix
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace AbelianSurfaceModularity.RepresentationJordanHolderBlocks
 variable {l n m : ℕ} [Fact l.Prime]
 
@@ -329,7 +327,6 @@ section
 open CharactersWithLocalConditions AutomorphyLiftingStatement Polynomial Module
 open scoped Matrix
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace AbelianSurfaceModularity.RepresentationJordanHolderBlocks
 variable {l n m : ℕ} [Fact l.Prime]
 
@@ -687,8 +684,6 @@ theorem ordinaryDistinguishedPrimes_of_chebotarev (hc : Chebotarev) : T.Ordinary
 end AbelianSurfaceModularity.OrdinaryDistinguishedPrimeSearch
 end
 end
-section
 namespace AbelianSurfaceModularity
 theorem ordinaryDistinguishedPrimes_holds : T.OrdinaryDistinguishedPrimes := OrdinaryDistinguishedPrimeSearch.ordinaryDistinguishedPrimes_of_chebotarev (WeilDeligneTheory.chebotarev ClassFieldsTheory.chebotarev_holds₂)
 end AbelianSurfaceModularity
-end

@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.Cusps.Levels
 import AnabelianGeometry.ProPReciprocityLaw.Descent.Weil.Cover
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Cusps.Weil

@@ -6,8 +6,6 @@ import Functoriality.SmallRank.LFunctions.ConverseTheorem.Automorphy
 section
 open NumberField Filter MeasureTheory Complex Matrix
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.C.CogdellPiatetskiShapiroConverse.ConverseAutomorphy
 open UnitaryConverseTheorem UnitaryConverseTheorem.Cp UnitaryConverseTheorem.Cp.MirabolicAutomorphy
@@ -68,8 +66,6 @@ end
 section
 open NumberField Filter MeasureTheory Complex Matrix
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.C.CogdellPiatetskiShapiroConverse.ConverseAutomorphy
 open UnitaryConverseTheorem UnitaryConverseTheorem.Cp UnitaryConverseTheorem.Cp.MirabolicAutomorphy
@@ -200,8 +196,6 @@ end
 section
 open NumberField Filter MeasureTheory Complex Matrix Topology
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.C.CogdellPiatetskiShapiroConverse.ConverseAutomorphy
 open UnitaryConverseTheorem UnitaryConverseTheorem.Cp UnitaryConverseTheorem.Cp.MirabolicAutomorphy
@@ -291,8 +285,6 @@ end
 section
 open NumberField Filter MeasureTheory Complex Matrix Topology
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.C.CogdellPiatetskiShapiroConverse.ConverseAutomorphy
 open UnitaryConverseTheorem UnitaryConverseTheorem.Cp UnitaryConverseTheorem.Cp.MirabolicAutomorphy
@@ -373,8 +365,6 @@ end
 section
 open NumberField Filter MeasureTheory Complex Matrix Topology
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.C.CogdellPiatetskiShapiroConverse.ConverseAutomorphy
 open UnitaryConverseTheorem UnitaryConverseTheorem.Cp UnitaryConverseTheorem.Cp.MirabolicAutomorphy
@@ -436,8 +426,6 @@ end
 section
 open NumberField Filter MeasureTheory Complex Matrix Topology
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.C.CogdellPiatetskiShapiroConverse.ConverseAutomorphy
 open UnitaryConverseTheorem UnitaryConverseTheorem.Cp UnitaryConverseTheorem.Cp.MirabolicAutomorphy

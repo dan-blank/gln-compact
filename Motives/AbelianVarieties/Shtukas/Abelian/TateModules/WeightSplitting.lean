@@ -3,7 +3,6 @@ import Motives.AbelianVarieties.Shtukas.Abelian.TateModules.Frobenius
 import Motives.AbelianVarieties.Weights.Purity.PureParts
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ShtukaTheory.Abelian.TateModuleRepresentations
 open Filter Module Polynomial TensorProduct Weights.Field Weights.Rep

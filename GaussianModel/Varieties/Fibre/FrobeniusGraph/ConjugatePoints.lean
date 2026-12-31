@@ -2,7 +2,6 @@ import GaussianModel.Varieties.Fibre.Value.FlatIdealProduct
 import GaussianModel.Varieties.Jets.FinitelyManyPoints
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace GaussianVarieties.Fibre
 open Filter Topology Module RamanujanBound RamanujanBound.Variety Function Finset Contract Local Local.Value TensorProduct

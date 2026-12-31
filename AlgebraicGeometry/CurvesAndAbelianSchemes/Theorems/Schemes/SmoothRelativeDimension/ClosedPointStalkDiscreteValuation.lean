@@ -1,5 +1,4 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Smooth.DiscreteValuationLocalization
-section
 namespace FermatProofs.S_AlgebraicGeometry_SmoothOfRelativeDimension_isDiscreteValuationRing_stalk_of_isClosed
 
 universe u
@@ -43,7 +42,6 @@ theorem solution
       (Localization.AtPrime (hV.primeIdealOf ⟨x, hxV⟩).asIdeal) (X.presheaf.stalk x)).toRingEquiv
 end S_AlgebraicGeometry_SmoothOfRelativeDimension_isDiscreteValuationRing_stalk_of_isClosed
 end FermatProofs
-end
 section
 
 universe u v

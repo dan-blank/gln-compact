@@ -9,7 +9,6 @@ open scoped NNReal ENNReal BigOperators
 noncomputable section
 namespace AbcFoundations
 universe u
-set_option linter.unusedSectionVars false
 
 namespace PP
 variable {R : Type} [CommRing R] {M N P : PP.{u} R} {ι κ μ J : Type} [Fintype ι] [Fintype κ] [Fintype μ] [Fintype J]

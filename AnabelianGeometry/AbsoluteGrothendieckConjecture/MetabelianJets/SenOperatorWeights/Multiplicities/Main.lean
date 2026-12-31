@@ -2,7 +2,6 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.MetabelianJets.SenOperat
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.MetabelianJets.SenOperatorWeights.Multiplicities.Equality
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.PadicPeriodAnalysis.WeierstrassInvariant.FactorialNorm
 
-set_option autoImplicit false
 
 namespace AbsoluteGrothendieck.TM.OpenSubgroupModule.Multiplicities₂
 open AbsoluteGrothendieck.OpenSubgroupModule

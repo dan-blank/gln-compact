@@ -5,8 +5,6 @@ import Functoriality.SmallRank.AutomorphicForms.QuadraticBaseChange.SphericalCom
 section
 open NumberField IsDedekindDomain
 open scoped Classical Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace BaseChangeAndInduction.QuadraticRadicalTower
 open CharactersWithLocalConditions AutomorphyLiftingStatement AutomorphicRepresentationsGL AutomorphicRepresentationsGL.La AutomorphicTensorProduct
@@ -88,8 +86,6 @@ end
 section
 open NumberField IsDedekindDomain
 open scoped Classical Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace BaseChangeAndInduction.QuadraticRadicalTower
 open CharactersWithLocalConditions AutomorphyLiftingStatement AutomorphicRepresentationsGL AutomorphicRepresentationsGL.La AutomorphicTensorProduct

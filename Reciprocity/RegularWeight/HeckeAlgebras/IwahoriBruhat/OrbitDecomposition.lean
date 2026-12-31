@@ -163,8 +163,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open CharactersWithLocalConditions (Fld)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent unitaryProductLevel₂ siegel)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open scoped Classical
 noncomputable section
 namespace IntegralDuality
@@ -580,7 +578,6 @@ end IntegralDuality
 
 end
 end
-section
 noncomputable section
 namespace IntegralDuality
 
@@ -594,7 +591,6 @@ theorem uUext : UnitaryBlockComponents.UnitaryAdelicExt := by
 
 end IntegralDuality
 
-end
 end
 section
 

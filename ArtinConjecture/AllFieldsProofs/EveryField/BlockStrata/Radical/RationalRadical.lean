@@ -2,10 +2,8 @@ import ArtinConjecture.AllFieldsProofs.EveryField.BlockStrata.Fibres.Defs
 import ArtinConjecture.AllFieldsProofs.EveryField.BlockStrata.Unipotent.ParabolicLinearAlgebra
 import ArtinConjecture.AllFieldsProofs.EveryField.BlockStrata.Unipotent.ParabolicElement
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
-set_option linter.unusedSectionVars false
 namespace ArtinAllFieldsProofs.StrataBlockAnnihilation
 namespace UnipotentRadicalQuotient
 open Function Matrix ArtinAllFields.Ch ArtinAllFields.Cx ArtinAllFields.Cx.FlagStrata ArtinAllFields.Cx.Lc ArtinAllFields.EF.Sh

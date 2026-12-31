@@ -7,7 +7,6 @@ import Functoriality.SmallRank.LFunctions.UnitaryNonvanishing.DifferentRanks
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.IrreducibleSupportProducts
 open AutomorphicRepresentationsGL (ms)
@@ -97,7 +96,6 @@ end
 section
 open NumberField Filter Topology
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.AsaiFactorProduct
 open AutomorphicRepresentationsGL hiding WBC
@@ -206,7 +204,6 @@ end
 section
 open NumberField Filter Topology
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.AsaiFactorProduct
 open AutomorphicRepresentationsGL hiding WBC
@@ -365,7 +362,6 @@ end
 section
 open NumberField Filter Topology
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.IrreducibleSupportProducts
 open AutomorphicRepresentationsGL hiding WBC

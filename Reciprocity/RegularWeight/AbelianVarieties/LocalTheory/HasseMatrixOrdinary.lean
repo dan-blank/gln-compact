@@ -4,11 +4,9 @@ import Reciprocity.RegularWeight.AbelianVarieties.LocalTheory.PairingsIsogenyAdj
 import Reciprocity.RegularWeight.AbelianVarieties.LocalTheory.OrdersAndHeight
 import Functoriality.SmallRank.AbelianVarieties.AbelianSchemes.Isogenies
 import Functoriality.SmallRank.ModuliSpaces.UnitaryShimuraHecke.HodgeBundleFrames
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 open scoped TensorProduct
 noncomputable section

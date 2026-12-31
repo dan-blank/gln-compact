@@ -1,7 +1,6 @@
 import Results.Clauses.LFunctions.LanglandsLifts.Steps
 import Reciprocity.LocalLanglands.Consequences.ShapiroCocycle
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Matrix Complex

@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.LFunctions.GaloisKatzMeasure.AdelicCompar
 import ArtinConjecture.SolubleLayers.ZetaCocycles.FormHecke
 import ArtinConjecture.SolubleLayers.ZetaCocycles.PadicHeckeCharacter
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open NumberField IsDedekindDomain Polynomial Filter
 open scoped Classical

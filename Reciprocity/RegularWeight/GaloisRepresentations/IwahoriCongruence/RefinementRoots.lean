@@ -14,7 +14,6 @@ section
 open AdelicSymplecticBasics (Pl)
 open CharactersWithLocalConditions
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori.IwahoriEigenvectorRoots
 variable {p : ℕ} [Fact p.Prime]
@@ -67,8 +66,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
 open NonPolarizableAndCovers (HasIwahoriEigenvector refinementEigenvalue fundamentalCoweight)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori.IwahoriRootIdentification
 variable {p : ℕ} [Fact p.Prime]
@@ -98,7 +95,6 @@ open scoped Matrix Classical
 open Polynomial
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori.CharpolyOfTraceLimit
 variable {K : Type} [Field K] [IsAlgClosed K] [CharZero K] {N : ℕ}
@@ -208,7 +204,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
 open NonPolarizableAndCovers (HasIwahoriEigenvector refinementEigenvalue fundamentalCoweight)
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori.HeckeRootPowerCriterion
 open EichlerShimuraIwahori.CharpolyOfTraceLimit
@@ -272,7 +267,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
 open NonPolarizableAndCovers (HasIwahoriEigenvector refinementEigenvalue fundamentalCoweight)
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori.ApproximantFrobeniusCharpoly
 open EichlerShimuraIwahori.IwahoriCharpolyStatements EichlerShimuraIwahori.CharpolyOfTraceLimit EichlerShimuraIwahori.HeckeRootPowerCriterion EichlerShimuraIwahori.FrobeniusTraceCongruence₂
@@ -332,9 +326,7 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
 open NonPolarizableAndCovers (HasIwahoriEigenvector refinementEigenvalue fundamentalCoweight)
-set_option linter.unusedVariables false
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace EichlerShimuraIwahori
 open IwahoriCharpolyStatements
 
@@ -400,7 +392,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
 open NonPolarizableAndCovers (HasIwahoriEigenvector refinementEigenvalue fundamentalCoweight)
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori.CharpolyAdicLimit
 open EichlerShimuraIwahori.IwahoriCharpolyStatements EichlerShimuraIwahori.CharpolyOfTraceLimit EichlerShimuraIwahori.HeckeRootPowerCriterion EichlerShimuraIwahori.ApproximantFrobeniusCharpoly EichlerShimuraIwahori.FrobeniusTraceCongruence₂
@@ -469,7 +460,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
 open NonPolarizableAndCovers (HasIwahoriEigenvector refinementEigenvalue fundamentalCoweight)
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori.CharpolyWeightDeformation
 open EichlerShimuraIwahori.IwahoriCharpolyStatements EichlerShimuraIwahori.CharpolyOfTraceLimit EichlerShimuraIwahori.HeckeRootPowerCriterion EichlerShimuraIwahori.ApproximantFrobeniusCharpoly EichlerShimuraIwahori.CharpolyAdicLimit EichlerShimuraIwahori.FrobeniusTraceCongruence₂
@@ -515,7 +505,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
 open NonPolarizableAndCovers (HasIwahoriEigenvector refinementEigenvalue fundamentalCoweight)
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori.SupercuspidalApproximants
 open EichlerShimuraIwahori.IwahoriCharpolyStatements EichlerShimuraIwahori.CharpolyOfTraceLimit EichlerShimuraIwahori.HeckeRootPowerCriterion EichlerShimuraIwahori.ApproximantFrobeniusCharpoly EichlerShimuraIwahori.FrobeniusTraceCongruence₂
@@ -597,7 +586,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
 open NonPolarizableAndCovers (HasIwahoriEigenvector refinementEigenvalue fundamentalCoweight)
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori.CharpolyAdicLimitRefined
 open EichlerShimuraIwahori.IwahoriCharpolyStatements EichlerShimuraIwahori.FrobeniusTraceCongruence₂

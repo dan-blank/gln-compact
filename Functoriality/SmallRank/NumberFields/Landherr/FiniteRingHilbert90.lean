@@ -1,6 +1,5 @@
 import Mathlib
 import Functoriality.SmallRank.PadicGroups.HyperspecialSubgroups.UnitsAreNorms
-section
 
 namespace UnitaryTraceComparison.Loc
 
@@ -104,8 +103,6 @@ theorem herm_cong {R : Type} [Ring R] [StarRing R] [TopologicalSpace R] [IsTopol
   exact ⟨z, (hz 0).1, (sub_eq_zero.1 (h0 (F z) fun k => let ⟨e, he, h⟩ := (hz k).2; ⟨e, he, h.symm⟩)).symm⟩
 
 end UnitaryTraceComparison.Loc
-end
-section
 
 namespace UnitaryTraceComparison.Loc
 variable {k A : Type} [Field k] [Ring A] [Algebra k A] [StarRing k] [StarRing A] [StarModule k A]
@@ -227,7 +224,6 @@ theorem loc_lp [FiniteDimensional k A] (O : Subring A) (M : ℕ) (J : Subgroup A
       rw [← mul_smul_comm, ← e, eq_sub_of_add_eq' hβ', map_sub, map_one]; noncomm_ring
 
 end UnitaryTraceComparison.Loc
-end
 section
 
 open scoped WithZeroTopology Matrix

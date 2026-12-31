@@ -3,7 +3,6 @@ import Results.AllFields.AffineReduction.AffineModel
 import Results.Clauses.EtaleCohomology.Mixed.RelativeCohomologyTowers
 import Results.Clauses.EtaleCohomology.Mixed.ExcisionTowers
 
-set_option autoImplicit false
 
 noncomputable section
 

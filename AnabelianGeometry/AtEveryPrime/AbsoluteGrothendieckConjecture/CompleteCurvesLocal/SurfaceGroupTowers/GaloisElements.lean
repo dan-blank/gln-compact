@@ -1,7 +1,6 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocal.SurfaceGroupTowers.GaloisElements
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.CompleteCurvesLocal.SurfaceGroupTowers.Forms
 
-section
 
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.E3
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.L0
@@ -75,9 +74,7 @@ end
 
 end AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.E3
 
-end
 
-section
 
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.E3
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.L0
@@ -136,9 +133,7 @@ end
 
 end AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.E3
 
-end
 
-section
 
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.E3
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.L0 MvPolynomial
@@ -225,9 +220,7 @@ end
 
 end AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.E3
 
-end
 
-section
 
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.E3
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.L0
@@ -263,9 +256,7 @@ end
 
 end AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.E3
 
-end
 
-section
 
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.E3
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.L0
@@ -347,9 +338,7 @@ end
 
 end AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.E3
 
-end
 
-section
 
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.E3
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.L0
@@ -425,9 +414,7 @@ end
 
 end AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.E3
 
-end
 
-section
 
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.E3
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.L0
@@ -476,9 +463,7 @@ end
 
 end AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.E3
 
-end
 
-section
 
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.E3
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.L0
@@ -527,9 +512,7 @@ end
 
 end AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.E3
 
-end
 
-section
 
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.E3
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.L0
@@ -580,9 +563,7 @@ end
 
 end AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.E3
 
-end
 
-section
 
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.E3
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.L0
@@ -653,9 +634,7 @@ end
 
 end AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.E3
 
-end
 
-section
 
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.E3
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.L0
@@ -753,9 +732,7 @@ end
 
 end AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.E3
 
-end
 
-section
 
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.E3
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.L0
@@ -850,9 +827,7 @@ end
 
 end AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.E3
 
-end
 
-section
 
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.E3
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.L0
@@ -904,7 +879,6 @@ end
 
 end AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.E3
 
-end
 
 theorem AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.closedSurfaceTowers_E83_atEveryPrime (p : ℕ) [Fact p.Prime] : AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.ExistsFullTowerAtEveryPrime p :=
   AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.E3.existsFullTower_of_conjugationStatement_atEveryPrime p (AbsoluteGrothendieck.DeterminantFactorization.surfaceSubgroupFirstProperty_holds p) (AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.closedSurfaceTowers_Pnt_atEveryPrime p) (AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.closedSurfaceTowers_Gal_atEveryPrime p)

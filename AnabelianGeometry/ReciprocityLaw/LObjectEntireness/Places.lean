@@ -2,7 +2,6 @@ import AnabelianGeometry.ReciprocityLaw.LObjectEntireness.Statements
 import AnabelianGeometry.ReciprocityLaw.LFunctions.Constants
 import AnabelianGeometry.ReciprocityLaw.LFunctions.PartialLemmas
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.LObjectEntireness

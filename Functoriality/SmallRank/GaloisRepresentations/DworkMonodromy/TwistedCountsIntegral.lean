@@ -218,7 +218,6 @@ section
 open CharactersWithLocalConditions AutomorphyLiftingStatement Finset
 open scoped Classical
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace DworkFamily.M.TwistedCountIntegrality
 variable {N n u : ℕ}
@@ -304,7 +303,6 @@ section
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing NumberField Finset
 open scoped Classical
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace DworkFamily.M.TwistedCountIntegrality
 attribute [local instance] Ideal.Quotient.field

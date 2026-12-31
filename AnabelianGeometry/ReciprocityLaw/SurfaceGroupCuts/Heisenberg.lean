@@ -1,6 +1,5 @@
 import AnabelianGeometry.ReciprocityLaw.Layers.Cusps
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Cuts.Heisenberg
 open Function Subgroup Layers.Cusps

@@ -1,5 +1,4 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SmoothRelativeDimension.ClosedPointStalkDiscreteValuation
-section
 namespace FermatProofs.S_AlgebraicGeometry_SmoothOfRelativeDimension_isDiscreteValuationRing_stalk_of_section
 
 universe u
@@ -19,7 +18,6 @@ theorem solution
   rwa [hr] at h
 end S_AlgebraicGeometry_SmoothOfRelativeDimension_isDiscreteValuationRing_stalk_of_section
 end FermatProofs
-end
 section
 
 universe u v

@@ -1,6 +1,5 @@
 import AnabelianGeometry.SectionConjecture.HypothesisComparison.FundamentalGroup
 
-set_option autoImplicit false
 
 noncomputable section
 namespace SectionsAndComplements.FunctionField₂

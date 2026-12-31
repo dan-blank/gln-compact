@@ -8,7 +8,6 @@ open IsLocalRing
 open Fix (Lev 𝔸 univ lower)
 variable {p : ℕ} [Fact p.Prime] {D : Setting p} (Λ : Type) {Λ' : Type} [CommRing Λ] [CA.IsCNL Λ] [PComplete p Λ] [Algebra ℤ_[p] Λ]
   [CommRing Λ'] [CA.IsCNL Λ'] [PComplete p Λ'] [Algebra ℤ_[p] Λ'] (S : Lev D.K) {T : Lev D.K}
-set_option linter.unusedSectionVars false
 
 namespace Shear
 theorem map_toTorus {S : Lev D.K} (h : S.S ⊆ T.S) (g : D.GK) : Torus.map (Cl.map le_rfl h) (toTorus _ _ g) = toTorus _ _ g :=

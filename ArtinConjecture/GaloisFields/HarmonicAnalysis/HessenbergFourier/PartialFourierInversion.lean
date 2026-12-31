@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.HarmonicAnalysis.HessenbergFourier.UniformlyLocallyConstant
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 open MeasureTheory Matrix
 open scoped Classical NNReal
 noncomputable section

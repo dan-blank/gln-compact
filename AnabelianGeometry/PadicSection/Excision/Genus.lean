@@ -1,7 +1,6 @@
 import AnabelianGeometry.PadicSection.Excision.Residue
 import AnabelianGeometry.PadicSection.Excision.KummerCoversPositiveCharacteristic
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.PadicSection.Excision

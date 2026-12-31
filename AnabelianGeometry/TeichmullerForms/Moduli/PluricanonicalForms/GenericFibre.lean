@@ -2,7 +2,6 @@ import AnabelianGeometry.TeichmullerForms.Moduli.GaloisCurve
 import AnabelianGeometry.TeichmullerForms.Moduli.PluricanonicalForms.GeneralReduction
 import AnabelianGeometry.TeichmullerForms.Moduli.PluricanonicalForms.RegularFunctions
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Moduli.Rules

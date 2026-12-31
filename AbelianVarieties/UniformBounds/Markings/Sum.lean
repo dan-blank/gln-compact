@@ -1,6 +1,5 @@
 import AbelianVarieties.UniformBounds.LatticeMarkingStatements
 import AbelianVarieties.UniformBounds.Markings.BlockSum
-set_option autoImplicit false
 
 namespace AbelianUniformBounds.P
 open Matrix SiegelZilberPink MarkedBlockSum

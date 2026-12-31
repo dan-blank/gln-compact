@@ -943,11 +943,9 @@ def IrrBig : Prop := ∀ (p : ℕ) [Fact p.Prime] (K : Fld) (Y : Rep 2 (Ol p)), 
 end DeRhamReciprocity.F.BigImagePurityAscent
 end
 end
-section
 
 namespace DeRhamReciprocity.F.BigImageJointAscent
 
 def BigUpJ : Prop := DeRhamReciprocity.JointDensityDichotomy → DeRhamReciprocity.F.BigImagePurityAscent.BigUp
 
 end DeRhamReciprocity.F.BigImageJointAscent
-end

@@ -7,7 +7,6 @@ import Results.Clauses.NumberFields.ReciprocityModels.GaloisComparison
 import Results.Clauses.NumberFields.ReciprocityModels.ArtinRepresentations
 import Results.Clauses.NumberFields.ReciprocityModels.AdicReciprocity
 
-set_option autoImplicit false
 
 open MainClauses.ArithmeticGeometry.Model
 

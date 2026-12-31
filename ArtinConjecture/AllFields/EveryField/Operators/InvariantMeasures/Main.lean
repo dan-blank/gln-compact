@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFields.EveryField.Operators.InvariantMeasures.OverconvergentCoefficients
 import ArtinConjecture.AllFields.EveryField.Operators.InvariantMeasures.FarValues
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical
 open Filter Topology Function IsLocalRing

@@ -3,7 +3,6 @@ import Reciprocity.RegularWeight.ModuliSpaces.PELModuli.ObjectDescent
 import Mathlib.SetTheory.Cardinal.NatCard
 import Reciprocity.RegularWeight.Valuations.Determinants.DeterminantValuation
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing
 noncomputable section
 namespace UnitaryVanishing.PrimaryPartPoints
@@ -144,7 +143,6 @@ end UnitaryVanishing.PrimaryPartPoints
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing
 noncomputable section
 namespace UnitaryVanishing.IsogenyChainSteps
@@ -378,7 +376,6 @@ end UnitaryVanishing.IsogenyChainSteps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing
 noncomputable section
 namespace UnitaryVanishing.ValuationDeterminantRelation
@@ -461,7 +458,6 @@ end UnitaryVanishing.ValuationDeterminantRelation
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing
 noncomputable section
 namespace UnitaryVanishing.ValuationLowHighComparison
@@ -571,7 +567,6 @@ end UnitaryVanishing.ValuationLowHighComparison
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing
 noncomputable section
 namespace UnitaryVanishing.DegreeDifferenceMonotone
@@ -674,7 +669,6 @@ end UnitaryVanishing.DegreeDifferenceMonotone
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing
 open scoped Matrix
 noncomputable section
@@ -753,7 +747,6 @@ end UnitaryVanishing.LowStepKernelIntersection
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing
 open scoped Matrix
 noncomputable section
@@ -1019,8 +1012,6 @@ theorem strict (K : LocalIsogenyCalculus) (hF : FrCalc) (hG : KernelsOnGeometric
 end UnitaryVanishing.KernelIntersectionStrictBound
 end
 end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryVanishing
 open IwahoriModel (Rank)
@@ -1032,5 +1023,4 @@ theorem step_degrees_monotone (K : IwahoriModel.LocalIsogenyCalculus) (hF : FrCa
     UnitaryVanishing.KernelIntersectionStrictBound.strict K hF hG hS hD hI hC O W L g Ω 𝒪 T E w hl v t X X' c c' C C' γ j δ δ' hv ht hU hδ hδ'⟩
 
 end UnitaryVanishing
-end
 end

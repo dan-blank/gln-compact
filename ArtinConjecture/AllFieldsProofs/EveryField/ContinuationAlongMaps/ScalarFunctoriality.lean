@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EveryField.Companions.HyperplaneJets
 import ArtinConjecture.AllFields.EveryField.Analysis.Measure.Rules
 import ArtinConjecture.AllFields.EveryField.Analysis.ContinuationRules.ConstantTerm
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.OverconvergentValueMap
 open ArtinSoluble ArtinSoluble.L ArtinSoluble.CA ArtinAllFields.EF ArtinAllFields.EF.Companions₂

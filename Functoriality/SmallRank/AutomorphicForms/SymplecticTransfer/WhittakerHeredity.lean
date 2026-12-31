@@ -6,7 +6,6 @@ import Functoriality.SmallRank.PadicGroups.Exponents.Symplectic
 section
 open NumberField Matrix Function
 open scoped Classical TensorProduct
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AutomorphicRepresentationsGL.Sp
@@ -92,7 +91,6 @@ end
 section
 open NumberField Matrix Function PiTensorProduct
 open scoped Classical TensorProduct
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AutomorphicRepresentationsGL.Sp
@@ -111,7 +109,6 @@ end
 section
 open NumberField Matrix Function PiTensorProduct
 open scoped Classical TensorProduct
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AutomorphicRepresentationsGL.Sp

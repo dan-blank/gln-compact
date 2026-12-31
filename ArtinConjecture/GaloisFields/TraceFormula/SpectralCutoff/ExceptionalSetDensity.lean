@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.TraceFormula.SpectralCutoff.PairFactor
 import ForMathlib.Compatibility.MemLp
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField Complex MeasureTheory Filter Topology
 open scoped Classical ComplexConjugate ENNReal
 noncomputable section

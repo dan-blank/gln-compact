@@ -3,8 +3,6 @@ import ArtinConjecture.AllFieldsProofs.EveryField.NewtonLemma.GluingDefs
 import ArtinConjecture.AllFields.EveryField.Automorphy.DomainFamilies
 import ArtinConjecture.AllFields.GaloisPoints.LargeLevels
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinAllFieldsProofs.NewtonMatrixCongruence
 open ArtinSoluble ArtinSoluble.L ArtinAllFields ArtinAllFields.Gal ArtinAllFields.EF ArtinAllFields.EF.EveryFieldAutomorphy ArtinAllFieldsProofs.NewtonLifting

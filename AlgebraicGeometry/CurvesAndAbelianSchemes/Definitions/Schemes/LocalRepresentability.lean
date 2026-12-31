@@ -1,6 +1,5 @@
 import Mathlib
 
-set_option autoImplicit false
 
 universe w v u
 

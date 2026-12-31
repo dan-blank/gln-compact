@@ -743,7 +743,6 @@ open scoped Matrix Classical NumberField
 open CharactersWithLocalConditions AutomorphyLiftingStatement Matrix
 open QuaternionJacquetLanglands (U2 IntegralUnitaryLevel LocalUnitarySubgroup pw IsSplitPlaceEmbedding)
 open AutomorphicRepresentationsGL (FiniteAdeles₄ Hecke)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RankTwoModularityLifting
 namespace RankTwoDeterminant
@@ -784,7 +783,6 @@ open CharactersWithLocalConditions AutomorphyLiftingStatement Matrix
 open NumberField (IsCMField)
 open QuaternionJacquetLanglands (U2 IntegralUnitaryLevel LocalUnitarySubgroup pw IsSplitPlaceEmbedding)
 open AutomorphicRepresentationsGL (FiniteAdeles₄ Hecke)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RankTwoModularityLifting
 namespace RankTwoDeterminant
@@ -866,7 +864,6 @@ open QuaternionJacquetLanglands (Quat U2 IntegralUnitaryLevel LocalUnitarySubgro
 open QuaternionJacquetLanglands.HeckeCharacterExtension₃ (io)
 open AutomorphicRepresentationsGL (FiniteAdeles₄ Hecke ev)
 open Matrix.GeneralLinearGroup (det scalar)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RankTwoModularityLifting
 namespace RankTwoDeterminant
@@ -954,7 +951,6 @@ open NumberField (IsCMField)
 open QuaternionJacquetLanglands (Quat U2 IntegralUnitaryLevel LocalUnitarySubgroup pw IsSplitPlaceEmbedding)
 open AutomorphicRepresentationsGL (FiniteAdeles₄ Hecke ev)
 open Matrix.GeneralLinearGroup (det scalar)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RankTwoModularityLifting
 namespace RankTwoDeterminant
@@ -1025,7 +1021,6 @@ open NumberField (IsCMField)
 open QuaternionJacquetLanglands (Quat U2 bc bcI chD Ext FormsOfLevel₃ FormsOfOpenLevel)
 open AutomorphicRepresentationsGL (FiniteAdeles₄ Hecke)
 open Matrix.GeneralLinearGroup (det scalar)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RankTwoModularityLifting
 namespace RankTwoDeterminant
@@ -1118,7 +1113,6 @@ open NumberField (IsCMField)
 open QuaternionJacquetLanglands (Quat U2 IntegralUnitaryLevel LocalUnitarySubgroup pw IsSplitPlaceEmbedding bc bcI chD FormsOfOpenLevel)
 open AutomorphicRepresentationsGL (FiniteAdeles₄ Hecke ev)
 open Matrix.GeneralLinearGroup (det scalar)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RankTwoModularityLifting
 open RankTwoDeterminant in
@@ -1178,7 +1172,6 @@ open scoped Matrix Classical NumberField
 open IsDedekindDomain CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing TameTaylorWilesSystems Polynomial
 open QuaternionJacquetLanglands (Quat FiniteAdelicGL2 localToFiniteAdelicGL2 productLevelSubgroup FormsOfLevel₃ FormsOfOpenLevel Const Loc IsIsotypic₂)
 open AutomorphicRepresentationsGL (FiniteAdeles₄ Cusp)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RankTwoModularityLifting
 namespace ScalarLocalData
@@ -1231,7 +1224,6 @@ open scoped Matrix Classical NumberField Pointwise
 open IsDedekindDomain CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing TameTaylorWilesSystems Polynomial
 open QuaternionJacquetLanglands (Quat FiniteAdelicGL2 localToFiniteAdelicGL2 productLevelSubgroup FormsOfLevel₃ FormsOfOpenLevel Const Loc IsIsotypic₂)
 open AutomorphicRepresentationsGL (FiniteAdeles₄ Cusp)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RankTwoModularityLifting
 namespace ScalarLocalData
@@ -1315,7 +1307,6 @@ open scoped Matrix Classical NumberField Pointwise
 open IsDedekindDomain CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing TameTaylorWilesSystems Polynomial
 open QuaternionJacquetLanglands (Quat FiniteAdelicGL2 localToFiniteAdelicGL2 productLevelSubgroup FormsOfLevel₃ FormsOfOpenLevel Const Loc IsIsotypic₂)
 open AutomorphicRepresentationsGL (FiniteAdeles₄ Cusp)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RankTwoModularityLifting
 namespace ScalarLocalData

@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.RankInduction.AnalyticRingDefs
 import ArtinConjecture.AllFields.EveryField.RankInduction.Ribbons
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open ArtinAllFields ArtinAllFields.EF
 open scoped Classical

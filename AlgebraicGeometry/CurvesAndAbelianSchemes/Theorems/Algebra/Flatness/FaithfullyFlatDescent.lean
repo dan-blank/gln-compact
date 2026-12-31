@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Algebra.DescentCofaces
-section
 namespace FermatProofs.S_Module_Invertible_of_invertible_tensorProduct_of_faithfullyFlat
 
-set_option autoImplicit false
 
 open TensorProduct
 
@@ -184,7 +182,6 @@ theorem solution
   InvertibleFaithfullyFlatDescent.invertible_of_faithfullyFlat S
 end S_Module_Invertible_of_invertible_tensorProduct_of_faithfullyFlat
 end FermatProofs
-end
 section
 
 universe u v w
@@ -194,10 +191,8 @@ theorem Module.Invertible.of_invertible_tensorProduct_of_faithfullyFlat
     [Module.Invertible S (TensorProduct R S M)] :
     Module.Invertible R M := by p2m_exact_reverting @_root_.FermatProofs.S_Module_Invertible_of_invertible_tensorProduct_of_faithfullyFlat.solution
 end
-section
 namespace FermatProofs.S_Module_FaithfullyFlat_exists_submodule_isBaseChange_of_cocycle
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open TensorProduct CategoryTheory Algebra.DescentCofaces
@@ -1110,7 +1105,6 @@ theorem solution
   exact Module.Invertible.of_invertible_tensorProduct_of_faithfullyFlat (R := A) B (M := Msub N φ'.hom)
 end S_Module_FaithfullyFlat_exists_submodule_isBaseChange_of_cocycle
 end FermatProofs
-end
 section
 
 universe u

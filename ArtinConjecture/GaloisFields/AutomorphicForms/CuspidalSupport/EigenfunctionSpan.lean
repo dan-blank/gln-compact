@@ -3,7 +3,6 @@ import ArtinConjecture.GaloisFields.Statements.SpectralDecomposition.Equivariant
 import ArtinConjecture.GaloisFields.AutomorphicForms.EigenfunctionModule.ConvolutionEigenfunction
 import ArtinConjecture.GaloisFields.Statements.ConditionalForms.Part07
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField Filter Topology Complex MeasureTheory
 open scoped Classical
 noncomputable section

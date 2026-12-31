@@ -2,8 +2,6 @@ import ArtinConjecture.AllFieldsProofs.CrystallineLifting.ExteriorPowerPeriods.C
 noncomputable section
 open scoped TensorProduct Matrix
 open PadicHodge
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 attribute [-simp] Algebra.TensorProduct.algebraMap_apply
 namespace ArtinAllFieldsProofs.CrystallinePeriodCharacters
 variable {p : ℕ} [Fact p.Prime]

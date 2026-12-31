@@ -1,7 +1,6 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Notation
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.GaussFields.GaussPointClasses
 
-section
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.W72.Sex
 open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SenDataFromTilt.Stmt AbsoluteGrothendieck.MultivariableSenOperator.Stmt AbsoluteGrothendieck.GaussPointSenTheory.Stmt AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights
@@ -53,9 +52,7 @@ theorem weight_one_of_isAlgebraicFormOnOpen₅ (c : Fin M'.h → ℂ_[p]) (hc : 
 
 end
 end AbsoluteGrothendieck.WeakMarkings.U.W72.Sex
-end
 
-section
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.W72.Sex
 open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SenDataFromTilt.Stmt AbsoluteGrothendieck.MultivariableSenOperator.Stmt AbsoluteGrothendieck.GaussPointSenTheory.Stmt AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights
@@ -120,9 +117,7 @@ theorem actionClosedPredicate_isAlgebraicFormOnOpen₅ (hU1 : IsOpen (U1 : Set (
 
 end
 end AbsoluteGrothendieck.WeakMarkings.U.W72.Sex
-end
 
-section
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.W72.Sex
 open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SenDataFromTilt.Stmt AbsoluteGrothendieck.MultivariableSenOperator.Stmt AbsoluteGrothendieck.GaussPointSenTheory.Stmt AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights
@@ -143,9 +138,7 @@ theorem isAlgebraicFormOnOpen_formPullback_proj {k : ℕ} (A : Arith X) (hVk : M
 
 end
 end AbsoluteGrothendieck.WeakMarkings.U.W72.Sex
-end
 
-section
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.W72.Sex
 open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SenDataFromTilt.Stmt AbsoluteGrothendieck.MultivariableSenOperator.Stmt AbsoluteGrothendieck.GaussPointSenTheory.Stmt AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights
@@ -177,9 +170,7 @@ theorem exists_common_open_subgroup_form_eq_chi_smul {X : Ctx p} {A : Arith X} {
 
 end
 end AbsoluteGrothendieck.WeakMarkings.U.W72.Sex
-end
 
-section
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.W72.Sex
 open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SenDataFromTilt.Stmt AbsoluteGrothendieck.MultivariableSenOperator.Stmt AbsoluteGrothendieck.GaussPointSenTheory.Stmt AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights
@@ -246,4 +237,3 @@ theorem stepsExist_of_hypotheses_holds (p : ℕ) [Fact p.Prime] : StepEx_Top p :
 
 end
 end AbsoluteGrothendieck.WeakMarkings.U.W72.Sex
-end

@@ -3,7 +3,6 @@ import GaussianModel.ArthurParameters.ShtukaModuli.Extension.Defs
 import GaussianModel.Ramanujan.Laminations.Symbols.FreeEmbedding
 import GaussianModel.Ramanujan.Laminations.Germs.Pullback
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArthurParameters.Carrier.Extend
 open RamanujanBound Variety Filter

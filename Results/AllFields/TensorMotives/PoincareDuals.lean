@@ -1,6 +1,5 @@
 import Results.AllFields.TensorMotives.Symmetry
 
-set_option autoImplicit false
 
 noncomputable section
 

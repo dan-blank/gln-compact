@@ -1,7 +1,6 @@
 import Results.AllFields.ArchimedeanComponents.CuspidalHilbertSpace
 import Functoriality.Statements.AutomorphicForms.ModelComparison.Archimedean
 
-set_option autoImplicit false
 
 open NumberField Matrix MeasureTheory
 open scoped InnerProductSpace

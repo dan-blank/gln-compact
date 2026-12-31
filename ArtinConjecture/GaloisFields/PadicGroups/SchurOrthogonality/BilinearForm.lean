@@ -5,7 +5,6 @@ open scoped ComplexConjugate
 noncomputable section
 namespace ArtinGaloisProofs.SplitSchurOrthogonality
 open SymplecticTransfer AdelicSymplecticBasics SymplecticTransfer.G1 WhittakerFunctionals LocalCorrespondence LocalCorrespondence.LF ArtinGaloisProofs.SupercuspidalFixedPlace
-set_option linter.unusedSectionVars false
 variable {x : LocalCorrespondence.LF} {m : ℕ}
 
 theorem int_of_cs {F : x.G m → ℂ} (h : LocalHarmonicAnalysis.Ja.HasCompactSupportModN (v := x.v) F) : Integrable F (LocalHarmonicAnalysis.MirabolicRankinSelberg.mN m x.v) := by

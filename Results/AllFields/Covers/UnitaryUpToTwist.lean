@@ -1,6 +1,5 @@
 import Results.Clauses.AutomorphicForms.LanglandsParameters.SymmetricPowerUnitary
 
-set_option autoImplicit false
 
 open Matrix Complex
 

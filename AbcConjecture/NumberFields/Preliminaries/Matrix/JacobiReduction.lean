@@ -3,7 +3,6 @@ module
 public import AbcConjecture.NumberFields.Preliminaries.Matrix.JacobiReduced
 public import AbelianVarieties.ThetaHeight.JacobiReduction
 
-set_option autoImplicit false
 
 @[expose] public section
 

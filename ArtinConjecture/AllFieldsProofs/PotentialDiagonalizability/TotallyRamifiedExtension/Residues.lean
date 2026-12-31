@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.PotentialDiagonalizability.UnramifiedBaseChange.Plainness
 import ForMathlib.Compatibility.MemLp
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 set_option maxHeartbeats 1000000
 set_option synthInstance.maxHeartbeats 200000
 noncomputable section

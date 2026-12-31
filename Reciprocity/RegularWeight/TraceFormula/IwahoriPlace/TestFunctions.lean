@@ -6,7 +6,6 @@ open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open SimpleTraceFormula (IsLocallyConstantCompactSupport₂ BiInv doubleCosetIndicator₄)
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori.IwahoriTestFunctions
 section lin
@@ -77,7 +76,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open SimpleTraceFormula (IsLocallyConstantCompactSupport₂ BiInv doubleCosetIndicator₄)
 open SymplecticTransfer SymplecticTransfer.LB LocalHarmonicAnalysis.Jac AutomorphicRepresentationsGL SimpleTraceFormula.Iw
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori.IwahoriTestFunctionTrace
 variable {E : Type} [Field E] [NumberField E] {w : Pl E} {N : ℕ}
@@ -137,7 +135,6 @@ open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open SymplecticTransfer SimpleTraceFormula.Iw LocalHarmonicAnalysis.Jac UnitaryTraceFormula.UltrametricIntegralMatrices
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori.BlockParabolicElements
 variable {E : Type} [Field E] [NumberField E] {w : Pl E} {a b : ℕ}
@@ -255,7 +252,6 @@ open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open SymplecticTransfer SimpleTraceFormula.Iw LocalHarmonicAnalysis.Jac UnitaryTraceFormula.UltrametricIntegralMatrices EichlerShimuraIwahori.BlockParabolicElements
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori.BlockParabolicCosetCount
 variable {E : Type} [Field E] [NumberField E] {w : Pl E} {a b : ℕ}
@@ -409,7 +405,6 @@ open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open SymplecticTransfer SimpleTraceFormula.Iw UnitaryTraceFormula.UltrametricIntegralMatrices UnitaryTraceFormula.IndicatorTracePositivity EichlerShimuraIwahori.BlockParabolicElements
 open scoped Classical TensorProduct
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori.InducedIwahoriVector
 variable {E : Type} [Field E] [NumberField E] {w : Pl E} {a b : ℕ}
@@ -485,7 +480,6 @@ open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open SymplecticTransfer SimpleTraceFormula.Iw LocalHarmonicAnalysis.Jac UnitaryTraceFormula.UltrametricIntegralMatrices UnitaryTraceFormula.IndicatorTracePositivity EichlerShimuraIwahori.BlockParabolicElements EichlerShimuraIwahori.BlockParabolicCosetCount
 open scoped Classical TensorProduct
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori.InducedIwahoriEigenvalues
 variable {E : Type} [Field E] [NumberField E] {w : Pl E} {a b : ℕ}
@@ -557,7 +551,6 @@ open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open SymplecticTransfer SymplecticTransfer.LB SimpleTraceFormula.Iw LocalHarmonicAnalysis.Jac UnitaryTraceFormula.UltrametricIntegralMatrices UnitaryTraceFormula.IndicatorTracePositivity EichlerShimuraIwahori.BlockParabolicElements EichlerShimuraIwahori.BlockParabolicCosetCount EichlerShimuraIwahori.InducedIwahoriVector EichlerShimuraIwahori.InducedIwahoriEigenvalues
 open scoped Classical TensorProduct
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori.ParabolicInductionRefinement
 variable {E : Type} [Field E] [NumberField E] {w : Pl E} {a b : ℕ}
@@ -642,7 +635,6 @@ open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open SymplecticTransfer SymplecticTransfer.LB SimpleTraceFormula.Iw LocalHarmonicAnalysis.Jac UnitaryTraceFormula.UltrametricIntegralMatrices UnitaryTraceFormula.IndicatorTracePositivity EichlerShimuraIwahori.BlockParabolicElements EichlerShimuraIwahori.BlockParabolicCosetCount EichlerShimuraIwahori.ParabolicInductionRefinement
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori.RefinementConcatenation
 variable {E : Type} [Field E] [NumberField E] {w : Pl E} {a b : ℕ}

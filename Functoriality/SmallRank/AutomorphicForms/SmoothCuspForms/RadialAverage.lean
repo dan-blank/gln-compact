@@ -7,8 +7,6 @@ import Functoriality.SmallRank.LFunctions.RankinSelberg.Calculus
 section
 open NumberField Matrix Set Filter Topology MeasureTheory
 open scoped Pointwise ENNReal ContDiff Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.S1
 open LocalHarmonicAnalysis LocalHarmonicAnalysis.FlathNumberField AutomorphicRepresentationsGL SymplecticTransfer
@@ -114,8 +112,6 @@ end
 section
 open NumberField Matrix Set Filter Topology MeasureTheory
 open scoped Pointwise ENNReal ContDiff Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.S1
 open LocalHarmonicAnalysis LocalHarmonicAnalysis.FlathNumberField AutomorphicRepresentationsGL SymplecticTransfer
@@ -146,8 +142,6 @@ end
 section
 open NumberField Matrix Set Filter Topology MeasureTheory
 open scoped Pointwise ENNReal ContDiff Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.S1
 open LocalHarmonicAnalysis LocalHarmonicAnalysis.FlathNumberField AutomorphicRepresentationsGL SymplecticTransfer
@@ -267,8 +261,6 @@ end
 section
 open NumberField Matrix Set Filter Topology MeasureTheory
 open scoped Pointwise ENNReal ContDiff Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.S1
 open AutomorphicRepresentationsGL SymplecticTransfer
@@ -313,8 +305,6 @@ end
 section
 open NumberField Matrix Set Filter Topology MeasureTheory
 open scoped Pointwise ENNReal ContDiff Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.S1
 open AutomorphicRepresentationsGL SymplecticTransfer RankinSelbergTheory.A1

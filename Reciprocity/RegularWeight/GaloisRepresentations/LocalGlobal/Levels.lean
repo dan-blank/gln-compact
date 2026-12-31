@@ -16,7 +16,6 @@ import Reciprocity.RegularWeight.AutomorphicForms.BaseChange.PoleCounts
 section
 open scoped NumberField Polynomial Classical Pointwise
 open NumberField Polynomial
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.SphericalLocalCompatibility
 open DworkFamily.St
@@ -196,7 +195,6 @@ end
 section
 open scoped NumberField Classical
 open NumberField DworkFamily.St
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.WeilDeligneComparison₂
 open RegularReciprocity.SphericalLocalCompatibility (normTwistedCuspForm)
@@ -243,7 +241,6 @@ end
 section
 open scoped NumberField Classical Pointwise
 open NumberField DworkFamily.St
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.WeilDeligneComparison₂
 open RegularReciprocity.SphericalLocalCompatibility (normTwistedCuspForm)
@@ -275,7 +272,6 @@ end
 section
 open scoped NumberField Classical Pointwise
 open NumberField DworkFamily.St
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.WeilDeligneComparison₂
 open RegularReciprocity.SphericalLocalCompatibility (normTwistedCuspForm)
@@ -321,7 +317,6 @@ end
 section
 open scoped NumberField Classical Pointwise
 open NumberField DworkFamily.St
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.WeilDeligneComparison₂
 open RegularReciprocity.SphericalLocalCompatibility (normTwistedCuspForm)
@@ -372,7 +367,6 @@ end
 section
 open scoped NumberField Classical Pointwise
 open NumberField DworkFamily.St IsDedekindDomain
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.WeilDeligneComparison₂
 open RegularReciprocity.SphericalLocalCompatibility (normTwistedCuspForm)
@@ -448,7 +442,6 @@ end
 section
 open scoped NumberField Classical Pointwise
 open NumberField DworkFamily.St
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.WeilDeligneComparison₂
 open RegularReciprocity.SphericalLocalCompatibility (normTwistedCuspForm)
@@ -500,7 +493,6 @@ end
 section
 open scoped NumberField Classical Pointwise
 open NumberField DworkFamily.St IsDedekindDomain
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.WeilDeligneComparison₂
 open RegularReciprocity.SphericalLocalCompatibility (normTwistedCuspForm)
@@ -566,7 +558,6 @@ end
 section
 open scoped NumberField Classical Pointwise
 open NumberField DworkFamily.St IsDedekindDomain
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.WeilDeligneComparison₂
 open RegularReciprocity.SphericalLocalCompatibility (normTwistedCuspForm)
@@ -711,7 +702,6 @@ end
 section
 open scoped NumberField Classical Pointwise
 open NumberField
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.WeilDeligneComparison₂
 
@@ -754,7 +744,6 @@ end
 section
 open scoped NumberField Classical Pointwise
 open NumberField DworkFamily.St
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.WeilDeligneComparison₂
 
@@ -876,7 +865,6 @@ end
 section
 open scoped NumberField Classical Pointwise
 open NumberField DworkFamily.St IsDedekindDomain
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.WeilDeligneComparison₂
 
@@ -970,7 +958,6 @@ end
 section
 open scoped NumberField Classical Pointwise
 open NumberField DworkFamily.St
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.WeilDeligneComparison₂
 
@@ -1075,7 +1062,6 @@ end
 end
 section
 open scoped NumberField Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.SphericalLocalCompatibility
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory
@@ -1138,7 +1124,6 @@ theorem unramifiedOfUnramifiedTrace_of_monodromyVanishes (hZ : MonodromyVanishes
   have := congrFun (WeilDeligneTheory.P.character_par V') (w : G)
   rw [hV', ch, subgroupExtendByZero_coe] at this
   exact this
-section
 open WeilDeligneTheory AutomorphicRepresentationsGL.Wf in
 theorem nZero_of (hE : FrEig) : MonodromyVanishes := by
   intro l m _ x ι r φ hrep hl hd hu hs htr
@@ -1158,7 +1143,6 @@ theorem nZero_of (hE : FrEig) : MonodromyVanishes := by
   rw [Matrix.toLin'_mul, LinearEquiv.map_smul, Matrix.toLin'_mul] at hL
   have z := n0 hL fun μ h1 h2 => hE l m x ι r φ hrep hl hd hu hs htr F⁻¹ hF μ h1 h2
   exact Matrix.toLin'.injective (z.trans (map_zero _).symm)
-end
 theorem allOf_of_nZero (hZ : MonodromyVanishes) : RegularReciprocity.LocalGlobal₂.AllOf :=
   allOf_of (unramifiedOfUnramifiedTrace_of_monodromyVanishes hZ) AutomorphyLifting.TrivialMonodromyCompatibility.localParameterDimension_holds sphUnr regularAlgebraicParameterBound_holds unrFr satPar parTShift RegularReciprocity.RegularAlgebraicPatching.twAbsL RegularReciprocity.RegularAlgebraicPatching.twistRegularAlgebraic_holds
     RegularReciprocity.w0_down latSt (attSt RegularReciprocity.RegularAlgebraicPatching.twAbsL)

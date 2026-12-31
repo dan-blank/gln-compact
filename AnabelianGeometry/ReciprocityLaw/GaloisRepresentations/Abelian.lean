@@ -1,6 +1,5 @@
 import AnabelianGeometry.ReciprocityLaw.GaloisRepresentations.JordanHolder
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Galois

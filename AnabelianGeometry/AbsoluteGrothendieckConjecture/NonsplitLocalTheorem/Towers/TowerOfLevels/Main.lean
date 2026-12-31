@@ -20,7 +20,6 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Tow
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Towers.TowerOfLevels.PointsOfTheCurve
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Towers.TowerOfLevels.ApproximantHyperplanes
 
-section
 
 namespace AbsoluteGrothendieck.CrossedProductExtension.LevelTower
 variable {p : ℕ} [Fact p.Prime]
@@ -60,4 +59,3 @@ theorem towerFieldIsUnionOfCurveFields_holds₉ (hI : In p) : TowerFieldIsUnionO
   T2.t2_T2 hI (limitPointProperties_holds₈ hI) (towerStabiliserGroup_holds₈ hI)
 
 end AbsoluteGrothendieck.CrossedProductExtension.LevelTower
-end

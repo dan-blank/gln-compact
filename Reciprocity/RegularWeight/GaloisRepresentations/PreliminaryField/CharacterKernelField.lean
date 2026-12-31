@@ -148,7 +148,6 @@ section
 open scoped Pointwise Classical
 open CharactersWithLocalConditions WeilDeligneTheory NumberField
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 
 namespace NormFunctor.PwD
 
@@ -222,7 +221,6 @@ open CharactersWithLocalConditions LocalLiftingRing IsLocalRing NumberField Filt
 open AutomorphyLiftingStatement hiding Pl
 open PolarisedDeformation hiding IsAttachedIntegerExponent hp hf Rg Known Out Res
 open FramedDeformation (Trc HasRepresentativeNear TaylorWilesPrimes CyclotomicTowerGroup BlockMatrix₃ GlobalLiftingData BlockLocalCondition OPt)
-set_option linter.unusedVariables false
 
 namespace NormFunctor.PwC
 
@@ -298,7 +296,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdelicGL localComponentGL prodGL IsLev)
 open FramedDeformation (Trc HasRepresentativeNear TaylorWilesPrimes CyclotomicTowerGroup BlockMatrix₃ GlobalLiftingData BlockLocalCondition OPt)
 open NormFunctor
-set_option linter.unusedVariables false
 
 namespace NormFunctor.PwM
 variable {l : ℕ} [Fact l.Prime] {m : ℕ}

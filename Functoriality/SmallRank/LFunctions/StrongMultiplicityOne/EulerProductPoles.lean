@@ -6,7 +6,6 @@ import Functoriality.SmallRank.AutomorphicForms.TensorProduct.MaassForms
 section
 open NumberField Filter Topology
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceFormula.EulerProductPoleOrder
 open AutomorphicRepresentationsGL hiding WBC
@@ -236,7 +235,6 @@ end
 section
 open NumberField Filter Topology
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceFormula.EulerProductPoleOrder
 open AutomorphicRepresentationsGL hiding WBC

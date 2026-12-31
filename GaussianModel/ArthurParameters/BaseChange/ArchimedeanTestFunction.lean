@@ -4,7 +4,6 @@ import GaussianModel.ArthurParameters.BaseChange.JointSpectrum
 
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArthurParameters.Change
 open MeasureTheory Filter Topology
 open Polynomial (aeval X)

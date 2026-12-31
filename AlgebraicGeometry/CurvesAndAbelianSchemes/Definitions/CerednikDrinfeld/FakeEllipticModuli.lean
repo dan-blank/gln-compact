@@ -9,7 +9,6 @@ import Mathlib.LinearAlgebra.Trace
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CerednikDrinfeld.ShimuraCurve
 
-set_option autoImplicit false
 
 noncomputable section
 

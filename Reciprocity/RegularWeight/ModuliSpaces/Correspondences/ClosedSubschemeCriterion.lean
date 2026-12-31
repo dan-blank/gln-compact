@@ -6,11 +6,9 @@ import Mathlib.Analysis.CStarAlgebra.Matrix
 import Mathlib.LinearAlgebra.Eigenspace.Minpoly
 import Mathlib.AlgebraicGeometry.Restrict
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 noncomputable section
 namespace IwahoriModel.IdealCutOutCondition
@@ -134,7 +132,6 @@ end IwahoriModel.IdealCutOutCondition
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IsLocalRing NumberField
 noncomputable section
 namespace UnitaryVanishing.ValuationSubringNumberFieldDvr
@@ -228,7 +225,6 @@ end UnitaryVanishing.ValuationSubringNumberFieldDvr
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IsLocalRing
 noncomputable section
 namespace UnitaryVanishing.GenericFibreDensity
@@ -347,7 +343,6 @@ theorem asPow {O₀ : Type} [CommRing O₀] [IsDomain O₀] [IsDiscreteValuation
 end UnitaryVanishing.GenericFibreDensity
 end
 end
-section
 noncomputable section
 namespace IwahoriModel
 namespace UnitaryPath
@@ -382,9 +377,7 @@ theorem unitary_path {n : Type*} [Fintype n] [DecidableEq n]
 end UnitaryPath
 end IwahoriModel
 end
-end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory Limits AlgebraicGeometry
 noncomputable section
 namespace IwahoriModel.CellPreimageFibre

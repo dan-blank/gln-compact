@@ -6,7 +6,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Schemes.Frobenius
 section
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 open scoped TensorProduct
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace DerivedPatching.DerivationMonomials
 open _root_.UnitaryShimuraModels _root_.UnitaryShimuraModels.AbS UnitaryShimuraModels.FiniteAlgebraDimension
@@ -61,7 +60,6 @@ end
 section
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 open scoped TensorProduct
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace DerivedPatching.DerivationMonomials
 open _root_.UnitaryShimuraModels _root_.UnitaryShimuraModels.AbS UnitaryShimuraModels.FiniteAlgebraDimension
@@ -647,7 +645,6 @@ end
 section
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 open scoped TensorProduct
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing.FrobeniusKernelOrder
 open _root_.UnitaryShimuraModels _root_.UnitaryShimuraModels.AbS UnitaryShimuraModels.FiniteAlgebraDimension

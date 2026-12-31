@@ -3,7 +3,6 @@ import Functoriality.SmallRank.Statements.SimpleTraceFormula.SmoothRepresentatio
 import Functoriality.SmallRank.Adeles.AdelicGroups.IwasawaDecomposition
 section
 open Matrix Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.SimpleSupercuspidal
 variable {k : Type} [NormedField k] [IsUltrametricDist k] {n : ℕ}
@@ -188,7 +187,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.SimpleSupercuspidal
 variable {k : Type} [NormedField k] [IsUltrametricDist k] {n : ℕ}
@@ -305,7 +303,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.SimpleSupercuspidal
 variable {k : Type} [NormedField k] [IsUltrametricDist k] {n : ℕ} {r : ℝ} [V : Val k n r]
@@ -447,7 +444,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.SimpleSupercuspidal
 variable {k : Type} [NormedField k] [IsUltrametricDist k] {n : ℕ} {r : ℝ} [V : Val k n r]
@@ -654,7 +650,6 @@ open scoped Topology ENNReal ComplexConjugate Classical
 open MeasureTheory Filter Matrix
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.SimpleSupercuspidal
 open SymplecticTransfer

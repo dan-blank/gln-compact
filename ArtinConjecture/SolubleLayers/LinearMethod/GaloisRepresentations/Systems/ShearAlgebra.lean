@@ -8,7 +8,6 @@ variable {p : ℕ} [Fact p.Prime] {G H Γ Λ Λ' : Type} [CommGroup G] [Topologi
   [CommRing Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [PComplete p Λ] [IsAdicComplete (maximalIdeal Λ) Λ]
   [CommRing Λ'] [IsLocalRing Λ'] [IsNoetherianRing Λ'] [PComplete p Λ'] [IsAdicComplete (maximalIdeal Λ') Λ']
   {E : Edge p G} {E' : Edge p H} {E₀ : Edge p Γ} {γ : G →ₜ* Γ} {φ : G →ₜ* H} (h : E.IsHom E₀ γ)
-set_option linter.unusedSectionVars false
 
 variable (E Λ) in
 theorem p_mem : (p : E.𝔸 Λ) ∈ E.𝕀 Λ := map_natCast (algebraMap (Iwasawa Λ G) (E.𝔸 Λ)) p ▸ Ideal.mem_map_of_mem _ (E.natCast_mem_I Λ)

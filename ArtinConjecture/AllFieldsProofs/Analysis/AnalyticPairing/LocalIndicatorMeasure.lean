@@ -6,7 +6,6 @@ import ArtinConjecture.AllFieldsProofs.Analysis.AnalyticPairing.LocalVectorExist
 import ArtinConjecture.AllFieldsProofs.Analysis.AnalyticPairing.IntegersPoint
 import ArtinConjecture.AllFieldsProofs.Analysis.AnalyticPairing.IndicatorValue
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Polynomial
 namespace ArtinAllFieldsProofs.AnalyticPairing

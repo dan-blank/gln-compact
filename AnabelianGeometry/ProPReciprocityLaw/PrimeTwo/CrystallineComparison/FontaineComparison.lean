@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.CrystallineComparison.FormalGroupPeriods
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.CrystallineComparison.PeriodsOfFullParts
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Two.Comparison

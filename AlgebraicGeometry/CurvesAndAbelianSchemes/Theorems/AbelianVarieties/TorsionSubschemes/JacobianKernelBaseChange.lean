@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawKernel
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_isPullback_schemeKerStr_of_isPullback
 
-set_option autoImplicit false
 
 universe u
 
@@ -149,10 +147,8 @@ theorem solution
   exists_isPullback_schemeKerStr L L' (Spec.map (CommRingCat.ofHom φ)) g hg hmul n
 end S_GoodReductionJacobian_RelativeGroupLaw_exists_isPullback_schemeKerStr_of_isPullback
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

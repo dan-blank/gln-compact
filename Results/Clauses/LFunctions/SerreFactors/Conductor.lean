@@ -3,7 +3,6 @@ import Functoriality.SmallRank.GaloisRepresentations.WeilDeligne.Main
 import Functoriality.SmallRank.AutomorphicForms.SolubleTransfers.TwoCharacterSums
 import Functoriality.SmallRank.EllipticCurves.Conductor.Discriminant
 
-set_option autoImplicit false
 
 open NumberField IsDedekindDomain Matrix Filter Complex
 

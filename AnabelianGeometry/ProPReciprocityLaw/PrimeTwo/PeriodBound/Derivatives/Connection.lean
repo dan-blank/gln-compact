@@ -1,7 +1,6 @@
 import AbelianVarieties.MumfordTate.TateForms.Families.AnalyticFunctions.DifferentialClosure
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.PeriodBound.Derivatives.Valuation
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Two.SmallDisc.Derivatives
 

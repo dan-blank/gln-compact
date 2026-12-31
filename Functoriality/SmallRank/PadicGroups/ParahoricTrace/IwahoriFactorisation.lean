@@ -4,7 +4,6 @@ import Functoriality.SmallRank.PadicGroups.JacquetModules.ParabolicSubgroups
 section
 open scoped NumberField Matrix Classical
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura
 namespace ParahoricTrace₂
@@ -74,7 +73,6 @@ end
 section
 open scoped NumberField Matrix Classical
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura
 namespace ParahoricTrace₂
@@ -150,7 +148,6 @@ end
 section
 open scoped NumberField Matrix Classical
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura
 namespace ParahoricTrace₂
@@ -240,7 +237,6 @@ end
 section
 open scoped NumberField Matrix Classical
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura
 namespace ParahoricTrace₂
@@ -324,7 +320,6 @@ end
 section
 open scoped NumberField Matrix Classical
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura
 namespace ParahoricTrace₂
@@ -415,7 +410,6 @@ end
 section
 open scoped NumberField Matrix Classical
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura
 namespace ParahoricTrace₂
@@ -538,7 +532,6 @@ end
 section
 open scoped NumberField Matrix Classical
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura
 namespace ParahoricTrace₂
@@ -595,7 +588,6 @@ end
 section
 open scoped NumberField Matrix Classical
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Matrix SymplecticTransfer.LB
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura
 namespace ParahoricTrace₂
@@ -649,7 +641,6 @@ end
 section
 open scoped NumberField Matrix Classical
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Matrix SymplecticTransfer.LB
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura
 namespace ParahoricTrace₂
@@ -739,7 +730,6 @@ end
 section
 open scoped NumberField Matrix Classical
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Matrix SymplecticTransfer.LB
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura
 namespace ParahoricTrace₂
@@ -787,7 +777,6 @@ end
 section
 open scoped NumberField Matrix Classical
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Matrix SymplecticTransfer.LB
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura
 namespace ParahoricTrace₂
@@ -886,7 +875,6 @@ end
 section
 open scoped NumberField Matrix Classical
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Matrix SymplecticTransfer.LB
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura
 namespace ParahoricTrace₂

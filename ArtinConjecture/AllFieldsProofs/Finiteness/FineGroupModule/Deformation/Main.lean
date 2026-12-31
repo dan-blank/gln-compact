@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.Finiteness.FineGroupModule.Deformation.GroupRingExtension
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical TensorProduct
 namespace ArtinAllFieldsProofs.FineGroupModule

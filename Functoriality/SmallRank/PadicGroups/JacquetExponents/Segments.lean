@@ -6,7 +6,6 @@ import Functoriality.SmallRank.AutomorphicForms.TensorProduct.WeakProductRanks
 section
 open NumberField Polynomial
 open scoped Classical
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace RamanujanSelberg
@@ -112,7 +111,6 @@ end
 section
 open NumberField Polynomial
 open scoped Classical
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace RamanujanSelberg

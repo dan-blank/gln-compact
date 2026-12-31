@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.Bound.Weight.Operations
 import AnabelianGeometry.ProPReciprocityLaw.Bound.Weight.Steinitz
 
-set_option autoImplicit false
 
 open Module MvPolynomial NumberField
 

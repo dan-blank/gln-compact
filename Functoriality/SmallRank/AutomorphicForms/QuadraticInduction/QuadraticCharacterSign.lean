@@ -3,7 +3,6 @@ import Functoriality.SmallRank.ClassFieldTheory.HeckeCharacters.ArtinCharacters
 import Functoriality.SmallRank.ClassFieldTheory.Reciprocity.Chebotarev
 open NumberField
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace BaseChangeAndInduction.QuadraticCharacterInduction
 open AutomorphicRepresentationsGL CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory

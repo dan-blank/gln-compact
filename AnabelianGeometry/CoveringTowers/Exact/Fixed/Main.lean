@@ -5,7 +5,6 @@ import AnabelianGeometry.CoveringTowers.Exact.Fixed.Cokernel
 import AnabelianGeometry.CoveringTowers.Exact.Fixed.Corestriction
 import AnabelianGeometry.CoveringTowers.Exact.Fixed.Integral
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower.Exact
 

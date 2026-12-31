@@ -2,10 +2,8 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Proj.BasicOpen
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.LinearMapStructureMorphism
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Frames.LocalGenerator
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjPresentation.DeterminedBySectionsUniverse
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_ProjPresentation_exists_sigma_eq_sum_smul_toProj_eq_comp_linMap
 
-set_option autoImplicit false
 
 universe u
 
@@ -429,10 +427,8 @@ theorem solution
   ⟨ProjPresentationLinearChange.reframe 𝔓 U hU, fun _ => rfl, rfl⟩
 end S_AlgebraicGeometry_Scheme_Modules_ProjPresentation_exists_sigma_eq_sum_smul_toProj_eq_comp_linMap
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 
@@ -448,10 +444,8 @@ theorem AlgebraicGeometry.Scheme.Modules.ProjPresentation.exists_sigma_eq_sum_sm
       (∀ i, 𝔓'.σ i = ∑ j, ((f.appLE ⊤ ⊤ le_top).hom ((Scheme.ΓSpecIso (.of R)).inv.hom (U i j))) • 𝔓.σ j) ∧
       𝔓'.toProj = 𝔓.toProj ≫ ProjSpace.linMap R N U hU := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_Scheme_Modules_ProjPresentation_exists_sigma_eq_sum_smul_toProj_eq_comp_linMap.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_ProjPresentation_toProj_eq_comp_linMap_of_sigma_eq_sum_smul
 
-set_option autoImplicit false
 
 universe u
 
@@ -473,10 +467,8 @@ theorem solution
   rw [h𝔔, hto]
 end S_AlgebraicGeometry_Scheme_Modules_ProjPresentation_toProj_eq_comp_linMap_of_sigma_eq_sum_smul
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

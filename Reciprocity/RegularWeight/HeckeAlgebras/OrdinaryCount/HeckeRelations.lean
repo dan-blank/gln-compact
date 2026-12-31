@@ -4,7 +4,6 @@ import Reciprocity.RegularWeight.HeckeAlgebras.OrdinaryCount.Degrees
 import Reciprocity.RegularWeight.Lattices.Flags.FlagAdaptedLatticeBasis
 import Reciprocity.RegularWeight.HeckeAlgebras.SiegelParabolic.TransversalCommutation
 section
-set_option linter.unusedSectionVars false
 open NumberField
 open scoped Matrix
 noncomputable section
@@ -163,7 +162,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField
 open scoped Matrix
 noncomputable section
@@ -273,7 +271,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField
 open scoped Matrix
 noncomputable section
@@ -368,7 +365,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField
 open scoped Matrix
 noncomputable section
@@ -514,8 +510,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open NumberField
 open scoped Matrix
 noncomputable section
@@ -587,8 +581,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open NumberField
 open scoped Matrix
 noncomputable section
@@ -716,8 +708,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open NumberField
 open scoped Matrix
 noncomputable section
@@ -825,8 +815,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open NumberField
 open scoped Matrix
 noncomputable section
@@ -888,8 +876,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open NumberField
 open scoped Matrix
 noncomputable section
@@ -979,8 +965,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open NumberField
 open scoped Matrix Classical
 noncomputable section
@@ -1066,8 +1050,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open NumberField
 open scoped Matrix Classical
 noncomputable section
@@ -1127,8 +1109,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open NumberField
 open scoped Matrix Classical
 noncomputable section
@@ -1228,7 +1208,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField
 open scoped Matrix Classical
 noncomputable section
@@ -1445,7 +1424,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField
 open scoped Matrix
 noncomputable section

@@ -3,7 +3,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.StrongRank.Edge.Lin
 import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.StrongRank.Edge.LongRayRank
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace FormsAsCovers.Summit.Prime.Rays.Edge
 open Prime.Inner Inner.Folding Inner.Folding.Term

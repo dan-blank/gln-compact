@@ -7,10 +7,8 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.Cove
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SmallExtension.TangentCoordinatesComp
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SmallExtension.TangentCoordinatesAdd
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SmallExtension.TangentCoordinatesExist
-section
 namespace FermatProofs.S_AlgebraicGeometry_SmallExtension_exists_isTangentCoordsOfPairAt_of_pointDerivations
 
-set_option autoImplicit false
 
 p2m_open "CategoryTheory CategoryTheory.Limits AlgebraicGeometry TensorProduct IsLocalRing AlgebraicGeometry.SmallExtension AlgebraicGeometry.Scheme.TwoAffineOpenCover GoodReductionJacobian NeronModelInfra"
 
@@ -133,10 +131,8 @@ theorem solution
     exact hw₁c a
 end S_AlgebraicGeometry_SmallExtension_exists_isTangentCoordsOfPairAt_of_pointDerivations
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TensorProduct IsLocalRing AlgebraicGeometry.SmallExtension
   Scheme.TwoAffineOpenCover GoodReductionJacobian NeronModelInfra
@@ -168,13 +164,10 @@ theorem AlgebraicGeometry.SmallExtension.exists_isTangentCoordsOfPairAt_of_point
       IsTangentCoordsOfPairAt I V ι C u v xk Lk ak Ue
         (fun a => (δ : Γ(Ak, Ue) →ₗ[ResidueField T'] (Module.Dual (ResidueField T') V →ₗ[ResidueField T'] (ResidueField T' ⊗[T'] C))) a) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_SmallExtension_exists_isTangentCoordsOfPairAt_of_pointDerivations.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_SmallExtension_IsTangentOfPair_zeroSection_comp_eq
 
-set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 1600000
 set_option maxHeartbeats 3200000
-set_option linter.unusedSectionVars false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TensorProduct IsLocalRing AlgebraicGeometry.SmallExtension
 
@@ -282,10 +275,8 @@ theorem solution
     ← CommRingCat.ofHom_comp, ← CommRingCat.ofHom_comp, ZeroSectionAux.aug_comp_schlessinger V C I ι hιI ϑ hϑ]
 end S_AlgebraicGeometry_SmallExtension_IsTangentOfPair_zeroSection_comp_eq
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TensorProduct IsLocalRing AlgebraicGeometry.SmallExtension
 
@@ -301,13 +292,10 @@ theorem AlgebraicGeometry.SmallExtension.IsTangentOfPair.zeroSection_comp_eq
     SquareZero.zeroSection V (reductionBase T' C) (thickeningFst T' V C) (thickeningSnd T' V C) (thickening_isPullback V C) ≫ w
       = Spec.map (CommRingCat.ofHom (toReduction T' C)) ≫ u := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_SmallExtension_IsTangentOfPair_zeroSection_comp_eq.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_SmallExtension_eq_of_isTangentCoordsOfPairAt_of_isTangentCoordsOfPairAt
 
-set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 1600000
 set_option maxHeartbeats 3200000
-set_option linter.unusedSectionVars false
 
 p2m_open "CategoryTheory CategoryTheory.Limits AlgebraicGeometry TensorProduct IsLocalRing AlgebraicGeometry.SmallExtension AlgebraicGeometry.Scheme.TwoAffineOpenCover GoodReductionJacobian NeronModelInfra"
 
@@ -395,10 +383,8 @@ theorem solution
   exact huniq.unique ⟨hv, huv, hT⟩ ⟨hv', huv', by rw [hw₀eq]; exact hT'⟩
 end S_AlgebraicGeometry_SmallExtension_eq_of_isTangentCoordsOfPairAt_of_isTangentCoordsOfPairAt
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TensorProduct IsLocalRing AlgebraicGeometry.SmallExtension
   Scheme.TwoAffineOpenCover GoodReductionJacobian NeronModelInfra
@@ -430,10 +416,8 @@ theorem AlgebraicGeometry.SmallExtension.eq_of_isTangentCoordsOfPairAt_of_isTang
     (h' : IsTangentCoordsOfPairAt I V ι C u v' xk Lk ak Ue c) :
     v = v' := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_SmallExtension_eq_of_isTangentCoordsOfPairAt_of_isTangentCoordsOfPairAt.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_OrderedAffineCover_exists_comp_eq_of_forall_idx_agree
 
-set_option autoImplicit false
 
 p2m_open "CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.Scheme.TwoAffineOpenCover"
 
@@ -613,10 +597,8 @@ theorem solution
 
 end S_AlgebraicGeometry_Scheme_OrderedAffineCover_exists_comp_eq_of_forall_idx_agree
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Scheme.TwoAffineOpenCover
 
@@ -644,12 +626,8 @@ theorem AlgebraicGeometry.Scheme.OrderedAffineCover.exists_comp_eq_of_forall_idx
         Spec.map (CommRingCat.ofHom (restrictAlgHom p (𝒲.inter_le_inter_face s 0)).toRingHom) ≫ v (𝒲.face s 0)) :
     ∃ m' : P ⟶ A, m' ≫ f = p ∧ G ≫ m' = μ := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_Scheme_OrderedAffineCover_exists_comp_eq_of_forall_idx_agree.solution
 end
-section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_mul_lift_of_pointDerivations_coboundary_anyResidueField
 
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 p2m_open "CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian IsLocalRing TensorProduct AlgebraicGeometry.SmallExtension AlgebraicGeometry.Scheme.TwoAffineOpenCover"
 
@@ -1108,10 +1086,8 @@ theorem solution
     v hvf hvm hagree
 end S_GoodReductionJacobian_RelativeGroupLaw_exists_mul_lift_of_pointDerivations_coboundary_anyResidueField
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian IsLocalRing TensorProduct
   AlgebraicGeometry.SmallExtension Scheme.TwoAffineOpenCover

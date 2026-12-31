@@ -5,8 +5,6 @@ import Functoriality.SmallRank.HarmonicAnalysis.BumpFunctions.InvariantCutoff
 section
 open scoped Matrix Topology
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace TwistedModuleAcyclicity
@@ -51,9 +49,6 @@ section
 open MeasureTheory Matrix Filter Topology
 open LocalHarmonicAnalysis LocalHarmonicAnalysis.IntertwinerWhittakerLemmas UnitaryBaseChange UnitaryBaseChange.SmoothVectorEstimates UnitaryBaseChange.HarmonicModuleAction LocallySymmetricDeRham.NearUniformOrthogonality
 open scoped Kronecker InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace WeakDifferentialPrimitive
@@ -217,8 +212,6 @@ section
 open scoped Matrix Topology Classical ComplexConjugate InnerProductSpace ContDiff
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace SmallBumpFunction

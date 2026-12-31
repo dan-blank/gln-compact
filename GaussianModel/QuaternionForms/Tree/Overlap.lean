@@ -5,7 +5,6 @@ noncomputable section
 namespace QuaternionForms
 open Set Function MeasureTheory Topology Filter
 open scoped ENNReal PowerSeries
-set_option linter.unusedSectionVars false
 
 variable {F E E' D D' : Type} [VField F] [VComplete F] [VField E] [VField E'] [Group D] [TopologicalSpace D] [MeasurableSpace D] [Scaled D]
   [Group D'] [TopologicalSpace D'] [MeasurableSpace D'] [Scaled D'] [Scaled.Discrete D] {S : Scaling F D} {c : Const F →ᵣ 𝒪 E}

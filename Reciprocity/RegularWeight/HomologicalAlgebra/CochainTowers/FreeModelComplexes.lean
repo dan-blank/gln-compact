@@ -200,7 +200,6 @@ section
 
 open ChangeOfWeight Filter
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace KillingLimitModules
@@ -304,7 +303,6 @@ section
 
 open ChangeOfWeight Filter
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace CohomologyAnnihilatorIdeal
@@ -405,7 +403,6 @@ end CohomologyAnnihilatorIdeal
 end Classicality
 end
 end
-section
 
 noncomputable section
 namespace Classicality
@@ -425,5 +422,4 @@ theorem extPt_holds : Classicality.T.ExtPt := by
 
 end Classicality
 
-end
 end

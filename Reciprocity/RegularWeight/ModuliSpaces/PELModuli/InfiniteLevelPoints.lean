@@ -13,11 +13,9 @@ import Functoriality.SmallRank.AbelianVarieties.AbelianSchemes.FrobeniusSymmetri
 import Functoriality.SmallRank.ModuliSpaces.UnitaryCorrespondences.SpecialFibre
 import Reciprocity.RegularWeight.ModuliSpaces.ExtremeCell.OrdinaryLocus
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory Limits AlgebraicGeometry NumberField IsLocalRing
-set_option linter.style.haveILetI false
 noncomputable section
 namespace IwahoriModel.ModuliPoints.InfiniteLevelPointLifts
 open _root_.UnitaryShimuraModels (SmallScheme₄ Sp spm)
@@ -86,7 +84,6 @@ end IwahoriModel.ModuliPoints.InfiniteLevelPointLifts
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory Limits AlgebraicGeometry NumberField IsLocalRing
@@ -110,7 +107,6 @@ end IwahoriModel.ModuliPoints.InfiniteLevelPointLifts
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField IsLocalRing
@@ -242,7 +238,6 @@ theorem IwahoriModel.SG.polarisation_of_height_rank (K : IwahoriModel.LocalIsoge
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory Limits AlgebraicGeometry IsLocalRing
@@ -381,7 +376,6 @@ end IwahoriModel.IsogenyCorrespondence
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory Limits AlgebraicGeometry IsLocalRing
@@ -405,7 +399,6 @@ end IwahoriModel.IsogenyCorrespondence
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory Limits AlgebraicGeometry IsLocalRing
@@ -422,7 +415,6 @@ end IwahoriModel.ModuliPoints.IsogenyCompositionLemmas
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory Limits AlgebraicGeometry IsLocalRing
@@ -454,7 +446,6 @@ end IwahoriModel.ModuliPoints.IsogenyCompositionLemmas
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory Limits AlgebraicGeometry NumberField IsLocalRing

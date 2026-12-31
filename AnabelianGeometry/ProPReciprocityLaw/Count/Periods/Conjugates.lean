@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.Count.Periods.Power
 import AnabelianGeometry.ProPReciprocityLaw.Family.Varieties.Disc
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Count.Periods

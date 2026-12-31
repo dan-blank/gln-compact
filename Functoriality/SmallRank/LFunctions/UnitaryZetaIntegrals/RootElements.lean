@@ -3,8 +3,6 @@ import Functoriality.SmallRank.AutomorphicForms.UnitaryWhittaker.FlathHypotheses
 section
 open NumberField Matrix MeasureTheory Filter Topology
 open scoped ENNReal NNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker
 namespace Cv
@@ -20,8 +18,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology
 open scoped ENNReal NNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker
 namespace Cv

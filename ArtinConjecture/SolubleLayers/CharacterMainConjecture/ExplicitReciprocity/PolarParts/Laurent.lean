@@ -5,7 +5,6 @@ noncomputable section
 open Filter Topology
 namespace ArtinSoluble.C.Rec.LaurentSeriesOnTorus
 open Disc
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [hp : Fact p.Prime] {ι X : Type} [Fintype ι] {D : Disc p ι X} {ρ : Rad ι} {f g F : X → ℂ_[p]}
   {a b : ι → PInvertedNaturals p} {u v : (ι → ℚ) → ℂ_[p]} {B m : ℝ} {c : ℂ_[p]}
 

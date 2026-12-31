@@ -1,8 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Smooth.NilpotentLiftAffine
-section
 namespace FermatProofs.S_AlgebraicGeometry_Smooth_exists_span_eq_top_and_forall_exists_lift_away_of_isNilpotent
 
-set_option autoImplicit false
 
 universe u
 
@@ -105,10 +103,8 @@ theorem solution
     rw [← Category.assoc, hx2, hy₀]
 end S_AlgebraicGeometry_Smooth_exists_span_eq_top_and_forall_exists_lift_away_of_isNilpotent
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

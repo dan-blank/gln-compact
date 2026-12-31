@@ -3,7 +3,6 @@ import Reciprocity.RegularWeight.PadicHodgeTheory.PeriodModules.Defs
 import ArtinConjecture.SolubleLayers.LinearMethod.Characters.PeriodRings.PolarPart
 import ArtinConjecture.SolubleLayers.LinearMethod.Crystalline.CrystallineLifts.PolarParts
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.FrobeniusPeriodPassage
 open PadicHodge.G ArtinSoluble ArtinSoluble.L ArtinSoluble.P.DeRhamPeriods₂ ArtinSoluble.L.CharacterCase.PeriodRingComparison

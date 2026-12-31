@@ -4,7 +4,6 @@ import GaussianModel.ArthurParameters.Trace.Limit.IdentityClassDetector
 import GaussianModel.ArthurParameters.Trace.Limit.PureClassesInChart
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 200000
 noncomputable section

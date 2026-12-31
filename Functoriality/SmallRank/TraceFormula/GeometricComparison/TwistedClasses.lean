@@ -6,7 +6,6 @@ open MeasureTheory Filter Matrix Polynomial NumberField
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA rationalToAdelicGL₄ scA aI)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.TwistedClassCompleteness
 theorem comm_nrm {G : Type} [Group G] (θ : G →* G) (m : ℕ) (hθ : ∀ x, θ^[m + 1] x = x) (δ c : G)

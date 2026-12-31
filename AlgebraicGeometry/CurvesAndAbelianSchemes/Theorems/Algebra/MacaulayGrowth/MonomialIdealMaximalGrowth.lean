@@ -2,10 +2,8 @@ import ForMathlib.Compatibility.Statements
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.HilbertFunctor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CommutativeAlgebra.MacaulayPower
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_MvPolynomial_exists_span_monomial_finrank_piece_eq_and_finrank_piece_succ_eq_macaulayPow
 
-set_option autoImplicit false
 
 namespace LexGrowth
 
@@ -657,10 +655,8 @@ theorem solution
   exact exists_ideal n δ a ha K
 end S_MvPolynomial_exists_span_monomial_finrank_piece_eq_and_finrank_piece_succ_eq_macaulayPow
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open MvPolynomial AlgebraicGeometry.HilbertFunctor
 

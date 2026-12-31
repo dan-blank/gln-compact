@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_Proj_basicOpen_mul_eq_basicOpen_awayToSection
 
-set_option autoImplicit false
 
 universe u v
 
@@ -54,10 +52,8 @@ theorem solution
     _ = (Proj 𝒜).basicOpen s := h1.symm
 end S_AlgebraicGeometry_Proj_basicOpen_mul_eq_basicOpen_awayToSection
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u v
 

@@ -2,7 +2,6 @@ import Motives.AbelianVarieties.Shtukas.FixedLattice.FrobeniusWeightBound
 import Motives.AbelianVarieties.Shtukas.FixedLattice.Distance
 
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ShtukaTheory.Speed
 open Filter Module TensorProduct Fibre Shtuka MeasureTheory Topology
 

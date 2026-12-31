@@ -1,6 +1,5 @@
 import Functoriality.SmallRank.Assembly.AutomorphicComparison.LocalStatement
 open NumberField IsDedekindDomain Matrix Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicComparison
 open SymmetricPowerDeduction SymmetricPowerDeduction.Loc SymmetricPowerDeduction.AutomorphicData

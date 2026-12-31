@@ -9,7 +9,6 @@ namespace CompositumFunctionField
 
 open B HR AffineCurveCorrespondences ConstantCompositumTower CompositumPlaceCompat CompositumOrbitFinite Polynomial
 
-set_option linter.unusedSectionVars false
 
 theorem alg_transfer {R S A B : Type*} [CommRing R] [CommRing S] [CommRing A] [CommRing B] [Algebra R A]
     [Algebra S B] (f : R →+* S) (g : A →+* B) (hf : Function.Injective f)

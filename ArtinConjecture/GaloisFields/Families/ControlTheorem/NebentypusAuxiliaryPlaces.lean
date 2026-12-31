@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.Families.HidaControl.IntegralFormControl
 import ArtinConjecture.GaloisFields.Families.CuspidalPoints.ProductLevelIsLevel
 import ArtinConjecture.GaloisFields.Families.LevelComparison.CoefficientBaseChange
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 800000
 open NumberField IsDedekindDomain
 open scoped Classical Topology
@@ -29,7 +28,6 @@ theorem eps_eq (hE : EvS χ 0 f0) (u : FiniteAdelicGL₁₁ D) :
   congr 1
   exact Units.ext (hE.1.2.1 _)
 
-set_option maxHeartbeats 800000 in
 theorem eps_hom (hfin : IsOfFinOrder χ.μ) (hE : EvS χ 0 f0) :
     ∃ c0, ∀ cc ≥ c0, 1 ≤ cc ∧ ∀ u ∈ LevelSubgroup D 0 cc, ∀ v ∈ LevelSubgroup D 0 cc,
       invNebentypusAtWeightPoint f0 (u * v) = invNebentypusAtWeightPoint f0 u * invNebentypusAtWeightPoint f0 v := by

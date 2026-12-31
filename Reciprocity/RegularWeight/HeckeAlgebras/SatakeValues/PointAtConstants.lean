@@ -14,7 +14,6 @@ section
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace PointAtConstants
@@ -54,7 +53,6 @@ open CharactersWithLocalConditions (Fld G Gal)
 open IwahoriModel (Rank)
 open scoped Classical Pointwise
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace FrobeniusConjugacy
@@ -73,7 +71,6 @@ end FrobeniusConjugacy
 end Classicality
 end
 end
-section
 
 namespace Classicality
 namespace PointReducibility
@@ -82,7 +79,6 @@ theorem limitRepFrobeniusTraces_holds (hU : BoundaryPointStatements.PointFactors
 end PointReducibility
 end Classicality
 
-end
 section
 
 open NumberField
@@ -235,7 +231,6 @@ open IwahoriModel (Rank)
 open UnitaryLift (cP)
 open scoped Classical
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace HeckeLiftAtPlace

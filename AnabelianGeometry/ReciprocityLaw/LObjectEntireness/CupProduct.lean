@@ -1,7 +1,6 @@
 import AnabelianGeometry.ReciprocityLaw.LObjectEntireness.Projective
 import AnabelianGeometry.ReciprocityLaw.LObject.CuspRelation
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.LObjectEntireness

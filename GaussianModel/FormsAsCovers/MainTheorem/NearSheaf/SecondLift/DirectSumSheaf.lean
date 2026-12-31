@@ -3,7 +3,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.NearSheaf.SecondLift.CommutingMap
 import GaussianModel.FormsAsCovers.MainTheorem.NearSheaf.SecondLift.BlockMatrices
 import GaussianModel.FormsAsCovers.MainTheorem.NearSheaf.Lift.QuotientSheaf
 
-set_option linter.unusedSectionVars false
 
 noncomputable section
 

@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.LFunctions.FamilyEulerProduct.Main
 import ArtinConjecture.GaloisFields.LFunctions.PairSeries.LocalDivisibility
 import ArtinConjecture.GaloisFields.LFunctions.FunctionalEquation.TensorDual
 set_option autoImplicit false
-set_option linter.unusedVariables false
 set_option maxHeartbeats 800000
 open NumberField Filter Complex Matrix
 open scoped Classical ComplexConjugate

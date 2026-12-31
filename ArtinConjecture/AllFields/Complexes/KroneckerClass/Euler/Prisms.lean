@@ -1,6 +1,5 @@
 import ArtinConjecture.SolubleLayers.ZetaCocycles.KroneckerCocycle.Coboundary
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.Kron.EulerLocalisation
 open ArtinSoluble.Z.K
 variable {N V V' B : Type} [AddCommGroup N] [AddAction N V] [AddCommGroup B]

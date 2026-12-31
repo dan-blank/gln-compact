@@ -3,8 +3,6 @@ import Functoriality.SmallRank.TraceFormula.EigenspaceSeparation.BlockTraces
 section
 open NumberField IsDedekindDomain Matrix Filter Topology
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.SphericalIntertwinerFunctionals
 open SymplecticTransfer UnitaryLift UnitaryLift.Wh SymplecticTransfer.LB
@@ -180,8 +178,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.SphericalIntertwinerFunctionals
 open SymplecticTransfer UnitaryLift UnitaryLift.Wh SymplecticTransfer.LB

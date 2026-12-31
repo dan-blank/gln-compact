@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_Algebra_FormallyEtale_of_formallySmooth_of_bijective_mapBaseChange
 
-set_option autoImplicit false
 
 p2m_open "KaehlerDifferential Algebra TensorProduct Algebra.TensorProduct"
 
@@ -72,8 +70,6 @@ theorem solution
   R1NeronObjE1.formallyEtale_of_formallySmooth_of_bijective (R := R) h
 end S_Algebra_FormallyEtale_of_formallySmooth_of_bijective_mapBaseChange
 end FermatProofs
-end
-section
 
 theorem Algebra.FormallyEtale.of_formallySmooth_of_bijective_mapBaseChange
     {R S T : Type*} [CommRing R] [CommRing S] [CommRing T]
@@ -81,4 +77,3 @@ theorem Algebra.FormallyEtale.of_formallySmooth_of_bijective_mapBaseChange
     [Algebra.FormallySmooth R T]
     (h : Function.Bijective (KaehlerDifferential.mapBaseChange R S T)) :
     Algebra.FormallyEtale S T := by p2m_exact_reverting @_root_.FermatProofs.S_Algebra_FormallyEtale_of_formallySmooth_of_bijective_mapBaseChange.solution
-end

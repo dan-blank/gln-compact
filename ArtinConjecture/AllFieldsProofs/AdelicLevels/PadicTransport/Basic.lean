@@ -1,9 +1,5 @@
 import Mathlib
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace ArtinAllFieldsProofs.PadicTransport
 open scoped Matrix

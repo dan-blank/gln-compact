@@ -9,7 +9,6 @@ open scoped TensorProduct
 namespace Hironaka
 namespace EtaleCoordinates
 
-section LocalNormalFormAux
 
 private theorem repr_mem_maximalIdeal_of_tmul_eq_zero {A : Type*} [CommRing A] [IsLocalRing A]
     {M : Type*} [AddCommGroup M] [Module A M] {n : Type*} [Fintype n]
@@ -363,7 +362,6 @@ private theorem formallyEtale_away_of_isUnit_det (k : Type*) [CommRing k] (ι : 
     (fun i : ι => algebraMap S T (w i)) hdet'
   exact h
 
-end LocalNormalFormAux
 
 section NormalForm
 

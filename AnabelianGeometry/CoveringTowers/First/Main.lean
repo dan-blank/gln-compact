@@ -4,7 +4,6 @@ import AnabelianGeometry.CoveringTowers.First.Inseparable
 import AnabelianGeometry.CoveringTowers.First.Irreducible
 import AnabelianGeometry.CoveringTowers.Steps
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower
 

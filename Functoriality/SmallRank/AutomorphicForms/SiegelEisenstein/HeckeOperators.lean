@@ -1,7 +1,5 @@
 import Functoriality.SmallRank.Adeles.UnitaryGroups.SmoothedCuspidalDecay
 open NumberField Matrix MeasureTheory Filter Topology Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker
 open SymplecticTransfer UnitaryLift UnitaryHeckeSmoothing

@@ -6,7 +6,6 @@ import AnabelianGeometry.ProPGrothendieckConjecture.PartOne.Sublemmas.Part15
 import AnabelianGeometry.ProPGrothendieckConjecture.PartOne.Sublemmas.Part16
 import AnabelianGeometry.ProPGrothendieckConjecture.PartOne.Sublemmas.Part17
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.PadicSection.Covers.Model

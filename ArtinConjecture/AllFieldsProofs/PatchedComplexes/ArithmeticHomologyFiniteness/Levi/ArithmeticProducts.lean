@@ -5,7 +5,6 @@ import ArtinConjecture.AllFields.Complexes.OrdinaryChains.Local.Components
 import ArtinConjecture.AllFields.Complexes.OrdinaryChains.Epsilon.NeatLatticeStabilisers
 import ArtinConjecture.AllFields.Complexes.OrdinaryChains.Epsilon.Norm
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 open Topology

@@ -3,7 +3,6 @@ import Functoriality.SmallRank.NumberFields.Towers.CMFields
 section
 open NumberField Polynomial
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields.CuspidalCongruenceTransfer
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing TotallyRealModularity TotallyRealModularity.ChebotarevDegreeOne₃
@@ -128,7 +127,6 @@ end
 section
 open NumberField Polynomial
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields.ResidualCongruenceCuspidality
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing TotallyRealModularity TotallyRealModularity.ChebotarevDegreeOne₃ ModularityOverCMFields.CuspidalCongruenceTransfer
@@ -241,7 +239,6 @@ end
 section
 open NumberField Polynomial
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields.BaseChangeCuspidality
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing TotallyRealModularity TotallyRealModularity.ChebotarevDegreeOne₃ ModularityOverCMFields.CuspidalCongruenceTransfer

@@ -2,8 +2,6 @@ import Functoriality.SmallRank.TraceFormula.UnitaryDescent.LocalData
 open scoped Classical
 open AutomorphicComparison (Rp)
 open UnitaryTraceComparison (dc)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.GenEigenspaceDimension
 open InertHeckeOperators (IsLocalProductDecomposition)

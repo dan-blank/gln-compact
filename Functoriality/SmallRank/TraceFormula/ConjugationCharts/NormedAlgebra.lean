@@ -2,7 +2,6 @@ import Mathlib
 section
 open scoped Topology
 open Filter Set Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.ConjugationCharts
 section alg
@@ -196,7 +195,6 @@ end
 end
 section
 open scoped Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.ConjugationCharts
 section sub
@@ -261,7 +259,6 @@ end
 section
 open scoped Topology ENNReal NNReal
 open MeasureTheory Filter Set
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.ConjugationCharts
 variable {K : Type} [NontriviallyNormedField K] [CompleteSpace K] {A : Type} [NormedRing A] [NormedAlgebra K A]

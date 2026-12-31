@@ -2,7 +2,6 @@ import Motives.AbelianVarieties.ClassicalResults.Families.VersalFamily.Statement
 import Results.Clauses.AbelianVarieties.WeilPairing.RiemannForm
 import Results.Clauses.AbelianVarieties.WeilPairing.Lemmas
 
-set_option autoImplicit false
 
 noncomputable section
 namespace AbelianMotives.ClassicalResults₂.VersalFamily

@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.Complexes.ZetaOperator.ResidueFormula.UnitChara
 import ArtinConjecture.AllFields.Complexes.ZetaOperator.RankOneChains.Units
 import ArtinConjecture.AllFields.Complexes.OrdinaryChains.Epsilon
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped Classical
 namespace ArtinAllFields.Zeta.ResidueFormula
 open ArtinAllFields.Cx

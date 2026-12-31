@@ -4,7 +4,6 @@ import ArtinConjecture.SolubleLayers.FittingIdeals.Points.ProbeConstruction
 import ArtinConjecture.SolubleLayers.FittingIdeals.Complexes.BoundsAlgebra
 namespace ArtinSoluble.G.Fld
 open R Filter
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [hp : Fact p.Prime] {D : Setting p} {L L' M : LimitField p} {u v w : Place p} {g x : 𝔾 p} {F : Set (Place p)}
 
 theorem sy {H : Subgroup (𝔾 p)} (h : v ∈ w.prime H) : w ∈ v.prime H := Place.prime_eq_of_mem h ▸ w.mem_prime_self H

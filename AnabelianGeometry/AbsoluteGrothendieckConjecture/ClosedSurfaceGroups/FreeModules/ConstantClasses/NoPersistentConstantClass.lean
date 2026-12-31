@@ -13,7 +13,6 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedSurfaceGroups.Free
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedSurfaceGroups.FreeModules.ConstantClasses.NoTwistedInvariants
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedSurfaceGroups.FreeModules.ConstantClasses.ConstantClassData
 
-section
 
 namespace AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.ConstantClassPlane
 open AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.L0
@@ -22,4 +21,3 @@ variable (p : ℕ) [Fact p.Prime]
 theorem no_persistent_constant_class : LeafBaseProperties p := Bp.leafBaseProperties_of_tateBound p Axg.ax_lemma_isometry_group (Tf.tate_bound_and_no_twisted_invariants p)
 
 end AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.ConstantClassPlane
-end

@@ -2,7 +2,6 @@ import Results.AllFields.WeilDeligne.Statement
 import Results.AllFields.Rationality.Statement
 import Reciprocity.RegularWeight.PadicGroups.LocalLanglands.SatakeNormalisation
 
-set_option autoImplicit false
 
 open NumberField IsDedekindDomain Matrix
 

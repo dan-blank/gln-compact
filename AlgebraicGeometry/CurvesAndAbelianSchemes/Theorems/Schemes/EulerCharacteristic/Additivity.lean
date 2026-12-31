@@ -1,10 +1,8 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.Hom
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.DifferentialSquareZero
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.EulerCharacteristic.VanishingAboveCoverSize
-section
 namespace FermatProofs.S_LinearMap_sum_neg_one_pow_mul_finrank_eq_zero_of_exact
 
-set_option autoImplicit false
 
 open Module
 
@@ -96,10 +94,8 @@ theorem solution
   AlternatingFinrankExact.main A B C f g δ hf0 hfg hgδ hδf N hN
 end S_LinearMap_sum_neg_one_pow_mul_finrank_eq_zero_of_exact
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u v
 
@@ -117,10 +113,8 @@ theorem LinearMap.sum_neg_one_pow_mul_finrank_eq_zero_of_exact
     ∑ i ∈ Finset.range N, (-1 : ℤ) ^ i *
         ((Module.finrank k (A i) : ℤ) - Module.finrank k (B i) + Module.finrank k (C i)) = 0 := by p2m_exact_reverting @_root_.FermatProofs.S_LinearMap_sum_neg_one_pow_mul_finrank_eq_zero_of_exact.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_OModulePresheaf_eulerChar_eq_add_of_affSES
 
-set_option autoImplicit false
 
 universe u
 
@@ -312,10 +306,8 @@ theorem solution
   EulerCharAdditivity.main S K h₁ h₂ h₃
 end S_AlgebraicGeometry_OModulePresheaf_eulerChar_eq_add_of_affSES
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

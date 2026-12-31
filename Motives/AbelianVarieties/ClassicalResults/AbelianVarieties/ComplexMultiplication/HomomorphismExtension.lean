@@ -1,7 +1,6 @@
 import Motives.AbelianVarieties.ClassicalResults.AbelianVarieties.ComplexMultiplication.HomomorphismDescent
 import Results.Clauses.AbelianVarieties.GroupSchemes.NeronModel
 
-set_option autoImplicit false
 
 noncomputable section
 namespace AbelianMotives.ClassicalResults₂.ComplexMultiplication

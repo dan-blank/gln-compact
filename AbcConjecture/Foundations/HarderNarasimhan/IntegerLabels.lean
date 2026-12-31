@@ -17,7 +17,6 @@ open HCone Hadamard
 namespace HarderNarasimhan
 variable {K : Type} [Field K] [Infinite K] {M : FiniteLengthSystem.{0} K} {k : ℕ}
 
-set_option linter.unusedSectionVars false in
 theorem gr_Gam_le {N : FiniteLengthSystem.{0} K} (d : FiniteLengthSystem.Degen M N) (D : Data M k) (D' : Data N k) (hg : D'.g = D.g)
     (hR : D'.R = D.R) (hz : ∀ v, D'.z v = d.fil (D.z v)) (e : ℕ) : d.gr _ (D.Gam e) ≤ D'.Gam e := by
   refine le_iInf (α := N.Sub _) fun v => ((d.gr _).mono (iInf_le (α := M.Sub _) _ v)).trans ?_
@@ -32,7 +31,6 @@ private theorem hnCurve_fiber_step_sub (p : K × K) (j : ℕ) : (D.hn.fib p).ste
   rw [hnCurve_fiber_step, LevelIncrements.idx_sub]
 theorem hnCurve_fiber_of_off {p : K × K} (hp : D.Off p) : D.hn.fib p = D.fib p :=
   Fil.ext (funext fun a => by rw [hnCurve_fiber_step, D.labelWordSubbundle_fib_off _ hp, D.fib_step hp])
-set_option linter.unusedVariables false in
 theorem intLab_fib {p : K × K} (hp : p ≠ 0) : IsIntegerLabel (D.hn.fib p) D.RR := by
   refine ⟨fun a => ?_, ?_, ?_⟩
   · simp only [hnCurve_fiber_step, idx, Int.ceil_intCast]
@@ -64,7 +62,6 @@ theorem sum_length_sections {p : K × K} (hp : p ≠ 0) : ∑ e ∈ Finset.range
   simp only [D.length_Gamma_eq_sum_hnCurve_steps hp, LevelIncrements.sum_sum_range_succ]
   rw [(D.intLab_fib hp).nrm_sq, ← D.mean_fib hp]
   linear_combination split / 2 - (2 * D.RR + 1) / 2 * first
-set_option linter.unusedSectionVars false in
 theorem tendsto_subbundleDegree {𝔟 : Subbundle₂ M} (h : 𝔟.FinDeg) : Tendsto
     (fun e : ℕ => FiniteLengthSystem.lg (M := M) (𝔟.b e ⊓ D.Gam e) - (e - D.RR) * 𝔟.rk) atTop (𝓝 (D.degB 𝔟)) := by
   have jets := 𝔟.tendsto_jets D.g D.det D.apart (fun v => 2 * D.R v) fun v => filtrationLattice (D.z v) (D.R v)

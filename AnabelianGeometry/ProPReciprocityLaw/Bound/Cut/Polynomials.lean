@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Bound.Cut.Centres
 import AnabelianGeometry.ProPReciprocityLaw.Bound.Cut.FlatSection
 import AnabelianGeometry.ProPReciprocityLaw.Bound.Cut.Sections
 
-set_option autoImplicit false
 
 open Filter MvPolynomial
 

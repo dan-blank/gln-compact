@@ -242,7 +242,6 @@ end Classicality
 
 end
 end
-section
 
 namespace Classicality
 theorem pow_near {l : ℕ} [Fact l.Prime] (x : AutomorphyLiftingStatement.Ql l) (N k : ℕ) (h : ‖x ^ N - 1‖ < 1) : ‖x ^ (N * k) - 1‖ < 1 := by
@@ -269,4 +268,3 @@ theorem resEx_of (h : T.ResFld) : T.ResEx := by
   obtain ⟨h1, h2⟩ := H _ rfl E q U Λ 𝒬 X S ix τ τc a b c d e f g z
   exact ⟨pow_near _ _ _ h1, pow_near _ _ _ h2⟩
 end Classicality
-end

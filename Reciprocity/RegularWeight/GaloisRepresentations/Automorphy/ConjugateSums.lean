@@ -3,7 +3,6 @@ import Reciprocity.RegularWeight.Statements.EndStatements.GaloisDefinitions
 section
 open scoped NumberField Matrix Polynomial Pointwise
 open NumberField DworkFamily.St Polynomial
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.CliffordConjugateSum
 open St World
@@ -88,7 +87,6 @@ end
 section
 open scoped NumberField Matrix Polynomial
 open NumberField DworkFamily.St Polynomial
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.CliffordConjugateSum
 open St World
@@ -142,7 +140,6 @@ end
 section
 open scoped NumberField Matrix Polynomial Pointwise
 open NumberField DworkFamily.St Polynomial
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.CliffordConjugateSum
 open St World
@@ -197,7 +194,6 @@ end
 section
 open scoped NumberField Matrix Polynomial Pointwise
 open NumberField DworkFamily.St Polynomial
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.CliffordConjugateSum
 open St World
@@ -294,7 +290,6 @@ end
 section
 open scoped NumberField Matrix Polynomial
 open NumberField DworkFamily.St Polynomial
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.CliffordConjugateSum
 open St World
@@ -365,7 +360,6 @@ end
 section
 open scoped NumberField
 open NumberField DworkFamily.St
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity
 open St
@@ -391,7 +385,6 @@ end
 section
 open scoped NumberField
 open NumberField DworkFamily.St
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.CrystallineReduction
 open St World

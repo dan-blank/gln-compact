@@ -8,8 +8,6 @@ import Functoriality.SmallRank.PadicGroups.QuasiSplitUnitaryGroups.CompactSubgro
 import Functoriality.SmallRank.LFunctions.LocalSections.ZetaIntegralUntwisting
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem
 namespace LocalIwasawaBounds
@@ -232,8 +230,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem
 namespace LocalIwasawaBounds
@@ -373,8 +369,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem
 namespace LocalIwasawaBounds

@@ -1,7 +1,6 @@
 import Results.Clauses.GaloisRepresentations.LGroup.CyclicDescentReduction
 import Results.Clauses.GaloisRepresentations.LGroup.DescentStatement
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Matrix

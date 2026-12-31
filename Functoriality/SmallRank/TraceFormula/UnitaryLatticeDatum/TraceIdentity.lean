@@ -3,8 +3,6 @@ import Functoriality.SmallRank.TraceFormula.MatrixLatticeDatum.SymmetricSpace
 section
 open scoped NumberField Matrix Topology Classical ENNReal NNReal
 open NumberField MeasureTheory
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange
 namespace UnitaryTraceIdentity
@@ -73,8 +71,6 @@ open scoped NumberField Matrix Topology Classical Matrix.Norms.Operator
 open NumberField MeasureTheory
 open AdelicSymplecticBasics (Pl)
 open UnitaryLift (V Ov Split ixE)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange
 open SimpleTraceFormula

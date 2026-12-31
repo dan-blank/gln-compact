@@ -1,8 +1,6 @@
 import Functoriality.SmallRank.AbelianVarieties.PotentialGoodReduction.FibrewiseSmoothness
 import Functoriality.SmallRank.GaloisRepresentations.LocalLiftingRings.Statement
 import Functoriality.SmallRank.Statements.UnitaryShimura.ShimuraVariety
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori.UnipotentMonoidEngel
 open Module
@@ -64,9 +62,6 @@ theorem nilp (S : Submonoid (Module.End F V)) (h : ∀ s ∈ S, IsNilpotent (s -
 
 end EichlerShimuraIwahori.UnipotentMonoidEngel
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori.FlagPreservingOperators
 open Module EichlerShimuraIwahori.UnipotentMonoidEngel
@@ -126,9 +121,6 @@ theorem pres_unit (S : Submonoid (Module.End F V)) (f : (Module.End F V)ˣ)
 
 end EichlerShimuraIwahori.FlagPreservingOperators
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori.FlagLoweringOperators
 open Module Polynomial EichlerShimuraIwahori.UnipotentMonoidEngel EichlerShimuraIwahori.FlagPreservingOperators
@@ -186,9 +178,6 @@ theorem det_add_unit (S : Submonoid (Module.End F V)) (h : ∀ s ∈ S, IsNilpot
 
 end EichlerShimuraIwahori.FlagLoweringOperators
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori.CharpolyMulUnipotent
 open Module Polynomial EichlerShimuraIwahori.UnipotentMonoidEngel EichlerShimuraIwahori.FlagPreservingOperators EichlerShimuraIwahori.FlagLoweringOperators
@@ -269,10 +258,8 @@ end mat
 
 end EichlerShimuraIwahori.CharpolyMulUnipotent
 end
-end
 section
 open CharactersWithLocalConditions AutomorphyLiftingStatement
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori.InertiaMonoidCharpoly
 variable {k : Fld} {p : ℕ} [Fact p.Prime] {m : ℕ}

@@ -4,7 +4,6 @@ import Functoriality.SmallRank.Statements.SimpleTraceFormula.SmoothRepresentatio
 open scoped NumberField TensorProduct Topology Matrix
 open NumberField Polynomial SimpleTraceFormula
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.ConjugationProperness
 

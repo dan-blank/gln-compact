@@ -17,7 +17,6 @@ section
 
 open scoped BigOperators
 
-set_option linter.unusedSectionVars false
 
 namespace PhiModuleTheory.C
 namespace ExponentialTermBound
@@ -179,7 +178,6 @@ theorem exists_terms_to_one_index_bound (hMg : A.Merge) (d : ℕ) (b W : ℝ) (y
 end ExponentialTermBound
 end PhiModuleTheory.C
 end
-section
 
 namespace PhiModuleTheory.C
 open FrobeniusEquivalence BoundedDigitSeries ExponentialTermBound
@@ -210,8 +208,6 @@ theorem tBdd (h1 : T.AnnulusIndexTheory p F) (h2 : T.TMerge p F) : T.BoundedElem
     boundedMergeWindow := fun d b W y i hd hb hy hW => exists_terms_to_one_index_bound A (h2 A) d b W y i hd hb hy hW }
 
 end PhiModuleTheory.C
-end
-section
 
 namespace PhiModuleTheory.C.RealPowerExponentValues
 noncomputable section
@@ -432,7 +428,6 @@ theorem lower_exists (hp : 2 ≤ p) (hm : 0 < m) {A χ : ℝ} (hA : 0 < A) (hχ 
 
 end
 end PhiModuleTheory.C.RealPowerExponentValues
-end
 section
 
 open Polynomial
@@ -756,7 +751,6 @@ end series
 end
 end PhiModuleTheory.C.RootNormBetween
 end
-section
 
 namespace PhiModuleTheory.C.TermSizeWindow
 noncomputable section
@@ -891,8 +885,6 @@ end
 
 end
 end PhiModuleTheory.C.TermSizeWindow
-end
-section
 
 namespace PhiModuleTheory.C.TermShiftStep
 noncomputable section
@@ -972,8 +964,6 @@ end
 
 end
 end PhiModuleTheory.C.TermShiftStep
-end
-section
 
 namespace PhiModuleTheory.C.ExponentialGapStart
 noncomputable section
@@ -1101,8 +1091,6 @@ theorem tFld (h : T.LeastAbsoluteValueRoot F) : T.AdditiveSeriesBoundsTheorem p 
   nlinarith
 
 end PhiModuleTheory.C
-end
-section
 
 namespace PhiModuleTheory.C.FrobeniusEigenBundleAssembly
 variable (p : ℕ) [Fact p.Prime]
@@ -1131,8 +1119,6 @@ theorem bundle (hp : ∀ (F : Type) [NontriviallyNormedField F] [IsUltrametricDi
     tMod p F hI (hp F) hLT, tTn p F hI hL hBn hO hP hE (tExtR p F) (tExtT p F) hS, hE, hLT⟩
 
 end PhiModuleTheory.C.FrobeniusEigenBundleAssembly
-end
-section
 
 namespace PhiModuleTheory.C
 variable (p : ℕ) [Fact p.Prime]
@@ -1145,4 +1131,3 @@ theorem classification_of_curve_modifications : PhiModuleTheory.I.LatticeModific
 theorem curveLT : PhiModuleTheory.I.LubinTatePeriodExists p := lt0 p (tTilt p) (bundleAll p)
 
 end PhiModuleTheory.C
-end

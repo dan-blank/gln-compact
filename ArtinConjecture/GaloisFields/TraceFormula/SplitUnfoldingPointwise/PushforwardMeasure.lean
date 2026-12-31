@@ -4,7 +4,6 @@ open MeasureTheory
 noncomputable section
 namespace ArtinGaloisProofs.SplitUnfolding
 
-set_option linter.unusedSectionVars false
 variable {B Y Z P : Type} [MeasurableSpace B] [MeasurableSpace Y] [MeasurableSpace Z] [MeasurableSpace P]
   {μB : Measure B} {μY : Measure Y} {μZ : Measure Z} {μP : Measure P}
   [SigmaFinite μB] [SigmaFinite μY] [SigmaFinite μZ] [SigmaFinite μP]

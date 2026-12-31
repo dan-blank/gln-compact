@@ -367,7 +367,6 @@ end FramedDeformation.FramingLevelStatements
 
 end
 end
-section
 
 namespace FramedDeformation.GlobalPatchedRing
 theorem repOne_holds : RepOne :=
@@ -381,4 +380,3 @@ theorem of_lvl (h2 : FramingLevelStatements.PtGLvl) : T.GaloisPointLifting :=
 theorem patchedRingPoints_holds : PatchedRingPoints := patchedRingPoints_of_ptGLvl FramingLevelStatements.ptGLvl_holds
 end FramedDeformation.GlobalPatchedRing
 theorem FramedDeformation.globalPatchedRing_holds : FramedDeformation.T.GaloisPointLifting := FramedDeformation.GlobalPatchedRing.of_lvl FramedDeformation.FramingLevelStatements.ptGLvl_holds
-end

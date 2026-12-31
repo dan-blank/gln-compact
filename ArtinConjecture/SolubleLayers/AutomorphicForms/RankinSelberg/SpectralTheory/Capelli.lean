@@ -3,7 +3,6 @@ import ArtinConjecture.SolubleLayers.AutomorphicForms.RankinSelberg.SpectralTheo
 import ArtinConjecture.SolubleLayers.AutomorphicForms.RankinSelberg.SpectralTheory.Capelli.CuspidalDatum
 import ArtinConjecture.SolubleLayers.AutomorphicForms.RankinSelberg.SpectralTheory.SmoothAtComplexPlace
 open NumberField ArtinGalois.Aut ArtinGalois.Pair ArtinGalois.AutomorphicAnalyticInputs ArtinGalois.AdelicMeasuresSpectralDensities MeasureTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinSoluble.X.A12.CapelliOperator
 section

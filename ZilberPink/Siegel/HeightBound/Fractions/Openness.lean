@@ -1,6 +1,5 @@
 import ZilberPink.Siegel.HeightBound.GenericPoint.IntegralClosureSpecialisation
 
-set_option autoImplicit false
 noncomputable section
 namespace SiegelZilberPink.SiegelHeightBound.HeightFractionEquations
 open SiegelZilberPink.ScaleAuxiliaryFunction MvPolynomial Filter Topology

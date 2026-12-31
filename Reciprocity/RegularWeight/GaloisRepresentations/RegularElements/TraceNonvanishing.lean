@@ -3,8 +3,6 @@ import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
 import Functoriality.SmallRank.GaloisRepresentations.AutomorphyLifting.PrimeTrichotomy
 import Functoriality.SmallRank.NumberFields.CharactersWithLocalConditions.InertiaLifting
 import Functoriality.SmallRank.GaloisRepresentations.AutomorphyLifting.Descent
-section
-set_option linter.unusedVariables false
 noncomputable section
 section
 open scoped Matrix
@@ -178,9 +176,6 @@ end
 end EichlerShimuraIwahori.TraceIdealNonvanishing
 end
 end
-end
-section
-set_option linter.unusedVariables false
 noncomputable section
 section
 open scoped Matrix
@@ -316,8 +311,6 @@ end
 end EichlerShimuraIwahori.SemisimpleRestriction
 end
 end
-end
-section
 
 namespace EichlerShimuraIwahori.AdjointCommonEigenvector
 
@@ -495,8 +488,6 @@ theorem ad_comm (hr : IsHom (Gal K) r) {g g' : G} (hg : g ∈ Gal K) (hg' : g' �
 end
 
 end EichlerShimuraIwahori.AdjointCommonEigenvector
-end
-section
 
 namespace EichlerShimuraIwahori.BurnsideAdjoinedAlgebraSemisimple
 
@@ -676,8 +667,6 @@ end trSub
 end
 
 end EichlerShimuraIwahori.BurnsideAdjoinedAlgebraSemisimple
-end
-section
 
 namespace EichlerShimuraIwahori.OpenCentraliserScalar
 
@@ -836,4 +825,3 @@ theorem irr_span (k K : Fld) [FiniteDimensional ℚ K] (hK : Gal K ≤ Gal k) (h
 end
 
 end EichlerShimuraIwahori.OpenCentraliserScalar
-end

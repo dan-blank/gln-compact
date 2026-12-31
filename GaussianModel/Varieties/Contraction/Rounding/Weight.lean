@@ -2,7 +2,6 @@ import GaussianModel.Varieties.Contraction.Rounding.Functor
 import GaussianModel.Varieties.Transfer.NeumannRanks
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace GaussianVarieties.Contract.Toric
 open CategoryTheory Limits RamanujanBound Finset Round Round.Graded Function

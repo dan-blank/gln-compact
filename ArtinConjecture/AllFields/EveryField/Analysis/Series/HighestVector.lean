@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.Analysis.Series.Defs
 import ArtinConjecture.SolubleLayers.LinearMethod.LocalModel.WeightRepresentationProperties
 noncomputable section
-set_option linter.unusedSectionVars false
 open Matrix
 namespace ArtinAllFields.EF.An.RatioSeries
 open ArtinSoluble ArtinSoluble.L ArtinSoluble.L.Loc

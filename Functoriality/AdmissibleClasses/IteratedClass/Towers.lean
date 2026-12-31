@@ -2,8 +2,6 @@ import Functoriality.AdmissibleClasses.IteratedClass.SolubleExtensions
 import Functoriality.AdmissibleClasses.ExactLifts.Statement
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AdmissibleClasses.Q

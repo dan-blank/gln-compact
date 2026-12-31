@@ -1,7 +1,6 @@
 import Results.Clauses.PadicHodgeTheory.HodgeNumbers.Steps
 import Results.Clauses.PadicHodgeTheory.HodgeNumbers.ConormalLemmas
 
-set_option autoImplicit false
 
 noncomputable section
 

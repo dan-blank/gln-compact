@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.Complexes.ZetaOperator.LatticeCoefficients
 import ArtinConjecture.AllFields.Complexes.OrdinaryChains.ZetaLattices
 import ArtinConjecture.AllFields.Complexes.OrdinaryChains.Basic.BorelIwasawa
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical
 namespace ArtinAllFields.Zeta.Pol

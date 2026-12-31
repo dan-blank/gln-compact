@@ -2,10 +2,8 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Not
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Towers.GaussFields.GaussPointClasses
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Towers.BranchPoint.EnlargementRamification
 
-section
 namespace AbsoluteGrothendieck.CrossedProductExtension.W82.En
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.CrossedProductExtension.L0 AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers.E3
-set_option autoImplicit false
 noncomputable section
 variable {p : ℕ} [Fact p.Prime] {X : Ctx p} {A : Arith X}
 
@@ -64,12 +62,9 @@ theorem enlargedPreTower_a_of_mem_D₃ {d : X.F} (hd : d ∈ T.D) (z : T.KK) : (
 end
 end
 end AbsoluteGrothendieck.CrossedProductExtension.W82.En
-end
 
-section
 namespace AbsoluteGrothendieck.CrossedProductExtension.W82.En
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.CrossedProductExtension.L0 AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers.E3
-set_option autoImplicit false
 noncomputable section
 variable {p : ℕ} [Fact p.Prime] {X : Ctx p} {A : Arith X}
 
@@ -161,12 +156,9 @@ theorem enlargedTower_tower₂ : (enlargedTower₃ H T hT hV hMx).Tower := by
 end
 end
 end AbsoluteGrothendieck.CrossedProductExtension.W82.En
-end
 
-section
 namespace AbsoluteGrothendieck.CrossedProductExtension.W82.En
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.CrossedProductExtension.L0 AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers.E3
-set_option autoImplicit false
 noncomputable section
 variable {p : ℕ} [Fact p.Prime] {X : Ctx p} {A : Arith X}
 
@@ -237,12 +229,9 @@ theorem isPt_enlargedPreTower₂ {n : ℕ} (G : GaussField₂ p n) (io : T.KK �
 end
 end
 end AbsoluteGrothendieck.CrossedProductExtension.W82.En
-end
 
-section
 namespace AbsoluteGrothendieck.CrossedProductExtension.W82.En
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.CrossedProductExtension.L0 AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers.E3
-set_option autoImplicit false
 noncomputable section
 variable {p : ℕ} [Fact p.Prime] {X : Ctx p} {A : Arith X}
 
@@ -255,4 +244,3 @@ theorem towerEnlargementToStabilizer_of_in₃ (h : In p) : TowerEnlargementToSta
 
 end
 end AbsoluteGrothendieck.CrossedProductExtension.W82.En
-end

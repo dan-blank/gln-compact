@@ -1,6 +1,5 @@
 import AnabelianGeometry.ReciprocityLaw.Degeneration.DualGraphs.GraphCharacters
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Degeneration.Roots
 open NumberField Filter Topology Matrix Module GoodPlaces Levels Layers.Classes Weights.Filling

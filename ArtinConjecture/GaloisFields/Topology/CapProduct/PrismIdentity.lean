@@ -4,7 +4,6 @@ import ArtinConjecture.GaloisFields.Analysis.StokesOnSimplices.ClosedForms
 import ArtinConjecture.GaloisFields.Topology.RelativeHomology.RelativeCycle
 set_option autoImplicit false
 set_option maxHeartbeats 800000
-set_option linter.unusedSectionVars false
 open NumberField Matrix MeasureTheory
 open scoped Classical ComplexOrder
 noncomputable section

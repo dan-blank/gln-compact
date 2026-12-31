@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.PadicHodgeTheory.Slopes.PowersInOpenSubgroup
 import ArtinConjecture.GaloisFields.Statements.Rigidity.GermHypotheses
 
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 
 open Polynomial
 noncomputable section

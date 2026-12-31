@@ -2,7 +2,6 @@ import Results.AllFields.Constituents.PerfectPairings
 import Results.Clauses.Motives.ChowGeometry.SchemeDimension
 import Reciprocity.AllWeights.Schemes.Bertini.ProjectiveSpace
 
-set_option autoImplicit false
 
 noncomputable section
 

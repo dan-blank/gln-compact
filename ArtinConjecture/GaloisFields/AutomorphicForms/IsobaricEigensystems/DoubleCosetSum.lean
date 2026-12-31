@@ -11,7 +11,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open ArithmeticGroupCohomology (Level GLa localToAdelicGL localComponentGL prodGL IsLev dbl)
 open AutomorphicCohomology (TS principalLevel₂ IsSph ActsAsSphericalHeckeOperator)
 open AutomorphicCohomology.DoubleCosetOrbitIsotypic (cmp_loc cmp_loc_ne)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinGaloisProofs.l1a
 variable {E : CharactersWithLocalConditions.Fld} [NumberField E] {N : ℕ}

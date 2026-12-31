@@ -16,8 +16,6 @@ open TotallyRealModularity (Good sE sI a q)
 open TotallyRealModularity.ConstantTraceCosets
 open WeilDeligneTheory (ptV Z mv)
 open PolarisedDeformation (kp pt)
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace ModularityOverCMFields.IntegralJLocalFactor
 

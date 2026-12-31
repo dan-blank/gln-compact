@@ -17,8 +17,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open CharactersWithLocalConditions
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori
 namespace SphericalEichlerShimura
@@ -91,7 +89,6 @@ end SphericalEichlerShimura
 end EichlerShimuraIwahori
 end
 end
-section
 noncomputable section
 namespace EichlerShimuraIwahori
 open UnitarySimilitudeShimura UnitarySimilitudeShimura.E Crystallinity.ShimuraVarietyDatum
@@ -105,7 +102,6 @@ theorem cuspGaloisImplication_holds : CuspGaloisImplication := fun h k _ _ p _ �
 
 end EichlerShimuraIwahori
 end
-end
 section
 open scoped NumberField Classical
 open NumberField Polynomial Filter
@@ -115,8 +111,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryTraceFormula
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori.EichlerShimuraWeightStep
 open _root_.Crystallinity _root_.Crystallinity.CrystallineTowerWeights _root_.Crystallinity.ResidualFieldFrobenius
@@ -201,8 +195,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryTraceFormula
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori.EichlerShimuraTower
 open _root_.Crystallinity _root_.Crystallinity.CrystallineTowerWeights _root_.Crystallinity.ResidualFieldFrobenius EichlerShimuraIwahori.EichlerShimuraWeightStep
@@ -342,9 +334,7 @@ theorem eichlerShimuraRankGeTwoOfBaseField_holds : EichlerShimuraRankGeTwoOfBase
 end EichlerShimuraIwahori.EichlerShimuraTower
 end
 end
-section
 namespace EichlerShimuraIwahori
 theorem eichlerShimuraBaseFieldOfInputs_holds₂ : EichlerShimuraBaseFieldOfInputs := CongruenceRelationAnyWeight.eichlerShimuraBaseFieldOfInputs_holds
 theorem eichlerShimuraRankGeTwoOfBaseField_holds₂ : EichlerShimuraRankGeTwoOfBaseField := EichlerShimuraTower.eichlerShimuraRankGeTwoOfBaseField_holds
 end EichlerShimuraIwahori
-end

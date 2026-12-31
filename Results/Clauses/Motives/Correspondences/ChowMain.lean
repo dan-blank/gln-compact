@@ -3,7 +3,6 @@ import Results.Clauses.Motives.Correspondences.ChowUnconditionalSteps
 import Results.Clauses.Motives.Correspondences.ChowLefschetzNumbers
 import Results.Clauses.Motives.Projectors.Main
 
-set_option autoImplicit false
 
 namespace MainClauses.ArithmeticGeometry.Chow
 

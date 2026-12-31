@@ -1,7 +1,6 @@
 import Results.Clauses.EtaleCohomology.SmoothProper.PuritySteps
 import Results.Clauses.GaloisRepresentations.WeightMonodromy.Main
 
-set_option autoImplicit false
 
 open ReciprocityAllWeights.EtaleCohomologyOfVarieties MainClauses.ArithmeticGeometry.PureGeometricRepresentations
 

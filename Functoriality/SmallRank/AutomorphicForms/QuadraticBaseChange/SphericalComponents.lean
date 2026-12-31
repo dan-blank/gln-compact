@@ -10,7 +10,6 @@ import Functoriality.SmallRank.AutomorphicForms.QuadraticBaseChange.UnramifiedCh
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace BaseChangeAndInduction.QuadraticBaseChangeDatum
 open AutomorphicRepresentationsGL hiding WBC
@@ -149,7 +148,6 @@ end
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace BaseChangeAndInduction.QuadraticBaseChangeDatum
 open AutomorphicRepresentationsGL hiding WBC
@@ -190,7 +188,6 @@ end
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace BaseChangeAndInduction.QuadraticBaseChangeDatum
 open AutomorphicRepresentationsGL hiding WBC
@@ -277,7 +274,6 @@ end
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace BaseChangeAndInduction.QuadraticBaseChangeDatum
 open AutomorphicRepresentationsGL hiding WBC
@@ -336,7 +332,6 @@ end
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace BaseChangeAndInduction.QuadraticBaseChangeDatum
 open AutomorphicRepresentationsGL hiding WBC
@@ -396,7 +391,6 @@ end
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace BaseChangeAndInduction.QuadraticBaseChangeDatum
 open AutomorphicRepresentationsGL hiding WBC
@@ -478,7 +472,6 @@ end
 section
 open NumberField Filter Complex
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace BaseChangeAndInduction.QuadraticBaseChangeDatum
 open AutomorphicRepresentationsGL hiding WBC
@@ -569,7 +562,6 @@ end
 section
 open NumberField Matrix Filter Topology
 open scoped ContDiff Classical
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace BaseChangeAndInduction.ThetaCharacterExistence
@@ -627,7 +619,6 @@ end
 section
 open NumberField Matrix Filter Topology
 open scoped Classical
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace BaseChangeAndInduction.ThetaCharacterExistence
@@ -703,7 +694,6 @@ end
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace BaseChangeAndInduction.ThetaCharacterExistence

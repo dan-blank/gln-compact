@@ -1,7 +1,6 @@
 import Results.Clauses.AutomorphicForms.LanglandsParameters.BrauerNesbitt
 import Results.Clauses.LFunctions.RankinSelberg.ArchimedeanParameters
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Matrix Complex

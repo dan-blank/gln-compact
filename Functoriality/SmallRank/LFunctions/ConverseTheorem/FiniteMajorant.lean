@@ -2,8 +2,6 @@ import Functoriality.SmallRank.LFunctions.RankinSelberg.Defs
 import Functoriality.SmallRank.PadicGroups.GelfandKazhdan.SphericalWhittaker
 open NumberField IsDedekindDomain Matrix Filter Topology MeasureTheory MeasureTheory.Measure
 open scoped ENNReal NNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.UnfoldingMajorants
 open SymplecticTransfer AdelicSymplecticBasics

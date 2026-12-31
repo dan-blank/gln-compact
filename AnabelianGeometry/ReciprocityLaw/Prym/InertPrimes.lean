@@ -2,7 +2,6 @@ import AnabelianGeometry.ReciprocityLaw.IntermediateStatements
 import AnabelianGeometry.ReciprocityLaw.Motives.WeilTrace
 import AnabelianGeometry.ReciprocityLaw.Prym.Cyclotomic
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Prym
 open NumberField Filter Polynomial

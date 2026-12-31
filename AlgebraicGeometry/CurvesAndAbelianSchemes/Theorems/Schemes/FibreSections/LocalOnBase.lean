@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.FibreSections.BaseChange
-section
 
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_geomFibreH0Finrank_eq_of_forall_isPullback_away
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 open scoped TensorProduct
@@ -41,10 +39,8 @@ theorem solution
   exact h2.symm
 end S_AlgebraicGeometry_Scheme_Modules_geomFibreH0Finrank_eq_of_forall_isPullback_away
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 open scoped TensorProduct

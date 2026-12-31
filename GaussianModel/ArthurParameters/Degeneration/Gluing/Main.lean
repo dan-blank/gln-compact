@@ -7,7 +7,6 @@ open Test (twist chern)
 variable {k : Type} [Field k] {X : Variety k} [X.Integral] [X.Projective] {Γ H : Type} [Group Γ] [AddCommGroup H] [Module ℂ H] {C : X.Covering Γ}
   [C.Smooth] {T : Bool → Cone k} {𝒦 : Carrier C T} (R : 𝒦.Rees) [G : Fact R.Good] (x : ∀ i, (T i).EigenvectorSplitting) (ρ : Representation ℂ Γ H)
   {c d : 𝒦.Sites}
-set_option linter.unusedSectionVars false
 
 theorem map_sub_pow {A B : Type*} [AddCommGroup A] [AddCommGroup B] [Module ℂ A] [Module ℂ B] (φ : A →ₗ[ℂ] B) {u : Module.End ℂ A} {v : Module.End ℂ B}
     (h : ∀ t, φ (u t) = v (φ t)) (i : ℕ) (t : A) : φ (((u - 1) ^ i) t) = ((v - 1) ^ i) (φ t) := map_end_pow φ (by simp [h]) i t

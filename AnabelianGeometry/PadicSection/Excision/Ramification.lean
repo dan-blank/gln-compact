@@ -1,6 +1,5 @@
 import AnabelianGeometry.PadicSection.Excision.Inertia
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.PadicSection.Excision

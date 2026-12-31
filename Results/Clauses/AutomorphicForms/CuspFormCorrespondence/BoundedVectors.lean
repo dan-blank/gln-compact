@@ -2,7 +2,6 @@ import Results.Clauses.AutomorphicForms.CuspFormCorrespondence.GaloisStatement
 import Functoriality.SmallRank.PadicGroups.JacquetExponents.PolynomialRoots
 import Functoriality.SmallRank.AutomorphicForms.Temperedness.CommutingEndomorphismGrowth
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField MeasureTheory

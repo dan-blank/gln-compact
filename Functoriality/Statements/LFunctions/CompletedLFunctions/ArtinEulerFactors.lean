@@ -319,7 +319,6 @@ theorem loc {N : ℕ} {ρ ρ' : Gal(AlgebraicClosure F/F) →* GL (Fin N) ℂ} (
 end CompletedLFunctionTheory.ArtinEulerFactors₂
 end
 end
-section
 noncomputable section
 namespace CompletedLFunctionTheory
 theorem artLk : ArtinLFunctionEveryField := fun F _ _ N ρ ρ' φ A hc hφ hd v Φ s => by
@@ -330,5 +329,4 @@ theorem artLk : ArtinLFunctionEveryField := fun F _ _ N ρ ρ' φ A hc hφ hd v 
   show LocalCorrespondence.detOn (1 - (((LocalCorrespondence.lf v).q : ℕ) : ℂ) ^ (-s) • (φ.fin v).ρ (A.Φ v)) (φ.fin v).inertiaInvariantsKerMonodromy = _
   rw [e]
 end CompletedLFunctionTheory
-end
 end

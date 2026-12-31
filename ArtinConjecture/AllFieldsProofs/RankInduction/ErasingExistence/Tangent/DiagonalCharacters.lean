@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.RankInduction.ErasingExistence.Tangent.Co
 import ArtinConjecture.AllFieldsProofs.RankInduction.ErasingExistence.ContinuityMaps
 
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 namespace ArtinAllFieldsProofs.ErasingExistenceDerivation

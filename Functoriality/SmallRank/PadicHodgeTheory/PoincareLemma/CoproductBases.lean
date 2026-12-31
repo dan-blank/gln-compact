@@ -2,7 +2,6 @@ import Functoriality.SmallRank.PadicHodgeTheory.PoincareLemma.ChartLifts
 section
 
 open CategoryTheory Ideal PadicHodge Function
-set_option linter.unusedSectionVars false
 
 namespace PerfectRingCohomology.CrystallinePoincareLemma
 noncomputable section
@@ -108,7 +107,6 @@ section
 
 open CategoryTheory Ideal PadicHodge Function
 open scoped TensorProduct
-set_option linter.unusedSectionVars false
 
 namespace PerfectRingCohomology.CrystallinePoincareLemma
 noncomputable section

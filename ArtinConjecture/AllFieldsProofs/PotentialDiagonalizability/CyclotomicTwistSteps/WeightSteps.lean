@@ -1,6 +1,5 @@
 import Mathlib
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 namespace ArtinAllFieldsProofs.CyclotomicTwistNorm
 
 theorem lt_card_iff {n : ℕ} (lam : Fin n → ℕ) (ha : Antitone lam) (j : ℕ) (l : Fin n) :

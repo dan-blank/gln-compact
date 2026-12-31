@@ -1,7 +1,6 @@
 import Mathlib
 import AnabelianGeometry.Foundations.Statements.RealQuadraticModularity.LatticeNeighbours
 
-set_option linter.unusedVariables false
 
 noncomputable section
 

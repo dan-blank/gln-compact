@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.RankInduction.Linking.Coordinates
 import ArtinConjecture.AllFieldsProofs.RankInduction.LinkingTargetSmooth.BaseChange
 import ArtinConjecture.AllFieldsProofs.RankInduction.LinkingTargetSmooth.LocalSummands
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.TargetSmoothness
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.RankInduction₂ ArtinAllFields.Gal ArtinSoluble ArtinSoluble.CA Filter IsLocalRing Ideal.Quotient ArtinAllFieldsProofs.TwoBlockLinking

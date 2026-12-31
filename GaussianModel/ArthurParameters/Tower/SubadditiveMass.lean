@@ -7,7 +7,6 @@ open scoped ENNReal
 
 noncomputable section
 
-set_option linter.unusedSectionVars false
 
 section
 

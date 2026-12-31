@@ -5,8 +5,6 @@ import Functoriality.SmallRank.RepresentationTheory.Admissibility.Main
 section
 open NumberField Set Filter Topology Function MeasureTheory Matrix
 open scoped ContDiff Matrix.Norms.Operator Manifold
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicRepComparison.TestFunctions₂
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis
@@ -110,8 +108,6 @@ end
 section
 open NumberField Set Filter Topology Function MeasureTheory Matrix
 open scoped ContDiff Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicRepComparison.TestFunctions₂
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis SymplecticTransfer

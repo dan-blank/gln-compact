@@ -5,7 +5,6 @@ open scoped ComplexConjugate
 noncomputable section
 namespace ArtinGaloisProofs.SplitSchurOrthogonality
 open SymplecticTransfer AdelicSymplecticBasics SymplecticTransfer.G1 WhittakerFunctionals LocalCorrespondence LocalCorrespondence.LF ArtinGaloisProofs.SupercuspidalFixedPlace
-set_option linter.unusedSectionVars false
 variable {x : LocalCorrespondence.LF} {m : ℕ}
 
 theorem stab_ex {σ : LocalCorrespondence.Irr x (m + 1)} (b : σ.V) : ∃ l, ∀ k ∈ CongruenceSubgroupFamily x m l, σ.π (dG k) b = b := by

@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.Reduction.Local
 import AnabelianGeometry.ProPReciprocityLaw.Reduction.Lattice
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Reduction
 open Matrix

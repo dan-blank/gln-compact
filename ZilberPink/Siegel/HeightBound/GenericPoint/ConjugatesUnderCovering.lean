@@ -1,7 +1,6 @@
 import ZilberPink.Siegel.HeightBound.GenericPoint.ConjugateSpecialisation
 import ZilberPink.Siegel.HeightBound.GenericPoint.SystemSpecialisation
 
-set_option autoImplicit false
 
 noncomputable section
 namespace SiegelZilberPink.SiegelHeightBound.IntegralClosureSpecialisation

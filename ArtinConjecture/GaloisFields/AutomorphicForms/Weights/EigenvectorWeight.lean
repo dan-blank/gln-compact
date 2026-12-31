@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.RealGroups.AlgebraicExtension.Existence
 import ArtinConjecture.GaloisFields.RepresentationTheory.WeylModuleLattice.DominanceNormBound
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open NumberField UnitaryBaseChange.UClH UnitaryTraceComparison.Wt
 open scoped Classical Matrix
 open WeilDeligneTheory (Mat)

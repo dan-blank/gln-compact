@@ -3,7 +3,6 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.SenOperatorWeights.Thick
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.SenOperatorWeights.ThickLeafFunctions.FractionFieldNorm
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.MetabelianJets.SenOperatorWeights.Multiplicities.Statements
 
-set_option autoImplicit false
 
 namespace AbsoluteGrothendieck.TM.OpenSubgroupModule.Comp
 open AbsoluteGrothendieck.OpenSubgroupModule

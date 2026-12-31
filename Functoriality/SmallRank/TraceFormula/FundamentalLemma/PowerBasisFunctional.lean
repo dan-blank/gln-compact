@@ -6,8 +6,6 @@ import Functoriality.SmallRank.TraceFormula.FundamentalLemma.FiniteFourierExpans
 section
 open Polynomial Module
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceFormula.Fl.PowerBasisDecomposition
 variable {F : Type} [NormedField F] {q : ℕ} {ϖ : F} {A : Type} [CommRing A] [Algebra F A]
@@ -157,9 +155,6 @@ end
 section
 open Polynomial Module
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryTraceFormula.Fl.PowerBasisDecomposition
 variable {F : Type} [NormedField F] {q : ℕ} {ϖ : F} {A : Type} [CommRing A] [Algebra F A]
@@ -234,7 +229,6 @@ end
 section
 open Polynomial
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.Fl.KappaLatticeIdentity
 theorem fib_sum {T S : Type} (f : T → S) (G : S → ℤ) (n : ℕ) (hn0 : n ≠ 0) (hfin : (Function.support G).Finite)
@@ -334,7 +328,6 @@ end
 section
 open Polynomial
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.Fl
 open KappaLatticeIdentity in
@@ -462,7 +455,6 @@ end
 section
 open Polynomial
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.Fl.KappaLatticeIdentity
 variable {k₁ k₂ : ℕ}
@@ -540,7 +532,6 @@ end
 section
 open Polynomial
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.Fl.KappaLatticeIdentity
 section one
@@ -671,7 +662,6 @@ end
 section
 open Polynomial
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.SelfDualFunctionalCount
 open UnitaryTraceFormula.Fl
@@ -729,8 +719,6 @@ end
 section
 open Polynomial
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceFormula.Fl.ProductLatticeIndex
 open UnitaryTraceFormula.SchwartzProductAlgebras UnitaryTraceFormula.Fl.LatticeVolumeRatio
@@ -876,8 +864,6 @@ end
 section
 open Polynomial
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceFormula.Fl.ProductLatticeIndex
 open UnitaryTraceFormula.SchwartzProductAlgebras UnitaryTraceFormula.Fl.LatticeVolumeRatio
@@ -1028,8 +1014,6 @@ end
 section
 open Polynomial
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceFormula.Fl.ProductLatticeIndex
 open UnitaryTraceFormula.SchwartzProductAlgebras UnitaryTraceFormula.Fl.LatticeVolumeRatio

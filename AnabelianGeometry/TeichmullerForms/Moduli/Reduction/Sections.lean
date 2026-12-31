@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Moduli.Nodal.Global
 import AnabelianGeometry.TeichmullerForms.Moduli.Nodal
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Moduli.StableReduction

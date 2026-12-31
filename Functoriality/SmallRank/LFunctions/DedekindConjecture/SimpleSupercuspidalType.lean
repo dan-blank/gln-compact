@@ -6,7 +6,6 @@ import Functoriality.SmallRank.Statements.CuspForms.Defs
 section
 open NumberField Matrix MeasureTheory Polynomial
 open scoped Classical ComplexConjugate ContDiff
-set_option linter.unusedVariables false
 noncomputable section
 namespace DedekindConjecture
 abbrev RealGeneralLinearGroup (n : ℕ) := GL (Fin n) ℝ
@@ -22,8 +21,6 @@ end
 section
 open Matrix MeasureTheory Topology Filter Set
 open scoped ContDiff
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace DedekindConjecture
 namespace archb
@@ -56,8 +53,6 @@ end
 end
 section
 open scoped Classical ContDiff
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace DedekindConjecture.WhittakerBoundedFamilies
 variable {n : ℕ} {ι V : Type} [AddCommGroup V] [Module ℂ V]

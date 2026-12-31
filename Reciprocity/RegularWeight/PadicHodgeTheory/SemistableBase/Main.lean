@@ -674,7 +674,6 @@ end
 end TupleBasePoint
 end PeriodModule
 end
-section
 
 namespace PeriodModule
 
@@ -684,7 +683,6 @@ theorem tupBase (p : ℕ) [Fact p.Prime] (hP : PerChrE p) (hF : EichlerShimuraIw
     (tuple_exact_order_holds p) hG2 (tuple_nonperiod_conditions_hold p) (SemistableCompatibility.tbNorm p)
 
 end PeriodModule
-end
 section
 
 open scoped Matrix Classical
@@ -1265,7 +1263,6 @@ theorem tuple_adjoint_no_period_holds (p : ℕ) [Fact p.Prime] : TupleBaseCondit
 
 end PeriodModule
 end
-section
 
 namespace PeriodModule
 variable (p : ℕ) [Fact p.Prime]
@@ -1275,4 +1272,3 @@ theorem tuple_base_point_holds {n₀ m : ℕ} : SemistableCompatibility.T.TupleT
   tupBase p (perChrE_holds p) (EichlerShimuraIwahori.laws_holds p) (baseDesc_of p (clPerM p)) (tuple_adjoint_no_period_holds p)
 
 end PeriodModule
-end

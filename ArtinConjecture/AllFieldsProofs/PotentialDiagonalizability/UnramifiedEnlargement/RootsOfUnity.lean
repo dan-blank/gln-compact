@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.RankInduction.AuxiliaryFieldConstruction.Defs
 import ArtinConjecture.SolubleLayers.LinearMethod.Blocks.TateSen.CanonicalLift
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.UnramifiedExtensionBasis
 open ArtinSoluble ArtinSoluble.L ArtinAllFields.EF.EveryFieldAutomorphy

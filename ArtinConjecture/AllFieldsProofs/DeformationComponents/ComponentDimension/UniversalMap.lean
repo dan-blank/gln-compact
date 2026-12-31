@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.DeformationComponents.Statements.ComponentDimension
 import ArtinConjecture.AllFields.EveryField.Automorphy.DomainFamilies
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.CrystallinePath
 open ArtinAllFields.EF ArtinAllFields.EF.EveryFieldAutomorphy ArtinSoluble ArtinSoluble.L ArtinAllFields.Gal IsLocalRing

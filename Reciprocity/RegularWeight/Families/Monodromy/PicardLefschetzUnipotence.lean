@@ -32,7 +32,6 @@ import Reciprocity.RegularWeight.GaloisRepresentations.JacobiSums.Norm
 import Reciprocity.RegularWeight.Families.Monodromy.InertiaNontrivial
 import Reciprocity.RegularWeight.GaloisRepresentations.ResidualImage.CyclotomicEmbeddings
 import Reciprocity.RegularWeight.Families.Monodromy.Automorphy
-section
 
 noncomputable section
 namespace DeRhamReciprocity.MonodromyResidualImage.PicardLefschetzUnipotence
@@ -46,7 +45,6 @@ theorem picardLefschetz_unipotent_all_primes (l : ℕ) [Fact l.Prime] : DworkPic
     (dworkLocalInertiaReductionCharZero_holds l (localUnipotence_all l) localCokernelEtaleExcision_holds dworkEquivariantMorseCharts_holds))
 
 end DeRhamReciprocity.MonodromyResidualImage.PicardLefschetzUnipotence
-end
 end
 section
 
@@ -232,7 +230,6 @@ noncomputable section
 namespace DeRhamReciprocity.MonodromyResidualImage.MoretBaillyLocalConditions
 open PolarisedDeformation DworkFamily DworkFamily.F DworkFamily.R DworkFamily.R.A DworkFamily.F.RationalPolarisationFq
 
-section
 theorem moretBailly_local_conditions (hI : PlaceImageStatement) (hF : OpenSubgroupFiniteIndex₂) (F : Fld) (S : Sg F) (Q : Type) [Group Q] (Ad B : FunctionFieldGaloisGroup F →* Q) (K : Subgroup (FunctionFieldGaloisGroup F))
     (p0 : MoretBaillyTheory.PlaceOverPoint₂ (0 : Qb)) (Ss Sa : Finset (Ideal Zb)) (d : F[X]) (k₀ : Ideal Zb → FunctionFieldGaloisGroup F) (t0 : F)
     (pa : MoretBaillyTheory.PlaceOverPoint₂ (algebraMap F Qb t0)) (hTR : TR F) (hmax : ∀ P ∈ Ss ∪ Sa, P.IsMaximal)
@@ -394,7 +391,6 @@ theorem moretBailly_local_conditions (hI : PlaceImageStatement) (hF : OpenSubgro
       simp only [map_mul, map_inv]
       rw [h3]
       group
-end
 end DeRhamReciprocity.MonodromyResidualImage.MoretBaillyLocalConditions
 end
 end
@@ -495,14 +491,11 @@ end MoretBaillyHilbertIrreducibilityProof
 end DeRhamReciprocity.MonodromyResidualImage
 end
 end
-section
 
 namespace DeRhamReciprocity.MonodromyResidualImage
 theorem moretBaillyHilbertIrreducibility_holds : MoretBaillyHilbertIrreducibility := MoretBaillyHilbertIrreducibilityProof.moretBaillyHilbertIrreducibility_holds₂
 end DeRhamReciprocity.MonodromyResidualImage
 
-end
-section
 
 namespace DeRhamReciprocity.MonodromyResidualImage
 
@@ -511,7 +504,6 @@ theorem auxiliaryParameterChoice_holds : MonodromyParameterChoiceExists := Param
 
 end DeRhamReciprocity.MonodromyResidualImage
 
-end
 section
 
 open scoped Matrix Pointwise Classical
@@ -798,7 +790,6 @@ end SymmetricPairingSign
 end DeRhamReciprocity.MonodromyResidualImage
 end
 end
-section
 
 noncomputable section
 namespace DeRhamReciprocity.MonodromyResidualImage
@@ -811,7 +802,6 @@ theorem sign_of_sub : PolarisationMultiplierSign.PolarisationMatrixIntegral → 
 
 end DeRhamReciprocity.MonodromyResidualImage
 
-end
 end
 section
 
@@ -1330,7 +1320,6 @@ theorem s0r_of (h0 : Z.ExistsSplitPrime) (hCyc : SplitCyclotomicTower) (hPsi : T
 end DeRhamReciprocity.MonodromyResidualImage.CyclicGaloisKummer
 end
 end
-section
 
 noncomputable section
 
@@ -1349,12 +1338,9 @@ theorem s0k_holds : S0 := GaloisTowerChain.s0_of KummerConclusion.s0r_k
 end DeRhamReciprocity.MonodromyResidualImage
 
 end
-end
-section
 
 namespace DeRhamReciprocity.MonodromyResidualImage.BaseCaseOddPrime
 
 theorem sign_holds : FibreSymmetricPairings := sign_of_sub PolarisationMultiplierSign.polarisationMatrixIntegral_holds PolarisationMultiplierSign.polarisationMatrixSymmetric_holds
 
 end DeRhamReciprocity.MonodromyResidualImage.BaseCaseOddPrime
-end

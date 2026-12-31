@@ -1,7 +1,6 @@
 import Reciprocity.AllWeights.PadicHodgeTheory.LocalGlobalCompatibility.PeriodBasis
 import Reciprocity.AllWeights.PadicHodgeTheory.WeightMonodromy.PeriodMatrixBasisChange
 
-set_option autoImplicit false
 
 noncomputable section
 

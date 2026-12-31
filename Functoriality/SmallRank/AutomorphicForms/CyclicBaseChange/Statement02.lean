@@ -9,7 +9,6 @@ import Functoriality.SmallRank.PadicGroups.Characters.SupercuspidalCoefficients
 section
 open NumberField Filter Complex
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.SolubleBaseChangeInduction
 open AutomorphicRepresentationsGL hiding WBC
@@ -123,7 +122,6 @@ end
 section
 open NumberField Filter Matrix
 open scoped Classical Topology
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace UnitaryConverseTheorem.SolubleBaseChangeInduction.E8

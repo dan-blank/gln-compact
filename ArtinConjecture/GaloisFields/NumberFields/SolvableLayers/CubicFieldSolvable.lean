@@ -4,7 +4,6 @@ set_option autoImplicit false
 open NumberField Polynomial
 open ArtinGalois.Data DworkFamily.St
 noncomputable section
-set_option linter.style.haveILetI false
 namespace ArtinGaloisProofs.SolvableLayerTower
 open ArtinGaloisProofs.DataTransportSubfield
 

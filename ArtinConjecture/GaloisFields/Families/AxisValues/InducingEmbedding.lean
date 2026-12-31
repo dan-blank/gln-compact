@@ -4,7 +4,6 @@ set_option autoImplicit false
 open NumberField IsDedekindDomain Filter Polynomial
 open scoped Classical Pointwise
 noncomputable section
-set_option linter.style.haveILetI false
 namespace ArtinGaloisProofs.ArithmeticCharacterExtension
 open ArtinGalois.Fam ArtinGalois.Fam.ArithmeticCharacterExtension
 open DworkFamily.St (Fld Qb Zb Ql AbsGaloisRat Gal)

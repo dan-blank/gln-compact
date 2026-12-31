@@ -27,7 +27,6 @@ open ChangeOfWeight Filter CategoryTheory NumberField IsLocalRing CharactersWith
 open ArithmeticGroupCohomology (GLa GLq localComponentGL)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace RadiusChangeAbstract
@@ -204,8 +203,6 @@ open IwahoriModel (Rank)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel)
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace RadicalPointExistence
@@ -908,7 +905,6 @@ theorem locRad_holds : T.LocRad := by
 end Classicality
 end
 end
-section
 
 namespace Classicality
 namespace PointExistenceSteps
@@ -917,4 +913,3 @@ theorem radPt_holds : Classicality.PointExistenceSteps.RadPt :=
     SiegelCochainTowers.baseCh ptSurj_holds locRad_holds
 end PointExistenceSteps
 end Classicality
-end

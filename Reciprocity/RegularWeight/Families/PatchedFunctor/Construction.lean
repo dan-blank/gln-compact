@@ -5,8 +5,6 @@ section
 open ChangeOfWeight CategoryTheory Filter
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace PatchedFunctorValues
@@ -193,7 +191,6 @@ section
 
 open ChangeOfWeight CategoryTheory
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 open HeckeOperatorOnCochains

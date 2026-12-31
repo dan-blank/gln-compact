@@ -8,8 +8,6 @@ import Reciprocity.RegularWeight.HeckeAlgebras.Satake.IwasawaCosets
 section
 open scoped Matrix
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace ParahoricBlockLemmas
@@ -59,8 +57,6 @@ end
 section
 open scoped Matrix
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace OnePlusSmallMatrixUnit
@@ -113,8 +109,6 @@ end
 section
 open scoped Matrix
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace ParahoricSubgroupBlocks
@@ -195,8 +189,6 @@ end
 section
 open scoped Matrix Topology
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace IwahoriPowerSubgroupOpenCompact
@@ -253,8 +245,6 @@ end
 section
 open AdelicSymplecticBasics (Pl Fv)
 open ArithmeticGroupCohomology (Level)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace ParahoricLeviProjection
@@ -298,8 +288,6 @@ end
 section
 open scoped Matrix
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace LowerBlockUnipotentMatrices
@@ -358,8 +346,6 @@ end
 section
 open scoped Matrix
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace IntegralBlockConjugation
@@ -411,8 +397,6 @@ end
 section
 open scoped Matrix
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace ParahoricCosetRepresentatives
@@ -490,8 +474,6 @@ end
 section
 open scoped Matrix
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace BlockTriangularMembership
@@ -548,8 +530,6 @@ end
 section
 open scoped Matrix
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace BlockHeckeDoubleCoset
@@ -635,8 +615,6 @@ end
 section
 open scoped Matrix
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace BlockDiagonalIntegrality
@@ -679,8 +657,6 @@ end
 section
 open scoped Matrix
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace ParahoricFiberRepresentatives
@@ -766,8 +742,6 @@ end
 section
 open scoped Matrix
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace ParahoricCosetCount
@@ -840,8 +814,6 @@ end
 section
 open AdelicSymplecticBasics (Pl Fv)
 open ArithmeticGroupCohomology (Level)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace ParahoricLocalSatake

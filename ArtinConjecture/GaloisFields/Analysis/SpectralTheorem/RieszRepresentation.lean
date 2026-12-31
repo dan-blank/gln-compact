@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.Analysis.SpectralTheorem.CoordinateFunctions
 import Mathlib.Analysis.CStarAlgebra.GelfandDuality
 import Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Real
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open MeasureTheory Complex WeakDual
 open scoped InnerProductSpace ComplexConjugate CompactlySupported
 noncomputable section

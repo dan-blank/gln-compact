@@ -3,7 +3,6 @@ import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.SmoothCurve
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.TowersAndLogarithmicForms.ActionOnTower.RatioRelations
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.TowersAndLogarithmicForms.ActionOnTower.Transport
 
-section
 
 namespace AbsoluteGrothendieck.CrossedProductTowers.E3
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.L0
@@ -45,9 +44,7 @@ end
 
 end AbsoluteGrothendieck.CrossedProductTowers.E3
 
-end
 
-section
 
 namespace AbsoluteGrothendieck.CrossedProductTowers.E3
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.L0
@@ -69,9 +66,7 @@ end
 
 end AbsoluteGrothendieck.CrossedProductTowers.E3
 
-end
 
-section
 
 namespace AbsoluteGrothendieck.CrossedProductTowers.E3
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.L0 MvPolynomial
@@ -153,9 +148,7 @@ end
 
 end AbsoluteGrothendieck.CrossedProductTowers.E3
 
-end
 
-section
 
 namespace AbsoluteGrothendieck.CrossedProductTowers.E3
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.L0
@@ -209,9 +202,7 @@ end
 
 end AbsoluteGrothendieck.CrossedProductTowers.E3
 
-end
 
-section
 
 namespace AbsoluteGrothendieck.ProPCurveIsomorphisms.TowerUniqueness
 open AbsoluteGrothendieck.CrossedProductTowers.E3
@@ -246,4 +237,3 @@ end
 
 end AbsoluteGrothendieck.ProPCurveIsomorphisms.TowerUniqueness
 
-end

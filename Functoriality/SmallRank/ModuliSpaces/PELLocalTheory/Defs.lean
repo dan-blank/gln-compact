@@ -203,7 +203,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 noncomputable section
 namespace MiddleDegreeVanishing.IdealCutOutCondition
@@ -328,8 +327,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 noncomputable section
 namespace MiddleDegreeVanishing.HeckeCorrespondence.NoetherianPointIdeal
@@ -418,7 +415,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing
 noncomputable section
 namespace MiddleDegreeVanishing.SG
@@ -537,7 +533,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing
 noncomputable section
 namespace MiddleDegreeVanishing.SG.ValuativeSection

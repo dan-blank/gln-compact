@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.Statements.MaassForms.HypothesesAndModel
 open NumberField IsDedekindDomain UpperHalfPlane Matrix MeasureTheory
 open scoped MatrixGroups ContDiff
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MaassForm
 open SymplecticTransfer AdelicSymplecticBasics

@@ -6,7 +6,6 @@ import Results.AllFields.ArchimedeanWeights.LoweringOperator
 import Results.AllFields.EigenvalueQuarter.Main
 import Results.AllFields.RestrictedTensorProducts.Main
 
-set_option autoImplicit false
 
 open NumberField Matrix Complex Module
 open scoped Classical

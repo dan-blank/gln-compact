@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.FiniteFreeResolutions.Defs
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 namespace ArtinAllFieldsProofs.RRegular3
 

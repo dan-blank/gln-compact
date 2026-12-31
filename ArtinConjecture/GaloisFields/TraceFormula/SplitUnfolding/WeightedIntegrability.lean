@@ -10,7 +10,6 @@ open LocalCorrespondence LocalCorrespondence.LF ArtinGalois.EllipticWhittakerLoc
 attribute [local instance 2000] LocalCorrespondence.LF.instMeasurableSpaceSubtypeGeneralLinearGroupFinAdicCompletionRingOfIntegersFVMemSubgroupKO
 
 open scoped ENNReal NNReal
-set_option linter.unusedSectionVars false
 
 section gen
 open ArtinGaloisProofs.SplitLatticeFubini

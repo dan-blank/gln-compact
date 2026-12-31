@@ -2,7 +2,6 @@ import Results.Clauses.GaloisRepresentations.Artin.Steps
 import Results.Clauses.LFunctions.Poles.Statement
 import Results.Clauses.LFunctions.SerreFactors.ConductorStatement
 
-set_option autoImplicit false
 
 open NumberField Filter Matrix Complex
 open scoped Classical ComplexConjugate

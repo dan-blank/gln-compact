@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.HeckeAlgebras.FlathDecomposition.DoubleCoset
 import Functoriality.SmallRank.HeckeAlgebras.UnitarySimilitude.SubspaceProjections
 set_option autoImplicit false
 open scoped InnerProductSpace Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinAllFieldsLemmas.JO3_d11_ClassLine
 

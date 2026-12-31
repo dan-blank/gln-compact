@@ -3,8 +3,6 @@ import Functoriality.SmallRank.AutomorphicForms.CuspidalSpectrum.Smoothing
 section
 open MeasureTheory Filter Topology Pointwise Metric
 open scoped ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.R.FiniteOrderFactorisation
 open SymplecticTransfer EisensteinContinuation.K LocalHarmonicAnalysis.CuspFormDecay
@@ -226,8 +224,6 @@ end
 section
 open Matrix Set Filter Topology MeasureTheory
 open scoped Pointwise ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.R.FiniteOrderFactorisation
 open SimpleTraceFormula.CuspFormSmoothing LocalHarmonicAnalysis LocalHarmonicAnalysis.FlathNumberField SymplecticTransfer WhittakerFunctionals EisensteinContinuation.K

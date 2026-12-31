@@ -1,11 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_IsLocalRing_exists_ringEquiv_eqLocus_tensor_trivSqZeroExt_of_flat_of_mul_maximalIdeal_eq_bot
 
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 set_option synthInstance.maxHeartbeats 1600000
 set_option maxHeartbeats 3200000
 
@@ -209,7 +205,6 @@ end SchlessingerFibreProduct
 
 open SchlessingerFibreProduct in
 set_option maxHeartbeats 6400000 in
-set_option synthInstance.maxHeartbeats 1600000 in
 theorem solution
     {T' : Type u} [CommRing T'] [IsLocalRing T'] (I : Ideal T') (hI : I ≤ maximalIdeal T') (hsmall : I * maximalIdeal T' = ⊥)
     (V : Type u) [AddCommGroup V] [Module (ResidueField T') V] [Module (ResidueField T')ᵐᵒᵖ V]
@@ -364,10 +359,8 @@ theorem solution
     rw [this, map_zero, TensorProduct.zero_tmul, zero_add, SchlessingerFibreProduct.j_tmul, htoCk]
 end S_IsLocalRing_exists_ringEquiv_eqLocus_tensor_trivSqZeroExt_of_flat_of_mul_maximalIdeal_eq_bot
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open TensorProduct IsLocalRing
 

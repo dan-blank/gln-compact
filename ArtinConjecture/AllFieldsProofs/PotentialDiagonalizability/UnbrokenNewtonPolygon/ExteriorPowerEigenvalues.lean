@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.PotentialDiagonalizability.UnbrokenNewtonPolygon.Triangularisation
 import ArtinConjecture.AllFieldsProofs.PotentialDiagonalizability.UnbrokenNewtonPolygon.Minors
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.CauchyBinetNewtonPolygon
 open Matrix ArtinAllFieldsProofs.PotentialDiagonalisability Polynomial

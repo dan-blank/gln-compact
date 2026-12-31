@@ -3,7 +3,6 @@ import ArtinConjecture.AllFieldsProofs.RankInduction.PotentialDiagonalizability.
 import ArtinConjecture.AllFieldsProofs.RankInduction.PotentialDiagonalizability.RationalData.Functoriality
 import ArtinConjecture.AllFieldsProofs.RankInduction.PotentialDiagonalizability.Attached.CoefficientExtension
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.DatumUniqueness
 open PadicHodge ArtinAllFieldsProofs.PotentialDiagonalisability

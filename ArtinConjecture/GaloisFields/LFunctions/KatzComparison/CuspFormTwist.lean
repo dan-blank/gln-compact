@@ -8,7 +8,6 @@ import ArtinConjecture.GaloisFields.ClassFieldTheory.NormCharacter.AdelicAutomor
 import ArtinConjecture.GaloisFields.LFunctions.SplitLocalConstants.EpsilonProduct
 import Functoriality.SmallRank.AutomorphicForms.CuspidalBasics.IdeleClassCompactness
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 open NumberField IsDedekindDomain Filter Complex ArtinGalois.AutZ
 open scoped Classical

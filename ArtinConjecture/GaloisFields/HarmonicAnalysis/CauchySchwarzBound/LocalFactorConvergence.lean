@@ -1,7 +1,5 @@
 import ArtinConjecture.GaloisFields.HarmonicAnalysis.CauchySchwarzBound.TruncatedMeanBound
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 open MeasureTheory Complex Filter
 open scoped Classical ComplexConjugate Topology
 noncomputable section

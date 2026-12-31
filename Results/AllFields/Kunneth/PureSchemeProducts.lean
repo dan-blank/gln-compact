@@ -1,7 +1,6 @@
 import Results.Clauses.Motives.CorrespondenceRing.ChowMain
 import Results.Clauses.Motives.ChowCorrespondences.GradedGaloisDescent
 
-set_option autoImplicit false
 
 noncomputable section
 

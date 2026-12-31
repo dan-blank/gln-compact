@@ -1,8 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.HomologicalAlgebra.ModuleComplexes.ExactnessBaseChange
-section
 namespace FermatProofs.S_Module_Flat_ker_le_range_of_forall_isMaximal_ker_baseChange_quotient_le_range
 
-set_option autoImplicit false
 
 universe u
 
@@ -180,10 +178,8 @@ theorem solution
   exact (key n 0 (by omega)).2 i (Nat.zero_le i)
 end S_Module_Flat_ker_le_range_of_forall_isMaximal_ker_baseChange_quotient_le_range
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

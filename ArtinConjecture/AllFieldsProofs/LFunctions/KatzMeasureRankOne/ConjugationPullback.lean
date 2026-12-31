@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.Statements.KatzMeasureRankOne.Properties
 import ArtinConjecture.SolubleLayers.AutomorphicForms.LocalFactors.ConjugateTransport
 import ArtinConjecture.SolubleLayers.ZetaCocycles.Twists
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 namespace ArtinAllFieldsLemmas.KatzMeasureConjugation

@@ -3,7 +3,6 @@ import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.PeriodBound.NormalisedTower
 import AbelianVarieties.MumfordTate.TateForms.Families.TorsionTower.Generic
 import AbelianVarieties.MumfordTate.TateForms.Families.AnalyticFunctions.ResidueDisc
 
-set_option autoImplicit false
 
 noncomputable section
 

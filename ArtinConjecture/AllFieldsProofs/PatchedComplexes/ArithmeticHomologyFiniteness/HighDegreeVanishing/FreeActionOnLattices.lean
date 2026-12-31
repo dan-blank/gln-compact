@@ -5,7 +5,6 @@ noncomputable section
 open scoped Classical Pointwise Topology
 namespace ArtinAllFieldsProofs.NeatLevelResolution.CoefficientLatticeDecomposition
 open Function ArtinAllFields.Ch ArtinAllFields.Ch.Sys ArtinAllFields.Cx ArtinAllFields.Cx.BorelIwasawa ArtinAllFields.Cx.Lc ArtinAllFields.Cx.Bd
-set_option linter.unusedSectionVars false
 variable {p N : ℕ} [Fact p.Prime] {K R W : Type} [Field K] [NumberField K] [CommRing R] [AddCommGroup W] [Module R W] (X : Side p K)
   {S : Set (Pl K)} {A : Set (Pos K)} {U : Subgroup (GA K N)}
 

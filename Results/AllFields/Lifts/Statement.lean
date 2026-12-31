@@ -1,7 +1,6 @@
 import Results.AllFields.Lifts.Defs
 import Results.AllFields.BlockLifts.Statement
 
-set_option autoImplicit false
 
 open NumberField Filter Matrix Complex
 open scoped Classical

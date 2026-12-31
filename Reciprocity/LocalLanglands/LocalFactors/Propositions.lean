@@ -1,7 +1,6 @@
 import Reciprocity.LocalLanglands.LocalFactors.Statement
 import AutomorphicForms.GeneralLinear.NumberFields.PadicGroups.LocalLanglandsCorollaries.Steps
 
-set_option autoImplicit false
 
 open NumberField Complex MeasureTheory
 

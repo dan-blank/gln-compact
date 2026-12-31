@@ -12,7 +12,6 @@ open MeasureTheory Filter Matrix
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA RP CP FiniteAdeles₄ ev)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.Soft
 section gen
@@ -113,7 +112,6 @@ open MeasureTheory Filter Matrix
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA RP CP FiniteAdeles₄ ev)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.Soft
 variable {K : Type} [Field K] [NumberField K] {n : ℕ} (S : Finset (Pl K))
@@ -203,7 +201,6 @@ open MeasureTheory Filter Matrix
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA RP CP FiniteAdeles₄ ev)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.Soft
 variable {K : Type} [Field K] [NumberField K] {n : ℕ}
@@ -304,7 +301,6 @@ open MeasureTheory Filter Matrix
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA RP CP FiniteAdeles₄ ev rationalToAdelicGL₄ scA aI)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.Soft
 variable {K : Type} [Field K] [NumberField K] {n : ℕ}
@@ -408,7 +404,6 @@ open MeasureTheory Filter Matrix
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA RP CP FiniteAdeles₄ ev rationalToAdelicGL₄ scA aI)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.Soft
 theorem strict {H : Type} [Group H] [MeasurableSpace H] [MeasurableSingletonClass H] (Γ : Subgroup H) (D : Set H)
@@ -505,7 +500,6 @@ open MeasureTheory Filter Matrix
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv toV)
 open AutomorphicRepresentationsGL (GA RP CP FiniteAdeles₄ ev rationalToAdelicGL₄ scA aI)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.Soft
 theorem isEmbedding_val_generalLinearGroup {𝕜 : Type} [NormedField 𝕜] {n : ℕ} :
@@ -565,7 +559,6 @@ open MeasureTheory Filter Matrix
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA RP CP FiniteAdeles₄ ev rationalToAdelicGL₄ scA aI)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.Soft
 variable {K : Type} [Field K] [NumberField K] {n : ℕ}
@@ -632,7 +625,6 @@ open MeasureTheory Filter Matrix
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA RP CP FiniteAdeles₄ ev rationalToAdelicGL₄ scA aI finitePlaceEmbeddingGL)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.Soft
 variable {K : Type} [Field K] [NumberField K] {n : ℕ}
@@ -677,7 +669,6 @@ open MeasureTheory Filter Matrix
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA RP CP FiniteAdeles₄ ev rationalToAdelicGL₄ scA aI finitePlaceEmbeddingGL)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.Soft
 variable {K : Type} [Field K] [NumberField K] {n : ℕ}
@@ -773,7 +764,6 @@ open MeasureTheory Filter Matrix
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA RP CP FiniteAdeles₄ ev)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.Soft
 variable {K : Type} [Field K] [NumberField K] {n : ℕ}
@@ -829,7 +819,6 @@ end
 section
 open scoped NumberField Topology ENNReal ComplexConjugate ContDiff
 open MeasureTheory Filter Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.Soft
 section gen
@@ -897,7 +886,6 @@ section
 open scoped NumberField Topology ENNReal ComplexConjugate ContDiff
 open MeasureTheory Filter Matrix
 open AutomorphicRepresentationsGL (GA RP CP FiniteAdeles₄ ev)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.Soft
 variable {K : Type} [Field K] [NumberField K] {n : ℕ}

@@ -8,7 +8,6 @@ import Functoriality.SmallRank.TraceFormula.UnitaryBaseChange.GeometricSums
 section
 open scoped NumberField Topology Classical
 open IsDedekindDomain NumberField AutomorphyLiftingStatement WithZero
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryTorusNorm
 section grp
@@ -164,7 +163,6 @@ end
 section
 open scoped NumberField TensorProduct Topology Classical
 open IsDedekindDomain NumberField AutomorphyLiftingStatement UnitaryTraceComparison.CMClassFieldTheory WeilDeligneTheory.F WeilDeligneTheory.A
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryTorusNorm
 open UnitaryBaseChange.Sf
@@ -225,7 +223,6 @@ end
 section
 open scoped NumberField Topology Classical
 open IsDedekindDomain NumberField AutomorphyLiftingStatement
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryTorusNorm
 variable {J : Type} [Fintype J] [DecidableEq J] {K : J → Type}

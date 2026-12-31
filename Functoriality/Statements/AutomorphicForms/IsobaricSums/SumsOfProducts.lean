@@ -1,5 +1,4 @@
 import Functoriality.Statements.AutomorphicForms.IsobaricSums.Defs
-set_option linter.unusedVariables false
 noncomputable section
 namespace IsobaricSumTheory.Prods
 open AutomorphicRepresentation (prods)

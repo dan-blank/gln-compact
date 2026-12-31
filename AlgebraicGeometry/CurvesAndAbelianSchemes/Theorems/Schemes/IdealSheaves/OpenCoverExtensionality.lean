@@ -1,10 +1,8 @@
 import Mathlib.AlgebraicGeometry.IdealSheaf.Functorial
 import Mathlib.AlgebraicGeometry.Cover.Open
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_IdealSheafData_eq_of_forall_comap_openCover_eq
 
-set_option autoImplicit false
 
 universe u
 
@@ -43,10 +41,8 @@ theorem solution
   AlgebraicGeometry.Scheme.IdealSheafData.eq_of_forall_comap_openCover_eq_aux 𝒰 h
 end S_AlgebraicGeometry_Scheme_IdealSheafData_eq_of_forall_comap_openCover_eq
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

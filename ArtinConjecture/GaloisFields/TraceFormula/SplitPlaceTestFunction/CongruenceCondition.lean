@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.Statements.TestFunctions.SystemPieces
 import ArtinConjecture.GaloisFields.AutomorphicForms.CentralCharacter.Homomorphism
 import Functoriality.SmallRank.Adeles.AdelicGroups.LocalField
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open NumberField IsDedekindDomain
 namespace ArtinGaloisProofs.SplitSupportComparison
 variable {k : DworkFamily.St.Fld} [NumberField k] [IsCMField k]

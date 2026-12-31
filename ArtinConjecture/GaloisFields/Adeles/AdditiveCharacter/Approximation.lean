@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.Adeles.AdditiveCharacter.MinkowskiInfinitePlace
 import ArtinConjecture.GaloisFields.Adeles.AdditiveCharacter.MinkowskiFinitePlace
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open NumberField IsDedekindDomain Filter Topology
 noncomputable section
 namespace ArtinGaloisProofs.nondeg

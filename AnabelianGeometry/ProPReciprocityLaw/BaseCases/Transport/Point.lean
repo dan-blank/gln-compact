@@ -4,7 +4,6 @@ import AnabelianGeometry.ProPReciprocityLaw.BaseCases.Transport.Blocks
 import AbelianVarieties.PadicPeriodBound.SiegelFamilies.Isogenies.AlgebraicPoints
 import AbelianVarieties.PadicPeriodBound.SiegelFamilies.PowerOfFamily.Values
 
-set_option autoImplicit false
 
 open scoped MatrixGroups ModularForm Manifold Topology UpperHalfPlane Real
 open Filter Matrix MumfordTateTateForms MumfordTateTateForms.LG MumfordTateTateForms.LG.LevelRing

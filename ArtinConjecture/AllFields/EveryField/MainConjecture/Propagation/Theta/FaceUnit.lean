@@ -8,7 +8,6 @@ import ArtinConjecture.AllFields.EveryField.MainConjecture.Theta.Measure
 import ArtinConjecture.AllFields.EveryField.MainConjecture.Theta.Existence
 import ArtinConjecture.AllFields.EveryField.MainConjecture.Theta.Dictionary
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped Classical
 namespace ArtinAllFields.EF.MC.MainConjecturePropagation.ThetaPropagation
 open ArtinSoluble hiding eps

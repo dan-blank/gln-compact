@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.Statements.Automorphy.IntermediateStatements
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open scoped Matrix Classical Pointwise
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing ArtinGalois.Loc ArtinGalois.Lift ArtinGalois.Newton
 noncomputable section

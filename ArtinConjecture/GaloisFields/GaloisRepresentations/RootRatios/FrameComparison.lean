@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.GaloisRepresentations.RootRatios.CoefficientExtension
 import ForMathlib.Compatibility.MemLp
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 open IsLocalRing
 noncomputable section
 namespace ArtinGaloisProofs.r15_1

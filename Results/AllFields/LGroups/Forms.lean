@@ -1,7 +1,6 @@
 import Results.AllFields.LGroups.GlobalParameters
 import Results.AllFields.WeilFormLifts.Statement
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Matrix Complex

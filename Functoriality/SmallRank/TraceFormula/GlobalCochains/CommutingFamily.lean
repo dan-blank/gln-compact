@@ -9,8 +9,6 @@ open scoped InnerProductSpace NumberField Matrix Topology Classical Matrix.Norms
 open NumberField MeasureTheory Filter LocalHarmonicAnalysis
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (GLv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace S
@@ -108,8 +106,6 @@ open scoped InnerProductSpace NumberField Matrix Topology Classical Matrix.Norms
 open NumberField MeasureTheory Filter LocalHarmonicAnalysis
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (GLv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace S
@@ -231,8 +227,6 @@ open scoped InnerProductSpace NumberField Matrix Topology Classical Matrix.Norms
 open NumberField MeasureTheory Filter LocalHarmonicAnalysis
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (GLv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace S
@@ -320,8 +314,6 @@ open scoped InnerProductSpace NumberField Matrix Topology Classical Matrix.Norms
 open NumberField MeasureTheory Filter LocalHarmonicAnalysis
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (GLv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace S
@@ -359,9 +351,6 @@ section
 open MeasureTheory Matrix Filter Topology Set
 open LocalHarmonicAnalysis LocalHarmonicAnalysis.IntertwinerWhittakerLemmas
 open scoped Kronecker Matrix.Norms.Operator ContDiff InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace UnitaryTraceFormula.SelfAdjointFormLimit
 open UnitaryBaseChange UnitaryBaseChange.SmoothVectorEstimates TwistedTraceFormula TwistedTraceFormula.RingValuedConvolution TwistedTraceFormula.GelfandInvariantAction₂ TwistedTraceFormula.BumpSmoothing TwistedTraceFormula.NelsonBound TwistedTraceFormula.CompactAveragingDensity

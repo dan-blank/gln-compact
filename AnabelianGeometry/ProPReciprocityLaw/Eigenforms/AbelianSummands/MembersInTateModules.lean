@@ -5,7 +5,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Eigenforms.NodesAndBigMonodromy
 import AnabelianGeometry.ProPReciprocityLaw.Eigenforms.AbelianSummands.Layers
 import AnabelianGeometry.ProPReciprocityLaw.Motives.GlobalMembers
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Eigenforms.Summands

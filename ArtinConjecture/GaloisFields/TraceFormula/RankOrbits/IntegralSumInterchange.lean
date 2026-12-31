@@ -1,8 +1,6 @@
 import ArtinConjecture.GaloisFields.TraceFormula.RankOrbits.TermMeasurable
 import ForMathlib.Compatibility.MemLp
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open MeasureTheory
 open scoped ENNReal
 noncomputable section

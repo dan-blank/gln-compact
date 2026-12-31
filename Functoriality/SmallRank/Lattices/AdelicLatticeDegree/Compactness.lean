@@ -5,8 +5,6 @@ import Functoriality.SmallRank.Lattices.AdelicLatticeDegree.BoundedEntries
 open NumberField Matrix Module Set
 open scoped Pointwise
 open AdelicSymplecticBasics (Pl Fv toV)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.C
 namespace Ch

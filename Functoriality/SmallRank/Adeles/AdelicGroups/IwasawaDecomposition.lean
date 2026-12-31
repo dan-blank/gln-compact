@@ -6,7 +6,6 @@ import Functoriality.SmallRank.Adeles.AdelicGroups.HaarMeasures
 import Functoriality.SmallRank.AutomorphicForms.PoincareSeries.GaussIntegral
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SymplecticTransfer
 open AdelicSymplecticBasics
@@ -172,7 +171,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory MeasureTheory.Measure Filter Topology
 open scoped ENNReal NNReal
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SymplecticTransfer
 open AdelicSymplecticBasics
@@ -357,7 +355,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory MeasureTheory.Measure Filter Topology
 open scoped ENNReal NNReal
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SymplecticTransfer
 open AdelicSymplecticBasics

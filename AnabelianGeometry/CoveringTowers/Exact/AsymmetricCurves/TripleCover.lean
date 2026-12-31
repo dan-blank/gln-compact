@@ -2,7 +2,6 @@ import AnabelianGeometry.CoveringTowers.Exact.AsymmetricCurves.TrigonalStatement
 import AnabelianGeometry.CoveringTowers.Exact.AsymmetricCurves.WreathProduct
 import AnabelianGeometry.CoveringTowers.Example.Burau
 
-set_option autoImplicit false
 
 noncomputable section
 

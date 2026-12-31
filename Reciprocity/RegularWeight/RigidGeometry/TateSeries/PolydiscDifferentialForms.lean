@@ -18,7 +18,6 @@ import Mathlib
 import Reciprocity.RegularWeight.HeckeAlgebras.IwahoriHecke.RelationsAndIntertwiners
 import Mathlib.RingTheory.MvPowerSeries.Evaluation
 import Mathlib.RingTheory.MvPowerSeries.LinearTopology
-section
 
 namespace ChangeOfWeight.NullFamilyForms
 
@@ -84,8 +83,6 @@ theorem insertionSign₂_swap_erase {i l : ι} {K : Finset ι} (hi : i ∈ K) (h
     ring
 
 end ChangeOfWeight.NullFamilyForms
-end
-section
 
 namespace ChangeOfWeight.RestrictedSeriesDerivative
 
@@ -181,8 +178,6 @@ theorem psign_insert_min {m : ι} {s : Finset ι} (h : ∀ x ∈ s, m < x) :
   · exact lt_asymm hxm (h x hx)
 
 end ChangeOfWeight.RestrictedSeriesDerivative
-end
-section
 
 namespace ChangeOfWeight.RestrictedSeriesDerivative
 
@@ -275,8 +270,6 @@ theorem sum_insert_reindex [Fintype ι] {M : Type*} [AddCommMonoid M] (H : ι �
     _ = _ := by rw [Finset.sum_comm]; exact Finset.sum_congr rfl fun L _ => (e L).symm
 
 end ChangeOfWeight.RestrictedSeriesDerivative
-end
-section
 
 namespace ChangeOfWeight.RestrictedSeriesDerivative
 
@@ -332,8 +325,6 @@ theorem dF_sortedWedge_grad (D : ι → Derivation A R R) (hD : ∀ i l x, D i (
   | insert c s hc ih => rw [sortedWedge_insert_min _ hc, exteriorDeriv_wedge1_grad D hD, ih, wedge1_zero_right, neg_zero]
 
 end ChangeOfWeight.RestrictedSeriesDerivative
-end
-section
 
 namespace ChangeOfWeight.RestrictedSeriesDerivative
 
@@ -432,8 +423,6 @@ theorem formPullback_id (ω : Form ι R) : pb (RingHom.id R) kron ω = ω := by
   simp
 
 end ChangeOfWeight.RestrictedSeriesDerivative
-end
-section
 
 namespace ChangeOfWeight.NullFamilyForms
 
@@ -497,8 +486,6 @@ theorem dR_scl_comm (g : ℕ → A) (ω : FormCoefficients ι A) : deRhamDiffere
   ring
 
 end ChangeOfWeight.NullFamilyForms
-end
-section
 
 namespace ChangeOfWeight.NullFamilyForms
 
@@ -576,8 +563,6 @@ theorem iE_dR_apply (ω : FormCoefficients ι A) (K : Finset ι) (j : ι →₀ 
     simp [h0]
 
 end ChangeOfWeight.NullFamilyForms
-end
-section
 
 namespace ChangeOfWeight.NullFamilyForms
 
@@ -654,8 +639,6 @@ theorem cartan (ω : FormCoefficients ι A) :
   linear_combination ω K j * hw + hc
 
 end ChangeOfWeight.NullFamilyForms
-end
-section
 
 namespace ChangeOfWeight.NullFamilyForms
 
@@ -704,8 +687,6 @@ theorem IsDeg.hmt {k : ℕ} {ω : FormCoefficients ι A} (h : IsDeg (k + 1) ω) 
   (h.scale₃ _).iE
 
 end ChangeOfWeight.NullFamilyForms
-end
-section
 
 namespace ChangeOfWeight.RestrictedSeriesDerivative
 
@@ -790,8 +771,6 @@ theorem sortedWedge_eq_det (a : ι → ι → R) : ∀ (r : ℕ) (K L : Finset �
     ring
 
 end ChangeOfWeight.RestrictedSeriesDerivative
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight.FiniteLengthDegreeBounds
@@ -851,8 +830,6 @@ end
 
 end ChangeOfWeight.FiniteLengthDegreeBounds
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -914,8 +891,6 @@ end
 end IwahoriHeckeAction
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -1008,7 +983,6 @@ theorem kill_step {B M : Type} [CommRing B] [AddCommGroup M] [Module B M] (C Res
 end IwahoriSphericalScalar
 end ChangeOfWeight
 end
-end
 section
 
 open EichlerShimuraIwahori.IwahoriHeckeStatements
@@ -1097,7 +1071,6 @@ end IwahoriSphericalScalar
 end ChangeOfWeight
 end
 end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -1151,8 +1124,6 @@ theorem map_clearedDeltaPow_ne_zero (N : ℕ) (hU : ∀ k ≤ m, z (U k) ≠ 0)
 end IwahoriSphericalScalar
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -1204,5 +1175,4 @@ theorem shift_neg (a : σ → O) (ha : ∀ s, IsTopologicallyNilpotent (a s))
 
 end ShiftedPointRestriction
 end ChangeOfWeight
-end
 end

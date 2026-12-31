@@ -15,7 +15,6 @@ import Functoriality.SmallRank.AutomorphicForms.PrimeRankBaseChange.SingleMember
 import Functoriality.SmallRank.AutomorphicForms.RamanujanInfinitePlaces.HilbertSpaceCoefficient
 open NumberField IsDedekindDomain Filter
 open scoped Classical
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 namespace AdmissibleField
 namespace OneTemperedPlace

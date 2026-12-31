@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.LFunctions.TestPolynomial.GaussianIntegrable
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open Filter MeasureTheory Complex
 open scoped Classical
 noncomputable section

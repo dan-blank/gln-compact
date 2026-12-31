@@ -1,6 +1,5 @@
 import Functoriality.Statements.RealGroups.StandardModuleMaps.Quotient
 open Matrix MeasureTheory Complex
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace InducedModule
 open SymplecticTransfer (rt)

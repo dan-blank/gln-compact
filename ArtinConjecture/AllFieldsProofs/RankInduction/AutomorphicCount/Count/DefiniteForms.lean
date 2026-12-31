@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.RankInduction.AutomorphicCount.Count.Defs
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 namespace ArtinAllFieldsProofs.EligibleFormCount.Count
 
 theorem formsH_holds : FormsH := by

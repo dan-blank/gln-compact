@@ -9,7 +9,6 @@ section
 open CategoryTheory IsDedekindDomain NumberField
 open ArithmeticGroupCohomology (Level)
 open NormFunctor
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace Classicality.TranslationInvariantFunctions
@@ -125,7 +124,6 @@ section
 open CategoryTheory IsDedekindDomain NumberField NormFunctor
 open ArithmeticGroupCohomology (Level)
 open TameTaylorWilesSystems (Fv)
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace Classicality.HeckeValueSums
@@ -236,7 +234,6 @@ section
 open CategoryTheory IsDedekindDomain NumberField NormFunctor ChangeOfWeight
 open ArithmeticGroupCohomology (Level)
 open TameTaylorWilesSystems (Fv)
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace Classicality.WeylValueOnFunctions
@@ -391,7 +388,6 @@ open AdelicSymplecticBasics (Fv)
 open UnitaryLift (cP)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace T
@@ -589,7 +585,6 @@ open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂ siegel)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace RingMapOnGenerators
@@ -678,7 +673,6 @@ open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂ siegel)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace RingMapOnInvariants

@@ -7,7 +7,6 @@ import Functoriality.SmallRank.AutomorphicForms.ArthurClozel.InfinitesimalCharac
 section
 open NumberField Filter Complex
 open scoped Classical
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace TotallyRealFunctoriality.T3
@@ -84,7 +83,6 @@ end
 section
 open NumberField Filter Complex
 open scoped Classical
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace TotallyRealFunctoriality.T3
@@ -152,7 +150,6 @@ end
 section
 open NumberField Filter Complex Polynomial
 open scoped Classical
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace TotallyRealFunctoriality.T3
@@ -245,7 +242,6 @@ end
 section
 open NumberField Filter Complex Polynomial
 open scoped Classical
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace TotallyRealFunctoriality.T3
@@ -317,7 +313,6 @@ end
 section
 open NumberField Filter Complex Polynomial
 open scoped Classical
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace TotallyRealFunctoriality.T3
@@ -419,7 +414,6 @@ end
 section
 open NumberField Filter Complex Polynomial
 open scoped Classical
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace TotallyRealFunctoriality.T3

@@ -4,7 +4,6 @@ import Functoriality.SmallRank.AutomorphicForms.CellEstimates.Telescoping
 import Functoriality.SmallRank.AutomorphicForms.CellEstimates.Telescoping
 section
 open Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AdelicSymplecticBasics
 variable {K : Type} [Field K] {A : AbsoluteValue K ℝ} {n : ℕ}
@@ -144,7 +143,6 @@ end
 end
 section
 open Matrix CellEstimates
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AdelicSymplecticBasics
 variable {K : Type} [Field K] {A : AbsoluteValue K ℝ} {n : ℕ}
@@ -156,7 +154,6 @@ end
 end
 section
 open Matrix CellEstimates
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AdelicSymplecticBasics
 variable {K : Type} [Field K] {A : AbsoluteValue K ℝ} {n : ℕ}

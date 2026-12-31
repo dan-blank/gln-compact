@@ -4,7 +4,6 @@ import ArtinConjecture.GaloisFields.Statements.LocalLemmas.JacquetModules
 import Functoriality.SmallRank.Adeles.AdelicGroups.Topology
 import Functoriality.SmallRank.AutomorphicForms.CuspFormVectors.HeckeSums
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open Matrix SymplecticTransfer
 open scoped Classical
 noncomputable section

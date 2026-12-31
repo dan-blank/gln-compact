@@ -18,7 +18,6 @@ import Functoriality.SmallRank.AutomorphicForms.RamanujanSelbergGL2.Temperedness
 section
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonSolubleDescent
 open AutomorphicRepresentationsGL hiding WBC
@@ -91,7 +90,6 @@ end
 section
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonSolubleDescent
 open AutomorphicRepresentationsGL hiding WBC
@@ -135,7 +133,6 @@ end
 section
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonSolubleDescent
 open AutomorphicRepresentationsGL hiding WBC
@@ -195,8 +192,6 @@ end
 section
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonSolubleDescent
 open AutomorphicRepresentationsGL hiding WBC
@@ -381,8 +376,6 @@ end
 section
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonSolubleDescent
 open AutomorphicRepresentationsGL hiding WBC
@@ -499,8 +492,6 @@ end
 section
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonSolubleDescent
 open AutomorphicRepresentationsGL hiding WBC
@@ -603,8 +594,6 @@ end
 section
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonSolubleDescent
 open AutomorphicRepresentationsGL hiding WBC
@@ -720,8 +709,6 @@ end
 section
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonSolubleDescent
 open AutomorphicRepresentationsGL hiding WBC
@@ -840,8 +827,6 @@ end
 section
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonSolubleDescent
 open AutomorphicRepresentationsGL hiding WBC
@@ -928,8 +913,6 @@ end
 section
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonSolubleDescent
 open AutomorphicRepresentationsGL hiding WBC
@@ -1041,8 +1024,6 @@ end
 section
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonSolubleDescent
 open AutomorphicRepresentationsGL hiding WBC
@@ -1112,8 +1093,6 @@ end
 section
 open NumberField IsDedekindDomain Filter Topology
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonSolubleDescent
 open CharactersWithLocalConditions
@@ -1237,8 +1216,6 @@ end
 section
 open NumberField IsDedekindDomain Filter Topology
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonSolubleDescent
 open CharactersWithLocalConditions
@@ -1356,8 +1333,6 @@ section
 open scoped NumberField Topology ENNReal Classical
 open MeasureTheory Filter Matrix NumberField
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonSolubleDescent.FiniteFieldGeneratorConjugates
 open SimpleTraceFormula SimpleTraceFormula.SpectralComparison
@@ -1472,18 +1447,14 @@ theorem ell_D (hj : SimpleTraceFormula.LocalJacquetLanglandsTransfer) {F : Type}
 end NonSolubleDescent.FiniteFieldGeneratorConjugates
 end
 end
-section
 namespace NonSolubleDescent
 theorem ell (hj : SimpleTraceFormula.LocalJacquetLanglandsTransfer) (he : ExD) : EllipticFunctionNonzeroTrace := fun F _ _ v n _ _ μ _ hn ρ hρ V hV => by
   obtain ⟨D, _, _, _, _, _, hdiv, hz, hd⟩ := he F v n hn
   exact FiniteFieldGeneratorConjugates.ell_D hj v n μ hn D hdiv hz hd ρ hρ V hV
 end NonSolubleDescent
-end
 section
 open NumberField IsDedekindDomain Filter
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonSolubleDescent
 open CharactersWithLocalConditions AutomorphicTensorProduct
@@ -1556,7 +1527,6 @@ end
 section
 open NumberField IsDedekindDomain Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonSolubleDescent
 open CharactersWithLocalConditions AutomorphicTensorProduct SatakeModelComparison

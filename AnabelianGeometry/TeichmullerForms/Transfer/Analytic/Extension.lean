@@ -3,7 +3,6 @@ import AnabelianGeometry.TeichmullerForms.Transfer.Analytic.PolydiscLifting
 import AnabelianGeometry.TeichmullerForms.Transfer.Analytic.HormanderEstimate
 import AnabelianGeometry.TeichmullerForms.Transfer.Analytic.MeanValue
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Transfer.Analytic

@@ -4,7 +4,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace NormFunctor.MatricesFromTraceReduction
 
@@ -74,7 +73,6 @@ open MvPolynomial
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace NormFunctor
 namespace MonomialWeightParts
@@ -207,7 +205,6 @@ open CharactersWithLocalConditions
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open scoped Classical Topology
-set_option linter.unusedVariables false
 noncomputable section
 namespace NormFunctor
 namespace TraceCongruenceNearness
@@ -370,7 +367,6 @@ open CharactersWithLocalConditions
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace NormFunctor
 namespace JaC
@@ -505,7 +501,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace NormFunctor
 namespace FrobeniusCongruence
@@ -618,7 +613,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace NormFunctor
 namespace ThreeTermTraceCongruence

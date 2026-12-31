@@ -2,8 +2,6 @@ import Reciprocity.RegularWeight.HeckeAlgebras.Satake.Integrality
 set_option autoImplicit false
 open NumberField
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArtinGaloisProofs.t5_step
 namespace SatakeIsobaricSum

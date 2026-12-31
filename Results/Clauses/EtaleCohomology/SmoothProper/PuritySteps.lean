@@ -1,7 +1,6 @@
 import Results.Clauses.EtaleCohomology.SmoothProper.DirectSummandSteps
 import Results.Clauses.EtaleCohomology.SmoothProper.Statement
 
-set_option autoImplicit false
 
 noncomputable section
 

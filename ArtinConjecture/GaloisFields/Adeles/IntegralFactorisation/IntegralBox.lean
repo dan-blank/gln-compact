@@ -3,8 +3,6 @@ import ArtinConjecture.GaloisFields.Families.DatumTransport.LocalNormContinuity
 import ArtinConjecture.GaloisFields.Adeles.Conjugation.Main
 import ArtinConjecture.GaloisFields.Adeles.Fubini.FiniteComponents
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open NumberField IsDedekindDomain Filter Topology Complex MeasureTheory Matrix
 open NumberField.InfinitePlace.Completion
 open scoped Classical

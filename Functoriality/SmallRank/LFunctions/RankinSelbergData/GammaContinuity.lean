@@ -5,7 +5,6 @@ import Functoriality.SmallRank.LFunctions.EulerProductComparison.SpectralIdentit
 import Functoriality.SmallRank.PadicGroups.LocalLanglands.IsometricTransport
 open NumberField Filter Complex Polynomial Topology
 open scoped Classical
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace BaseChangeAndInduction.GammaFactorContinuity

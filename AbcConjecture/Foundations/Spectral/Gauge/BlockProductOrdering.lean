@@ -10,7 +10,6 @@ namespace AbcFoundations.Gauge
 
 open ModOne
 
-set_option linter.unusedSectionVars false
 
 variable {V : Type} {X Y Z : V → Type} [Fintype V] [DecidableEq V] [∀ v, Fintype (X v)] [∀ v, Fintype (Y v)]
   [∀ v, Fintype (Z v)] {ι : Type} [Fintype ι] [DecidableEq ι]

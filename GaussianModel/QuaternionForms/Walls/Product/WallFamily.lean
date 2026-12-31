@@ -4,7 +4,6 @@ noncomputable section
 namespace QuaternionForms.Walls.Product
 open Set Filter Topology MeasureTheory Brackets
 open scoped ENNReal
-set_option linter.unusedSectionVars false
 
 def meanOfMin (a b t : ℝ) : ℝ := ∫ u in 0..1, min t (a + (b - a) * u)
 

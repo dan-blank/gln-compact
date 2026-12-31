@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.TwistingSheaf
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_ProjSpace_restrictFun_app_app_awayToSection_eq_app_awayToSection_map
 
-set_option autoImplicit false
 
 universe u
 
@@ -167,10 +165,8 @@ theorem solution
   exact key.trans (ProjSpace.restrictFun_refl _)
 end S_AlgebraicGeometry_ProjSpace_restrictFun_app_app_awayToSection_eq_app_awayToSection_map
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

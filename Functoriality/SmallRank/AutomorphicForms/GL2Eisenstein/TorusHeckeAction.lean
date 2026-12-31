@@ -12,8 +12,6 @@ open AutomorphicComparison (GLv)
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open UnitaryTraceFormula (A0 StandardMatrixAlgebra e0)
 open ArithmeticGroupCohomology (IsLev prodGL localComponentGL prodSubgroupPGL)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace GLTwoDatum
@@ -109,8 +107,6 @@ open AutomorphicComparison (GLv)
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open UnitaryTraceFormula (A0 StandardMatrixAlgebra e0)
 open ArithmeticGroupCohomology (IsLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace GLTwoDatum
@@ -252,8 +248,6 @@ open AutomorphicComparison (GLv)
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open UnitaryTraceFormula (A0 StandardMatrixAlgebra e0)
 open ArithmeticGroupCohomology (IsLev prodGL localComponentGL prodSubgroupPGL)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace GLTwoDatum
@@ -439,11 +433,9 @@ end GLTwoDatum
 end LocallySymmetricDeRham
 end
 end
-section
 namespace LocallySymmetricDeRham
 namespace GLTwoDatum
 theorem torusHeckeOnInvariantForms_holds : TorusHeckeOnInvariantForms := HeckeBoundaryAction.torusHeckeOnInvariantForms_proof
 theorem algH_holds : FiniteAlgebraicHeckeCharacters := IdeleClassRepresentatives.finiteAlgebraicHeckeCharacters_holds
 end GLTwoDatum
 end LocallySymmetricDeRham
-end

@@ -4,7 +4,6 @@ import ArtinConjecture.GaloisFields.Families.EtaleAtSimplePoints.NormalBases
 import ArtinConjecture.GaloisFields.Families.RankConstancy.Statement
 set_option autoImplicit false
 set_option maxHeartbeats 800000
-set_option linter.style.haveILetI false
 open scoped TensorProduct
 noncomputable section
 namespace ArtinGaloisProofs.f6_63v

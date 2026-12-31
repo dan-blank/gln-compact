@@ -6,7 +6,6 @@ import Results.Clauses.NumberFields.ReciprocityModels.Main
 import Results.Clauses.LFunctions.Growth.Main
 import Results.Clauses.LFunctions.Growth.SelbergMain
 
-set_option autoImplicit false
 
 namespace MainClauses.ArithmeticGeometry.Field
 

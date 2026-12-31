@@ -6,7 +6,6 @@ set_option autoImplicit false
 open scoped Classical
 open Matrix
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinAllFieldsLemmas.JO3_d11_LineEig
 open ThetaMeasures

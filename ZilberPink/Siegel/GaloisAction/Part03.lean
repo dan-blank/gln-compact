@@ -1,7 +1,6 @@
 import ZilberPink.Siegel.GaloisAction.TameCharacter
 import ZilberPink.Siegel.ThetaNullArithmetic.NumberField.LevelFourNulls
 
-set_option autoImplicit false
 noncomputable section
 namespace SiegelZilberPink.MarkingGaloisAction
 open Matrix Complex SiegelZilberPink.P1

@@ -71,7 +71,6 @@ theorem Rg.ev_mul (h : Rg np c e b H) (p q : ℤ[X]) : ev np (p * q) = c (ev np 
 
 end Ev
 
-section Mv
 
 theorem exN (b n : ℕ) (Ph : MvPolynomial (Fin (b + 2)) ℚ) (hh : Ph.IsHomogeneous n)
     (h1 : MvPolynomial.eval (Fin.cons 0 (Pi.single 0 1) : Fin (b + 2) → ℚ) Ph = 1) :
@@ -164,9 +163,7 @@ theorem mvPolynomial_eval_zero_eq_eval_zero (N : MvPolynomial (Fin 1) ℚ) (P : 
   have := Polynomial.eq_of_infinite_eval_eq _ _ hinf
   rw [← hev, this]; simp
 
-end Mv
 
-section Integral
 
 theorem exists_dvd_X_pow_mul_X_pow_sub_one (r : ℕ) [Fact r.Prime] (F : (ZMod r)[X]) (hF : F ≠ 0) :
     ∃ i j : ℕ, F ∣ X ^ (i + 1) * (X ^ (j + 1) - 1) := by
@@ -282,6 +279,5 @@ theorem int_of_res (P : ℚ[X]) (hP : P.Monic)
     one_mul, hQbd] at h4
   exact h5.ne_zero h4
 
-end Integral
 
 end AbelianSurfaceModularity.IsogenyDegreePolynomial

@@ -855,7 +855,6 @@ end DecompositionEmbedding
 end NonPolarizableAndCovers
 end
 end
-section
 
 namespace Classicality
 
@@ -866,7 +865,6 @@ theorem a2Emb_holds : LimitRepresentationStatements.A2EmbOf := by
 
 end Classicality
 
-end
 section
 
 open ChangeOfWeight Filter CategoryTheory NumberField IsLocalRing
@@ -874,8 +872,6 @@ open CharactersWithLocalConditions (Fld)
 open LocalLiftingRing (Cf OE)
 open PolarisedDeformation (PS)
 open IwahoriModel (Rank)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers
 namespace UZeroValueAtPoint
@@ -942,8 +938,6 @@ open CharactersWithLocalConditions (Fld)
 open LocalLiftingRing (Cf OE)
 open PolarisedDeformation (PS)
 open IwahoriModel (Rank)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers
 namespace SignOneIwahoriOperator
@@ -996,13 +990,11 @@ end SignOneIwahoriOperator
 end NonPolarizableAndCovers
 end
 end
-section
 
 namespace Classicality
 theorem opRel_holds : T.OpRel := NonPolarizableAndCovers.SphericalOperatorRelation.opRel
 theorem uZeroEqOneAtPoint_holds : LimitRepresentationStatements.UZeroEqOneAtPoint := NonPolarizableAndCovers.SignOneIwahoriOperator.uZeroEqOneAtPoint_proof
 end Classicality
-end
 section
 
 open Filter Topology NumberField

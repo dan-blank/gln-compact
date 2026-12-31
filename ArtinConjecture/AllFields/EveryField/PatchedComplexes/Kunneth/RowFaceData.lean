@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.EveryField.PatchedComplexes.Kunneth.FiniteStage
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.OpenFace.Twist
 noncomputable section
 open scoped Classical TensorProduct
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.EF.Sh.PatchedKunneth.Row
 open CategoryTheory Ch _root_.ArtinAllFields.Cx
 variable {p N n n' : ℕ} [Fact p.Prime] {K R A : Type} [Field K] [NumberField K] [CommRing R] [Algebra ℤ_[p] R] [CommRing A] [Algebra ℤ_[p] A] {X : Side p K}

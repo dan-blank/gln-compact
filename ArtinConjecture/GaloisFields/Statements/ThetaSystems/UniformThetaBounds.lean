@@ -3,7 +3,6 @@ import ArtinConjecture.GaloisFields.Statements.ConverseTheorem.OrbitSum
 import ArtinConjecture.GaloisFields.Statements.AdelicMeasures.Unimodularity
 import ArtinConjecture.GaloisFields.Statements.ThetaSystems.StandardConjugation
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField
 open scoped Classical
 noncomputable section

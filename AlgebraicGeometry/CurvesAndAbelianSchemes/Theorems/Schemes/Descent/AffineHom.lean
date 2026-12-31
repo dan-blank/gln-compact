@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_IsAffineHom_descendsAlong_surjective_inf_flat_inf_quasiCompact
 
-set_option autoImplicit false
 
 universe u
 
@@ -110,7 +108,6 @@ theorem solution :
   isAffineHom_descendsAlong
 end S_AlgebraicGeometry_IsAffineHom_descendsAlong_surjective_inf_flat_inf_quasiCompact
 end FermatProofs
-end
 section
 
 universe u

@@ -4,7 +4,6 @@ import ArtinConjecture.GaloisFields.TraceFormula.LocalMeanBound.Assembly
 import ArtinConjecture.GaloisFields.TraceFormula.LocalMeanBound.DataAsRoots
 import ArtinConjecture.GaloisFields.RepresentationTheory.WeylIntegralMean.LocalMeanOne
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField MeasureTheory Complex Filter Topology
 open scoped Classical ComplexConjugate
 noncomputable section

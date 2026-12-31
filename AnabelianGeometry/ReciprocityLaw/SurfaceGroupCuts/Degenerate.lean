@@ -3,7 +3,6 @@ import AnabelianGeometry.ReciprocityLaw.SurfaceGroupCuts.Limit
 import AnabelianGeometry.ReciprocityLaw.Degeneration.DualGraphs.Defs
 import AnabelianGeometry.ReciprocityLaw.GoodPlaces.Frobenius
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Cuts
 open Filter Matrix Module GoodPlaces Degeneration Limit

@@ -1,7 +1,6 @@
 import GaussianModel.FormsAsCovers.MainTheorem.Products.NearlyRegular.ChangeOfStep
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 

@@ -2,7 +2,6 @@ import Results.Clauses.LieTheory.MaximalCompactSubgroups.HaarMean
 import Functoriality.SmallRank.Statements.Functoriality.ArtinAutomorphy
 import Reciprocity.LocalLanglands.Compatibility.Interface
 
-set_option autoImplicit false
 
 open Matrix Polynomial
 open scoped ComplexOrder MatrixOrder

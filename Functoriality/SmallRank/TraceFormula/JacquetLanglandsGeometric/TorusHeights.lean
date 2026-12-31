@@ -12,7 +12,6 @@ open SimpleTraceFormula (ElementCentralizer cp)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA RP CP FiniteAdeles₄ rationalToAdelicGL₄ ev reE coE abI adelicDet principalIdele₂ IdeleGroup₃ scA aI)
 open QuaternionJacquetLanglands.CutoffInvariance (eu vr vv hR hF ht_eq finite_mulSupport_norm_vecMul ideleNorm_eq_of_isTotallyReal euclideanNorm_smul eu_pos_of_ne_zero vec_ne gl_mul_inv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.DiagonalTorusHeights
 variable {F : Type} [Field F] [NumberField F]
@@ -121,7 +120,6 @@ section
 open scoped ENNReal Topology Pointwise
 open MeasureTheory Filter
 open SimpleTraceFormula (TwistedOrbitalIntegral₂ ElementCentralizer qm LG IsTwoSidedHaarMeasure AutomorphicKernel IsTwistedConjProperMod QuotientIntegralExistence Inv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.ClassContributionLimits
 theorem isClosed_centralizer_singleton₂ {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [T2Space G] (g : G) :
@@ -276,7 +274,6 @@ section
 open scoped ENNReal Topology Pointwise
 open MeasureTheory Filter
 open SimpleTraceFormula (TwistedOrbitalIntegral₂ ElementCentralizer qm LG IsTwoSidedHaarMeasure AutomorphicKernel IsTwistedConjProperMod QuotientIntegralExistence Inv CptMod)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.ClassContributionLimits
 variable {H : Type} [Group H] [TopologicalSpace H] [MeasurableSpace H] [LG H]
@@ -369,7 +366,6 @@ open SimpleTraceFormula (TwistedOrbitalIntegral₂ ElementCentralizer qm LG IsTw
 open AutomorphicComparison (GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA RP CP FiniteAdeles₄ rationalToAdelicGL₄ scA aI)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.ClassContributionLimits
 variable {F : Type} [Field F] [NumberField F]
@@ -453,7 +449,6 @@ open SimpleTraceFormula (TwistedOrbitalIntegral₂ ElementCentralizer qm LG IsTw
 open AutomorphicComparison (GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA RP CP FiniteAdeles₄ rationalToAdelicGL₄ scA aI jR)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.ClassContributionLimits
 variable {F : Type} [Field F] [NumberField F]
@@ -549,7 +544,6 @@ open SimpleTraceFormula (TwistedOrbitalIntegral₂ ElementCentralizer qm LG IsTw
 open AutomorphicComparison (GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA RP CP FiniteAdeles₄ rationalToAdelicGL₄ scA aI jR ev)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.ClassContributionLimits
 variable {F : Type} [Field F] [NumberField F]
@@ -618,7 +612,6 @@ open SimpleTraceFormula (TwistedOrbitalIntegral₂ ElementCentralizer qm LG IsTw
 open AutomorphicComparison (GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA RP CP FiniteAdeles₄ rationalToAdelicGL₄ scA aI jR ev)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.ClassContributionLimits
 variable {F : Type} [Field F] [NumberField F]
@@ -722,7 +715,6 @@ open SimpleTraceFormula (TwistedOrbitalIntegral₂ ElementCentralizer qm LG IsTw
 open AutomorphicComparison (GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA RP CP FiniteAdeles₄ rationalToAdelicGL₄ scA aI jR ev)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.ClassContributionLimits
 variable {F : Type} [Field F] [NumberField F]
@@ -817,7 +809,6 @@ open SimpleTraceFormula (TwistedOrbitalIntegral₂ ElementCentralizer qm LG IsTw
 open AutomorphicComparison (GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA RP CP FiniteAdeles₄ rationalToAdelicGL₄ scA aI jR ev)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands
 open ClassContributionLimits in
@@ -884,7 +875,6 @@ open MeasureTheory Filter Matrix NumberField Topology
 open SimpleTraceFormula (ElementCentralizer IsTwistedConjProperMod qm Inv LG IsTwoSidedHaarMeasure IsLocallyConstantCompactSupport₂ TwistedOrbitalIntegral₂)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA RP CP FiniteAdeles₄ rationalToAdelicGL₄ scA aI)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.EllipticClassComparison
 open Subgroup (mem_centralizer_singleton_iff)
@@ -1023,7 +1013,6 @@ open MeasureTheory Filter Matrix NumberField Topology
 open SimpleTraceFormula (ElementCentralizer IsTwistedConjProperMod qm Inv LG IsTwoSidedHaarMeasure IsLocallyConstantCompactSupport₂ TwistedOrbitalIntegral₂ QuotientIntegralExistence QuotientIntegralTransport QuotientIntegralProduct)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA RP CP FiniteAdeles₄ rationalToAdelicGL₄ scA aI)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.EllipticClassComparison
 open Subgroup (mem_centralizer_singleton_iff)
@@ -1085,7 +1074,6 @@ open MeasureTheory Filter Matrix NumberField Topology
 open SimpleTraceFormula (ElementCentralizer IsTwistedConjProperMod qm Inv LG IsTwoSidedHaarMeasure IsLocallyConstantCompactSupport₂ TwistedOrbitalIntegral₂ QuotientIntegralExistence QuotientIntegralTransport QuotientIntegralProduct)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA RP CP FiniteAdeles₄ rationalToAdelicGL₄ scA aI)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.EllipticClassComparison
 open SimpleTraceFormula.JacquetLanglandsGeometricSide (isTwoSidedHaarMeasure_map)

@@ -5,7 +5,6 @@ import ZilberPink.Siegel.WeaklySpecial.IdentityTheorem
 import ZilberPink.Siegel.WeaklySpecial.UniquenessSets
 import ZilberPink.Siegel.WeaklySpecial.ConeImmersion
 
-set_option autoImplicit false
 noncomputable section
 namespace SiegelZilberPink
 open Matrix Complex MvPolynomial

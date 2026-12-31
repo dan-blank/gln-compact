@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFields.EveryField.Operators.MatrixCocycle
 import ArtinConjecture.AllFields.EveryField.Operators.TameConstantTerm.Main
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical
 open Matrix Filter NumberField Function IsLocalRing

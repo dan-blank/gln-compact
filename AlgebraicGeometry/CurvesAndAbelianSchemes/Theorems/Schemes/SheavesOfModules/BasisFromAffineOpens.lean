@@ -1,8 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.Monoidal
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_forall_exists_basis_map_eq_of_forall_isAffineOpen
 
-set_option autoImplicit false
 
 universe u
 
@@ -131,10 +129,8 @@ theorem solution
   fun W hW => AlgebraicGeometry.Scheme.Modules.RGlue.main M e he W hW
 end S_AlgebraicGeometry_Scheme_Modules_forall_exists_basis_map_eq_of_forall_isAffineOpen
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

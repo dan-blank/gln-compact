@@ -1,6 +1,5 @@
 import AnabelianGeometry.CoveringTowers.Metabelian.Birkhoff
 
-set_option autoImplicit false
 
 noncomputable section
 

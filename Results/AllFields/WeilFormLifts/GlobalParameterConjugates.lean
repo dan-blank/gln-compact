@@ -5,7 +5,6 @@ import Results.AllFields.Lifts.InfinitePlaces
 import Results.AllFields.Lifts.FinitePlacesOnModels
 import Results.AllFields.Covers.Continuity
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Matrix Complex

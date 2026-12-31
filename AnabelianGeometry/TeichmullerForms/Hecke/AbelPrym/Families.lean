@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Hecke.AbelPrym.Charts
 import AnabelianGeometry.TeichmullerForms.Hecke.AbelPrym.Rings
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Hecke.AbelPrym

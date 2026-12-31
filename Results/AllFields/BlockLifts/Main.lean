@@ -1,7 +1,6 @@
 import Results.AllFields.BlockLifts.IndependenceOfSplitting
 import Results.Clauses.GaloisRepresentations.LGroup.Main
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Matrix Complex

@@ -2,8 +2,6 @@ import Functoriality.SmallRank.AutomorphicForms.GlobalIntertwiningOperator.Heigh
 import Functoriality.SmallRank.AutomorphicForms.PoincareSeries.UnipotentHaarMeasure
 import Functoriality.SmallRank.LFunctions.LocalSections.ZetaIntegralUntwisting
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace SymplecticTransfer.GlobalIntertwining
 open AdelicSymplecticBasics

@@ -3,7 +3,6 @@ import Results.Clauses.GaloisRepresentations.Artin.Statement
 import Results.Clauses.Statements.Definitions.ChosenObjects
 import Functoriality.SmallRank.Statements.ArtinConjecture.Statement
 
-set_option autoImplicit false
 
 open NumberField Filter Matrix
 open Matrix.GeneralLinearGroup (det)

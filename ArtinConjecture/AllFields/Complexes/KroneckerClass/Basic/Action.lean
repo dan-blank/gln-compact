@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFields.Complexes.KroneckerClass.Defs
 import ArtinConjecture.SolubleLayers.ZetaCocycles.KroneckerCocycle.Adele.StrongApproximation
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinAllFields.Kron
 open Matrix

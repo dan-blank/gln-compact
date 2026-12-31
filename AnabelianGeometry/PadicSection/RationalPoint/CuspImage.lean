@@ -2,7 +2,6 @@ import AnabelianGeometry.PadicSection.RationalPoint.Mochizuki
 import AnabelianGeometry.PadicSection.RationalPoint.MochizukiGroup
 import AnabelianGeometry.PadicSection.RationalPoint.CuspModel
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.PadicSection.Point

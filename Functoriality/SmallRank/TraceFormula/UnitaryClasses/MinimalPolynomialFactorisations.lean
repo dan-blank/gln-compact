@@ -4,7 +4,6 @@ import Functoriality.SmallRank.TraceFormula.TwistedClasses.HermitianSigns
 section
 open scoped Classical
 open NumberField Polynomial Finset UnitaryBaseChange UnitaryBaseChange.UnitaryTorusNorm
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceFormula.IdempotentGramDeterminant
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {𝔅 : Type} [Ring 𝔅] [Algebra E 𝔅] [StarRing 𝔅]
@@ -95,7 +94,6 @@ end
 section
 open scoped NumberField TensorProduct Classical
 open NumberField UnitaryBaseChange UnitaryBaseChange.Ct UnitaryBaseChange.UnitaryTorusNorm
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceFormula.IdempotentGramDeterminant
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {𝔅 : Type} [Ring 𝔅] [Algebra E 𝔅] [StarRing 𝔅]
@@ -187,7 +185,6 @@ end
 section
 open scoped NumberField TensorProduct Classical ComplexConjugate
 open NumberField UnitaryBaseChange UnitaryBaseChange.Ct UnitaryBaseChange.UnitaryTorusNorm Matrix Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceFormula.IdempotentGramDeterminant
 theorem pi_hom {J : Type} [Fintype J] [DecidableEq J] {K : J → Type} [∀ j, Field (K j)] (σ : (∀ j, K j) →+* ℂ) :
@@ -337,7 +334,6 @@ end
 section
 open scoped NumberField TensorProduct Classical ComplexConjugate Matrix
 open NumberField UnitaryBaseChange UnitaryBaseChange.Ct UnitaryBaseChange.UnitaryTorusNorm Matrix Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceFormula.IdempotentGramDeterminant
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {𝔅 : Type} [Ring 𝔅] [Algebra E 𝔅] [StarRing 𝔅]
@@ -396,7 +392,6 @@ end
 section
 open scoped NumberField TensorProduct Classical ComplexConjugate Matrix
 open NumberField UnitaryBaseChange UnitaryBaseChange.Ct UnitaryBaseChange.UnitaryTorusNorm Matrix Finset
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceFormula.IdempotentGramDeterminant
 theorem card_beta {Y J : Type} [Fintype Y] [DecidableEq J] {Z : J → Type} (β : Y ≃ Σ j, Z j) (R : ∀ j, Finset (Z j)) (j : J) :

@@ -5,10 +5,8 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.Divisors.Degree
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.PlaceOrder.PoleOfTranscendental
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.Repartitions.AdeleSpaceDecomposition
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RiemannRochSpace.FiniteDimensional
-section
 namespace FermatProofs.S_AlgebraicCurve_RiemannGenusReachedAt_eq_of_ge
 
-set_option autoImplicit false
 set_option maxHeartbeats 3200000
 
 namespace AlgebraicCurve
@@ -39,7 +37,6 @@ variable {D : Divisor K F}
 open FermatProofs.S_AlgebraicCurve_Divisor_degree_eq_sum_support.AlgebraicCurve (lSpace_eq_bot_of_degree_neg)
 end AlgebraicCurve
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -67,7 +64,6 @@ end AlgebraicCurve
 
 end
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -98,7 +94,6 @@ end AlgebraicCurve
 
 end
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -175,8 +170,6 @@ theorem solution {K F : Type*} [Field K] [Field F] [Algebra K F] [IsCurveOver K 
   AlgebraicCurve.RiemannGenusReachedAt.degree_sub_ell_eq_of_ge (K := K) (F := F) (γ := γ) (D₀ := D₀) (h := h) (D := D) (hD := hD)
 end S_AlgebraicCurve_RiemannGenusReachedAt_eq_of_ge
 end FermatProofs
-end
-section
 
 namespace AlgebraicCurve
 theorem RiemannGenusReachedAt.eq_of_ge {K F : Type*} [Field K] [Field F] [Algebra K F] [IsCurveOver K F] [Nonempty (Place K F)] [FiniteDimensional K ↥(LSpace (0 : Divisor K F))]
@@ -184,4 +177,3 @@ theorem RiemannGenusReachedAt.eq_of_ge {K F : Type*} [Field K] [Field F] [Algebr
     {D : Divisor K F} (hD : D₀ ≤ D) :
     Divisor.degree D - ell D = γ - 1 := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicCurve_RiemannGenusReachedAt_eq_of_ge.solution
 end AlgebraicCurve
-end

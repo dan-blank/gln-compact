@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.Statements.UnramifiedComputations.InertWeigh
 import ArtinConjecture.GaloisFields.Statements.MassFormula.NormalizedMassChain
 import ArtinConjecture.GaloisFields.Statements.Periods.PeriodInvariance
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField MeasureTheory
 open scoped Classical ComplexConjugate
 noncomputable section

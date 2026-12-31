@@ -4,7 +4,6 @@ import AnabelianGeometry.CoveringTowers.Metabelian.Basic
 import AnabelianGeometry.CoveringTowers.Metabelian.Lattices
 import AnabelianGeometry.CoveringTowers.Metabelian.Monad
 
-set_option autoImplicit false
 
 noncomputable section
 

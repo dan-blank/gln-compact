@@ -116,7 +116,6 @@ section
 open scoped NumberField TensorProduct ComplexOrder
 open IsDedekindDomain NumberField AutomorphyLiftingStatement WithZero DefiniteUnitaryGroup
 
-set_option linter.unusedSectionVars false
 namespace UnitaryTraceComparison.LandherrPencil
 
 theorem quad_norm {L R : Type} [CommRing L] [CommRing R] [Algebra L R] (e : Module.Basis (Fin 2) L R)

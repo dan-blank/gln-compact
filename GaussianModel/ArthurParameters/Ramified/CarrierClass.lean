@@ -3,7 +3,6 @@ import GaussianModel.ArthurParameters.Ramified.LatticeHodgeClass
 import GaussianModel.ArthurParameters.Chow.FormalChart
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArthurParameters.Ramified
 open Matrix Cartan Word Chevalley Ground RamanujanBound _root_.ArthurParameters.Carrier

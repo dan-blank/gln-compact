@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Moduli.Kobayashi.Germs
 import AnabelianGeometry.TeichmullerForms.Moduli.NodalFibre
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Moduli.Kobayashi

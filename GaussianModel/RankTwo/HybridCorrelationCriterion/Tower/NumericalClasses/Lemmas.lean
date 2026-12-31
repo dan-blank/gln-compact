@@ -186,7 +186,6 @@ theorem pullback_eq {ξ a} (h : IsLine a ξ) : A.pullback u j a = A.lift u j ξ 
 variable (pos : ∀ i, 0 < u i)
 include pos
 
-set_option linter.unusedSectionVars false in
 theorem Steady.add (x : Steady ξ) (y : Steady η) : Steady (ξ + η) := by
   refine x.induction (isClosed_steady.preimage (continuous_add_const η)) fun Z z r p =>
     y.induction (isClosed_steady.preimage (continuous_const_add _)) fun W w s q => ?_
@@ -199,12 +198,10 @@ theorem Steady.add (x : Steady ξ) (y : Steady η) : Steady (ξ + η) := by
   congr! 4 with i; simp [mul_pow, pow_right_comm]
 theorem Steady.sum {ξ : α → NS (A.scaled u n)} (h : ∀ a ∈ s, Steady (ξ a)) : Steady (∑ a ∈ s, ξ a) :=
   Finset.sum_induction _ _ (fun _ _ => add pos) zero h
-set_option linter.unusedSectionVars false in
 theorem Steady.map (h : Steady ξ) (f : A.Hom B) : Steady (f.ns ξ) := by
   obtain ⟨Z, r, z, p, t⟩ := h.exists_tendsto
   exact mem_closure_of_tendsto (f.tendsto_neronSeveri (.of_forall fun m => .smul (p m) (NS.nef_cls _)) t) <| .of_forall fun m =>
     ⟨_, (z m).map f, _, p m, by rw [map_smul, f.numericalMap_line (z m)]⟩
-set_option linter.unusedSectionVars false in
 theorem Steady.mem_curves (h : Steady ξ) : powCurve ξ ∈ A.curves u n := by
   obtain ⟨Z, r, z, p, l⟩ := h.exists_tendsto
   have nef (m) := ((steady_line (u := u) (z m)).smul (p m)).nef

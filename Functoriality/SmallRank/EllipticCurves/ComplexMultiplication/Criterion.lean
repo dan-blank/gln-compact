@@ -490,9 +490,7 @@ theorem endOf (hK : KernelDivisorComparison) : FrobeniusQuotientEndomorphism := 
 end TotallyRealModularity.X
 end
 end
-section
 namespace TotallyRealModularity
 theorem cmCrit : SerreCMCriterion :=
   X.cmCritOf X.typ (X.cmCriterionAlgClosureOfInputs_holds (X.reductionEndomorphismsOfInputs_holds X.ker (X.endOf X.ker) X.gal) X.lif X.rat)
 end TotallyRealModularity
-end

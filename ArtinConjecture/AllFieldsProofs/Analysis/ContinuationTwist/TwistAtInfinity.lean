@@ -2,14 +2,12 @@ import ArtinConjecture.AllFields.EveryField.Analysis.ContinuationRules.Uniquenes
 import ArtinConjecture.AllFields.EveryField.MainConjecture.Determinant.Primitive
 import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryRing.Comultiplication
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.ContinuationTwist.RulesTwistAtInf
 open _root_.ArtinAllFields _root_.ArtinAllFields.EF _root_.ArtinAllFields.EF.An ArtinSoluble ArtinSoluble.L ArtinSoluble.CA IsLocalRing Iwasawa
 open ArtinSoluble.L.Loc (Curve Model Z2)
 open scoped MC
 open MC (𝕆)
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [Fact p.Prime] {K : PField p} [FiniteDimensional ℚ_[p] K] {R : Type} [CommRing R] [IsCNL R] [PComplete p R]
 
 section

@@ -5,13 +5,6 @@ public import ForMathlib.Compatibility.ShortNames
 
 public section
 
-set_option linter.unusedVariables false
-set_option linter.deprecated false
-set_option linter.overlappingInstances false
-set_option linter.unusedTactic false
-set_option linter.unreachableTactic false
-set_option linter.unnecessarySeqFocus false
-set_option linter.unusedSimpArgs false
 
 instance CompatibilityTheory.TrivSqZeroExt.isScalarTower_self {S R M : Type*} [Mul R] [AddZeroClass M]
     [SMul R M] [SMul Rᵐᵒᵖ M] [SMul S R] [DistribSMul S M] [IsScalarTower S R R]

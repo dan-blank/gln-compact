@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.BlockStep.FiniteSlope.Defs
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.AutomorphicLocus.ResolvingSummand
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.PerfectComplexes.RieszProjector
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.FiniteSlopeHomology
 open CategoryTheory ArtinAllFields.OperatorCalculus

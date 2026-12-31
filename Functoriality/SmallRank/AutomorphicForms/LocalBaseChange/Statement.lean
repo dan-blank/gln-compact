@@ -57,7 +57,6 @@ end ArchimedeanBaseChange
 end AutomorphicRepresentationsGL
 end
 end
-section
 noncomputable section
 namespace AutomorphicRepresentationsGL
 open BadulescuRenardClassification
@@ -70,5 +69,4 @@ def U0 (𝕜 : Type) [RCLike 𝕜] : Prop := ∀ (n : ℕ) (β : SymplecticTrans
   (o : ∀ i, Fin (d i).1 ≃o β.B i), β.r = 2 → (∀ i, IsIrreducibleAdmissibleLieKModule (d i).2 ∧ ShintaniLocalBaseChange.IsUnitaryGKModule (d i).2) →
   IsIrreducibleAdmissibleLieKModule (ind β d o) ∧ ShintaniLocalBaseChange.IsUnitaryGKModule (ind β d o)
 end AutomorphicRepresentationsGL
-end
 end

@@ -2,7 +2,6 @@ import Results.Clauses.AutomorphicForms.LanglandsParameters.Defs
 import AutomorphicForms.GeneralLinear.NumberFields.Statements.Spectrum.CuspidalSpectrumStatement
 import Reciprocity.LocalLanglands.Compatibility.GroupPropositions
 
-set_option autoImplicit false
 
 open NumberField Filter Matrix Complex RamanujanSelberg
 open scoped ComplexConjugate

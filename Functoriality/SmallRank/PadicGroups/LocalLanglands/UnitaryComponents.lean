@@ -9,7 +9,6 @@ import Functoriality.SmallRank.AutomorphicForms.Temperedness.UnramifiedTower
 import Functoriality.SmallRank.Assembly.TensorProducts.SymmetricPowers
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace LocalLanglandsCorrespondence

@@ -3,7 +3,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Count.Dense.Goursat
 import AnabelianGeometry.ProPReciprocityLaw.Eigenforms.AbelianSummands.LieAutomorphisms
 import AnabelianGeometry.ProPReciprocityLaw.Family.Varieties.Tate
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Eigenforms.Summands
 open Filter Matrix ProP.Count

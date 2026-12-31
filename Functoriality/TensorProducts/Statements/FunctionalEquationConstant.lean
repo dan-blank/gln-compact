@@ -1,6 +1,5 @@
 import Functoriality.TensorProducts.Statements.AnalyticLocalTheorem
 open Matrix MeasureTheory Filter Topology Set
-set_option linter.unusedVariables false
 noncomputable section
 namespace FontaineMazurTheory.Z
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr ArchimedeanWhittakerTheory.GodementSections

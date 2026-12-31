@@ -5,8 +5,6 @@ set_option autoImplicit false
 open NumberField Matrix
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (GLv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArtinGaloisProofs.ReproducedFormModerateGrowth
 open UnitaryBaseChange LocalHarmonicAnalysis SymplecticTransfer EisensteinContinuation.N

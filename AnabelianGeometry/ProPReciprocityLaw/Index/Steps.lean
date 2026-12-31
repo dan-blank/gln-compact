@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.Index.Analytic
 import AnabelianGeometry.ProPReciprocityLaw.Bound.Approximation
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Index

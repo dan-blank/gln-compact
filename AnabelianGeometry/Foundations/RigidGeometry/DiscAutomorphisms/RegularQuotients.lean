@@ -3,7 +3,6 @@ import AnabelianGeometry.Foundations.RigidGeometry.DiscAutomorphisms.DiscPermuta
 import AnabelianGeometry.Foundations.Valuations.SupremumNorm.FiniteOverTranscendental
 noncomputable section
 open Classical Filter Topology IntermediateField Polynomial
-set_option linter.unusedSectionVars false
 namespace PadicSections.G.LocalCurveModels
 open PadicSections.B PadicSections.G.SectionDatumSenTheory
 section O6F

@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFields.Complexes.OrdinaryChains.Strata.RadicalOrbit
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 namespace ArtinAllFieldsProofs.StrataBlockAnnihilation

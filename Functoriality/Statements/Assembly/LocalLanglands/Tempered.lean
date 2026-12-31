@@ -65,7 +65,6 @@ section
 open NumberField Matrix MeasureTheory LocalCorrespondence LocalCorrespondence.LF CharactersWithLocalConditions SymmetricPowerDeduction.Loc
 open scoped TensorProduct
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalCorrespondence.InvariantFormStandard
 open AutomorphicComparison (Rp GLv ParabolicInducedSpace Quo)
@@ -636,7 +635,6 @@ theorem existenceProperty (hA : ValuationPreservedByHomeomorphicIso) (hB : Field
 end LocalFieldTransport
 end
 end
-section
 namespace LocalFieldTransport
 theorem localLanglands_of_transport (h : LocalCorrespondence.LLC) : LocalLanglandsLocalField.LocalLanglandsCorrespondence₅ :=
   have l := tl tm ti LocalCorrespondence.Fin1.aux_term_four
@@ -648,4 +646,3 @@ theorem llc_localField_of_supercuspidal_correspondence (S : AutomorphicRepresent
 theorem harmonicS (S : AutomorphicRepresentationsGL.SupercuspidalCorrespondenceExists) : Harmonic :=
   harmonic S generic_induced_data_holds (MOD_of_supercuspidalCorrespondenceExists S) Fin0.modelNonempty_holds dic.sp WeilDeligneDictionary.Fin1.parameterTemperedCompat_holds lp_third_statement localPotDiagonalizable₂ lpa lpb
 end LocalCorrespondence
-end

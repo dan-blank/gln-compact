@@ -11,8 +11,6 @@ open scoped Classical
 open AutomorphicComparison (GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open SymplecticTransfer (IntegralGLSubgroup qv unif IsIntegralMatrix₃ mem_integralGL_iff_norm_det norm_unif exists_reps residueCard_pos₃ one_lt_residueCard₇)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace GLTwoLocalTorus
@@ -263,8 +261,6 @@ open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open UnitaryTraceFormula (A0 StandardMatrixAlgebra e0)
 open ArithmeticGroupCohomology (PGa PGq rationalToAdelicPGL localToAdelicPGL prodSubgroupPGL prodGL IsLev)
 open LocallySymmetricDeRham.ConstantTermHeckeRecurrence
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace GLTwoLocalTorus

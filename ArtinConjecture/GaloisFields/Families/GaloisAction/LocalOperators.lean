@@ -6,7 +6,6 @@ import ArtinConjecture.GaloisFields.LocalFields.CompletionEmbeddings.ResidueDegr
 import ArtinConjecture.GaloisFields.HeckeAlgebras.OperatorExistence.FiniteCosets
 import ArtinConjecture.GaloisFields.Families.CoefficientLattice.NormalizedDiagonalPreservesLattice
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 set_option maxHeartbeats 800000
 open NumberField IsDedekindDomain Matrix
 open scoped Classical

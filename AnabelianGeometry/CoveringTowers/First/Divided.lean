@@ -2,7 +2,6 @@ import AnabelianGeometry.CoveringTowers.Crowell.ChainMap
 import AnabelianGeometry.CoveringTowers.Crowell.Topology
 import AnabelianGeometry.CoveringTowers.First.Splitting
 
-set_option autoImplicit false
 
 noncomputable section
 

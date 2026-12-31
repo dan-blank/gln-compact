@@ -4,7 +4,6 @@ import Motives.AbelianVarieties.ClassicalResults.Heights.CanonicalThetaHeight.La
 import Motives.AbelianVarieties.ClassicalResults.Heights.CanonicalThetaHeight.TateTelescoping
 import Motives.AbelianVarieties.ClassicalResults.Heights.CanonicalThetaHeight.HeightMachine
 
-set_option autoImplicit false
 
 noncomputable section
 namespace AbelianMotives.ClassicalResults₂.PeriodTheorem

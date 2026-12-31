@@ -3,7 +3,6 @@ import Results.Clauses.Schemes.Modifications.ChowResolutionCover
 import Results.Clauses.EtaleCohomology.SmoothProper.Resolution
 import Results.Clauses.GaloisRepresentations.WeightMonodromy.SegreEmbedding
 
-set_option autoImplicit false
 
 noncomputable section
 

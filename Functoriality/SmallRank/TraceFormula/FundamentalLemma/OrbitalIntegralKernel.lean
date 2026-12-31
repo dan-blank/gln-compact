@@ -2,9 +2,6 @@ import Mathlib
 import Functoriality.SmallRank.TraceFormula.FundamentalLemma.JacquetRallisLatticeIdentity
 import Functoriality.SmallRank.TraceFormula.FundamentalLemma.JacquetRallisInduction
 import Functoriality.SmallRank.TraceFormula.FundamentalLemma.FiniteFourierExpansion
-section
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceFormula.OrbitalIntegralFormula
 
@@ -165,10 +162,6 @@ lemma finsum_orbitalTerm_eq_zero (hp0 : p ≠ 0) (hs : s ≠ 0) (hinv : ∀ u : 
 end main
 end UnitaryTraceFormula.OrbitalIntegralFormula
 end
-end
-section
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceFormula.OrbitalIntegralFormula
 variable {K : Type*} [NormedField K] [IsUltrametricDist K]
@@ -358,10 +351,6 @@ lemma pr_inv (c : ℂ) {u : K} (hu : ‖u‖ = 1) (x y : K) : OrbitalKernelPrimi
 end
 end UnitaryTraceFormula.OrbitalIntegralFormula
 end
-end
-section
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceFormula.OrbitalIntegralFormula
 variable {K : Type*} [NormedField K] [IsUltrametricDist K]
@@ -467,11 +456,6 @@ theorem kernel : ∃ (Ψ : K × K → ℂ) (r' : ℝ), 0 < r' ∧
 end
 end UnitaryTraceFormula.OrbitalIntegralFormula
 end
-end
-section
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryTraceFormula.OrbitalIntegralFormula
 open UnitaryTraceFormula.Fl UnitaryTraceFormula.Fl.LatticeVolumeRatio
@@ -600,11 +584,6 @@ lemma fin_orb (h : LF F q ϖ) {G : A × A → ℂ} (hS : IsSchwartzBruhat₄ (F 
 end core
 end UnitaryTraceFormula.OrbitalIntegralFormula
 end
-end
-section
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryTraceFormula.OrbitalIntegralFormula
 open UnitaryTraceFormula.Fl UnitaryTraceFormula.Fl.LatticeVolumeRatio
@@ -678,5 +657,4 @@ theorem w1f : W1f := by
   exact UnitaryTraceFormula.OrbitalIntegralFormula.core hF (UnitaryTraceFormula.Fl.LatticeVolumeRatio.good_splitPairing hnd) hψ hS hI hO c
 
 end UnitaryTraceFormula.Fl
-end
 end

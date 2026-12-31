@@ -3,7 +3,6 @@ import Reciprocity.LocalLanglands.Conjugates.LocalPurity
 import Results.Clauses.LFunctions.DualFunctionalEquation.Main
 import Results.Clauses.GaloisRepresentations.CompatibleSystems.IsobaricSum
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 namespace LocalLanglandsTheory.ConjugatesUnderAutComplex

@@ -1,6 +1,5 @@
 import Results.Clauses.AutomorphicForms.JointSatoTate.CompactUnitaryGroups
 
-set_option autoImplicit false
 
 open NumberField Filter Complex Polynomial FontaineMazurTheory.Elliptic
 

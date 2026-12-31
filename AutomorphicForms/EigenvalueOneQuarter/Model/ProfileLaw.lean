@@ -7,7 +7,6 @@ open Filter Topology Set MeasureTheory ProbabilityTheory MetricLattice Discrete 
   ValuedModule RankModule PlaceModule NumberField IsDedekindDomain Products CatZeroCone EuclideanCone
 open scoped NNReal RealInnerProductSpace
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ProfileModel
 

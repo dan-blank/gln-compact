@@ -144,7 +144,6 @@ theorem norm_localPowerSumCoeff_le (hqq : ∀ i, 2 ≤ qq i) (hα : ∀ i, ‖α
   simp
 end euler
 
-section angle
 
 theorem near_pi_mul {ψ s : ℝ} (h : |Real.sin ψ| ≤ s) : ∃ j : ℤ, |ψ - j * Real.pi| ≤ Real.pi / 2 * s := by
   set j := round (ψ / Real.pi)
@@ -206,6 +205,5 @@ theorem real_angle {R W η : ℂ} (hR : R.im = 0) (he : R = Complex.exp W * (1 +
   obtain ⟨j, hj⟩ := near_pi_mul hs
   exact ⟨j, hj.trans (le_of_eq (by ring))⟩
 
-end angle
 
 end ArtinGaloisProofs.TowerRankinSelbergBounds

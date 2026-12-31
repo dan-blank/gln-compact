@@ -4,7 +4,6 @@ import Results.Clauses.AbelianVarieties.Assembly.ComparisonOfStatements
 import Motives.AbelianVarieties.ClassicalResults.AbelianVarieties.PeriodTheorem.Main
 import Motives.AbelianVarieties.ClassicalResults.Assembly.MainTheorems.Main
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw
 

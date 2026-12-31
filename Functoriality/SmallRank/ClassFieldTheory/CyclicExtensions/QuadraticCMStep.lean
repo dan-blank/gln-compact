@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.ClassFieldTheory.CyclicExtensions.GrunwaldPrimeDegree
 open NumberField IsDedekindDomain Filter Topology
 open scoped Classical Pointwise
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 800000
 noncomputable section
 namespace AutomorphicTensorProduct

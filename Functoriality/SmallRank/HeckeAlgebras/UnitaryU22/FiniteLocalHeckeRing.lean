@@ -78,7 +78,6 @@ section
 open Matrix NumberField
 open AdelicSymplecticBasics (Pl)
 open ArithmeticGroupCohomology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace DerivedPatching.DeterminantOneFiniteIndex
 theorem relIndex_ne_zero_of_finite_labelling {G T : Type} [Group G] [Finite T] (A B : Subgroup G) (f : G → T)
@@ -350,7 +349,6 @@ open NumberField IsDedekindDomain
 open scoped Classical
 open AdelicSymplecticBasics (Pl)
 open TameTaylorWilesSystems (Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace DerivedPatching.FractionalIdealFiniteness
 variable {F : Type} [Field F] [NumberField F]
@@ -491,7 +489,6 @@ open NumberField IsDedekindDomain
 open scoped Classical
 open AdelicSymplecticBasics (Pl)
 open TameTaylorWilesSystems (Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace DerivedPatching.ValuationDivisibility
 variable {F : Type} [Field F] [NumberField F] {w : Pl F} {l : ℕ}
@@ -576,7 +573,6 @@ theorem dvd_pow (hl : l.Prime) (h : ArithmeticGroupCohomology.DegOne l w) (m : �
 end DerivedPatching.ValuationDivisibility
 end
 end
-section
 namespace ArithmeticGroupCohomology
 
 theorem residueMap_holds : ResMap := fun _ _ _ w _ _ hl h =>
@@ -588,12 +584,10 @@ theorem additiveStrongApproximation_holds : AdditiveStrongApproximation₂ := fu
 theorem fractional_finitelyGenerated_holds : FracFG := fun _ _ _ N hN => DerivedPatching.FractionalIdealFiniteness.fracFG N hN
 
 end ArithmeticGroupCohomology
-end
 section
 open Matrix NumberField
 open AdelicSymplecticBasics (Pl Fv toV)
 open ArithmeticGroupCohomology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace DerivedPatching.DeterminantOneFiniteIndex
 variable {F : Type} [Field F] [NumberField F]
@@ -678,7 +672,6 @@ section
 open Matrix NumberField
 open AdelicSymplecticBasics (Pl Fv toV)
 open ArithmeticGroupCohomology ModularityOverCMFields.PGLTwoReductionCM
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace DerivedPatching.DeterminantOneFiniteIndex
 variable {F : Type} [Field F] [NumberField F]
@@ -753,8 +746,6 @@ open AutomorphyLiftingStatement hiding Pl
 open scoped Classical
 open UnitaryLift (cP)
 open TameTaylorWilesSystems (Pl Fv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArithmeticGroupCohomology
 def OpsEx' : Prop := ∀ (l : ℕ) [Fact l.Prime] (F : Fld) [NumberField F] [IsCMField F] (E : Cf l) (q N m : ℕ) (Λ : Type)
@@ -847,8 +838,6 @@ open AutomorphyLiftingStatement hiding Pl
 open scoped Classical
 open UnitaryLift (cP)
 open TameTaylorWilesSystems (Pl Fv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArithmeticGroupCohomology
 namespace UnitaryHeckeDataExistence
@@ -978,9 +967,7 @@ end UnitaryHeckeDataExistence
 end ArithmeticGroupCohomology
 end
 end
-section
 namespace ArithmeticGroupCohomology
 theorem runEx2_of (hA : ShapeEx) (hB : OpsEx') (hC : SubEx) (hS : SatAlg) : RunEx2 :=
   UnitaryHeckeDataExistence.runEx2_main hA hB hC hS
 end ArithmeticGroupCohomology
-end

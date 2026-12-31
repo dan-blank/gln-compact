@@ -1,10 +1,8 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.TwoAffineOpenCover
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_TwoAffineOpenCover_flat_sections_of_flat
 
-set_option autoImplicit false
 
 universe u
 
@@ -26,7 +24,6 @@ theorem solution
   exact RingHom.flat_algebraMap_iff.mp h2
 end S_AlgebraicGeometry_Scheme_TwoAffineOpenCover_flat_sections_of_flat
 end FermatProofs
-end
 section
 
 universe u

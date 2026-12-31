@@ -12,7 +12,6 @@ open AutomorphicRepresentationsGL (Cusp)
 noncomputable section
 namespace PolarisedDeformation
 namespace ka
-set_option linter.unusedSectionVars false
 variable {l : ℕ} [Fact l.Prime] {n : ℕ}
 
 lemma rank_eq (gl : BaseChangeAndInduction.Glob) {K K' : Fld} [NumberField K] [NumberField K'] (hK : K ≤ K') {π : Cusp K (Fin n)}

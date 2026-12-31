@@ -1,7 +1,6 @@
 import Results.AllFields.OpenVarieties.SpacesWithOperators
 import Results.AllFields.NormalCone.Statement
 
-set_option autoImplicit false
 
 open NumberField IsDedekindDomain AlgebraicGeometry CategoryTheory Filter
 

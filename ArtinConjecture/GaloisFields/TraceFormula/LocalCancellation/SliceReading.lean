@@ -1,8 +1,6 @@
 import ArtinConjecture.GaloisFields.TraceFormula.LocalCancellation.FactorisationDefs
 import ArtinConjecture.GaloisFields.Statements.SpectralDecomposition.WhittakerDensities
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open NumberField MeasureTheory Topology
 open scoped Classical
 noncomputable section
@@ -55,7 +53,6 @@ theorem lift_cut {m r : ℕ} (Sg : Finset (RamanujanSelberg.Pl k)) (π : Fin m �
     simp [key x hx]
 end lift
 
-section tv
 theorem integral_norm_density_le {X : Type} [MeasurableSpace X] {ν₁ ν₀ : Measure X} [IsFiniteMeasure ν₁] {d₁ k : X → ℂ}
     (hd : Measurable d₁) (hd1 : ∀ x, ‖d₁ x‖ ≤ 1) (hk : Measurable k)
     (hF : ∀ F : X → ℂ, IsBoundedMeasurable₃ F → ∫ x, F x * d₁ x ∂ν₁ = ∫ x, F x * k x ∂ν₀) :
@@ -94,6 +91,5 @@ theorem integral_norm_density_le {X : Type} [MeasurableSpace X] {ν₁ ν₀ : M
     rw [Complex.norm_real]; exact Real.le_norm_self _
   rw [h1] at h3
   exact h3.trans h2
-end tv
 
 end ArtinGaloisProofs.SliceClassKernel

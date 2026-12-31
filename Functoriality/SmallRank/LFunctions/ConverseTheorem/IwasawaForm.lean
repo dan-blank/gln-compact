@@ -5,8 +5,6 @@ import Functoriality.SmallRank.LFunctions.EulerProducts.ProductHaarMeasure
 section
 open NumberField Filter MeasureTheory Complex Matrix
 open scoped Classical ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.UnfoldingMajorants
 open AutomorphicRepresentationsGL hiding WBC
@@ -80,8 +78,6 @@ end
 section
 open NumberField Filter MeasureTheory Complex Matrix
 open scoped Classical ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.UnfoldingMajorants
 open AutomorphicRepresentationsGL hiding WBC
@@ -169,8 +165,6 @@ end
 section
 open NumberField Filter MeasureTheory Complex Matrix
 open scoped Classical ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option synthInstance.maxHeartbeats 400000
 noncomputable section
 namespace UnitaryConverseTheorem.UnfoldingMajorants
@@ -299,8 +293,6 @@ theorem int1 (hA : ArchimedeanMajorantIntegrable₂) : WhittakerUnfoldingIntegra
 end UnitaryConverseTheorem.UnfoldingMajorants
 end
 end
-section
 namespace UnitaryConverseTheorem.Cp
 theorem tUnf_of_archI (h : UnfoldingMajorants.ArchimedeanMajorantIntegrable₂) : UnfoldingOfConvergence₂ := UnfoldingMajorants.unfolding_of_integrability (UnfoldingMajorants.int1 h)
 end UnitaryConverseTheorem.Cp
-end

@@ -1,7 +1,6 @@
 import ZilberPink.SiegelEffective.ScaleArithmetic
 import ZilberPink.Siegel.ThetaHeightExplicit.Main
 
-set_option autoImplicit false
 
 namespace SiegelEffective.G
 open SiegelZilberPink.N AbcNumberFields.ThetaHeights AbcNumberFields.ThetaHeights.Relations

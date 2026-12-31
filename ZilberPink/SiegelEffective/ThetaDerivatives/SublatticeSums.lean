@@ -1,7 +1,6 @@
 import ZilberPink.SiegelEffective.ThetaDerivatives.Basic
 import ZilberPink.SiegelEffective.ThetaDerivatives.QuarticRelation
 
-set_option autoImplicit false
 noncomputable section
 namespace SiegelEffective.P
 open SiegelZilberPink Matrix Complex SiegelZilberPink.ThetaGaloisAction

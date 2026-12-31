@@ -49,7 +49,6 @@ end ten
 def QuadraticCompositumIsBaseField : Prop := ∀ (d1 : I1) (d2 : I2 d1) [IsCMField d2.k], ArtinGalois.FieldTowers.BaseField' d2.k
 def TheoremB0_3' : Prop := ∀ (L0 K0 : Fld), FinGal L0 → K0 ≤ L0 → ArtinGalois.Aut.Layer K0 → ArtinGalois.FieldTowers.InducibilityHypothesisPrimeRank L0 K0
 
-section inputs
 def InCycBC : Prop := ∀ (F K : Fld) [NumberField F] [NumberField K] (h : F ≤ K), IsTotallyComplexField F → (∃ e, e.Prime ∧ CycExt e F K) →
   ∀ f : RamanujanSelberg.Form F, ArtinGalois.Aut.Sph f.φ → ∃ S : RamanujanSelberg.RealIsobaricSum K, letI := ArtinGalois.alg h; ArtinGalois.Aut.WeakBC f S ∧
     ∀ (w : RamanujanSelberg.Pl K) (a : Multiset ℂ), RamanujanSelberg.Sat (w.under (𝓞 F)) f.φ a → S.HasIsobaricSatakeParameters w (a.map (· ^ w.asIdeal.inertiaDeg (𝓞 F)))
@@ -63,6 +62,5 @@ def StrongMultiplicityOneUnitarySums₂ : Prop := ∀ (k : Fld) [NumberField k] 
   (∀ᶠ v in Filter.cofinite, ∀ a, ArtinGalois.Aut.IsobaricHasSatakeParameter S v a ↔ ArtinGalois.Aut.IsobaricHasSatakeParameter S' v a) →
   ∃ e : Fin S.r ≃ Fin S'.r, ∀ i, (S.f i).n = (S'.f (e i)).n ∧ S.x i = S'.x (e i) ∧
     ∀ᶠ v in Filter.cofinite, ∀ a, RamanujanSelberg.Sat v (S.f i).φ a ↔ RamanujanSelberg.Sat v (S'.f (e i)).φ a
-end inputs
 
 end ArtinGalois.BEnd

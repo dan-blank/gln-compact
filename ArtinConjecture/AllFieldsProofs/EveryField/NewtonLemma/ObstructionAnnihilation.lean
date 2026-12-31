@@ -5,7 +5,6 @@ import ArtinConjecture.AllFields.GaloisPoints.FramedLifting.Main
 import ArtinConjecture.AllFieldsProofs.EveryField.NewtonLemma.UniformPrimes
 import ArtinConjecture.AllFieldsProofs.EveryField.NewtonLevel.FiniteLevel
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.NewtonLifting
 open ArtinSoluble ArtinSoluble.L ArtinAllFields ArtinAllFields.Gal ArtinAllFields.EF ArtinAllFields.EF.EveryFieldAutomorphy

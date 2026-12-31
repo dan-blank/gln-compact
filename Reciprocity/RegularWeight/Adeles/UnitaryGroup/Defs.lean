@@ -2,7 +2,6 @@ import Functoriality.SmallRank.HomologicalAlgebra.ArithmeticGroupCohomology.Defs
 import Functoriality.SmallRank.PadicGroups.QuasiSplitUnitaryGroups.StarRingDefs
 import Functoriality.SmallRank.AutomorphicForms.UnitaryU22.Defs
 import Reciprocity.RegularWeight.Adeles.UnitaryGroup.Rank
-set_option linter.unusedSectionVars false
 open NumberField Matrix
 open AdelicSymplecticBasics (Pl Fv)
 noncomputable section

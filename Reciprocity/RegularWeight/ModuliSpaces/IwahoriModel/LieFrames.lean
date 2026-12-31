@@ -7,7 +7,6 @@ import Functoriality.SmallRank.ModuliSpaces.UnitaryShimuraModels.ModuliScheme
 import Functoriality.SmallRank.AbelianVarieties.AbelianSchemes.WeilPairingCalculus
 import Functoriality.SmallRank.ModuliSpaces.UnitaryShimuraModels.ModuliBaseChange
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 noncomputable section
@@ -57,7 +56,6 @@ end IwahoriModel.IwahoriLevelModel₂.FrameDeterminantsIsogenyFactors
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 noncomputable section
@@ -122,7 +120,6 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 noncomputable section
@@ -220,7 +217,6 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField
@@ -285,7 +281,6 @@ end IwahoriModel.IwahoriLevelModel₂.FrameDeterminantsIsogenyFactors
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 noncomputable section

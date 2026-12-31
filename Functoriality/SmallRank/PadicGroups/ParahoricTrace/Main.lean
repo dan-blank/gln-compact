@@ -2,7 +2,6 @@ import Functoriality.SmallRank.PadicGroups.ParahoricTrace.ConstantTermOfSlice
 import Functoriality.SmallRank.GaloisRepresentations.UnitaryGroups.Semisimplification
 open scoped NumberField TensorProduct Matrix Classical
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura
 namespace Cg

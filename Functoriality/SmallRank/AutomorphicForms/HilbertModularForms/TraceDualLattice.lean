@@ -5,8 +5,6 @@ import Functoriality.SmallRank.LFunctions.Hecke.GaussianTheta
 section
 open NumberField Complex Matrix Filter
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SolubleTowers.TorusFourierExpansion
 open AutomorphicRepresentationsGL (RP reE)
@@ -181,8 +179,6 @@ end
 section
 open NumberField Complex Filter
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SolubleTowers.TorusFourierExpansion
 open AutomorphicRepresentationsGL (RP reE)
@@ -301,8 +297,6 @@ end
 section
 open NumberField Complex Filter
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SolubleTowers.H
 open AutomorphicRepresentationsGL (RP reE)
@@ -370,7 +364,6 @@ end
 section
 open Matrix
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers.FieldIsomorphismTransport
 variable {G : Type} [Group G] (H : Subgroup G) (ψ : H →* ℂˣ) (s : G)
@@ -532,8 +525,6 @@ end
 section
 open NumberField Matrix
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SolubleTowers.FieldIsomorphismTransport
 open SolubleTowers.H
@@ -668,8 +659,6 @@ end
 section
 open NumberField Matrix
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SolubleTowers.FieldIsomorphismTransport
 open SolubleTowers.H
@@ -735,8 +724,6 @@ end
 section
 open NumberField Matrix
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SolubleTowers.FieldIsomorphismTransport
 open SolubleTowers.H

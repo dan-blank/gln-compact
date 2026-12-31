@@ -316,7 +316,6 @@ theorem ordinaryCurveOverFiniteField_holds : OrdinaryCurveOverFiniteField := by
 end DeRhamReciprocity.F.OrdinaryCurveGlobalisation
 end
 end
-section
 
 namespace DeRhamReciprocity.F
 
@@ -324,7 +323,6 @@ theorem ellipticCurveWithReduction_holds : EllipticCurveWithReduction := Ordinar
 
 end DeRhamReciprocity.F
 
-end
 section
 
 open scoped Matrix Pointwise Classical

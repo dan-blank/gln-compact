@@ -1,8 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationRosati
-section
 namespace FermatProofs.S_AlgebraicGeometry_Polarisation_isIso_lift_fst_addMor
 
-set_option autoImplicit false
 
 universe u
 
@@ -58,10 +56,8 @@ theorem solution
   exact ⟨⟨Ψ, h1, h2⟩⟩
 end S_AlgebraicGeometry_Polarisation_isIso_lift_fst_addMor
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

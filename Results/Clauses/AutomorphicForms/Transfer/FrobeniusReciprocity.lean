@@ -2,7 +2,6 @@ import Results.Clauses.AutomorphicForms.Transfer.Existence
 import Results.Clauses.LFunctions.Poles.NormCharacters
 import Functoriality.SmallRank.LFunctions.SolubleConverseTheorem.LocalFactorInductivity
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Matrix Complex

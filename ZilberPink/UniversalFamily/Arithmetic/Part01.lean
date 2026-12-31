@@ -1,7 +1,6 @@
 import ZilberPink.Siegel.Defs
 import ZilberPink.UniversalFamily.Statement
 
-set_option autoImplicit false
 noncomputable section
 namespace HypothesesPart1.AR
 open Matrix Complex SiegelZilberPink NumberField IsDedekindDomain

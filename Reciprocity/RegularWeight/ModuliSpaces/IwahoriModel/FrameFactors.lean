@@ -3,7 +3,6 @@ import Reciprocity.RegularWeight.ModuliSpaces.IwahoriModel.Charts
 import Reciprocity.RegularWeight.ModuliSpaces.IwahoriModel.FamilyValuations
 import Reciprocity.RegularWeight.ModuliSpaces.IwahoriModel.FrobeniusCosetAdjustment
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 noncomputable section
@@ -20,8 +19,6 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup NumberField IsDedekindDomain Matrix
@@ -79,8 +76,6 @@ end IwahoriModel.IwahoriLevelModel₂
 end
 end
 section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory AlgebraicGeometry

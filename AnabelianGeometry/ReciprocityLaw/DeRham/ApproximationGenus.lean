@@ -1,7 +1,6 @@
 import AnabelianGeometry.ReciprocityLaw.DeRham.ApproximationGalois
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.FunctionFields.Clifford
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.DeRham.Specialisation

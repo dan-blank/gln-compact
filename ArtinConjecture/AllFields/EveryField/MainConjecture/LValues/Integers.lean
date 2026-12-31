@@ -4,7 +4,6 @@ import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryRing.Convergence
 import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryRing.Evaluation
 import ArtinConjecture.SolubleLayers.LinearMethod.Blocks.BoundarySize
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.EF.MC.Val
 open ArtinSoluble ArtinSoluble.L ArtinSoluble.CA IsLocalRing Function Filter Topology PowerSeries Bdry
 variable (p : ℕ) [hp : Fact p.Prime] {R : Type} [CommRing R] [IsCNL R] [PComplete p R] [ι : Ints p R]

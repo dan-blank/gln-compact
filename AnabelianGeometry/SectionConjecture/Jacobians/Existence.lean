@@ -1,7 +1,6 @@
 import AnabelianGeometry.SectionConjecture.Jacobians.Defs
 import AnabelianGeometry.ReciprocityLaw.Jacobians.Defs
 
-set_option autoImplicit false
 
 noncomputable section
 namespace SectionsAndComplements.Jac

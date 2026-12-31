@@ -42,8 +42,6 @@ open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open UnitaryTraceFormula (A0 StandardMatrixAlgebra e0)
 open ArithmeticGroupCohomology (Level LocalisationVanishes GLa GLq rationalToAdelicGL₅ localToAdelicGL prodGL IsLev)
 open LocallySymmetricDeRham (ParabolicData Cusps latticeImage OpenLev IsIsotypicVector pullLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 attribute [local instance] TwistedTraceFormula.complexPlaceLinearOrder
 namespace AutomorphicCohomology.GelfandEigenvalueAssembly
@@ -142,34 +140,24 @@ theorem psiN (z2 : SquareIntegrableModerateGrowth) (z3 : ZKt) (z4 : ZHk) (z5 : I
 end AutomorphicCohomology.GelfandEigenvalueAssembly
 end
 end
-section
 namespace AutomorphicCohomology
 theorem psiN_holds : HarmonicEigenformIsEisenstein := GelfandEigenvalueAssembly.psiN zGrow_holds zKt_holds zHk_holds zData_holds
 end AutomorphicCohomology
-end
-section
 namespace AutomorphicCohomology
 theorem generalLinearCohomologyInputs_of (hc : GeneralLinearCusps) (hw : WignerLemmaHarmonicForms) : GeneralLinearCohomologyInputs :=
   ⟨deRhamInputs_holds, deRhamIsomorphism_holds, mayerVietorisGermVanishing_holds, flowHomotopyLimit_holds, interiorCohomologyFinite_holds, harmonicCuspFormsInject_holds, harmonicProjection_holds, cohIso_holds, zSplit_holds, nilExt_holds,
     twChar_holds, resAct_holds, sphEx_holds, highestWeightDecomposition_holds, generalLinearDatumExists_holds, graysonHeightProperties_holds, hc, cohN_holds, hw, psiN_holds, purN_proof, temperedPrincipalSeriesCochains_holds,
     wtN_holds, archN_holds, vecN_holds, coreN_holds, TwistedTraceFormula.C.deg1, TwistedTraceFormula.C.deg2, eigToDat_holds, dataComp_holds⟩
 end AutomorphicCohomology
-end
-section
 namespace AutomorphicCohomology
 theorem wignerLemmaHarmonicForms_holds : WignerLemmaHarmonicForms := WignerLemma.wignerLemmaHarmonicForms_of'' zSm_holds kugaCasimirEigenfunction_holds gelfandActionOfCasimir_holds
 theorem generalLinearCohomologyInputs_holds : GeneralLinearCohomologyInputs := generalLinearCohomologyInputs_of cuspN_holds wignerLemmaHarmonicForms_holds
 theorem a2o_frN (ht : TopOf) : A2o ∧ FrN := endOf_holds cohIso_holds highestWeightDecomposition_holds sphEx_holds
   (parStep_holds cohIso_holds prodKill_holds moduleLyingOver_holds resAct_holds sphEx_holds satakeIntegralityIsobaric_holds levi_holds polRes_holds) (ht generalLinearCohomologyInputs_holds)
 end AutomorphicCohomology
-end
-section
 namespace AutomorphicCohomology
 theorem a2o_holds : A2o := (a2o_frN TwistEigenspaceDegree.top_of).1
 end AutomorphicCohomology
-end
-section
 namespace AutomorphicCohomology
 theorem a2i_holds : A2i := InteriorCohomologyAssembly.parabolicStepImplication_holds generalLinearCohomologyInputs_holds
 end AutomorphicCohomology
-end

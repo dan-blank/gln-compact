@@ -1,6 +1,5 @@
 import ZilberPink.Shimura.Statement
 
-set_option autoImplicit false
 noncomputable section
 namespace ShimuraEffective
 open ShimuraZilberPink MvPolynomial

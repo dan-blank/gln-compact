@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.Statements.LocalKernels.FactorizationMeasure
 import ArtinConjecture.GaloisFields.AutomorphicForms.SpectralKernel.LocalEmbedding
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open NumberField
 open scoped Classical
 noncomputable section

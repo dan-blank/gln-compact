@@ -8,7 +8,6 @@ import AbcConjecture.Foundations.Tiling.ClosedArrays.BackwardSummation
 open Finset
 noncomputable section
 namespace AbcFoundations.Tiling.ClosedArrays
-set_option linter.unusedSectionVars false
 variable {V A : Type} {Z W : V → Type} [Fintype V] [DecidableEq V] [Fintype A] [∀ v, Fintype (Z v)]
   [∀ v, Fintype (W v)] {m : ℕ}
 

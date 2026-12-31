@@ -1,6 +1,5 @@
 import Results.Clauses.AutomorphicForms.MaassForms.ComplementsStatement
 
-set_option autoImplicit false
 
 namespace MainClauses.ArithmeticGeometry.MaassFormsAdelic
 

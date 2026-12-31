@@ -1,6 +1,5 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Algebra.AdicCompletionLocalRing
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.AdicCompletion.Noetherian
-section
 namespace FermatProofs.S_AlgebraicGeometry_bijective_appTop_of_isProper_of_flat_of_isAdicComplete
 
 open CategoryTheory CategoryTheory.Limits TensorProduct AlgebraicGeometry Opposite TopologicalSpace
@@ -838,7 +837,6 @@ theorem solution
   GlobalSectionsDegreeZero.bijective_appTop p h
 end S_AlgebraicGeometry_bijective_appTop_of_isProper_of_flat_of_isAdicComplete
 end FermatProofs
-end
 section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
@@ -853,7 +851,6 @@ theorem AlgebraicGeometry.bijective_appTop_of_isProper_of_flat_of_isAdicComplete
       (Ideal.Quotient.mk (IsLocalRing.maximalIdeal A))))).appTop) :
     Function.Bijective p.appTop := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_bijective_appTop_of_isProper_of_flat_of_isAdicComplete.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_bijective_appTop_of_isProper_of_flat_of_isNoetherianRing_of_isLocalRing
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite TopologicalSpace TensorProduct
@@ -1079,7 +1076,6 @@ theorem solution
   ProperFlatLocalGlobalSections.main p h
 end S_AlgebraicGeometry_bijective_appTop_of_isProper_of_flat_of_isNoetherianRing_of_isLocalRing
 end FermatProofs
-end
 section
 attribute [-instance] AdicCompletion.instIsLocalRingMaximalIdeal
 

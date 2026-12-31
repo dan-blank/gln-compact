@@ -12,7 +12,6 @@ import Reciprocity.RegularWeight.PadicHodgeTheory.NewtonHodge.OneFactor
 import Reciprocity.RegularWeight.PadicHodgeTheory.DeRhamFamilies.HodgeTateOperations
 import Reciprocity.RegularWeight.AutomorphicForms.BaseChange.SplitSupercuspidal
 import Reciprocity.RegularWeight.GaloisRepresentations.RegularElements.GelfandFormula
-section
 
 namespace EichlerShimuraIwahori.RegularElementSpan
 
@@ -163,8 +162,6 @@ theorem exists_injective_weights (hG : NonPolarizableAndCovers.GeoPol) {k : Fld}
 end
 
 end EichlerShimuraIwahori.RegularElementSpan
-end
-section
 
 namespace EichlerShimuraIwahori
 
@@ -179,4 +176,3 @@ theorem bcBig (hG : NonPolarizableAndCovers.GeoPol) (hR : ∀ (p : ℕ) [Fact p.
 
 end EichlerShimuraIwahori
 
-end

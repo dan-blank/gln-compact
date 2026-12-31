@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.Family.Nulls
 import AbelianVarieties.PadicPeriodBound.SiegelFamilies.Rows
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Family

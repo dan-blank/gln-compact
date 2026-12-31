@@ -5,7 +5,6 @@ import Results.Clauses.AbelianVarieties.Endomorphisms.LatticeCoordinates
 import Results.Clauses.AbelianVarieties.Endomorphisms.TorsionCoordinates
 import Results.Clauses.AbelianVarieties.TateModules.Coordinates
 
-set_option autoImplicit false
 
 noncomputable section
 namespace SectionsAndComplements.Jac

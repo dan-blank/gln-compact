@@ -1,7 +1,6 @@
 import Results.AllFields.Descent.Reduction
 import Results.Clauses.AutomorphicForms.Transfer.Main
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField

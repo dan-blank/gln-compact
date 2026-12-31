@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.HeckeTranslates.TaylorSums
 import AnabelianGeometry.ProPReciprocityLaw.Family.Varieties.Homomorphisms
 import AnabelianGeometry.TeichmullerForms.Siegel.Theta.Analytic
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Two.Hecke.Mobius

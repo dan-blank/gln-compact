@@ -3,7 +3,6 @@ import Reciprocity.RegularWeight.HeckeAlgebras.OrdinaryCount.StandardFlag
 import Reciprocity.RegularWeight.AbelianVarieties.LocalTheory.ReductionSystems
 import Functoriality.SmallRank.HeckeAlgebras.UnitarySimilitude.SubspaceProjections
 section
-set_option linter.unusedSectionVars false
 open NumberField
 open scoped Classical
 noncomputable section
@@ -39,7 +38,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField IsDedekindDomain IsLocalRing
 open scoped Matrix Classical
 noncomputable section
@@ -128,7 +126,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField IsDedekindDomain IsLocalRing
 open scoped Matrix Classical
 noncomputable section
@@ -262,7 +259,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField IsDedekindDomain IsLocalRing
 open scoped Matrix Classical
 noncomputable section
@@ -303,7 +299,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField IsDedekindDomain IsLocalRing
 open scoped Matrix Classical
 noncomputable section
@@ -427,13 +422,11 @@ end
 section
 open NumberField IsDedekindDomain IsLocalRing
 open scoped Matrix Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryVanishing
 namespace ParahoricFlagConditionImages
 open IwahoriModel (Rank LocalGL₃ KLf VLf DegOne IsIntegralLocalVector)
 open CoordinateSubspaceOrthogonal (cm cm_apply FirstFlagInclusion SecondFlagInclusion kl_int integral_mulVec₂)
-set_option linter.unusedSectionVars false
 variable [Rank] {E : Type} [Field E] [NumberField E] {u : AutomorphyLiftingStatement.Pl E} {l : ℕ} {A : Type} [AddCommGroup A]
 
 theorem tr2 (k : LocalGL₃ u) : (k⁻¹.val)ᵀ * k.valᵀ = 1 := by
@@ -483,7 +476,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField IsDedekindDomain IsLocalRing
 open scoped Matrix Classical
 noncomputable section
@@ -593,7 +585,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField
 open scoped Matrix
 noncomputable section
@@ -749,7 +740,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField IsDedekindDomain IsLocalRing
 open scoped Matrix Classical
 noncomputable section
@@ -988,7 +978,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField
 open scoped Matrix Classical
 noncomputable section

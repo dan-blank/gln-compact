@@ -8,7 +8,6 @@ public import AbcConjecture.Foundations.Tiling.NodeObjects.LocalKernels
 open Finset Filter Topology
 noncomputable section
 namespace AbcFoundations.Tiling.NodeObjects
-set_option linter.unusedSectionVars false
 variable {B P Z W V Z' W' V' Z'' W'' V'' : Type} {X : V → Type} {X' : V' → Type} {X'' : V'' → Type}
 
 def glue (a : ∀ v, X v) (b : ∀ v, X' v) : ∀ p, legs X X' p

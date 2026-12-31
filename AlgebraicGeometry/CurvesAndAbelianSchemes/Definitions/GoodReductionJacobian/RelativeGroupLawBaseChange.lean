@@ -3,7 +3,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.Endomor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.SpecialFibreRestriction
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawFibre
 
-set_option autoImplicit false
 
 noncomputable section
 

@@ -7,7 +7,6 @@ open Op hiding Level
 open Op.AdelicRules
 open Z.K (cob)
 open ArtinGalois.Z (FiniteAdeles₈ FiniteAdelicGeneralLinear₂ iK finitePlaceInclusion₂ cpt)
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [Fact p.Prime] {K : IntermediateField ℚ Qb} [NumberField K] {N : ℕ} {S : Set (RamanujanSelberg.Pl K)} {f : Subgroup (FiniteAdelicGeneralLinear₂ K N) → Chain K N}
   {R δ I : Type} [Field R] [Fintype δ] [DecidableEq δ] {L L' : Op.Level K N R δ} {k : Op.Ker K N R δ δ} {η : AdelicCochain K N R δ}
 

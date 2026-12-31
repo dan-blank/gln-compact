@@ -2,7 +2,6 @@ import AnabelianGeometry.CoveringTowers.Exact.Irreducible.Difference
 import AnabelianGeometry.CoveringTowers.Exact.Irreducible.Lattice
 import AnabelianGeometry.CoveringTowers.Exact.Translation.Main
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower.Exact.Irreducibility
 

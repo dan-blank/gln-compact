@@ -6,8 +6,6 @@ import ArtinConjecture.GaloisFields.PadicGroups.JacquetModules.BlockWeight
 import ArtinConjecture.GaloisFields.LFunctions.FlickerIntegrals.QuadraticDescent
 open NumberField IsDedekindDomain Matrix Filter Topology MeasureTheory Polynomial
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArtinGaloisProofs.a5_l5
 open SymplecticTransfer AdelicSymplecticBasics SymplecticTransfer.LB LocalHarmonicAnalysis LocalHarmonicAnalysis.WeilRepresentationPresentation LocalHarmonicAnalysis.Jac LocalHarmonicAnalysis.MirabolicRankinSelberg LocalCorrespondence.LF ArtinGalois.EllipticWhittakerLocal

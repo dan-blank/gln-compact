@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Theta.ZhangInequality.Degree
 import AnabelianGeometry.TeichmullerForms.Theta.ZhangInequality.GaussGenericTranslate
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Forms.Theta
 open Filter Nil

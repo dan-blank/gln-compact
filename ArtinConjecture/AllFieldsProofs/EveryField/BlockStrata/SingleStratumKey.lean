@@ -3,7 +3,6 @@ import ArtinConjecture.AllFieldsProofs.EveryField.BlockStrata.Shapiro
 import ArtinConjecture.AllFieldsProofs.EveryField.BlockStrata.Unipotent.Main
 import ArtinConjecture.AllFieldsProofs.EveryField.BlockStrata.Basic
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 namespace ArtinAllFieldsProofs.StrataBlockAnnihilation

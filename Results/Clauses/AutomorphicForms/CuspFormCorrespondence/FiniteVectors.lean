@@ -1,7 +1,6 @@
 import Results.Clauses.AutomorphicForms.CuspFormCorrespondence.Steps
 import Functoriality.SmallRank.PadicGroups.JacquetExponents.PolynomialRoots
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Matrix Topology

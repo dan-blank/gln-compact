@@ -3,7 +3,6 @@ open PadicHodge Filter Topology
 noncomputable section
 namespace ArtinSoluble.L.Blk.Div
 open Tilt
-set_option linter.unusedSectionVars false
 
 theorem exists_section {A Y : Type} [AddCommGroup A] [UniformSpace A] [IsUniformAddGroup A] [CompleteSpace A] [AddCommGroup Y]
     [TopologicalSpace Y] [IsTopologicalAddGroup Y] [T2Space Y] (π : A →+ Y) (hπ : Continuous π) (V : ℕ → AddSubgroup A) (anti : Antitone V)

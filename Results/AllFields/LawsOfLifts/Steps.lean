@@ -1,6 +1,5 @@
 import Results.AllFields.LawsOfLifts.Statement
 
-set_option autoImplicit false
 
 open NumberField Matrix
 open scoped Classical

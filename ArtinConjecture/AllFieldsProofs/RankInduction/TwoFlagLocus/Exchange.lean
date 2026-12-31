@@ -1,13 +1,11 @@
 import ArtinConjecture.AllFieldsProofs.RankInduction.TwoFlagLocus.ExchangeAtPoint
 import ArtinConjecture.AllFieldsProofs.RankInduction.TwoFlagLocus.Blowup
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 namespace ArtinAllFieldsProofs.TwoFlagLocus.B.T
 open ArtinAllFields ArtinAllFields.Gal ArtinAllFields.EF ArtinAllFields.EF.RankInduction₂ ArtinSoluble ArtinSoluble.CA IsLocalRing
 open LocusNewCoordinate
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [Fact p.Prime] {O : Type} [CommRing O] [IsScal p O] {D : Setting p} {k : ℕ}
 
 def turnFac (O : Type) [CommRing O] [IsScal p O] (D : Setting p) (k e : ℕ) : 𝒰 O D.K (k + k + 1) :=

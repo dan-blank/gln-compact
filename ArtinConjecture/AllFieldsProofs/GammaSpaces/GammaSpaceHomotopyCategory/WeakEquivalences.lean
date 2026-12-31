@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFields.GammaSpaces.Foundations.Operations
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 namespace ArtinAllFieldsProofs.GammaSpaceWeakPushout

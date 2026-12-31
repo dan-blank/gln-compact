@@ -7,7 +7,6 @@ import Functoriality.SmallRank.ModuliSpaces.PELModuli.SimilitudeRelation
 section
 open NumberField Matrix CategoryTheory AlgebraicGeometry
 open EtaleCohomologyTheory (Sp specMapOfRingHom₂)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]
@@ -76,7 +75,6 @@ end
 section
 open NumberField Matrix CategoryTheory AlgebraicGeometry
 open EtaleCohomologyTheory (Sp specMapOfRingHom₂)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]
@@ -181,7 +179,6 @@ end
 end
 section
 open NumberField Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace CoframeChangeOfFrame
@@ -245,7 +242,6 @@ section
 open NumberField Matrix CategoryTheory AlgebraicGeometry
 open EtaleCohomologyTheory (Sp specMapOfRingHom₂)
 open UnitaryShimuraModels (evalAt)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]
@@ -317,7 +313,6 @@ section
 open NumberField Matrix CategoryTheory AlgebraicGeometry
 open EtaleCohomologyTheory (Sp specMapOfRingHom₂)
 open UnitaryShimuraModels (evalAt)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 structure UniformisationData₄ (F : Type) [Field F] [NumberField F] [IsCMField F] : Type 1 where
@@ -440,7 +435,6 @@ section
 open NumberField Matrix CategoryTheory AlgebraicGeometry Complex
 open EtaleCohomologyTheory (Sp specMapOfRingHom₂)
 open NeronModelInfra (SchemeHomOver)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]
@@ -491,7 +485,6 @@ section
 open NumberField Matrix CategoryTheory AlgebraicGeometry
 open EtaleCohomologyTheory (Sp specMapOfRingHom₂)
 open scoped ComplexOrder
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace NegativeStandardFrame
@@ -539,7 +532,6 @@ end
 section
 open NumberField Matrix Complex
 open scoped ComplexOrder
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace CoframeInjectivity
@@ -648,7 +640,6 @@ section
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 open NumberField
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace UniformizationRigidity

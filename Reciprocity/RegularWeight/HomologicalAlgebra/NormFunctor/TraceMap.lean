@@ -3,7 +3,6 @@ import Reciprocity.RegularWeight.HomologicalAlgebra.NormFunctor.TorsionModules
 open NormFunctor (GQ MaximalCompactAtQ IwQ IwahoriPowerSubgroupPi fixedVectors₂ hkG diamondElementPi piQ permElementPi HyperspecialFactorData TaylorWilesLocalData₂ WQ ratioNormIdeal diamondEliminationIdeal diamondAugmentationIdeal)
 open Classicality NormFunctor.DoubleCosetFunctionSum NormFunctor.NormSubfunctorInclusion NormFunctor.NormsAsLevelFunctions CategoryTheory
 open scoped Classical
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace NormFunctor.NormsToLevelFunctions

@@ -4,7 +4,6 @@ import Results.Clauses.AutomorphicForms.IsobaricReciprocity.SemisimpleDecomposit
 import Results.Clauses.AutomorphicForms.IsobaricReciprocity.BrauerNesbitt
 import Functoriality.SmallRank.GaloisRepresentations.WeilDeligne.Main
 
-set_option autoImplicit false
 
 open Matrix Complex
 

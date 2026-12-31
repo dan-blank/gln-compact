@@ -1,10 +1,8 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ModulePullback.TildePullbackUnit
-section
 namespace FermatProofs.S_AlgebraicGeometry_tilde_pullback_map_pullbackSpecIso_hom_comp_pullbackSpecIso_hom
 
 set_option maxHeartbeats 1600000
 
-set_option autoImplicit false
 
 universe u
 
@@ -256,7 +254,6 @@ theorem solution
     ((Scheme.Modules.pullback (Spec.map (φ ≫ ψ))).obj (tilde M)) _ _ _ _)
 end S_AlgebraicGeometry_tilde_pullback_map_pullbackSpecIso_hom_comp_pullbackSpecIso_hom
 end FermatProofs
-end
 section
 
 universe u

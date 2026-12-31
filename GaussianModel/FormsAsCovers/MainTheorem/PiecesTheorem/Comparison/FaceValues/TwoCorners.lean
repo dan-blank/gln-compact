@@ -1,7 +1,6 @@
 import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.Lift.LiftData.Faces
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 namespace FormsAsCovers.Summit.Prime.Yoneda
 open QuaternionForms hiding len
 open GaussianFoundations GaussianFoundations.Laurent Grand Grand.Variety Filter Topology Model Model.Over

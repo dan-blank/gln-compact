@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.DeformationComponents.Statements.Componen
 import Reciprocity.RegularWeight.Families.RefinedPoints.HeckePolynomialWeights
 import ArtinConjecture.AllFields.EveryField.Automorphy.DomainFamilies.Disc
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.CrystallineConjugationSeries
 open ArtinAllFieldsProofs.CrystallinePath ArtinAllFields.EF ArtinAllFields.EF.EveryFieldAutomorphy ArtinSoluble ArtinSoluble.L ArtinAllFields.Gal IsLocalRing

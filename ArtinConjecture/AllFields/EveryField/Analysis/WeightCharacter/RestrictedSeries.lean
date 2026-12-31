@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.Analysis.WeightCharacter.ExpLog
 import ArtinConjecture.AllFields.EveryField.Analysis.WeightCharacter.SmallLattice
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped Polynomial
 namespace ArtinAllFields.EF.An.WeightCharacter
 open ArtinSoluble ArtinSoluble.L ArtinSoluble.L.Loc Filter Topology

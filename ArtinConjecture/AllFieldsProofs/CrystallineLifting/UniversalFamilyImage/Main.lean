@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.CrystallineLifting.UniversalFamilyImage.F
 import ArtinConjecture.AllFieldsProofs.DeformationComponents.Statements.LargeCoefficients
 import ArtinConjecture.AllFields.EveryField.Automorphy.DomainFamilies.Disc
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.LocalPQuotientGenerators
 open ArtinAllFieldsProofs.CrystallinePath ArtinAllFields.EF ArtinAllFields.EF.EveryFieldAutomorphy ArtinSoluble ArtinSoluble.L ArtinAllFields.Gal Filter Topology IsLocalRing MvPowerSeries

@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Bound.Reduction
 import AnabelianGeometry.ProPReciprocityLaw.Bound.Readings.Jets
 import AbelianVarieties.PadicPeriodBound.TranscendenceDegreeOne.Families.DegreeOnePoint.RowsOfJets
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open Filter Fintype Matrix

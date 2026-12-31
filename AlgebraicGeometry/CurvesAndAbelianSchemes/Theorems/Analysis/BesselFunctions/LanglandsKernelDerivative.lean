@@ -1,9 +1,7 @@
 import Mathlib.Analysis.MellinTransform
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Analysis.BesselFunctions.LanglandsKernelIntegrable
-section
 namespace FermatProofs.S_LanglandsTunnell_ArchBessel_hasDerivAt_besselKernel
 
-set_option autoImplicit false
 
 open MeasureTheory Set Filter
 
@@ -131,10 +129,8 @@ theorem solution (ν : ℂ) (x : ℝ) (hx : 0 < x) :
   LanglandsTunnell.ArchBessel.DerivAux.main ν x hx
 end S_LanglandsTunnell_ArchBessel_hasDerivAt_besselKernel
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 p2m_open "LanglandsTunnell.ArchBessel~integrableOn_exp_neg_mul_add_inv_mul_cpow"
 

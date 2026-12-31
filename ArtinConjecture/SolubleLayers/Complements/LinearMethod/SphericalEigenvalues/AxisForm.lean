@@ -23,7 +23,6 @@ open PadicHodge (Qp)
 
 variable {J : ArtinGalois.Fam.Base} {Δ : Main.Data J} {c : ArtinGalois.Fam.Coef J} {G : Main.Ground Δ c} {B : Base J.p}
 
-set_option synthInstance.maxHeartbeats 200000 in
 theorem exists_ind (hF : Main.FamilyTheorems) (M : Model G B) {η : G.A.Wax →* (Qp J.p)ˣ} {n : ℕ} (hη : ∀ g, η g ^ J.p ^ n = 1) : ∃ χ e, ∃ π α : Z.Form, G.A.EvI (c := c) η e ∧
     HasAppr G χ (e.comp G.axis.α) (fun _ => π) ∧ π.G = Gal G.D.K ∧ π.N = J.p ∧ α.G = Gal (G.D.K ⊔ G.A.M) ∧ (α.IsPadicAvatar B.ι fun g => (psiEta η g : ℂ_[J.p])) ∧ π.IsInd α := by
   have hM := Fam.Partner.moreF

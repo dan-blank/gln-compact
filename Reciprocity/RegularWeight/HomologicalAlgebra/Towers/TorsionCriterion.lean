@@ -1,6 +1,5 @@
 import Reciprocity.RegularWeight.HomologicalAlgebra.Towers.TorsionAndRegularity
 import Reciprocity.RegularWeight.HomologicalAlgebra.Towers.KonigLemma
-section
 
 noncomputable section
 namespace Classicality
@@ -40,8 +39,6 @@ theorem dichotomy_holds : Classicality.T.DichotomySecondBranch := by
 end DichotomyTorsionCriterion
 end Classicality
 end
-end
-section
 
 noncomputable section
 namespace Classicality
@@ -62,8 +59,6 @@ theorem prodEq {T : Type} [CommRing T] {M : Type} [AddCommGroup M] [Module T M] 
 end UnitProductRegularity
 end Classicality
 end
-end
-section
 
 noncomputable section
 namespace Classicality
@@ -113,8 +108,6 @@ theorem not_zeroAt_map_mkQ {T : Type} [CommRing T] (t : T) (N : Type) [AddCommGr
 end FibreNakayama
 end Classicality
 end
-end
-section
 
 namespace Classicality
 
@@ -122,8 +115,6 @@ theorem dichotomy_holds₂ : Classicality.T.DichotomySecondBranch := DichotomyTo
 
 end Classicality
 
-end
-section
 
 noncomputable section
 namespace Classicality
@@ -172,8 +163,6 @@ theorem prodPow {T : Type} [CommRing T] (P : T) (hp1 : ∀ k > 0, IsUnit (P ^ k 
 end PowerSaturation
 end Classicality
 end
-end
-section
 
 noncomputable section
 namespace Classicality
@@ -219,8 +208,6 @@ theorem regEvSat {T : Type} [CommRing T] (s P : T) (N : Type) [AddCommGroup N] [
 end SaturationRegularity
 end Classicality
 end
-end
-section
 
 noncomputable section
 namespace Classicality
@@ -285,5 +272,4 @@ theorem fibreSupportUniform_holds : T.FibreSupportUniform := by
 
 end FibreSupportNonvanishing
 end Classicality
-end
 end

@@ -3,7 +3,6 @@ import AnabelianGeometry.ReciprocityLaw.Schemes.ModelGluing
 import AnabelianGeometry.ReciprocityLaw.Schemes.ModelSmooth
 import AnabelianGeometry.ReciprocityLaw.Schemes.ModelIntegral
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Schemes.Model

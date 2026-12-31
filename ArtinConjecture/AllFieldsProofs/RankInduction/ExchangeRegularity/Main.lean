@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.RankInduction.ExchangeRegularity.Local
 import ArtinConjecture.AllFields.EveryField.RankInduction.Loci
 import ArtinConjecture.AllFields.EveryField.FieldsWeightsLevelsLemmas
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 namespace ArtinAllFieldsProofs.LocalTurnCompatibility

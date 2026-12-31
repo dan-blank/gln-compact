@@ -1,7 +1,5 @@
 import ArtinConjecture.AllFields.EveryField.RankInduction.LocalError
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedSectionVars false
 
 namespace ArtinAllFieldsProofs.DualNumberNormalField
 open ArtinAllFields.Gal Matrix

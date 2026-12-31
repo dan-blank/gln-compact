@@ -5,7 +5,6 @@ import Functoriality.SmallRank.ModuliSpaces.PELModuli.Defs
 import Functoriality.SmallRank.ModuliSpaces.PELModuli.Defs02
 import Functoriality.SmallRank.ModuliSpaces.PELModuli.Statements
 import Functoriality.SmallRank.ModuliSpaces.PELModuli.KottwitzConditionClopen
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 section
@@ -125,7 +124,6 @@ end SG
 
 end
 end
-section
 namespace SG
 open _root_.UnitaryShimuraModels
 theorem objectBaseChange_of_pullback₂ (hS : SymmetricPullback) (hR : RosatiCompatiblePullback) (bc : AbelianSchemeBaseChangeExists) (bh : HomBaseChange) : ObjectBaseChangeCompatibility := by
@@ -135,15 +133,12 @@ theorem objectBaseChange_of_pullback₂ (hS : SymmetricPullback) (hR : RosatiCom
       fun L L' t hL hL' hi hk => Obj.kEq_of_isBC_of_lIso hb hL hL' hi hk⟩⟩
 end SG
 
-end
-section
 namespace SG
 open _root_.UnitaryShimuraModels
 export _root_.UnitaryShimuraModels (rosatiCompatiblePullback_holds symmetricPullback_holds)
 theorem objectBaseChange_of_baseChange (bc : AbelianSchemeBaseChangeExists) (bh : HomBaseChange) : ObjectBaseChangeCompatibility := objectBaseChange_of_pullback₂ symmetricPullback_holds rosatiCompatiblePullback_holds bc bh
 end SG
 
-end
 section
 set_option backward.isDefEq.respectTransparency.types false
 open CategoryTheory AlgebraicGeometry

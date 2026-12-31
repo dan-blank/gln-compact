@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.TraceFormula.UnipotentQuotient.Coordinates
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField MeasureTheory Matrix
 open scoped Classical
 noncomputable section

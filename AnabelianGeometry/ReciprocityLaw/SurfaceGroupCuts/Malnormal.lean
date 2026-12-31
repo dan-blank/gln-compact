@@ -1,7 +1,6 @@
 import AnabelianGeometry.ReciprocityLaw.SurfaceGroupCuts.Basic
 import AnabelianGeometry.ReciprocityLaw.SurfaceGroupCuts.Heisenberg
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Cuts.MalnormalCuspGroups
 open Filter Topology Subgroup

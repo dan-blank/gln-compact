@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.GaloisRepresentations.AdaptedIntegralModel.ResidualTriangularForm
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open scoped Matrix
 open AutomorphyLiftingStatement LocalLiftingRing
 open scoped IntermediateField

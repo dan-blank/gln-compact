@@ -4,7 +4,6 @@ import GaussianModel.Ramanujan.FormalSchemes.Completion.WeakLefschetz
 import GaussianModel.Ramanujan.Variety.Lefschetz.Main
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArthurParameters.Carrier.Extend
 open RamanujanBound Variety Filter

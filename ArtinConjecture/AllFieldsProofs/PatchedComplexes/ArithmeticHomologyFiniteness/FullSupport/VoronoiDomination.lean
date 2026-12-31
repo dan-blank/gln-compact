@@ -2,8 +2,6 @@ import ArtinConjecture.AllFieldsProofs.PatchedComplexes.ArithmeticHomologyFinite
 import ArtinConjecture.AllFieldsProofs.PatchedComplexes.ArithmeticHomologyFiniteness.FullSupport.HomotopyRetract
 import ArtinConjecture.SolubleLayers.LinearMethod.ZetaOperator.FiniteDomination
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical
 

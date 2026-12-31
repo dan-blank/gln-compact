@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.RankInduction.SolutionDefs
 import ArtinConjecture.SolubleLayers.SelmerGroups.Cochains.Continuity
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 namespace ArtinAllFieldsProofs.DualNumberGroupLift
 open ArtinSoluble TrivSqZeroExt

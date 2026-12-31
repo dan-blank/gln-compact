@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.Analysis.Measure.Rules
 import ArtinConjecture.AllFields.EveryField.Analysis.ThreeCircles.Main
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Polynomial
 namespace ArtinAllFieldsProofs.AnalyticPairing

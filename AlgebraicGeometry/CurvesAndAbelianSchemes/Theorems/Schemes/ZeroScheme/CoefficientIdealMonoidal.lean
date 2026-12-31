@@ -4,10 +4,8 @@ import Mathlib.AlgebraicGeometry.IdealSheaf.Functorial
 import Mathlib.RingTheory.LocalProperties.Submodule
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.IdealSheaves.OpenCoverGluing
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.IdealSheaves.ComapAffineIdeal
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_coeffIdeal_le_and_ideal_zeroSchemeIdeal_eq_monoidalV2
 
-set_option autoImplicit false
 
 universe u
 
@@ -460,10 +458,8 @@ theorem solution
   exact (Ideal.span_singleton_le_iff_mem _).mpr (Scheme.Modules.coeff_mem_coeffIdeal s U.1 τ.hom)
 end S_AlgebraicGeometry_Scheme_Modules_IsInvertible_coeffIdeal_le_and_ideal_zeroSchemeIdeal_eq_monoidalV2
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

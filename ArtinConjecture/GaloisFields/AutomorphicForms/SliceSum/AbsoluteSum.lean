@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.AutomorphicForms.SliceSum.Measurability
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField MeasureTheory
 open scoped Classical ENNReal NNReal
 noncomputable section

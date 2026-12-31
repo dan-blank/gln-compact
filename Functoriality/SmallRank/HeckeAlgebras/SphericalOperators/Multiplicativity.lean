@@ -6,7 +6,6 @@ section
 open scoped NumberField Matrix Topology Classical
 open NumberField
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TwistedTraceFormula
 def IsRightSphericalInvariant {E : CharactersWithLocalConditions.Fld} [NumberField E] {N : ℕ} (V : Finset (Pl E)) (φ : SimpleTraceFormula.GF E N → ℂ) : Prop :=
@@ -20,7 +19,6 @@ section
 open scoped NumberField Classical
 open NumberField
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TwistedTraceFormula
 open _root_.TwistedTraceFormula.HeckeCommutation
@@ -90,7 +88,6 @@ end
 end
 section
 open Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TwistedTraceFormula
 namespace HeckeMultiplicativity₂
@@ -225,7 +222,6 @@ open scoped NumberField Matrix Topology Classical Matrix.Norms.Operator
 open NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (GLv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TwistedTraceFormula
 namespace HeckeMultiplicativity₂
@@ -310,7 +306,6 @@ open scoped NumberField Matrix Topology Classical Matrix.Norms.Operator
 open NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (GLv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TwistedTraceFormula
 namespace HeckeMultiplicativity₂

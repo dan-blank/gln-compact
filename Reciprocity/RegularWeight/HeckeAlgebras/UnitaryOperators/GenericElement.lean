@@ -4,14 +4,12 @@ import Reciprocity.RegularWeight.PadicGroups.SupercuspidalTypes.Statements
 import Reciprocity.RegularWeight.AutomorphicForms.CharacteristicZeroLift.LatticeStatements
 import Reciprocity.RegularWeight.AutomorphicForms.QuasiSplitUnitary.HermitianSplitting
 import Reciprocity.RegularWeight.NumberFields.CMFields.ConjugatePlaces
-section
 namespace AutomorphicCohomology
 
 theorem fSEx_holds : FSEx :=
   CuspidalTypeExistence.cuspidalType_exists_of_parts CuspidalTypeGroup.fsGrp_holds CuspidalTypeRadical.fsRad CuspidalTypeCharacter.fsChr_holds fsCusp_holds
 
 end AutomorphicCohomology
-end
 section
 open scoped NumberField Classical
 open NumberField
@@ -20,8 +18,6 @@ open CharactersWithLocalConditions (Fld)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa unitaryLocalComponent unitaryProductLevel₂ IsLocalUnitaryEmbedding)
 open ArithmeticGroupCohomology (Level polyOp cosetCoef)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 variable [Rank]
@@ -84,8 +80,6 @@ open CharactersWithLocalConditions (Fld)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa unitaryLocalComponent unitaryProductLevel₂ IsLocalUnitaryEmbedding)
 open ArithmeticGroupCohomology (Level polyOp cosetCoef)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 variable [Rank]
@@ -160,8 +154,6 @@ open CharactersWithLocalConditions (Fld)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa unitaryLocalComponent unitaryProductLevel₂ IsLocalUnitaryEmbedding)
 open ArithmeticGroupCohomology (Level polyOp cosetCoef)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 variable [Rank]
@@ -213,8 +205,6 @@ open CharactersWithLocalConditions (Fld)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa unitaryLocalComponent unitaryProductLevel₂ IsLocalUnitaryEmbedding)
 open ArithmeticGroupCohomology (Level polyOp cosetCoef)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 variable [Rank]
@@ -253,8 +243,6 @@ open CharactersWithLocalConditions (Fld)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa unitaryLocalComponent unitaryProductLevel₂ IsLocalUnitaryEmbedding)
 open ArithmeticGroupCohomology (Level polyOp cosetCoef)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 variable [Rank]

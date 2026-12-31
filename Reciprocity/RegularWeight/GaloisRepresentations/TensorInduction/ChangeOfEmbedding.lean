@@ -22,7 +22,6 @@ open CharactersWithLocalConditions AutomorphyLiftingStatement PadicHodge
 
 namespace SemistableCompatibility.EmbeddingTwistCrystalline
 noncomputable section
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [Fact p.Prime]
 
 def twEmb (j : Qb →+* Ql p) (σ : G) (γ : Γ p) : Qb →+* Ql p :=
@@ -148,8 +147,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SemistableCompatibility.ComplexConjugationBox
 variable {k : Fld} [NumberField k] [IsCMField k] {p : ℕ} [Fact p.Prime]
@@ -277,8 +274,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SemistableCompatibility
 
@@ -367,7 +362,6 @@ open CharactersWithLocalConditions AutomorphyLiftingStatement
 
 namespace SemistableCompatibility.SymmetricSquarePolarisation
 noncomputable section
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [Fact p.Prime]
 
 def symSquareRep (r : Rep 2 (Ol p)) : Rep 3 (Ol p) := fun g => PhiModuleTheory.G.SymmetricPowerMatrixProperties.symPowerGL 2 (r g)
@@ -513,7 +507,6 @@ open CharactersWithLocalConditions AutomorphyLiftingStatement PadicHodge Semista
 
 namespace SemistableCompatibility.CrystallineSymmetricLocal
 noncomputable section
-set_option linter.unusedSectionVars false
 variable {p n : ℕ} [Fact p.Prime]
 
 theorem cm_complexConj_mul_mul_mem_gal {k : Fld} [NumberField k] [NumberField.IsCMField k] {c : G} (hc : AutomorphicRepresentationsGL.IsCx c) {g : G}
@@ -622,7 +615,6 @@ open CharactersWithLocalConditions AutomorphyLiftingStatement
 
 namespace SemistableCompatibility.SymmetricWeightsRegular
 noncomputable section
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [Fact p.Prime]
 
 def muSym (p : ℕ) [Fact p.Prime] (m : ℕ) : LocalLiftingRing.HodgeTateWeightFamily p := fun _ => DeRhamReciprocity.F.symPowerWeights 2 (-(m : ℤ)) ((m : ℤ) + 1)
@@ -670,7 +662,6 @@ open CharactersWithLocalConditions AutomorphyLiftingStatement PadicHodge Polynom
 
 namespace SemistableCompatibility.WeilDeligneEigenvalues
 noncomputable section
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [Fact p.Prime]
 
 theorem eig_of_root {F : Type} [Field F] {n : ℕ} {M : Matrix (Fin n) (Fin n) F} {a : F}

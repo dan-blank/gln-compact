@@ -6,8 +6,6 @@ import Reciprocity.RegularWeight.AutomorphicForms.BoundaryCohomology.InducedModu
 section
 
 open ArithmeticGroupCohomology MvPolynomial
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicCohomology.DoubleCosetNormaliser
 variable {S G I H : Type} [CommRing S] [Group G] [Group H] {K : Subgroup G}
@@ -125,7 +123,6 @@ open LocalLiftingRing (Cf OE)
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdelicGL localComponentGL prodGL dbl)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace LocalIntegralElementInLevel
@@ -159,7 +156,6 @@ open NormFunctor (LvJ levelAwayFromPrime IsHyperspecialOutsideLevel IwahoriPower
 open Classicality Classicality.T
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace OperatorCommutationModuloLevel
@@ -238,7 +234,6 @@ open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdeli
 open Classicality Classicality.T
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace ModuleCommutationModuloLevel

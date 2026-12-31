@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.Complexes.OrdinaryChains.Basic.CompactInduction
 import ArtinConjecture.AllFields.Complexes.OrdinaryChains.Local.Integration
 import ArtinConjecture.AllFields.Chains.Orbits
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped Classical Pointwise
 open Function Filter Topology Set
 namespace ArtinAllFields.Cx.FlagStrata

@@ -3,10 +3,8 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.Pu
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.LocallyFree.LocalCriterion
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.LocallyFree.OfIso
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.LocallyFree.Pullback
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_TwoAffineOpenCover_finiteType_algebraOfHom
 
-set_option autoImplicit false
 
 universe u
 
@@ -54,10 +52,8 @@ theorem solution
 
 end S_AlgebraicGeometry_Scheme_TwoAffineOpenCover_finiteType_algebraOfHom
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

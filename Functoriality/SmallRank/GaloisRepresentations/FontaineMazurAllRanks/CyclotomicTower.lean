@@ -16,8 +16,6 @@ noncomputable section
 namespace DworkFamily.FontaineMazurAllRanks.DworkCyclotomicAction
 open PolarisedDeformation DworkFamily DworkFamily.F DworkFamily.CyclotomicCyclicStep DworkFamily.F.RootOfUnityExponent DworkFamily.F.CyclotomicInductionSwitch DworkFamily.ClearedFamilyPolarisation
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 variable {l N n u e : ℕ} [Fact l.Prime] {K : Fld}
 
@@ -173,8 +171,6 @@ noncomputable section
 namespace DworkFamily.FontaineMazurAllRanks.DworkCyclotomicAction
 open PolarisedDeformation DworkFamily DworkFamily.F DworkFamily.F.CyclotomicInductionSwitch DworkFamily.ClearedFamilyPolarisation
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 
 variable {N n u p l : ℕ} [Fact p.Prime] [Fact l.Prime] {jp : Qb →+* Ql p} {jl : Qb →+* Ql l}
@@ -342,8 +338,6 @@ noncomputable section
 namespace DworkFamily.FontaineMazurAllRanks.DworkCyclotomicAction
 open PolarisedDeformation DworkFamily DworkFamily.F DworkFamily.F.CyclotomicInductionSwitch DworkFamily.ClearedFamilyPolarisation
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 section ind
 variable {l N n u e : ℕ} [Fact l.Prime] {L K' : Fld}
@@ -541,7 +535,6 @@ open AutomorphicRepresentationsGL (Cusp Hecke CycExt incl)
 open AutomorphicTensorProduct (Isob WBC IsWeakAutomorphicInduction isobaricSupport satI SphI und fd cf localComponentClass eulerPolynomial₂)
 open BaseChangeAndInduction (cjI orb pull tw IsSplitCompletionIso nu ov isobaricInfinitesimalCharacter ch lch cN)
 open WeilDeligneTheory (ptV chQ)
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace DworkFamily.AutomorphicInductionAllRanks.IsobaricFrobeniusEigenvalues₂
@@ -630,8 +623,6 @@ noncomputable section
 namespace DworkFamily.FontaineMazurAllRanks.DworkCyclotomicAction
 open PolarisedDeformation DworkFamily DworkFamily.F DworkFamily.F.CyclotomicInductionSwitch DworkFamily.ClearedFamilyPolarisation
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 variable {N n u p l : ℕ} [Fact p.Prime] [Fact l.Prime] {jp : Qb →+* Ql p} {jl : Qb →+* Ql l}
   {ιp : Ql p ≃+* ℂ} {ιl : Ql l ≃+* ℂ} {Jp : Jac p jp} {Jl : Jac l jl}
@@ -738,8 +729,6 @@ noncomputable section
 namespace DworkFamily.FontaineMazurAllRanks.DworkCyclotomicAction
 open PolarisedDeformation DworkFamily DworkFamily.F DworkFamily.F.CyclotomicInductionSwitch DworkFamily.ClearedFamilyPolarisation DworkFamily.FiniteOrderTwist
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 theorem exists_twist_infinityType_eq_tower {l n : ℕ} [Fact l.Prime] {K : Fld} [NumberField K] (hAt : AutomorphyLifting.E.At) (hCh : PolarisedDeformation.K.Ch) (hL : PadicHodge.T.HodgeTateDeRhamProperties l)
     (hT : PadicHodge.T.Trans l) (fK : Fd K) (hn : 0 < n) {π : Cusp K (Fin n)} {ι : Ql l ≃+* ℂ} {R : Rep n (Ol l)} {χ : G → (Ol l)ˣ}

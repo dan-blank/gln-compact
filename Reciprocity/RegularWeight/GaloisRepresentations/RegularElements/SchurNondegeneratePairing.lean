@@ -420,9 +420,7 @@ end
 section
 
 open Matrix
-set_option linter.unusedSectionVars false
 
-set_option linter.unusedSimpArgs false
 
 noncomputable section
 namespace EichlerShimuraIwahori.ExtendedKroneckerPower
@@ -498,7 +496,6 @@ section
 
 open Matrix EichlerShimuraIwahori.ExtendedKroneckerPower
 
-set_option linter.unusedSimpArgs false
 
 noncomputable section
 namespace EichlerShimuraIwahori.LinearInKroneckerPower

@@ -1,10 +1,8 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.TopFormOrder.NeronBasisTopFormGenerates
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.TopFormOrder.NeronIntegralTopForms
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.TopFormOrder.NeronAdditiveOrder
-section
 namespace FermatProofs.NeronTopFormMapDeterminant
 
-set_option autoImplicit false
 
 universe u
 
@@ -144,10 +142,8 @@ theorem solution
       exact this
 end NeronTopFormMapDeterminant
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 
@@ -166,10 +162,8 @@ theorem NeronModelInfra.TopFormOrder.exists_det_topFormMap_eq_smul_and_isUnit_if
          algebraMap O F h • topFormMap R' K' O F d (exteriorPower.ιMulti O d b)) ∧
       (IsUnit h ↔ Function.Bijective (KaehlerDifferential.mapBaseChange R' O' O)) := by p2m_exact_reverting @_root_.FermatProofs.NeronTopFormMapDeterminant.solution
 end
-section
 namespace FermatProofs.NeronTopFormOrderComparison
 
-set_option autoImplicit false
 
 universe u
 
@@ -301,10 +295,8 @@ theorem solution
   OrderComparison.main R' K' O' O F ϖ hϖ hO d b' b m u σ hσ
 end NeronTopFormOrderComparison
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

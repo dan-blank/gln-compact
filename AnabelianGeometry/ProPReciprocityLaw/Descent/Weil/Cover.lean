@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.Descent.Levels
 import AnabelianGeometry.ProPReciprocityLaw.Descent.Weil.FiniteOrbits
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Descent.Weil

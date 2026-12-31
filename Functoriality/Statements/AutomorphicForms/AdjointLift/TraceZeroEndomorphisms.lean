@@ -22,7 +22,6 @@ import Functoriality.Statements.LFunctions.ArtinLFunctions.DirichletCharacter
 section
 open Module
 open scoped Quaternion Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace CompletedLFunctionTheory.TraceZeroAdjointAction
 open ArchimedeanWeilGroup (Diag Cls)
@@ -205,7 +204,6 @@ end
 section
 open Module Matrix
 open scoped Quaternion Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace CompletedLFunctionTheory.TraceZeroAdjointAction
 open ArchimedeanLanglandsParameter (IsSym)
@@ -304,7 +302,6 @@ end
 section
 open Module Matrix
 open scoped Quaternion Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace CompletedLFunctionTheory.TraceZeroAdjointAction
 open ArchimedeanWeilGroup (Diag Cls)
@@ -409,17 +406,13 @@ theorem sq_cls {Γ : Subgroup ℍˣ} (a : Representation ℂ Γ V3) {R : Represe
 end CompletedLFunctionTheory.TraceZeroAdjointAction
 end
 end
-section
-set_option linter.unusedVariables false
 namespace CompletedLFunctionTheory
 theorem adA : AdA := fun _ _ τ n a hn => ⟨TraceZeroAdjointAction.ad_ex a hn, fun l R c hA h => TraceZeroAdjointAction.ad_cls a hn hA h⟩
 theorem sqA : SqA := fun _ _ τ a => ⟨TraceZeroAdjointAction.sq_ex a, fun R c hS h => TraceZeroAdjointAction.sq_cls a hS h⟩
 end CompletedLFunctionTheory
-end
 section
 open NumberField Complex Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace CompletedLFunctionTheory
 theorem adjointLiftOnModelsReduction_holds : AdjointLiftOnModelsReduction := fun hF hA hS hQ k _ K _ _ σ => by
@@ -449,7 +442,6 @@ end
 section
 open NumberField Complex Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace CompletedLFunctionTheory
 namespace LocalAdjointLifts
@@ -509,7 +501,6 @@ theorem h3a : AdjointSymmetricLiftsReduction := fun kit kd xk dic wk tw ld ax sx
 end CompletedLFunctionTheory
 end
 end
-section
 namespace CompletedLFunctionTheory
 open AutomorphicRepComparison (AdmissibleModelClauses)
 variable (k : AutomorphicRepComparison.AutomorphicHypotheses) (d : AdmissibleModelClauses)
@@ -520,8 +511,6 @@ theorem hThree (I : AutomorphicTensorProduct.In) (x : TransferCuspidality.Cuspid
   ⟨h3a k d x dIc (wKc k) (tWc k d x) (adjointLiftOnModelsReduction_holds adF adA sqF sqA) (adX k d duD (pairC k.sch) (sumsC k.sch) fI2) (symmetricSquareGLThree_holds k d I),
     fun F _ _ h => ⟨(sT2 x t s f F h).1, (sT2 x t s f F h).2, sT3 t (s2L k x l (symmetricSquareGLThree_holds k d I)) F h⟩⟩
 end CompletedLFunctionTheory
-end
-section
 namespace CompletedLFunctionResults
 theorem h3G (hG : UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : AdjointSymSquareIsobaricLifts :=
   CompletedLFunctionTheory.hThree (AutomorphicRepComparison.automorphicHypotheses_of_assumption hG) (AdmissibleField.admissibleFieldClauses_hold hG) (ModusPonensForm.LL.LocalLanglandsConsequences.op hG).core.gl TransferCuspidality.CuspidalityAssembly.localIsogenyCalculus_holds (LocalCorrespondence.llc_of_GA1 hG)
@@ -532,8 +521,6 @@ theorem adjoint_symSquare_lifts_of_GA1 (hG : UnitarySimilitudeShimura.GaloisRepW
     CompletedLFunctionTheory.adjointFactorEveryField_holds k CompletedLFunctionTheory.adF CompletedLFunctionTheory.adA CompletedLFunctionTheory.duD (CompletedLFunctionTheory.dFc k.sch) CompletedLFunctionTheory.dIc (CompletedLFunctionTheory.finiteFactors_statement_holds k) a ε rec h⟩
 theorem liftsG (hG : UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : AdjointSymSquareLifts := ⟨h3G hG, adjoint_symSquare_lifts_of_GA1 hG⟩
 end CompletedLFunctionResults
-end
-section
 namespace CompletedLFunctionResults
 theorem adjointSymSquareExist_holds (F : Type) [Field F] [NumberField F] : AdjointSymSquareExist F :=
   ⟨fun n φ hn => ⟨⟨fun v => (CompletedLFunctionTheory.adF _ (LocalCorrespondence.Fin0.modelNonempty_holds _).some n (φ.fin v) hn).1.choose, fun τ => (CompletedLFunctionTheory.adA F τ n (φ.inf τ) hn).1.choose⟩,
@@ -549,4 +536,3 @@ theorem h5G (hG : UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : ArtinPo
       (dFc k.sch) dIc (finiteFactors_statement_holds k) (wKc k) (cD k) (conv k (finiteFactors_statement_holds k)) fI1 fI2 F K hF hK⟩
 theorem completedLFunctions_lifts_complements_dedekind (hG : UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : Main ∧ AdjointSymSquareLifts ∧ Complements ∧ ArtinPoleAndDedekindConjecture := ⟨completedLFunctions_main hG, liftsG hG, complementsG hG, h5G hG⟩
 end CompletedLFunctionResults
-end

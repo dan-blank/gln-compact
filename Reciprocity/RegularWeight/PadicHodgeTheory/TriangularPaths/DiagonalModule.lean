@@ -584,7 +584,6 @@ end
 section
 open scoped Matrix Pointwise Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
-set_option linter.unusedVariables false
 noncomputable section
 namespace SemistableCompatibility.P
 open PolarisedDeformation

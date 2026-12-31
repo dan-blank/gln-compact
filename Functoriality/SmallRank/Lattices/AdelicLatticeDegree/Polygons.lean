@@ -8,8 +8,6 @@ import Functoriality.SmallRank.AutomorphicForms.LocalComponents.AdelicTopology
 section
 open NumberField Matrix Module Filter Topology
 open AdelicSymplecticBasics (Pl Fv toV)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C
@@ -44,8 +42,6 @@ end
 section
 open NumberField Matrix Module
 open AdelicSymplecticBasics (Pl Fv toV)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C
@@ -61,8 +57,6 @@ end
 section
 open NumberField Matrix Module Filter Topology
 open AdelicSymplecticBasics (Pl Fv toV)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C
@@ -151,8 +145,6 @@ end
 end
 section
 open NumberField Matrix Module Filter Topology Set
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.C.Ch
 theorem lip_cpt (h1 : DegreeInvariance) {K : Type} [Field K] [NumberField K] {N : ℕ} {S : Set (AutomorphicRepresentationsGL.GA K (Fin N))}
@@ -177,8 +169,6 @@ end
 end
 section
 open NumberField Matrix Module
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.C.AntidiagonalForm
 open TwistedTraceFormula.C
@@ -277,8 +267,6 @@ end
 section
 open NumberField Matrix Module Set
 open AdelicSymplecticBasics (Pl Fv toV)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.C.Ch
 variable {K : Type} [Field K] {N k : ℕ}
@@ -363,8 +351,6 @@ end
 end
 section
 open Module
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.C.FlagDegreeComparison
 open TwistedTraceFormula.C TwistedTraceFormula.C.MaximalDegreePolygon TwistedTraceFormula.C.IntervalPolygonConcatenation
@@ -431,8 +417,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C
@@ -511,8 +495,6 @@ end
 section
 open NumberField Matrix Module Filter Topology
 open AdelicSymplecticBasics (Pl Fv toV)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C

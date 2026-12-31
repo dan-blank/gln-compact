@@ -1,7 +1,6 @@
 import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryRing.Comultiplication
 import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryRing.Line
 open Filter IsLocalRing Function
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinSoluble.L.Edge
 open Iwasawa

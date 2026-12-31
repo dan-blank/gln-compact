@@ -8,8 +8,6 @@ open scoped Classical
 open UnitaryLift (cP)
 open TameTaylorWilesSystems (Pl Fv)
 open ArithmeticGroupCohomology.SiegelCocycleIndex (cmp_loc cmp_loc_ne loc_mem)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArithmeticGroupCohomology
 namespace LocalComponentCharacters
@@ -136,8 +134,6 @@ open UnitaryLift (cP)
 open TameTaylorWilesSystems (Pl Fv)
 open ArithmeticGroupCohomology.SiegelCocycleIndex (cmp_loc cmp_loc_ne loc_mem)
 open DerivedPatching.IwahoriCharacterSystem
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArithmeticGroupCohomology
 namespace LocalComponentCharacters
@@ -265,8 +261,6 @@ open scoped Classical
 open UnitaryLift (cP)
 open TameTaylorWilesSystems (Pl Fv)
 open ArithmeticGroupCohomology.SiegelCocycleIndex (cmp_loc cmp_loc_ne loc_mem)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArithmeticGroupCohomology
 namespace LocalComponentCharacters
@@ -359,8 +353,6 @@ open scoped Classical
 open UnitaryLift (cP)
 open TameTaylorWilesSystems (Pl Fv)
 open ArithmeticGroupCohomology.SiegelCocycleIndex (cmp_loc cmp_loc_ne loc_mem)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArithmeticGroupCohomology
 namespace LocalComponentCharacters
@@ -469,8 +461,6 @@ open AutomorphyLiftingStatement hiding Pl
 open scoped Classical
 open UnitaryLift (cP)
 open TameTaylorWilesSystems (Pl Fv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArithmeticGroupCohomology
 namespace LocalComponentCharacters
@@ -568,8 +558,6 @@ open scoped Classical
 open UnitaryLift (cP)
 open TameTaylorWilesSystems (Pl Fv)
 open ArithmeticGroupCohomology.SiegelCocycleIndex (cmp_loc cmp_loc_ne loc_mem)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArithmeticGroupCohomology
 namespace LocalComponentCharacters
@@ -649,8 +637,6 @@ open scoped Classical
 open UnitaryLift (cP)
 open TameTaylorWilesSystems (Pl Fv)
 open ArithmeticGroupCohomology.SiegelCocycleIndex (cmp_loc cmp_loc_ne loc_mem)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArithmeticGroupCohomology
 namespace LocalComponentCharacters
@@ -816,8 +802,6 @@ open scoped Classical
 open UnitaryLift (cP)
 open TameTaylorWilesSystems (Pl Fv)
 open ArithmeticGroupCohomology.SiegelCocycleIndex (cmp_loc cmp_loc_ne loc_mem)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArithmeticGroupCohomology
 namespace LocalComponentCharacters
@@ -942,8 +926,6 @@ open AutomorphyLiftingStatement hiding Pl
 open scoped Classical
 open UnitaryLift (cP)
 open TameTaylorWilesSystems (Pl Fv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArithmeticGroupCohomology
 open LocalComponentCharacters in

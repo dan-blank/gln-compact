@@ -1,7 +1,6 @@
 import Results.AllFields.LawsOfLifts.Steps
 import Results.AllFields.LawsOfLifts.TwistSatake
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Matrix Complex

@@ -1,7 +1,6 @@
 import ArtinConjecture.SolubleLayers.GaussianForms.GrassmannianForms
 namespace ArtinSoluble.Lin
 open Matrix Polynomial
-set_option linter.unusedSectionVars false
 variable {K : Type} [Field K] [Infinite K] {m n : Type} [Fintype m] [Fintype n] [DecidableEq m] [DecidableEq n]
 
 def der (x : m → K) (y : n → K) (g : Matrix m n K → K) (w : Matrix m n K) : K := g (w + vecMulVec x y) - g w

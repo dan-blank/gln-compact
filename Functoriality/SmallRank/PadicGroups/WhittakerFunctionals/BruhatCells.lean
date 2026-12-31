@@ -3,7 +3,6 @@ import Functoriality.SmallRank.PadicGroups.Exponents.GeneralLinear
 import Functoriality.SmallRank.PadicGroups.WhittakerFunctionals.Statement
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
 open scoped Pointwise
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WhittakerFunctionals
 open SymplecticTransfer SymplecticTransfer.GeometricLemmaDoubleCoset SymplecticTransfer.G2 SymplecticTransfer.G1 SymplecticTransfer.G4 AdelicSymplecticBasics

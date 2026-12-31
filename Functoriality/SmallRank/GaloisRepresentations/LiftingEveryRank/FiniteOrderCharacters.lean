@@ -13,7 +13,6 @@ open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField IsDede
 
 noncomputable section
 namespace AutomorphyLifting.E.HalfExponentFrobenius
-set_option linter.unusedSectionVars false
 variable {l : ℕ} [Fact l.Prime] {k : Fld} [NumberField k] {χ : Gal k →* (Ql l)ˣ}
 
 theorem eventually_hecke_eq_one (h : Continuous χ) (u : ∀ v ∈ PlacesOverPrime₅ k l, ∀ b ∈ CompletionUnits v, hecke k χ (atF v b) = 1) :
@@ -86,7 +85,6 @@ open AutomorphicRepresentationsGL (Cusp Hecke CycExt)
 noncomputable section
 namespace AutomorphyLifting.E.HalfExponentFrobenius
 open PolarisedDeformation hiding IsAttachedIntegerExponent hp hf Rg Known Out Res
-set_option linter.unusedSectionVars false
 variable {K K' : Fld}
 
 lemma z2 : ∀ x y : Multiplicative (ZMod 2), x ≠ 1 → y ≠ 1 → x * y = 1 := by decide
@@ -284,7 +282,6 @@ noncomputable section
 namespace AutomorphyLifting.E.HalfExponentFrobenius
 open PolarisedDeformation hiding IsAttachedIntegerExponent hp hf Rg Known Out Res
 open PolarisedDeformation.kj (T T_unit weakBaseChange_conj_dual isUnitaryConjSelfDual_of_fixed eq_of_singleton_cuspForm_eq eta_pow)
-set_option linter.unusedSectionVars false
 variable {n l : ℕ} [Fact l.Prime] {K K' : Fld} [NumberField K] [NumberField K'] {s : G} {σ : K' ≃+* K'} {η : Hecke K}
 
 theorem regularAlgebraic_twist_finiteOrder₂ (wo : AutomorphicRepresentationsGL.T.WtOps) {π : Cusp K (Fin n)} (h : π.IsRegularAlgebraic) {κ : Hecke K} {N : ℕ} (hN : 0 < N)

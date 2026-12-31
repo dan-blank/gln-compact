@@ -4,8 +4,6 @@ import Functoriality.SmallRank.GaloisRepresentations.TaylorWilesSystems.Congruen
 import Functoriality.SmallRank.GaloisRepresentations.TaylorWilesSystems.Uniformisers
 import Functoriality.SmallRank.HeckeAlgebras.TaylorWilesSystems.AbstractAutomorphicData
 import Functoriality.SmallRank.HeckeAlgebras.TaylorWilesSystems.ResidualFormsOperators
-section
-set_option linter.unusedSectionVars false
 namespace AutomorphyLifting
 section
 open scoped Matrix Classical NumberField
@@ -166,9 +164,6 @@ end
 end LR.IntegralEigenvalues₃
 end
 end AutomorphyLifting
-end
-section
-set_option linter.unusedSectionVars false
 namespace AutomorphyLifting
 section
 open scoped Matrix Classical NumberField Pointwise
@@ -416,9 +411,6 @@ end
 end LR.EigenvalueComparison
 end
 end AutomorphyLifting
-end
-section
-set_option linter.unusedSectionVars false
 namespace AutomorphyLifting
 section
 open scoped Matrix Classical NumberField Pointwise
@@ -697,9 +689,6 @@ theorem eigHyp : EigHyp := by
 end LR.HeckeModuleSystems
 end
 end AutomorphyLifting
-end
-section
-set_option linter.unusedSectionVars false
 namespace AutomorphyLifting
 section
 open scoped Matrix Classical NumberField Pointwise
@@ -872,4 +861,3 @@ end
 end LR.HeckeModuleSystems
 end
 end AutomorphyLifting
-end

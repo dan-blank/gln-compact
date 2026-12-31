@@ -3,7 +3,6 @@ import Results.AllFields.ProperMotives.SubquotientCharpoly
 import Results.Clauses.EtaleCohomology.SmoothProper.LFunctionMain
 import Results.Clauses.Motives.Projectors.PureFrobeniusSystem
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField IsDedekindDomain AlgebraicGeometry Filter Polynomial ReciprocityAllWeights.EtaleCohomologyOfVarieties

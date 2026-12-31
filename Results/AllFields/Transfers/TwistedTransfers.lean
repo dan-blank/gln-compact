@@ -1,7 +1,6 @@
 import Results.AllFields.Transfers.TwistedSteps
 import Results.AllFields.Transfers.Uniqueness
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Matrix

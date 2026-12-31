@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.Statements.LocalKernels.LocallyConstantSlice
 import ArtinConjecture.GaloisFields.TraceFormula.LocalComparison.SplitDoubleIntegral
 import ArtinConjecture.GaloisFields.TraceFormula.LocalComparison.SplitGroup
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField MeasureTheory Topology
 open scoped Classical
 noncomputable section

@@ -3,7 +3,6 @@ import Functoriality.Statements.RealGroups.LanglandsQuotients.Uniqueness
 import Functoriality.Statements.AutomorphicForms.Parameters.StrongMultiplicityOne
 import Functoriality.SmallRank.RealGroups.LanglandsClassification.Main
 
-set_option autoImplicit false
 
 open NumberField Matrix
 

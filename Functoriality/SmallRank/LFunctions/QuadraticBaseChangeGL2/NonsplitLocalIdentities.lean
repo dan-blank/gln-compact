@@ -4,7 +4,6 @@ import Functoriality.SmallRank.LFunctions.EulerProductComparison.FactorsFromGamm
 import Functoriality.SmallRank.AutomorphicForms.TensorProduct.LocalFactorsOnClasses
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AutomorphicTensorProduct

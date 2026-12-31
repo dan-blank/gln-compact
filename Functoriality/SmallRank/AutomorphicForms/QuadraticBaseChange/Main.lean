@@ -17,7 +17,6 @@ import Functoriality.SmallRank.LFunctions.RankinSelbergData.GammaContinuity
 section
 open NumberField Filter Complex Polynomial
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace BaseChangeAndInduction.HeckeEulerConvergence
 open AutomorphicRepresentationsGL hiding WBC
@@ -79,7 +78,6 @@ end
 section
 open NumberField Filter Complex Polynomial
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace BaseChangeAndInduction.HeckeEulerConvergence
 open AutomorphicRepresentationsGL hiding WBC
@@ -220,14 +218,11 @@ theorem datumEulerProductConverges_holds : QuadraticBaseChangeDatum.DatumEulerPr
 end BaseChangeAndInduction.HeckeEulerConvergence
 end
 end
-section
 namespace BaseChangeAndInduction
 theorem epsUnr : QuadraticBaseChangeDatum.EpsUnr := HeckeEulerConvergence.epsUnr
 theorem rankinSelbergEulerProduct_of_analytic (hS : RankinSelbergTheory.Sha) (hP : RankinSelbergTheory.Part) (hE : RankinSelbergTheory.Ent) (hN : RankinSelbergTheory.LocalFactorsHaveNoPoles₂) : QuadraticBaseChangeDatum.RankinSelbergEulerProduct := HeckeEulerConvergence.rankinSelbergEulerProduct_holds hS hP hE hN
 theorem datumEulerProductConverges_proof : QuadraticBaseChangeDatum.DatumEulerProductConverges := HeckeEulerConvergence.datumEulerProductConverges_holds
 end BaseChangeAndInduction
-end
-section
 namespace BaseChangeAndInduction
 open AutomorphicRepresentationsGL hiding WBC
 theorem bc2 (hC : CPS2) (hPS : PSC) (hT : TateG) (hAI : AI2) (hM : Mul22) (hL : GammaComparisonOverExtensions) (hP1 : P1) (hW : WeakLiftFormalProperties)
@@ -242,4 +237,3 @@ theorem maassBC (hB : BC2) (hA : Arch2) (hN : WeakLiftNonSplitProperties) (hP1 :
     (hF : AutomorphicTensorProduct.SplitF) : MaassBC :=
   QuadraticBaseChangeDatum.maassBC_of hB hA hN hP1 hG hE hW hP hF splitImaginaryQuadraticTowerExists_holds (heckeT hG)
 end BaseChangeAndInduction
-end

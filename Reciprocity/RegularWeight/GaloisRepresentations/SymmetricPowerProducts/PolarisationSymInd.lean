@@ -293,7 +293,6 @@ end DeRhamReciprocity.F
 
 end
 end
-section
 
 noncomputable section
 namespace DeRhamReciprocity.F
@@ -306,7 +305,6 @@ theorem polarisedProduct_of_symPowerProperties (hA : SymmetricPowerBlockAlgebra)
 
 end DeRhamReciprocity.F
 
-end
 end
 section
 
@@ -834,7 +832,6 @@ end InducedPolarization
 end DeRhamReciprocity.F
 end
 end
-section
 
 namespace DeRhamReciprocity.F.ProductAutomorphyPolarization
 
@@ -844,4 +841,3 @@ theorem polInd_holds : PolInd := InducedPolarization.polInd
 
 end DeRhamReciprocity.F.ProductAutomorphyPolarization
 
-end

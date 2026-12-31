@@ -213,7 +213,6 @@ theorem indP (kit : AutomorphicRepComparison.AutomorphicHypotheses) (kd : Automo
 end TransferCuspidality.R.RestrictionInductionParameters
 end
 end
-section
 namespace TransferCuspidality.R
 theorem rd2 : AutomorphicRepComparison.AutomorphicHypotheses → AutomorphicRepComparison.AdmissibleModelClauses → TransferCuspidality.JacquetShalikaCuspidalityCriterion → TransferCuspidality.R.SatakeFamilyBasics → TransferCuspidality.R.ParameterFamilyComparison → TransferCuspidality.R.TransferEigenvalues := by
   intro kit kd js rd0 rd1 a ε rec hL F _ _ hF
@@ -222,4 +221,3 @@ theorem rd2 : AutomorphicRepComparison.AutomorphicHypotheses → AutomorphicRepC
     fun K _ _ _ hK n π c hπ hp => RestrictionInductionParameters.resP kit kd js rd0 rd1 hL F hF K hK n π c hπ hp,
     fun K _ _ _ hK n π b hπ hp => RestrictionInductionParameters.indP kit kd js rd0 rd1 hL F hF K hK n π b hπ hp⟩
 end TransferCuspidality.R
-end

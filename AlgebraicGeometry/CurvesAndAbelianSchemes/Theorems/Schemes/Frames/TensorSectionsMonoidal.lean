@@ -1,8 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.SectionsTensorBasic
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsFrameOn_tensorSections_monoidalV2
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 universe u
@@ -316,7 +314,6 @@ theorem solution {X : AlgebraicGeometry.Scheme.{u}} {L M : X.Modules} {U V : X.O
   FrameTensor.isFrameOn_tensorSections hs ht
 end S_AlgebraicGeometry_Scheme_Modules_IsFrameOn_tensorSections_monoidalV2
 end FermatProofs
-end
 section
 
 universe u

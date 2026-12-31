@@ -133,7 +133,5 @@ theorem locEx : LocEx := by
 end UnitaryConverseTheorem.SolubleBaseChangeInduction
 end
 end
-section
 namespace UnitaryConverseTheorem.SolubleBaseChangeInduction
 end UnitaryConverseTheorem.SolubleBaseChangeInduction
-end

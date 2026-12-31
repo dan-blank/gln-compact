@@ -3,7 +3,6 @@ import ArtinConjecture.AllFieldsProofs.BlockStep.HomologyModel.EulerCompressions
 import ArtinConjecture.AllFieldsProofs.BlockStep.HomologyModel.LocallyConstantIntegral
 import ArtinConjecture.AllFieldsProofs.BlockStep.HomologyModel.EulerHeckeOperators
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.StageRingChange
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.BlockStep₂ ArtinAllFields.EF.Sh ArtinAllFields.Cx CategoryTheory IsLocalRing

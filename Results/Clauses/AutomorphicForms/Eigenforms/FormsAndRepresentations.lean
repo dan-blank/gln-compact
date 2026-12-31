@@ -2,7 +2,6 @@ import Results.Clauses.AutomorphicForms.Eigenforms.Statement
 import Results.Clauses.AutomorphicForms.CuspFormCorrespondence.GaloisMain
 import AutomorphicForms.GeneralLinear.NumberFields.Statements.Complements.Statement
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Matrix MeasureTheory

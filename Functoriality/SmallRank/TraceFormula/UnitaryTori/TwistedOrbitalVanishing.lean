@@ -6,8 +6,6 @@ open scoped TensorProduct Topology
 open NumberField MeasureTheory
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (V SemilocalCompletion Ov cP Split LocalOddUnitary chosenPlaceAbove₂ ixE evO)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option maxHeartbeats 1000000
 noncomputable section
 namespace UnitaryBaseChange.RegularElementLinearAlgebra
@@ -139,8 +137,6 @@ open scoped TensorProduct Topology
 open NumberField MeasureTheory
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (V SemilocalCompletion Ov cP Split LocalOddUnitary chosenPlaceAbove₂ ixE evO)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option maxHeartbeats 1000000
 noncomputable section
 namespace UnitaryBaseChange.RegularElementLinearAlgebra

@@ -3,7 +3,6 @@ import Results.AllFields.WeilForm.CompactModuloCentre
 import AutomorphicForms.GeneralLinear.NumberFields.Statements.WeilGroup.StatementComparison
 import Results.Clauses.AutomorphicForms.Functoriality.CompactForm
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Matrix Complex

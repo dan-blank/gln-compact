@@ -7,7 +7,6 @@ section
 open CategoryTheory IsDedekindDomain NumberField
 open ArithmeticGroupCohomology (Level)
 open Classicality (trZ subZ EquivariantFunctions)
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace NormFunctor.TranslationFunctionRepresentation
@@ -141,7 +140,6 @@ open IsDedekindDomain NumberField
 open ArithmeticGroupCohomology (Level)
 open Classicality (trZ subZ EquivariantFunctions)
 open TameTaylorWilesSystems (Fv)
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace NormFunctor.FunctionHeckeValues
@@ -296,7 +294,6 @@ section
 open CategoryTheory IsDedekindDomain NumberField
 open ArithmeticGroupCohomology (Level)
 open Classicality (trZ subZ EquivariantFunctions AuxiliaryLocalData GlobalLevelData CoefficientReduction moduleReductionFunctor)
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace NormFunctor.LevelFunctorAction
@@ -406,7 +403,6 @@ section
 open CategoryTheory IsDedekindDomain NumberField
 open ArithmeticGroupCohomology (Level)
 open Classicality (trZ subZ EquivariantFunctions AuxiliaryLocalData GlobalLevelData CoefficientReduction moduleReductionFunctor PrimeToPFunctor fm)
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace NormFunctor.LevelFunctionEvaluation
@@ -469,7 +465,6 @@ section
 
 open CategoryTheory IsDedekindDomain NumberField
 open Classicality (AuxiliaryLocalData GlobalLevelData CoefficientReduction moduleReductionFunctor PrimeToPFunctor fm)
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace NormFunctor.PrimeToPLevelFunctor
@@ -569,7 +564,6 @@ section
 open CategoryTheory IsDedekindDomain NumberField
 open ArithmeticGroupCohomology (Level)
 open Classicality (trZ subZ EquivariantFunctions AuxiliaryLocalData GlobalLevelData CoefficientReduction moduleReductionFunctor PrimeToPFunctor IsC)
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace NormFunctor.LevelFunctorEvaluationHom

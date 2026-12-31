@@ -155,7 +155,6 @@ theorem selfDualTotallyRealBaseChange_of_inputs (H : W.Inputs J Q) (hm : m.Prime
 end World
 end AutomorphyLiftingStatement
 end
-section
 
 namespace AutomorphyLiftingStatement
 
@@ -169,4 +168,3 @@ theorem main : (ClassCheb → ExistsSplitUniformiserPlaces) ∧ NoOrder ∧ Heck
 
 end AutomorphyLiftingStatement
 
-end

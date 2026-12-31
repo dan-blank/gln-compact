@@ -1,7 +1,6 @@
 import Results.Clauses.AbelianVarieties.Statements.GaloisSteps
 import Results.Clauses.IntegralRepresentations.FinitePlaces
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AbelianCuspForms

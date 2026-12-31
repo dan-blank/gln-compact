@@ -3,7 +3,6 @@ import Results.Clauses.GaloisRepresentations.Artin.Conductor
 import Results.Clauses.GaloisRepresentations.Artin.DirectSums
 import Functoriality.Statements.LFunctions.ArtinLFunctions.GaloisFamilyUnique
 
-set_option autoImplicit false
 
 open NumberField Filter Matrix Complex
 open scoped Classical

@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.Statements.TestFunctions.StandardLocalDatum
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField MeasureTheory Matrix Filter
 open scoped Classical
 noncomputable section

@@ -590,7 +590,6 @@ open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing P
 open ArithmeticGroupCohomology (GLa GLq rationalToAdelicGL₅)
 open IwahoriModel (Rank)
 open ReciprocityAssembly.A (hyperspecialSubgroup hyperspecialAtResidueCharLevel)
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace ChangeOfWeight

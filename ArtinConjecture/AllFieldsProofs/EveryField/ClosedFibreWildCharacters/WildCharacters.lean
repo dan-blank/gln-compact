@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFields.EveryField.RankInduction.Loci
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.CharacteristicPDerivations
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.RankInduction₂ ArtinSoluble ArtinSoluble.CA Gal IsLocalRing Ideal.Quotient Filter Topology

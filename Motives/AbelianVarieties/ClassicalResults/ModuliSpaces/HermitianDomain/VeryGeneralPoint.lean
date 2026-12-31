@@ -1,6 +1,5 @@
 import Motives.AbelianVarieties.ClassicalResults.Motives.HalfTwist.Defs
 
-set_option autoImplicit false
 
 namespace AbelianMotives.ClassicalResults₂.HalfTwist₂
 open Filter Topology

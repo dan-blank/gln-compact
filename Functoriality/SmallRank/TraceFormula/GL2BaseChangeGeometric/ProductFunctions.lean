@@ -6,8 +6,6 @@ import Functoriality.SmallRank.Adeles.GeneralLinearGroup.RestrictedProduct
 section
 open NumberField Matrix MeasureTheory Filter Topology
 open scoped Classical ComplexConjugate ContDiff ENNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.E
 namespace GeneralProductFunction
@@ -38,8 +36,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology
 open scoped Classical ComplexConjugate ContDiff ENNReal NNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.E
 namespace HaarProductFactorisation

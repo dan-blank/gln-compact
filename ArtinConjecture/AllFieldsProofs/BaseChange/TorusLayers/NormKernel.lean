@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.BaseChange.TorusLayers.Conjugation
 import ArtinConjecture.AllFieldsProofs.BaseChange.TorusLayers.Procyclic
 import ArtinConjecture.AllFields.BaseChange.Towers.UnitsKummerClasses
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.TorusHomComponents
 open ArtinAllFields ArtinAllFields.BaseChange₃ ArtinSoluble Fld

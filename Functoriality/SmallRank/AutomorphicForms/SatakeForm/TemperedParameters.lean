@@ -7,7 +7,6 @@ import Functoriality.SmallRank.AutomorphicForms.SymmetricPowerDeduction.Paramete
 section
 open NumberField IsDedekindDomain Filter Complex
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace RamanujanSelberg
 namespace TemperedSatakeParameter
@@ -103,7 +102,6 @@ end
 section
 open NumberField IsDedekindDomain Filter Complex
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace RamanujanSelberg
 namespace TemperedSatakeParameter

@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.RankInduction.VersalDeformation.Defs
 import ArtinConjecture.AllFields.EveryField.MainConjecture.Descent.Character
 import ArtinConjecture.AllFields.BaseChange.Units.FullLevel
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.WildClassExtensionModP
 open ArtinAllFields ArtinAllFields.EF ArtinSoluble ArtinAllFields.Gal

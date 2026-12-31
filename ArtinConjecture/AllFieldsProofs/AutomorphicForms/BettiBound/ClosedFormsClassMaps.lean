@@ -4,8 +4,6 @@ import Reciprocity.RegularWeight.AutomorphicForms.HarmonicForms.DifferenceOperat
 set_option autoImplicit false
 open scoped Matrix Topology Classical ComplexConjugate Kronecker
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArtinAllFieldsLemmas.BettiHarmonicTwistedHecke
 

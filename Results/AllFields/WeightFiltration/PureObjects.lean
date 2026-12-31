@@ -2,7 +2,6 @@ import Results.AllFields.WeightFiltration.GeometricStatements
 import Reciprocity.AllWeights.EtaleCohomology.KisinLocalConstancy.IntegralCohomologyFunctor
 import Functoriality.SmallRank.EtaleCohomology.WeilCohomology.EtalePropertiesLemmas
 
-set_option autoImplicit false
 
 noncomputable section
 

@@ -2,7 +2,6 @@ import AnabelianGeometry.CoveringTowers.Forms.TypeSteps
 import AnabelianGeometry.CoveringTowers.Lefschetz.Homology
 import AnabelianGeometry.CoveringTowers.Traces.Member
 
-set_option autoImplicit false
 
 noncomputable section
 

@@ -17,7 +17,6 @@ open IwahoriModel (Rank)
 open FramedDeformation (TaylorWilesPrimes GlobalLiftingData OPt BlockMatrix₃ spanAlgebraMapPow TanLe)
 open FramedDeformation.GlobalPatchedRing FramedDeformation.PatchedFullnessStatements ChangeOfWeight.PatchingLocalRings
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace ChangeOfWeight.WeightChangeSteps
 
@@ -227,7 +226,6 @@ open IwahoriModel (Rank)
 open FramedDeformation (TaylorWilesPrimes GlobalLiftingData OPt BlockMatrix₃ spanAlgebraMapPow TanLe)
 open FramedDeformation.GlobalPatchedRing FramedDeformation.PatchedFullnessStatements ChangeOfWeight.PatchingLocalRings
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace ChangeOfWeight.WeightChangeSteps
 section
@@ -430,7 +428,6 @@ open IwahoriModel (Rank)
 open FramedDeformation (TaylorWilesPrimes GlobalLiftingData OPt BlockMatrix₃ spanAlgebraMapPow TanLe)
 open FramedDeformation.GlobalPatchedRing FramedDeformation.PatchedFullnessStatements ChangeOfWeight.PatchingLocalRings
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace ChangeOfWeight.WeightChangeSteps
 
@@ -532,7 +529,6 @@ open IwahoriModel (Rank)
 open FramedDeformation (TaylorWilesPrimes GlobalLiftingData OPt BlockMatrix₃ spanAlgebraMapPow TanLe)
 open FramedDeformation.GlobalPatchedRing FramedDeformation.PatchedFullnessStatements ChangeOfWeight.PatchingLocalRings ChangeOfWeight.WeightChangeSteps
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace ChangeOfWeight.WeightDescent₂
 open FramedDeformation hiding Ext in
@@ -641,7 +637,6 @@ open IwahoriModel (Rank)
 open FramedDeformation (TaylorWilesPrimes GlobalLiftingData OPt BlockMatrix₃ spanAlgebraMapPow TanLe)
 open FramedDeformation.GlobalPatchedRing FramedDeformation.PatchedFullnessStatements ChangeOfWeight.PatchingLocalRings
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace ChangeOfWeight.WeightChangeSteps
 variable [Rank] {l : ℕ} [Fact l.Prime] {E : Cf l} {L : Fld} [NumberField L] [IsCMField L] {q : ℕ}
@@ -742,7 +737,6 @@ open IwahoriModel (Rank)
 open FramedDeformation (TaylorWilesPrimes GlobalLiftingData OPt BlockMatrix₃ spanAlgebraMapPow TanLe)
 open FramedDeformation.GlobalPatchedRing FramedDeformation.PatchedFullnessStatements ChangeOfWeight.PatchingLocalRings
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace ChangeOfWeight.WeightChangeSteps
 
@@ -776,7 +770,6 @@ open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing P
 open IwahoriModel (Rank)
 open FramedDeformation.GlobalPatchedRing ChangeOfWeight.PatchingLocalRings
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace ChangeOfWeight.WeightChangeSteps
 def PlainFunctorFinite [Rank] {l : ℕ} [Fact l.Prime] {E : Cf l} {L : Fld} [NumberField L] [IsCMField L] {q : ℕ}
@@ -798,7 +791,6 @@ open IwahoriModel (Rank)
 open FramedDeformation (TaylorWilesPrimes GlobalLiftingData OPt BlockMatrix₃ spanAlgebraMapPow TanLe)
 open FramedDeformation.GlobalPatchedRing FramedDeformation.PatchedFullnessStatements ChangeOfWeight.PatchingLocalRings
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace ChangeOfWeight.WeightStepBaseData
 variable [Rank] {l : ℕ} [Fact l.Prime] {E : Cf l} {L : Fld} [NumberField L] [IsCMField L] {q : ℕ}

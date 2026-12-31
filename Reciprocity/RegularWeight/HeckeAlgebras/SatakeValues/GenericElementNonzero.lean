@@ -4,7 +4,6 @@ import Reciprocity.RegularWeight.HeckeAlgebras.SatakeValues.FullSymmetricFunctio
 import Reciprocity.RegularWeight.HeckeAlgebras.SatakeValues.UniformizerSmallness
 import Reciprocity.RegularWeight.Families.UnitTorsion.Statements
 import Reciprocity.RegularWeight.HeckeAlgebras.SatakeValues.FirstHeckeOperator
-section
 
 noncomputable section
 namespace Classicality
@@ -12,7 +11,6 @@ theorem GenericElementValue.genVal_holds (hU : BoundaryPointStatements.PointFact
   GenericElementEnumeration.genVal_of FrobeniusEnumeration.enum_holds (LocalEigenvalueNonvanishing.locNz_of hU hZ FrobeniusComplexConjugation.frConj_holds HeckeValuesAtPlace.heckeValueEqSatakeEsymmOf_holds
     ResultantNonvanishing.resNz_holds UniversalHeckeEvaluation.genNVal_holds)
 end Classicality
-end
 end
 section
 
@@ -26,8 +24,6 @@ open IwahoriModel (Rank)
 open UnitaryLift (cP)
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace SatakeSymmetricFunctions
@@ -329,7 +325,6 @@ open IwahoriModel (Rank)
 open UnitaryLift (cP)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace SatakeLabels
@@ -422,7 +417,6 @@ end SatakeLabels
 end Classicality
 end
 end
-section
 
 noncomputable section
 namespace Classicality
@@ -431,5 +425,4 @@ theorem satSub_of (hU : BoundaryPointStatements.PointFactorsThroughUltrafilter) 
   SatakeLabels.satSubOfR_holds hU hL RC.wConj_holds
 end SatakeSubmultiset
 end Classicality
-end
 end

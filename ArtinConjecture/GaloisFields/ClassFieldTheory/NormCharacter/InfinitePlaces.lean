@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.ClassFieldTheory.NormCharacter.Existence
 import Functoriality.SmallRank.AutomorphicForms.CuspidalBasics.IdeleClassCompactness
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open NumberField IsDedekindDomain Filter Complex
 open scoped Classical
 noncomputable section

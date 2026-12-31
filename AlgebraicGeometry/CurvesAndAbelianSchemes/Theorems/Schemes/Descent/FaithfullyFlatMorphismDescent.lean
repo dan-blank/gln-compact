@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_existsUnique_comp_eq_of_isPullback_of_faithfullyFlat
 
-set_option autoImplicit false
 
 universe u
 
@@ -72,10 +70,8 @@ theorem solution
   FaithfullyFlatMorphismDescent.main t t' p hp t'' q₁ q₂ hq₁ hq₂ hq φ' hφ'
 end S_AlgebraicGeometry_existsUnique_comp_eq_of_isPullback_of_faithfullyFlat
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

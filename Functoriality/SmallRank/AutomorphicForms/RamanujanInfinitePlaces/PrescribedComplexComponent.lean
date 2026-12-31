@@ -2,8 +2,6 @@ import Functoriality.SmallRank.AutomorphicForms.RamanujanInfinitePlaces.Paramete
 section
 open NumberField IsDedekindDomain Filter Topology Matrix
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.ParameterPairCount
 open AutomorphicRepresentationsGL hiding WBC ev
@@ -105,8 +103,6 @@ end
 section
 open NumberField IsDedekindDomain Filter Topology Matrix
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange
 open AutomorphicRepresentationsGL hiding WBC ev

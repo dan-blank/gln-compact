@@ -4,7 +4,6 @@ import ArtinConjecture.SolubleLayers.LinearMethod.Characters.Boundary
 import ArtinConjecture.SolubleLayers.LinearMethod.Multivectors.BalancedPairs.Basic
 import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryVectors.PrincipalUnitsSite
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical Matrix PowerSeries
 namespace ArtinAllFieldsProofs.RankOneLaplace

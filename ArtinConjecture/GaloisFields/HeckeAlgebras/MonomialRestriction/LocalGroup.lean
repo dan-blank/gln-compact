@@ -8,8 +8,6 @@ import ArtinConjecture.GaloisFields.HeckeAlgebras.TraceCommutation.SymmetricOper
 import ArtinConjecture.GaloisFields.Families.LevelSubgroups.LocalElements
 import ArtinConjecture.GaloisFields.HeckeAlgebras.ConvolutionOperators.OperatorExistence
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 set_option maxHeartbeats 800000
 open NumberField IsDedekindDomain
 open scoped Classical

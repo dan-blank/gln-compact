@@ -13,7 +13,6 @@ import Results.AllFields.NormalCone.Restriction
 import Results.AllFields.NormalCone.RemovingDivisor
 import Results.AllFields.NormalCone.ReductionToSmooth
 
-set_option autoImplicit false
 
 namespace MainClauses.ArithmeticGeometry.Mixed
 

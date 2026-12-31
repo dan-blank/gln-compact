@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Moduli.Cover
 import AbcConjecture.NumberFields.Torelli.Defs
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Prym.Families

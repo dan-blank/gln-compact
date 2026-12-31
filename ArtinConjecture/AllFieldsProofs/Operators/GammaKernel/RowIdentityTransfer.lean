@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.Operators.GammaKernel.OnePlaceStage
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 open Filter Topology

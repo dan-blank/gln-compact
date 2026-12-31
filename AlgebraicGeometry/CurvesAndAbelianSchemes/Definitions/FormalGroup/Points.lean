@@ -2,7 +2,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.FormalGroup.Inverse
 import Mathlib.RingTheory.AdicCompletion.Topology
 import Mathlib.RingTheory.Finiteness.Ideal
 
-set_option autoImplicit false
 
 noncomputable section
 

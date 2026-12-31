@@ -1,7 +1,6 @@
 import Results.AllFields.WeilDeligneOperations.LocalStatement
 import Results.AllFields.WeilDeligneOperations.AwayFromEll
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Matrix

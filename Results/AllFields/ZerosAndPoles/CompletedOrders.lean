@@ -2,7 +2,6 @@ import Results.AllFields.ZerosAndPoles.Statement
 import Results.AllFields.ZerosAndPoles.MeromorphicOrders
 import Results.Clauses.LFunctions.Growth.Main
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Complex

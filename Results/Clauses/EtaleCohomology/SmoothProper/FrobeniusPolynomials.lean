@@ -2,7 +2,6 @@ import Results.Clauses.EtaleCohomology.SmoothProper.LFunctionSteps
 import Results.Clauses.Motives.Projectors.NewtonIdentities
 import Results.Clauses.EtaleCohomology.Automorphy.WeilConjectures
 
-set_option autoImplicit false
 
 noncomputable section
 

@@ -6,7 +6,6 @@ import Reciprocity.RegularWeight.PadicHodgeTheory.CrystallineFrobenius.FontaineM
 section
 open scoped TensorProduct Matrix
 open PadicHodge Polynomial
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori
 variable {p : ℕ} [Fact p.Prime] {n : ℕ}

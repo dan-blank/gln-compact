@@ -6,7 +6,6 @@ import Results.Clauses.AutomorphicForms.Transfer.CyclicDescent
 import Results.Clauses.AutomorphicForms.Transfer.GlobalParameter
 import Results.Clauses.LFunctions.GrandRiemannHypothesis.Main
 
-set_option autoImplicit false
 
 open MainClauses.ArithmeticGeometry.Transfer in
 theorem MainClauses.ArithmeticGeometry.transfers_holds : MainClauses.ArithmeticGeometry.Transfers := by

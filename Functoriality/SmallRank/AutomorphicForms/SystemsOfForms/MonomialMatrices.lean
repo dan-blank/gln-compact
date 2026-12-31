@@ -1,8 +1,5 @@
 import Mathlib
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.style.haveILetI false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SolubleTowers.InducedMonomialMatrices
 variable {Γ : Type} [Group Γ] (H : Subgroup Γ) (χ : H →* ℂˣ)

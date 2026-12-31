@@ -73,7 +73,6 @@ section
 
 open ChangeOfWeight Filter CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing PolarisedDeformation IsLocalRing
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace BaseChangeClauses
@@ -97,7 +96,6 @@ end BaseChangeClauses
 end Classicality
 end
 end
-section
 
 noncomputable section
 
@@ -279,8 +277,6 @@ end BaseChangeScalarAction
 end Classicality
 
 end
-end
-section
 
 noncomputable section
 
@@ -451,8 +447,6 @@ end BaseChangeRestrictedMaps
 end Classicality
 
 end
-end
-section
 
 noncomputable section
 
@@ -609,19 +603,15 @@ end BaseChangeTransfer₂
 end Classicality
 
 end
-end
-section
 
 namespace Classicality
 theorem towerBaseRingChange_holds : T.TowerBaseRingChange := BaseChangeClauses.asm BaseChangeTransfer₂.fk BaseChangeRestrictedMaps.cb BaseChangeScalarAction.au
 end Classicality
 
-end
 section
 
 open ChangeOfWeight Filter IsLocalRing
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace ModuleSplittingStatements
@@ -670,9 +660,7 @@ end ModuleSplittingStatements
 end Classicality
 end
 end
-section
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace InducedTransportedMaps
@@ -848,5 +836,4 @@ theorem inducedTransportedMap_comm_of_mem_generatedSubring (Λ : Set A) (hΛ : �
 end
 end InducedTransportedMaps
 end Classicality
-end
 end

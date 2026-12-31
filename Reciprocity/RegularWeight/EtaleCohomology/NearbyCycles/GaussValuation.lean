@@ -741,13 +741,11 @@ end GaussAlgebraicAbsolute
 end NearbyCycles
 end
 end
-section
 namespace NearbyCycles
 
 theorem gaussAlg (l : ℕ) : GaussAlg l := GaussAlgebraicAbsolute.gaussAlg_abs l absInt (absDeg l)
 
 end NearbyCycles
-end
 section
 open CategoryTheory Limits AlgebraicGeometry EtaleCohomologyTheory EtaleDuality
 noncomputable section

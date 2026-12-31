@@ -17,7 +17,6 @@ variable {F : Type} [Group F] [TopologicalSpace F] [IsTopologicalGroup F] [Compa
   [TotallyDisconnectedSpace F] {W N : Subgroup F} {g h : ℕ} {s : ProPSurfaceGroupDuality.Gen g 0 → W} {ab : F → Fin h → ℤ_[p]}
   {ψ : W →* (padicIntMvPowerSeries p h)ˣ} {M : Subgroup F} {k : ℕ} {Ξ : Set (Fin h → ℂ_[p])}
 open AbsoluteGrothendieck.ProcyclicUniformWeights.UniformWeights₂
-set_option linter.unusedSectionVars false
 
 theorem sh_transfer {F' : Type} [Group F'] [TopologicalSpace F'] {V : Subgroup F'} (e : V ≃* M)
     (he : Continuous e) (he' : Continuous e.symm) {a b : Fin g → V} (hS : SurfSys p V g a b) :

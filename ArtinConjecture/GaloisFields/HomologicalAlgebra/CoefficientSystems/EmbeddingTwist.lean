@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.Statements.CochainModel.GaloisStability
 import ArtinConjecture.GaloisFields.RealGroups.CohomologicalWeights.EmbeddingRestriction
 import ArtinConjecture.GaloisFields.HomologicalAlgebra.CoefficientSystems.ZariskiDensity
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 noncomputable section
 open NumberField
 open scoped Classical

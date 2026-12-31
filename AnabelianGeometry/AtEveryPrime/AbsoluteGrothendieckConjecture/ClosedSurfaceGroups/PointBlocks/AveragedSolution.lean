@@ -1,7 +1,6 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedSurfaceGroups.PointBlocks.AveragedSolution
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.ClosedSurfaceGroups.PointBlocks.EtaOfSolution
 
-section
 
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem.Pt
 open AbsoluteGrothendieck.CompleteCurveLocalTheorem.L0 AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenSplittingMarkedGroup
@@ -79,9 +78,7 @@ end
 
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem.Pt
 
-end
 
-section
 
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem.Pt
 open AbsoluteGrothendieck.CompleteCurveLocalTheorem.L0 AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenSplittingMarkedGroup Filter Topology
@@ -163,4 +160,3 @@ end
 
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem.Pt
 
-end

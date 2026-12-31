@@ -1,7 +1,6 @@
 import Reciprocity.AllWeights.EtaleCohomology.WeightMonodromy.CohomologyStatements
 import Functoriality.SmallRank.EtaleCohomology.Foundations.DerivedAdjunction
 
-set_option autoImplicit false
 
 noncomputable section
 

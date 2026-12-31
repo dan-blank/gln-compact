@@ -5,7 +5,6 @@ open scoped Classical ComplexOrder
 noncomputable section
 namespace ArtinGaloisProofs.ThetaIntegralHolomorphy
 open ArtinGalois.Z ArtinGaloisProofs.StabilizerFiniteness
-set_option linter.unusedSectionVars false
 
 section th
 variable {J : Type} [Fintype J] [DecidableEq J]

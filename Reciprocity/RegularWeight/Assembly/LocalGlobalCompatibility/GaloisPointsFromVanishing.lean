@@ -20,8 +20,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open CharactersWithLocalConditions (Fld)
 open AutomorphyLiftingStatement (Ol)
 open ArithmeticGroupCohomology (GLa GLq rationalToAdelicGL₅ prodGL)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace NeatLevelPullback
@@ -49,7 +47,6 @@ end NeatLevelPullback
 end WeightedShifting
 end
 end
-section
 namespace WeightedShifting
 theorem siegelLevelDatum_main : SiegelDatumStatements.SiegelLevelDatum :=
   siegelLevelDatum_holds (sgY_holds (unipotentCoordinateHom_holds unipotentLatticeAdditiveMap_holds) unipotentFunctionalHitsOne_holds) denseJ_holds
@@ -69,4 +66,3 @@ theorem exists_galoisRep_cuspForm_of_vanishing (hV : ∀ [IwahoriModel.Rank], Un
   galoisOfCuspForm_of_interiorTorsionGalois (interiorTorsionGalois_van hV) parKillG_main IntegralDuality.bdK nilI_holds
     (AutomorphicCohomology.eigPi_of IntegralDuality.baseCh_holds IntegralDuality.finTop_holds IntegralDuality.locP_holds) AutomorphicCohomology.pureSat_holds
 end WeightedShifting
-end

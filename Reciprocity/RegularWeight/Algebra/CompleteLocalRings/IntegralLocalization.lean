@@ -14,7 +14,6 @@ import Reciprocity.RegularWeight.Algebra.CompleteLocalRings.FiniteDomains
 import Functoriality.SmallRank.Algebra.PatchingAlgebra.Defs
 import Functoriality.SmallRank.GaloisRepresentations.LocalLiftingRings.UniversalProperty
 import Reciprocity.RegularWeight.Statements.WeightChange.EndPoint
-section
 
 namespace ChangeOfWeight.KrullDimension₂
 
@@ -81,8 +80,6 @@ theorem isIntegral_liftAwayOfUnit {A S R : Type} [CommRing A] [CommRing S] [Comm
   exact isIntegral_trans r hIr
 
 end ChangeOfWeight.KrullDimension₂
-end
-section
 
 namespace ChangeOfWeight.KrullDimension₂
 
@@ -134,8 +131,6 @@ theorem len_le_dim {U V : Type} [CommRing U] [CommRing V] [Algebra U V] [Algebra
   exact Order.LTSeries.length_le_krullDim L'
 
 end ChangeOfWeight.KrullDimension₂
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight.IntegralAwayDimension
@@ -211,8 +206,6 @@ theorem intAway {S' A₀ T : Type} [CommRing S'] [CommRing A₀] [IsDomain A₀]
 end ChangeOfWeight.IntegralAwayDimension
 
 end
-end
-section
 
 namespace ChangeOfWeight.ComapDimensionBound
 
@@ -228,8 +221,6 @@ theorem comap_lt {T T₀ : Type} [CommRing T] [CommRing T₀] (I : Ideal T) (ι 
   exact Ideal.comap_lt_comap_of_root_mem_sdiff hle ⟨hx', hx⟩ (Polynomial.map_monic_ne_zero hp) hroot
 
 end ChangeOfWeight.ComapDimensionBound
-end
-section
 
 namespace ChangeOfWeight.HeckePointOfKernel
 
@@ -277,7 +268,6 @@ theorem exists_point_extension_of_isIntegral_quotient {A' T K : Type} [CommRing 
   rw [RingHom.mem_ker, RingHom.comp_apply, Ideal.Quotient.eq_zero_iff_mem.2 hx, map_zero]
 
 end ChangeOfWeight.HeckePointOfKernel
-end
 section
 
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing LocalLiftingRing.A PolarisedDeformation PolarisedDeformation.ca1 FramedDeformation IsLocalRing MvPowerSeries
@@ -918,7 +908,6 @@ end HeckeComponentSurjection
 end ChangeOfWeight
 end
 end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -960,8 +949,6 @@ theorem castCore (d : WithBot ℕ∞) (n l₀ dS : ℕ) (h1 : d + ((n : ℕ∞) 
 end LengthAnnihilationGluing
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -996,5 +983,4 @@ end LengthAnnihilationGluing
 theorem oneGlueHolds : T.OneGlue := LengthAnnihilationGluing.oneGlue_holds
 
 end ChangeOfWeight
-end
 end

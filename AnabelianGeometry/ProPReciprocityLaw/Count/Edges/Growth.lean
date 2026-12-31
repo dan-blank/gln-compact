@@ -1,6 +1,5 @@
 import AnabelianGeometry.ProPReciprocityLaw.Count.Defs
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Count.Edges

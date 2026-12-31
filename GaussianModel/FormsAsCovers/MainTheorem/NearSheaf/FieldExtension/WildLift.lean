@@ -2,7 +2,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.NearSheaf.FieldExtension.NearlyEx
 import GaussianModel.FormsAsCovers.MainTheorem.NearSheaf.FieldExtension.HallQuotient
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 

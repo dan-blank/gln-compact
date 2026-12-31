@@ -1,5 +1,4 @@
 import AnabelianGeometry.HilbertianFields.SpecializationStatements
-set_option autoImplicit false
 namespace HilbertianFields
 open Polynomial Filter Topology
 

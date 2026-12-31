@@ -9,7 +9,6 @@ section
 open scoped Matrix Pointwise Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField Polynomial Filter
 open AutomorphicRepresentationsGL (Cusp)
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace DworkFamily.BrauerFrobeniusData

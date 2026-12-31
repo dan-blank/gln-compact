@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.Operators.BlockPoles.Defs
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.ChainsExact
 import ArtinConjecture.AllFields.Complexes.Boundary.LatticeCount.HaarMeasure
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical ArtinAllFields.Cx.Lc ArtinAllFields.Cx.Tr
 namespace ArtinAllFields.EF.Op.BlockPoles

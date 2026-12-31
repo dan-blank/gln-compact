@@ -7,7 +7,6 @@ section
 open CategoryTheory Limits AlgebraicGeometry
 open UnitaryShimuraModels (Coc evalAt)
 open EtaleCohomologyTheory (SmallScheme₂ Sp specMapOfRingHom₂ GPt IsQuasiCompactSeparated SH IsProEt)
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryCusps
 open UniformisedCompactification (Cor CorrespondenceBaseChange₃ Contr IsRingBaseChange IsAct invariantSubring₂ IsAffineBasicOpenCover ForAllCorrespondenceData LocalSectionFamily₂ IsRat sectionsStructureHom FibreCompactificationProperty Cpt)
@@ -174,10 +173,7 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace UnitaryCusps
 variable [IwahoriModel.Rank]
@@ -284,10 +280,7 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace UnitaryCusps
 variable [IwahoriModel.Rank]
@@ -483,7 +476,6 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory Limits AlgebraicGeometry NumberField Matrix Filter Topology Opposite
 open UnitaryShimuraModels (Coc evalAt Chart)
 open EtaleCohomologyTheory (SmallScheme₂ Sp specMapOfRingHom₂ GPt IsQuasiCompactSeparated)
@@ -602,7 +594,6 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory Limits AlgebraicGeometry NumberField Matrix Filter Topology Opposite
 open UnitaryShimuraModels (Coc evalAt Chart)
 open EtaleCohomologyTheory (SmallScheme₂ Sp specMapOfRingHom₂ GPt IsQuasiCompactSeparated)

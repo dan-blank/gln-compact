@@ -5,7 +5,6 @@ section
 open ChangeOfWeight CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 namespace FixedLevelDevissage
@@ -167,7 +166,6 @@ section
 open scoped Classical
 open TameTaylorWilesSystems (Fv Gv)
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 namespace LevelClosure

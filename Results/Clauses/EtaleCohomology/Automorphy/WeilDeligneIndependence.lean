@@ -4,7 +4,6 @@ import Results.Clauses.LFunctions.SerreFactors.EulerFactorsAwayFromEll
 import Results.Clauses.GaloisRepresentations.PureRepresentations.Statement
 import Results.Clauses.LFunctions.Poles.Statement
 
-set_option autoImplicit false
 
 noncomputable section
 

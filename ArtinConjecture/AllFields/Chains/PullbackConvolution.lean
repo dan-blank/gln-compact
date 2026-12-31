@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.Chains.PullbackLatticeHomotopy
 noncomputable section
 open scoped Classical
 open Function
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.Ch.Cv
 open ArtinSoluble.Z.K
 open ArtinAllFields.Ch.Pl

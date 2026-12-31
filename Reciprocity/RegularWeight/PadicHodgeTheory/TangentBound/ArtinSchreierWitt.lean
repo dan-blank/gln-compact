@@ -3,7 +3,6 @@ import Mathlib.RingTheory.WittVector.Identities
 import Mathlib.RingTheory.WittVector.InitTail
 import Mathlib.RingTheory.WittVector.Teichmuller
 import Functoriality.SmallRank.PadicHodgeTheory.PeriodRings.AinfCompleteness
-section
 
 namespace PeriodModule
 namespace WittArtinSchreier
@@ -103,7 +102,6 @@ theorem exists_artinSchreierWitt_solution (hAS : ∀ c : R, ∃ s, s ^ p - s = c
 end
 end WittArtinSchreier
 end PeriodModule
-end
 section
 
 open PadicHodge Polynomial

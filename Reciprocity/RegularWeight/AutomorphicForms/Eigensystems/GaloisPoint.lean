@@ -13,8 +13,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open CharactersWithLocalConditions (Fld)
 open AutomorphyLiftingStatement (Ol Ql)
 open IwahoriModel (Rank)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace CuspFormGaloisPointAnyWeight
@@ -64,8 +62,6 @@ open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂)
 open ArithmeticGroupCohomology (IsLev Level IsTorsionFreeLevel)
 open IntegralDuality (Hcs InteriorCohomology unitaryIsotropicSubspaces powerTorsionSubmodule)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace WeightedCuspidalLift

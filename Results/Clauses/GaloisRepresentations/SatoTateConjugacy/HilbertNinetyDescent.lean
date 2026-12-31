@@ -1,6 +1,5 @@
 import Results.Clauses.GaloisRepresentations.SatoTateConjugacy.StabiliserCharacterExtension
 
-set_option autoImplicit false
 
 noncomputable section
 

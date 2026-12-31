@@ -503,7 +503,6 @@ end
 section
 open Matrix
 open scoped ComplexOrder
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace UniformisedCompactification.SchwarzPickHalfPlane
 

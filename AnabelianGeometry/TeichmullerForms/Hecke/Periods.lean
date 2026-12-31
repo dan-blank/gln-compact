@@ -3,7 +3,6 @@ import AnabelianGeometry.TeichmullerForms.Hecke.Markings
 import AnabelianGeometry.TeichmullerForms.Hecke.ThetaAnalytic
 import AnabelianGeometry.TeichmullerForms.Transfer.Statement
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Hecke.Periods

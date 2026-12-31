@@ -4,7 +4,6 @@ import ArtinConjecture.AllFieldsProofs.EveryField.FullLevelLiftingStep.KernelFin
 import ArtinConjecture.AllFieldsProofs.EveryField.FullLevelLiftingStep.Defect
 import ArtinConjecture.AllFieldsProofs.EveryField.FullLevelLiftingStep.LocalTrivialisation
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 namespace ArtinAllFieldsProofs.OrderLiftingStep

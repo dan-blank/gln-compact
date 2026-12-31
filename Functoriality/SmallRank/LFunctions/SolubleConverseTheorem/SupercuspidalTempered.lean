@@ -4,8 +4,6 @@ import Functoriality.SmallRank.AutomorphicForms.CyclicBaseChange.LiftingTwists
 import Functoriality.SmallRank.PadicGroups.LocalLanglands.UnitaryComponents
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SolubleTowers.SupercuspidalSplitTempered

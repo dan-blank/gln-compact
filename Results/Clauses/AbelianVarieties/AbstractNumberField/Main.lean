@@ -2,7 +2,6 @@ import Results.Clauses.NumberFields.HasseWeilTransport.Main
 import Results.Clauses.AbelianVarieties.AbstractNumberField.FromModel
 import Results.Clauses.AbelianVarieties.Modularity.Main
 
-set_option autoImplicit false
 
 namespace MainClauses.ArithmeticGeometry.Field
 

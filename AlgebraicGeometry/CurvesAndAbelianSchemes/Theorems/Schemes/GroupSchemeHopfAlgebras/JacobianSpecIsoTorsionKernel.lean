@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawKernel
-section
 namespace FermatProofs.S_AlgebraicGeometry_SchemeHomOver_exists_iso_spec_of_forall_equiv_algHom
 
-set_option autoImplicit false
 
 universe u
 
@@ -82,10 +80,8 @@ theorem solution
 
 end S_AlgebraicGeometry_SchemeHomOver_exists_iso_spec_of_forall_equiv_algHom
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 
@@ -105,10 +101,8 @@ theorem AlgebraicGeometry.SchemeHomOver.exists_iso_spec_of_forall_equiv_algHom
       ∀ (T : Type u) [CommRing T] [Algebra R T] (φ : H →ₐ[R] T),
         (E T φ).1 = Spec.map (CommRingCat.ofHom φ.toRingHom) ≫ i.hom := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_SchemeHomOver_exists_iso_spec_of_forall_equiv_algHom.solution
 end
-section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_iso_spec_schemeKer_of_forall_equiv_torsionSubset
 
-set_option autoImplicit false
 
 universe u
 
@@ -234,10 +228,8 @@ end
 
 end S_GoodReductionJacobian_RelativeGroupLaw_exists_iso_spec_schemeKer_of_forall_equiv_torsionSubset
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

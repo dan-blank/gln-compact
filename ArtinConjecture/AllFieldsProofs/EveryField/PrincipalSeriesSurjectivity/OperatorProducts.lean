@@ -1,8 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.EveryField.PrincipalSeriesSurjectivity.Generation
 import ArtinConjecture.AllFieldsProofs.PatchedComplexes.ChartLocalOperators.Basic
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical
 namespace ArtinAllFieldsProofs.PrincipalSeriesSurjectivity

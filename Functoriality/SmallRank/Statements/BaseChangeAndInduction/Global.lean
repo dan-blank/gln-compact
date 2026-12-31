@@ -236,7 +236,6 @@ end
 section
 open NumberField IsDedekindDomain Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace BaseChangeAndInduction.UnitarityOfLifts
 open AutomorphicRepresentationsGL WeilDeligneTheory CharactersWithLocalConditions AutomorphicTensorProduct
@@ -286,7 +285,6 @@ end
 section
 open NumberField Filter Topology
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace BaseChangeAndInduction.UnitarityOfLifts
 open AutomorphicRepresentationsGL
@@ -331,7 +329,6 @@ end
 section
 open NumberField Filter Topology
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace BaseChangeAndInduction.UnitarityOfLifts
 open AutomorphicRepresentationsGL AutomorphicTensorProduct
@@ -370,7 +367,6 @@ end
 section
 open NumberField Filter Topology
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace BaseChangeAndInduction.UnitarityOfLifts
 open AutomorphicRepresentationsGL WeilDeligneTheory CharactersWithLocalConditions AutomorphicTensorProduct
@@ -418,7 +414,6 @@ end
 section
 open NumberField Filter Topology
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace BaseChangeAndInduction.UnitarityOfLifts
 open AutomorphicRepresentationsGL WeilDeligneTheory CharactersWithLocalConditions AutomorphicTensorProduct
@@ -469,7 +464,6 @@ end
 section
 open NumberField Filter Topology
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace BaseChangeAndInduction.UnitarityOfLifts
 open AutomorphicRepresentationsGL WeilDeligneTheory CharactersWithLocalConditions AutomorphicTensorProduct
@@ -519,7 +513,6 @@ end
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace BaseChangeAndInduction.UnitarityOfLifts
 open AutomorphicRepresentationsGL WeilDeligneTheory CharactersWithLocalConditions AutomorphicTensorProduct
@@ -583,7 +576,6 @@ end
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace BaseChangeAndInduction.UnitarityOfLifts
 open AutomorphicRepresentationsGL WeilDeligneTheory CharactersWithLocalConditions AutomorphicTensorProduct

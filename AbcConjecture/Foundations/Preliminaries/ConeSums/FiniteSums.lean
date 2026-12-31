@@ -35,7 +35,6 @@ theorem isCone : IsCone 𝒦 := ⟨h.zero, h.smul, h.box⟩
 theorem finsetBoxSum_mem (hu : ∀ i ∈ s, u i ∈ 𝒦) : finsetBoxSum s u ∈ 𝒦 := h.isCone.finsetBoxSum₂ hu
 theorem subcone {𝒦' : Set X} (h' : IsCone 𝒦') (sub : 𝒦' ⊆ 𝒦) : FlatCone 𝒦' :=
   ⟨h'.zero, h'.smul, h'.box, fun x hx y hy z hz => h.add x (sub hx) y (sub hy) z (sub hz)⟩
-set_option linter.unusedSectionVars false in
 theorem ext {x y : X} (hx : x ∈ 𝒦) (hy : y ∈ 𝒦) (e : ∀ z ∈ 𝒦, ip z x = ip z y) : x = y := by
   refine dist_eq_zero.1 (pow_eq_zero_iff two_ne_zero |>.1 ?_)
   rw [dist_sq_eq, ← coneInner_self, ← coneInner_self, ← e y hy, e x hx, coneInner_comm y x]

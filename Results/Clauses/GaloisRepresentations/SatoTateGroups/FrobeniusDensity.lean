@@ -3,7 +3,6 @@ import Results.Clauses.GaloisRepresentations.LGroup.ShapiroLemma
 import Reciprocity.LocalLanglands.WeilGroups.LocalMaps
 import Reciprocity.AllWeights.GaloisRepresentations.AutomorphicToGalois.Uniqueness
 
-set_option autoImplicit false
 
 noncomputable section
 

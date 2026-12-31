@@ -28,7 +28,6 @@ theorem exists_class_restricting {T T' : SmallScheme₂} (b : T' ⟶ T) (a : T �
 variable {T : Type} [TopologicalSpace T] [CHaus T] {I : Type} [Preorder I] [IsDirectedOrder I] [Nonempty I]
   {R : I → Type} [∀ i, TopologicalSpace (R i)] [∀ i, CHaus (R i)] {π : ∀ i, C(T, R i)}
   {ρ : ∀ i j, i ≤ j → C(R j, R i)} (S : Sys T I R π ρ)
-set_option linter.unusedSectionVars false
 include S in
 theorem rho_id (i : I) (h : i ≤ i) : ρ i i h = ContinuousMap.id _ := by
   ext x
@@ -105,8 +104,6 @@ theorem lim_cls (M : ModuleCat.{0} Λ) (n : ℤ) (x : EtaleHypercohomology ((sin
 end SpecLimitCohomologyClasses
 end UniformisedCohomology
 end
-end
-section
 end
 section
 open CategoryTheory Limits AlgebraicGeometry Opposite EtaleCohomologyTheory
@@ -351,7 +348,6 @@ noncomputable section
 namespace UniformisedCohomology
 namespace GermRingAcyclicity
 open InverseSystemSeparation PointLocalRingStrictlyHenselian LimitLocalizationHenselian GermRingSpectrum
-set_option linter.unusedSectionVars false
 variable {Λ : Type} [CommRing Λ]
 variable {T : Type} [TopologicalSpace T] [CHaus T] {I : Type} [Preorder I] [IsDirectedOrder I] [Nonempty I]
   {R : I → Type} [∀ i, TopologicalSpace (R i)] [∀ i, CHaus (R i)] {π : ∀ i, C(T, R i)}
@@ -439,7 +435,6 @@ noncomputable section
 namespace UniformisedCohomology
 namespace AcyclicityFromPointCartesian
 open InverseSystemSeparation PointLocalRingStrictlyHenselian LimitLocalizationHenselian SpecLimitCohomologyClasses GermRingAcyclicity GermRingSpectrum
-set_option linter.unusedSectionVars false
 variable {Λ : Type} [CommRing Λ]
 theorem isCartesianOfDegree_closedPoint_of_acyc {V Y : SmallScheme₂} (p : Sp ℂ ⟶ V) (l : V ⟶ Y) (x : Sp ℂ ⟶ Y) (hx : p ≫ l = x) (hpA : AcycMap Λ p)
     {L K : D Λ Y} (hL : Bdd L) (hK : Bdd K) (a : DerivedArrowOver (𝟙 Y) 0 L K) (γ : DerivedArrowOver (𝟙 V) 0 ((derivedEtalePullback Λ l).obj L) ((derivedEtalePullback Λ l).obj K))

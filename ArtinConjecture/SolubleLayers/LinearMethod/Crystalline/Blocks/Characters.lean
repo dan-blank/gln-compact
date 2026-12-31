@@ -4,7 +4,6 @@ import ArtinConjecture.SolubleLayers.LinearMethod.Blocks.Summands
 import ArtinConjecture.SolubleLayers.LinearMethod.Blocks.BoundaryNeighbourhoods
 open Filter Topology
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinSoluble.L.Crys.CrystallineBlocks
 open Blk Chars
 

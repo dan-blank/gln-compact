@@ -8,7 +8,6 @@ namespace CompositumOrbitFinite
 
 open B HR AffineCurveCorrespondences ConstantCompositumTower CompositumPlaceCompat Polynomial
 
-set_option linter.unusedSectionVars false
 
 variable {K : Type} [Field K] {p : ℕ} [hp : Fact p.Prime] [CharP K p]
 

@@ -9,7 +9,6 @@ import Results.Clauses.AbelianVarieties.TateModules.Faltings
 import Results.Clauses.AbelianVarieties.TateModules.SimpleFactor
 import Motives.AbelianVarieties.ClassicalResults.AbelianVarieties.PeriodTheorem.Main
 
-set_option autoImplicit false
 
 noncomputable section
 namespace SectionsAndComplements.Jac

@@ -5,8 +5,6 @@ import Functoriality.SmallRank.LFunctions.RankinSelbergUnfolding.RootExchange
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped ComplexConjugate InnerProductSpace Classical Matrix.Norms.Operator Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.Coef
 open RankinSelbergTheory SymplecticTransfer LocalHarmonicAnalysis LocalHarmonicAnalysis.NumberFieldFlath AutomorphicRepresentationsGL LocalHarmonicAnalysis.StrongMultiplicityOne₂ EisensteinContinuation.N RankinSelbergTheory.WhittakerModels
@@ -75,8 +73,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate InnerProductSpace Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.Coef
 open SymplecticTransfer LocalHarmonicAnalysis AutomorphicRepresentationsGL RankinSelbergTheory RankinSelbergTheory.WhittakerModels
@@ -128,8 +124,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate InnerProductSpace Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.Coef
 open SymplecticTransfer LocalHarmonicAnalysis LocalHarmonicAnalysis.NumberFieldFlath LocalHarmonicAnalysis.GlobalFlathSymplectic AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification EisensteinContinuation.N RankinSelbergTheory RankinSelbergTheory.WhittakerModels

@@ -3,7 +3,6 @@ import Mathlib.Topology.Instances.Matrix
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.LinearAlgebra.UnitaryGroup
 
-set_option autoImplicit false
 
 noncomputable section
 

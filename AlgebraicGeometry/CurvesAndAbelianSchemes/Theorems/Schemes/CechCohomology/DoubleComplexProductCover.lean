@@ -9,14 +9,10 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.HomologicalAlgebra.Dou
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.HomologicalAlgebra.DoubleComplex.TotalCohomologyOfTranspose
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.IndependenceOfCover
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.OrderedAffineCover.CechExactDegreeZero
-section
 namespace FermatProofs.S_AlgebraicGeometry_OModulePresheaf_d_zero_eq_zero_iff_existsUnique_of_isQuasicoherent
 
 set_option maxHeartbeats 6400000
 set_option synthInstance.maxHeartbeats 1600000
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option autoImplicit false
 
 p2m_open "AlgebraicGeometry FermatProofs.S_AlgebraicGeometry_OModulePresheaf_d_zero_eq_zero_iff_existsUnique_of_isQuasicoherent.AlgebraicGeometry CategoryTheory TopologicalSpace Opposite"
 
@@ -260,13 +256,10 @@ theorem _root_.AlgebraicGeometry.OModulePresheaf.d_zero_eq_zero_iff_existsUnique
     exact OModulePresheaf.AffineAcyclicF0.dOf_augOf F K.toCoverOf x
 end S_AlgebraicGeometry_OModulePresheaf_d_zero_eq_zero_iff_existsUnique_of_isQuasicoherent
 end FermatProofs
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_OModulePresheaf_iterCech_rows_exact_of_isQuasicoherent
 attribute [-instance] AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instDecidableEqIdx AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintype AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instLinearOrder AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintypeIdx
 attribute [-simp] AlgebraicGeometry.Scheme.OrderedAffineCover.toCoverOf_U AlgebraicGeometry.Scheme.OrderedAffineCoverOf.mk.sizeOf_spec AlgebraicGeometry.Scheme.OrderedAffineCoverOf.mk.injEq AlgebraicGeometry.Scheme.OrderedAffineCover.restrict_U
 
-set_option autoImplicit false
 
 universe u
 
@@ -593,13 +586,10 @@ theorem _root_.AlgebraicGeometry.OModulePresheaf.iterCech_rows_exact_of_isQuasic
     fun r m => rows_exact π 𝔄 𝔅 isAffineOpen_coverInter ℭ N hN r m⟩
 end S_AlgebraicGeometry_OModulePresheaf_iterCech_rows_exact_of_isQuasicoherent
 end FermatProofs
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_OModulePresheaf_iterCech_cols_exact_of_isQuasicoherent
 attribute [-instance] AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instDecidableEqIdx AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintype AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instLinearOrder AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintypeIdx
 attribute [-simp] AlgebraicGeometry.Scheme.OrderedAffineCover.toCoverOf_U AlgebraicGeometry.Scheme.OrderedAffineCoverOf.mk.sizeOf_spec AlgebraicGeometry.Scheme.OrderedAffineCoverOf.mk.injEq AlgebraicGeometry.Scheme.OrderedAffineCover.restrict_U
 
-set_option autoImplicit false
 
 universe u
 
@@ -1177,13 +1167,10 @@ theorem _root_.AlgebraicGeometry.OModulePresheaf.iterCech_cols_exact_of_isQuasic
     fun r m => main_pos π N 𝔄 𝔅 isAffineOpen_coverInter hcov ℭ hrefine hN r m⟩
 end S_AlgebraicGeometry_OModulePresheaf_iterCech_cols_exact_of_isQuasicoherent
 end FermatProofs
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_OModulePresheaf_nonempty_HTot_biCech_equiv_prodCover_of_isQuasicoherent
 attribute [-instance] AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instDecidableEqIdx AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintype AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instLinearOrder AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintypeIdx
 attribute [-simp] AlgebraicGeometry.OModulePresheaf.Hom.mk.injEq AlgebraicGeometry.OModulePresheaf.Hom.id_app AlgebraicGeometry.OModulePresheaf.AffHom.appSections_apply AlgebraicGeometry.OModulePresheaf.AffHom.comp_app AlgebraicGeometry.OModulePresheaf.AffSES.mk.sizeOf_spec AlgebraicGeometry.OModulePresheaf.AffHom.kerMap_coe AlgebraicGeometry.OModulePresheaf.AffHom.id_app AlgebraicGeometry.OModulePresheaf.Hom.mk.sizeOf_spec AlgebraicGeometry.OModulePresheaf.Hom.toAffHom_app AlgebraicGeometry.OModulePresheaf.SES.mk.sizeOf_spec AlgebraicGeometry.OModulePresheaf.AffHom.mk.sizeOf_spec AlgebraicGeometry.OModulePresheaf.Hom.comp_app AlgebraicGeometry.OModulePresheaf.SES.mk.injEq AlgebraicGeometry.OModulePresheaf.AffHom.mk.injEq AlgebraicGeometry.OModulePresheaf.Hom.appSections_apply AlgebraicGeometry.OModulePresheaf.AffSES.mk.injEq AlgebraicGeometry.Scheme.OrderedAffineCover.toCoverOf_U AlgebraicGeometry.Scheme.OrderedAffineCoverOf.mk.sizeOf_spec AlgebraicGeometry.Scheme.OrderedAffineCoverOf.mk.injEq AlgebraicGeometry.Scheme.OrderedAffineCover.restrict_U
 
-set_option autoImplicit false
 
 universe u
 
@@ -1229,4 +1216,3 @@ theorem _root_.AlgebraicGeometry.OModulePresheaf.nonempty_HTot_biCech_equiv_prod
     exact ⟨f1.symm.trans (tn.symm.trans f2)⟩
 end S_AlgebraicGeometry_OModulePresheaf_nonempty_HTot_biCech_equiv_prodCover_of_isQuasicoherent
 end FermatProofs
-end

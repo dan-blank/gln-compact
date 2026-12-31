@@ -3,7 +3,6 @@ import ArtinConjecture.AllFieldsProofs.Operators.MeasureTwist.SmoothCharacterShi
 import ArtinConjecture.AllFieldsProofs.Operators.MeasureTwist.TwistedMapValue
 import ArtinConjecture.AllFieldsProofs.Operators.MeasureTwist.DeterminantTwistValue
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 open Matrix Filter Topology Function IsLocalRing

@@ -1,6 +1,5 @@
 import AnabelianGeometry.SectionConjecture.SchemesToFields.Normalisation
 
-set_option autoImplicit false
 
 noncomputable section
 namespace SectionsAndComplements.SchemesToFields

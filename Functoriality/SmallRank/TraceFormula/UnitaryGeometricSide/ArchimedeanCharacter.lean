@@ -4,7 +4,6 @@ import Functoriality.SmallRank.TraceFormula.UnitaryGeometricSide.CoefficientCont
 section
 open scoped TensorProduct
 open Matrix Polynomial NumberField
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryGeometricSide
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {𝔅 : Type} [Ring 𝔅] [Algebra E 𝔅] [StarRing 𝔅]
@@ -39,7 +38,6 @@ end
 end
 section
 open Matrix Polynomial NumberField
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryGeometricSide
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {𝔅 : Type} [Ring 𝔅] [Algebra E 𝔅] [StarRing 𝔅]
@@ -105,7 +103,6 @@ end
 end
 section
 open Matrix Polynomial NumberField
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryGeometricSide
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {𝔅 : Type} [Ring 𝔅] [Algebra E 𝔅] [StarRing 𝔅]

@@ -8,7 +8,6 @@ section
 open NumberField IsDedekindDomain WithZero
 open AdelicSymplecticBasics (Pl)
 open WeilDeligneTheory.F (FinitePlaceCompletion od CompletionUnits PrincipalUnits₅ mem_completionUnits_iff_ord mem_completionUnits_iff_valued completion_valued_eq_exp_neg_ord₂ completion_ord_mul completion_ord_zpow completion_ord_eq_iff)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.DegreeOneReductionModPower
 variable {F : Type} [Field F] [NumberField F] {l : ℕ} {w : Pl F}
@@ -132,7 +131,6 @@ section
 open NumberField IsDedekindDomain WithZero
 open AdelicSymplecticBasics (Pl)
 open WeilDeligneTheory.F (FinitePlaceCompletion od CompletionUnits PrincipalUnits₅ mem_completionUnits_iff_ord mem_completionUnits_iff_valued completion_valued_eq_exp_neg_ord₂ completion_ord_mul completion_ord_zpow completion_ord_eq_iff)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.DegreeOneReductionModPower
 variable {F : Type} [Field F] [NumberField F] {l : ℕ} {w : Pl F}
@@ -253,7 +251,6 @@ open NumberField IsDedekindDomain WithZero
 open AdelicSymplecticBasics (Pl)
 open WeilDeligneTheory.F (FinitePlaceCompletion)
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.DegreeOneReductionModPower
 variable {F : Type} [Field F] [NumberField F] {l : ℕ} {w : Pl F}
@@ -320,7 +317,6 @@ end
 end
 section
 open NumberField AutomorphyLiftingStatement LocalLiftingRing
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.DegreeOneReductionModPower
 variable {l : ℕ} [Fact l.Prime]
@@ -447,7 +443,6 @@ section
 open NumberField IsDedekindDomain WithZero
 open AdelicSymplecticBasics (Pl)
 open WeilDeligneTheory.F (FinitePlaceCompletion PlaceLiesOverAlong₂ Ex PlacesOverHom exT isContinuousExtension_placesOverHom mem_placesOverHom)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.DegreeOneReductionModPower
 section gen
@@ -566,7 +561,6 @@ open NumberField IsDedekindDomain WithZero
 open AdelicSymplecticBasics (Pl)
 open WeilDeligneTheory.F (FinitePlaceCompletion PlaceLiesOverAlong₂ Ex PlacesOverHom exT isContinuousExtension_placesOverHom mem_placesOverHom)
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.DegreeOneReductionModPower
 variable {F : Type} [Field F] [NumberField F] {l : ℕ}
@@ -688,7 +682,6 @@ open AdelicSymplecticBasics (Pl)
 open WeilDeligneTheory.F (FinitePlaceCompletion PlaceLiesOverAlong₂ PlacesOverHom exT mem_placesOverHom od CompletionUnits PrincipalUnits₅ mem_completionUnits_iff_valued completion_ord_eq_iff)
 open QuaternionJacquetLanglands.HeckeCharacterExtension₃ (evJ coe_ideleComponent UnitIdeles₂ mem_unitIdeles_iff₃ isOpen_unitIdeles io continuous_ideleComponent)
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.DegreeOneReductionModPower
 variable {F : Type} [Field F] [NumberField F] {l : ℕ}
@@ -845,7 +838,6 @@ open AdelicSymplecticBasics (Pl)
 open WeilDeligneTheory.F (FinitePlaceCompletion PlacesOverHom mem_placesOverHom od PrincipalUnits₅)
 open QuaternionJacquetLanglands.HeckeCharacterExtension₃ (evJ coe_ideleComponent UnitIdeles₂ mem_unitIdeles_iff₃ io)
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.DegreeOneReductionModPower
 variable {F : Type} [Field F] [NumberField F] {l : ℕ}
@@ -979,7 +971,6 @@ open AdelicSymplecticBasics (Pl)
 open WeilDeligneTheory.F (FinitePlaceCompletion PlacesOverHom mem_placesOverHom completion_ord_eq_iff)
 open QuaternionJacquetLanglands.HeckeCharacterExtension₃ (evJ coe_ideleComponent io)
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.DegreeOneReductionModPower
 variable {l : ℕ} {F : CharactersWithLocalConditions.Fld} [NumberField F]

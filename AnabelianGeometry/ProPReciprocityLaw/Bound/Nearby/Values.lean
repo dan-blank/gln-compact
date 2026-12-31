@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Bound.Nearby.Cover
 import AnabelianGeometry.ProPReciprocityLaw.Bound.Nearby.Family
 import AbelianVarieties.MumfordTate.TateForms.GaloisRepresentations.TorsionTower.GaloisFromTowers
 
-set_option autoImplicit false
 
 open Filter NumberField MumfordTateTateForms.LG MumfordTateTateForms.LG.Raw
 

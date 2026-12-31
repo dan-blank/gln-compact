@@ -13,8 +13,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryTraceFormula
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 attribute [local instance 2000] PadicHodge.instAlgebraPadicIntAinf PadicHodge.instCommRingBdR PadicHodge.instAlgebraBdRpBdR PadicHodge.instAlgebraPadicIntBdR PadicHodge.instAlgebraAinfPBdRp PadicHodge.instIsLocalizationBdRpDeRhamSubmonoidBdR
 noncomputable section
 namespace EichlerShimuraIwahori.BaseChangeSatakeParameters
@@ -88,7 +86,6 @@ end
 section
 open scoped NumberField Classical
 open AutomorphicComparison (Rp GLv)
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori.IwahoriBaseChangeSplitPlace
 open EichlerShimuraIwahori.IwahoriOperatorsJacquetModule EichlerShimuraIwahori.CuspidalSupportIwahoriEigenvector EichlerShimuraIwahori.RefinementMultisetUniqueness

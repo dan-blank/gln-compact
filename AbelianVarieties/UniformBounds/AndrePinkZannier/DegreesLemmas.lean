@@ -1,5 +1,4 @@
 import Mathlib
-set_option autoImplicit false
 namespace AndrePinkZannierTheory.P.DegreeScalingLemmas
 open MvPolynomial
 variable {ι : Type} {P : MvPolynomial ι ℂ} {e : ℕ}

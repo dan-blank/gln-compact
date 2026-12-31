@@ -7,12 +7,10 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Char
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.OverTotalPresheaf
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Schemes.LocalRepresentability
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Schemes.SmoothProperCurveFiniteMap
-section
 namespace FermatProofs.S_Module_Projective_exists_baseChange_quotient_iso_of_squareZero
 
 universe u
 
-set_option autoImplicit false
 set_option maxHeartbeats 9600000
 
 open TensorProduct Polynomial
@@ -149,12 +147,10 @@ theorem solution
       ← IsScalarTower.algebraMap_smul (R⧸I) r (ψ z)]
 end S_Module_Projective_exists_baseChange_quotient_iso_of_squareZero
 end FermatProofs
-end
 section
 
 universe u
 
-set_option autoImplicit false
 
 open TensorProduct
 
@@ -166,12 +162,10 @@ theorem Module.Projective.exists_baseChange_quotient_iso_of_squareZero
       Module.Projective R P' ∧ Module.Finite R P' ∧
       Nonempty (((R ⧸ I) ⊗[R] P') ≃ₗ[R ⧸ I] P) := by p2m_exact_reverting @_root_.FermatProofs.S_Module_Projective_exists_baseChange_quotient_iso_of_squareZero.solution
 end
-section
 namespace FermatProofs.ProjectiveSquareZeroLiftEquiv
 
 universe u
 
-set_option autoImplicit false
 
 open TensorProduct
 
@@ -260,12 +254,10 @@ theorem solution
   exact ⟨LinearEquiv.ofBijective f hbij, fun p => hf' p⟩
 end ProjectiveSquareZeroLiftEquiv
 end FermatProofs
-end
 section
 
 universe u
 
-set_option autoImplicit false
 
 open TensorProduct
 
@@ -277,12 +269,10 @@ theorem Module.Projective.exists_linearEquiv_lift_of_sq_eq_bot
     (e : ((R ⧸ I) ⊗[R] P₁) ≃ₗ[R ⧸ I] ((R ⧸ I) ⊗[R] P₂)) :
     ∃ σ' : P₁ ≃ₗ[R] P₂, ∀ p : P₁, (1 : R ⧸ I) ⊗ₜ[R] σ' p = e ((1 : R ⧸ I) ⊗ₜ[R] p) := by p2m_exact_reverting @_root_.FermatProofs.ProjectiveSquareZeroLiftEquiv.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_TwoAffineOpenCover_exists_ideal_pullback_cover_ringEquiv_quotient_appLE_of_squareZero
 attribute [-instance] AlgebraicGeometry.SmoothOfRelativeDimension.fiberToSpecResidueField AlgebraicGeometry.SmoothOfRelativeDimension.pullback_snd AlgebraicGeometry.SmoothOfRelativeDimension.pullback_fst AlgebraicGeometry.SmoothOfRelativeDimension.smooth_one AlgebraicGeometry.SmoothProperCurve.isIntegral_pullback_Spec_field AlgebraicGeometry.IsProper.fiberToSpecResidueField
 attribute [-simp] AlgebraicGeometry.RelPicard.BaseChange.relSubPicPresheafRestrictIso_hom_app_coe AlgebraicGeometry.RelPicard.BaseChange.relSubPicPresheafRestrictIso_inv_app_coe AlgebraicGeometry.RelPicard.SubPicCondition.onClasses_mk AlgebraicGeometry.RelPicard.relSubPicPresheaf_map_coe AlgebraicGeometry.SmoothProperCurve.sectionBaseChange_coe_snd AlgebraicGeometry.SmoothProperCurve.sectionBaseChange_coe_fst
 
-set_option autoImplicit false
 set_option maxHeartbeats 16000000
 
 noncomputable section
@@ -389,7 +379,6 @@ theorem solution
 end
 end S_AlgebraicGeometry_Scheme_TwoAffineOpenCover_exists_ideal_pullback_cover_ringEquiv_quotient_appLE_of_squareZero
 end FermatProofs
-end
 section
 attribute [-instance] AlgebraicGeometry.SmoothOfRelativeDimension.fiberToSpecResidueField AlgebraicGeometry.SmoothOfRelativeDimension.pullback_snd AlgebraicGeometry.SmoothOfRelativeDimension.pullback_fst AlgebraicGeometry.SmoothOfRelativeDimension.smooth_one AlgebraicGeometry.SmoothProperCurve.isIntegral_pullback_Spec_field AlgebraicGeometry.IsProper.fiberToSpecResidueField
 attribute [-simp] AlgebraicGeometry.RelPicard.BaseChange.relSubPicPresheafRestrictIso_hom_app_coe AlgebraicGeometry.RelPicard.BaseChange.relSubPicPresheafRestrictIso_inv_app_coe AlgebraicGeometry.RelPicard.SubPicCondition.onClasses_mk AlgebraicGeometry.RelPicard.relSubPicPresheaf_map_coe AlgebraicGeometry.SmoothProperCurve.sectionBaseChange_coe_snd AlgebraicGeometry.SmoothProperCurve.sectionBaseChange_coe_fst
@@ -398,8 +387,6 @@ universe u
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TensorProduct
 
-set_option autoImplicit false
-set_option maxHeartbeats 4000000
 
 theorem AlgebraicGeometry.Scheme.TwoAffineOpenCover.exists_ideal_pullback_cover_ringEquiv_quotient_appLE_of_squareZero
     {R : Type u} [CommRing R] {X : Scheme.{u}} (𝒱 : X.TwoAffineOpenCover) (c : X ⟶ Spec (.of R))
@@ -432,14 +419,12 @@ theorem AlgebraicGeometry.Scheme.TwoAffineOpenCover.exists_ideal_pullback_cover_
             (Scheme.TwoAffineOpenCover.baseChangeSnd_preimage_inf 𝒱 c
               (RelPicard.LocallyOfFinitePresentation₂.stageHom R (IsScalarTower.toAlgHom R B (B ⧸ I)))).ge).hom a) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_Scheme_TwoAffineOpenCover_exists_ideal_pullback_cover_ringEquiv_quotient_appLE_of_squareZero.solution
 end
-section
 namespace FermatProofs.OverlapQuotientBaseChangeEquiv
 
 universe u
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.RelPicard NeronModelInfra TensorProduct
 
-set_option autoImplicit false
 set_option maxHeartbeats 16000000
 
 noncomputable section
@@ -690,14 +675,12 @@ theorem solution
 end
 end OverlapQuotientBaseChangeEquiv
 end FermatProofs
-end
 section
 
 universe u
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.RelPicard NeronModelInfra TensorProduct
 
-set_option autoImplicit false
 
 theorem AlgebraicGeometry.Scheme.TwoAffineOpenCover.exists_linearEquiv_overlap_quotient_baseChange_of_lift
     {R : Type u} [CommRing R] {C : Scheme.{u}} (c : C ⟶ Spec (CommRingCat.of R))
@@ -740,7 +723,6 @@ theorem AlgebraicGeometry.Scheme.TwoAffineOpenCover.exists_linearEquiv_overlap_q
         (∀ p : P1', iso01₁ ((1 : A01B ⧸ J01) ⊗ₜ[A01B] ((1 : A01B) ⊗ₜ[A1B] p)) =
               (𝒱BI.sectionsOf cBI M).r1 (iso1 ((1 : A1B ⧸ J1) ⊗ₜ[A1B] p))) := by p2m_exact_reverting @_root_.FermatProofs.OverlapQuotientBaseChangeEquiv.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_TwoAffineOpenCover_nonempty_iso_pullback_baseChangeSnd_of_sectionsOf_lift_appLE_of_overlap_iso
 attribute [-instance] AlgebraicGeometry.SmoothOfRelativeDimension.fiberToSpecResidueField AlgebraicGeometry.SmoothOfRelativeDimension.pullback_snd AlgebraicGeometry.SmoothOfRelativeDimension.pullback_fst AlgebraicGeometry.SmoothOfRelativeDimension.smooth_one AlgebraicGeometry.SmoothProperCurve.isIntegral_pullback_Spec_field AlgebraicGeometry.IsProper.fiberToSpecResidueField
 attribute [-simp] AlgebraicGeometry.tilde.functorCompPullbackSpecIso_app AlgebraicGeometry.RelPicard.BaseChange.relSubPicPresheafRestrictIso_hom_app_coe AlgebraicGeometry.RelPicard.BaseChange.relSubPicPresheafRestrictIso_inv_app_coe AlgebraicGeometry.RelPicard.SubPicCondition.onClasses_mk AlgebraicGeometry.RelPicard.relSubPicPresheaf_map_coe AlgebraicGeometry.SmoothProperCurve.sectionBaseChange_coe_snd AlgebraicGeometry.SmoothProperCurve.sectionBaseChange_coe_fst
@@ -749,7 +731,6 @@ universe u
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.RelPicard NeronModelInfra TensorProduct
 
-set_option autoImplicit false
 set_option maxHeartbeats 16000000
 
 noncomputable section
@@ -1062,7 +1043,6 @@ theorem solution
 end
 end S_AlgebraicGeometry_Scheme_TwoAffineOpenCover_nonempty_iso_pullback_baseChangeSnd_of_sectionsOf_lift_appLE_of_overlap_iso
 end FermatProofs
-end
 section
 attribute [-instance] AlgebraicGeometry.SmoothOfRelativeDimension.fiberToSpecResidueField AlgebraicGeometry.SmoothOfRelativeDimension.pullback_snd AlgebraicGeometry.SmoothOfRelativeDimension.pullback_fst AlgebraicGeometry.SmoothOfRelativeDimension.smooth_one AlgebraicGeometry.SmoothProperCurve.isIntegral_pullback_Spec_field AlgebraicGeometry.IsProper.fiberToSpecResidueField
 attribute [-simp] AlgebraicGeometry.tilde.functorCompPullbackSpecIso_app AlgebraicGeometry.RelPicard.BaseChange.relSubPicPresheafRestrictIso_hom_app_coe AlgebraicGeometry.RelPicard.BaseChange.relSubPicPresheafRestrictIso_inv_app_coe AlgebraicGeometry.RelPicard.SubPicCondition.onClasses_mk AlgebraicGeometry.RelPicard.relSubPicPresheaf_map_coe AlgebraicGeometry.SmoothProperCurve.sectionBaseChange_coe_snd AlgebraicGeometry.SmoothProperCurve.sectionBaseChange_coe_fst
@@ -1071,7 +1051,6 @@ universe u
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.RelPicard NeronModelInfra TensorProduct
 
-set_option autoImplicit false
 
 theorem AlgebraicGeometry.Scheme.TwoAffineOpenCover.nonempty_iso_pullback_baseChangeSnd_of_sectionsOf_lift_appLE_of_overlap_iso
     {R : Type u} [CommRing R] {C : Scheme.{u}} (c : C ⟶ Spec (CommRingCat.of R))
@@ -1140,12 +1119,10 @@ theorem AlgebraicGeometry.Scheme.TwoAffineOpenCover.nonempty_iso_pullback_baseCh
         (_ : ∀ m, σ' (e01' ((𝒱B.sectionsOf cB L').r1 m)) = (1 : A01B) ⊗ₜ[A1B] e1' m),
         Nonempty ((Scheme.Modules.pullback (baseChangeSnd c ι)).obj L' ≅ M) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_Scheme_TwoAffineOpenCover_nonempty_iso_pullback_baseChangeSnd_of_sectionsOf_lift_appLE_of_overlap_iso.solution
 end
-section
 namespace FermatProofs.S_Module_Projective_nonempty_linearEquiv_of_baseChange_quotient_of_squareZero
 
 universe u
 
-set_option autoImplicit false
 set_option maxHeartbeats 6400000
 
 open TensorProduct
@@ -1237,12 +1214,10 @@ theorem solution
   exact ⟨LinearEquiv.ofBijective f hf_bij⟩
 end S_Module_Projective_nonempty_linearEquiv_of_baseChange_quotient_of_squareZero
 end FermatProofs
-end
 section
 
 universe u
 
-set_option autoImplicit false
 
 open TensorProduct
 
@@ -1254,14 +1229,12 @@ theorem Module.Projective.nonempty_linearEquiv_of_baseChange_quotient_of_squareZ
     (e : ((R ⧸ I) ⊗[R] P₁) ≃ₗ[R ⧸ I] ((R ⧸ I) ⊗[R] P₂)) :
     Nonempty (P₁ ≃ₗ[R] P₂) := by p2m_exact_reverting @_root_.FermatProofs.S_Module_Projective_nonempty_linearEquiv_of_baseChange_quotient_of_squareZero.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_nonempty_iso_unit_of_pullback_squareZero
 
 universe u
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TensorProduct
 
-set_option autoImplicit false
 set_option maxHeartbeats 32000000
 
 noncomputable section
@@ -1353,7 +1326,6 @@ theorem solution
 end
 end S_AlgebraicGeometry_Scheme_Modules_IsInvertible_nonempty_iso_unit_of_pullback_squareZero
 end FermatProofs
-end
 section
 attribute [-simp] AlgebraicGeometry.tilde.functorCompPullbackSpecIso_app
 
@@ -1361,7 +1333,6 @@ universe u
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
-set_option autoImplicit false
 
 theorem AlgebraicGeometry.Scheme.Modules.IsInvertible.nonempty_iso_unit_of_pullback_squareZero
     {B : Type u} [CommRing B] (I : Ideal B) (hI : I ^ 2 = ⊥)
@@ -1371,7 +1342,6 @@ theorem AlgebraicGeometry.Scheme.Modules.IsInvertible.nonempty_iso_unit_of_pullb
           ≅ SheafOfModules.unit (Spec (CommRingCat.of (B ⧸ I))).ringCatSheaf)) :
     Nonempty (L ≅ SheafOfModules.unit (Spec (CommRingCat.of B)).ringCatSheaf) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_nonempty_iso_unit_of_pullback_squareZero.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_RelPicard_RigidifiedLineBundle_nonempty_iso_unit_pullback_rigSection_of_squareZero_of_pullback_iso
 attribute [-simp] AlgebraicGeometry.tilde.functorCompPullbackSpecIso_app
 
@@ -1379,7 +1349,6 @@ universe u
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.RelPicard NeronModelInfra TensorProduct
 
-set_option autoImplicit false
 set_option maxHeartbeats 24000000
 
 theorem solution
@@ -1422,7 +1391,6 @@ theorem solution
   exact Scheme.Modules.IsInvertible.nonempty_iso_unit_of_pullback_squareZero I hI _ hεL'inv htriv
 end S_AlgebraicGeometry_RelPicard_RigidifiedLineBundle_nonempty_iso_unit_pullback_rigSection_of_squareZero_of_pullback_iso
 end FermatProofs
-end
 section
 attribute [-simp] AlgebraicGeometry.tilde.functorCompPullbackSpecIso_app
 
@@ -1430,7 +1398,6 @@ universe u
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.RelPicard NeronModelInfra TensorProduct
 
-set_option autoImplicit false
 
 theorem AlgebraicGeometry.RelPicard.RigidifiedLineBundle.nonempty_iso_unit_pullback_rigSection_of_squareZero_of_pullback_iso
     {R : Type u} [CommRing R] {C : Scheme.{u}} (c : C ⟶ Spec (CommRingCat.of R))
@@ -1448,14 +1415,12 @@ theorem AlgebraicGeometry.RelPicard.RigidifiedLineBundle.nonempty_iso_unit_pullb
       ((Scheme.Modules.pullback (rigSection c (Spec.map (CommRingCat.ofHom (algebraMap R B))) ε)).obj L'
         ≅ SheafOfModules.unit (Spec (CommRingCat.of B)).ringCatSheaf) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_RelPicard_RigidifiedLineBundle_nonempty_iso_unit_pullback_rigSection_of_squareZero_of_pullback_iso.solution
 end
-section
 namespace FermatProofs.S_Module_finrank_baseChange_eq_of_quotient_squareZero_linearEquiv
 
 universe u
 
 open TensorProduct
 
-set_option autoImplicit false
 set_option maxHeartbeats 8000000
 
 theorem solution
@@ -1540,14 +1505,12 @@ theorem solution
   exact hrk K
 end S_Module_finrank_baseChange_eq_of_quotient_squareZero_linearEquiv
 end FermatProofs
-end
 section
 
 universe u
 
 open TensorProduct
 
-set_option autoImplicit false
 
 theorem Module.finrank_baseChange_eq_of_quotient_squareZero_linearEquiv
     {R : Type u} [CommRing R] (J : Ideal R) (hJ : J ^ 2 = ⊥)
@@ -1559,7 +1522,6 @@ theorem Module.finrank_baseChange_eq_of_quotient_squareZero_linearEquiv
     ((R ⧸ J) ⊗[R] P' ≃ₗ[R ⧸ J] P) →
     ∀ (K : Type u) [Field K] [Algebra R K], Module.finrank K (K ⊗[R] P') = n := by p2m_exact_reverting @_root_.FermatProofs.S_Module_finrank_baseChange_eq_of_quotient_squareZero_linearEquiv.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_RelPicard_RigidifiedLineBundle_exists_of_squareZero_of_twoAffineOpenCover
 attribute [-instance] AlgebraicGeometry.SmoothOfRelativeDimension.fiberToSpecResidueField AlgebraicGeometry.SmoothOfRelativeDimension.pullback_snd AlgebraicGeometry.SmoothOfRelativeDimension.pullback_fst AlgebraicGeometry.SmoothOfRelativeDimension.smooth_one AlgebraicGeometry.SmoothProperCurve.isIntegral_pullback_Spec_field AlgebraicGeometry.IsProper.fiberToSpecResidueField
 attribute [-simp] AlgebraicGeometry.tilde.functorCompPullbackSpecIso_app AlgebraicGeometry.RelPicard.BaseChange.relSubPicPresheafRestrictIso_hom_app_coe AlgebraicGeometry.RelPicard.BaseChange.relSubPicPresheafRestrictIso_inv_app_coe AlgebraicGeometry.RelPicard.SubPicCondition.onClasses_mk AlgebraicGeometry.RelPicard.relSubPicPresheaf_map_coe AlgebraicGeometry.SmoothProperCurve.sectionBaseChange_coe_snd AlgebraicGeometry.SmoothProperCurve.sectionBaseChange_coe_fst
@@ -1568,7 +1530,6 @@ universe u
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.RelPicard NeronModelInfra TensorProduct
 
-set_option autoImplicit false
 set_option maxHeartbeats 19200000
 
 theorem solution
@@ -1716,7 +1677,6 @@ theorem solution
   exact isoL
 end S_AlgebraicGeometry_RelPicard_RigidifiedLineBundle_exists_of_squareZero_of_twoAffineOpenCover
 end FermatProofs
-end
 section
 attribute [-instance] AlgebraicGeometry.SmoothOfRelativeDimension.fiberToSpecResidueField AlgebraicGeometry.SmoothOfRelativeDimension.pullback_snd AlgebraicGeometry.SmoothOfRelativeDimension.pullback_fst AlgebraicGeometry.SmoothOfRelativeDimension.smooth_one AlgebraicGeometry.SmoothProperCurve.isIntegral_pullback_Spec_field AlgebraicGeometry.IsProper.fiberToSpecResidueField
 attribute [-simp] AlgebraicGeometry.tilde.functorCompPullbackSpecIso_app AlgebraicGeometry.RelPicard.LocallyOfFinitePresentation₂.stageHom_val AlgebraicGeometry.RelPicard.BaseChange.relSubPicPresheafRestrictIso_hom_app_coe AlgebraicGeometry.RelPicard.BaseChange.relSubPicPresheafRestrictIso_inv_app_coe AlgebraicGeometry.RelPicard.SubPicCondition.onClasses_mk AlgebraicGeometry.RelPicard.relSubPicPresheaf_map_coe AlgebraicGeometry.SmoothProperCurve.sectionBaseChange_coe_snd AlgebraicGeometry.SmoothProperCurve.sectionBaseChange_coe_fst
@@ -1737,7 +1697,6 @@ theorem AlgebraicGeometry.RelPicard.RigidifiedLineBundle.exists_of_squareZero_of
     ∃ M' : RigidifiedLineBundle c ε (Spec.map (CommRingCat.ofHom (algebraMap R B))),
       Nonempty ((M'.pullbackAlong ι).L ≅ M.L) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_RelPicard_RigidifiedLineBundle_exists_of_squareZero_of_twoAffineOpenCover.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_RelPicard_smooth_of_representsRelSubPic_algEquivZeroCut_of_finiteMapData
 attribute [-instance] AlgebraicGeometry.SmoothOfRelativeDimension.fiberToSpecResidueField AlgebraicGeometry.SmoothOfRelativeDimension.pullback_snd AlgebraicGeometry.SmoothOfRelativeDimension.pullback_fst AlgebraicGeometry.SmoothOfRelativeDimension.smooth_one AlgebraicGeometry.SmoothProperCurve.isIntegral_pullback_Spec_field AlgebraicGeometry.IsProper.fiberToSpecResidueField
 attribute [-simp] AlgebraicGeometry.tilde.functorCompPullbackSpecIso_app AlgebraicGeometry.RelPicard.LocallyOfFinitePresentation₂.stageHom_val AlgebraicGeometry.RelPicard.BaseChange.relSubPicPresheafRestrictIso_hom_app_coe AlgebraicGeometry.RelPicard.BaseChange.relSubPicPresheafRestrictIso_inv_app_coe AlgebraicGeometry.SmoothProperCurve.sectionBaseChange_coe_snd AlgebraicGeometry.SmoothProperCurve.sectionBaseChange_coe_fst
@@ -1746,7 +1705,6 @@ universe u
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.RelPicard NeronModelInfra GoodReductionJacobian AlgebraicGeometry.SmoothProperCurve
 
-set_option autoImplicit false
 set_option maxHeartbeats 6400000
 
 theorem solution
@@ -1983,7 +1941,6 @@ theorem solution
       rw [htria]; rfl
 end S_AlgebraicGeometry_RelPicard_smooth_of_representsRelSubPic_algEquivZeroCut_of_finiteMapData
 end FermatProofs
-end
 section
 attribute [-instance] AlgebraicGeometry.SmoothOfRelativeDimension.fiberToSpecResidueField AlgebraicGeometry.SmoothOfRelativeDimension.pullback_snd AlgebraicGeometry.SmoothOfRelativeDimension.pullback_fst AlgebraicGeometry.SmoothOfRelativeDimension.smooth_one AlgebraicGeometry.SmoothProperCurve.isIntegral_pullback_Spec_field AlgebraicGeometry.IsProper.fiberToSpecResidueField
 attribute [-simp] AlgebraicGeometry.tilde.functorCompPullbackSpecIso_app AlgebraicGeometry.RelPicard.LocallyOfFinitePresentation₂.stageHom_val AlgebraicGeometry.RelPicard.BaseChange.relSubPicPresheafRestrictIso_hom_app_coe AlgebraicGeometry.RelPicard.BaseChange.relSubPicPresheafRestrictIso_inv_app_coe AlgebraicGeometry.SmoothProperCurve.sectionBaseChange_coe_snd AlgebraicGeometry.SmoothProperCurve.sectionBaseChange_coe_fst

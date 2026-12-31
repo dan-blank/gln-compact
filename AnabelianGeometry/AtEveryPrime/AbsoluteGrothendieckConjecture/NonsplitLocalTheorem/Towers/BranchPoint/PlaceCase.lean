@@ -3,12 +3,10 @@ import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.NonsplitLoc
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Towers.BranchPoint.PlaceCaseReduction
 
 
-section
 
 namespace AbsoluteGrothendieck.CrossedProductExtension.W82.LargerGroup₂
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.CrossedProductExtension.L0 AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers AbsoluteGrothendieck.CrossedProductExtension.TowerFormsPoints
   AbsoluteGrothendieck.CrossedProductExtension.TowerFormsPoints.KY AbsoluteGrothendieck.CrossedProductExtension.W82.Ff AbsoluteGrothendieck.CrossedProductExtension.W82.En Filter Topology
-set_option autoImplicit false
 
 noncomputable section
 variable {p : ℕ} [Fact p.Prime]
@@ -117,4 +115,3 @@ end
 
 end AbsoluteGrothendieck.CrossedProductExtension.W82.LargerGroup₂
 
-end

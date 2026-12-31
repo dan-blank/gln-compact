@@ -1,7 +1,6 @@
 import GaussianModel.FormsAsCovers.MainTheorem.NearSheaf.SecondLift.OddLift
 import GaussianModel.FormsAsCovers.MainTheorem.NearSheaf.SecondLift.KoszulExact
 
-set_option linter.unusedSectionVars false
 
 noncomputable section
 

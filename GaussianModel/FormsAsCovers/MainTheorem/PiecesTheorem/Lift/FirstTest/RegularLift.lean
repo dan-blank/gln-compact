@@ -3,7 +3,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.Robustness.Ranks.NearlyRegularMod
 import GaussianModel.FormsAsCovers.MainTheorem.Transport.StabilityConditions.ConeSlicing
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 

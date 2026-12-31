@@ -2,8 +2,6 @@ import ArtinConjecture.AllFields.RigidSpaces.CohenMacaulay
 import ArtinConjecture.SolubleLayers.Algebra.CompleteLocalRings.CompleteNoetherian
 
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.style.haveILetI false
 
 namespace ArtinAllFieldsProofs.RRegular4
 open IsLocalRing RingTheory.Sequence

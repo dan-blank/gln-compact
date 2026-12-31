@@ -1,7 +1,6 @@
 import Results.AllFields.SatoTateIndependence.FrobeniusClasses
 import Results.Clauses.GaloisRepresentations.SatoTateConjugacy.ImageCondition
 
-set_option autoImplicit false
 
 noncomputable section
 

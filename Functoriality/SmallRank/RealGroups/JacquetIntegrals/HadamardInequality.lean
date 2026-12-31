@@ -5,8 +5,6 @@ import Functoriality.SmallRank.RealGroups.LanglandsClassification.SphericalFunct
 import Functoriality.SmallRank.RealGroups.LanglandsClassification.Main
 open Matrix MeasureTheory Finset
 open scoped Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.Jac
 open SymplecticTransfer AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification LocalHarmonicAnalysis.Lr

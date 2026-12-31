@@ -10,7 +10,6 @@ open scoped PowerSeries LaurentSeries
 
 noncomputable section
 
-set_option linter.unusedSectionVars false
 
 attribute [local instance] Abelian.hasFiniteBiproducts
 

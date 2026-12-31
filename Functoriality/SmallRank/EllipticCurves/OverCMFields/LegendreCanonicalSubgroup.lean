@@ -1653,11 +1653,9 @@ end ModularityOverCMFields.CurveReductionLemmas
 
 end
 end
-section
 namespace ModularityOverCMFields
 theorem crit2 (hD : RamanujanSelberg.Dn) : TwoCharactersForceCM :=
   have hQ : CurveReductionLemmas.OddOrderSubgroupQuotient := CurveReductionLemmas.quotLOf CurveReductionLemmas.quotientXDifferenceConstant_holds CurveReductionLemmas.qVal CurveReductionLemmas.qY CurveReductionLemmas.qAdd CurveReductionLemmas.qExt CurveReductionLemmas.qOnto CurveReductionLemmas.qRat
   CurveReductionLemmas.crit2Of hQ CurveReductionLemmas.comp (CurveReductionLemmas.contrOf CurveReductionLemmas.canPoly CurveReductionLemmas.lowCoeff CurveReductionLemmas.hensel CurveReductionLemmas.est CurveReductionLemmas.comp) (CurveReductionLemmas.etale_of_comp_of_oddOrderSubgroupQuotient CurveReductionLemmas.comp hQ) CurveReductionLemmas.decL
     (CurveReductionLemmas.galCOf CurveReductionLemmas.galLeg (CurveReductionLemmas.galLineOf (CurveReductionLemmas.gChar hD) CurveReductionLemmas.gLine CurveReductionLemmas.gLev CurveReductionLemmas.gPlace) CurveReductionLemmas.galEt)
 end ModularityOverCMFields
-end

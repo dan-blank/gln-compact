@@ -3,7 +3,6 @@ import Functoriality.SmallRank.Statements.UnitaryShimuraVariety.ShimuraDatum
 import Functoriality.SmallRank.Lattices.ClassNumberFiniteness.AdelicLatticeFiniteness
 open scoped NumberField TensorProduct Topology Nat
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryShimuraModels.Un
 theorem lim {A : Type} [AddCommGroup A] [TopologicalSpace A] [IsTopologicalAddGroup A] [T2Space A] {Λ : Set A}

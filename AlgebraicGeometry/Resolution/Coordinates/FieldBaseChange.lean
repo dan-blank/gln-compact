@@ -323,7 +323,6 @@ theorem coordinates_lemma25 [AlgebraicGeometry.Smooth p]
 
 end General
 
-section Chosen
 
 theorem isPullback_specMapPullback {k K : Type u} [Field k] [Field K] {X : Scheme.{u}}
     (p : X ⟶ Spec (CommRingCat.of k)) (φ : CommRingCat.of k ⟶ CommRingCat.of K) :
@@ -355,6 +354,5 @@ theorem coordinates_lemma27 {k K : Type u} [Field k] [Field K] {X : Scheme.{u}}
       (E.map fun D => D.comap (pullback.fst p (Spec.map φ))) :=
   coordinates_lemma25 (isPullback_specMapPullback p φ) E hE
 
-end Chosen
 
 end Hironaka

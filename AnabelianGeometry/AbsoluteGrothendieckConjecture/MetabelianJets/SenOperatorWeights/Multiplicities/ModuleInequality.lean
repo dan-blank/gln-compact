@@ -2,7 +2,6 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.MetabelianJets.SenOperat
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.MetabelianJets.SenOperatorWeights.CosetComponents.Restriction
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.MetabelianJets.SenOperatorWeights.Relations.PadicPowers
 
-set_option autoImplicit false
 
 namespace AbsoluteGrothendieck.TM.OpenSubgroupModule.Multiplicities₂
 open AbsoluteGrothendieck.OpenSubgroupModule

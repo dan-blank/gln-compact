@@ -1,16 +1,13 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_HopfAlgebra_bijective_translate_and_map_mem_and_exists_comp_translate_eq
 
-set_option autoImplicit false
 
 open scoped TensorProduct
 
 universe u v w
 
 set_option synthInstance.maxHeartbeats 800000
-set_option linter.unusedSimpArgs false
 
 namespace HopfTranslationBijective
 
@@ -202,10 +199,8 @@ theorem solution
     exact ⟨g, AlgHom.ext fun h => by rw [AlgHom.comp_apply, hT]; exact hg h⟩
 end S_HopfAlgebra_bijective_translate_and_map_mem_and_exists_comp_translate_eq
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open scoped TensorProduct
 

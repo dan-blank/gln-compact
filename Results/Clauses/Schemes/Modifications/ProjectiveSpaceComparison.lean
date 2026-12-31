@@ -2,7 +2,6 @@ import Results.Clauses.Schemes.Modifications.ResolutionStatement
 import Reciprocity.AllWeights.Schemes.Bertini.ProjectiveSpace
 import AlgebraicGeometry.Flattening.Chow.Defs
 
-set_option autoImplicit false
 
 noncomputable section
 

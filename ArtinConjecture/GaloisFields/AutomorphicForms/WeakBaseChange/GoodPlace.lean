@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.AutomorphicForms.WeakBaseChange.FrobeniusPow
 import ArtinConjecture.GaloisFields.AutomorphicForms.WeakBaseChange.PlacesAndDegrees
 import ArtinConjecture.GaloisFields.Families.DatumExtension.UltrafilterReindexing
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 noncomputable section
 open NumberField DworkFamily.St Polynomial
 open LocalCorrespondence (lf)

@@ -5,7 +5,6 @@ section
 
 open ChangeOfWeight
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace ConeKilledByAutomorphism
@@ -13,7 +12,6 @@ variable {S : Type} [CommRing S] (C : NonnegCochainComplex S) (θ β : S) (h : �
   (hW : ∀ j v, θ • v = β ^ h • W j v) (hWd : ∀ j v, W (j + 1) (C.d j v) = C.d j (W j v))
   (hWb : ∀ j v, W j (β • v) = β • W j v)
 include hW hWd hWb
-set_option linter.unusedSectionVars false
 
 theorem inv_d (j : ℕ) (v) : (W (j + 1)).symm (C.d j v) = C.d j ((W j).symm v) := by
   apply (W (j + 1)).injective
@@ -74,7 +72,6 @@ section
 open ChangeOfWeight CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace PointwiseCochainEquiv
@@ -112,7 +109,6 @@ section
 open ChangeOfWeight CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace CosetDecompositionShift
@@ -211,7 +207,6 @@ section
 open ChangeOfWeight CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace InducedLinearOperator
@@ -261,7 +256,6 @@ section
 open ChangeOfWeight CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace InducedAdditiveAutomorphism
@@ -326,7 +320,6 @@ section
 open ChangeOfWeight CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace ConeKillingLevelwise
@@ -372,7 +365,6 @@ section
 open ChangeOfWeight Filter CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace ConeKillingCoefficient
@@ -408,10 +400,8 @@ end ConeKillingCoefficient
 end Classicality
 end
 end
-section
 
 namespace Classicality
 theorem coef_holds : T.Coef := CoefficientClauses.coef_of CochainExactnessCoefficient.c1 CoefficientQuotientIsomorphism.c2 ConeKillingCoefficient.c3 CoefficientCohomologyEquiv.c4
 end Classicality
 
-end

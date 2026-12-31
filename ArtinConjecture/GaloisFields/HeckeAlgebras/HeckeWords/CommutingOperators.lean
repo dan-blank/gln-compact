@@ -4,8 +4,6 @@ import Functoriality.SmallRank.AutomorphicForms.CuspFormVectors.LocalHeckeOperat
 import Functoriality.SmallRank.AutomorphicForms.Temperedness.GlobalConverse
 import ArtinConjecture.GaloisFields.Parts.Part01Key07
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open NumberField
 open scoped Classical
 noncomputable section

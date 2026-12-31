@@ -9,9 +9,6 @@ open LocallySymmetricDeRham (ParabolicData Cusps latticeImage)
 open AutomorphicCohomology (GfN eN KfN gray)
 open ArtinGalois.ArchimedeanStandardDatum (A0 LatticeDatumChoices₃ GiN SymmetricSpaceGL₂ eH)
 open scoped ArtinGalois.ArchimedeanStandardDatum
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace ArtinGaloisProofs.CuspConditionTotallyComplex
 attribute [local instance] ArtinGalois.ArchimedeanStandardDatum.loI

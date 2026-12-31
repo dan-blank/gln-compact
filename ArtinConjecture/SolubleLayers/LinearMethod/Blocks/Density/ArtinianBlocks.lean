@@ -2,7 +2,6 @@ import ArtinConjecture.SolubleLayers.LinearMethod.Blocks.Density.InductionOnPlac
 import ArtinConjecture.SolubleLayers.LinearMethod.Blocks.Density.ArtinianPolynomials
 open Filter Topology Function
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinSoluble.L.Blk.Red
 open Chars
 variable {p : ℕ} [Fact p.Prime] {C A G V X : Type} [Fintype V]

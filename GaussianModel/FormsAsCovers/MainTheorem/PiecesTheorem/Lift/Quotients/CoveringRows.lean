@@ -2,7 +2,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.Lift.Conclusion.Mai
 import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.Matrices.Product.Poles
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 

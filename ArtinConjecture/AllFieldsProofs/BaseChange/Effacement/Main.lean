@@ -6,7 +6,6 @@ import ArtinConjecture.AllFields.EisensteinDivisor.Ladder.Level
 import ArtinConjecture.AllFields.EisensteinDivisor.Ladder.Step
 import ArtinConjecture.AllFields.BaseChange.Main.Defs
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.EffacementAlongTower
 open ArtinAllFields ArtinAllFields.EisensteinLadder ArtinSoluble ArtinAllFields.Gal IsLocalRing ArtinAllFields.EisensteinContinuation₃ TrivSqZeroExt

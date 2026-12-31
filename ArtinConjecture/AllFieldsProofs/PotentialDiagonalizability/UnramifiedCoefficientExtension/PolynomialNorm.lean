@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.PotentialDiagonalizability.UnramifiedCoefficientExtension.RootsOfUnityNorm
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.UnramifiedCyclotomicExtension
 open Polynomial

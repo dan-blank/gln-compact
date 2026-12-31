@@ -1,7 +1,6 @@
 import ZilberPink.Siegel.HeightBound.EquationStatements
 import ZilberPink.Siegel.AuxiliaryFunction.Basic
 
-set_option autoImplicit false
 noncomputable section
 namespace SiegelZilberPink.SiegelHeightBound.I
 open MvPolynomial

@@ -1,6 +1,5 @@
 import Functoriality.Statements.Statements.CompletedLFunctions.RootNumberStatements
 open NumberField
-set_option linter.unusedVariables false
 noncomputable section
 namespace CompletedLFunctionTheory
 open AutomorphicRepComparison (AutomorphicHypotheses AdmissibleModelClauses)

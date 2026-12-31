@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.Index.Large.Fibres
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.TateModule.Specialisation
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Two.Tate

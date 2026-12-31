@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Defs
 import AnabelianGeometry.TeichmullerForms.Rigidity.Profinite
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms

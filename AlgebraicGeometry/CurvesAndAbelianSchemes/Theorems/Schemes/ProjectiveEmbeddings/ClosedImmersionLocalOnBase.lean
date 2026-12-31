@@ -4,10 +4,8 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveEmbe
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjPresentation.BaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjPresentation.TransportIso
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjPresentation.ClosedImmersionOfSpan
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_isLocalization_basicOpen_of_locallyTrivial_of_qcqs
 
-set_option autoImplicit false
 
 universe u
 
@@ -208,7 +206,6 @@ theorem solution
     fun y hy => AlgebraicGeometry.Scheme.Modules.SectLoc.ker_of_isCompact M htriv hU f y hy⟩
 end S_AlgebraicGeometry_Scheme_Modules_isLocalization_basicOpen_of_locallyTrivial_of_qcqs
 end FermatProofs
-end
 section
 
 universe u
@@ -226,11 +223,8 @@ theorem AlgebraicGeometry.Scheme.Modules.isLocalization_basicOpen_of_locallyTriv
         ∧ (∀ y : Γ(M, U), M.presheaf.map (homOfLE (X.basicOpen_le f)).op y = 0 →
             ∃ n : ℕ, (f ^ n : Γ(X, U)) • y = 0)) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_Scheme_Modules_isLocalization_basicOpen_of_locallyTrivial_of_qcqs.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_exists_projPresentation_forall_isPullback_toProj_of_forall_away
 
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
 
 universe u
 
@@ -709,10 +703,8 @@ theorem solution
   AlgebraicGeometry.Scheme.Modules.GlobalPresLocal.main r hr B f f' g hg hf M hM M' e N' 𝔔
 end S_AlgebraicGeometry_Scheme_Modules_exists_projPresentation_forall_isPullback_toProj_of_forall_away
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 open scoped TensorProduct
@@ -737,11 +729,9 @@ theorem AlgebraicGeometry.Scheme.Modules.exists_projPresentation_forall_isPullba
           (𝔔 i).σ j = ∑ l, (((f' i).appLE ⊤ ⊤ le_top).hom
             ((Scheme.ΓSpecIso (CommRingCat.of (B i))).inv.hom (a l))) • 𝔓'.σ l := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_Scheme_Modules_exists_projPresentation_forall_isPullback_toProj_of_forall_away.solution
 end
-section
 
 namespace FermatProofs.S_AlgebraicGeometry_ProjSpace_isClosedImmersion_of_forall_isPullback_map_of_span_eq_top
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 open scoped TensorProduct
@@ -792,10 +782,8 @@ theorem solution
   infer_instance
 end S_AlgebraicGeometry_ProjSpace_isClosedImmersion_of_forall_isPullback_map_of_span_eq_top
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 open scoped TensorProduct
@@ -813,11 +801,9 @@ theorem AlgebraicGeometry.ProjSpace.isClosedImmersion_of_forall_isPullback_map_o
     (h : ∀ i, IsClosedImmersion (t' i)) :
     IsClosedImmersion t := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_ProjSpace_isClosedImmersion_of_forall_isPullback_map_of_span_eq_top.solution
 end
-section
 
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_closedImmersionBySections_of_forall_isPullback_away
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 open scoped TensorProduct
@@ -850,11 +836,9 @@ theorem solution
     (𝔔 i) (𝔓' i) (hspan i) (hQ i)
 end S_AlgebraicGeometry_Scheme_Modules_closedImmersionBySections_of_forall_isPullback_away
 end FermatProofs
-end
 section
 attribute [-simp] AlgebraicGeometry.FramedPolarisedAbelianScheme.mk.sizeOf_spec AlgebraicGeometry.FramedPolarisedAbelianScheme.mk.injEq
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 open scoped TensorProduct

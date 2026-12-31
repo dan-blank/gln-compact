@@ -9,7 +9,6 @@ import Reciprocity.RegularWeight.Statements.LocalGlobalCompatibility.ParametricS
 section
 open scoped NumberField Pointwise
 open CharactersWithLocalConditions AutomorphyLiftingStatement GaloisComparison
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace EmbeddingsAgreeSubfield
@@ -93,7 +92,6 @@ end
 section
 open scoped NumberField Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace RealOnSubfieldConjugation
@@ -173,7 +171,6 @@ end
 section
 open scoped NumberField Pointwise Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField IsDedekindDomain
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace GaloisMovePlaces
@@ -226,7 +223,6 @@ end
 section
 open scoped NumberField Pointwise Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField IsDedekindDomain
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace OtherPlaceOver
@@ -291,7 +287,6 @@ end
 section
 open scoped NumberField Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace SplitPlaceSubfield

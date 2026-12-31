@@ -11,7 +11,6 @@ import Functoriality.SmallRank.PadicGroups.QuasiSplitUnitaryGroups.Topology
 import Functoriality.SmallRank.AutomorphicForms.CuspFormSeparation.BumpPoincareSeries
 section
 open MeasureTheory Filter Topology Set Function
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryConverseTheorem.CosetIntegralVanishing
 variable {H : Type} [Group H] [TopologicalSpace H] [IsTopologicalGroup H] [LocallyCompactSpace H] [T2Space H]
@@ -96,8 +95,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.FundamentalDomainUnfolding
 open SymplecticTransfer UnitaryLift UnitaryWhittaker SymplecticTransfer.AbstractUnfolding
@@ -164,8 +161,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.FundamentalDomainUnfolding
 open SymplecticTransfer UnitaryLift UnitaryWhittaker
@@ -193,8 +188,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.FundamentalDomainUnfolding
 open SymplecticTransfer UnitaryLift
@@ -247,8 +240,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.FundamentalDomainUnfolding
 open SymplecticTransfer UnitaryLift UnitaryWhittaker
@@ -295,8 +286,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.FundamentalDomainUnfolding
 open SymplecticTransfer UnitaryLift UnitaryWhittaker
@@ -408,8 +397,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.CosetIntegralVanishing
 open SymplecticTransfer UnitaryLift UnitaryWhittaker UnitaryWhittaker.Pl

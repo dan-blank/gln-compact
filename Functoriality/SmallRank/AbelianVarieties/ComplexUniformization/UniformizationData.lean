@@ -7,7 +7,6 @@ import Functoriality.SmallRank.AbelianVarieties.AbelianSchemes.IsogenyRelation
 import Functoriality.SmallRank.AbelianVarieties.AbelianSchemes.Rigidity
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.unusedSectionVars false
 open CategoryTheory AlgebraicGeometry NeronModelInfra GoodReductionJacobian NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup
 open scoped Matrix TensorProduct ComplexConjugate
 noncomputable section
@@ -157,7 +156,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.unusedSectionVars false
 open CategoryTheory AlgebraicGeometry NeronModelInfra GoodReductionJacobian NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup
 open scoped Matrix TensorProduct ComplexConjugate
 noncomputable section
@@ -275,7 +273,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.unusedSectionVars false
 open CategoryTheory AlgebraicGeometry NeronModelInfra GoodReductionJacobian NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup
 open scoped Matrix TensorProduct ComplexConjugate
 noncomputable section
@@ -300,7 +297,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.unusedSectionVars false
 open CategoryTheory AlgebraicGeometry NeronModelInfra GoodReductionJacobian NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup
 open scoped Matrix TensorProduct ComplexConjugate
 noncomputable section
@@ -470,7 +466,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.unusedSectionVars false
 open CategoryTheory AlgebraicGeometry NeronModelInfra GoodReductionJacobian NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup
 open scoped Matrix TensorProduct ComplexConjugate
 noncomputable section
@@ -595,7 +590,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.unusedSectionVars false
 open NumberField
 open scoped Matrix TensorProduct ComplexConjugate
 open Matrix MulOpposite
@@ -806,7 +800,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.unusedSectionVars false
 open scoped Matrix TensorProduct
 noncomputable section
 namespace UnitaryShimuraModels.Un
@@ -913,7 +906,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.unusedSectionVars false
 open NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup
 open scoped Matrix TensorProduct
 noncomputable section
@@ -998,7 +990,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.unusedSectionVars false
 open CategoryTheory AlgebraicGeometry NeronModelInfra GoodReductionJacobian NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup
 open scoped Matrix TensorProduct ComplexConjugate
 noncomputable section
@@ -1136,7 +1127,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.unusedSectionVars false
 open CategoryTheory AlgebraicGeometry NeronModelInfra GoodReductionJacobian NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup
 open scoped Matrix TensorProduct ComplexConjugate
 noncomputable section
@@ -1314,7 +1304,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.unusedSectionVars false
 open CategoryTheory AlgebraicGeometry NeronModelInfra GoodReductionJacobian NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup
 open scoped Matrix TensorProduct ComplexConjugate
 noncomputable section
@@ -1438,7 +1427,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.unusedSectionVars false
 open CategoryTheory AlgebraicGeometry NeronModelInfra GoodReductionJacobian NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup
 open scoped Matrix TensorProduct ComplexConjugate
 noncomputable section

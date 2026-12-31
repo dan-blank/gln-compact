@@ -1,7 +1,6 @@
 import ArtinConjecture.SolubleLayers.LinearMethod.PerfectoidPolydiscs.ProfiniteCovers.HochschildSerre
 import ArtinConjecture.SolubleLayers.LinearMethod.PerfectoidPolydiscs.CompactSupportCohomology
 noncomputable section
-set_option linter.unusedSectionVars false
 open Filter Topology Set
 namespace ArtinSoluble.L.BerkovichSpaces.Tr
 open SoftComplexes (meq)

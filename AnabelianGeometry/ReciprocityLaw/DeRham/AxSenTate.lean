@@ -1,6 +1,5 @@
 import AnabelianGeometry.ReciprocityLaw.DeRham.TateCyclotomicTower.AxLemma
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.DeRham

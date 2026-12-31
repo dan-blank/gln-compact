@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.LGroup.PointPushing.Injectivity
 import AnabelianGeometry.TeichmullerForms.LGroup.Zieschang.Main
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.HyperbolicCurveLGroup

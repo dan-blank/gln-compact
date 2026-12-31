@@ -2,7 +2,6 @@ import AnabelianGeometry.SectionConjecture.Jacobians.Defs
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.IdealSheafModule
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CartierDivisors.OfPoint
 
-set_option autoImplicit false
 
 noncomputable section
 namespace SectionsAndComplements.Jac.Picard

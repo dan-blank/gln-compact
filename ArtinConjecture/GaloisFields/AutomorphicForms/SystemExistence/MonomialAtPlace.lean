@@ -1,8 +1,6 @@
 import ArtinConjecture.GaloisFields.AutomorphicForms.SystemExistence.LocalGroupHaar
 import ArtinConjecture.GaloisFields.AutomorphicForms.SystemExistence.ComponentOfProduct
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open NumberField Matrix MeasureTheory Filter Topology IsDedekindDomain
 open scoped Classical
 noncomputable section

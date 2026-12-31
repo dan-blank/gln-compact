@@ -3,7 +3,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.Lift.Matrices.Secti
 import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.Lift.Matrices.Corners
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 

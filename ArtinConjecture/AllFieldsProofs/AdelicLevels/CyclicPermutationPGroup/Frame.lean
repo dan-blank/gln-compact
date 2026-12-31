@@ -3,7 +3,6 @@ import Functoriality.SmallRank.TraceFormula.UnitaryBaseChange.AscentDescent
 import Functoriality.SmallRank.Assembly.TensorProduct.CoreHypotheses
 import ArtinConjecture.AllFieldsProofs.AdelicLevels.CyclicPermutationPGroup.CommonEigenvectors
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.CyclicPermutationEigenvector
 open NumberField IsDedekindDomain

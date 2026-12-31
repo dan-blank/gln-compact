@@ -1459,7 +1459,6 @@ theorem _root_.BreuilKisin.fInd (hW : T.WkR p) (hS : T.BreuilKisinRingAll p) : T
 end
 end BreuilKisin.FreenessAndGeneration
 end
-section
 
 namespace BreuilKisin
 variable (p : ℕ) [Fact p.Prime]
@@ -1470,4 +1469,3 @@ theorem int' : T.Int p := int (rg p) (fn p) (ops p)
 theorem ub' : T.CrystallineUniformBound p := ub (iv' p) (sf' p) (desc' p)
 theorem eg : PadicHodge.EmertonGeeBreuilKisinModules p := mainStatement_of_hypotheses₂ (rg p) (iv' p) (sf' p) wkR (proj wkR) (ops p) (desc' p) (int' p)
 end BreuilKisin
-end

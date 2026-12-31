@@ -6,8 +6,6 @@ import Functoriality.SmallRank.RealGroups.LanglandsClassification.ComplexStandar
 import Functoriality.SmallRank.RealGroups.LanglandsClassification.SL2Algebra
 import Functoriality.SmallRank.RealGroups.ComplexGLnCohomology.TrivialCoefficients
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open scoped NumberField Matrix Topology Classical Kronecker Matrix.Norms.Operator
 open NumberField
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange

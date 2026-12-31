@@ -136,13 +136,11 @@ end GaloisFromLocalComponents
 end RankTwoModularityLifting
 end
 end
-section
 
 namespace RankTwoModularityLifting
 theorem galois_of_localComponents (h2 : T.LocalIsotypicFunctionSpaces) (hg : T.Gen2) : T.GalN := fun _ _ _ _ _ _ _ _ _ h =>
   ⟨h.cont, h.pol, h.inert, GaloisFromLocalComponents.sph h2 h, GaloisFromLocalComponents.ps hg h⟩
 end RankTwoModularityLifting
-end
 section
 
 open scoped Matrix Classical NumberField
@@ -571,7 +569,6 @@ open scoped NumberField Pointwise
 open NumberField IsDedekindDomain CharactersWithLocalConditions AutomorphyLiftingStatement TameTaylorWilesSystems
 open AutomorphicRepresentationsGL (Hecke)
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RankTwoModularityLifting
 namespace FiniteOrderCharacterChoice
@@ -670,7 +667,6 @@ section
 open scoped NumberField Pointwise Classical
 open NumberField IsDedekindDomain CharactersWithLocalConditions AutomorphyLiftingStatement TameTaylorWilesSystems
 open AutomorphicRepresentationsGL (Hecke)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RankTwoModularityLifting
 namespace FiniteOrderCharacterChoice

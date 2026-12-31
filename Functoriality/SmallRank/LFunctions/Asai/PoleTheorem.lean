@@ -12,7 +12,6 @@ import Functoriality.SmallRank.AutomorphicForms.CyclicBaseChange.Statement02
 section
 open NumberField IsDedekindDomain Filter Polynomial
 open scoped Classical ComplexConjugate
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.A.AsaiPoleTheorem
 open AutomorphicRepresentationsGL hiding WBC
@@ -90,7 +89,6 @@ end
 section
 open NumberField IsDedekindDomain Filter Polynomial
 open scoped Classical ComplexConjugate
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace CyclicBaseChange.A
@@ -230,8 +228,6 @@ end
 section
 open NumberField IsDedekindDomain Filter Polynomial
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.A
 open AutomorphicRepresentationsGL hiding WBC IsCusp SCusp blk

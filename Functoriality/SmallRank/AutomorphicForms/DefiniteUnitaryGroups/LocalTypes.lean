@@ -10,7 +10,6 @@ open NumberField Filter
 open AutomorphicComparison (Rp GLv)
 open WeilDeligneTheory (Mat)
 open DefiniteUnitaryGroup (FiniteAdelicUnitaryGroup₄ prG jG Datum act)
-set_option linter.unusedSectionVars false
 
 namespace TameTaylorWilesSystems.GlobalTypeForms
 noncomputable section

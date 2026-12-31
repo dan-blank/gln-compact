@@ -3,7 +3,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Eigenforms.SmoothCase.MapsOfFunction
 import AnabelianGeometry.ProPReciprocityLaw.Eigenforms.SmoothCase.FunctionFieldStatements
 import AnabelianGeometry.ProPGrothendieckConjecture.ProSigmaHomConjecture.Main
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Eigenforms.Smooth
 open AnabelianReciprocityLaw

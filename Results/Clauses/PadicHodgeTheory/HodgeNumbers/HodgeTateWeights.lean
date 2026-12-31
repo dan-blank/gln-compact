@@ -5,7 +5,6 @@ import Results.Clauses.EtaleCohomology.Automorphy.WeilConjectures
 import Results.Clauses.GaloisRepresentations.PureRepresentations.Statement
 import Reciprocity.AllWeights.AutomorphicForms.GaloisConjugates.Main
 
-set_option autoImplicit false
 
 noncomputable section
 

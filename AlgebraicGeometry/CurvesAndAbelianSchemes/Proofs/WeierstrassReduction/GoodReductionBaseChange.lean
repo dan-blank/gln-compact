@@ -8,7 +8,6 @@ import Mathlib.RingTheory.Int.Basic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 namespace FermatProofs.S_WeierstrassCurve_hasGoodReduction_baseChange_of_valuation_lt_one
 
-set_option autoImplicit false
 
 open WeierstrassCurve IsDiscreteValuationRing IsLocalRing IsDedekindDomain.HeightOneSpectrum
 open scoped Pointwise

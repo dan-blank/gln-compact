@@ -2,7 +2,6 @@ import ZilberPink.MumfordTateComplexity.PeriodTheorem.IdealDescent
 import ZilberPink.MumfordTateComplexity.PeriodTheorem.Estimate.Congruences
 import ZilberPink.MumfordTateComplexity.PeriodTheorem.LinearFormsAsTraces
 
-set_option autoImplicit false
 noncomputable section
 namespace SiegelZilberPink.MumfordTateComplexityBound
 open Matrix Complex

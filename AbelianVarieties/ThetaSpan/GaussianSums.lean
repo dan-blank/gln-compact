@@ -1,7 +1,6 @@
 import AbcConjecture.NumberFields.ThetaHeights.EffectiveFaltingsHeight.Levels.Image
 import Mathlib
 
-set_option autoImplicit false
 
 noncomputable section
 namespace ThetaSpanTheory

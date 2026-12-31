@@ -4,7 +4,6 @@ section
 open CategoryTheory groupCohomology
 open ArithmeticGroupCohomology (IsCob IsCoc)
 open ArithmeticGroupCohomology.CocyclesAsFunctions (d_int cm cob_of_pi pi_of_cob map_pi d_hom_iCocycles_eq_zero)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.EquivariantCocycleFamilies
 variable {T Λ G X : Type} [CommRing T] [CommRing Λ] [Group G]
@@ -182,7 +181,6 @@ theorem bij_of_comp (j : ℕ) (hb : ∀ x, Function.Bijective (map (A := coindR 
 end IntegralDuality.CoinducedComponentBijection
 end
 end
-section
 noncomputable section
 namespace IntegralDuality
 theorem piShap : Classicality.FunctionDecompositionStatements.ProductShapiro := by
@@ -190,5 +188,4 @@ theorem piShap : Classicality.FunctionDecompositionStatements.ProductShapiro := 
   exact CoinducedComponentBijection.bij_of_comp hD j fun x => CoinducedInclusionBijective.incl_bij _ _ _ Subtype.val_injective
     (Subgroup.inclusion_injective (hle x)) j (hres x j)
 end IntegralDuality
-end
 end

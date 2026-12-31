@@ -1,7 +1,6 @@
 import AbelianVarieties.UniformBounds.RelativeStatements
 import AbelianVarieties.UniformBounds.AndrePinkZannier.BlockSumThetaConstants
 
-set_option autoImplicit false
 noncomputable section
 namespace AndrePinkZannierTheory.P
 open SiegelZilberPink SiegelEffective SiegelEffective.U MvPolynomial BlockSumThetaConstants

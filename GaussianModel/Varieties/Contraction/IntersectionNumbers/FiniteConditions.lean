@@ -4,7 +4,6 @@ import GaussianModel.Varieties.Jets.Dimension
 import GaussianModel.Varieties.Fibre.FormalJets.SoundSheaves
 import GaussianModel.Varieties.Fibre.Generic.GraphIdealPower
 
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace GaussianVarieties.Contract

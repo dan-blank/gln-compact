@@ -3,7 +3,6 @@ import Mathlib
 namespace AbsoluteGrothendieck.W82.Ff
 open Filter Topology
 noncomputable section
-set_option autoImplicit false
 
 open Classical in
 theorem sum_ite_mem_range_eq {n m : ℕ} {R : Type} [AddCommMonoid R] (ι : Fin m ↪ Fin n) (F : Fin n → R) :

@@ -5,7 +5,6 @@ import ArtinConjecture.AllFieldsProofs.BaseChange.CyclicSteps.Unramified
 import ArtinConjecture.SolubleLayers.SelmerGroups.AuxiliaryPrimes
 import ArtinConjecture.AllFields.GaloisPoints.LargeLevels
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.CyclicStepsUnramified
 open ArtinSoluble ArtinAllFields ArtinAllFields.Gal DiscreteCohomology

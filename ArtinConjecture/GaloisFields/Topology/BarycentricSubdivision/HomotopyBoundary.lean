@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.Statements.FundamentalClass.AlexanderSpanierSubdivision
 import Mathlib
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinGaloisProofs.SubdivisionHomotopyBoundary
 open Classical ArtinGalois.FineTriangulation Finsupp

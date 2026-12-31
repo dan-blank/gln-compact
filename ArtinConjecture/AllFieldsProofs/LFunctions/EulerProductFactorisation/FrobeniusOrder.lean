@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.LFunctions.EulerProductFactorisation.FrobeniusOrderStatement
 import ArtinConjecture.AllFieldsProofs.LFunctions.KatzArtinFormalism.RayClassCompactness
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open NumberField IsDedekindDomain
 open scoped Classical Pointwise

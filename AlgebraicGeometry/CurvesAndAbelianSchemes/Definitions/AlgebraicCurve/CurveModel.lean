@@ -5,7 +5,6 @@ import Mathlib.AlgebraicGeometry.AlgClosed.Basic
 import Mathlib.FieldTheory.RatFunc.Basic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.DivisorClassGroup
 
-set_option autoImplicit false
 
 noncomputable section
 

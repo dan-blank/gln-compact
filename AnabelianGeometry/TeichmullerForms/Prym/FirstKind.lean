@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Prym.NodalTorelli
 import AnabelianGeometry.TeichmullerForms.Moduli.Nodal.Local
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Prym

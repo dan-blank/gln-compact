@@ -1,6 +1,5 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModularCurve.CanonicalDivisor
 
-set_option autoImplicit false
 
 open KaehlerDifferential
 

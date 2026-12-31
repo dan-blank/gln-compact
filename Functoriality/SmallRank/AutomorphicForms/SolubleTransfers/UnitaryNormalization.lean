@@ -12,8 +12,6 @@ import Functoriality.SmallRank.LFunctions.RankinSelbergData.NonvanishingRightOfH
 section
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SolubleTowers.UnitaryNormalization
@@ -72,8 +70,6 @@ end
 section
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SolubleTowers.UnitaryNormalization
@@ -159,8 +155,6 @@ end
 section
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SolubleTowers.UnitaryNormalization
@@ -307,10 +301,7 @@ theorem conjugate_members_finite_descents (I : AutomorphicTensorProduct.In) (W :
 end SolubleTowers.UnitaryNormalization
 end
 end
-section
-set_option linter.unusedVariables false
 namespace SolubleTowers.N
 theorem bCn (I : AutomorphicTensorProduct.In) (W : WsA) (xw : ExactLiftsAreWeakLifts) (hX : ExactTransferSolubleClosure) (hE : WeakTransferSolubleClosure) : BCn := UnitaryNormalization.bCn I W xw hX hE
 theorem baseChange_conjugate_members_finite_descents (I : AutomorphicTensorProduct.In) (W : WsA) (xw : ExactLiftsAreWeakLifts) (hX : ExactTransferSolubleClosure) (hE : WeakTransferSolubleClosure) : GaloisOrbitFiniteDescents := UnitaryNormalization.conjugate_members_finite_descents I W xw hX hE
 end SolubleTowers.N
-end

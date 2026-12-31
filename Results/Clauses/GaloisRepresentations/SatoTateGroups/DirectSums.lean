@@ -3,7 +3,6 @@ import Results.Clauses.GaloisRepresentations.SatoTateGroups.ClassFunctionMeans
 import Results.Clauses.GaloisRepresentations.SatoTateGroups.ArtinSummand
 import Results.Clauses.GaloisRepresentations.SatoTateGroups.ImageClosureProjections
 
-set_option autoImplicit false
 
 noncomputable section
 

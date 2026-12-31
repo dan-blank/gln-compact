@@ -3,9 +3,6 @@ import Functoriality.SmallRank.ModuliSpaces.PELLocalTheory.PlacesAsIdeals
 import Functoriality.SmallRank.AbelianVarieties.AbelianSchemes.IsogenyCriterion
 import Functoriality.SmallRank.ModuliSpaces.HeckeAction.IsogenyLifting
 import Functoriality.SmallRank.Statements.UnitaryShimuraVariety.AbelianSchemes
-section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace SemilinearLangTheorem
@@ -292,10 +289,8 @@ theorem langSemilinearFixedBasis_holds₂ : LangSemilinearFixedBasis₂ := by
   exact SemilinearLangTheorem.lang_aux (p ^ f) hq hσ n V Ψ hn hi
 end MiddleDegreeVanishing
 end
-end
 section
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing.PointsAtPlaceDichotomy
 open _root_.UnitaryShimuraModels _root_.UnitaryShimuraModels.AbS MiddleDegreeVanishing.PlacesAboveResidueChar MiddleDegreeVanishing.OrderActionQuasiInverse MiddleDegreeVanishing.IsogenyDegreeFrobenius
@@ -505,7 +500,6 @@ end
 end
 section
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing.SuperspecialTwist
 open _root_.UnitaryShimuraModels _root_.UnitaryShimuraModels.AbS MiddleDegreeVanishing.PlacesAboveResidueChar MiddleDegreeVanishing.OrderActionQuasiInverse MiddleDegreeVanishing.IsogenyDegreeFrobenius MiddleDegreeVanishing.PointsAtPlaceDichotomy
@@ -678,7 +672,6 @@ end
 end
 section
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing.FrobeniusTwistNeighbour
 open _root_.UnitaryShimuraModels _root_.UnitaryShimuraModels.AbS MiddleDegreeVanishing.PlacesAboveResidueChar MiddleDegreeVanishing.OrderActionQuasiInverse MiddleDegreeVanishing.IsogenyDegreeFrobenius MiddleDegreeVanishing.PointsAtPlaceDichotomy MiddleDegreeVanishing.SuperspecialTwist
@@ -892,9 +885,6 @@ end
 section
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 open scoped TensorProduct
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace MiddleDegreeVanishing.TangentVectorLieBase
 open _root_.UnitaryShimuraModels _root_.UnitaryShimuraModels.AbS _root_.UnitaryShimuraModels.FiniteAlgebraDimension
@@ -1045,9 +1035,6 @@ end
 section
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 open scoped TensorProduct
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace MiddleDegreeVanishing.SemilinearDifferentialSpan
 open _root_.UnitaryShimuraModels _root_.UnitaryShimuraModels.AbS _root_.UnitaryShimuraModels.FiniteAlgebraDimension MiddleDegreeVanishing.PlacesAboveResidueChar MiddleDegreeVanishing.OrderActionQuasiInverse MiddleDegreeVanishing.IsogenyAtPlaceCancellation MiddleDegreeVanishing.DifferentialTangentAction MiddleDegreeVanishing.IsogenyDegreeFrobenius MiddleDegreeVanishing.PointsAtPlaceDichotomy MiddleDegreeVanishing.TangentVectorLieBase
@@ -1275,8 +1262,6 @@ end
 end
 section
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace StableLineStep
@@ -1409,8 +1394,6 @@ end
 end
 section
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace SuperspecialStableLine

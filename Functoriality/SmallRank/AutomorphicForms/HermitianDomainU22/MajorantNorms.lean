@@ -161,8 +161,6 @@ end
 section
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace UniformisedCompactification
 namespace MajorantStandardSequence
@@ -356,8 +354,6 @@ end
 section
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace UniformisedCompactification
 namespace MajorantStandardSequence
@@ -515,8 +511,6 @@ end
 section
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace UniformisedCompactification
 namespace MajorantStandardSequence
@@ -712,8 +706,6 @@ end
 section
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace UniformisedCompactification
 namespace MajorantStandardSequence
@@ -896,8 +888,6 @@ end
 section
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace UniformisedCompactification
 namespace MajorantStandardSequence
@@ -1105,8 +1095,6 @@ end
 section
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace UniformisedCompactification
 namespace MajorantStandardSequence

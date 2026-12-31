@@ -2,7 +2,6 @@ import AnabelianGeometry.ReciprocityLaw.DeRham.Lifting
 import AnabelianGeometry.ReciprocityLaw.DeRham.Sums
 import AnabelianGeometry.ProPReciprocityLaw.Motives.HodgeTateLimit
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Motives
 open AnabelianReciprocityLaw.DeRham

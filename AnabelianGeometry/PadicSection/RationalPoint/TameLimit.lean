@@ -3,7 +3,6 @@ import AnabelianGeometry.PadicSection.RationalPoint.SenLimit
 import AnabelianGeometry.PadicSection.RationalPoint.TameHomology
 import AnabelianGeometry.ProPGrothendieckConjecture.CuspidalExtensions.SurfaceGroups.LiftingFiniteQuotients
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.PadicSection.Point

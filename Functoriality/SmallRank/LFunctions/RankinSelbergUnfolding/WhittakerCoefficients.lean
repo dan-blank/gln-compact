@@ -4,8 +4,6 @@ import Functoriality.SmallRank.AutomorphicForms.FourierExpansion.PartialWhittake
 section
 open NumberField Matrix MeasureTheory Filter Topology
 open scoped ComplexConjugate ENNReal Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.C2
 open SymplecticTransfer WhittakerFunctionals EisensteinContinuation.L SymplecticTransfer.AbstractUnfolding LocalHarmonicAnalysis.StrongMultiplicityOne₂ CellEstimates.MirabolicSeriesAndConstantTerms
@@ -194,8 +192,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology
 open scoped ComplexConjugate ENNReal Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.C2
 open SymplecticTransfer WhittakerFunctionals EisensteinContinuation.L SymplecticTransfer.AbstractUnfolding LocalHarmonicAnalysis.StrongMultiplicityOne₂ CellEstimates.MirabolicSeriesAndConstantTerms
@@ -341,8 +337,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology
 open scoped ComplexConjugate ENNReal Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.C2
 open SymplecticTransfer WhittakerFunctionals EisensteinContinuation.L SymplecticTransfer.AbstractUnfolding LocalHarmonicAnalysis.StrongMultiplicityOne₂ CellEstimates.MirabolicSeriesAndConstantTerms

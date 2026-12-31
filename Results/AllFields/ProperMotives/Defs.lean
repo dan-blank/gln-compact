@@ -1,6 +1,5 @@
 import Mathlib.GroupTheory.OrderOfElement
 
-set_option autoImplicit false
 
 namespace MainClauses.ArithmeticGeometry.Complete
 

@@ -6,7 +6,6 @@ import Functoriality.Statements.AutomorphicForms.IsobaricSums.SmoothKFinite
 section
 open NumberField Matrix Submodule
 open scoped Classical
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AutomorphicRepComparison.V.LeviCentreFiniteness
@@ -195,7 +194,6 @@ end
 section
 open NumberField Matrix Submodule
 open scoped Classical
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AutomorphicRepComparison.V.LeviCentreFiniteness
@@ -336,7 +334,6 @@ end
 section
 open NumberField Matrix Submodule Set Topology
 open scoped Classical
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AutomorphicRepComparison.V

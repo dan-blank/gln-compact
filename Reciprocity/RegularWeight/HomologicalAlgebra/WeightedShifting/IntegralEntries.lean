@@ -36,8 +36,6 @@ open NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open CharactersWithLocalConditions (Fld)
 open AutomorphyLiftingStatement (Ql Ol)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 namespace IntegralEntriesEmbeddingNorm
@@ -142,8 +140,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open CharactersWithLocalConditions (Fld)
 open AutomorphyLiftingStatement (Ql Ol)
 open IwahoriModel (Rank)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 namespace IntegralMatrixHom
@@ -341,7 +337,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedVariables false
 namespace IntegralDuality
 
 theorem weightLatticeExists_holds : WeightedShifting.WeightLatticeStatements.WeightLatticeExists := by
@@ -364,7 +359,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (GLq rationalToAdelicGL₅ localComponentGL)
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace StandardOrderLevelComparison
@@ -445,7 +439,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace WeightAbsoluteValueBounds
@@ -504,7 +497,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 
@@ -559,7 +551,6 @@ section
 open CategoryTheory
 open ArithmeticGroupCohomology (Level IsCoc IsCob headProd Induces Fn)
 open AutomorphicCohomology (coefficientCohomology coefficientModule)
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace InteriorDegreeShiftingAssembly
@@ -606,7 +597,6 @@ end
 end
 section
 open CategoryTheory groupCohomology
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace WeightedDegreeShiftingGeneral
@@ -696,8 +686,6 @@ open UnitaryLift (cP)
 open ArithmeticGroupCohomology (GLa GLq rationalToAdelicGL₅ localComponentGL)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent siegel)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -819,8 +807,6 @@ open ArithmeticGroupCohomology (GLq)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUq rationalToAdelicUnitary₂ unitaryLocalComponent siegel)
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace TensorTopFiltration
@@ -897,8 +883,6 @@ open ArithmeticGroupCohomology (GLq)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUq rationalToAdelicUnitary₂ unitaryLocalComponent siegel)
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace DiagonalMatrixInverse
@@ -965,8 +949,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open IwahoriModel (Rank)
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace DiagonalElementRelations
@@ -1016,8 +998,6 @@ open ArithmeticGroupCohomology (GLq)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUq rationalToAdelicUnitary₂ unitaryLocalComponent siegel)
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace TensorDiagonalAction
@@ -1072,8 +1052,6 @@ open ArithmeticGroupCohomology (GLq)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUq rationalToAdelicUnitary₂ unitaryLocalComponent siegel)
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace TensorPrimePowerVanishing
@@ -1149,8 +1127,6 @@ open ArithmeticGroupCohomology (GLq)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUq rationalToAdelicUnitary₂ unitaryLocalComponent siegel)
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace TensorPreimageExistence
@@ -1217,8 +1193,6 @@ open ArithmeticGroupCohomology (GLq)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUq rationalToAdelicUnitary₂ unitaryLocalComponent siegel)
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace PositiveSignTensor
@@ -1331,8 +1305,6 @@ open ArithmeticGroupCohomology (GLq)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUq rationalToAdelicUnitary₂ unitaryLocalComponent siegel)
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace NegativeSignTensor
@@ -1440,8 +1412,6 @@ end NegativeSignTensor
 end WeightedShifting
 end
 end
-section
-set_option linter.unusedVariables false
 namespace WeightedShifting
 theorem vTens_holds : TensorLatticeExtremeSubAndQuotient := by
   intro _ F _ _ p _ ι k w ΓP hP ΓM π prq dd uI r δ dM τ e a b eqU eqM V hw hp hπ huI hK he hdd hV
@@ -1449,9 +1419,6 @@ theorem vTens_holds : TensorLatticeExtremeSubAndQuotient := by
   exact ⟨fun WM hWM => PositiveSignTensor.plus ι k hP π prq dd uI τ e a b eqU eqM V hp hπ huI he x z hg hxz hV WM hWM,
     fun WM' hWM' => NegativeSignTensor.minus ι k hP π prq dd uI τ e a b eqU eqM V hp hπ huI he x z hg hxz hV WM' hWM'⟩
 end WeightedShifting
-end
-section
-set_option linter.unusedVariables false
 namespace WeightedShifting
 theorem cupInjT_main : CupInjT := cupInjT_of topDegreeLerayHirsch_holds monoPerm_holds determinantCochainIsCocycle_holds₂
 theorem cupInjL_main : CupInjL := cupInjL_of topDegreeLerayHirsch_holds monoPerm_holds determinantCochainIsCocycle_holds₂
@@ -1473,4 +1440,3 @@ theorem hGx_van (hV : ∀ [IwahoriModel.Rank], UnitaryVanishing.Van)  : ∀ n, 0
 theorem interior_of_vanishing (hV : ∀ [IwahoriModel.Rank], UnitaryVanishing.Van)  : ∀ s n, 0 < n → NonPolarizableAndCovers.J.InteriorClassesShiftFamilies s n :=
   interior_of_interiorAllDegreesAnyWeight (interiorAllDegreesAnyWeight_van hV ) NonPolarizableAndCovers.J.standardOrderParahorics_holds
 end WeightedShifting
-end

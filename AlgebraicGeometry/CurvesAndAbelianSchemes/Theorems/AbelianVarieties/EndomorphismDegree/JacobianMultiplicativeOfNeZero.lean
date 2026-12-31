@@ -5,10 +5,8 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.IntegralReduce
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.Homomorphisms.JacobianFiniteOfFiniteKernel
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.QuasiFinite.FiniteFlatSurjective
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.EndomorphismDegree.JacobianMultiplicativeOfFiniteFlat
-section
 namespace FermatProofs.S_Algebra_IsStandardSmoothOfRelativeDimension_exists_etale_aeval
 
-set_option autoImplicit false
 
 open MvPolynomial
 
@@ -78,10 +76,8 @@ theorem solution
   FrobRankC3.main n
 end S_Algebra_IsStandardSmoothOfRelativeDimension_exists_etale_aeval
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u v
 
@@ -91,10 +87,8 @@ theorem Algebra.IsStandardSmoothOfRelativeDimension.exists_etale_aeval
     ∃ x : Fin n → S,
       (MvPolynomial.aeval x : MvPolynomial (Fin n) R →ₐ[R] S).toRingHom.Etale := by p2m_exact_reverting @_root_.FermatProofs.S_Algebra_IsStandardSmoothOfRelativeDimension_exists_etale_aeval.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_not_isDomain_stalk_of_mem_irreducibleComponents_of_ne
 
-set_option autoImplicit false
 
 universe u
 
@@ -127,10 +121,8 @@ theorem solution
   exact hne ((key Z₁ hZ₁ hy₁).trans (key Z₂ hZ₂ hy₂).symm)
 end S_AlgebraicGeometry_not_isDomain_stalk_of_mem_irreducibleComponents_of_ne
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 
@@ -142,10 +134,8 @@ theorem AlgebraicGeometry.not_isDomain_stalk_of_mem_irreducibleComponents_of_ne
     (hne : Z₁ ≠ Z₂) (hy₁ : y ∈ Z₁) (hy₂ : y ∈ Z₂) :
     ¬ IsDomain (Y.presheaf.stalk y) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_not_isDomain_stalk_of_mem_irreducibleComponents_of_ne.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_exists_component_isIntegral_and_stabilizer_of_smoothOfRelativeDimension
 
-set_option autoImplicit false
 
 open CategoryTheory AlgebraicGeometry
 
@@ -286,10 +276,8 @@ theorem solution
 
 end S_AlgebraicGeometry_exists_component_isIntegral_and_stabilizer_of_smoothOfRelativeDimension
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory AlgebraicGeometry
 
@@ -304,12 +292,10 @@ theorem AlgebraicGeometry.exists_component_isIntegral_and_stabilizer_of_smoothOf
       (∀ g : G, g ∈ G₀ ↔ (ρ g).hom ⁻¹ᵁ C₀ = C₀) ∧
       (∀ g : G, (ρ g).hom.base x ∈ C₀ → g ∈ G₀) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_exists_component_isIntegral_and_stabilizer_of_smoothOfRelativeDimension.solution
 end
-section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_endDegree_schemeHomOverComp_eq_mul_of_ne_zero
 attribute [-instance] instTopologicallyFGOfFiniteType
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 
@@ -378,12 +364,10 @@ theorem solution
 
 end S_GoodReductionJacobian_RelativeGroupLaw_endDegree_schemeHomOverComp_eq_mul_of_ne_zero
 end FermatProofs
-end
 section
 attribute [-instance] instTopologicallyFGOfFiniteType
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 

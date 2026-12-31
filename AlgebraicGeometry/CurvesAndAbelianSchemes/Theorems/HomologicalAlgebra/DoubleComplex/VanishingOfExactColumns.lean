@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.DoubleComplex
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_DoubleComplex_subsingleton_HTot_of_forall_subsingleton_colH
 
-set_option autoImplicit false
 
 universe u
 
@@ -179,10 +177,8 @@ theorem solution
   exact DoubleComplex.ColumnAcyclicDoubleComplex.subsingleton_HTot D h n
 end S_DoubleComplex_subsingleton_HTot_of_forall_subsingleton_colH
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

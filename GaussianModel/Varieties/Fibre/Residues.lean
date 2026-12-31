@@ -6,7 +6,6 @@ import GaussianModel.Varieties.WeilCohomology.ClosedFields
 import GaussianModel.Varieties.Fibre.Generic.SpecialCycles
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace GaussianVarieties.Fibre
 open GaussianFoundations GaussianFoundations.Places GaussianFoundations.Laurent GaussianFoundations.Integers Filter Setting Ground Integral Pascal MulOpposite GaussianCohomology RamanujanBound Finset

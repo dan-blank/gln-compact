@@ -120,7 +120,6 @@ end
 section
 open NumberField IsDedekindDomain Filter Topology
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields.HeckeCharacterOnInertia
 open AutomorphicRepresentationsGL AdelicSymplecticBasics WeilDeligneTheory.F LocalCoefficients.BaseChangeRankOne ModularityOverCMFields.EllipticModularityTranslation

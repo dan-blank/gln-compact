@@ -10,9 +10,6 @@ import Reciprocity.RegularWeight.ModuliSpaces.IwahoriModels.BaseSchemes
 import Reciprocity.RegularWeight.ModuliSpaces.PELModuli.InfiniteLevelPoints
 import Functoriality.SmallRank.ModuliSpaces.UnitaryShimuraModels.ValuativeReduction
 section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 open IwahoriModel (Rank)
 variable [Rank]
 noncomputable section
@@ -54,9 +51,6 @@ end
 end
 section
 open CategoryTheory Limits AlgebraicGeometry IsLocalRing
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace UnitaryVanishing
 open IwahoriModel (Rank)
@@ -127,9 +121,6 @@ end
 end
 section
 open CategoryTheory Limits AlgebraicGeometry IsLocalRing
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace UnitaryVanishing
 open IwahoriModel (Rank LocalGL₃)
@@ -294,9 +285,6 @@ end
 end
 section
 open CategoryTheory Limits AlgebraicGeometry IsLocalRing
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryVanishing
 open IwahoriModel (Rank LocalGL₃)

@@ -9,7 +9,6 @@ open AutomorphyLiftingStatement (Ad)
 open AdelicSymplecticBasics (Pl Fv)
 open scoped DefiniteUnitaryGroup
 open DefiniteUnitaryGroup (LocalAlgebraAt Ew)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.DivisionAlgebraPoissonSum.EquidistributionTestFunctions
 theorem lc_ind {X : Type} [TopologicalSpace X] {T : Set X} (h : IsClopen T) :
@@ -117,7 +116,6 @@ open AutomorphyLiftingStatement (Ad)
 open AdelicSymplecticBasics (Pl Fv)
 open scoped DefiniteUnitaryGroup
 open DefiniteUnitaryGroup (LocalAlgebraAt Ew)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.DivisionAlgebraPoissonSum.EquidistributionTestFunctions
 variable {n : ℕ} {E : Type} [Field E] [NumberField E] {ι : Type} [Fintype ι] [DecidableEq ι]
@@ -235,7 +233,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open scoped DefiniteUnitaryGroup
 open DefiniteUnitaryGroup (LocalAlgebraAt Ew)
 open SimpleTraceFormula.DivisionAlgebraPoissonSum.EquidistributionTestFunctions (kp repr_localOfCoords eval_singleAdele_of_ne₂ eval_singleAdele_self)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.DivisionAlgebraPoissonSum.FourierProductFactorisation
 section one

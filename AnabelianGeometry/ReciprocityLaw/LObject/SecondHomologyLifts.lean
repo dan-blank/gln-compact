@@ -1,6 +1,5 @@
 import AnabelianGeometry.ReciprocityLaw.LObject.Statements
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.LObject.SecondHomology
 open Matrix

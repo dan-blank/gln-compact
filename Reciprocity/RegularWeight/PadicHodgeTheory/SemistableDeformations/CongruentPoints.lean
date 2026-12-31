@@ -172,7 +172,6 @@ theorem ptFam : T.PtFam := by
 
 end SemistableCompatibility
 end
-section
 
 namespace SemistableCompatibility
 namespace SemistableLocalTheory
@@ -182,4 +181,3 @@ theorem all (hN : ∀ (p : ℕ) [Fact p.Prime], T.SemistableRepLaws p) : T.Semis
 
 end SemistableLocalTheory
 end SemistableCompatibility
-end

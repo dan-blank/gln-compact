@@ -3,10 +3,8 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Deformations.Tangen
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Algebra.PointDerivations
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SmallExtension.TangentOfPairUnique
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.RelativeTangentPoints.FactorThroughOpen
-section
 namespace FermatProofs.S_AlgebraicGeometry_SmallExtension_exists_isTangentCoordsOfPairAt
 
-set_option autoImplicit false
 
 p2m_open "CategoryTheory CategoryTheory.Limits AlgebraicGeometry TensorProduct IsLocalRing AlgebraicGeometry.SmallExtension AlgebraicGeometry.Scheme.TwoAffineOpenCover GoodReductionJacobian NeronModelInfra"
 
@@ -89,10 +87,8 @@ theorem solution
   exact ⟨_, w₀, hw₀, w₁, (by rw [hw₀a]; exact hw), hw₁, rfl⟩
 end S_AlgebraicGeometry_SmallExtension_exists_isTangentCoordsOfPairAt
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TensorProduct IsLocalRing AlgebraicGeometry.SmallExtension
   Scheme.TwoAffineOpenCover GoodReductionJacobian NeronModelInfra

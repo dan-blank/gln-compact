@@ -4,8 +4,6 @@ import Reciprocity.RegularWeight.HeckeAlgebras.OrdinaryCount.StandardFlag
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Valuations.ValuationExtensions.ResidueFieldAlgebraicallyClosed
 section
 open CategoryTheory AlgebraicGeometry IsLocalRing
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryVanishing
 namespace TorsionBijectiveMaps
@@ -218,8 +216,6 @@ end
 end
 section
 open CategoryTheory AlgebraicGeometry IsLocalRing
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryVanishing
 open IwahoriModel (Rank)

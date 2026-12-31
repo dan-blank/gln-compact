@@ -2,7 +2,6 @@ import Results.Clauses.Motives.CorrespondenceRing.CompositionSteps
 import Results.Clauses.Schemes.ProjectiveSpace.IntegralProducts
 import Functoriality.SmallRank.EtaleCohomology.WeilCohomology.TraceMap
 
-set_option autoImplicit false
 
 noncomputable section
 

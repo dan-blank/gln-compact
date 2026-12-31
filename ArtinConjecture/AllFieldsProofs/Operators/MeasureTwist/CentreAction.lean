@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFields.EveryField.Operators.WittRing
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 open Matrix Filter Topology Function IsLocalRing

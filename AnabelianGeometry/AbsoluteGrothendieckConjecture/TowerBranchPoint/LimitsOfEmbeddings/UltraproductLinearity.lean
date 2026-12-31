@@ -3,7 +3,6 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.TowerBranchPoint.LimitsO
 namespace AbsoluteGrothendieck.W82.Ff
 open Filter Topology
 noncomputable section
-set_option autoImplicit false
 variable {CC : Type} [NormedField CC] (𝒰 : Ultrafilter ℕ)
 
 theorem boundedSequence_coe_sum {m : ℕ} (F : Fin m → ffB (CC := CC) 𝒰) (N : ℕ) :

@@ -5,7 +5,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Bound.Main
 import AnabelianGeometry.ProPReciprocityLaw.Density.Background
 import AnabelianGeometry.ProPReciprocityLaw.Motives.Conclusion
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP
 

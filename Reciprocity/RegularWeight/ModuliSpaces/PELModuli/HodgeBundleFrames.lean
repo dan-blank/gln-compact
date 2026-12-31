@@ -10,7 +10,6 @@ import Reciprocity.RegularWeight.ModuliSpaces.PELModuli.Statement
 import Reciprocity.RegularWeight.AbelianVarieties.LocalTheory.PrimeOrderDichotomy
 import Reciprocity.RegularWeight.AbelianVarieties.LocalTheory.PairingsIsogenyAdjoints
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 noncomputable section
@@ -281,7 +280,6 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 noncomputable section
@@ -344,13 +342,11 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 open scoped TensorProduct
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace IwahoriModel
 open _root_.UnitaryShimuraModels _root_.UnitaryShimuraModels.AbS _root_.UnitaryShimuraModels.Cl
@@ -587,7 +583,6 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
@@ -609,7 +604,6 @@ end IwahoriModel.ModuliPoints.TwistFrobeniusVerschiebung
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
@@ -753,7 +747,6 @@ end IwahoriModel.ModuliPoints.OrdinaryEtalePointCount
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
@@ -826,7 +819,6 @@ end IwahoriModel.ModuliPoints.VerschiebungNilpotence
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
@@ -931,7 +923,6 @@ end IwahoriModel.ModuliPoints.OrdinarityUnderIsogeny
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry

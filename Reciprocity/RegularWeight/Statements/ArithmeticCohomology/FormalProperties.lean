@@ -6,8 +6,6 @@ section
 open CategoryTheory
 open ArithmeticGroupCohomology (funRep Induces IsCoc IsCob headProd)
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 section
@@ -117,8 +115,6 @@ open CategoryTheory
 open ArithmeticGroupCohomology (Level Fn cosetCoef coh)
 open AutomorphicCohomology (coefficientCohomology coefficientModule)
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 section defs
@@ -214,8 +210,6 @@ def ShP : Prop := ∀ (Λ T Γ 𝒢 N : Type) [CommRing Λ] [CommRing T] [Algebr
 end IntegralDuality
 end
 end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality
 def ValuationNoetherianCoherent : Prop := (∀ (Λ : Type) [CommRing Λ] [IsDomain Λ] [ValuationRing Λ], Coh Λ) ∧
@@ -235,9 +229,6 @@ def CohomologySeparatedness : Prop := ∀ (Λ T Γ 𝒢 N Y : Type) [CommRing Λ
   Kills I (AutomorphicCohomology.coefficientCohomology a ρ ι e)
 end IntegralDuality
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality
 abbrev HqL {Λ A B D : Type} [CommRing Λ] [AddCommGroup A] [Module Λ A] [AddCommGroup B] [Module Λ B] [AddCommGroup D]
@@ -270,5 +261,4 @@ def KerImLocalization : Prop := ∀ (Λ A B D A' B' D' : Type) [CommRing Λ] [Ad
   (∀ (x : B) (hx : g x = 0) (hx' : g' (uB x) = 0), β (Submodule.Quotient.mk ⟨x, hx⟩) = Submodule.Quotient.mk ⟨uB x, hx'⟩) →
   (∀ x, β x = 0 → ∃ s : ℕ, p ^ s • x = 0) ∧ ∀ y, ∃ (s : ℕ) (x : HqL f g), β x = p ^ s • y
 end IntegralDuality
-end
 end

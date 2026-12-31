@@ -5,11 +5,9 @@ import Functoriality.SmallRank.GaloisRepresentations.SolubleArtin.StrongArtin
 namespace AdmissibleClasses.P
 section
 variable [AdmissibleFieldClass] [NumberFieldClassFrame]
-set_option linter.unusedSectionVars false
 open NumberField
 open Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
 noncomputable section
 namespace SO
 open _root_.AutomorphicRepresentationsGL hiding WBC
@@ -31,11 +29,9 @@ end AdmissibleClasses.P.SO
 namespace AdmissibleClasses.P
 section
 variable [AdmissibleFieldClass] [NumberFieldClassFrame]
-set_option linter.unusedSectionVars false
 open NumberField
 open Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
 noncomputable section
 namespace SO
 open _root_.AutomorphicRepresentationsGL hiding WBC
@@ -123,11 +119,9 @@ end AdmissibleClasses.P.SO.SolubleArtinTowers
 namespace AdmissibleClasses.P
 section
 variable [AdmissibleFieldClass] [NumberFieldClassFrame]
-set_option linter.unusedSectionVars false
 open NumberField
 open Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
 noncomputable section
 namespace SO.SolubleArtinTowers
 open _root_.AutomorphicRepresentationsGL hiding WBC
@@ -164,11 +158,9 @@ end AdmissibleClasses.P.SO.CocycleAutomorphy
 namespace AdmissibleClasses.P
 section
 variable [AdmissibleFieldClass] [NumberFieldClassFrame]
-set_option linter.unusedSectionVars false
 open NumberField
 open Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
 noncomputable section
 namespace SO
 open _root_.AutomorphicRepresentationsGL hiding WBC
@@ -249,11 +241,9 @@ end AdmissibleClasses.P.SO
 namespace AdmissibleClasses.P
 section
 variable [AdmissibleFieldClass] [NumberFieldClassFrame]
-set_option linter.unusedSectionVars false
 open NumberField
 open Filter
 open scoped Classical Pointwise Matrix
-set_option linter.unusedVariables false
 noncomputable section
 namespace SO
 open _root_.AutomorphicRepresentationsGL hiding WBC
@@ -322,11 +312,9 @@ end AdmissibleClasses.P.SO.CocycleAutomorphy
 namespace AdmissibleClasses.P
 section
 variable [AdmissibleFieldClass] [NumberFieldClassFrame]
-set_option linter.unusedSectionVars false
 open NumberField
 open Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
 noncomputable section
 namespace SO
 open _root_.AutomorphicRepresentationsGL hiding WBC

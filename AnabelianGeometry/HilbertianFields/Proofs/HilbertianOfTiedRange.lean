@@ -1,5 +1,4 @@
 import AnabelianGeometry.HilbertianFields.GroupStatements
-set_option autoImplicit false
 namespace HilbertianFields.HilbertianProofs
 
 theorem hilbertianOfTiedRange_of_hilbertianOfTied (tie : HilbertianFields.HilbertianOfTied) (iso : HilbertianFields.HilbertianOfRingEquiv) : HilbertianFields.HilbertianOfTiedRange := by

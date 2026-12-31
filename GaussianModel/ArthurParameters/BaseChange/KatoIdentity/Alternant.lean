@@ -3,7 +3,6 @@ import Mathlib.Basic.Complex.Basic
 import Mathlib.LinearAlgebra.Matrix.SchurComplement
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArthurParameters.Change.KatoIdentity
 open Matrix Cartan Finset

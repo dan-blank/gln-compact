@@ -1,6 +1,5 @@
 import AnabelianGeometry.HilbertianFields.AbsoluteValueStatements
 import AnabelianGeometry.HilbertianFields.Proofs.ShiftsAndUltrafilterLimits
-set_option autoImplicit false
 
 open Polynomial Filter Topology HilbertianFields HilbertianFields.HilbertianProofs.LiouvilleBound in
 theorem HilbertianFields.HilbertianProofs.rootlessHilbertianOfLiouvilleBound_of_valuationRings (alg : HilbertianFields.PolynomialRootOfValuationRings) (bdd : HilbertianFields.BoundedElementsValuationSubring) (acl : HilbertianFields.AlgebraicallyClosedInUltrapower) : HilbertianFields.RootlessHilbertianOfLiouvilleBound := by

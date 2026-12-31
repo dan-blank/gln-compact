@@ -9,8 +9,6 @@ import AnabelianGeometry.Foundations.Curves.ConstantExtensionGenus.ValuationPull
 
 noncomputable section
 
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 namespace PadicSections
 namespace G

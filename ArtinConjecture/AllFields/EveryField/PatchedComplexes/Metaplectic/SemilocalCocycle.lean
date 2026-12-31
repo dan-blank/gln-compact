@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.EveryField.PatchedComplexes.Metaplectic.Matrice
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.Metaplectic.SplittingTheorem
 noncomputable section
 open scoped Classical
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.EF.Sh.Meta.MetaplecticWeights
 open Filter Topology Function Matrix
 variable {ι K : Type} [Field K] {q n N : ℕ}

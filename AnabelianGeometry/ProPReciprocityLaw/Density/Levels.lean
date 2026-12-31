@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.Density.Hyperelliptic
 import AnabelianGeometry.ProPReciprocityLaw.Descent.Genus
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Density

@@ -3,7 +3,6 @@ noncomputable section
 open scoped Classical
 namespace ArtinAllFields.EF.Sh.Meta.Tm
 open Function Topology Filter Matrix
-set_option linter.unusedSectionVars false
 variable {q N : ℕ} [NeZero q] {L V : Type} [NormedField L] [IsUltrametricDist L] [NormedAddCommGroup V] [NormedSpace L V] [IsUltrametricDist V]
   {ζ : AddChar (ZMod q) L} {f f' h h' : V → ZMod q} {a b : ZMod q}
 

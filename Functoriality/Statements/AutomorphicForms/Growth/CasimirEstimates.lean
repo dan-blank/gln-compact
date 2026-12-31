@@ -7,7 +7,6 @@ import Functoriality.Statements.AutomorphicForms.ModelComparison.Archimedean
 section
 open Set Filter Topology MeasureTheory
 open scoped InnerProductSpace
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicRepComparison.CasimirEstimates
 section alg
@@ -180,7 +179,6 @@ end
 section
 open NumberField Matrix Filter Topology
 open scoped Classical InnerProductSpace
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AutomorphicRepComparison.CasimirEstimates
@@ -346,7 +344,6 @@ end
 section
 open NumberField Matrix Filter Topology MeasureTheory Set
 open scoped Classical InnerProductSpace ComplexConjugate
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AutomorphicRepComparison.CasimirEstimates
@@ -491,7 +488,6 @@ end
 section
 open NumberField Matrix Filter Topology MeasureTheory Set
 open scoped Classical InnerProductSpace ComplexConjugate
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AutomorphicRepComparison

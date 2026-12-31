@@ -11,7 +11,6 @@ open MeasureTheory Filter Matrix Polynomial
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA RP CP FiniteAdeles₄ ev rationalToAdelicGL₄ scA aI finitePlaceEmbeddingGL jC Cusp)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula
 section defs
@@ -132,7 +131,6 @@ open MeasureTheory Filter Matrix Polynomial
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA RP CP FiniteAdeles₄ ev rationalToAdelicGL₄ scA aI finitePlaceEmbeddingGL jC Cusp)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula
 def AdelicProperAwayFromS : Prop := ∀ (K : Type) [Field K] [NumberField K] (n : ℕ), 0 < n →
@@ -158,7 +156,6 @@ section
 open scoped NumberField Topology
 open Matrix Polynomial
 open AutomorphicRepresentationsGL (GA RP CP FiniteAdeles₄ rationalToAdelicGL₄ scA aI reE coE)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.AdelicGroupAwayFromS
 theorem cont_coeff {R : Type} [CommRing R] [TopologicalSpace R] [IsTopologicalRing R] {n : ℕ} (i : ℕ) :
@@ -181,7 +178,6 @@ section
 open scoped NumberField Topology
 open Matrix Polynomial
 open AutomorphicRepresentationsGL (GA RP CP FiniteAdeles₄ rationalToAdelicGL₄ scA aI reE coE tG)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.AdelicGroupAwayFromS
 variable {K : Type} [Field K] [NumberField K] {n : ℕ}
@@ -229,7 +225,6 @@ section
 open scoped NumberField Topology
 open Matrix Polynomial
 open AutomorphicRepresentationsGL (GA RP CP FiniteAdeles₄ rationalToAdelicGL₄ scA aI reE coE tG)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.AdelicGroupAwayFromS
 variable {K : Type} [Field K] [NumberField K] {n : ℕ}
@@ -280,7 +275,6 @@ end
 section
 open scoped Topology Classical
 open MeasureTheory Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.Arc
 open AutomorphicRepresentationsGL (GA)
@@ -347,8 +341,6 @@ end
 end
 section
 open scoped Topology Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace SimpleTraceFormula.ProperConjugation
 open Subgroup (mem_centralizer_singleton_iff)
@@ -413,7 +405,6 @@ section
 open scoped NumberField Topology
 open Matrix Polynomial
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.AdelicGroupAwayFromS
 variable {F : Type} [Field F] [NumberField F] {v : Pl F} {n : ℕ}
@@ -448,7 +439,6 @@ section
 open scoped NumberField Topology
 open Matrix Polynomial
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.AdelicGroupAwayFromS
 variable {F : Type} [Field F] [NumberField F] {v : Pl F} {n : ℕ}
@@ -497,7 +487,6 @@ section
 open scoped NumberField Topology
 open Matrix Polynomial Filter
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.AdelicGroupAwayFromS
 variable {F : Type} [Field F] [NumberField F] {v : Pl F} {n : ℕ}

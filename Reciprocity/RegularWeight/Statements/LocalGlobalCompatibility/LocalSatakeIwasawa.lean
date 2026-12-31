@@ -3,8 +3,6 @@ open scoped NumberField Matrix Classical
 open NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open ArithmeticGroupCohomology (Level)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 def heckeDoubleCosetTensor (S : Type) [CommRing S] {F : Type} [Field F] [NumberField F] (w : Pl F) (a b i j : ℕ) :

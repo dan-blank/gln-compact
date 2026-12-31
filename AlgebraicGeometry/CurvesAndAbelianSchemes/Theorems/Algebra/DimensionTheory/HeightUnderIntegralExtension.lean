@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_Ideal_height_eq_height_under_of_isIntegrallyClosed_of_isIntegral
 
-set_option autoImplicit false
 
 universe u
 
@@ -62,7 +60,6 @@ theorem solution
   HeightAux.height_eq_height_under P B q
 end S_Ideal_height_eq_height_under_of_isIntegrallyClosed_of_isIntegral
 end FermatProofs
-end
 section
 
 universe u
@@ -72,10 +69,8 @@ theorem Ideal.height_eq_height_under_of_isIntegrallyClosed_of_isIntegral
     [Algebra.IsIntegral P B] (q : Ideal B) [q.IsPrime] :
     q.height = (q.under P).height := by p2m_exact_reverting @_root_.FermatProofs.S_Ideal_height_eq_height_under_of_isIntegrallyClosed_of_isIntegral.solution
 end
-section
 namespace FermatProofs.S_Ideal_height_eq_height_under_of_finiteType_of_isIntegral
 
-set_option autoImplicit false
 
 universe u
 
@@ -103,7 +98,6 @@ theorem solution
       (q.under A), Ideal.under_under]
 end S_Ideal_height_eq_height_under_of_finiteType_of_isIntegral
 end FermatProofs
-end
 section
 
 universe u

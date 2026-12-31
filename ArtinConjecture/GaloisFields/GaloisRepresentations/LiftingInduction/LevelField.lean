@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.Statements.Automorphy.IntermediateStatements
 import ArtinConjecture.GaloisFields.GaloisRepresentations.LiftingInduction.AdjointAction
 import Functoriality.SmallRank.GaloisRepresentations.LocalLiftingRings.UnramifiedQuotient
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open scoped Matrix Classical Pointwise NumberField
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing ArtinGalois.Loc ArtinGalois.Lift ArtinGalois.Newton
 noncomputable section

@@ -4,8 +4,6 @@ import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
 import Mathlib.RingTheory.MvPolynomial.Homogeneous
 import Mathlib.RingTheory.MvPolynomial.Ideal
 
-set_option autoImplicit false
-set_option linter.unusedVariables false
 
 noncomputable section
 

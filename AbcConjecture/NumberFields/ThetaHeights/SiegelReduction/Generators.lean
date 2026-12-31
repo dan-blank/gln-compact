@@ -5,7 +5,6 @@ public import AbcConjecture.NumberFields.ThetaHeights.SiegelReduction.Defs
 public import Mathlib.LinearAlgebra.Matrix.Block
 public import AbelianVarieties.ThetaHeight.SymplecticGenerators
 
-set_option autoImplicit false
 
 @[expose] public section
 

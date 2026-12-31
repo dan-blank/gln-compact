@@ -1222,7 +1222,6 @@ end FramedDeformation.ChartFixedPoints
 
 end
 end
-section
 
 namespace FramedDeformation.UltralimitQuotients
 
@@ -1232,4 +1231,3 @@ theorem fix_holds (hT : FramedDeformation.UltralimitQuotients.TaylorFirstOrderCo
 
 end FramedDeformation.UltralimitQuotients
 
-end

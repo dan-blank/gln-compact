@@ -2,7 +2,6 @@ import AnabelianGeometry.CoveringTowers.Cyclic.BrauerLefschetz
 import AnabelianGeometry.CoveringTowers.Cyclic.Divisor
 import AnabelianGeometry.CoveringTowers.Cyclic.Purity
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower.Cyclic.Data
 

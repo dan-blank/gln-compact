@@ -6,7 +6,6 @@ import Functoriality.SmallRank.AutomorphicForms.BaseChangeGL1.StrongMultiplicity
 import Functoriality.SmallRank.AutomorphicForms.CuspidalBasics.CentralCharacter
 open NumberField Filter Matrix
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace TotallyRealModularity.CentralCharacterSatake
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk

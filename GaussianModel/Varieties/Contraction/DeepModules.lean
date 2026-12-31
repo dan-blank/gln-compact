@@ -2,7 +2,6 @@ import GaussianModel.Varieties.Contraction.ThinValues
 import GaussianModel.Varieties.Contraction.IntersectionNumbers.Pairing
 import GaussianModel.Varieties.Contraction.IntersectionNumbers.GenericValues
 
-set_option linter.unusedSectionVars false
 set_option maxSynthPendingDepth 5
 noncomputable section
 namespace GaussianVarieties.Contract

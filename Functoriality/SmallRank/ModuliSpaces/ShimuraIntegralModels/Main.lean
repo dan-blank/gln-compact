@@ -17,8 +17,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open CharactersWithLocalConditions
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace Crystallinity.ShimuraVarietyDatum
 open UnitaryTraceFormula UnitaryBaseChange AutomorphicRepresentationsGL WeilDeligneTheory UnitarySimilitudeShimura UnitarySimilitudeShimura.HeckePolynomialTransfer in
@@ -81,10 +79,8 @@ theorem crystallineOfSupercuspidalPlace₂ (h : GaloisRepAtSplitPlaces) : Crysta
 end Crystallinity
 end
 end
-section
 namespace Crystallinity
 theorem shVar : ShVarE := shVarE divisionPlaceOverPrime₂ shProj
 theorem ga1 : GaloisRepAtSplitPlaces := galoisRepAtSplitPlaces₃ shVar LocalLanglandsCorrespondence.Top.coh
 theorem crystalline_of_supercuspidal_place : CrystallineOfSupercuspidalPlace := crystallineOfSupercuspidalPlace₂ ga1
 end Crystallinity
-end

@@ -4,7 +4,6 @@ import ArtinConjecture.GaloisFields.LFunctions.LocalConstants.ArtinRestriction
 import ArtinConjecture.GaloisFields.ClassFieldTheory.UnitImage.InertiaFromWeil
 import ArtinConjecture.GaloisFields.AutomorphicForms.ToralBaseChange.CharacterOperations
 set_option autoImplicit false
-set_option linter.all false
 set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 400000
 open NumberField IsDedekindDomain Matrix

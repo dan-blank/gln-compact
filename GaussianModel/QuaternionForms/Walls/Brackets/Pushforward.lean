@@ -3,7 +3,6 @@ import GaussianModel.QuaternionForms.Walls.Brackets.BorelCombinations
 namespace QuaternionForms.Walls
 open Set Filter Topology MeasureTheory Brackets
 open scoped ENNReal
-set_option linter.unusedSectionVars false
 
 variable {X X' : Type} [TopologicalSpace X] [MeasurableSpace X] [BorelSpace X] [T2Space X] {H : Set (X → ℝ≥0∞)} [Boxed H]
   [TopologicalSpace X'] [MeasurableSpace X'] [BorelSpace X'] [T2Space X'] {H' : Set (X' → ℝ≥0∞)} [Boxed H']

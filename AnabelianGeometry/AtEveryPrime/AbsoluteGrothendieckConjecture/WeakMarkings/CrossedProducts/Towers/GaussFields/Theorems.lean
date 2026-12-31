@@ -1,7 +1,6 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.GaussFields.Theorems
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.GaussFields.InertiaRestriction
 
-section
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.W71
 open AbsoluteGrothendieck.WeakMarkings.U.L0
@@ -11,4 +10,3 @@ theorem w71_Ex_atEveryPrime : GaussFieldDataExistenceAtEveryPrime p := Ex.ex_mai
 
 end AbsoluteGrothendieck.WeakMarkings.U.W71
 
-end

@@ -1,6 +1,5 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.MetabelianJets.SenOperatorWeights.Multiplicities.WedgeProduct
 
-set_option autoImplicit false
 
 namespace AbsoluteGrothendieck.TM.OpenSubgroupModule.Multiplicities₂
 open AbsoluteGrothendieck.OpenSubgroupModule

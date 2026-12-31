@@ -2,7 +2,6 @@ import Results.Clauses.EllipticCurves.SatoTate.Statement
 import AutomorphicForms.GeneralLinear.NumberFields.Statements.SatoTate.Statement
 import AutomorphicForms.GeneralLinear.NumberFields.Statements.ClassicalForms.Statement
 
-set_option autoImplicit false
 
 noncomputable section
 

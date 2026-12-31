@@ -3,8 +3,6 @@ import Functoriality.TensorProducts.WhittakerFamilies.TowerClosure
 import Functoriality.SmallRank.Analysis.VerticalStrips.CauchyContinuation
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ENNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace FontaineMazurTheory.Z.F
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr ArchimedeanWhittakerTheory.GodementSections

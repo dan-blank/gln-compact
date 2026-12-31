@@ -1,6 +1,5 @@
 import AnabelianGeometry.ReciprocityLaw.LObjectEntireness.Places
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.LObjectEntireness
 open NumberField

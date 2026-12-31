@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.Schemes.Correspondences.ResidueFieldsFiniteFibres
 import Reciprocity.RegularWeight.EtaleCohomology.UnitaryVanishing.ComplexFibre
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory Limits AlgebraicGeometry IsLocalRing
 open EtaleCohomologyTheory (Sp specMapOfRingHom₂ SmallScheme₂)
 noncomputable section
@@ -55,7 +54,6 @@ end IwahoriModel.CellPreimageFibre
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory Limits AlgebraicGeometry IsLocalRing

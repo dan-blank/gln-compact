@@ -13,8 +13,6 @@ import Functoriality.SmallRank.LFunctions.RankinSelberg.Defs
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical Matrix.Norms.Operator ComplexConjugate ENNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWhittakerTheory
 open AutomorphicRepresentationsGL RankinSelbergTheory
@@ -101,8 +99,6 @@ end
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped Matrix.Norms.Operator
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.HolomorphicParameterIntegrals
 open AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification AutomorphicRepresentationsGL.Loc LocalHarmonicAnalysis.Lr LocalHarmonicAnalysis.Lr.L
@@ -214,8 +210,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical Matrix.Norms.Operator ComplexConjugate ENNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.ArchimedeanHeightBounds
 open AutomorphicRepresentationsGL RankinSelbergTheory
@@ -310,8 +304,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical Matrix.Norms.Operator
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWhittakerTheory
 namespace HolomorphicParameterIntegrals
@@ -478,8 +470,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical Matrix.Norms.Operator
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWhittakerTheory
 namespace HolomorphicParameterIntegrals
@@ -610,8 +600,6 @@ end
 section
 open NumberField MeasureTheory Filter Topology Set
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.ArchimedeanWhittakerEstimates
 open AutomorphicRepresentationsGL RankinSelbergTheory
@@ -682,8 +670,6 @@ end
 section
 open NumberField MeasureTheory Filter Topology Set
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.ArchimedeanWhittakerEstimates
 open AutomorphicRepresentationsGL RankinSelbergTheory
@@ -732,8 +718,6 @@ end
 section
 open NumberField MeasureTheory Filter Topology Set
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.ArchimedeanWhittakerEstimates
 open AutomorphicRepresentationsGL RankinSelbergTheory BaseChangeAndInduction
@@ -821,8 +805,6 @@ end
 section
 open NumberField MeasureTheory Filter Topology Set
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.ArchimedeanWhittakerEstimates
 open AutomorphicRepresentationsGL RankinSelbergTheory BaseChangeAndInduction
@@ -890,8 +872,6 @@ end
 section
 open NumberField MeasureTheory Filter Topology Set
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.ArchimedeanWhittakerEstimates
 open AutomorphicRepresentationsGL RankinSelbergTheory BaseChangeAndInduction
@@ -972,8 +952,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical Matrix.Norms.Operator ComplexConjugate ENNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.ArchimedeanHeightBounds
 open AutomorphicRepresentationsGL RankinSelbergTheory
@@ -1086,8 +1064,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical Matrix.Norms.Operator ComplexConjugate ENNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.ArchimedeanHeightBounds
 open AutomorphicRepresentationsGL RankinSelbergTheory
@@ -1203,8 +1179,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical Matrix.Norms.Operator ComplexConjugate ENNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.ArchimedeanHeightBounds
 open AutomorphicRepresentationsGL RankinSelbergTheory
@@ -1314,8 +1288,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical Matrix.Norms.Operator ComplexConjugate ENNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.ArchimedeanHeightBounds
 open AutomorphicRepresentationsGL RankinSelbergTheory

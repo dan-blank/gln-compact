@@ -3,7 +3,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.Robustness.ExactRegularisation.Co
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 namespace FormsAsCovers.Summit.Robustness.Exact
 open CategoryTheory Finset RamanujanBound RamanujanBound.Axes QuaternionForms
 open scoped ENNReal

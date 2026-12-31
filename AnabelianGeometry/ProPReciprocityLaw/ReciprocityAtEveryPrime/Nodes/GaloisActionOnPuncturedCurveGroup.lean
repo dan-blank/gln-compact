@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.Descent.Germs
 import AnabelianGeometry.ProPReciprocityLaw.ReciprocityAtEveryPrime.Nodes.PuncturedCurvesAndGraphsOfGroups
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Dyadic.Nodes.PuncturedCurve

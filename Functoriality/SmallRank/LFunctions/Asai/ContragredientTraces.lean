@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.GaloisRepresentations.WeilDeligne.PrimitiveTraces
 open scoped Classical Matrix
 open Module Finset
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace CyclicBaseChange.A.SymmSquareLocalExactness

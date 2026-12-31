@@ -1,6 +1,5 @@
 import AnabelianGeometry.CoveringTowers.Traces.Member
 
-set_option autoImplicit false
 
 noncomputable section
 

@@ -24,7 +24,6 @@ theorem fIdx_eq (h : F ≤ K) (w : TotallyRealFieldFinitePlace K) : letI := (inc
     (finitePlaceBelow h w).asIdeal (finitePlaceBelow h w).isPrime (finitePlaceBelow h w).ne_bot]
   exact Nat.log_pow (one_lt_residueCard₁₄ _) _
 
-set_option linter.deprecated false in
 theorem sum_deg (h : F ≤ K) (v) : ∑ w ∈ above h v, deg h w = rk F K := by
   classical
   let _ := (incl h).toAlgebra

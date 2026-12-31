@@ -1,6 +1,5 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.WeierstrassCurve.TorsionIntegral
 
-set_option autoImplicit false
 
 open IsLocalRing
 

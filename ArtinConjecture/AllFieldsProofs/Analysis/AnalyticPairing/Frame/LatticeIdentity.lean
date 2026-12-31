@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.Analysis.AnalyticPairing.LocalFamilyVector
 import ArtinConjecture.AllFieldsProofs.Analysis.AnalyticPairing.Frame.NumeratorOperator
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.AnalyticPairing.Frame
 open ArtinAllFields.EF.An ArtinSoluble ArtinSoluble.L ArtinSoluble.L.Loc

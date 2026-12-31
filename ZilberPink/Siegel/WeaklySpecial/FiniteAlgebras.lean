@@ -9,7 +9,6 @@ import ZilberPink.Siegel.WeaklySpecial.ReducedFormSize
 import ZilberPink.Siegel.WeaklySpecial.BoundedIntegralMatrices
 import ZilberPink.Siegel.WeaklySpecial.ProjectorSize
 
-set_option autoImplicit false
 noncomputable section
 namespace SiegelZilberPink
 open Matrix

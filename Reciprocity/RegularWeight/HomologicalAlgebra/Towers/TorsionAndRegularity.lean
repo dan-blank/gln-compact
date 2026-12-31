@@ -2,7 +2,6 @@ import Reciprocity.RegularWeight.HomologicalAlgebra.Towers.Defs
 section
 
 open ChangeOfWeight Filter
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace ScalarTowerMapTorsion
@@ -175,7 +174,6 @@ end ScalarTowerMapTorsion
 end Classicality
 end
 end
-section
 
 noncomputable section
 namespace Classicality
@@ -246,7 +244,6 @@ theorem wangScale {A : Type} [CommRing A] (z : Ideal A) [hz : z.IsPrime] (N N1 N
 
 end WangSequenceScaling
 end Classicality
-end
 end
 section
 
@@ -409,7 +406,6 @@ section
 open ChangeOfWeight Filter CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace PermutationSumKernel
@@ -501,7 +497,6 @@ section
 open ChangeOfWeight Filter CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace UniformiserDivisibility₂
@@ -614,7 +609,6 @@ end UniformiserDivisibility₂
 end Classicality
 end
 end
-section
 
 noncomputable section
 namespace Classicality
@@ -694,5 +688,4 @@ theorem notTorsGen {T : Type} [CommRing T] (z : Ideal T) [z.IsPrime] (s : T) (M 
 
 end NonTorsionGenerization
 end Classicality
-end
 end

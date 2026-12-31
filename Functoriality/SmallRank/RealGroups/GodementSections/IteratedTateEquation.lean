@@ -3,7 +3,6 @@ import ForMathlib.Compatibility.MemLp
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ENNReal
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.GodementSections.MatrixFourierIwasawa
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr
@@ -26,7 +25,6 @@ end
 section
 open MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ENNReal FourierTransform InnerProductSpace Real
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.GodementSections.MatrixFourierIwasawa
 open LocalHarmonicAnalysis.Lr
@@ -173,8 +171,6 @@ end
 section
 open MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ENNReal FourierTransform InnerProductSpace Real
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.GodementSections.MatrixFourierIwasawa
 open LocalHarmonicAnalysis.Lr
@@ -327,8 +323,6 @@ end
 section
 open MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ENNReal FourierTransform InnerProductSpace Real
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.GodementSections.MatrixFourierIwasawa
 open LocalHarmonicAnalysis.Lr
@@ -449,8 +443,6 @@ end
 section
 open MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ENNReal FourierTransform InnerProductSpace Real
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.GodementSections.MatrixFourierIwasawa
 open LocalHarmonicAnalysis.Lr
@@ -581,8 +573,6 @@ end
 section
 open MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ENNReal FourierTransform InnerProductSpace Real
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.GodementSections.MatrixFourierIwasawa
 open LocalHarmonicAnalysis.Lr
@@ -668,8 +658,6 @@ end
 section
 open MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ENNReal FourierTransform InnerProductSpace Real
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.GodementSections.MatrixFourierIwasawa
 open LocalHarmonicAnalysis.Lr
@@ -810,8 +798,6 @@ end
 section
 open MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ENNReal FourierTransform InnerProductSpace Real
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.GodementSections.MatrixFourierIwasawa
 open LocalHarmonicAnalysis.Lr

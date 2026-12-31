@@ -4,7 +4,6 @@ import ArtinConjecture.AllFields.Complexes.KroneckerClass.Linear
 noncomputable section
 open scoped Classical
 open Function Matrix
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.SphereSpectrum.BrauerQuotient.K
 open Kron
 open ArtinSoluble.Z.K (Af Pl idem cob prism)

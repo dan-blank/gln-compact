@@ -2,7 +2,6 @@ import AnabelianGeometry.ReciprocityLaw.Prym.Words
 import AnabelianGeometry.ReciprocityLaw.Prym.Tails
 import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Part26.Statement
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Prym

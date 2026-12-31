@@ -5,7 +5,6 @@ import ArtinConjecture.AllFieldsProofs.BaseChange.ClosedFibreConnectedness.Close
 import ArtinConjecture.AllFieldsProofs.BaseChange.ClosedFibreConnectedness.TwoEquations
 
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 namespace ArtinAllFieldsProofs.HartshorneTwoEquationConnectedness
 open ArtinSoluble Iwasawa IsLocalRing ArtinAllFields ArtinAllFields.Fld

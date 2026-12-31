@@ -1,7 +1,6 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Notation
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Towers.GaussFields.GaussPointClasses
 
-section
 
 namespace AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers.CP
 open AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.CrossedProductExtension.L0 Topology Filter Pointwise
@@ -117,9 +116,7 @@ theorem galois_exists_open_hom_cusp_eq_cyclotomic_mul (X : Ctx p) (A : Arith X) 
 
 end
 end AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers.CP
-end
 
-section
 
 namespace AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers.CP
 open AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.CrossedProductExtension.L0
@@ -201,9 +198,7 @@ theorem exists_hom_prescribed_cusp_values {c : Fin X.n} {t : X.F} (hy : Cyc y0 =
 
 end
 end AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers.CP
-end
 
-section
 
 namespace AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers.CP
 open AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.CrossedProductExtension.L0 AbsoluteGrothendieck.FreeProPHodgeTateWeights
@@ -294,9 +289,7 @@ theorem exists_weightOneHom_eq_on_cusps (X : Ctx p) (A : Arith X) (V : Subgroup 
 
 end
 end AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers.CP
-end
 
-section
 
 namespace AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers.CP
 open AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.CrossedProductExtension.L0 Topology
@@ -378,9 +371,7 @@ theorem bas_main (p : ℕ) [Fact p.Prime] : BasicStatement p := by
   · rw [Fin.append_right]
 
 end AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers.CP
-end
 
-section
 
 namespace AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers.CP
 open AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.CrossedProductExtension.L0
@@ -409,4 +400,3 @@ theorem open_subgroup_fixes_cusps₂ (p : ℕ) [Fact p.Prime] : Cus_Cut p := by
       exact ⟨⟨l, hl, h1⟩, w, hw, fun k => by rw [← h1, hy', hw']⟩
 
 end AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers.CP
-end

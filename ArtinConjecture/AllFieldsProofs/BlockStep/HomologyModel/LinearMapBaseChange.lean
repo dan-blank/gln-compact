@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.BlockStep.HomologyModel.Defs
 import ArtinConjecture.AllFieldsProofs.BlockStep.HomologyModel.RankFactorisation
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.StageRingChange
 

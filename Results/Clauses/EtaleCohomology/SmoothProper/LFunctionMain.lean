@@ -2,7 +2,6 @@ import Results.Clauses.EtaleCohomology.SmoothProper.Main
 import Results.Clauses.EtaleCohomology.SmoothProper.LFunctionFromSummand
 import Results.Clauses.EtaleCohomology.SmoothProper.GoodReductionMain
 
-set_option autoImplicit false
 
 namespace MainClauses.ArithmeticGeometry.Proper
 

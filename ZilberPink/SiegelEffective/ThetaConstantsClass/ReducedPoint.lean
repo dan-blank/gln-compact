@@ -2,8 +2,6 @@ import ZilberPink.SiegelEffective.IntermediateStatements
 import ZilberPink.SiegelEffective.ThetaConstantsClass.ContractionInverse
 import ZilberPink.SiegelEffective.ThetaConstantsClass.SeparableRelations
 
-set_option autoImplicit false
-set_option linter.deprecated false
 noncomputable section
 namespace SiegelEffective.PfaffianBoxChart
 open SiegelZilberPink Finset Matrix Complex Metric KhovanskiiBound.A

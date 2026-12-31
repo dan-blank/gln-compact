@@ -5,7 +5,6 @@ set_option autoImplicit false
 open NumberField Matrix MeasureTheory Complex
 open scoped Classical ContDiff ComplexOrder
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinGaloisProofs.FiberIntegralSmoothness
 open ArtinGalois.Z ArtinGalois.ConeSegmentHomotopy
 

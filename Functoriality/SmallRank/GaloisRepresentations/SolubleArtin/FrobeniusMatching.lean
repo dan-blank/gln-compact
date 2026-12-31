@@ -6,9 +6,6 @@ import Functoriality.SmallRank.GaloisRepresentations.Automorphy.SolubleDescent
 import Functoriality.SmallRank.GaloisRepresentations.PotentialAutomorphy.CompatibleSystems
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SolubleTowers.FrobeniusMatching

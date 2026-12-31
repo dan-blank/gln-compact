@@ -2,8 +2,6 @@ import Functoriality.SmallRank.RealGroups.ComplexGLnCohomology.CoefficientSystem
 section
 open Matrix Complex MeasureTheory
 open scoped ComplexConjugate ComplexOrder MatrixOrder
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.WeylUnitaryTrick
 variable {K : Type} [Group K] [TopologicalSpace K] [IsTopologicalGroup K] [CompactSpace K] [MeasurableSpace K] [BorelSpace K] {d : ℕ}
@@ -106,9 +104,6 @@ end
 section
 open Matrix Complex Module
 open scoped ComplexConjugate Kronecker
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace AutomorphicCohomology.DualWeightShift
 open UnitaryBaseChange UnitaryBaseChange.Wt
@@ -180,9 +175,6 @@ end
 section
 open Matrix Complex Module
 open scoped ComplexConjugate Kronecker Matrix.Norms.Operator ContDiff
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace AutomorphicCohomology.KroneckerCoefficientDerivative
 open UnitaryBaseChange UnitaryBaseChange.Wt

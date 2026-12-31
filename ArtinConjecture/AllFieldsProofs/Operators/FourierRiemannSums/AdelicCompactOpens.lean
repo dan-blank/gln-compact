@@ -1,7 +1,6 @@
 import Mathlib
 import ArtinConjecture.SolubleLayers.ZetaCocycles.KroneckerCocycle.Adele.Lattice
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open Matrix NumberField IsDedekindDomain Filter Topology Set
 namespace ArtinAllFieldsProofs.AdelicMatrixGridSums

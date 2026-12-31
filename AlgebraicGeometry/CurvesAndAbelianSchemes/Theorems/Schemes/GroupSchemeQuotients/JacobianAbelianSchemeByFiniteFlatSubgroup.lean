@@ -9,10 +9,8 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GroupSchemeQuo
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.RelativeGroupLaw.JacobianImageOfHomomorphism
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.RelativeGroupLaw.JacobianRelativeDimensionOverLocalRing
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Smooth.Reduced
-section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_finiteLocallyFree_equivalenceRelation_action
 
-set_option autoImplicit false
 
 universe u
 
@@ -344,11 +342,8 @@ theorem _root_.GoodReductionJacobian.RelativeGroupLaw.finiteLocallyFree_equivale
     fun T => equivalence L ι hE_one hE_mul hE_inv T, fun x => orbit_subset L ι hAF x⟩
 end S_GoodReductionJacobian_RelativeGroupLaw_finiteLocallyFree_equivalenceRelation_action
 end FermatProofs
-end
-section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_relativeGroupLaw_quotient_of_isColimit
 
-set_option autoImplicit false
 
 universe u
 
@@ -1182,19 +1177,15 @@ theorem _root_.GoodReductionJacobian.RelativeGroupLaw.exists_relativeGroupLaw_qu
     fun t x => ker L ι p w hR hcoeq hcomm hE_inv t x⟩
 end S_GoodReductionJacobian_RelativeGroupLaw_exists_relativeGroupLaw_quotient_of_isColimit
 end FermatProofs
-end
-section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_abelianSchemePropertyBundle_quotient
 attribute [-simp] GoodReductionJacobian.relativeGroupLawOfGrpObj_inv GoodReductionJacobian.relativeGroupLawOfGrpObj_mul GoodReductionJacobian.overHomEquivSchemeHomOver_apply_coe GoodReductionJacobian.relativeGroupLawOfGrpObj_one GoodReductionJacobian.overHomEquivSchemeHomOver_symm_apply_left
 
-set_option autoImplicit false
 
 p2m_open "CategoryTheory CategoryTheory.Limits AlgebraicGeometry FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_abelianSchemePropertyBundle_quotient.AlgebraicGeometry NeronModelInfra GoodReductionJacobian FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_abelianSchemePropertyBundle_quotient.GoodReductionJacobian"
 
 universe u v w
 
 section Descent
-set_option autoImplicit false
 
 open TensorProduct
 
@@ -1308,9 +1299,7 @@ end AlgebraicGeometry
 
 end Descent
 
-section DescentB
 
-set_option autoImplicit false
 
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "HasRingHomProperty.iff_of_isAffine arrowIsoSpecΓOfIsAffine Surjective GeometricallyReduced HasAffineProperty Flat.of_stalkMap IsClosedImmersion.of_isPreimmersion IsProper Scheme.Hom UniversallyClosed.of_comp_of_isSeparated UniversallyClosed IsFinite isAffine_of_isAffineHom IsAffine LocallyOfFiniteType Spec Scheme.Hom.stalkMap_comp Spec.map Scheme Smooth GeometricallyReduced.geometrically_isReduced isReduced_of_isReduced_stalk Scheme.Hom.comp_base HasAffineProperty.iff_of_isAffine Scheme.Hom.comp_appTop Flat.stalkMap Flat isProper_iff IsClosedImmersion IsReduced IsSeparated HasRingHomProperty.iff_of_source_openCover Smooth.of_smooth_fiberToSpecResidueField UniversallyClosed.of_comp_surjective LocallyOfFinitePresentation HasRingHomProperty isReduced_stalk_of_isReduced Scheme.ΓSpecIso"
@@ -1380,7 +1369,6 @@ end Separated
 
 end AlgebraicGeometry
 
-end DescentB
 
 namespace GoodReductionJacobian
 p2m_export "GoodReductionJacobian" "AbelianSchemePropertyBundle RelativeGroupLaw RelativeGroupLaw.fibreStr RelativeGroupLaw.smooth_of_geometricallyReduced_of_locallyOfFiniteType"
@@ -1526,12 +1514,9 @@ theorem _root_.GoodReductionJacobian.RelativeGroupLaw.abelianSchemePropertyBundl
       hasGroupLaw := ⟨LP⟩ }
 end S_GoodReductionJacobian_RelativeGroupLaw_abelianSchemePropertyBundle_quotient
 end FermatProofs
-end
-section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_quotient_abelianSchemePropertyBundle_of_finiteFlat_subgroup
 attribute [-simp] GoodReductionJacobian.RelativeGroupLaw.fibre_inv GoodReductionJacobian.RelativeGroupLaw.fibrePointToBase_coe GoodReductionJacobian.RelativeGroupLaw.fibrePointOfBase_toBase GoodReductionJacobian.RelativeGroupLaw.fibre_mul GoodReductionJacobian.RelativeGroupLaw.fibrePointToBase_ofBase GoodReductionJacobian.RelativeGroupLaw.fibre_one GoodReductionJacobian.RelativeGroupLaw.fibrePointOfBase_coe GoodReductionJacobian.relativeGroupLawOfGrpObj_inv GoodReductionJacobian.relativeGroupLawOfGrpObj_mul GoodReductionJacobian.overHomEquivSchemeHomOver_apply_coe GoodReductionJacobian.relativeGroupLawOfGrpObj_one GoodReductionJacobian.overHomEquivSchemeHomOver_symm_apply_left
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 
@@ -1587,4 +1572,3 @@ theorem _root_.GoodReductionJacobian.RelativeGroupLaw.exists_quotient_abelianSch
   exact ⟨P, g, LP, p, hg, w, hB, hPcomm, hfin, hflat, hlfp, hsurj, hp, hker, hR, ⟨hcoeq⟩⟩
 end S_GoodReductionJacobian_RelativeGroupLaw_exists_quotient_abelianSchemePropertyBundle_of_finiteFlat_subgroup
 end FermatProofs
-end

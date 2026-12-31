@@ -3,7 +3,6 @@ import ArtinConjecture.GaloisFields.GaloisRepresentations.LiftingInduction.Finit
 import ArtinConjecture.SolubleLayers.SelmerGroups.PoitouTate.Pontryagin
 import ArtinConjecture.SolubleLayers.SelmerGroups.Chebotarev.OpenSubgroups
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open CharactersWithLocalConditions AutomorphyLiftingStatement ArtinGalois.Newton
 open scoped Pointwise NumberField
 noncomputable section

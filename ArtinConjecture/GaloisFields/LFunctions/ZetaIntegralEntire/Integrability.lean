@@ -5,7 +5,6 @@ open scoped Classical ComplexOrder ENNReal
 noncomputable section
 namespace ArtinGaloisProofs.ThetaIntegralHolomorphy
 open ArtinGalois.Z ArtinGaloisProofs.StabilizerFiniteness
-set_option linter.unusedSectionVars false
 
 theorem thMeas : ThMeas := by
   intro h1 h2 h3 h4 h5 K _ _ N X D η' η hD h' hη φ hφ P hPol

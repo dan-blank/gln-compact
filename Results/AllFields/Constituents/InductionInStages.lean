@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.PadicGroups.BernsteinZelevinsky.GenericEmbedding
 import Functoriality.Statements.PadicGroups.ParabolicInduction.LanglandsExternalTensorProducts
 
-set_option autoImplicit false
 
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
 open scoped TensorProduct Pointwise NNReal

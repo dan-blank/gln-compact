@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.Comparison.Fontaine.Points
 import AnabelianGeometry.ProPReciprocityLaw.Comparison.Fontaine.Residues
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Comparison.Fontaine

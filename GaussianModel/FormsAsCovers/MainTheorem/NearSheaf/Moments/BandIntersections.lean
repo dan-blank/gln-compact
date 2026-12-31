@@ -32,7 +32,6 @@ theorem IsBell.eighth {r ψ} (h : IsBell r ψ) : IsBell r (ψ · / 8) :=
 variable {P Q : Type} [Divisors P] [Divisors Q] {n N : ℕ} [HasField n] [IsPrincipalIdealRing (𝓞 (Fld n))] [NeZero n] [NeZero N] [IsGauss (Fld n)] {pr : P → Pair n}
   {S s : Finset (Place (Fld n))} {𝔭 : Place (Fld n)} {ψ ψ' : ℝ → ℝ} {σ η r L : ℝ} {V R B D : P → ℝ} {p : P}
 
-set_option linter.unusedSectionVars false
 
 structure IsStrip (pr : P → Pair n) (S : Finset (Place (Fld n))) (ψ : ℝ → ℝ) (σ : ℝ) (V : P → ℝ) : Prop where
   concave : IsConvex (-V)

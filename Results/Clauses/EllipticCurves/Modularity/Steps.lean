@@ -4,7 +4,6 @@ import Results.Clauses.LFunctions.SerreFactors.UnitaryTwist
 import Functoriality.SmallRank.Statements.EllipticCurves.HasseWeil
 import Functoriality.SmallRank.EllipticCurves.TateModule.Defs
 
-set_option autoImplicit false
 
 noncomputable section
 

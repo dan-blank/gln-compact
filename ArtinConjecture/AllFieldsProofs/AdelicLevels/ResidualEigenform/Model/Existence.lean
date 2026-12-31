@@ -4,7 +4,6 @@ import ArtinConjecture.AllFieldsProofs.AdelicLevels.ResidualEigenform.Model.Coef
 import ArtinConjecture.AllFieldsProofs.AdelicLevels.ResidualEigenform.Model.WeakApproximationStatement
 import ArtinConjecture.GaloisFields.RepresentationTheory.WeylModuleLattice.Main
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.ResidualEigenfunction.IntegralHighestWeightModel
 open NumberField

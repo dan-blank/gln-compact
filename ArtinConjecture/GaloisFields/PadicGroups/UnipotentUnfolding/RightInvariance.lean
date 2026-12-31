@@ -5,7 +5,6 @@ open scoped ENNReal NNReal
 noncomputable section
 namespace ArtinGaloisProofs.z6swap
 open SymplecticTransfer AdelicSymplecticBasics WhittakerFunctionals LocalCorrespondence LocalCorrespondence.LF ArtinGaloisProofs.SupercuspidalFixedPlace
-set_option linter.unusedSectionVars false
 variable {x : LocalCorrespondence.LF} {n : ℕ}
 
 theorem wt_real (a : Fin n → ℤ) : (∏ i : Fin n, (x.q : ℝ) ^ (((n : ℤ) - 1 - 2 * i.val) * a i)) =

@@ -7,7 +7,6 @@ import Functoriality.SmallRank.AbelianVarieties.AbelianSchemes.BaseChange
 import Reciprocity.RegularWeight.ModuliSpaces.PELModuli.Main
 import Reciprocity.RegularWeight.EtaleCohomology.UnitaryVanishing.ComplexFibre
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open NumberField Matrix CategoryTheory AlgebraicGeometry Complex
@@ -202,7 +201,6 @@ end IwahoriModel.ComplexFramePoints
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open NumberField Matrix CategoryTheory AlgebraicGeometry Complex PerfectRingCohomology _root_.IwahoriModel.MatrixMoebiusCocycle
@@ -396,7 +394,6 @@ end IwahoriModel.ComplexFramePoints
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open NumberField Matrix CategoryTheory AlgebraicGeometry Complex
@@ -428,7 +425,6 @@ end IwahoriModel.ComplexFramePoints
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open NumberField Matrix CategoryTheory AlgebraicGeometry Complex
@@ -454,7 +450,6 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open NumberField Matrix CategoryTheory AlgebraicGeometry Complex

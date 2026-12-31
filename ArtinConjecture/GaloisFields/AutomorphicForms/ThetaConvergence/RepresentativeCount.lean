@@ -2,8 +2,6 @@ import ArtinConjecture.GaloisFields.AutomorphicForms.ThetaConvergence.Reduction
 import ForMathlib.Compatibility.MemLp
 import ArtinConjecture.GaloisFields.AutomorphicForms.ThetaConvergence.ClassGroupRepresentatives
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open NumberField IsDedekindDomain
 open scoped Classical
 noncomputable section

@@ -5,7 +5,6 @@ open scoped Classical
 namespace ArtinAllFields.EF.An.CofactorAnalyticity
 open ArtinSoluble ArtinSoluble.L ArtinSoluble.L.Loc Filter Topology
 open CritCl (add_le p1 p0 np norm_embedding₂)
-set_option linter.unusedSectionVars false
 variable {p N : ℕ} [P : Fact p.Prime] {K : PField p} [FiniteDimensional ℚ_[p] K] [NeZero N] {r r' : ℝ}
 
 section

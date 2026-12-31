@@ -10,7 +10,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open CharactersWithLocalConditions (Fld Qb)
 open AutomorphyLiftingStatement (conjPlace AdConj)
 open AutomorphicRepresentationsGL (FiniteAdeles₄ Cusp Hecke ev)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands
 section defs
@@ -105,7 +104,6 @@ open AutomorphicComparison (GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphyLiftingStatement (conjPlace AdConj)
 open AutomorphicRepresentationsGL (FiniteAdeles₄)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands
 namespace UnitaryQuadraticExtension
@@ -243,7 +241,6 @@ open AutomorphicComparison (GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphyLiftingStatement (conjPlace AdConj)
 open AutomorphicRepresentationsGL (FiniteAdeles₄)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands
 namespace UnitaryQuadraticExtension

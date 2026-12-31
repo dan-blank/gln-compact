@@ -3,7 +3,6 @@ import Functoriality.SmallRank.PadicGroups.LocalLanglands.GlobalInducedFamily
 import Functoriality.SmallRank.AutomorphicForms.QuadraticBaseChange.SplitPlaces
 section
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalLanglandsCorrespondence.tr
 open WeilDeligneTheory CharactersWithLocalConditions AutomorphyLiftingStatement BaseChangeAndInduction
@@ -109,7 +108,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalLanglandsCorrespondence
 open WeilDeligneTheory BaseChangeAndInduction

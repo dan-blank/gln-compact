@@ -3,7 +3,6 @@ import Functoriality.SmallRank.AutomorphicForms.AdelicDefinitionsGL2.Fundamental
 
 open scoped Classical Topology
 open NumberField IsDedekindDomain LocalCorrespondence ArtinGalois.AutZ
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 400000
 set_option autoImplicit false
 noncomputable section

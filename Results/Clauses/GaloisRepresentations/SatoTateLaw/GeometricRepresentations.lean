@@ -9,7 +9,6 @@ import Reciprocity.FontaineMazur.DeRham.Main
 import Reciprocity.AllWeights.EtaleCohomology.WeightMonodromy.JordanHolder
 import Reciprocity.AllWeights.EtaleCohomology.DelignePurity.IntegerCoefficients
 
-set_option autoImplicit false
 
 noncomputable section
 

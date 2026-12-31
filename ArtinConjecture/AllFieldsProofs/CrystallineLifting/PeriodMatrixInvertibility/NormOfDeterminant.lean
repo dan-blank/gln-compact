@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.CrystallineLifting.CrystallinityFromPeriods.Admissibility
 import Functoriality.SmallRank.PadicHodgeTheory.AinfModules.Spanning
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 set_option warn.classDefReducibility false
 open PadicHodge PadicHodge.W
 noncomputable section

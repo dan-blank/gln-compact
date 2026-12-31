@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.TraceFormula.SliceIntegrand.ArchimedeanFactor
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open Matrix MeasureTheory
 open scoped ContDiff
 noncomputable section

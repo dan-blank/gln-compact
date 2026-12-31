@@ -1,7 +1,6 @@
 import Results.Clauses.Motives.ChowCorrespondences.GradedGaloisDescent
 import Results.Clauses.Motives.HomologicalMotives.ChowStatement
 
-set_option autoImplicit false
 
 namespace MainClauses.ArithmeticGeometry.Chow
 

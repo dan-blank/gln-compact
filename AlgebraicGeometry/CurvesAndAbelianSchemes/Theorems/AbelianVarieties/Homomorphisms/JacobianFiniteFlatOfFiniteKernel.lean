@@ -3,11 +3,9 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.Abeli
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.QuasiFinite.KrullFiniteFibreStalkDimension
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Flatness.KrullMiracleFlatness
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.DimensionTheory.KrullHeightDimensionFormula
-section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_isFinite_and_flat_of_surjective_of_isFinite_pullback_snd
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -125,7 +123,6 @@ theorem isFinite (LX : RelativeGroupLaw K fX) (hX : AbelianSchemePropertyBundle 
 
 end Finite
 
-section RingTheory
 
 private lemma exists_ltSeries_comap_eq_last {R S : Type*} [CommRing R] [CommRing S]
     [Algebra R S] [Algebra.IsIntegral R S] (hinj : Function.Injective (algebraMap R S))
@@ -219,7 +216,6 @@ theorem height_comap_eq (k : Type u) [Field k] {A B : Type*} [CommRing A] [CommR
   have hm' : (m : ℕ∞) ≠ ⊤ := ENat.natCast_ne_top m
   exact WithTop.add_right_cancel hm' (h2.trans h1.symm)
 
-end RingTheory
 
 section StalkDim
 
@@ -367,12 +363,10 @@ theorem solution
 end
 end S_GoodReductionJacobian_RelativeGroupLaw_isFinite_and_flat_of_surjective_of_isFinite_pullback_snd
 end FermatProofs
-end
 section
 attribute [-instance] instTopologicallyFGOfFiniteType
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 

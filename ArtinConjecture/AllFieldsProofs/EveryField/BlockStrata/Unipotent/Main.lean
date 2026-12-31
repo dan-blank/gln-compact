@@ -4,7 +4,6 @@ import ArtinConjecture.AllFieldsProofs.EveryField.BlockStrata.Radical.Main
 import ArtinConjecture.AllFieldsProofs.EveryField.BlockStrata.Unipotent.ParabolicElement
 import ArtinConjecture.AllFieldsProofs.EveryField.BlockStrata.Shapiro
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 namespace ArtinAllFieldsProofs.StrataBlockAnnihilation

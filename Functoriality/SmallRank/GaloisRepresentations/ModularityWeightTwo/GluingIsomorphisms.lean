@@ -9,7 +9,6 @@ open AutomorphicRepresentationsGL (Cusp Hecke UC)
 open PolarisedDeformation (pt Sph HasIwahoriFixedVector UnramifiedWithFrobeniusCharpoly Big Lrg c1)
 open AutomorphicTensorProduct (Isob CF cf satI WBC IsWeakAutomorphicInduction)
 open BaseChangeAndInduction (ipI)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TotallyRealModularity.TwoFieldGluing
 variable {l : ℕ} [Fact l.Prime]

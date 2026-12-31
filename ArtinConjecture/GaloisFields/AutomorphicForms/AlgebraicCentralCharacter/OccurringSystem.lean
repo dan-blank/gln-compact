@@ -7,7 +7,6 @@ set_option maxHeartbeats 800000
 set_option backward.isDefEq.respectTransparency false
 open scoped NumberField Classical Topology
 open NumberField IsDedekindDomain Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinGaloisProofs.SumAlgebraicCentralCharacter
 variable {E : CharactersWithLocalConditions.Fld} [NumberField E]

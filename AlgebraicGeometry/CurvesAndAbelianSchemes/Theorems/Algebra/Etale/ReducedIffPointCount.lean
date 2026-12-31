@@ -1,6 +1,5 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgHom_natCard_eq_finrank_of_isReduced_of_isAlgClosed
 
 namespace B9
@@ -77,15 +76,10 @@ theorem solution (K B : Type*) [Field K] [IsAlgClosed K] [CommRing B] [Algebra K
   B9.natCard_algHom_eq_finrank K B
 end S_AlgHom_natCard_eq_finrank_of_isReduced_of_isAlgClosed
 end FermatProofs
-end
-section
 
 theorem AlgHom.natCard_eq_finrank_of_isReduced_of_isAlgClosed (K B : Type*) [Field K] [IsAlgClosed K] [CommRing B] [Algebra K B] [Module.Finite K B] [IsReduced B] : Nat.card (B →ₐ[K] K) = Module.finrank K B := by p2m_exact_reverting @_root_.FermatProofs.S_AlgHom_natCard_eq_finrank_of_isReduced_of_isAlgClosed.solution
-end
-section
 namespace FermatProofs.S_Algebra_isReduced_iff_natCard_algHom_eq_finrank_of_isAlgClosed
 
-set_option autoImplicit false
 set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 80000
 set_option Elab.async false
@@ -170,7 +164,6 @@ theorem solution
     exact (Submodule.restrictScalars_eq_bot_iff k A A).1 h4
 end S_Algebra_isReduced_iff_natCard_algHom_eq_finrank_of_isAlgClosed
 end FermatProofs
-end
 section
 
 universe u v w

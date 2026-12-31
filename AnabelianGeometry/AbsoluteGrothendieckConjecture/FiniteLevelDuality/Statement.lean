@@ -52,7 +52,6 @@ def FreeSystemCharactersExist : Prop :=
       ∃ (ε₁ : Fin d → Φ → ZMod p) (ε₂ : Fin d → Fin d → Φ → ZMod p),
         IsDualCharacterFamily p d x ε₁ ∧ IsUnitriangularCoordFamily p d x ε₁ ε₂
 
-section KOS
 abbrev KoszulGroupRing (t k : ℕ) := AddMonoidAlgebra 𝓞_ℂ_[p] (Fin t → ZMod (p ^ k))
 
 def KoszulGenerator (t k : ℕ) (i : Fin t) : KoszulGroupRing p t k := AddMonoidAlgebra.single (Pi.single i 1) 1 - 1
@@ -61,7 +60,6 @@ def KoszulNormElement (t k : ℕ) (i : Fin t) : KoszulGroupRing p t k :=
   ∑ j : ZMod (p ^ k), AddMonoidAlgebra.single (Pi.single i j) 1
 
 def KoszulAugmentation (t k : ℕ) : KoszulGroupRing p t k →ₐ[𝓞_ℂ_[p]] 𝓞_ℂ_[p] := AddMonoidAlgebra.lift _ _ _ 1
-end KOS
 
 def KoszulDivisibility : Prop :=
   ∀ (t k σ : ℕ) (C : Matrix (Fin t) (Fin t) (KoszulGroupRing p t k)) (γ : 𝓞_ℂ_[p]) (g : KoszulGroupRing p t k),

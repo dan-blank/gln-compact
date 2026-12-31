@@ -27,7 +27,6 @@ theorem nearOriginSubgroup_mono₃ {S : Type} [NormedField S] (a : S) {δ₁ δ�
 
 end U8A
 
-section U8B
 theorem LtL_U8_A_u8_of (h : ChordFunctionClassFormula) : U8 := by
   intro l f r r' _ k ρ R Ω κ _ _ _ P b a ε E S S'
   obtain ⟨-, -, -, -, -, hW, hGa⟩ := E.ok
@@ -105,5 +104,4 @@ theorem LtL_U8_A_u8_of (h : ChordFunctionClassFormula) : U8 := by
   · intro p₀ p₁ x₀ y₀ x₁ y₁ h₀ h₁ hO hy hx1 hy1
     obtain ⟨g, hg, hγ, hsum⟩ := hep p₀ p₁ x₀ y₀ x₁ y₁ h₀ h₁ hO.1 hy hx1 hy1
     rw [← hγ, hφ g hg]; exact hGδ₀ hsum
-end U8B
 end PadicSections.G.LocalCurveModels

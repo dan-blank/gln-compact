@@ -3,7 +3,6 @@ import ArtinConjecture.GaloisFields.LocalFields.Completions.LocalDegree
 import ArtinConjecture.GaloisFields.AutomorphicForms.CyclicBaseChange.PlacesBelow
 set_option autoImplicit false
 set_option maxHeartbeats 800000
-set_option linter.style.haveILetI false
 open NumberField IsDedekindDomain
 noncomputable section
 namespace ArtinGaloisProofs.PlaceEmbeddingCount

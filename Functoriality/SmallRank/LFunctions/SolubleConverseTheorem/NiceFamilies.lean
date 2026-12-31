@@ -16,8 +16,6 @@ import Functoriality.SmallRank.AutomorphicForms.QuadraticInduction.MeromorphicSt
 section
 open NumberField Filter Complex
 open scoped Classical Pointwise Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SolubleTowers.Cv.CvG
@@ -161,8 +159,6 @@ theorem SolubleTowers.Cv.CvG.one_loc [Fact CharCusp] (x : Pt) :
   · funext h; simp [twC, AutomorphicRepresentationsGL.triv, SymplecticTransfer.rt]
 open NumberField Filter Complex
 open scoped Classical Pointwise Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SolubleTowers.Cv.CvG

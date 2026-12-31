@@ -5,8 +5,6 @@ import Functoriality.SmallRank.AutomorphicForms.CuspidalBasics.FiniteAdeles
 import Functoriality.SmallRank.LFunctions.UnitaryConverse.Minors
 section
 open Module
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C
@@ -78,8 +76,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C
@@ -175,8 +171,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C
@@ -249,8 +243,6 @@ end
 end
 section
 open Matrix ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C
@@ -362,8 +354,6 @@ end
 section
 open NumberField Matrix Module Filter
 open AdelicSymplecticBasics (Pl Fv toV)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C
@@ -414,8 +404,6 @@ end
 section
 open NumberField Matrix Module Filter
 open AdelicSymplecticBasics (Pl Fv toV)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C
@@ -504,8 +492,6 @@ end
 section
 open NumberField Matrix Module Filter
 open AdelicSymplecticBasics (Pl Fv toV)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C

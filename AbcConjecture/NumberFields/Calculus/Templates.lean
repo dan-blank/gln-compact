@@ -6,7 +6,6 @@ namespace AbcNumberFields.BlockC
 open AbcFoundations AbcFoundations.WittJets.WittPolynomials MvPolynomial
 open AbcFoundations.WittJets (LatticeWord relativeFinrank)
 
-section consts
 def eC (k : ℕ) : ℝ := 1 / (12 * (k : ℝ) ^ 2)
 def qC (k : ℕ) : ℝ := (k : ℝ) ^ 2 + k
 def cC (k s j : ℕ) : ℝ := if j = 0 then 0 else 1 / (4 * qC k) * (eC k / (k : ℝ) ^ 2) ^ (s - j)
@@ -20,7 +19,6 @@ def cutLetterExponent (k s j : ℕ) (γ' : ℝ) : ℝ := cC k s j * γ' + muC k 
 def gM (k s : ℕ) : ℕ := ⌈(k : ℝ) / thC k s⌉₊
 def gB (d n k s : ℕ) : ℕ := gridSizeBound d n (gM k s)
 def rB (k s j : ℕ) : ℝ := ((k : ℝ) ^ 2 / (3 * eC k) + 2) ^ (j + 1) / (cC k s 1 * eC k)
-end consts
 
 def bT (ι : Type) [Fintype ι] (n s k : ℕ) : ℕ := gB (Fintype.card ι) n k s
 

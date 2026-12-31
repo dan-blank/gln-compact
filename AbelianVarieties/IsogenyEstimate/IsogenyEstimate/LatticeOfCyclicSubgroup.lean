@@ -2,8 +2,6 @@ import AbelianVarieties.IsogenyEstimate.Statement
 import AbelianVarieties.IsogenyEstimate.Assembly.TorsionGaloisInvarianceOfAdditivity
 import AbelianVarieties.IsogenyEstimate.LegendreCurve.Frame
 
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 namespace IsogenyEstimate.TranscendenceArgument.LegendreLatticeField
 

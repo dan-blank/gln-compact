@@ -3,7 +3,6 @@ import AutomorphicForms.GeneralLinear.NumberFields.Statements.SatoTate.Statement
 
 open NumberField Filter Topology RamanujanSelberg Matrix
 
-set_option linter.dupNamespace false
 noncomputable section
 namespace GeneralLinearForms.MainStatements₂.Unique3
 open Shape LanglandsGroupUniqueness

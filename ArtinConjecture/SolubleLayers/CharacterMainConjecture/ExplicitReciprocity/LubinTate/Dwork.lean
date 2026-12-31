@@ -1,7 +1,6 @@
 import ArtinConjecture.SolubleLayers.CharacterMainConjecture.ExplicitReciprocity.Polydiscs.HolomorphicFunctions
 noncomputable section
 open Filter Topology
-set_option linter.unusedSectionVars false
 namespace ArtinSoluble.C.Rec.Leg.Dwork₂
 open Ser Disc
 variable {p : ℕ} [hp : Fact p.Prime] {π z w : ℂ_[p]} {Q : ℕ} {ι X : Type} [Fintype ι] {D : Disc p ι X} {R F : Subring ℂ_[p]}

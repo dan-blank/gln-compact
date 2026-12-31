@@ -3,7 +3,6 @@ import AnabelianGeometry.CoveringTowers.Exact.Image.Transvections
 import AnabelianGeometry.CoveringTowers.Exact.Pairing.Main
 import AnabelianGeometry.CoveringTowers.Exact.Span.Trilinear
 
-set_option autoImplicit false
 
 noncomputable section
 

@@ -1,7 +1,6 @@
 import ArtinConjecture.SolubleLayers.LinearMethod.Purity.PurityWithLines.Coordinates
 namespace ArtinSoluble.L.Purity₂.PurityWithLines
 open PreBlocks Matrix Lin GluingLines
-set_option linter.unusedSectionVars false
 variable {k Γ ι σ m n : Type} [Field k] [CharZero k] [IsAlgClosed k] [Group Γ] {N M A : Subgroup Γ} {B : Blocks k Γ} {Λ : Lines B} {T : Set B.S}
   [Fintype ι] [DecidableEq ι] [Fintype σ] [DecidableEq σ] [Fintype m] [DecidableEq m] [Fintype n] [DecidableEq n]
   {F : Subgroup Γ → (Γ → kˣ) → B.Pt → k} {x x₀ : B.Pt} {g : Γ}

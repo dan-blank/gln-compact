@@ -2,7 +2,6 @@ import Motives.AbelianVarieties.ClassicalResults.AbelianVarieties.TateModule.Fro
 import Results.Clauses.AbelianVarieties.Assembly.HypothesesFromFaltings
 import Results.Clauses.AbelianVarieties.Assembly.GeometricTheorems
 
-set_option autoImplicit false
 
 noncomputable section
 namespace AbelianMotives.ClassicalResults₂

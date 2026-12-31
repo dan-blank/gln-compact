@@ -12,7 +12,6 @@ section
 
 open scoped Matrix Classical NumberField Kronecker
 open IsDedekindDomain IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
-set_option linter.unusedSectionVars false
 
 namespace AutomorphyLifting
 namespace X
@@ -446,9 +445,6 @@ section
 open scoped Matrix Classical NumberField
 open IsDedekindDomain IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
 open AutomorphicRepresentationsGL (Cusp)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.style.haveILetI false
 
 namespace AutomorphyLifting.X
 open AutomorphyLifting.E

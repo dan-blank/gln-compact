@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AddCommGroup_apply_zsmul_add_eq_of_forall_cube
 
-set_option autoImplicit false
 
 namespace QuadraticSecondDifference
 
@@ -102,10 +100,7 @@ theorem solution
   QuadraticSecondDifference.main Λ hΛ x y n
 end S_AddCommGroup_apply_zsmul_add_eq_of_forall_cube
 end FermatProofs
-end
-section
 
-set_option autoImplicit false
 
 theorem AddCommGroup.apply_zsmul_add_eq_of_forall_cube
     {M N : Type*} [AddCommGroup M] [AddCommGroup N] (Λ : M → N)
@@ -114,4 +109,3 @@ theorem AddCommGroup.apply_zsmul_add_eq_of_forall_cube
     (x y : M) (n : ℤ) :
     Λ (n • x + y) =
       Λ y + n • (Λ (x + y) - Λ y) + (n * (n - 1) / 2) • (Λ (2 • x) - 2 • Λ x + Λ 0) := by p2m_exact_reverting @_root_.FermatProofs.S_AddCommGroup_apply_zsmul_add_eq_of_forall_cube.solution
-end

@@ -38,9 +38,7 @@ theorem WeilDeligneDictionary.discPsi (k : CharactersWithLocalConditions.Fld) [N
     |(discr k : ℝ)| := WeilDeligneDictionary.DiscriminantStandardCharacter.disc_psi k
 end
 end
-section
 namespace WeilDeligneDictionary
 theorem everything (S : AutomorphicRepresentationsGL.SupercuspidalCorrespondenceExists) : Main ∧ Conductors ∧ Levels ∧ WeilDeligneDictionary₂ ∧ CondFun :=
   ⟨main_of_supercuspidalCorrespondence S, conductorsS S, levelsS S, dictionary_of_supercuspidal_correspondence S, condFunS S⟩
 end WeilDeligneDictionary
-end

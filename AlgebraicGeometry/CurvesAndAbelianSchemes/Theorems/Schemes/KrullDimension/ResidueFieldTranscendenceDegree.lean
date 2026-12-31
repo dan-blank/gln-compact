@@ -1,8 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Dimension.KrullDimensionTranscendenceDegree
-section
 namespace FermatProofs.S_AlgebraicGeometry_toENat_trdeg_residueField_eq_topologicalKrullDim_closure
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace
 
@@ -236,10 +234,8 @@ theorem solution
   L1TrdegClosure.main f x
 end S_AlgebraicGeometry_toENat_trdeg_residueField_eq_topologicalKrullDim_closure
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace
 

@@ -5,10 +5,8 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.CommutativeRin
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModel.SmoothnessDefect
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.AffineDilatation.Localization
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Smooth.LocalPresentationKaehlerBasis
-section
 namespace FermatProofs.S_IsDiscreteValuationRing_length_torsion_quotient_add_finrank_le_of_sq_smul_le_prod
 
-set_option autoImplicit false
 
 open Module
 
@@ -369,10 +367,8 @@ theorem solution
   LatticeDrop.main π hπ r n N'' hN
 end S_IsDiscreteValuationRing_length_torsion_quotient_add_finrank_le_of_sq_smul_le_prod
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open Module
 
@@ -389,10 +385,8 @@ theorem IsDiscreteValuationRing.length_torsion_quotient_add_finrank_le_of_sq_smu
           ((Ideal.span {π ^ 2} : Ideal R') • N'').comap ((⊤ : Submodule R' (Fin r → R')).prod
             ((Ideal.span {π} : Ideal R') • (⊤ : Submodule R' (Fin n → R')))).subtype)) := by p2m_exact_reverting @_root_.FermatProofs.S_IsDiscreteValuationRing_length_torsion_quotient_add_finrank_le_of_sq_smul_le_prod.solution
 end
-section
 namespace FermatProofs.S_KaehlerDifferential_nonempty_baseChange_linearEquiv_quotient_span_tmul_D_of_surjective
 
-set_option autoImplicit false
 
 open TensorProduct KaehlerDifferential
 
@@ -500,10 +494,8 @@ theorem solution
   exact ⟨(e0.trans e1).symm⟩
 end S_KaehlerDifferential_nonempty_baseChange_linearEquiv_quotient_span_tmul_D_of_surjective
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open TensorProduct KaehlerDifferential
 
@@ -518,10 +510,8 @@ theorem KaehlerDifferential.nonempty_baseChange_linearEquiv_quotient_span_tmul_D
       ((R' ⊗[C] Ω[C⁄R]) ⧸ Submodule.span R'
         (Set.range fun f : RingHom.ker (algebraMap C A) => (1 : R') ⊗ₜ[C] D R C (f : C)))) := by p2m_exact_reverting @_root_.FermatProofs.S_KaehlerDifferential_nonempty_baseChange_linearEquiv_quotient_span_tmul_D_of_surjective.solution
 end
-section
 namespace FermatProofs.IndexOneDifferentialIndependence
 
-set_option autoImplicit false
 
 open TensorProduct KaehlerDifferential NeronModelInfra
 
@@ -626,10 +616,8 @@ theorem solution
   exact Ideal.add_mem _ (Ideal.mul_mem_mul hgJ hπJ) (pow_two J ▸ hhJ2)
 end IndexOneDifferentialIndependence
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open TensorProduct KaehlerDifferential NeronModelInfra
 
@@ -654,10 +642,8 @@ theorem NeronModelInfra.le_sq_of_linearIndependent_tmul_D_of_forall_indexOne
       g ∈ Ideal.span (insert (algebraMap R C π) (Set.range z))) :
     RingHom.ker (algebraMap C A) ≤ Ideal.span (insert (algebraMap R C π) (Set.range z)) ^ 2 := by p2m_exact_reverting @_root_.FermatProofs.IndexOneDifferentialIndependence.solution
 end
-section
 namespace FermatProofs.S_Algebra_Etale_of_basis_eq_D
 
-set_option autoImplicit false
 
 open KaehlerDifferential
 
@@ -702,10 +688,8 @@ theorem solution
   exact Algebra.Etale.of_formallyUnramified_of_isStandardSmoothOfRelativeDimension (R := R) (Nat.card ι)
 end S_Algebra_Etale_of_basis_eq_D
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open KaehlerDifferential
 
@@ -718,10 +702,8 @@ theorem Algebra.Etale.of_basis_eq_D
     (hx : ∀ i, algebraMap (MvPolynomial ι R) S (MvPolynomial.X i) = x i) :
     Algebra.Etale (MvPolynomial ι R) S := by p2m_exact_reverting @_root_.FermatProofs.S_Algebra_Etale_of_basis_eq_D.solution
 end
-section
 namespace FermatProofs.S_AffineDilatation_nonempty_algEquiv_mvPolynomial_sum
 
-set_option autoImplicit false
 
 universe u v
 
@@ -911,10 +893,8 @@ theorem solution
     exact algebraMap_mul_divElem (J π σ τ) (MvPolynomial.C π) (MvPolynomial.X (Sum.inr j)) (X_inr_mem π σ τ j)
 end S_AffineDilatation_nonempty_algEquiv_mvPolynomial_sum
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u v
 
@@ -929,10 +909,8 @@ theorem AffineDilatation.nonempty_algEquiv_mvPolynomial_sum
       (∀ j : τ, e (algebraMap (MvPolynomial (σ ⊕ τ) R) _ (MvPolynomial.X (Sum.inr j))) =
           MvPolynomial.C π * MvPolynomial.X (Sum.inr j)) := by p2m_exact_reverting @_root_.FermatProofs.S_AffineDilatation_nonempty_algEquiv_mvPolynomial_sum.solution
 end
-section
 namespace FermatProofs.S_AffineDilatation_nonempty_algEquiv_tensorProduct_of_flat_of_map_eq
 
-set_option autoImplicit false
 
 open TensorProduct
 
@@ -1039,10 +1017,8 @@ theorem solution
   exact IsScalarTower.algebraMap_apply P C C' g
 end S_AffineDilatation_nonempty_algEquiv_tensorProduct_of_flat_of_map_eq
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open TensorProduct
 
@@ -1057,10 +1033,8 @@ theorem AffineDilatation.nonempty_algEquiv_tensorProduct_of_flat_of_map_eq
         e (1 ⊗ₜ AffineDilatation.divElem I a g hg) =
           AffineDilatation.divElem J b (algebraMap P C g) (hJ ▸ Ideal.mem_map_of_mem (algebraMap P C) hg) := by p2m_exact_reverting @_root_.FermatProofs.S_AffineDilatation_nonempty_algEquiv_tensorProduct_of_flat_of_map_eq.solution
 end
-section
 namespace FermatProofs.S_AffineDilatation_exists_basis_kaehlerDifferential_of_smooth_of_basis
 
-set_option autoImplicit false
 
 open TensorProduct KaehlerDifferential
 
@@ -1247,10 +1221,8 @@ theorem solution
     rfl
 end S_AffineDilatation_exists_basis_kaehlerDifferential_of_smooth_of_basis
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open TensorProduct KaehlerDifferential
 
@@ -1274,10 +1246,8 @@ theorem AffineDilatation.exists_basis_kaehlerDifferential_of_smooth_of_basis
         D R (AffineDilatation.Ring (Ideal.span (insert (algebraMap R C π) (Set.range z))) (algebraMap R C π))
           (algebraMap C _ (z j))) := by p2m_exact_reverting @_root_.FermatProofs.S_AffineDilatation_exists_basis_kaehlerDifferential_of_smooth_of_basis.solution
 end
-section
 namespace FermatProofs.S_AffineDilatation_exists_algHom_surjective_ker_iff_of_surjective
 
-set_option autoImplicit false
 
 universe u
 
@@ -1455,10 +1425,8 @@ theorem solution
   DilatationQuotient.main π A hsurj J
 end S_AffineDilatation_exists_algHom_surjective_ker_iff_of_surjective
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 
@@ -1473,10 +1441,8 @@ theorem AffineDilatation.exists_algHom_surjective_ker_iff_of_surjective
         θ' x = 0 ↔ ∃ ν : ℕ, (algebraMap R _ π) ^ ν * x ∈
           (RingHom.ker (algebraMap C A)).map (algebraMap C (AffineDilatation.Ring J (algebraMap R C π))) := by p2m_exact_reverting @_root_.FermatProofs.S_AffineDilatation_exists_algHom_surjective_ker_iff_of_surjective.solution
 end
-section
 namespace FermatProofs.SmoothnessDefectDilatation
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra TensorProduct
 
@@ -2102,10 +2068,8 @@ theorem solution
       _ ≤ _ := le_max_right _ _
 end SmoothnessDefectDilatation
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra TensorProduct
 

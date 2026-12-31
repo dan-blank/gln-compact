@@ -1,7 +1,6 @@
 import AnabelianGeometry.PadicSection.EigenvalueCount.Statements
 import AnabelianGeometry.PadicSection.Basic.Sections
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.PadicSection.Count

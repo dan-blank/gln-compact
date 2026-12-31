@@ -5,7 +5,6 @@ import ArtinConjecture.SolubleLayers.LinearMethod.Multivectors.Boundary.NormRela
 import ArtinConjecture.SolubleLayers.LinearMethod.Crystalline.ErrorTerm
 open Filter Topology
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinSoluble.L.Crys
 open Lines Kur Chars
 open Fix (Lev)

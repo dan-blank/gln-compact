@@ -3,7 +3,6 @@ import Functoriality.SmallRank.LieTheory.WignerLemma.ChevalleyEilenberg
 section
 open Matrix
 open scoped Kronecker
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange
 structure RealCartanDecompositionBases (ι ν κ : Type) [Fintype ι] [Fintype ν] [LinearOrder ν] [Fintype κ] where
@@ -44,7 +43,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.ChevalleyEilenbergAlgebra
 variable {ι ν κ C : Type} [Fintype ι] [DecidableEq ι] [Fintype ν] [LinearOrder ν] [Fintype κ]
@@ -124,7 +122,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.ChevalleyEilenbergAlgebra
 variable {ι ν κ C : Type} [Fintype ι] [DecidableEq ι] [Fintype ν] [LinearOrder ν] [Fintype κ]
@@ -206,7 +203,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.ChevalleyEilenbergAlgebra
 variable {ι C : Type} [Fintype ι] [DecidableEq ι] [AddCommGroup C] [Module ℂ C]
@@ -269,7 +265,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.ChevalleyEilenbergAlgebra
 variable {ι ν κ C : Type} [Fintype ι] [DecidableEq ι] [Fintype ν] [LinearOrder ν] [Fintype κ]
@@ -331,7 +326,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.ChevalleyEilenbergAlgebra
 variable {ι ν κ C : Type} [Fintype ι] [DecidableEq ι] [Fintype ν] [LinearOrder ν] [Fintype κ]
@@ -435,7 +429,6 @@ end
 section
 open Matrix
 open scoped Kronecker
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.ChevalleyEilenbergAlgebra
 variable {J V : Type} [Fintype J] [DecidableEq J] [AddCommGroup V] [Module ℂ V]
@@ -473,7 +466,6 @@ end
 section
 open Matrix
 open scoped Kronecker
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.ChevalleyEilenbergAlgebra
 variable {ι ν κ δ V : Type} [Fintype ι] [DecidableEq ι] [Fintype ν] [LinearOrder ν] [Fintype κ]
@@ -541,7 +533,6 @@ end
 section
 open Matrix
 open scoped Kronecker
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.ChevalleyEilenbergAlgebra
 variable {ι ν κ δ V : Type} [Fintype ι] [DecidableEq ι] [Fintype ν] [LinearOrder ν] [Fintype κ]
@@ -612,7 +603,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.ChevalleyEilenbergAlgebra
 variable {ι ν κ δ V : Type} [Fintype ι] [DecidableEq ι] [Fintype ν] [LinearOrder ν] [Fintype κ]

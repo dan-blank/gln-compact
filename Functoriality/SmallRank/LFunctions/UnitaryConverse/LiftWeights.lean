@@ -3,8 +3,6 @@ import Functoriality.SmallRank.PadicGroups.QuasiSplitUnitaryGroups.Elimination
 import Functoriality.SmallRank.AutomorphicForms.LocalComponents.Basic
 import Functoriality.SmallRank.HeckeAlgebras.SphericalRepresentations.UnramifiedFamilies
 open NumberField IsDedekindDomain Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.V
 open AdelicSymplecticBasics (Pl Fv toV)

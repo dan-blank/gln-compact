@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.Analysis.AnalyticSubquotient.TorsionFree
 
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 namespace ArtinAllFieldsProofs.CompleteSubmoduleRetraction.CompleteQuotients
 open ArtinAllFieldsProofs.CompleteSubmoduleRetraction.TorsionFreeQuotients

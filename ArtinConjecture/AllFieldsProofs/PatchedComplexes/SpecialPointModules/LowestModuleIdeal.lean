@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.PatchedComplexes.Points.MovedPoint
 import ArtinConjecture.AllFields.PatchedComplexes.MovedPoints.Tower
 noncomputable section
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 namespace ArtinAllFieldsProofs.SheetModuleAgreement
 open ArtinAllFields ArtinAllFields.CyclicPatchedModules CategoryTheory ArtinSoluble ArtinSoluble.CA Iwasawa IsLocalRing Fld.Lev
 variable {p : ℕ} [Fact p.Prime] {E : ImagQuad p} {F : Fld E} {S : F.Lev} {k : ℕ} {O Γ R : Type} [CommRing O] [IsCoef p O]

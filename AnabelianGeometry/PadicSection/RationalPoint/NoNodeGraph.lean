@@ -1,7 +1,6 @@
 import AnabelianGeometry.PadicSection.RationalPoint.NoNodeCentraliser
 import AnabelianGeometry.ProPGrothendieckConjecture.CuspidalExtensions.SurfaceGroups.Part02
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.PadicSection.Point.NoNode

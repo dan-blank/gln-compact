@@ -1,7 +1,6 @@
 import Reciprocity.AllWeights.PadicHodgeTheory.LocalGlobalCompatibility.UnramifiedAwayFromEll
 import Reciprocity.FontaineMazur.Traces.Galois.BaseField
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open Filter Topology NumberField IsDedekindDomain ReciprocityAllWeights.LocalGlobalCompatibility FontaineMazurTheory.Automorphy.CMFields

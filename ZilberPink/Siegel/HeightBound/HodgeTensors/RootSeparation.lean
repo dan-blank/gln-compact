@@ -1,5 +1,4 @@
 import ZilberPink.Siegel.HeightBound.PunctureStatements
-set_option autoImplicit false
 noncomputable section
 namespace SiegelZilberPink.SiegelHeightBound.HodgeTensorEquation
 open Complex Filter Topology Metric

@@ -4,7 +4,6 @@ import AnabelianGeometry.CoveringTowers.Iwasawa.Monsky
 import AnabelianGeometry.CoveringTowers.Surface.Main
 import AnabelianGeometry.CoveringTowers.Traces.Interpolant
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower.Generic
 

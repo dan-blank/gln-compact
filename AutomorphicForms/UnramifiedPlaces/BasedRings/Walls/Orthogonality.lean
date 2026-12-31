@@ -1,5 +1,4 @@
 import AutomorphicForms.UnramifiedPlaces.BasedRings.Walls.LinearFormDegree
-set_option autoImplicit false
 open Classical
 noncomputable section
 namespace UnramifiedPlaces.BasedRingRigidity.Wall

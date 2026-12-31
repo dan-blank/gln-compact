@@ -13,8 +13,6 @@ open SpectralPoints (Bits)
 open W (F)
 open Comp (Lit nv vn nv_vn_of_lt_two_pow nv_lt_two_pow binaryValue_injective binaryValue_eq_sum)
 open Fintype (card)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 
 theorem exists_coverNet_cell_control {𝓛 : CellLayout} {x c : ℕ} (hψ : 𝓛.IsValidPlacement) (hn : 𝓛.PsiNet c) (hb : 𝓛.H + 1 ≤ 2 ^ 𝓛.b) (h5 : 10 ^ 8 ≤ 𝓛.T)

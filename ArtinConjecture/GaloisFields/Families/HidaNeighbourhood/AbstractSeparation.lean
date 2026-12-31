@@ -4,7 +4,6 @@ import ArtinConjecture.GaloisFields.Families.HidaLimit.DualBasisFormula
 import ArtinConjecture.GaloisFields.Algebra.TwistedTrace.Statement
 import ArtinConjecture.GaloisFields.Families.HidaLimit.ClassicalDensity
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 open Polynomial
 noncomputable section
 namespace ArtinGaloisProofs.ComponentSeparation

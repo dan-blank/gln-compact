@@ -2,7 +2,6 @@ import AnabelianGeometry.TeichmullerForms.Siegel.Galois.Profinite
 import AnabelianGeometry.TeichmullerForms.Siegel.Transformation
 import AnabelianGeometry.TeichmullerForms.Siegel.Reindex
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Siegel.Galois

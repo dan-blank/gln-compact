@@ -1,7 +1,6 @@
 import Results.Clauses.GaloisRepresentations.SatoTateGroups.Steps
 import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.LanglandsGroupUniqueness.LieQuotients
 
-set_option autoImplicit false
 
 open Filter Topology Function
 open GeneralLinearForms.Unique (Cpt tr IsUnitaryRepCharacter SameFrobeniusEigenvalues Alike Gives Cheb componentMapKernel)

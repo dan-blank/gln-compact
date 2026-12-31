@@ -11,8 +11,6 @@ import Functoriality.SmallRank.AutomorphicForms.UnitaryLift.PlacesAndProducts
 import Functoriality.SmallRank.HeckeAlgebras.SphericalRepresentations.UnramifiedFamilies
 section
 open NumberField Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift.CuspidalSupportGamma
 open LocalHarmonicAnalysis.LinkedSegments (Cl cl supp dm IsGenericClass ClassSubquotientOfProduct)
@@ -86,8 +84,6 @@ end
 end
 section
 open NumberField Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace UnitaryLift.CuspidalSupportGamma
@@ -174,8 +170,6 @@ end
 end
 section
 open NumberField Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace UnitaryLift.CuspidalSupportGamma
@@ -327,8 +321,6 @@ end
 end
 section
 open NumberField Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace UnitaryLift.CuspidalSupportGamma
@@ -401,8 +393,6 @@ end
 end
 section
 open NumberField Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace UnitaryLift.CuspidalSupportGamma
@@ -539,8 +529,6 @@ end
 end
 section
 open NumberField Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift.CuspidalSupportGamma
 theorem hasProd_extend {β : Type} [DecidableEq β] {f : β → ℂ} {c : ℂ} {S T : Finset β} (h : HasProd (fun b : {b // b ∉ T} => f b) c)
@@ -680,8 +668,6 @@ end
 end
 section
 open NumberField Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift
 open UnitaryLift.CuspidalSupportGamma

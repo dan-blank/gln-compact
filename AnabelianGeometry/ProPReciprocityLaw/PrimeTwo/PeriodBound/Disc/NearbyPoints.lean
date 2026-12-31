@@ -1,6 +1,5 @@
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.PeriodBound.Disc.RadiusOfConvergence
 
-set_option autoImplicit false
 
 noncomputable section
 

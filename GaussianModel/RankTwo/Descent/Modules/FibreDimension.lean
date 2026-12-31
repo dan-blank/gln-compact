@@ -8,7 +8,6 @@ open GaussianFoundations GaussianFoundations.Galois Maass Lin.Sub Filter Topolog
 variable {Ω k : Lin} [Tensor Ω] [Complete Ω] [Tensor k] [ValuedField k] {S : GenericSurface Ω} {f : SitedFieldEmbedding S.const.lin k} {I : Type} {𝒰 : Ultrafilter I}
   [Unbounded (𝒰 : Filter I)] {K : I → Lin} [∀ i, Tensor (K i)] [∀ i, ValuedField (K i)] {P : I → Type} {w u : ∀ i, Weight (P i)} {𝒱 : Valued S f 𝒰 K w}
   {Λ m δ : ℝ} {T R X : Set Site}
-set_option linter.unusedSectionVars false
 
 @[simps toMeaning sites source] def Presented.Meaning.fibre {Y : Presented k S} (M : Y.Meaning f) : Y.Fibre f where
   toMeaning := M

@@ -10,7 +10,6 @@ import Functoriality.SmallRank.HomologicalAlgebra.ArithmeticGroupCohomology.Dime
 import Functoriality.SmallRank.Algebra.FiniteAlgebras.PointsSeparate
 section
 open Polynomial IsLocalRing
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocallySymmetricDeRham.ReducedSubalgebraAnnihilator
 
@@ -204,7 +203,6 @@ end
 end
 section
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocallySymmetricDeRham.PointsSeparateAlgebra
 variable {l : ℕ} [Fact l.Prime] (E : Cf l)
@@ -319,7 +317,6 @@ open AutomorphyLiftingStatement hiding Pl
 open scoped Classical
 open UnitaryLift (cP)
 open TameTaylorWilesSystems (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 variable {l : ℕ} [Fact l.Prime]
@@ -382,7 +379,6 @@ open AutomorphyLiftingStatement hiding Pl
 open scoped Classical
 open UnitaryLift (cP)
 open TameTaylorWilesSystems (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 def SatakeHeckePolynomialGL4 : Prop := ∀ (F : Fld) [NumberField F] (Pi : AutomorphicRepresentationsGL.Cusp F (Fin 4)) (w : Pl F) (ϖ : (Fv w)ˣ) (y : (Pi.loc w).Y)
@@ -422,7 +418,6 @@ open AutomorphyLiftingStatement hiding Pl
 open scoped Classical
 open UnitaryLift (cP)
 open TameTaylorWilesSystems (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 def SubQTor : Prop := ∀ (O T H HP M : Type) [CommRing O] [CommRing T] [Algebra O T] [AddCommGroup H] [Module T H]
@@ -461,7 +456,6 @@ open scoped Classical
 open UnitaryLift (cP)
 open TameTaylorWilesSystems (Pl Fv)
 open CategoryTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 variable {l : ℕ} [Fact l.Prime]
@@ -521,8 +515,6 @@ def IntegralDiagramChase : Prop := ∀ (O A T Γ 𝒢 : Type) [CommRing O] [IsNo
 end ArithmeticGroupCohomology
 end
 end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 
@@ -534,11 +526,9 @@ theorem steinDv : SteinbergDevissage := by
 end ArithmeticGroupCohomology
 
 end
-end
 section
 open CategoryTheory groupCohomology
 open scoped Pointwise
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace DerivedPatching.HeckePolynomialMap
 open ArithmeticGroupCohomology ArithmeticGroupCohomology.SteinbergLengthDevissage
@@ -671,7 +661,6 @@ end
 end
 section
 open CategoryTheory groupCohomology IsLocalRing MvPolynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace DerivedPatching.HeckePolynomialMap
 open ArithmeticGroupCohomology ArithmeticGroupCohomology.SteinbergLengthDevissage
@@ -872,8 +861,6 @@ theorem Dat.core {O : Type} [CommRing O] [IsNoetherianRing O] [Algebra O A] [Fin
 end DerivedPatching.HeckePolynomialMap
 end
 end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 theorem steinF : SteinF := by
@@ -883,11 +870,9 @@ theorem steinF : SteinF := by
   exact DualSteinbergSequences.dies_groupCohomology_steinberg X _ hC h𝔪 p (hL _) (hF _) h1 h2
 end ArithmeticGroupCohomology
 end
-end
 section
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing
 open LocallySymmetricDeRham.PointsSeparateAlgebra ArithmeticGroupCohomology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocallySymmetricDeRham.LocalIdempotentCore
 variable {l : ℕ} [Fact l.Prime]
@@ -1012,7 +997,6 @@ open CharactersWithLocalConditions LocalLiftingRing IsLocalRing NumberField MvPo
 open AutomorphyLiftingStatement hiding Pl
 open scoped Classical
 open ArithmeticGroupCohomology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocallySymmetricDeRham.HeckeIdealActionMap
 variable {A 𝒢 I : Type} [CommRing A] [Group 𝒢] (L : Level A 𝒢) (σ : A →+* ℂ)
@@ -1300,7 +1284,6 @@ end
 end
 section
 open CategoryTheory groupCohomology ArithmeticGroupCohomology
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace LocallySymmetricDeRham.DiesLiftCoefficients
@@ -1358,7 +1341,6 @@ end
 section
 open CharactersWithLocalConditions LocalLiftingRing IsLocalRing
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.style.haveILetI false
 noncomputable section
 namespace ModularityOverCMFields.ValuationRingReducedAlgebra
 
@@ -1425,8 +1407,6 @@ theorem cloAlg : PointSeparatedAlgebra := by
 end ArithmeticGroupCohomology
 end
 end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields.PrimaryModuleInverse
 
@@ -1474,5 +1454,4 @@ theorem ArithmeticGroupCohomology.subQTor : ArithmeticGroupCohomology.SubQTor :=
     have h1 : t₂ • g ⟨x, hx⟩ = 0 := by rw [← map_smul, h0, map_zero]
     rw [← hv₂ (g ⟨x, hx⟩), h1, smul_zero]
 
-end
 end

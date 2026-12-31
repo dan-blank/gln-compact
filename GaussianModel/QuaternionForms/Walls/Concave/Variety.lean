@@ -6,7 +6,6 @@ namespace QuaternionForms.Walls.Concave
 open Variety Set Function Filter Topology MeasureTheory
 open scoped ENNReal NNReal
 
-set_option linter.unusedSectionVars false
 
 section
 variable {Y : Type} {U : Set Y} {T T' T'' : (Y → ℝ≥0∞) → Prop} {ψ χ : Y → ℝ≥0∞} {u w : U → ℝ}

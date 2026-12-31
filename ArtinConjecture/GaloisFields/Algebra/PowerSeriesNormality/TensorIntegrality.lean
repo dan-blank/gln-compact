@@ -3,8 +3,6 @@ import ArtinConjecture.GaloisFields.Algebra.PowerSeriesNormality.TraceInGenericB
 import ArtinConjecture.GaloisFields.Algebra.PowerSeriesNormality.TensorIndependence
 
 set_option autoImplicit false
-set_option linter.style.haveILetI false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace ArtinGaloisProofs.PowerSeriesExtensionFlat
 open TensorProduct

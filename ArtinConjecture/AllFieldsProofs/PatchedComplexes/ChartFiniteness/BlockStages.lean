@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.FixedFieldDefs
 import ArtinConjecture.AllFieldsProofs.PatchedComplexes.ChartFiniteness.BlockStagesReduction
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 

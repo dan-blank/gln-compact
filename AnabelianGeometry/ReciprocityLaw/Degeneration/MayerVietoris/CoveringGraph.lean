@@ -1,7 +1,6 @@
 import AnabelianGeometry.ReciprocityLaw.Degeneration.MayerVietoris.Classes
 import AnabelianGeometry.ReciprocityLaw.Degeneration.MayerVietoris.Graphs
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Degeneration.Exact

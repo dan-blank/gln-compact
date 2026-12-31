@@ -1,7 +1,6 @@
 import AnabelianGeometry.CoveringTowers.Algebra.Cech
 import AnabelianGeometry.CoveringTowers.Cyclic.BrauerDefs
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower.Cyclic.Brauer
 

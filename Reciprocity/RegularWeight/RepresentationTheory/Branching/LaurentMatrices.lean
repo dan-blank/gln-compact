@@ -11,8 +11,6 @@ import Reciprocity.RegularWeight.Algebra.CommutativeRings.UniversalResultant
 section
 open scoped Matrix Classical
 open Polynomial
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.J.MultiplicativeLaurentMatrix
 open Matrix Finset
@@ -114,8 +112,6 @@ end
 section
 open scoped Matrix Classical
 open Polynomial
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.J.DiagonalCocharacter
 open Matrix Finset NonPolarizableAndCovers.J.MultiplicativeLaurentMatrix
@@ -200,8 +196,6 @@ end
 section
 open scoped Matrix Classical
 open Polynomial
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.J.CocharacterConjugate
 open Matrix Finset NonPolarizableAndCovers.J.MultiplicativeLaurentMatrix NonPolarizableAndCovers.J.DiagonalCocharacter
@@ -244,8 +238,6 @@ end
 section
 open scoped Matrix Classical
 open Polynomial
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.J.CocharacterGrading
 open Matrix Finset NonPolarizableAndCovers.J.MultiplicativeLaurentMatrix NonPolarizableAndCovers.J.DiagonalCocharacter NonPolarizableAndCovers.J.CocharacterConjugate
@@ -325,8 +317,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdelicGL localComponentGL)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.J.LeviBlockAlgebraicity
 open Matrix Finset NonPolarizableAndCovers.J.DiagonalCocharacter
@@ -404,9 +394,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdelicGL localComponentGL)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace NonPolarizableAndCovers.J
 namespace ConjugateAlgebraicity

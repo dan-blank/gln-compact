@@ -2,7 +2,6 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheor
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheorem.PairSymmetries.PullbackForms
 
 
-section
 
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.W72
 open AbsoluteGrothendieck.ClosedSurfaceClasses.L0
@@ -13,4 +12,3 @@ theorem stepsExist_of_transportsAndPairsExist₂_atEveryPrime (hE : ClosedGroupD
 
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.W72
 
-end

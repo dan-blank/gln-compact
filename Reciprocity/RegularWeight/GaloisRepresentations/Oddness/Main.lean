@@ -6,7 +6,6 @@ import Functoriality.SmallRank.GaloisRepresentations.Polarisable.Main
 import Functoriality.SmallRank.GaloisRepresentations.ConjugateSelfDual.FrobeniusElements
 import Functoriality.SmallRank.LFunctions.UnitaryZetaIntegrals.AdditiveCharacter
 open scoped NumberField Matrix Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.HeckeEigenvalueInterpolation
 open RegularReciprocity.SignApproximation RegularReciprocity.HeckeFamilyApproximation

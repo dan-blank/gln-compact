@@ -8,8 +8,6 @@ open scoped NumberField Matrix
 open NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ prodGL localComponentGL)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace AdelicNormEmbeddingSum
@@ -140,13 +138,10 @@ open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅)
 open LocallySymmetricDeRham (latticeImage)
 open AutomorphicCohomology.AdelicNormEmbeddingSum
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace ParabolicMapInjective
 attribute [local instance] TwistedTraceFormula.complexPlaceLinearOrder
-section par
 theorem blockTriangular_map_iff {R R' : Type} [CommRing R] [CommRing R'] (f : R →+* R') (hf : Function.Injective f) {N : ℕ} (b : Fin N → Bool)
     (M : Matrix (Fin N) (Fin N) R) : (M.map f).BlockTriangular b ↔ M.BlockTriangular b :=
   forall_congr' fun i => forall_congr' fun j => imp_congr_right fun _ => by simp [map_eq_zero_iff f hf]
@@ -167,7 +162,6 @@ theorem sc_par {R : Type} [CommRing R] {N : ℕ} (σ : Finset ℕ) (t : Rˣ) : M
   refine ⟨h t _, ?_⟩
   rw [← map_inv]
   exact h _ _
-end par
 variable {E : CharactersWithLocalConditions.Fld} [NumberField E] [IsCMField E] {n : ℕ}
 abbrev c2 (E : CharactersWithLocalConditions.Fld) [NumberField E] [IsCMField E] (n : ℕ) : AutomorphicRepresentationsGL.GA E (Fin (n + 1)) := AutomorphicRepresentationsGL.scA (AutomorphicRepresentationsGL.aI (Real.log 2))
 def xA (γ : GLq E (n + 1)) (k : ℤ) : AutomorphicRepresentationsGL.GA E (Fin (n + 1)) := AutomorphicRepresentationsGL.rationalToAdelicGL₄ E _ γ * c2 E n ^ k
@@ -270,8 +264,6 @@ open UnitaryTraceFormula (A0 StandardMatrixAlgebra e0)
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅)
 open AutomorphicCohomology.AdelicNormEmbeddingSum AutomorphicCohomology.ParabolicMapInjective
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace ConjugateScalarFactor
@@ -345,8 +337,6 @@ open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ prodGL local
 open LocallySymmetricDeRham (OpenLev)
 open AutomorphicCohomology.CohomologyPullbackLevel AutomorphicCohomology.AdelicNormEmbeddingSum AutomorphicCohomology.ParabolicMapInjective AutomorphicCohomology.ConjugateScalarFactor
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace CohomologicalNormalization

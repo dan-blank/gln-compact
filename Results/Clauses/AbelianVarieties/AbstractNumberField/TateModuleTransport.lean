@@ -1,7 +1,6 @@
 import Results.Clauses.AbelianVarieties.Statements.Defs
 import Results.Clauses.NumberFields.ReciprocityModels.AdicTransport
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.ArithmeticGeometry.Field

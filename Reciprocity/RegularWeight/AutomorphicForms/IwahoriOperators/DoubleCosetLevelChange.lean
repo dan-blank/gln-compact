@@ -154,7 +154,6 @@ open PolarisedDeformation hiding IsAttachedIntegerExponent hp hf Rg Known Out Re
 open AutomorphyLifting.E (IsAttachedHalfExponent hf)
 open AutomorphicRepresentationsGL (Cusp)
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace FramedDeformation.LevelComparisonStatements
 open FramedDeformation.DefiniteUnitaryForms FramedDeformation.AuxiliaryLevelStatements FramedDeformation.DefiniteLevelStatements FramedDeformation.LevelCoinductionStatements FramedDeformation.DefiniteIwahoriStatements
@@ -790,7 +789,6 @@ section
 
 open scoped Matrix Classical NumberField
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace FramedDeformation.FixedVectorLevelComparison
 open FramedDeformation.DefiniteUnitaryForms FramedDeformation.AuxiliaryLevelStatements FramedDeformation.LevelCoinductionStatements FramedDeformation.LevelFunctionStatements FramedDeformation.LevelProjectionHom FramedDeformation.FixedFormsProduct FramedDeformation.LocalLevelFiniteness FramedDeformation.DefiniteIwahoriStatements FramedDeformation.LevelComparisonStatements
@@ -964,7 +962,6 @@ theorem FramedDeformation.LevelComparisonStatements.extendedComparisonTaylorWile
     exact (FramedDeformation.FixedVectorLevelComparison.doubleCosetOperator_eq_extendedLevel nd _ _ _ (Φ v)).trans (FramedDeformation.ReductionHeckeCompatibility.phi_uOperator hg hap eL nd' z.1 _ v _ (huI z v)).symm
 
 end
-section
 
 noncomputable section
 namespace FramedDeformation.IwahoriLevelSystem
@@ -983,5 +980,4 @@ theorem FramedDeformation.DefiniteIwahoriStatements.levExU_holds : FramedDeforma
   FramedDeformation.IwahoriLevelSystem.levExU_sub FramedDeformation.LevelActionDataExists.nDatExU_holds
     (FramedDeformation.BaseLevelComparison₂.extendedComparisonBaseLevel_of FramedDeformation.bas_holds FramedDeformation.LevelFunctionStatements.lvl_holds FramedDeformation.LevelCoinductionStatements.trivCoh_holds) FramedDeformation.LevelComparisonStatements.extendedComparisonTaylorWilesLevel_holds
 
-end
 end

@@ -4,7 +4,6 @@ import ArtinConjecture.AllFields.Complexes.OrdinaryChains.Positions.Combinatoric
 import ArtinConjecture.AllFields.Complexes.OrdinaryChains.Epsilon
 import ArtinConjecture.AllFields.Monodromy.PointsAndMoments
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped Classical
 open Matrix Function
 namespace ArtinAllFields.EF.Op.KernelFaceBaseChange

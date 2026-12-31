@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.LFunctions.TruncatedMean.AsaiConvergence
 import ForMathlib.Compatibility.MemLp
 import ArtinConjecture.GaloisFields.TraceFormula.RelativeTraceFormula.InductionStep
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open MeasureTheory Complex Filter
 open scoped Classical Topology
 noncomputable section

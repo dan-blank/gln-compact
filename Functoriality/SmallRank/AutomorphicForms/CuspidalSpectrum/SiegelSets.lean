@@ -7,7 +7,6 @@ open NumberField MeasureTheory Filter Matrix
 open AutomorphicRepresentationsGL (GA G1 Γ1 rationalToAdelicGL₄ scA aI pj)
 open LocalHarmonicAnalysis.FlathNumberField (jG AdeleRingProduct isClosedEmbedding_jG IsNormOneEmbedding KD adK ArchimedeanCompletionProduct pF ComapUnipotentRadical aT)
 open LocalHarmonicAnalysis.Red (dU)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.CuspFormSmoothing
 variable {K : Type} [Field K] [NumberField K] {n : ℕ}
@@ -74,7 +73,6 @@ open scoped NumberField Matrix Topology Classical
 open NumberField MeasureTheory Filter Matrix Set
 open AutomorphicRepresentationsGL (GA G1 Γ1 rationalToAdelicGL₄ scA aI pj)
 open LocalHarmonicAnalysis.FlathNumberField (jG AdeleRingProduct isClosedEmbedding_jG IsNormOneEmbedding KD adK ArchimedeanCompletionProduct pF ComapUnipotentRadical aT)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.CuspFormSmoothing
 variable {K : Type} [Field K] [NumberField K] {n : ℕ}
@@ -191,8 +189,6 @@ end
 section
 open Matrix Set Filter Topology MeasureTheory
 open scoped Pointwise ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace SimpleTraceFormula.CuspFormSmoothing
 open LocalHarmonicAnalysis LocalHarmonicAnalysis.FlathNumberField SymplecticTransfer WhittakerFunctionals EisensteinContinuation.K
@@ -237,8 +233,6 @@ end
 section
 open Matrix Set Filter Topology MeasureTheory
 open scoped Pointwise ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace SimpleTraceFormula.CuspFormSmoothing
 section abs
@@ -312,7 +306,6 @@ end
 end
 section
 open MeasureTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula
 theorem smoothedCuspFormsBounded_of_adelicGroupProperties : AdelicGroupProperties → SmoothedCuspFormsBounded₂ := by

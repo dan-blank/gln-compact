@@ -3,7 +3,6 @@ import Results.AllFields.Constituents.Defs
 import Results.AllFields.Constituents.Companions
 import Results.Clauses.Motives.Projectors.EquivariantImage
 
-set_option autoImplicit false
 
 open NumberField IsDedekindDomain AlgebraicGeometry CategoryTheory Filter Matrix TensorProduct
 

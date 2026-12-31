@@ -3,7 +3,6 @@ import Functoriality.SmallRank.AutomorphicForms.NonSolubleDescent.GeometricSideV
 open scoped NumberField Topology Classical ComplexConjugate
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory WeilDeligneTheory.F WeilDeligneTheory.A IsDedekindDomain NumberField Filter WithZero QuaternionJacquetLanglands.HeckeCharacterExtension₃ BaseChangeAndInduction.QuadraticCharacterInduction
 open AutomorphicRepresentationsGL (FiniteAdeles₄ Hecke ev afH plE completionTransportEquiv localIdeleEmbedding₂ jIH)
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace TotallyRealModularity.IdeleCharacterExtension₃

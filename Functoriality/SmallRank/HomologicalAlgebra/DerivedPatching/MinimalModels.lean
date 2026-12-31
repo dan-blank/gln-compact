@@ -158,7 +158,6 @@ theorem locEqv {M₂ Y₁ Y₂ : Type} [AddCommGroup M₂] [Module T M₂] [AddC
 end loc
 end DerivedPatching.MinimalModelAnnihilator
 end
-section
 
 namespace DerivedPatching.MinimalModelAnnihilator
 variable {T T' : Type} [CommRing T] [CommRing T'] {S : Submonoid T} {π : T →+* T'} {I J : Ideal T}
@@ -293,7 +292,6 @@ theorem ann_iff {𝔪 : Ideal T} [𝔪.IsPrime] (h : IsLocalisedQuotientComplex 
     obtain ⟨t, ht, e⟩ := of_N h j hJ this
     exact ⟨t, ht, by rwa [mul_smul]⟩
 end DerivedPatching.MinimalModelAnnihilator
-end
 section
 
 open Module
@@ -478,7 +476,6 @@ theorem fr_D (h : IsLocalisedQuotientComplex S π (𝔫.map s) C D φ) (h𝔫 : 
 end free
 end DerivedPatching.MinimalModelAnnihilator
 end
-section
 
 namespace DerivedPatching.MinimalModelAnnihilator
 variable {T : Type} [CommRing T] (𝔪 I : Ideal T) [𝔪.IsPrime]
@@ -571,7 +568,6 @@ theorem isLocalisedQuotientComplex_primeCompl (C : Cx T) : IsLocalisedQuotientCo
       exact ⟨t, t.2, v, pq_smul_mk_localizedModule_mk 𝔪 I v t⟩
   ker _ v h := exists_smul_mem_of_localized_class_eq_zero 𝔪 I v h
 end DerivedPatching.MinimalModelAnnihilator
-end
 section
 
 open scoped Matrix

@@ -2,7 +2,6 @@ import Functoriality.SmallRank.Adeles.AdelicGroups.StrongApproximation
 import Functoriality.SmallRank.Adeles.AdelicGroups.ProductMeasures
 import Functoriality.SmallRank.AutomorphicForms.WeilRepresentation.PureTensorIntegrals
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalHarmonicAnalysis.WeilRepresentationPresentation
 open SymplecticTransfer AdelicSymplecticBasics

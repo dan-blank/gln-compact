@@ -1,6 +1,5 @@
 import AnabelianGeometry.ReciprocityLaw.Degeneration.CoversOfLine.GaussResidueField
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Degeneration.Line

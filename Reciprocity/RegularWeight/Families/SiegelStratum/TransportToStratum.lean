@@ -10,7 +10,6 @@ open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq siegel)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace InflationLemmas
@@ -132,7 +131,6 @@ open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq siegel)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace FamilyNonvanishingStatements
@@ -185,7 +183,6 @@ open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq siegel)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace DegreeGapShift
@@ -289,7 +286,6 @@ open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq siegel)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace FamilyDegreeWindow
@@ -349,7 +345,6 @@ open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq siegel)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace FamilyExistenceStatements
@@ -375,7 +370,6 @@ open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq siegel)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace CentralMonomialValueUnit
@@ -456,7 +450,6 @@ section
 open ChangeOfWeight Filter CategoryTheory IsLocalRing
 open scoped Classical TensorProduct
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace InflationFiniteness
@@ -657,7 +650,6 @@ section
 open ChangeOfWeight Filter CategoryTheory NumberField IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing PolarisedDeformation
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace PowerSeriesVariableMap

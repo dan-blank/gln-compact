@@ -1,7 +1,6 @@
 import Results.AllFields.SatoTate.Reduction
 import Results.AllFields.SatoTate.ComponentFieldUnique
 
-set_option autoImplicit false
 
 noncomputable section
 

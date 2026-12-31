@@ -8,8 +8,6 @@ import Functoriality.SmallRank.Adeles.AdelicGroups.HaarMeasures
 import Functoriality.SmallRank.AutomorphicForms.PoincareSeries.AbstractUnfolding
 section
 open NumberField Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker
 open SymplecticTransfer UnitaryLift
@@ -87,8 +85,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker
 open SymplecticTransfer UnitaryLift
@@ -154,8 +150,6 @@ end
 section
 open MeasureTheory Filter Topology
 open scoped ENNReal NNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.UnitaryEulerProduct
 variable {I : Type} {G : I → Type} [∀ v, Group (G v)] [∀ v, TopologicalSpace (G v)]
@@ -300,8 +294,6 @@ end
 section
 open MeasureTheory Filter Topology Set
 open scoped ENNReal NNReal Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.UnitaryEulerProduct
 open SymplecticTransfer UnitaryLift
@@ -432,8 +424,6 @@ end
 section
 open MeasureTheory Filter Topology Set
 open scoped ENNReal NNReal Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.UnitaryEulerProduct
 open SymplecticTransfer UnitaryLift
@@ -546,8 +536,6 @@ end
 section
 open MeasureTheory Filter Topology Set
 open scoped ENNReal NNReal Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.UnitaryEulerProduct
 open SymplecticTransfer UnitaryLift
@@ -646,8 +634,6 @@ end
 section
 open MeasureTheory Filter Topology Set
 open scoped ENNReal NNReal Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.UnitaryEulerProduct
 open SymplecticTransfer UnitaryLift
@@ -752,8 +738,6 @@ end
 end
 section
 open NumberField Matrix Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker
 open SymplecticTransfer UnitaryLift
@@ -779,8 +763,6 @@ end
 section
 open MeasureTheory Filter Topology Set
 open scoped ENNReal NNReal Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.UnitaryEulerProduct
 open SymplecticTransfer UnitaryLift
@@ -891,8 +873,6 @@ end
 section
 open MeasureTheory Filter Topology Set
 open scoped ENNReal NNReal Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.UnitaryEulerProduct
 open SymplecticTransfer UnitaryLift
@@ -951,8 +931,6 @@ end
 section
 open MeasureTheory Filter Topology Set
 open scoped ENNReal NNReal Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.UnitaryEulerProduct
 open SymplecticTransfer UnitaryLift
@@ -1070,8 +1048,6 @@ end
 section
 open MeasureTheory Filter Topology Set
 open scoped ENNReal NNReal Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.UnitaryEulerProduct
 open SymplecticTransfer UnitaryLift
@@ -1167,8 +1143,6 @@ end
 section
 open MeasureTheory Filter Topology Set
 open scoped ENNReal NNReal Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.UnitaryEulerProduct
 open SymplecticTransfer UnitaryLift

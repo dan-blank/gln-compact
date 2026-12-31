@@ -1,7 +1,6 @@
 import Mathlib.AlgebraicGeometry.Morphisms.Separated
 import Mathlib.GroupTheory.OrderOfElement
 
-set_option autoImplicit false
 
 open AlgebraicGeometry CategoryTheory
 

@@ -283,7 +283,6 @@ end UntensorFinalStage
 end DeRhamReciprocity
 end
 end
-section
 
 namespace DeRhamReciprocity
 namespace FillerStages
@@ -293,7 +292,6 @@ theorem untensoringGivesForm_holds : UntensoringGivesForm := UntensorFinalStage.
 end FillerStages
 end DeRhamReciprocity
 
-end
 section
 
 open CharactersWithLocalConditions AutomorphyLiftingStatement
@@ -818,7 +816,6 @@ end GrothendieckMonodromy
 end DeRhamReciprocity
 end
 end
-section
 
 namespace DeRhamReciprocity
 namespace GrothendieckMonodromyStatements
@@ -830,4 +827,3 @@ theorem grothendieckMonodromyUnipotent_holds : GrothendieckMonodromyUnipotent :=
 end GrothendieckMonodromyStatements
 end DeRhamReciprocity
 
-end

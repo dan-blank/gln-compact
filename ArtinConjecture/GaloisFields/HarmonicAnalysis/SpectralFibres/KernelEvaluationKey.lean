@@ -1,9 +1,6 @@
 import ArtinConjecture.GaloisFields.HarmonicAnalysis.SpectralFibres.SmoothingAdjointKey
 import ArtinConjecture.GaloisFields.AutomorphicForms.ConvolutionKernel.MatrixEntrySizes
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 set_option maxHeartbeats 800000
 open NumberField MeasureTheory Filter Topology Set Complex
 open scoped Classical Pointwise ENNReal

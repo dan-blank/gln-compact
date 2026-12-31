@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.ClassFieldTheory.AlgebraicHeckeCharacters.AllPrimesStatements
 import ArtinConjecture.SolubleLayers.ZetaCocycles.AlgebraicCharacterExistence
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open NumberField
 open scoped Classical

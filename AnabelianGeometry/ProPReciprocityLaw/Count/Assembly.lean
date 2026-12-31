@@ -6,7 +6,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Count.Relations.Main
 import AnabelianGeometry.ProPReciprocityLaw.Family.Varieties.ProductsExist
 import AnabelianGeometry.ProPReciprocityLaw.Family.Varieties.Tate
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Count
 

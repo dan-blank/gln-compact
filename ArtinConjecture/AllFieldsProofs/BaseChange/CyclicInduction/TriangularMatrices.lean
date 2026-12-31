@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EisensteinDivisor.Ladder.SymbolDefs
 import ArtinConjecture.AllFields.GaloisPoints.GroupIdentities
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.CyclicColumnMatrices
 open ArtinAllFields ArtinAllFields.Gal ArtinAllFields.EisensteinLadder Finset

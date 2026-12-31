@@ -5,7 +5,6 @@ import Functoriality.SmallRank.EllipticCurves.Conductor.LevelEqualsConductor
 import Functoriality.SmallRank.ClassFieldTheory.Reciprocity.Main
 import Functoriality.SmallRank.AutomorphicForms.LocalComponents.Basic
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField IsDedekindDomain Filter Complex

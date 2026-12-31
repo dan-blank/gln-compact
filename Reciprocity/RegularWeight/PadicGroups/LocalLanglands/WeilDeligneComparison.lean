@@ -672,7 +672,6 @@ end
 section
 open scoped Classical Matrix
 open Module Finset
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeilDeligneDictionary.WeilDeligneSpecial
 section WeilParameterSide
@@ -862,7 +861,6 @@ end
 section
 open scoped Classical Matrix
 open Module Finset
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeilDeligneDictionary.WeilDeligneSpecial
 open LocalCorrespondence LocalCorrespondence.LF

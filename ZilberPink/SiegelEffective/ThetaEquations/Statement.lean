@@ -1,7 +1,6 @@
 import ZilberPink.SiegelEffective.ScaleArithmetic
 import ZilberPink.Siegel.HeightBound.EquationStatements
 
-set_option autoImplicit false
 namespace SiegelEffective.Q
 open MvPolynomial SiegelZilberPink SiegelZilberPink.ScaleAuxiliaryFunction
 

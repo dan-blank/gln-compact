@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Hecke.Orbits
 import AbelianVarieties.UniformBounds.RelativeMain
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Forms.Hecke
 

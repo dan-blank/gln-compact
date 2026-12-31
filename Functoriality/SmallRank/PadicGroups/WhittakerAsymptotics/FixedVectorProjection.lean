@@ -1,7 +1,5 @@
 import Functoriality.SmallRank.Adeles.AdelicGroups.Topology
 open Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace SymplecticTransfer.LB
 variable {H : Type} [Group H] {V : Type} [AddCommGroup V] [Module ℂ V]

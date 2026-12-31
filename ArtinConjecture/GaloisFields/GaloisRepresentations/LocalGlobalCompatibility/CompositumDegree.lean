@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.GaloisRepresentations.LocalGlobalCompatibili
 import ArtinConjecture.GaloisFields.GaloisRepresentations.LocalInduction.RelativeDegree
 
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 open NumberField
 open scoped Classical
 noncomputable section

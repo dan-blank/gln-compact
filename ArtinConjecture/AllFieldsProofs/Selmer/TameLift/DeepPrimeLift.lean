@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.EveryField.MainConjecture.Finiteness.Cyclic.Pow
 import ArtinConjecture.AllFields.EveryField.RankInduction.Determinant.IdeleCompletion
 import ArtinConjecture.AllFields.EisensteinDivisor.Continuation.Conormal.RestrictionAlgebra
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.TameLiftDecompositionGroup
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.EveryFieldAutomorphy ArtinSoluble ArtinSoluble.L ArtinAllFields.Gal IsLocalRing ArtinAllFieldsProofs.EventuallyVersal ArtinAllFieldsProofs.SquareZeroLiftDefects ArtinAllFieldsProofs.CorrectedLiftSolution Polynomial

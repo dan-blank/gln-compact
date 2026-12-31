@@ -8,16 +8,12 @@ import Functoriality.SmallRank.EllipticCurves.RealJInvariant.WeierstrassTwists
 import Functoriality.SmallRank.GaloisRepresentations.Patching.DecompositionClauses
 import Functoriality.SmallRank.AutomorphicForms.PrimeRankBaseChange.SingleMember
 import Functoriality.SmallRank.AutomorphicForms.JacquetLanglands.Main
-section
 namespace TotallyRealModularity
 theorem setup : Setup := EllipticTateModule.setup_coh LocalLanglandsCorrespondence.Top.coh
 variable (L : Lift2)
 include L
 end TotallyRealModularity
-end
-section
 namespace TotallyRealModularity
 theorem lift2_of_supercuspidal_of_steinberg (h : HilbertGaloisRepresentation.A.GaloisRepSupercuspidalPlace) (h' : HilbertGaloisRepresentation.A.GaloisRepSteinbergPlace) : Lift2 :=
   RankTwoModularityLifting.lift2 ⟨QuaternionJacquetLanglands.gj, QuaternionJacquetLanglands.ji, HilbertGaloisRepresentation.A.M.auxiliaryStatements_hold, HilbertGaloisRepresentation.A.M.notDet, HilbertGaloisRepresentation.A.M.galU QuaternionJacquetLanglands.gj QuaternionJacquetLanglands.ji h, HilbertGaloisRepresentation.A.M.crisU h'⟩
 end TotallyRealModularity
-end

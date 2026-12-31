@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_Module_FaithfullyFlat_exists_ringHom_isAlgClosed_comp_algebraMap_eq
 
-set_option autoImplicit false
 
 universe u
 
@@ -34,10 +32,8 @@ theorem solution
   exact (IsScalarTower.algebraMap_apply S k R s)
 end S_Module_FaithfullyFlat_exists_ringHom_isAlgClosed_comp_algebraMap_eq
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

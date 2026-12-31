@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.GaloisRepresentations.BoundedParameters.Prim
 import ArtinConjecture.GaloisFields.AutomorphicForms.ExactBaseChange.UnitaryIsobaricSum
 import ArtinConjecture.GaloisFields.AutomorphicForms.InductionLocalGlobal.InfinitelyManyPlaces
 set_option autoImplicit false
-set_option linter.all false
 open NumberField IsDedekindDomain Filter
 noncomputable section
 namespace ArtinGaloisProofs.locBdJ

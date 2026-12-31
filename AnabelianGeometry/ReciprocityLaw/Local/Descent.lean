@@ -3,7 +3,6 @@ import AnabelianGeometry.ReciprocityLaw.HodgeTateWeights.CurvePlace
 import AnabelianGeometry.ReciprocityLaw.Layers.RiemannExistence
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.CurveGroupPresentation.SurfaceGroupStructure.CanonicalGeneratorsModels
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Local

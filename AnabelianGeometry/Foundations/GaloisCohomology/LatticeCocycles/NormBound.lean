@@ -2,7 +2,6 @@ import Mathlib
 import AnabelianGeometry.Foundations.GaloisCohomology.LatticeCocycles.DualIdealMembership
 import AnabelianGeometry.Foundations.GaloisCohomology.ContinuousCocycles.Vanishing
 
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace PadicSections

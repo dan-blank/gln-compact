@@ -1,7 +1,6 @@
 import AnabelianGeometry.ReciprocityLaw.Complements.Points
 import AnabelianGeometry.ReciprocityLaw.Layers.RiemannExistence
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Complements
 open CategoryTheory Schemes

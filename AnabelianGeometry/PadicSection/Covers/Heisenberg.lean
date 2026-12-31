@@ -1,6 +1,5 @@
 import AnabelianGeometry.PadicSection.Covers.HeisenbergStatement
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.PadicSection.Covers
 

@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.Family.Universal.Addition
 import AnabelianGeometry.ProPReciprocityLaw.Family.Universal.NormalForm
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Family.Universal

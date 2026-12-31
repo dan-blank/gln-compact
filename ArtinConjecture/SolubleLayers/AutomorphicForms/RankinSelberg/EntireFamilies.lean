@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.Statements.SpectralTheory.SpectralComparison
 namespace ArtinSoluble.X.A12.BrumleyBound
 open Complex Filter
-set_option linter.unusedSectionVars false
 
 class Sized (X : Type*) where
   Q : X → ℝ

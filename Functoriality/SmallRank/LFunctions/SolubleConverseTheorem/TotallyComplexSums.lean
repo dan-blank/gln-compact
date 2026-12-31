@@ -4,7 +4,6 @@ import Functoriality.SmallRank.LFunctions.Hecke.GaussianTheta
 section
 open NumberField Filter Complex MeasureTheory
 open scoped Classical Pointwise Topology
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers.RankOneConverseTate
 open AutomorphicRepresentationsGL hiding WBC
@@ -99,7 +98,6 @@ end
 section
 open NumberField Filter Complex MeasureTheory
 open scoped Classical Pointwise Topology
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers.RankOneConverseTate
 open AutomorphicRepresentationsGL hiding WBC

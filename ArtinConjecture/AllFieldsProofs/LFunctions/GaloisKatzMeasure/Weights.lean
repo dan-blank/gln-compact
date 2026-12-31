@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.LFunctions.GaloisKatzMeasure.ValueStateme
 import ArtinConjecture.AllFieldsProofs.LFunctions.GaloisKatzMeasure.CharacterRestriction
 import ArtinConjecture.SolubleLayers.ZetaCocycles.KroneckerCocycle.Adele.PadicEmbeddings
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open NumberField IsDedekindDomain Polynomial Filter
 open scoped Classical

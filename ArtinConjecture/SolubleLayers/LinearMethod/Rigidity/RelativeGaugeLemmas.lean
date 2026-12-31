@@ -5,7 +5,6 @@ import ArtinConjecture.SolubleLayers.TwistPolynomials.RankBound.Lemmas
 namespace ArtinSoluble.L.GaugeRigidity.Rel
 open Matrix Charts G G.Can G.TwistRankBound Finset
 
-set_option linter.unusedSectionVars false
 variable {K k Q H ι : Type} [Field K] [Field k] [Fintype Q] [DecidableEq Q] [Fintype ι] [DecidableEq ι]
   [Fintype H] [DecidableEq H] [Group H] {p r R : ℕ} [Fact p.Prime]
 

@@ -1,7 +1,6 @@
 import AnabelianGeometry.CoveringTowers.Exact.AsymmetricCurves.JohnsonHomomorphismModP
 import AnabelianGeometry.CoveringTowers.Example.LineSteps
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower.Exact.Curve
 

@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.LocalBigMonodromy.LaplaceTr
 import AnabelianGeometry.ProPReciprocityLaw.Density.Steps
 import AnabelianGeometry.ProPReciprocityLaw.Descent.Mochizuki
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Two

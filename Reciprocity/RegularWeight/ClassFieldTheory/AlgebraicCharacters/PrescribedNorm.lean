@@ -15,7 +15,6 @@ section
 
 open scoped Matrix Classical Pointwise
 open PadicHodge CharactersWithLocalConditions AutomorphyLiftingStatement TensorProductLifting NumberField
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace DeRhamReciprocity.F.AlgebraicCharacterPurity.CharacterWithPrescribedNorm
@@ -141,7 +140,6 @@ section
 
 open scoped Matrix Classical Pointwise
 open PadicHodge CharactersWithLocalConditions AutomorphyLiftingStatement TensorProductLifting
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace DeRhamReciprocity.F.AlgebraicCharacterPurity.DeRhamCharacterTwist

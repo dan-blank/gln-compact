@@ -2,7 +2,6 @@ import Functoriality.SmallRank.HomologicalAlgebra.ArithmeticGroupCohomology.Defs
 import Functoriality.SmallRank.HomologicalAlgebra.ArithmeticGroupCohomology.CocyclesAsFunctions
 section
 open CategoryTheory groupCohomology
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace ArithmeticGroupCohomology.HochschildSerrePairMaps
@@ -118,7 +117,6 @@ end
 end
 section
 open CategoryTheory groupCohomology
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace ArithmeticGroupCohomology.HochschildSerrePairMaps
@@ -236,7 +234,6 @@ end
 end
 section
 open CategoryTheory groupCohomology
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace ArithmeticGroupCohomology.HochschildSerrePairMaps
@@ -380,7 +377,6 @@ end
 end
 section
 open CategoryTheory groupCohomology
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace ArithmeticGroupCohomology.HochschildSerreNaturality
@@ -473,7 +469,6 @@ end
 end
 section
 open CategoryTheory groupCohomology Polynomial
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace ArithmeticGroupCohomology.EquivariantEndomorphismAction
@@ -626,7 +621,6 @@ end
 end
 section
 open CategoryTheory groupCohomology Polynomial NumberField
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace ArithmeticGroupCohomology.EquivariantEndomorphismAction
@@ -803,7 +797,6 @@ end
 end
 section
 open CategoryTheory groupCohomology Polynomial NumberField
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace ArithmeticGroupCohomology.EquivariantEndomorphismAction
@@ -942,7 +935,6 @@ end
 end
 section
 open Polynomial NumberField
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace ArithmeticGroupCohomology.EquivariantEndomorphismAction

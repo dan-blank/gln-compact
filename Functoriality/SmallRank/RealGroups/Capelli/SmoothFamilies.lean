@@ -5,8 +5,6 @@ import Functoriality.SmallRank.AutomorphicForms.ModerateGrowthGL2.BoundedAndSmoo
 section
 open Matrix Filter Topology
 open scoped ContDiff
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RamanujanSelberg.Bd
 open AutomorphicRepresentationsGL AutomorphicRepresentationsGL.Loc
@@ -43,8 +41,6 @@ end
 section
 open Matrix Filter Topology
 open scoped ContDiff
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RamanujanSelberg.Bd
 open AutomorphicRepresentationsGL AutomorphicRepresentationsGL.Loc
@@ -179,8 +175,6 @@ end
 section
 open NumberField Set Filter Topology Function MeasureTheory Matrix
 open scoped ContDiff Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RamanujanSelberg.Bd
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis LocalHarmonicAnalysis.NumberFieldFlath

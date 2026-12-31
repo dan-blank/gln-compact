@@ -3,7 +3,6 @@ import Results.Clauses.AutomorphicForms.MaassForms.Newforms
 import Results.Clauses.AutomorphicForms.MaassForms.Spaces
 import Results.Clauses.AutomorphicForms.MaassForms.FourierExpansion
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open Complex Filter

@@ -8,8 +8,6 @@ import ArtinConjecture.GaloisFields.AutomorphicForms.EigenfunctionModule.Convolu
 import ArtinConjecture.GaloisFields.AutomorphicForms.SpectralKernel.LocalEmbedding
 import ArtinConjecture.GaloisFields.LFunctions.SatakePowerSums.ConjugatePlaces
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open NumberField MeasureTheory Topology
 open scoped Classical
 noncomputable section

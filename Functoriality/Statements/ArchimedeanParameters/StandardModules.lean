@@ -4,7 +4,6 @@ import Functoriality.SmallRank.AutomorphicForms.LocalComponents.IsotypicModules
 open NumberField Matrix Complex
 open NumberField.InfinitePlace NumberField.InfinitePlace.Completion
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArchimedeanWeilGroup.ArchStandardModuleDictionary
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk Langlands

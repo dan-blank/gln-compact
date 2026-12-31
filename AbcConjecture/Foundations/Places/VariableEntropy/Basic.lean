@@ -14,8 +14,6 @@ namespace AbcFoundations
 set_option warn.classDefReducibility false
 universe u
 
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 variable {N : Type} [Alphabet N] [DecidableEq N]
 
 theorem ent_eq_H (I : Finset N) (Y : Var N) :

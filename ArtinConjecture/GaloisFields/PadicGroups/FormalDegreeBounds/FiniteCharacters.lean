@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.PadicGroups.FormalDegreeBounds.UnramifiedTwi
 import Functoriality.SmallRank.Adeles.AdelicGroups.LocalField
 import Mathlib.RingTheory.RootsOfUnity.Basic
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField
 open scoped Classical
 noncomputable section

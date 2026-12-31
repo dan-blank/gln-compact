@@ -1,5 +1,4 @@
 import Functoriality.SmallRank.Assembly.AutomorphicComparison.GlobalStatement
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicComparison
 open SymplecticTransfer

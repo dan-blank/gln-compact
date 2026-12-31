@@ -1,7 +1,6 @@
 import AnabelianGeometry.CoveringTowers.Generic.Members
 import AnabelianGeometry.CoveringTowers.Generic.Realization
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower
 

@@ -2,7 +2,6 @@ import Reciprocity.RegularWeight.AutomorphicForms.UnitaryCusps.UniformisedVariet
 import Reciprocity.RegularWeight.Analysis.HermitianMatrices.MatrixInequalities
 import Functoriality.SmallRank.ModuliSpaces.BailyBorel.UniformisedVarieties
 section
-set_option linter.unusedSectionVars false
 open NumberField Matrix nonZeroDivisors
 noncomputable section
 namespace UnitaryCusps
@@ -148,7 +147,6 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField Matrix nonZeroDivisors
 noncomputable section
 namespace UnitaryCusps
@@ -228,10 +226,7 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace UnitaryCusps
 variable [IwahoriModel.Rank]
@@ -293,7 +288,6 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField Matrix
 noncomputable section
 namespace UnitaryCusps
@@ -513,7 +507,6 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory Limits AlgebraicGeometry NumberField Matrix Filter Topology
 open UnitaryShimuraModels (Coc evalAt Chart)
 open EtaleCohomologyTheory (SmallScheme₂ Sp specMapOfRingHom₂ GPt IsQuasiCompactSeparated)
@@ -644,7 +637,6 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField Matrix nonZeroDivisors
 noncomputable section
 namespace UnitaryCusps
@@ -787,10 +779,7 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace UnitaryCusps
 variable [IwahoriModel.Rank]
@@ -921,10 +910,7 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace UnitaryCusps
 variable [IwahoriModel.Rank]
@@ -1029,10 +1015,7 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace UnitaryCusps
 variable [IwahoriModel.Rank]

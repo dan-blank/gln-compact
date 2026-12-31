@@ -1,7 +1,6 @@
 import Reciprocity.RegularWeight.Families.Classicality.ClassicalQuotient
 import Reciprocity.RegularWeight.Families.CoefficientRings.DistributionTransport
 import Reciprocity.RegularWeight.Families.CoefficientRings.PowerSeriesPresentation
-section
 
 noncomputable section
 namespace Classicality
@@ -56,7 +55,6 @@ theorem isBad {F : Type} [Field F] {O : Subring F} (L : LocalDataAtP O) (s : ℕ
 end BadModuleTransport
 end Classicality
 end
-end
 section
 
 open ChangeOfWeight Filter CategoryTheory NumberField IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing PolarisedDeformation
@@ -89,7 +87,6 @@ end CoefficientRingComparison
 end Classicality
 end
 end
-section
 
 namespace Classicality
 
@@ -97,4 +94,3 @@ theorem quotient_powerSeries_holds : Classicality.T.PowerSeriesQuotientByLinear 
 
 end Classicality
 
-end

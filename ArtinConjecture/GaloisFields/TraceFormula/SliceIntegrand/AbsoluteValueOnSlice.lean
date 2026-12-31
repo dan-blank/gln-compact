@@ -2,8 +2,6 @@ import ArtinConjecture.GaloisFields.TraceFormula.SliceIntegrand.IntegrabilityRed
 import ArtinConjecture.GaloisFields.AutomorphicForms.Slices.DeterminantBound
 import ArtinConjecture.GaloisFields.AutomorphicForms.SliceSum.ProductFormulaCover
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open NumberField
 open scoped Classical
 noncomputable section

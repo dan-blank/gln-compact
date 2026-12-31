@@ -4,8 +4,6 @@ import ArtinConjecture.GaloisFields.AutomorphicForms.ModerateGrowth.EntryBounds
 open scoped NumberField Matrix Topology Classical Pointwise
 open NumberField Matrix Set Filter Module
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option maxHeartbeats 800000
 noncomputable section
 namespace ArtinAllFieldsLemmas.SquareIntegrableEntryDecay

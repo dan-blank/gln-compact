@@ -11,8 +11,6 @@ import Functoriality.SmallRank.LFunctions.RankinSelberg.Seminorms
 section
 open NumberField Matrix IsDedekindDomain
 open scoped Classical nonZeroDivisors
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace DedekindConjecture.goods
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -40,8 +38,6 @@ end
 section
 open NumberField Matrix MeasureTheory Complex
 open scoped ComplexConjugate InnerProductSpace
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace DedekindConjecture.caps
 open RamanujanSelberg RamanujanSelberg.SquareIntegrableTranslateSpan

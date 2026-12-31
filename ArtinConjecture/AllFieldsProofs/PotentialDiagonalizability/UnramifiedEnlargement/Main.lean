@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.PotentialDiagonalizability.UnramifiedEnlargement.Basis
 import ArtinConjecture.AllFieldsProofs.RankInduction.AuxiliaryFieldConstruction.Defs
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.UnramifiedExtensionBasis
 open ArtinSoluble ArtinSoluble.L ArtinAllFields.EF.EveryFieldAutomorphy ArtinAllFieldsProofs.AuxiliaryFieldChoice

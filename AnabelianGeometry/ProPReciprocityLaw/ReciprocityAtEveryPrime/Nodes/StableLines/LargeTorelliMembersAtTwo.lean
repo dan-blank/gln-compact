@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.ReciprocityAtEveryPrime.Nodes.StableLines.PowerCommutatorsSpanMatrices
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.LocalBigMonodromy.BigMonodromyAtTwo
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Dyadic.Nodes.Lines
 open Filter Forms.Rigidity

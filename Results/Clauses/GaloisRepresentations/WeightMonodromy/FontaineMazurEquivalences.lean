@@ -4,7 +4,6 @@ import Results.Clauses.LFunctions.DualFunctionalEquation.Main
 import Results.Clauses.LFunctions.Varieties.Main
 import Results.Clauses.Motives.Projectors.PureFrobeniusSystem
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField IsDedekindDomain Matrix Filter FontaineMazurTheory.Automorphy.CMFields ReciprocityAllWeights.LocalGlobalCompatibility

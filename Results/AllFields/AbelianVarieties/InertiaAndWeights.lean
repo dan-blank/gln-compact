@@ -5,7 +5,6 @@ import Results.Clauses.NumberFields.HasseWeilTransport.Main
 import Motives.AbelianVarieties.ClassicalResults.GaloisRepresentations.WeightOneSystems.WeilDeligneReading
 import Motives.AbelianVarieties.ClassicalResults.GaloisRepresentations.WeightOneSystems.WeilDeligneParameters
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Topology AlgebraicGeometry ReciprocityAllWeights.EtaleCohomologyOfVarieties

@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EveryField.RankInduction.Exchange.GoodMapLemmas
 import ArtinConjecture.AllFields.PatchedComplexes.Compression.BoundedAbove
 import ArtinConjecture.AllFields.RigidSpaces.RegularLocalRings
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 namespace ArtinAllFieldsProofs.ComplexQuotientBaseChange
 open IsLocalRing ArtinAllFields.CyclicPatchedModules ArtinAllFields.EF.RankInduction₂.Ex Set

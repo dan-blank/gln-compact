@@ -14,7 +14,6 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProd
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.BranchPoint.LargerGroup
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.BranchPoint.CoordinateLimit
 
-section
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.W82
 variable (p : ℕ) [Fact p.Prime]
@@ -48,4 +47,3 @@ theorem picardReductionImplication_holds₅ : GaussPointClassStatement p := fun 
   LargerGroup.towerHasBranchPoint_of_exhaustionAtOneLevel h (chainOpenNormalCofinal_holds p h) (placeOverCuspClass_of_visibleClassFromTower p h hc) (exhaustionAtOneLevel_holds p h) (cuspidalPlaceFixedByCuspGroup_holds p h)
 
 end AbsoluteGrothendieck.WeakMarkings.U.W82
-end

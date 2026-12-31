@@ -11,7 +11,6 @@ open AutomorphyLiftingStatement hiding Pl
 open AdelicSymplecticBasics (Pl)
 open UnitaryLift (cP)
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NearbyCycles
 namespace TaylorWilesPlaces

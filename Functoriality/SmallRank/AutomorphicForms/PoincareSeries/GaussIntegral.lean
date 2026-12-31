@@ -2,7 +2,6 @@ import Functoriality.SmallRank.AutomorphicForms.PoincareSeries.SymplecticBasic
 import Functoriality.SmallRank.AutomorphicForms.CellEstimates.Telescoping
 import Functoriality.SmallRank.AutomorphicForms.CellEstimates.GaussExpansion
 open NumberField IsDedekindDomain Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AdelicSymplecticBasics
 variable {F : Type} [Field F] [NumberField F] [IsTotallyReal F] {S0 : Finset (Pl F)} {n : ℕ}

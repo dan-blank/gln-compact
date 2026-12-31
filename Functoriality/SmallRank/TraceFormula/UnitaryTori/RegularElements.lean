@@ -5,8 +5,6 @@ import Functoriality.SmallRank.TraceFormula.UnitaryBaseChange.AscentDescent
 section
 open scoped TensorProduct
 open Matrix Polynomial NumberField
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.RegularElementLinearAlgebra
 theorem le_minpoly {K : Type} [Field K] {N : ℕ} (M : Matrix (Fin N) (Fin N) K) (hs : M.charpoly.Separable) :
@@ -161,8 +159,6 @@ end
 section
 open scoped TensorProduct
 open Matrix Polynomial NumberField
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.RegularElementLinearAlgebra
 open UnitaryBaseChange.Ct

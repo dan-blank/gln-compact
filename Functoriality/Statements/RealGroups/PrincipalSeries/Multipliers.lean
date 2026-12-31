@@ -3,8 +3,6 @@ import Functoriality.SmallRank.RealGroups.LanglandsClassification.SmoothIwasawa
 section
 open Matrix Complex
 open scoped ContDiff
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule.IsSignStableMul
 open SymplecticTransfer (rt)
@@ -125,8 +123,6 @@ end
 section
 open Matrix Complex
 open scoped ContDiff
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule.IsSignStableMul
 open SymplecticTransfer (rt)

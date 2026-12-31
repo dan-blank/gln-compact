@@ -15,8 +15,6 @@ section
 open scoped NumberField Classical
 open NumberField
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace DoubleCosetOrbitSum
@@ -69,9 +67,6 @@ end DoubleCosetOrbitSum
 end AutomorphicCohomology
 end
 end
-section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 
@@ -89,7 +84,6 @@ theorem doubleCosetPushforward_holds : DeepLevelLocalStatements.DoubleCosetPushf
 
 end AutomorphicCohomology
 end
-end
 section
 open scoped NumberField Classical
 open NumberField
@@ -100,8 +94,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open CharactersWithLocalConditions (Fld)
 open AutomorphyLiftingStatement (Ol Ql)
 open IwahoriModel (Rank)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace TypeVectorHeckePoint
@@ -158,8 +150,6 @@ open CharactersWithLocalConditions (Fld)
 open AutomorphyLiftingStatement (Ol Ql)
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdelicGL prodGL dbl IsLev)
 open WeightedShifting (IxG cong)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace CongruenceLevelFixedVectors
@@ -230,11 +220,9 @@ end CongruenceLevelFixedVectors
 end AutomorphicCohomology
 end
 end
-section
 namespace AutomorphicCohomology
 namespace EigensystemRepresentation
 theorem eigPi_of (h1 : SphericalLevelStatements.IntegralWeightModelExists) (h2 : SphericalLevelStatements.Devis) : EigPiOf :=
   SphericalLevelStatements.asm AbstractCohomologyComparison.bridgeOf h1 CongruenceLevelFixedVectors.fixV CongruenceLevelFixedVectors.actL EigensystemOccurrenceProof.eigBrOf h2 FiniteCoefficientAlgebra.algO FiniteCoefficientAlgebra.algE EigensystemFinalAssembly.final
 end EigensystemRepresentation
 end AutomorphicCohomology
-end

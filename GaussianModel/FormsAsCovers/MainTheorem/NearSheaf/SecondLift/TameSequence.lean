@@ -2,7 +2,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.NearSheaf.SecondLift.Main
 import GaussianModel.FormsAsCovers.MainTheorem.NearSheaf.SecondLift.DirectSumSheaf
 import GaussianModel.FormsAsCovers.MainTheorem.Products.FirstSlices.Defs
 
-set_option linter.unusedSectionVars false
 
 noncomputable section
 

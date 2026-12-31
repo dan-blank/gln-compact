@@ -3,7 +3,6 @@ import Results.AllFields.WeilFormLifts.GlobalParameterDefs
 import Results.AllFields.Lifts.Statement
 import Results.AllFields.SatoTate.GrandRiemannStatement
 
-set_option autoImplicit false
 
 open NumberField Filter Matrix Complex
 open scoped Classical

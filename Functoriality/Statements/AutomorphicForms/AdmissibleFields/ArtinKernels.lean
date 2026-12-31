@@ -1,8 +1,6 @@
 import Functoriality.Statements.AutomorphicForms.AdmissibleFields.SolubleTowers
 import Functoriality.SmallRank.LFunctions.ArtinConjecture.OpenKernel
 open NumberField IntermediateField SolubleTowers
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AdmissibleField
 namespace SolubleGaloisTower

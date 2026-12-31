@@ -1,6 +1,5 @@
 import AnabelianGeometry.SectionConjecture.Jacobians.PicardDefs
 
-set_option autoImplicit false
 
 noncomputable section
 namespace SectionsAndComplements.Jac.Picard

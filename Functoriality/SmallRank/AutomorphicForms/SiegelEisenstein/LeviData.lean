@@ -3,8 +3,6 @@ import Functoriality.SmallRank.AutomorphicForms.PoincareSeries.Main
 import Functoriality.SmallRank.AutomorphicForms.ConstantTerms.BlockAlgebra
 section
 open NumberField Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.SiegelLeviData
 open SymplecticTransfer UnitaryLift
@@ -94,8 +92,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.SiegelLeviData
 open SymplecticTransfer UnitaryLift
@@ -198,8 +194,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.SiegelLeviData
 open SymplecticTransfer UnitaryLift LocalHarmonicAnalysis.CuspFormDecay EisensteinContinuation.K UnitaryWhittaker.UnitaryCuspidalDecay
@@ -276,8 +270,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.SiegelLeviData
 open SymplecticTransfer UnitaryLift
@@ -369,8 +361,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology
 open scoped Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.Lw
 open SymplecticTransfer UnitaryLift LocalHarmonicAnalysis.CuspFormDecay EisensteinContinuation.K UnitaryWhittaker.SiegelLeviData
@@ -566,8 +556,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology
 open scoped Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.Lw
 open SymplecticTransfer UnitaryLift LocalHarmonicAnalysis.CuspFormDecay EisensteinContinuation.K UnitaryWhittaker.SiegelLeviData

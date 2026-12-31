@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFields.EveryField.RankInduction.SolutionDefs
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 namespace ArtinAllFieldsProofs.GaloisDeformationChart
 open Polynomial ArtinAllFields.EF.RankInduction₂

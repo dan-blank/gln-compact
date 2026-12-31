@@ -283,11 +283,9 @@ theorem existsTemperedSplitPlace_of_inputs [Fact CharCusp] (I : In) (F : Fl) : E
 end AutomorphicTensorProduct
 end
 end
-section
 noncomputable section
 namespace AutomorphicTensorProduct
 theorem tempered_places [Fact AutomorphicRepresentationsGL.CharCusp] (I : In) (F : Fl) : ExistsTemperedSplitPlace := existsTemperedSplitPlace_of_inputs I F
 theorem pow (T : TensorMaassType) (P : ExistsTemperedSplitPlace) (I : In) (F : Fl) : Pow := pow_of T P I F
 end AutomorphicTensorProduct
-end
 end

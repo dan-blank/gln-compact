@@ -21,8 +21,6 @@ import Functoriality.SmallRank.EllipticCurves.ComplexMultiplication.Main
 section
 open scoped TensorProduct Matrix
 open PadicHodge PadicHodge.Z PadicHodge.G Ideal BreuilKisin.LimitsOfData
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace NonPolarizableAndCovers.SenBdRDerivationBound
 variable {p : ℕ} [Fact p.Prime]
@@ -89,9 +87,6 @@ end
 section
 open scoped TensorProduct Matrix
 open PadicHodge PadicHodge.Z PadicHodge.G Ideal Matrix BreuilKisin BreuilKisin.LimitsOfData
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace NonPolarizableAndCovers.SenOperatorLimit
 variable {p : ℕ} [Fact p.Prime]
@@ -215,8 +210,6 @@ end
 section
 open scoped TensorProduct Matrix
 open PadicHodge PadicHodge.Z PadicHodge.G Ideal Matrix BreuilKisin BreuilKisin.LimitsOfData Polynomial
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.SenUniformPeriodBound
 variable {p : ℕ} [Fact p.Prime]
@@ -292,7 +285,6 @@ end
 section
 open scoped Matrix
 open PadicHodge
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.SenDirectSumRankEquality
 variable {p : ℕ} [Fact p.Prime]
@@ -422,8 +414,6 @@ end
 section
 open scoped Matrix
 open PadicHodge BreuilKisin BreuilKisin.LimitsOfData
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.SenRestrictionOfScalarsMatrix
 variable {p : ℕ} [Fact p.Prime]
@@ -522,8 +512,6 @@ end
 section
 open scoped Matrix
 open PadicHodge BreuilKisin BreuilKisin.LimitsOfData
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.SenAdmissibleClassMembership
 variable {p : ℕ} [Fact p.Prime]
@@ -746,7 +734,6 @@ open UnitaryLift (cP)
 open AutomorphicRepresentationsGL (Cusp)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.J.LocalConditionGeneralisation
 open NonPolarizableAndCovers.J.StableLocalCondition
@@ -780,8 +767,6 @@ end
 section
 open scoped NumberField Matrix
 open CharactersWithLocalConditions AutomorphyLiftingStatement
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.J.CyclotomicTwistTrace
 variable {p : ℕ} [Fact p.Prime] {n : ℕ}
@@ -873,8 +858,6 @@ open AdelicSymplecticBasics (Pl)
 open UnitaryLift (cP)
 open CharactersWithLocalConditions
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.J.HeckeFrobeniusRelation
 open NonPolarizableAndCovers.J.CyclotomicTwistTrace
@@ -966,8 +949,6 @@ open AdelicSymplecticBasics (Pl)
 open UnitaryLift (cP)
 open CharactersWithLocalConditions
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.J.BlockDecompositionPlaces
 open NonPolarizableAndCovers.J.StableLocalCondition NonPolarizableAndCovers.J.LocalConditionGeneralisation NonPolarizableAndCovers.J.CyclotomicTwistTrace NonPolarizableAndCovers.J.HeckeFrobeniusRelation
@@ -1046,8 +1027,6 @@ open AdelicSymplecticBasics (Pl)
 open UnitaryLift (cP)
 open CharactersWithLocalConditions
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.J.InertiaTriviality
 variable {F : Fld} [NumberField F] [IsCMField F]
@@ -1176,7 +1155,6 @@ section
 open scoped Matrix
 open CharactersWithLocalConditions
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.J.GroupAlgebraSpan
 variable {p : ℕ} [Fact p.Prime]
@@ -1255,8 +1233,6 @@ open AdelicSymplecticBasics (Pl)
 open UnitaryLift (cP)
 open CharactersWithLocalConditions
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.J.GeometricLimitCore
 open NonPolarizableAndCovers.J.StableLocalCondition NonPolarizableAndCovers.J.LocalConditionGeneralisation NonPolarizableAndCovers.J.CyclotomicTwistTrace NonPolarizableAndCovers.J.HeckeFrobeniusRelation NonPolarizableAndCovers.J.InertiaTriviality NonPolarizableAndCovers.J.GroupAlgebraSpan NonPolarizableAndCovers.J.BlockDecompositionPlaces

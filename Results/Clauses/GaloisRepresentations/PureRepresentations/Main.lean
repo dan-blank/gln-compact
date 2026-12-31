@@ -2,7 +2,6 @@ import Results.Clauses.GaloisRepresentations.PureRepresentations.Assembly
 import Results.Clauses.AutomorphicForms.IsobaricReciprocity.Main
 import Results.Clauses.LFunctions.SerreFactors.Main
 
-set_option autoImplicit false
 
 theorem MainClauses.ArithmeticGeometry.pureMotives : MainClauses.ArithmeticGeometry.PureMotives :=
   MainClauses.ArithmeticGeometry.PureGeometricRepresentations.pureMotives_of MainClauses.ArithmeticGeometry.isobaricReciprocity MainClauses.ArithmeticGeometry.serreFactorsOfExact MainClauses.ArithmeticGeometry.serreFactors.1

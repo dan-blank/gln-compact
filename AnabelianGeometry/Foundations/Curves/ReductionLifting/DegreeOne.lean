@@ -27,7 +27,6 @@ theorem placesOverSet_self {K F : Type} [Field K] [Field F] [Algebra K F] (S : S
     exact this ▸ hQ
   · intro h; exact ⟨P, h, rfl⟩
 
-set_option linter.unusedVariables false in
 theorem towerLiftConclusion_of_finrank_eq_one (hT : ReductionDatumTransport) (E : Type) [Field E] (O : ValuationSubring E)
     (F : Type) [Field F] [Algebra E F] (Fb : Type) [Field Fb]
     [Algebra (IsLocalRing.ResidueField O) Fb] (S : Set (HPlace E F)) (hE : IsClosedEquicharRankOneValuedField E O)

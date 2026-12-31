@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.Algebra.Excellence.CompletionDefs
 import ForMathlib.Compatibility.MemLp
 import ArtinConjecture.GaloisFields.Algebra.Derivations.EtaleExtension
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 open IsLocalRing Filter
 
 noncomputable section

@@ -4,7 +4,6 @@ import AnabelianGeometry.TeichmullerForms.Prym.TorsionClasses
 import AnabelianGeometry.TeichmullerForms.Prym.TorsionProducts
 import AnabelianGeometry.TeichmullerForms.Moduli.Generic
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Prym.SmoothTorelli

@@ -2,7 +2,6 @@ import Results.Clauses.EtaleCohomology.SmoothProper.BlowupSequence
 import Results.Clauses.Motives.ChowGeometry.SchemeDimension
 import AlgebraicGeometry.Resolution.MainTheorem
 
-set_option autoImplicit false
 
 noncomputable section
 

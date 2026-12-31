@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.Count.Edges.Remez
 import AnabelianGeometry.ProPReciprocityLaw.Count.Edges.Traces
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Count
 open Edges

@@ -10,8 +10,6 @@ open Finset Filter Topology
 
 namespace AbcFoundations
 
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 variable {V V' : Type} {X Y Z : V → Type} [Fintype V] [DecidableEq V] [∀ v, Fintype (X v)] [∀ v, Fintype (Y v)]
   [∀ v, Fintype (Z v)]

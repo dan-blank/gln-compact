@@ -3,7 +3,6 @@ import ArtinConjecture.GaloisFields.HeckeAlgebras.OperatorExistence.ConvolutionO
 import ArtinConjecture.GaloisFields.Families.LevelSubgroups.OpenCompact
 import ArtinConjecture.GaloisFields.HeckeAlgebras.OperatorExistence.FiniteCosets
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 800000
 open NumberField IsDedekindDomain CategoryTheory
 open scoped Classical

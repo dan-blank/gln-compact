@@ -2,8 +2,6 @@ import Functoriality.SmallRank.Statements.SimpleTraceFormula.SmoothRepresentatio
 open MeasureTheory Filter Topology
 open scoped ComplexConjugate NNReal
 open SimpleTraceFormula (cv adj)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace DedekindConjecture.convolutionStatement_holds
 structure Ac {H : Type} [Group H] (U : Subgroup H) (B A : H → ℂ) : Prop where

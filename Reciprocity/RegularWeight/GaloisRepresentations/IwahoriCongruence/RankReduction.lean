@@ -18,9 +18,7 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
 open NonPolarizableAndCovers (HasIwahoriEigenvector refinementEigenvalue fundamentalCoweight)
-set_option linter.unusedVariables false
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace EichlerShimuraIwahori.CharpolyRankStep
 open EichlerShimuraIwahori.IwahoriCharpolyStatements EichlerShimuraIwahori.ApproximantFrobeniusCharpoly EichlerShimuraIwahori.FrobeniusCharpolyIsobaricSum EichlerShimuraIwahori.CharpolyWeightDeformation
 open _root_.Crystallinity _root_.Crystallinity.TowerInductionStep
@@ -132,9 +130,7 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
 open NonPolarizableAndCovers (HasIwahoriEigenvector refinementEigenvalue fundamentalCoweight)
-set_option linter.unusedVariables false
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace EichlerShimuraIwahori.CharpolyRankDescent
 open EichlerShimuraIwahori.IwahoriCharpolyStatements EichlerShimuraIwahori.ApproximantFrobeniusCharpoly EichlerShimuraIwahori.CharpolyRankStep
 open _root_.Crystallinity _root_.Crystallinity.TowerInductionStep
@@ -186,7 +182,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
 open NonPolarizableAndCovers (HasIwahoriEigenvector refinementEigenvalue fundamentalCoweight)
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori.WeightProgressionFamily
 
@@ -270,7 +265,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
 open NonPolarizableAndCovers (HasIwahoriEigenvector refinementEigenvalue fundamentalCoweight)
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori.TraceFunctionalTransversal
 open EichlerShimuraIwahori.CharpolyOfTraceLimit
@@ -349,7 +343,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
 open NonPolarizableAndCovers (HasIwahoriEigenvector refinementEigenvalue fundamentalCoweight)
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori.DirectSumTraceFunctional
 open EichlerShimuraIwahori.CharpolyOfTraceLimit EichlerShimuraIwahori.TraceFunctionalTransversal EichlerShimuraIwahori.MonomialNonvanishingStatements
@@ -423,7 +416,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
 open NonPolarizableAndCovers (HasIwahoriEigenvector refinementEigenvalue fundamentalCoweight)
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori.TraceFunctionalLimit
 open EichlerShimuraIwahori.IwahoriCharpolyStatements EichlerShimuraIwahori.CharpolyOfTraceLimit EichlerShimuraIwahori.HeckeRootPowerCriterion EichlerShimuraIwahori.ApproximantFrobeniusCharpoly EichlerShimuraIwahori.CharpolyAdicLimit EichlerShimuraIwahori.CharpolyWeightDeformation EichlerShimuraIwahori.TraceFunctionalTransversal EichlerShimuraIwahori.DirectSumTraceFunctional EichlerShimuraIwahori.SupercuspidalApproximants EichlerShimuraIwahori.FrobeniusTraceCongruence₂ EichlerShimuraIwahori.MonomialNonvanishingStatements
@@ -479,9 +471,7 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
 open NonPolarizableAndCovers (HasIwahoriEigenvector refinementEigenvalue fundamentalCoweight)
-set_option linter.unusedVariables false
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace EichlerShimuraIwahori.TraceFunctionalIsobaricSum
 open EichlerShimuraIwahori.IwahoriCharpolyStatements EichlerShimuraIwahori.ApproximantFrobeniusCharpoly EichlerShimuraIwahori.FrobeniusCharpolyIsobaricSum EichlerShimuraIwahori.MonomialNonvanishingStatements
 open _root_.Crystallinity _root_.Crystallinity.TowerInductionStep
@@ -564,9 +554,7 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
 open NonPolarizableAndCovers (HasIwahoriEigenvector refinementEigenvalue fundamentalCoweight)
-set_option linter.unusedVariables false
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace EichlerShimuraIwahori.TwistedCharacterValues
 open AutomorphicRepresentationsGL (Hecke)
 variable {k : Fld} [NumberField k] [IsCMField k] {p : ℕ} [Fact p.Prime] {ι : Ql p ≃+* ℂ} {E₀ : Fld}
@@ -606,9 +594,7 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
 open NonPolarizableAndCovers (HasIwahoriEigenvector refinementEigenvalue fundamentalCoweight)
-set_option linter.unusedVariables false
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace EichlerShimuraIwahori.CharpolyTopRankStep
 open EichlerShimuraIwahori.IwahoriCharpolyStatements EichlerShimuraIwahori.ApproximantFrobeniusCharpoly EichlerShimuraIwahori.WeightProgressionFamily EichlerShimuraIwahori.TraceFunctionalIsobaricSum EichlerShimuraIwahori.TwistedCharacterValues EichlerShimuraIwahori.MonomialNonvanishingStatements
 open _root_.Crystallinity _root_.Crystallinity.TowerInductionStep
@@ -692,9 +678,7 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
 open NonPolarizableAndCovers (HasIwahoriEigenvector refinementEigenvalue fundamentalCoweight)
-set_option linter.unusedVariables false
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace EichlerShimuraIwahori.CharpolyBaseFieldCase
 open EichlerShimuraIwahori.IwahoriCharpolyStatements EichlerShimuraIwahori.ApproximantFrobeniusCharpoly EichlerShimuraIwahori.CharpolyWeightDeformation EichlerShimuraIwahori.CharpolyRankDescent EichlerShimuraIwahori.CharpolyTopRankStep EichlerShimuraIwahori.MonomialNonvanishingStatements
 open _root_.Crystallinity _root_.Crystallinity.TowerInductionStep
@@ -763,9 +747,7 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
 open NonPolarizableAndCovers (HasIwahoriEigenvector refinementEigenvalue fundamentalCoweight)
-set_option linter.unusedVariables false
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace EichlerShimuraIwahori.CharpolyTowerDescent
 open EichlerShimuraIwahori.IwahoriCharpolyStatements EichlerShimuraIwahori.ApproximantFrobeniusCharpoly EichlerShimuraIwahori.MonomialNonvanishingStatements
 open _root_.Crystallinity _root_.Crystallinity.CrystallineTowerWeights _root_.Crystallinity.ResidualFieldFrobenius EichlerShimuraIwahori.IwahoriTowerStepData EichlerShimuraIwahori.IwahoriRelationOfFrobenius EichlerShimuraIwahori.IwahoriTowerDescent
@@ -852,9 +834,7 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
 open NonPolarizableAndCovers (HasIwahoriEigenvector refinementEigenvalue fundamentalCoweight)
-set_option linter.unusedVariables false
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace EichlerShimuraIwahori.IwahoriCharpolyAssembly
 open EichlerShimuraIwahori.IwahoriCharpolyStatements EichlerShimuraIwahori.ApproximantFrobeniusCharpoly EichlerShimuraIwahori.MonomialNonvanishingStatements
 open _root_.Crystallinity _root_.Crystallinity.CrystallineTowerWeights _root_.Crystallinity.ResidualFieldFrobenius EichlerShimuraIwahori.IwahoriTowerStepData EichlerShimuraIwahori.IwahoriRelationOfFrobenius EichlerShimuraIwahori.IwahoriTowerDescent EichlerShimuraIwahori.CharpolyTowerDescent
@@ -952,7 +932,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
 open NonPolarizableAndCovers (HasIwahoriEigenvector refinementEigenvalue fundamentalCoweight)
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori
 

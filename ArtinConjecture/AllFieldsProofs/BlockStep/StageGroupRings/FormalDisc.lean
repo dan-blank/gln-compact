@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EveryField.BlockStep.PatchedFunctorDefs
 import ArtinConjecture.AllFieldsProofs.BlockStep.StageGroupRings.IwasawaLimit
 import ArtinConjecture.AllFieldsProofs.BlockStep.StageGroupRings.FormalNeighbourhood
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.GroupRingStageLimit
 open CategoryTheory _root_.ArtinAllFields _root_.ArtinAllFields.Cx _root_.ArtinAllFields.EF _root_.ArtinAllFields.EF.BlockStep₂ Sh IsLocalRing

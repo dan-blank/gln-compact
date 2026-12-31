@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.Families.EtaleSmoothness.PlaceAbove
 import ArtinConjecture.GaloisFields.Families.DatumTransport.NormUniqueness
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 open NumberField IsDedekindDomain
 noncomputable section
 namespace ArtinGaloisProofs.rk_l2

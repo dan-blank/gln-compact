@@ -5,8 +5,6 @@ import Functoriality.SmallRank.MeasureTheory.QuotientMeasures.ArchimedeanQuotien
 import Functoriality.SmallRank.LFunctions.RankinSelbergUnfolding.InverseTranspose
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ComplexOrder Matrix.Norms.Operator ENNReal NNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.ZetaIntegralConvergence₂
 open AutomorphicRepresentationsGL

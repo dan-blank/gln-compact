@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.Count.Periods.Tensors
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.TranscendenceDegreeCount.Symplectic.Basic
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Two.Count.Periods

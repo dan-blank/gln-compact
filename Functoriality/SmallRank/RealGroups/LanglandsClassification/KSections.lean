@@ -3,7 +3,6 @@ import Functoriality.SmallRank.RealGroups.LanglandsClassification.ComplexStandar
 import Functoriality.SmallRank.AutomorphicForms.LocalBaseChange.IteratedInduction
 section
 open Matrix MeasureTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalHarmonicAnalysis.Lr.P
 open SymplecticTransfer (rt)
@@ -127,7 +126,6 @@ end
 end
 section
 open Matrix MeasureTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalHarmonicAnalysis.Lr.P
 open SymplecticTransfer (rt)
@@ -268,8 +266,6 @@ end
 end
 section
 open Matrix MeasureTheory Finset
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace LocalHarmonicAnalysis.Lr.P
 open SymplecticTransfer (rt)
@@ -401,7 +397,6 @@ end
 end
 section
 open Matrix MeasureTheory Finset
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalHarmonicAnalysis.Lr.P
 open SymplecticTransfer (rt)

@@ -6,8 +6,6 @@ public import Mathlib.Data.Nat.Nth
 
 namespace SortingNetworks
 open Finset SpectralPoints
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open Classical
 noncomputable section
 variable {E W : Type} [Field E] [Fintype W] [Inhabited W] {Λ Λ' ι α V P : Type} [Fintype V]

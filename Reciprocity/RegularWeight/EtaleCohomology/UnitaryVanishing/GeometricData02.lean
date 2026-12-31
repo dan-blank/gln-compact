@@ -2,7 +2,6 @@ import Functoriality.SmallRank.EtaleCohomology.Duality.CorrespondenceSpecialisat
 import Functoriality.SmallRank.Statements.UnitaryShimura.ShimuraVariety
 import Functoriality.SmallRank.Schemes.ProjectiveSpace.ProjectiveLineGluing
 import Reciprocity.RegularWeight.Adeles.UnitaryGroup.Rank
-set_option linter.unusedSectionVars false
 open CategoryTheory Limits AlgebraicGeometry EtaleCohomologyTheory NumberField IsLocalRing Polynomial
 open scoped Matrix
 noncomputable section

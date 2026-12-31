@@ -348,11 +348,9 @@ end FrobeniusSymmetricTensors
 end UnitaryShimuraModels
 end
 end
-section
 noncomputable section
 namespace UnitaryShimuraModels
 
 theorem frob_holds : Frob := FiniteSubgroupOrder.Frob_of isogOf_holds FrobeniusSymmetricTensors.frobV_holds FrobeniusSymmetricTensors.frobeniusPullbackPower_holds
 end UnitaryShimuraModels
-end
 end

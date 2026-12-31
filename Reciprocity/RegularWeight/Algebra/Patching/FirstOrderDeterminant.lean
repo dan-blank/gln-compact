@@ -551,7 +551,6 @@ theorem twLin : NormFunctor.C.TwLin := by
 end NormFunctor.LinearTwistLift
 end
 end
-section
 
 namespace NormFunctor.C
 
@@ -562,7 +561,6 @@ theorem tame_commutation_holds : NormFunctor.C.TameInertiaCommutesFrobenius := N
 theorem apprM : NormFunctor.C.Appr := NormFunctor.TameCommutation.appr
 
 end NormFunctor.C
-end
 section
 
 open scoped Matrix Classical

@@ -2,9 +2,7 @@ import ArtinConjecture.AllFields.EveryField.Automorphy.DomainFamilies
 import ArtinConjecture.AllFields.EveryField.Automorphy.RealTowers
 import ArtinConjecture.SolubleLayers.SelmerGroups.LimitFields.Main
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.EF.EveryFieldAutomorphy.GaloisApproximation.LinkingRepresentations
 open ArtinSoluble ArtinSoluble.L Gal ArtinAllFields.EF.EveryFieldAutomorphy
 open IsLocalRing

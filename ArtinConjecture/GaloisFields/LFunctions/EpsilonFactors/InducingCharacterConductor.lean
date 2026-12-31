@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.PadicGroups.EllipticRepresentations.InducingCharacter
 import ArtinConjecture.GaloisFields.GaloisRepresentations.OperationsExistence.TensorDualSum
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 open scoped Classical
 open Matrix
 noncomputable section

@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.Complexes.OrdinaryChains.AdicGroups.Norm
 import ArtinConjecture.AllFields.Complexes.OrdinaryChains.TraceDefs
 import ArtinConjecture.AllFields.Complexes.OrdinaryChains.Epsilon
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.Cx.Adic
 open NumberField Filter Topology Matrix ArtinSoluble.Z.K.Ad
 variable {p : ℕ} [hp : Fact p.Prime] {K J : Type} [Field K] [NumberField K] [Fintype J] [DecidableEq J]

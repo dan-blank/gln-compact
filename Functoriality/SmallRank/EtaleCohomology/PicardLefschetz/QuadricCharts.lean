@@ -516,7 +516,6 @@ end DworkFamily.DworkPicardLefschetz.QuadricOverTrait
 
 end
 end
-section
 
 namespace DworkFamily.DworkPicardLefschetz.QuadricOverTrait
 
@@ -526,7 +525,6 @@ theorem quadricTotalVanishing_holds : DworkFamily.DworkPicardLefschetz.Q.Quadric
 
 end DworkFamily.DworkPicardLefschetz.QuadricOverTrait
 
-end
 section
 
 open CategoryTheory Limits AlgebraicGeometry Opposite EtaleCohomologyTheory Pretriangulated
@@ -1395,7 +1393,6 @@ theorem phiHyp_invariant (θ : K ≃+* K) (hθ : θ c = c) (hF : ∀ a : F, θ (
     · simp only [RingHom.comp_apply, phiHyp_right, wImage, map_sub, map_mul, qAut_algebraMap, qAut_coord, hiθ,
         map_inv₀, hθ]
 
-set_option linter.unusedSectionVars false
 
 variable (h2 : (2 : K) ≠ 0)
 include h2 hi hc
@@ -1459,7 +1456,6 @@ theorem hyp_smooth (F : Type) [Field F] (m : ℕ) : Smooth (specMapOfRingHom₂ 
   refine basic_smooth F (hyperbolicQuadricRing F m) (hypCoord F m t) ⟨formallySmooth_away t, finPres_away t⟩ _ ?_
   exact Scheme.Opens.range_ι _
 
-set_option linter.unusedSectionVars false
 
 section
 variable {F K : Type} [Field F] [Field K] [Algebra F K] {m : ℕ} {c : K} {T : Type} [CommRing T]

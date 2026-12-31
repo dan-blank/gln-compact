@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.Cusps.Wreath
 import AnabelianGeometry.ProPReciprocityLaw.ReciprocityAtEveryPrime.Nodes.FreeProPGroups
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Dyadic.Nodes

@@ -1,7 +1,6 @@
 import AbelianVarieties.UniformBounds.RelativeStatements
 import AbelianVarieties.UniformBounds.AndrePinkZannier.TraceMinima
 
-set_option autoImplicit false
 namespace AndrePinkZannierTheory.P
 open SiegelZilberPink Matrix Den
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra

@@ -4,7 +4,6 @@ import Functoriality.SmallRank.Topology.AlexanderSpanier.Defs
 import Functoriality.SmallRank.Topology.AlexanderSpanier.EquivariantSection
 section
 open Topology Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.CochainClassMaps
 open ArithmeticGroupCohomology.Top
@@ -174,7 +173,6 @@ end
 end
 section
 open Topology Filter CategoryTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.CochainClassMaps
 open ArithmeticGroupCohomology.Top
@@ -307,7 +305,6 @@ end
 end
 section
 open Topology Filter CategoryTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.CochainClassMaps
 open ArithmeticGroupCohomology.Top
@@ -431,7 +428,6 @@ end
 end
 section
 open Topology Filter CategoryTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.CochainClassMaps
 open ArithmeticGroupCohomology.Top
@@ -577,7 +573,6 @@ end
 end
 section
 open Topology Filter CategoryTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.CochainClassMaps
 open ArithmeticGroupCohomology.Top
@@ -748,7 +743,6 @@ end
 end
 section
 open Topology Filter CategoryTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.CochainClassMaps
 open ArithmeticGroupCohomology.Top
@@ -910,7 +904,6 @@ end
 end
 section
 open Topology Filter CategoryTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.CochainClassMaps
 open ArithmeticGroupCohomology.Top
@@ -1073,7 +1066,6 @@ end
 end
 section
 open Topology Filter CategoryTheory groupHomology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.CochainClassMaps
 open ArithmeticGroupCohomology.Top

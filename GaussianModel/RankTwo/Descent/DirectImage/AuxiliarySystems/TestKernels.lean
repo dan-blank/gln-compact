@@ -4,7 +4,6 @@ import GaussianModel.RankTwo.BaseChange.ClassCalculus.StableAbsorption
 
 namespace RankTwoForms.Descent.Image
 open GaussianFoundations GaussianFoundations.Galois Maass Lin.Sub Hulls Filter
-set_option linter.unusedSectionVars false
 
 section
 variable {L : Lin} [Tensor L] {Θ : L.Sub (Unit ⊕ Unit)} (p : IsPacking Θ) (X : L.Sub Unit)

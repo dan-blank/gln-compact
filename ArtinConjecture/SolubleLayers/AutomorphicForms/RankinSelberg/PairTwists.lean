@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.LFunctions.PairSeries.NormalisedTwists
 section
-set_option autoImplicit false
 open NumberField IsDedekindDomain Filter
 open scoped Classical
 noncomputable section

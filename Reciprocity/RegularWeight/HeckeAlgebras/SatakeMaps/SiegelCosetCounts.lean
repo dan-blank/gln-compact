@@ -31,8 +31,6 @@ end
 section
 open scoped Matrix
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace SiegelLeviProjection
@@ -81,8 +79,6 @@ end
 section
 open scoped Matrix
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace SiegelCosetRepresentatives
@@ -145,8 +141,6 @@ end
 section
 open scoped Matrix
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace SiegelDiagonalElement
@@ -187,8 +181,6 @@ end
 section
 open scoped Matrix
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace SiegelParabolicOrbits
@@ -250,8 +242,6 @@ end
 section
 open scoped Matrix
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace SiegelOrbitDecomposition
@@ -314,8 +304,6 @@ end
 section
 open scoped Matrix
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace SiegelCosetCount
@@ -390,8 +378,6 @@ end
 section
 open AdelicSymplecticBasics (Pl Fv)
 open ArithmeticGroupCohomology (Level)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace LocalSiegelSatake

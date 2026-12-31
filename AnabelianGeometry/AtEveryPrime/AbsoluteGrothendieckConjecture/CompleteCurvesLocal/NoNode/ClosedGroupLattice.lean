@@ -1,7 +1,6 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocal.NoNode.ClosedGroupLattice
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.CompleteCurvesLocal.TowerPoints.Statement
 
-section
 
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.N.K
 open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.MultivariableSenOperator.Stmt AbsoluteGrothendieck.GaussPointSenTheory.Stmt AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.IwasawaAlgebraModules AbsoluteGrothendieck.SenSplittingMarkedGroup Topology
@@ -56,9 +55,7 @@ end
 
 end AbsoluteGrothendieck.ClosedSurfaceTowers.N.K
 
-end
 
-section
 
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.N.K
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound Filter Topology
@@ -96,9 +93,7 @@ end
 
 end AbsoluteGrothendieck.ClosedSurfaceTowers.N.K
 
-end
 
-section
 
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.N.K
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound Filter Topology
@@ -185,9 +180,7 @@ end
 
 end AbsoluteGrothendieck.ClosedSurfaceTowers.N.K
 
-end
 
-section
 
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.N.K
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound Filter Topology
@@ -293,4 +286,3 @@ end
 
 end AbsoluteGrothendieck.ClosedSurfaceTowers.N.K
 
-end

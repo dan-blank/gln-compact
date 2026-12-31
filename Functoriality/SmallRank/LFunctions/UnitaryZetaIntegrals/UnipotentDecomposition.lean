@@ -6,7 +6,6 @@ import Functoriality.SmallRank.LFunctions.LocalZetaIntegrals.UnramifiedComputati
 import Functoriality.SmallRank.RepresentationTheory.SchurFunctions.DualityAndBounds
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryLift.UnramifiedZetaComputation₂
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -77,7 +76,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryLift.UnramifiedZetaComputation₂
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -124,7 +122,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryLift.UnramifiedZetaComputation₂
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -158,7 +155,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryLift.UnramifiedZetaComputation₂
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -209,7 +205,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryLift.UnramifiedZetaComputation₂
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -257,8 +252,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter LocalFactorsTheory
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift.LocalZetaIntegralConvergence
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -388,8 +381,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter LocalFactorsTheory
 open scoped Kronecker
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift.LocalZetaIntegralConvergence
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -494,8 +485,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter LocalFactorsTheory
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift.LocalZetaIntegralConvergence
 open AdelicSymplecticBasics (Pl Fv toV)

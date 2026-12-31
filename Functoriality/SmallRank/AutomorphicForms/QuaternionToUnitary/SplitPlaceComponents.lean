@@ -8,7 +8,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open AutomorphyLiftingStatement (conjPlace AdConj)
 open AutomorphicRepresentationsGL (FiniteAdeles₄ Hecke)
 open WeilDeligneTheory.F WeilDeligneTheory.A UnitaryTraceComparison.CMClassFieldTheory DefiniteUnitaryGroup
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.UnitaryRestriction
 variable {F L : Type} [Field F] [NumberField F] [Field L] [NumberField L] [IsCMField L] [Algebra F L]
@@ -93,7 +92,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open AutomorphyLiftingStatement (conjPlace AdConj)
 open AutomorphicRepresentationsGL (FiniteAdeles₄ Hecke)
 open WeilDeligneTheory.F WeilDeligneTheory.A UnitaryTraceComparison.CMClassFieldTheory DefiniteUnitaryGroup
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.UnitaryRestriction
 variable {F L : Type} [Field F] [NumberField F] [Field L] [NumberField L] [IsCMField L] [Algebra F L]
@@ -191,8 +189,6 @@ theorem isot_res_split_place {v : Pl F} {w : Pl L} (hv : PlaceLiesOverAlong₂ (
 end QuaternionJacquetLanglands.UnitaryRestriction
 end
 end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.UnitaryRestriction
 open scoped Classical
@@ -286,7 +282,6 @@ theorem avg (π : Representation ℂ H Y) (hπ : SymplecticTransfer.Smooth π) (
 end avg
 end QuaternionJacquetLanglands.UnitaryRestriction
 end
-end
 section
 open scoped NumberField Classical Topology
 open NumberField Matrix Filter Topology WithZero
@@ -295,7 +290,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open AutomorphyLiftingStatement (conjPlace AdConj)
 open AutomorphicRepresentationsGL (FiniteAdeles₄ Hecke)
 open WeilDeligneTheory.F WeilDeligneTheory.A UnitaryTraceComparison.CMClassFieldTheory DefiniteUnitaryGroup
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.UnitaryRestriction
 variable {F L : Type} [Field F] [NumberField F] [Field L] [NumberField L] [IsCMField L] [Algebra F L]
@@ -393,7 +387,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open AutomorphyLiftingStatement (conjPlace AdConj)
 open AutomorphicRepresentationsGL (FiniteAdeles₄ Hecke)
 open WeilDeligneTheory.F WeilDeligneTheory.A UnitaryTraceComparison.CMClassFieldTheory DefiniteUnitaryGroup
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.UnitaryRestriction
 variable {F L : Type} [Field F] [NumberField F] [Field L] [NumberField L] [IsCMField L] [Algebra F L]
@@ -516,7 +509,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open AutomorphyLiftingStatement (conjPlace AdConj)
 open AutomorphicRepresentationsGL (FiniteAdeles₄ Hecke)
 open WeilDeligneTheory.F WeilDeligneTheory.A UnitaryTraceComparison.CMClassFieldTheory DefiniteUnitaryGroup
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.UnitaryRestriction
 variable {F L : Type} [Field F] [NumberField F] [Field L] [NumberField L] [IsCMField L] [Algebra F L]
@@ -675,7 +667,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open AutomorphyLiftingStatement (conjPlace AdConj)
 open AutomorphicRepresentationsGL (FiniteAdeles₄ Hecke)
 open WeilDeligneTheory.F WeilDeligneTheory.A UnitaryTraceComparison.CMClassFieldTheory DefiniteUnitaryGroup
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.UnitaryRestriction
 variable {F L : Type} [Field F] [NumberField F] [Field L] [NumberField L] [IsCMField L] [Algebra F L]

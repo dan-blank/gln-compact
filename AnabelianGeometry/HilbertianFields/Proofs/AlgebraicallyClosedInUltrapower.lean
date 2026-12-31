@@ -1,5 +1,4 @@
 import AnabelianGeometry.HilbertianFields.SpecializationStatements
-set_option autoImplicit false
 open Polynomial Filter
 theorem HilbertianFields.HilbertianProofs.algebraically_closed_in_ultrapower : HilbertianFields.AlgebraicallyClosedInUltrapower := by
   intro I E _ U z hz

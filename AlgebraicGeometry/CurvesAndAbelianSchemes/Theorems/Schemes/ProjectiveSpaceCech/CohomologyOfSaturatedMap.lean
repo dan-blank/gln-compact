@@ -1,14 +1,9 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpaceCech.SectionMapInjective
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpaceCech.CohomologyOfCochainIsomorphism
-section
 namespace FermatProofs.S_ProjSpaceCech_GradedModule_Hom_secMap_bijective_of_saturated
 
-set_option autoImplicit false
 set_option maxHeartbeats 6400000
 set_option synthInstance.maxHeartbeats 1600000
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
 
 universe u
 
@@ -84,10 +79,8 @@ theorem solution {R : Type u} [CommRing R] {n : ℕ} {D₁ D₂ : ProjSpaceCech.
 end
 end S_ProjSpaceCech_GradedModule_Hom_secMap_bijective_of_saturated
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 
@@ -98,15 +91,10 @@ theorem ProjSpaceCech.GradedModule.Hom.secMap_bijective_of_saturated {R : Type u
     (I : Finset (Fin (n + 1))) (hI : I.Nonempty) :
     Function.Bijective (ProjSpaceCech.GradedModule.Hom.secMap φ I) := by p2m_exact_reverting @_root_.FermatProofs.S_ProjSpaceCech_GradedModule_Hom_secMap_bijective_of_saturated.solution
 end
-section
 namespace FermatProofs.S_ProjSpaceCech_GradedModule_Hom_cochainMap_bijective_of_saturated
 
-set_option autoImplicit false
 set_option maxHeartbeats 6400000
 set_option synthInstance.maxHeartbeats 1600000
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
 
 universe u
 
@@ -155,10 +143,8 @@ theorem solution {R : Type u} [CommRing R] {n : ℕ} {D₁ D₂ : ProjSpaceCech.
 end
 end S_ProjSpaceCech_GradedModule_Hom_cochainMap_bijective_of_saturated
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 
@@ -168,15 +154,10 @@ theorem ProjSpaceCech.GradedModule.Hom.cochainMap_bijective_of_saturated {R : Ty
       ∃ k : ℕ, ∃ m' ∈ D₁.grade (e + k), φ.toLinearMap m' = (D₂.xMul j ^ k) m) (i : ℕ) :
     Function.Bijective (ProjSpaceCech.GradedModule.Hom.cochainMap φ i) := by p2m_exact_reverting @_root_.FermatProofs.S_ProjSpaceCech_GradedModule_Hom_cochainMap_bijective_of_saturated.solution
 end
-section
 namespace FermatProofs.S_ProjSpaceCech_GradedModule_Hom_HMap_bijective_of_saturated
 
-set_option autoImplicit false
 set_option maxHeartbeats 6400000
 set_option synthInstance.maxHeartbeats 1600000
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
 
 universe u
 
@@ -217,10 +198,8 @@ theorem solution {R : Type u} [CommRing R] {n : ℕ} {D₁ D₂ : ProjSpaceCech.
 end
 end S_ProjSpaceCech_GradedModule_Hom_HMap_bijective_of_saturated
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

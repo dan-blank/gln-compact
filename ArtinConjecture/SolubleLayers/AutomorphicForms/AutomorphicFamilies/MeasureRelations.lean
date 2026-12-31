@@ -42,7 +42,6 @@ end
 
 variable {k : Type} [Field k] [NumberField k] {r : ℕ} {Z : Fix k r} {Sg : Finset (RamanujanSelberg.Pl k)} {w w' κ β : RamanujanSelberg.G k r → ℂ} {v : RamanujanSelberg.Pl k} {j L : ℕ} {B B' : ℝ}
   {F : Dat k → ℂ} [IsCMField k]
-set_option linter.unusedSectionVars false
 
 theorem l2_lin (a : ℂ) (h : Z.L2 Sg w) (h' : Z.L2 Sg w') : Z.L2 Sg (a • w + w') :=
   ⟨(h.1.const_smul a).add h'.1, fun b g => congrArg₂ (a * · + ·) (h.2.1 b g) (h'.2.1 b g),

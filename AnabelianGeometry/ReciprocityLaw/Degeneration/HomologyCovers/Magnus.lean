@@ -1,7 +1,6 @@
 import AnabelianGeometry.ReciprocityLaw.Degeneration.HomologyCovers.MagnusMatrices
 import AnabelianGeometry.ReciprocityLaw.Degeneration.DualGraphs.Defs
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Degeneration

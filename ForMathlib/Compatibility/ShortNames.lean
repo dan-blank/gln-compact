@@ -5,13 +5,6 @@ public import ForMathlib.Compatibility.Statements
 
 public section
 
-set_option linter.unusedVariables false
-set_option linter.deprecated false
-set_option linter.overlappingInstances false
-set_option linter.unusedTactic false
-set_option linter.unreachableTactic false
-set_option linter.unnecessarySeqFocus false
-set_option linter.unusedSimpArgs false
 
 namespace MvPolynomial
 export CompatibilityTheory.MvPolynomial (coeff_add coeff_zero)

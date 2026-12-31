@@ -2,8 +2,6 @@ import Mathlib
 import ZilberPink.Khovanskii.PfaffianCalculus.FunctionSpaces
 import ZilberPink.SiegelEffective.ThetaConstantsClass.JacobiDecomposition
 
-set_option autoImplicit false
-set_option linter.deprecated false
 noncomputable section
 namespace SiegelEffective.PfaffianBoxChart
 open Finset KhovanskiiBound KhovanskiiBound.A Real

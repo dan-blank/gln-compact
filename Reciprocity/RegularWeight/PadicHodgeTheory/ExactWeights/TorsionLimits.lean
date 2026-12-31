@@ -5,7 +5,6 @@ import Functoriality.SmallRank.PadicHodgeTheory.BreuilKisinModules.Points
 import Functoriality.SmallRank.PadicHodgeTheory.AdmissibleRepresentations.WittIdempotents
 section
 open scoped NumberField Matrix Classical Topology
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers
 section loc
@@ -53,11 +52,9 @@ end glob
 end NonPolarizableAndCovers
 end
 end
-section
 noncomputable section
 open scoped Matrix Classical
 open PadicHodge PadicHodge.G Matrix
-set_option linter.unusedVariables false
 namespace NonPolarizableAndCovers.IdempotentCornerCommutation
 variable {p : ℕ} [Fact p.Prime]
 
@@ -125,7 +122,6 @@ end
 noncomputable section
 open scoped Matrix Classical
 open PadicHodge Matrix
-set_option linter.unusedVariables false
 namespace NonPolarizableAndCovers.IdempotentCornerCommutation
 
 theorem ginv {K : Type} [NormedField K] {ι κ : Type} [Fintype ι] [Fintype κ] (T : Matrix κ ι K) :
@@ -264,7 +260,6 @@ end
 noncomputable section
 open scoped Matrix Classical
 open Matrix
-set_option linter.unusedVariables false
 namespace NonPolarizableAndCovers.IdempotentCornerCommutation
 variable {K : Type} [Field K] {n : ℕ}
 
@@ -330,7 +325,6 @@ end
 noncomputable section
 open scoped Matrix Classical
 open PadicHodge PadicHodge.G Matrix BreuilKisin.LimitsOfData
-set_option linter.unusedVariables false
 namespace NonPolarizableAndCovers.IdempotentCornerCommutation
 variable {p : ℕ} [Fact p.Prime]
 
@@ -382,12 +376,9 @@ theorem senX {E : PadicCoeffField p} {d n : ℕ} (e : Module.Basis (Fin d) ℤ_[
     exact this
 end NonPolarizableAndCovers.IdempotentCornerCommutation
 end
-end
-section
 noncomputable section
 open scoped Matrix Classical
 open PadicHodge PadicHodge.G Matrix BreuilKisin.LimitsOfData
-set_option linter.unusedVariables false
 namespace NonPolarizableAndCovers.SenOperatorLattice
 variable {p : ℕ} [Fact p.Prime]
 
@@ -491,7 +482,6 @@ end
 noncomputable section
 open scoped Matrix Classical
 open PadicHodge PadicHodge.G Matrix BreuilKisin.LimitsOfData
-set_option linter.unusedVariables false
 namespace NonPolarizableAndCovers.SenOperatorLattice
 open NonPolarizableAndCovers.SenOperatorLattice
 variable {p : ℕ} [Fact p.Prime]
@@ -619,12 +609,9 @@ theorem latMat_one (h1 : ∀ x ∈ spanA, (1 : Matrix ι ι ℤ_[p]) *ᵥ x ∈ 
 end smithA
 end NonPolarizableAndCovers.SenOperatorLattice
 end
-end
-section
 noncomputable section
 open scoped Matrix Classical
 open PadicHodge PadicHodge.G Matrix BreuilKisin.LimitsOfData
-set_option linter.unusedVariables false
 namespace NonPolarizableAndCovers.ScalarRestrictionRep
 open NonPolarizableAndCovers.SenOperatorLattice NonPolarizableAndCovers.SenOperatorLattice
 variable {p : ℕ} [Fact p.Prime] {A : Type} [CommRing A] [Algebra ℤ_[p] A] {d : ℕ}
@@ -739,7 +726,6 @@ end
 noncomputable section
 open scoped Matrix Classical
 open PadicHodge PadicHodge.G Matrix BreuilKisin.LimitsOfData
-set_option linter.unusedVariables false
 namespace NonPolarizableAndCovers.ScalarRestrictionRep
 open NonPolarizableAndCovers.SenOperatorLattice NonPolarizableAndCovers.SenOperatorLattice NonPolarizableAndCovers.ScalarRestrictionRep
 variable {p : ℕ} [Fact p.Prime] {A : Type} [CommRing A] [Algebra ℤ_[p] A] {d : ℕ}
@@ -810,7 +796,6 @@ end
 noncomputable section
 open scoped Matrix Classical
 open PadicHodge PadicHodge.G Matrix BreuilKisin.LimitsOfData
-set_option linter.unusedVariables false
 namespace NonPolarizableAndCovers.ScalarRestrictionRep
 open NonPolarizableAndCovers.SenOperatorLattice
 variable {p : ℕ} [Fact p.Prime] {ι : Type} [Fintype ι] [DecidableEq ι] (spanA : Submodule ℤ_[p] (ι → ℤ_[p]))
@@ -886,12 +871,9 @@ theorem inter (θ : ι → ℂ_[p])
 
 end NonPolarizableAndCovers.ScalarRestrictionRep
 end
-end
-section
 noncomputable section
 open scoped Matrix Classical
 open PadicHodge PadicHodge.G Matrix BreuilKisin.LimitsOfData
-set_option linter.unusedVariables false
 namespace NonPolarizableAndCovers.CornerCommutatorSpan
 open NonPolarizableAndCovers.SenOperatorLattice NonPolarizableAndCovers.SenOperatorLattice NonPolarizableAndCovers.ScalarRestrictionRep NonPolarizableAndCovers.ScalarRestrictionRep NonPolarizableAndCovers.ScalarRestrictionRep
 variable {p : ℕ} [Fact p.Prime] {A : Type} [CommRing A] [Algebra ℤ_[p] A] {d : ℕ}
@@ -973,7 +955,6 @@ end
 noncomputable section
 open scoped Matrix Classical
 open PadicHodge PadicHodge.G Matrix BreuilKisin.LimitsOfData
-set_option linter.unusedVariables false
 namespace NonPolarizableAndCovers.CornerCommutatorSpan
 open NonPolarizableAndCovers.SenOperatorLattice NonPolarizableAndCovers.ScalarRestrictionRep NonPolarizableAndCovers.CornerCommutatorSpan
 variable {p : ℕ} [Fact p.Prime] {E : PadicCoeffField p} {d : ℕ} (e : Module.Basis (Fin d) ℤ_[p] (OE E))
@@ -1011,7 +992,6 @@ end
 noncomputable section
 open scoped Matrix Classical
 open PadicHodge PadicHodge.G Matrix BreuilKisin.LimitsOfData
-set_option linter.unusedVariables false
 namespace NonPolarizableAndCovers.CornerCommutatorSpan
 variable {p : ℕ} [Fact p.Prime] {Δ : Type} [Group Δ] {n : ℕ}
 
@@ -1089,7 +1069,6 @@ end
 noncomputable section
 open scoped Matrix Classical
 open PadicHodge Matrix
-set_option linter.unusedVariables false
 namespace NonPolarizableAndCovers.CornerCommutatorSpan
 open NonPolarizableAndCovers.CornerCommutatorSpan
 variable {p : ℕ} [Fact p.Prime] {Δ : Type} {N : ℕ}
@@ -1132,12 +1111,9 @@ theorem cornerComm_eq_zero_of_span (R : Δ → Matrix (Fin N) (Fin N) (Qp p))
 
 end NonPolarizableAndCovers.CornerCommutatorSpan
 end
-end
-section
 noncomputable section
 open scoped Matrix Classical
 open PadicHodge PadicHodge.G Matrix BreuilKisin.LimitsOfData
-set_option linter.unusedVariables false
 namespace NonPolarizableAndCovers.IntegralCoefficientStep
 variable {p : ℕ} [Fact p.Prime] {Δ : Type} [Group Δ] {n : ℕ}
 
@@ -1204,7 +1180,6 @@ end
 noncomputable section
 open scoped Matrix Classical
 open PadicHodge PadicHodge.G Matrix BreuilKisin.LimitsOfData
-set_option linter.unusedVariables false
 namespace NonPolarizableAndCovers.IntegralCoefficientStep
 open NonPolarizableAndCovers.SenOperatorLattice NonPolarizableAndCovers.IntegralCoefficientStep
 variable {p : ℕ} [Fact p.Prime] {Δ : Type} [Group Δ]
@@ -1253,7 +1228,6 @@ end
 noncomputable section
 open scoped Matrix Classical
 open PadicHodge PadicHodge.G Matrix BreuilKisin.LimitsOfData
-set_option linter.unusedVariables false
 namespace NonPolarizableAndCovers.IntegralCoefficientStep
 open NonPolarizableAndCovers.CornerCommutatorSpan
 variable {p : ℕ} [Fact p.Prime] {Δ : Type} [Group Δ]
@@ -1305,7 +1279,6 @@ end
 noncomputable section
 open scoped Matrix Classical
 open PadicHodge PadicHodge.G Matrix BreuilKisin.LimitsOfData
-set_option linter.unusedVariables false
 namespace NonPolarizableAndCovers.IntegralCoefficientStep
 open NonPolarizableAndCovers.SenOperatorLattice NonPolarizableAndCovers.CornerCommutatorSpan NonPolarizableAndCovers.IntegralCoefficientStep NonPolarizableAndCovers.IntegralCoefficientStep
 variable {p : ℕ} [Fact p.Prime] {Δ : Type} [Group Δ]
@@ -1394,11 +1367,9 @@ theorem torsion_limit_step {C : ∀ N : ℕ, (Γ p → GL (Fin N) ℤ_[p]) → P
 
 end NonPolarizableAndCovers.IntegralCoefficientStep
 end
-end
 section
 open scoped Matrix Classical
 open PadicHodge BreuilKisin
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers
 variable (p : ℕ) [Fact p.Prime]

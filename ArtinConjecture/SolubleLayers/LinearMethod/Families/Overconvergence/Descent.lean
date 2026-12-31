@@ -6,7 +6,6 @@ import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryRing.LaurentCoefficien
 noncomputable section
 namespace ArtinSoluble.L.Fam.AtAux
 open IsLocalRing Filter Topology Ultra Iwasawa
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [hp : Fact p.Prime] {G H A A₁ A₂ : Type} [CommGroup G] [TopologicalSpace G] [IsFiniteZpModule p G]
   [CommGroup H] [TopologicalSpace H] [IsFiniteZpModule p H] [CommRing A] [IsLocalRing A] [IsNoetherianRing A] [PComplete p A]
   [CommRing A₁] [IsLocalRing A₁] [IsNoetherianRing A₁] [PComplete p A₁] [CommRing A₂] [IsLocalRing A₂] [IsNoetherianRing A₂] [PComplete p A₂]

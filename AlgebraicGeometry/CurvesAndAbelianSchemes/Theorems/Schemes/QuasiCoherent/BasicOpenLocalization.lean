@@ -1,10 +1,8 @@
 import Mathlib.AlgebraicGeometry.Modules.Sheaf
 import Mathlib.AlgebraicGeometry.AffineScheme
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_isLocalization_basicOpen_of_finite_basicOpen_cover
 
-set_option autoImplicit false
 
 universe u
 
@@ -221,7 +219,6 @@ theorem solution
   AlgebraicGeometry.Scheme.Modules.isLocalization_basicOpen_of_finite_basicOpen_cover' M U s hs hloc hloc₂ f
 end S_AlgebraicGeometry_Scheme_Modules_isLocalization_basicOpen_of_finite_basicOpen_cover
 end FermatProofs
-end
 section
 
 universe u
@@ -250,10 +247,8 @@ theorem AlgebraicGeometry.Scheme.Modules.isLocalization_basicOpen_of_finite_basi
         ∧ (∀ y : Γ(M, U.1), M.presheaf.map (homOfLE (X.basicOpen_le f)).op y = 0 →
             ∃ n : ℕ, (f ^ n : Γ(X, U.1)) • y = 0)) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_Scheme_Modules_isLocalization_basicOpen_of_finite_basicOpen_cover.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_isLocalization_basicOpen_of_locallyTrivial
 
-set_option autoImplicit false
 
 universe u
 
@@ -504,7 +499,6 @@ theorem solution
   AlgebraicGeometry.Scheme.Modules.isLocalization_basicOpen_of_locallyTrivial' M htriv U f
 end S_AlgebraicGeometry_Scheme_Modules_isLocalization_basicOpen_of_locallyTrivial
 end FermatProofs
-end
 section
 
 universe u

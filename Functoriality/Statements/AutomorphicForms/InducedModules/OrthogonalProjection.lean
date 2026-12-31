@@ -19,7 +19,6 @@ import Functoriality.Statements.RealGroups.InvariantForm.Main
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter
 open scoped Classical ComplexConjugate
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule.UnitarySumConstituent
 open SymplecticTransfer (rt)
@@ -96,7 +95,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter
 open scoped Classical ComplexConjugate
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule
 open SymplecticTransfer (rt)
@@ -156,7 +154,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk
@@ -200,7 +197,6 @@ end
 end
 section
 open Matrix MeasureTheory
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule.StandardModuleBlocks
 open AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification
@@ -278,7 +274,6 @@ end
 end
 section
 open Matrix MeasureTheory
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule.StandardModuleBlocks
 open AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification
@@ -358,7 +353,6 @@ end
 end
 section
 open Matrix MeasureTheory
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule.StandardModuleBlocks
 open AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification
@@ -438,7 +432,6 @@ end
 end
 section
 open Matrix MeasureTheory
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule.StandardModuleBlocks
 open SymplecticTransfer (rt)
@@ -531,7 +524,6 @@ end
 end
 section
 open Matrix MeasureTheory
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule.StandardModuleBlocks
 open SymplecticTransfer (rt)
@@ -569,7 +561,6 @@ end
 end
 section
 open Matrix MeasureTheory
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule.StandardModuleBlocks
 open SymplecticTransfer (rt)
@@ -646,8 +637,6 @@ theorem goal_all (hR : QuotientMapComposition) (hT : T4R) (hI : InductionInStage
 end InducedModule.StandardModuleBlocks
 end
 end
-section
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule
 
@@ -657,8 +646,6 @@ theorem asT5 : InducedModule.T5ROfInductionInStages := fun hR hT hI hD n β a ε
 end InducedModule
 
 end
-end
-section
 namespace InducedModule
 open AutomorphicRepComparison (InducedModuleAdmissible A2I)
 theorem t5R : T5R := asT5 quotientMapComposition_holds t4R induction_in_stages indRed
@@ -675,4 +662,3 @@ theorem l2I : AutomorphicRepComparison.L2I := (asEnd ind0 indSt finSp locFin loc
 theorem lSup : ConstituentCuspidalSupport := (asEnd ind0 indSt finSp locFin locQ).1.2
 theorem l4A (h : InducedModuleAdmissible) : L4A := asAny finC placeStructure_holds ind0 indSt h (invariantFormImplication_holds grp finC placeStructure_holds ind0 indSt tensorPeterssonFormExists_holds) infA quotientMapComposition_holds t4R t5C
 end InducedModule
-end

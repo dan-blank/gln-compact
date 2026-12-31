@@ -13,8 +13,6 @@ open UnitaryLift (cP)
 open AutomorphicRepresentationsGL (Cusp pz antiholomorphicExponents chC rhoB coE CP Hecke)
 open AutomorphicTensorProduct (Isob satI sat CF)
 open BaseChangeAndInduction.UnitarityOfLifts (yy uu U unitaryNormalisation_unitary f_eq)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.TwistInfinitesimalCharacter
 variable {E : CharactersWithLocalConditions.Fld} [NumberField E] [IsCMField E] {N : ℕ}
@@ -105,8 +103,6 @@ open UnitaryLift (cP)
 open AutomorphicRepresentationsGL (Cusp pz antiholomorphicExponents chC rhoB coE CP Hecke)
 open AutomorphicTensorProduct (Isob satI sat CF)
 open BaseChangeAndInduction.UnitarityOfLifts (yy uu U unitaryNormalisation_unitary f_eq)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.TwistInfinitesimalCharacter
 variable {E : CharactersWithLocalConditions.Fld} [NumberField E] [IsCMField E] {N : ℕ}
@@ -214,8 +210,6 @@ open UnitaryLift (cP)
 open AutomorphicRepresentationsGL (Cusp pz antiholomorphicExponents chC rhoB coE CP Hecke)
 open AutomorphicTensorProduct (Isob satI sat CF)
 open BaseChangeAndInduction.UnitarityOfLifts (yy uu U unitaryNormalisation_unitary f_eq)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.TwistInfinitesimalCharacter
 variable {E : CharactersWithLocalConditions.Fld} [NumberField E] [IsCMField E] {N : ℕ}
@@ -339,8 +333,6 @@ open UnitaryLift (cP)
 open AutomorphicRepresentationsGL (Cusp pz antiholomorphicExponents chC rhoB coE CP Hecke)
 open AutomorphicTensorProduct (Isob satI sat CF)
 open BaseChangeAndInduction.UnitarityOfLifts (yy uu U unitaryNormalisation_unitary f_eq)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.TwistInfinitesimalCharacter
 variable {E : CharactersWithLocalConditions.Fld} [NumberField E] [IsCMField E] {N : ℕ}
@@ -445,8 +437,6 @@ open UnitaryLift (cP)
 open AutomorphicRepresentationsGL (Cusp pz antiholomorphicExponents chC rhoB coE CP Hecke)
 open AutomorphicTensorProduct (Isob satI sat CF)
 open BaseChangeAndInduction.UnitarityOfLifts (yy uu U unitaryNormalisation_unitary f_eq)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.TwistInfinitesimalCharacter
 theorem mem_of (I : AutomorphicTensorProduct.In) (pinf : CyclicBaseChange.TemperedOfCongruentAtInfinity) (dx : CyclicBaseChange.ExponentDictionary) (smos : StrongMultiplicityOneSplit) : Mem := by

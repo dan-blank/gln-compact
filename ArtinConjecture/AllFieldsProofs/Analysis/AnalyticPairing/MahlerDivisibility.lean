@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.Analysis.AnalyticPairing.LocalFamilyVecto
 import ArtinConjecture.AllFieldsProofs.Analysis.AnalyticPairing.MahlerDivisibilityNorm
 import ArtinConjecture.AllFieldsProofs.Analysis.AnalyticPairing.MahlerDivisibilityLatticeFunction
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Polynomial
 namespace ArtinAllFieldsProofs.AnalyticPairing

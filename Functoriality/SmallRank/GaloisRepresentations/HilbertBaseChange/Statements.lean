@@ -16,8 +16,6 @@ open AutomorphicRepresentationsGL (Cusp Hecke)
 open LocalHarmonicAnalysis.LinkedSegments (cl supp)
 open UnitarySimilitudeShimura.FromSplitPrimes (Small completionNorm)
 open WeilDeligneTheory (chQ weilReciprocityMap restrictConjCharacter)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace HilbertGaloisRepresentation.A
 namespace CMQuaternionData
@@ -74,7 +72,6 @@ section
 open scoped Classical NumberField
 open NumberField IsDedekindDomain Polynomial CharactersWithLocalConditions AutomorphyLiftingStatement
 open AutomorphicComparison (Rp GLv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation.SplitPlaceHeckeParameters
 
@@ -274,7 +271,6 @@ open IsDedekindDomain NumberField Polynomial AutomorphyLiftingStatement Definite
 open UnitarySimilitudeShimura (GLw KOs IntegralGLSet HeckeIndicator₂ HeckeDoubleCoset₂ EigV hk qw hpoly)
 open UnitarySimilitudeShimura.CC (zs scalarUniformizer_val₂ zs_mul_comm out_mk mk_eq_iff)
 open HilbertGaloisRepresentation.HeckeMaximumPrinciple (TT mem_TT sum_translate_eq_of_hecke_T_one_eigen apply_mul_zs_eq_of_hecke_T_two_eigen hp_coeff)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation.SplitPlaceHeckeParameters
 variable {E : Type} [Field E] [NumberField E] {w w' : Pl E} {Γ : Type} [Group Γ]
@@ -531,7 +527,6 @@ open AutomorphicComparison (Rp GLv)
 open QuaternionJacquetLanglands (U2 FormsOfLevel₃ FormsOfOpenLevel Has IsIsotypic₂ IsSplitPlaceEmbedding pw IntegralUnitaryLevel LocalUnitarySubgroup)
 open QuaternionJacquetLanglands.UnitaryQuadraticExtension (tw)
 open UnitarySimilitudeShimura (GLw KOs HeckeIndicator₂ EigV hk qw hpoly SplitE subgroupFixedVectors)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation.SplitPlaceHeckeParameters
 section tw

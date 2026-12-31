@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Density.Gram.Adjoint
 import AnabelianGeometry.ProPReciprocityLaw.Density.BackgroundStatement
 import AnabelianGeometry.ProPReciprocityLaw.Descent.Members
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Density

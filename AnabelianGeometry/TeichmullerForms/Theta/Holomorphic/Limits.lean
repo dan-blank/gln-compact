@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Theta.Holomorphic.AdditionTheorem
 import AnabelianGeometry.TeichmullerForms.Theta.HankelRank.Main
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Theta.Holomorphic

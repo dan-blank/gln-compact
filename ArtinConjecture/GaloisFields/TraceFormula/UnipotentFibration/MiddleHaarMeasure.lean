@@ -8,8 +8,6 @@ noncomputable section
 namespace ArtinGaloisProofs.MiddleUnipotentHaar
 open ArtinGalois.AutomorphicAnalyticInputs ArtinGalois.AdelicMeasuresSpectralDensities ArtinGalois.AsaiFamilyMasses ArtinGalois.SliceCentralCharacter ArtinGalois.EllipticWhittakerLocal DworkFamily.St ArtinGalois.FieldTowers ArtinGalois.AutomorphicHeckeAnalysis.OrbitSumPieces ArtinGaloisProofs.OrbitalDecomposition
 
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 variable {k : Fld} [NumberField k] [IsCMField k]
 

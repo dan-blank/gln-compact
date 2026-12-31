@@ -1,8 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Algebra.RegularLocalRingNonZeroDivisor
 
-set_option autoImplicit false
 set_option maxHeartbeats 800000
-set_option synthInstance.maxHeartbeats 400000
 
 noncomputable section
 

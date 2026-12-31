@@ -3,7 +3,6 @@ import ArtinConjecture.GaloisFields.PadicGroups.WhittakerInversion.PeriodFunctio
 import ArtinConjecture.GaloisFields.PadicGroups.CompactInduction.SmoothIrreducible
 import ArtinConjecture.GaloisFields.PadicGroups.WhittakerSupport.IntegralMatrices
 set_option autoImplicit false
-set_option linter.all false
 open NumberField IsDedekindDomain MeasureTheory Matrix Filter
 open scoped Classical
 noncomputable section

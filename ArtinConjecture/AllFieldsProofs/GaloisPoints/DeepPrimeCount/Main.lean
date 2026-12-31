@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.GaloisPoints.ArrowsWithCharts
 import ArtinConjecture.AllFieldsProofs.GaloisPoints.DeepPrimeCount.Algebra
 
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.YDeep1
 open ArtinAllFields ArtinAllFields.Gal ArtinSoluble ArtinSoluble.CA IsLocalRing Module TrivSqZeroExt Matrix

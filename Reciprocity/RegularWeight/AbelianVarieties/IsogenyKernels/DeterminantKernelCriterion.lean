@@ -4,7 +4,6 @@ import Reciprocity.RegularWeight.ModuliSpaces.PELModuli.ObjectDescent
 import Reciprocity.RegularWeight.ModuliSpaces.PELModuli.ObjectsAtPoints
 import Reciprocity.RegularWeight.AbelianVarieties.IsogenyKernels.EtaleDualExclusion
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
@@ -66,7 +65,6 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
@@ -146,7 +144,6 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
@@ -234,7 +231,6 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
@@ -282,7 +278,6 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 noncomputable section

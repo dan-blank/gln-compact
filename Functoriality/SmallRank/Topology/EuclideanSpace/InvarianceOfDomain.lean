@@ -748,11 +748,9 @@ theorem InvarianceOfDomainLemmas.invDomAux (n : ℕ) (U : Set (Fin n → ℝ)) (
 end UniformisedCohomology
 end
 end
-section
 namespace UniformisedCohomology
 theorem invDom : InvDom := fun n U g hU hg hi => InvarianceOfDomainLemmas.invDomAux n U g hU hg hi
 end UniformisedCohomology
-end
 section
 open Topology
 noncomputable section

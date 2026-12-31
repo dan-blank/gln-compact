@@ -6,7 +6,6 @@ open scoped ComplexConjugate
 noncomputable section
 namespace ArtinGaloisProofs.SplitSchurOrthogonality
 open LocalCorrespondence LocalCorrespondence.LF ArtinGaloisProofs.a5y_x3cont2
-set_option linter.unusedSectionVars false
 variable {x : LocalCorrespondence.LF} {n : ℕ}
 
 theorem pt_shift (D : LocalCorrespondence.Ms x) (c : ℤ) (μ : Fin n → ℤ) (k : RamanujanSelberg.KO x.v n) :

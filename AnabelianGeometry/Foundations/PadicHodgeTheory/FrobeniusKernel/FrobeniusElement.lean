@@ -13,7 +13,6 @@ def FrobeniusOnKernelGalois : Prop := ∀ (l f r : ℕ) [Fact l.Prime] (k : Fini
     (∑ j, ∑ i, Pi.single (X.w j).1 (df (U.Q j (y j i)) (U.Q j 0)) : ∀ i, Pic B (U.L i)) = 0 →
     l ^ c • ∑ j, ∑ i, (U.C.toCe.cl (U.C.pt j (y j i ^ l ^ (2 * f))) - l ^ (2 * f) • U.C.toCe.cl (U.C.pt j (y j i))) = 0
 
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in

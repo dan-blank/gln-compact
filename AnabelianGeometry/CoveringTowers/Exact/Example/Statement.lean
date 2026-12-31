@@ -1,6 +1,5 @@
 import AnabelianGeometry.CoveringTowers.Exact.Statement
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower
 

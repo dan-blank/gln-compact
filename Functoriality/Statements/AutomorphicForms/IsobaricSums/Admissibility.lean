@@ -31,7 +31,6 @@ import Functoriality.Statements.AutomorphicForms.IsobaricSums.FiniteFunctions
 import Functoriality.Statements.AutomorphicForms.IsobaricSums.FiniteOrbitAverages
 import Functoriality.Statements.AutomorphicForms.IsobaricSums.HeckeOnInduced
 import Functoriality.Statements.AutomorphicForms.IsobaricSums.IrreducibleConstituents
-section
 namespace IsobaricSumTheory
 theorem sections_finiteDimensional : KTypeSectionsFinite := kType_sections_finiteDimensional_of_basics bas_main lev_main big_main prods_main
 theorem induced_module_sections_holds : WInd := induced_module_continuous_sections bas_main lev_main big_main smoothKFinite_statement_holds
@@ -39,12 +38,9 @@ theorem inducedModule_admissible : AutomorphicRepComparison.InducedModuleAdmissi
   let ⟨U, h1, h2⟩ := (sections_finiteDimensional K r m π hm T hT).1
   ⟨U, h1, fun f hf ht => h2 f (induced_module_sections_holds K r m π hm f hf) ht⟩
 end IsobaricSumTheory
-end
 section
 open NumberField MeasureTheory Complex Filter Topology Set
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace IsobaricSumTheory.CuspidalIntegralClosure
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk
@@ -136,7 +132,6 @@ theorem cuspidalIntegralClosure_holds : CuspidalIntegralClosure := fun _ K _ _ n
 end IsobaricSumTheory
 end
 end
-section
 noncomputable section
 namespace IsobaricSumTheory
 namespace InducedModuleAdmissibility
@@ -289,12 +284,9 @@ theorem brauerNesbitt_holds : BrauerNesbitt₂ := by
 
 end IsobaricSumTheory
 end
-end
 section
 open NumberField Matrix Complex
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IsobaricSumTheory.CapC0
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk
@@ -418,7 +410,6 @@ end
 section
 open NumberField MeasureTheory Matrix Filter Topology Set
 open scoped Classical ContDiff Matrix.Norms.Operator Pointwise
-set_option linter.unusedVariables false
 noncomputable section
 namespace IsobaricSumTheory
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk
@@ -584,7 +575,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Topology
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace IsobaricSumTheory.Ext
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk
@@ -642,7 +632,6 @@ theorem ext_main : IsobaricSumTheory.Ext := by
 end IsobaricSumTheory
 end
 end
-section
 namespace IsobaricSumTheory
 theorem height_twist_sections_holds : InducedSectionStability := height_twist_preserves_sections bas_main operator_algebra_properties lev_main cuspidalIntegralClosure_holds
 theorem flatSectionsExistence_holds : FlatSectionsExistence := induced_family_sections bas_main lev_main big_main sections_finiteDimensional height_twist_sections_holds
@@ -658,4 +647,3 @@ theorem inducedHeckeEigenvalues_all : InducedHeckeEigenvalues := induced_hecke_e
 theorem both : AutomorphicRepComparison.A2I ∧ AutomorphicRepComparison.InducedModuleAdmissible := fin2_main inducedConstituentsAutomorphic_holds inducedModule_holds sect_all inducedHeckeEigenvalues_all sections_finiteDimensional induced_module_sections_holds
 theorem a2I : AutomorphicRepComparison.A2I := both.1
 end IsobaricSumTheory
-end

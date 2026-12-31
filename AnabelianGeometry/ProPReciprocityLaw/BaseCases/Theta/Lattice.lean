@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.BaseCases.Theta.Jacobi
 import AnabelianGeometry.ProPReciprocityLaw.BaseCases.CurveSteps
 import AbelianVarieties.MumfordTate.TateForms.AbelianVarieties.ThetaSections.SectionSums
 
-set_option autoImplicit false
 
 open scoped MatrixGroups ModularForm UpperHalfPlane Real
 open Complex Matrix MumfordTateTateForms

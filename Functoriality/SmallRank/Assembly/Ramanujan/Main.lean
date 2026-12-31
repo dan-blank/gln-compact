@@ -9,7 +9,6 @@ import Functoriality.SmallRank.AutomorphicForms.RamanujanExtensions.ArchimedeanE
 import Functoriality.SmallRank.AutomorphicForms.RamanujanExtensions.SignOfPole
 import Functoriality.SmallRank.AutomorphicForms.RamanujanExtensions.CentralCharacter
 import Functoriality.SmallRank.Statements.Ramanujan.OneTemperedPlace
-section
 namespace CyclicBaseChange
 theorem satoTate_and_lifts_gl2_gl3 : (RamAlg ∧ RamSq ∧ Bound ∧ Quarter ∧ OneFin ∧ RamanujanRankLeSix ∧ RamanujanEssentiallySelfDualGL7 ∧ BaseChangeCuspidalPrimeRank) ∧ (RamanujanTemperedOfSquareIntegrableCoefficient ∧ TemperedOfTemperedAtOnePlace ∧ HeckeUEigenvalueBound ∧ RamAlgSol) ∧
     (PrimeIdeal ∧ Trichotomy ∧ SatoTateGL2 ∧ LevelStep ∧ SymmetricCubeLiftGL3 ∧ SatoTateDichotomyGL3) ∧ (SymExact ∧ LiftExact ∧ Exclusive) ∧
@@ -18,25 +17,17 @@ theorem satoTate_and_lifts_gl2_gl3 : (RamAlg ∧ RamSq ∧ Bound ∧ Quarter ∧
     ⟨primeIdealThm, trichotomy, satoTate2, levelStep, sym3GL3, dichotomy3⟩, ⟨symExact, liftExact, exclusiveThm⟩,
     sym2GL3, frobSchur⟩
 end CyclicBaseChange
-end
-section
 namespace CyclicBaseChange
 theorem orthogonalSymplecticDichotomy_holds : OrthogonalSymplecticDichotomy := orthogonalSymplecticDichotomy_of_exteriorSquare extSq
 theorem asaiPole_and_exteriorSquare_and_dichotomy : AsaiPole ∧ ExtSq ∧ ExtSqSharp ∧ OrthogonalSymplecticDichotomy := ⟨asaiPole, extSq, extSqSharp, orthogonalSymplecticDichotomy_holds⟩
 end CyclicBaseChange
-end
-section
 namespace CyclicBaseChange
 theorem asaiPoleAll_and_signPole₂ : AsaiPoleAll ∧ SignPole := ⟨asaiPoleAll embAll, signPole orthogonalSymplecticDichotomy_holds frobSchur extSqSharp⟩
 end CyclicBaseChange
-end
-section
 namespace CyclicBaseChange
 theorem ramanujan_low_rank_twist_and_bounds : RamanujanLowRankSolubleSubfield ∧ RamTwist ∧ BoundEven ∧ BoundInf ∧ InfinitePlaceBoundTowardRamanujan :=
   ⟨ram67Sol, ramTwist fun K _ a π h => temperedAERankSixSeven K a π (.inl h), boundEven, boundInf', boundInf2'⟩
 end CyclicBaseChange
-end
-section
 namespace CyclicBaseChange
 open V
 theorem oneAny_of (o : OneInf) : OneAny := fun F _ _ hF f hE ht => by
@@ -53,14 +44,10 @@ theorem oneAny_of (o : OneInf) : OneAny := fun F _ _ hF f hE ht => by
   obtain ⟨p, e⟩ := s v a h
   rw [← e]; exact s' v p
 end CyclicBaseChange
-end
-section
 namespace CyclicBaseChange
 theorem oneAny : OneAny := oneAny_of oneInfAll
 theorem one_place_and_no_siegel_zero : OneInf ∧ OneAny ∧ NoSiegel ∧ NoSiegelZeroRankLeSix := ⟨oneInfAll, oneAny, noSiegelThm, noSiegel6Thm⟩
 end CyclicBaseChange
-end
-section
 namespace CyclicBaseChange
 theorem main :
     ((RamAlg ∧ RamSq ∧ Bound ∧ Quarter ∧ OneFin ∧ RamanujanRankLeSix ∧ RamanujanEssentiallySelfDualGL7 ∧ BaseChangeCuspidalPrimeRank) ∧ (RamanujanTemperedOfSquareIntegrableCoefficient ∧ TemperedOfTemperedAtOnePlace ∧ HeckeUEigenvalueBound ∧ RamAlgSol) ∧
@@ -70,4 +57,3 @@ theorem main :
     CyclicBaseChangeTotallyComplex ∧ QuadraticInductionTotallyComplex :=
   ⟨satoTate_and_lifts_gl2_gl3, asaiPole_and_exteriorSquare_and_dichotomy, asaiPoleAll_and_signPole₂, ramanujan_low_rank_twist_and_bounds, one_place_and_no_siegel_zero, baseChangeC, inductionQ⟩
 end CyclicBaseChange
-end

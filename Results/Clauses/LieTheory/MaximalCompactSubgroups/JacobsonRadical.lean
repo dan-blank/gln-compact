@@ -1,6 +1,5 @@
 import Results.Clauses.LieTheory.MaximalCompactSubgroups.BurnsideBlocks
 
-set_option autoImplicit false
 
 noncomputable section
 

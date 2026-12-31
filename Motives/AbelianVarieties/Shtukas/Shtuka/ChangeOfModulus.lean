@@ -2,7 +2,6 @@ import Motives.AbelianVarieties.Shtukas.Shtuka.Corollaries
 import Motives.AbelianVarieties.Shtukas.Shtuka.ProjectionToDivisor
 import Motives.AbelianVarieties.Shtukas.Shtuka.Vectors
 
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace ShtukaTheory.Shtuka

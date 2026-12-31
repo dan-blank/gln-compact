@@ -2,7 +2,6 @@ import AnabelianGeometry.TeichmullerForms.LGroup.Cusps
 import AnabelianGeometry.TeichmullerForms.LGroup.TripodMap.Twists
 import AnabelianGeometry.TeichmullerForms.LGroup.PointPushing.Injectivity
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.HyperbolicCurveLGroup.Stability

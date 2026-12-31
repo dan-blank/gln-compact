@@ -94,7 +94,6 @@ theorem exists_low {T : Total 𝓖 𝓗 X} (f : (E.surface i).Hom X) (h : ∀ r 
         fun 𝔭 => let ⟨χ, _, e⟩ := belts _ (legs 𝔭) 0 le_sup_right; ⟨_, ⟨χ, rfl⟩, .trans (funext fun _ => (f.extra_comp ..).symm) e.symm⟩,
         fun ψ p ε e => let ⟨χ, a, b, m, tight⟩ := tight ψ p ε e; ⟨u χ, _, a, b, ⟨_, m, rfl⟩, agree χ, by simpa only [f.extra_comp] using tight⟩⟩⟩⟩
 
-set_option linter.defProp false in
 def exists_on {T : Total 𝓖 𝓗 X} (f : (E.surface i).Hom X) (h : ∀ r ∈ T.base, (r.1, r.2 ∘ f.index) ∈ E.allowed i) := (E.exists_low f h).imp fun _ => And.right
 
 theorem same (l : C i ≤ C j) (f : (E.surface i).Hom X) (g : (E.surface j).Hom X) (honest : X.RespectsUnitAgreement y) {P Q : Type} {c : P → Chain (Graph.base n)}

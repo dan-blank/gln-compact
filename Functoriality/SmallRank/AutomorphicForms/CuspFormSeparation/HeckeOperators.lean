@@ -5,7 +5,6 @@ import Functoriality.SmallRank.AutomorphicForms.ConstantTerms.PureTensors
 set_option synthInstance.maxHeartbeats 80000
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SymplecticTransfer.E2
 open AdelicSymplecticBasics
@@ -166,7 +165,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SymplecticTransfer.E2
 open AdelicSymplecticBasics

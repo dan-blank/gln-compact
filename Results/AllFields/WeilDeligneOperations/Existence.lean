@@ -5,7 +5,6 @@ import Results.Clauses.AutomorphicForms.Functoriality.Main
 import Results.Clauses.LFunctions.Growth.Main
 import Results.Clauses.LFunctions.DualFunctionalEquation.Main
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Matrix Complex FontaineMazurTheory.Automorphy.CMFields

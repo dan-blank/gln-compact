@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Family.Varieties.Tate
 import AnabelianGeometry.ProPReciprocityLaw.Index.Data.Fields
 import AnabelianGeometry.ProPReciprocityLaw.Index.Steps
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Index.Package

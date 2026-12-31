@@ -5,8 +5,6 @@ import Functoriality.SmallRank.AutomorphicForms.CuspFormVectors.UnipotentRadical
 section
 open NumberField IsDedekindDomain MeasureTheory Matrix Complex Filter Topology
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace AutomorphicRepComparison.V
 namespace Cb
@@ -66,8 +64,6 @@ end
 section
 open NumberField IsDedekindDomain MeasureTheory Matrix Complex Filter Topology
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace AutomorphicRepComparison.V
 namespace Cb
@@ -169,7 +165,6 @@ end
 section
 open NumberField IsDedekindDomain MeasureTheory Matrix Complex Filter Topology
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicRepComparison.V
 namespace Cb

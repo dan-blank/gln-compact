@@ -6,7 +6,6 @@ noncomputable section
 
 namespace FormsAsCovers.Boundary.Long
 
-set_option linter.style.haveILetI false
 
 open _root_.FormsAsCovers.Graph Grand Grand.Limit Filter FormsAsCovers.Tests FormsAsCovers.Tests.Global
 

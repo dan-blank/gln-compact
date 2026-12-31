@@ -1,7 +1,6 @@
 import AnabelianGeometry.ReciprocityLaw.UnrestrictedRamification.HodgeTateRepresentations
 import AnabelianGeometry.ReciprocityLaw.UnrestrictedRamification.WeightUnique
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Strong

@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.Statements.SymplecticTransfer.PrimitiveLocalStatements
 import Functoriality.SmallRank.PadicGroups.LocalSections.FlatSections
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SymplecticTransfer.G4
 open AdelicSymplecticBasics

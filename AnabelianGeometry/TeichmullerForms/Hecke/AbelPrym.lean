@@ -2,7 +2,6 @@ import AnabelianGeometry.TeichmullerForms.Hecke.AbelCharts
 import AnabelianGeometry.TeichmullerForms.Hecke.AbelPrym.Families
 import AnabelianGeometry.TeichmullerForms.Prym.Families
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Hecke

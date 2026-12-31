@@ -123,7 +123,6 @@ open AutomorphicComparison (Rp GLv)
 open AutomorphicRepresentationsGL (Cusp)
 open WeilDeligneTheory (Mat)
 open DefiniteUnitaryGroup (IsHighestWeightRep IsConjugateRep)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.ClozelConjugateForm
 def DefiniteFrameExists : Prop := ∀ (E : CharactersWithLocalConditions.Fld) [NumberField E] [IsCMField E] (n : ℕ), UnitaryLift.Unr E → 1 ≤ n →
@@ -167,7 +166,6 @@ open UnitaryLift (V Ov cP Split LocalOddUnitary chosenPlaceAbove₂ uEig)
 open AutomorphicComparison (Rp GLv)
 open WeilDeligneTheory (Mat)
 open DefiniteUnitaryGroup (IsConjugateRep)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.ClozelConjugateForm
 section ab
@@ -717,7 +715,6 @@ open NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (Rp GLv)
 open DefiniteUnitaryGroup (IsConjugateRep)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.UClW
 theorem delta_rat {F : Type} [Field F] [NumberField F] (v : Pl F) {N : ℕ} (hN : Odd N) (μ : Fin N → ℤ) :
@@ -760,7 +757,6 @@ section
 open scoped NumberField TensorProduct Matrix Topology Classical
 open NumberField
 open WeilDeligneTheory (Mat)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.UClH
 section kron

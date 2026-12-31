@@ -449,13 +449,11 @@ theorem cyclotomicCharacterModPower₂ : FramedDeformation.ZTwSt.CyclotomicChara
 end FramedDeformation.CyclotomicCoefficientMap
 end
 end
-section
 
 theorem FramedDeformation.ZTwSt.regularElementsBasisExist_of_scal (hS : FramedDeformation.T.Scal) : FramedDeformation.ZTwSt.RegularElementsBasisExist := FramedDeformation.ConjugateElementSelection.sel hS
 
 theorem FramedDeformation.ZTwSt.cyclotomicCharacterModPower_holds : FramedDeformation.ZTwSt.CyclotomicCharacterModPower := FramedDeformation.CyclotomicCoefficientMap.cyclotomicCharacterModPower₂
 
-end
 section
 
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing PolarisedDeformation IsLocalRing
@@ -529,12 +527,10 @@ end FiniteQuotientRings
 end FramedDeformation
 end
 end
-section
 
 theorem FramedDeformation.IwahoriSelfPatching.globalDataWithPrescribedPlace_holds (hF : PolarisedDeformation.K.Fl) : FramedDeformation.IwahoriSelfPatching.T.GlobalDataWithPrescribedPlace :=
   FramedDeformation.ZGlA.globalDataWithPrescribedPlace_of2 FramedDeformation.ZGlMc.iwahori_patching_auxiliary_holds FramedDeformation.ZGlJ.boxVanishingIdealLocus_holds hF
 
-end
 section
 
 open scoped Matrix Classical
@@ -631,14 +627,11 @@ end BlockInducedHomMap
 end FramedDeformation
 end
 end
-section
 
 theorem FramedDeformation.ZTwSt.rings_holds : FramedDeformation.ZTwSt.Rings := FramedDeformation.FiniteQuotientRings.rings
 theorem FramedDeformation.ZTwSt.liftM_holds : FramedDeformation.ZTwSt.LiftM := FramedDeformation.BlockInducedHomMap.liftM
 theorem FramedDeformation.ZTwSt.adjointModuleIsGSet_holds : FramedDeformation.ZTwSt.AdjointModuleIsGSet := FramedDeformation.BlockInducedHomMap.gsetZ
 
-end
-section
 
 namespace FramedDeformation
 namespace IwahoriSelfPatching
@@ -654,7 +647,6 @@ theorem taylorWilesDataExist_holds : T.TaylorWilesDataExist :=
 end IwahoriSelfPatching
 end FramedDeformation
 
-end
 section
 
 open scoped Matrix Classical
@@ -888,9 +880,7 @@ theorem FramedDeformation.GramOperatorAnnihilation.opRel_of (hG : T.GramOp) (hK 
 
 end
 end
-section
 
 namespace FramedDeformation.IwahoriSelfPatching
 theorem iwahoriGeneratorRelations_holds : HeckeGeneratorFamilies.IwahoriGeneratorRelations := HeckeGeneratorFamilies.iwahoriGeneratorRelations_of_opRel (GramOperatorAnnihilation.opRel_of GramOperatorAnnihilation.gramOp_holds GramOperatorAnnihilation.endEqZeroOfVanishOnConstituents_holds)
 end FramedDeformation.IwahoriSelfPatching
-end

@@ -5,7 +5,6 @@ import ArtinConjecture.GaloisFields.AutomorphicForms.CyclicInduction.Archimedean
 import ArtinConjecture.GaloisFields.AutomorphicForms.DihedralDescent.QuadraticStep
 
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 set_option maxHeartbeats 800000
 open NumberField IsDedekindDomain Filter
 open scoped Classical Pointwise

@@ -1,7 +1,6 @@
 import Results.AllFields.Lifts.Families
 import Results.AllFields.Descent.GaloisConjugation
 
-set_option autoImplicit false
 
 open NumberField Filter Matrix Complex
 

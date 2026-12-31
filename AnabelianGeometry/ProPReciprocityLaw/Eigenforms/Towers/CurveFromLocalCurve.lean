@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.Assembly
 import AnabelianGeometry.ProPReciprocityLaw.Eigenforms.Towers.OnePlace
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Eigenforms
 

@@ -4,8 +4,6 @@ import Functoriality.SmallRank.RealGroups.GodementSections.GaugeCalculus
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ENNReal NNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.SchwartzFiniteDifferences₂
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr SymplecticTransfer ArchimedeanWhittakerTheory.GodementSections ArchimedeanWhittakerTheory.Jac
@@ -135,8 +133,6 @@ end
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ENNReal NNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.SchwartzFiniteDifferences₂
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr SymplecticTransfer ArchimedeanWhittakerTheory.GodementSections ArchimedeanWhittakerTheory.Jac
@@ -262,8 +258,6 @@ end
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ENNReal NNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.SchwartzFiniteDifferences₂
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr SymplecticTransfer ArchimedeanWhittakerTheory.GodementSections ArchimedeanWhittakerTheory.Jac
@@ -435,8 +429,6 @@ end
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ENNReal NNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.SchwartzFiniteDifferences₂
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr SymplecticTransfer ArchimedeanWhittakerTheory.GodementSections ArchimedeanWhittakerTheory.Jac
@@ -569,8 +561,6 @@ end
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ENNReal NNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.SchwartzFiniteDifferences₂
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr SymplecticTransfer ArchimedeanWhittakerTheory.GodementSections ArchimedeanWhittakerTheory.Jac

@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.CrystallineComparison.Statements
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.TateModule.Basic
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Two.Tate
 

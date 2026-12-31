@@ -3,7 +3,6 @@ import ArtinConjecture.AllFieldsProofs.EveryField.PrimeDegreeWeilDeligne.KernelE
 import ArtinConjecture.AllFieldsProofs.EveryField.PrimeDegreeWeilDeligne.RootsGaloisElements
 import ArtinConjecture.AllFieldsProofs.EveryField.PrimeDegreeWeilDeligne.WeilDeligneOperator
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.PrimeDegreeInertia
 open PadicHodge

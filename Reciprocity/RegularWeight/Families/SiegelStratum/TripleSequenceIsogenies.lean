@@ -42,7 +42,6 @@ section
 
 open ChangeOfWeight Filter CategoryTheory
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace InducedRestrictionTransport
@@ -120,7 +119,6 @@ section
 
 open ChangeOfWeight
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace ModuleRangeTransport

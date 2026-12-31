@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.TraceFormula.LocalComparison.InertGroup
 import ArtinConjecture.GaloisFields.Statements.LocalKernels.LocallyConstantSlicePairing
 set_option autoImplicit false
-set_option linter.unusedVariables false
 set_option maxHeartbeats 800000
 open NumberField MeasureTheory Topology
 open scoped Classical

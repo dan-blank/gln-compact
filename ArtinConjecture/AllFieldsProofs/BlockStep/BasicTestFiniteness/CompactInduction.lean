@@ -3,7 +3,6 @@ import ArtinConjecture.AllFieldsProofs.BlockStep.BasicTestFiniteness.ParabolicSt
 import ArtinConjecture.AllFields.EveryField.BlockStep.Defs
 
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 namespace ArtinAllFieldsProofs.BasicTestFiniteness

@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.AdelicLevels.ResidualEigenform.Defs
 import ArtinConjecture.AllFieldsProofs.AdelicLevels.ResidualEigenform.Model.CoefficientSystem.ConjugateEmbedding
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.ResidualEigenfunction.IntegralHighestWeightModel
 open NumberField

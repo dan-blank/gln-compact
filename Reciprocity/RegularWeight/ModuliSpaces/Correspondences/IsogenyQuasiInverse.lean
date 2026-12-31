@@ -9,7 +9,6 @@ import Functoriality.SmallRank.AbelianVarieties.AbelianSchemes.BaseChange
 import Functoriality.SmallRank.ModuliSpaces.UnitaryShimuraModels.AdmissibleGeometricPoints
 import Reciprocity.RegularWeight.ModuliSpaces.Correspondences.LocalTheorem
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory Limits AlgebraicGeometry NumberField IsLocalRing
@@ -84,11 +83,9 @@ end IwahoriModel.IsogenyCorrespondence
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory Limits AlgebraicGeometry NumberField IsLocalRing
-set_option linter.style.haveILetI false
 set_option backward.isDefEq.respectTransparency.types false
 noncomputable section
 namespace IwahoriModel.IsogenyCorrespondence
@@ -200,11 +197,9 @@ end IwahoriModel.IsogenyCorrespondence
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory Limits AlgebraicGeometry NumberField IsLocalRing
-set_option linter.style.haveILetI false
 set_option backward.isDefEq.respectTransparency.types false
 noncomputable section
 namespace IwahoriModel.IsogenyCorrespondence
@@ -275,11 +270,9 @@ end IwahoriModel.IsogenyCorrespondence
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory Limits AlgebraicGeometry NumberField IsLocalRing
-set_option linter.style.haveILetI false
 set_option backward.isDefEq.respectTransparency.types false
 noncomputable section
 namespace IwahoriModel.IsogenyCorrespondence
@@ -403,11 +396,9 @@ end IwahoriModel.IsogenyCorrespondence
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory Limits AlgebraicGeometry NumberField IsLocalRing
-set_option linter.style.haveILetI false
 set_option backward.isDefEq.respectTransparency.types false
 noncomputable section
 namespace IwahoriModel.IsogenyCorrespondence

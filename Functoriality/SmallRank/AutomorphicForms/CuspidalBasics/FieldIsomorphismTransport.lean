@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.AutomorphicForms.CuspidalBasics.AdelicGroup
 import Functoriality.SmallRank.Statements.AutomorphicRepresentations.CuspForms
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicRepresentationsGL
 open AdelicSymplecticBasics (Pl Fv toV)

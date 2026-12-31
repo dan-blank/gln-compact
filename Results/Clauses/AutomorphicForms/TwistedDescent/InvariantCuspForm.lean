@@ -1,7 +1,6 @@
 import Results.Clauses.AutomorphicForms.TwistedDescent.IntermediateStatements
 import Results.Clauses.AutomorphicForms.Transfer.UnitaryCyclicDescent
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField

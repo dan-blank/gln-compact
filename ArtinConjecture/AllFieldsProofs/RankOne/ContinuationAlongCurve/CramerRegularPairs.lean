@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.RankOne.ContinuationAlongCurve.CramerOneRelation
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.RankOneLaplace
 open ArtinSoluble Matrix

@@ -5,8 +5,6 @@ section
 open NumberField Filter
 open scoped Classical
 noncomputable section
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 namespace BaseChangeAndInduction.Cp
 open AutomorphicRepresentationsGL hiding WBC
 open WeilDeligneTheory CharactersWithLocalConditions AutomorphicTensorProduct
@@ -47,7 +45,6 @@ section
 open NumberField Filter
 open scoped Classical
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace BaseChangeAndInduction.Cp
 open AutomorphicRepresentationsGL hiding WBC
 open WeilDeligneTheory CharactersWithLocalConditions AutomorphicTensorProduct
@@ -86,7 +83,6 @@ section
 open NumberField Filter
 open scoped Classical
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace BaseChangeAndInduction.Cp
 open AutomorphicRepresentationsGL hiding WBC
 open WeilDeligneTheory CharactersWithLocalConditions AutomorphicTensorProduct
@@ -122,7 +118,6 @@ section
 open NumberField Filter Complex
 open scoped Classical
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace BaseChangeAndInduction.Cp
 open AutomorphicRepresentationsGL hiding WBC
 open WeilDeligneTheory CharactersWithLocalConditions AutomorphicTensorProduct
@@ -169,7 +164,6 @@ section
 open NumberField Filter
 open scoped Classical
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace BaseChangeAndInduction.Cp
 open AutomorphicRepresentationsGL hiding WBC
 open WeilDeligneTheory CharactersWithLocalConditions AutomorphicTensorProduct
@@ -230,7 +224,6 @@ section
 open NumberField Filter Complex
 open scoped Classical
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace BaseChangeAndInduction.Cp
 open AutomorphicRepresentationsGL hiding WBC
 open WeilDeligneTheory CharactersWithLocalConditions AutomorphicTensorProduct
@@ -270,7 +263,6 @@ section
 open NumberField Filter Complex
 open scoped Classical
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace BaseChangeAndInduction.Cp
 open AutomorphicRepresentationsGL hiding WBC
 open WeilDeligneTheory CharactersWithLocalConditions AutomorphicTensorProduct

@@ -16,7 +16,6 @@ open IwahoriModel (Rank)
 open FramedDeformation (TaylorWilesPrimes GlobalLiftingData OPt BlockMatrix₃ spanAlgebraMapPow TanLe)
 open FramedDeformation.GlobalPatchedRing FramedDeformation.PatchedFullnessStatements ChangeOfWeight.PatchingLocalRings ChangeOfWeight.WeightChangeSteps
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace ChangeOfWeight.WeightChangeSteps.StandardModuleFiniteSupports
 
@@ -141,7 +140,6 @@ open IwahoriModel (Rank)
 open FramedDeformation (TaylorWilesPrimes GlobalLiftingData OPt BlockMatrix₃ spanAlgebraMapPow TanLe)
 open FramedDeformation.GlobalPatchedRing FramedDeformation.PatchedFullnessStatements ChangeOfWeight.PatchingLocalRings ChangeOfWeight.WeightChangeSteps
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace ChangeOfWeight.WeightChangeSteps.StandardModuleFiniteSupports
 
@@ -276,7 +274,6 @@ open IwahoriModel (Rank)
 open FramedDeformation (TaylorWilesPrimes GlobalLiftingData OPt BlockMatrix₃ spanAlgebraMapPow TanLe)
 open FramedDeformation.GlobalPatchedRing FramedDeformation.PatchedFullnessStatements ChangeOfWeight.PatchingLocalRings ChangeOfWeight.WeightChangeSteps
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace ChangeOfWeight.WeightChangeSteps.StandardModuleFiniteSupports
 
@@ -407,7 +404,6 @@ open IwahoriModel (Rank)
 open FramedDeformation (TaylorWilesPrimes GlobalLiftingData OPt BlockMatrix₃ spanAlgebraMapPow TanLe)
 open FramedDeformation.GlobalPatchedRing FramedDeformation.PatchedFullnessStatements ChangeOfWeight.PatchingLocalRings ChangeOfWeight.WeightChangeSteps
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace ChangeOfWeight.WeightChangeSteps.StandardModuleFiniteSupports
 def reAut {l : ℕ} [Fact l.Prime] {E : Cf l} {m q k : ℕ} {D : GlobalLiftingData l E m} {U : Ultrafilter ℕ} {ex : Fin k → ℕ}
@@ -488,7 +484,6 @@ theorem galois_of_functional_step (hG : _root_.ChangeOfWeight.T.GalDOf) (b : Wei
 end ChangeOfWeight.WeightChangeSteps.StandardModuleFiniteSupports
 end
 end
-section
 
 namespace ChangeOfWeight.WeightChangeSteps.StandardModuleFiniteSupports
 theorem galY_of (hG : _root_.ChangeOfWeight.T.GalDOf) : ChangeOfWeight.WeightChangeSteps.T.GaloisPointHypothesisHolds := by
@@ -497,4 +492,3 @@ theorem galY_of (hG : _root_.ChangeOfWeight.T.GalDOf) : ChangeOfWeight.WeightCha
 theorem galY_holds : ChangeOfWeight.WeightChangeSteps.T.GaloisPointHypothesisHolds := galY_of NormFunctor.GaloisDatumConstruction.galDOf
 end ChangeOfWeight.WeightChangeSteps.StandardModuleFiniteSupports
 
-end

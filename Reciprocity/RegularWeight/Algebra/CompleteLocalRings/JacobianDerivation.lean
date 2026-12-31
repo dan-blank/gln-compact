@@ -787,7 +787,6 @@ theorem relativeTangent_holds (hL : FramedDeformation.UltralimitQuotients.Lin) (
 end FramedDeformation.RelativeTangentProof
 end
 end
-section
 
 theorem FramedDeformation.UltralimitQuotients.lin_holds : FramedDeformation.UltralimitQuotients.Lin := FramedDeformation.LinearizationProof.lin_holds
 theorem FramedDeformation.UltralimitQuotients.rigid_holds (hL : FramedDeformation.UltralimitQuotients.Lin) (hT : FramedDeformation.UltralimitQuotients.TaylorFirstOrderNilpotent) : FramedDeformation.UltralimitQuotients.Rigid :=
@@ -795,7 +794,6 @@ theorem FramedDeformation.UltralimitQuotients.rigid_holds (hL : FramedDeformatio
 theorem FramedDeformation.UltralimitQuotients.relTan_holds (hL : FramedDeformation.UltralimitQuotients.Lin) (hD : FramedDeformation.UltralimitQuotients.DerivationsAlongPoint) : FramedDeformation.UltralimitQuotients.RelTan :=
   FramedDeformation.RelativeTangentProof.relativeTangent_holds hL hD
 
-end
 section
 
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing PolarisedDeformation IsLocalRing
@@ -959,7 +957,6 @@ theorem tanR (hR : FramedDeformation.UltralimitQuotients.RelTan) : FramedDeforma
 end FramedDeformation.TangentAdditivity
 end
 end
-section
 
 theorem FramedDeformation.UltralimitQuotients.jets_holds : FramedDeformation.UltralimitQuotients.Jets := fun _ _ _ B b₀ z hd hz =>
   FramedDeformation.JetExistence.exists_jet B b₀ z hd hz
@@ -968,4 +965,3 @@ theorem FramedDeformation.UltralimitQuotients.tanAdd_holds (hD : FramedDeformati
 
 theorem FramedDeformation.UltralimitQuotients.tanR_holds (hR : FramedDeformation.UltralimitQuotients.RelTan) : FramedDeformation.UltralimitQuotients.TangentSpaceOfQuotient := FramedDeformation.TangentAdditivity.tanR hR
 
-end

@@ -3,7 +3,6 @@ import ForMathlib.Compatibility.MemLp
 import ArtinConjecture.SolubleLayers.Algebra.Normality.FlatAscent
 import ArtinConjecture.SolubleLayers.Algebra.CompleteLocalRings.CohenStructure
 open IsLocalRing
-set_option linter.unusedSectionVars false
 namespace ArtinSoluble.L
 open Iwasawa
 

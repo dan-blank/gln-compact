@@ -1,6 +1,5 @@
 import Functoriality.SmallRank.AutomorphicForms.Definitions.LocalLanglands
 open Matrix MeasureTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicRepresentationsGL.BadulescuRenardClassification
 variable {𝕜 : Type} [RCLike 𝕜] {n : ℕ}

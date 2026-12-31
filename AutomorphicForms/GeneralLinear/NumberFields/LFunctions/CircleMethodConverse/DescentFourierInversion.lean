@@ -2,9 +2,6 @@ import AutomorphicForms.GeneralLinear.NumberFields.LFunctions.CircleMethodConver
 import Mathlib.Geometry.Manifold.PartitionOfUnity
 import GaussianModel.Ramanujan.BaseChange.ConstantTerm.Parabolic
 
-set_option linter.deprecated false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 open NumberField GaussianFoundations.Ideles RamanujanBound.Statement RamanujanBound.Cusp RamanujanBound.Change Automorphic.Tate Matrix Filter Topology Grand.Cusp
 open MeasureTheory hiding integral

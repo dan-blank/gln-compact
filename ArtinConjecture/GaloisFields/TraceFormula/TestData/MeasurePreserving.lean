@@ -1,7 +1,5 @@
 import ArtinConjecture.GaloisFields.TraceFormula.TestData.DiagonalConjugation
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 open Matrix MeasureTheory Topology ArtinGalois.EllipticWhittakerLocal
 noncomputable section
 namespace ArtinGaloisProofs.TestFunctionNeighbourhoods

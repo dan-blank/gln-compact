@@ -1,10 +1,8 @@
 import Reciprocity.RegularWeight.Analysis.HermitianMatrices.MatrixInequalities
 import Functoriality.SmallRank.AutomorphicForms.HermitianDomainU22.BorelElements
 section
-set_option linter.unusedSectionVars false
 open NumberField Matrix Filter Topology ComplexConjugate
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UnitaryCusps.StabiliserUnitReal
 variable [IwahoriModel.Rank]
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]
@@ -77,7 +75,6 @@ end UnitaryCusps.StabiliserUnitReal
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField
 noncomputable section
 namespace UnitaryCusps.StabiliserUnitReal
@@ -93,11 +90,9 @@ end UnitaryCusps.StabiliserUnitReal
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UnitaryCusps
 variable [IwahoriModel.Rank]
 namespace LatticeGramDeterminant
@@ -241,10 +236,8 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField Matrix
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UnitaryCusps.StabiliserUnitReal
 variable [IwahoriModel.Rank]
 open UniformisedCompactification.EisensteinHermitianForm (det_cong det_int)
@@ -276,7 +269,6 @@ end UnitaryCusps.StabiliserUnitReal
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField
 noncomputable section
 namespace UnitaryCusps
@@ -293,7 +285,6 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
 noncomputable section
@@ -485,7 +476,6 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open Matrix
 open scoped ComplexOrder
 noncomputable section
@@ -586,7 +576,6 @@ end UnitaryCusps.DiscMajorantBound
 end
 end
 section
-set_option linter.unusedSectionVars false
 open Matrix
 open scoped ComplexOrder
 noncomputable section
@@ -819,10 +808,8 @@ end UnitaryCusps.DiscMajorantBound
 end
 end
 section
-set_option linter.unusedSectionVars false
 open Matrix
 open scoped ComplexOrder
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace UnitaryCusps.DiscMajorantBound
 variable [IwahoriModel.Rank]
@@ -978,7 +965,6 @@ end UnitaryCusps.DiscMajorantBound
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
 noncomputable section
@@ -1106,7 +1092,6 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
 noncomputable section
@@ -1323,7 +1308,6 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField
 noncomputable section
 namespace UnitaryCusps

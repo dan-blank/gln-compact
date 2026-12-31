@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Transfer.FinitePlaces.Restriction
 import AnabelianGeometry.TeichmullerForms.Transfer.FinitePlaces.SeparatingFunctions
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Transfer.Nonarch.Level

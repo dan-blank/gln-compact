@@ -482,9 +482,7 @@ theorem blkSOf (hTo : DeRhamReciprocity.SharedTransferHypotheses) (hCh : DeRhamR
 end SemistableCompatibility.I
 end
 end
-section
 
 namespace SemistableCompatibility
 theorem tupCrv (p : ℕ) [Fact p.Prime] {n₀ m : ℕ} : T.TuplePeriodsTwistInvariant p (n₀ := n₀) (m := m) := tupCrv_of p (PeriodModule.perEig p)
 end SemistableCompatibility
-end

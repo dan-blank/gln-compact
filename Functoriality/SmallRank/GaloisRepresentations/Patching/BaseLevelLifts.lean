@@ -2,7 +2,6 @@ import Functoriality.SmallRank.HeckeAlgebras.TaylorWilesSystems.BaseLevelPolaris
 import Functoriality.SmallRank.HeckeAlgebras.TaylorWilesSystems.TaylorWilesPlaces
 import Functoriality.SmallRank.HeckeAlgebras.TaylorWilesSystems.BaseLevelHeckeMatrices
 import Functoriality.SmallRank.GaloisRepresentations.Patching.BaseLevelHeckeModules
-set_option linter.unusedSectionVars false
 namespace RankTwoModularityLifting
 section
 open scoped Matrix Classical NumberField Pointwise

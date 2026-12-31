@@ -4,7 +4,6 @@ noncomputable section
 namespace QuaternionForms.Position
 open Set Function Filter Topology MeasureTheory Walls
 open scoped ENNReal ContDiff Quaternion RightActions
-set_option linter.unusedSectionVars false
 
 def part (s : Fin 4) : ℍ →L[ℝ] ℝ := LinearMap.toContinuousLinearMap
   ⟨⟨fun q => ![q.re, q.imI, q.imJ, q.imK] s, fun _ _ => by fin_cases s <;> rfl⟩, fun _ _ => by fin_cases s <;> rfl⟩

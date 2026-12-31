@@ -10,7 +10,6 @@ import Functoriality.SmallRank.LFunctions.EpsilonFactors.RelationTheorem
 section
 open NumberField Filter Complex MeasureTheory
 open scoped Classical Pointwise Topology
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers.RankOneConverseTate
 open AutomorphicRepresentationsGL hiding WBC
@@ -61,7 +60,6 @@ end
 section
 open scoped Classical
 open MeasureTheory Filter
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SolubleTowers.RankOneConverseTate
@@ -114,8 +112,6 @@ open AutomorphicComparison (Rp GLv)
 open LocalHarmonicAnalysis.MirabolicRankinSelberg (Xs Cv mN lR)
 open SymplecticTransfer.E2 (nd)
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SolubleTowers.RankOneConverseTate.RankOneDeterminant
 open LocalCoefficients.Loc (dt al P0)
@@ -210,7 +206,6 @@ end
 section
 open NumberField Filter Complex MeasureTheory
 open scoped Classical Pointwise Topology
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SolubleTowers.RankOneConverseTate
@@ -334,7 +329,6 @@ end
 section
 open NumberField Filter Complex MeasureTheory
 open scoped Classical Pointwise Topology
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers.RankOneConverseTate
 namespace SchwartzBruhatLocalData
@@ -434,7 +428,6 @@ end
 section
 open NumberField Filter Complex MeasureTheory
 open scoped Classical Pointwise Topology
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers.RankOneConverseTate
 namespace SchwartzBruhatLocalData
@@ -537,8 +530,6 @@ section
 open scoped NumberField Classical Topology WithZeroTopology
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory WeilDeligneTheory.F IsDedekindDomain NumberField Filter MeasureTheory WithZero
 open ClassFieldsTheory.H
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers.RankOneConverseTate.Ff
 variable {x : Pt} {ψ : AddChar x.K Circle} {f : x.K → ℂ} {a b : ℤ}
@@ -626,8 +617,6 @@ end
 section
 open NumberField Filter Complex MeasureTheory
 open scoped Classical Pointwise Topology
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SolubleTowers.RankOneConverseTate.Ff
@@ -734,8 +723,6 @@ end
 section
 open NumberField Filter Complex MeasureTheory
 open scoped Classical Pointwise Topology
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SolubleTowers.RankOneConverseTate.Ff
@@ -826,8 +813,6 @@ end
 section
 open NumberField Filter Complex MeasureTheory
 open scoped Classical Pointwise Topology
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SolubleTowers.RankOneConverseTate.Ff
@@ -886,8 +871,6 @@ end
 section
 open NumberField Filter Complex MeasureTheory
 open scoped Classical Pointwise Topology
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SolubleTowers.RankOneConverseTate.Ff
@@ -964,8 +947,6 @@ end
 section
 open NumberField Filter Complex MeasureTheory
 open scoped Classical Pointwise Topology
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SolubleTowers.RankOneConverseTate.Ff
@@ -1048,8 +1029,6 @@ end
 section
 open NumberField Filter Complex MeasureTheory
 open scoped Classical Pointwise Topology
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SolubleTowers.RankOneConverseTate

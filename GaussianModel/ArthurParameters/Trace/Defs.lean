@@ -3,7 +3,6 @@ import GaussianModel.ArthurParameters.Satake.WordLattice
 import GaussianModel.ArthurParameters.BottSamelson.Defs
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArthurParameters.Trace
 open RamanujanBound Variety Chow Satake Word Cartan Set

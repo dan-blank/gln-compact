@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.EveryField.Analysis.TestComplex.Existence
 import ArtinConjecture.AllFields.EveryField.Analysis.Block.Existence
 import ArtinConjecture.AllFields.EveryField.Analysis.TestComplex.LocalModules
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 open scoped Classical

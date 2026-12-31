@@ -3,7 +3,6 @@ import GaussianModel.FiniteCovers.Algebraicity.Shtukas.Counting.DitheredReadings
 open scoped FiniteCoverTheory.Flags
 
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace FiniteCoverTheory.Shtuka₂.System
 open FiniteCoverTheory.Flags Shtuka₂.Count DivisibilityMarkings
 

@@ -8,7 +8,6 @@ section
 
 open LocalLiftingRing PolarisedDeformation AutomorphyLiftingStatement Filter IsLocalRing
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace CurveDefsAssembly
@@ -243,7 +242,6 @@ section
 
 open ChangeOfWeight Filter CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing PolarisedDeformation
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace UltrametricSmallness
@@ -361,7 +359,6 @@ section
 
 open Polynomial
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace KilledImageComposition

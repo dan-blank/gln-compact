@@ -1,6 +1,5 @@
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.PeriodBound.Disc.Basic
 
-set_option autoImplicit false
 
 noncomputable section
 

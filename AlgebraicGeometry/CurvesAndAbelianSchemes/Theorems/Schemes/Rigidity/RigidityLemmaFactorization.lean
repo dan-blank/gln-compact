@@ -1,6 +1,5 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_exists_eq_pullback_snd_comp_of_isProper
 
 universe u
@@ -303,7 +302,6 @@ theorem solution
     (V.isOpen.preimage (pullback.snd x y).base.hom.2).isLocallyClosed hSdense2 hagree hover
 end S_AlgebraicGeometry_exists_eq_pullback_snd_comp_of_isProper
 end FermatProofs
-end
 section
 
 universe u

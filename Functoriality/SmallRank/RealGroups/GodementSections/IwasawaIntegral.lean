@@ -4,8 +4,6 @@ import Functoriality.SmallRank.RealGroups.LanglandsClassification.SphericalFunct
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped ENNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.GaugeIntegrability₃
 open ArchimedeanWhittakerTheory.GodementSections AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr Real
@@ -93,8 +91,6 @@ end
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped ENNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.GaugeIntegrability₃
 open ArchimedeanWhittakerTheory.GodementSections AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr Real
@@ -194,8 +190,6 @@ end
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped ENNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.GaugeIntegrability₃
 open ArchimedeanWhittakerTheory.GodementSections AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr Real
@@ -295,8 +289,6 @@ end
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped ENNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.GaugeIntegrability₃
 open ArchimedeanWhittakerTheory.GodementSections AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr Real
@@ -408,8 +400,6 @@ end
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped ENNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.GaugeIntegrability₃
 open ArchimedeanWhittakerTheory.GodementSections AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr Real
@@ -509,8 +499,6 @@ end
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped ENNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.GaugeIntegrability₃
 open ArchimedeanWhittakerTheory.GodementSections AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification LocalHarmonicAnalysis.Lr Real

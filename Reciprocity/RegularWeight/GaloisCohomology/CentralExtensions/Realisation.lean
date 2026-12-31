@@ -388,7 +388,6 @@ theorem FramedDeformation.LinearPaths.liftOverSylowField_holds (h1 : FramedDefor
       FramedDeformation.AuxiliaryFieldIndex.kOdd_holds FramedDeformation.LocalEmbeddingSolution.loc_holds FramedDeformation.WeakSolutionStatements.signFixP_holds)) h1 h2 h3 h4
 
 end
-section
 
 namespace FramedDeformation.LinearPaths
 
@@ -402,9 +401,6 @@ theorem realise_of_cs (h : CSplit) : FramedDeformation.T.Realise :=
 
 end FramedDeformation.LinearPaths
 
-end
-section
 
 theorem FramedDeformation.realise_holds : FramedDeformation.T.Realise :=
   FramedDeformation.LinearPaths.realise_of_cs (FramedDeformation.LinearPaths.cSplit_holds FramedDeformation.LinearPaths.hasseNormTheorem_holds FramedDeformation.LinearPaths.smoothHilbert90_holds)
-end

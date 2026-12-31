@@ -2,7 +2,6 @@ import Motives.AbelianVarieties.ClassicalResults.Motives.HalfTwist.GaloisActionT
 import Motives.AbelianVarieties.ClassicalResults.Families.VersalFamily.HomomorphismLatticeLinear
 import Motives.AbelianVarieties.ClassicalResults.Families.VersalFamily.Chow
 
-set_option autoImplicit false
 
 noncomputable section
 namespace AbelianMotives.ClassicalResults₂.HalfTwist₂

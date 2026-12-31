@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.HeckeAlgebras.OrdinaryLine.Lemmas
 import ForMathlib.Compatibility.MemLp
 import Functoriality.SmallRank.Adeles.AdelicGroups.IwasawaDecomposition
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 400000
 open AdelicSymplecticBasics (Pl Fv)
 open SymplecticTransfer Matrix

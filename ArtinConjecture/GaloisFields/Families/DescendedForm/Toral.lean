@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.Families.DescendedForm.Unramified
 set_option autoImplicit false
 set_option maxHeartbeats 800000
-set_option linter.style.haveILetI false
 open NumberField IsDedekindDomain Filter Polynomial
 open scoped Classical
 noncomputable section

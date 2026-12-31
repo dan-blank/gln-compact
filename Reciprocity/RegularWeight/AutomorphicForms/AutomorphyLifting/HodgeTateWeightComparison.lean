@@ -18,8 +18,6 @@ section
 open scoped Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField
 open AutomorphicRepresentationsGL (Cusp)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace NormFunctor.HodgeTateWeightDictionary
@@ -94,7 +92,6 @@ end
 section
 open scoped NumberField Classical
 open NumberField
-set_option linter.unusedVariables false
 noncomputable section
 namespace NormFunctor.InfinitesimalCharacterTwist
 open RegularReciprocity RegularReciprocity.World
@@ -190,7 +187,6 @@ end
 section
 open scoped NumberField Classical Polynomial Matrix
 open NumberField Polynomial
-set_option linter.unusedVariables false
 noncomputable section
 namespace NormFunctor.SemisimpleLiftConjugate
 open RegularReciprocity RegularReciprocity.World
@@ -278,7 +274,6 @@ end
 section
 open scoped NumberField Classical Polynomial
 open NumberField Polynomial
-set_option linter.unusedVariables false
 noncomputable section
 namespace NormFunctor.GaM
 open RegularReciprocity RegularReciprocity.World
@@ -348,8 +343,6 @@ section
 
 open scoped NumberField Classical
 open NumberField
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace NormFunctor.TemperedUnitaryTwist
@@ -420,8 +413,6 @@ open CharactersWithLocalConditions NumberField
 open AutomorphyLiftingStatement hiding Pl
 open AdelicSymplecticBasics (Pl)
 open AutomorphicRepresentationsGL (Cusp)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace NormFunctor.AutomorphyLiftingRepresentations
@@ -505,9 +496,7 @@ theorem frob (hG : UnitaryTraceFormula.WeakGaloisRepresentationsOfCuspForms) (hm
 end NormFunctor.AutomorphyLiftingRepresentations
 end
 end
-section
 
-set_option linter.unusedVariables false
 
 namespace NormFunctor
 theorem C.levExM : NormFunctor.C.LevEx := NormFunctor.SphericalLevelExistence.levEx
@@ -524,7 +513,6 @@ theorem C.autWtM : NormFunctor.C.AutWt := by
   rw [(hπ _).2, ← (hw _).2]
   exact A.inf j
 end NormFunctor
-end
 section
 
 open scoped Matrix Classical NumberField Pointwise
@@ -536,7 +524,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (Cusp)
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdelicGL localComponentGL prodGL IsLev)
 open FramedDeformation (Trc HasRepresentativeNear TaylorWilesPrimes CyclotomicTowerGroup BlockMatrix₃ GlobalLiftingData BlockLocalCondition OPt)
-set_option linter.unusedVariables false
 
 attribute [local instance 2000] PadicHodge.instAlgebraPadicIntAinf PadicHodge.instCommRingBdR PadicHodge.instAlgebraBdRpBdR PadicHodge.instAlgebraPadicIntBdR PadicHodge.instAlgebraAinfPBdRp PadicHodge.instIsLocalizationBdRpDeRhamSubmonoidBdR
 noncomputable section

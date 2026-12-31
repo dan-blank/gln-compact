@@ -4,7 +4,6 @@ noncomputable section
 open scoped Classical
 namespace ArtinAllFields.EF.RankInduction₂.LociLemmas
 open ArtinSoluble ArtinSoluble.CA Gal Filter IsLocalRing Ideal.Quotient
-set_option linter.unusedSectionVars false
 variable {p n : ℕ} [Fact p.Prime] {O R B : Type} [CommRing O] [IsScal p O] {D : Setting p} {S : D.K.Lev} [CommRing R] [Algebra O R] [CommRing B] [Algebra O B]
   {W W' : WildPrime D.K → ℕ → Option ℤ} {Z Z' : WildPrime D.K → Set ℕ}
 

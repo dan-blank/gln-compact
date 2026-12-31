@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_SmoothOfRelativeDimension_topologicalKrullDim_le
 
-set_option autoImplicit false
 
 universe u
 
@@ -195,10 +193,8 @@ theorem solution
   SmoothKrullDimUpperBound.topologicalKrullDim_le f n
 end S_AlgebraicGeometry_SmoothOfRelativeDimension_topologicalKrullDim_le
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

@@ -1,7 +1,6 @@
 import Mathlib
 section
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers
 section coc
@@ -120,7 +119,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers
 namespace CocycleEigenvalues
@@ -197,7 +195,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers
 namespace CocycleEigenvalues
@@ -347,7 +344,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers
 namespace CocycleEigenvalues
@@ -467,7 +463,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers.L7
 open MulAction Sys
@@ -608,8 +603,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace SolubleTowers.L7
 open MulAction Sys
@@ -775,7 +768,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers.L8
 open MulAction
@@ -903,7 +895,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers.L8
 open MulAction
@@ -1044,7 +1035,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers.L8
 open MulAction
@@ -1170,7 +1160,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers
 namespace L9
@@ -1270,7 +1259,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers
 namespace L9
@@ -1434,7 +1422,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers
 namespace L9
@@ -1562,7 +1549,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers
 namespace L9
@@ -1717,7 +1703,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers
 namespace L9

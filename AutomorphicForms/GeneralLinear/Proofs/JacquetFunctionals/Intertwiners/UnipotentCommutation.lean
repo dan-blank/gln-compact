@@ -9,7 +9,6 @@ open GeneralLinearForms.SatakeSystemBackground GeneralLinearForms.SymmetricFunct
 
 variable {𝕜 : Type} [RCLike 𝕜] {n : ℕ}
 
-set_option linter.unusedSimpArgs false
 
 theorem uni_mul {y y' : GL (Fin n) 𝕜} (h : Uni y) (h' : Uni y') : Uni (y * y') := by
   intro a b hab

@@ -2,8 +2,6 @@ import Functoriality.SmallRank.LFunctions.UnitaryConverse.SemilocalStatements
 import Functoriality.SmallRank.AutomorphicForms.ConstantTerms.UnipotentQuotient
 import Functoriality.SmallRank.PadicGroups.GeometricLemma.SubgroupHaarMeasures
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem
 open AdelicSymplecticBasics (Pl Fv toV)

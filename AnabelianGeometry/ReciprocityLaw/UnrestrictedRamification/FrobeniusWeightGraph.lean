@@ -1,7 +1,6 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedProfiniteNodal.NodalData
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedSurfaceLevels.ProPQuotientInvariants.Genus
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Strong.FrobeniusWeight
 open AbsoluteGrothendieck AbsoluteGrothendieck.ProfiniteSurfaceGroupLocal.ProLQuotients

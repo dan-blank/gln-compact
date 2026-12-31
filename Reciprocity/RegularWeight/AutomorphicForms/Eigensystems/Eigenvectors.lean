@@ -6,8 +6,6 @@ import Mathlib.Algebra.MvPolynomial.Basic
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.LinearAlgebra.Dimension.RankNullity
 import Mathlib
-section
-set_option linter.style.haveILetI false
 noncomputable section
 namespace AutomorphicCohomology
 namespace FiniteModuleEigenvector
@@ -110,7 +108,6 @@ theorem finEig (θ : T →ₐ[ℂ] ℂ) {H : Type} [AddCommGroup H] [Module T H]
   exact congrArg Subtype.val (he t)
 end FiniteModuleEigenvector
 end AutomorphicCohomology
-end
 end
 section
 open NumberField
@@ -228,7 +225,6 @@ theorem norm_star (d : K) : Algebra.norm ℚ (star d) = Algebra.norm ℚ d :=
 end QuadraticStarNorm
 end AutomorphicCohomology
 end
-section
 namespace AutomorphicCohomology
 namespace CommonEigenvector
 open Module
@@ -363,8 +359,6 @@ theorem lift_eigen (f : X → Module.End K V) (hc : ∀ x x', f x * f x' = f x' 
 
 end CommonEigenvector
 end AutomorphicCohomology
-end
-section
 namespace AutomorphicCohomology
 namespace QuotientActionNilpotent
 open Module AutomorphicCohomology.CommonEigenvector
@@ -479,9 +473,6 @@ theorem prod_pointIdeal_pow_le_ker : ∀ (K X V : Type) [Field K] [IsAlgClosed K
 
 end QuotientActionNilpotent
 end AutomorphicCohomology
-end
-section
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace IdealSupPower
@@ -554,9 +545,6 @@ theorem iSup_pow {R P : Type} [CommRing R] (A : P → Ideal R) (e : P → ℕ) (
 end IdealSupPower
 end AutomorphicCohomology
 end
-end
-section
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace PointIdealIdempotents
@@ -651,9 +639,6 @@ theorem idem_kill {K Y : Type} [Field K] [DecidableEq (Y → K)] {Λ : Finset (Y
 end PointIdealIdempotents
 end AutomorphicCohomology
 end
-end
-section
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace GridIdeal
@@ -707,9 +692,6 @@ theorem base {K P : Type} [Field K] {Y : P → Type} [DecidableEq P] [∀ i, Dec
 end GridIdeal
 end AutomorphicCohomology
 end
-end
-section
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace GridIdealVanishing
@@ -799,9 +781,6 @@ theorem mem_gridIdeal_of_eval_eq_zero {K P : Type} [Field K] {Y : P → Type} [D
 end GridIdealVanishing
 end AutomorphicCohomology
 end
-end
-section
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace PointIdealPowerMembership
@@ -830,5 +809,4 @@ theorem core (K P : Type) [Field K] (X : P → Type) (Λ : ∀ i, Finset (X i �
     exact htop Submodule.mem_top
 end PointIdealPowerMembership
 end AutomorphicCohomology
-end
 end

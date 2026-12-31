@@ -6,7 +6,6 @@ namespace ArthurParameters.Tower
 open CategoryTheory Limits Real Set RamanujanBound Slicing Axes Axes.Large Lines Descent
 open scoped ENNReal
 
-set_option linter.unusedSectionVars false
 
 section
 

@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.LFunctions.TruncationTail.PoleCrossing
 import ArtinConjecture.GaloisFields.LFunctions.TruncationTail.ContinuationUnique
 set_option autoImplicit false
-set_option linter.unusedVariables false
 set_option maxHeartbeats 800000
 open MeasureTheory Complex Filter Topology
 open scoped Classical

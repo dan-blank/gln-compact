@@ -1,6 +1,5 @@
 import Functoriality.SmallRank.GaloisRepresentations.LiftingRings.SteinbergStatement
 import Functoriality.SmallRank.Algebra.Ultrapatching.Ultralimits
-section
 
 namespace ResidualImage
 open Polynomial Module
@@ -17,8 +16,6 @@ theorem pow_sub_one_eq {R : Type} [Ring R] (A : R) (n : ℕ) :
       noncomm_ring
 
 end ResidualImage
-end
-section
 
 namespace ResidualImage
 open Polynomial Module LinearMap
@@ -76,4 +73,3 @@ theorem exists_cyc {A : End E V} (hA : IsNilpotent A) (h : A ^ (finrank E V - 1)
   exact ⟨c, y, by rw [hy]; abel⟩
 
 end ResidualImage
-end

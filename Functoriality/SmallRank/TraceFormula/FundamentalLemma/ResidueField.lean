@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.TraceFormula.FundamentalLemma.JacquetRallisLatticeIdentity
 section
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.IntegralClosureIndex
 open UnitaryTraceFormula.Fl
@@ -249,7 +248,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.IntegralClosureIndex
 open UnitaryTraceFormula.Fl
@@ -385,7 +383,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.IntegralClosureIndex
 open UnitaryTraceFormula.Fl
@@ -642,7 +639,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.IntegralClosureIndex
 open UnitaryTraceFormula.Fl

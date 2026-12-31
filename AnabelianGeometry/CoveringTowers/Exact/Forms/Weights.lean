@@ -2,7 +2,6 @@ import AnabelianGeometry.CoveringTowers.Exact.Statement
 import AnabelianGeometry.CoveringTowers.Forms.Eigenform
 import AnabelianGeometry.CoveringTowers.Forms.Layers.Frobenius
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower.Exact
 

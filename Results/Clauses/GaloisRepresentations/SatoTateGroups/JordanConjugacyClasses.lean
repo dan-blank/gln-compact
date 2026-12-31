@@ -1,6 +1,5 @@
 import Results.Clauses.GaloisRepresentations.SatoTateLaw.MixedRepresentations
 
-set_option autoImplicit false
 
 open Topology MulAction Matrix
 

@@ -3,8 +3,6 @@ import Functoriality.Statements.AutomorphicForms.IsobaricSums.CapelliOperator
 import Functoriality.SmallRank.AutomorphicForms.SmoothCuspForms.LieDerivative
 open NumberField Matrix Complex Filter Topology
 open scoped Classical ComplexConjugate ContDiff Matrix.Norms.Operator
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IsobaricSumTheory.CapC2
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk

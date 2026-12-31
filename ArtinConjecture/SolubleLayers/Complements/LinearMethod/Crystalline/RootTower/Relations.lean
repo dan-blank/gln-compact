@@ -6,7 +6,6 @@ set_option maxHeartbeats 2000000
 set_option synthInstance.maxHeartbeats 200000
 namespace ArtinSoluble.L.Crys.CrystallineJets
 open Fam
-set_option synthInstance.maxHeartbeats 200000
 
 section
 open IsLocalRing

@@ -2,7 +2,6 @@ import Motives.AbelianVarieties.ClassicalResults.AbelianVarieties.Algebraisation
 import Motives.AbelianVarieties.ClassicalResults.AbelianVarieties.AppellHumbert.Sections
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GeometricProperties.ReducedPerfectField
 
-set_option autoImplicit false
 
 noncomputable section
 namespace AbelianMotives.ClassicalResults₂.SiegelFamily

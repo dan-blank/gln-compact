@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.TraceFormula.RelativeTraceFormula.InductionStep
 import ForMathlib.Compatibility.MemLp
 set_option autoImplicit false
-set_option linter.unusedVariables false
 set_option maxHeartbeats 1600000
 open Complex Filter Topology MeasureTheory
 open scoped Classical

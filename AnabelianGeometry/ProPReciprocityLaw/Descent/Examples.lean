@@ -5,7 +5,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Descent.Examples.Curves
 import AnabelianGeometry.ProPReciprocityLaw.Descent.LocalCurve
 import AnabelianGeometry.ProPReciprocityLaw.Descent.Mochizuki
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP

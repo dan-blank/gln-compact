@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.BlockStep.BasicTestFiniteness.DevissageMo
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.Metaplectic.PowerResidueSymbolLogarithm
 
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 

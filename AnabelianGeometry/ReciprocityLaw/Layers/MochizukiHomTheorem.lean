@@ -2,7 +2,6 @@ import AnabelianGeometry.SectionConjecture.HypothesisComparison.MochizukiHomTheo
 import AnabelianGeometry.ReciprocityLaw.Layers.GeometricFundamentalGroup
 import AnabelianGeometry.ProPGrothendieckConjecture.ProSigmaHomConjecture.Main
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw
 open SectionsAndComplements.FunctionField₂ Layers.SectionInertia

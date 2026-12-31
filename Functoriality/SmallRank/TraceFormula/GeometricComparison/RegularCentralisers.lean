@@ -5,7 +5,6 @@ import Functoriality.SmallRank.TraceFormula.GeometricComparison.Statement
 section
 open scoped Classical
 open Matrix Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.CyclicCentraliserAlgebra
 open SimpleTraceFormula.GeometricComparison SimpleTraceFormula.SupercuspidalOrbitalVanishing
@@ -184,7 +183,6 @@ end
 section
 open scoped Classical
 open Matrix Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.CyclicCentraliserAlgebra
 open SimpleTraceFormula.GeometricComparison SimpleTraceFormula.SupercuspidalOrbitalVanishing

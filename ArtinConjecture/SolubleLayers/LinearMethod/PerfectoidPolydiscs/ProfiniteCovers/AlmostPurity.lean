@@ -1,6 +1,5 @@
 import Mathlib
 noncomputable section
-set_option linter.unusedSectionVars false
 open Filter Topology IsUltrametricDist
 namespace ArtinSoluble.L.BerkovichSpaces.Tr
 variable {p : ℕ} [hp : Fact p.Prime] {G L : Type} [Group G] [NormedField L] [IsUltrametricDist L] [MulSemiringAction G L]

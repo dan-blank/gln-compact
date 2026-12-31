@@ -5,7 +5,6 @@ import Functoriality.SmallRank.LFunctions.QuadraticBaseChangeGL2.NonsplitLocalId
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace TotallyRealFunctoriality
@@ -87,7 +86,6 @@ end
 section
 open NumberField Filter
 open scoped Classical Topology
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace TotallyRealFunctoriality
@@ -165,7 +163,6 @@ end
 section
 open NumberField Filter Polynomial
 open scoped Classical
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace TotallyRealFunctoriality

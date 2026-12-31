@@ -143,7 +143,6 @@ end PadicRationalCharacterValues
 end Classicality
 end
 end
-section
 
 namespace Classicality
 theorem limitRepresentationOfRayClass_holds (hT : PointReducibility.LimitRepFrobeniusTraces) (hP : PointReducibility.ComparisonCharacterOfRayClass) (hI : LimitRepCharacterStatements.RIntOf) (hS : LimitRepCharacterStatements.SemisimpleOnSequencesStatement) :
@@ -151,8 +150,6 @@ theorem limitRepresentationOfRayClass_holds (hT : PointReducibility.LimitRepFrob
   LimitRepresentationAssembly.limitRepresentationOfRayClass_of_parts (IntegralHomFiniteExtension.limitRepSemisimpleOfRayClass_of_parts PadicRationalCharacterValues.rChiOf hI hS) hT hP
 end Classicality
 
-end
-section
 
 namespace Classicality
 namespace UnitTorsionInputs
@@ -164,7 +161,6 @@ theorem bdZ_of (hK : BoundaryPointStatements.BdKill) (hP : BoundaryPointStatemen
 theorem bdZ (hA : T.BdAnn) (hP : BoundaryPointStatements.BdPt) : T.BdZ := bdZ_of (boundary_annihilated_of_annihilators hA) hP
 end UnitTorsionInputs
 end Classicality
-end
 section
 
 open ChangeOfWeight Filter NumberField
@@ -174,13 +170,11 @@ open IwahoriModel (Rank)
 open ArithmeticGroupCohomology (rationalToAdelicGL₅ prodGL localComponentGL)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace RealUnitGroupData
 open T UnitTorsionStatements CentralUnitDefs RealUnitChoiceDefs ScalarUnitMatrixComponents
 section
-set_option linter.unusedSectionVars false
 variable {l : ℕ} [Fact l.Prime] {O E : Type} [CommRing O] [Field E] [Algebra O E] [Algebra ℚ_[l] E] (Lc : LocalDataAtPrime l O E)
 theorem exU (hO : Function.Injective (algebraMap O E)) (e' : Lc.Emb) (y : (Lc.K (Lc.pl e'))ˣ) (h₁ : y.val ∈ Lc.Ov _)
     (h₂ : (y⁻¹).val ∈ Lc.Ov _) : ∃ u : Oˣ, algebraMap O E u = Lc.τ e' y := by
@@ -190,7 +184,6 @@ theorem exU (hO : Function.Injective (algebraMap O E)) (e' : Lc.Emb) (y : (Lc.K 
   exact ⟨⟨a, b, hab, by rw [mul_comm]; exact hab⟩, ha⟩
 end
 section
-set_option linter.unusedSectionVars false
 variable [Rank] {L : Fld} [NumberField L] [IsCMField L]
 theorem fix_Y (e : Lˣ) (y : GLLines L Rank.r) : scE e • y = y := by
   induction y using Projectivization.ind with
@@ -203,7 +196,6 @@ theorem fix_Y (e : Lˣ) (y : GLLines L Rank.r) : scE e • y = y := by
     rw [Matrix.toLinAlgEquiv'_apply, val_scE_eq_scalar, Matrix.scalar_apply, Matrix.mulVec_diagonal, Units.smul_def]; rfl
 end
 section
-set_option linter.unusedSectionVars false
 variable [Rank] {l : ℕ} [Fact l.Prime] {E : Cf l} {L : Fld} [NumberField L] [IsCMField L] {q : ℕ} {U : Ultrafilter ℕ}
   (F : UnitaryHeckeFrame l E L q U)
 def limitUnitTuple (e : Lˣ) : ∀ v : F.Lc.dbl.V, (F.Lc.dbl.K v)ˣ := fun v =>
@@ -276,7 +268,6 @@ open IwahoriModel (Rank)
 open ArithmeticGroupCohomology (rationalToAdelicGL₅ prodGL)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace UnitLevelNormDefs
@@ -307,13 +298,11 @@ open IwahoriModel (Rank)
 open ArithmeticGroupCohomology (rationalToAdelicGL₅ prodGL localComponentGL)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace ScalarNearOneLevel
 open T UnitTorsionStatements CentralUnitDefs RealUnitChoiceDefs UnitLevelNormDefs ScalarUnitMatrixComponents
 section
-set_option linter.unusedSectionVars false
 variable [Rank] {L : Fld} [NumberField L] [IsCMField L]
 theorem near_sc {w : AdelicSymplecticBasics.Pl L} (J : Subgroup (GL (Fin Rank.r) (AdelicSymplecticBasics.Fv L w))) (hJ : IsOpen (J : Set (GL (Fin Rank.r) (AdelicSymplecticBasics.Fv L w)))) :
     ∃ k : ℕ, ∀ u : (AdelicSymplecticBasics.Fv L w)ˣ, ‖u.val - 1‖ ≤ ‖(SymplecticTransfer.unif w).val‖ ^ k → Matrix.GeneralLinearGroup.scalar (Fin Rank.r) u ∈ J := by
@@ -368,10 +357,8 @@ end ScalarNearOneLevel
 end Classicality
 end
 end
-section
 
 namespace Classicality
 theorem existsDeepRealUnitOfUnitEx_holds (hD : RealUnitChoiceDefs.RealLevelUnitIsDeep) (hN : UnitLevelNormDefs.LocalNormInfiniteOrder) : CentralUnitDefs.ExistsDeepRealUnitOfUnitEx :=
   RealUnitChoiceDefs.existsDeepRealUnitOfUnitEx_of (UnitLevelNormDefs.existsRealLevelUnit_of ScalarNearOneLevel.congrOneUnitMemLevel_holds hN) hD RealUnitGroupData.realLevelUnitGroupData_holds
 end Classicality
-end

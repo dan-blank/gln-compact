@@ -1,7 +1,6 @@
 import Results.Clauses.EtaleCohomology.SmoothProper.EulerCharacteristicSteps
 import Mathlib.LinearAlgebra.Lagrange
 
-set_option autoImplicit false
 
 noncomputable section
 

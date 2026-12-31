@@ -2,7 +2,6 @@ import GaussianModel.ArthurParameters.Trace.Limit.InitialIdeal
 import GaussianModel.ArthurParameters.Degeneration.ReesDegeneration.SeshadriJets
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArthurParameters.Limit
 open Function IsLocalRing RamanujanBound Variety Cut Filter

@@ -1,7 +1,6 @@
 import Results.Clauses.Motives.Correspondences.GeometricSteps
 import Results.Clauses.GaloisRepresentations.WeightMonodromy.SegreEmbedding
 
-set_option autoImplicit false
 
 noncomputable section
 

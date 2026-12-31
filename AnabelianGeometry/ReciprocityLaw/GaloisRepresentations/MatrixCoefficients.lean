@@ -1,6 +1,5 @@
 import AnabelianGeometry.ReciprocityLaw.ProofDefs
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw
 open Matrix Polynomial

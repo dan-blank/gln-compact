@@ -2,7 +2,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.Over
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Schemes.LocalRepresentability
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Subpresheaf
 
-set_option autoImplicit false
 
 universe w v u
 

@@ -3,7 +3,6 @@ import ArtinConjecture.AllFieldsProofs.DeformationComponents.Components.Componen
 import ArtinConjecture.AllFieldsProofs.DeformationComponents.Components.ComponentConnects
 import ArtinConjecture.AllFieldsProofs.DeformationComponents.WeightChoice.ConnectsMonotone
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.ResiduallyTrivialTowers
 open ArtinAllFieldsProofs.CrystallinePath ArtinAllFields.EF ArtinAllFields.EF.EveryFieldAutomorphy ArtinSoluble ArtinSoluble.L ArtinAllFields.Gal

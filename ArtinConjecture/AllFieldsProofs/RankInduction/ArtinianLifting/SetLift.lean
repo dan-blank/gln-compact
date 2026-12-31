@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.RankInduction.ObstructionVanishing.ObstructionRepresentation
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.LiftOfKilledObstruction
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.RankInduction₂ ArtinAllFields.Gal ArtinAllFields.Gal.Det ArtinSoluble ArtinSoluble.CA DiscreteCohomology Filter IsLocalRing TensorProduct ArtinAllFieldsProofs.BasePointObstruction

@@ -17,7 +17,6 @@ open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField Polyno
 open AutomorphicRepresentationsGL (incl CP RP)
 open PolarisedDeformation (pt CM)
 open GaloisComparison (qq)
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace TotallyRealModularity.Se
@@ -170,7 +169,6 @@ open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField Polyno
 open AutomorphicRepresentationsGL (incl CP RP Cusp UC Hecke)
 open PolarisedDeformation (pt CM Sph UnramifiedWithFrobeniusCharpoly c1)
 open GaloisComparison (qq)
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace TotallyRealModularity.Se
@@ -271,7 +269,6 @@ open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField Polyno
 open AutomorphicRepresentationsGL (incl CP RP Cusp UC Hecke)
 open PolarisedDeformation (pt CM Sph UnramifiedWithFrobeniusCharpoly c1)
 open GaloisComparison (qq)
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace TotallyRealModularity.Se

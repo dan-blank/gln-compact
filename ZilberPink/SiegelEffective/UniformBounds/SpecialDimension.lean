@@ -1,6 +1,5 @@
 import ZilberPink.SiegelEffective.UniformBounds.BlockDiagonal
 
-set_option autoImplicit false
 noncomputable section
 namespace SiegelEffective.U.FibrePowerLieAlgebraProjection
 open SiegelZilberPink Matrix SiegelEffective.U.FibrePowerBlockStatement Module

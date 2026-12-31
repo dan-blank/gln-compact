@@ -3,8 +3,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Descent.CrossedHoms
 import AnabelianGeometry.ProPReciprocityLaw.Descent.Levels
 import AnabelianGeometry.ProPReciprocityLaw.ReciprocityAtEveryPrime.Nodes.PuncturedCurvesAndGraphsOfGroups
 
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Dyadic.Nodes

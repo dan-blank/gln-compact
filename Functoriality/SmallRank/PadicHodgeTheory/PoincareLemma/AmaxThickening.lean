@@ -5,7 +5,6 @@ import Functoriality.SmallRank.HomologicalAlgebra.FunctorCohomology.Statement
 section
 
 open CategoryTheory Ideal PadicHodge Function WittVector
-set_option linter.unusedSectionVars false
 
 namespace PerfectRingCohomology.CrystallinePoincareLemma
 noncomputable section
@@ -144,7 +143,6 @@ section
 
 open CategoryTheory Ideal PadicHodge Function WittVector
 open scoped TensorProduct
-set_option linter.unusedSectionVars false
 
 namespace PerfectRingCohomology.CrystallinePoincareLemma
 noncomputable section
@@ -189,7 +187,6 @@ end
 section
 
 open CategoryTheory Ideal PadicHodge Function WittVector
-set_option linter.unusedSectionVars false
 
 namespace PerfectRingCohomology.CrystallinePoincareLemma
 noncomputable section
@@ -304,7 +301,6 @@ section
 
 open CategoryTheory Ideal PadicHodge Function WittVector
 open scoped TensorProduct
-set_option linter.unusedSectionVars false
 
 namespace PerfectRingCohomology.CrystallinePoincareLemma
 noncomputable section
@@ -447,7 +443,6 @@ section
 
 open CategoryTheory Ideal PadicHodge Function WittVector
 open scoped TensorProduct
-set_option linter.unusedSectionVars false
 
 namespace PerfectRingCohomology.CrystallinePoincareLemma
 noncomputable section
@@ -569,7 +564,6 @@ section
 
 open CategoryTheory Ideal PadicHodge Function WittVector
 open scoped TensorProduct
-set_option linter.unusedSectionVars false
 
 namespace PerfectRingCohomology.CrystallinePoincareLemma
 noncomputable section
@@ -689,7 +683,6 @@ section
 
 open CategoryTheory Ideal PadicHodge Function WittVector
 open scoped TensorProduct
-set_option linter.unusedSectionVars false
 
 namespace PerfectRingCohomology.CrystallinePoincareLemma
 noncomputable section

@@ -7,8 +7,6 @@ import Functoriality.SmallRank.LFunctions.LocalRankinSelberg.GammaComparison
 import Functoriality.SmallRank.LFunctions.GammaStability.UnramifiedPrincipalSeries
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology Finset
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.LocalTestVectors
 open SymplecticTransfer WhittakerFunctionals LocalHarmonicAnalysis LocalHarmonicAnalysis.Sph LocalHarmonicAnalysis.GelfandKazhdan AutomorphicRepresentationsGL LocalHarmonicAnalysis.WeilRepresentationPresentation
@@ -165,8 +163,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology Finset
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.LocalTestVectors
 open SymplecticTransfer AutomorphicRepresentationsGL
@@ -222,8 +218,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology Finset
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.LocalTestVectors
 open SymplecticTransfer AutomorphicRepresentationsGL RankinSelbergTheory.GlobalIntegralRelations

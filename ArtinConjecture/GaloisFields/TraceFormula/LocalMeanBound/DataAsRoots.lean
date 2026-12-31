@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.MeasureTheory.LocalMean.PairsAbovePlace
 import ArtinConjecture.GaloisFields.TraceFormula.LocalMeanBound.PowerSumRootBound
 import ArtinConjecture.GaloisFields.LFunctions.SatakePowerSums.ConjugatePlaces
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField MeasureTheory Complex Filter Topology
 open scoped Classical ComplexConjugate
 noncomputable section

@@ -7,7 +7,6 @@ import ArtinConjecture.AllFieldsProofs.Selmer.LiftingObstruction.ScalarDefect
 import ArtinConjecture.AllFieldsProofs.Selmer.LiftingObstruction.TraceZeroPart
 import ArtinConjecture.AllFieldsProofs.Selmer.LiftingObstruction.AnnihilationLinearity
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.JacobianObstructionVanishing
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.EveryFieldAutomorphy ArtinSoluble ArtinSoluble.L ArtinAllFields.Gal IsLocalRing ArtinAllFieldsProofs.EventuallyVersal

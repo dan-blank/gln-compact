@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.EveryField.TwistedOrder.GenericOrder.JetCoefficients
 import ArtinConjecture.AllFields.EveryField.Companions.HyperplaneJets
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.RetractionTameTwist
 open ArtinAllFields ArtinAllFields.EF ArtinSoluble ArtinSoluble.L Filter Topology

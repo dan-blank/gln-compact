@@ -1,8 +1,6 @@
 import ArtinConjecture.GaloisFields.Statements.GaloisDeformations.TwistedGroupLifts
 
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 open scoped Matrix
 open ArtinGalois.Lift
 noncomputable section

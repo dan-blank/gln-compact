@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EveryField.RankInduction.Defs
 import ArtinConjecture.AllFieldsProofs.RankInduction.CharacterLiftTorsion.TorsionFree
 import ArtinConjecture.AllFieldsProofs.RankInduction.CharacterLiftTorsion.Lift
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.TwistSpaceSmoothness
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.RankInduction₂ ArtinAllFields.Gal ArtinSoluble

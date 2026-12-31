@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.PotentialDiagonalizability.ConjugateFamil
 import ArtinConjecture.AllFieldsProofs.PotentialDiagonalizability.ConjugateFamilies.SmithNormalForm
 import Functoriality.SmallRank.GaloisRepresentations.LocalLiftingRings.Defs
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.DiagonalConjugationBounds
 open Matrix

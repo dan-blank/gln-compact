@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.Statements.ConverseTheorem.TestPolynomial
 import ForMathlib.Compatibility.MemLp
 import ArtinConjecture.GaloisFields.LFunctions.Moments.DirichletPolynomialTerms
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField Filter Topology Complex MeasureTheory
 open scoped Classical ENNReal
 noncomputable section

@@ -5,7 +5,6 @@ section
 open scoped NumberField TensorProduct WithZeroTopology
 open IsDedekindDomain NumberField AutomorphyLiftingStatement Matrix WithZero DefiniteUnitaryGroup
 
-set_option linter.unusedSectionVars false
 
 namespace UnitaryBaseChange.LandherrOddDegree
 variable {E : Type} [Field E] [NumberField E] [IsCMField E]
@@ -72,7 +71,6 @@ section
 open scoped NumberField TensorProduct WithZeroTopology
 open IsDedekindDomain NumberField AutomorphyLiftingStatement Matrix WithZero DefiniteUnitaryGroup
 
-set_option linter.unusedSectionVars false
 
 namespace UnitaryBaseChange.LandherrOddDegree
 variable {E : Type} [Field E] [NumberField E] [IsCMField E]
@@ -152,7 +150,6 @@ section
 open scoped NumberField TensorProduct
 open IsDedekindDomain NumberField AutomorphyLiftingStatement Matrix DefiniteUnitaryGroup
 
-set_option linter.unusedSectionVars false
 
 namespace UnitaryBaseChange.LandherrOddDegree
 variable {E : Type} [Field E] [NumberField E] [IsCMField E]

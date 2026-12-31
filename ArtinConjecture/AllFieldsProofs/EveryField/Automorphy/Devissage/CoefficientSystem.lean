@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.Complexes.OrdinaryChains.Basic
 import ArtinConjecture.AllFields.Complexes.OrdinaryChains.Hecke.AdelicOperators
 import ArtinConjecture.AllFields.Assembly.PrincipalSeries.AdelicMatrices
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 namespace ArtinAllFieldsProofs.EfAuto.CoefFactsP

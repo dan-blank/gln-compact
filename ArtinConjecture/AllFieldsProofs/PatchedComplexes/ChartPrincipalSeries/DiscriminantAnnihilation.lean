@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.PatchedComplexes.ChartPrincipalSeries.Def
 import ArtinConjecture.AllFieldsProofs.PatchedComplexes.ChartPrincipalSeries.KoszulExactness
 import ArtinConjecture.AllFieldsProofs.EveryField.KoszulRegularity.Main
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 namespace ArtinAllFieldsProofs.ChartPrincipalSeriesMap

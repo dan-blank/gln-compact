@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.Statements.AdelicMeasures.WeilFormulaCutoff
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open MeasureTheory Topology
 open scoped Pointwise
 noncomputable section

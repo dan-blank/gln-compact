@@ -2,7 +2,6 @@ import Motives.AbelianVarieties.Shtukas.FixedLattice.IdempotentRank
 import Motives.AbelianVarieties.Shtukas.FixedLattice.OrdinaryCriteria
 
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ShtukaTheory.Speed
 open Polynomial Filter Module TensorProduct
 

@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.TraceFormula.NonsplitOrbitChange.BlockMatrix
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open NumberField IsDedekindDomain MeasureTheory Matrix Filter
 open scoped Classical ComplexConjugate Topology
 noncomputable section

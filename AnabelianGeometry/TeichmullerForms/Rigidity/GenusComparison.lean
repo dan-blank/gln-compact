@@ -2,7 +2,6 @@ import AnabelianGeometry.TeichmullerForms.Rigidity.RiemannRoch
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.FunctionFields.RiemannRoch
 import AnabelianGeometry.ProPGrothendieckConjecture.Tower
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Rigidity

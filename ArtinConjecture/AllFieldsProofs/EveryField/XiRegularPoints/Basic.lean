@@ -2,13 +2,11 @@ import ArtinConjecture.AllFields.EveryField.Companions.GlobalTwistDefs
 import ArtinConjecture.AllFields.EveryField.MainConjecture.Position
 import ArtinConjecture.AllFields.Monodromy.PointsAndMoments
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical Matrix PowerSeries
 namespace ArtinAllFieldsProofs.RetractionRegularForms
 open ArtinSoluble ArtinSoluble.L ArtinSoluble.CA IsLocalRing ArtinAllFields ArtinAllFields.EF.MC
 
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [Fact p.Prime] {K : PField p} [FiniteDimensional ℚ_[p] K] {ι Λ Λ' A A' : Type} [Fintype ι] [DecidableEq ι] [CommRing Λ] [CommRing Λ'] [CommRing A] [CommRing A']
 
 theorem form_map_map (a : A →+* A') {A'' : Type} [CommRing A''] (b : A' →+* A'') {G : Type} (c : Form G ι A) : (c.map a).map b = c.map (b.comp a) := by

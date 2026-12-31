@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.RankInduction.ObstructionVanishing.Artini
 import ArtinConjecture.AllFieldsProofs.RankInduction.ObstructionVanishing.UniformDetection
 import ArtinConjecture.AllFieldsProofs.RankInduction.ObstructionVanishing.Reciprocity
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.BasePointObstruction
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.RankInduction₂ ArtinAllFields.Gal ArtinAllFields.Gal.Det ArtinSoluble ArtinSoluble.CA Filter IsLocalRing TensorProduct

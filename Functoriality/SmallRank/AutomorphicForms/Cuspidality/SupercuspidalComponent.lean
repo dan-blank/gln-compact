@@ -6,7 +6,6 @@ import Functoriality.SmallRank.AutomorphicForms.FlathNumberField.AdeleRing
 section
 open NumberField Matrix MeasureTheory Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace KFiniteVectors
 open AutomorphicRepresentationsGL AutomorphicRepresentationsGL.Sp SymmetricPowerDeduction
@@ -20,8 +19,6 @@ end
 section
 open NumberField Matrix Set Filter Topology MeasureTheory
 open scoped Pointwise ENNReal Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace KFiniteVectors.SmoothedCuspBound
 open AutomorphicRepresentationsGL AutomorphicRepresentationsGL.Sp SymmetricPowerDeduction LocalHarmonicAnalysis LocalHarmonicAnalysis.FlathNumberField

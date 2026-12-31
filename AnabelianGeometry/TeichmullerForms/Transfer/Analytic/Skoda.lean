@@ -3,7 +3,6 @@ import AnabelianGeometry.TeichmullerForms.Transfer.Analytic.FirstKind
 import AnabelianGeometry.TeichmullerForms.Transfer.Analytic.Components
 import AnabelianGeometry.TeichmullerForms.Transfer.DivisionStatement
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Transfer.Analytic

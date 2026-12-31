@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.LocalBigMonodromy.MatrixLieAlgebras.RationalSubspaces
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.LocalBigMonodromy.Defs
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Two.Dichotomy

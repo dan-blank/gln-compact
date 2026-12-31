@@ -498,5 +498,3 @@ theorem aic (hAI0 : InductionExistsSplitOrSpherical) (hBC0 : BC0) (hF : CyclicLi
 end BaseChangeAndInduction
 end
 end
-section
-end

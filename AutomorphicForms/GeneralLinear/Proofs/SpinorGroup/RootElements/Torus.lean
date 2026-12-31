@@ -3,7 +3,6 @@ import AutomorphicForms.GeneralLinear.Proofs.SpinorGroup.RootElements.Membership
 open NumberField IsDedekindDomain Filter Complex RamanujanSelberg Matrix MeasureTheory
 open scoped Classical ComplexConjugate BoundedContinuousFunction ENNReal Matrix.Norms.Operator Topology symmDiff
 
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace GeneralLinearForms.Proofs₂.SpinorCoroots
 open GeneralLinearForms.SatakeSystemBackground GeneralLinearForms.SymmetricFunctions GeneralLinearForms.RankinSelbergDefinitions GeneralLinearForms.AdelicAnalysis GeneralLinearForms.SpinorDefinitions GeneralLinearForms.SpinorGroup

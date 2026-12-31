@@ -27,13 +27,11 @@ theorem exists_addChar_mul_left {x : LF} (D : Ms x) (c : x.K) (hc : c ≠ 0) (hS
   obtain ⟨D2, h2⟩ := (hSan.1 x).2.1 ψ hcont hne
   exact ⟨D2, fun z => by rw [h2]; rfl⟩
 
-set_option linter.style.haveILetI false in
 theorem tr_mul {x y : LF} (e : Ext x y) (c : x.K) (z : y.K) : e.tr (e.f c * z) = c * e.tr z := by
   letI := e.f.toAlgebra
   show Algebra.trace x.K y.K (e.f c * z) = c * Algebra.trace x.K y.K z
   rw [show e.f c * z = c • z from (Algebra.smul_def c z).symm, LinearMap.map_smul, smul_eq_mul]
 
-set_option linter.style.haveILetI false in
 theorem compat {x y : LF} (e : Ext x y) (hd : 0 < e.deg) (D : Ms x) (hSan : LocalDataNonempty) :
     ∃ D' : Ms y, ∀ b, D'.ψ b = D.ψ (e.tr b) := by
   letI := e.f.toAlgebra

@@ -4,7 +4,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (V SemilocalCompletion Ov OddUnitaryIndex OddFormMatrix evO ixE Split LocalOddUnitary chosenPlaceAbove₂)
 open SymplecticTransfer SymplecticTransfer.LB LocalHarmonicAnalysis.Jac UnitaryBaseChange.LocalDoubleCosetMatching
 open AutomorphicComparison (Rp)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.ContractingHeckeOperators
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {n : ℕ} {v : V E}

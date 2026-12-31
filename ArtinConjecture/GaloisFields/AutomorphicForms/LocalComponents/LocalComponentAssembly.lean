@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.Statements.SpectralMembers.FiniteProductFactorization
 import ArtinConjecture.GaloisFields.AutomorphicForms.LocalComponents.SphericalEigenfunction
 set_option autoImplicit false
-set_option linter.unusedVariables false
 
 open NumberField
 open scoped Classical

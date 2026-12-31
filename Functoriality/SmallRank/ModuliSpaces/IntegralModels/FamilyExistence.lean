@@ -5,9 +5,6 @@ import Functoriality.SmallRank.ModuliSpaces.IntegralModels.HasseMatrixBaseChange
 import Functoriality.SmallRank.ModuliSpaces.UnitaryShimuraHecke.HasseInvariant
 import Functoriality.SmallRank.ModuliSpaces.BailyBorel.UniformisedVarieties
 section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.style.haveILetI false
 set_option backward.isDefEq.respectTransparency.types false
 open NumberField Matrix CategoryTheory AlgebraicGeometry Complex
 open CategoryTheory.Limits
@@ -90,8 +87,6 @@ end MiddleDegreeVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 set_option backward.isDefEq.respectTransparency.types false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField
 noncomputable section

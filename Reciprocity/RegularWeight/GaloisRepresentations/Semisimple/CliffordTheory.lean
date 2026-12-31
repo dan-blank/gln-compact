@@ -184,7 +184,6 @@ end AbstractCliffordTheory
 end RegularReciprocity
 end
 end
-section
 noncomputable section
 namespace RegularReciprocity
 namespace AbstractCliffordTheory
@@ -359,8 +358,6 @@ theorem repCount {U H : Subgroup AbsGaloisRat} {R : AbsGaloisRat → X →ₗ[k]
 end AbstractCliffordTheory
 end RegularReciprocity
 end
-end
-section
 noncomputable section
 namespace RegularReciprocity
 namespace AbstractCliffordTheory
@@ -574,7 +571,6 @@ theorem core {U H : Subgroup AbsGaloisRat} {R : AbsGaloisRat → X →ₗ[k] X} 
 
 end AbstractCliffordTheory
 end RegularReciprocity
-end
 end
 section
 open scoped Matrix
@@ -912,7 +908,6 @@ end AbstractCliffordTheory
 end RegularReciprocity
 end
 end
-section
 noncomputable section
 namespace RegularReciprocity
 open DworkFamily.St St
@@ -927,11 +922,9 @@ theorem aCliff (g : GaloisCorrespondenceLaws) (a : FAb) (bn : ABn) : ACliff := b
 end RegularReciprocity
 
 end
-end
 section
 open scoped NumberField Matrix Pointwise
 open NumberField DworkFamily.St
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.CliffordConjugateSum
 open St
@@ -1023,7 +1016,6 @@ end
 section
 open scoped NumberField Matrix
 open NumberField DworkFamily.St
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.CliffordConjugateSum
 open St World
@@ -1072,7 +1064,6 @@ end
 section
 open scoped NumberField Matrix Polynomial
 open NumberField DworkFamily.St Polynomial
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.CliffordConjugateSum
 open St World
@@ -1127,7 +1118,6 @@ end
 section
 open scoped NumberField Matrix Polynomial
 open NumberField DworkFamily.St Polynomial
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.CliffordConjugateSum
 open St World
@@ -1186,7 +1176,6 @@ end
 section
 open scoped NumberField Matrix Polynomial
 open NumberField DworkFamily.St Polynomial
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.CliffordConjugateSum
 open St World
@@ -1255,7 +1244,6 @@ end
 section
 open scoped NumberField Matrix Polynomial
 open NumberField DworkFamily.St Polynomial
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.CliffordConjugateSum
 open St World
@@ -1335,7 +1323,6 @@ end
 section
 open scoped NumberField Matrix Polynomial
 open NumberField DworkFamily.St Polynomial
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.CliffordConjugateSum
 open St World

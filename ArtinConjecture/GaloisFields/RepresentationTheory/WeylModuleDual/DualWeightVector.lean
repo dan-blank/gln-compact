@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.RepresentationTheory.WeylModuleDual.AbsolutelyIrreducible
 set_option autoImplicit false
-set_option linter.unusedSimpArgs false
 open Matrix ArtinGalois.Fam
 open scoped Classical
 noncomputable section

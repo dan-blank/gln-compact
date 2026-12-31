@@ -279,8 +279,6 @@ end
 section
 open Complex Polynomial
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RankinSelbergTheory.HeckeCharacterWeights₂
 section
@@ -504,7 +502,6 @@ end
 end
 section
 open Matrix Finset Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RankinSelbergTheory
 open SymplecticTransfer WhittakerFunctionals

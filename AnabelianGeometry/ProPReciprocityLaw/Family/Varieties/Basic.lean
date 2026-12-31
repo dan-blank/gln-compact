@@ -7,7 +7,6 @@ import AbelianVarieties.PadicPeriodBound.SiegelFamilies.ThetaEmbedding.Torus
 import AbelianVarieties.PadicPeriodBound.SiegelFamilies.Rescaling.LinearParameters
 import AbelianVarieties.PadicPeriodBound.SiegelFamilies.ThetaSeries.ClassicalPropertiesProofs
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Family.Varieties

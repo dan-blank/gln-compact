@@ -5,7 +5,6 @@ import Functoriality.Statements.CentreFiniteness.LieDerivativeCoordinates
 import AutomorphicForms.GeneralLinear.Proofs.AdelicAnalysis.Adeles.IntegralClopen
 import AutomorphicForms.GeneralLinear.Proofs.AdelicAnalysis.AdelicGroup.MatrixEntries
 
-set_option autoImplicit false
 
 open NumberField Filter Matrix Topology
 open scoped Classical ContDiff

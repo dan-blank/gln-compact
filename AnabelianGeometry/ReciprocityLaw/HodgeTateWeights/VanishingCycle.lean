@@ -1,7 +1,6 @@
 import AnabelianGeometry.ReciprocityLaw.HodgeTateWeights.LocalDefs
 import AnabelianGeometry.ReciprocityLaw.HodgeTateWeights.Dihedral
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Weights
 open DihedralGroup Dihedral

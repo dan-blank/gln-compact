@@ -11,11 +11,9 @@ end AdmissibleClasses.P.SO.N
 namespace AdmissibleClasses.P
 section
 variable [AdmissibleFieldClass] [NumberFieldClassFrame]
-set_option linter.unusedSectionVars false
 open NumberField
 open Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
 noncomputable section
 namespace SO.N
 open _root_.AutomorphicRepresentationsGL hiding WBC
@@ -36,11 +34,9 @@ end AdmissibleClasses.P
 namespace AdmissibleClasses.P
 section
 variable [AdmissibleFieldClass] [NumberFieldClassFrame]
-set_option linter.unusedSectionVars false
 open NumberField
 open Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
 noncomputable section
 namespace SO.N
 open _root_.AutomorphicRepresentationsGL hiding WBC
@@ -59,11 +55,9 @@ end AdmissibleClasses.P.SO.N
 namespace AdmissibleClasses.P
 section
 variable [AdmissibleFieldClass] [NumberFieldClassFrame]
-set_option linter.unusedSectionVars false
 open NumberField
 open Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
 noncomputable section
 namespace SO.N
 open _root_.AutomorphicRepresentationsGL hiding WBC
@@ -85,13 +79,9 @@ end AdmissibleClasses.P.SO.InducedRealizationSpan
 namespace AdmissibleClasses.P
 section
 variable [AdmissibleFieldClass] [NumberFieldClassFrame]
-set_option linter.unusedSectionVars false
 open NumberField
 open Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SO.InducedRealizationSpan
@@ -148,13 +138,9 @@ end AdmissibleClasses.P.SO.N
 namespace AdmissibleClasses.P
 section
 variable [AdmissibleFieldClass] [NumberFieldClassFrame]
-set_option linter.unusedSectionVars false
 open NumberField
 open Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SO.N
@@ -220,13 +206,9 @@ end AdmissibleClasses.P.SO.N
 namespace AdmissibleClasses.P
 section
 variable [AdmissibleFieldClass] [NumberFieldClassFrame]
-set_option linter.unusedSectionVars false
 open NumberField
 open Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SO.N
@@ -289,7 +271,6 @@ end AdmissibleClasses.P.SO.N
 namespace AdmissibleClasses.P
 section
 variable [AdmissibleFieldClass] [NumberFieldClassFrame]
-set_option linter.unusedSectionVars false
 namespace SO.N
 theorem xV (I : AutomorphicTensorProduct.In) (Z : AutomorphicRepresentationsGL.SupercuspidalCorrespondenceExists) (sT : LocalFamiliesSpanOverAdmissible) (rS : SpanningFamilyReciprocity) : AdmissibleRealizationComparison := InducedRealizationSpan.xV0 I Z sT rS
 end SO.N
@@ -304,12 +285,9 @@ end AdmissibleClasses.P.SO.N.TensorLocalParameters
 namespace AdmissibleClasses.P
 section
 variable [AdmissibleFieldClass] [NumberFieldClassFrame]
-set_option linter.unusedSectionVars false
 open NumberField
 open Filter
 open scoped Classical Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SO.N
@@ -412,13 +390,10 @@ end AdmissibleClasses.P.SO.N
 namespace AdmissibleClasses.P
 section
 variable [AdmissibleFieldClass] [NumberFieldClassFrame]
-set_option linter.unusedSectionVars false
 open NumberField
 open IsDedekindDomain
 open Filter
 open scoped Classical Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SO.N
@@ -453,12 +428,9 @@ end AdmissibleClasses.P.SO.N.TensorLocalParameters
 namespace AdmissibleClasses.P
 section
 variable [AdmissibleFieldClass] [NumberFieldClassFrame]
-set_option linter.unusedSectionVars false
 open NumberField
 open Filter
 open scoped Classical Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SO.N

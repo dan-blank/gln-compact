@@ -1,7 +1,6 @@
 import Mathlib
 import ZilberPink.Siegel.SiegelMethodStatements
 
-set_option autoImplicit false
 noncomputable section
 open Matrix Complex
 

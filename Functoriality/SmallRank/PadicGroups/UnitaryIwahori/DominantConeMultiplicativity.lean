@@ -1,7 +1,5 @@
 import Functoriality.SmallRank.PadicGroups.CasselmanShalika.JacquetModuleFunctional
 open NumberField IsDedekindDomain Matrix Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.IwahoriHeckeMultiplicative
 open UnitaryLift.UnitaryCasselmanShalika₂ UnitaryLift.UnitaryCasselmanShalika₂.Fr

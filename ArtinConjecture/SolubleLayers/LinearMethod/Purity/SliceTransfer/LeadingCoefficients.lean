@@ -3,7 +3,6 @@ import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryRingTheorems
 noncomputable section
 namespace ArtinSoluble.L.Purity₂.Tr
 open Filter Expansion IsLocalRing Iwasawa
-set_option linter.unusedSectionVars false
 
 theorem form_mem {R ι : Type} [CommRing R] [Fintype ι] [DecidableEq ι] (O : Subring R) {X Y : ι → R} (s : ι → R →+* R)
     (sO : ∀ i, ∀ a ∈ O, s i a ∈ O) (sX : ∀ i j, s i (X j) = if j = i then 0 else X j) (sY : ∀ i j, s i (Y j) = Y j)

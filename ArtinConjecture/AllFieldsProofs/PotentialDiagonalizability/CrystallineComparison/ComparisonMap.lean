@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.PadicHodgeTheory.BreuilKisinModules.Main
 import Functoriality.SmallRank.PadicHodgeTheory.PeriodRings.FrobeniusMaxToCrystalline
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 open Ideal
 open scoped Nat TensorProduct Classical
 noncomputable section

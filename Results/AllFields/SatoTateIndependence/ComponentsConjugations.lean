@@ -1,6 +1,5 @@
 import Results.AllFields.SatoTateIndependence.CompactSubgroups
 
-set_option autoImplicit false
 
 noncomputable section
 

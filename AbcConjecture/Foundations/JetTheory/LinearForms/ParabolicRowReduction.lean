@@ -5,7 +5,6 @@ public import Mathlib
 @[expose] public section
 
 open scoped BigOperators
-set_option linter.unusedSectionVars false
 namespace AbcFoundations.JetTheory.LinearForms
 variable {R σ : Type} [CommRing R] [Fintype σ] [DecidableEq σ] {s : Finset σ} {P : Matrix σ σ R → Prop}
 

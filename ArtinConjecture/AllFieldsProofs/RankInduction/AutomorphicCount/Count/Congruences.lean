@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.RankInduction.AutomorphicCount.Count.Defs
 import ArtinConjecture.GaloisFields.HeckeAlgebras.SatakeData.NewtonUniqueness
 import ArtinConjecture.GaloisFields.AutomorphicForms.CongruentFormsLowerBound.WeilElementLift
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 namespace ArtinAllFieldsProofs.EligibleFormCount.Count
 
 theorem satakeCongruenceOfAutomorphy_holds : SatakeCongruenceOfAutomorphy := by

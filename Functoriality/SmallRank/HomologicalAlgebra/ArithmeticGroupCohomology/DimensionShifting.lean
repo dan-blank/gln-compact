@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.HomologicalAlgebra.ArithmeticGroupCohomology.PairMorphismsTransfer
 section
 open CategoryTheory groupCohomology ArithmeticGroupCohomology.HochschildSerrePairMaps
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace ArithmeticGroupCohomology.LevelDescentCohomology
@@ -190,7 +189,6 @@ end
 end
 section
 open CategoryTheory groupCohomology ArithmeticGroupCohomology.HochschildSerrePairMaps
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace ArithmeticGroupCohomology.LevelDescentCohomology
@@ -304,7 +302,6 @@ end
 end
 section
 open CategoryTheory groupCohomology ArithmeticGroupCohomology.HochschildSerrePairMaps
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace ArithmeticGroupCohomology.LevelDescentCohomology
@@ -413,7 +410,6 @@ end
 end
 section
 open CategoryTheory groupCohomology ArithmeticGroupCohomology.HochschildSerrePairMaps
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace ArithmeticGroupCohomology.LevelDescentCohomology
@@ -484,7 +480,6 @@ end
 end
 section
 open CategoryTheory groupCohomology ArithmeticGroupCohomology.HochschildSerrePairMaps
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace ArithmeticGroupCohomology.LevelDescentCohomology

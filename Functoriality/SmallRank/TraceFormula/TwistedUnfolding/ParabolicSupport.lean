@@ -12,8 +12,6 @@ import Functoriality.SmallRank.TraceFormula.TwistedUnfolding.BlockDegree
 import Functoriality.SmallRank.Adeles.AdelicGroups.LocalField
 section
 open NumberField Matrix Module
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C
@@ -128,8 +126,6 @@ end
 section
 open NumberField Matrix Module MeasureTheory Filter Topology
 open AdelicSymplecticBasics (Pl Fv toV)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C
@@ -299,8 +295,6 @@ end
 end
 section
 open NumberField Matrix Module MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C
@@ -370,8 +364,6 @@ section
 open NumberField Matrix Module MeasureTheory Filter Topology
 open AdelicSymplecticBasics (Pl Fv toV)
 open scoped Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C
@@ -527,8 +519,6 @@ end
 end
 section
 open NumberField Matrix Module MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C
@@ -615,8 +605,6 @@ section
 open NumberField Matrix Module MeasureTheory Filter Topology
 open AdelicSymplecticBasics (Pl Fv toV)
 open scoped Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C
@@ -718,8 +706,6 @@ end
 section
 open NumberField Matrix MeasureTheory Measure Filter Topology
 open AdelicSymplecticBasics (Pl Fv toV)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C
@@ -812,8 +798,6 @@ end
 section
 open NumberField Matrix MeasureTheory Measure Filter Topology
 open AdelicSymplecticBasics (Pl Fv toV)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C
@@ -938,8 +922,6 @@ end
 section
 open NumberField Matrix MeasureTheory Measure Filter Topology
 open AdelicSymplecticBasics (Pl Fv toV)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C
@@ -1043,8 +1025,6 @@ end
 section
 open NumberField Matrix MeasureTheory Measure Filter Topology
 open AdelicSymplecticBasics (Pl Fv toV)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C
@@ -1179,8 +1159,6 @@ end
 section
 open NumberField Matrix MeasureTheory Measure Filter Topology
 open scoped Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C
@@ -1269,8 +1247,6 @@ end
 section
 open NumberField Matrix MeasureTheory Measure Filter Topology
 open scoped Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C

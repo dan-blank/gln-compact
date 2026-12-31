@@ -11,8 +11,6 @@ import Functoriality.SmallRank.GaloisRepresentations.HilbertBaseChange.Ultrametr
 section
 open scoped NumberField Classical Pointwise
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitarySimilitudeShimura
 namespace DegreeOnePlaces₂

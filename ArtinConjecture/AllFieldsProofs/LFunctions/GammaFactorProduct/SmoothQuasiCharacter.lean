@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.LFunctions.GammaFactorProduct.SmoothQuasi
 import ArtinConjecture.AllFieldsProofs.LFunctions.GammaFactorProduct.SmoothPartNorm
 import ArtinConjecture.AllFieldsProofs.LFunctions.KatzMeasureConstruction.SmoothPartLocallyConstant
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open NumberField IsDedekindDomain Filter Topology
 open scoped Classical

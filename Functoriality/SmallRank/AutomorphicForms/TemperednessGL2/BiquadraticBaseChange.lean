@@ -4,7 +4,6 @@ import Functoriality.SmallRank.NumberFields.BiquadraticExtensions.DisjointQuadra
 import Functoriality.SmallRank.AutomorphicForms.QuadraticInduction.LocalMatching
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace GT.H

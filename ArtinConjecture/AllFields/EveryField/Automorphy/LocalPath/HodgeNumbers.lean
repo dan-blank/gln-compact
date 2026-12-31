@@ -162,7 +162,6 @@ theorem steps_lam (C : ArtinAllFields.EF.Const p) (w : ℕ) (B : ArtinAllFieldsP
   conv_rhs => rw [← Multiset.map_univ_val_equiv Fin.revPerm, Multiset.map_map]
   rfl
 
-set_option linter.unusedVariables false in
 theorem steps_sum (C : ArtinAllFields.EF.Const p) (w : ℕ) (B : ArtinAllFieldsProofs.PotentialDiagonalisability.Base p) {E : PadicHodge.PadicCoeffField p} [FiniteDimensional ℚ_[p] E] (ϖ : PadicHodge.OE E)
     (hE : IsSplittingCoefficientField B E ϖ) (X : DistinguishedElementData B.𝒦 E) (hX : X.u = B.x) {N : ℕ}
     (st : Fin N → SgK B.𝒦 E × ℕ) (h : Fin (N + 1) → GL (Fin C.N) (PadicHodge.IntegersTensorAinf E)) (hP : X.ExactPositionPoint st h) (V : PadicHodge.LRep p C.N)

@@ -177,7 +177,6 @@ end LineCharacterProperties
 end DeRhamReciprocity.N
 end
 end
-section
 
 noncomputable section
 namespace DeRhamReciprocity.N
@@ -190,7 +189,6 @@ theorem LineCharacterProperties.trivialAndDetCharacterDeRham_holds : LineCharact
 
 end DeRhamReciprocity.N
 
-end
 end
 section
 

@@ -2,7 +2,6 @@ import Functoriality.SmallRank.Statements.BaseChangeAndInduction.Local
 import Functoriality.SmallRank.PadicGroups.ZelevinskyClassification.GeometricLemma
 open Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.L
 open AutomorphicRepresentationsGL WeilDeligneTheory BaseChangeAndInduction

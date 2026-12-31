@@ -1,5 +1,4 @@
 import Mathlib
-set_option autoImplicit false
 
 namespace HilbertianFields.HilbertianProofs.PrimaryExtension
 open Polynomial

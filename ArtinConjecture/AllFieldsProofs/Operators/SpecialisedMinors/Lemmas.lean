@@ -4,8 +4,6 @@ import ArtinConjecture.AllFieldsProofs.Operators.MeasureTwist.ProportionalityLem
 import ArtinConjecture.AllFieldsProofs.Operators.MeasureTwist.UniversalCharacter
 import ArtinConjecture.SolubleLayers.LinearMethod.GaloisRepresentations.Systems.ShearAlgebra
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical TensorProduct
 open Matrix Filter Topology Function IsLocalRing

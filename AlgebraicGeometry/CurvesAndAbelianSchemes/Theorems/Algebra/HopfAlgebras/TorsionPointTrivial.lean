@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_HopfAlgebra_withConv_algHom_eq_one_of_pow_eq_one_of_forall_isGroupLikeElem
 
-set_option autoImplicit false
 
 p2m_open "Coalgebra TensorProduct Coalgebra.TensorProduct Module WithConv"
 
@@ -374,10 +372,8 @@ theorem solution
   AffineUnipotentTorsion.main φ m hm hφ h1
 end S_HopfAlgebra_withConv_algHom_eq_one_of_pow_eq_one_of_forall_isGroupLikeElem
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u v
 

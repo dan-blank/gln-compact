@@ -43,7 +43,6 @@ import AbelianVarieties.UniformBounds.AndrePinkZannier.BoundedOptimalSubvarietie
 import AbelianVarieties.UniformBounds.AndrePinkZannier.Lemmas
 import AbelianVarieties.UniformBounds.AndrePinkZannier.WeaklySpecialFibres
 
-set_option autoImplicit false
 namespace AndrePinkZannierTheory
 section
 open SiegelZilberPink SiegelEffective SiegelZilberPinkAssembly SiegelEffective.EffectiveBoundCorollaries

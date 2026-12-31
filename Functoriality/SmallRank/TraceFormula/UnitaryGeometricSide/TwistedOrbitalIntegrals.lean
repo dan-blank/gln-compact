@@ -5,7 +5,6 @@ import Functoriality.SmallRank.AutomorphicForms.UnitaryDefinitions.GeometricSums
 section
 open Matrix Polynomial NumberField MeasureTheory UnitaryBaseChange.UnitaryGeometricSide
 open scoped UnitaryBaseChange
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceFormula.TwistedGeometricSide
 section sym
@@ -92,7 +91,6 @@ end
 section
 open Matrix Polynomial NumberField MeasureTheory UnitaryBaseChange.UnitaryGeometricSide
 open scoped UnitaryBaseChange
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceFormula.TwistedGeometricSide
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {𝔅 : Type} [Ring 𝔅] [Algebra E 𝔅] [StarRing 𝔅]
@@ -220,7 +218,6 @@ end
 section
 open Matrix Polynomial NumberField MeasureTheory UnitaryBaseChange.UnitaryGeometricSide
 open scoped UnitaryBaseChange
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceFormula.TwistedGeometricSide
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {𝔅 : Type} [Ring 𝔅] [Algebra E 𝔅] [StarRing 𝔅]
@@ -342,7 +339,6 @@ end
 section
 open Matrix Polynomial NumberField MeasureTheory UnitaryBaseChange.UnitaryGeometricSide
 open scoped UnitaryBaseChange Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceFormula.TwistedGeometricSide
 open UnitaryBaseChange (FiniteAdelicUnits₃ IsRegularSemisimpleUnit twistedNorm₂ rat twC twS discreteQuotientIntegral)
@@ -424,7 +420,6 @@ end
 section
 open Matrix Polynomial NumberField MeasureTheory UnitaryBaseChange.UnitaryGeometricSide
 open scoped UnitaryBaseChange Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceFormula.TwistedGeometricSide
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {𝔅 : Type} [Ring 𝔅] [Algebra E 𝔅] [StarRing 𝔅]
@@ -508,11 +503,9 @@ theorem twisted_geometric_side_scalar (hN : 0 < N) (hlef : UnitaryBaseChange.Eul
 end UnitaryTraceFormula.TwistedGeometricSide
 end
 end
-section
 namespace UnitaryTraceFormula
 theorem geo : Geo := by
   intro hlef hs E _ _ _ 𝔅 _ _ _ _ _ N A hN hP hF _ _ _ _ A' ι κ δ _ _ _ _ _ _ _ _ _
   exact ⟨fun g S w s₀ t hS φ hφ hreg => TwistedGeometricSide.twisted_geometric_side_scalar hN hlef (hs E 𝔅 N A hN) hP hF g S w s₀ t hS φ hφ hreg,
     TwistedGeometricSide.unitary_geometric_side_scalar A hN hlef (hs E 𝔅 N A hN) hP hF A' ι κ δ⟩
 end UnitaryTraceFormula
-end

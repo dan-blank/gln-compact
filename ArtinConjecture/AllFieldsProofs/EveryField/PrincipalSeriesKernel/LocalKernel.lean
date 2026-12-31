@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.IwahoriLevel.SchwartzFramedFlags
 import ArtinConjecture.AllFields.IwahoriLevel.HeckeAlgebra
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical Pointwise
 namespace ArtinAllFieldsProofs.PrincipalSeriesInjectivity

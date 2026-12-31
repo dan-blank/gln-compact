@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Part03.Part17
 import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Part03.Part18
 import AnabelianGeometry.ProPGrothendieckConjecture.IrreducibleLayers.CommutingPowers.WeightsPermuted
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Prym.Separate

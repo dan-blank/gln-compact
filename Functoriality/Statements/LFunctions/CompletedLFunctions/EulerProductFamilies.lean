@@ -11,7 +11,6 @@ import Functoriality.SmallRank.LFunctions.AutomorphicLFunctions.AlgebraicPropert
 section
 open NumberField IsDedekindDomain Complex Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace CompletedLFunctionTheory
 namespace EulerProductFamilies
@@ -255,7 +254,6 @@ end
 section
 open NumberField IsDedekindDomain Complex Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace CompletedLFunctionTheory
 namespace EulerProductFamilies

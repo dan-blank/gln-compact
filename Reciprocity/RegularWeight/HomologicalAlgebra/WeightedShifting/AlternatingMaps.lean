@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.HomologicalAlgebra.ArithmeticGroupCohomology.CoboundaryAntisymmetrisation
 section
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting.AlternatingMapExtension
 open Equiv
@@ -137,7 +136,6 @@ end
 end
 section
 open CategoryTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting.CoboundaryGluing
 variable {G G' A B : Type} [Group G] [Group G'] [AddCommGroup A] [AddCommGroup B]
@@ -241,7 +239,6 @@ section
 open CategoryTheory
 open ArithmeticGroupCohomology (funRho)
 open ArithmeticGroupCohomology.LerayHirschCup
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace TopDegreeInvariantCocycles
@@ -311,7 +308,6 @@ section
 open CategoryTheory
 open ArithmeticGroupCohomology (funRho)
 open ArithmeticGroupCohomology.LerayHirschCup
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace DimensionShiftingSetup
@@ -382,7 +378,6 @@ section
 open CategoryTheory
 open ArithmeticGroupCohomology (funRho)
 open ArithmeticGroupCohomology.LerayHirschCup
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace LerayHirschBaseCase
@@ -446,7 +441,6 @@ end
 section
 open CategoryTheory
 open ArithmeticGroupCohomology.LerayHirschCup (dG Cob cupHomCochain)
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace LerayHirschCore
@@ -471,7 +465,6 @@ section
 open CategoryTheory
 open ArithmeticGroupCohomology (funRho)
 open ArithmeticGroupCohomology.LerayHirschCup
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace LerayHirschInduction
@@ -540,7 +533,6 @@ end
 section
 open ArithmeticGroupCohomology (headProd)
 open ArithmeticGroupCohomology.LerayHirschCup (dG cupHomCochain)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace BilinearCupProduct

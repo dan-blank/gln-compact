@@ -1,8 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.TateCurve.XCoordinateMultiplicativeStructure
 
-set_option autoImplicit false
 
-set_option linter.unusedSectionVars false
 
 open scoped NNReal
 open IsUltrametricDist Filter Finset
@@ -82,7 +80,6 @@ lemma auxiliaryUnit_injective (hq0 : q ≠ 0) (hq : ‖q‖ < 1) :
 
 end AuxiliaryUnitFamily
 
-section LaurentVanishing
 
 lemma laurent_eval_eq_zero_of_infinite_roots {s : Finset ℤ} {a : ℤ → K} {S : Set K}
     (hS : S.Infinite) (hS0 : ∀ v ∈ S, v ≠ 0)
@@ -126,7 +123,6 @@ lemma laurent_eval_eq_zero_of_infinite_roots {s : Finset ℤ} {a : ℤ → K} {S
   · exact h
   · exact absurd h hvD
 
-end LaurentVanishing
 
 section AuxiliaryUnitExtension
 

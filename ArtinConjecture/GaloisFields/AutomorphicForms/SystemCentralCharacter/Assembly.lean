@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.AutomorphicForms.SystemCentralCharacter.Hilbert90
 import ArtinConjecture.GaloisFields.AutomorphicForms.CentralCharacter.ComplexPlace
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open NumberField IsDedekindDomain Filter
 open scoped Classical
 noncomputable section

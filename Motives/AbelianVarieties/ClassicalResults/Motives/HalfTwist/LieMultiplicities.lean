@@ -1,7 +1,6 @@
 import Motives.AbelianVarieties.ClassicalResults.Motives.HalfTwist.LieTrace
 import Motives.AbelianVarieties.ClassicalResults.AbelianVarieties.TateModule.HomologyAndWeil
 
-set_option autoImplicit false
 
 noncomputable section
 namespace AbelianMotives.ClassicalResults₂.HalfTwist₂

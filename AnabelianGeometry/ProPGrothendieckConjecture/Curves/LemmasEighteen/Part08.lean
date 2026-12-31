@@ -11,7 +11,6 @@ theorem cl_it {c : Ω} (f : τ c = c) (e : τ x = c * x) (i : ℕ) : (τ ^ i) x 
   induction i with
   | zero => simp
   | succ i h => rw [pow_succ', AlgEquiv.mul_apply, h, map_mul, map_pow, f, e]; ring
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in

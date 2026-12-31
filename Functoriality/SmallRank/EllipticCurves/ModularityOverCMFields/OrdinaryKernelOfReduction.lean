@@ -1108,7 +1108,6 @@ theorem galEt : GalEt := by
 end ModularityOverCMFields.LegendreFormTorsion
 end
 end
-section
 noncomputable section
 namespace ModularityOverCMFields.CurveReductionLemmas
 
@@ -1118,7 +1117,6 @@ theorem galEt : ModularityOverCMFields.CurveReductionLemmas.GalEt := ModularityO
 
 end ModularityOverCMFields.CurveReductionLemmas
 
-end
 end
 section
 open WeierstrassCurve CharactersWithLocalConditions AutomorphyLiftingStatement NumberField IsDedekindDomain EllipticTateModule Polynomial IsLocalRing ModularityOverCMFields.CurveReductionLemmas

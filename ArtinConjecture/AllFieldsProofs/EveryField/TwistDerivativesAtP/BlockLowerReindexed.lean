@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.EveryField.TwistDerivativesAtP.BlockLowerTriangular
 import ArtinConjecture.AllFieldsProofs.EveryField.TwistDerivativesAtP.BlockUpperReindexed
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.KuranishiAtP
 open Matrix

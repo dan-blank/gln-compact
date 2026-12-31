@@ -6,7 +6,6 @@ open CategoryTheory Limits AlgebraicGeometry Opposite EtaleCohomologyTheory
 noncomputable section
 namespace UniformisedCohomology
 namespace ContinuousSectionScheme
-set_option linter.unusedSectionVars false
 variable {T T' : Type} [TopologicalSpace T] [CHaus T] [TopologicalSpace T']
 
 theorem ex_f {U : Set T} (hU : IsOpen U) {t₀ : T} (ht : t₀ ∈ U) :
@@ -153,7 +152,6 @@ open CategoryTheory Limits AlgebraicGeometry Opposite EtaleCohomologyTheory
 noncomputable section
 namespace UniformisedCohomology
 namespace EtaleSectionMultiplication
-set_option linter.unusedSectionVars false
 variable {Λ : Type} [CommRing Λ] {T : Type} [TopologicalSpace T] [CHaus T]
 
 def finsuppMulCoeff {E : Type} (b : E → Λ) : (E →₀ Λ) →ₗ[Λ] (E →₀ Λ) :=
@@ -247,7 +245,6 @@ open CategoryTheory Limits AlgebraicGeometry Opposite EtaleCohomologyTheory
 noncomputable section
 namespace UniformisedCohomology
 namespace EtaleSectionRestriction
-set_option linter.unusedSectionVars false
 variable {Λ : Type} [CommRing Λ] {T : Type} [TopologicalSpace T] [CHaus T]
 
 theorem res_comp {X W W' : SmallScheme₂} {K : EtaleCohomologyTheory.D Λ X} (a : W ⟶ X) (ι : W' ⟶ W) (a' : W' ⟶ X) (h : ι ≫ a = a')

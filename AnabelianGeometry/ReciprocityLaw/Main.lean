@@ -8,7 +8,6 @@ import AnabelianGeometry.ReciprocityLaw.Motives.AbelianFromCurves
 import AnabelianGeometry.ReciprocityLaw.Schemes.Main
 import AnabelianGeometry.ReciprocityLaw.HodgeTateWeights.CurveOfAbelianLayers
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw
 

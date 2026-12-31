@@ -12,8 +12,6 @@ open AutomorphicComparison (Rp GLv)
 open SimpleTraceFormula (IsLocallyConstantCompactSupport₂ BiInv doubleCosetIndicator₄ CuspLoc)
 open UnitaryTraceFormula UnitaryTraceFormula.CharacterIndependence
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham.TraceExpansionComparison
 variable {E : CharactersWithLocalConditions.Fld} [NumberField E] [IsCMField E] {N : ℕ} {W : UnitaryTraceComparison.Half E} {ι κ : Type} {c : ι → ℂ}
@@ -152,8 +150,6 @@ open AutomorphicComparison (Rp GLv)
 open SimpleTraceFormula (IsLocallyConstantCompactSupport₂ BiInv doubleCosetIndicator₄ CuspLoc)
 open UnitaryTraceFormula UnitaryTraceFormula.CharacterIndependence
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham.TraceExpansionComparison
 variable {E : CharactersWithLocalConditions.Fld} [NumberField E] [IsCMField E] {N : ℕ} {W : UnitaryTraceComparison.Half E} {S T : Finset (Pl E)} {lam : Pl E → Multiset ℂ}
@@ -251,8 +247,6 @@ open MeasureTheory Filter
 open AutomorphicComparison (Rp)
 open SimpleTraceFormula SimpleTraceFormula.SmoothConvolutionOperator UnitaryBaseChange UnitaryBaseChange.UnitaryDescentAscent
 open UnitaryTraceFormula.FiniteRankTraceDecomposition
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham.TraceExpansionComparison
 variable {G : Type} [Group G] [TopologicalSpace G] [MeasurableSpace G] [LG G]
@@ -316,8 +310,6 @@ open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham.TraceExpansionComparison
 section deg
@@ -445,8 +437,6 @@ open SimpleTraceFormula (IsLocallyConstantCompactSupport₂ BiInv doubleCosetInd
 open UnitaryBaseChange (Arc)
 open UnitaryTraceFormula UnitaryTraceFormula.CharacterIndependence
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham.TraceExpansionComparison
 variable {E : CharactersWithLocalConditions.Fld} [NumberField E] [IsCMField E] {N : ℕ} {W : UnitaryTraceComparison.Half E}
@@ -515,8 +505,6 @@ open SimpleTraceFormula (IsLocallyConstantCompactSupport₂ BiInv doubleCosetInd
 open UnitaryBaseChange (IsIrreducibleSubrepresentation IsSmoothAdmissibleUnitarisable Arc)
 open UnitaryTraceFormula UnitaryTraceFormula.CharacterIndependence
 open scoped Classical SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham.TraceExpansionComparison
 variable {E : CharactersWithLocalConditions.Fld} [NumberField E] [IsCMField E] {n : ℕ} {𝔅 : Type} [Ring 𝔅] [Algebra E 𝔅] [StarRing 𝔅]
@@ -733,8 +721,6 @@ open SimpleTraceFormula (IsLocallyConstantCompactSupport₂ BiInv doubleCosetInd
 open UnitaryBaseChange (IsIrreducibleSubrepresentation IsSmoothAdmissibleUnitarisable)
 open UnitaryTraceFormula UnitaryTraceFormula.CharacterIndependence
 open scoped Classical SimpleTraceFormula UnitaryBaseChange Matrix Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace TraceExpansionComparison

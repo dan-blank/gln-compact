@@ -2,7 +2,6 @@ import AnabelianGeometry.ReciprocityLaw.Local.Statements
 import AnabelianGeometry.ReciprocityLaw.HodgeTateWeights.Embeddings
 import AnabelianGeometry.ReciprocityLaw.HodgeTateWeights.BothWeightsDescent
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Local

@@ -4,7 +4,6 @@ import Motives.AbelianVarieties.ClassicalResults.AbelianVarieties.ComplexMultipl
 import Motives.AbelianVarieties.Shtukas.Abelian.Prime
 import GaussianModel.Foundations.Motives.Arithmetic.FrobeniusInertia
 
-set_option autoImplicit false
 
 noncomputable section
 namespace AbelianMotives.ClassicalResults₂.CanonicalLiftHeight

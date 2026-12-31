@@ -5,8 +5,6 @@ import Functoriality.SmallRank.LFunctions.RankinSelbergUnfolding.InverseTranspos
 import Functoriality.SmallRank.AutomorphicForms.CuspidalBasics.AdelicGroup
 open NumberField Matrix MeasureTheory Filter Topology
 open scoped ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.CuspWhittakerInjectivity
 open RankinSelbergTheory AutomorphicRepresentationsGL

@@ -1,7 +1,5 @@
 import ArtinConjecture.GaloisFields.Statements.SpectralDecomposition.HeckeOperatorsL2
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open NumberField Matrix MeasureTheory
 open scoped Classical
 noncomputable section

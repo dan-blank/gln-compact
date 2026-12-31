@@ -3,7 +3,6 @@ import AnabelianGeometry.CoveringTowers.Action.GenericFibre
 import AnabelianGeometry.CoveringTowers.Crowell.Transition
 import AnabelianGeometry.CoveringTowers.Surface.Layers
 
-set_option autoImplicit false
 
 noncomputable section
 

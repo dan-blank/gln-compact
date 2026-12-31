@@ -1,10 +1,8 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.LineBundles.FiniteAffineSections
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Flatness.FinitePresentationOfConstantRank
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_projective_sections_of_locallyTrivial
 
-set_option autoImplicit false
 
 universe u
 
@@ -251,7 +249,6 @@ theorem solution
   AlgebraicGeometry.Scheme.Modules.SectProj.projective_sections M htriv U
 end S_AlgebraicGeometry_Scheme_Modules_projective_sections_of_locallyTrivial
 end FermatProofs
-end
 section
 
 universe u

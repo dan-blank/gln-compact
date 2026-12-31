@@ -1,6 +1,5 @@
 import Reciprocity.AllWeights.AutomorphicForms.GaloisConjugates.ComplexAutomorphisms
 
-set_option autoImplicit false
 
 open NumberField
 open scoped IntermediateField ComplexConjugate

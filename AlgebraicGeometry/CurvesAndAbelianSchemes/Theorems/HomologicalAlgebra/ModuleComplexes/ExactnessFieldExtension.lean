@@ -1,10 +1,8 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.TwoChartCech
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_Module_ker_baseChange_le_range_and_finrank_eq_of_field_extension
 
-set_option autoImplicit false
 
 universe u
 
@@ -114,10 +112,8 @@ theorem solution
   rw [← finrank_ker_descend K K' (d 0), h3]
 end S_Module_ker_baseChange_le_range_and_finrank_eq_of_field_extension
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

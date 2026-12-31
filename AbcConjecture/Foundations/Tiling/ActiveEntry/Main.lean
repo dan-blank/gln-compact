@@ -9,7 +9,6 @@ public import AbcConjecture.Foundations.Tiling.ActiveEntry.Pairs
 open Finset Filter Topology
 noncomputable section
 namespace AbcFoundations.Tiling.ActiveEntry
-set_option linter.unusedSectionVars false
 variable {B Z W V : Type} {X : V → Type} [Fintype B] [DecidableEq B] [Fintype Z] [Fintype W] [Fintype V]
   [DecidableEq V] [∀ v, Fintype (X v)] {D : CapData B} {ε γ₀ G : ℝ} {R : Set E2}
   (F : Flat) (hD : D.Good ε γ₀) (hc : Convex ℝ R) (hR : ∀ b, D.vert b ⊆ R)

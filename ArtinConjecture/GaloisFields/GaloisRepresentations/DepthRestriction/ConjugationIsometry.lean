@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.GaloisRepresentations.DepthRestriction.NormV
 import ArtinConjecture.GaloisFields.GaloisRepresentations.DepthRestriction.PrincipalUnitPowers
 import ArtinConjecture.GaloisFields.Statements.RamifiedPlaces.NormPrincipalUnits
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace ArtinGaloisProofs.depthResZ
 

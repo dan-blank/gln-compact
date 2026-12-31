@@ -8,15 +8,11 @@ import Functoriality.SmallRank.EllipticCurves.LocalGlobalCompatibility.Frobenius
 import Functoriality.SmallRank.EllipticCurves.TwistedModularCurve.UniformBigImage
 import Functoriality.SmallRank.EllipticCurves.LocalGlobalCompatibility.TateModule
 import Functoriality.SmallRank.EllipticCurves.GaloisImage.Main
-section
 
 namespace RankTwoModularityLifting.Top
 theorem stU : TotallyRealModularity.SteinbergIwahoriEigenvector := stUMain HilbertGaloisRepresentation.g1.1 HilbertGaloisRepresentation.g1.2
 end RankTwoModularityLifting.Top
-end
-section
 namespace TotallyRealModularity
 theorem localFactorNonIntegralJ_holds : LocalFactorNonIntegralJ := locMOf modFld LocalLanglandsCorrespondence.Top.theoremC LocalLanglandsCorrespondence.Top.localLanglands_supercuspidal BaseChangeAndInduction.Main.isobaricStrongMultiplicityOne_holds₂ RamanujanSelberg.unramifiedParameterRestriction_holds RamanujanSelberg.parU totallyRealFieldWithFrobeniusPower_holds mulZ RankTwoModularityLifting.Top.stU
   MoretBaillyTheory.bigImageChebotarev_holds oddOrderPrimesChebotarev_holds EllipticTateModule.L.existenceProperty EllipticTateModule.L.tateModuleGoodReduction₂ EllipticTateModule.br
 end TotallyRealModularity
-end

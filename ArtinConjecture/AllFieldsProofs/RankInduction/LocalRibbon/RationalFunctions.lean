@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFields.EveryField.RankInduction.AnalyticRingDefs
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 namespace ArtinAllFieldsProofs.RibbonLocalGluing
 open ArtinAllFields.EF

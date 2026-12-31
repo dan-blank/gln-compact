@@ -972,7 +972,6 @@ theorem heckePreservesLevelForms_holds : T.HeckePreservesLevelForms := by
 end FramedDeformation.LevelHeckePreservation
 end
 end
-section
 
 theorem FramedDeformation.LevelCoinductionStatements.nDatEx_holds (hC : FramedDeformation.LevelHeckeStatements.T.HeckeCommutesOnLevelForms) : FramedDeformation.LevelCoinductionStatements.T.NDatEx := by
   intro l _ E m D _ C iw ι wt R' q Q n 𝒜 hD hQ hdec A _ σ
@@ -980,7 +979,6 @@ theorem FramedDeformation.LevelCoinductionStatements.nDatEx_holds (hC : FramedDe
   exact ⟨FramedDeformation.LevelHeckeAlgebra.nd hD hQ 𝒜 σ hM fun i j => LinearMap.ext fun v => Subtype.ext
     (hC l E m D C iw ι wt R' q Q n 𝒜 hD hQ hdec A σ i j v v.2)⟩
 
-end
 section
 
 open scoped Classical Pointwise
@@ -1173,7 +1171,6 @@ open PolarisedDeformation hiding IsAttachedIntegerExponent hp hf Rg Known Out Re
 open AutomorphyLifting.E (IsAttachedHalfExponent hf)
 open AutomorphicRepresentationsGL (Cusp)
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace FramedDeformation.LevelFunctionStatements
 open FramedDeformation.DefiniteUnitaryForms FramedDeformation.AuxiliaryLevelStatements FramedDeformation.DefiniteLevelStatements FramedDeformation.LevelCoinductionStatements

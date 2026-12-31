@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.LFunctions.RankZeroTerm.EmptyConfiguration
 import ArtinConjecture.GaloisFields.Statements.MassFormula.ResidueExpansion
 set_option autoImplicit false
-set_option linter.unusedVariables false
 set_option maxHeartbeats 800000
 open NumberField Filter Topology Complex MeasureTheory Set
 open scoped Classical

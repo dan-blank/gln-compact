@@ -2,7 +2,6 @@ import Motives.AbelianVarieties.ClassicalResults.Heights.CanonicalThetaHeight.De
 import ForMathlib.Height.Combination
 import Mathlib.FieldTheory.AlgebraicClosure
 
-set_option autoImplicit false
 
 noncomputable section
 namespace AbelianMotives.ClassicalResults₂.CanonicalThetaHeight

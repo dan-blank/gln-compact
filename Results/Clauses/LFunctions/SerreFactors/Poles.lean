@@ -2,7 +2,6 @@ import Results.Clauses.LFunctions.SerreFactors.UnitaryTwist
 import Results.Clauses.LFunctions.SerreFactors.PolesStatement
 import Results.Clauses.AutomorphicForms.IsobaricReciprocity.AlmostEverywhereMatching
 
-set_option autoImplicit false
 
 open NumberField Filter Matrix
 

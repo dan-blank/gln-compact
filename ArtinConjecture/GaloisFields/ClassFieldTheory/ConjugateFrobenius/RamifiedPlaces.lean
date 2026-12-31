@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.ClassFieldTheory.ConjugateFrobenius.HeckeCha
 import ArtinConjecture.GaloisFields.ClassFieldTheory.ConjugateFrobenius.FrobeniusDegrees
 import ArtinConjecture.GaloisFields.ClassFieldTheory.ConjugateFrobenius.ReductionToSelfConjugate
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open scoped NumberField Pointwise
 open IsDedekindDomain
 noncomputable section

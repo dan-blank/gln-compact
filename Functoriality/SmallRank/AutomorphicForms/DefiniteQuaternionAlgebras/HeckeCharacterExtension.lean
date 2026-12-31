@@ -10,7 +10,6 @@ section
 open scoped NumberField Topology Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory WeilDeligneTheory.F WeilDeligneTheory.A IsDedekindDomain NumberField Filter
 open AutomorphicRepresentationsGL (FiniteAdeles₄ Hecke)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.HeckeCharacterExtension₃
 variable {K : Type} [Field K] [NumberField K]
@@ -109,7 +108,6 @@ section
 open scoped NumberField Topology Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory WeilDeligneTheory.F WeilDeligneTheory.A IsDedekindDomain NumberField Filter WithZero
 open AutomorphicRepresentationsGL (FiniteAdeles₄ Hecke)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.HeckeCharacterExtension₃
 variable {F L : Type} [Field F] [NumberField F] [IsTotallyReal F] [Field L] [NumberField L] [IsCMField L] [Algebra F L]
@@ -264,7 +262,6 @@ section
 open scoped NumberField Topology Classical ComplexConjugate
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory WeilDeligneTheory.F WeilDeligneTheory.A IsDedekindDomain NumberField Filter WithZero UnitaryTraceComparison.CMClassFieldTheory
 open AutomorphicRepresentationsGL (FiniteAdeles₄ Hecke)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.HeckeCharacterExtension₃
 variable {F L : Type} [Field F] [NumberField F] [IsTotallyReal F] [Field L] [NumberField L] [IsCMField L] [Algebra F L]
@@ -377,7 +374,6 @@ section
 open scoped NumberField Topology Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory WeilDeligneTheory.F WeilDeligneTheory.A IsDedekindDomain NumberField Filter UnitaryTraceComparison.CMClassFieldTheory
 open AutomorphicRepresentationsGL (FiniteAdeles₄ Hecke)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands
 theorem uExt : FormsAdmissibleSemisimple → AdelicHilbert90 → UnitaryCharacterExtension := by
@@ -397,7 +393,6 @@ section
 open scoped NumberField Topology Classical
 open NumberField Matrix AutomorphyLiftingStatement UnitaryTraceComparison.CMClassFieldTheory
 open AutomorphicRepresentationsGL (FiniteAdeles₄ Hecke)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.QuaternionFormEigenspaces
 variable {F L : Type} [Field F] [NumberField F] [IsTotallyReal F] [Field L] [NumberField L] [IsCMField L] [Algebra F L]
@@ -467,7 +462,6 @@ section
 open scoped NumberField Topology Classical
 open NumberField Matrix AutomorphyLiftingStatement UnitaryTraceComparison.CMClassFieldTheory
 open AutomorphicRepresentationsGL (FiniteAdeles₄ Hecke)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.QuaternionFormEigenspaces
 variable {F L : Type} [Field F] [NumberField F] [IsTotallyReal F] [Field L] [NumberField L] [IsCMField L] [Algebra F L]
@@ -563,7 +557,6 @@ section
 open scoped NumberField Topology Classical
 open NumberField Matrix AutomorphyLiftingStatement UnitaryTraceComparison.CMClassFieldTheory Filter
 open AutomorphicRepresentationsGL (FiniteAdeles₄ Hecke)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.QuaternionFormEigenspaces
 variable {F L : Type} [Field F] [NumberField F] [IsTotallyReal F] [Field L] [NumberField L] [IsCMField L] [Algebra F L]
@@ -685,7 +678,6 @@ section
 open scoped NumberField Topology Classical
 open NumberField Matrix AutomorphyLiftingStatement UnitaryTraceComparison.CMClassFieldTheory Filter
 open AutomorphicRepresentationsGL (FiniteAdeles₄ Hecke)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.QuaternionFormEigenspaces
 open QuaternionJacquetLanglands.QuaternionInnerProduct
@@ -786,7 +778,6 @@ section
 open scoped NumberField Topology Classical
 open NumberField Matrix AutomorphyLiftingStatement UnitaryTraceComparison.CMClassFieldTheory Filter
 open AutomorphicRepresentationsGL (FiniteAdeles₄ Hecke)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.QuaternionFormEigenspaces
 open QuaternionJacquetLanglands.QuaternionInnerProduct
@@ -867,7 +858,6 @@ section
 open scoped NumberField TensorProduct Classical
 open NumberField Matrix AutomorphyLiftingStatement DefiniteUnitaryGroup WeilDeligneTheory.F WeilDeligneTheory.A UnitaryTraceComparison.CMClassFieldTheory
 open AutomorphicRepresentationsGL (FiniteAdeles₄)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.IdelicHilbertNinety
 variable {F L : Type} [Field F] [NumberField F] [IsTotallyReal F] [Field L] [NumberField L] [IsCMField L] [Algebra F L]
@@ -980,7 +970,6 @@ open scoped NumberField TensorProduct Classical
 open NumberField Matrix AutomorphyLiftingStatement DefiniteUnitaryGroup WeilDeligneTheory.F WeilDeligneTheory.A UnitaryTraceComparison.CMClassFieldTheory Filter
 open AutomorphicRepresentationsGL (FiniteAdeles₄ ev)
 open AdelicSymplecticBasics (Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.IdelicHilbertNinety
 variable {F L : Type} [Field F] [NumberField F] [IsTotallyReal F] [Field L] [NumberField L] [IsCMField L] [Algebra F L]
@@ -1091,7 +1080,6 @@ open scoped NumberField TensorProduct Classical
 open NumberField Matrix AutomorphyLiftingStatement DefiniteUnitaryGroup WeilDeligneTheory.F WeilDeligneTheory.A UnitaryTraceComparison.CMClassFieldTheory Filter
 open AutomorphicRepresentationsGL (FiniteAdeles₄ ev)
 open AdelicSymplecticBasics (Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.IdelicHilbertNinety
 variable {F L : Type} [Field F] [NumberField F] [IsTotallyReal F] [Field L] [NumberField L] [IsCMField L] [Algebra F L]
@@ -1191,7 +1179,6 @@ open scoped NumberField Classical Topology
 open NumberField IsDedekindDomain
 open AutomorphyLiftingStatement WeilDeligneTheory.F WeilDeligneTheory.A UnitaryTraceComparison.CMClassFieldTheory DefiniteUnitaryGroup
 open AutomorphicRepresentationsGL (FiniteAdeles₄ Hecke)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.CMQuadraticNormCharacter
 variable {F L : CharactersWithLocalConditions.Fld} [NumberField F] [IsTotallyReal F] [NumberField L] [IsCMField L] [Algebra F L]
@@ -1302,7 +1289,6 @@ open scoped NumberField Classical Topology
 open NumberField IsDedekindDomain
 open AutomorphyLiftingStatement WeilDeligneTheory.F WeilDeligneTheory.A UnitaryTraceComparison.CMClassFieldTheory DefiniteUnitaryGroup
 open AutomorphicRepresentationsGL (FiniteAdeles₄ Hecke)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.CMQuadraticNormCharacter
 variable {F L : CharactersWithLocalConditions.Fld} [NumberField F] [IsTotallyReal F] [NumberField L] [IsCMField L] [Algebra F L]
@@ -1413,7 +1399,6 @@ open scoped NumberField Classical Topology
 open NumberField IsDedekindDomain
 open AutomorphyLiftingStatement WeilDeligneTheory.F WeilDeligneTheory.A UnitaryTraceComparison.CMClassFieldTheory DefiniteUnitaryGroup
 open AutomorphicRepresentationsGL (FiniteAdeles₄ Hecke ev)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands
 def QuadraticCharacterUnramified : Prop := ForAllCMExtensions fun F L _ _ _ _ C Q => UnitarySimilitudeShimura.Unr L → ∃ η : Hecke F, Pos η ∧
@@ -1477,7 +1462,6 @@ open scoped NumberField TensorProduct Classical
 open NumberField Matrix AutomorphyLiftingStatement DefiniteUnitaryGroup WeilDeligneTheory.F WeilDeligneTheory.A UnitaryTraceComparison.CMClassFieldTheory Filter
 open AutomorphicRepresentationsGL (FiniteAdeles₄ ev reE)
 open AdelicSymplecticBasics (Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.IdelicHilbertNinety
 variable {F L : Type} [Field F] [NumberField F] [IsTotallyReal F] [Field L] [NumberField L] [IsCMField L] [Algebra F L]
@@ -1639,7 +1623,6 @@ open scoped NumberField TensorProduct Classical
 open NumberField Matrix AutomorphyLiftingStatement DefiniteUnitaryGroup WeilDeligneTheory.F WeilDeligneTheory.A UnitaryTraceComparison.CMClassFieldTheory Filter
 open AutomorphicRepresentationsGL (FiniteAdeles₄ ev reE)
 open AdelicSymplecticBasics (Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.IdelicHilbertNinety
 variable {F L : Type} [Field F] [NumberField F] [IsTotallyReal F] [Field L] [NumberField L] [IsCMField L] [Algebra F L]
@@ -1696,7 +1679,6 @@ open scoped NumberField TensorProduct Classical
 open NumberField Matrix AutomorphyLiftingStatement DefiniteUnitaryGroup WeilDeligneTheory.F WeilDeligneTheory.A UnitaryTraceComparison.CMClassFieldTheory Filter
 open AutomorphicRepresentationsGL (FiniteAdeles₄ ev reE)
 open AdelicSymplecticBasics (Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.IdelicHilbertNinety
 variable {F L : Type} [Field F] [NumberField F] [IsTotallyReal F] [Field L] [NumberField L] [IsCMField L] [Algebra F L]
@@ -1785,7 +1767,6 @@ open scoped NumberField TensorProduct Classical Topology
 open IsDedekindDomain NumberField Matrix AutomorphyLiftingStatement DefiniteUnitaryGroup WeilDeligneTheory.F WeilDeligneTheory.A UnitaryTraceComparison.CMClassFieldTheory Filter WithZero
 open AutomorphicRepresentationsGL (FiniteAdeles₄ ev reE)
 open AdelicSymplecticBasics (Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.IdelicHilbertNinety
 theorem nbT {K : Type} [Field K] [NumberField K] {s : Set (FiniteAdeles₄ K)ˣ} (hs : s ∈ 𝓝 1) :
@@ -1833,7 +1814,6 @@ open scoped NumberField TensorProduct Classical Topology
 open IsDedekindDomain NumberField Matrix AutomorphyLiftingStatement DefiniteUnitaryGroup WeilDeligneTheory.F WeilDeligneTheory.A UnitaryTraceComparison.CMClassFieldTheory Filter WithZero
 open AutomorphicRepresentationsGL (FiniteAdeles₄ ev reE)
 open AdelicSymplecticBasics (Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.IdelicHilbertNinety
 variable {F L : Type} [Field F] [NumberField F] [IsTotallyReal F] [Field L] [NumberField L] [IsCMField L] [Algebra F L]

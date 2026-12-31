@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.Operators.TameConstantTerm.AdaptedBasis
 import ArtinConjecture.AllFields.EveryField.Operators.TameConstantTerm.TameWildProduct
 import ArtinConjecture.AllFields.EveryField.Operators.TameConstantTerm.ApartmentValue
-set_option linter.unusedSectionVars false
 set_option synthInstance.maxSize 2000
 noncomputable section
 open scoped Classical

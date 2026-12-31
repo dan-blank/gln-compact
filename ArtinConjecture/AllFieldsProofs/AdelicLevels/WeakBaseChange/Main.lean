@@ -5,7 +5,6 @@ import ArtinConjecture.GaloisFields.GaloisRepresentations.BoundedParameters.Elli
 import ArtinConjecture.GaloisFields.Assembly.MainTheorems.SatakeReciprocity
 import ArtinConjecture.GaloisFields.Assembly.MainTheorems.LocalComponentExistence
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open NumberField DworkFamily.St Polynomial Filter
 open LocalCorrespondence (lf)

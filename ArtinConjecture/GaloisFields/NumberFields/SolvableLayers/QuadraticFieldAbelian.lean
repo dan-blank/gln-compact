@@ -5,7 +5,6 @@ set_option autoImplicit false
 open NumberField IsDedekindDomain
 open ArtinGalois.Data DworkFamily.St
 noncomputable section
-set_option linter.style.haveILetI false
 namespace ArtinGaloisProofs.SolvableLayerTower
 open ArtinGaloisProofs.DataTransportSubfield
 

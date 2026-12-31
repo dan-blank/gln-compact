@@ -6,8 +6,6 @@ import Functoriality.SmallRank.RealGroups.GodementSections.IwasawaIntegral
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ENNReal NNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.SchwartzFiniteDifferences₂
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr SymplecticTransfer ArchimedeanWhittakerTheory.GodementSections ArchimedeanWhittakerTheory.Jac
@@ -140,8 +138,6 @@ end
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.SchwartzFiniteDifferences
 open AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification AutomorphicRepresentationsGL.Loc LocalHarmonicAnalysis.Lr SymplecticTransfer ArchimedeanWhittakerTheory.GodementSections
@@ -227,8 +223,6 @@ end
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped Classical Matrix.Norms.Operator
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.SchwartzFiniteDifferences
 open AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification AutomorphicRepresentationsGL.Loc LocalHarmonicAnalysis.Lr SymplecticTransfer ArchimedeanWhittakerTheory.GodementSections
@@ -355,8 +349,6 @@ end
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.SchwartzFiniteDifferences
 open AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification AutomorphicRepresentationsGL.Loc LocalHarmonicAnalysis.Lr SymplecticTransfer ArchimedeanWhittakerTheory.GodementSections
@@ -443,8 +435,6 @@ end
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.SchwartzFiniteDifferences
 open AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification AutomorphicRepresentationsGL.Loc LocalHarmonicAnalysis.Lr SymplecticTransfer ArchimedeanWhittakerTheory.GodementSections
@@ -563,8 +553,6 @@ end
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped Classical ENNReal NNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.GaugeTorusIntegral
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr SymplecticTransfer ArchimedeanWhittakerTheory.GodementSections ArchimedeanWhittakerTheory.Jac
@@ -668,8 +656,6 @@ end
 end
 section
 open Matrix MeasureTheory Set
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.GodementGaugeCalculus
 open ArchimedeanWhittakerTheory.GodementSections LocalHarmonicAnalysis.Lr ArchimedeanWhittakerTheory.Jac
@@ -798,8 +784,6 @@ end
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ENNReal NNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.SchwartzFiniteDifferences₂
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr SymplecticTransfer ArchimedeanWhittakerTheory.GodementSections ArchimedeanWhittakerTheory.Jac
@@ -959,8 +943,6 @@ end
 section
 open Matrix MeasureTheory Set
 open scoped ENNReal NNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.GodementGaugeCalculus
 open ArchimedeanWhittakerTheory.GodementSections LocalHarmonicAnalysis.Lr
@@ -1027,8 +1009,6 @@ end
 end
 section
 open Matrix MeasureTheory Set
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.GodementGaugeCalculus
 open ArchimedeanWhittakerTheory.GodementSections LocalHarmonicAnalysis.Lr
@@ -1119,8 +1099,6 @@ end
 end
 section
 open Matrix MeasureTheory Set
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.GodementGaugeCalculus
 open ArchimedeanWhittakerTheory.GodementSections LocalHarmonicAnalysis.Lr
@@ -1200,8 +1178,6 @@ end
 end
 section
 open Matrix MeasureTheory Set
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.GodementGaugeCalculus
 open ArchimedeanWhittakerTheory.GodementSections LocalHarmonicAnalysis.Lr

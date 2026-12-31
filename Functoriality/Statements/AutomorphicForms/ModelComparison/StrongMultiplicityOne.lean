@@ -3,7 +3,6 @@ import Functoriality.SmallRank.PadicGroups.JacquetExponents.PolynomialRoots
 import Functoriality.SmallRank.LFunctions.RankinSelberg.Main
 open NumberField IsDedekindDomain Matrix Complex Filter
 open scoped Classical
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AutomorphicRepComparison

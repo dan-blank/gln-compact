@@ -2,7 +2,6 @@ import Results.Clauses.Motives.Correspondences.CohomologicalSteps
 import Functoriality.SmallRank.EtaleCohomology.Lefschetz.FiniteSchemes
 import Functoriality.SmallRank.EtaleCohomology.ProperBaseChange.ConstantSheafRestriction
 
-set_option autoImplicit false
 
 noncomputable section
 

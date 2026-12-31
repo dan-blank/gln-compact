@@ -2,7 +2,6 @@ import Results.Clauses.AutomorphicForms.Eigenforms.Defs
 import Functoriality.Statements.Statements.LanglandsQuotients.Statement
 import Functoriality.SmallRank.AutomorphicForms.Temperedness.CommutingEndomorphismGrowth
 
-set_option autoImplicit false
 
 open NumberField Matrix MeasureTheory
 

@@ -4,7 +4,6 @@ import GaussianModel.Ramanujan.Cycles.Pushforward.RestrictScalars
 import GaussianModel.Ramanujan.Variety.GradedModule.ClosedSubscheme
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArthurParameters.Word
 open RamanujanBound Variety Cut Function CategoryTheory

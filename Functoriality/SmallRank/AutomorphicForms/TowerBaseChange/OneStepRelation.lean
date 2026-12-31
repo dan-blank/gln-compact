@@ -2,7 +2,6 @@ import Functoriality.SmallRank.AutomorphicForms.TensorProduct.LocalFactorsOnClas
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicTensorProduct
 open BaseChangeAndInduction WeilDeligneTheory
@@ -70,7 +69,6 @@ end
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicTensorProduct
 open BaseChangeAndInduction WeilDeligneTheory

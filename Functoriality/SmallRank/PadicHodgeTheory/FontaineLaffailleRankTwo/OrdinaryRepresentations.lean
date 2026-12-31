@@ -461,7 +461,6 @@ end
 end
 section
 open Matrix PadicHodge IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement TameTaylorWilesSystems
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace TotallyRealModularity.FontaineLaffaille.o
 variable {p : ℕ} [Fact p.Prime] {E : PadicCoeffField p}
@@ -613,8 +612,6 @@ end
 end
 section
 open Matrix PadicHodge IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement TameTaylorWilesSystems
-set_option linter.unusedSimpArgs false
-set_option linter.unnecessarySeqFocus false
 noncomputable section
 namespace TotallyRealModularity.FontaineLaffaille.o
 variable {p : ℕ} [Fact p.Prime] {E : PadicCoeffField p}
@@ -718,8 +715,6 @@ end
 end
 section
 open Matrix PadicHodge IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement TameTaylorWilesSystems Filter Topology
-set_option linter.unusedSimpArgs false
-set_option linter.unnecessarySeqFocus false
 noncomputable section
 namespace TotallyRealModularity.FontaineLaffaille.o
 variable {p : ℕ} [Fact p.Prime] {E : PadicCoeffField p}
@@ -895,8 +890,6 @@ end
 end
 section
 open Matrix PadicHodge IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement TameTaylorWilesSystems Filter Topology
-set_option linter.unusedSimpArgs false
-set_option linter.unnecessarySeqFocus false
 noncomputable section
 namespace TotallyRealModularity.FontaineLaffaille.o
 variable {p : ℕ} [Fact p.Prime] {E : PadicCoeffField p}
@@ -1037,8 +1030,6 @@ end
 end
 section
 open Matrix PadicHodge IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement TameTaylorWilesSystems Filter Topology
-set_option linter.unusedSimpArgs false
-set_option linter.unnecessarySeqFocus false
 noncomputable section
 namespace TotallyRealModularity.FontaineLaffaille.o
 variable {p : ℕ} [Fact p.Prime] {E : PadicCoeffField p}
@@ -1211,8 +1202,6 @@ end
 end
 section
 open Matrix PadicHodge IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement TameTaylorWilesSystems Filter Topology
-set_option linter.unusedSimpArgs false
-set_option linter.unnecessarySeqFocus false
 noncomputable section
 namespace TotallyRealModularity.FontaineLaffaille.o
 variable {p : ℕ} [Fact p.Prime] {E : PadicCoeffField p}

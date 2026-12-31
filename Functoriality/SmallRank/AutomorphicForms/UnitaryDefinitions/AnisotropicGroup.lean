@@ -9,8 +9,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula TR
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula
 def AnisotropicFrameExistence : Prop := LocalInputs₃ → ForallCMFields fun E _ _ _ => UnitaryLift.Unr E → 2 ≤ Fintype.card (AutomorphicRepresentationsGL.CP E) → ∀ b, Even b → 0 < b →

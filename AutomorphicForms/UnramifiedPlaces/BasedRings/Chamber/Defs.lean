@@ -1,5 +1,4 @@
 import Mathlib
-set_option autoImplicit false
 open Classical
 noncomputable section
 namespace UnramifiedPlaces.ChamberAlternants

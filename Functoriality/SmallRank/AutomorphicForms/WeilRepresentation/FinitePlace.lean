@@ -4,7 +4,6 @@ import Functoriality.SmallRank.AutomorphicForms.WeilRepresentation.HeisenbergAct
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
 open scoped ENNReal
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SymplecticTransfer.GlobalWeilRepresentation
 open AdelicSymplecticBasics

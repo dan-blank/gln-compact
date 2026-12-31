@@ -7,8 +7,6 @@ open scoped Classical
 open NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open ArithmeticGroupCohomology (Level GLa localToAdelicGL localComponentGL prodGL dbl)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryCusps
 namespace IwahoriCosetOperators
@@ -87,8 +85,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (Level GLa localToAdelicGL localComponentGL prodGL dbl)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryCusps
 namespace IwahoriCosetOperators
@@ -170,8 +166,6 @@ open scoped Classical
 open NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open ArithmeticGroupCohomology (Level dbl)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryCusps
 namespace IwahoriCosetOperators
@@ -226,8 +220,6 @@ section
 open scoped Classical
 open NumberField
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryCusps
 namespace IwahoriCosetOperators
@@ -290,8 +282,6 @@ section
 open scoped Classical
 open NumberField
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryCusps
 namespace IwahoriCosetOperators
@@ -337,8 +327,6 @@ section
 open scoped Classical
 open NumberField
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryCusps
 namespace IwahoriCosetOperators
@@ -405,8 +393,6 @@ section
 open scoped Classical
 open NumberField
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryCusps
 namespace IwahoriCosetOperators
@@ -479,8 +465,6 @@ section
 open scoped Classical
 open NumberField
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryCusps
 namespace IwahoriCosetOperators
@@ -560,7 +544,6 @@ section
 open scoped Classical
 open NumberField
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryCusps.Face
 theorem locCos : LocCos := by

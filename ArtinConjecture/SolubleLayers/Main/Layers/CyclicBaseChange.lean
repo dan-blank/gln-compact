@@ -6,7 +6,6 @@ namespace ArtinSoluble.Main.Wide
 open ArtinGalois.Aut ArtinGalois.Pair ArtinGalois.Par ArtinGalois.LocalGlobalCompatibilityInputs ArtinGalois.E ArtinGalois.BaseChangeIntermediate ArtinGalois.ConverseMainTheoremsReduction
 variable {F K : Type} [Field F] [NumberField F] [Field K] [NumberField K] [Algebra F K]
 
-set_option autoImplicit false
 
 theorem cyc_of (I : In) {𝒜} (U : CyclicBaseChange.C.Wide.ClosedUnderCyclicExtension 𝒜) (o : CyclicBaseChange.C.ArthurClozelTotallyComplex 𝒜) (ha : ∀ (k : CharactersWithLocalConditions.Fld) [NumberField k], k ≃+* F → 𝒜 k) :
     Step F ∧ ∀ σ : RamanujanSelberg.Form F, Sph σ.φ → HasTowerBaseChanges σ := by

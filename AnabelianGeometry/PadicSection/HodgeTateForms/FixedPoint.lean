@@ -4,7 +4,6 @@ import AnabelianGeometry.PadicSection.HodgeTateForms.Kummer
 import AnabelianGeometry.PadicSection.HodgeTateForms.KummerToArtinSchreier
 import AnabelianGeometry.PadicSection.HodgeTateForms.ArtinSchreier
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.PadicSection.Forms

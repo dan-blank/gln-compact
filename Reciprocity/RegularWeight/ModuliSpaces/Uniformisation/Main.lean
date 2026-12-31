@@ -30,7 +30,6 @@ import Reciprocity.RegularWeight.ModuliSpaces.AutomorphyFactor.CocycleData
 import Reciprocity.RegularWeight.Adeles.UnitaryGroup.TraceDual
 import Reciprocity.RegularWeight.ModuliSpaces.Correspondences.ComplexPoints
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open NumberField Matrix CategoryTheory AlgebraicGeometry Complex
@@ -140,7 +139,6 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open NumberField Matrix
@@ -158,7 +156,6 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open NumberField Matrix CategoryTheory AlgebraicGeometry Complex
@@ -174,7 +171,6 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 section
@@ -422,7 +418,6 @@ end
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 section
@@ -639,7 +634,6 @@ end
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 section
@@ -888,7 +882,6 @@ end
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 section
@@ -1111,7 +1104,6 @@ end
 
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 section
@@ -1354,7 +1346,6 @@ end
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open NumberField Matrix CategoryTheory AlgebraicGeometry Topology
@@ -1442,7 +1433,6 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 set_option backward.isDefEq.respectTransparency.types false
@@ -1528,7 +1518,6 @@ end IwahoriModel.UnIff
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open NumberField Matrix Complex Module
@@ -1570,7 +1559,6 @@ end IwahoriModel.UnIff
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open NumberField Matrix Complex Module
@@ -1668,7 +1656,6 @@ end IwahoriModel.UnIff
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open NumberField Matrix Complex Module
@@ -1712,7 +1699,6 @@ end IwahoriModel.UnIff
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open NumberField Matrix Complex Module
@@ -1782,7 +1768,6 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open NumberField Matrix CategoryTheory AlgebraicGeometry
@@ -1862,7 +1847,6 @@ end IwahoriModel.UnitaryUniformisation
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open NumberField Matrix CategoryTheory AlgebraicGeometry

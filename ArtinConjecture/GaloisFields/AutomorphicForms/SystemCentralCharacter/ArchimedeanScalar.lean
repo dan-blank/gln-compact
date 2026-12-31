@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.AutomorphicForms.SystemCentralCharacter.AdelicConjugation
 import ArtinConjecture.GaloisFields.RealGroups.OrbitDecay.Hilbert90
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open NumberField IsDedekindDomain Filter Matrix MeasureTheory
 open scoped Classical ComplexConjugate
 noncomputable section

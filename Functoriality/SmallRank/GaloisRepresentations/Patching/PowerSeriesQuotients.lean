@@ -642,7 +642,6 @@ section
 
 open scoped Pointwise
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing
-set_option linter.unusedSectionVars false
 
 namespace PolarisedDeformation.th3
 variable {l : ℕ} [Fact l.Prime] {a : ℕ}
@@ -718,7 +717,6 @@ section
 
 open scoped Pointwise
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing
-set_option linter.unusedSectionVars false
 
 namespace PolarisedDeformation.th3
 variable {l : ℕ} [Fact l.Prime] {a : ℕ}
@@ -786,7 +784,6 @@ end
 section
 
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing
-set_option linter.unusedSectionVars false
 
 namespace PolarisedDeformation.th3
 variable {l : ℕ} [Fact l.Prime] {a : ℕ} {E : Cf l}
@@ -861,7 +858,6 @@ end
 section
 
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing
-set_option linter.unusedSectionVars false
 
 namespace PolarisedDeformation.th3
 variable {l : ℕ} [Fact l.Prime] {a : ℕ} {E : Cf l}
@@ -942,7 +938,6 @@ end
 section
 
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing
-set_option linter.unusedSectionVars false
 
 namespace PolarisedDeformation.th3
 variable {l : ℕ} [Fact l.Prime] {a : ℕ} {E : Cf l}
@@ -1025,7 +1020,6 @@ end
 section
 
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing
-set_option linter.unusedSectionVars false
 
 namespace PolarisedDeformation
 open th3

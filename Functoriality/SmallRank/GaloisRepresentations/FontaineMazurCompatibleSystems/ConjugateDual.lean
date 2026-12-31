@@ -12,8 +12,6 @@ noncomputable section
 namespace DworkFamily
 open PolarisedDeformation
 namespace PolarisedTypeConjugation
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 section rep
 open AutomorphicRepresentationsGL.GaloisRepresentationBasics
@@ -43,8 +41,6 @@ noncomputable section
 namespace DworkFamily
 open PolarisedDeformation
 namespace PolarisedTypeConjugation
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 variable {P : Ideal Zb} {p : ℕ}
 
@@ -88,8 +84,6 @@ noncomputable section
 namespace DworkFamily
 open PolarisedDeformation
 namespace PolarisedTypeConjugation
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 variable {P : Ideal Zb} {p : ℕ} {k : Fld} [NumberField k]
 
@@ -152,8 +146,6 @@ noncomputable section
 namespace DworkFamily
 open PolarisedDeformation
 namespace PolarisedTypeConjugation
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 variable {n : ℕ}
 
@@ -204,8 +196,6 @@ noncomputable section
 namespace DworkFamily
 open PolarisedDeformation
 namespace PolarisedTypeConjugation
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 def rho (γ : Qb) (x : G) : Qb := γ / x γ
 
@@ -276,8 +266,6 @@ noncomputable section
 namespace DworkFamily
 open PolarisedDeformation
 namespace PolarisedTypeConjugation
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 variable {N n u l : ℕ} [Fact l.Prime] {j : Qb →+* Ql l} {J : Jac l j} {P : Ideal Zb} {L : Fld}
 
@@ -318,8 +306,6 @@ noncomputable section
 namespace DworkFamily
 open PolarisedDeformation
 namespace PolarisedTypeConjugation
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 variable {N n u l p : ℕ} [Fact l.Prime] {P : Ideal Zb} {L : Fld}
 

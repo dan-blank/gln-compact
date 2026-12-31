@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.AutomorphicForms.UnitaryGroups.IntegralForms
 import Functoriality.SmallRank.Assembly.TensorProduct.CoreHypotheses
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open scoped Matrix Classical
 open NumberField
 open AdelicSymplecticBasics (Pl Fv)

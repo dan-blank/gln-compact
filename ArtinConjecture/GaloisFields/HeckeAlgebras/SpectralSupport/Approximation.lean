@@ -1,7 +1,5 @@
 import ArtinConjecture.GaloisFields.HeckeAlgebras.SpectralSupport.NullVectors
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open NumberField MeasureTheory
 open scoped Classical
 noncomputable section

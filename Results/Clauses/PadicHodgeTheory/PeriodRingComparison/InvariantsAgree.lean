@@ -2,7 +2,6 @@ import Results.Clauses.PadicHodgeTheory.PeriodRingComparison.Statement
 import Results.Clauses.PadicHodgeTheory.PeriodRings.Steps
 import Reciprocity.FontaineMazur.Local.Parameters.AtEll.Operators
 
-set_option autoImplicit false
 
 noncomputable section
 

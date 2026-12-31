@@ -3,7 +3,6 @@ import Results.Clauses.AutomorphicForms.NewformSatoTate.ArtinLaw
 import AutomorphicForms.GeneralLinear.NumberFields.Statements.Complements.Theorem
 import GaussianModel.RankTwo.CombinedTheorems
 
-set_option autoImplicit false
 
 namespace MainClauses.ArithmeticGeometry.Law
 

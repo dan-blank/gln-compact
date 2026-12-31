@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.Statements.TensorProductLifting.Defs
 import Functoriality.SmallRank.Assembly.GaloisComparison.AdequacyIrreducibility
 import Functoriality.SmallRank.GaloisRepresentations.AutomorphyLifting.Descent
-section
 
 namespace TensorProductLifting
 open Matrix ResidualImage
@@ -38,8 +37,6 @@ theorem perfect_le {A B : Type} [Group A] [Group B] (Γ : Subgroup (A × B)) (N 
 variable {k : Type} [Field k] {m : ℕ}
 
 end TensorProductLifting
-end
-section
 
 namespace TensorProductLifting
 open Matrix ResidualImage
@@ -237,8 +234,6 @@ theorem cp_specialUnitary_antidiagonal (S : Setting ℓ f m k) (hm : Odd m) {g z
   simpa [mul_assoc, H0] using this
 end
 end TensorProductLifting
-end
-section
 
 namespace TensorProductLifting
 open Matrix CharactersWithLocalConditions AutomorphyLiftingStatement
@@ -361,4 +356,3 @@ theorem third_of {m l : ℕ} [Fact l.Prime] (H : Subgroup (GL (Fin m) (kl l))) [
 
 end TensorProductLifting
 
-end

@@ -10,7 +10,6 @@ open CharactersWithLocalConditions (Fld G Gal Qb Zb Ine Dec GalOver)
 open AutomorphyLiftingStatement (Ql Ol)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace FramedDeformation.ReSt
 def InertiaClosure (L : Fld) [NumberField L] (W : Finset (Pl L)) : Subgroup G :=

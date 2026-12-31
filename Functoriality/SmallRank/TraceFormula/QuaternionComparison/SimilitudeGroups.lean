@@ -13,7 +13,6 @@ open QuaternionJacquetLanglands (FiniteAdelicGL2)
 open AutomorphicRepresentationsGL (FiniteAdeles₄)
 open UnitarySimilitudeShimura (RationalFiniteAdeles IsArch Inf Opp SplitE Far Over ClosureValuationRing GLw KOs)
 open HilbertGaloisRepresentation.A (CMQuaternionData)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 variable (d : CMQuaternionData)
@@ -133,7 +132,6 @@ open AutomorphicRepresentationsGL (FiniteAdeles₄)
 open QuaternionJacquetLanglands (FiniteAdelicGL2)
 open UnitarySimilitudeShimura (GLw RationalFiniteAdeles)
 open HilbertGaloisRepresentation.A (CMQuaternionData)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 namespace Cg
@@ -379,7 +377,6 @@ open AutomorphicRepresentationsGL (FiniteAdeles₄)
 open QuaternionJacquetLanglands (FiniteAdelicGL2)
 open UnitarySimilitudeShimura (GLw RationalFiniteAdeles)
 open HilbertGaloisRepresentation.A (CMQuaternionData)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 namespace Cg
@@ -620,7 +617,6 @@ open AutomorphicRepresentationsGL (FiniteAdeles₄)
 open QuaternionJacquetLanglands (FiniteAdelicGL2)
 open UnitarySimilitudeShimura (GLw RationalFiniteAdeles)
 open HilbertGaloisRepresentation.A (CMQuaternionData)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 namespace Cg
@@ -793,7 +789,6 @@ open QuaternionJacquetLanglands (FiniteAdelicGL2)
 open AutomorphicRepresentationsGL (FiniteAdeles₄)
 open UnitarySimilitudeShimura (RationalFiniteAdeles IsArch Inf Opp SplitE Far Over ClosureValuationRing GLw KOs)
 open HilbertGaloisRepresentation.A (CMQuaternionData)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 section
@@ -874,7 +869,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation.PairConjugacyRelation
 section
@@ -1032,7 +1026,6 @@ open scoped NumberField TensorProduct Matrix Classical ComplexOrder
 open NumberField IsDedekindDomain Polynomial CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Matrix
 open UnitarySimilitudeShimura (RationalFiniteAdeles IsArch Inf Opp SplitE Over ClosureValuationRing GLw KOs)
 open HilbertGaloisRepresentation.A (CMQuaternionData)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 namespace HermitianFormLemmas
@@ -1203,7 +1196,6 @@ open scoped NumberField TensorProduct Matrix Classical ComplexOrder
 open NumberField IsDedekindDomain Polynomial CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Matrix
 open UnitarySimilitudeShimura (RationalFiniteAdeles IsArch Inf Opp SplitE Over ClosureValuationRing GLw KOs)
 open HilbertGaloisRepresentation.A (CMQuaternionData)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 namespace HermitianFormLemmas
@@ -1311,7 +1303,6 @@ end
 section
 open scoped NumberField Classical Topology
 open NumberField IsDedekindDomain AutomorphyLiftingStatement DefiniteUnitaryGroup
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation.PairConjugacyRelation
 section
@@ -1448,7 +1439,6 @@ open QuaternionJacquetLanglands (FiniteAdelicGL2)
 open AutomorphicRepresentationsGL (FiniteAdeles₄)
 open UnitarySimilitudeShimura (RationalFiniteAdeles IsArch Inf Opp SplitE Far Over ClosureValuationRing GLw KOs)
 open HilbertGaloisRepresentation.A (CMQuaternionData)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation.PairConjugacyRelation
 variable {d : CMQuaternionData} {s : Pl d.K} (A : InvolutiveAlgebraData d s)
@@ -1572,7 +1562,6 @@ open QuaternionJacquetLanglands (FiniteAdelicGL2)
 open AutomorphicRepresentationsGL (FiniteAdeles₄)
 open UnitarySimilitudeShimura (RationalFiniteAdeles IsArch Inf Opp SplitE Far Over ClosureValuationRing GLw KOs)
 open HilbertGaloisRepresentation.A (CMQuaternionData)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation.PairConjugacyRelation
 variable {d : CMQuaternionData} {s : Pl d.K} (A : InvolutiveAlgebraData d s)
@@ -1699,7 +1688,6 @@ open QuaternionJacquetLanglands (FiniteAdelicGL2)
 open AutomorphicRepresentationsGL (FiniteAdeles₄)
 open UnitarySimilitudeShimura (RationalFiniteAdeles SplitE)
 open HilbertGaloisRepresentation.A (CMQuaternionData)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation.TwoByTwoMatrixLemmas
 section mat

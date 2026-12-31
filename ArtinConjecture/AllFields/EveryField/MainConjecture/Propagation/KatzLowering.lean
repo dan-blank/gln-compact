@@ -4,7 +4,6 @@ import ArtinConjecture.AllFields.EveryField.MainConjecture.Propagation.KatzBound
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.Kunneth.RowFaceData
 import ArtinConjecture.AllFields.Complexes.ZetaOperator.FrameConstruction.CommutingMaps
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped Classical
 namespace ArtinAllFields.EF.MC.MainConjecturePropagation.KatzOperator
 open CategoryTheory IsLocalRing Sh _root_.ArtinAllFields.Cx

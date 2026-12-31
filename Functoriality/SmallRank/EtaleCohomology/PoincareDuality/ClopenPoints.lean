@@ -967,7 +967,6 @@ theorem existsUnique_isTr_of_isPush {P : D Λ Y} {φ : DerivedArrowOver c 0 (don
 end EtaleCohomologyTheory
 end
 end
-section
 namespace EtaleCohomologyTheory
 alias eta_nat := tr_eta_nat
 alias viaEta_id_iff := tr_viaEta_id_iff
@@ -978,7 +977,6 @@ alias isTr_iff := isTr_iff_viaEta_eq_id
 alias act_inj_of_degree := injective_cart_act_of_fiber_card
 alias exists_isTr' := existsUnique_isTr_of_isPush
 end EtaleCohomologyTheory
-end
 section
 open CategoryTheory Limits AlgebraicGeometry Opposite
 noncomputable section

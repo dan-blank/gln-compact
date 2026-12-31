@@ -10,7 +10,6 @@ open IsDedekindDomain
 open TameTaylorWilesSystems (Fv Gv IwahoriSubgroup₃ Kx Mon diagonalPowerOnSet uniformiserDiagonal₂ firstS)
 open NormFunctor (GQ MaximalCompactAtQ IwQ IwahoriPowerSubgroupPi fixedVectors₂ hkG ratioNormSpan piQ permElementPi diamondElementPi WQ)
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace IwahoriTraceMonomialOperators
@@ -105,8 +104,6 @@ open IsDedekindDomain
 open TameTaylorWilesSystems (Fv Gv IwahoriSubgroup₃ Kx Mon diagonalPowerOnSet uniformiserDiagonal₂ firstS)
 open NormFunctor (GQ MaximalCompactAtQ IwQ IwahoriPowerSubgroupPi fixedVectors₂ hkG ratioNormSpan piQ permElementPi diamondElementPi WQ)
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace IwahoriTraceDiamondNorm
@@ -289,7 +286,6 @@ open IsDedekindDomain
 open TameTaylorWilesSystems (Fv Gv IwahoriSubgroup₃ Kx Mon diagonalPowerOnSet uniformiserDiagonal₂ firstS)
 open NormFunctor (GQ MaximalCompactAtQ IwQ IwahoriPowerSubgroupPi fixedVectors₂ hkG ratioNormSpan piQ permElementPi diamondElementPi WQ)
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace LocalTraceIdentityProof
@@ -325,8 +321,6 @@ open ArithmeticGroupCohomology (GLa GLq)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel MaximalCompactAtQ IwahoriPowerSubgroupPi GQ HyperspecialFactorData)
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace ConjugatePlaceLevelTrace
@@ -428,8 +422,6 @@ open ArithmeticGroupCohomology (GLa GLq localToAdelicGL localComponentGL)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel MaximalCompactAtQ IwahoriPowerSubgroupPi GQ HyperspecialFactorData)
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace LocalComponentDiagonalElements
@@ -532,8 +524,6 @@ open ArithmeticGroupCohomology (GLa GLq localToAdelicGL localComponentGL)
 open NormFunctor (LvJ MaximalCompactAtQ IwahoriPowerSubgroupPi GQ HyperspecialFactorData piQ)
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace ConjugatePlaceLevelQuotient
@@ -592,8 +582,6 @@ open ArithmeticGroupCohomology (GLa GLq localToAdelicGL localComponentGL)
 open NormFunctor (LvJ MaximalCompactAtQ IwahoriPowerSubgroupPi GQ HyperspecialFactorData piQ)
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace ConjugatePlaceHeckeSum

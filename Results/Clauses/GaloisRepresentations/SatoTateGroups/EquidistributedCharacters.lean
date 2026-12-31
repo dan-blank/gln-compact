@@ -2,7 +2,6 @@ import Results.Clauses.GaloisRepresentations.SatoTateGroups.Steps
 import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.LanglandsGroupUniqueness.FirstPart
 import Reciprocity.FontaineMazur.SatoTate.Mean
 
-set_option autoImplicit false
 
 noncomputable section
 

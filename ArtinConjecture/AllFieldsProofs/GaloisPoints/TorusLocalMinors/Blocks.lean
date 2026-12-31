@@ -2,7 +2,6 @@ import Mathlib
 import ArtinConjecture.AllFields.GaloisPoints.GroupIdentities
 noncomputable section
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 namespace ArtinAllFieldsProofs.YTorus2
 open ArtinAllFields.Gal Matrix
 variable {n : ℕ} {K : Type} [CommRing K] (t : Fin (n + 1) → K)

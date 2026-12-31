@@ -967,7 +967,6 @@ end main
 end AnnulusLeadingTermNorm
 end PhiModuleTheory.C
 end
-section
 
 namespace PhiModuleTheory.C
 open AnnulusCarryBound AnnulusLeadingTermNorm
@@ -1147,7 +1146,6 @@ theorem tLine (h1 : T.AnnulusIndexTheory p F) (h2 : T.AnnulusArtinSchreier p F) 
     rw [e, ← mul_sub, hz, ← hw, mul_comm y, Units.mul_inv_cancel_left]
 
 end PhiModuleTheory.C
-end
 section
 
 open scoped Matrix BigOperators
@@ -1236,7 +1234,6 @@ def ModificationAtXi : Prop := ∀ (al : Fl p →+* F) (A : AnnulusRings p F) j 
 end T
 end PhiModuleTheory.C
 end
-section
 
 namespace PhiModuleTheory.C
 namespace AnnulusPeriodRelation
@@ -1350,4 +1347,3 @@ theorem isKappaValue_teichmuller (x : Fl p) : IsKappaValue K (A.a1 (A.tm (al x))
 end rel
 end AnnulusPeriodRelation
 end PhiModuleTheory.C
-end

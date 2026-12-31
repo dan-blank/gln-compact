@@ -12,7 +12,6 @@ namespace FixedPlacesOfIterates
 
 open B HR
 
-section Roots
 
 theorem exists_embedding_map_roots_eq_complex_roots (P : Polynomial ℤ) (hP : P.Monic) : ∃ ι : Qb →+* ℂ, Function.Injective ι ∧
     (P.map (Int.castRingHom Qb)).roots.map ι = (P.map (Int.castRingHom ℂ)).roots := by
@@ -27,7 +26,6 @@ theorem exists_embedding_map_roots_eq_complex_roots (P : Polynomial ℤ) (hP : P
   congr 2
   exact RingHom.ext_int _ _
 
-end Roots
 
 end FixedPlacesOfIterates
 end G

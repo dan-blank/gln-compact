@@ -7,7 +7,6 @@ import Functoriality.SmallRank.LFunctions.EulerProducts.BochnerFactorisation
 section
 open MeasureTheory Filter Topology Complex
 open scoped ENNReal Nat
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RankinSelbergTheory.ZetaIntegralConvergence₂
 
@@ -92,7 +91,6 @@ end
 section
 open MeasureTheory Filter Topology Complex
 open scoped ENNReal Nat
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RankinSelbergTheory.ZetaIntegralConvergence₂
 
@@ -169,7 +167,6 @@ end
 section
 open MeasureTheory Filter Topology Complex Set
 open scoped ENNReal Nat
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RankinSelbergTheory.ZetaIntegralConvergence₂
 
@@ -250,7 +247,6 @@ end
 section
 open MeasureTheory Filter Topology Complex Set
 open scoped ENNReal
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RankinSelbergTheory.ZetaIntegralConvergence₂
 
@@ -287,8 +283,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ComplexOrder Matrix.Norms.Operator ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.ZetaIntegralConvergence₂
 open AutomorphicRepresentationsGL
@@ -383,8 +377,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ComplexOrder Matrix.Norms.Operator ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.ZetaIntegralConvergence₂
 open AutomorphicRepresentationsGL
@@ -444,8 +436,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ComplexOrder Matrix.Norms.Operator ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.ZetaIntegralConvergence₂
 open AutomorphicRepresentationsGL
@@ -534,8 +524,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ComplexOrder Matrix.Norms.Operator ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.ZetaIntegralConvergence₂
 open AutomorphicRepresentationsGL
@@ -648,8 +636,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ComplexOrder Matrix.Norms.Operator ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.ZetaIntegralConvergence₂
 open AutomorphicRepresentationsGL
@@ -729,8 +715,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ComplexOrder Matrix.Norms.Operator ENNReal NNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.ZetaIntegralConvergence₂
 open AutomorphicRepresentationsGL
@@ -783,8 +767,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ComplexOrder Matrix.Norms.Operator ENNReal NNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.ZetaIntegralConvergence₂
 open AutomorphicRepresentationsGL
@@ -822,8 +804,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ComplexOrder Matrix.Norms.Operator ENNReal NNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.ZetaIntegralConvergence₂
 open AutomorphicRepresentationsGL
@@ -925,8 +905,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.HeckeEigenvalueBound
 open AutomorphicRepresentationsGL RankinSelbergTheory.ZetaIntegralConvergence₂
@@ -966,8 +944,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ComplexOrder Matrix.Norms.Operator ENNReal NNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.ZetaIntegralConvergence₂
 open AutomorphicRepresentationsGL

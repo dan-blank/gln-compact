@@ -4,7 +4,6 @@ import Mathlib.LinearAlgebra.Prod
 import Mathlib.LinearAlgebra.TensorProduct.Tower
 import Mathlib.RingTheory.TensorProduct.Basic
 
-set_option autoImplicit false
 
 noncomputable section
 

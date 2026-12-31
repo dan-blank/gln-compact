@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Theta.Volume.AbelianFunctions
 import AnabelianGeometry.TeichmullerForms.Theta.TheoremOfTheCube.Field
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Theta.Volume

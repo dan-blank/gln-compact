@@ -3,7 +3,6 @@ import AnabelianGeometry.CoveringTowers.Forms.Towers
 import AnabelianGeometry.CoveringTowers.Forms.Unimodular.Main
 import AnabelianGeometry.CoveringTowers.Forms.Weil.Main
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower.Forms
 

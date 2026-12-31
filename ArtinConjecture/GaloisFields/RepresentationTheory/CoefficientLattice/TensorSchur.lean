@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.Families.InvariantForms.BurnsideSymmetricFunctions
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open Matrix
 noncomputable section
 namespace ArtinGaloisProofs.LatticeSpanEmbeddingMatrix

@@ -1,8 +1,6 @@
 import Functoriality.Statements.RealGroups.StandardModuleMaps.MultiplierMove
 open Matrix MeasureTheory Complex
 open scoped ContDiff
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace InducedModule.StandardModuleInvariants
 open SymplecticTransfer (rt)

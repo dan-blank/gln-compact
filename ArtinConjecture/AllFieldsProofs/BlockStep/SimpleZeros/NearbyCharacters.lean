@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.BlockStep.SimpleZeros.Basic
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.CharacterZeros
 open ArtinSoluble ArtinAllFields ArtinAllFields.EF.BlockStep₂ Iwasawa IsLocalRing

@@ -3,7 +3,6 @@ import Functoriality.SmallRank.HeckeAlgebras.SphericalRepresentations.SatakePara
 import Functoriality.SmallRank.AutomorphicForms.LocalComponents.AdelicTopology
 open NumberField IsDedekindDomain MeasureTheory Matrix Complex Filter Topology
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace IsobaricSumTheory.HeckeRecursionConstantTerm
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk

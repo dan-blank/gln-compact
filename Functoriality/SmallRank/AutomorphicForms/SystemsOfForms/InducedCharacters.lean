@@ -7,9 +7,6 @@ import Functoriality.SmallRank.LocalFields.WeilGroup.ChangeOfField
 section
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SolubleTowers.InducedMonomialMatrices
@@ -84,9 +81,6 @@ end
 section
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SolubleTowers.N
@@ -148,9 +142,6 @@ end
 section
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SolubleTowers.N
@@ -199,9 +190,7 @@ theorem _root_.SolubleTowers.InducedMonomialMatrices.xV0 (I : AutomorphicTensorP
 end SolubleTowers.N
 end
 end
-section
 namespace SolubleTowers.N
 theorem spanT (I : AutomorphicTensorProduct.In) (hAr : ArtinReciprocityForCharacters) (hC : StrongArtinTotallyComplex) (hX : FiniteOrderCharactersWithComponents) (gl : LocalExtensionGlobalisation) : FamilySpansTotallyComplex := InducedMonomialMatrices.spanT0 I hAr hC hX gl
 theorem xV (I : AutomorphicTensorProduct.In) (Z : AutomorphicRepresentationsGL.SupercuspidalCorrespondenceExists) (sT : FamilySpansTotallyComplex) (rS : SpanningFamilyReciprocity) : VirtualRealizationExact := InducedMonomialMatrices.xV0 I Z sT rS
 end SolubleTowers.N
-end

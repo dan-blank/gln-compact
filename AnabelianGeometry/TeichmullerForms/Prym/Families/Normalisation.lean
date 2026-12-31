@@ -2,7 +2,6 @@ import AnabelianGeometry.TeichmullerForms.Prym.Families.Atlas
 import AnabelianGeometry.TeichmullerForms.Moduli.NodalFibre
 import AnabelianGeometry.TeichmullerForms.Moduli.Nodal.Global
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Prym.Families.Normalisation

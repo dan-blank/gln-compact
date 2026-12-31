@@ -5,7 +5,6 @@ import Results.AllFields.ClassicalForms.CuspidalVectors
 import Results.Clauses.AutomorphicForms.MaassForms.Inflation
 import Results.Clauses.EtaleCohomology.Automorphy.WeilConjectures
 
-set_option autoImplicit false
 
 open NumberField IsDedekindDomain Filter Matrix
 open Matrix.GeneralLinearGroup (upperRightHom)

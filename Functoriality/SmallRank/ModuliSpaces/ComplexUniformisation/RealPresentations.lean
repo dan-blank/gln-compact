@@ -2,7 +2,6 @@ import Functoriality.SmallRank.ModuliSpaces.ComplexUniformisation.Defs
 import Functoriality.SmallRank.AbelianVarieties.ComplexUniformization.RiemannForms
 open NumberField Matrix Complex
 open scoped Real
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]

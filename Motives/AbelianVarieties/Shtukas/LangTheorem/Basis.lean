@@ -1,7 +1,6 @@
 import Motives.AbelianVarieties.Shtukas.LangTheorem.Vectors
 
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ShtukaTheory.Lang
 open Filter Function Fibre Finset Module
 

@@ -11,7 +11,6 @@ open NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace AutomorphicCohomology
@@ -41,7 +40,6 @@ section
 open NumberField
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace AutomorphicCohomology
@@ -95,7 +93,6 @@ end
 section
 open NumberField Polynomial
 open CharactersWithLocalConditions
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace CyclotomicExtensionRoots
@@ -121,7 +118,6 @@ section
 open NumberField
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace CyclotomicFrobenius
@@ -163,7 +159,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace AutomorphicCohomology
@@ -206,7 +201,6 @@ open NumberField
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open scoped Topology
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace KernelNearIdentity
@@ -245,7 +239,6 @@ section
 open NumberField
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace CharpolyCongruence

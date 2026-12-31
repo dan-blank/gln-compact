@@ -1,6 +1,5 @@
 import AnabelianGeometry.CoveringTowers.Exact.Twist.Homology
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower.Exact.Twist
 

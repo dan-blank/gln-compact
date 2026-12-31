@@ -343,8 +343,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.WeightMoveConjugation
 open PointDataEmbeddingTransport PlaceEmbeddingLimit
@@ -458,8 +456,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.ReversedExactWeights
 open PointDataEmbeddingTransport PlaceEmbeddingLimit
@@ -556,8 +552,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.SphericityFromSlopes
 open PointDataEmbeddingTransport PlaceEmbeddingLimit ReversedExactWeights
@@ -645,8 +639,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.CharpolyProductCount
 variable {K : Type} [NormedField K] {N : ℕ}
@@ -722,8 +714,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.HeckePolynomialCharpoly
 open PointDataEmbeddingTransport PlaceEmbeddingLimit ReversedExactWeights
@@ -775,8 +765,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.LogarithmicSlopeInequality
 open PointDataEmbeddingTransport PlaceEmbeddingLimit ReversedExactWeights SphericityFromSlopes
@@ -866,8 +854,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.SeparatedSenWeightsExact
 open PointDataEmbeddingTransport PlaceEmbeddingLimit ReversedExactWeights SphericityFromSlopes
@@ -945,8 +931,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.SenExactWeights
 open PointDataEmbeddingTransport PlaceEmbeddingLimit
@@ -974,7 +958,6 @@ theorem sen_d (R : ℕ → Prop) (I : SpectralInputs) (hL : PlaceSplittingProper
 end NonPolarizableAndCovers.SenExactWeights
 end
 end
-section
 namespace NonPolarizableAndCovers
 
 theorem senWeightsImplication_holds : NonPolarizableAndCovers.SenWeightsImplication := fun R I hL hLF hI hS hIG hGl hLim hM hNH hSep hE =>
@@ -985,7 +968,6 @@ theorem exactWeightsForPoints_holds : NonPolarizableAndCovers.ExactWeightsImplic
 theorem geoPol_holds : NonPolarizableAndCovers.PolarisedGeometricImplication := fun R hL hGl hT hD hX => PolarisedGeometricWeights.geo_pol R hL hGl hT hD hX
 
 end NonPolarizableAndCovers
-end
 section
 open scoped NumberField Classical Topology
 open NumberField Polynomial Filter
@@ -994,8 +976,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.SenExactWeightsVariant
 open PointDataEmbeddingTransport PlaceEmbeddingLimit ReversedExactWeights SphericityFromSlopes SeparatedSenWeightsExact

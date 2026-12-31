@@ -2,7 +2,6 @@ import Results.AllFields.Covers.Steps
 import Results.Clauses.NumberFields.ReciprocityModels.Main
 import Results.Clauses.LFunctions.RankinSelberg.RiemannHypothesis
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Matrix

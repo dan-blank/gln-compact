@@ -5,7 +5,6 @@ import GaussianModel.AllRanks.Twisted.Lang.Restriction
 namespace Grand.Twisted
 open GaussianFoundations GaussianFoundations.Galois Lin.Sub Maass Mirror Filter Topology Theta
 noncomputable section
-set_option linter.unusedSectionVars false
 
 variable {Ω : Lin} [Tensor Ω] [Complete Ω] [IsRich Ω] {G : HaarGroup} {P : Type} [MulAction G P] [Points G P] {C : Curve Ω G P} {v : C.Var}
   {ψ ψ' α : Profile G} {t t' u δ ε : ℝ} {φ χ φ' χ' : Ω.Map Unit Unit} {x : Unit → Ω.M} {E X Y : Ω.Sub Unit}

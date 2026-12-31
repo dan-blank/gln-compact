@@ -640,7 +640,6 @@ section
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UniformisedCompactification.EisensteinHermitianForm
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]
 
@@ -702,7 +701,6 @@ end
 section
 open NumberField Matrix Filter Topology Metric
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UniformisedCompactification.EisensteinHermitianForm
 
 theorem fderiv_bound {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] (f : E → ℂ) (z : E) (r M : ℝ)
@@ -768,7 +766,6 @@ section
 open NumberField Matrix Filter Topology Metric
 open scoped ComplexOrder
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UniformisedCompactification.EisensteinHermitianForm
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]
 
@@ -843,7 +840,6 @@ end
 section
 open NumberField Matrix Filter Topology ComplexConjugate
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UniformisedCompactification.EisensteinHermitianForm
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]
 
@@ -911,7 +907,6 @@ end
 section
 open NumberField Matrix Filter Topology ComplexConjugate
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UniformisedCompactification.EisensteinHermitianForm
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]
 
@@ -985,7 +980,6 @@ end
 section
 open NumberField Matrix
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UniformisedCompactification.EisensteinHermitianForm
 variable {F : Type} [Field F] [NumberField F]
 variable {ι : Type} [Fintype ι] [DecidableEq ι]
@@ -1053,7 +1047,6 @@ end
 section
 open NumberField Matrix
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UniformisedCompactification.EisensteinHermitianForm
 variable {F : Type} [Field F] [NumberField F]
 variable {ι : Type} [Fintype ι] [DecidableEq ι]
@@ -1147,7 +1140,6 @@ end
 section
 open NumberField Matrix
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UniformisedCompactification.EisensteinHermitianForm
 variable {F : Type} [Field F] [NumberField F]
 
@@ -1180,7 +1172,6 @@ section
 open NumberField Matrix Filter Topology Metric
 open scoped ComplexOrder
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UniformisedCompactification.EisensteinHermitianForm
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]
 
@@ -1213,7 +1204,6 @@ section
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UniformisedCompactification
 namespace AccretiveTermComparison
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]

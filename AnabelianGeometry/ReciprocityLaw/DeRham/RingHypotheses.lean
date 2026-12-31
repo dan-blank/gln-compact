@@ -1,7 +1,6 @@
 import AnabelianGeometry.ReciprocityLaw.DeRham.RingDual
 import Motives.AbelianVarieties.ClassicalResults.GaloisRepresentations.WeightOneSystems.Statement
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.DeRham.Corollary

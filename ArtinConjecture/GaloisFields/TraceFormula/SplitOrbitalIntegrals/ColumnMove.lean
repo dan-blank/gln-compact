@@ -8,7 +8,6 @@ open LocalCorrespondence LocalCorrespondence.LF QS
 
 variable {F k : Type} [Field F] [NumberField F] [Field k] [NumberField k] [Algebra F k]
 
-section Defs2
 def ColMoveIntSt : Prop := ∀ (G : Glob F k) (Q : QS G) (n r j : ℕ), 2 * r < n → 0 < r → r < j → j < n → n < j + r →
   ∀ (Φ : Matrix (Fin n) (Fin n) Q.x.K → ℂ) (a₁ a₂ : Matrix (Fin r) (Fin r) Q.x.K)
   (h : j - 1 + r - n + 1 + 1 = j + r - n + 1) (U : QL.Tri (j - 1 + r - n + 1) → Q.x.K)
@@ -34,7 +33,6 @@ def MixIntSt2 : Prop := SplitOrbitalIntegrable (F := F) (k := k) → SplitOrbita
           (SR Q n r j η g₁.val g₂.val (extendByColumn Q h U x.2) (firstColumn Q x.1.2.2.1.2) (firstColumn Q x.1.2.2.2.2) *
             conj (if hc : 0 < j - 1 + r - n + 1 then (Q.D.ψ (x.2 ⟨j - 1 + r - n, by omega⟩) : ℂ) else 1)))
         ((MixedParameterMeasure Q n r j).prod (Measure.pi fun _ => Q.splitQuotientMeasure))
-end Defs2
 
 def XColMoveInt : Prop := ∀ (F k : Type) [Field F] [NumberField F] [Field k] [NumberField k] [Algebra F k], ColMoveIntSt (F := F) (k := k)
 def XMixInt2 : Prop := ∀ (F k : Type) [Field F] [NumberField F] [Field k] [NumberField k] [Algebra F k], MixIntSt2 (F := F) (k := k)

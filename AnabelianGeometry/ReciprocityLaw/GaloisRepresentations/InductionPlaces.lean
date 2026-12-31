@@ -1,6 +1,5 @@
 import AnabelianGeometry.ReciprocityLaw.GaloisRepresentations.Frobenius
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Galois.InductionPlaces
 open NumberField Filter Topology

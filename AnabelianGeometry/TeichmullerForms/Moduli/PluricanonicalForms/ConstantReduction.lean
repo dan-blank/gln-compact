@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Moduli.Reduction.Gauss
 import AnabelianGeometry.TeichmullerForms.Transfer.Points
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Moduli.Rules

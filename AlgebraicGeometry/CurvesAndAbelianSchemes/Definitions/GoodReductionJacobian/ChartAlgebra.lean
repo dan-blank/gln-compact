@@ -10,7 +10,6 @@ import Mathlib.RingTheory.Algebraic.Basic
 import Mathlib.FieldTheory.Perfect
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.DivisorClassGroup
 
-set_option autoImplicit false
 
 noncomputable section
 

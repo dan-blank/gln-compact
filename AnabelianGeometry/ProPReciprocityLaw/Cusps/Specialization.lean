@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.Cusps.ModelCover
 import AnabelianGeometry.ProPReciprocityLaw.Descent.Converse.Specialization
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Cusps.Specialization

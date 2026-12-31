@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.CharacterSpaces.Chart
 import ArtinConjecture.AllFields.BaseChange.Towers.ZetaChangeOfLevel
 import ArtinConjecture.AllFields.BaseChange.Towers.UnitsKummerClasses
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.Sheet.LevelChange₄
 open ArtinSoluble Iwasawa IsLocalRing Fld.Lev
 variable {p : ℕ} [Fact p.Prime] {E : ImagQuad p} {F : Fld E} {S T : F.Lev} {N n : ℕ} {O R R' : Type}

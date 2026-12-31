@@ -2,7 +2,6 @@ import Mathlib.Algebra.Ring.GeomSum
 import Mathlib.Algebra.Module.LinearMap.Defs
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Tactic.Abel
-section
 
 namespace ChangeOfWeight.CommutingOperatorCoinvariants
 
@@ -76,8 +75,6 @@ theorem nrm_kill {M : ℕ} {l : ι} {c : V} (hw : w l ^ M • c = c) : (w l - 1)
 
 end
 end ChangeOfWeight.CommutingOperatorCoinvariants
-end
-section
 
 namespace ChangeOfWeight.CommutingOperatorCoinvariants
 
@@ -147,4 +144,3 @@ theorem good_ext (f : V' →ₗ[R] V) (g : V →ₗ[R] V'') (hf : Function.Injec
 
 end
 end ChangeOfWeight.CommutingOperatorCoinvariants
-end

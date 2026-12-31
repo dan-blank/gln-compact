@@ -6,7 +6,6 @@ namespace RankTwoForms.Descent
 open GaussianFoundations GaussianFoundations.Galois Maass Lin.Sub Filter Topology Equiv
 variable {Ω k : Lin} [Tensor Ω] [Complete Ω] [Tensor k] (S : GenericSurface Ω) (f : SitedFieldEmbedding S.const.lin k) {I J : Type} {𝒰 : Ultrafilter I} {K : I → Lin}
   [∀ i, Tensor (K i)] {l : Filter J} {L : J → Lin} [∀ j, Sited (L j)] [Unbounded l] [∀ j, Summands (L j)] {T R : Set Site}
-set_option linter.unusedSectionVars false
 
 theorem exists_limit_rep_ultralimit [Complete k] [IsRich k] (e : J → I) (ρ : ∀ j, Galois.Point (K (e j)) (L j)) (x : Galois.Point (FieldUltraproduct 𝒰 K) k)
     (surj : ∀ {ι : Type} [Finite ι] (Y : k.Sub ι), ∃ X, x X = Y)

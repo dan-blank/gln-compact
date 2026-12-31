@@ -1,7 +1,6 @@
 import Results.AllFields.Rationality.Steps
 import Results.AllFields.Rationality.IsotypicProjectors
 
-set_option autoImplicit false
 
 namespace SectionsAndComplements.Close.RationalityOfParameters
 

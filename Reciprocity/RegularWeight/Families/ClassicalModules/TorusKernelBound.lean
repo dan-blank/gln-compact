@@ -1,7 +1,6 @@
 import Reciprocity.RegularWeight.Families.Distributions.ConcretePoints
 import Reciprocity.RegularWeight.Families.Distributions.TorusContraction
 import Reciprocity.RegularWeight.Families.Classicality.ClassicalQuotient
-section
 
 namespace ChangeOfWeight.StandardClassicalModule
 open ChangeOfWeight ChangeOfWeight.UnipotentCoordinates ChangeOfWeight.TateRestrictedSeries PhiModuleTheory.D PhiModuleTheory.D.WeightedCoefficientBounds
@@ -24,8 +23,6 @@ theorem twW_t0_eq_of_points {F : Type} [Field F] {O : Subring F} [IsLocalRing O]
   simp only [PhiModuleTheory.O.twW, upt, hw, h]
 
 end ChangeOfWeight.StandardClassicalModule
-end
-section
 
 namespace ChangeOfWeight.StandardClassicalModule
 open ChangeOfWeight ChangeOfWeight.UnipotentCoordinates ChangeOfWeight.TateRestrictedSeries PhiModuleTheory.D PhiModuleTheory.D.WeightedCoefficientBounds
@@ -102,8 +99,6 @@ theorem t0_bd {F : Type} [Field F] {O : Subring F} [IsLocalRing O] (L : LocalDat
   simpa using (hlo j l).1
 
 end ChangeOfWeight.StandardClassicalModule
-end
-section
 
 namespace ChangeOfWeight.EmptyCoordinateFiniteness
 open ChangeOfWeight ChangeOfWeight.StandardClassicalModule ChangeOfWeight.UnipotentCoordinates ChangeOfWeight.TateRestrictedSeries PhiModuleTheory.D PhiModuleTheory.D.WeightedCoefficientBounds
@@ -181,4 +176,3 @@ theorem t0_full {F : Type} [Field F] {O : Subring F} [IsLocalRing O] (L : LocalD
   simpa using hlo j l
 
 end ChangeOfWeight.EmptyCoordinateFiniteness
-end

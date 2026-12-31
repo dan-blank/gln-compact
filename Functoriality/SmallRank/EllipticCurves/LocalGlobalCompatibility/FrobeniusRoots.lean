@@ -13,7 +13,6 @@ open scoped Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField Polynomial Filter
 open AutomorphicRepresentationsGL (incl)
 open AutomorphicTensorProduct (und fd)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TotallyRealModularity.FrobeniusRootsBaseChange
 variable {k K : Fld} [NumberField k] [NumberField K] {l : ℕ} [Fact l.Prime]

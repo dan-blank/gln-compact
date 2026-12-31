@@ -2,7 +2,6 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.SmoothCurveNoNode.TowerF
 import ForMathlib.Compatibility.MemLp
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.TowersToLine.Main
 
-section
 namespace AbsoluteGrothendieck.TowerFormsPoints
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.L0 AbsoluteGrothendieck.CrossedProductTowers Filter Topology
 noncomputable section
@@ -23,9 +22,7 @@ def _root_.AbsoluteGrothendieck.SmoothCurveNoNode.R.HyperplanePointGivesBlock : 
 
 end
 end AbsoluteGrothendieck.TowerFormsPoints
-end
 
-section
 namespace AbsoluteGrothendieck.TowerFormsPoints.KY
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.L0 AbsoluteGrothendieck.CrossedProductTowers Filter Topology
 noncomputable section
@@ -86,9 +83,7 @@ theorem _root_.AbsoluteGrothendieck.SmoothCurveNoNode.R.stabiliser_normalises_cu
 
 end
 end AbsoluteGrothendieck.TowerFormsPoints.KY
-end
 
-section
 namespace AbsoluteGrothendieck.TowerFormsPoints.KY
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.L0 AbsoluteGrothendieck.CrossedProductTowers Filter Topology
 noncomputable section
@@ -196,9 +191,7 @@ theorem _root_.AbsoluteGrothendieck.SmoothCurveNoNode.R.exists_ne_zero_form_kill
 end
 end
 end AbsoluteGrothendieck.TowerFormsPoints.KY
-end
 
-section
 namespace AbsoluteGrothendieck.TowerFormsPoints.KY
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.L0 AbsoluteGrothendieck.CrossedProductTowers Filter Topology
 noncomputable section
@@ -254,7 +247,6 @@ theorem _root_.AbsoluteGrothendieck.SmoothCurveNoNode.R.exists_points_tendsto_br
   congr 1
   exact (Algebra.smul_def _ _).symm
 
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in
@@ -329,9 +321,7 @@ theorem _root_.AbsoluteGrothendieck.SmoothCurveNoNode.R.exists_two_auts_agree_on
 
 end
 end AbsoluteGrothendieck.TowerFormsPoints.KY
-end
 
-section
 namespace AbsoluteGrothendieck.TowerFormsPoints.KY
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.L0 AbsoluteGrothendieck.CrossedProductTowers Filter Topology
 noncomputable section
@@ -402,9 +392,7 @@ theorem _root_.AbsoluteGrothendieck.SmoothCurveNoNode.R.limit_class_eq_cusp_clas
 
 end
 end AbsoluteGrothendieck.TowerFormsPoints.KY
-end
 
-section
 namespace AbsoluteGrothendieck.TowerFormsPoints.KY
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.L0 AbsoluteGrothendieck.CrossedProductTowers Filter Topology
 noncomputable section
@@ -515,9 +503,7 @@ theorem _root_.AbsoluteGrothendieck.SmoothCurveNoNode.R.key_branches_through_one
 
 end
 end AbsoluteGrothendieck.TowerFormsPoints.KY
-end
 
-section
 namespace AbsoluteGrothendieck.TowerFormsPoints.KY
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.L0 AbsoluteGrothendieck.CrossedProductTowers Filter Topology
 noncomputable section
@@ -537,14 +523,11 @@ theorem _root_.AbsoluteGrothendieck.SmoothCurveNoNode.R.form_pullback_at_point (
 
 end
 end AbsoluteGrothendieck.TowerFormsPoints.KY
-end
 
-section
 namespace AbsoluteGrothendieck.TowerFormsPoints.PT
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.L0 AbsoluteGrothendieck.CrossedProductTowers AbsoluteGrothendieck.TowerFormsPoints AbsoluteGrothendieck.TowerFormsPoints.KY
 noncomputable section
 variable {p : ℕ} [Fact p.Prime] {X : Ctx p} {A : Arith X} {M : Mod X}
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in
@@ -617,9 +600,7 @@ theorem _root_.AbsoluteGrothendieck.SmoothCurveNoNode.R.coordinate_not_mem_const
 
 end
 end AbsoluteGrothendieck.TowerFormsPoints.PT
-end
 
-section
 namespace AbsoluteGrothendieck.TowerFormsPoints.KY
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.L0 AbsoluteGrothendieck.CrossedProductTowers Filter Topology
 noncomputable section
@@ -748,9 +729,7 @@ theorem _root_.AbsoluteGrothendieck.SmoothCurveNoNode.R.hyperplanePointGivesClas
 
 end
 end AbsoluteGrothendieck.TowerFormsPoints.KY
-end
 
-section
 namespace AbsoluteGrothendieck.TowerFormsPoints.S8
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.L0 AbsoluteGrothendieck.CrossedProductTowers AbsoluteGrothendieck.TowerFormsPoints.KY Filter Topology
 noncomputable section
@@ -779,9 +758,7 @@ theorem _root_.AbsoluteGrothendieck.SmoothCurveNoNode.R.pullback_agree_of_same_c
 
 end
 end AbsoluteGrothendieck.TowerFormsPoints.S8
-end
 
-section
 namespace AbsoluteGrothendieck.TowerFormsPoints.S8
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.L0 AbsoluteGrothendieck.CrossedProductTowers AbsoluteGrothendieck.TowerFormsPoints.KY Filter Topology
 noncomputable section
@@ -807,7 +784,6 @@ theorem _root_.AbsoluteGrothendieck.SmoothCurveNoNode.R.exists_factor_pair_of_sa
 
 end
 end AbsoluteGrothendieck.TowerFormsPoints.S8
-end
 
 namespace AbsoluteGrothendieck.SmoothCurveNoNode.R
 open AbsoluteGrothendieck.TowerFormsPoints

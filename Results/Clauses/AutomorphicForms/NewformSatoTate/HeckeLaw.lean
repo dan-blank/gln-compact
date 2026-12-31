@@ -3,7 +3,6 @@ import Results.Clauses.EllipticCurves.SatoTate.Measures
 import Results.Clauses.EllipticCurves.SatoTate.Portmanteau
 import Mathlib.Probability.CDF
 
-set_option autoImplicit false
 
 noncomputable section
 

@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EveryField.PatchedComplexes.ResidualFiniteness
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.BaseChange.Chains
 import ArtinConjecture.AllFieldsProofs.Finiteness.PrimeFieldChains.HomologyBaseChange
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped ArtinAllFields.Cx.Lc ArtinAllFields.Cx.Tr Classical
 namespace ArtinAllFieldsProofs.OrdinaryChainsPrimeField

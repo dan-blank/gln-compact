@@ -6,8 +6,6 @@ import Functoriality.SmallRank.LFunctions.UnitarySections.Admissibility
 import Functoriality.SmallRank.LFunctions.LocalZetaIntegrals.LaurentMatrices
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -111,7 +109,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter LocalFactorsTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryLift.Gm
 open SymplecticTransfer SymplecticTransfer.LocalZetaIntegrals
@@ -146,7 +143,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter LocalFactorsTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryLift.Gm
 open SymplecticTransfer SymplecticTransfer.LocalZetaIntegrals
@@ -195,7 +191,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter LocalFactorsTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryLift.Gm
 open SymplecticTransfer SymplecticTransfer.LocalZetaIntegrals
@@ -269,7 +264,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter LocalFactorsTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryLift.Gm
 open SymplecticTransfer SymplecticTransfer.LocalZetaIntegrals
@@ -301,7 +295,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter LocalFactorsTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryLift.Gm
 open SymplecticTransfer SymplecticTransfer.LocalZetaIntegrals
@@ -380,15 +373,12 @@ theorem exists_isGamma_of_localZetaConstantNonzero (C : Ctx ψ 𝔉 𝒲 Λ θ) 
 end UnitaryLift.Gm
 end
 end
-section
 noncomputable section
 namespace UnitaryLift
 theorem tLine (hI : IwasawaPropertiesAll) (hF : FlatFamiliesAll) (hS : SectionPropertiesAll) (hR : IntertwiningRationalityAll) (h22a : LocalZetaIntegralRationalAll) (h22b : LocalZetaConstantNonzeroAll) : LineRestrictionAll :=
   Gm.tLine_of (fun _ _ _ _ _ _ _ _ _ _ hW W hWm _ hF => Gm.zetaIntegrableOnCosets_of_smooth (hW.1.2.2.1 W hWm) hF) hI hF hS hR h22a h22b
 end UnitaryLift
 end
-end
-section
 noncomputable section
 namespace UnitaryLift
 theorem t24 (hI : IwasawaPropertiesAll) (hF : FlatFamiliesAll) (hS : SectionPropertiesAll) (hR : IntertwiningRationalityAll) (h22a : LocalZetaIntegralRationalAll) (h22b : LocalZetaConstantNonzeroAll) (hU : LocalUniquenessAll) :
@@ -401,12 +391,9 @@ theorem t24 (hI : IwasawaPropertiesAll) (hF : FlatFamiliesAll) (hS : SectionProp
     (hI E n v ψ hn hok) (hU E n v ψ hn hok 𝔉 𝒲) (h22b E n v ψ hn hok 𝔉 𝒲)
 end UnitaryLift
 end
-end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
 open scoped ENNReal NNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift.Rat
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -467,8 +454,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift.Rat
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -493,8 +478,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
 open scoped ENNReal NNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift.Rat
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -588,8 +571,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
 open scoped ENNReal NNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift.Rat
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -733,8 +714,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift.Rat
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -810,8 +789,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift.Rat
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -875,8 +852,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift.Rat
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -983,8 +958,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift.Rat
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -1096,8 +1069,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift.Rat
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -1168,8 +1139,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift.Rat
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -1251,8 +1220,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift.Rat
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -1341,8 +1308,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift.Rat
 open AdelicSymplecticBasics (Pl Fv toV)

@@ -1,7 +1,6 @@
 import Results.AllFields.WeilFormLifts.Exponents
 import Results.AllFields.SatoTate.GrandRiemann
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Matrix Complex

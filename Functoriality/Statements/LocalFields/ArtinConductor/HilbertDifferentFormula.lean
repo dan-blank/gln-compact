@@ -501,10 +501,8 @@ theorem main (hR : RamificationGroupProperties₂) (x z : Pt) (hle : x.IsLocalEx
 end WeilDeligneDictionary.EpsilonArtinConductor.HilbertDifferentFormula₂.HilbertDifferentFormula
 end
 end
-section
 namespace WeilDeligneDictionary.EpsilonArtinConductor
 
 theorem hilbOf : HilbOf := fun hR x z hle hg => HilbertDifferentFormula₂.HilbertDifferentFormula.main hR x z hle hg
 
 end WeilDeligneDictionary.EpsilonArtinConductor
-end

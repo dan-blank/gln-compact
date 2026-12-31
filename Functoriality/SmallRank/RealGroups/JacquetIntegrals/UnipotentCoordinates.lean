@@ -4,8 +4,6 @@ import Functoriality.SmallRank.MeasureTheory.QuotientMeasures.ArchimedeanQuotien
 section
 open Matrix MeasureTheory Set
 open scoped ENNReal NNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.Jac
 open SymplecticTransfer (UniT)
@@ -221,8 +219,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.JacquetIntegralInjectivity
 open SymplecticTransfer (Jn Jn_val Jn_inv_eq_self)

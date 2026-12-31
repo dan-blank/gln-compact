@@ -19,8 +19,6 @@ p2m_open "TateCurve"
 
 end TateCurve
 
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
 
 open scoped NNReal
 open IsUltrametricDist Filter Finset
@@ -30,7 +28,6 @@ p2m_open "TateCurve"
 
 variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
 
-section PolyGeom
 
 lemma summable_polyGeomSeq (d : ℕ) {r : ℝ} (h0 : 0 < r) (h1 : r < 1) :
     Summable fun k : ℕ => ((k : ℝ) + 1) ^ d * r ^ k := by
@@ -80,9 +77,7 @@ lemma add_one_pow_le_mul_add_one_pow (d M k : ℕ) :
   push_cast
   nlinarith
 
-end PolyGeom
 
-section EnvReindex
 
 private lemma summable_of_shift_bound_factored {f : ℕ × ℕ → K} {g h : ℕ → ℝ}
     (hg : Summable g) (hh : Summable h)
@@ -100,7 +95,6 @@ private lemma summable_of_shift_bound_factored {f : ℕ × ℕ → K} {g h : ℕ
   have hcomp' : Summable (f ∘ TateCurve.shiftPair) := by exact hcomp
   exact (TateCurve.shiftPair_injective.summable_iff hsupport).mp hcomp'
 
-end EnvReindex
 
 section EnvFamilies
 
@@ -139,7 +133,6 @@ private lemma oddEnvelopeTotalTerm_eq_add (hq0 : q ≠ 0) (_hw0 : w ≠ 0) (p : 
 
 variable {B : ℝ} {d : ℕ}
 
-set_option maxHeartbeats 4000000 in
 private lemma summable_oddEnvelopeAlphaTerm (hB : 0 ≤ B)
     (hc : ∀ N k, ‖c N k‖ ≤ B * ((N : ℝ) + 1) ^ d)
     (hq0 : q ≠ 0) (hw : 1 < ‖w‖) (hqw : ‖q‖ * ‖w‖ < 1) : Summable (oddEnvelopeAlphaTerm c w q) := by
@@ -179,7 +172,6 @@ private lemma summable_oddEnvelopeAlphaTerm (hB : 0 ≤ B)
     · rw [ite_eq_right fun hcon => hg hcon.1, norm_zero]
       positivity
 
-set_option maxHeartbeats 4000000 in
 private lemma summable_oddEnvelopeBetaTerm (hB : 0 ≤ B)
     (hc : ∀ N k, ‖c N k‖ ≤ B * ((N : ℝ) + 1) ^ d)
     (hq0 : q ≠ 0) (hw : 1 < ‖w‖) (hqw : ‖q‖ * ‖w‖ < 1) : Summable (oddEnvelopeBetaTerm c w q) := by
@@ -228,7 +220,6 @@ section EnvRegroup
 
 variable {c : ℕ → ℕ → K} {w q : K} {B : ℝ} {d : ℕ}
 
-set_option maxHeartbeats 4000000 in
 private lemma tsum_oddEnvelopeAlphaTerm (hB : 0 ≤ B)
     (hc : ∀ N k, ‖c N k‖ ≤ B * ((N : ℝ) + 1) ^ d)
     (hq0 : q ≠ 0) (hw : 1 < ‖w‖) (hqw : ‖q‖ * ‖w‖ < 1) :
@@ -244,7 +235,6 @@ private lemma tsum_oddEnvelopeAlphaTerm (hB : 0 ≤ B)
   · rw [ite_eq_left hg, ite_eq_left hg, hpM]
   · rw [ite_eq_right hg, ite_eq_right hg, zero_mul]
 
-set_option maxHeartbeats 4000000 in
 private lemma tsum_oddEnvelopeBetaTerm (hB : 0 ≤ B)
     (hc : ∀ N k, ‖c N k‖ ≤ B * ((N : ℝ) + 1) ^ d)
     (hq0 : q ≠ 0) (hw : 1 < ‖w‖) (hqw : ‖q‖ * ‖w‖ < 1) :
@@ -270,7 +260,6 @@ private lemma tsum_oddEnvelopeBetaTerm (hB : 0 ≤ B)
     rw [h0]
   · rw [ite_eq_right fun hcon => hk hcon.1, ite_eq_right hk, zero_mul, neg_zero]
 
-set_option maxHeartbeats 4000000 in
 private lemma tsum_oddEnvelopeTotalTerm (hB : 0 ≤ B)
     (hc : ∀ N k, ‖c N k‖ ≤ B * ((N : ℝ) + 1) ^ d)
     (hq0 : q ≠ 0) (hw : 1 < ‖w‖) (hqw : ‖q‖ * ‖w‖ < 1) :
@@ -396,7 +385,6 @@ end EnvSpecBounds
 section EnvAbstractMaster
 
 open FermatProofs.TateCoefficientUniqueness.TateCurve (coeff_eq_of_hasSum_eq)
-set_option maxHeartbeats 4000000 in
 
 theorem master_of_hasSum_qshift_odd_envelope {B : ℝ} {d : ℕ} (hB : 0 ≤ B) (c : ℕ → ℕ → K)
     (hc : ∀ N k, ‖c N k‖ ≤ B * ((N : ℝ) + 1) ^ d) {g : K → K → K}
@@ -503,7 +491,6 @@ section EnvBoundedDescent
 
 variable {c : ℕ → ℕ → K} {B : ℝ} {d : ℕ}
 
-set_option maxHeartbeats 4000000 in
 
 private lemma spec_eq_zero_of_diamond_odd_env (hB : 0 ≤ B)
     (hc : ∀ N k, ‖c N k‖ ≤ B * ((N : ℝ) + 1) ^ d) {M k₀ : ℕ}
@@ -776,7 +763,6 @@ theorem addDefectDiff_eq_zero_of_laurentRows_odd_envelope (hq0 : q ≠ 0) (hq : 
   exact hrepr.unique hasSum_zero
 
 open FermatProofs.TateCoefficientUniqueness.TateCurve (addDefectDiff_q_mul_left expansionRegion_of_spectator)
-set_option maxHeartbeats 4000000 in
 
 theorem addDefectDiff_eq_zero_of_rowExpansion_odd_envelope {B : ℝ} {d : ℕ} (hB : 0 ≤ B)
     {s : ℕ → ℕ → Finset ℤ} {a : ℕ → ℕ → ℤ → K}
@@ -822,8 +808,6 @@ end EnvD1Conclusions
 
 end TateCurve
 
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
 
 open scoped NNReal
 open IsUltrametricDist Filter Finset
@@ -833,7 +817,6 @@ p2m_open "TateCurve"
 
 variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
 
-section EnvReindexEven
 
 private lemma norm_neg_ofNat_two_le_one : ‖(-2 : K)‖ ≤ 1 := by
   rw [norm_neg]
@@ -841,7 +824,6 @@ private lemma norm_neg_ofNat_two_le_one : ‖(-2 : K)‖ ≤ 1 := by
   have h4 := norm_natCast_le_one K 2
   rwa [h3] at h4
 
-end EnvReindexEven
 
 section EnvFamiliesEven
 
@@ -880,7 +862,6 @@ private lemma evenEnvelopeTotalTerm_eq_add (hq0 : q ≠ 0) (_hw0 : w ≠ 0) (p :
 
 variable {B : ℝ} {d : ℕ}
 
-set_option maxHeartbeats 4000000 in
 private lemma summable_evenEnvelopeBetaTerm (hB : 0 ≤ B)
     (hc : ∀ N k, ‖c N k‖ ≤ B * ((N : ℝ) + 1) ^ d)
     (hq0 : q ≠ 0) (hw : 1 < ‖w‖) (hqw : ‖q‖ * ‖w‖ < 1) : Summable (evenEnvelopeBetaTerm c w q) := by
@@ -916,7 +897,6 @@ private lemma summable_evenEnvelopeBetaTerm (hB : 0 ≤ B)
     · rw [ite_eq_right fun hcon => hg hcon.1, norm_zero]
       positivity
 
-set_option maxHeartbeats 4000000 in
 
 private lemma summable_evenEnvelopeGammaTerm (hB : 0 ≤ B)
     (hc : ∀ N k, ‖c N k‖ ≤ B * ((N : ℝ) + 1) ^ d)
@@ -963,7 +943,6 @@ section EnvRegroupEven
 
 variable {c : ℕ → ℕ → K} {w q : K} {B : ℝ} {d : ℕ}
 
-set_option maxHeartbeats 4000000 in
 private lemma tsum_evenEnvelopeBetaTerm (hB : 0 ≤ B)
     (hc : ∀ N k, ‖c N k‖ ≤ B * ((N : ℝ) + 1) ^ d)
     (hq0 : q ≠ 0) (hw : 1 < ‖w‖) (hqw : ‖q‖ * ‖w‖ < 1) :
@@ -989,7 +968,6 @@ private lemma tsum_evenEnvelopeBetaTerm (hB : 0 ≤ B)
     rw [h0]
   · rw [ite_eq_right fun hcon => hk hcon.1, ite_eq_right hk, zero_mul]
 
-set_option maxHeartbeats 4000000 in
 private lemma tsum_evenEnvelopeGammaTerm (hB : 0 ≤ B)
     (hc : ∀ N k, ‖c N k‖ ≤ B * ((N : ℝ) + 1) ^ d)
     (hq0 : q ≠ 0) (hw : 1 < ‖w‖) (hqw : ‖q‖ * ‖w‖ < 1) :
@@ -1008,7 +986,6 @@ private lemma tsum_evenEnvelopeGammaTerm (hB : 0 ≤ B)
   simp only [evenEnvelopeGammaTerm]
   rw [ite_eq_left ⟨hk'.1, hk'.2⟩]
 
-set_option maxHeartbeats 4000000 in
 
 private lemma tsum_evenEnvelopeTotalTerm (hB : 0 ≤ B)
     (hc : ∀ N k, ‖c N k‖ ≤ B * ((N : ℝ) + 1) ^ d)
@@ -1073,7 +1050,6 @@ end EnvSpecBoundsEven
 section EnvAbstractMasterEven
 
 open FermatProofs.TateCoefficientUniqueness.TateCurve (coeff_eq_of_hasSum_eq)
-set_option maxHeartbeats 4000000 in
 
 theorem master_of_hasSum_qshift_envelope {B : ℝ} {d : ℕ} (hB : 0 ≤ B) (c : ℕ → ℕ → K)
     (hc : ∀ N k, ‖c N k‖ ≤ B * ((N : ℝ) + 1) ^ d) {g : K → K → K}
@@ -1190,7 +1166,6 @@ section EnvBoundedDescentEven
 
 variable {c : ℕ → ℕ → K} {B : ℝ} {d : ℕ}
 
-set_option maxHeartbeats 4000000 in
 
 private lemma spec_eq_zero_of_diamond_env_even (hB : 0 ≤ B)
     (hc : ∀ N k, ‖c N k‖ ≤ B * ((N : ℝ) + 1) ^ d) {M k₀ : ℕ}
@@ -1451,9 +1426,7 @@ end EnvSpectatorUpgradeEven
 
 end TateCurve
 
-set_option autoImplicit false
 
-set_option linter.unusedSectionVars false
 
 namespace TateCurve
 p2m_open "TateCurve"
@@ -1569,7 +1542,6 @@ theorem oddLaurent_one_mul_telescope_eq_sum (w : K) (hw0 : w ≠ 0) (d : ℕ) :
 
 end RowForms
 
-section Cancellation
 
 private noncomputable def phiOdd_C1DiffCancellation (v : K) : ℤ → K := fun n => (n : K) * Gz v n
 
@@ -1737,13 +1709,10 @@ theorem divisor_sum_cancellation_identity (hv0 : v ≠ 0) (M : ℕ) :
   rw [hTA, hTB, hconv, hSS]
   linear_combination -hphi
 
-end Cancellation
 
 end TateCurve
 
-set_option autoImplicit false
 
-set_option linter.unusedSectionVars false
 
 namespace TateCurve
 p2m_open "TateCurve"
@@ -1751,7 +1720,6 @@ p2m_open "TateCurve"
 variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
 variable {u v : K}
 
-section ValueIdentities
 
 theorem two_mul_sum_Ico_id_cast (d : ℕ) :
     (2 : K) * ∑ i ∈ Finset.Ico 1 d, (i : K) = (d : K) ^ 2 - (d : K) := by
@@ -1785,7 +1753,6 @@ theorem six_mul_sum_Ico_mul_cast (d : ℕ) :
       push_cast at hsplit ih hgauss ⊢
       linear_combination 6 * hsplit + ih + 3 * hgauss
 
-end ValueIdentities
 
 section CarrierReduction
 
@@ -1821,7 +1788,6 @@ theorem mul_telescope (hu0 : u ≠ 0) (hu1 : u ≠ 1) (d : ℕ) :
 
 end CarrierReduction
 
-section CarrierMultiplier
 
 theorem divisor_sum_Gz_sub_convolution_xCoeff_eq_zero [CharZero K] (hv0 : v ≠ 0) (M : ℕ) :
     (∑ e ∈ M.divisors, 2 * (e : K)
@@ -1880,7 +1846,6 @@ theorem divisor_sum_Gz_sub_convolution_xCoeff_eq_zero [CharZero K] (hv0 : v ≠ 
     linear_combination hA6 - hB6 + hO6 - hM6 + hsv
   exact (mul_eq_zero.mp h6).resolve_left (by norm_num)
 
-end CarrierMultiplier
 
 section BlockDecompositions
 

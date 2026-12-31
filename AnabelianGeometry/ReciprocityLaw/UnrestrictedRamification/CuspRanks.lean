@@ -2,7 +2,6 @@ import AnabelianGeometry.ReciprocityLaw.UnrestrictedRamification.CuspOrbits
 import AnabelianGeometry.ReciprocityLaw.UnrestrictedRamification.MultiplierStatements
 import AnabelianGeometry.ReciprocityLaw.LObject.CuspSequence
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Strong

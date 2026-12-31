@@ -3,7 +3,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Bound.Window.Steps
 import AbelianVarieties.PadicPeriodBound.TranscendenceDegreeOne.Statements.PeriodBound.EqualityCaseToChain
 import AbelianVarieties.PadicPeriodBound.TranscendenceDegreeOne.Algebra.Register.ScalesAndPlaces
 
-set_option autoImplicit false
 
 open Filter Fintype NumberField
 

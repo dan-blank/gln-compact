@@ -5,7 +5,6 @@ import Functoriality.SmallRank.AutomorphicForms.FlathNumberField.Main
 import Functoriality.SmallRank.PadicGroups.LocalLanglands.InducedEmbeddings
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.LocalDegreesAndTwists
 open AutomorphicRepresentationsGL WeilDeligneTheory CharactersWithLocalConditions AutomorphicTensorProduct

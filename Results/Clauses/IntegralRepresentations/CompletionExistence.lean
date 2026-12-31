@@ -1,7 +1,6 @@
 import GaussianModel.FiniteCovers.Main
 import Results.Clauses.IntegralRepresentations.CompletionLemmas
 
-set_option autoImplicit false
 
 namespace MainClauses.IntegralRep
 namespace CompletionLemmas

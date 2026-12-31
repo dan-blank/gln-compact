@@ -3,7 +3,6 @@ import ForMathlib.Compatibility.Statements
 import Functoriality.SmallRank.Topology.AlexanderSpanier.Statements
 section
 open Topology Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.Top.CocompactCochainFiniteness
 section gen
@@ -131,7 +130,6 @@ end
 end
 section
 open Topology Filter CategoryTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace DerivedPatching.StratumCocycleAnnihilation
 open ArithmeticGroupCohomology ArithmeticGroupCohomology.Top
@@ -293,7 +291,6 @@ end
 end
 section
 open Topology Filter CategoryTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace DerivedPatching.StratumCocycleAnnihilation
 open ArithmeticGroupCohomology ArithmeticGroupCohomology.Top

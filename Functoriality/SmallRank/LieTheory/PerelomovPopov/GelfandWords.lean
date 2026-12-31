@@ -17,8 +17,6 @@ import Functoriality.SmallRank.LieTheory.PerelomovPopov.GeneratingIdentity
 import Functoriality.SmallRank.LieTheory.PerelomovPopov.LeviCentre
 section
 open Equiv Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.S.GelfandWords
 variable {N : ℕ} {R : Type*} [Ring R]
@@ -205,8 +203,6 @@ end
 end
 section
 open Equiv Matrix MvPolynomial
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.S.GelfandWords
 variable {N : ℕ}
@@ -370,8 +366,6 @@ end
 end
 section
 open Equiv Matrix MvPolynomial
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.S.GelfandWords
 variable {N : ℕ}
@@ -633,8 +627,6 @@ open scoped InnerProductSpace NumberField Matrix Topology Classical Matrix.Norms
 open NumberField MeasureTheory Filter LocalHarmonicAnalysis
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (GLv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 open UnitaryBaseChange UnitaryTraceFormula S
@@ -741,8 +733,6 @@ open scoped InnerProductSpace NumberField Matrix Topology Classical Matrix.Norms
 open NumberField MeasureTheory Filter LocalHarmonicAnalysis
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (GLv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 open UnitaryBaseChange UnitaryTraceFormula S
@@ -786,8 +776,6 @@ open scoped InnerProductSpace NumberField Matrix Topology Classical Matrix.Norms
 open NumberField MeasureTheory Filter LocalHarmonicAnalysis
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (GLv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 open UnitaryBaseChange UnitaryTraceFormula S
@@ -864,8 +852,6 @@ open scoped InnerProductSpace NumberField Matrix Topology Classical Matrix.Norms
 open NumberField MeasureTheory Filter LocalHarmonicAnalysis
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (GLv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 open UnitaryBaseChange UnitaryTraceFormula S
@@ -921,8 +907,6 @@ open scoped InnerProductSpace NumberField Matrix Topology Classical Matrix.Norms
 open NumberField MeasureTheory Filter LocalHarmonicAnalysis
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (GLv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 open UnitaryBaseChange UnitaryTraceFormula S
@@ -976,8 +960,6 @@ end
 section
 open scoped InnerProductSpace
 open MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace S
@@ -996,8 +978,6 @@ open scoped InnerProductSpace NumberField Matrix Topology Classical Matrix.Norms
 open NumberField MeasureTheory Filter LocalHarmonicAnalysis
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (GLv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 open UnitaryBaseChange UnitaryTraceFormula S
@@ -1046,8 +1026,6 @@ open scoped InnerProductSpace NumberField Matrix Topology Classical Matrix.Norms
 open NumberField MeasureTheory Filter LocalHarmonicAnalysis
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (GLv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 open UnitaryBaseChange UnitaryTraceFormula S
@@ -1112,8 +1090,6 @@ end
 section
 open scoped InnerProductSpace
 open MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace S.PositiveMinimumRatio
@@ -1224,8 +1200,6 @@ end
 section
 open scoped NumberField
 open NumberField
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 open UnitaryBaseChange UnitaryTraceFormula S
@@ -1247,8 +1221,6 @@ end
 end
 section
 open Finset NumberField
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.S.PerelomovPopovSeries
 open Complex (I)
@@ -1295,8 +1267,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.S
 namespace GelfandWords
@@ -1428,8 +1398,6 @@ end
 end
 section
 open WeakDual
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace S
@@ -1536,8 +1504,6 @@ end
 end
 section
 open NumberField Matrix Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.S
 namespace PrincipalCongruenceNhdsBasis

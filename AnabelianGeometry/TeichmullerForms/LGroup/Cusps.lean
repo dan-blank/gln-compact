@@ -2,7 +2,6 @@ import AnabelianGeometry.TeichmullerForms.LGroup.CuspLifting
 import AnabelianGeometry.TeichmullerForms.LGroup.Cusps.FreeGroup
 import AnabelianGeometry.TeichmullerForms.LGroup.Cusps.Letters
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.HyperbolicCurveLGroup

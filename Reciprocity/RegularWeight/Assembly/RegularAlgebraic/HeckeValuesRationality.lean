@@ -70,7 +70,6 @@ open CharactersWithLocalConditions LocalLiftingRing NumberField Polynomial
 open AutomorphyLiftingStatement hiding Pl
 open AdelicSymplecticBasics (Pl)
 open AutomorphicRepresentationsGL (Cusp)
-set_option linter.unusedVariables false
 namespace NonPolarizableAndCovers.HeckeValuesInField
 variable {L : Fld} [NumberField L] [IsCMField L] {m l : ℕ} [Fact l.Prime]
 
@@ -168,7 +167,6 @@ end
 section
 open scoped Matrix Classical Pointwise
 open PadicHodge
-set_option linter.unusedVariables false
 namespace NonPolarizableAndCovers.IntegralModelConjugation
 variable {p : ℕ} [Fact p.Prime]
 
@@ -330,7 +328,6 @@ end NonPolarizableAndCovers.IntegralModelConjugation
 end
 section
 open scoped Classical
-set_option linter.unusedVariables false
 namespace NonPolarizableAndCovers.SplitPowerProducts
 
 theorem cpow_half_sub_eq_mul_inv_pow (q : ℕ) (hq : q ≠ 0) (m i : ℕ) :
@@ -568,7 +565,6 @@ theorem localGlobalCompatReduction_holds : LocalGlobalCompatReduction := by
 
 end NonPolarizableAndCovers.X
 end
-section
 
 namespace NonPolarizableAndCovers
 namespace X
@@ -584,8 +580,6 @@ theorem place_existence_holds : T.PlaceEmbeddingDictionary := NonPolarizableAndC
 
 end X
 end NonPolarizableAndCovers
-end
-section
 
 noncomputable section
 open Matrix Finset ChangeOfWeight ChangeOfWeight.MinorMonomialLattice ChangeOfWeight.PolynomialMatrixFunction ChangeOfWeight.IwahoriLUDecomposition ChangeOfWeight.LowerUpperIntegrality ChangeOfWeight.UnipotentCoordinates ChangeOfWeight.GoodLowerTriangular ChangeOfWeight.LoCm ChangeOfWeight.LoFn ChangeOfWeight.LoSl
@@ -803,8 +797,6 @@ theorem core {E : Type} [Field E] [CharZero E] {O : Subring E} [IsLocalRing O] (
   rfl
 end NonPolarizableAndCovers.TensorBasisUnits
 end
-end
-section
 
 noncomputable section
 open Matrix Finset IsLocalRing ChangeOfWeight ChangeOfWeight.MinorMonomialLattice ChangeOfWeight.PolynomialMatrixFunction ChangeOfWeight.LoSl NonPolarizableAndCovers.TensorBasisUnits
@@ -910,7 +902,6 @@ theorem tor_diag (δ : LB.IwahoriTorusMonoid) (a : LC.V → _root_.Fin LB.m → 
       ← zpow_natCast, Int.toNat_of_nonneg (h2 _ _)]
 end
 end NonPolarizableAndCovers.TorusDiagonalExponents
-end
 end
 section
 
@@ -1090,7 +1081,6 @@ open IwahoriModel (Rank)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel IxS sphericalHeckeMultiset IsSys)
 open NonPolarizableAndCovers.X NonPolarizableAndCovers.X.P NonPolarizableAndCovers.EvaluationCompatibility NonPolarizableAndCovers.QuotientLevelMaps NonPolarizableAndCovers.CohomologyLevelMaps
 open scoped Classical Matrix
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers
 namespace ThetaTransitionCompatibility
@@ -1177,7 +1167,6 @@ open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localCompone
 open IwahoriModel (Rank)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel IxS sphericalHeckeMultiset IsSys)
 open scoped Classical Matrix
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.FlatBaseChangeToComplex
 theorem exists_linearEquiv_of_semilinear_addEquiv {A O X : Type} [CommRing A] [CommRing O] [AddCommGroup X] [Module A X] {d : ℕ} (f : A →+* O) (hf : Function.Bijective f)
@@ -1275,17 +1264,13 @@ theorem eigOf_holds : EigOf := by
 end NonPolarizableAndCovers.X.P
 end
 end
-section
 namespace NonPolarizableAndCovers.X
 theorem ptU_of_level (h : P.Lvl) : T.PtU := P.ptOf_holds P.red_holds P.characterOfCompatibleEigenclasses_holds P.limitPointInSupport_holds P.constantsRingProperties_holds h P.heckeRingGenerated_holds
   (P.eigOf_holds P.algE_holds P.modelFinitenessBaseChange_holds P.constantsRingProperties_holds P.opC_holds)
 end NonPolarizableAndCovers.X
-end
-section
 namespace NonPolarizableAndCovers.X
 theorem ptU_holds : T.PtU := ptU_of_level (P.levelStatementOfFunctionModel_holds P.levelModulesAsFunctions_holds)
 end NonPolarizableAndCovers.X
-end
 section
 open CharactersWithLocalConditions Filter Topology NumberField
 open AutomorphyLiftingStatement hiding Pl
@@ -1374,19 +1359,16 @@ end NonPolarizableAndCovers.GaloisDataFromPurity
 theorem NonPolarizableAndCovers.X.galZ_of_resEx_pureSat (h1 : Classicality.T.ResEx) (h2 : WeightedShifting.PureSat) : NonPolarizableAndCovers.X.T.FormPointIsGalois := NonPolarizableAndCovers.GaloisDataFromPurity.galZ_of_resEx_of_pureSat h1 h2
 end
 end
-section
 namespace NonPolarizableAndCovers.X
 theorem iwahoriLocalGlobalCompat_of_inputs (hA : ChangeOfWeight.T.PlainA2) (hR : Classicality.T.ResEx) : IwahoriLocalGlobalCompat :=
   localGlobalCompatReduction_holds hA (fun p _ => idS_holds p) NonPolarizableAndCovers.locM frEx_holds latEx_holds (clsEx_of AutomorphicCohomology.a2i_holds) ptU_holds finV_holds
     (galZ_of_resEx_pureSat hR AutomorphicCohomology.pureSat_holds) place_existence_holds levelAndCoefficientFieldExist_holds
 end NonPolarizableAndCovers.X
-end
 section
 open ChangeOfWeight Filter NumberField IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing PolarisedDeformation Polynomial
 open UnitaryLift (cP)
 open AutomorphicRepresentationsGL (Cusp)
 open scoped Classical Matrix Pointwise
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.IwahoriFixedAdmissible
 
@@ -1468,7 +1450,6 @@ open NumberField Polynomial Filter
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open AutomorphicRepresentationsGL (Cusp)
-set_option linter.unusedVariables false
 noncomputable section
 namespace SemistableCompatibility.P
 open NonPolarizableAndCovers RegularReciprocity RegularReciprocity.World
@@ -1633,7 +1614,6 @@ section
 open scoped Pointwise
 open AdelicSymplecticBasics (Pl)
 open UnitaryLift (cP)
-set_option linter.unusedVariables false
 noncomputable section
 namespace SemistableCompatibility
 namespace PlacesOverUnderOrbits
@@ -1682,7 +1662,6 @@ open NumberField Polynomial Filter
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open AutomorphicRepresentationsGL (Cusp)
-set_option linter.unusedVariables false
 noncomputable section
 namespace SemistableCompatibility.P
 open NonPolarizableAndCovers RegularReciprocity RegularReciprocity.World
@@ -1861,7 +1840,6 @@ theorem towY_of_worldLaws (h : WorldLaws W0) : NonPolarizableAndCovers.X.Iwahori
 end SemistableCompatibility.P
 end
 end
-section
 namespace NonPolarizableAndCovers.X
 open RegularReciprocity RegularReciprocity.St
 theorem monodromy_and_weilDeligne_laws : ∀ (p : ℕ) [Fact p.Prime], SemistableCompatibility.T.SemistableRepLaws p ∧ SemistableCompatibility.T.WeilDeligneLaws p := fun p _ => ⟨SemistableCompatibility.A.lawN p, SemistableCompatibility.A.weilDeligneLaws_holds p⟩
@@ -1876,4 +1854,3 @@ theorem crystallineSatakeCompat_false_of_irreducible (hI : RegularAlgebraicCMIrr
 theorem iwM (hI : RegularAlgebraicCMIrreducible) : SemistableRefinementFlag := iwahoriSemistableRefinementFlagOfLaws_holds monodromy_and_weilDeligne_laws hI (SemistableCompatibility.P.towY_of_worldLaws NonPolarizableAndCovers.worldLaws_holds) geometric_condition_false (iwahoriLocalGlobalCompat_holds hA)
 end
 end NonPolarizableAndCovers.X
-end

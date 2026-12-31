@@ -14,8 +14,6 @@ open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
 open UnitaryTraceFormula UnitaryTraceFormula.MatrixAlgebraLatticeDatum OrbitalEulerProduct UnitaryTraceFormula.UnitaryOrbitalIntegral
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.SplitPlaceFrame
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {𝔅 : Type} [Ring 𝔅] [Algebra E 𝔅] [StarRing 𝔅]
@@ -140,8 +138,6 @@ open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
 open UnitaryTraceFormula UnitaryTraceFormula.MatrixAlgebraLatticeDatum OrbitalEulerProduct UnitaryTraceFormula.UnitaryOrbitalIntegral UnitaryBaseChange.CocompactLatticeForms
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.SplitPlaceFrame
 section occ
@@ -286,8 +282,6 @@ open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
 open UnitaryTraceFormula UnitaryTraceFormula.MatrixAlgebraLatticeDatum OrbitalEulerProduct UnitaryTraceFormula.UnitaryOrbitalIntegral UnitaryBaseChange.CocompactLatticeForms
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.SplitPlaceFrame
 variable {E : CharactersWithLocalConditions.Fld} [NumberField E] [IsCMField E] {𝔅 : Type} [Ring 𝔅] [Algebra E 𝔅] [StarRing 𝔅]
@@ -388,8 +382,6 @@ open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
 open UnitaryTraceFormula UnitaryTraceFormula.MatrixAlgebraLatticeDatum OrbitalEulerProduct UnitaryTraceFormula.UnitaryOrbitalIntegral UnitaryBaseChange.CocompactLatticeForms UnitaryTraceFormula.SplitPlaceFrame
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.SmallMatrixCongruences
 section occ
@@ -464,8 +456,6 @@ open scoped NumberField TensorProduct Matrix Topology Classical
 open NumberField Filter
 open AutomorphicComparison (Rp GLv)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphyLifting.U.LocalAveragingEigenvector
 variable {H G1 : Type} [Group H] [TopologicalSpace H] [IsTopologicalGroup H] [T2Space H]

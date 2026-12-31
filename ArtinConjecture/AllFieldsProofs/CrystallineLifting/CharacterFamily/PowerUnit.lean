@@ -4,7 +4,6 @@ import ArtinConjecture.AllFieldsProofs.CrystallineLifting.CharacterFamily.Charac
 import Reciprocity.RegularWeight.Families.WeightChange.DiscDensity
 
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 open IsLocalRing PeriodModule PeriodModule.ExpSeriesCoefficients PeriodModule.ExpSeriesCongruence
 open PadicHodge CharactersWithLocalConditions AutomorphyLiftingStatement
 open scoped Classical

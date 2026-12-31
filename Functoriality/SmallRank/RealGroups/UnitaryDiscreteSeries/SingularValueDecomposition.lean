@@ -4,7 +4,6 @@ import Functoriality.SmallRank.RealGroups.SmoothVectors.OneVariableEstimates
 section
 open Matrix Module
 open scoped InnerProductSpace
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker.Hs
 open LocalHarmonicAnalysis.Hs AutomorphicComparison
@@ -182,7 +181,6 @@ end
 section
 open Matrix Finset
 open scoped ComplexOrder
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker.Hs
 open LocalHarmonicAnalysis.Hs AutomorphicComparison

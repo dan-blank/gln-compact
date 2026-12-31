@@ -3,7 +3,6 @@ import GaussianModel.FiniteCovers.Algebraicity.CoverLaws.Defs
 open scoped FiniteCoverTheory.Flags
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 namespace FiniteCoverTheory.DivisibilityMarkings.Gate
 open Shtuka₂ FiniteCoverTheory.Flags
 variable (S : System) {Ω Ω' A : Type} [Finite Ω] [Nonempty Ω] [Finite Ω'] [Nonempty Ω'] [Finite A] [AddCommGroup A]

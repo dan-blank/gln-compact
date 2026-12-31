@@ -35,7 +35,6 @@ end NormCongruence
 end WeightedShifting
 end
 end
-section
 noncomputable section
 namespace WeightedShifting
 namespace SatakeDoubleSumReindex
@@ -83,7 +82,6 @@ theorem keyPow (q : ℂ) (hq : q ≠ 0) (n a b : ℕ) (j : ℤ) (ha : a ≤ n) (
 
 end SatakeDoubleSumReindex
 end WeightedShifting
-end
 end
 section
 open Filter
@@ -165,7 +163,6 @@ end
 end
 section
 open NumberField IsDedekindDomain
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace IntegralSmallLattice
@@ -276,8 +273,6 @@ end IntegralSmallLattice
 end WeightedShifting
 end
 end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace LatticeCoordReductionModPrimePower
@@ -339,10 +334,8 @@ theorem good_add {q q' : ℚ} (h : Good p q) (h' : Good p q') : Good p (q + q') 
 end LatticeCoordReductionModPrimePower
 end WeightedShifting
 end
-end
 section
 open NumberField IsDedekindDomain
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace LatticeCoordinateIndex
@@ -400,7 +393,6 @@ end
 end
 section
 open NumberField IsDedekindDomain
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace RationalLatticeCoordinates
@@ -462,7 +454,6 @@ end
 end
 section
 open NumberField IsDedekindDomain
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace IntegralLatticeRank
@@ -532,7 +523,6 @@ end
 end
 section
 open NumberField IsDedekindDomain
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace MatrixLatticeBasis

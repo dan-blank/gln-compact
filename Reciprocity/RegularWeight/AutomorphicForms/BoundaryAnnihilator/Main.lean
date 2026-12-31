@@ -4,7 +4,6 @@ import Reciprocity.RegularWeight.HomologicalAlgebra.IntegralDuality.LevelChangeM
 section
 open CategoryTheory
 open IntegralDuality (InteriorCohomology InvariantDownwardFamily Mor)
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace HeckeTorsionAnnihilation
@@ -47,7 +46,6 @@ end HeckeTorsionAnnihilation
 end AutomorphicCohomology
 end
 end
-section
 noncomputable section
 namespace AutomorphicCohomology
 namespace IwahoriFromHyperspecial
@@ -59,7 +57,6 @@ theorem iwahoriGaloisDeterminantOf_of3 (hM : MkK) (hE : HyperspecialEigenvalues)
   iwahoriGaloisDeterminantOf_of hM hE HeckeTorsionAnnihilation.annihilatorTransfer_holds NormFiltration.filt_holds hR EigenvalueNormCloseness.approximateHomEstimate_holds IntegralGeneratorCloseness.genericElementApproximation_holds
 end IwahoriFromHyperspecial
 end AutomorphicCohomology
-end
 end
 section
 
@@ -73,7 +70,6 @@ open NormFunctor (LvJ levelAwayFromPrime opS IsHyperspecialOutsideLevel IwahoriP
 open Classicality Classicality.T
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace BoundaryAnnihilatorAssembly

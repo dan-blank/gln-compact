@@ -715,7 +715,6 @@ theorem pairLoc_of (hB2 : SemistableCompatibility.T.BaseL3 p) (hPD : PhiModuleTh
 end
 end SemistableCompatibility.I
 end
-section
 
 namespace SemistableCompatibility.I
 theorem pairLoc (p : ℕ) [Fact p.Prime] (h : SemistableCompatibility.T.BaseL3 p) : T.PairLoc p :=
@@ -723,10 +722,7 @@ theorem pairLoc (p : ℕ) [Fact p.Prime] (h : SemistableCompatibility.T.BaseL3 p
     (SemistableCompatibility.relL3_of_relL (A.lawN p) (A.weilDeligneLaws_holds p) (PadicHodge.local_admissibility_laws p) (Main0.relL p)) (A.lawN p) (A.weilDeligneLaws_holds p)
     (Main0.locS p).2.2.2.2.1 (PadicHodge.local_admissibility_laws p)
 end SemistableCompatibility.I
-end
-section
 
 namespace SemistableCompatibility.I
 theorem pairLocC (p : ℕ) [Fact p.Prime] : T.PairLoc p := pairLoc p (SemistableCompatibility.D.exists_crystalline_tensor_link p)
 end SemistableCompatibility.I
-end

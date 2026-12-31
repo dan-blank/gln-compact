@@ -3,7 +3,6 @@ import ForMathlib.Compatibility.MemLp
 import ArtinConjecture.GaloisFields.PadicGroups.WhittakerInversion.SmoothVectors
 import ArtinConjecture.GaloisFields.PadicGroups.WhittakerInversion.MeasureTransport
 set_option autoImplicit false
-set_option linter.all false
 open MeasureTheory Matrix Filter NumberField
 open scoped Topology
 noncomputable section

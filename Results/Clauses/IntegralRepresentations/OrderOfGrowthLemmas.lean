@@ -1,7 +1,6 @@
 import Results.Clauses.IntegralRepresentations.FunctionalEquationStatements
 import Results.Clauses.IntegralRepresentations.AdmissibleSystemsLemmas
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.IntegralRep.OrderOfGrowthLemmas

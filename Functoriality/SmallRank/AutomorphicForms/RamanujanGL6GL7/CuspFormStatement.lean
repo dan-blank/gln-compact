@@ -386,7 +386,6 @@ end
 section
 open NumberField IsDedekindDomain Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.SymSquareTwistedExteriorOrders
 open AutomorphicRepresentationsGL hiding WBC

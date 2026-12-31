@@ -5,10 +5,8 @@ import Mathlib.RingTheory.Finiteness.Basic
 import Mathlib.Algebra.Polynomial.AlgebraMap
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import Mathlib.RingTheory.Adjoin.Basic
-section
 namespace FermatProofs.S_TwoChartCech_Sections_finite_H1_of_chartFinite
 
-set_option autoImplicit false
 
 universe u
 
@@ -157,7 +155,6 @@ theorem solution
   exact Submodule.mem_map_of_mem ha
 end S_TwoChartCech_Sections_finite_H1_of_chartFinite
 end FermatProofs
-end
 section
 
 universe u

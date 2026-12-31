@@ -15,7 +15,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.J
 
@@ -66,7 +65,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open WeightedShifting (HeckeRingGLAwayS Spl IxG)
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.J
 namespace SatakeHeckeRootNorm
@@ -182,7 +180,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open CharactersWithLocalConditions
 open AutomorphyLiftingStatement hiding Pl
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.J
 namespace TwistingCharacterUnitPowers
@@ -298,8 +295,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdelicGL prodGL dbl)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open scoped Classical
 noncomputable section
 namespace NonPolarizableAndCovers.J
@@ -379,8 +374,6 @@ end NormCharacterTwist
 end NonPolarizableAndCovers.J
 end
 end
-section
 namespace NonPolarizableAndCovers.J
 theorem twI_holds : TwI := NormCharacterTwist.twIMain
 end NonPolarizableAndCovers.J
-end

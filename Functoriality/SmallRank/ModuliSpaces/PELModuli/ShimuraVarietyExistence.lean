@@ -3,8 +3,6 @@ import Functoriality.SmallRank.ModuliSpaces.HeckeAction.PolarisationRoot
 import Functoriality.SmallRank.ModuliSpaces.UnitaryShimuraModels.AdmissibleGeometricPoints
 import Functoriality.SmallRank.ModuliSpaces.PELModuli.Defs02
 import Functoriality.SmallRank.ModuliSpaces.PELModuli.Statements
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 section
@@ -279,9 +277,6 @@ end
 end
 end MiddleDegreeVanishing
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 section
@@ -473,7 +468,6 @@ end SG
 
 end
 end
-section
 noncomputable section
 namespace SG
 open _root_.UnitaryShimuraModels
@@ -485,12 +479,8 @@ theorem ShEx_pf3 (hME : ModEx) (hOB : ObjectBaseChangeCompatibility) (hDI : Desc
 end SG
 
 end
-end
 end MiddleDegreeVanishing
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 section
@@ -658,7 +648,6 @@ end SG
 
 end
 end
-section
 noncomputable section
 namespace SG
 open _root_.UnitaryShimuraModels
@@ -670,7 +659,5 @@ theorem shimura_exists_of_moduli_exists (hME : ModEx) (hOB : ObjectBaseChangeCom
 end SG
 
 end
-end
 end MiddleDegreeVanishing
-end
 end

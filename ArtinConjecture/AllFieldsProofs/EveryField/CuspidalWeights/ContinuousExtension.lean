@@ -1,6 +1,5 @@
 import Mathlib
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.ClassicalPointWeights.Ext
 variable {Λ O : Type} [CommRing Λ] [CommRing O] (V : Subring Λ) (Z : AddSubgroup Λ) (I : Ideal Λ) (J : Ideal O)

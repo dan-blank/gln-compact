@@ -2,7 +2,6 @@ import Motives.AbelianVarieties.Shtukas.Abelian.FixedLattice.IntegralOperators
 import Motives.AbelianVarieties.Shtukas.Abelian.FixedLattice.Tensors
 import Motives.AbelianVarieties.Shtukas.Abelian.Order.Frames.Operators
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ShtukaTheory.Abelian.Fixed
 open Filter Shtuka Speed TensorProduct Matrix _root_.ShtukaTheory.Abelian.Order Reference

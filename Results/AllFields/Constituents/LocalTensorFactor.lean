@@ -1,7 +1,6 @@
 import Results.AllFields.NonSemisimple.Steps
 import Results.AllFields.Constituents.LocalToGlobalMapsFactor
 
-set_option autoImplicit false
 
 open NumberField IsDedekindDomain Matrix
 open scoped Classical

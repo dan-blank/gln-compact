@@ -1,5 +1,4 @@
 import Mathlib
-section
 noncomputable section
 namespace SimpleTraceFormula
 namespace BoundedConductorFiniteness
@@ -40,10 +39,8 @@ theorem normal_fixed_vectors_trivial_or_all {r : Submodule ℂ M} (hr : Irr act 
 end BoundedConductorFiniteness
 end SimpleTraceFormula
 end
-end
 section
 open MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula
 namespace BoundedConductorFiniteness

@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.GaloisCohomology.Obstructions.NewtonMethod
 import ArtinConjecture.SolubleLayers.SelmerGroups.PoitouTate.ClassicalDuality
 set_option autoImplicit false
-set_option linter.unusedVariables false
 namespace ArtinGalois.Newton
 section
 open ArtinSoluble ArtinSoluble.PoitouTate₃

@@ -1,7 +1,6 @@
 import Results.AllFields.SatoTate.GrandRiemann
 import Results.AllFields.Lifts.Main
 
-set_option autoImplicit false
 
 namespace SectionsAndComplements.Close.Gb
 

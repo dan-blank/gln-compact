@@ -5,7 +5,6 @@ import Reciprocity.RegularWeight.AutomorphicForms.BaseChange.RegularAlgebraicCus
 section
 open scoped NumberField Classical
 open NumberField Polynomial
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers
 namespace BaseChangeLocalMatching
@@ -50,7 +49,6 @@ open NumberField Polynomial Filter
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open AutomorphicRepresentationsGL (Cusp)
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers
 namespace BaseChangeSatakeComparison
@@ -173,7 +171,6 @@ open scoped NumberField Classical Matrix
 open NumberField Polynomial
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers
 namespace SplitPrimeIrreducibleConj

@@ -1,11 +1,9 @@
 import Mathlib
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 namespace ArtinAllFieldsProofs.RetractionTameTwist
 open Filter Topology
-set_option linter.unusedSectionVars false
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [IsUltrametricDist 𝕜] [CompleteSpace 𝕜]
 

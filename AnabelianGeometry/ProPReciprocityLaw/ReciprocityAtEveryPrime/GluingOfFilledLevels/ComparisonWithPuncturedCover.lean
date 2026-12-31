@@ -3,7 +3,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Cusps.ModelCover
 import AnabelianGeometry.ProPReciprocityLaw.Cusps.Profinite
 import AnabelianGeometry.ProPReciprocityLaw.ReciprocityAtEveryPrime.GluingOfFilledLevels.RamifiedCoverDefs
 
-set_option autoImplicit false
 
 noncomputable section
 

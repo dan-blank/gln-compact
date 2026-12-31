@@ -58,7 +58,6 @@ theorem teich_mul_coeff (x : S) (a : WittVector p S) (j : ℕ) :
   rw [Iso.teich_eq]; simp [Iso.tm]
 
 namespace Iso
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [Fact p.Prime] {S : Type*} [CommRing S]
 
 def rees (Φ : Fil S) : Subring (LaurentPolynomial S) where
@@ -165,7 +164,6 @@ theorem tr_trunc (m : ℕ) (a : WittVector p S) :
   trunc_eq fun j hj => tr_coeff a hj
 end Iso
 
-set_option linter.unusedSectionVars false
 theorem ComponentsInFiltration.zero : ComponentsInFiltration Φ γ m (0 : WittVector p S) := fun j _ => by
   rw [WittVector.zero_coeff]; exact zero_mem _
 

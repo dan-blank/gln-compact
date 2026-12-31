@@ -2,7 +2,6 @@ import GaussianModel.FiniteCovers.Algebraicity.NeutralBundle.MaximalDegreeFlag
 import GaussianModel.FiniteCovers.Algebraicity.NeutralBundle.SlopeAdditivity
 open scoped FiniteCoverTheory.Flags
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace FiniteCoverTheory.DivisibilityMarkings.Av
 open GaussianFoundations GaussianFoundations.Motives Host NeutralBundleDegrees FiniteCoverTheory.Flags MeasureTheory

@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_isRegularLocalRing_localization_atPrime_of_etale_of_comap
 
-set_option autoImplicit false
 set_option maxHeartbeats 3200000
 set_option synthInstance.maxHeartbeats 800000
 
@@ -86,14 +84,10 @@ theorem solution
 end
 end S_isRegularLocalRing_localization_atPrime_of_etale_of_comap
 end FermatProofs
-end
-section
 
-set_option autoImplicit false
 
 theorem isRegularLocalRing_localization_atPrime_of_etale_of_comap
     (A B : Type*) [CommRing A] [CommRing B] [Algebra A B] [Algebra.Etale A B]
     (q : Ideal B) [q.IsPrime]
     (hreg : IsRegularLocalRing (Localization.AtPrime (q.comap (algebraMap A B)))) :
     IsRegularLocalRing (Localization.AtPrime q) := by p2m_exact_reverting @_root_.FermatProofs.S_isRegularLocalRing_localization_atPrime_of_etale_of_comap.solution
-end

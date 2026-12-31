@@ -8,7 +8,6 @@ section
 
 open ChangeOfWeight Filter MvPolynomial IsLocalRing
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace ModuleTwistIso
@@ -108,7 +107,6 @@ end
 section
 
 open ChangeOfWeight Filter IsLocalRing
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace MonomialModuleComparison
@@ -216,13 +214,11 @@ end MonomialModuleComparison
 end Classicality
 end
 end
-section
 
 namespace Classicality
 theorem modTw_holds : Classicality.T.ModTw := ModuleTwistIso.modTw_of reidx_holds twLaw_holds locIw_holds ptsId_holds
 theorem modC_holds : Classicality.T.LimitIndependentOfConstant := MonomialModuleComparison.modC_of ptsId_holds
 end Classicality
-end
 section
 
 open ChangeOfWeight Filter CategoryTheory NumberField
@@ -233,7 +229,6 @@ open ArithmeticGroupCohomology (GLa GLq prodGL rationalToAdelicGL₅ localToAdel
 open NormFunctor (LvJ levelAwayFromPrime IsHyperspecialOutsideLevel)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace ScalarLevelComponents
@@ -339,7 +334,6 @@ open ArithmeticGroupCohomology (GLa GLq prodGL rationalToAdelicGL₅ localToAdel
 open NormFunctor (LvJ levelAwayFromPrime IsHyperspecialOutsideLevel)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace UniformizerNormComparison
@@ -433,7 +427,6 @@ open NormFunctor (LvJ levelAwayFromPrime IsHyperspecialOutsideLevel)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace ScalarLimitValues
@@ -542,7 +535,6 @@ open NormFunctor (LvJ levelAwayFromPrime IsHyperspecialOutsideLevel IwahoriPower
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace ScalarLevelMembership
@@ -622,7 +614,6 @@ open NormFunctor (LvJ levelAwayFromPrime IsHyperspecialOutsideLevel IwahoriPower
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace ApproximationTargets

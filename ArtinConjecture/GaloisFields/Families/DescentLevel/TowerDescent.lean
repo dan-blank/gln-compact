@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.Families.DescentLevel.InertialStructure
 import ArtinConjecture.GaloisFields.Families.RamifiedDescent.ToralDescent
 set_option autoImplicit false
-set_option linter.all false
 set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 400000
 open NumberField IsDedekindDomain Matrix Filter

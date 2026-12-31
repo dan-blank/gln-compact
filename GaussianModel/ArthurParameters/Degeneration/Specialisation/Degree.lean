@@ -6,7 +6,6 @@ namespace ArthurParameters.Cut.Special
 open RamanujanBound Variety Function CategoryTheory
 variable {k : Type} [Field k] {X : Variety k} {Γ : Type} [Group Γ] {C : X.Covering Γ} {T : Bool → Cone k} {𝒦 : Carrier C T} {R : 𝒦.Rees} [G : Fact R.Good]
   {c : 𝒦.Sites} {V : R.M.Mod} {x : X.Point}
-set_option linter.unusedSectionVars false
 
 theorem relevant_of_off (P : Ideal R.M.A) [p : P.IsPrime] (off : ∀ c, R.t c ∉ P) (h : ¬ X.irr ≤ P.comap R.ring) : ¬ R.M.irr ≤ P := fun l => by
   obtain ⟨y, o⟩ := G.out.up (.of _ h)

@@ -12,7 +12,6 @@ import Mathlib.Data.Nat.Prime.Basic
 import Mathlib.RingTheory.Int.Basic
 import Mathlib.Tactic.ModCases
 
-set_option autoImplicit false
 
 structure FreyPackage where
 

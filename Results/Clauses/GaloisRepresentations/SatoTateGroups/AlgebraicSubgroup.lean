@@ -4,7 +4,6 @@ import Results.Clauses.GaloisRepresentations.SatoTateGroups.FrobeniusEquidistrib
 import Results.Clauses.GaloisRepresentations.SatoTateGroups.TopologicalGeneralLinear
 import Results.Clauses.GaloisRepresentations.SatoTateLaw.MixedRepresentations
 
-set_option autoImplicit false
 
 noncomputable section
 

@@ -1,6 +1,5 @@
 import AnabelianGeometry.TeichmullerForms.Moduli.Reduction.Integral
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Moduli

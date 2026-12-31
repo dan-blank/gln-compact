@@ -3,7 +3,6 @@ import ArtinConjecture.SolubleLayers.Algebra.IwasawaAlgebra
 import ArtinConjecture.SolubleLayers.ZetaCocycles.KroneckerCocycle.ComplexMultiplication
 import ArtinConjecture.SolubleLayers.AutomorphicForms.KatzMeasure.PartialFourierDefs
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open NumberField IsDedekindDomain Filter Topology
 open scoped Real Classical

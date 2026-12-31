@@ -7,7 +7,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Density.Magnus
 import AnabelianGeometry.ProPReciprocityLaw.Density.Monsky
 import AnabelianGeometry.ProPReciprocityLaw.Density.Tate
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Density
 open Filter

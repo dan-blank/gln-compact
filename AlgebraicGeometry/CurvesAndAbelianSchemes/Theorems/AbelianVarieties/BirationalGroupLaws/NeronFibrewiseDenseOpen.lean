@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.FinitelyGenerated.GenericNoetherNormalization
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.BirationalGroupLaws.NeronGeneralizationInProduct
-section
 namespace FermatProofs.S_Algebra_FiniteType_exists_notMem_under_forall_trdeg_quotient_le
 
-set_option autoImplicit false
 
 open Polynomial
 
@@ -105,10 +103,8 @@ theorem solution
   GenericTrdegBound.main 𝔮
 end S_Algebra_FiniteType_exists_notMem_under_forall_trdeg_quotient_le
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u v
 
@@ -118,11 +114,8 @@ theorem Algebra.FiniteType.exists_notMem_under_forall_trdeg_quotient_le
     ∃ s : A, s ∉ 𝔮.under A ∧ ∀ (𝔔 : Ideal B) [𝔔.IsPrime], 𝔮 ≤ 𝔔 → s ∉ 𝔔.under A →
       Algebra.trdeg (A ⧸ 𝔔.under A) (B ⧸ 𝔔) ≤ Algebra.trdeg (A ⧸ 𝔮.under A) (B ⧸ 𝔮) := by p2m_exact_reverting @_root_.FermatProofs.S_Algebra_FiniteType_exists_notMem_under_forall_trdeg_quotient_le.solution
 end
-section
 namespace FermatProofs.S_Algebra_TensorProduct_trdeg_quotient_le_and_mem_minimalPrimes_iff_of_mem_minimalPrimes
 
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
 
 open TensorProduct Polynomial
 
@@ -130,7 +123,6 @@ universe u
 
 namespace TensorProductTrdeg
 
-section General
 
 theorem isAlgebraic_of_smul' {R A : Type*} [CommRing R] [IsDomain R] [Ring A] [Algebra R A] {z : A} {y : R}
     (hy : y ≠ 0) (h : IsAlgebraic R (y • z)) : IsAlgebraic R z :=
@@ -217,7 +209,6 @@ theorem exists_monic_aeval_eq_zero_coeff_ne_zero {D C : Type*} [CommRing D] [Com
     exact (mul_eq_zero.mp h).resolve_left hy
   exact absurd (hmin _ hdiv_monic hdiv_y) (not_le.mpr hdiv_deg)
 
-end General
 
 section StrictDrop
 
@@ -435,7 +426,6 @@ theorem trdeg_le (𝔓 : Ideal (A ⊗[R] A')) [𝔓.IsPrime] (𝔭 : Ideal A) [�
 
 end Le
 
-section GoingDown
 
 theorem flat_of_faithfulSMul_field (K' L : Type u) [CommRing K'] [IsDomain K'] [Field L] [Algebra K' L]
     [FaithfulSMul K' L] : Module.Flat K' L := by
@@ -457,7 +447,6 @@ theorem under_eq_bot_of_forall {S' D : Type u} [CommRing S'] [IsDomain S'] [Comm
   have h1 : P'.under S' = ⊥ := (hP'over.over).symm
   exact (ne_of_lt hP') (hmin P' hP'prime hP'.le h1)
 
-end GoingDown
 
 section Ge
 
@@ -820,10 +809,8 @@ theorem solution
   TensorProductTrdeg.main 𝔓 h
 end S_Algebra_TensorProduct_trdeg_quotient_le_and_mem_minimalPrimes_iff_of_mem_minimalPrimes
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open TensorProduct
 
@@ -845,11 +832,8 @@ theorem Algebra.TensorProduct.trdeg_quotient_le_and_mem_minimalPrimes_iff_of_mem
             (R ⧸ (𝔓.comap (Algebra.TensorProduct.includeRight (R := R) (A := A) (B := A')).toRingHom).under R)
             (A' ⧸ 𝔓.comap (Algebra.TensorProduct.includeRight (R := R) (A := A) (B := A')).toRingHom)) := by p2m_exact_reverting @_root_.FermatProofs.S_Algebra_TensorProduct_trdeg_quotient_le_and_mem_minimalPrimes_iff_of_mem_minimalPrimes.solution
 end
-section
 namespace FermatProofs.NeronFibrewiseDenseOpenExistence
 
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 
@@ -859,7 +843,6 @@ universe u
 
 namespace DenseSliceLocus
 
-section MaxGen
 
 theorem exists_maximal_specializes {α : Type*} [TopologicalSpace α] [QuasiSober α] [T0Space α] (q : α) :
     ∃ θ : α, θ ⤳ q ∧ ∀ y : α, y ⤳ θ → y = θ := by
@@ -888,7 +871,6 @@ theorem exists_fibre_maximal {P Y : Scheme.{u}} (g : P ⟶ Y) (q : P) :
       exact hyθ
     rw [← hy', hθmax _ h]
 
-end MaxGen
 
 section Chart
 
@@ -1356,10 +1338,8 @@ theorem solution
 end
 end NeronFibrewiseDenseOpenExistence
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 

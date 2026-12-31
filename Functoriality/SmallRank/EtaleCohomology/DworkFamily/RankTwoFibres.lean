@@ -8,8 +8,6 @@ import Functoriality.SmallRank.PadicHodgeTheory.CrystallineComparison.Main
 import Functoriality.SmallRank.EtaleCohomology.DworkFamily.FibreRepresentation
 import Functoriality.SmallRank.EtaleCohomology.DworkFamily.LatticeAndSubstitutions
 section
-set_option linter.unusedSectionVars false
-section
 open CharactersWithLocalConditions AutomorphyLiftingStatement
 open scoped Classical
 noncomputable section
@@ -44,7 +42,6 @@ namespace T
 def BaseFieldActsThroughSubgroup : Prop := ∀ N n u : ℕ, DworkFamily.Par₂ N n u → ∀ g ∈ Gal (DworkFamily.K0 N n u), ∃ a, DworkFamily.MemPowersMod N n u a ∧ DworkFamily.ActsOnRootsOfUnityByPow N g a
 end T
 end DworkFamily.G
-end
 end
 end
 section
@@ -423,8 +420,6 @@ end DworkFamily.G
 end
 end
 section
-set_option linter.unusedSectionVars false
-section
 open CharactersWithLocalConditions AutomorphyLiftingStatement Polynomial
 open scoped NumberField
 noncomputable section
@@ -491,11 +486,8 @@ end BaseFieldRootsOfUnity
 end DworkFamily.G
 end
 end
-section
 noncomputable section
 namespace DworkFamily.G
 theorem base_field_acts_through_subgroup : T.BaseFieldActsThroughSubgroup := BaseFieldRootsOfUnity.base_field_acts_through_subgroup
 end DworkFamily.G
-end
-end
 end

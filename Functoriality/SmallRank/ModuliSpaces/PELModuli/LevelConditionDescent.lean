@@ -2,8 +2,6 @@ import Functoriality.SmallRank.ModuliSpaces.UnitaryShimuraModels.ModuliScheme
 import Functoriality.SmallRank.AbelianVarieties.AbelianSchemes.Rigidity
 import Functoriality.SmallRank.ModuliSpaces.PELModuli.Defs02
 import Functoriality.SmallRank.ModuliSpaces.PELModuli.Statements
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 section
@@ -255,9 +253,6 @@ end
 end
 end MiddleDegreeVanishing
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 section
@@ -440,10 +435,8 @@ end
 end
 end MiddleDegreeVanishing
 end
-end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField
 noncomputable section
 namespace MiddleDegreeVanishing.SG.HeckeGraphConditionDescent

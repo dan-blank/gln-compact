@@ -5,7 +5,6 @@ noncomputable section
 namespace UniformisedCohomology
 namespace GermFibreProduct
 open GermRingSpectrum
-set_option linter.unusedSectionVars false
 variable {T T' Y : Type} [TopologicalSpace T] [CHaus T] [TopologicalSpace T'] [CHaus T']
   [TopologicalSpace Y] [CHaus Y]
 instance lc_mono (t : T) : Mono (lc t) := by

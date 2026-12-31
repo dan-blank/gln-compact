@@ -63,7 +63,6 @@ theorem exists_reduction (h : Model Λ) (hI : I ≤ idealOfVars τ F) :
 
 namespace Reduction
 variable {R : Type} [CommRing R] [Algebra O R] [Algebra (ResidueField O) R] [IsScalarTower O (ResidueField O) R] {h : Model Λ} (ρ : Reduction h I R)
-set_option linter.unusedSectionVars false
 
 theorem eq_zero {x : Λ} (hx : x.1 ∈ I) : ρ.π x = 0 := ρ.ker.ge (Ideal.mem_sup_left hx)
 

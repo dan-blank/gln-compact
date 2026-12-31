@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.Eigenforms.AsymmetricStatement
 import AnabelianGeometry.ProPReciprocityLaw.Eigenforms.Towers.Quotients
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Eigenforms
 open CategoryTheory AlgebraicGeometry Tower Towers

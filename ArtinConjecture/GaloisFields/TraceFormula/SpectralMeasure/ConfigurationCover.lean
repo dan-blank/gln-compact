@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.TraceFormula.SpectralMeasure.UnramifiedRoots
 import ArtinConjecture.GaloisFields.TraceFormula.SpectralMeasure.TwistedSumData
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField Complex Filter
 noncomputable section
 open scoped Classical

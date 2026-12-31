@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EveryField.RankInduction.Exchange.UnipotentRadi
 import ArtinConjecture.AllFields.EveryField.RankInduction.Exchange.UnipotentRadical.StandardResolution
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.ChainsExact
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped Classical
 namespace ArtinAllFields.EF.RankInduction₂.UnipotentRadical₂
 open CategoryTheory MonoidalCategory Sh Function Topology

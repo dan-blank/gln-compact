@@ -2,7 +2,6 @@ import Functoriality.SmallRank.ModuliSpaces.PELModuli.Uniqueness
 import Functoriality.SmallRank.ModuliSpaces.UnitaryShimuraHecke.ForgetfulMapEtale
 import Functoriality.SmallRank.ModuliSpaces.PELModuli.Defs02
 import Functoriality.SmallRank.ModuliSpaces.PELModuli.TorsionPoints
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 section

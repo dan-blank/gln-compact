@@ -3,7 +3,6 @@ import Functoriality.SmallRank.PadicHodgeTheory.PeriodRings.FrobeniusMaxToCrysta
 import Functoriality.SmallRank.PadicHodgeTheory.BreuilKisinModules.DivisionByXi
 import Functoriality.SmallRank.PadicHodgeTheory.PerfectRings.AdicCompletion
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.UnipotentResidualBasis.Reg
 open PadicHodge PadicHodge.G PadicHodge.W PadicHodge.Z Polynomial

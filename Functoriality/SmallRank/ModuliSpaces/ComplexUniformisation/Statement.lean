@@ -422,13 +422,11 @@ end CorrespondenceComplexBaseChange
 end MiddleDegreeVanishing
 end
 end
-section
 noncomputable section
 namespace MiddleDegreeVanishing
 def PackOf : Prop := UniEnd → LocEnd → IsHeckeCorrespondenceComplex → MiddleDegreeVanishing.SG.WeakLefschetzDataAtPrincipalLevels → MiddleDegreeVanishing.SG.ShEx → HeckeCorrespondence.CorLoc → HeckeCorrespondence.HeckeCorrGeometricPoints → HeckeCorrespondence.HeckeCorrLegsFiniteEtale → HeckeCorrespondence.ObjAt →
   HeckeCorrespondence.ClosedPointsClosure → OrdAll → AlgebraicValuationRingsAbovePrime → UniformisedCompactification.Cmp → (∀ (p : ℕ) [Fact p.Prime], EtaleDuality.StS (ZMod p) p ∧ InjOf p) → Pack
 end MiddleDegreeVanishing
-end
 end
 section
 open CategoryTheory Limits AlgebraicGeometry NumberField IsLocalRing
@@ -567,7 +565,6 @@ end
 section
 open NumberField Matrix
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields.LocallySupportedAdeles
 variable {F : Type} [Field F] [NumberField F] [IsCMField F] (c : MiddleDegreeVanishing.UnitarySimilitudeSetting F)
@@ -685,7 +682,6 @@ end
 section
 open NumberField Matrix
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields.LocallySupportedAdeles
 theorem le_exp {x : WithZero (Multiplicative ℤ)} (h : x < 1) : x ≤ WithZero.exp (-1 : ℤ) := by
@@ -851,7 +847,6 @@ end
 section
 open NumberField Matrix
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields.LocallySupportedAdeles
 variable {F : Type} [Field F] [NumberField F] [IsCMField F] (c : MiddleDegreeVanishing.UnitarySimilitudeSetting F)
@@ -946,7 +941,6 @@ end
 section
 open NumberField Matrix IsLocalRing
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields.LocallySupportedAdeles
 variable {F : Type} [Field F] [NumberField F] [IsCMField F] {c : MiddleDegreeVanishing.UnitarySimilitudeSetting F} {l : ℕ} {u : c.D.I → Pl F} {e : c.D.I → 𝓞 F}

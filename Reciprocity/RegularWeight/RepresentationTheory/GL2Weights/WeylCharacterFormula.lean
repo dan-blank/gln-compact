@@ -3,7 +3,6 @@ import Reciprocity.RegularWeight.RepresentationTheory.GL2Weights.FiniteOrderDich
 section
 open scoped Matrix
 open Polynomial
-set_option linter.unusedVariables false
 noncomputable section
 namespace PhiModuleTheory.F.WeylCharacterRankTwo
 

@@ -2,8 +2,6 @@ import ArtinConjecture.GaloisFields.Statements.CochainOperators.WeylModuleLattic
 import ArtinConjecture.GaloisFields.Families.CoefficientLattice.WeightSupport
 import Functoriality.SmallRank.AutomorphicForms.DefiniteUnitaryGroups.AlgebraicFormsDefs
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 open Matrix
 open scoped Classical
 noncomputable section

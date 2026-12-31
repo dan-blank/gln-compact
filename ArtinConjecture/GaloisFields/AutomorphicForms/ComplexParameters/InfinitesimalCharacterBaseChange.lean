@@ -3,7 +3,6 @@ import ArtinConjecture.GaloisFields.AutomorphicForms.CyclicBaseChange.SatakePara
 set_option autoImplicit false
 open NumberField IsDedekindDomain Filter
 open scoped Classical
-set_option linter.all false
 noncomputable section
 namespace ArtinGaloisProofs.F8B_inf
 open DworkFamily.St (Fld)

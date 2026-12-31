@@ -4,7 +4,6 @@ set_option autoImplicit false
 noncomputable section
 open Filter Topology NormedSpace
 open scoped Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
 
 namespace ArtinGaloisProofs.SmoothLocalLogarithm
 open ArtinGalois.Fam ArtinGalois.CohomologicalHeckeSystems ArtinGalois.Aut ArtinGalois.CuspidalCohomologyInputs ArtinGalois.HarmonicFormComparison

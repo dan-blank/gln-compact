@@ -2,7 +2,6 @@ import Functoriality.Statements.AutomorphicForms.EisensteinSeries.Statement
 section
 open NumberField IsDedekindDomain MeasureTheory Matrix Filter Topology
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace IsobaricSumTheory.BottomBlockCauchyBinet
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk
@@ -86,7 +85,6 @@ end
 section
 open NumberField IsDedekindDomain MeasureTheory Matrix Filter Topology
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace IsobaricSumTheory.BottomBlockCauchyBinet
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk

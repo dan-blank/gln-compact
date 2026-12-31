@@ -12,7 +12,6 @@ import ZilberPink.ModularEffective.Relations.Relation
 import ZilberPink.ModularEffective.Counting.Constants
 import ZilberPink.ModularEffective.Counting.Descent
 
-set_option autoImplicit false
 namespace SiegelEffective.C
 
 theorem pointCount_holds : ModularEffective.EffectivePointCount :=

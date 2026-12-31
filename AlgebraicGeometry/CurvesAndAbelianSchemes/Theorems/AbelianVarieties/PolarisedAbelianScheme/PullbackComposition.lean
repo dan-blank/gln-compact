@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisedAbelianScheme
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_PolarisedAbelianScheme_IsPullback_trans
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 open scoped TensorProduct
@@ -54,10 +52,8 @@ theorem solution
   · exact pullbackCompObjIso₂ g₂ g₁ u.pol ≪≫ (Scheme.Modules.pullback g₂).mapIso φ₁ ≪≫ φ₂
 end S_AlgebraicGeometry_PolarisedAbelianScheme_IsPullback_trans
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 open scoped TensorProduct

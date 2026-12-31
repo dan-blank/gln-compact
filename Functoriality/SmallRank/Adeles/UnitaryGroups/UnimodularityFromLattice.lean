@@ -6,8 +6,6 @@ import Functoriality.SmallRank.Adeles.ReductionTheory.ProductFormulaRings
 section
 open NumberField Matrix MeasureTheory MeasureTheory.Measure Filter Topology Set
 open scoped ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.LatticeUnimodularity
 open SymplecticTransfer UnitaryLift
@@ -92,8 +90,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.LatticeUnimodularity
 open SymplecticTransfer UnitaryLift
@@ -221,8 +217,6 @@ end
 end
 section
 open NumberField Matrix Set Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.LatticeUnimodularity
 open SymplecticTransfer UnitaryLift
@@ -354,8 +348,6 @@ end
 section
 open NumberField Matrix Set Topology MeasureTheory
 open scoped Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.LatticeUnimodularity
 open SymplecticTransfer UnitaryLift
@@ -414,8 +406,6 @@ end
 section
 open NumberField Matrix Set Topology MeasureTheory MeasureTheory.Measure
 open scoped Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.LatticeUnimodularity
 open SymplecticTransfer UnitaryLift
@@ -497,8 +487,6 @@ end
 end
 section
 open NumberField Matrix Set Topology MeasureTheory
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.LatticeUnimodularity
 open SymplecticTransfer UnitaryLift
@@ -606,8 +594,6 @@ end
 section
 open NumberField Matrix Set Topology MeasureTheory
 open scoped Pointwise ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.LatticeUnimodularity
 open SymplecticTransfer UnitaryLift
@@ -724,8 +710,6 @@ end
 section
 open NumberField Matrix Set Topology MeasureTheory
 open scoped Pointwise ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.LatticeUnimodularity
 open SymplecticTransfer UnitaryLift
@@ -808,8 +792,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker
 open SymplecticTransfer UnitaryLift

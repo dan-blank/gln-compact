@@ -3,7 +3,6 @@ import ArtinConjecture.GaloisFields.GaloisRepresentations.LiftExistence.InducedR
 import ArtinConjecture.GaloisFields.ClassFieldTheory.PadicHomomorphism.InvolutionRestriction
 import ArtinConjecture.GaloisFields.GaloisRepresentations.DihedralInduction.InertiaAtSmallPlaces
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 open NumberField
 open scoped Classical Pointwise
 open DworkFamily.St (Fld Qb Zb Ql AbsGaloisRat Gal DecompositionGroupAt)

@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.GaloisPoints.GroupIdentities
 import ArtinConjecture.AllFields.GaloisPoints.DualCocycles.AlgebraRepresentations
 import ArtinConjecture.AllFields.GaloisPoints.GeneratorsRelations.FirstOrderGroup
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.SquareZeroCorrection
 open ArtinAllFields ArtinAllFields.Gal ArtinAllFields.Gal.Det ArtinAllFields.Gal.Pres Polynomial

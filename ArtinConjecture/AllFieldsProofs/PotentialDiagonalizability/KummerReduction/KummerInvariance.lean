@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.PotentialDiagonalizability.KummerReduction.TupleReduction
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.KummerTowerFixesReductions
 open PadicHodge

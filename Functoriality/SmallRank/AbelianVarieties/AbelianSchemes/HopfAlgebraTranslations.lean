@@ -1,7 +1,5 @@
 import Mathlib
 section
-set_option linter.style.haveILetI false
-set_option linter.unusedSectionVars false
 open WithConv TensorProduct Coalgebra Bialgebra
 noncomputable section
 namespace UnitaryShimuraModels.HopfAlgebraTranslation
@@ -146,8 +144,6 @@ end UnitaryShimuraModels.HopfAlgebraTranslation
 end
 end
 section
-set_option linter.style.haveILetI false
-set_option linter.unusedSectionVars false
 open WithConv TensorProduct Coalgebra Bialgebra Module
 noncomputable section
 namespace UnitaryShimuraModels.HopfAlgebraTranslation
@@ -318,8 +314,6 @@ end UnitaryShimuraModels.HopfAlgebraTranslation
 end
 end
 section
-set_option linter.style.haveILetI false
-set_option linter.unusedSectionVars false
 open WithConv TensorProduct Coalgebra Bialgebra Module
 open scoped Classical
 noncomputable section
@@ -510,8 +504,6 @@ end UnitaryShimuraModels.HopfAlgebraTranslation
 end
 end
 section
-set_option linter.style.haveILetI false
-set_option linter.unusedSectionVars false
 open WithConv TensorProduct Coalgebra Bialgebra Module
 open scoped Classical
 noncomputable section
@@ -650,8 +642,6 @@ end UnitaryShimuraModels.HopfAlgebraTranslation
 end
 end
 section
-set_option linter.style.haveILetI false
-set_option linter.unusedSectionVars false
 open WithConv TensorProduct Coalgebra Bialgebra Module Polynomial
 open scoped Classical
 noncomputable section

@@ -1,6 +1,5 @@
 import AutomorphicForms.GeneralLinear.NumberFields.LFunctions.CircleMethodConverse.CuspidalBound
 
-set_option linter.deprecated false
 noncomputable section
 namespace GeneralLinearForms.Arcs
 open NumberField GaussianFoundations.Ideles RamanujanBound.Statement RamanujanBound.Cusp RamanujanBound.Change Automorphic.Tate Matrix Filter Topology Grand.Cusp

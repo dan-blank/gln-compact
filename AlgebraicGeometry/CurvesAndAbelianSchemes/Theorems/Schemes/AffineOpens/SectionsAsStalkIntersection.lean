@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_IsAffineOpen_range_algebraMap_functionField_eq_iInf
 
-set_option autoImplicit false
 set_option maxHeartbeats 1600000
 
 open CategoryTheory AlgebraicGeometry
@@ -57,7 +55,6 @@ theorem solution
     exact ⟨a, rfl⟩
 end S_AlgebraicGeometry_IsAffineOpen_range_algebraMap_functionField_eq_iInf
 end FermatProofs
-end
 section
 
 open CategoryTheory AlgebraicGeometry

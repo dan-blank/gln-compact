@@ -13,7 +13,6 @@ open Classicality (AuxiliaryLocalData GlobalLevelData IsDbl UnitaryGlobalData Ge
 open IntegralDuality.UnitaryBlockComponents (eB blk thM)
 open IntegralDuality.PlaceTransportTheta (trP thH leviEmbedding cPc)
 open scoped Classical
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace IntegralDuality

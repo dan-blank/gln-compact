@@ -5,7 +5,6 @@ noncomputable section
 open scoped Classical
 namespace ArtinAllFields.EF.RankInduction₂.LociLemmas
 open ArtinSoluble ArtinSoluble.CA Gal Filter IsLocalRing Ideal.Quotient
-set_option linter.unusedSectionVars false
 open LocalRingUniversalProperty
 variable {O R A B ι : Type} [CommRing O] [CommRing R] [CommRing A] [CommRing B] {I J 𝔮 : Ideal R}
 

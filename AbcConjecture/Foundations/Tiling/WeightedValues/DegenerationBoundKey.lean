@@ -10,7 +10,6 @@ noncomputable section
 namespace AbcFoundations.Tiling
 variable {V : Type} {X Y : V → Type} [Fintype V] [DecidableEq V] [∀ v, Fintype (X v)] [∀ v, Fintype (Y v)]
 
-set_option linter.unusedSectionVars false
 
 theorem le_of_forall_log {a b C : ℝ} {n : ℕ}
     (h : ∀ m : ℕ, 0 < m → m * a ≤ m * b + C * Real.log ((m * n : ℕ) + 1)) : a ≤ b := by

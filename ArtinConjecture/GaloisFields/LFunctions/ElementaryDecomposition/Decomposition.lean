@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.LFunctions.ElementaryDecomposition.DiagonalSplitting
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open MeasureTheory Matrix ArtinGalois.LocalZetaUnfolding ArtinGalois.Z
 open scoped Classical
 noncomputable section

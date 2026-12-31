@@ -10,7 +10,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
 open NonPolarizableAndCovers (HasIwahoriEigenvector refinementEigenvalue fundamentalCoweight)
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori
 section

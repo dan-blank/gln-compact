@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.DeformationComponents.Statements.Families
 import Reciprocity.RegularWeight.PadicHodgeTheory.DiagonalPoints.CoboundaryLattice
 import Reciprocity.RegularWeight.PadicHodgeTheory.PeriodModules.KernelsAndMinors
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open ArtinAllFields.EF ArtinAllFields.EF.EveryFieldAutomorphy ArtinSoluble ArtinSoluble.L ArtinAllFields.Gal IsLocalRing ArtinAllFieldsProofs.CrystallinePath
 namespace ArtinAllFieldsProofs.TwistedFamilyCongruence

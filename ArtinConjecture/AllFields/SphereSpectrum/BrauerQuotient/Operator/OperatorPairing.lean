@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFields.SphereSpectrum.BrauerQuotient.Operator.Cellwise
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.SphereSpectrum.BrauerQuotient.O
 open Ch ArtinAllFields.Cx Lc Function
 open Kron (IsTest IsDist)

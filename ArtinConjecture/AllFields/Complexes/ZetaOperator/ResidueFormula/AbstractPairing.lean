@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.Complexes.ZetaOperator.ResidueFormula.GaussLemm
 import ArtinConjecture.AllFields.Complexes.ZetaOperator.CyclicGroupDefs
 import ArtinConjecture.AllFields.Chains.CapProduct
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped Classical
 namespace ArtinAllFields.Zeta.ResidueFormula
 open Ch Finset

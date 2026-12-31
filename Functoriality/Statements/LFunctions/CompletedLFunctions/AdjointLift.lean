@@ -5,7 +5,6 @@ import Functoriality.Statements.AutomorphicForms.CuspidalRepresentations.Unitary
 import Functoriality.Statements.ArchimedeanWeilGroups.ParameterAlgebra
 open NumberField IsDedekindDomain Complex Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace CompletedLFunctionTheory.PoleMultisetUniqueness
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk Langlands GaloisRepresentationFacts

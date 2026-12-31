@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.AutomorphicForms.IsobaricSums.CapelliEigenvalueUnique
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open NumberField Filter MeasureTheory Topology
 open scoped Classical
 noncomputable section

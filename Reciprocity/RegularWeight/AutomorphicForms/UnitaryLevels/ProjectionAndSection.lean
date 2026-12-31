@@ -15,7 +15,6 @@ open NormFunctor (LvJ levelAwayFromPrime)
 open Classicality Classicality.SectionRestrictionMapDefs Classicality.T
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 namespace LeviSectionProjectionLevel
@@ -200,7 +199,6 @@ open NormFunctor (IwahoriPowerSubgroupPi piQ diamondElementPi)
 open Classicality Classicality.SectionRestrictionMapDefs Classicality.T
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 namespace UOperatorLinearity
@@ -411,7 +409,6 @@ open NormFunctor (IwahoriPowerSubgroupPi piQ diamondElementPi)
 open Classicality Classicality.SectionRestrictionMapDefs Classicality.T
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 namespace GeneratorSemilinearity
@@ -481,7 +478,6 @@ open NormFunctor (IwahoriPowerSubgroupPi piQ diamondElementPi)
 open Classicality Classicality.SectionRestrictionMapDefs Classicality.T
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 namespace HeckeSemilinearityAssembly

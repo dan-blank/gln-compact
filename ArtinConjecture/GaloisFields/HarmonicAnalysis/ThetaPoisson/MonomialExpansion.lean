@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.Statements.ZetaCocycle.ThetaSeries
 import ForMathlib.Compatibility.MemLp
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open Matrix MeasureTheory Complex MvPolynomial
 noncomputable section
 namespace ArtinGaloisProofs.ThetaPoissonAsymptotics

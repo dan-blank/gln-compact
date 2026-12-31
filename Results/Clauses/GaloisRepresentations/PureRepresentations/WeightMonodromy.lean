@@ -2,7 +2,6 @@ import Results.Clauses.GaloisRepresentations.PureRepresentations.WeilDeligneTrac
 import Reciprocity.AllWeights.PadicHodgeTheory.LocalGlobalCompatibility.FontaineTateTwist
 import Reciprocity.AllWeights.GaloisRepresentations.IwahoriSemistable.UnipotentAwayFromEll
 
-set_option autoImplicit false
 
 open NumberField IsDedekindDomain Matrix Filter FontaineMazurTheory.Automorphy.CMFields
 

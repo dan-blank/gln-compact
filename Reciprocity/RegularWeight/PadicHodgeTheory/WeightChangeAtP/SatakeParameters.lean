@@ -13,8 +13,6 @@ open NumberField Polynomial Filter
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open AutomorphicRepresentationsGL (Cusp)
-set_option linter.unusedVariables false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace SemistableCompatibility
 namespace SatakeIwahoriEmbeddingCount
@@ -161,7 +159,6 @@ open NumberField Polynomial Filter
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open AutomorphicRepresentationsGL (Cusp)
-set_option linter.unusedVariables false
 noncomputable section
 namespace SemistableCompatibility
 namespace ConjugateTowerStep
@@ -214,7 +211,6 @@ end
 section
 open AdelicSymplecticBasics (Pl)
 open AutomorphicComparison (Rp GLv)
-set_option linter.unusedVariables false
 noncomputable section
 namespace SemistableCompatibility
 namespace IwahoriEigenvalueTwist
@@ -297,8 +293,6 @@ open NumberField Polynomial Filter
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open AutomorphicRepresentationsGL (Cusp)
-set_option linter.unusedVariables false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace SemistableCompatibility
 namespace SatakeIwahoriComparison
@@ -413,7 +407,6 @@ open NumberField Polynomial Filter
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open AutomorphicRepresentationsGL (Cusp)
-set_option linter.unusedVariables false
 noncomputable section
 namespace SemistableCompatibility
 namespace IwahoriTowerStep

@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.RankInduction.TwoFlagSmoothness.SplitToExtension
 import ForMathlib.Compatibility.MemLp
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.ExchangeFrameAlgebra
 open ArtinAllFields ArtinAllFields.Gal ArtinAllFields.EF ArtinAllFields.EF.RankInduction₂ ArtinSoluble ArtinSoluble.CA IsLocalRing Filter

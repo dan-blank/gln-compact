@@ -4,8 +4,6 @@ section
 open Matrix Filter Topology MeasureTheory Set
 open UnitaryBaseChange UnitaryBaseChange.EulerPoincareKernelHomotopy
 open scoped ContDiff Matrix.Norms.Operator Manifold
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham.StarPoincareLemma
 variable {ι : Type} [Fintype ι] [LinearOrder ι]
@@ -71,8 +69,6 @@ section
 open Matrix Filter Topology MeasureTheory Set
 open UnitaryBaseChange UnitaryBaseChange.EulerPoincareKernelHomotopy
 open scoped ContDiff Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham.StarPoincareLemma
 variable {ι : Type} [Fintype ι] [LinearOrder ι]
@@ -251,8 +247,6 @@ section
 open Matrix Filter Topology MeasureTheory Set
 open UnitaryBaseChange UnitaryBaseChange.EulerPoincareKernelHomotopy
 open scoped ContDiff Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham.StarPoincareLemma
 variable {ι : Type} [Fintype ι] [LinearOrder ι] {ε : ℝ}
@@ -476,8 +470,6 @@ section
 open Matrix Filter Topology MeasureTheory Set
 open LocalHarmonicAnalysis LocalHarmonicAnalysis.IntertwinerWhittakerLemmas UnitaryBaseChange UnitaryBaseChange.EulerPoincareKernelHomotopy
 open scoped ContDiff Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham.StarPoincareLemma
 variable {G A : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [LocallyCompactSpace G]
@@ -600,8 +592,6 @@ section
 open Matrix Filter Topology MeasureTheory Set
 open LocalHarmonicAnalysis LocalHarmonicAnalysis.IntertwinerWhittakerLemmas UnitaryBaseChange UnitaryBaseChange.EulerPoincareKernelHomotopy
 open scoped ContDiff Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham.StarPoincareLemma
 variable {G A : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [LocallyCompactSpace G]

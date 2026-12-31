@@ -752,9 +752,7 @@ theorem principleP : MeromorphicContinuationPrinciple := by
 end EisensteinContinuation
 end
 end
-section
 namespace EisensteinContinuation
 theorem stStrip : StStrip := stStrip_of principleP stQ
 theorem eisensteinContinuation_holds : EisensteinContinuation₂ := eisensteinContinuation_of_convergence stA stStrip stQ stHol constantTermVanishingCriterion_holds stEis
 end EisensteinContinuation
-end

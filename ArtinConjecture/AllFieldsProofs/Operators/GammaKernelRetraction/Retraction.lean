@@ -4,7 +4,6 @@ import ArtinConjecture.AllFieldsProofs.Operators.GammaKernelRetraction.PassageSt
 import ArtinConjecture.AllFieldsProofs.Operators.GammaKernelRetraction.WittValuedRetraction
 import ArtinConjecture.AllFieldsProofs.Operators.GammaKernelPassage.Passage
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 namespace ArtinAllFieldsProofs.WittBasisExpansion
 

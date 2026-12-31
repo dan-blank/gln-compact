@@ -1,12 +1,10 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.SectionsTensor
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_sheafify_mu_app_tensorSections
 
 universe u
 
 p2m_open "CategoryTheory CategoryTheory.MonoidalCategory AlgebraicGeometry FermatProofs.S_AlgebraicGeometry_Scheme_Modules_sheafify_mu_app_tensorSections.AlgebraicGeometry"
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 noncomputable section
@@ -102,7 +100,6 @@ theorem solution {X : AlgebraicGeometry.Scheme.{u}} (P Q : X.PresheafOfModules) 
   SheafifyMu.sheafify_μ_app_tensorSections P Q x y
 end S_AlgebraicGeometry_Scheme_Modules_sheafify_mu_app_tensorSections
 end FermatProofs
-end
 section
 
 universe u

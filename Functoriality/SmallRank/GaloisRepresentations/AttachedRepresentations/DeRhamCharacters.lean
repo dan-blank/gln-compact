@@ -14,7 +14,6 @@ open AutomorphicRepresentationsGL (Cusp Hecke IsGaloisCharacterOfHecke)
 
 noncomputable section
 namespace PolarisedDeformation.quotientKrullDim
-set_option linter.unusedSectionVars false
 variable {l : ℕ} [Fact l.Prime] {K : Fld} [NumberField K]
 
 theorem norm_loc (χ : Hecke K) (hu : χ.cusp.Unitary) (v : AutomorphicTensorProduct.Pl K) (a) : ‖((χ.loc v a : ℂˣ) : ℂ)‖ = 1 := by
@@ -68,7 +67,6 @@ open AutomorphicRepresentationsGL (Cusp Hecke IsGaloisCharacterOfHecke)
 
 noncomputable section
 namespace PolarisedDeformation.quotientKrullDim
-set_option linter.unusedSectionVars false
 variable {l : ℕ} [Fact l.Prime] {K : Fld} [NumberField K]
 
 theorem alg_mul {η : Hecke K} {a : (K →+* ℂ) → ℤ} (h : LocalCoefficients.Alg η a) (e : ℤ) :
@@ -120,7 +118,6 @@ open AutomorphicRepresentationsGL (Cusp Hecke IsGaloisCharacterOfHecke)
 
 noncomputable section
 namespace PolarisedDeformation.quotientKrullDim
-set_option linter.unusedSectionVars false
 variable {l : ℕ} [Fact l.Prime] {K : Fld} [NumberField K]
 
 theorem unr_of_cris {ι : Ql l ≃+* ℂ} {η : Hecke K} {a : (K →+* ℂ) → ℤ} {ν θ : G → (Ol l)ˣ}
@@ -161,7 +158,6 @@ open AutomorphicRepresentationsGL (Cusp Hecke IsGaloisCharacterOfHecke)
 
 noncomputable section
 namespace PolarisedDeformation.quotientKrullDim
-set_option linter.unusedSectionVars false
 variable {l : ℕ} [Fact l.Prime] {K : Fld} [NumberField K]
 
 theorem abs_unr (z : ℂ) (v : AutomorphicTensorProduct.Pl K) : (AutomorphicRepresentationsGL.Hecke.abs K z).Unr v := fun u hu => by
@@ -221,7 +217,6 @@ open AutomorphicRepresentationsGL (Cusp Hecke IsGaloisCharacterOfHecke)
 
 noncomputable section
 namespace PolarisedDeformation.kj
-set_option linter.unusedSectionVars false
 variable {l : ℕ} [Fact l.Prime] {K : Fld} [NumberField K] {n : ℕ}
 
 theorem prod_sat (gl : BaseChangeAndInduction.Glob) (π : Cusp K (Fin n)) (hn : 0 < n) {ω : Hecke K} (c : π.IsCC ω) {v : AutomorphicTensorProduct.Pl K}
@@ -316,7 +311,6 @@ open BaseChangeAndInduction (cjI)
 
 noncomputable section
 namespace PolarisedDeformation.kj
-set_option linter.unusedSectionVars false
 variable {K K' : Fld} [NumberField K] [NumberField K'] {n d : ℕ} {s : G} {σ : K' ≃+* K'} {η : Hecke K}
 
 lemma cusp_dual_conj (x : Cusp K (Fin n)) (τ : K ≃+* K) : x.dual.cj τ = (x.cj τ).dual := Subtype.ext (by
@@ -434,7 +428,6 @@ open AutomorphicTensorProduct (WBC cf dualI twI)
 
 noncomputable section
 namespace PolarisedDeformation.kj
-set_option linter.unusedSectionVars false
 variable {l : ℕ} [Fact l.Prime] {K K' : Fld} [NumberField K] [NumberField K'] {n : ℕ} {s : G} {σ : K' ≃+* K'}
   {η : Hecke K}
 
@@ -544,7 +537,6 @@ open AutomorphicTensorProduct (WBC cf dualI twI)
 
 noncomputable section
 namespace PolarisedDeformation.kj
-set_option linter.unusedSectionVars false
 variable {l : ℕ} [Fact l.Prime] {K K' : Fld} [NumberField K] [NumberField K'] {n : ℕ} {s : G} {σ : K' ≃+* K'}
   {η : Hecke K}
 

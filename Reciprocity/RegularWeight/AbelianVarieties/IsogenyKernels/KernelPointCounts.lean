@@ -2,8 +2,6 @@ import Reciprocity.RegularWeight.HeckeAlgebras.OrdinaryCount.Degrees
 import Functoriality.SmallRank.Statements.UnitaryShimuraVariety.AbelianSchemes
 import Reciprocity.RegularWeight.AbelianVarieties.LocalTheory.PlacesAndUnits
 section
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing
 open scoped TensorProduct
 noncomputable section
@@ -278,7 +276,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry

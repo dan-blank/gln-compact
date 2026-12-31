@@ -72,8 +72,6 @@ end
 end
 section
 open Matrix MeasureTheory Filter Topology Set
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.GodementSections.GodementApproximateIdentity
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr
@@ -217,8 +215,6 @@ end
 end
 section
 open Matrix MeasureTheory Filter Topology Set
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.GodementSections.GodementApproximateIdentity
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr
@@ -344,8 +340,6 @@ end
 end
 section
 open Matrix MeasureTheory Filter Topology Set
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.GodementSections.GodementApproximateIdentity
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr
@@ -410,8 +404,6 @@ end
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped ComplexConjugate
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.GodementSections.GodementApproximateIdentity
 open AutomorphicRepresentationsGL AutomorphicRepresentationsGL.Loc LocalHarmonicAnalysis.Lr LocalHarmonicAnalysis.Lr.C
@@ -516,8 +508,6 @@ end
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped ComplexConjugate
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.GodementSections.GodementApproximateIdentity
 open AutomorphicRepresentationsGL AutomorphicRepresentationsGL.Loc LocalHarmonicAnalysis.Lr LocalHarmonicAnalysis.Lr.C
@@ -613,8 +603,6 @@ end
 end
 section
 open Matrix MeasureTheory Filter Topology Set
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.GodementSections
 open AutomorphicRepresentationsGL AutomorphicRepresentationsGL.Loc LocalHarmonicAnalysis.Lr LocalHarmonicAnalysis.Lr.C GodementApproximateIdentity
@@ -685,8 +673,6 @@ end
 section
 open Matrix MeasureTheory Finset Complex BaseChangeAndInduction.Pc
 open scoped Real FourierTransform
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.GodementSections
 namespace GindikinKarpelevichCone

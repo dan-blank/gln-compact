@@ -1,7 +1,6 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocal.NoNode.Forms
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.CompleteCurvesLocal.NoNode.PlaceStabilizers
 
-section
 
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.N.OM
 open AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers hiding DifferentialOfPadicHom₂AtEveryPrime DifferentialOfCharacterAtEveryPrime ConjugationStatementAtEveryPrime closedSurfaceTowers_De_atEveryPrime closedSurfaceTowers_Om_atEveryPrime closedSurfaceTowers_Conj_atEveryPrime
@@ -50,9 +49,7 @@ end
 
 end AbsoluteGrothendieck.ClosedSurfaceTowers.N.OM
 
-end
 
-section
 
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.N.OM
 open AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers hiding DifferentialOfPadicHom₂AtEveryPrime DifferentialOfCharacterAtEveryPrime ConjugationStatementAtEveryPrime closedSurfaceTowers_De_atEveryPrime closedSurfaceTowers_Om_atEveryPrime closedSurfaceTowers_Conj_atEveryPrime
@@ -89,9 +86,7 @@ end
 
 end AbsoluteGrothendieck.ClosedSurfaceTowers.N.OM
 
-end
 
-section
 
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.N.OM
 open AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers hiding DifferentialOfPadicHom₂AtEveryPrime DifferentialOfCharacterAtEveryPrime ConjugationStatementAtEveryPrime closedSurfaceTowers_De_atEveryPrime closedSurfaceTowers_Om_atEveryPrime closedSurfaceTowers_Conj_atEveryPrime
@@ -125,9 +120,7 @@ end
 
 end AbsoluteGrothendieck.ClosedSurfaceTowers.N.OM
 
-end
 
-section
 
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.N.OM
 open AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers hiding DifferentialOfPadicHom₂AtEveryPrime DifferentialOfCharacterAtEveryPrime ConjugationStatementAtEveryPrime closedSurfaceTowers_De_atEveryPrime closedSurfaceTowers_Om_atEveryPrime closedSurfaceTowers_Conj_atEveryPrime
@@ -210,9 +203,7 @@ end
 
 end AbsoluteGrothendieck.ClosedSurfaceTowers.N.OM
 
-end
 
-section
 
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.N.OM
 open AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers hiding DifferentialOfPadicHom₂AtEveryPrime DifferentialOfCharacterAtEveryPrime ConjugationStatementAtEveryPrime closedSurfaceTowers_De_atEveryPrime closedSurfaceTowers_Om_atEveryPrime closedSurfaceTowers_Conj_atEveryPrime
@@ -291,9 +282,7 @@ end
 
 end AbsoluteGrothendieck.ClosedSurfaceTowers.N.OM
 
-end
 
-section
 
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.N.OM
 open AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers hiding DifferentialOfPadicHom₂AtEveryPrime DifferentialOfCharacterAtEveryPrime ConjugationStatementAtEveryPrime closedSurfaceTowers_De_atEveryPrime closedSurfaceTowers_Om_atEveryPrime closedSurfaceTowers_Conj_atEveryPrime
@@ -411,9 +400,7 @@ end
 
 end AbsoluteGrothendieck.ClosedSurfaceTowers.N.OM
 
-end
 
-section
 
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.N.OM
 open AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers hiding DifferentialOfPadicHom₂AtEveryPrime DifferentialOfCharacterAtEveryPrime ConjugationStatementAtEveryPrime closedSurfaceTowers_De_atEveryPrime closedSurfaceTowers_Om_atEveryPrime closedSurfaceTowers_Conj_atEveryPrime
@@ -480,9 +467,7 @@ end
 
 end AbsoluteGrothendieck.ClosedSurfaceTowers.N.OM
 
-end
 
-section
 
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.N.OM
 open AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers hiding DifferentialOfPadicHom₂AtEveryPrime DifferentialOfCharacterAtEveryPrime ConjugationStatementAtEveryPrime closedSurfaceTowers_De_atEveryPrime closedSurfaceTowers_Om_atEveryPrime closedSurfaceTowers_Conj_atEveryPrime
@@ -499,9 +484,7 @@ end
 
 end AbsoluteGrothendieck.ClosedSurfaceTowers.N.OM
 
-end
 
-section
 
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.N.OM
 open AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers hiding DifferentialOfPadicHom₂AtEveryPrime DifferentialOfCharacterAtEveryPrime ConjugationStatementAtEveryPrime closedSurfaceTowers_De_atEveryPrime closedSurfaceTowers_Om_atEveryPrime closedSurfaceTowers_Conj_atEveryPrime
@@ -572,9 +555,7 @@ end
 
 end AbsoluteGrothendieck.ClosedSurfaceTowers.N.OM
 
-end
 
-section
 
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.N.OM
 open AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers hiding DifferentialOfPadicHom₂AtEveryPrime DifferentialOfCharacterAtEveryPrime ConjugationStatementAtEveryPrime closedSurfaceTowers_De_atEveryPrime closedSurfaceTowers_Om_atEveryPrime closedSurfaceTowers_Conj_atEveryPrime
@@ -616,9 +597,7 @@ end
 
 end AbsoluteGrothendieck.ClosedSurfaceTowers.N.OM
 
-end
 
-section
 
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.N.OM
 open AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers hiding DifferentialOfPadicHom₂AtEveryPrime DifferentialOfCharacterAtEveryPrime ConjugationStatementAtEveryPrime closedSurfaceTowers_De_atEveryPrime closedSurfaceTowers_Om_atEveryPrime closedSurfaceTowers_Conj_atEveryPrime
@@ -677,9 +656,7 @@ end
 
 end AbsoluteGrothendieck.ClosedSurfaceTowers.N.OM
 
-end
 
-section
 
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.N.OM
 open AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers hiding DifferentialOfPadicHom₂AtEveryPrime DifferentialOfCharacterAtEveryPrime ConjugationStatementAtEveryPrime closedSurfaceTowers_De_atEveryPrime closedSurfaceTowers_Om_atEveryPrime closedSurfaceTowers_Conj_atEveryPrime
@@ -771,9 +748,7 @@ end
 
 end AbsoluteGrothendieck.ClosedSurfaceTowers.N.OM
 
-end
 
-section
 
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.N.OM
 open AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers hiding DifferentialOfPadicHom₂AtEveryPrime DifferentialOfCharacterAtEveryPrime ConjugationStatementAtEveryPrime closedSurfaceTowers_De_atEveryPrime closedSurfaceTowers_Om_atEveryPrime closedSurfaceTowers_Conj_atEveryPrime
@@ -832,9 +807,7 @@ end
 
 end AbsoluteGrothendieck.ClosedSurfaceTowers.N.OM
 
-end
 
-section
 
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.N.OM
 open AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers hiding DifferentialOfPadicHom₂AtEveryPrime DifferentialOfCharacterAtEveryPrime ConjugationStatementAtEveryPrime closedSurfaceTowers_De_atEveryPrime closedSurfaceTowers_Om_atEveryPrime closedSurfaceTowers_Conj_atEveryPrime
@@ -873,9 +846,7 @@ end
 
 end AbsoluteGrothendieck.ClosedSurfaceTowers.N.OM
 
-end
 
-section
 
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.N.OM
 open AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers hiding DifferentialOfPadicHom₂AtEveryPrime DifferentialOfCharacterAtEveryPrime ConjugationStatementAtEveryPrime closedSurfaceTowers_De_atEveryPrime closedSurfaceTowers_Om_atEveryPrime closedSurfaceTowers_Conj_atEveryPrime
@@ -956,9 +927,7 @@ end
 
 end AbsoluteGrothendieck.ClosedSurfaceTowers.N.OM
 
-end
 
-section
 
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.N.OM
 open AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers hiding DifferentialOfPadicHom₂AtEveryPrime DifferentialOfCharacterAtEveryPrime ConjugationStatementAtEveryPrime closedSurfaceTowers_De_atEveryPrime closedSurfaceTowers_Om_atEveryPrime closedSurfaceTowers_Conj_atEveryPrime
@@ -1021,7 +990,6 @@ end
 
 end AbsoluteGrothendieck.ClosedSurfaceTowers.N.OM
 
-end
 
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.N
 open AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers hiding DifferentialOfPadicHom₂AtEveryPrime DifferentialOfCharacterAtEveryPrime ConjugationStatementAtEveryPrime closedSurfaceTowers_De_atEveryPrime closedSurfaceTowers_Om_atEveryPrime closedSurfaceTowers_Conj_atEveryPrime

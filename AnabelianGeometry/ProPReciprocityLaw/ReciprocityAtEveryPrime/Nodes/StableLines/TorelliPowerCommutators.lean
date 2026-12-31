@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Density.Torelli
 import AnabelianGeometry.ProPReciprocityLaw.Descent.Members
 import AnabelianGeometry.ProPReciprocityLaw.ReciprocityAtEveryPrime.Nodes.PuncturedCurvesAndGraphsOfGroups
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Dyadic.Nodes

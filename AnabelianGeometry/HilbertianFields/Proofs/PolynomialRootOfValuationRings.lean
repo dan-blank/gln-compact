@@ -1,6 +1,5 @@
 import AnabelianGeometry.HilbertianFields.AbsoluteValueStatements
 
-set_option autoImplicit false
 
 namespace HilbertianFields.HilbertianProofs
 

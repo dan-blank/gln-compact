@@ -1,6 +1,5 @@
 import AnabelianGeometry.TeichmullerForms.Rigidity.Mochizuki.DifferentialTransport
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Rigidity.MochizukiProPIsomorphism

@@ -54,12 +54,10 @@ import Functoriality.SmallRank.ModuliSpaces.PELModuli.Defs
 import Reciprocity.RegularWeight.HeckeAlgebras.OrdinaryCount.StandardFlag
 import Reciprocity.RegularWeight.HeckeAlgebras.OrdinaryCount.Degrees
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 noncomputable section
 namespace IwahoriModel
-section
 namespace SG.Done
 open _root_.UnitaryShimuraModels
 open _root_.UnitaryShimuraModels.Done
@@ -74,20 +72,16 @@ theorem shEx : ShEx := shimura_model_exists modEx object_baseChange_holds inject
 theorem towerPointCalculus_holds : TowerPointCalculus := towerPointCalculus_of_inputs object_baseChange_holds relCalc act entry clRigid bcHom_holds rigid_holds₂ lieD_holds lieBC_holds
 end SG.Done
 
-end
-section
 namespace SG.Done
 open _root_.UnitaryShimuraModels
 open _root_.UnitaryShimuraModels.Done
 theorem etFor : EtFor := EtFor_pf3 bcEx_holds bcHom_holds glue_holds₂ levelStructureCalculus_holds entry relCalc
 end SG.Done
 
-end
 end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory Limits AlgebraicGeometry NumberField
@@ -268,7 +262,6 @@ end IwahoriModel.IsogenyCorrespondence.HeckeCorrLegsFinite
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField
@@ -368,10 +361,8 @@ end IwahoriModel.IsogenyCorrespondence
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
-set_option linter.style.haveILetI false
 open CategoryTheory Limits AlgebraicGeometry IsLocalRing
 noncomputable section
 namespace IwahoriModel.IsogenyCorrespondence
@@ -500,7 +491,6 @@ end IwahoriModel.IsogenyCorrespondence
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory Limits AlgebraicGeometry
@@ -673,7 +663,6 @@ end IwahoriModel.IsogenyCorrespondence.HeckeCorrLegLiftUnique
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory Limits AlgebraicGeometry IsLocalRing
@@ -872,7 +861,6 @@ end IwahoriModel.IsogenyCorrespondence
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory Limits AlgebraicGeometry IsLocalRing
@@ -980,7 +968,6 @@ end IwahoriModel.IsogenyCorrespondence
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory Limits AlgebraicGeometry IsLocalRing
@@ -1030,7 +1017,6 @@ end IwahoriModel.IsogenyCorrespondence
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory Limits AlgebraicGeometry NumberField IsLocalRing
@@ -1126,7 +1112,6 @@ end IwahoriModel.IsogenyCorrespondence.OrdinaryCMPointLift
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory Limits AlgebraicGeometry NumberField IsLocalRing
@@ -1174,7 +1159,6 @@ end IwahoriModel.IsogenyCorrespondence
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory Limits AlgebraicGeometry
@@ -1218,7 +1202,6 @@ end UnitaryVanishing.KernelDivisibilityAtPoints
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory Limits AlgebraicGeometry IsLocalRing

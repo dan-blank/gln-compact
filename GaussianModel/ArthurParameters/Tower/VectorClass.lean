@@ -9,7 +9,6 @@ open scoped RamanujanBound.Pairing.Corner RealInnerProductSpace
 
 noncomputable section
 
-set_option linter.unusedSectionVars false
 
 variable {k : Type} [Field k] {q : ℕ} {X P : Variety k} {𝔏 𝔅 : (base k q).Alg} {R : Type} [Ring R] [BigLength R] (c : Segre q X)
 

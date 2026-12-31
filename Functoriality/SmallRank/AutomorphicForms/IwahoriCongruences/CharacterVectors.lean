@@ -8,9 +8,6 @@ open AutomorphicComparison (Rp GLv)
 open AutomorphyLiftingStatement (Ql Ol)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
 open UnitaryTraceFormula UnitaryTraceFormula.MatrixAlgebraLatticeDatum OrbitalEulerProduct UnitaryTraceFormula.UnitaryOrbitalIntegral UnitaryBaseChange.CocompactLatticeForms UnitaryTraceFormula.SplitPlaceFrame UnitaryTraceFormula.SmallMatrixCongruences
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace ModularityOverCMFields.RootOfUnityCongruence₂
 section occ
@@ -98,9 +95,6 @@ open AutomorphicComparison (Rp GLv)
 open AutomorphyLiftingStatement (Ql Ol)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
 open UnitaryTraceFormula UnitaryTraceFormula.MatrixAlgebraLatticeDatum OrbitalEulerProduct UnitaryTraceFormula.UnitaryOrbitalIntegral UnitaryBaseChange.CocompactLatticeForms UnitaryTraceFormula.SplitPlaceFrame UnitaryTraceFormula.SmallMatrixCongruences
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace ModularityOverCMFields.RootOfUnityCongruence₂
 def characterEigenSubgroup {H G1 V : Type} [Group H] [Group G1] [AddCommGroup V] [Module ℂ V] (π : Representation ℂ H V) (p : H →* G1)

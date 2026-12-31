@@ -3,7 +3,6 @@ import Results.Clauses.EtaleCohomology.Mixed.Filtrations
 import Results.Clauses.EtaleCohomology.Automorphy.HasseWeil
 import Results.Clauses.EtaleCohomology.Automorphy.CommonIsobaricSum
 
-set_option autoImplicit false
 
 noncomputable section
 

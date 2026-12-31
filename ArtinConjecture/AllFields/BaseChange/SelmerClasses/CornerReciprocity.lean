@@ -6,7 +6,6 @@ open ArtinSoluble Iwasawa Fld IsLocalRing
 open scoped Matrix
 variable {p : ℕ} [Fact p.Prime] {E : ImagQuad p} {F F' : Fld E} {S T : F.Lev} {A R R' Ω : Type} [CommRing A] [CA.IsCNL A] [CommRing R] [Algebra A R]
   [CommRing R'] [Algebra A R'] [Field Ω] [Algebra A Ω] {w : Place p} {Z : Set (Place p)}
-set_option linter.unusedSectionVars false
 open Function
 variable {ℓ : F.G →* R} {b c e u u' : F.G → R} {θ θ' : S.H → R}
 

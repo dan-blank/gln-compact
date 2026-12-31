@@ -11,7 +11,6 @@ open DefiniteUnitaryGroup (LocalAlgebraAt Spl)
 open scoped DefiniteUnitaryGroup
 open AutomorphyLiftingStatement (Ad)
 open AutomorphicComparison (Rp GLv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula
 def BoundedConductor₂ : Prop := Cmp fun n E _ _ B _ _ _ A S _ _ μ' _ D' hD' f => ∀ X : SymplecticTransfer.URep (ArchimedeanGL₄ E n × FiniteAdelicGLAwayFrom₂ n S),
@@ -59,7 +58,6 @@ open DefiniteUnitaryGroup (LocalAlgebraAt Spl)
 open scoped DefiniteUnitaryGroup
 open AutomorphyLiftingStatement (Ad)
 open AutomorphicComparison (Rp GLv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula
 def SmoothingStatement : Prop := Cmp fun n E _ _ B _ _ _ A S _ _ μ' _ D' hD' f => ∀ X : SymplecticTransfer.URep (ArchimedeanGL₄ E n × FiniteAdelicGLAwayFrom₂ n S),

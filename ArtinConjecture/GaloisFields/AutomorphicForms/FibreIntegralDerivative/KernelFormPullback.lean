@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.AutomorphicForms.FibreIntegralDerivative.CoordinateMap
 set_option autoImplicit false
 set_option maxHeartbeats 800000
-set_option linter.unusedSectionVars false
 open NumberField Matrix Complex
 open scoped Classical ContDiff ComplexOrder
 noncomputable section

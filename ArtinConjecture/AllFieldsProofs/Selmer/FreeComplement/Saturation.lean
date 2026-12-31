@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.Selmer.FreeComplement.Defs
 import ArtinConjecture.AllFieldsProofs.Selmer.FreeComplement.WildSubgroupSaturated
 import ArtinConjecture.AllFields.EveryField.Automorphy.LocalGroup
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.FreeLiftOfSaturation
 open ArtinAllFields ArtinAllFields.EF ArtinSoluble Gal IsLocalRing

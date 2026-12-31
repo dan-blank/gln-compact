@@ -3,7 +3,6 @@ import Functoriality.SmallRank.GaloisRepresentations.WeilDeligne.Defs
 import Mathlib.RepresentationTheory.Character
 section
 open MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula
 namespace BoundedConductorFiniteness
@@ -115,7 +114,6 @@ end
 section
 open Matrix Representation Module
 open WeilDeligneTheory (Mat)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.LocalJacquetLanglandsExistence
 variable {G G' : Type} [Group G] [Group G']
@@ -292,7 +290,6 @@ end
 section
 open Module Representation Matrix Function
 open WeilDeligneTheory (Mat)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.GlobalJacquetLanglandsLemmas
 open LocalJacquetLanglandsExistence

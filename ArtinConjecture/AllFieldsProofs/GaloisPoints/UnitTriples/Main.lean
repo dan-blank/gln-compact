@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.GaloisPoints.UnitTriples.WildLocalTerm
 import ArtinConjecture.AllFields.GaloisPoints.LargeLevels
 import ArtinConjecture.AllFields.BaseChange.Towers.UnitsKummerClasses
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.YUnit
 open ArtinSoluble ArtinSoluble.CA IsLocalRing Module ArtinAllFields ArtinAllFields.Gal Topology Filter

@@ -5,7 +5,6 @@ import ArtinConjecture.AllFields.GammaSpaces.IntegralLifts.QuasiIsomorphism
 import ArtinConjecture.AllFields.GammaSpaces.LadderLimits.Colimit
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 open CategoryTheory Limits
 namespace ArtinAllFields.SphereSpectrum.Pat.PatchedLadders
 open Ch GammaSpaceModel GammaSpaceModel.Lim

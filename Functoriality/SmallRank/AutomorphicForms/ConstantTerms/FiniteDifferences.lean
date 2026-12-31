@@ -22,7 +22,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SymplecticTransfer.IteratedFiniteDifferences
 open AdelicSymplecticBasics
@@ -167,7 +166,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SymplecticTransfer.IteratedFiniteDifferences
 open AdelicSymplecticBasics
@@ -237,7 +235,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SymplecticTransfer.IteratedFiniteDifferences
 open AdelicSymplecticBasics
@@ -256,12 +253,10 @@ end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
 open scoped Pointwise
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SymplecticTransfer.IteratedFiniteDifferences
 open AdelicSymplecticBasics
 variable {n : ℕ} {β : Blocks n}
-section comb
 def Adj (β : Blocks n) (a b : Fin n) : Prop := (a : ℕ) + 1 = b ∧ β.blk a = β.blk b
 theorem chain {t : Fin n → ℝ} {x : ℝ} (h : ∀ a b, Adj β a b → x ≤ t a - t b) (d : ℕ) :
     ∀ a b : Fin n, (a : ℕ) + d = b → β.blk a = β.blk b → d * x ≤ t a - t b := by
@@ -305,7 +300,6 @@ theorem reg_ge {t : Fin n → ℝ} {x : ℝ} (hx : 0 ≤ x) (h : ∀ a b, Adj β
   have h2 := chain' hx h (a := c') (b := b) (by have := r.2.2; have := hc.1; rw [Fin.le_def]; omega)
     (hc.2.symm.trans (e1.symm.trans r.1))
   linarith
-end comb
 variable {F : Type} [Field F] [NumberField F] [IsTotallyReal F] {S0 : Finset (Pl F)}
 end SymplecticTransfer.IteratedFiniteDifferences
 end

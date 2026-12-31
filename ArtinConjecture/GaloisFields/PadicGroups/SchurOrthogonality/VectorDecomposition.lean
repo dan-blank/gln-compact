@@ -5,7 +5,6 @@ open scoped ComplexConjugate
 noncomputable section
 namespace ArtinGaloisProofs.SplitSchurOrthogonality
 open SymplecticTransfer AdelicSymplecticBasics SymplecticTransfer.G1 WhittakerFunctionals LocalCorrespondence LocalCorrespondence.LF ArtinGaloisProofs.SupercuspidalFixedPlace
-set_option linter.unusedSectionVars false
 variable {x : LocalCorrespondence.LF} {m : ℕ}
 
 theorem split (D : LocalCorrespondence.Ms x) {σ : LocalCorrespondence.Irr x (m + 1)} (hg : σ.Generic) {Λ : σ.V →ₗ[ℂ] ℂ}

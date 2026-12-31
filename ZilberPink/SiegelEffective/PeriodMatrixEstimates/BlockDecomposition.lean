@@ -1,6 +1,5 @@
 import ZilberPink.SiegelEffective.PeriodMatrixEstimates.WeightedBounds
 
-set_option autoImplicit false
 noncomputable section
 namespace SiegelEffective.P
 open SiegelZilberPink Matrix Complex

@@ -1,7 +1,6 @@
 import Reciprocity.RegularWeight.PadicHodgeTheory.SemistablePeriods.WeilDeligneStructure
 import Reciprocity.RegularWeight.PadicHodgeTheory.CrystallineClasses.Statement
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 open scoped TensorProduct
 open PadicHodge PadicHodge.G PadicHodge.W PadicHodge.Z Polynomial Matrix
 set_option synthInstance.maxHeartbeats 400000

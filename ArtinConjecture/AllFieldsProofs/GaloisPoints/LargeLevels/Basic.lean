@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.GaloisPoints.LocalGenerators
 import ArtinConjecture.AllFields.Monodromy.Lemmas
 noncomputable section
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 namespace ArtinAllFieldsProofs.YLevel2
 open ArtinAllFields ArtinAllFields.Gal ArtinSoluble
 variable {p : ℕ} [Fact p.Prime] {E : ImagQuad p} {F : Fld E} {v : F.Prime} {S T : F.Lev} {𝒮 : Set F.Prime} {U : Set F.G} {Φ : F.Lev → Prop}

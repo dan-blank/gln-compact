@@ -11,7 +11,6 @@ open AutomorphyLiftingStatement hiding Pl
 open scoped Classical
 open UnitaryLift (cP)
 open TameTaylorWilesSystems (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 def LargePrimeSplits : Prop := ∀ (C l : ℕ) (F : Fld) [NumberField F] [IsCMField F], l.Prime → PolarisedDeformation.Lrg C l F →
@@ -85,7 +84,6 @@ open AutomorphyLiftingStatement hiding Pl
 open scoped Classical
 open UnitaryLift (cP)
 open TameTaylorWilesSystems (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.DegreeShiftingLevels
 variable {l : ℕ} [Fact l.Prime] {F : Fld} [NumberField F] [IsCMField F] {E E' : Cf l} {q N m : ℕ}
@@ -174,7 +172,6 @@ end
 section
 open MonoidAlgebra IsDedekindDomain Matrix
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 namespace LevelIdealQuotient
@@ -306,7 +303,6 @@ end
 section
 open MonoidAlgebra IsDedekindDomain Matrix
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 namespace LevelIdealQuotient
@@ -407,7 +403,6 @@ end
 section
 open MonoidAlgebra IsDedekindDomain Matrix
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 namespace LevelIdealQuotient
@@ -530,8 +525,6 @@ end LevelIdealQuotient
 end ArithmeticGroupCohomology
 end
 end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 open LevelIdealQuotient
@@ -559,14 +552,12 @@ theorem locComm : LocComm := by
 
 end ArithmeticGroupCohomology
 end
-end
 section
 open CharactersWithLocalConditions LocalLiftingRing IsLocalRing NumberField MvPolynomial
 open AutomorphyLiftingStatement hiding Pl
 open scoped Classical
 open UnitaryLift (cP)
 open TameTaylorWilesSystems (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.IwahoriHeckeIsoLemmas
 variable {F : Fld} [NumberField F] [IsCMField F]
@@ -693,7 +684,6 @@ open AutomorphyLiftingStatement hiding Pl
 open scoped Classical
 open UnitaryLift (cP)
 open TameTaylorWilesSystems (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.IwahoriHeckeIsoLemmas
 structure PieceExistenceData (l : ℕ) [Fact l.Prime] (F : Fld) [NumberField F] [IsCMField F] : Type 1 where
@@ -789,7 +779,6 @@ open AutomorphyLiftingStatement hiding Pl
 open scoped Classical
 open UnitaryLift (cP)
 open TameTaylorWilesSystems (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.IwahoriHeckeIsoLemmas
 variable {l : ℕ} [Fact l.Prime] {F : Fld} [NumberField F] [IsCMField F]
@@ -954,7 +943,6 @@ open AutomorphyLiftingStatement hiding Pl
 open scoped Classical
 open UnitaryLift (cP)
 open TameTaylorWilesSystems (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.IwahoriHeckeIsoLemmas
 variable {l : ℕ} [Fact l.Prime] {F : Fld} [NumberField F] [IsCMField F] {P : PieceExistenceData l F} {Q : Tq P}
@@ -1064,7 +1052,6 @@ open AutomorphyLiftingStatement hiding Pl
 open scoped Classical
 open UnitaryLift (cP)
 open TameTaylorWilesSystems (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.IwahoriHeckeIsoLemmas
 variable {l : ℕ} [Fact l.Prime] {F : Fld} [NumberField F] [IsCMField F] {P : PieceExistenceData l F} {Q : Tq P}
@@ -1159,7 +1146,6 @@ open AutomorphyLiftingStatement hiding Pl
 open scoped Classical
 open UnitaryLift (cP)
 open TameTaylorWilesSystems (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.IwahoriHeckeIsoLemmas
 variable {l : ℕ} [Fact l.Prime] {F : Fld} [NumberField F] [IsCMField F] {P : PieceExistenceData l F} {Q : Tq P}

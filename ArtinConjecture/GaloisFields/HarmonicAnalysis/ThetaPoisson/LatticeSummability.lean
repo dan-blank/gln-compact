@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.HarmonicAnalysis.ThetaPoisson.MaximalCoordinate
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open Matrix Complex MeasureTheory
 open scoped Nat
 noncomputable section

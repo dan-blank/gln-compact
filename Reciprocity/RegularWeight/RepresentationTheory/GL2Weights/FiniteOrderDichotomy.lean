@@ -12,7 +12,6 @@ open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open CharactersWithLocalConditions WeilDeligneTheory
 open UnitaryBaseChange UnitaryTraceFormula
-set_option linter.unusedVariables false
 noncomputable section
 namespace PhiModuleTheory.F.FiniteOrderDichotomy
 
@@ -49,7 +48,6 @@ open AutomorphicComparison (Rp GLv)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula UnitaryTraceFormula.SplitPlaceFrame UnitaryTraceFormula.UnitaryOrbitalIntegral
-set_option linter.unusedVariables false
 noncomputable section
 namespace PhiModuleTheory.F
 def IsCosetTransversal₂ {G : Type} [Group G] (K I : Subgroup G) (R : Finset G) : Prop :=
@@ -462,7 +460,6 @@ theorem newVectorSteinbergRefinement₂ (h : UnitaryTraceFormula.SpectralInputs)
 end PhiModuleTheory.F
 end
 end
-section
 
 noncomputable section
 namespace PhiModuleTheory.F.CosetImageCardinality
@@ -536,7 +533,6 @@ theorem card_map [DecidableEq G] (pj : ∀ a, p (j a) = a) (R : Finset H) : (R.i
 end grp
 end PhiModuleTheory.F.CosetImageCardinality
 end
-end
 section
 
 open scoped Matrix Classical
@@ -598,7 +594,6 @@ open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open CharactersWithLocalConditions WeilDeligneTheory
 open UnitaryBaseChange UnitaryTraceFormula UnitaryTraceFormula.MatrixAlgebraLatticeDatum OrbitalEulerProduct UnitaryTraceFormula.UnitaryOrbitalIntegral UnitaryBaseChange.CocompactLatticeForms UnitaryTraceFormula.SplitPlaceFrame UnitaryTraceFormula.SmallMatrixCongruences
-set_option linter.unusedVariables false
 noncomputable section
 namespace PhiModuleTheory.F.BoundedTraceDichotomy
 open PhiModuleTheory.F.ProductHomTrace PhiModuleTheory.F.FiniteOrderDichotomy
@@ -668,7 +663,6 @@ open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open CharactersWithLocalConditions WeilDeligneTheory
 open UnitaryBaseChange UnitaryTraceFormula UnitaryTraceFormula.UnitaryOrbitalIntegral UnitaryBaseChange.CocompactLatticeForms UnitaryTraceFormula.SplitPlaceFrame UnitaryTraceFormula.SmallMatrixCongruences
-set_option linter.unusedVariables false
 noncomputable section
 namespace PhiModuleTheory.F
 open PhiModuleTheory.F.CosetImageCardinality PhiModuleTheory.F.ProductHomTrace PhiModuleTheory.F.FiniteOrderDichotomy PhiModuleTheory.F.BoundedTraceDichotomy
@@ -747,7 +741,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open UnitaryBaseChange UnitaryTraceFormula UnitaryTraceFormula.SplitPlaceFrame UnitaryTraceFormula.UnitaryOrbitalIntegral
-set_option linter.unusedVariables false
 noncomputable section
 namespace PhiModuleTheory.F.TraceKernelSubspace
 variable {E : CharactersWithLocalConditions.Fld} [NumberField E] [IsCMField E] {𝔅 : Type} [Ring 𝔅] [Algebra E 𝔅] [StarRing 𝔅]
@@ -834,7 +827,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open UnitaryBaseChange UnitaryTraceFormula UnitaryTraceFormula.SplitPlaceFrame UnitaryTraceFormula.UnitaryOrbitalIntegral
-set_option linter.unusedVariables false
 noncomputable section
 namespace PhiModuleTheory.F
 theorem extN : UnitaryTraceFormula.SpectralInputs → GlobalNewVectorConstituent := fun _ k _ _ w hw R ω l D y hy hn => by

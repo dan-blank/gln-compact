@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.BlockStep.BlockDescent.TotalComplexProperties
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.KoszulConeDescent
 open CategoryTheory CategoryTheory.Limits ArtinAllFields.CyclicPatchedModules ArtinAllFields.EF.Sh

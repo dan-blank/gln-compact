@@ -2,7 +2,6 @@ import ArtinConjecture.SolubleLayers.LinearMethod.ZetaOperator.Adeles
 noncomputable section
 open Matrix Filter Topology NumberField IsDedekindDomain
 namespace ArtinSoluble.L.Op.Cl
-set_option linter.unusedSectionVars false
 open Z.K (cob)
 open ArtinGalois.Z (FiniteAdeles₈ FiniteAdelicGeneralLinear₂ iK cpt finitePlaceInclusion₂)
 open Loc

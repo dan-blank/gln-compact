@@ -8,15 +8,10 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CoherentSheave
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.QuasicoherentPresheaves.SeparatedOnBasicOpens
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.QuasicoherentPresheaves.GenericFreeness
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CoherentSheaves.DevissageStep
-section
 namespace FermatProofs.S_AlgebraicGeometry_OModulePresheaf_isQuasicoherent_idealPow
 
 set_option maxHeartbeats 6400000
 set_option synthInstance.maxHeartbeats 1600000
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
-set_option autoImplicit false
 
 p2m_open "AlgebraicGeometry FermatProofs.S_AlgebraicGeometry_OModulePresheaf_isQuasicoherent_idealPow.AlgebraicGeometry CategoryTheory TopologicalSpace Opposite"
 
@@ -111,7 +106,6 @@ theorem solution {R : Type u} [CommRing R] {V : Scheme.{u}} (π : V ⟶ Spec (.o
   AlgebraicGeometry.OModulePresheaf.G4T.isQuasicoherent_idealPow π I F k hFq
 end S_AlgebraicGeometry_OModulePresheaf_isQuasicoherent_idealPow
 end FermatProofs
-end
 section
 
 open AlgebraicGeometry
@@ -119,10 +113,8 @@ open AlgebraicGeometry
 universe u
 theorem AlgebraicGeometry.OModulePresheaf.isQuasicoherent_idealPow {R : Type u} [CommRing R] {V : Scheme.{u}} (π : V ⟶ Spec (.of R)) (I : V.IdealSheafData) (F : OModulePresheaf π) (k : ℕ) (hFq : F.IsQuasicoherent) : (OModulePresheaf.idealPow π I F k).IsQuasicoherent := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_OModulePresheaf_isQuasicoherent_idealPow.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_OModulePresheaf_forall_of_forall_idealAnnihilates
 
-set_option autoImplicit false
 
 universe u
 
@@ -302,10 +294,8 @@ theorem solution
   FiltrationQuotients.main π Y Q h0 hext hann
 end S_AlgebraicGeometry_OModulePresheaf_forall_of_forall_idealAnnihilates
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 
@@ -323,10 +313,8 @@ theorem AlgebraicGeometry.OModulePresheaf.forall_of_forall_idealAnnihilates
       OModulePresheaf.IdealAnnihilates π (Scheme.IdealSheafData.vanishingIdeal Y) G → Q G) :
     ∀ F : OModulePresheaf π, F.IsCoherent → F.IsQuasicoherent → F.SupportedIn Y → Q F := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_OModulePresheaf_forall_of_forall_idealAnnihilates.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_OModulePresheaf_forall_pushforward_of_isIntegral
 
-set_option autoImplicit false
 
 universe u
 
@@ -817,10 +805,8 @@ theorem solution
   exact (hext _ _ _ ⟨(OModulePresheaf.imCokerSES α).toAffSES⟩ hiαc hiαq hc hq hcαc hcαq).1 himα hcα
 end S_AlgebraicGeometry_OModulePresheaf_forall_pushforward_of_isIntegral
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 
@@ -844,10 +830,8 @@ theorem AlgebraicGeometry.OModulePresheaf.forall_pushforward_of_isIntegral
     (hs : (OModulePresheaf.pushforward π (Scheme.IdealSheafData.vanishingIdeal Z₀).subschemeι H).SupportedIn Z₀) :
     Q (OModulePresheaf.pushforward π (Scheme.IdealSheafData.vanishingIdeal Z₀).subschemeι H) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_OModulePresheaf_forall_pushforward_of_isIntegral.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_OModulePresheaf_forall_coherent_of_forall_integral
 
-set_option autoImplicit false
 
 universe u
 
@@ -938,10 +922,8 @@ theorem solution
   CoherentDevissage.main π Q h0 hmono hext hInt
 end S_AlgebraicGeometry_OModulePresheaf_forall_coherent_of_forall_integral
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

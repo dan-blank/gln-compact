@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.Motives.Steps
 import AnabelianGeometry.ProPReciprocityLaw.Motives.SubvarietiesGalois
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Motives
 open Filter Family IntermediateField Subvarieties

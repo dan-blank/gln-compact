@@ -6,7 +6,6 @@ public import AbcConjecture.Preliminaries.Tensor.SpectralPoints.ConeDuality
 
 namespace SpectralPoints
 open Finset
-set_option linter.unusedSectionVars false
 
 variable {K V X Y Z : Type} [Field K] [Fintype V] [DecidableEq V] [Fintype X] [Fintype Y] [Fintype Z]
 

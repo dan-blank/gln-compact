@@ -1,7 +1,5 @@
 import Reciprocity.RegularWeight.HomologicalAlgebra.EquivariantCochains.Defs
 import Reciprocity.RegularWeight.Statements.ArithmeticCohomology.FormalProperties
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.PrismHomotopyIdentity
 variable {D D' N : Type} [AddCommGroup N]
@@ -108,11 +106,9 @@ theorem homotopy (u v : D' → D) (n : ℕ) (g : (Fin (n + 1) → D) → N) :
     abel
 end IntegralDuality.PrismHomotopyIdentity
 end
-end
 section
 open CategoryTheory
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.PrismCochainHomotopy
 open IntegralDuality.PrismHomotopyIdentity
@@ -220,7 +216,6 @@ end
 section
 open CategoryTheory
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.HomogeneousCochainSection
 variable {Γ Y T : Type} [Group Γ] [MulAction Γ Y] [CommRing T] (M : Rep.{0} T Γ) (y₀ : Y)
@@ -294,7 +289,6 @@ end
 section
 open CategoryTheory
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.HomogeneousCochainComparison
 open IntegralDuality.HomogeneousCochainSection
@@ -359,7 +353,6 @@ end
 section
 open CategoryTheory
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.ProductCohomologyAssembly
 variable {Γ Y T J : Type} [Group Γ] [MulAction Γ Y] [CommRing T] {M : Rep.{0} T Γ} {M' : J → Rep.{0} T Γ}
@@ -443,7 +436,6 @@ theorem coefMap_pi_bijective (hp : Function.Bijective fun x j => (p j).hom x) (h
 end IntegralDuality.ProductCohomologyAssembly
 end
 end
-section
 namespace IntegralDuality
 
 theorem contiguousMapsAgree_of_elem (hE : Elem) : ContiguousMapsAgree := by
@@ -460,12 +452,9 @@ theorem piH_of (hE : Elem) : PiH := by
 
 end IntegralDuality
 
-end
 section
 open CategoryTheory
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 namespace StratumCochainExtension
@@ -624,8 +613,6 @@ end
 section
 open CategoryTheory
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 namespace StratumExtensionDifferential
@@ -784,8 +771,6 @@ end
 section
 open CategoryTheory
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 namespace StratumShapiroBijection

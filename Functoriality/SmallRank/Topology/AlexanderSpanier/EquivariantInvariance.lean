@@ -6,8 +6,6 @@ import Functoriality.SmallRank.AutomorphicForms.PGL2Cohomology.CompactCochains
 import Functoriality.SmallRank.Topology.AlexanderSpanier.CompactlySupportedCochains
 import Functoriality.SmallRank.Topology.AlexanderSpanier.WilderProperty
 import Functoriality.SmallRank.Topology.AlexanderSpanier.StarShapedExhaustion
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.InvariantCochainEquivariance
 open ArithmeticGroupCohomology.Top
@@ -157,10 +155,8 @@ theorem exists_sec {W : Type} [MulAction Γ W] (hfree : ∀ (γ : Γ) (w : W), �
   exact (inv_mul_eq_one.1 this).symm
 end ArithmeticGroupCohomology.InvariantCochainEquivariance
 end
-end
 section
 open CategoryTheory groupCohomology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.InvariantCochainEquivariance
 open ArithmeticGroupCohomology.Top
@@ -362,7 +358,6 @@ end
 end
 section
 open CategoryTheory groupCohomology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.InvariantCochainEquivariance
 open ArithmeticGroupCohomology.Top
@@ -446,7 +441,6 @@ end
 end
 section
 open CategoryTheory groupCohomology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.InvariantCochainEquivariance
 open ArithmeticGroupCohomology.Top
@@ -623,7 +617,6 @@ end
 end
 section
 open CategoryTheory groupCohomology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.Top
 open ArithmeticGroupCohomology.InvariantCochainEquivariance
@@ -659,7 +652,6 @@ end
 end
 section
 open CategoryTheory groupCohomology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.Dehomogenization
 open ArithmeticGroupCohomology.Top
@@ -758,7 +750,6 @@ end
 end
 section
 open CategoryTheory groupCohomology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.Dehomogenization
 open ArithmeticGroupCohomology.Top
@@ -836,7 +827,6 @@ end
 end
 section
 open CategoryTheory groupCohomology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.Dehomogenization
 open ArithmeticGroupCohomology.Top
@@ -914,7 +904,6 @@ end
 end
 section
 open CategoryTheory groupCohomology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.Dehomogenization
 open ArithmeticGroupCohomology.Top
@@ -1017,7 +1006,6 @@ end
 end
 section
 open CategoryTheory groupCohomology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.Dehomogenization
 open ArithmeticGroupCohomology.Top
@@ -1141,7 +1129,6 @@ end
 end
 section
 open Topology Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.Dehomogenization
 open ArithmeticGroupCohomology.Top
@@ -1297,7 +1284,6 @@ end
 end
 section
 open CategoryTheory groupCohomology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.Dehomogenization
 open ArithmeticGroupCohomology.Top
@@ -1375,17 +1361,13 @@ theorem topSt_of (hm : MayerVietorisThinPart) (hW : Wild) (hE : EpsSurj) : TopSt
 end ArithmeticGroupCohomology
 end
 end
-section
 namespace ArithmeticGroupCohomology
 open ArithmeticGroupCohomology.Top
 
 theorem topSt_of_wild (hW : Wild) : TopSt := topSt_of mvGeo hW epsSurj
 end ArithmeticGroupCohomology
-end
-section
 namespace ArithmeticGroupCohomology
 open ArithmeticGroupCohomology.Top
 
 theorem topSt : TopSt := topSt_of_wild (wild_of_box box)
 end ArithmeticGroupCohomology
-end

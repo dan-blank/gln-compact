@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.Statements.AutomorphicRepresentations.ClassificationAndLFunctions
 import Functoriality.SmallRank.AutomorphicForms.LocalComponents.RealStandardModules
 open Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicRepresentationsGL.BadulescuRenardClassification
 open SymplecticTransfer (rt)

@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.GaloisPoints.DualCocycles.CyclicCocycles
 import ArtinConjecture.AllFields.EveryField.RankInduction.SolutionDefs
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.SelmerBlockMultiplicativity
 open ArtinAllFields ArtinAllFields.Gal ArtinAllFields.Gal.Det ArtinAllFields.EF.RankInduction₂

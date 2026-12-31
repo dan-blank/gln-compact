@@ -2,8 +2,6 @@ import ArtinConjecture.GaloisFields.TraceFormula.SplitIntegrandSplitting.Agreeme
 import ArtinConjecture.GaloisFields.TraceFormula.SliceLevel.BasePoint
 import Functoriality.SmallRank.AutomorphicForms.CuspFormVectors.HeckeSums
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open NumberField MeasureTheory Topology Matrix IsDedekindDomain
 open scoped Classical ComplexConjugate
 noncomputable section

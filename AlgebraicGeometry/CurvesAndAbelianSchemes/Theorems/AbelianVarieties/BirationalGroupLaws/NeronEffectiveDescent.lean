@@ -2,10 +2,8 @@ import ForMathlib.Compatibility.Declarations
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Schemes.DescentAction
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Descent.Separated
-section
 namespace FermatProofs.NeronEffectiveDescentGroupLaw
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 
@@ -1242,10 +1240,8 @@ theorem solution
   exact GroupLawEffectiveDescent.ePrime_hom LXK f e W m hmK X' U hUW hU₁ hU₂ LB jY hres hiso t x y
 end NeronEffectiveDescentGroupLaw
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 

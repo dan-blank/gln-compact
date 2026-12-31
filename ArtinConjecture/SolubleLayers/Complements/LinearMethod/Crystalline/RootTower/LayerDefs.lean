@@ -2,7 +2,6 @@ import ArtinConjecture.SolubleLayers.LinearMethod.Crystalline.Jets.FamilyZeta
 import ArtinConjecture.SolubleLayers.Complements.LinearMethod.Families.ThetaLimits
 set_option maxHeartbeats 2000000
 set_option synthInstance.maxHeartbeats 200000
-set_option synthInstance.maxHeartbeats 200000
 noncomputable section
 namespace ArtinSoluble.L.Crys.CrystallineJets
 variable {J : ArtinGalois.Fam.Base} {Δ : Main.Data J} {c : ArtinGalois.Fam.Coef J} {G : Main.Ground Δ c} {B : Base J.p}

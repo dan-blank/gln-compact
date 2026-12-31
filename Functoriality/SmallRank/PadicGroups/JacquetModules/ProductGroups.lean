@@ -2,8 +2,6 @@ import Functoriality.SmallRank.PadicGroups.JacquetModules.Unitarisation
 import Functoriality.SmallRank.PadicGroups.GenericIrreducibility.TensorProductSchurLemma
 open NumberField IsDedekindDomain Matrix Filter Topology
 open scoped Pointwise TensorProduct
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.Jac
 open SymplecticTransfer AdelicSymplecticBasics SymplecticTransfer.LB

@@ -3,7 +3,6 @@ import AnabelianGeometry.CoveringTowers.Exponent.Heisenberg
 import AnabelianGeometry.CoveringTowers.Iwasawa.FreeModule
 import AnabelianGeometry.CoveringTowers.Traces.Congruence
 
-set_option autoImplicit false
 
 noncomputable section
 

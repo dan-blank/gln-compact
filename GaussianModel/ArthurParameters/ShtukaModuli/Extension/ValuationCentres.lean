@@ -2,7 +2,6 @@ import GaussianModel.Ramanujan.Variety.Dimension.ClosedPoints
 import GaussianModel.Ramanujan.Variety.Dimension.ClosedMaps
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArthurParameters.Carrier.Extend
 open RamanujanBound Variety Filter

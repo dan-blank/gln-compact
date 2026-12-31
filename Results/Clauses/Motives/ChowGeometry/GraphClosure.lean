@@ -1,7 +1,6 @@
 import Results.Clauses.Motives.Correspondences.GeometricSteps
 import Results.Clauses.Motives.ChowGeometry.GraphClosureLemmas
 
-set_option autoImplicit false
 
 noncomputable section
 

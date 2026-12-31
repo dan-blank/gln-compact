@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EveryField.Analysis.Runge.Approximation
 import ArtinConjecture.AllFields.EveryField.Analysis.Runge.Coordinates
 import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryVectors.UniversalSite
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.EF.An.Runge
 open ArtinSoluble ArtinSoluble.L ArtinSoluble.L.Loc Filter Topology
 open ArtinSoluble.P (padicLogarithm)

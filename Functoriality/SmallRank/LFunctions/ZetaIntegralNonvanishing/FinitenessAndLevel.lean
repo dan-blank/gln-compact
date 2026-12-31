@@ -4,8 +4,6 @@ import Functoriality.SmallRank.LFunctions.ZetaIntegralNonvanishing.SymplecticIso
 import Functoriality.SmallRank.AutomorphicForms.ConstantTerms.FiniteDifferences
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace SymplecticTransfer.E5
 open AdelicSymplecticBasics AdelicThetaCover E4
@@ -122,8 +120,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace SymplecticTransfer.E5
 open AdelicSymplecticBasics AdelicThetaCover E4

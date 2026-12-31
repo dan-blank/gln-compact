@@ -3,7 +3,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.FarBound.StableLattices.TopClass.
 import GaussianModel.FormsAsCovers.MainTheorem.FarBound.LongSheaves.SheafSequences.StripReduction
 import GaussianModel.FormsAsCovers.MainTheorem.FarBound.LongSheaves.GlobalPolarisation.LowAndWideClasses
 
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 600000
 noncomputable section
 namespace FormsAsCovers.Summit.Far.Long

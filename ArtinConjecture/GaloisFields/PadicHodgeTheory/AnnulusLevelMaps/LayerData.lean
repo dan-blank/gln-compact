@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.PadicHodgeTheory.AnnulusLevelMaps.Divisibility
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 set_option synthInstance.maxHeartbeats 200000
 open PadicHodge ArtinGalois.AinfAnnulus ArtinGalois.BdRPlusMapByLevels
 open scoped TensorProduct

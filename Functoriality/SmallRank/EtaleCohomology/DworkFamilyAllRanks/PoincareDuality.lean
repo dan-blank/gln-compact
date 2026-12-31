@@ -1,5 +1,4 @@
 import Functoriality.SmallRank.EtaleCohomology.WeilCohomology.Theorems
-section
 noncomputable section
 namespace DworkFamily.DworkGeometryAllRanks
 namespace T
@@ -11,7 +10,6 @@ def PoincareDualityPairing₂ : Prop := ∀ (l : ℕ) [Fact l.Prime] (κ : Type)
       ∀ x y, (c : ℚ_[l]) ^ d * b ((EtaleCohomologyTheory.W l).pull γ i x) ((EtaleCohomologyTheory.W l).pull γ j y) = b x y
 end T
 end DworkFamily.DworkGeometryAllRanks
-end
 end
 section
 open CategoryTheory Limits AlgebraicGeometry Opposite Abelian TensorProduct CharactersWithLocalConditions EtaleCohomologyTheory

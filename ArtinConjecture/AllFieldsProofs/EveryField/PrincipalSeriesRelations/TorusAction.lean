@@ -1,9 +1,7 @@
 import ArtinConjecture.AllFieldsProofs.PatchedComplexes.ChartPrincipalSeries.KoszulExactness
 import ArtinConjecture.AllFieldsProofs.EveryField.PrincipalSeriesRelations.BaseFunction
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped Classical Topology
 namespace ArtinAllFieldsProofs.PrincipalSeriesBaseFunction
 open CategoryTheory _root_.ArtinAllFields.EF.Sh _root_.ArtinAllFields.Cx ArtinAllFieldsProofs.ChartPrincipalSeriesMap

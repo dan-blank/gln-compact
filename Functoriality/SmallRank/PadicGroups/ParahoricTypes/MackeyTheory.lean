@@ -5,8 +5,6 @@ open AutomorphicComparison (Rp GLv ParabolicInducedSpace Quo mem_parabolicInduce
 open AdelicSymplecticBasics (Pl Fv)
 open SymplecticTransfer hiding IndS dualP
 open SymplecticTransfer.LB LocalHarmonicAnalysis.Jac AutomorphicRepresentationsGL AutomorphicTensorProduct.ParahoricSubgroups
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TameTaylorWilesSystems.ParahoricMackey
 open AutomorphicRepresentationsGL.Lc PiTensorProduct

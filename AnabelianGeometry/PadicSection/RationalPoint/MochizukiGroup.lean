@@ -3,7 +3,6 @@ import AnabelianGeometry.ProPGrothendieckConjecture.CuspidalExtensions.Assembly.
 import AnabelianGeometry.ProPGrothendieckConjecture.CuspidalExtensions.Assembly.AddedCuspUniqueness
 import AnabelianGeometry.ProPGrothendieckConjecture.CuspidalExtensions.Curves.SystemsOfRoots
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.PadicSection.Point.MochizukiProPIsomorphism

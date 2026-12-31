@@ -7,7 +7,6 @@ public import AbcConjecture.Foundations.Tiling.ActiveEntry.Object
 open Finset Filter Topology
 noncomputable section
 namespace AbcFoundations.Tiling.ActiveEntry
-set_option linter.unusedSectionVars false
 variable {B Z W Z' W' V P : Type} {X X' : V → Type} [Fintype B] [DecidableEq B] [Fintype Z] [Fintype W]
   [Fintype Z'] [Fintype W'] [Fintype V] [DecidableEq V] [∀ v, Fintype (X v)] [∀ v, Fintype (X' v)]
   {D : CapData B}

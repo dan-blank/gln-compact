@@ -1,6 +1,5 @@
 import Results.Clauses.PadicHodgeTheory.PeriodRingComparison.GaussRing
 
-set_option autoImplicit false
 
 noncomputable section
 

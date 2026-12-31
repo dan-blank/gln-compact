@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.BaseCases.SlowGrowth.Steps
 import AbelianVarieties.PadicPeriodBound.SiegelFamilies.Assembly.RingsAndSystems
 import AbelianVarieties.MumfordTate.TateForms.AbelianVarieties.ThetaFrames.MeromorphicSums
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Seeds.Slow

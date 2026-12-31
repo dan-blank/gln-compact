@@ -6,7 +6,6 @@ import ArtinConjecture.AllFields.Chains.PullbackConvolution
 noncomputable section
 open scoped Classical Pointwise
 open Matrix Function Topology
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.Cx.Cv
 open Ch Lc Ch.Cv
 variable {p N : ℕ} [Fact p.Prime] {K R W Q : Type} [Field K] [NumberField K] [CommRing R] [AddCommGroup W] [Module R W] [Fintype Q] (X : Side p K) {S S' T : Set (Pl K)}

@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFields.EveryField.RankInduction.LinkedSums
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.DualNumberChain
 open ArtinAllFields.EF ArtinSoluble ArtinSoluble.CA IsLocalRing

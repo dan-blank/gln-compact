@@ -136,14 +136,11 @@ end FactorNonvanishingProof
 end Classicality
 end
 end
-section
 
 namespace Classicality
 theorem killingUnitOfCentralScalar_holds (hCore : BlockScalarStatements.BlockScalarFormula) : UnitTorsionStatements.KillingUnitOfCentralScalar :=
   KillingUnitAssembly.polyOf FactorNonvanishingProof.nz_holds PointOnConstantsProof.pt_holds hCore
 end Classicality
-end
-section
 
 namespace Classicality
 namespace UnitTorsionInputs
@@ -161,7 +158,6 @@ theorem torsP_of (hA : T.AbstractClassicality) (hC : T.ConcreteClassicalityData)
     (killingUnitOfCentralScalar_holds hK hA hC hS towerBaseRingChange_holds twLaw_holds ptsId_holds (tpCen hQ)) (tpSmall hQ h) unitTors
 end UnitTorsionInputs
 end Classicality
-end
 section
 
 open NumberField
@@ -288,7 +284,6 @@ theorem sxM_holds : PlaceIndexingDefs.SxM := by
 end Classicality
 end
 end
-section
 
 namespace Classicality
 namespace UnitTorsionInputs
@@ -309,4 +304,3 @@ theorem torsP' (hA : T.AbstractClassicality) (hC : T.ConcreteClassicalityData) (
   exact @torsP_of hA hC hQ @hS hI blockScalarFormula_holds₂ @hD
 end UnitTorsionInputs
 end Classicality
-end

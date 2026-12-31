@@ -11,8 +11,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (V SemilocalCompletion Ov OddUnitaryIndex OddFormMatrix evO ixE Split LocalOddUnitary chosenPlaceAbove₂ mat mG tA LocalCocharacter contractedUnipotentRadical δG)
 open SymplecticTransfer SymplecticTransfer.LB LocalHarmonicAnalysis.Jac UnitaryBaseChange.LocalDoubleCosetMatching UnitaryBaseChange.ContractingHeckeOperators UnitaryBaseChange.UnitaryIwahoriSubgroup UnitaryTraceComparison
 open AutomorphicComparison (Rp)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.JacquetHeckeEigenvector
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {n : ℕ} {v : V E}
@@ -163,8 +161,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (V SemilocalCompletion Ov OddUnitaryIndex OddFormMatrix evO ixE Split LocalOddUnitary chosenPlaceAbove₂ mat mG tA LocalCocharacter contractedUnipotentRadical δG)
 open SymplecticTransfer UnitaryBaseChange.LocalDoubleCosetMatching UnitaryBaseChange.ContractingHeckeOperators UnitaryBaseChange.UnitaryIwahoriSubgroup UnitaryTraceComparison
 open AutomorphicComparison (Rp)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.JacquetHeckeEigenvector
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {n : ℕ} {v : V E}
@@ -222,8 +218,6 @@ open NumberField Matrix MeasureTheory
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (V SemilocalCompletion Ov OddUnitaryIndex OddFormMatrix evO ixE Split LocalOddUnitary chosenPlaceAbove₂ mat mG tA LocalCocharacter contractedUnipotentRadical δG)
 open AutomorphicComparison (Rp GLv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange
 open UnitaryBaseChange.JacquetHeckeEigenvector UnitaryBaseChange.ContractingHeckeOperators UnitaryTraceComparison

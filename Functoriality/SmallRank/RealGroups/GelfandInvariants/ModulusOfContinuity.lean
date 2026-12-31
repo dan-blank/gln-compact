@@ -15,9 +15,6 @@ section
 open MeasureTheory Matrix Filter Topology Set
 open LocalHarmonicAnalysis LocalHarmonicAnalysis.IntertwinerWhittakerLemmas
 open scoped InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace TwistedTraceFormula.NelsonBound
 open Sum
@@ -121,9 +118,6 @@ section
 open MeasureTheory Matrix Filter Topology Set
 open LocalHarmonicAnalysis LocalHarmonicAnalysis.IntertwinerWhittakerLemmas
 open scoped Kronecker Matrix.Norms.Operator ContDiff InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace TwistedTraceFormula.CompactAveragingDensity
 open UnitaryBaseChange UnitaryBaseChange.SmoothVectorEstimates TwistedTraceFormula.RingValuedConvolution TwistedTraceFormula.GelfandInvariantAction₂
@@ -189,9 +183,6 @@ section
 open MeasureTheory Matrix Filter Topology Set
 open LocalHarmonicAnalysis LocalHarmonicAnalysis.IntertwinerWhittakerLemmas
 open scoped Kronecker Matrix.Norms.Operator ContDiff InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace TwistedTraceFormula.CompactAveragingDensity
 open UnitaryBaseChange UnitaryBaseChange.SmoothVectorEstimates TwistedTraceFormula.RingValuedConvolution TwistedTraceFormula.GelfandInvariantAction₂
@@ -272,9 +263,6 @@ section
 open MeasureTheory Matrix Filter Topology Set
 open LocalHarmonicAnalysis LocalHarmonicAnalysis.IntertwinerWhittakerLemmas
 open scoped Kronecker Matrix.Norms.Operator ContDiff InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace TwistedTraceFormula.CompactAveragingDensity
 open UnitaryBaseChange UnitaryBaseChange.SmoothVectorEstimates TwistedTraceFormula.RingValuedConvolution TwistedTraceFormula.GelfandInvariantAction₂ TwistedTraceFormula.BumpSmoothing TwistedTraceFormula.NelsonBound
@@ -349,9 +337,6 @@ section
 open MeasureTheory Matrix Filter Topology Set
 open LocalHarmonicAnalysis LocalHarmonicAnalysis.IntertwinerWhittakerLemmas
 open scoped Kronecker Matrix.Norms.Operator ContDiff InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace TwistedTraceFormula.CompactAveragingDensity
 open UnitaryBaseChange UnitaryBaseChange.SmoothVectorEstimates TwistedTraceFormula.RingValuedConvolution TwistedTraceFormula.GelfandInvariantAction₂ TwistedTraceFormula.BumpSmoothing TwistedTraceFormula.NelsonBound
@@ -452,9 +437,6 @@ section
 open MeasureTheory Matrix Filter Topology Set
 open LocalHarmonicAnalysis LocalHarmonicAnalysis.IntertwinerWhittakerLemmas
 open scoped Kronecker Matrix.Norms.Operator ContDiff InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace TwistedTraceFormula.CompactAveragingDensity
 open UnitaryBaseChange UnitaryBaseChange.SmoothVectorEstimates TwistedTraceFormula.RingValuedConvolution TwistedTraceFormula.GelfandInvariantAction₂ TwistedTraceFormula.BumpSmoothing TwistedTraceFormula.NelsonBound
@@ -505,8 +487,6 @@ end
 section
 open Matrix Filter Topology MeasureTheory LocalHarmonicAnalysis
 open scoped Kronecker Matrix.Norms.Operator ContDiff InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.ChainKernelAnalysis
 open UnitaryBaseChange UnitaryBaseChange.Sy TwistedTraceFormula.RingValuedConvolution
@@ -560,8 +540,6 @@ end
 section
 open Matrix Filter Topology
 open scoped Kronecker Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.ChainKernelAnalysis.FirstDerivativeQuadraticForm
 open UnitaryBaseChange UnitaryBaseChange.Sy TwistedTraceFormula.GelfandInvariantAction₂
@@ -662,9 +640,6 @@ end
 section
 open Matrix Filter Topology
 open scoped Kronecker Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace TwistedTraceFormula.ChainKernelAnalysis.FirstDerivativeQuadraticForm
 open UnitaryBaseChange UnitaryBaseChange.Sy TwistedTraceFormula.GelfandInvariantAction₂
@@ -804,9 +779,6 @@ end
 section
 open Matrix Filter Topology
 open scoped Kronecker Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace TwistedTraceFormula.ChainKernelAnalysis.FirstDerivativeQuadraticForm
 open UnitaryBaseChange UnitaryBaseChange.Sy TwistedTraceFormula.GelfandInvariantAction₂
@@ -911,9 +883,6 @@ end
 section
 open Matrix Filter Topology
 open scoped Kronecker Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace TwistedTraceFormula.ChainKernelAnalysis.FirstDerivativeQuadraticForm
 open UnitaryBaseChange UnitaryBaseChange.Sy TwistedTraceFormula.GelfandInvariantAction₂
@@ -1011,9 +980,6 @@ end
 section
 open Matrix Filter Topology
 open scoped Kronecker Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace TwistedTraceFormula.ChainKernelAnalysis.FirstDerivativeQuadraticForm
 open UnitaryBaseChange UnitaryBaseChange.Sy TwistedTraceFormula.GelfandInvariantAction₂
@@ -1090,9 +1056,6 @@ end
 section
 open Matrix Filter Topology
 open scoped Kronecker Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace TwistedTraceFormula.ChainKernelAnalysis.FirstDerivativeQuadraticForm
 open UnitaryBaseChange UnitaryBaseChange.Sy TwistedTraceFormula.GelfandInvariantAction₂
@@ -1254,9 +1217,6 @@ end
 section
 open MeasureTheory Matrix Filter Topology
 open scoped Kronecker Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace TwistedTraceFormula.ChainKernelAnalysis.FirstDerivativeQuadraticForm
 open UnitaryBaseChange UnitaryBaseChange.Sy TwistedTraceFormula.GelfandInvariantAction₂ LocalHarmonicAnalysis LocalHarmonicAnalysis.IntertwinerWhittakerLemmas
@@ -1326,8 +1286,6 @@ end
 end
 section
 open MeasureTheory
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.ChainKernelAnalysis
 theorem kugaK_holds : ∀ N, KugaLemmaForKernels N := fun N δ _ _ w => by
@@ -1341,9 +1299,6 @@ end
 section
 open MeasureTheory Matrix Filter Topology
 open scoped Kronecker Matrix.Norms.Operator InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace TwistedTraceFormula.KernelIntegralOperator
 open UnitaryBaseChange UnitaryBaseChange.Sy TwistedTraceFormula.GelfandInvariantAction₂ LocalHarmonicAnalysis LocalHarmonicAnalysis.IntertwinerWhittakerLemmas UnitaryBaseChange.SmoothVectorEstimates TwistedTraceFormula.ChainKernelAnalysis.FirstDerivativeQuadraticForm

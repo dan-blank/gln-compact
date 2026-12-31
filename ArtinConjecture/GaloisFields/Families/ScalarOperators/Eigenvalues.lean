@@ -9,7 +9,6 @@ noncomputable section
 namespace ArtinGaloisProofs.F8_one
 open ArtinGalois.Fam ArtinSoluble
 open DworkFamily.St (Ql)
-set_option linter.unusedSectionVars false
 
 theorem isRoot_charpoly {K : Type} [Field K] {a r : ℕ} (M : Matrix (Fin r) (Fin r) K) (d : Matrix (Fin r) (Fin a) K)
     (u0 : Matrix (Fin a) (Fin a) K) (hd : M * d = d * u0) (x : Fin r → K) (z : K) (hx : ∀ y, x ≠ d *ᵥ y)

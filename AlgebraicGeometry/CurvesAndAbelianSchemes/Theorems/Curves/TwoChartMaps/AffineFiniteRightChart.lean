@@ -2,10 +2,8 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.TwoA
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Schemes.SmoothProperCurve
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.TwoChartMaps.FiniteFibresToAffineLine
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.TwoChartMaps.AffineFiniteLeftChart
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Opens_isAffineOpen_and_finite_aeval_of_twoChart_right
 
-set_option autoImplicit false
 
 universe u
 
@@ -92,4 +90,3 @@ theorem _root_.AlgebraicGeometry.Scheme.Opens.isAffineOpen_and_finite_aeval_of_t
   AlgebraicGeometry.Scheme.Opens.isAffineOpen_and_finite_aeval_of_twoChart_right_impl c U V f g hcov hVU hfg hft
 end S_AlgebraicGeometry_Scheme_Opens_isAffineOpen_and_finite_aeval_of_twoChart_right
 end FermatProofs
-end

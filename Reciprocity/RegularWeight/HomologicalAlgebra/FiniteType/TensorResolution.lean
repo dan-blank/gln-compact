@@ -3,7 +3,6 @@ import Reciprocity.RegularWeight.HomologicalAlgebra.CompactSupports.FiniteKernel
 import Reciprocity.RegularWeight.Statements.ArithmeticCohomology.FormalProperties
 section
 open CategoryTheory MonoidalCategory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.KerImHomotopyInvariance
 
@@ -266,7 +265,6 @@ end
 section
 open CategoryTheory MonoidalCategory
 open scoped Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.FreeResolutionFromExactness
 variable {Γ S : Type} [Group Γ] [MulAction Γ S] (R : FiniteFreeGroupRingResolution Γ S)
@@ -396,7 +394,6 @@ end
 end
 section
 open CategoryTheory MonoidalCategory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.TensorResolutionHomotopyEquiv
 open FreeResolutionFromExactness KerImHomotopyInvariance
@@ -460,7 +457,6 @@ end
 end
 section
 open CategoryTheory MonoidalCategory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.IntegralCochainIdentification
 open KerImHomotopyInvariance FreeResolutionFromExactness TensorResolutionHomotopyEquiv GroupRingExtSplitting
@@ -565,7 +561,6 @@ end
 end
 section
 open CategoryTheory MonoidalCategory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.CohomologyResolutionIso
 open KerImHomotopyInvariance FreeResolutionFromExactness TensorResolutionHomotopyEquiv IntegralCochainIdentification GroupRingExtSplitting
@@ -696,7 +691,6 @@ open CategoryTheory
 open ArithmeticGroupCohomology (Level)
 open ArithmeticGroupCohomology.Top (Cos)
 open AutomorphicCohomology (coefficientCohomology coefficientModule)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.KerImHomotopyInvariance
 variable {Λ T : Type} [CommRing Λ] [CommRing T] [Algebra Λ T]

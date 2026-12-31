@@ -2,8 +2,6 @@ import Functoriality.SmallRank.Assembly.CuspForms.FunctionsAndRepresentations
 import Functoriality.SmallRank.AutomorphicForms.RankOne.Lemmas
 open NumberField Matrix MeasureTheory
 open scoped ComplexConjugate ContDiff
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RamanujanSelberg.CapelliAdjointVector
 open AutomorphicRepresentationsGL AutomorphicRepresentationsGL.Loc

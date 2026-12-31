@@ -3,7 +3,6 @@ import ArtinConjecture.GaloisFields.PadicGroups.FormalDegree.WhittakerFunctional
 import ArtinConjecture.GaloisFields.PadicGroups.FormalDegree.MeasurePositivity
 import ArtinConjecture.GaloisFields.PadicGroups.WhittakerPeriods.Main
 set_option autoImplicit false
-set_option linter.all false
 open NumberField IsDedekindDomain Matrix Filter Topology MeasureTheory
 open scoped Classical ComplexConjugate
 noncomputable section

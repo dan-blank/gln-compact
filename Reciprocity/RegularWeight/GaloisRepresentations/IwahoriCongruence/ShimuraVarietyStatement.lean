@@ -7,7 +7,6 @@ import Reciprocity.RegularWeight.GaloisRepresentations.LocalData.Transport
 section
 open scoped NumberField TensorProduct Matrix Classical
 open CategoryTheory AlgebraicGeometry IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Polynomial Filter UnitarySimilitudeShimura
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori.J
 section
@@ -44,7 +43,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix Classical Topology ComplexConjugate
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Filter Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori
 namespace IwahoriLevelSubgroup
@@ -114,7 +112,6 @@ end
 section
 open scoped Classical NumberField TensorProduct Matrix Topology
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Polynomial Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori
 namespace GlobalIwahoriHeckeFunctions
@@ -198,7 +195,6 @@ end
 section
 open scoped Classical NumberField TensorProduct Matrix Topology ComplexConjugate
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Polynomial Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori
 namespace IwahoriDominantCocharacters
@@ -262,7 +258,6 @@ end
 section
 open scoped Classical NumberField Matrix Pointwise
 open NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori
 namespace IwahoriFiniteCosets
@@ -311,7 +306,6 @@ end
 section
 open scoped Classical NumberField Matrix Pointwise
 open NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori
 namespace IwahoriDoubleCosetHeckeFunction
@@ -392,7 +386,6 @@ end
 section
 open scoped Classical NumberField Matrix Pointwise
 open NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori
 namespace IwahoriHeckeIntertwiningRestriction
@@ -474,7 +467,6 @@ end
 section
 open scoped Classical TensorProduct
 open Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori
 namespace CongruenceOperatorEigenvalues

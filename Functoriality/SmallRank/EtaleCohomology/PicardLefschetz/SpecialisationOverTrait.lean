@@ -368,11 +368,9 @@ theorem localCohomologyLongExact_holds : LocalCohomologyLongExact := by
 end DworkFamily.DworkPicardLefschetz.LocalCohomologyExactness
 end
 end
-section
 
 theorem DworkFamily.DworkPicardLefschetz.localCohomologyLongExact_holds₂ : DworkFamily.DworkPicardLefschetz.LocalCohomologyLongExact := DworkFamily.DworkPicardLefschetz.LocalCohomologyExactness.localCohomologyLongExact_holds
 
-end
 section
 
 open CategoryTheory Limits AlgebraicGeometry Opposite EtaleCohomologyTheory

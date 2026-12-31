@@ -2,7 +2,6 @@ import Functoriality.SmallRank.RealGroups.LanglandsClassification.VanishingMomen
 import Functoriality.SmallRank.RealGroups.LanglandsClassification.MeasureLemmas
 section
 open Matrix MvPolynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RankinSelbergTheory.E1
 open LocalHarmonicAnalysis.Lr LocalHarmonicAnalysis.Lr.Z
@@ -238,7 +237,6 @@ end
 section
 open Matrix MvPolynomial MeasureTheory Complex
 open scoped Real NNReal
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RankinSelbergTheory.E1
 open LocalHarmonicAnalysis.Lr LocalHarmonicAnalysis.Lr.Z
@@ -418,7 +416,6 @@ end
 section
 open Matrix MvPolynomial MeasureTheory Complex
 open scoped Real NNReal
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RankinSelbergTheory.E1
 open LocalHarmonicAnalysis.Lr LocalHarmonicAnalysis.Lr.Z AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification
@@ -576,7 +573,6 @@ end
 section
 open Matrix MvPolynomial MeasureTheory Complex
 open scoped Real NNReal
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RankinSelbergTheory.E1
 open LocalHarmonicAnalysis.Lr LocalHarmonicAnalysis.Lr.Z AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification
@@ -722,8 +718,6 @@ end
 section
 open Matrix MeasureTheory Complex
 open scoped Real NNReal ContDiff Nat
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.GodementJacquetTestFunction₂
 theorem poly_gauss {δ : ℝ} (hδ : 0 < δ) (N : ℕ) :

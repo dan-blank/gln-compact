@@ -353,7 +353,6 @@ theorem exists_sum_points_repr_of_trivial_reduction (G : GoodRed E O F Fb) (h : 
 
 end Core
 
-section Main
 
 def RiemannRochDimSemicontinuity : Prop := ∀ (E : Type) [Field E] (O : ValuationSubring E) (F : Type) [Field F]
     [Algebra E F] (Fb : Type) [Field Fb] [Algebra (IsLocalRing.ResidueField O) Fb],
@@ -370,7 +369,6 @@ theorem reductionKernelRep_of_semicontinuity (hBase : CurveBasicProperties.{0}) 
   exact exists_sum_points_repr_of_trivial_reduction G h hallE hunifE hdivE hunifB (hsemi E O F Fb hcl hR G hND h) g P0 hP0
     hinj hl hgen hd hp c hc
 
-end Main
 
 end V
 end G

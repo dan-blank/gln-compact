@@ -2,8 +2,6 @@ import ArtinConjecture.GaloisFields.AutomorphicForms.SystemExistence.MonomialAtP
 import ArtinConjecture.GaloisFields.Statements.TestFunctions.NormalizingTranslation
 import ArtinConjecture.GaloisFields.Statements.TestFunctions.CosetRepresentatives
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open NumberField Matrix MeasureTheory Filter Topology IsDedekindDomain
 open scoped Classical
 noncomputable section

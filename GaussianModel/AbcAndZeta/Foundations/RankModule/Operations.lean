@@ -8,7 +8,6 @@ variable {R : Type} [CommRing R] {M : ValuedModule R} {ι κ μ ν J : Type}
   [Fintype ι] [Fintype κ] [Fintype μ] [Fintype ν] [Fintype J]
   {A A' : M.Sub ι} {B B' : M.Sub κ} {U V : M.Sub Unit} {t : Matrix κ ι R}
 
-section Membership
 
 @[ext] theorem ext (h : ∀ x, x ∈ A ↔ x ∈ A') : A = A' := SetLike.ext h
 
@@ -62,7 +61,6 @@ theorem toSubmodule_inf (U V : M.Sub Unit) :
 instance [IsEmpty ι] : Subsingleton (M.Sub ι) :=
   ⟨fun _ _ => ext fun x => by simp [Subsingleton.elim x 0]⟩
 
-end Membership
 
 attribute [local simp] mem_hom mem_mapSup mem_sup onTuples_mul onTuples_neg
   onTuples_smul onTuples_fromCols
@@ -203,7 +201,6 @@ theorem mem_finset_inf {I : Type*} {s : Finset I} {A : I → M.Sub ι} {x} :
 
 attribute [local simp] mem_map
 
-section Map
 
 theorem mapSup_eq (A : M.Sub ι) (t : Matrix κ ι R) (B : M.Sub κ) : A.mapSup t B = A.map t ⊔ B := by
   rw [map, mapSup_sup, bot_sup_eq]
@@ -243,9 +240,7 @@ theorem map_top_of_mul_eq_one [DecidableEq κ] {s : Matrix ι κ R} (h : t * s =
   top_unique fun y _ => mem_map.2
     ⟨s.onTuples M.Carrier y, mem_top _, by rw [← onTuples_mul, h, onTuples_one]⟩
 
-end Map
 
-section Preimage
 
 @[gcongr] theorem infKer_mono (hA : A ≤ A') : A.infKer t ≤ A'.infKer t := infComap_mono hA le_rfl
 
@@ -270,6 +265,5 @@ theorem comap_inf (t : Matrix κ ι R) (B B' : M.Sub κ) :
 @[simp] theorem comap_one [DecidableEq ι] (A : M.Sub ι) : A.comap (1 : Matrix ι ι R) = A := by
   simp [Sub.ext_iff]
 
-end Preimage
 
 end ValuedModule.Sub

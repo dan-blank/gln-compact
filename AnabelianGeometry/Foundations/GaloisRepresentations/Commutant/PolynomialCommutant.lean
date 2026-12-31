@@ -2,7 +2,6 @@ import Mathlib
 import AnabelianGeometry.Foundations.GaloisRepresentations.Commutant.NoHalfDimensionalSubspace
 noncomputable section
 open Classical
-set_option linter.style.haveILetI false
 namespace PadicSections.G.StableSpanCommutant
 
 set_option maxHeartbeats 800000 in

@@ -7,8 +7,6 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Base
 @[expose] public section
 namespace TensorPlane
 open Finset SpectralPoints Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open Classical
 noncomputable section
 lemma cls_le (n m l k : ℕ) (k0 : 0 < k) (hk : m ≤ k * k) : (#(cls n m l) : ℝ) ≤ 2 ^ (6 * k) := by

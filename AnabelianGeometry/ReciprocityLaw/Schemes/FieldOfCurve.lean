@@ -2,7 +2,6 @@ import AnabelianGeometry.SectionConjecture.SchemesToFields.Genus
 import AnabelianGeometry.ReciprocityLaw.Schemes.Defs
 import AnabelianGeometry.ReciprocityLaw.Schemes.FiniteCusps
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Schemes

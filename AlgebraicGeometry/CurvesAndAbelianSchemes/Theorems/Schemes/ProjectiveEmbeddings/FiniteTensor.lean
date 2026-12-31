@@ -1,6 +1,5 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Frames.TensorSectionsMonoidal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveEmbeddings.MorphismFromSections
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_FiniteBySections_tensor_of_projPresentation_monoidalV2
 
 namespace AlgebraicGeometry p2m_export "AlgebraicGeometry" "Surjective IsAffineHom.of_comp HasAffineProperty HasAffineProperty.iff_of_iSup_eq_top IsProper Scheme.Hom IsFinite Scheme.Hom.image_preimage_eq_opensRange_inf IsAffine Scheme.preimage_basicOpen Spec Scheme Scheme.mem_basicOpen'' Proj.mem_basicOpen Proj IsSeparated IsFinite.iff_isProper_and_isAffineHom isAffineOpen_top isAffineHom_diagonal_iff Proj.stalkIso' IsProper.of_comp Proj.isAffineOpen_basicOpen Proj.basicOpen IsAffineOpen Scheme.Modules Scheme.Hom.preimage_iSup Scheme.Opens Proj.iSup_basicOpen_eq_top Scheme.Hom.comp_preimage IsAffineHom Proj.awayToSection Scheme.Modules.map_smul Scheme.Opens.opensRange_ι ProjectiveSpectrum.Proj.awayToSection_germ Scheme.Modules.FiniteBySections ProjSpace.π ProjSpace.irrelevant_le_span_X ProjSpace.X_mem_one ProjSpace.ratio Scheme.Modules.tensorSections Scheme.Modules.tensorSections_smul_left Scheme.Modules.tensorSections_smul_right Scheme.Modules.map_homOfLE_tensorSections Scheme.Modules.IsFrameOn Scheme.Modules.IsFrameOn.tensorSections_monoidalV2 Scheme.Modules.exists_projPresentation_of_iSup_eq_top" namespace Scheme p2m_export "AlgebraicGeometry.Scheme" "mem_basicOpen basicOpen_res basicOpen_of_isUnit Hom mk Γ Hom.image_preimage_eq_opensRange_inf preimage_basicOpen mem_basicOpen'' affineOpens basicOpen Modules Hom.preimage_iSup Opens Hom.comp_preimage Modules.map_smul Opens.opensRange_ι" namespace Modules p2m_export "AlgebraicGeometry.Scheme.Modules" "pullback presheaf Hom map_smul ProjPresentation" namespace IsFrameOn p2m_export "AlgebraicGeometry.Scheme.Modules.IsFrameOn" "mono map" end IsFrameOn end Modules end Scheme end AlgebraicGeometry
@@ -10,7 +9,6 @@ private alias _root_.AlgebraicGeometry.Scheme.Modules.IsFrameOn.tensorSections :
 
 end AlgebraicGeometry.Scheme.Modules.IsFrameOn
 p2m_export "" "AlgebraicGeometry.Scheme.Modules.IsFrameOn.tensorSections"
-set_option autoImplicit false
 
 p2m_open "CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory AlgebraicGeometry FermatProofs.S_AlgebraicGeometry_Scheme_Modules_FiniteBySections_tensor_of_projPresentation_monoidalV2.AlgebraicGeometry Opposite TopologicalSpace"
 
@@ -336,11 +334,9 @@ theorem solution
   exact SegreFiniteBySections.finiteBySections_tensor 𝔔 𝔓 hφ
 end S_AlgebraicGeometry_Scheme_Modules_FiniteBySections_tensor_of_projPresentation_monoidalV2
 end FermatProofs
-end
 section
 attribute [-simp] AlgebraicGeometry.Scheme.Modules.tensorPow_zero AlgebraicGeometry.Scheme.Modules.tensorPow_succ AlgebraicGeometry.Scheme.Modules.tensorSections_zero_right AlgebraicGeometry.Scheme.Modules.map_unitSection AlgebraicGeometry.Scheme.Modules.tensorSectionsBilin_apply AlgebraicGeometry.Scheme.Modules.tensorPowSection_zero AlgebraicGeometry.Scheme.Modules.tensorSections_zero_left
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits MonoidalCategory AlgebraicGeometry
 

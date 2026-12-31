@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.LFunctions.WeightBound.ConductorLowerBound
 import ArtinConjecture.GaloisFields.Families.FamilyCount.FixedVector
 import ArtinConjecture.GaloisFields.LFunctions.EpsilonGammaBounds.EpsilonIndependence
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField Complex Filter Topology Set
 open scoped ComplexConjugate
 noncomputable section

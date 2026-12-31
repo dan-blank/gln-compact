@@ -4,7 +4,6 @@ import Reciprocity.RegularWeight.HomologicalAlgebra.Towers.Defs
 import Mathlib.CategoryTheory.CofilteredSystem
 import Mathlib.CategoryTheory.Functor.OfSequence
 import Reciprocity.RegularWeight.Families.Patching.FiniteSlopeFunctor
-section
 
 noncomputable section
 namespace IntegralDuality.PiQuotientSMulTop
@@ -25,7 +24,6 @@ def quotPiE (eV : X ≃ₗ[A] (Fin d → B)) (𝔞 : Ideal A) :
     ((Submodule.quotEquivOfEq _ _ (smul_pi 𝔞)).trans (Submodule.quotientPi _))
 
 end IntegralDuality.PiQuotientSMulTop
-end
 end
 section
 

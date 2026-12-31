@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.Statements.SpectralMembers.ComponentsAtRamifiedPlaces
 import ArtinConjecture.GaloisFields.Statements.ConverseTheorem.DensityFactor
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField
 open scoped Classical
 noncomputable section

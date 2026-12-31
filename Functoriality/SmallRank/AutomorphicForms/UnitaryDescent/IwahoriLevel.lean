@@ -7,8 +7,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (V Ov cP Split LocalOddUnitary chosenPlaceAbove₂ uEig orb)
 open AutomorphicComparison (Rp GLv)
 open AutomorphicRepresentationsGL (Cusp)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryDescentAscent
 open AdelicMatching InertHeckeOperators Up

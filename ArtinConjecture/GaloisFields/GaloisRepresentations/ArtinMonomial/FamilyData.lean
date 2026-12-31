@@ -7,7 +7,6 @@ open NumberField IsDedekindDomain Filter Topology
 open scoped Classical
 noncomputable section
 namespace ArtinGaloisProofs.ArtinFiniteLevels
-set_option linter.unusedSectionVars false
 open DworkFamily.St (Qb AbsGaloisRat Fld Gal Zb)
 open ArtinGalois.Aut ArtinGalois.Par ArtinGalois.Pair ArtinGalois.LocalGlobalCompatibilityInputs ArtinGalois.E
 open LocalCorrespondence (lf WD)

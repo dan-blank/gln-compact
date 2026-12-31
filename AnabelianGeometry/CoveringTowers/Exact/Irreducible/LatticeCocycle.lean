@@ -1,6 +1,5 @@
 import AnabelianGeometry.CoveringTowers.Exact.Irreducible.Defs
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower.Exact.Irreducibility
 

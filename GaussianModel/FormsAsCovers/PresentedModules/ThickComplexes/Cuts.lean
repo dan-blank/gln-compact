@@ -3,7 +3,6 @@ import GaussianModel.FormsAsCovers.RankModules.Heart.TwistContinuity
 import GaussianModel.FormsAsCovers.FormsAtInfinity.Norm.ThickComplexes.CutPreservesThickness
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace FormsAsCovers.Language.Thick
 open CategoryTheory Limits RamanujanBound RamanujanBound.Axes RamanujanBound.Axes.Large Filter Topology FormsAsCovers.Tests FormsAsCovers.Tests.Mods Finset Real

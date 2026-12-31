@@ -6,7 +6,6 @@ import ArtinConjecture.SolubleLayers.Algebra.IwasawaAlgebra.AdicCompleteness
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.EF.MC.ParallelDensity.HenselNewtonIteration
 open ArtinSoluble ArtinSoluble.CA IsLocalRing Filter
 open MvPowerSeries (X C constantCoeff pderiv)

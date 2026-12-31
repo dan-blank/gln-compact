@@ -5,8 +5,6 @@ open NumberField MeasureTheory Filter LocalHarmonicAnalysis Set
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (GLv)
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option maxHeartbeats 800000
 noncomputable section
 namespace ArtinAllFieldsLemmas.SquareIntegrableEntryDecay

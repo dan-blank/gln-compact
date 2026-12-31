@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.TraceFormula.SpectralMeasure.TransferStateme
 import ArtinConjecture.GaloisFields.AutomorphicForms.CountabilityOfCuspForms.Main
 import ArtinConjecture.GaloisFields.LFunctions.PairSeries.NormalisedTwists
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField Complex Filter
 noncomputable section
 open scoped Classical

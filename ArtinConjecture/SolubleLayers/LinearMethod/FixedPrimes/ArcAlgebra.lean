@@ -3,7 +3,6 @@ import ArtinConjecture.SolubleLayers.Algebra.CompleteLocalRings.Defs
 noncomputable section
 namespace ArtinSoluble.L.Fix.AA
 open IsLocalRing Iwasawa PowerSeries
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [hp : Fact p.Prime] {G H Λ Λ' R R' : Type} [CommGroup G] [TopologicalSpace G] [IsFiniteZpModule p G]
   [CommGroup H] [TopologicalSpace H] [IsFiniteZpModule p H] [IsMulTorsionFree H] [CommRing R] [CommRing R']
   [CommRing Λ] [CA.IsCNL Λ] [PComplete p Λ] [CommRing Λ'] [CA.IsCNL Λ'] [PComplete p Λ']

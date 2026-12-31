@@ -1,6 +1,5 @@
 import Results.Clauses.AutomorphicForms.Functoriality.PropertiesStatement
 
-set_option autoImplicit false
 
 open NumberField Filter Matrix Complex
 open scoped Classical Pointwise

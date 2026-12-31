@@ -2,8 +2,6 @@ import ArtinConjecture.AllFieldsProofs.RankInduction.TwoFlagLocus.TangentVectors
 import ArtinConjecture.AllFieldsProofs.RankInduction.TwoFlagLocus.RelativeSmoothness
 import ArtinConjecture.AllFieldsProofs.RankInduction.TwoFlagLocus.NormalDirections
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace ArtinAllFieldsProofs.TwoFlagLocus.L

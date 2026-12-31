@@ -3,7 +3,6 @@ import Functoriality.SmallRank.HarmonicAnalysis.UnitaryRepresentations.PeterWeyl
 import Functoriality.SmallRank.RealGroups.Symplectic.WhittakerFunctions
 open Set Filter Topology MeasureTheory MeasureTheory.Measure
 open scoped ENNReal
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WhittakerFunctionals
 open SymplecticTransfer

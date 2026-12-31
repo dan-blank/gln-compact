@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Prym.Conjugation
 import AnabelianGeometry.TeichmullerForms.Moduli.Fields
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Prym

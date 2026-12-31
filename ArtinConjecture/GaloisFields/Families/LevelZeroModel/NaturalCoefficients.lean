@@ -120,7 +120,6 @@ theorem main {B : Base} {D : Datum B} {c : Coef B} (W0 : BasicWeightData D) {n :
 
 end ArtinGaloisProofs.FiniteModelCoefficientChange.NaturalTwistLevels
 
-set_option autoImplicit false
 open CategoryTheory Matrix NumberField
 open scoped Classical
 noncomputable section
@@ -160,7 +159,6 @@ def cochIso {R M N Γ : Type} [CommRing R] [Group Γ] [AddCommGroup M] [Module R
 
 end ArtinGaloisProofs.FiniteModelCoefficientChange.NaturalHomotopyEquivalence
 
-set_option autoImplicit false
 open CategoryTheory Matrix NumberField
 open scoped Classical
 noncomputable section

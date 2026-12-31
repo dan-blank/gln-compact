@@ -7,7 +7,6 @@ open Galois Equiv Set
 
 variable {K L Ω Ω' : Lin} {ι : Type} [Finite ι] {u : Site ↪ Site} {R S : Set Site}
 
-set_option linter.unusedVariables false in
 def Hide (u : Site ↪ Site) (Ω : Lin) : Lin := Ω
 
 section

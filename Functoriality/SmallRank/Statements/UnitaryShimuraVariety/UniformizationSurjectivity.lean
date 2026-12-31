@@ -9,7 +9,6 @@ set_option backward.isDefEq.respectTransparency.types false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField IsDedekindDomain
 open CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup
 open scoped Matrix TensorProduct
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryShimuraModels
 open AbS
@@ -49,7 +48,6 @@ end
 section
 open NumberField Matrix
 open scoped ComplexConjugate
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryShimuraModels.UsS
 theorem cc {k : Type} [Field k] (φ : k →+* ℂ) : ComplexEmbedding.conjugate (ComplexEmbedding.conjugate φ) = φ :=
@@ -145,7 +143,6 @@ end
 section
 open NumberField Matrix
 open scoped ComplexConjugate ComplexOrder
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryShimuraModels.UsS
 open CharactersWithLocalConditions
@@ -261,7 +258,6 @@ open CategoryTheory NumberField
 open CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup
 open scoped Matrix TensorProduct ComplexConjugate
 open Matrix Complex
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryShimuraModels.UniformisationSurjectivity
 variable (c : UnitaryAlgebraSetting)
@@ -344,7 +340,6 @@ open CategoryTheory NumberField
 open CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup
 open scoped Matrix TensorProduct ComplexConjugate
 open Matrix Complex
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryShimuraModels.UniformisationSurjectivity
 variable {c : UnitaryAlgebraSetting} {τ : c.Tri}
@@ -484,7 +479,6 @@ open CategoryTheory NumberField AlgebraicGeometry
 open CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup
 open scoped Matrix TensorProduct ComplexConjugate
 open Matrix Complex
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryShimuraModels.UniformisationSurjectivity
 open AbS
@@ -673,7 +667,6 @@ end
 section
 open scoped NumberField TensorProduct Topology
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryShimuraModels.ProfiniteIntegerUnits
 variable {k E₀ : Fld} [NumberField k] [IsCMField k] {B : Type} [DivisionRing B] [Algebra k B] [StarRing B]
@@ -714,7 +707,6 @@ open CategoryTheory NumberField AlgebraicGeometry
 open CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup
 open scoped Matrix TensorProduct ComplexConjugate
 open Matrix Complex
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryShimuraModels.UniformisationSurjectivity
 open AbS
@@ -800,7 +792,6 @@ open CategoryTheory NumberField AlgebraicGeometry
 open CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup
 open scoped Matrix TensorProduct ComplexConjugate
 open Matrix Complex
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryShimuraModels.UniformisationSurjectivity
 open AbS
@@ -855,7 +846,6 @@ open CategoryTheory NumberField AlgebraicGeometry
 open CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup
 open scoped Matrix TensorProduct ComplexConjugate
 open Matrix Complex
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryShimuraModels.UniformisationSurjectivity
 open AbS

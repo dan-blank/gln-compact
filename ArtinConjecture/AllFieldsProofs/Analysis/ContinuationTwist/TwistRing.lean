@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EveryField.Analysis.ContinuationRules.Uniquenes
 import ArtinConjecture.AllFields.EveryField.MainConjecture.Determinant.Primitive
 import ArtinConjecture.AllFieldsProofs.Analysis.ContinuationTwist.TwistAtInfinity
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.ContinuationTwist.RulesTwistTwo
 open _root_.ArtinAllFields _root_.ArtinAllFields.EF _root_.ArtinAllFields.EF.An ArtinSoluble ArtinSoluble.L ArtinSoluble.CA IsLocalRing Iwasawa PowerSeries
@@ -10,7 +9,6 @@ open ArtinSoluble.L.Loc (Curve Model Z2)
 open scoped MC
 open MC (𝕆)
 open Two.Aux (diagonalIdeal elt)
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [Fact p.Prime] {G : Type} [CommGroup G] [TopologicalSpace G] [IsFiniteZpModule p G] {E : Edge p G}
   {R : Type} [CommRing R] [IsCNL R] [PComplete p R] {η : G →* Rˣ} (hη : ∀ g, (η g).1 - 1 ∈ maximalIdeal R)
 

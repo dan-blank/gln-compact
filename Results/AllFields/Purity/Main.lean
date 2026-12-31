@@ -3,7 +3,6 @@ import Results.AllFields.Purity.ArithmeticCriterion
 import Results.AllFields.Purity.UnramifiedPlaces
 import Results.AllFields.Purity.MixedWeights
 
-set_option autoImplicit false
 
 theorem MainClauses.ArithmeticGeometry.Purity.result : MainClauses.ArithmeticGeometry.Purity.Result :=
   have c := st_criterion st_semisimplify st_piece

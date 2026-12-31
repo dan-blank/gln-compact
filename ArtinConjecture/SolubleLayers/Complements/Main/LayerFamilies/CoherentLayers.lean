@@ -5,7 +5,6 @@ import ArtinConjecture.SolubleLayers.Main.LayerFamilies.LayerLemmas
 import ArtinConjecture.SolubleLayers.Complements.LinearMethod.Assembly.FixedPrimes
 set_option maxHeartbeats 2000000
 set_option synthInstance.maxHeartbeats 200000
-set_option synthInstance.maxHeartbeats 200000
 noncomputable section
 namespace ArtinSoluble.Main.LayerFamilies
 open Filter Polynomial NumberField

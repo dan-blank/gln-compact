@@ -6,7 +6,6 @@ import Results.Clauses.NumberFields.ReciprocityModels.CuspForms
 import Functoriality.Statements.Assembly.LocalGlobal.RegularParameters
 import Reciprocity.AllWeights.GaloisRepresentations.IwahoriSemistable.IwahoriFixedVectors
 
-set_option autoImplicit false
 
 open NumberField Matrix Filter
 

@@ -8,7 +8,6 @@ namespace PhiModuleTheory.C
 noncomputable section
 namespace FrobeniusPowerSequence
 
-set_option linter.unusedSectionVars false
 
 variable {p : ℕ} [Fact p.Prime] {F : Type} [NontriviallyNormedField F] [IsUltrametricDist F]
   [IsAlgClosed F] [CharP F p]
@@ -230,7 +229,6 @@ noncomputable section
 namespace AnnulusSumBounds
 open FrobeniusPowerSequence
 
-set_option linter.unusedSectionVars false
 
 variable {p : ℕ} [Fact p.Prime] {F : Type} [NontriviallyNormedField F] [IsUltrametricDist F]
   [IsAlgClosed F] [CharP F p]
@@ -364,7 +362,6 @@ noncomputable section
 namespace SuccessiveApproximationStep
 open FrobeniusPowerSequence AnnulusSumBounds
 
-set_option linter.unusedSectionVars false
 
 variable {p : ℕ} [Fact p.Prime] {F : Type} [NontriviallyNormedField F] [IsUltrametricDist F]
   [IsAlgClosed F] [CharP F p]
@@ -538,7 +535,6 @@ noncomputable section
 namespace TelescopingLimitBound
 open FrobeniusPowerSequence AnnulusSumBounds SuccessiveApproximationStep
 
-set_option linter.unusedSectionVars false
 
 variable {p : ℕ} [Fact p.Prime] {F : Type} [NontriviallyNormedField F] [IsUltrametricDist F]
   [IsAlgClosed F] [CharP F p]
@@ -633,7 +629,6 @@ noncomputable section
 namespace IteratedLimitSolution
 open FrobeniusPowerSequence AnnulusSumBounds SuccessiveApproximationStep TelescopingLimitBound
 
-set_option linter.unusedSectionVars false
 
 variable {p : ℕ} [Fact p.Prime] {F : Type} [NontriviallyNormedField F] [IsUltrametricDist F]
   [IsAlgClosed F] [CharP F p]

@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModel.AffineDilatation
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AffineDilatation_nonempty_algHom_and_subsingleton_of_isSMulRegular
 
-set_option autoImplicit false
 
 universe u v
 
@@ -121,10 +119,8 @@ theorem solution
     AffineDilatation.UniversalProperty.subsingleton_algHom I a hreg⟩
 end S_AffineDilatation_nonempty_algHom_and_subsingleton_of_isSMulRegular
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u v
 

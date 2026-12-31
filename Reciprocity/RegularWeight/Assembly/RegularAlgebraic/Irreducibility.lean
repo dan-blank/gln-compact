@@ -23,7 +23,6 @@ end
 section
 open scoped NumberField Polynomial Classical
 open Polynomial NumberField IsDedekindDomain DworkFamily.St
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori.IrreducibilityTransfer
 open RegularReciprocity RegularReciprocity.St World
@@ -65,7 +64,6 @@ open scoped NumberField Polynomial Classical
 open Polynomial NumberField Filter
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori.SatakeCharpolyMatch
 open RegularReciprocity World
@@ -111,7 +109,6 @@ open scoped NumberField Polynomial Classical
 open NumberField Filter
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori
 namespace GenericFibreRepresentation

@@ -552,17 +552,12 @@ theorem artFin_holds : ArtinianFinitenessStatements.ArtFin := by
 end FramedDeformation
 end
 end
-section
 
 theorem FramedDeformation.dil_holds : FramedDeformation.DilationGlobalStatements.Dil := FramedDeformation.AnalyticDilation.dil_of FramedDeformation.DilationRingStatements.dilCore_holds
 
-end
-section
 
 theorem FramedDeformation.CrystallineJoinStatements.chainAt_holds : FramedDeformation.CrystallineJoinStatements.ChainAt := FramedDeformation.ChainOfDilation.chainAt_of_dil FramedDeformation.dil_holds
 
-end
-section
 
 namespace FramedDeformation
 namespace CrystallineFamilyGluing
@@ -576,11 +571,8 @@ theorem famCr_of_glue (hL : T.BoxLaw) (hG : CrystallineJoinStatements.Glue) : T.
 end CrystallineFamilyGluing
 end FramedDeformation
 
-end
-section
 
 theorem FramedDeformation.locHolds (_hL : FramedDeformation.T.BoxLaw) : FramedDeformation.LocalFamilyStatements.Loc :=
   FramedDeformation.LocalFamilyAssembly.loc_of FramedDeformation.boxFormallySmooth_holds
     (FramedDeformation.JointRingConstruction.joint_of FramedDeformation.artFin_holds FramedDeformation.jFin_holds FramedDeformation.yVec_holds)
 
-end

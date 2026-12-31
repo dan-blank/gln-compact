@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.GaloisPoints.SelmerMatrices.TripleProduct
 import ArtinConjecture.AllFields.GaloisPoints.SelmerMatrices.MatrixEquivalence
 import ArtinConjecture.SolubleLayers.SelmerGroups.Duality.PoitouTate
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.Gal.Mx
 open ArtinSoluble ArtinSoluble.CA Module Matrix Tate
 variable {p : ℕ} [Fact p.Prime] {E : ImagQuad p} {F : Fld E} {S : F.Lev} {A k ι : Type} [CommRing A] [IsCNL A]

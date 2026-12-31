@@ -9,7 +9,6 @@ import AbcConjecture.Foundations.Tiling.OneBody.Basic
 open Finset Filter Topology
 noncomputable section
 namespace AbcFoundations.Tiling
-set_option linter.unusedSectionVars false
 variable {V : Type} {Zi Wo : V → Type} [Fintype V] [DecidableEq V] [∀ v, Fintype (Zi v)] [∀ v, Fintype (Wo v)]
 
 def tileAt {m : ℕ} (q : V → Fin m) (v : V) : V → Fin (m + 1) :=

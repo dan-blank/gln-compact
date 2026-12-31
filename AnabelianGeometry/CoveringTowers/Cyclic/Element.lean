@@ -1,7 +1,6 @@
 import AnabelianGeometry.CoveringTowers.Cyclic.Span
 import AnabelianGeometry.CoveringTowers.Iwasawa.Derivation
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower.Cyclic.Data
 

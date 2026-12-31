@@ -9,7 +9,6 @@ noncomputable section
 namespace AbcFoundations.Tiling
 variable {V : Type} {X Y Λ : V → Type} [Fintype V] [DecidableEq V] [∀ v, Fintype (X v)] [∀ v, Fintype (Y v)] {n : ℕ}
 
-set_option linter.unusedSectionVars false
 
 section count
 variable {A L : Type} [Fintype A]

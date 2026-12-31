@@ -2,7 +2,6 @@ import AnabelianGeometry.PadicSection.RationalPoint.Defs
 import AnabelianGeometry.ProPGrothendieckConjecture.CuspidalExtensions.Assembly.Main
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.NodalCurves.Defs
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.PadicSection.Point

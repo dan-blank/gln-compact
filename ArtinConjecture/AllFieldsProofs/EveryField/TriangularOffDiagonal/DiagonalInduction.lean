@@ -1,7 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.EveryField.TriangularOffDiagonal.InductionStep
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedSectionVars false
 noncomputable section
 open PowerSeries IsLocalRing
 namespace ArtinAllFieldsProofs.TriangularFamilyFilling

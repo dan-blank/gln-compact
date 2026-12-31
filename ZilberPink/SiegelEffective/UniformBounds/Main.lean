@@ -1,7 +1,6 @@
 import ZilberPink.SiegelEffective.UniformBounds.FibrePowerStatements
 import ZilberPink.SiegelEffective.Monotonicity
 
-set_option autoImplicit false
 namespace SiegelEffective.U
 open SiegelZilberPink
 

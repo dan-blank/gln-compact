@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.AutomorphicForms.SliceSquareIntegrability.DyadicWeightSum
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField MeasureTheory Matrix Topology
 open scoped Classical
 noncomputable section

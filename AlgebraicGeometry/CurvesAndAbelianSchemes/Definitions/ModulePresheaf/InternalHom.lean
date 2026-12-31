@@ -1,7 +1,6 @@
 
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.Hom
 
-set_option autoImplicit false
 
 noncomputable section
 

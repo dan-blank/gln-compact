@@ -2,10 +2,8 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ThetaGroups.Adapted
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.PolarisedAbelianScheme.PullbackIdentity
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.PolarisedAbelianScheme.PullbackCancel
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.PolarisedAbelianScheme.PullbackComposition
-section
 namespace FermatProofs.S_AlgebraicGeometry_PolarisedAbelianScheme_thetaTypeLocally_of_isPullback
 
-set_option autoImplicit false
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
@@ -26,10 +24,8 @@ theorem solution
     X'.toPolarisedAbelianScheme hX' h
 end S_AlgebraicGeometry_PolarisedAbelianScheme_thetaTypeLocally_of_isPullback
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 

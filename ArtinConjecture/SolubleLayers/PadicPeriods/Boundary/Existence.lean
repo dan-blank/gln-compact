@@ -4,7 +4,6 @@ import ArtinConjecture.SolubleLayers.PadicPeriods.Boundary.OrthogonalLattices
 
 open Filter Topology Polynomial
 
-set_option linter.unusedSectionVars false
 namespace ArtinSoluble.P.Bdry.Closure
 open Phase
 variable {p : ℕ} [hp : Fact p.Prime] {k C F : Type} [Field k] [CharP k p] [PerfectRing k p] [NormedField C] [NormedField F]

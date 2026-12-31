@@ -2,7 +2,6 @@ import Mathlib
 import AnabelianGeometry.Foundations.RigidGeometry.SubstitutionOnClasses.DifferenceQuotient
 noncomputable section
 open Classical Filter Topology
-set_option linter.unusedSectionVars false
 namespace PadicSections.G.LocalCurveModels
 section O6eD
 variable {r : ℕ} {S K O : Type} [NormedField S] [IsUltrametricDist S] [CompleteSpace S] [NormedCommRing K]

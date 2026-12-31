@@ -2,7 +2,6 @@ import AnabelianGeometry.SectionConjecture.Jacobians.PicardDefs
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.LineBundles.RationalPresentationsProportional
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.IdealSheaves.ModuleInclusionRange
 
-set_option autoImplicit false
 
 noncomputable section
 namespace SectionsAndComplements.Jac.Picard

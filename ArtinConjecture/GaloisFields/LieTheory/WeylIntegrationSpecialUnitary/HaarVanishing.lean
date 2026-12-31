@@ -2,10 +2,6 @@ import ArtinConjecture.GaloisFields.Statements.MeanValueTheory.AbstractAxioms
 import ArtinConjecture.GaloisFields.LieTheory.WeylIntegrationSpecialUnitary.TracePowers
 import ArtinConjecture.GaloisFields.LieTheory.WeylIntegrationSpecialUnitary.LagrangeInterpolation
 set_option autoImplicit false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedTactic false
-set_option linter.unreachableTactic false
-set_option linter.unnecessarySeqFocus false
 open Matrix MeasureTheory
 noncomputable section
 namespace ArtinGaloisProofs.SpecialUnitaryWeylMoments

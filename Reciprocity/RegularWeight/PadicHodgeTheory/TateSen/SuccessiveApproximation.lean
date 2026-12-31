@@ -18,7 +18,6 @@ open PadicHodge Matrix Filter PowerSeries
 
 namespace PhiModuleTheory.T
 noncomputable section
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [Fact p.Prime]
 
 namespace ApproximationCocycleStep
@@ -190,7 +189,6 @@ open PadicHodge Matrix Filter PowerSeries
 
 namespace PhiModuleTheory.T
 noncomputable section
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [Fact p.Prime]
 
 namespace ApproximationInductiveStep
@@ -306,7 +304,6 @@ open PadicHodge Matrix Filter PowerSeries
 
 namespace PhiModuleTheory.T
 noncomputable section
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [Fact p.Prime]
 
 namespace ApproximationLimitSeries
@@ -476,7 +473,6 @@ open PadicHodge Matrix Filter PowerSeries
 
 namespace PhiModuleTheory.T
 noncomputable section
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [Fact p.Prime]
 
 namespace ApproximationBaseCase
@@ -611,7 +607,6 @@ open PadicHodge Matrix Filter PowerSeries
 
 namespace PhiModuleTheory.T
 noncomputable section
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [Fact p.Prime]
 
 namespace DecompletionOverThickening
@@ -722,7 +717,6 @@ theorem decompletion_over_thickening_of_h1 (p : ℕ) [Fact p.Prime] : Decompleti
 end
 end PhiModuleTheory.T
 end
-section
 
 namespace PhiModuleTheory.T
 variable (p : ℕ) [Fact p.Prime]
@@ -734,12 +728,9 @@ theorem lawSMain : SenPolynomialLaws p := senPolynomial_laws p (normalisedTraces
 theorem classicality_of_specialization (h : FamilyRingsAndPointsExist p) : ClA p :=
   clA p (normalisedTracesExist_holds p) (tateSenCoordinatewise_holds p) (decBMain p) (senOperator_of_factors_through_cyclotomic p) (evP p) (critPMain p) h (deRhamBasis_laws p) (lawSMain p)
 end PhiModuleTheory.T
-end
-section
 
 namespace PhiModuleTheory.T
 variable (p : ℕ) [Fact p.Prime]
 theorem clAMain : ClA p := classicality_of_specialization p (familyRingsAndPointsExist_holds p)
 theorem clPMain : LimitsOfPointsProperty p := clP p (clAMain p) (deRhamBasis_laws p) (lawSMain p)
 end PhiModuleTheory.T
-end

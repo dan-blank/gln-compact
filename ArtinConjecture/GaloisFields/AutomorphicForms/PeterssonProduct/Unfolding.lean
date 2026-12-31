@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.AutomorphicForms.PeterssonProduct.Statement
 import ForMathlib.Compatibility.MemLp
 import ArtinConjecture.GaloisFields.AutomorphicForms.PeterssonProduct.UnfoldedIntegrand
 set_option autoImplicit false
-set_option linter.unusedVariables false
 set_option maxHeartbeats 800000
 open NumberField MeasureTheory
 open scoped Classical ComplexConjugate Pointwise
@@ -56,7 +55,6 @@ end ArtinGaloisProofs.PeriodUnfolding
 
 set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
-set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in
 open ArtinGalois.AdelicMeasuresSpectralDensities ArtinGalois.SliceCentralCharacter DworkFamily.St ArtinGalois.AutomorphicHeckeAnalysis.MassGlobalUnfolding in
 theorem ArtinGalois.AutomorphicHeckeAnalysis.PtR.unfoldedIntegralVanishing_holds : ArtinGalois.AutomorphicHeckeAnalysis.PtR.UnfoldedIntegralVanishing := by

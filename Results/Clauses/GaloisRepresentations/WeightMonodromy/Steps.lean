@@ -1,6 +1,5 @@
 import Results.Clauses.GaloisRepresentations.WeightMonodromy.Statement
 
-set_option autoImplicit false
 
 open NumberField
 

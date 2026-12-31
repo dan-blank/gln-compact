@@ -2,7 +2,6 @@ import Results.AllFields.Kunneth.Surjectivity
 import Results.AllFields.TensorMotives.ModificationGraphs
 import Results.AllFields.ProperCorrespondences.Main
 
-set_option autoImplicit false
 
 noncomputable section
 

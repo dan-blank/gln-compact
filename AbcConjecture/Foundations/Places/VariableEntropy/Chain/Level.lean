@@ -9,7 +9,6 @@ open Set
 noncomputable section
 namespace AbcFoundations.LeveledPartitionPartyLevels
 open LeveledPartitionParty
-set_option linter.unusedSectionVars false
 variable {N : Type} [Alphabet N] [DecidableEq N] {I I' D : Finset N} {x x' y y' : LeveledPartitionParty N} {Y Y' : Var N}
 
 def entropyProfile (I : Finset N) (x : LeveledPartitionParty N) (t : ℝ) : ℝ := ent I (x.read I t)

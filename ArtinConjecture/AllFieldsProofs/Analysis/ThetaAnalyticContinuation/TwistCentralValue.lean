@@ -3,7 +3,6 @@ import ArtinConjecture.AllFieldsProofs.Analysis.ThetaAnalyticContinuation.Critic
 import ArtinConjecture.SolubleLayers.LinearMethod.WeightLemmas
 import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryRingTheorems
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Polynomial
 namespace ThetaMeasures.MeasureCoefficientBound.cval
@@ -19,7 +18,6 @@ variable {p N : ℕ} [Fact p.Prime] [Fact (7 ≤ p)] {𝔈 : Curve p} {K : PFiel
   {B : Type} [Ring B] [Algebra (NormalClosureIntegers K)[X] B] {P : Par N} {ρ : GL (Fin N) K → B} {Z : (G → Pole p (F.Idx N) → B) →ₗ[(NormalClosureIntegers K)[X]] Λ}
   {θ : E.𝔸 Λ} {z : Kˣ} {ω : Λ}
 
-set_option linter.unusedSectionVars false
 
 theorem norm_det_eq_one_of_heckeFunction_ne_zero {x : GL (Fin N) K} (hx : P.hk ρ 1 x ≠ 0) : ‖((Matrix.GeneralLinearGroup.det x : Kˣ) : K)‖ = 1 := by
   unfold Par.hk at hx

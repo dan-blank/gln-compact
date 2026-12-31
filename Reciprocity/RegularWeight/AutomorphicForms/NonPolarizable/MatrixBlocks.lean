@@ -5,9 +5,6 @@ import Reciprocity.RegularWeight.AutomorphicForms.BoundaryFaces.GlobalIwasawa
 import Reciprocity.RegularWeight.HomologicalAlgebra.DegreeShifting.CupInjective
 import Reciprocity.RegularWeight.HeckeAlgebras.SatakeMaps.DoubleSumReindexing
 import Reciprocity.RegularWeight.AutomorphicForms.GeneralLinearCohomology.Statements
-section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.J.BlockExtensionByZero
 open Matrix
@@ -129,7 +126,6 @@ theorem restrictToSubtype_mulVec (P : δ → Prop) [DecidablePred P] (A B : Matr
 end mat
 end NonPolarizableAndCovers.J.BlockExtensionByZero
 end
-end
 section
 open CategoryTheory
 open ArithmeticGroupCohomology (Level)
@@ -137,8 +133,6 @@ open AutomorphicCohomology (coefficientCohomology coefficientModule)
 open WeightedShifting (Kills Ok)
 open AutomorphyLiftingStatement (Ol)
 open Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace NonPolarizableAndCovers.J.BlockTriangularLevelVanishing
@@ -217,8 +211,6 @@ open AutomorphicCohomology (coefficientCohomology coefficientModule)
 open WeightedShifting (Kills Ok)
 open AutomorphyLiftingStatement (Ol)
 open Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace NonPolarizableAndCovers.J.BlockDevissageAnnihilation
@@ -321,7 +313,6 @@ end
 section
 open scoped Matrix Classical
 open MvPolynomial
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.J.CauchyBinetCommonDenominator
 open Matrix Finset
@@ -458,8 +449,6 @@ open scoped NumberField Matrix Classical
 open MvPolynomial
 open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (GLq)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.J.ProductGLCoordinateRing
 open Matrix Finset NonPolarizableAndCovers.J.CauchyBinetCommonDenominator
@@ -523,8 +512,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdelicGL localComponentGL)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.J.CompoundMatrixPolynomialEntries
 open Matrix Finset NonPolarizableAndCovers.J.CauchyBinetCommonDenominator NonPolarizableAndCovers.J.ProductGLCoordinateRing
@@ -614,8 +601,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdelicGL localComponentGL)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.J.CompoundMatrixAlgebraicity
 open Matrix Finset NonPolarizableAndCovers.J.CauchyBinetCommonDenominator NonPolarizableAndCovers.J.ProductGLCoordinateRing NonPolarizableAndCovers.J.CompoundMatrixPolynomialEntries
@@ -650,13 +635,10 @@ theorem algebraicLatticeClosure : AlgebraicLatticeClosure₂ := by
 end NonPolarizableAndCovers.J.CompoundMatrixAlgebraicity
 end
 end
-section
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.J
 theorem algebraicLatticeClosure_holds : NonPolarizableAndCovers.J.AlgebraicLatticeClosure₂ := NonPolarizableAndCovers.J.CompoundMatrixAlgebraicity.algebraicLatticeClosure
 end NonPolarizableAndCovers.J
-end
 end
 section
 open NumberField MvPolynomial

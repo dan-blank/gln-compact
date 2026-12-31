@@ -6,7 +6,6 @@ import Functoriality.SmallRank.AbelianVarieties.AbelianSchemes.Defs
 import Functoriality.SmallRank.AbelianVarieties.AbelianSchemes.Rigidity
 import Functoriality.SmallRank.AbelianVarieties.AbelianSchemes.IsogenyRelation
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField
@@ -88,7 +87,6 @@ end IwahoriModel.SG
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField
@@ -135,7 +133,6 @@ end IwahoriModel.ModuliPoints.BasicOpenSectionEquality
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField

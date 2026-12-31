@@ -6,8 +6,6 @@ import Mathlib.RingTheory.MvPolynomial.Symmetric.FundamentalTheorem
 import Mathlib.RingTheory.Polynomial.Vieta
 import Mathlib.Algebra.Polynomial.Degree.Support
 import Mathlib.Tactic.LinearCombination
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryVanishing.DeterminantValuationKernel
 open IsLocalRing Matrix
@@ -182,10 +180,6 @@ theorem prod_cmp (h : VAx v l) {S S' : Type} [Fintype S] [Fintype S'] (τ : S �
   exact (Finset.sum_eq_sum_iff_of_le hle).1 heq s (Finset.mem_univ s)
 end UnitaryVanishing.DeterminantValuationKernel
 end
-end
-section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryVanishing
 namespace PrimePowerTorsionCount
@@ -257,9 +251,6 @@ theorem cnt_le {P : AddSubgroup G} {Q : AddSubgroup H} {p : ℕ} (hdP : ∀ x �
 end PrimePowerTorsionCount
 end UnitaryVanishing
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryVanishing.SquareZeroUniversalAlgebra
 open TrivSqZeroExt
@@ -436,8 +427,6 @@ theorem sig_kill (I : Ideal (TrivSqZeroExt κ M)) (hI : ∀ a ∈ I, a.fst = 0 �
 end psi
 end UnitaryVanishing.SquareZeroUniversalAlgebra
 end
-end
-section
 noncomputable section
 namespace UnitaryVanishing.DerivationVanishingRank
 open IsLocalRing
@@ -505,7 +494,6 @@ theorem pow_rank {κ B : Type} [Field κ] [CommRing B] [Algebra κ B] [IsLocalRi
   rw [LinearMap.mem_ker, LinearMap.pow_mulLeft, LinearMap.mulLeft_apply, mul_one] at h2
   exact h2
 end UnitaryVanishing.DerivationVanishingRank
-end
 end
 section
 open Polynomial Finset

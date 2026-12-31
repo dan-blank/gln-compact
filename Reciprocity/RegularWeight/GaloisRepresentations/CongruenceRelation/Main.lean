@@ -16,7 +16,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori.HeckePolynomialOverP
 theorem over_p {k : Fld} [NumberField k] {p : ℕ} {w : Pl k} (v : UnitarySimilitudeShimura.Over k w) (hw : w ∈ ovP k p) : (p : Zb) ∈ v.P := by
@@ -114,7 +113,6 @@ theorem esD_of (hG : WeakGaloisRepresentationsOfCuspForms) (hD : DOf) (hE : EsW)
 end EichlerShimuraIwahori
 end
 end
-section
 namespace EichlerShimuraIwahori
 open UnitaryTraceFormula
 theorem congruenceAuxiliary_holds : FsX := fSX localInputs hL0 localTraceProperties_holds gPK cAR
@@ -140,4 +138,3 @@ theorem wdW : WdW := CongruenceRelationAssembly.wdW Crystallinity.spec cuspGaloi
 theorem detW : CrystallineFrobeniusDeterminant := CongruenceRelationAssembly.detW Crystallinity.spec
 theorem esD : EsD := CongruenceRelationAssembly.esD Crystallinity.spec cuspGaloisCongruence_holds FramedDeformation.CrystallineBox.crystallineAnyWeight₂
 end EichlerShimuraIwahori
-end

@@ -6,7 +6,6 @@ import Functoriality.SmallRank.AbelianVarieties.AbelianSchemes.WeilPairingCalcul
 import Reciprocity.RegularWeight.ModuliSpaces.PELModuli.AdmissibleClopen
 import Reciprocity.RegularWeight.ModuliSpaces.PELModuli.RelationCalculus
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 set_option backward.isDefEq.respectTransparency.types false
@@ -80,7 +79,6 @@ end IwahoriModel.SG
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 set_option backward.isDefEq.respectTransparency.types false
@@ -196,7 +194,6 @@ end IwahoriModel.SG
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 set_option backward.isDefEq.respectTransparency.types false
@@ -327,7 +324,6 @@ end IwahoriModel.SG
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 set_option backward.isDefEq.respectTransparency.types false

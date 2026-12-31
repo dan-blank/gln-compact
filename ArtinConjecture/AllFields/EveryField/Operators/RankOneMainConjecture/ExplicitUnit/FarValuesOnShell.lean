@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EveryField.Operators.RankOneMainConjecture.Expl
 import ArtinConjecture.AllFields.EveryField.Operators.EulerCycles.TranslationTwist
 import ArtinConjecture.SolubleLayers.LinearMethod.Characters.PluckerLinearForm
 import ArtinConjecture.AllFields.Complexes.ZetaOperator.RankOneMeasure.Defs
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical PowerSeries
 open Matrix Filter Topology Function IsLocalRing

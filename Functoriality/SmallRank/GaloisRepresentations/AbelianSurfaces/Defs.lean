@@ -812,7 +812,6 @@ end
 section
 open CharactersWithLocalConditions AutomorphyLiftingStatement Polynomial NumberField
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace AbelianSurfaceModularity
 namespace ModularSumsAndInduction

@@ -14,7 +14,6 @@ import Functoriality.SmallRank.HeckeAlgebras.UnitarySimilitude.MassTransportAdjo
 section
 open scoped NumberField TensorProduct Matrix Classical ComplexOrder
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura.Tw
 variable {k : Fld} [NumberField k] [IsCMField k] {B : Type} [DivisionRing B] [Algebra k B] [StarRing B]
@@ -79,7 +78,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix Classical ComplexOrder
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura.Tw
 variable {k : Fld} [NumberField k] [IsCMField k] {B : Type} [DivisionRing B] [Algebra k B] [StarRing B]
@@ -163,7 +161,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix Classical ComplexOrder ComplexConjugate
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Polynomial Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura.Tw
 variable {k : Fld} [NumberField k] [IsCMField k] {B : Type} [DivisionRing B] [Algebra k B] [StarRing B]
@@ -225,7 +222,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix Classical ComplexOrder ComplexConjugate
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Polynomial Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura.Tw
 variable {k : Fld} [NumberField k] [IsCMField k] {B : Type} [DivisionRing B] [Algebra k B] [StarRing B]
@@ -271,7 +267,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix Classical ComplexOrder ComplexConjugate
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Polynomial Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura.Tw
 variable {k : Fld} [NumberField k] [IsCMField k] {B : Type} [DivisionRing B] [Algebra k B] [StarRing B]
@@ -329,7 +324,6 @@ end
 section
 open scoped NumberField TensorProduct Classical
 open IsDedekindDomain NumberField AutomorphyLiftingStatement DefiniteUnitaryGroup WeilDeligneTheory.F WeilDeligneTheory.A Filter WithZero
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura.Tw
 variable {E K : Type} [Field E] [NumberField E] [IsCMField E] [Field K] [NumberField K] [IsCMField K]
@@ -378,7 +372,6 @@ end
 section
 open scoped Matrix ComplexOrder
 open Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura.Tw
 variable {N : ℕ}
@@ -441,7 +434,6 @@ end
 section
 open scoped Matrix ComplexOrder
 open Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura.Tw
 variable {N : ℕ}
@@ -506,7 +498,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix Classical ComplexOrder ComplexConjugate
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Polynomial Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura.Tw
 variable {k : Fld} [NumberField k] [IsCMField k] {B : Type} [DivisionRing B] [Algebra k B] [StarRing B]
@@ -570,7 +561,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix Classical ComplexOrder ComplexConjugate
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Polynomial Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura.Tw
 variable {k : Fld} [NumberField k] [IsCMField k] {B : Type} [DivisionRing B] [Algebra k B] [StarRing B]
@@ -648,7 +638,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix Classical ComplexOrder ComplexConjugate
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Polynomial Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura.Tw
 
@@ -702,7 +691,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix Classical ComplexOrder ComplexConjugate
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Polynomial Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura.Tw
 variable {k : Fld} [NumberField k] [IsCMField k] {B : Type} [DivisionRing B] [Algebra k B] [StarRing B]
@@ -765,7 +753,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix Classical ComplexOrder ComplexConjugate
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Polynomial Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura.Tw
 variable {k : Fld} [NumberField k] [IsCMField k] {B : Type} [DivisionRing B] [Algebra k B] [StarRing B]
@@ -873,7 +860,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix Classical ComplexOrder ComplexConjugate
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Polynomial Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura.Tw
 variable {k : Fld} [NumberField k] [IsCMField k] {B : Type} [DivisionRing B] [Algebra k B] [StarRing B]
@@ -945,7 +931,6 @@ end
 section
 open scoped NumberField TensorProduct Classical
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura.Tw
 variable {k : Fld} [NumberField k] [IsCMField k]
@@ -982,7 +967,6 @@ end
 section
 open scoped NumberField TensorProduct Classical
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura.Tw
 variable {k : Fld} [NumberField k] [IsCMField k]
@@ -1030,7 +1014,6 @@ end
 section
 open scoped NumberField TensorProduct Classical
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura.Tw
 variable {k : Fld} [NumberField k] [IsCMField k]
@@ -1115,7 +1098,6 @@ end
 section
 open scoped NumberField TensorProduct Classical
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura.Tw
 variable {k : Fld} [NumberField k] [IsCMField k]
@@ -1182,7 +1164,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix Classical ComplexOrder
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Polynomial Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura.Tw
 variable {k : Fld} [NumberField k] [IsCMField k] {B : Type} [DivisionRing B] [Algebra k B] [StarRing B]
@@ -1221,7 +1202,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix Classical ComplexOrder
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Polynomial Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura.Tw
 variable {k : Fld} [NumberField k] [IsCMField k] {B : Type} [DivisionRing B] [Algebra k B] [StarRing B]
@@ -1282,7 +1262,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix Classical ComplexOrder
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Polynomial Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura.Tw
 variable {k : Fld} [NumberField k] [IsCMField k] {B : Type} [DivisionRing B] [Algebra k B] [StarRing B]
@@ -1356,10 +1335,8 @@ theorem kerOne_of_landherr (hL : UnitaryBaseChange.LandherrDivisionAlgebra) : La
 end UnitarySimilitudeShimura.OrdinaryPointsDefiniteGroup
 end
 end
-section
 namespace UnitarySimilitudeShimura
 theorem ordinaryFixedPointsDefiniteComparison_holds : OrdinaryFixedPointsDefiniteComparison := OrdinaryPointsDefiniteGroup.stB2' stSoft OrdinaryPointsDefiniteGroup.tw OrdinaryPointsDefiniteGroup.eig OrdinaryPointsDefiniteGroup.root (OrdinaryPointsDefiniteGroup.kerOne_of_landherr UnitaryBaseChange.landB) (OrdinaryPointsDefiniteGroup.loc stSoft) OrdinaryPointsDefiniteGroup.trCnt
 theorem galoisRepWeightZeroUnitary_of_parahoricToSpherical (cn : ParahoricToSphericalLevelPos) (ex : ExtensionToSimilitudeGroup) (hc : HasCoh) (hs : ShVar) : GaloisRepWeightZeroUnitary :=
   galoisRepWeightZeroUnitary_of_shimuraVariety stSoft crystallineSemisimplificationTwist_holds stA (stD stSoft stC (stB1 stSoft) ordinaryFixedPointsDefiniteComparison_holds cn crystallineSemisimplificationTwist_holds) hc hs ex eHk (eEig stSoft) eSph eDual
 end UnitarySimilitudeShimura
-end

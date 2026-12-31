@@ -2,7 +2,6 @@ import Results.Clauses.PadicHodgeTheory.PeriodRingComparison.NumberFieldStatemen
 import Results.Clauses.PadicHodgeTheory.PeriodRingComparison.Statement
 import Results.Clauses.PadicHodgeTheory.PeriodRings.AdmissibilityInvariants
 
-set_option autoImplicit false
 
 noncomputable section
 

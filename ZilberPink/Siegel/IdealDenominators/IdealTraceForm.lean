@@ -1,6 +1,5 @@
 import ZilberPink.Siegel.IdealDenominators.IntegralEigenvalues
 
-set_option autoImplicit false
 noncomputable section
 namespace SiegelZilberPink.IntegralMatrixEigenvalues
 open Matrix

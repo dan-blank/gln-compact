@@ -4,7 +4,6 @@ import Reciprocity.RegularWeight.PadicHodgeTheory.RefinedPoints.TorsionLimits
 import Reciprocity.RegularWeight.Families.WeightChange.FramedBlocks
 noncomputable section
 open scoped TensorProduct Matrix
-set_option linter.unusedSectionVars false
 open PadicHodge PadicHodge.Z PadicHodge.G PadicHodge.W BreuilKisin BreuilKisin.GaloisInvariantsOfPeriods PeriodModulesAndTowers PeriodModulesAndTowers.PeriodRingRegularity EichlerShimuraIwahori.LinearFormsTensorSeparate EichlerShimuraIwahori.FrobeniusIterateFixedPoints EichlerShimuraIwahori.CrystallineFrobeniusSpan EichlerShimuraIwahori.FrobeniusBmaxToBcris
 namespace ArtinAllFieldsProofs.CrystallinePeriodCharacters
 variable {p : ℕ} [Fact p.Prime]

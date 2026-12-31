@@ -22,8 +22,6 @@ import Functoriality.Statements.AutomorphicForms.IsobaricSums.Admissibility
 section
 open MeasureTheory
 open scoped Classical ComplexConjugate
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicRepComparison.V.CompactGroupComplements
 open SymplecticTransfer (rt)
@@ -173,8 +171,6 @@ end
 section
 open NumberField
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicRepComparison.V.CompactGroupComplements
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk
@@ -302,8 +298,6 @@ end
 section
 open NumberField
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicRepComparison.V.CompactGroupComplements
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk
@@ -388,15 +382,10 @@ theorem adm_all (hC : LanglandsConverseStatement) (hA : AdmA) (hI : InducedModul
 end AutomorphicRepComparison.V.CompactGroupComplements
 end
 end
-section
-set_option linter.unusedVariables false
 namespace AutomorphicRepComparison.V
 theorem admissibility_holds : AdmA := fun hI K _ _ r m π hm V₀ V₁ W V h1 hf h2 hF i1 i2 => CompactGroupComplements.adm_of hI hm π h1 hf h2 i2
 theorem admissibility_auxiliary_statement_holds : Trs := fun hC => ⟨CompactGroupComplements.conv_of hC, fun hA hI => CompactGroupComplements.adm_all hC hA hI⟩
 end AutomorphicRepComparison.V
-end
-section
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicRepComparison.V.SubquotientReduction
 open Submodule AutomorphicRepComparison.ScalarSubquotient
@@ -521,9 +510,6 @@ theorem sup_all {ι : Type} (T : ι → M →ₗ[ℂ] M) (I : IsIrreducibleSubqu
   exact ⟨s, W', V', reduces_trans (reduces_of_isSubquotientReduction R) r, e.trans (map_mono R.2.1)⟩
 end AutomorphicRepComparison.V.SubquotientReduction
 end
-end
-section
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicRepComparison.V.SubquotientReduction
 open Submodule AutomorphicRepComparison.ScalarSubquotient
@@ -607,9 +593,6 @@ theorem fin_chain (C : Comm O Z) (L : Line O B) (P : Pres Z B) (lf : ActsLocally
       rw [he ψ h', sub_self]
 end AutomorphicRepComparison.V.SubquotientReduction
 end
-end
-section
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicRepComparison.V.SubquotientReduction
 open Submodule AutomorphicRepComparison.ScalarSubquotient
@@ -665,8 +648,6 @@ theorem alg : Alg := by
     fun Z B C L P lf l => cen_step C I L P lf l, fun ι T L c h => sup_all T I L c h⟩
 end AutomorphicRepComparison.V
 end
-end
-section
 namespace AutomorphicRepComparison
 theorem V.convI : V.LanglandsConverseStatement := V.conv V.alg (V.desc V.alg V.avs V.ctA V.ctB V.ctC) V.zm V.slF V.slV
   (V.cen2 V.alg V.slF (V.leviCentre_finite V.zm V.slF)) (V.hc V.zy V.uniB) V.prj V.tensorOperatorExistence_holds V.frob
@@ -674,4 +655,3 @@ theorem langlandsConv : AutomorphicRepresentation.LanglandsConv := (V.admissibil
 theorem admissibility (h : InducedModuleAdmissible) : AutomorphicRepresentation.Admissibility := (V.admissibility_auxiliary_statement_holds V.convI).2 V.admissibility_holds h
 theorem admissible : AutomorphicRepresentation.Admissibility := admissibility IsobaricSumTheory.inducedModule_admissible
 end AutomorphicRepComparison
-end

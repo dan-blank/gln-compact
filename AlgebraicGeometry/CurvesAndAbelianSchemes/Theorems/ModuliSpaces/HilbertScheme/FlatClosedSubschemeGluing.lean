@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_IdealSheafData_exists_forall_comap_iota_eq_of_iSup_eq_top
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite
 
@@ -438,16 +436,11 @@ theorem _root_.AlgebraicGeometry.Scheme.IdealSheafData.exists_forall_comap_iota_
   ⟨IdealSheafGluing.glue 𝒰 I h𝒰 hI, IdealSheafGluing.comap_glue_ι 𝒰 I h𝒰 hI⟩
 end S_AlgebraicGeometry_Scheme_IdealSheafData_exists_forall_comap_iota_eq_of_iSup_eq_top
 end FermatProofs
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_exists_forall_affineOpens_closedSubscheme_ker_comap_eq_of_forall_spec_point
 
-set_option autoImplicit false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 universe u
 
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 namespace AffineClosedSubschemeKernel
 
@@ -793,11 +786,8 @@ theorem _root_.AlgebraicGeometry.exists_forall_affineOpens_closedSubscheme_ker_c
     have := hfp V; infer_instance
 end S_AlgebraicGeometry_exists_forall_affineOpens_closedSubscheme_ker_comap_eq_of_forall_spec_point
 end FermatProofs
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_IdealSheafData_flat_and_locallyOfFinitePresentation_subschemeInclusion_comp_of_forall_affineOpens_comap_eq_ker
 
-set_option autoImplicit false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 universe u
 
@@ -902,16 +892,11 @@ theorem solution
     of_forall_affineOpens (P := @LocallyOfFinitePresentation) I₀ (pullback.snd f πH) ZV jV hjcl hjfp hI₀⟩
 end S_AlgebraicGeometry_IdealSheafData_flat_and_locallyOfFinitePresentation_subschemeInclusion_comp_of_forall_affineOpens_comap_eq_ker
 end FermatProofs
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_IdealSheafData_comap_pullbackMap_eq_ker_of_forall_affineOpens_comap_eq_ker_of_forall_spec_point
 
-set_option autoImplicit false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 universe u
 
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 namespace UScSol
 
@@ -1168,11 +1153,8 @@ theorem solution
     exact hker₁.symm
 end S_AlgebraicGeometry_IdealSheafData_comap_pullbackMap_eq_ker_of_forall_affineOpens_comap_eq_ker_of_forall_spec_point
 end FermatProofs
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_exists_closedSubscheme_pullback_flat_of_idealSheafData_comap_ker_eq
 
-set_option autoImplicit false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 universe u
 
@@ -1286,11 +1268,8 @@ theorem _root_.AlgebraicGeometry.exists_closedSubscheme_pullback_flat_of_idealSh
   exact sq.flip.paste_vert sqB
 end S_AlgebraicGeometry_exists_closedSubscheme_pullback_flat_of_idealSheafData_comap_ker_eq
 end FermatProofs
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_exists_closedSubscheme_pullback_flat_forall_isPullback_of_forall_spec_point
 
-set_option autoImplicit false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 universe u
 
@@ -1346,4 +1325,3 @@ theorem _root_.AlgebraicGeometry.exists_closedSubscheme_pullback_flat_forall_isP
   exact AlgebraicGeometry.exists_closedSubscheme_pullback_flat_of_idealSheafData_comap_ker_eq S f πH pt hnat hsurj hinj ZV ιV hclV hflV hfpV jV htaut hjcl hjV hjfl hjfp hcompat I₀ hI₀
 end S_AlgebraicGeometry_exists_closedSubscheme_pullback_flat_forall_isPullback_of_forall_spec_point
 end FermatProofs
-end

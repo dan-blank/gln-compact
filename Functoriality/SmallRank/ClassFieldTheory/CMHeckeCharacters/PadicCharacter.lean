@@ -2,8 +2,6 @@ import Functoriality.SmallRank.GaloisRepresentations.AttachedRepresentations.Hec
 open scoped Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing NumberField Polynomial
 open AutomorphicRepresentationsGL (Cusp Hecke IsGaloisCharacterOfHecke)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.CMHeckeCharacter
 variable {l : ℕ} [Fact l.Prime] {K : Fld} [NumberField K]

@@ -3,7 +3,6 @@ import Reciprocity.AllWeights.Schemes.Bertini.CoordinateCharts
 import Reciprocity.AllWeights.Schemes.Bertini.SegreEmbedding
 import Reciprocity.AllWeights.Schemes.IntegralModels.ProjectiveSpaceSmooth
 
-set_option autoImplicit false
 
 noncomputable section
 

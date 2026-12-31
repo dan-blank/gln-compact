@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Hecke.DiscCharts
 import AnabelianGeometry.TeichmullerForms.Hecke.WeaklySpecial
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Hecke

@@ -2,8 +2,6 @@ import ArtinConjecture.GaloisFields.TraceFormula.SizedCancellation.SliceReading
 import ArtinConjecture.GaloisFields.TraceFormula.SizedCancellation.Kernels
 import ArtinConjecture.GaloisFields.TraceFormula.LocalCancellation.OneSliceClass
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open NumberField MeasureTheory Topology
 open scoped Classical
 noncomputable section

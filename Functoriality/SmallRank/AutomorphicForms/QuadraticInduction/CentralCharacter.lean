@@ -9,7 +9,6 @@ import Functoriality.SmallRank.AutomorphicForms.QuadraticInduction.QuadraticChar
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace TotallyRealFunctoriality.InductionCentralCharacter
@@ -132,7 +131,6 @@ end
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace TotallyRealFunctoriality.InductionCentralCharacter
@@ -221,7 +219,6 @@ theorem chi_iE_eq_chC_sum {n : ℕ} (π : Cusp L (Fin n)) {ω : Hecke L} (h : π
     rw [sg, if_neg ne, r, chi_iE_cnj_eq_co_uC, ex_co π h w A hA, unitsConj_val, Loc.chC_conj _ _ y.ne_zero]
     simp
 end gen
-section arith
 theorem complexChar_ofReal (L : ℤ) (Z : ℂ) (y : ℝˣ) : chC L Z ((y : ℝ) : ℂ) =
     ((SignType.sign (y : ℝ) : ℝ) : ℂ) ^ L * (|(y : ℝ)| : ℝ) ^ (2 * Z) := by
   have h : ((y : ℝ) : ℂ) / ‖((y : ℝ) : ℂ)‖ = ((SignType.sign (y : ℝ) : ℝ) : ℂ) := by
@@ -259,14 +256,12 @@ theorem par_sum {r : ℕ} (l : Fin r → ℤ) : Even (((∑ i, ((l i).natAbs + 1
   · rw [← e]; simp
   · refine ⟨((l i).natAbs : ℤ), ?_⟩
     nth_rw 2 [e]; ring
-end arith
 end TotallyRealFunctoriality.InductionCentralCharacter
 end
 end
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace TotallyRealFunctoriality.InductionCentralCharacter
@@ -351,7 +346,6 @@ end
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace TotallyRealFunctoriality.InductionCentralCharacter

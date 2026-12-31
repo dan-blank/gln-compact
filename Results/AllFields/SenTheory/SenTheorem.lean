@@ -6,7 +6,6 @@ import Reciprocity.FontaineMazur.Automorphy.CMFields.InfinitePlaces.Comparison
 import Reciprocity.FontaineMazur.Comparison.DeRham.PeriodRing
 import Results.Clauses.PadicHodgeTheory.PeriodRings.Main
 
-set_option autoImplicit false
 
 open Matrix Filter Topology PadicHodge Kronecker
 

@@ -4,7 +4,6 @@ import ArtinConjecture.GaloisFields.Families.HidaUniqueness.AgreementAtLevel
 import ArtinConjecture.GaloisFields.Families.GoodLocus.FiniteOrderCharacters
 set_option autoImplicit false
 set_option maxHeartbeats 800000
-set_option linter.style.haveILetI false
 open Filter Topology Polynomial
 open scoped Classical
 noncomputable section

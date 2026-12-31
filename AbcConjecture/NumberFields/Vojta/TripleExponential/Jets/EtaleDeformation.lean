@@ -10,7 +10,6 @@ open AbcNumberFields.SharpDiscriminant.Core (Eqn)
 
 variable {p : ℕ} {m : ℕ}
 
-section Above
 
 private lemma above_zero {ι S : Type} [CommRing S] (w : ℕ) :
     Above p m w (0 : O S fun _ : ι => m + 1) := by
@@ -127,7 +126,6 @@ private lemma above_eval₂ {κ₁ ι S A : Type} [CommRing S] [CommRing A]
   simp only [mul_add, Finset.sum_add_distrib]
   omega
 
-end Above
 
 section Witt
 variable [Fact p.Prime]

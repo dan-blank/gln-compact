@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFields.EveryField.Analysis.IwahoriHecke.Action
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.EF.An.Bern
 open ArtinSoluble ArtinSoluble.L IwahoriModuleEnd
 variable {p N q : ℕ} [Fact p.Prime] {K : PField p} [FiniteDimensional ℚ_[p] K] {x y k : GL (Fin N) K}

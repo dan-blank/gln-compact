@@ -4,7 +4,6 @@ import Functoriality.SmallRank.GaloisRepresentations.FontaineMazurCompatibleSyst
 section
 open CharactersWithLocalConditions LocalLiftingRing IsLocalRing
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 namespace EnlargedCoefficientRing
@@ -186,7 +185,6 @@ end
 section
 open CharactersWithLocalConditions LocalLiftingRing IsLocalRing
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 namespace EnlargedCoefficientRing
@@ -322,8 +320,6 @@ end EnlargedCoefficientRing
 end ArithmeticGroupCohomology
 end
 end
-section
 namespace ArithmeticGroupCohomology
 theorem lamEx : LamEx := fun _ _ _ _ q N _ h fd' hm => ⟨EnlargedCoefficientRing.coefOf h q N hm, EnlargedCoefficientRing.coefOf_ok h fd' q N hm⟩
 end ArithmeticGroupCohomology
-end

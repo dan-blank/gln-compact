@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.Families.EtaleSmoothness.PowersAreNorms
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 open NumberField IsDedekindDomain
 noncomputable section
 namespace ArtinGaloisProofs.rk_l2

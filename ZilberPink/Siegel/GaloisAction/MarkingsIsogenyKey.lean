@@ -1,5 +1,4 @@
 import ZilberPink.Siegel.GaloisAction.ThetaDatum
-set_option autoImplicit false
 
 noncomputable section
 namespace SiegelZilberPink.ThetaGaloisAction

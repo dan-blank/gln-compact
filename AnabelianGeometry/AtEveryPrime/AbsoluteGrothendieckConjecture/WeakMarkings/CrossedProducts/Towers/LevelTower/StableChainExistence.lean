@@ -3,7 +3,6 @@ import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.WeakMarking
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.LevelTower.StableChainInduction
 
 
-section
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.LevelTower.ScAtEveryPrime
 open AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Sc
@@ -51,9 +50,7 @@ end
 
 end AbsoluteGrothendieck.WeakMarkings.U.LevelTower.ScAtEveryPrime
 
-end
 
-section
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.LevelTower.ScAtEveryPrime
 open AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Sc
@@ -225,9 +222,7 @@ end
 
 end AbsoluteGrothendieck.WeakMarkings.U.LevelTower.ScAtEveryPrime
 
-end
 
-section
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.LevelTower.ScAtEveryPrime
 open AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Sc
@@ -286,9 +281,7 @@ end
 
 end AbsoluteGrothendieck.WeakMarkings.U.LevelTower.ScAtEveryPrime
 
-end
 
-section
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.LevelTower.ScAtEveryPrime
 open AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Sc
@@ -361,9 +354,7 @@ end
 
 end AbsoluteGrothendieck.WeakMarkings.U.LevelTower.ScAtEveryPrime
 
-end
 
-section
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.LevelTower.ScAtEveryPrime
 open AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Sc
@@ -414,4 +405,3 @@ end
 
 end AbsoluteGrothendieck.WeakMarkings.U.LevelTower.ScAtEveryPrime
 
-end

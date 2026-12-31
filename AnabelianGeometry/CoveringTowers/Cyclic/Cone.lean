@@ -4,7 +4,6 @@ import AnabelianGeometry.CoveringTowers.Cyclic.Heights
 import AnabelianGeometry.CoveringTowers.Cyclic.MinimalModel
 import AnabelianGeometry.CoveringTowers.Cyclic.Order
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower.Cyclic
 

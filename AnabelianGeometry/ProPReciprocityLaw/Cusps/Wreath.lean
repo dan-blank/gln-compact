@@ -1,6 +1,5 @@
 import AnabelianGeometry.ProPReciprocityLaw.Cusps.Presentation
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Cusps.Wreath
 open Function Subgroup RegularWreathProduct

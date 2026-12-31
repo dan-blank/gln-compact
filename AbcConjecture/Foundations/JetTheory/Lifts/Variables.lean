@@ -57,7 +57,6 @@ theorem funOf_coordinateRestriction₃ (h : 2 ≤ q) (h' : 2 ≤ q') : FunOf (pa
     · obtain rfl := Finset.mem_singleton.1 hn
       exact (Vars.letter h' _).injective (congrArg Prod.snd e)
 end Box
-set_option linter.unusedVariables false in
 theorem exists_box {q q' : ℕ} (h : 2 ≤ q) (h' : 2 ≤ q') {lX lY : ℕ} (ne : nm q lX ≠ nm q' lY) :
     ∃ B : Box q q', B.lX = lX ∧ B.lY = lY :=
   have : NeZero q := ⟨by omega⟩
@@ -129,7 +128,6 @@ private theorem loc_sized (z : ℝ) (l : ℕ) : Loc (sized z l) :=
   Loc.comp ⟨_, dependsOn_coord _ l⟩ fun x : ZMod (2 * ⌊Real.exp z⌋₊ + 1) => (x.val : ℤ) - ⌊Real.exp z⌋₊
 theorem hasSize_sized {J z : ℝ} (hJ : 0 ≤ J) (hz : 0 ≤ z) (l : ℕ) : HasSize J z (sized z l) :=
   hasSize_iff.2 ⟨loc_sized z l, fun A => by rw [prob_sized_mem hz, sub_self, abs_zero]; positivity⟩
-set_option linter.unusedVariables false in
 theorem sized_le {z : ℝ} (hz : 0 ≤ z) (l : ℕ) (ω : NameSampleSpace) : |(sized z l ω : ℝ)| ≤ Real.exp z := by
   have hlt := ZMod.val_lt (coord (2 * ⌊Real.exp z⌋₊ + 1) l ω)
   have hb : |sized z l ω| ≤ ⌊Real.exp z⌋₊ := by

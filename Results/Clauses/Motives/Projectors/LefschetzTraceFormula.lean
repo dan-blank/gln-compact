@@ -2,7 +2,6 @@ import Results.Clauses.Motives.Projectors.Steps
 import Reciprocity.AllWeights.EtaleCohomology.DelignePurity.TraceDuality
 import Reciprocity.AllWeights.EtaleCohomology.DelignePurity.GoodReduction
 
-set_option autoImplicit false
 
 noncomputable section
 

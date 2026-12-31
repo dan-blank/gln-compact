@@ -7,7 +7,6 @@ import ArtinConjecture.AllFields.EveryField.PatchedComplexes.BaseChange
 import ArtinConjecture.AllFieldsProofs.EveryField.DiscFibreChangeOfRings.SurjectiveBaseChange
 import ArtinConjecture.AllFieldsProofs.EveryField.DiscFibreChangeOfRings.Augmentation
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical TensorProduct
 namespace ArtinAllFieldsProofs.DiscComplexOperators

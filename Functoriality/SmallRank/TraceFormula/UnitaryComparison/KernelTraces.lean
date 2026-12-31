@@ -4,7 +4,6 @@ import Functoriality.SmallRank.RepresentationTheory.UnitaryRepresentations.Hilbe
 section
 open MeasureTheory Filter Topology
 open scoped InnerProductSpace
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceComparison.Tr
 variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E]
@@ -80,8 +79,6 @@ end
 section
 open MeasureTheory Filter Topology Pointwise
 open scoped ENNReal InnerProductSpace ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceComparison.Tr
 open SymplecticTransfer EisensteinContinuation.N LocalHarmonicAnalysis
@@ -186,8 +183,6 @@ end
 section
 open MeasureTheory Filter Topology Pointwise
 open scoped ENNReal InnerProductSpace ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceComparison.Tr
 open SymplecticTransfer EisensteinContinuation.N LocalHarmonicAnalysis

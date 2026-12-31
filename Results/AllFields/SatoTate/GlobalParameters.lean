@@ -1,6 +1,5 @@
 import Results.AllFields.SatoTate.Reduction
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter

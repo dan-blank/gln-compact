@@ -8,7 +8,6 @@ open Grand.Limit Stage Finset Filter Topology
 
 variable {P ι : Type} [Divisors P] {d : ℕ} [NeZero d] {X : Summit.Model P d} {H : (convex P).Convex} {F : Frame ι X H} {W : Stage F} {𝒟 : Family W} {Δ : Deform F} {g o : Point}
   {T A B : W.Part} {w : Weight} {C M l κ μ m e τ ρ δ : ℝ} {R q n : ℕ} {f : ℚ≥0}
-set_option linter.unusedSectionVars false
 
 structure Poised (Δ : Deform F) (𝒟 : Family W) (w : Weight) (κ : ℝ) (g : Point) (q : ℕ) (A B : W.Part) (m e : ℝ) : Prop where
   sum : Taut Δ 𝒟 (w.both κ) g A B e

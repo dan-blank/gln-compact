@@ -5,7 +5,6 @@ import AbcConjecture.Foundations.WittJets.ExactJets.Submodules.BoxModules
 @[expose] public section
 open Filter
 open scoped BigOperators
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AbcFoundations.WittJets
 open JetTheory
@@ -174,7 +173,6 @@ theorem isUnimodularVector_iff_reduceVecModP_ne_zero {a : AA p m} : IsUnimodular
 theorem isUnimodularVector_frameVector (g : FinitaryGLZModPow p m) (l : ℕ) : IsUnimodularVector (JetTheory.fr g l) :=
   isUnimodularVector_iff_reduceVecModP_ne_zero.2 (reduceVecModP_fr_ne_zero g l)
 
-set_option linter.unusedVariables false in
 theorem mem_diag (hj : ∀ l, j l ≤ m + 1) {a : AA p m} : a ∈ diag g j ↔
     (∀ l : Fin d, (p : ZMod (p ^ (m + 1))) ^ (m + 1 - j l) ∣ g.1.symm a l) ∧ ∀ l, d ≤ l → g.1.symm a l = 0 := by
   rw [ModBox.diag_eq_box, ModBox.mem_box]

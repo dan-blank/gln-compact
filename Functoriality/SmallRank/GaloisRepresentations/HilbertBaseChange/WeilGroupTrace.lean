@@ -3,7 +3,6 @@ import Functoriality.SmallRank.GaloisRepresentations.HilbertBaseChange.Ultrametr
 section
 open NumberField IsDedekindDomain Polynomial
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation.A.Y
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory AutomorphicRepresentationsGL UnitarySimilitudeShimura.FromSplitPrimes
@@ -171,7 +170,6 @@ end
 section
 open NumberField IsDedekindDomain Polynomial
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation.A.Y
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory AutomorphicRepresentationsGL UnitarySimilitudeShimura.FromSplitPrimes HilbertGaloisRepresentation.A

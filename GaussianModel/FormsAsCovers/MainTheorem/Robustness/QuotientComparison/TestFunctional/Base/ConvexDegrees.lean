@@ -1,7 +1,6 @@
 import GaussianModel.FormsAsCovers.MainTheorem.Robustness.QuotientComparison.TestFunctional.Base.Pencil
 import GaussianModel.FormsAsCovers.MainTheorem.Products.SubspaceLattice.GeneratingScalars
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace FormsAsCovers.Summit.Robustness.Link.Wide
 open GaussianFoundations GaussianFoundations.Laurent QuaternionForms Grand Grand.Variety Grand.Limit Filter Topology Summit.Model Matrix Finset

@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.Complexes.ZetaOperator.PoleLemma.HyperplaneLatticeSpace
 import ArtinConjecture.AllFields.Complexes.ZetaOperator.PoleLemma.EquivariantBundle
 import ArtinConjecture.AllFields.IwahoriLevel.Completions
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 800000
 noncomputable section
 open scoped Classical

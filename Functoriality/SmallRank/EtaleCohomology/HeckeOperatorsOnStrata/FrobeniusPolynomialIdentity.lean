@@ -1117,7 +1117,6 @@ theorem cohomVanishingAlgClosedBase_all (l : ℕ) [Fact l.Prime] (hA : Localised
 end MiddleDegreeVanishing
 end
 end
-section
 noncomputable section
 namespace MiddleDegreeVanishing
 theorem l5c'_zmod (l : ℕ) [Fact l.Prime] : SuperspecialStepFiniteFibres (ZMod l) l :=
@@ -1128,10 +1127,8 @@ theorem cohomVanishingAlgClosedBase_main (l : ℕ) [Fact l.Prime] (hRe : Realise
   cohomVanishingAlgClosedBase_all l (localisedArrowFunctoriality_full _) (opFun _) hRe (genLink_holds finFib_holds hC) (l5c'_zmod l) eAlg
 end MiddleDegreeVanishing
 end
-end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
 open CategoryTheory Limits AlgebraicGeometry EtaleCohomologyTheory IsLocalRing TopologicalSpace
 open scoped IntermediateField.algebraAdjoinAdjoin
 noncomputable section
@@ -1285,7 +1282,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
 open CategoryTheory Limits AlgebraicGeometry EtaleCohomologyTheory IsLocalRing TopologicalSpace
 open MiddleDegreeVanishing.HeckeCorrespondence MiddleDegreeVanishing.HeckeCorrespondence.GroundPointFibreDim MiddleDegreeVanishing.FibreResidueFields
 noncomputable section
@@ -1578,7 +1574,6 @@ theorem latAll_holds (Λ : Type) [CommRing Λ] : LatAll Λ := by
 end MiddleDegreeVanishing
 end
 end
-section
 noncomputable section
 namespace MiddleDegreeVanishing
 theorem realiseS_zmod (l : ℕ) [Fact l.Prime] (hVO : OrdinaryNonOrdinaryFamilies.OrdinaryHeckeProductVanishing) : RealiseS (ZMod l) l :=
@@ -1590,8 +1585,6 @@ theorem cohomVanishingAlgClosedBase_main' (l : ℕ) [Fact l.Prime] (hVO : Ordina
   cohomVanishingAlgClosedBase_main l (realiseS_zmod l hVO) hC
 end MiddleDegreeVanishing
 end
-end
-section
 noncomputable section
 namespace MiddleDegreeVanishing
 theorem wtCC_zmod (l : ℕ) [Fact l.Prime] : CorrespondenceOperatorWeights (ZMod l) := wtCC_holds (ZMod l)
@@ -1599,5 +1592,4 @@ theorem cohomVanishingAlgClosedBase_of_vanO (l : ℕ) [Fact l.Prime] (hVO : Ordi
   cohomVanishingAlgClosedBase_main' l hVO (wtCC_zmod l)
 theorem cohomVanishingAlgClosedBase_final (l : ℕ) [Fact l.Prime] : CohomVanishingAlgClosedBase (ZMod l) l := cohomVanishingAlgClosedBase_of_vanO l UniformisedCompactification.HeckeTensorDecomposition.ordinaryVanishing_holds
 end MiddleDegreeVanishing
-end
 end

@@ -5,7 +5,6 @@ import ArtinConjecture.GaloisFields.Families.EigenspaceCount.StandardCoefficient
 import ArtinConjecture.GaloisFields.Families.GaloisAction.Orientation
 import ArtinConjecture.GaloisFields.Statements.CohomologyComparison.LocalSelections
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 800000
 open Matrix NumberField IsDedekindDomain Filter
 open scoped Classical TensorProduct

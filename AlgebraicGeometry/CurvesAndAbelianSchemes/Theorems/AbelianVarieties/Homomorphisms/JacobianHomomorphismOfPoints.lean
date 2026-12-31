@@ -1,10 +1,8 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CerednikDrinfeld.FakeEllipticModuli
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.RationalPoints.MorphismExtAlgebraicallyClosed
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.IntegralReduced.ReducedOfSmoothOverField
-section
 namespace FermatProofs.S_GoodReductionJacobian_AbelianSchemePropertyBundle_mapPt_mul_eq_mul_mapPt_of_forall_point
 
-set_option autoImplicit false
 
 open CategoryTheory AlgebraicGeometry NeronModelInfra GoodReductionJacobian CerednikDrinfeld.QM
 theorem solution
@@ -64,10 +62,8 @@ theorem solution
   rw [mapPt_coe, ← m1, ← m2, Category.assoc, key]
 end S_GoodReductionJacobian_AbelianSchemePropertyBundle_mapPt_mul_eq_mul_mapPt_of_forall_point
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 p2m_open "CategoryTheory AlgebraicGeometry~ext_of_forall_comp_eq_of_isAlgClosed NeronModelInfra GoodReductionJacobian CerednikDrinfeld.QM"
 

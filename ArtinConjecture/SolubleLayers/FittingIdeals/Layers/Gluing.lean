@@ -1,7 +1,6 @@
 import ArtinConjecture.SolubleLayers.FittingIdeals.Layers.Chart
 import ArtinConjecture.SolubleLayers.FittingIdeals.Cube.LinearAlgebra
 
-set_option linter.unusedSectionVars false
 
 namespace ArtinSoluble.R.Bundle
 

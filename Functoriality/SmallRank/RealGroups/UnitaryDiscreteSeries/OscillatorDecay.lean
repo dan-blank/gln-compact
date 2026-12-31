@@ -6,8 +6,6 @@ import Functoriality.SmallRank.RealGroups.UnitaryDiscreteSeries.CharacterInducti
 section
 open MeasureTheory Matrix
 open scoped Kronecker InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace UnitaryWhittaker.DualPairNonvanishing
 open SymplecticTransfer LocalHarmonicAnalysis LocalHarmonicAnalysis.Hs AutomorphicComparison
@@ -169,7 +167,6 @@ end
 section
 open MeasureTheory Matrix Topology Filter
 open scoped Kronecker InnerProductSpace ComplexOrder
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker.OscillatorCoefficientDecay
 open SymplecticTransfer LocalHarmonicAnalysis DualPairNonvanishing
@@ -307,7 +304,6 @@ end
 section
 open MeasureTheory Matrix Topology
 open scoped Kronecker InnerProductSpace
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker
 open SymplecticTransfer LocalHarmonicAnalysis OscillatorCoefficientDecay
@@ -365,9 +361,7 @@ theorem existsPairIntegralFunctional_of_dual (hD : StDual) : ExistsPairIntegralF
 end UnitaryWhittaker
 end
 end
-section
 namespace UnitaryWhittaker
 theorem existsGenericUnitaryRepLargeStep_of : StVol → OscillatorRepresentationExists → StDual → StStep → StTwist → DeterminacyOfMoments → ExistsGenericUnitaryRepLargeStepTwoConst :=
   fun _ hO hD hS hT hM => DualPairNonvanishing.existsGenericUnitaryRep_of_oscillatorRepresentation (existsPairIntegralFunctional_of_dual hD) hO hS hT hM
 end UnitaryWhittaker
-end

@@ -5,7 +5,6 @@ namespace GaussianFoundations.Laurent
 open Function
 variable {R R' R'' : Type} [OpField R] [OpField R'] [OpField R''] {G H K : Type} [CommGroup G] [TopologicalSpace G] [MeasurableSpace G] [CGroup G]
   [CommGroup H] [TopologicalSpace H] [MeasurableSpace H] [CGroup H] [Group K] [TopologicalSpace K] [MeasurableSpace K] [CGroup K]
-set_option linter.unusedSectionVars false
 
 variable (G) in
 def powHom (n : ℕ) : G →ₜ* G := ⟨powMonoidHom n, continuous_pow n⟩

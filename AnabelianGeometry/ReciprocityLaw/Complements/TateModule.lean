@@ -7,7 +7,6 @@ import AnabelianGeometry.ReciprocityLaw.Schemes.FieldOfCurve
 import AnabelianGeometry.ReciprocityLaw.Schemes.ModelIntegral
 import AnabelianGeometry.ReciprocityLaw.HodgeTateWeights.Embeddings
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Complements

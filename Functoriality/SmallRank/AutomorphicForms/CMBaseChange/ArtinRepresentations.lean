@@ -2,8 +2,6 @@ import Functoriality.SmallRank.AutomorphicForms.CMBaseChange.BrauerScalarProduct
 import Functoriality.SmallRank.AutomorphicForms.CMBaseChange.ExactnessStatement
 open NumberField Filter
 open scoped Classical Pointwise Kronecker
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace CMBaseChange

@@ -4,8 +4,6 @@ import Functoriality.SmallRank.RealGroups.ArchimedeanTemperedness.TateFactorOrde
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped Classical ENNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.I.IntegralRepresentationProducts
 variable {n m : ℕ}
@@ -79,8 +77,6 @@ end
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped Classical ENNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.I
 open IntegralRepresentationProducts ArchimedeanWhittakerTheory.GodementSections

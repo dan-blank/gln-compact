@@ -3,7 +3,6 @@ import ArtinConjecture.GaloisFields.LFunctions.BrauerInduction.TwistedMultiplici
 import ArtinConjecture.GaloisFields.GaloisRepresentations.OperationsPreservation.InfinitePlaces
 set_option autoImplicit false
 set_option maxHeartbeats 800000
-set_option linter.style.haveILetI false
 open NumberField IsDedekindDomain Filter
 open scoped Classical
 noncomputable section

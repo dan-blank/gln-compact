@@ -1,6 +1,5 @@
 import AnabelianGeometry.ProPReciprocityLaw.Comparison.Model.System
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Two.Model.Law

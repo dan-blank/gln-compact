@@ -2,7 +2,6 @@ import Functoriality.SmallRank.Statements.BaseChangeAndInduction.Global
 import Functoriality.SmallRank.LFunctions.GammaFactors.ClassScalarProduct
 open NumberField IsDedekindDomain Filter Matrix
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace BaseChangeAndInduction
 open AutomorphicRepresentationsGL WeilDeligneTheory CharactersWithLocalConditions AutomorphicTensorProduct

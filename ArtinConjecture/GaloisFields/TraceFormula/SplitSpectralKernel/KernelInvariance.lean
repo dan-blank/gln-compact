@@ -1,7 +1,5 @@
 import ArtinConjecture.GaloisFields.TraceFormula.SplitSpectralKernel.LevelIdentity
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open NumberField MeasureTheory Topology Filter
 open scoped Classical
 noncomputable section

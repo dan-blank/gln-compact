@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.Repartitions
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.GenusIsomorphismInvariance
 
-set_option autoImplicit false
 set_option maxHeartbeats 9600000
 
 namespace AlgebraicCurve
@@ -217,7 +215,6 @@ theorem solution
   exact (Submodule.Quotient.equiv _ _ eRep hmap).finrank_eq
 end GenusIsomorphismInvariance
 end FermatProofs
-end
 section
 
 open AlgebraicCurve

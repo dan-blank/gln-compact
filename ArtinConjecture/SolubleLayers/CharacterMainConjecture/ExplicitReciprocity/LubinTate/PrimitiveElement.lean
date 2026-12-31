@@ -5,7 +5,6 @@ import Functoriality.SmallRank.PadicHodgeTheory.PeriodRings.AinfWithCoefficients
 open PadicHodge Filter Topology
 open scoped TensorProduct
 namespace ArtinSoluble.C.Rec.Leg
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [hp : Fact p.Prime] {K E : PadicCoeffField p} [FiniteDimensional ℚ_[p] K] [FiniteDimensional ℚ_[p] E]
   {𝒢 X : Type} [CommGroup 𝒢] [TopologicalSpace 𝒢] [IsFiniteZpModule p 𝒢] {U : Unif p K} {L : Cover p K (Fin 1)} {D : Disc p (Fin 1) X} {g s : Γ p}
 

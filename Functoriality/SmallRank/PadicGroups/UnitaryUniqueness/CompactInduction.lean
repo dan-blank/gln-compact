@@ -5,8 +5,6 @@ import Functoriality.SmallRank.LFunctions.UnitaryZetaIntegrals.Statements02
 import Functoriality.SmallRank.PadicGroups.UnitaryUniqueness.Main
 section
 open NumberField IsDedekindDomain Matrix Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift.UnitaryFunctionalUniqueness
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -113,8 +111,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift.UnitaryFunctionalUniqueness
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -208,8 +204,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift.UnitaryFunctionalUniqueness
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -302,8 +296,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift.UnitaryFunctionalUniqueness
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -390,8 +382,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift.UnitaryFunctionalUniqueness
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -430,8 +420,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift.UnitaryFunctionalUniqueness
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -490,8 +478,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift.UnitaryFunctionalUniqueness
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -537,8 +523,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift.UnitaryFunctionalUniqueness
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -664,8 +648,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift.UnitaryFunctionalUniqueness.Z
 open AdelicSymplecticBasics (Pl Fv toV)

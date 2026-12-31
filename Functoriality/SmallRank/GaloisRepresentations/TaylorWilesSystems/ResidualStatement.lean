@@ -26,7 +26,6 @@ def TaylorWilesSystemsExist₄ : Prop := ∀ (l a : ℕ) [Fact l.Prime] (E : Cf 
         ∃ z, AutomorphyLiftingStatement.Iso (Gal L) (gen ((M₀ k).r z)) (gen ((𝒜 k).r x))
 end AutomorphyLifting.E
 end
-section
 namespace AutomorphyLifting.E
 namespace LR.Aut
 export _root_.AutomorphyLifting.LR.Aut (OccursAtLevel)
@@ -101,9 +100,6 @@ end LR.ResidualHeckeModules.ResidualTaylorWilesLattices
 namespace LR.ResidualHeckeModules.ResidualTaylorWilesLattices.Lat
 end LR.ResidualHeckeModules.ResidualTaylorWilesLattices.Lat
 end AutomorphyLifting.E
-end
-section
-set_option linter.unusedSectionVars false
 namespace AutomorphyLifting.E
 section
 open scoped Matrix Classical NumberField
@@ -341,9 +337,6 @@ end
 end LR.ResidualHeckeModules
 end
 end AutomorphyLifting.E
-end
-section
-set_option linter.unusedSectionVars false
 namespace AutomorphyLifting.E
 section
 open scoped Matrix Classical NumberField
@@ -584,9 +577,6 @@ end
 end LR.ResidualHeckeModules
 end
 end AutomorphyLifting.E
-end
-section
-set_option linter.unusedSectionVars false
 namespace AutomorphyLifting.E
 section
 open scoped Matrix Classical NumberField TensorProduct
@@ -800,9 +790,6 @@ end
 end LR.ResidualHeckeModules
 end
 end AutomorphyLifting.E
-end
-section
-set_option linter.unusedSectionVars false
 namespace AutomorphyLifting.E
 section
 open scoped Matrix Classical NumberField
@@ -923,9 +910,6 @@ end
 end LR.ResidualHeckeModules
 end
 end AutomorphyLifting.E
-end
-section
-set_option linter.unusedSectionVars false
 namespace AutomorphyLifting.E
 section
 open scoped Matrix Classical NumberField Pointwise
@@ -1107,9 +1091,6 @@ theorem eigHyp : EigHyp := by
 end LR.ResidualHeckeModules
 end
 end AutomorphyLifting.E
-end
-section
-set_option linter.unusedSectionVars false
 namespace AutomorphyLifting.E
 section
 open scoped Matrix Classical NumberField Pointwise
@@ -1354,4 +1335,3 @@ end
 end LR.ResidualHeckeModules
 end
 end AutomorphyLifting.E
-end

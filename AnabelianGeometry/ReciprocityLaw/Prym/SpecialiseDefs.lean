@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPGrothendieckConjecture.MarkedExtensions.DenseAction
 import AnabelianGeometry.ProPGrothendieckConjecture.UnramifiedQuotientStatement
 import AnabelianGeometry.Foundations.CurvesGoodReduction.GoodReduction.RankOneStatements
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Prym.Specialise
 

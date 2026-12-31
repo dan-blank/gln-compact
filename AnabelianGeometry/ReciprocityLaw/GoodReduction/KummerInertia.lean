@@ -1,7 +1,6 @@
 import AnabelianGeometry.ReciprocityLaw.GoodReduction.KummerField
 import AnabelianGeometry.ReciprocityLaw.Jacobians.AffinePlaces
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Reduction.Kummer

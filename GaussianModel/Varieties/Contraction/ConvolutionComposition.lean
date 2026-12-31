@@ -1,6 +1,5 @@
 import GaussianModel.Varieties.Contraction.CurveKernel
 
-set_option linter.unusedSectionVars false
 set_option maxSynthPendingDepth 5
 noncomputable section
 namespace GaussianVarieties.Contract

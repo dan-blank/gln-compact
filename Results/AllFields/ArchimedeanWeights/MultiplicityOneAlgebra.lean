@@ -1,7 +1,6 @@
 import Results.AllFields.ClassicalForms.Steps
 import Results.AllFields.RestrictedTensorProducts.IsotypicModules
 
-set_option autoImplicit false
 
 open Module
 open scoped Classical

@@ -4,7 +4,6 @@ section
 open ChangeOfWeight MvPolynomial
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace EsymmPreimageCoefficients
@@ -62,7 +61,6 @@ section
 open ChangeOfWeight MvPolynomial
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace InvariantGenerationStep
@@ -181,7 +179,6 @@ section
 open ChangeOfWeight MvPolynomial
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace MonomialEvaluation
@@ -254,7 +251,6 @@ section
 open ChangeOfWeight MvPolynomial
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace CoefficientDecomposition
@@ -338,7 +334,6 @@ section
 open ChangeOfWeight MvPolynomial
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace ExponentSupportSum
@@ -391,7 +386,6 @@ section
 open ChangeOfWeight MvPolynomial NumberField
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace InvariantAlgebraMembership
@@ -431,7 +425,6 @@ section
 open ChangeOfWeight MvPolynomial NumberField
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace BlockExponentSum
@@ -473,7 +466,6 @@ section
 open ChangeOfWeight MvPolynomial NumberField
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace GenerationBaseCase

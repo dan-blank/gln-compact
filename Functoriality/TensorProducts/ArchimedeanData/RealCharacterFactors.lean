@@ -4,8 +4,6 @@ import Functoriality.SmallRank.AutomorphicForms.CyclicBaseChange.Statement
 import Functoriality.SmallRank.LFunctions.GammaFactors.Telescoping
 open Complex
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace FontaineMazurTheory.Z.RealLocalData
 open AutomorphicRepresentationsGL ArchimedeanWhittakerTheory.GodementSections

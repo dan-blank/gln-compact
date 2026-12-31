@@ -6,7 +6,6 @@ import Reciprocity.LocalLanglands.LocalFactors.Parameters
 import Reciprocity.LocalLanglands.LocalFactors.Conductors
 import Reciprocity.LocalLanglands.LocalFactors.DeligneConstants
 
-set_option autoImplicit false
 
 namespace Collection.Top
 

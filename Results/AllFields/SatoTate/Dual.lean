@@ -1,6 +1,5 @@
 import Results.AllFields.SatoTate.GrandRiemannStatement
 
-set_option autoImplicit false
 
 open NumberField Matrix
 

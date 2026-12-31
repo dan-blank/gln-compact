@@ -3,10 +3,6 @@ import ArtinConjecture.GaloisFields.Statements.RelativeTraceFormula.WeylIntegrat
 import Mathlib.MeasureTheory.Integral.Pi
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 set_option autoImplicit false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedTactic false
-set_option linter.unreachableTactic false
-set_option linter.unnecessarySeqFocus false
 open MeasureTheory Complex
 noncomputable section
 namespace ArtinGaloisProofs.SpecialUnitaryWeylMoments

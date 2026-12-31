@@ -4,7 +4,6 @@ import Reciprocity.RegularWeight.Families.PatchedFunctor.Defs
 open ChangeOfWeight Filter CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace TwoSidedIdealTransitions

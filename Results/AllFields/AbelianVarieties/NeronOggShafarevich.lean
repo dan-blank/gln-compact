@@ -3,7 +3,6 @@ import Results.AllFields.AbelianVarieties.GaloisInertiaInExtensions
 import Results.Clauses.AbelianVarieties.TateModules.Coordinates
 import Motives.AbelianVarieties.ClassicalResults.AbelianVarieties.NeronOggShafarevich.Main
 
-set_option autoImplicit false
 
 open NumberField Filter Topology
 

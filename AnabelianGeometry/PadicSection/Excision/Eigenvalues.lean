@@ -2,7 +2,6 @@ import AnabelianGeometry.PadicSection.Excision.Frobenius
 import AnabelianGeometry.PadicSection.Excision.Genus
 import AnabelianGeometry.PadicSection.Excision.Ramification
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.PadicSection.Excision

@@ -9,9 +9,7 @@ import Mathlib.Topology.Path
 import Mathlib.Algebra.Group.Int.TypeTags
 import Mathlib.RingTheory.Valuation.Discrete.RankOne
 set_option maxHeartbeats 1200000
-set_option synthInstance.maxHeartbeats 400000
 
-section
 
 namespace IsDedekindDomain.HeightOneSpectrum
 
@@ -39,16 +37,13 @@ private lemma intValuation_eq_coe_neg_multiplicity {A : Type*} [CommRing A] [IsD
 
 end IsDedekindDomain.HeightOneSpectrum
 
-end
 
-section
 
 private theorem IsLocalRing.maximalIdeal_le {R : Type*} [CommSemiring R] [IsLocalRing R] {J : Ideal R}
     (hJ : J ≠ ⊤) (h : IsLocalRing.maximalIdeal R ≤ J) :
     J.IsMaximal :=
   (IsLocalRing.maximalIdeal.isMaximal R).eq_of_le hJ h ▸ IsLocalRing.maximalIdeal.isMaximal R
 
-end
 
 section
 
@@ -81,7 +76,6 @@ private theorem ValuationSubring.isUnit_iff_valued_eq_one {K : Type*} [Field K] 
 
 end
 
-section
 
 namespace IsDedekindDomain.HeightOneSpectrum
 
@@ -557,4 +551,3 @@ lemma completionIdeal_ne_bot : completionIdeal K v ≠ ⊥ := IsDiscreteValuatio
 
 end IsDedekindDomain.HeightOneSpectrum
 
-end

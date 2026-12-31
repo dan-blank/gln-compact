@@ -1,8 +1,6 @@
 import Functoriality.SmallRank.LFunctions.UnitaryUnfolding.PureSection
 import Functoriality.SmallRank.LFunctions.UnitaryZetaIntegrals.FunctionalEquation
 open NumberField Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker
 open SymplecticTransfer UnitaryLift UnramifiedFixedVectorUnique

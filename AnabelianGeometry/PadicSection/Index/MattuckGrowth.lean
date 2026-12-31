@@ -1,7 +1,6 @@
 import AnabelianGeometry.PadicSection.Basic.Ultrametric
 import AnabelianGeometry.PadicSection.Index.MattuckDefs
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.PadicSection.Index.MattuckArcs

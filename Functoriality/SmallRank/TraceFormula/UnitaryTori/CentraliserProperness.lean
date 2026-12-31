@@ -2,7 +2,6 @@ import Functoriality.SmallRank.TraceFormula.UnitaryTori.EllipticCMAlgebra
 import Functoriality.SmallRank.TraceFormula.ConjugationProperness.Reduction
 open scoped NumberField TensorProduct Topology Classical
 open NumberField AutomorphyLiftingStatement
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryTorusNorm
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {𝔅 : Type} [Ring 𝔅] [Algebra E 𝔅] [StarRing 𝔅]

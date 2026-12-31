@@ -1,7 +1,6 @@
 import ArtinConjecture.SolubleLayers.ClassicalTheorems.ClassFieldTheory.Logarithm
 set_option autoImplicit false
 set_option maxHeartbeats 800000
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinGaloisProofs.PadicHomomorphismExistence
 open Filter Topology ClassFieldsTheory.LA

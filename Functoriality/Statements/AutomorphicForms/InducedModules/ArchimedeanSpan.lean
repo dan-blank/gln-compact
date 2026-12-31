@@ -6,8 +6,6 @@ import Functoriality.Statements.AutomorphicForms.FiniteVectors.StandardModules
 section
 open NumberField Matrix MeasureTheory
 open scoped Classical ContDiff Matrix.Norms.Operator
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace InducedModule.ArchimedeanSpan
 open SymplecticTransfer (rt)
@@ -115,8 +113,6 @@ end
 section
 open NumberField Matrix MeasureTheory
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace InducedModule.ArchimedeanSpan
 open SymplecticTransfer (rt)
@@ -257,8 +253,6 @@ end
 section
 open NumberField Matrix MeasureTheory
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace InducedModule.ArchimedeanSpan
 open SymplecticTransfer (rt)
@@ -365,8 +359,6 @@ end
 section
 open NumberField Matrix MeasureTheory
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace InducedModule.ArchimedeanSpan
 open SymplecticTransfer (rt)
@@ -500,8 +492,6 @@ end
 section
 open NumberField Matrix MeasureTheory
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace InducedModule.ArchimedeanSpan
 open SymplecticTransfer (rt)
@@ -588,8 +578,6 @@ end
 section
 open NumberField Matrix MeasureTheory
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace InducedModule.ArchimedeanSpan
 open SymplecticTransfer (rt)

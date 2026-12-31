@@ -10,7 +10,6 @@ section
 open scoped Matrix Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing
 open PolarisedDeformation hiding IsAttachedIntegerExponent hp hf Rg Known Out Res
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace FramedDeformation.IntegralMatrixEntryNorm
@@ -62,7 +61,6 @@ section
 open scoped Matrix Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing
 open PolarisedDeformation hiding IsAttachedIntegerExponent hp hf Rg Known Out Res
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace FramedDeformation.PolarisedBlockShape
@@ -114,7 +112,6 @@ section
 open scoped Matrix Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing
 open PolarisedDeformation hiding IsAttachedIntegerExponent hp hf Rg Known Out Res
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace FramedDeformation.PolarisedBlockData
@@ -168,7 +165,6 @@ section
 open scoped Matrix Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing
 open PolarisedDeformation hiding IsAttachedIntegerExponent hp hf Rg Known Out Res
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace FramedDeformation.PolarisedBlockIntegralLift
@@ -215,7 +211,6 @@ section
 open scoped Matrix Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing
 open PolarisedDeformation hiding IsAttachedIntegerExponent hp hf Rg Known Out Res
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace FramedDeformation.SecondBlockReduction₂
@@ -270,7 +265,6 @@ open scoped Matrix Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing
 open PolarisedDeformation hiding IsAttachedIntegerExponent hp hf Rg Known Out Res
 open AutomorphyLifting.E (IsAttachedHalfExponent hf)
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace FramedDeformation

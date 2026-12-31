@@ -5,7 +5,6 @@ import Results.Clauses.AutomorphicForms.CuspFormCorrespondence.AdicRepresentatio
 import Results.Clauses.GaloisRepresentations.Artin.RootsOfUnity
 import Results.Clauses.AutomorphicForms.LanglandsParameters.Main
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Matrix Complex

@@ -2,7 +2,6 @@ import Functoriality.Statements.CentreFiniteness.AnalyticDefs
 section
 open NumberField Matrix MvPolynomial
 open scoped ContDiff Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicRepComparison.Z.L
 open AutomorphicRepresentation
@@ -64,7 +63,6 @@ end
 section
 open NumberField Matrix MvPolynomial
 open scoped ContDiff Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicRepComparison.Z.L
 open AutomorphicRepresentation
@@ -143,7 +141,6 @@ end
 section
 open NumberField Matrix MvPolynomial
 open scoped ContDiff Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicRepComparison.Z.L
 open AutomorphicRepresentation

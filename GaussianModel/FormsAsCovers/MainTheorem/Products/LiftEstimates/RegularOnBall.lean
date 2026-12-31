@@ -3,7 +3,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.Products.NearlyRegular.KoszulComp
 import GaussianModel.FormsAsCovers.MainTheorem.Products.LiftEstimates.SubspaceDistance
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 

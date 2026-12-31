@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.Analysis.GaussianMoments.LocalBound
 import ArtinConjecture.GaloisFields.HarmonicAnalysis.CauchySchwarzBound.ProductOrthonormalSystem
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open MeasureTheory Complex Filter
 open scoped Classical ComplexConjugate Topology
 noncomputable section

@@ -3,8 +3,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.Torsion
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.WeierstrassCurve.DivisionPolynomialMultiplication
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.TateCurveAddition.SymmetricAdditionIdentities
 
-set_option linter.unusedSectionVars false
-set_option autoImplicit false
 
 universe u
 

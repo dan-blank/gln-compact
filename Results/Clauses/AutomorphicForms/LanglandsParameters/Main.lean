@@ -9,7 +9,6 @@ import Results.Clauses.AutomorphicForms.Transfer.Main
 import Results.Clauses.AutomorphicForms.CuspFormCorrespondence.Main
 import AutomorphicForms.GeneralLinear.NumberFields.Statements.Complements.Theorem
 
-set_option autoImplicit false
 
 open MainClauses.ArithmeticGeometry.Param in
 theorem MainClauses.ArithmeticGeometry.globalCorrespondence : MainClauses.ArithmeticGeometry.GlobalCorrespondence := by

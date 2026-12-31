@@ -3,7 +3,6 @@ import AnabelianGeometry.CoveringTowers.First.Analytic
 import AnabelianGeometry.CoveringTowers.First.Derivations
 import AnabelianGeometry.CoveringTowers.First.Lattice
 
-set_option autoImplicit false
 
 noncomputable section
 

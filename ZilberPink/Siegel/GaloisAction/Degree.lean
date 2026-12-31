@@ -1,7 +1,6 @@
 import ZilberPink.Siegel.GaloisAction.Action
 import ZilberPink.Siegel.ThetaNullArithmetic.Valuation.Part01
 
-set_option autoImplicit false
 noncomputable section
 namespace SiegelZilberPink.MarkingGaloisAction
 open Matrix Complex SiegelZilberPink.P1

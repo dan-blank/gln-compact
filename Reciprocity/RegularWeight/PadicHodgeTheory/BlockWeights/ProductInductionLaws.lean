@@ -739,7 +739,6 @@ theorem iwahoriPrincipalSeriesGram_of : IwahoriDiamondInterpolationLaw → Trace
 end DeRhamReciprocity.F.IwahoriDiamondInterpolation
 end
 end
-section
 
 noncomputable section
 namespace DeRhamReciprocity.F.IwahoriDiamondInterpolation
@@ -754,7 +753,6 @@ theorem cyc : DecompositionFixesRootsOfUnity₂ := by
 
 end CyclicResidueQuotient
 end DeRhamReciprocity.F.IwahoriDiamondInterpolation
-end
 end
 section
 
@@ -811,7 +809,6 @@ end DenseExtensionExtraVariables
 end DeRhamReciprocity.F.IwahoriDiamondInterpolation
 end
 end
-section
 
 namespace DeRhamReciprocity.F.IwahoriDiamondInterpolation
 
@@ -821,8 +818,6 @@ theorem denseExtensionWithVariables_holds₂ : DenseExtensionWithVariables := De
 
 end DeRhamReciprocity.F.IwahoriDiamondInterpolation
 
-end
-section
 
 noncomputable section
 namespace DeRhamReciprocity.F.IwahoriDiamondInterpolation
@@ -833,7 +828,6 @@ theorem iwahoriLevelConjugatePlaces_of (hG : BaseChangeAndInduction.Glob) : Iwah
 
 end DeRhamReciprocity.F.IwahoriDiamondInterpolation
 
-end
 end
 section
 

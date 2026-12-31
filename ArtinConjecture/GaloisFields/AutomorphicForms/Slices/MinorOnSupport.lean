@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.TraceFormula.RelativeTraceFormula.GeometricS
 import ArtinConjecture.GaloisFields.LFunctions.SatakePowerSums.ConjugatePlaces
 import ArtinConjecture.GaloisFields.AutomorphicForms.Slices.LowerLeftMinor
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField Matrix
 open scoped Classical
 noncomputable section
@@ -14,7 +13,6 @@ end ArtinGalois.AutomorphicHeckeAnalysis
 namespace ArtinGaloisProofs.SliceMinorEstimates
 open ArtinGalois.AutomorphicAnalyticInputs ArtinGalois.AdelicMeasuresSpectralDensities ArtinGalois.AsaiFamilyMasses ArtinGalois.SliceCentralCharacter ArtinGalois.EllipticWhittakerLocal DworkFamily.St ArtinGalois.FieldTowers ArtinGalois.PW
 variable {k : Fld} [NumberField k] [IsCMField k]
-set_option linter.unusedSectionVars false
 
 theorem unitOfMatrix_val₂ {N : ℕ} (M : Matrix (Fin N) (Fin N) (RamanujanSelberg.Ad k)) (h : IsUnit M) : (GlobalChoices.un M).val = M := by
   unfold GlobalChoices.un; rw [dif_pos h]; rfl

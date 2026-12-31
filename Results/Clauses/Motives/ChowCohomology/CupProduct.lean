@@ -1,7 +1,6 @@
 import Results.Clauses.Motives.ChowCohomology.CupProductRing
 import Results.Clauses.Motives.ChowCohomology.CupProductSupports
 
-set_option autoImplicit false
 
 noncomputable section
 

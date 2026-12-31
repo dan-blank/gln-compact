@@ -47,7 +47,6 @@ end
 
 variable {τ : Scale} {L Ω k k₀ : Lin} [World L] [Sheaves L] [Places L] [HasCopies L] {W : AllFields τ L} [Tensor Ω] [Complete Ω] [Tensor k] [Complete k]
   [IsRich k] [Tensor k₀] {S : GenericSurface Ω} (F : Far W) (f : SitedFieldEmbedding S.const.lin (FieldUltrapower F.𝒰 L)) {P : F.I → Type} (w : ∀ i, Weight (P i)) [∀ i, (w i).IsMean]
-set_option linter.unusedSectionVars false
 
 abbrev fields (i : F.I) : Lin := AtPlace W (F.p i, F.v i)
 

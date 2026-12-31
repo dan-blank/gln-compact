@@ -1,7 +1,6 @@
 import Results.Clauses.AutomorphicForms.IsobaricReciprocity.SemisimpleDecomposition
 import Results.Clauses.LieTheory.MaximalCompactSubgroups.BurnsideBlocks
 
-set_option autoImplicit false
 
 open Matrix Kronecker
 

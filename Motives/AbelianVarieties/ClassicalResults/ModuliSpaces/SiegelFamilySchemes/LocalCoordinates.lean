@@ -2,7 +2,6 @@ import Motives.AbelianVarieties.ClassicalResults.ModuliSpaces.SiegelFamilyScheme
 import Motives.AbelianVarieties.ClassicalResults.Families.VersalFamily.HomogeneousCoordinates
 import Motives.AbelianVarieties.ClassicalResults.Families.VersalFamily.ProjectiveOpenSets
 
-set_option autoImplicit false
 
 noncomputable section
 namespace AbelianMotives.ClassicalResults₂.SiegelFamily

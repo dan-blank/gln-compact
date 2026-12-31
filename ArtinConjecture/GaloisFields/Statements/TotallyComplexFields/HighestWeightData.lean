@@ -5,8 +5,6 @@ open NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (Cusp)
 open ArithmeticGroupCohomology (Level LocalisationVanishes GLa GLq rationalToAdelicGL₅ localToAdelicGL prodGL IsLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArtinGalois.RCt
 open AutomorphicCohomology (cohomologyBottomDegree lz standardParabolic matRep coefficientCohomology TS principalLevel₂ heckeEigensystemOfHom IsSph)

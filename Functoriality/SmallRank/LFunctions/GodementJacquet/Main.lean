@@ -10,7 +10,6 @@ import Functoriality.SmallRank.LFunctions.GodementJacquet.PrimalIntegral
 import Functoriality.SmallRank.MeasureTheory.QuotientMeasures.MatrixLebesgueMeasure
 section
 open NumberField Filter Topology Set
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.GodementJacquetArchimedean
 open E5 C4
@@ -47,7 +46,6 @@ end
 section
 open NumberField Matrix Filter Topology
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.GodementJacquetArchimedean
 open SymplecticTransfer AutomorphicRepresentationsGL RankinSelbergTheory.E5 C4
@@ -142,7 +140,6 @@ end
 section
 open NumberField Matrix Filter Topology Finset MeasureTheory
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.GodementJacquetArchimedean
 open SymplecticTransfer LocalHarmonicAnalysis AutomorphicRepresentationsGL RankinSelbergTheory.SphericalWhittaker RankinSelbergTheory.GodementJacquetGlobal RankinSelbergTheory.E5

@@ -3,7 +3,6 @@ import AnabelianGeometry.CoveringTowers.Exponent.Ratio
 import AnabelianGeometry.CoveringTowers.Generic.Main
 import AnabelianGeometry.CoveringTowers.Traces.Main
 
-set_option autoImplicit false
 
 noncomputable section
 

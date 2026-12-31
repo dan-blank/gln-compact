@@ -124,8 +124,6 @@ private theorem exists_label_reading (e : End A) {N : Type} [Nonempty N] (lab : 
 end tell
 end End
 
-section
-set_option linter.unusedSectionVars false
 theorem End.Img.hullOf {e e' : End A} (h : e'.Img e) : e'.HullOf e :=
   ⟨Empty, inferInstance, fun _ => Unit, inferInstance, fun _ _ => (), Empty.elim, h.trans (End.img_tell ..),
     fun p => p.elim⟩
@@ -184,7 +182,6 @@ private theorem End.blk_hullOf {a a' : ι → End A} (h : ∀ i, (a' i).HullOf (
         exact (congrArg _ (emb_self y l)).trans ((congrArg some (hr j p ω y hx l hl)).trans (ite_eq_left rfl).symm)
       · exact (congrArg _ (emb_ne y (Ne.symm hj) l)).trans (ite_eq_right hj).symm)
     exact ⟨_, r', (Set.image_image ..).symm ▸ hS i p, hr'⟩
-end
 
 section link
 variable {F} {s G : ℝ} (hG : 0 < G) (t : End B) (u : End A) (k : B → A → ℚ)

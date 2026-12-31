@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.Reduction.ConjugatesAndProd
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.Reduction.ToricQuotient
 import AnabelianGeometry.ProPReciprocityLaw.Reduction.Parts
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Two
 open Matrix Family Family.Varieties Motives Polynomial Filter Topology

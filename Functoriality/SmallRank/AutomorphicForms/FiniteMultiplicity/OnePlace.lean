@@ -4,7 +4,6 @@ import Functoriality.SmallRank.PadicGroups.DivisionAlgebraUnits.Norm
 open MeasureTheory Filter Topology
 open AdelicSymplecticBasics (Pl Fv)
 open WeilDeligneTheory (Mat)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula
 namespace BoundedConductorFiniteness

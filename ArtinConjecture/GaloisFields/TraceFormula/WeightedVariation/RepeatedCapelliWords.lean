@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.TraceFormula.WeightedVariation.Reduction
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField IsDedekindDomain Filter Topology Complex MeasureTheory Matrix
 open scoped Classical ENNReal
 noncomputable section

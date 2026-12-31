@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.Statements.MassFormula.NormalizedMassChain
 import ArtinConjecture.GaloisFields.Statements.RankinSelberg.LocalZetaIntegral
 import ArtinConjecture.GaloisFields.TraceFormula.InertOrbitalIntegrals.FoldingSteps
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField MeasureTheory Filter Topology
 open scoped Classical ComplexConjugate
 noncomputable section

@@ -2,7 +2,6 @@ import Results.Clauses.AutomorphicForms.Functoriality.CharactersToWeilDeligne
 import Results.Clauses.AutomorphicForms.Functoriality.ParameterModelLinearAlgebra
 import Results.Clauses.AutomorphicForms.Functoriality.AlgebraicSemisimplicity
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open Matrix Complex NormedSpace

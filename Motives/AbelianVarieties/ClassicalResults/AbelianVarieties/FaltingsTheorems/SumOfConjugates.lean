@@ -4,7 +4,6 @@ import Results.Clauses.AbelianVarieties.Endomorphisms.GaloisDescent
 import Results.Clauses.AbelianVarieties.GroupSchemes.Polarisation
 import Results.Clauses.AbelianVarieties.GroupSchemes.TorsionPointsShort
 
-set_option autoImplicit false
 
 noncomputable section
 namespace AbelianMotives.ClassicalResults₂.PeriodTheorem

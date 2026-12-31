@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EveryField.Companions.Defs
 import ArtinConjecture.AllFields.EveryField.Analysis.Measure.ScalarsOfSum
 import ArtinConjecture.AllFieldsProofs.EveryField.MildCentre.OrderOfProductLemmas
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical Matrix PowerSeries
 namespace ArtinAllFieldsProofs.MildCentre

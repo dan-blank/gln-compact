@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.PatchedComplexes.ChartFiniteness.BlockModPrimePower
 import ArtinConjecture.AllFieldsProofs.PatchedComplexes.ChartFiniteness.RankLifting
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 

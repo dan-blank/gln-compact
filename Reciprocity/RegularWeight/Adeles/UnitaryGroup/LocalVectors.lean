@@ -5,7 +5,6 @@ import Reciprocity.RegularWeight.Adeles.UnitaryGroup.FixedPoints
 import Reciprocity.RegularWeight.ModuliSpaces.Uniformisation.CoverContext
 import Functoriality.SmallRank.Statements.UnitaryShimura.ShimuraVariety
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open NumberField Matrix
@@ -136,7 +135,6 @@ end IwahoriModel.AdelicLattices.LocallySupportedAdeles
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open NumberField Matrix
@@ -275,7 +273,6 @@ end IwahoriModel.AdelicLattices.LocallySupportedAdeles
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open NumberField Matrix
@@ -387,7 +384,6 @@ end IwahoriModel.AdelicLattices.LocallySupportedAdeles
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open NumberField Matrix
@@ -507,7 +503,6 @@ end IwahoriModel.AdelicLattices.LocallySupportedAdeles
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open NumberField Matrix
@@ -675,7 +670,6 @@ end IwahoriModel.AdelicLattices.LocallySupportedAdeles
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open NumberField Matrix
@@ -772,7 +766,6 @@ end IwahoriModel.AdelicLattices.LocallySupportedAdeles
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open NumberField Matrix IsLocalRing

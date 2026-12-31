@@ -3,8 +3,6 @@ import Functoriality.SmallRank.TraceFormula.UnitaryBaseChange.GeometricSums
 section
 open scoped Topology ENNReal Classical Pointwise
 open MeasureTheory Filter UnitaryTraceComparison.FiniteTraceFormula
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.CocompactLatticeForms
 variable {G Γ : Type} [Group G] [TopologicalSpace G] [MeasurableSpace G] [SimpleTraceFormula.LG G] [Group Γ]
@@ -176,8 +174,6 @@ end
 section
 open scoped Topology ENNReal
 open MeasureTheory Filter SimpleTraceFormula
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.CocompactLatticeVanishing
 open UnitaryBaseChange.Ct SimpleTraceFormula.BruhatQuotientIntegral
@@ -245,8 +241,6 @@ end
 section
 open scoped Topology ENNReal
 open MeasureTheory Filter SimpleTraceFormula
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.CocompactLatticeVanishing
 open UnitaryBaseChange.Ct SimpleTraceFormula.BruhatQuotientIntegral

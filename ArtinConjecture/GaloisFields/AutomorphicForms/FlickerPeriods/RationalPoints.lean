@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.AutomorphicForms.FlickerPeriods.FixedPointsS
 import Functoriality.SmallRank.AutomorphicForms.RamanujanExtensions.ArchimedeanEmbedding
 import Functoriality.SmallRank.AutomorphicForms.FlathNumberField.AdeleRing
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open MeasureTheory Topology NumberField Matrix
 open ArtinGalois.AutomorphicHeckeAnalysis.PeriodTransferPoints
 noncomputable section

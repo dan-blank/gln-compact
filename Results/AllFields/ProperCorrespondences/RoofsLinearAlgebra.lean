@@ -1,7 +1,6 @@
 import Results.AllFields.ProperCorrespondences.Steps
 import Results.Clauses.Motives.HomologicalMotives.ChowMain
 
-set_option autoImplicit false
 
 noncomputable section
 

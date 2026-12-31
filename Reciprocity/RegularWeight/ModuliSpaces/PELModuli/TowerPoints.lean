@@ -18,7 +18,6 @@ import Reciprocity.RegularWeight.AbelianVarieties.LocalTheory.PairingsIsogenyAdj
 import Reciprocity.RegularWeight.ModuliSpaces.PELModuli.QuotientExistence
 import Functoriality.SmallRank.ModuliSpaces.PELLocalTheory.Statements
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 noncomputable section
@@ -255,7 +254,6 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 noncomputable section
@@ -427,18 +425,15 @@ end SG
 
 end
 end
-section
 namespace SG
 open _root_.UnitaryShimuraModels
 theorem object_extension_holds : ExtObj := object_extension_of_objectBaseChange (objectBaseChange_of_hom_baseChange bcEx_holds bcHom_holds)
 end SG
 
-end
 end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 noncomputable section
@@ -509,7 +504,6 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 noncomputable section
@@ -619,7 +613,6 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry

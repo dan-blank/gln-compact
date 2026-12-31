@@ -1,6 +1,5 @@
 import Results.AllFields.TensorMotives.Steps
 
-set_option autoImplicit false
 
 noncomputable section
 

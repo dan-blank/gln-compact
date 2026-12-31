@@ -5,8 +5,6 @@ open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open LocallySymmetricDeRham (complexify₂ latticeImage OpenLev)
 open ArtinGalois.HarmonicCochainModel (groupAlgebraAdjoint)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArtinGaloisProofs.HeckeAdjointForm
 

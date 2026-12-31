@@ -12,7 +12,6 @@ import Functoriality.SmallRank.ClassFieldTheory.ArtinMap.HeckeCharacter
 section
 open scoped NumberField Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField IsDedekindDomain Finset Filter Topology WeilDeligneTheory.F
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeilDeligneTheory.R
 variable {l : ℕ} [Fact l.Prime] {k : Fld}
@@ -112,7 +111,6 @@ end
 section
 open scoped NumberField Classical Matrix
 open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField IsDedekindDomain Finset Filter Topology WeilDeligneTheory.F WithZero
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeilDeligneTheory.R
 lemma dense_frob (hc : Chebotarev) {k : Fld} [fd : FiniteDimensional ℚ k] {l : ℕ} (hl : l.Prime) {Z : Set (Gal k)}
@@ -172,7 +170,6 @@ end
 section
 open scoped NumberField Classical WithZeroTopology
 open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField IsDedekindDomain Finset Filter Topology WeilDeligneTheory.F WithZero
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeilDeligneTheory.R
 variable {l : ℕ} [Fact l.Prime] {k : Type} [Field k] [NumberField k]
@@ -319,7 +316,6 @@ end
 section
 open scoped NumberField Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField IsDedekindDomain Finset Filter Topology WeilDeligneTheory.F WithZero
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeilDeligneTheory.R
 variable {l : ℕ} [Fact l.Prime] {k : Fld} [NumberField k] {χ : Gal k →* (Ql l)ˣ}
@@ -337,7 +333,6 @@ end
 section
 open scoped NumberField Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField IsDedekindDomain Filter Topology WeilDeligneTheory.F WeilDeligneTheory.R
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeilDeligneTheory.A
 variable {l : ℕ} [Fact l.Prime]

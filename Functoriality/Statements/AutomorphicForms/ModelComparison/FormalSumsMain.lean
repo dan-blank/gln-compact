@@ -24,15 +24,12 @@ import Functoriality.Statements.AutomorphicRepresentations.Temperedness
 import Functoriality.Statements.AutomorphicForms.Parameters.IsobaricSums
 import Functoriality.Statements.AutomorphicForms.ModelComparison.StrongMultiplicityOne
 import Functoriality.Statements.AutomorphicForms.Parameters.ConstantFunctions
-section
 namespace AutomorphicRepComparison
 theorem tLs : TLs := FormalSumTransport.main
 end AutomorphicRepComparison
-end
 section
 open NumberField IsDedekindDomain Matrix Complex Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicRepComparison
 namespace FormalSumUnramified
@@ -133,7 +130,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Complex Filter
 open scoped Classical
-set_option linter.unusedVariables false
 namespace AutomorphicRepComparison
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk Langlands
 open AutomorphicRepresentation hiding rt HasVanishingConstantTerms
@@ -227,7 +223,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Complex Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicRepComparison
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk Langlands
@@ -325,7 +320,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Complex Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicRepComparison
 namespace PlaceInclusionComparison
@@ -481,7 +475,6 @@ end PlaceInclusionComparison
 end AutomorphicRepComparison
 end
 end
-section
 noncomputable section
 namespace AutomorphicRepComparison
 
@@ -494,12 +487,9 @@ theorem tUp : TUp := fun hM =>
 
 end AutomorphicRepComparison
 end
-end
 section
 open NumberField IsDedekindDomain Matrix Complex Filter
 open scoped Classical ContDiff Matrix.Norms.Operator
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicRepComparison
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk Langlands
@@ -558,7 +548,6 @@ theorem localUniquenessImplication_holds : LocalUniquenessImplication := by
 end AutomorphicRepComparison
 end
 end
-section
 namespace AutomorphicRepComparison
 open AutomorphicRepresentation
 theorem checks : Checks :=
@@ -586,4 +575,3 @@ theorem rigid4 (q : L2I) (q' : L4Any) : RigidityForMatch fun rec _ _ _ _ => Rep.
   (tIso k models (cuspidalModelLifting_holds k) (formalSumModelLifting_holds k) isoP A a ε rec h).2.2.2.2 q q'
 end
 end AutomorphicRepComparison
-end

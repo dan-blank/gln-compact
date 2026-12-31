@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.RankInduction.GaloisDerivation.KrylovMatrix
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 namespace ArtinAllFieldsProofs.CyclicVectorKrylov
 open Polynomial ArtinAllFields.EF.RankInduction₂ Matrix

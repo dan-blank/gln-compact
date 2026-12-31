@@ -5,7 +5,6 @@ import AnabelianGeometry.CoveringTowers.Exact.Kernel.Eichler
 import AnabelianGeometry.CoveringTowers.Exact.Kernel.Inner
 import AnabelianGeometry.CoveringTowers.Exact.Kernel.Poisson
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower.Exact.Kernel
 

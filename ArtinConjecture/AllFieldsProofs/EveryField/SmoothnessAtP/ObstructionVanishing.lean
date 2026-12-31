@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.EveryField.LocalAtP.ParallelSolutions.Smoothnes
 import ArtinConjecture.AllFields.EveryField.LocalAtP.ParallelSolutions.Basic
 import ArtinConjecture.AllFields.EveryField.RankInduction.Levels
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.LiftingAtP
 open ArtinAllFields ArtinAllFields.Gal ArtinAllFields.EF ArtinAllFields.EF.RankInduction₂ ArtinSoluble ArtinSoluble.CA DiscreteCohomology Filter IsLocalRing Function

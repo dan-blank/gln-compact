@@ -16,7 +16,6 @@ open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField Polyno
 open AutomorphicRepresentationsGL (Cusp)
 open AutomorphicTensorProduct (cf satI und fd)
 open TotallyRealModularity (pl sE SphericalWithParameterAt IsEllipticCurveGaloisRep HeckePolynomialOfCurve sI hs)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields.BaseChangeFrobenius
 variable {l : ℕ} [Fact l.Prime]
@@ -119,7 +118,6 @@ open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField Polyno
 open AutomorphicRepresentationsGL (Cusp Hecke)
 open AutomorphicTensorProduct (cf satI und fd)
 open TotallyRealModularity (pl sE SphericalWithParameterAt IsEllipticCurveGaloisRep hs sI)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields.BaseChangeFrobenius
 variable {l : ℕ} [Fact l.Prime]
@@ -210,7 +208,6 @@ open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField Polyno
 open AutomorphicRepresentationsGL (Cusp)
 open AutomorphicTensorProduct (cf satI und fd)
 open TotallyRealModularity (pl sI hs)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields.CuspidalCongruenceTransfer
 variable {l : ℕ} [Fact l.Prime]

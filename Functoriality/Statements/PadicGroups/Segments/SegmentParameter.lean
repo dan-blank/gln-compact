@@ -7,7 +7,6 @@ import Functoriality.Statements.Statements.AdmissibleFields.Prerequisites
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AdmissibleField
@@ -135,7 +134,6 @@ end
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AdmissibleField

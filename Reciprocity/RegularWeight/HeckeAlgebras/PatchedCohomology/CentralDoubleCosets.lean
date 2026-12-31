@@ -9,8 +9,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open ArithmeticGroupCohomology (GLa GLq rationalToAdelicGL₅ localToAdelicGL localComponentGL prodGL dbl)
 open NormFunctor (LvJ levelAwayFromPrime IwahoriPowerSubgroupPi diamondElementPi piQ GQ)
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace IntegralDuality.CentralDoubleCosetGL
@@ -105,8 +103,6 @@ section
 open IsDedekindDomain NumberField NormFunctor
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality
 namespace HeckeModuleTraceDoubleCoset
@@ -254,8 +250,6 @@ section
 open CategoryTheory IsDedekindDomain NumberField NormFunctor ChangeOfWeight Classicality
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality
 namespace FixedVectorTraceLevel
@@ -437,8 +431,6 @@ section
 open CategoryTheory
 open NormFunctor (IwahoriPowerSubgroupPi diamondElementPi piQ)
 open ArithmeticGroupCohomology (Level)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace IntegralDuality.TranslationActionCentral
@@ -588,8 +580,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open ArithmeticGroupCohomology (GLa GLq rationalToAdelicGL₅ localToAdelicGL)
 open NormFunctor (LvJ IwahoriPowerSubgroupPi diamondElementPi piQ GQ HyperspecialFactorData)
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace IntegralDuality.DiagonalCentralTranslation

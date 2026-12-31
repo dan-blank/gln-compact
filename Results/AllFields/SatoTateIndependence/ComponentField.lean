@@ -2,7 +2,6 @@ import Results.AllFields.SatoTateIndependence.ComponentsConjugations
 import Results.Clauses.GaloisRepresentations.SatoTateGroups.CharacterNorm
 import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.LanglandsGroupUniqueness.SmallSubgroups
 
-set_option autoImplicit false
 
 noncomputable section
 

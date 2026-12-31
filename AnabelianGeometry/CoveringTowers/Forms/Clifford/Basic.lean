@@ -3,7 +3,6 @@ import AnabelianGeometry.CoveringTowers.Forms.Clifford.Orthogonality
 import AnabelianGeometry.CoveringTowers.Forms.Types
 import AnabelianGeometry.CoveringTowers.Profinite.Level
 
-set_option autoImplicit false
 
 noncomputable section
 

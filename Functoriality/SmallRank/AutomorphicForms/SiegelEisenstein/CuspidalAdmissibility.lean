@@ -4,8 +4,6 @@ import Functoriality.SmallRank.RepresentationTheory.Admissibility.PolynomialIden
 import Functoriality.SmallRank.AutomorphicForms.GenuineSections.Levels
 section
 open Set Filter Topology Function MeasureTheory
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.CuspidalAdmissibility
 open SymplecticTransfer AutomorphicRepresentationsGL LocalHarmonicAnalysis.NumberFieldFlath LocalHarmonicAnalysis.HarishChandraAdmissibility LocalHarmonicAnalysis.GlobalFlathSymplectic WhittakerFunctionals
@@ -120,8 +118,6 @@ end
 end
 section
 open Set Filter Topology Function MeasureTheory
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.CuspidalAdmissibility
 open SymplecticTransfer AutomorphicRepresentationsGL
@@ -205,8 +201,6 @@ end
 end
 section
 open Set Filter Topology Function MeasureTheory
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.CuspidalAdmissibility
 open SymplecticTransfer AutomorphicRepresentationsGL LocalHarmonicAnalysis.NumberFieldFlath LocalHarmonicAnalysis.HarishChandraAdmissibility
@@ -287,8 +281,6 @@ end
 end
 section
 open Set Filter Topology Function MeasureTheory
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.CuspidalAdmissibility
 open SymplecticTransfer AutomorphicRepresentationsGL LocalHarmonicAnalysis.NumberFieldFlath LocalHarmonicAnalysis.HarishChandraAdmissibility
@@ -354,8 +346,6 @@ end
 end
 section
 open Set Filter Topology Function MeasureTheory
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.CuspidalAdmissibility
 open SymplecticTransfer AutomorphicRepresentationsGL LocalHarmonicAnalysis.NumberFieldFlath LocalHarmonicAnalysis.HarishChandraAdmissibility

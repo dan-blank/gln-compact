@@ -10,7 +10,6 @@ open MvPowerSeries AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothen
 
 noncomputable section
 
-set_option linter.style.haveILetI false
 
 variable {p : ℕ} [Fact p.Prime] {Cp : Type} [NontriviallyNormedField Cp]
     [IsUltrametricDist Cp] [CompleteSpace Cp] [IsAlgClosed Cp] [CharZero Cp]
@@ -91,7 +90,6 @@ def monomialAddHom (S : W4Base p Cp G) (a : padicRationalSpace p S.h) : S.PS →
   map_zero' := mono_zero_right S a
   map_add' := mono_add_right S a
 
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in

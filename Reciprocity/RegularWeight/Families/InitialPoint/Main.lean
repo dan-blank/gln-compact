@@ -53,7 +53,6 @@ open IwahoriModel (Rank)
 open FramedDeformation (TaylorWilesPrimes GlobalLiftingData OPt BlockMatrix₃ spanAlgebraMapPow TanLe CyclotomicTowerGroup)
 open FramedDeformation.GlobalPatchedRing FramedDeformation.PatchedFullnessStatements ChangeOfWeight.PatchingLocalRings ChangeOfWeight.WeightChangeSteps ChangeOfWeight.WeightChangeData
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace ChangeOfWeight.InitialPointExistence
 theorem seedOfB_of (hC : T.SeedCore) (hW : ChangeOfWeight.T.WtSeed) : ChangeOfWeight.T.SeedOfB := by
@@ -91,7 +90,6 @@ open IwahoriModel (Rank)
 open FramedDeformation (TaylorWilesPrimes GlobalLiftingData OPt BlockMatrix₃)
 open ChangeOfWeight.PatchingLocalRings ChangeOfWeight.WeightChangeSteps
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace ChangeOfWeight.InitialPointModules
 variable [Rank] {l : ℕ} [Fact l.Prime] {E : Cf l} {L : Fld} [NumberField L] [IsCMField L] {q : ℕ}
@@ -123,7 +121,6 @@ open IwahoriModel (Rank)
 open FramedDeformation (TaylorWilesPrimes GlobalLiftingData OPt BlockMatrix₃)
 open ChangeOfWeight.PatchingLocalRings ChangeOfWeight.WeightChangeSteps
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace ChangeOfWeight.InitialPointModules
 variable [Rank] {l : ℕ} [Fact l.Prime] {E : Cf l} {L : Fld} [NumberField L] [IsCMField L] {q : ℕ}
@@ -163,7 +160,6 @@ open IwahoriModel (Rank)
 open FramedDeformation (TaylorWilesPrimes GlobalLiftingData OPt BlockMatrix₃)
 open ChangeOfWeight.PatchingLocalRings ChangeOfWeight.WeightChangeSteps
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace ChangeOfWeight.InitialPointModules
 variable [Rank] {l : ℕ} [Fact l.Prime] {E : Cf l} {L : Fld} [NumberField L] [IsCMField L] {q : ℕ}
@@ -197,7 +193,6 @@ open IwahoriModel (Rank)
 open FramedDeformation (TaylorWilesPrimes GlobalLiftingData OPt BlockMatrix₃)
 open ChangeOfWeight.PatchingLocalRings ChangeOfWeight.WeightChangeSteps
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace ChangeOfWeight.InitialPointModules
 section
@@ -264,7 +259,6 @@ open IwahoriModel (Rank)
 open FramedDeformation (TaylorWilesPrimes GlobalLiftingData OPt BlockMatrix₃ spanAlgebraMapPow TanLe)
 open FramedDeformation.GlobalPatchedRing FramedDeformation.PatchedFullnessStatements ChangeOfWeight.PatchingLocalRings ChangeOfWeight.WeightChangeSteps
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace ChangeOfWeight.InitialPointExistence
 
@@ -467,14 +461,12 @@ theorem seedOccurrence_of_link (hTC : NormFunctor.TorsionSystemsToEigenclasses) 
 end ChangeOfWeight.InitialPointExistence.T
 end
 end
-section
 
 namespace ChangeOfWeight.InitialPointExistence.T
 theorem seedOccurrence_holds (hTC : NormFunctor.TorsionSystemsToEigenclasses) (hTF : NormFunctor.TopFin) (hGA : NormFunctor.GalAe) : SeedOccurrence :=
   seedOccurrence_of_link hTC hTF hGA OccurrenceInductionStep.link
 end ChangeOfWeight.InitialPointExistence.T
 
-end
 section
 
 open scoped Matrix
@@ -701,7 +693,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open FramedDeformation (TaylorWilesPrimes GlobalLiftingData OPt BlockMatrix₃ spanAlgebraMapPow TanLe CyclotomicTowerGroup)
 open FramedDeformation.GlobalPatchedRing FramedDeformation.PatchedFullnessStatements ChangeOfWeight.PatchingLocalRings ChangeOfWeight.WeightChangeSteps ChangeOfWeight.InitialPointExistence
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace SemistableCompatibility
 namespace UltrafilterSupportCondition
@@ -788,7 +779,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open FramedDeformation (TaylorWilesPrimes GlobalLiftingData OPt BlockMatrix₃ spanAlgebraMapPow TanLe CyclotomicTowerGroup)
 open FramedDeformation.GlobalPatchedRing FramedDeformation.PatchedFullnessStatements ChangeOfWeight.PatchingLocalRings ChangeOfWeight.WeightChangeSteps ChangeOfWeight.InitialPointExistence
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace SemistableCompatibility
 namespace InitialPointGaloisLocal
@@ -880,7 +870,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open FramedDeformation (TaylorWilesPrimes GlobalLiftingData OPt BlockMatrix₃ spanAlgebraMapPow TanLe CyclotomicTowerGroup)
 open FramedDeformation.GlobalPatchedRing FramedDeformation.PatchedFullnessStatements ChangeOfWeight.PatchingLocalRings ChangeOfWeight.WeightChangeSteps ChangeOfWeight.InitialPointExistence
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace SemistableCompatibility
 namespace EigenvalueNonvanishing
@@ -1133,7 +1122,6 @@ end C
 end NormFunctor
 end
 end
-section
 
 namespace ChangeOfWeight.InitialPointExistence
 theorem seedCore_lat (hTC : NormFunctor.TorsionSystemsToEigenclasses) (hTF : NormFunctor.TopFin) (hGA : NormFunctor.GalAe) (hL : T.SdLat) : T.SeedCore :=
@@ -1143,7 +1131,6 @@ theorem seedCore_lat (hTC : NormFunctor.TorsionSystemsToEigenclasses) (hTF : Nor
 theorem seedOfB_lat (hTC : NormFunctor.TorsionSystemsToEigenclasses) (hTF : NormFunctor.TopFin) (hGA : NormFunctor.GalAe) (hL : T.SdLat) : ChangeOfWeight.T.SeedOfB :=
   seedOfB_of (seedCore_lat hTC hTF hGA hL) wtSeedHolds
 end ChangeOfWeight.InitialPointExistence
-end
 section
 
 open scoped Classical Matrix
@@ -1152,7 +1139,6 @@ open IwahoriModel (Rank)
 open FramedDeformation (TaylorWilesPrimes GlobalLiftingData OPt BlockMatrix₃)
 open ChangeOfWeight.PatchingLocalRings ChangeOfWeight.WeightChangeSteps ChangeOfWeight.InitialPointExistence
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace ChangeOfWeight.InitialPointExistence
 
@@ -1178,10 +1164,8 @@ theorem sdLatHolds : ChangeOfWeight.InitialPointExistence.T.SdLat := by
 end ChangeOfWeight.InitialPointExistence
 end
 end
-section
 
 namespace ChangeOfWeight.InitialPointExistence
 theorem seedOfBHolds (hGA : NormFunctor.GalAe) : ChangeOfWeight.T.SeedOfB :=
   seedOfB_lat IntegralDuality.topC_holds IntegralDuality.topFin_holds hGA sdLatHolds
 end ChangeOfWeight.InitialPointExistence
-end

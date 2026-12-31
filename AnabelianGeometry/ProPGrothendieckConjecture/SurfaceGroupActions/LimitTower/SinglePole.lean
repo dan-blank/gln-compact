@@ -5,7 +5,6 @@ import AnabelianGeometry.ProPGrothendieckConjecture.FunctionFieldTowers.Unbranch
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.FunctionFields.RiemannRoch
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.FunctionFields.PrincipalDivisors
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ProPGrothendieck.SurfaceActionLimitTower.C
 open AbsoluteGrothendieck AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.FunctionFieldAdelesRiemannRoch Classical
@@ -111,7 +110,6 @@ theorem hasOnlyPoleBelow_iff (h : ProfiniteSurfaceGroupLocal.Lin k af) (O : Plac
     subst this
     exact SetLike.ext_iff.1 (hV.trans hW.symm) ⟨z, hz⟩
 
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in

@@ -42,7 +42,6 @@ end
 section
 open scoped NumberField Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField IsDedekindDomain Finset Filter Topology WeilDeligneTheory WeilDeligneTheory.F WeilDeligneTheory.R WithZero
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalCoefficients.Lift
 variable {l : ℕ} [Fact l.Prime] {k : Fld} [NumberField k] {χ : Gal k →* (Ql l)ˣ}
@@ -139,7 +138,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology
 open scoped Pointwise Classical
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace LocalCoefficients.Lift
@@ -263,7 +261,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology
 open scoped Pointwise Classical
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace LocalCoefficients.Lift
@@ -453,7 +450,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology
 open scoped Pointwise Classical
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace LocalCoefficients.Lift
@@ -526,7 +522,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology
 open scoped Pointwise Classical
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace LocalCoefficients.Lift

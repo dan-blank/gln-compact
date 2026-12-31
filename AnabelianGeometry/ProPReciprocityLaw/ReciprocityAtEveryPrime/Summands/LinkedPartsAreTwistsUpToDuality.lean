@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Eigenforms.AbelianSummands.StableLin
 import AnabelianGeometry.ProPReciprocityLaw.Eigenforms.AbelianSummands.LinkedPartsAreTwistsUpToDuality
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.TateModule.GaloisRepresentationOnParts
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Dyadic.Summands
 

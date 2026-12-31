@@ -13,8 +13,6 @@ open AutomorphicComparison (Rp GLv)
 open AutomorphyLiftingStatement (Ol)
 open IwahoriModel.VH (UUa unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂)
 open ArithmeticGroupCohomology (Level)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicCohomology
 namespace SplitPlaceIsotypicVectors
@@ -76,7 +74,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace DimensionBoundAlgebraImage
@@ -111,8 +108,6 @@ open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂)
 open ArithmeticGroupCohomology (Level)
 open MvPolynomial
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicCohomology
 namespace SplitPlaceFixedVectors

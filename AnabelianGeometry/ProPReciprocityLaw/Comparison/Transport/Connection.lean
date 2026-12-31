@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Comparison.Transport.Derivations
 import AnabelianGeometry.ProPReciprocityLaw.Comparison.Transport.Symplectic
 import AnabelianGeometry.ProPReciprocityLaw.Comparison.Model.Family
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Comparison.Transport

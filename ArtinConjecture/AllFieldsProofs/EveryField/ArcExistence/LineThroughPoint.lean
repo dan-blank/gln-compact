@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.LocalAtP.ParallelLoci.Local
 import ArtinConjecture.AllFieldsProofs.EveryField.ArcExistence.NewtonMethod
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open IsLocalRing ArtinSoluble ArtinSoluble.CA ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.LocalAtP ArtinAllFields.EF.RankInduction₂ ArtinAllFields.EF.LocalAtP.Lo Gal
 open scoped Classical PowerSeries

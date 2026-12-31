@@ -6,12 +6,10 @@ import Functoriality.SmallRank.EllipticCurves.TwistedModularCurve.Main02
 import Functoriality.SmallRank.EllipticCurves.ModularityOverCMFields.FrobeniusEigenvalueRoots
 import Functoriality.SmallRank.EllipticCurves.AuxiliaryCurves.BasisCover
 import Functoriality.SmallRank.Curves.MoretBailly.SimpleRoots
-section
 namespace ModularityOverCMFields.Y
 theorem jointMonodromyAtNode_holds : JointMonodromyAtNode :=
   NodalJointMonodromy.jointMonodromyAtNode_of EllipticTateModule.pointMap_additivity_holds MoretBaillyTheory.localConditions_first_holds (MoretBaillyTheory.nod EllipticTateModule.pointMap_additivity_holds MoretBaillyTheory.ti) MoretBaillyTheory.placeExtension_holds (MoretBaillyTheory.dec MoretBaillyTheory.placeExtension_holds) (MoretBaillyTheory.inf MoretBaillyTheory.placeExtension_holds (MoretBaillyTheory.dec MoretBaillyTheory.placeExtension_holds)) MoretBaillyTheory.grp MoretBaillyTheory.torsionBasisReduction_holds
 end ModularityOverCMFields.Y
-end
 section
 open Polynomial CharactersWithLocalConditions AutomorphyLiftingStatement EllipticTateModule MoretBaillyTheory MoretBaillyTheory.SimpleRootsOfFibre
 open scoped Classical Pointwise
@@ -702,9 +700,7 @@ end ModularityOverCMFields.Y
 
 end
 end
-section
 namespace ModularityOverCMFields
 theorem moret_bailly_twisted_modular_cm : MoretBaillyTwistedModularCM :=
   Y.twisted_modular_cm_reduction (Y.yQcOf_holds (Y.moret_bailly_weil_restriction_reduction MoretBaillyTheory.moretBaillyTotallyReal_holds MoretBaillyTheory.placeExtension_holds (MoretBaillyTheory.dec MoretBaillyTheory.placeExtension_holds)) Y.jointMonodromyAtNode_holds Y.componentTransitivity_holds Y.torsionCoverExists_holds Y.torsionCoverLocalProperties_holds Y.fam Y.goodReductionIsOpen_holds)
 end ModularityOverCMFields
-end

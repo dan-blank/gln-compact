@@ -4,8 +4,6 @@ import Functoriality.SmallRank.AutomorphicForms.SiegelEisenstein.MaximalCompactS
 import Functoriality.SmallRank.LFunctions.UnitaryZetaIntegrals.QuotientIntegrals
 section
 open NumberField Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.UnfoldingPlaceByPlace
 open SymplecticTransfer UnitaryLift
@@ -168,8 +166,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.UnfoldingPlaceByPlace
 open SymplecticTransfer UnitaryLift
@@ -286,8 +282,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.UnfoldingPlaceByPlace
 open SymplecticTransfer UnitaryLift
@@ -343,8 +337,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.UnfoldingPlaceByPlace
 open SymplecticTransfer UnitaryLift
@@ -401,8 +393,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.UnfoldingPlaceByPlace
 open SymplecticTransfer UnitaryLift
@@ -459,8 +449,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.UnfoldingPlaceByPlace
 open SymplecticTransfer UnitaryLift
@@ -715,13 +703,9 @@ theorem placeByPlace_of_pureSectionUnfoldingIdentity (hB : Base) (hL : Loc) (hU 
 end UnitaryWhittaker.UnfoldingPlaceByPlace
 end
 end
-section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker
 theorem placeByPlaceAll_of_pureSectionUnfoldingIdentityAll (h : UnramifiedFixedVectorUnique.PureSectionUnfoldingIdentityAll) : PlaceByPlaceStatementAll := fun hB hL hJ E _ _ _ n κ ψ m σ0 ℒ hU hn G Lf =>
   UnfoldingPlaceByPlace.placeByPlace_of_pureSectionUnfoldingIdentity hB hL hU hn G Lf (h hB hL hJ E n κ ψ m σ0 ℒ hU hn G Lf)
 end UnitaryWhittaker
-end
 end

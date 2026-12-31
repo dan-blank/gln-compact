@@ -46,7 +46,6 @@ def RatFuncEquivAdjoinSimple {s : L} (hs : Transcendental κ s) : RatFunc κ ≃
 
 end R1
 
-section R2
 
 theorem det_pi_comp_proj_eq_prod {K : Type} [Field K] (ι : Type) [Fintype ι] : ∀ (Mo : ι → Type) [∀ i, AddCommGroup (Mo i)]
     [∀ i, Module K (Mo i)] [∀ i, FiniteDimensional K (Mo i)] (f : ∀ i, Mo i →ₗ[K] Mo i),
@@ -81,6 +80,5 @@ theorem det_pi_comp_proj_eq_prod {K : Type} [Field K] (ι : Type) [Fintype ι] :
     rw [← LinearMap.det_conj _ E, hc, LinearMap.det_prodMap, hα (fun i => Mo (some i)) (fun i => f (some i)),
       Fintype.prod_option]
 
-end R2
 
 end PadicSections.G.LocalCurveModels

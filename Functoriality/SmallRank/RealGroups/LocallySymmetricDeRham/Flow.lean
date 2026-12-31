@@ -4,8 +4,6 @@ import Functoriality.SmallRank.RealGroups.LocallySymmetricDeRham.Statements
 section
 open scoped Matrix Topology
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace FlowProjection
@@ -81,8 +79,6 @@ end
 section
 open scoped Matrix Topology
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace FlowProjection
@@ -194,8 +190,6 @@ end
 section
 open scoped Matrix Topology
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 def FlowTop : Prop := AllSym fun G A ι κ Gf _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ S => ∀ (p : ParabolicData S) D, p.IsAdjointFlowMatrix D → Continuous D →
@@ -214,8 +208,6 @@ end
 section
 open scoped Matrix Topology
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace FlowProjection

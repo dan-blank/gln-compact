@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.EveryField.Operators.StandardFlagCohomology.Shr
 noncomputable section
 open scoped Classical
 open Matrix Module
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.EF.Op.StandardFlagCohomology
 open Ch ArtinAllFields.Cx EndAndLeviPositions
 variable {p j N a b a₀ : ℕ} {k K R : Type} [Field k] [NumberField k] [Field K] [NumberField K] [Algebra k K] [CommRing R] {𝒜 ℬ D D' : Set ℕ}

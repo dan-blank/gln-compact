@@ -3,8 +3,6 @@ import ArtinConjecture.GaloisFields.MeasureTheory.FundamentalDomains.SlabUnfoldi
 import ArtinConjecture.GaloisFields.Topology.CapProduct.CycleGeometry
 import ArtinConjecture.GaloisFields.AutomorphicForms.ConeQuotientIntegration.ConeAction
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 open NumberField Matrix MeasureTheory Complex ArtinGalois.Z
 open scoped Classical ComplexOrder
 noncomputable section

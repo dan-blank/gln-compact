@@ -90,14 +90,12 @@ end IntegralDuality
 
 end
 end
-section
 noncomputable section
 namespace IntegralDuality
 theorem generalLinearCohomologyBounds_holds : Classicality.T.GeneralLinearCohomologyBounds := generalLinearCohomologyBounds_of_indBd_packG indBd packG
 theorem valuationKernelBounds_holds : Classicality.T.KernelCharacterBounds := valuationKernelBounds_of_indBd_packG indBd packG
 theorem unitaryCohomologyBounds_holds : Classicality.T.UnitaryCohomologyBounds := unitaryCohomologyBounds_of_indBd_packU indBd packU
 end IntegralDuality
-end
 end
 section
 
@@ -107,7 +105,6 @@ open ArithmeticGroupCohomology (GLa GLq rationalToAdelicGL₅ localComponentGL)
 open NormFunctor (HyperspecialFactorData GQ IwahoriPowerSubgroupPi)
 
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.TaylorWilesLevelPart
 variable {L : CharactersWithLocalConditions.Fld} [NumberField L] {m q : ℕ}
@@ -175,7 +172,6 @@ open ArithmeticGroupCohomology (GLa GLq rationalToAdelicGL₅ localComponentGL)
 open NormFunctor (IwahoriPowerSubgroupPi HyperspecialFactorData GQ diamondElementPi piQ)
 open scoped Classical
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.TaylorWilesOperatorEvaluation
 variable {L : CharactersWithLocalConditions.Fld} [NumberField L] {m q : ℕ}
@@ -261,7 +257,6 @@ section
 
 open CategoryTheory Classicality
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.ShapiroAnnihilation
 
@@ -303,7 +298,6 @@ open ArithmeticGroupCohomology (GLa GLq rationalToAdelicGL₅ localComponentGL l
 open NormFunctor (IwahoriPowerSubgroupPi HyperspecialFactorData GQ diamondElementPi piQ)
 open scoped Classical
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.PrimeToLProjectionTrivial
 variable {L : CharactersWithLocalConditions.Fld} [NumberField L] {m : ℕ} {l : ℕ} {J : NormFunctor.LvJ L m} {𝒢 σ : Type} [Group 𝒢]
@@ -337,9 +331,6 @@ open AdelicSymplecticBasics (Pl)
 open ArithmeticGroupCohomology (GLa GLq rationalToAdelicGL₅ localComponentGL localToAdelicGL)
 open scoped Classical
 
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace IntegralDuality.LevelAnnihilation
 
@@ -454,10 +445,8 @@ theorem levKill : IntegralDuality.LevelAnnihilationSplit.LevKill := by
 end IntegralDuality.LevelAnnihilation
 end
 end
-section
 
 namespace IntegralDuality
 theorem dsLink : ChangeOfWeight.T.ShapiroGhostComparison := IntegralDuality.linkOf IntegralDuality.LevelAnnihilation.levKill
 end IntegralDuality
 
-end

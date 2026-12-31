@@ -7,7 +7,6 @@ import Functoriality.Statements.Statements.CompletedLFunctions.DedekindConjectur
 section
 open NumberField Complex
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace CompletedLFunctionTheory.BrauerPoleOrder
@@ -156,7 +155,6 @@ end
 section
 open NumberField Complex Filter Topology
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace CompletedLFunctionTheory.BrauerPoleOrder
 open AutomorphicRepresentationsGL hiding WBC IsCusp SCusp blk Langlands GaloisRepresentationFacts
@@ -294,7 +292,6 @@ end
 section
 open NumberField Complex
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace CompletedLFunctionTheory.BrauerPoleOrder
@@ -376,7 +373,6 @@ end
 section
 open NumberField Complex Filter Matrix
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace CompletedLFunctionTheory
 open AutomorphicRepresentation (Fam)

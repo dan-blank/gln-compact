@@ -4,8 +4,6 @@ import Functoriality.SmallRank.TraceFormula.GlobalCochains.HilbertSpace
 section
 open MeasureTheory Filter Topology Set
 open scoped ENNReal NNReal Pointwise InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace WeightedCountingBound
@@ -174,8 +172,6 @@ end
 end
 section
 open scoped InnerProductSpace Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.S.HermitianKernelProducts
 variable {ι : Type} [Fintype ι] {L : Type} [NormedAddCommGroup L] [InnerProductSpace ℂ L]

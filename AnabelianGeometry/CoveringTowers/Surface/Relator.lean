@@ -2,7 +2,6 @@ import AnabelianGeometry.CoveringTowers.Iwasawa.Local
 import AnabelianGeometry.CoveringTowers.Profinite.Frattini
 import AnabelianGeometry.CoveringTowers.Surface.Fox
 
-set_option autoImplicit false
 
 noncomputable section
 

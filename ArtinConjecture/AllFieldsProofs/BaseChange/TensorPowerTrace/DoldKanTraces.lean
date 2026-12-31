@@ -1,8 +1,6 @@
 import Mathlib
 
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedSimpArgs false
 
 noncomputable section
 
@@ -286,7 +284,6 @@ theorem card_surjMono (m j : ℕ) :
 
 end Count
 
-section Index
 
 def indexSetEquiv (m : ℕ) : Splitting.IndexSet (op ⦋m⦌) ≃
     Σ j : Fin (m + 1), {f : Fin (m + 1) →o Fin (j + 1) // Function.Surjective f} where
@@ -305,7 +302,6 @@ theorem sum_indexSet {M : Type} [AddCommMonoid M] (m : ℕ) (g : ℕ → M) :
   simp only [Finset.sum_const, Finset.card_univ, card_surjMono]
   exact Fin.sum_univ_eq_sum_range (fun j => m.choose j • g j) (m + 1)
 
-end Index
 
 section Main
 open AlgebraicTopology AlgebraicTopology.DoldKan

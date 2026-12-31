@@ -127,7 +127,6 @@ theorem fields (N : Type) [Field N] [NumberField N] [IsGalois ℚ N] : ∃ (E L 
   exact Nat.mul_dvd_mul_right d _
 end WeilFormFiniteLevel
 
-set_option linter.unusedVariables false in
 open WeilFormFiniteLevel in
 theorem s_level (h1 : St_ideles) (h2 : St_hecke) (h7 : St_rules) (h8 : St_cocycle) : St_level := fun F F' h h' N _ _ _ i => by
   obtain ⟨E, L, _, _, _, _, _, _, _, _, _, _, k, hk⟩ := fields N

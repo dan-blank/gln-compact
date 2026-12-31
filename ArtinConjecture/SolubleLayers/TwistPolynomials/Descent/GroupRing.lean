@@ -3,7 +3,6 @@ noncomputable section
 namespace ArtinSoluble.G.Descent
 open Finset Matrix Charts
 open MvPowerSeries (coeff)
-set_option linter.unusedSectionVars false
 variable {ι κ μ Δ R S S' : Type} [CommRing R] [CommRing S] [CommRing S'] [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
   [Fintype Δ] [DecidableEq Δ]
 

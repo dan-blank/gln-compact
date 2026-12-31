@@ -2,9 +2,6 @@ import Functoriality.SmallRank.GaloisRepresentations.SolubleArtin.InertPlaceTrac
 section
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SolubleTowers.M9
@@ -124,11 +121,9 @@ theorem M9.transitiveAutomorphyStep_holds (hR : Ref) (hE : MtE) (hM : MonomialRe
 end SolubleTowers
 end
 end
-section
 noncomputable section
 namespace SolubleTowers
 theorem m9 (hR : Ref) (hE : MtE) (hM : MonomialRepresentationOfCocycle) : M9 := M9.m9_aux hR hE hM
 theorem m10 (hR : Ref) (hE : MtE) (hM : MonomialRepresentationOfCocycle) (hK : Kap) (hU : Up) : TransitiveAutomorphyStep := M9.transitiveAutomorphyStep_holds hR hE hM hK hU
 end SolubleTowers
-end
 end

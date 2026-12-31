@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.RankInduction.ObstructionVanishing.Twiste
 import ArtinConjecture.AllFields.BaseChange.Units.GlobalCocycles
 import ArtinConjecture.AllFields.EisensteinDivisor.Ladder.ProPGroup
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.DualSelmerKummer
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.RankInduction₂ ArtinAllFields.Gal ArtinAllFields.Gal.Det ArtinSoluble ArtinSoluble.CA DiscreteCohomology Dual TensorProduct ArtinAllFieldsProofs.BasePointObstruction

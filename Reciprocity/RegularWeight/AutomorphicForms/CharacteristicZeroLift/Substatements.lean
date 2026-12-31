@@ -14,8 +14,6 @@ open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂)
 open ArithmeticGroupCohomology (IsLev Level IsTorsionFreeLevel)
 open IntegralDuality (Hcs Kills powerTorsionSubmodule unitaryIsotropicSubspaces)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace LiftingSubstatements
@@ -59,8 +57,6 @@ open NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open CharactersWithLocalConditions (Fld)
 open AutomorphyLiftingStatement (Ol Ql Rep)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace EigenvalueIntegralityStatement
@@ -84,8 +80,6 @@ open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂)
 open ArithmeticGroupCohomology (IsLev Level IsTorsionFreeLevel)
 open IntegralDuality (Hcs Kills powerTorsionSubmodule unitaryIsotropicSubspaces)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace ComplexLiftAssembly
@@ -168,8 +162,6 @@ open CharactersWithLocalConditions (Fld)
 open AutomorphyLiftingStatement (Ol Ql)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace PadicCoefficientRing
@@ -204,8 +196,6 @@ open AutomorphyLiftingStatement (Ol Ql)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂)
 open ArithmeticGroupCohomology (Level)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace GenericElementExistence₂
@@ -316,8 +306,6 @@ open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂)
 open ArithmeticGroupCohomology (IsLev Level IsTorsionFreeLevel)
 open IntegralDuality (Hcs InteriorCohomology unitaryIsotropicSubspaces powerTorsionSubmodule)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 variable [Rank]
@@ -350,8 +338,6 @@ open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂)
 open ArithmeticGroupCohomology (IsLev Level IsTorsionFreeLevel)
 open IntegralDuality (Hcs InteriorCohomology unitaryIsotropicSubspaces)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 section abs
@@ -441,8 +427,6 @@ open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂)
 open ArithmeticGroupCohomology (IsLev Level IsTorsionFreeLevel)
 open IntegralDuality (Hcs InteriorCohomology unitaryIsotropicSubspaces powerTorsionSubmodule)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 def JointEigenvalueNilpotence : Prop := ∀ (K P : Type) [Field K] [IsAlgClosed K] (X V : P → Type) [∀ i, AddCommGroup (V i)] [∀ i, Module K (V i)]
@@ -500,8 +484,6 @@ open CategoryTheory
 open IntegralDuality (InvariantDownwardFamily coch dCo Hy Hrel IsCls Mor toBd homog)
 open AutomorphicCohomology.CohomologyBijectionStatements AutomorphicCohomology.CocycleClassRestriction
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.ShapiroAssembly
 theorem shapiro_of_cochain_bijections (hE : IntegralDuality.Elem) (hC : IntegralDuality.Cmp) (h1 : BijectiveCochainMapInducesBijection) (h2 : CoBij) (h3 : SubgroupInclusionBijective) (h4 : CoInd) : ShK := by
@@ -538,9 +520,7 @@ theorem shapiro_of_cochain_bijections (hE : IntegralDuality.Elem) (hC : Integral
 end AutomorphicCohomology.ShapiroAssembly
 end
 end
-section
 namespace AutomorphicCohomology
 theorem shapiroImplication_holds : ShapiroImplication := fun hE hM hH _ hC =>
   ShapiroAssembly.shapiro_of_cochain_bijections hE hC (bijectiveCochainMapInducesBijection_holds hE) CochainBijection.coBij_holds (subgroupInclusionBijective_holds hM hH) CohomologyBijectionStatements.coInd_holds
 end AutomorphicCohomology
-end

@@ -57,7 +57,6 @@ open SimpleTraceFormula (LG opR)
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (IsIsomorphicRep Fixes Iw Cusp)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.HolomorphicFormsSubspace
 structure Hy : Prop where
@@ -202,7 +201,6 @@ open MeasureTheory Filter Matrix NumberField Topology
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (IsIsomorphicRep Fixes Iw Cusp)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.HolomorphicFormsSubspace
 variable {F : Type} [Field F] [NumberField F] [IsTotallyReal F]

@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Motives.Conclusion
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.TateModule.CurveApproximation
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.TateModule.Motives
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Two.Tate
 open AnabelianReciprocityLaw.DeRham

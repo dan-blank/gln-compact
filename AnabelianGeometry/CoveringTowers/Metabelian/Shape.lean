@@ -2,7 +2,6 @@ import AnabelianGeometry.CoveringTowers.Metabelian.Laurent
 import AnabelianGeometry.CoveringTowers.Metabelian.LeadingPole
 import AnabelianGeometry.CoveringTowers.Metabelian.Weights
 
-set_option autoImplicit false
 
 noncomputable section
 

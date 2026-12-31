@@ -5,7 +5,6 @@ section
 open scoped NumberField TensorProduct Matrix Topology Classical ComplexConjugate
 open IsDedekindDomain NumberField AutomorphyLiftingStatement MeasureTheory DefiniteUnitaryGroup Filter
 open AutomorphicComparison (Rp)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceComparison
 
@@ -115,7 +114,6 @@ section
 open scoped NumberField TensorProduct Matrix Topology Classical ComplexConjugate ComplexOrder
 open IsDedekindDomain NumberField AutomorphyLiftingStatement MeasureTheory DefiniteUnitaryGroup Filter
 open AutomorphicComparison (Rp)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceComparison
 section
@@ -166,7 +164,6 @@ end
 section
 
 open scoped Matrix ComplexConjugate ComplexOrder Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceComparison.G1
 variable {n : ℕ} (b : Bump n) (N : ℕ)
@@ -179,7 +176,6 @@ end
 section
 
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceComparison.Spec
 variable {G G' : Type} [Group G] [Group G'] {X Y : Type} [AddCommMonoid X] [Module ℂ X]
@@ -257,7 +253,6 @@ section
 open scoped NumberField TensorProduct Matrix Topology Classical ComplexConjugate
 open IsDedekindDomain NumberField AutomorphyLiftingStatement MeasureTheory DefiniteUnitaryGroup Filter
 open AutomorphicComparison (Rp)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceComparison
 namespace Spec

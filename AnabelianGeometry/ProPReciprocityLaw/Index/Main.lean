@@ -9,7 +9,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Index.Taylor.Main
 import AnabelianGeometry.ProPReciprocityLaw.Index.Large.Main
 import AnabelianGeometry.ProPReciprocityLaw.Index.Data.Main
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Index
 

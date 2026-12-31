@@ -3,7 +3,6 @@ import ArtinConjecture.GaloisFields.GaloisRepresentations.OpenImage.EmbeddingsAn
 import Functoriality.SmallRank.NumberFields.Towers.SplitPrimes
 import Functoriality.SmallRank.GaloisRepresentations.AutomorphyLifting.KrasnerCrystalline
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 open NumberField IsDedekindDomain
 open scoped Pointwise
 noncomputable section

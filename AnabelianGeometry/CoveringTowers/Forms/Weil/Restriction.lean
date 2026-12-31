@@ -3,7 +3,6 @@ import AnabelianGeometry.ReciprocityLaw.GaloisRepresentations.Abelian
 import AnabelianGeometry.ReciprocityLaw.GaloisRepresentations.Descent
 import AnabelianGeometry.ReciprocityLaw.GaloisRepresentations.Subquotient
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower.Forms.Weil
 

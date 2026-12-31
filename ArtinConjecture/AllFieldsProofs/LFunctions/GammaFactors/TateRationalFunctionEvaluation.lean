@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.LFunctions.GammaFactors.DeligneTateReduct
 import ArtinConjecture.AllFieldsProofs.LFunctions.TateLocalTheory.FunctionalEquation
 import Functoriality.SmallRank.AutomorphicForms.LocalComponents.IsotypicModules
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 set_option maxHeartbeats 800000
 noncomputable section
 open NumberField IsDedekindDomain Filter Topology Matrix

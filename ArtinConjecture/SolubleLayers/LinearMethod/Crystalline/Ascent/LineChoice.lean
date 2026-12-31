@@ -2,7 +2,6 @@ import ArtinConjecture.SolubleLayers.BoundaryPoints.Conditions
 import ArtinConjecture.SolubleLayers.LinearMethod.Crystalline.Ascent.CommutatorValues
 open Matrix Filter Module
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinSoluble.L.Crys.CrystallineAscent
 open Tate Lines D D.Cond
 variable {p : ℕ} [Fact p.Prime] {K : LimitField p} {S T Z : Set (Place p)} {A R k ν σ ι : Type} [CommRing A] [CA.IsCNL A] [CommRing R] [Field k]

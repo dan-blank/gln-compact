@@ -248,7 +248,6 @@ end Abc.ComplexTorus
 
 end
 
-section
 
 section
 open Abc.AbelianVariety Abc.Galois Abc.Holomorphic Abc.ProjectiveModel Abc.ThetaFunction
@@ -365,4 +364,3 @@ end Abc.ComplexTorus
 
 end
 
-end

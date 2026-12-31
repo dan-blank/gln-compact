@@ -3,7 +3,6 @@ import Results.AllFields.WeightFiltration.GeometricStatements
 import Results.Clauses.EtaleCohomology.Mixed.ExcisionStatement
 import Results.Clauses.EtaleCohomology.Mixed.ExtTransport
 
-set_option autoImplicit false
 
 noncomputable section
 

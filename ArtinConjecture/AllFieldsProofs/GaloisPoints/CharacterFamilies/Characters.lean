@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.GaloisPoints.CharacterFamilies.Basic
 import ArtinConjecture.SolubleLayers.SelmerGroups.Selmer.Dimensions
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFields.Gal.CharacterFamilies
 open ArtinSoluble ArtinSoluble.CA IsLocalRing Module

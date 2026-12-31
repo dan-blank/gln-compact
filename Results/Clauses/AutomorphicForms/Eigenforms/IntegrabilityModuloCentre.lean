@@ -1,6 +1,5 @@
 import Results.Clauses.AutomorphicForms.Eigenforms.Defs
 
-set_option autoImplicit false
 
 open MeasureTheory Matrix Topology Filter
 open scoped Pointwise ENNReal

@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.Hom
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_OModulePresheaf_AffHom_nonempty_H0_equiv_and_HSucc_equiv_of_bijective
 
-set_option autoImplicit false
 
 universe u
 
@@ -93,10 +91,8 @@ theorem solution
   CechIsoOfBijective.main φ hφ K
 end S_AlgebraicGeometry_OModulePresheaf_AffHom_nonempty_H0_equiv_and_HSucc_equiv_of_bijective
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

@@ -17,8 +17,6 @@ namespace HR
 open B
 
 section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 variable {k L : Type} [Field k] [IsAlgClosed k] [Field L] [Algebra k L]
 
 theorem exists_uniformizer_of_isFunField (hF : IsFunField k L) (V : HPlace k L) : ∃ t, IsUnif V t :=

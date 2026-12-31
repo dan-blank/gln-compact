@@ -11,7 +11,6 @@ import AnabelianGeometry.TeichmullerForms.LGroup.Markings.RiemannExistence
 import AnabelianGeometry.ReciprocityLaw.Complements.WeilPairingDuality
 import Motives.AbelianVarieties.HilbertIrreducibility.OneParameter
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower
 

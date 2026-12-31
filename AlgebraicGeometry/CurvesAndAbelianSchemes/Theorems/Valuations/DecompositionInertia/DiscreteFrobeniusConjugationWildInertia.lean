@@ -11,10 +11,8 @@ import Mathlib.RingTheory.Valuation.ValuationSubring
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.EllipticCurve.FrobeniusTrace
 import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Valuations.DecompositionInertia.ValuationBoundOfInertia
-section
 namespace FermatProofs.S_ValuationSubring_normal_residueField_and_forall_algEquiv_exists_smul_eq_of_isGalois
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -293,8 +291,6 @@ theorem solution
     exact e.apply_symm_apply _
 end S_ValuationSubring_normal_residueField_and_forall_algEquiv_exists_smul_eq_of_isGalois
 end FermatProofs
-end
-section
 
 theorem ValuationSubring.normal_residueField_and_forall_algEquiv_exists_smul_eq_of_isGalois
     {E F : Type*} [Field E] [Field F] [Algebra E F]
@@ -312,8 +308,6 @@ theorem ValuationSubring.normal_residueField_and_forall_algEquiv_exists_smul_eq_
     Normal (IsLocalRing.ResidueField O) (IsLocalRing.ResidueField O') ∧
     ∀ τ : IsLocalRing.ResidueField O' ≃ₐ[IsLocalRing.ResidueField O] IsLocalRing.ResidueField O',
       ∃ σ : O'.decompositionSubgroup E, ∀ x : IsLocalRing.ResidueField O', σ • x = τ x := by p2m_exact_reverting @_root_.FermatProofs.S_ValuationSubring_normal_residueField_and_forall_algEquiv_exists_smul_eq_of_isGalois.solution
-end
-section
 namespace FermatProofs.S_ValuationSubring_sum_finrank_residueField_le_finrank_of_forall_mem_iff
 
 namespace ResidueDegreeSumBound
@@ -875,8 +869,6 @@ theorem solution
   ResidueDegreeSumBound.result O O' hinj hO hcompat
 end S_ValuationSubring_sum_finrank_residueField_le_finrank_of_forall_mem_iff
 end FermatProofs
-end
-section
 
 theorem ValuationSubring.sum_finrank_residueField_le_finrank_of_forall_mem_iff
     {E F : Type*} [Field E] [Field F] [Algebra E F]
@@ -891,11 +883,8 @@ theorem ValuationSubring.sum_finrank_residueField_le_finrank_of_forall_mem_iff
         (IsLocalRing.residue O a) = IsLocalRing.residue (O' j) ⟨algebraMap E F a, (hO j a).mpr a.2⟩) :
     (∀ j, FiniteDimensional (IsLocalRing.ResidueField O) (IsLocalRing.ResidueField (O' j))) ∧
       ∑ j, Module.finrank (IsLocalRing.ResidueField O) (IsLocalRing.ResidueField (O' j)) ≤ Module.finrank E F := by p2m_exact_reverting @_root_.FermatProofs.S_ValuationSubring_sum_finrank_residueField_le_finrank_of_forall_mem_iff.solution
-end
-section
 namespace FermatProofs.S_ValuationSubring_exists_isFrobeniusAt_pow_of_isDiscreteValuationRing
 
-set_option autoImplicit false
 
 open scoped Pointwise
 open IsLocalRing
@@ -997,7 +986,6 @@ theorem smul_eq_of_forall_mem_iff (W : ValuationSubring N) (σ : N ≃ₐ[K] N)
 
 end Basic
 
-section FrobAut
 
 theorem exists_algEquiv_apply_eq_pow_natCard (k κ : Type*) [Field k] [Finite k] [Field κ]
     [Algebra k κ] [Algebra.IsAlgebraic k κ] :
@@ -1016,7 +1004,6 @@ theorem exists_algEquiv_apply_eq_pow_natCard (k κ : Type*) [Field k] [Finite k]
   refine ⟨AlgEquiv.ofRingEquiv (f := e) (fun a => ?_), fun x => he x⟩
   rw [he, ← map_pow, Nat.card_eq_fintype_card, FiniteField.pow_card]
 
-end FrobAut
 
 section Infinite
 
@@ -1464,10 +1451,7 @@ theorem solution
   exact this
 end S_ValuationSubring_exists_isFrobeniusAt_pow_of_isDiscreteValuationRing
 end FermatProofs
-end
-section
 
-set_option autoImplicit false
 
 theorem ValuationSubring.exists_isFrobeniusAt_pow_of_isDiscreteValuationRing
     {R : Type} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] [Finite (IsLocalRing.ResidueField R)]
@@ -1477,11 +1461,8 @@ theorem ValuationSubring.exists_isFrobeniusAt_pow_of_isDiscreteValuationRing
     (A : ValuationSubring Ω) (hA : ∀ r : R, algebraMap K Ω (algebraMap R K r) ∈ A) (hAtop : A ≠ ⊤)
     (F : IntermediateField K Ω) [FiniteDimensional K ↥F] :
     ∃ (d : ℕ) (φ : Ω ≃ₐ[K] Ω), 0 < d ∧ (∀ z ∈ F, φ z = z) ∧ A.IsFrobeniusAt φ (p ^ d) := by p2m_exact_reverting @_root_.FermatProofs.S_ValuationSubring_exists_isFrobeniusAt_pow_of_isDiscreteValuationRing.solution
-end
-section
 namespace FermatProofs.S_ValuationSubring_residue_eq_residue_iff_valuation_sub_lt_one
 
-set_option autoImplicit false
 
 theorem solution {K : Type*} [Field K] (A : ValuationSubring K) {a b : K} (ha : a ∈ A) (hb : b ∈ A) :
     IsLocalRing.residue A ⟨a, ha⟩ = IsLocalRing.residue A ⟨b, hb⟩ ↔ A.valuation (a - b) < 1 := by
@@ -1489,14 +1470,10 @@ theorem solution {K : Type*} [Field K] (A : ValuationSubring K) {a b : K} (ha : 
   rfl
 end S_ValuationSubring_residue_eq_residue_iff_valuation_sub_lt_one
 end FermatProofs
-end
-section
 
 theorem ValuationSubring.residue_eq_residue_iff_valuation_sub_lt_one {K : Type*} [Field K]
     (A : ValuationSubring K) {a b : K} (ha : a ∈ A) (hb : b ∈ A) :
     IsLocalRing.residue A ⟨a, ha⟩ = IsLocalRing.residue A ⟨b, hb⟩ ↔ A.valuation (a - b) < 1 := by p2m_exact_reverting @_root_.FermatProofs.S_ValuationSubring_residue_eq_residue_iff_valuation_sub_lt_one.solution
-end
-section
 namespace FermatProofs.S_ValuationSubring_conj_mem_inertiaSubgroupIn_of_mem_inertiaSubgroupIn_smul
 
 open scoped Pointwise
@@ -1550,7 +1527,6 @@ theorem solution {K L : Type*} [Field K] [Field L] [Algebra K L]
       rwa [AlgEquiv.smul_def, ← AlgEquiv.mul_apply, mul_inv_cancel, AlgEquiv.one_apply] at this
 end S_ValuationSubring_conj_mem_inertiaSubgroupIn_of_mem_inertiaSubgroupIn_smul
 end FermatProofs
-end
 section
 
 open scoped Pointwise
@@ -1558,10 +1534,8 @@ theorem ValuationSubring.conj_mem_inertiaSubgroupIn_of_mem_inertiaSubgroupIn_smu
     (A : ValuationSubring L) (g : L ≃ₐ[K] L) {σ : L ≃ₐ[K] L} (hσ : σ ∈ (g • A).inertiaSubgroupIn K) :
     g⁻¹ * σ * g ∈ A.inertiaSubgroupIn K := by p2m_exact_reverting @_root_.FermatProofs.S_ValuationSubring_conj_mem_inertiaSubgroupIn_of_mem_inertiaSubgroupIn_smul.solution
 end
-section
 namespace FermatProofs.S_ValuationSubring_IsFrobeniusAt_conj_mul_pow_inv_mem_inertiaSubgroupIn_and_wild
 
-set_option autoImplicit false
 
 open scoped Pointwise
 
@@ -1857,10 +1831,7 @@ theorem solution
   exact res_cocycle_inv_mul P hτqI hz
 end S_ValuationSubring_IsFrobeniusAt_conj_mul_pow_inv_mem_inertiaSubgroupIn_and_wild
 end FermatProofs
-end
-section
 
-set_option autoImplicit false
 
 theorem ValuationSubring.IsFrobeniusAt.conj_mul_pow_inv_mem_inertiaSubgroupIn_and_wild
     {K L : Type*} [Field K] [Field L] [Algebra K L] [Algebra.IsAlgebraic K L]
@@ -1868,14 +1839,9 @@ theorem ValuationSubring.IsFrobeniusAt.conj_mul_pow_inv_mem_inertiaSubgroupIn_an
     {φ : L ≃ₐ[K] L} (hφ : P.IsFrobeniusAt φ q) {τ : L ≃ₐ[K] L} (hτ : τ ∈ P.inertiaSubgroupIn K) :
     φ * τ * φ⁻¹ * (τ ^ q)⁻¹ ∈ P.inertiaSubgroupIn K ∧
       ∀ z : L, z ≠ 0 → (φ * τ * φ⁻¹ * (τ ^ q)⁻¹) z * z⁻¹ - 1 ∈ P.nonunits := by p2m_exact_reverting @_root_.FermatProofs.S_ValuationSubring_IsFrobeniusAt_conj_mul_pow_inv_mem_inertiaSubgroupIn_and_wild.solution
-end
-section
 namespace FermatProofs.S_ValuationSubring_apply_eq_self_of_pow_apply_eq_self_of_wild
 
 universe u v
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 namespace GaloisRep
 namespace WildInertiaFixedPoint
@@ -1972,7 +1938,6 @@ theorem solution {K : Type u} {L : Type v} [Field K] [Field L]
     ((ValuationSubring.mem_nonunits_iff A).mp hA) hm y h
 end S_ValuationSubring_apply_eq_self_of_pow_apply_eq_self_of_wild
 end FermatProofs
-end
 section
 
 universe u v
@@ -1981,10 +1946,8 @@ theorem ValuationSubring.apply_eq_self_of_pow_apply_eq_self_of_wild {K : Type u}
     (hwild : ∀ z : L, z ≠ 0 → σ z * z⁻¹ - 1 ∈ A.nonunits) {m : ℕ} (hm : m.Coprime q) {y : L}
     (h : (σ ^ m) y = y) : σ y = y := by p2m_exact_reverting @_root_.FermatProofs.S_ValuationSubring_apply_eq_self_of_pow_apply_eq_self_of_wild.solution
 end
-section
 namespace FermatProofs.S_ValuationSubring_exists_forall_pow_prime_pow_apply_eq_of_wild_of_normal
 
-set_option autoImplicit false
 
 namespace WildInertiaOrder
 
@@ -2057,10 +2020,7 @@ theorem solution
   exact ValuationSubring.apply_eq_self_of_pow_apply_eq_self_of_wild P hP hρ hcop hfix
 end S_ValuationSubring_exists_forall_pow_prime_pow_apply_eq_of_wild_of_normal
 end FermatProofs
-end
-section
 
-set_option autoImplicit false
 
 theorem ValuationSubring.exists_forall_pow_prime_pow_apply_eq_of_wild_of_normal
     {K L : Type*} [Field K] [Field L] [Algebra K L]
@@ -2068,11 +2028,8 @@ theorem ValuationSubring.exists_forall_pow_prime_pow_apply_eq_of_wild_of_normal
     {σ : L ≃ₐ[K] L} (hwild : ∀ z : L, z ≠ 0 → σ z * z⁻¹ - 1 ∈ P.nonunits)
     (F : IntermediateField K L) [FiniteDimensional K F] [Normal K F] :
     ∃ a : ℕ, ∀ x ∈ F, (σ ^ (p ^ a)) x = x := by p2m_exact_reverting @_root_.FermatProofs.S_ValuationSubring_exists_forall_pow_prime_pow_apply_eq_of_wild_of_normal.solution
-end
-section
 namespace FermatProofs.S_ValuationSubring_exists_isFrobeniusAt_pow_forall_inertiaSubgroupIn_conj_mul_pow_inv_wild_of_isDiscreteValuationRing
 
-set_option autoImplicit false
 
 namespace GaloisValuationSubringLiesOverPrime
 
@@ -2190,10 +2147,7 @@ theorem solution
     (liesOverPrime_of_ne_top p hp A hA hAtop) hwild F'
 end S_ValuationSubring_exists_isFrobeniusAt_pow_forall_inertiaSubgroupIn_conj_mul_pow_inv_wild_of_isDiscreteValuationRing
 end FermatProofs
-end
-section
 
-set_option autoImplicit false
 
 theorem ValuationSubring.exists_isFrobeniusAt_pow_forall_inertiaSubgroupIn_conj_mul_pow_inv_wild_of_isDiscreteValuationRing
     {R : Type} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] [Finite (IsLocalRing.ResidueField R)]
@@ -2208,4 +2162,3 @@ theorem ValuationSubring.exists_isFrobeniusAt_pow_forall_inertiaSubgroupIn_conj_
         (∀ z : Ω, z ≠ 0 → (φ * τ * φ⁻¹ * (τ ^ (p ^ d))⁻¹) z * z⁻¹ - 1 ∈ A.nonunits) ∧
         ∀ (F' : IntermediateField K Ω) [FiniteDimensional K ↥F'] [Normal K ↥F'],
           ∃ a : ℕ, ∀ x ∈ F', ((φ * τ * φ⁻¹ * (τ ^ (p ^ d))⁻¹) ^ (p ^ a)) x = x := by p2m_exact_reverting @_root_.FermatProofs.S_ValuationSubring_exists_isFrobeniusAt_pow_forall_inertiaSubgroupIn_conj_mul_pow_inv_wild_of_isDiscreteValuationRing.solution
-end

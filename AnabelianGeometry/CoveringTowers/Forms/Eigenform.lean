@@ -3,7 +3,6 @@ import AnabelianGeometry.CoveringTowers.Forms.Germs
 import AnabelianGeometry.CoveringTowers.Forms.Matching
 import AnabelianGeometry.CoveringTowers.Profinite.Cover
 
-set_option autoImplicit false
 
 noncomputable section
 

@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.PadicGroups.LocalLanglands.Twists
 open NumberField IsDedekindDomain Matrix Filter
 open scoped TensorProduct
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AutomorphicRepresentationsGL.Red

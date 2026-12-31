@@ -2,7 +2,6 @@ import Mathlib
 import ArtinConjecture.AllFields.GaloisPoints.TriangularAlgebra
 import ArtinConjecture.AllFieldsProofs.BaseChange.RepresentationOrder.Generators
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 namespace ArtinAllFieldsProofs.MatrixOrderSplitting
 open IsLocalRing ArtinAllFields.Gal Polynomial

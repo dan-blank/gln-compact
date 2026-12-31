@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.BaseCases.Theta.Curve
 import AbelianVarieties.PadicPeriodBound.SiegelFamilies.Endomorphisms.ShiftLaws
 import AbelianVarieties.PadicPeriodBound.SiegelFamilies.Endomorphisms.ThetaConsequence
 
-set_option autoImplicit false
 
 open MumfordTateTateForms.LG.LevelRing
 

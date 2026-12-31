@@ -7,7 +7,6 @@ import Reciprocity.RegularWeight.GaloisRepresentations.Polarisations.SymmetricPa
 section
 open scoped NumberField Polynomial Matrix Pointwise Classical
 open Polynomial NumberField IsDedekindDomain DworkFamily.St
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity
 open St
@@ -184,7 +183,6 @@ end
 section
 open scoped NumberField Polynomial Matrix Pointwise Classical
 open Polynomial NumberField IsDedekindDomain DworkFamily.St
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity
 open St
@@ -281,7 +279,6 @@ end
 section
 open scoped NumberField Polynomial Matrix Pointwise Classical
 open Polynomial NumberField IsDedekindDomain DworkFamily.St
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity
 open St
@@ -513,7 +510,6 @@ end
 section
 open scoped NumberField Polynomial Matrix Pointwise Classical
 open Polynomial NumberField IsDedekindDomain DworkFamily.St
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity
 open St
@@ -553,7 +549,6 @@ end
 section
 open scoped NumberField Polynomial Matrix Pointwise Classical
 open Polynomial NumberField IsDedekindDomain DworkFamily.St
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity
 open St
@@ -569,7 +564,6 @@ end
 section
 open scoped NumberField Polynomial Matrix Pointwise Classical
 open Polynomial NumberField IsDedekindDomain DworkFamily.St
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.QuadraticBaseChangeMembers
 open St
@@ -680,7 +674,6 @@ end
 section
 open scoped NumberField Polynomial Matrix Pointwise Classical
 open Polynomial NumberField IsDedekindDomain DworkFamily.St
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.QuadraticBaseChangeMembers
 open St
@@ -887,7 +880,6 @@ end
 section
 open scoped NumberField Polynomial Matrix Pointwise Classical
 open Polynomial NumberField IsDedekindDomain DworkFamily.St
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.QuadraticBaseChangeMembers
 open St
@@ -946,7 +938,6 @@ end
 section
 open scoped NumberField Polynomial Matrix Pointwise Classical
 open Polynomial NumberField IsDedekindDomain DworkFamily.St
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.QuadraticBaseChangeMembers
 open St
@@ -1000,7 +991,6 @@ end
 section
 open scoped NumberField Polynomial Matrix Pointwise Classical
 open Polynomial NumberField IsDedekindDomain DworkFamily.St
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity
 open St
@@ -1020,7 +1010,6 @@ end
 section
 open scoped NumberField Polynomial Classical
 open Polynomial NumberField IsDedekindDomain DworkFamily.St
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.GaloisAlmostEverywhereTransfer
 open St World
@@ -1111,7 +1100,6 @@ end
 section
 open scoped NumberField Polynomial Classical
 open Polynomial NumberField IsDedekindDomain DworkFamily.St
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.GaloisAlmostEverywhereTransfer
 open St World
@@ -1195,7 +1183,6 @@ end
 section
 open scoped NumberField Polynomial Classical
 open Polynomial NumberField IsDedekindDomain DworkFamily.St
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.GaloisAlmostEverywhereTransfer
 open St World
@@ -1266,16 +1253,12 @@ theorem regularAlgebraicComparison_of_laws (W : World) (L : W.Laws) : W.RegularA
 end RegularReciprocity.GaloisAlmostEverywhereTransfer
 end
 end
-section
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.World
 theorem brAut (W : World) (B : Basic) (H : Hodge) (L : W.Laws) (K : W.Calc) : W.AutomorphyComparison := RegularReciprocity.GaloisAlmostEverywhereTransfer.comparison_aut W B L
 theorem regularAlgebraicComparison_of_laws_calc (W : World) (B : Basic) (H : Hodge) (L : W.Laws) (K : W.Calc) : W.RegularAlgebraicComparison := RegularReciprocity.GaloisAlmostEverywhereTransfer.regularAlgebraicComparison_of_laws W L
 end RegularReciprocity.World
 end
-end
-section
 namespace RegularReciprocity.World
 variable {W : World}
 theorem calcOf (B : Basic) (L : W.Laws) : W.Calc :=
@@ -1296,11 +1279,9 @@ theorem skelOf (B : Basic) (H : Hodge) (L : W.Laws) (U : Uniq) : W.Skel :=
   ⟨redInf W B H L K R u, redOdd W B H L K R u, redCls W B H L K R u, redAll W B H L K R u, redInd W B H L K R,
     irrOf W B H L K, geoAll W B H L K, u, brAut W B H L K, regularAlgebraicComparison_of_laws_calc W B H L K, U⟩
 end RegularReciprocity.World
-end
 section
 open scoped NumberField Classical Polynomial
 open NumberField DworkFamily.St Polynomial
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity
 namespace DeterminantSign

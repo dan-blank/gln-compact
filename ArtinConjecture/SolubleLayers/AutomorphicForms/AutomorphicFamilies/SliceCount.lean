@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.Statements.Slices.LocalSlicePieces
 import ForMathlib.Compatibility.MemLp
 import ArtinConjecture.GaloisFields.Adeles.Conjugation.Main
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinSoluble.X.Fr
 open NumberField IsDedekindDomain Matrix ArtinGalois.AutomorphicAnalyticInputs ArtinGalois.AdelicMeasuresSpectralDensities ArtinGalois.SliceCentralCharacter ArtinGalois.EllipticWhittakerLocal
 open ArtinGalois.PW (conjOf places Chosen)

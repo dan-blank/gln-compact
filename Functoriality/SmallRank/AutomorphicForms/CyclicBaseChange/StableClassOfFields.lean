@@ -8,7 +8,6 @@ import Functoriality.SmallRank.AutomorphicForms.SolubleTransfers.BaseChangeFibre
 section
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace CyclicBaseChange.C
@@ -106,8 +105,6 @@ end
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace CyclicBaseChange.C
@@ -162,8 +159,6 @@ end
 section
 open NumberField Filter Polynomial
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.C
 open AutomorphicRepresentationsGL hiding WBC
@@ -305,9 +300,6 @@ end
 section
 open NumberField Filter IsDedekindDomain
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.deprecated false
 noncomputable section
 namespace CyclicBaseChange.C
 open AutomorphicRepresentationsGL hiding WBC IsCusp SCusp blk

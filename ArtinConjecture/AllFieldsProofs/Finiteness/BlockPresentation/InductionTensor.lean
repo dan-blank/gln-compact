@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.InducedModules
 import ArtinConjecture.AllFieldsProofs.Finiteness.InducedModuleTensor.Basic
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 

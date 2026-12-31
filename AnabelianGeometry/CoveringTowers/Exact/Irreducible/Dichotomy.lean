@@ -2,7 +2,6 @@ import AnabelianGeometry.CoveringTowers.Exact.Irreducible.Constituent
 import AnabelianGeometry.CoveringTowers.Exact.Irreducible.Operators
 import AnabelianGeometry.CoveringTowers.Exact.Operators.Main
 
-set_option autoImplicit false
 
 noncomputable section
 

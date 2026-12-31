@@ -7,7 +7,6 @@ import Functoriality.SmallRank.ModuliSpaces.PELModuli.KottwitzConditionDescent
 import Functoriality.SmallRank.ModuliSpaces.PELModuli.LevelConditionDescent
 section
 open CategoryTheory Limits AlgebraicGeometry TensorProduct
-set_option linter.style.haveILetI false
 noncomputable section
 namespace DerivedPatching.EndomorphismCMEquation
 open _root_.UnitaryShimuraModels _root_.UnitaryShimuraModels.AbS
@@ -80,7 +79,6 @@ end
 end
 section
 open CategoryTheory Limits AlgebraicGeometry TensorProduct IsLocalRing
-set_option linter.style.haveILetI false
 noncomputable section
 namespace DerivedPatching.EndomorphismCMEquation
 open _root_.UnitaryShimuraModels _root_.UnitaryShimuraModels.AbS
@@ -159,8 +157,6 @@ end
 end
 section
 open CategoryTheory Limits AlgebraicGeometry IsLocalRing NumberField
-set_option linter.style.haveILetI false
-set_option linter.unusedVariables false
 noncomputable section
 namespace DerivedPatching.EndomorphismCMEquation
 open _root_.UnitaryShimuraModels (SmallScheme₄ Sp spm AbS)

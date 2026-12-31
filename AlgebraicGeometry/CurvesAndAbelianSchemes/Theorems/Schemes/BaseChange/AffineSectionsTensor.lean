@@ -1,10 +1,8 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.TwoAffineOpenCover
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_exists_algEquiv_tensor_sections_pullback_fst_preimage_of_isAffineOpen
 
-set_option autoImplicit false
 
 universe u
 
@@ -194,10 +192,8 @@ theorem solution
   AlgebraicGeometry.Scheme.TwoAffineOpenCover.exists_algEquiv_sections_baseChange c U hU A
 end S_AlgebraicGeometry_Scheme_exists_algEquiv_tensor_sections_pullback_fst_preimage_of_isAffineOpen
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 
@@ -215,10 +211,8 @@ theorem AlgebraicGeometry.Scheme.exists_algEquiv_tensor_sections_pullback_fst_pr
       ∀ s : Γ(X, U), e ((1 : A) ⊗ₜ[R] s) =
         ((Limits.pullback.fst c (Scheme.TwoAffineOpenCover.specMap R A)).app U).hom s := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_Scheme_exists_algEquiv_tensor_sections_pullback_fst_preimage_of_isAffineOpen.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_exists_algEquiv_sections_pullback_fst_preimage_tensor_of_isAffineOpen
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TensorProduct
 
@@ -321,10 +315,8 @@ theorem solution
   exact congrArg (fun F : Γ(A, V) ⊗[K] H →ₐ[K] Γ(A, V') ⊗[K] H => F t) hF
 end S_AlgebraicGeometry_exists_algEquiv_sections_pullback_fst_preimage_tensor_of_isAffineOpen
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TensorProduct
 

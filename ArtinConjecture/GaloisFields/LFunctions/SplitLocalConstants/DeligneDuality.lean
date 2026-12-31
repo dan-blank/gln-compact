@@ -5,7 +5,6 @@ import Functoriality.SmallRank.ClassFieldTheory.ArtinMap.GlobalNorm
 
 open scoped NumberField Classical Topology WithZeroTopology Matrix
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory MeasureTheory
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 400000
 set_option autoImplicit false
 noncomputable section

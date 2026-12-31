@@ -7,7 +7,6 @@ import Mathlib.Algebra.Polynomial.Div
 import Mathlib.RingTheory.Ideal.Quotient.Operations
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Reciprocity.RegularWeight.LinearAlgebra.Minors.KernelLifting
-section
 
 namespace SemistableCompatibility.IdempotentSpannedSubalgebra
 noncomputable section
@@ -85,8 +84,6 @@ theorem decomp [IsAlgClosed K] (V : Subalgebra K A) (e : ι → A) (he : Complet
 
 end
 end SemistableCompatibility.IdempotentSpannedSubalgebra
-end
-section
 
 namespace SemistableCompatibility.OrthogonalIdempotentPermutation
 noncomputable section
@@ -186,7 +183,6 @@ theorem perm_of (V : Subalgebra K A) {ε : κ → A} (hε : CompleteOrthogonalId
 
 end
 end SemistableCompatibility.OrthogonalIdempotentPermutation
-end
 section
 
 open Polynomial Matrix Module
@@ -307,7 +303,6 @@ theorem interp {R : Type} [CommRing R] (hu : ∀ k : ℕ, k ≠ 0 → IsUnit (k 
 end PolynomialRootInterpolation
 end SemistableCompatibility
 end
-section
 
 namespace SemistableCompatibility.GeneralisedEigenspaceScaling
 open Module End
@@ -418,7 +413,6 @@ theorem scale_mat {n : ℕ} (T N : Matrix (Fin n) (Fin n) K) (hT : IsUnit T) (Q 
 
 end
 end SemistableCompatibility.GeneralisedEigenspaceScaling
-end
 section
 
 open scoped Matrix

@@ -1,7 +1,6 @@
 import AnabelianGeometry.CoveringTowers.First.ScalarLevel
 import AnabelianGeometry.CoveringTowers.Profinite.Large
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower.First
 

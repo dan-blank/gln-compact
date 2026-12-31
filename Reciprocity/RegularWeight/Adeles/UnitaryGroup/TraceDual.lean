@@ -5,12 +5,10 @@ import Functoriality.SmallRank.ModuliSpaces.BailyBorel.Koecher
 import Reciprocity.RegularWeight.ModuliSpaces.HeckeMaps.IsogenyOnPoints
 import Reciprocity.RegularWeight.EtaleCohomology.UnitaryVanishing.ComplexFibre
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open NumberField Matrix Filter Topology
 open AdelicSymplecticBasics (Pl Fv toV)
-set_option linter.unusedVariables false
 noncomputable section
 namespace IwahoriModel
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]
@@ -174,12 +172,10 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open NumberField Matrix Filter Topology
 open AdelicSymplecticBasics (Pl Fv toV)
-set_option linter.unusedVariables false
 noncomputable section
 namespace IwahoriModel
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]
@@ -337,7 +333,6 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open NumberField Matrix Filter Topology
@@ -425,7 +420,6 @@ end IwahoriModel.UnitaryUniformisation
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open NumberField Matrix Filter Topology
@@ -525,8 +519,6 @@ end IwahoriModel.UnitaryUniformisation
 end
 end
 section
-set_option linter.unusedSectionVars false
-set_option linter.deprecated false
 open IwahoriModel (Rank)
 variable [Rank]
 open NumberField IsDedekindDomain

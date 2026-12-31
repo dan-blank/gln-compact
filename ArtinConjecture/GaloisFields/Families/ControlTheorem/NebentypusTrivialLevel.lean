@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.Families.ControlTheorem.NebentypusAuxiliaryPlaces
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 800000
 open NumberField IsDedekindDomain
 open scoped Classical Topology
@@ -51,7 +50,6 @@ theorem twistIsAction_invNebentypus (W0 : BasicWeightData D) {cc : ℕ} (hcc : 1
 theorem descendedBasicLattice_full (W0 : BasicWeightData D) : FullO2 c (DescendedBasicLattice c W0) :=
   ⟨ArtinGaloisProofs.EigenspaceEmbedding.latticeBaseChangeMap_injective₂ (c := c) (W0 := W0), ArtinGaloisProofs.EigenspaceEmbedding.range_latticeBaseChangeMap (c := c) (W0 := W0)⟩
 
-set_option maxHeartbeats 800000 in
 theorem level (hyp226 : D.Neat) (hfin : IsOfFinOrder χ.μ) (hE : EvS χ 0 f0) {cc : ℕ} (hcc : 1 ≤ cc)
     (hmul : ∀ u ∈ LevelSubgroup D 0 cc, ∀ v ∈ LevelSubgroup D 0 cc, invNebentypusAtWeightPoint f0 (u * v) = invNebentypusAtWeightPoint f0 u * invNebentypusAtWeightPoint f0 v) :
     ∃ (U' : Subgroup (FiniteAdelicGL₁₁ D)) (Uw : ∀ w : RamanujanSelberg.Pl D.K, Subgroup (GL (Fin D.N) (w.adicCompletion D.K))),

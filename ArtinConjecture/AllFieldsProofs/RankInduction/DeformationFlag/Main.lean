@@ -2,7 +2,6 @@ import Mathlib
 import ArtinConjecture.AllFields.GaloisPoints.TriangularAlgebra
 
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 namespace ArtinAllFieldsProofs.DeformationInvariantFlag
 open ArtinAllFields.Gal Matrix

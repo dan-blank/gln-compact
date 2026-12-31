@@ -5,8 +5,6 @@ open scoped NumberField Matrix Topology Classical
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (GLv)
 open ArithmeticGroupCohomology (Level)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace LocalCosetSum
@@ -110,8 +108,6 @@ open scoped NumberField Matrix Classical
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (GLv)
 open ArithmeticGroupCohomology (Level)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace LocalSatakeBlocks

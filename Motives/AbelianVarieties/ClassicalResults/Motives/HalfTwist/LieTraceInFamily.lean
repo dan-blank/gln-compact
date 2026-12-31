@@ -1,6 +1,5 @@
 import Motives.AbelianVarieties.ClassicalResults.Motives.HalfTwist.LieTrace
 
-set_option autoImplicit false
 
 noncomputable section
 namespace AbelianMotives.ClassicalResults₂.HalfTwist₂

@@ -1,6 +1,5 @@
 import AnabelianGeometry.ProPReciprocityLaw.Family.Universal.Quadrics
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Family
 open MumfordTateTateForms MumfordTateTateForms.LG Universal

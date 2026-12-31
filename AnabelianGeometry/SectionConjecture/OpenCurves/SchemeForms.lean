@@ -1,7 +1,6 @@
 import AnabelianGeometry.SectionConjecture.OpenCurves.RationalPlaces
 import AnabelianGeometry.SectionConjecture.FundamentalGroups.CuspsAndCentre
 
-set_option autoImplicit false
 
 noncomputable section
 namespace SectionsAndComplements.SchemesToFields

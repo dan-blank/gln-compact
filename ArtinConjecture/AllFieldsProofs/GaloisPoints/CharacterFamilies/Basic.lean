@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.GaloisPoints.TorusMap
 import ArtinConjecture.AllFields.Monodromy.InitialPointLemmas
 import ArtinConjecture.AllFields.GaloisPoints.FreePoints
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFields.Gal.CharacterFamilies
 open ArtinSoluble ArtinSoluble.CA IsLocalRing Module

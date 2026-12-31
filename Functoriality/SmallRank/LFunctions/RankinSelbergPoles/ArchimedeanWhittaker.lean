@@ -8,8 +8,6 @@ import Functoriality.SmallRank.LFunctions.RankinSelbergPoles.ConjugateCharacters
 import Functoriality.SmallRank.RealGroups.ArchimedeanTemperedness.HeckeInfinityType
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.PoleAnalysis.P1
 open scoped Classical ComplexConjugate ComplexOrder ENNReal Matrix.Norms.Operator
@@ -68,8 +66,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.PoleAnalysis.P1
 open scoped Classical ComplexConjugate ComplexOrder ENNReal NNReal Matrix.Norms.Operator
@@ -171,8 +167,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.PoleAnalysis.P1
 open ArchimedeanUnfolding₂
@@ -240,8 +234,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.PoleAnalysis.P1
 open scoped Classical ComplexConjugate ComplexOrder ENNReal NNReal Matrix.Norms.Operator
@@ -371,8 +363,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.PoleAnalysis.PoleEstimates
 open scoped Classical ComplexOrder Matrix.Norms.Operator
@@ -473,8 +463,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.PoleAnalysis
 open scoped Classical ComplexConjugate ComplexOrder ENNReal NNReal Matrix.Norms.Operator
@@ -606,13 +594,9 @@ theorem asm : Asm := by
 end RankinSelbergTheory.PoleAnalysis
 end
 end
-section
 namespace RankinSelbergTheory.PoleAnalysis
 theorem poleG2_of (h : T7) : PoleG2 :=
   have ⟨a, b, c, d, e⟩ := ConjugateAdditiveCharacters.t6
   asm (P1.t1 HalfPlaneSeparation.t2.1 c ArchimedeanWhittakerTheory.HeckeCharacterDensity.heckeInfinityTypeDensity_holds ArchimedeanWhittakerTheory.CuspWhittakerInjectivity.hInd) HalfPlaneSeparation.t2.2 ComplexMellinTransform.t3 PoleAnalysisTranslates.t4.1 PoleAnalysisTranslates.t4.2 MirabolicBlockInduction.t5 d e a b c (h b c ArchimedeanWhittakerTheory.CuspWhittakerInjectivity.hInd)
 end RankinSelbergTheory.PoleAnalysis
-end
-section
 theorem RankinSelbergTheory.PoleAnalysis.poleG2 : RankinSelbergTheory.PoleAnalysis.PoleG2 := RankinSelbergTheory.PoleAnalysis.poleG2_of RankinSelbergTheory.PoleAnalysis.PoleEstimates.t7
-end

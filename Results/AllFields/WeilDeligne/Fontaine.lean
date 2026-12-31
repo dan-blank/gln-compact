@@ -4,7 +4,6 @@ import Results.Clauses.GaloisRepresentations.WeightMonodromy.ConjugatePrimes
 import Results.Clauses.EtaleCohomology.Automorphy.CommonIsobaricSum
 import Reciprocity.AllWeights.PadicHodgeTheory.JannsenWeightMonodromy.PurityAlongEmbedding
 
-set_option autoImplicit false
 
 open NumberField Matrix ReciprocityAllWeights.EtaleCohomologyOfVarieties MainClauses.ArithmeticGeometry.WeightMonodromyEveryPrime.ConjugatePrimes
 

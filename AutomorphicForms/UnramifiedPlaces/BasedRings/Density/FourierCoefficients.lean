@@ -1,6 +1,5 @@
 import AutomorphicForms.UnramifiedPlaces.BasedRings.Lattice.Lemmas
 import AutomorphicForms.UnramifiedPlaces.BasedRings.Chamber.VandermondeAlternant
-set_option autoImplicit false
 open Filter Topology MeasureTheory
 open scoped Classical ComplexConjugate
 noncomputable section

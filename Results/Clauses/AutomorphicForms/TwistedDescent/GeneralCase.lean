@@ -2,7 +2,6 @@ import Results.Clauses.AutomorphicForms.TwistedDescent.IntermediateStatements
 import Results.Clauses.AutomorphicForms.Transfer.Existence
 import Functoriality.SmallRank.AutomorphicForms.ArthurClozel.StrongLifting
 
-set_option autoImplicit false
 
 namespace MainClauses.ArithmeticGeometry.Twist
 open AutomorphicRepresentationsGL Transfer

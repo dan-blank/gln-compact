@@ -2,7 +2,6 @@ import Functoriality.SmallRank.AutomorphicForms.TensorProduct.Basic
 import Functoriality.SmallRank.Statements.BaseChangeAndInduction.Global
 open NumberField Filter Topology
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CMBaseChange
 open AutomorphicTensorProduct

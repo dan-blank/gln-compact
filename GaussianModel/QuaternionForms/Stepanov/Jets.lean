@@ -5,7 +5,6 @@ namespace QuaternionForms.Stepanov
 open GaussianFoundations.Laurent Set Function
 open PowerSeries (C)
 open scoped ENNReal PowerSeries
-set_option linter.unusedSectionVars false
 
 variable {F E D : Type} [VField F] [VComplete F] [VField E] [VComplete E] [Group D] [TopologicalSpace D] [MeasurableSpace D] [Scaled D]
   {S : Scaling F D} (Δ : Disc S) {e : Const F →ᵣ 𝒪 E} {x y : Point e} {A B P Q : Profile D} {s s' : ℝ} {r : 𝒪 E} {f : (𝒪 E)⟦X⟧}

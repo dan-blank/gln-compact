@@ -1,6 +1,5 @@
 import AnabelianGeometry.SectionConjecture.ExtensionOfASection.RestrictionOfAutomorphisms
 
-set_option autoImplicit false
 
 noncomputable section
 namespace SectionsAndComplements.FunctionField₂.SectionExtension₂

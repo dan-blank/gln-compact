@@ -7,7 +7,6 @@ import Functoriality.SmallRank.AbelianVarieties.AbelianSchemes.BaseChange
 import Functoriality.SmallRank.AbelianVarieties.AbelianSchemes.IsogenyCriterion
 import Reciprocity.RegularWeight.ModuliSpaces.PELModuli.MarkingIndependence
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 noncomputable section
@@ -180,7 +179,6 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 noncomputable section
@@ -424,7 +422,6 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 noncomputable section
@@ -556,7 +553,6 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 noncomputable section
@@ -820,7 +816,6 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 noncomputable section

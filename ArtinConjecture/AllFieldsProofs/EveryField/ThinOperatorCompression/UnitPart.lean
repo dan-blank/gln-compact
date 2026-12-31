@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.EveryField.ThinOperatorCompression.HeckePrime
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFields.EF.Rat
 open ArtinSoluble ArtinSoluble.CA Gal RankInduction₂ LocalAtP Filter IsLocalRing

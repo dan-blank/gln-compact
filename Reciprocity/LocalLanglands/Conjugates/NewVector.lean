@@ -2,7 +2,6 @@ import Reciprocity.LocalLanglands.Conjugates.FixedLinearForms
 import Functoriality.SmallRank.TraceFormula.UnitaryAscent.SphericalLine
 import GaussianModel.RankTwo.LocalFactorComparison
 
-set_option autoImplicit false
 
 namespace LocalLanglandsTheory.ConjugatesUnderAutComplex
 

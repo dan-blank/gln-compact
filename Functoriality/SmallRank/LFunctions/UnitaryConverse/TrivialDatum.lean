@@ -3,7 +3,6 @@ import Functoriality.SmallRank.AutomorphicForms.TemperedForms.IntermediateStatem
 import Functoriality.SmallRank.TraceFormula.UnitaryComparison.SplitPlaceSequence
 section
 open NumberField IsDedekindDomain Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryConverseTheorem.UnitaryConverseAssembly
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -76,7 +75,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryConverseTheorem.UnitaryConverseAssembly
 open AdelicSymplecticBasics (Pl Fv toV)

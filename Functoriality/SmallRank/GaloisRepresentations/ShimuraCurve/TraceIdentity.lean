@@ -11,7 +11,6 @@ open UnitarySimilitudeShimura.ParahoricTrace₂ (KPw IsParahoricExtensionOfLeviF
 open UnitarySimilitudeShimura.LocalHeckeLift (Sp out_r)
 open UnitarySimilitudeShimura.Cg (IsCommutingSplitting SplitProductSubgroup rest)
 open HilbertGaloisRepresentation.TwistedShimuraCohomology (TwistedUnitarySimilitudeGroup cwG MM TwistedLineStabiliser ct IsTwistedUOperatorElement Ext GoodAt)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation.TraceIdentityLemmas
 variable {k : Fld} [NumberField k] [IsCMField k] {B : Type} [DivisionRing B] [Algebra k B] [StarRing B]
@@ -108,7 +107,6 @@ open UnitarySimilitudeShimura (RationalFiniteAdeles SplitE Far Over GLw KOs HFn 
 open UnitarySimilitudeShimura.ParahoricTrace₂ (KPw)
 open UnitarySimilitudeShimura.Cg (IsCommutingSplitting SplitProductSubgroup)
 open HilbertGaloisRepresentation.A (CMQuaternionData)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation.TraceIdentityLemmas
 theorem trace_eq_trace_on_automorphicForms {Γ H A L : Type} [Group Γ] [Group H] [Group A] [Group L] (e : Γ ≃* H × A) (Δ : Subgroup Γ)

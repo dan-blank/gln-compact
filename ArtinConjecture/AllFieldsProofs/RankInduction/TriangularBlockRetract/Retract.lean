@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EveryField.RankInduction.Loci
 import ArtinConjecture.AllFields.EveryField.RankInduction.Smoothness.JacobianCriterion
 import ArtinConjecture.AllFields.EveryField.RankInduction.SmoothMaps
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.TriangularBlockRetract
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.RankInduction₂ IsLocalRing ArtinSoluble.CA Smo

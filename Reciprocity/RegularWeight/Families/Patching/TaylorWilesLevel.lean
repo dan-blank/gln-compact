@@ -168,7 +168,6 @@ end T
 end ChangeOfWeight
 end
 end
-section
 
 noncomputable section
 namespace ChangeOfWeight.DimensionShifting₂
@@ -244,8 +243,6 @@ theorem coverMap_surj (Y : FiniteCoefficientModule A K) (𝔟 : Ideal A) [Finite
 
 end ChangeOfWeight.DimensionShifting₂
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight.DimensionShifting₂
@@ -286,7 +283,6 @@ theorem smul_stable (X : FiniteCoefficientModule A K) (I : Ideal A) : ∀ d, ∀
   · rw [map_add]; exact add_mem hx hy
 
 end ChangeOfWeight.DimensionShifting₂
-end
 end
 section
 

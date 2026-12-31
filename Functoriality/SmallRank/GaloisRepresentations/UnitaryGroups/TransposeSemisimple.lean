@@ -54,7 +54,6 @@ end
 section
 open scoped NumberField Matrix Pointwise
 open CharactersWithLocalConditions AutomorphyLiftingStatement IsDedekindDomain NumberField
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura.SemisimpleMatrixFamilies
 variable {N l : ℕ} [Fact l.Prime]
@@ -118,7 +117,6 @@ end
 section
 open scoped NumberField Matrix Pointwise
 open CharactersWithLocalConditions AutomorphyLiftingStatement Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura.SemisimpleMatrixFamilies
 variable {N l : ℕ} [Fact l.Prime]
@@ -161,7 +159,6 @@ end
 section
 open scoped NumberField Matrix Pointwise
 open CharactersWithLocalConditions AutomorphyLiftingStatement Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura.SemisimpleMatrixFamilies
 variable {N l : ℕ} [Fact l.Prime]

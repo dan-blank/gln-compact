@@ -8,7 +8,6 @@ import Functoriality.SmallRank.RealGroups.LanglandsClassification.Twisting
 import Functoriality.SmallRank.AutomorphicForms.LocalBaseChange.Statement
 open Matrix MeasureTheory Finset
 open scoped InnerProductSpace ComplexConjugate Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalHarmonicAnalysis.Lr.P
 open SymplecticTransfer (rt URep)

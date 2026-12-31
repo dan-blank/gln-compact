@@ -2,7 +2,6 @@ import AnabelianGeometry.PadicSection.Basic.Places
 import AnabelianGeometry.PadicSection.MiddleConvolution.Unramified
 import AnabelianGeometry.PadicSection.MiddleConvolution.Transfer
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.PadicSection.Forms.Betti

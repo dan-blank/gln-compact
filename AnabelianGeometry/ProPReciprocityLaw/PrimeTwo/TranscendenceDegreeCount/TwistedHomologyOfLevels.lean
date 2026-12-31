@@ -3,7 +3,6 @@ import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.TranscendenceDegreeCount.Co
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.Reduction.LocallyIrreducibleParts
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.TateModule.Basic
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Two.Count

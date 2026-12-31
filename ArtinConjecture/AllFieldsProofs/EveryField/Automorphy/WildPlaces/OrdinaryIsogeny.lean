@@ -6,7 +6,6 @@ import ArtinConjecture.AllFields.EveryField.RankInduction.Complexes.PrincipalSer
 import ArtinConjecture.AllFields.EveryField.Analysis.TestComplex.FiniteSlope
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.ChartFiniteness
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 namespace ArtinAllFieldsProofs.EfAuto.fa

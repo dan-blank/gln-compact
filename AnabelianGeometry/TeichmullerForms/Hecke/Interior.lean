@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Hecke.ComplexPoints
 import AnabelianGeometry.TeichmullerForms.Transfer.Statement
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Hecke

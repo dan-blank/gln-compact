@@ -4,7 +4,6 @@ import Reciprocity.RegularWeight.AbelianVarieties.IsogenyChains.Defs
 import Reciprocity.RegularWeight.HeckeAlgebras.OrdinaryCount.StandardFlag
 import Functoriality.SmallRank.AbelianVarieties.AbelianSchemes.BaseChange
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing Polynomial
 noncomputable section
 namespace UnitaryVanishing
@@ -37,8 +36,6 @@ end
 section
 open CategoryTheory Limits AlgebraicGeometry NumberField
 open scoped Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryVanishing
 open IwahoriModel (Rank LocalGL₃ VLf AbelianSchemeWithAction SplitPlaceIdempotents IsIntegralLocalVector)
@@ -191,7 +188,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing Polynomial
 noncomputable section
 namespace UnitaryVanishing
@@ -257,7 +253,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing Polynomial
 noncomputable section
 namespace UnitaryVanishing
@@ -361,7 +356,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing
 noncomputable section
 namespace UnitaryVanishing
@@ -394,8 +388,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing
 noncomputable section
 namespace UnitaryVanishing
@@ -447,8 +439,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing Polynomial
 noncomputable section
 namespace UnitaryVanishing
@@ -555,8 +545,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing Polynomial
 noncomputable section
 namespace UnitaryVanishing
@@ -707,7 +695,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing Polynomial
 noncomputable section
 namespace UnitaryVanishing
@@ -785,7 +772,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing Polynomial
 noncomputable section
 namespace UnitaryVanishing
@@ -890,7 +876,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing Polynomial
 noncomputable section
 namespace UnitaryVanishing
@@ -974,7 +959,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open Polynomial IsLocalRing
 noncomputable section
 namespace UnitaryVanishing
@@ -1085,7 +1069,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open Polynomial IsLocalRing
 noncomputable section
 namespace UnitaryVanishing

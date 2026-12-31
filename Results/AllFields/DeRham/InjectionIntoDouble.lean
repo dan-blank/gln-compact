@@ -8,7 +8,6 @@ import Results.Clauses.EtaleCohomology.Mixed.Filtrations
 import Results.Clauses.EtaleCohomology.Mixed.InverseLimits
 import Results.Clauses.EtaleCohomology.Mixed.ChangeOfCoefficients
 
-set_option autoImplicit false
 
 noncomputable section
 

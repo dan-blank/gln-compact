@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.RankInduction.AutomorphicCount.Count.Defs
 import ArtinConjecture.SolubleLayers.AutomorphicForms.RankinSelberg.NonemptyTowers
 import Mathlib
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.CyclotomicLocalResidues
 open NumberField

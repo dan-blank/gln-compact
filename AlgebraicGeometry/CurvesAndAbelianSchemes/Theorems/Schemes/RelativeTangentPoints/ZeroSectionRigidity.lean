@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.NilpotentThickenings.Homeomorphism
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Deformations.TangentCoordinatesOfPair
-section
 namespace FermatProofs.S_AlgebraicGeometry_RelTangentPoints_const_bijective_of_bijective_of_compactSpace
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
@@ -188,10 +186,8 @@ theorem solution
       rw [← Category.assoc, hv'w, hw']
 end S_AlgebraicGeometry_RelTangentPoints_const_bijective_of_bijective_of_compactSpace
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
@@ -205,10 +201,8 @@ theorem AlgebraicGeometry.RelTangentPoints.const_bijective_of_bijective_of_compa
     (q₁ : Z ⟶ Z₀) (q₂ : Z ⟶ SquareZero.spec k V) (hZ : IsPullback q₁ q₂ f₀ (SquareZero.toBase k V)) :
     Function.Bijective (RelTangentPoints.const x pt V f₀ q₁ q₂ hZ) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_RelTangentPoints_const_bijective_of_bijective_of_compactSpace.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_RelTangentPoints_eq_comp_zeroSection_of_thickenedPoint_comp_eq
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 
@@ -272,10 +266,8 @@ theorem solution
   exact congrArg Subtype.val hWA
 end S_AlgebraicGeometry_RelTangentPoints_eq_comp_zeroSection_of_thickenedPoint_comp_eq
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 

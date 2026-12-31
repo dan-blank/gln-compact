@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.HeckeAlgebras.UnitaryGroup.LocalComponent
 import ArtinConjecture.GaloisFields.HeckeAlgebras.UnitaryGroup.InverseEigenvalues
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open scoped Matrix Classical DefiniteUnitaryGroup UnitaryBaseChange
 open NumberField
 

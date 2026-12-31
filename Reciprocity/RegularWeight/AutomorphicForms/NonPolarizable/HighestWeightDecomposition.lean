@@ -285,7 +285,6 @@ end
 section
 open scoped NumberField Matrix Kronecker Classical
 open NumberField Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.J
 namespace HighestWeightSplitting
@@ -358,7 +357,6 @@ end
 section
 open scoped NumberField Matrix Kronecker Classical
 open NumberField Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.J
 namespace ZeroHighestWeight
@@ -459,7 +457,6 @@ end
 section
 open scoped NumberField Matrix Kronecker Classical
 open NumberField Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.J
 namespace RationalMatrixCoefficients
@@ -506,7 +503,6 @@ open AutomorphyLiftingStatement hiding Pl
 open AdelicSymplecticBasics (Pl)
 open UnitaryLift (cP)
 open ArithmeticGroupCohomology (GLq)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.J
 namespace ComplexPointsLatticePiece
@@ -583,7 +579,6 @@ open AutomorphyLiftingStatement hiding Pl
 open AdelicSymplecticBasics (Pl)
 open UnitaryLift (cP)
 open ArithmeticGroupCohomology (GLq)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.J
 namespace IntegralTensorPiece
@@ -650,7 +645,6 @@ open NumberField Matrix
 open AutomorphyLiftingStatement hiding Pl
 open AdelicSymplecticBasics (Pl)
 open ArithmeticGroupCohomology (GLq)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.J
 namespace IntegralWeightDecomposition
@@ -706,7 +700,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdelicGL localComponentGL)
 open WeightedShifting (HeckeRingGLAwayS HeckeRingUnitaryAwayS LeviHeckeRing Spl IxG Kills hyperspecialAwayLevel cong IsSphG Ok GPt)
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.J
 namespace ControlMonotonicity
@@ -744,7 +737,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdelicGL localComponentGL)
 open WeightedShifting (HeckeRingGLAwayS HeckeRingUnitaryAwayS LeviHeckeRing Spl IxG Kills hyperspecialAwayLevel cong IsSphG Ok GPt)
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.J
 namespace ControlUnionSubobject
@@ -805,7 +797,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdelicGL localComponentGL)
 open WeightedShifting (HeckeRingGLAwayS Kills hyperspecialAwayLevel IsSphG)
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.J
 namespace ParabolicRankInduction
@@ -848,7 +839,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open WeightedShifting (HeckeRingGLAwayS LeviHeckeRing IxG)
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.J
 namespace FaceLevelDivisibility
@@ -894,7 +884,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdelicGL localComponentGL)
 open WeightedShifting (HeckeRingGLAwayS LeviHeckeRing IxG Kills hyperspecialAwayLevel IsSphG)
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.J
 namespace FaceControlBound
@@ -974,7 +963,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdelicGL localComponentGL)
 open WeightedShifting (HeckeRingGLAwayS Kills hyperspecialAwayLevel IsSphG)
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.J
 namespace FiniteFaceControl
@@ -1059,7 +1047,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdelicGL localComponentGL)
 open WeightedShifting (HeckeRingGLAwayS IxG Kills hyperspecialAwayLevel IsSphG)
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.J
 namespace WholeGroupControl
@@ -1145,7 +1132,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdelicGL localComponentGL)
 open WeightedShifting (HeckeRingGLAwayS HeckeRingUnitaryAwayS IxG Kills hyperspecialAwayLevel cong IsSphG GPt)
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.J
 namespace InteriorAnnihilation₂
@@ -1192,7 +1178,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdelicGL localComponentGL)
 open WeightedShifting (HeckeRingGLAwayS HeckeRingUnitaryAwayS IxG Kills hyperspecialAwayLevel cong IsSphG GPt)
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.J
 namespace WholeGroupControlCore
@@ -1309,7 +1294,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdelicGL localComponentGL)
 open WeightedShifting (HeckeRingGLAwayS Kills hyperspecialAwayLevel IsSphG)
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.J
 namespace BaseLevelComparison
@@ -1365,7 +1349,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdelicGL localComponentGL)
 open WeightedShifting (HeckeRingGLAwayS Kills hyperspecialAwayLevel IsSphG)
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.J
 namespace PadicNormEstimates₂
@@ -1404,7 +1387,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdelicGL localComponentGL)
 open WeightedShifting (HeckeRingGLAwayS Kills hyperspecialAwayLevel IsSphG)
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.J
 namespace HighestWeightAuxiliary
@@ -1458,11 +1440,9 @@ end HighestWeightAuxiliary
 end NonPolarizableAndCovers.J
 end
 end
-section
 namespace NonPolarizableAndCovers.J
 theorem boundaryVirtualTraceInduction_holds : BoundaryVirtualTraceInduction := FiniteFaceControl.boundaryVirtualTraceInduction_of
 theorem fullLevelVirtualTraceOfIntegral_holds : FullLevelVirtualTraceOfInputs := BaseLevelComparison.fullLevelVirtualTraceOfIntegral_proof
 theorem virtualTraceRankInduction_holds : VirtualTraceRankInduction := ParabolicRankInduction.virtualTrace_all_ranks_of_induction
 theorem auxiliary_statement_holds₈ : VirtualTraceConsequence := HighestWeightAuxiliary.auxiliary_statement_of
 end NonPolarizableAndCovers.J
-end

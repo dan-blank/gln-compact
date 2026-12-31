@@ -51,7 +51,6 @@ theorem cocycle_iff_existsUnique_sum_add_coboundary {y} (n : ζ.1 y ≠ 1) (d : 
   have := (e y).symm.trans (e' y)
   rwa [o, add_right_inj] at this
 end
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in

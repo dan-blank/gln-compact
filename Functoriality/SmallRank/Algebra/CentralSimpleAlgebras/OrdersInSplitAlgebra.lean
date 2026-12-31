@@ -5,7 +5,6 @@ section
 open Matrix
 open scoped TensorProduct
 
-set_option linter.unusedSectionVars false
 
 namespace DefiniteUnitaryGroup
 section
@@ -131,7 +130,6 @@ section
 open scoped NumberField TensorProduct Topology
 open IsDedekindDomain NumberField AutomorphyLiftingStatement Matrix Filter
 
-set_option linter.unusedSectionVars false
 
 namespace DefiniteUnitaryGroup
 variable {E : Type} [Field E] [NumberField E] [IsCMField E]

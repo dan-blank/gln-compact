@@ -3,7 +3,6 @@ import ForMathlib.Compatibility.MemLp
 import Reciprocity.RegularWeight.Families.DistributionModules.LocalDataComparison
 import Reciprocity.RegularWeight.LinearAlgebra.Matrices.UnitriangularElimination
 import Reciprocity.RegularWeight.Families.DistributionModules.KernelModuleQuotients
-section
 
 noncomputable section
 namespace PhiModuleTheory.D.TorusConjugationUnits
@@ -62,8 +61,6 @@ theorem t0_pow {O : Type} [CommRing O] (L : LocalDataAtP O) (s : ℕ) : L.t0 ^ s
 
 end PhiModuleTheory.D.TorusConjugationUnits
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.D.TorusPointAction
@@ -197,8 +194,6 @@ theorem ptAct_t [IsLocalRing O'] (h : Hyp LB s) (q : Pt LB s Finset.univ) :
 end
 end PhiModuleTheory.D.TorusPointAction
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.D.LowerFactorDecomposition
@@ -278,8 +273,6 @@ theorem dec_pt [IsLocalRing O'] (h : Hyp LB s) (δ : LB.IwahoriTorusMonoid) (q :
 end
 end PhiModuleTheory.D.LowerFactorDecomposition
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.D.CosetPointPairing
@@ -403,8 +396,6 @@ theorem pair_pt [IsLocalRing O'] (h : Hyp LB s) (δ₁ δ₂ δ₃ δ₄ : LB.Iw
 end
 end PhiModuleTheory.D.CosetPointPairing
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.D.RadiusWeightedDegree
@@ -511,8 +502,6 @@ theorem res_deg (j : LC.MonomialExponent LB.m) (x : CosetMonomialIndex LB s Fins
 end
 end PhiModuleTheory.D.RadiusWeightedDegree
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.D.RadiusWeightBound
@@ -607,8 +596,6 @@ theorem T_deg (x : CosetMonomialIndex LB s Finset.univ × Unit) (j : LC.Monomial
 end
 end PhiModuleTheory.D.RadiusWeightBound
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.D.IdentityTheoremByRadius
@@ -690,8 +677,6 @@ theorem ids (hϖ : ϖ ≠ 0) (hϖ' : algebraMap O' A (D.oe ϖ₀) = ϖ) {c : Cos
 end
 end PhiModuleTheory.D.IdentityTheoremByRadius
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.D.BasePointEvaluation
@@ -763,8 +748,6 @@ theorem isLimSum_kernel_mul_monomial_eval (hϖ₀ : algebraMap O A ϖ₀ = ϖ) {
 end
 end PhiModuleTheory.D.BasePointEvaluation
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.D.RadiusChangeMaps
@@ -817,8 +800,6 @@ theorem isLimSum_kernel_mul_cosetMonomial_eval {W : LB.IntegralMatrix₂ → Pt 
 end
 end PhiModuleTheory.D.RadiusChangeMaps
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.D.RadiusKernelRows
@@ -912,8 +893,6 @@ theorem L2 (δ : LB.IwahoriTorusMonoid) (j : LC.MonomialExponent LB.m) (μ : Cos
 end
 end PhiModuleTheory.D.RadiusKernelRows
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.D.RadiusNullFamilies
@@ -995,8 +974,6 @@ theorem G_eq (δ : LB.IwahoriTorusMonoid) (j : LC.MonomialExponent LB.m) :
 end
 end PhiModuleTheory.D.RadiusNullFamilies
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.D.RadiusCompositeKernel
@@ -1093,8 +1070,6 @@ theorem H_eq (x : CosetMonomialIndex LB s Finset.univ × Unit) :
 end
 end PhiModuleTheory.D.RadiusCompositeKernel
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.D.RadiusTransferKernel
@@ -1195,8 +1170,6 @@ theorem Ψ_null (δ₁ : LB.IwahoriTorusMonoid) (δ : LC.IwahoriDominantMonoid L
 end
 end PhiModuleTheory.D.RadiusTransferKernel
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.D.RadiusTransferValue
@@ -1279,8 +1252,6 @@ theorem Ψ_eq (δ₁ δ₂ δ₃ δ₄ : LB.IwahoriTorusMonoid)
 end
 end PhiModuleTheory.D.RadiusTransferValue
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.D.RadiusLinearMaps
@@ -1364,8 +1335,6 @@ theorem ψ_mem (𝔞 : Classicality.MonoidActionMatrices (PowerSeries O) (LC.Iwa
 end
 end PhiModuleTheory.D.RadiusLinearMaps
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.D
@@ -1431,5 +1400,4 @@ theorem radDOf : RadDOf := by
     rw [nsum_mul_nsum_eq_nsum_composite hϖ₀ hK, nsum_mul_nsum_eq_nsum_composite hϖ₀ hK, RadiusTransferValue.Ψ_eq h hc hϖ₀ hϖ hW hP hK hR δ₁ δ₂ δ₃ δ₄ ht x]
 
 end PhiModuleTheory.D
-end
 end

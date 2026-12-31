@@ -10,7 +10,6 @@ import Functoriality.SmallRank.ClassFieldTheory.AlgebraicCharacters.HodgeTateCha
 import Functoriality.SmallRank.ClassFieldTheory.Reciprocity.Chebotarev
 import Functoriality.SmallRank.NumberFields.Towers.SplitPrimes
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 open NumberField IsDedekindDomain DworkFamily.St
 noncomputable section
 namespace ArtinGaloisProofs.tower

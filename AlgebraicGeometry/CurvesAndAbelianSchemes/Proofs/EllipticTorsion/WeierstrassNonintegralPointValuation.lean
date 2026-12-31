@@ -4,7 +4,6 @@ import Mathlib.RingTheory.DedekindDomain.AdicValuation
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 namespace FermatProofs.S_WeierstrassCurve_exists_valuation_eq_exp_of_not_le_one
 
-set_option autoImplicit false
 
 open WeierstrassCurve IsDiscreteValuationRing IsLocalRing IsDedekindDomain.HeightOneSpectrum
 

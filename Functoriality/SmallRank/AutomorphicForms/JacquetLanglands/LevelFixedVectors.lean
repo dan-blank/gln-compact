@@ -9,7 +9,6 @@ open SimpleTraceFormula (cv IsTwoSidedHaarMeasure LG IsLocallyConstantCompactSup
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (Fixes Iw)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.LevelFixedVectors₃
 section glob
@@ -128,7 +127,6 @@ open SimpleTraceFormula (cv IsTwoSidedHaarMeasure LG IsLocallyConstantCompactSup
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (Fixes Iw)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.LevelFixedVectors₃
 variable {F : Type} [Field F] [NumberField F]
@@ -224,7 +222,6 @@ open SimpleTraceFormula (cv IsTwoSidedHaarMeasure LG IsLocallyConstantCompactSup
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (Fixes Iw)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.LevelFixedVectors₃
 section dc
@@ -292,7 +289,6 @@ open SimpleTraceFormula (cv IsTwoSidedHaarMeasure LG IsLocallyConstantCompactSup
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (Fixes Iw)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.LevelFixedVectors₃
 variable {F : Type} [Field F] [NumberField F] {K : ∀ v : Pl F, Subgroup (GLv (Fin 2) v)}

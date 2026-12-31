@@ -1,7 +1,6 @@
 import Results.Clauses.AbelianVarieties.Modularity.Statement
 import Results.Clauses.AbelianVarieties.Statements.GaloisSteps
 
-set_option autoImplicit false
 
 noncomputable section
 

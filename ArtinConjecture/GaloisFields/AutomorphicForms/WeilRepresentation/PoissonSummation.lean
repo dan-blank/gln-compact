@@ -2,8 +2,6 @@ import ArtinConjecture.GaloisFields.AutomorphicForms.WeilRepresentation.GlobalKu
 import ArtinConjecture.GaloisFields.Adeles.UnitaryGroups.QuadraticExtensionAdeles
 import Functoriality.SmallRank.Adeles.ThetaSums.FiniteFourierTransform
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArtinGaloisProofs.AdelicPoissonSummation
 open NumberField MeasureTheory Filter Topology Set

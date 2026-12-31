@@ -2,8 +2,6 @@ import Functoriality.SmallRank.LFunctions.LocalRankinSelberg.EpsilonMonomial
 import Functoriality.SmallRank.PadicGroups.BernsteinBlocks.LeviSubgroups
 section
 open NumberField IsDedekindDomain Matrix Filter Topology Polynomial
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.WhittakerTypeLFactors
 open SymplecticTransfer AdelicSymplecticBasics WeilRepresentationPresentation SymplecticTransfer.LB Jac
@@ -203,8 +201,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology MeasureTheory Polynomial
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.WhittakerTypeLFactors
 open SymplecticTransfer AdelicSymplecticBasics WeilRepresentationPresentation SymplecticTransfer.LB AutomorphicRepresentationsGL
@@ -467,8 +463,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology MeasureTheory Polynomial
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.WhittakerTypeLFactors
 open SymplecticTransfer AdelicSymplecticBasics WeilRepresentationPresentation SymplecticTransfer.LB AutomorphicRepresentationsGL
@@ -674,8 +668,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology MeasureTheory Polynomial
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.WhittakerTypeLFactors
 open SymplecticTransfer AdelicSymplecticBasics WeilRepresentationPresentation SymplecticTransfer.LB AutomorphicRepresentationsGL SymplecticTransfer.E2
@@ -778,8 +770,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology MeasureTheory Polynomial
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.WhittakerTypeLFactors
 open SymplecticTransfer AdelicSymplecticBasics WeilRepresentationPresentation SymplecticTransfer.LB AutomorphicRepresentationsGL SymplecticTransfer.E2

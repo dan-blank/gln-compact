@@ -5,8 +5,6 @@ open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open LocallySymmetricDeRham (complexify₂ contr ParabolicData Cusps latticeImage Repr OpenLev IsIsotypicVector)
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArtinAllFieldsLemmas.CuspInductionMayerVietoris
 open AutomorphicCohomology AutomorphicCohomology.HeckeCutoffForms AutomorphicCohomology.MayerVietorisForms AutomorphicCohomology.MayerVietorisBaseCases

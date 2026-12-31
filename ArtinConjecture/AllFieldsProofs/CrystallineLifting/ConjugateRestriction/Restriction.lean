@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.DeformationComponents.Statements.Frobeniu
 import ArtinConjecture.AllFields.EveryField.Automorphy.PotentialDiagonalisabilityDefs
 import Functoriality.SmallRank.PadicHodgeTheory.AdmissibleRepresentations.Main
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 open scoped Matrix
 noncomputable section
 namespace ArtinAllFieldsProofs.CrystallineTwistRestriction

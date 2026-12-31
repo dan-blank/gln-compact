@@ -5,7 +5,6 @@ import ZilberPink.Siegel.HeightBound.GeometricDefs
 import ZilberPink.Siegel.AuxiliaryStatements
 import ZilberPink.Siegel.ModularFormStatements
 import ZilberPink.Siegel.AxSchanuel.Statements.ThetaModel
-set_option autoImplicit false
 noncomputable section
 namespace SiegelZilberPink.SiegelHeightBound
 open Matrix Complex

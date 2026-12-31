@@ -3,7 +3,6 @@ import AnabelianGeometry.ReciprocityLaw.UnrestrictedRamification.HodgeTateCondit
 import AnabelianGeometry.ReciprocityLaw.Complements.SurfaceType
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.HomologyCharacter.Main
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Strong.WeightOne

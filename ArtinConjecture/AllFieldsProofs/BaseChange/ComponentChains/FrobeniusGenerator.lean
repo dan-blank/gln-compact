@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.BaseChange.Towers.UnitsKummerClasses
 import ArtinConjecture.AllFields.Monodromy.Lemmas
 import ArtinConjecture.AllFields.BaseChange.Towers.ZetaChangeOfLevel
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.GoodComponentLevelChain
 open ArtinSoluble Iwasawa ArtinAllFields ArtinAllFields.Fld

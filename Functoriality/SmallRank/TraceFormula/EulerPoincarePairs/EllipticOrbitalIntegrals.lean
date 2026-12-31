@@ -361,7 +361,6 @@ section
 open scoped ComplexConjugate Classical Topology
 open MeasureTheory Filter Matrix Complex Topology
 open SimpleTraceFormula (cv adj)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.S1
 theorem exists_eq_zero_outside_ball {X : Type} [NormedAddCommGroup X] {f : X → ℂ} (h : HasCompactSupport f) :

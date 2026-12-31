@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.GaloisPoints.ConeDefs
 import ArtinConjecture.AllFields.GaloisPoints.Representability
 import ArtinConjecture.AllFields.Monodromy.PointsAndMoments
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.YTorus1
 open ArtinSoluble ArtinSoluble.CA IsLocalRing ArtinAllFields ArtinAllFields.Gal Polynomial

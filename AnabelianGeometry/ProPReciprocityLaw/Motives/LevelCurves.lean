@@ -2,7 +2,6 @@ import AnabelianGeometry.ReciprocityLaw.GoodReduction.KummerField
 import AnabelianGeometry.ProPReciprocityLaw.Descent.Universal
 import AnabelianGeometry.ProPReciprocityLaw.Motives.LocalSteps
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Motives

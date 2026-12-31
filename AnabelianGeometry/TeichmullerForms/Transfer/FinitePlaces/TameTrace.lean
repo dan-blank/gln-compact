@@ -1,6 +1,5 @@
 import AnabelianGeometry.TeichmullerForms.Transfer.FinitePlaces.SpectralNorm
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Transfer.Nonarch.Spectral

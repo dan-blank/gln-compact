@@ -1,7 +1,6 @@
 import Mathlib
 import ZilberPink.SiegelEffective.EffectiveStatements.PeriodTheorem
 import ZilberPink.SiegelEffective.EffectiveSizes.GoodLevelData
-set_option autoImplicit false
 
 namespace MumfordTateComplexity
 

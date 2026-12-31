@@ -3,7 +3,6 @@ import Results.AllFields.Descent.BaseChangeInduction
 import Results.AllFields.Descent.GaloisTheory
 import Results.AllFields.Descent.Descent
 
-set_option autoImplicit false
 
 open NumberField Matrix
 

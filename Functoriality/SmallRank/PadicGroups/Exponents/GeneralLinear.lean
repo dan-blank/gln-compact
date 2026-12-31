@@ -1,8 +1,6 @@
 import Functoriality.SmallRank.PadicGroups.Exponents.Symplectic
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
 open scoped Pointwise NNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace SymplecticTransfer.G2
 open AdelicSymplecticBasics G1 G4

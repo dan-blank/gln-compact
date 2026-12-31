@@ -4,7 +4,6 @@ section
 
 open ChangeOfWeight
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace ComplexAddEquivCohomology
@@ -72,7 +71,6 @@ section
 
 open ChangeOfWeight CategoryTheory
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace CochainComplexEquiv
@@ -119,7 +117,6 @@ section
 
 open ChangeOfWeight CategoryTheory
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace FunctorRepEquiv
@@ -199,7 +196,6 @@ section
 
 open ChangeOfWeight CategoryTheory Filter
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace FiniteAsProfiniteModule
@@ -253,7 +249,6 @@ section
 
 open ChangeOfWeight CategoryTheory Filter
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace FiniteModuleComparison
@@ -294,7 +289,6 @@ section
 
 open ChangeOfWeight Filter CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing PolarisedDeformation IsLocalRing
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace TwoVariableRingFacts
@@ -329,7 +323,6 @@ section
 
 open ChangeOfWeight Filter CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing PolarisedDeformation IsLocalRing
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace HeckeConeTransportStatements
@@ -378,7 +371,6 @@ section
 
 open ChangeOfWeight Filter IsLocalRing
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace AugmentationExtension

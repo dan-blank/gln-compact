@@ -5,8 +5,6 @@ import Functoriality.SmallRank.RealGroups.JacquetIntegrals.HolomorphicFamilies
 section
 open NumberField Matrix MeasureTheory Filter Topology
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.AJacB
 open SymplecticTransfer AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr ArchimedeanWhittakerTheory.Jac UnitaryWhittaker.AJac0 RankinSelbergTheory ArchimedeanWhittakerTheory ArchimedeanWhittakerTheory.R
@@ -42,8 +40,6 @@ end
 section
 open Matrix MeasureTheory
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.JacquetOuterIntegral
 open SymplecticTransfer AutomorphicRepresentationsGL AutomorphicRepresentationsGL.Loc LocalHarmonicAnalysis.Lr LocalHarmonicAnalysis.Lr.L ArchimedeanWhittakerTheory.Jac UnitaryWhittaker.AJac0 UnitaryWhittaker.AJacB
@@ -135,8 +131,6 @@ end
 section
 open Matrix MeasureTheory
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.JacquetOuterIntegral
 open SymplecticTransfer AutomorphicRepresentationsGL AutomorphicRepresentationsGL.Loc LocalHarmonicAnalysis.Lr LocalHarmonicAnalysis.Lr.L ArchimedeanWhittakerTheory.Jac UnitaryWhittaker.AJac0 UnitaryWhittaker.AJacB
@@ -266,8 +260,6 @@ end
 section
 open Matrix MeasureTheory
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.JacquetOuterIntegral
 open SymplecticTransfer AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification AutomorphicRepresentationsGL.Loc LocalHarmonicAnalysis.NumberFieldFlath LocalHarmonicAnalysis LocalHarmonicAnalysis.Lr LocalHarmonicAnalysis.Lr.L ArchimedeanWhittakerTheory.Jac UnitaryWhittaker.AJac0 UnitaryWhittaker.AJacB
@@ -402,8 +394,6 @@ end
 section
 open Matrix MeasureTheory
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.JacquetOuterIntegral
 open SymplecticTransfer AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification AutomorphicRepresentationsGL.Loc LocalHarmonicAnalysis.NumberFieldFlath LocalHarmonicAnalysis LocalHarmonicAnalysis.Lr LocalHarmonicAnalysis.Lr.L ArchimedeanWhittakerTheory.Jac UnitaryWhittaker.AJac0 UnitaryWhittaker.AJacB
@@ -463,8 +453,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.JacquetIntegralAssembly
 open SymplecticTransfer AutomorphicRepresentationsGL AJacB LocalHarmonicAnalysis.Lr ArchimedeanWhittakerTheory.Jac RankinSelbergTheory ArchimedeanWhittakerTheory ArchimedeanWhittakerTheory.R
@@ -579,8 +567,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.JacquetIntegralAssembly
 open SymplecticTransfer AutomorphicRepresentationsGL AJacB LocalHarmonicAnalysis.Lr ArchimedeanWhittakerTheory.Jac RankinSelbergTheory ArchimedeanWhittakerTheory ArchimedeanWhittakerTheory.R
@@ -745,8 +731,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.JacquetIntegralAssembly
 open SymplecticTransfer AutomorphicRepresentationsGL AJacB LocalHarmonicAnalysis.Lr ArchimedeanWhittakerTheory.Jac RankinSelbergTheory ArchimedeanWhittakerTheory ArchimedeanWhittakerTheory.R
@@ -842,8 +826,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.JacquetIntegralAssembly
 open SymplecticTransfer AutomorphicRepresentationsGL AJacB LocalHarmonicAnalysis.Lr ArchimedeanWhittakerTheory.Jac RankinSelbergTheory ArchimedeanWhittakerTheory ArchimedeanWhittakerTheory.R
@@ -981,8 +963,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.JacquetIntegralAssembly
 open SymplecticTransfer AutomorphicRepresentationsGL AJacB LocalHarmonicAnalysis.Lr ArchimedeanWhittakerTheory.Jac RankinSelbergTheory ArchimedeanWhittakerTheory ArchimedeanWhittakerTheory.R

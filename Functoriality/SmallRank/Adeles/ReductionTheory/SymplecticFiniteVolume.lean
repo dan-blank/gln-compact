@@ -11,7 +11,6 @@ import Functoriality.SmallRank.Statements.MaassForms.RealPlace
 section
 open NumberField IsDedekindDomain Matrix Set Filter Topology MeasureTheory
 open scoped Pointwise ENNReal
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalHarmonicAnalysis.Red
 open SymplecticTransfer AdelicSymplecticBasics

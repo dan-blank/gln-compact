@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.RankInduction.SmoothMaps
 import ArtinConjecture.SolubleLayers.SelmerGroups.Cochains.Continuity
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.SmoothAdjoinEquations
 open ArtinAllFields.EF ArtinAllFields.EF.Smo ArtinSoluble ArtinSoluble.CA IsLocalRing Ideal.Quotient

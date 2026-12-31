@@ -2,7 +2,6 @@ import AnabelianGeometry.CoveringTowers.Steps
 import AnabelianGeometry.CoveringTowers.Unique.Alexander
 import AnabelianGeometry.CoveringTowers.Unique.Approximation
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower
 

@@ -4,7 +4,6 @@ import ArtinConjecture.AllFields.EveryField.Operators.Measure
 import ArtinConjecture.AllFields.EveryField.Operators.WittRing
 import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryVectors.PrincipalUnitsSite
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped Classical
 open Matrix Topology Function Filter
 namespace ArtinAllFields.EF.Op.TestVectors₂.PartialKernel

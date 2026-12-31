@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.PresheafInternalHom
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_PresheafOfModules_isSheaf_ihomObj
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 universe u v' u'
@@ -123,7 +121,6 @@ theorem solution {C : Type u} [Category.{u} C]
   exact PresheafOfModules.InternalHom.linearSub_local hNsep X s hs
 end S_PresheafOfModules_isSheaf_ihomObj
 end FermatProofs
-end
 section
 
 universe u

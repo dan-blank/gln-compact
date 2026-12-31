@@ -5,7 +5,6 @@ import Functoriality.SmallRank.AutomorphicForms.CuspidalBasics.CentralCharacter
 section
 open NumberField IsDedekindDomain Matrix Filter Topology
 open scoped Classical Pointwise
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicRepresentationsGL
 open AdelicSymplecticBasics (Pl Fv toV)

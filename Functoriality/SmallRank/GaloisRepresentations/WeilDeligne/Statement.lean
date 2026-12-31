@@ -154,7 +154,6 @@ end
 section
 open scoped Classical
 open Module LinearMap
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeilDeligneTheory.P
 variable {E V : Type} [Field E] [AddCommGroup V] [Module E V] [FiniteDimensional E V]
@@ -628,11 +627,9 @@ lemma linearIndependent_mul_prod {α β X Y : Type} {f : α → X → E} {h : β
 end WeilDeligneTheory
 end
 end
-section
 namespace WeilDeligneTheory.T
 def TrGood : Prop := ∀ x y : Pt, x.IsLocalExtension y → ∀ ψ, GoodPsi x ψ → ∃ ψ', GoodPsi y ψ' ∧ ∀ b, ψ' b = ψ (x.tr y b)
 end WeilDeligneTheory.T
-end
 section
 open scoped NumberField Pointwise Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement IsDedekindDomain NumberField Filter Topology WithZero

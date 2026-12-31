@@ -1,7 +1,6 @@
 import Mathlib
 section
 open Complex MeasureTheory Filter Topology Set
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.CauchyKernelIntegral
 
@@ -167,7 +166,6 @@ end
 end
 section
 open Complex MeasureTheory Filter Topology Set
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.CauchyKernelIntegral
 
@@ -315,7 +313,6 @@ end
 end
 section
 open Complex MeasureTheory Filter Topology Set
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.CauchyKernelIntegral
 
@@ -446,7 +443,6 @@ end
 end
 section
 open Complex MeasureTheory Filter Topology Set
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.CauchyKernelIntegral
 
@@ -556,7 +552,6 @@ end
 end
 section
 open Complex MeasureTheory Filter Topology Set
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.CauchyKernelIntegral
 

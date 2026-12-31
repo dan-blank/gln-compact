@@ -2,7 +2,6 @@ import Results.Clauses.AbelianVarieties.GroupSchemes.BaseChange
 import Results.Clauses.IntegralRepresentations.FrobeniusElements
 import Results.Clauses.AbelianVarieties.AbstractNumberField.TateModuleTransport
 
-set_option autoImplicit false
 
 open NumberField Filter Topology AlgebraicGeometry CategoryTheory MonObj
 

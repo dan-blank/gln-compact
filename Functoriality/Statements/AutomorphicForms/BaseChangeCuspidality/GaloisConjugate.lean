@@ -98,8 +98,6 @@ end
 section
 open NumberField Filter IsDedekindDomain Polynomial
 open scoped Classical Pointwise IsMulCommutative
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TransferCuspidality
 namespace FrobeniusOrderZeta
@@ -558,7 +556,6 @@ theorem basedRingBasicLemmas_holds : TransferCuspidality.BasedRingBasicLemmas :=
 
 end TransferCuspidality
 end
-section
 namespace TransferCuspidality
 
 theorem coreOfTowerLemmas_holds : CoreOfTowerLemmas := by
@@ -659,8 +656,6 @@ theorem coreOfTowerLemmas_holds : CoreOfTowerLemmas := by
 
 end TransferCuspidality
 
-end
-section
 namespace TransferCuspidality.CuspidalityAssembly
 theorem core : Core := coreOfTowerLemmas_holds basedRingBasicLemmas_holds towerClebschGordanLaws_holds firstReducibleHasShape_holds selfTwistReducibilityCriteria_holds decompositionAtSymCube_holds decompositionAtSymFourth_holds decompositionAtSymSixth_holds firstPowerWithCharacter_holds
 theorem all_decompositionFacts : All DecompositionFacts := dec all_elementary_family_identities ops
@@ -680,4 +675,3 @@ theorem mainOf (t : AdmissibleTransfers) (t2 : AdmissibleSecondCondition) (i : I
   ⟨jacquetShalika, criterion, s.1, s.2, symDec localIsogenyCalculus_holds t modAll representation_family_dictionary core (first t), e.2, e.1, tenCrit localIsogenyCalculus_holds t,
     tenAny localIsogenyCalculus_holds t2 i, rankTwoTensorCuspCriterion_of_basedRing localIsogenyCalculus_holds t modAll representation_family_dictionary basedRingBasicLemmas_holds tensorGL2GL2Criterion_holds tensorGL2GL3Criterion_holds, critAll, baseChange_and_automorphic_induction localIsogenyCalculus_holds adjAll t, tenDih localIsogenyCalculus_holds adjAll (cyc b)⟩
 end TransferCuspidality.CuspidalityAssembly
-end

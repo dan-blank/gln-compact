@@ -5,7 +5,6 @@ namespace RankTwoForms.Descent.Presented
 open GaussianFoundations GaussianFoundations.Galois Maass Lin.Sub Filter Topology
 variable {Ω k k' : Lin} [Tensor Ω] [Complete Ω] [Tensor k] [Tensor k'] {S : GenericSurface Ω} {f : SitedFieldEmbedding S.const.lin k} {f' : SitedFieldEmbedding S.const.lin k'}
   {Y : Presented k S} {Y' : Presented k' S} {ι : Type} [Finite ι] {ρ Λ m μ ν : ℝ} {s : Multiset Member}
-set_option linter.unusedSectionVars false
 
 @[simps] def move (Y : Presented k S) (g : Equiv.Perm Site) (x : ∀ s ∈ Y.sites, g s = s) : Presented k S :=
   have e : g '' Y.sitesᶜ = Y.sitesᶜ := by rw [Set.image_compl_eq g.bijective, Site.image_of_fix x]

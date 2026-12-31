@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.AutomorphicForms.CyclicBaseChange.Fibres
 set_option autoImplicit false
-set_option linter.all false
 open NumberField IsDedekindDomain Filter
 
 theorem ArtinGalois.Fam.cyclic_baseChange_holds : ArtinGalois.Fam.CyclicBaseChangeImplication := by

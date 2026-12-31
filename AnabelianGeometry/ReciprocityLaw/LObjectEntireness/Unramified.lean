@@ -5,7 +5,6 @@ import AnabelianGeometry.ReciprocityLaw.GaloisRepresentations.InductionPlaces
 import AnabelianGeometry.ReciprocityLaw.GaloisRepresentations.Tame
 import AnabelianGeometry.ReciprocityLaw.LocalToGlobal
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.LObjectEntireness
 open NumberField Filter Topology

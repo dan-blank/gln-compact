@@ -1,6 +1,5 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocal.SurfaceGroupTowers.Forms
 
-section
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.TowerFormsPoints
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.L0 AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers Filter Topology
 noncomputable section
@@ -18,9 +17,7 @@ end
 variable (p)
 end
 end AbsoluteGrothendieck.ClosedSurfaceTowers.TowerFormsPoints
-end
 
-section
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.TowerFormsPoints
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.L0 AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers Filter Topology
 noncomputable section
@@ -45,9 +42,7 @@ def GeneratorsOpenStabiliser : Prop := ∀ (X : Base p) (A : Arith X) (T : Pre0 
 
 end
 end AbsoluteGrothendieck.ClosedSurfaceTowers.TowerFormsPoints
-end
 
-section
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.TowerFormsPoints.KY
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.L0 AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers Filter Topology
 noncomputable section
@@ -74,9 +69,7 @@ theorem exists_place_below_fixedField (hg : CrossedProductTowers.GaloisTheorySta
 
 end
 end AbsoluteGrothendieck.ClosedSurfaceTowers.TowerFormsPoints.KY
-end
 
-section
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.TowerFormsPoints.KY
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.L0 AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers Filter Topology
 noncomputable section
@@ -131,9 +124,7 @@ theorem exists_pos_pow_mem_of_isOpen {V : Subgroup X.F} (hV : IsOpen (V : Set X.
 
 end
 end AbsoluteGrothendieck.ClosedSurfaceTowers.TowerFormsPoints.KY
-end
 
-section
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.TowerFormsPoints.PT
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.L0 AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers AbsoluteGrothendieck.ClosedSurfaceTowers.TowerFormsPoints
 noncomputable section
@@ -187,7 +178,6 @@ theorem pt_Gens (p : ℕ) [Fact p.Prime] (h : CrossedProductTowers.GaloisTheoryS
 
 end
 end AbsoluteGrothendieck.ClosedSurfaceTowers.TowerFormsPoints.PT
-end
 
 theorem AbsoluteGrothendieck.ClosedSurfaceTowers.TowerFormsPoints.closedSurfaceTowers_Gens (p : ℕ) [Fact p.Prime] : AbsoluteGrothendieck.ClosedSurfaceTowers.TowerFormsPoints.GeneratorsOpenStabiliser p :=
   AbsoluteGrothendieck.ClosedSurfaceTowers.TowerFormsPoints.PT.pt_Gens p (AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.closedSurfaceTowers_Gal p)

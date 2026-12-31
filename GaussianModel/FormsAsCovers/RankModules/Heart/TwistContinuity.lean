@@ -32,7 +32,6 @@ theorem abs_step_le {N : ℕ} (p : 0 < N) (d : ℕ) {u : ℕ → ℝ} {m : ℝ} 
     rw [e] at h; rw [abs_le] at *; rw [pow_succ]; constructor <;> linarith [h.1, h.2, x.1, x.2, y.1, y.2]
 
 namespace Perfect
-set_option linter.unusedSectionVars false
 variable {r : ℕ} (P : Perfect D r) {σ : Stability D} {η K : ℝ}
 
 theorem vanishesAfterFibres_twist (p : 0 ≤ η) (E : D) (c : ℝ) : VanishesAfterFibres (P.T η) (r + 1) ((P.T c).obj E) := by

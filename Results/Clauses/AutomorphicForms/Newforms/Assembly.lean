@@ -2,7 +2,6 @@ import Results.Clauses.AutomorphicForms.Newforms.DeligneSerreComparison
 import Results.Clauses.AutomorphicForms.Newforms.ArtinEulerRoots
 import Functoriality.SmallRank.AutomorphicForms.FieldTransport.Completions
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Complex

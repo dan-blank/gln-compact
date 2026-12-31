@@ -1,7 +1,5 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Etale.NormalLocalization
-section
 namespace FermatProofs.S_Algebra_Smooth_isDomain_and_isIntegrallyClosed_of_isIntegrallyClosed_of_isLocalization_atPrime
-set_option autoImplicit false
 universe u
 
 theorem isIntegrallyClosed_mvPolynomial_fin (R : Type u) [CommRing R] [IsDomain R] [IsIntegrallyClosed R] :
@@ -71,9 +69,7 @@ theorem solution
     (MvPolynomial (Fin Pr.dimension) R) Sf q Sₚ
 end S_Algebra_Smooth_isDomain_and_isIntegrallyClosed_of_isIntegrallyClosed_of_isLocalization_atPrime
 end FermatProofs
-end
 section
-set_option autoImplicit false
 
 universe u
 
@@ -83,9 +79,7 @@ theorem Algebra.Smooth.isDomain_and_isIntegrallyClosed_of_isIntegrallyClosed_of_
     (p : Ideal S) [p.IsPrime] (Sₚ : Type u) [CommRing Sₚ] [Algebra S Sₚ] [IsLocalization.AtPrime Sₚ p] :
     IsDomain Sₚ ∧ IsIntegrallyClosed Sₚ := by p2m_exact_reverting @_root_.FermatProofs.S_Algebra_Smooth_isDomain_and_isIntegrallyClosed_of_isIntegrallyClosed_of_isLocalization_atPrime.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_Smooth_isDomain_and_isIntegrallyClosed_stalk
-set_option autoImplicit false
 
 universe u
 
@@ -108,9 +102,7 @@ theorem solution {U S : Scheme.{u}} (f : U ⟶ S) [Smooth f]
     (hW.primeIdealOf ⟨y, hyW⟩).asIdeal (U.presheaf.stalk y)
 end S_AlgebraicGeometry_Smooth_isDomain_and_isIntegrallyClosed_stalk
 end FermatProofs
-end
 section
-set_option autoImplicit false
 
 universe u
 

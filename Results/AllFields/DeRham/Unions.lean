@@ -4,7 +4,6 @@ import Reciprocity.AllWeights.PadicHodgeTheory.DeRhamComparison.FiniteExtensions
 import Reciprocity.AllWeights.PadicHodgeTheory.DeRhamComparison.DeRhamQuotient
 import Reciprocity.AllWeights.PadicHodgeTheory.DeRhamComparison.NumberFieldsOfAgreement
 
-set_option autoImplicit false
 
 noncomputable section
 

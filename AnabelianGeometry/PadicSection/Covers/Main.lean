@@ -12,7 +12,6 @@ import AnabelianGeometry.PadicSection.Covers.RankBound
 import AnabelianGeometry.PadicSection.Covers.Raynaud
 import AnabelianGeometry.PadicSection.Covers.SpecialFibre
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.PadicSection.Covers
 open SectionsAndComplements.FunctionField₂ Forms

@@ -4,9 +4,6 @@ import ArtinConjecture.GaloisFields.AutomorphicForms.FlickerPeriods.FixedAdeles
 set_option autoImplicit false
 set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 400000
-set_option linter.style.haveILetI false
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open NumberField IsDedekindDomain Filter Topology Set MeasureTheory
 open scoped Classical Pointwise
 noncomputable section

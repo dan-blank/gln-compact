@@ -1,7 +1,6 @@
 import Results.Clauses.GaloisRepresentations.IsobaricSums.Defs
 import Reciprocity.FontaineMazur.Automorphy.HasseWeil.EulerFactors.Statement
 
-set_option autoImplicit false
 
 open NumberField IsDedekindDomain Polynomial Matrix Filter Complex
 open scoped Classical

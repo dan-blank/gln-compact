@@ -7,7 +7,6 @@ open scoped NumberField TensorProduct Matrix Topology Classical DefiniteUnitaryG
 open NumberField
 open WeilDeligneTheory (Mat)
 open DefiniteUnitaryGroup (FiniteAdelicUnitaryGroup₄ prG act Frame FrameFacts HasNonzeroFixedVector TrivialComponentsSubgroup mem_trivialComponentsSubgroup_iff mem_iso1 Iso')
-set_option linter.unusedSectionVars false
 
 namespace TameTaylorWilesSystems.GlobalTypeForms
 noncomputable section
@@ -77,7 +76,6 @@ open scoped NumberField TensorProduct Matrix Topology Classical DefiniteUnitaryG
 open NumberField
 open WeilDeligneTheory (Mat)
 open DefiniteUnitaryGroup (FiniteAdelicUnitaryGroup₄ prG act Frame FrameFacts HasNonzeroFixedVector TrivialComponentsSubgroup mem_trivialComponentsSubgroup_iff)
-set_option linter.unusedSectionVars false
 
 namespace TameTaylorWilesSystems.GlobalTypeForms
 noncomputable section

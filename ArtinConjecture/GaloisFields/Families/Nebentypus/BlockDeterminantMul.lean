@@ -1,7 +1,6 @@
 import Mathlib
 import ArtinConjecture.GaloisFields.Statements.CochainOperators.WeylModuleLattices
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 open NumberField IsDedekindDomain
 noncomputable section
 namespace ArtinGaloisProofs.NebentypusDeterminant

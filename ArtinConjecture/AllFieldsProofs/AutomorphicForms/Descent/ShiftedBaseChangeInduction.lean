@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.AutomorphicForms.Descent.ShiftedStrongMultiplicityOne
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ThetaMeasures.Desc.Desc26G
 open NumberField IsDedekindDomain Filter

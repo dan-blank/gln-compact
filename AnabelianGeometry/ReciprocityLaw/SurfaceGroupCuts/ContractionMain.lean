@@ -1,7 +1,6 @@
 import AnabelianGeometry.ReciprocityLaw.SurfaceGroupCuts.Contraction
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.NodalTheorem.Theorems
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Cuts
 

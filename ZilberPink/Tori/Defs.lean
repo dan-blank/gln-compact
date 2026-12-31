@@ -2,8 +2,6 @@ import Mathlib
 import ZilberPink.Modular.Reduction.Statement
 import ZilberPink.Modular.ModularTorusCounting.Statement
 
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 namespace ZilberPinkTori
 

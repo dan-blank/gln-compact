@@ -10,7 +10,6 @@ open ModelCorollaries.Statement (Rep)
 open Subgroup (zpowers center)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace GeneralLinearForms.Unique
 

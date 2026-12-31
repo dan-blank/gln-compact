@@ -2,7 +2,6 @@ import Results.Clauses.Motives.Chow.Defs
 import Results.Clauses.Motives.Projectors.Statement
 import Results.Clauses.Statements.Definitions.ChosenObjects
 
-set_option autoImplicit false
 
 noncomputable section
 

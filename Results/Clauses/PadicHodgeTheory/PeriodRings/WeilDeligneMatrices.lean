@@ -1,7 +1,6 @@
 import Results.Clauses.PadicHodgeTheory.PeriodRings.Steps
 import Functoriality.SmallRank.LocalFields.WeilGroup.RegularNilpotent
 
-set_option autoImplicit false
 
 noncomputable section
 

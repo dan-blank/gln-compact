@@ -6,7 +6,6 @@ import ZilberPink.Siegel.WeaklySpecial.TraceProjector
 import ZilberPink.Siegel.WeaklySpecial.BoundedModel
 import ZilberPink.Siegel.WeaklySpecial.TangentSlice
 import ZilberPink.Siegel.WeaklySpecial.CayleyInterpolation
-set_option autoImplicit false
 
 namespace SiegelZilberPink
 open Matrix Polynomial

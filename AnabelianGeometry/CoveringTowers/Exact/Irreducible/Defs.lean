@@ -1,6 +1,5 @@
 import AnabelianGeometry.CoveringTowers.Exact.Pairing.Duality
 
-set_option autoImplicit false
 
 noncomputable section
 

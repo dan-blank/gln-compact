@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFields.Complexes.ZetaOperator.ResidueFormula.GaussLemma
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped Classical
 namespace ArtinAllFields.Zeta.ResidueFormula
 variable {G Y R : Type} [CommRing R] [AddCommGroup G] [AddCommGroup Y] {p q r : ℕ} [NeZero q] [hp : Fact p.Prime]

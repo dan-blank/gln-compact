@@ -207,7 +207,6 @@ theorem sylowPermutationTargetsOfFinite_holds : SylowPermutationTargetsOfFinite 
 end DeRhamReciprocity.MonodromyResidualImage.FiniteGaloisQuotientRepresentation
 end
 end
-section
 
 noncomputable section
 namespace DeRhamReciprocity.MonodromyResidualImage.FiniteGaloisQuotientRepresentation
@@ -226,7 +225,6 @@ theorem absPerm_holds : AbsPerm := by
 end DeRhamReciprocity.MonodromyResidualImage.FiniteGaloisQuotientRepresentation
 
 end
-end
 section
 
 open scoped Matrix Classical
@@ -236,7 +234,6 @@ noncomputable section
 namespace DeRhamReciprocity.MonodromyResidualImage.FiniteGaloisQuotientRepresentation
 namespace PermutationMatrixForm
 
-set_option linter.unusedSectionVars false
 
 variable {Γ Ω K : Type} [Group Γ] [MulAction Γ Ω] [Fintype Ω] [Field K]
 
@@ -336,7 +333,6 @@ noncomputable section
 namespace DeRhamReciprocity.MonodromyResidualImage.FiniteGaloisQuotientRepresentation
 namespace ProductFirstFactorAction
 
-set_option linter.unusedSectionVars false
 
 variable {Γ X : Type} [Group Γ] [MulAction Γ X]
 
@@ -372,7 +368,6 @@ noncomputable section
 namespace DeRhamReciprocity.MonodromyResidualImage.FiniteGaloisQuotientRepresentation
 namespace PermutationTensorRepresentation
 
-set_option linter.unusedSectionVars false
 
 open PermutationMatrixForm
 
@@ -785,7 +780,6 @@ theorem polarisationMatrix_integral : PolarisationMultiplierSign.PolarisationMat
 end DeRhamReciprocity.MonodromyResidualImage.ScalarMatrixMultiplier
 end
 end
-section
 
 namespace DeRhamReciprocity.MonodromyResidualImage.PolarisationMultiplierSign
 
@@ -793,4 +787,3 @@ theorem polarisationMatrixIntegral_holds : PolarisationMatrixIntegral := DeRhamR
 
 end DeRhamReciprocity.MonodromyResidualImage.PolarisationMultiplierSign
 
-end

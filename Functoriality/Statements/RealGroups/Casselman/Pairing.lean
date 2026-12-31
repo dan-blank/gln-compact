@@ -6,8 +6,6 @@ import Functoriality.SmallRank.RealGroups.LanglandsClassification.MeasureLemmas
 section
 open Set Filter Topology Function MeasureTheory Matrix
 open scoped ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicRepComparison.CasselmanPairing
 open SymplecticTransfer WhittakerFunctionals LocalHarmonicAnalysis.HarishChandraAdmissibility AutomorphicRepresentationsGL AutomorphicRepresentationsGL.Loc LocalHarmonicAnalysis.NumberFieldFlath LocalHarmonicAnalysis.Lr LocalHarmonicAnalysis.Lr.C AutomorphicRepresentationsGL.BadulescuRenardClassification
@@ -149,8 +147,6 @@ end
 section
 open Set Filter Topology Function MeasureTheory Matrix
 open scoped ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicRepComparison.CasselmanPairing
 open SymplecticTransfer WhittakerFunctionals LocalHarmonicAnalysis.HarishChandraAdmissibility AutomorphicRepresentationsGL AutomorphicRepresentationsGL.Loc LocalHarmonicAnalysis.NumberFieldFlath LocalHarmonicAnalysis.Lr LocalHarmonicAnalysis.Lr.C AutomorphicRepresentationsGL.BadulescuRenardClassification
@@ -275,8 +271,6 @@ end
 section
 open Set Filter Topology Function MeasureTheory Matrix
 open scoped ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicRepComparison.CasselmanPairing
 open SymplecticTransfer WhittakerFunctionals LocalHarmonicAnalysis.HarishChandraAdmissibility AutomorphicRepresentationsGL AutomorphicRepresentationsGL.Loc LocalHarmonicAnalysis.NumberFieldFlath LocalHarmonicAnalysis.Lr LocalHarmonicAnalysis.Lr.C AutomorphicRepresentationsGL.BadulescuRenardClassification

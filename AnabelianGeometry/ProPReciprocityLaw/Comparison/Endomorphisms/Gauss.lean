@@ -1,6 +1,5 @@
 import AnabelianGeometry.ProPReciprocityLaw.Comparison.Defs
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Comparison.Endomorphisms
 open MvPowerSeries Filter Topology

@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.MainConjecture.Propagation.Theta.RankOneCyclic
 import ArtinConjecture.AllFields.EveryField.MainConjecture.Theta.Stage
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped Classical TensorProduct
 namespace ArtinAllFields.EF.MC.MainConjecturePropagation.ThetaPropagation.RankOneTheta
 open Sh _root_.ArtinAllFields.Cx Ch Function

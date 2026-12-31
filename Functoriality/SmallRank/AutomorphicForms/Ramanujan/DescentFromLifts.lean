@@ -3,7 +3,6 @@ import Functoriality.SmallRank.AutomorphicForms.TotallyRealFunctoriality.Archime
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.ExponentSymmetry
 open AutomorphicRepresentationsGL hiding WBC

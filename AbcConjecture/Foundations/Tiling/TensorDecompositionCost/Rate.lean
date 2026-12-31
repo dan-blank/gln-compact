@@ -13,7 +13,6 @@ variable {V P : Type} {X Y : V → Type} [Fintype V] [DecidableEq V] [∀ v, Fin
   {r s a : ℝ} (hG0 : 0 < G)
 include hG0
 
-set_option linter.unusedSectionVars false
 
 private theorem neg_val_le_minimalDecompositionCostValue {x : ∀ v, X v} (hx : S x ≠ 0) :
     -(padicValRat ℓ (S x) : ℝ) ≤ minimalDecompositionCostValue F ℓ G S y :=

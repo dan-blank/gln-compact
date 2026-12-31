@@ -143,7 +143,6 @@ end
 section
 open scoped Matrix Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory AutomorphicRepresentationsGL AutomorphicRepresentationsGL.GaloisRepresentationBasics Matrix
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace UnitaryTraceFormula.GaloisRepresentationPatching
 variable {E : Type} [Field E] {n : ℕ} {S K K' : Subgroup G} {r r' : Rep n E} {s : G}

@@ -12,7 +12,6 @@ theorem cramer {R V n : Type} [CommRing R] [AddCommGroup V] [Module R V] [Fintyp
   have := congrFun (Matrix.mulVec_cramer (b.toMatrix t) (b.repr x)) i
   simpa [b.det_apply, b.toMatrix_update, Matrix.mulVec, dotProduct, Matrix.cramer_apply, b.toMatrix_apply, mul_comm] using this.symm
 
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [Fact p.Prime] {C A ν : Type} [NormedField C] [NormedAlgebra ℚ_[p] C] [NormedAlgebra (PadicAlgCl p) C]
   [IsUltrametricDist C] [CompleteSpace C] [IsAlgClosed C] [NormedCommRing A] [NormedAlgebra C A] [IsJet C A]
   [Fintype ν] [DecidableEq ν] {S S' : Site p C A ν}

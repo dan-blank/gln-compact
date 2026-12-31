@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFields.Complexes.KroneckerClass.Defs
 import ArtinConjecture.SolubleLayers.ZetaCocycles.KroneckerCocycle.Coboundary
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical
 namespace ArtinAllFields.Kron

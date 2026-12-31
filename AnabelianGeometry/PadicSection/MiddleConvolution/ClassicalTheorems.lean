@@ -15,7 +15,6 @@ import AnabelianGeometry.SectionConjecture.MovingPointSpecialisation.Main
 import AnabelianGeometry.SectionConjecture.Hurwitz.Main
 import AnabelianGeometry.PadicSection.Defs
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.PadicSection.Convolution

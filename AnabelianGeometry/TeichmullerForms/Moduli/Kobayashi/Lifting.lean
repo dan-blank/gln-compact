@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Moduli.Kobayashi.Discs
 import AnabelianGeometry.TeichmullerForms.Moduli.Kobayashi.Equations
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Moduli.Kobayashi

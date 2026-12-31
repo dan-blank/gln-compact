@@ -1,7 +1,6 @@
 import AnabelianGeometry.ReciprocityLaw.Statement
 import Results.Clauses.AbelianVarieties.AbstractNumberField.Statement
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower
 

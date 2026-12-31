@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.GaloisPoints.DerivationsCharP.Derivations
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.CharPDerivations
 open ArtinAllFields.Gal IsLocalRing Polynomial

@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFields.Complexes.OrdinaryChains.Boundedness.Fibres
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.FineGroupModule
 open ArtinAllFields.Cx ArtinAllFields.Cx.Bd Topology

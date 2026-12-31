@@ -2,7 +2,6 @@ import AnabelianGeometry.TeichmullerForms.Moduli.Boundary.Descent
 import AnabelianGeometry.TeichmullerForms.Moduli.CompactLevel
 import AnabelianGeometry.TeichmullerForms.Moduli.Points
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Moduli.Boundary

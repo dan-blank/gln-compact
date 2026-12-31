@@ -6,10 +6,8 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.PlaceOrder.Pole
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.Repartitions.AdeleSpaceDecomposition
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RiemannRoch.IndexOfSpecialtyFormula
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RiemannRochSpace.FiniteDimensional
-section
 namespace FermatProofs.S_AlgebraicCurve_omegaSpace_finite_of_genusReached
 
-set_option autoImplicit false
 set_option maxHeartbeats 3200000
 
 namespace AlgebraicCurve
@@ -40,7 +38,6 @@ variable {D : Divisor K F}
 open FermatProofs.S_AlgebraicCurve_Divisor_degree_eq_sum_support.AlgebraicCurve (lSpace_eq_bot_of_degree_neg)
 end AlgebraicCurve
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -68,7 +65,6 @@ end AlgebraicCurve
 
 end
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -99,7 +95,6 @@ end AlgebraicCurve
 
 end
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -167,7 +162,6 @@ end AlgebraicCurve
 
 end
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -183,7 +177,6 @@ end AlgebraicCurve
 
 end
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -219,12 +212,8 @@ theorem _root_.AlgebraicCurve.omegaSpace_finite_of_genusReached {K F : Type*} [F
   AlgebraicCurve.omegaSpace_finite_of_genusReached₂ (K := K) (F := F) (γ := γ) (D₀ := D₀) (h := h) (D := D)
 end S_AlgebraicCurve_omegaSpace_finite_of_genusReached
 end FermatProofs
-end
-section
 namespace FermatProofs.S_AlgebraicCurve_exists_indexOfSpecialty_nsmul_single_eq_zero_of_genusReached
 
-set_option autoImplicit false
-set_option maxHeartbeats 4000000
 
 open AlgebraicCurve
 
@@ -287,4 +276,3 @@ theorem _root_.AlgebraicCurve.exists_indexOfSpecialty_nsmul_single_eq_zero_of_ge
   linarith
 end S_AlgebraicCurve_exists_indexOfSpecialty_nsmul_single_eq_zero_of_genusReached
 end FermatProofs
-end

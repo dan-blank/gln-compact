@@ -4,7 +4,6 @@ import Functoriality.Statements.Assembly.AutomorphicRepresentations.CuspidalTheo
 import AutomorphicForms.GeneralLinear.NumberFields.Statements.Complements.Theorem
 import GaussianModel.RankTwo.CombinedTheorems
 
-set_option autoImplicit false
 
 open NumberField Filter IsDedekindDomain
 open scoped Classical

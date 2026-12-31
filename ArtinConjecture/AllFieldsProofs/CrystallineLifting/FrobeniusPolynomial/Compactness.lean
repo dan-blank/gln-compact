@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.DeformationComponents.Statements.Component
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open ArtinAllFields.EF ArtinAllFields.EF.EveryFieldAutomorphy ArtinSoluble ArtinSoluble.L
 namespace ArtinAllFieldsProofs.BoundedPeriodFrobeniusPoly

@@ -423,7 +423,6 @@ theorem interp_line {K : ℕ} (hK : 1 ≤ K) {G : V → ℂ} (hG : ContDiff ℝ 
 end CellEstimates
 end
 end
-section
 namespace CellEstimates
 
 section
@@ -641,8 +640,6 @@ theorem avg_point_mem {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] {m N
   refine (Finset.sum_le_sum fun j _ => this j).trans ?_
   simp [mul_assoc]
 end CellEstimates
-end
-section
 noncomputable section
 namespace CellEstimates
 
@@ -726,7 +723,6 @@ theorem avg_family (K m : ℕ) (hK : 1 ≤ K) : ∃ C : ℝ, 0 < C ∧ ∀ L : �
       exact H2 _ η (fun a => by rw [AddChar.div_apply', norm_div, hΘ θ hθ, h₀, div_one]) hη
         (hsep θ hθ hθ0)
 end CellEstimates
-end
 end
 section
 open NumberField IsDedekindDomain

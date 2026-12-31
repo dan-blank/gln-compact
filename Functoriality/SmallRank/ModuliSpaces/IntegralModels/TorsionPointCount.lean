@@ -3,7 +3,6 @@ import Functoriality.SmallRank.Statements.UnitaryShimuraVariety.HasseInvariant
 import Functoriality.SmallRank.AbelianVarieties.AbelianSchemes.BaseChange
 import Functoriality.SmallRank.ModuliSpaces.HeckeAction.IsogenyLifting
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField
 noncomputable section
 namespace UnitaryShimuraModels.AffineOrdinaryLocusAux

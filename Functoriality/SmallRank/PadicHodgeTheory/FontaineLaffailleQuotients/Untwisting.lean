@@ -6,7 +6,6 @@ import Functoriality.SmallRank.PadicHodgeTheory.PotentialDiagonalisability.Main
 import Functoriality.SmallRank.PadicHodgeTheory.FontaineLaffaille.CrystallineLiftsIrreducible
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing
 open scoped Matrix Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalGlobalTorsion.T
 

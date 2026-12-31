@@ -5,7 +5,6 @@ open Filter Topology
 namespace ArtinSoluble.ClassicalResults.PS
 open Jacquet
 open C.Rec (Unif haar IsSchwartz)
-set_option linter.unusedSectionVars false
 variable {p N : ℕ} [hp : Fact p.Prime] {K V : Type} [NormedField K] [AddCommGroup V] [Module ℂ_[p] V]
   (ρ : Representation ℂ_[p] (GL (Fin N) K) V) (ℓ : V →ₗ[ℂ_[p]] ℂ_[p]) (X : (Fin N → Kˣ) →* ℂ_[p]ˣ) (md : Kˣ →* ℂ_[p]ˣ) (i j : Fin N)
 

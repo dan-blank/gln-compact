@@ -3,7 +3,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.Products.LiftEstimates.Resolution
 import GaussianModel.FormsAsCovers.MainTheorem.Products.NearlyRegular.LagrangeEstimates
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 

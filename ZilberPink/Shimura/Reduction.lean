@@ -1,7 +1,6 @@
 import ZilberPink.Shimura.Defs
 import ZilberPink.Siegel.SizeStatements
 
-set_option autoImplicit false
 noncomputable section
 namespace ShimuraZilberPink
 open Matrix Complex MvPolynomial

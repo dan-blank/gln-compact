@@ -4,7 +4,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Comparison.Fontaine.Main
 import AnabelianGeometry.ProPReciprocityLaw.Comparison.Periods.Main
 import AnabelianGeometry.ProPReciprocityLaw.Comparison.Ring.Main
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Two.Comparison

@@ -50,7 +50,6 @@ theorem continuous_induced_map : Continuous ψ := by
   obtain rfl : ψ = w := MonoidHom.ext (G.2.2.1.forall.2 fun v => (r v _ (h v).1).trans (h v).2.symm)
   exact c
 include J₀ i₀ J i
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in

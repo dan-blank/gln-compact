@@ -4,8 +4,6 @@ set_option autoImplicit false
 open NumberField Matrix
 open AdelicSymplecticBasics (Pl)
 open AutomorphicComparison (GLv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArtinAllFieldsLemmas.ExponentsWithDecay
 open TwistedTraceFormula.S TwistedTraceFormula.S.ArchimedeanLocalInduction TwistedTraceFormula.S.LeviLieAction

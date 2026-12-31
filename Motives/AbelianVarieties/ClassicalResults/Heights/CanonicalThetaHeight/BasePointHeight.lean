@@ -3,7 +3,6 @@ import Motives.AbelianVarieties.ClassicalResults.ModuliSpaces.SiegelFamily.Forms
 import Motives.AbelianVarieties.ClassicalResults.ModuliSpaces.SiegelFamily.HolomorphicMapLinear
 import ForMathlib.Height.Absolute
 
-set_option autoImplicit false
 
 noncomputable section
 namespace AbelianMotives.ClassicalResults₂.CanonicalThetaHeight

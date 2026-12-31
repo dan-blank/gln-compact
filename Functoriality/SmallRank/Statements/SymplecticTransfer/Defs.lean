@@ -2,7 +2,6 @@ import Functoriality.SmallRank.AutomorphicForms.PoincareSeries.CellStatement
 import Functoriality.SmallRank.LFunctions.LocalFactors.Statement
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter
 open scoped RestrictedProduct
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SymplecticTransfer
 open AdelicSymplecticBasics

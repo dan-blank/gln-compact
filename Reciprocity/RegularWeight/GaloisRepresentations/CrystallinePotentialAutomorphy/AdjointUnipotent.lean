@@ -4,7 +4,6 @@ import Mathlib.Data.Matrix.Mul
 import Mathlib.Tactic
 import Reciprocity.RegularWeight.GaloisRepresentations.Nonpolarised.SymmetricPowerTensor
 import Reciprocity.RegularWeight.Statements.EndStatements.GaloisDefinitions
-section
 
 noncomputable section
 namespace DeRhamReciprocity.N
@@ -127,7 +126,6 @@ theorem core (W : Submodule K (Matrix (Fin 2) (Fin 2) K)) (htr : ∀ X ∈ W, X.
 
 end AdjointUnipotentComputation
 end DeRhamReciprocity.N
-end
 end
 section
 

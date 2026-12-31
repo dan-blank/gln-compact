@@ -1,8 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Flatness.FlatCokernelTensorInjective
-section
 namespace FermatProofs.S_AlgebraicGeometry_isIso_fiberToSpecResidueField_and_exists_isFinite_morphismRestrict_of_isIso_pullbackMap_fromSpecResidueField
 
-set_option autoImplicit false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
 namespace FibreIsoResidueField
@@ -88,10 +86,8 @@ theorem solution
     exact hz
 end S_AlgebraicGeometry_isIso_fiberToSpecResidueField_and_exists_isFinite_morphismRestrict_of_isIso_pullbackMap_fromSpecResidueField
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
 theorem AlgebraicGeometry.isIso_fiberToSpecResidueField_and_exists_isFinite_morphismRestrict_of_isIso_pullbackMap_fromSpecResidueField
@@ -103,10 +99,8 @@ theorem AlgebraicGeometry.isIso_fiberToSpecResidueField_and_exists_isFinite_morp
     (∀ x : X, q.base x = y → IsIso (h.fiberToSpecResidueField x)) ∧
       ∃ V : Y.Opens, y ∈ V ∧ IsFinite (h ∣_ (q ⁻¹ᵁ V)) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_isIso_fiberToSpecResidueField_and_exists_isFinite_morphismRestrict_of_isIso_pullbackMap_fromSpecResidueField.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_exists_mem_and_isClosedImmersion_pullbackMap_opens_of_isFinite_morphismRestrict_of_isIso_fiberToSpecResidueField
 
-set_option autoImplicit false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TensorProduct
 
 namespace FibreIsoClosedImmersion
@@ -336,10 +330,8 @@ theorem solution
   exact MorphismProperty.of_isPullback fin hU₀
 end S_AlgebraicGeometry_exists_mem_and_isClosedImmersion_pullbackMap_opens_of_isFinite_morphismRestrict_of_isIso_fiberToSpecResidueField
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
 theorem AlgebraicGeometry.exists_mem_and_isClosedImmersion_pullbackMap_opens_of_isFinite_morphismRestrict_of_isIso_fiberToSpecResidueField
@@ -352,10 +344,8 @@ theorem AlgebraicGeometry.exists_mem_and_isClosedImmersion_pullbackMap_opens_of_
       IsClosedImmersion (pullback.map p V.ι q V.ι h (𝟙 _) (𝟙 _)
           (by rw [Category.comp_id, w]) (by rw [Category.comp_id, Category.id_comp])) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_exists_mem_and_isClosedImmersion_pullbackMap_opens_of_isFinite_morphismRestrict_of_isIso_fiberToSpecResidueField.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_exists_mem_and_isClosedImmersion_pullbackMap_opens_of_isIso_pullbackMap_fromSpecResidueField
 
-set_option autoImplicit false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
 theorem solution
@@ -372,10 +362,8 @@ theorem solution
   exact AlgebraicGeometry.exists_mem_and_isClosedImmersion_pullbackMap_opens_of_isFinite_morphismRestrict_of_isIso_fiberToSpecResidueField p q h w y V₀ hy₀ hfin exists_place_above₆
 end S_AlgebraicGeometry_exists_mem_and_isClosedImmersion_pullbackMap_opens_of_isIso_pullbackMap_fromSpecResidueField
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
 theorem AlgebraicGeometry.exists_mem_and_isClosedImmersion_pullbackMap_opens_of_isIso_pullbackMap_fromSpecResidueField
@@ -388,10 +376,8 @@ theorem AlgebraicGeometry.exists_mem_and_isClosedImmersion_pullbackMap_opens_of_
       IsClosedImmersion (pullback.map p V.ι q V.ι h (𝟙 _) (𝟙 _)
           (by rw [Category.comp_id, w]) (by rw [Category.comp_id, Category.id_comp])) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_exists_mem_and_isClosedImmersion_pullbackMap_opens_of_isIso_pullbackMap_fromSpecResidueField.solution
 end
-section
 namespace FermatProofs.S_Ideal_exists_notMem_and_forall_mul_eq_zero_of_flat_quotient_of_rTensor_injective
 
-set_option autoImplicit false
 
 universe u
 
@@ -533,10 +519,8 @@ theorem solution
     rw [smul_eq_mul, mul_left_comm, hx, mul_zero]
 end S_Ideal_exists_notMem_and_forall_mul_eq_zero_of_flat_quotient_of_rTensor_injective
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 
@@ -549,10 +533,8 @@ theorem Ideal.exists_notMem_and_forall_mul_eq_zero_of_flat_quotient_of_rTensor_i
     (hinj : Function.Injective ((Ideal.Quotient.mkₐ R J).toLinearMap.rTensor K)) :
     ∃ s : A, s ∉ 𝔭 ∧ ∀ j ∈ J, s * j = 0 := by p2m_exact_reverting @_root_.FermatProofs.S_Ideal_exists_notMem_and_forall_mul_eq_zero_of_flat_quotient_of_rTensor_injective.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_bijective_rTensor_residueField_appLE_of_isIso_pullbackMap_fromSpecResidueField
 
-set_option autoImplicit false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 open TensorProduct
 
@@ -687,10 +669,8 @@ theorem solution
 
 end S_AlgebraicGeometry_bijective_rTensor_residueField_appLE_of_isIso_pullbackMap_fromSpecResidueField
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 open TensorProduct
 
@@ -707,10 +687,8 @@ theorem AlgebraicGeometry.bijective_rTensor_residueField_appLE_of_isIso_pullback
       ((AlgHom.mk (h.appLE U (h ⁻¹ᵁ U) le_rfl).hom (fun _ => rfl) :
           Γ(X, U) →ₐ[Γ(Y, W)] Γ(Z, h ⁻¹ᵁ U)).toLinearMap.rTensor (Y.residueField y)) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_bijective_rTensor_residueField_appLE_of_isIso_pullbackMap_fromSpecResidueField.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_exists_mem_and_isIso_morphismRestrict_of_isClosedImmersion_pullbackMap_opens_of_isIso_pullbackMap_fromSpecResidueField
 
-set_option autoImplicit false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 open TensorProduct
 
@@ -906,10 +884,8 @@ theorem solution
     exact hsJ _ h4
 end S_AlgebraicGeometry_exists_mem_and_isIso_morphismRestrict_of_isClosedImmersion_pullbackMap_opens_of_isIso_pullbackMap_fromSpecResidueField
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
 theorem AlgebraicGeometry.exists_mem_and_isIso_morphismRestrict_of_isClosedImmersion_pullbackMap_opens_of_isIso_pullbackMap_fromSpecResidueField
@@ -924,10 +900,8 @@ theorem AlgebraicGeometry.exists_mem_and_isIso_morphismRestrict_of_isClosedImmer
     (x : X) (hx : q.base x = y) :
     ∃ D : X.Opens, x ∈ D ∧ IsIso (h ∣_ D) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_exists_mem_and_isIso_morphismRestrict_of_isClosedImmersion_pullbackMap_opens_of_isIso_pullbackMap_fromSpecResidueField.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_exists_mem_and_isIso_pullbackMap_opens_of_forall_exists_isIso_morphismRestrict
 
-set_option autoImplicit false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
 namespace PullbackMapOpensIso
@@ -1027,10 +1001,8 @@ theorem solution
     ((MorphismProperty.isomorphisms.iff _).mpr inferInstance)
 end S_AlgebraicGeometry_exists_mem_and_isIso_pullbackMap_opens_of_forall_exists_isIso_morphismRestrict
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
 theorem AlgebraicGeometry.exists_mem_and_isIso_pullbackMap_opens_of_forall_exists_isIso_morphismRestrict
@@ -1042,10 +1014,8 @@ theorem AlgebraicGeometry.exists_mem_and_isIso_pullbackMap_opens_of_forall_exist
       IsIso (pullback.map p V.ι q V.ι h (𝟙 _) (𝟙 _)
           (by rw [Category.comp_id, w]) (by rw [Category.comp_id, Category.id_comp])) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_exists_mem_and_isIso_pullbackMap_opens_of_forall_exists_isIso_morphismRestrict.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_exists_mem_and_isIso_pullbackMap_opens_of_isClosedImmersion_pullbackMap_opens
 
-set_option autoImplicit false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
 theorem solution
@@ -1066,10 +1036,8 @@ theorem solution
         p q h w y hy V₁ hyV₁ hci x hx)
 end S_AlgebraicGeometry_exists_mem_and_isIso_pullbackMap_opens_of_isClosedImmersion_pullbackMap_opens
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
 theorem AlgebraicGeometry.exists_mem_and_isIso_pullbackMap_opens_of_isClosedImmersion_pullbackMap_opens
@@ -1085,10 +1053,8 @@ theorem AlgebraicGeometry.exists_mem_and_isIso_pullbackMap_opens_of_isClosedImme
       IsIso (pullback.map p V.ι q V.ι h (𝟙 _) (𝟙 _)
           (by rw [Category.comp_id, w]) (by rw [Category.comp_id, Category.id_comp])) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_exists_mem_and_isIso_pullbackMap_opens_of_isClosedImmersion_pullbackMap_opens.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_exists_mem_and_isIso_pullbackMap_opens_of_isIso_pullbackMap_fromSpecResidueField
 
-set_option autoImplicit false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
 theorem solution
@@ -1107,10 +1073,8 @@ theorem solution
     p q h w y hy V₁ hyV₁ hci
 end S_AlgebraicGeometry_exists_mem_and_isIso_pullbackMap_opens_of_isIso_pullbackMap_fromSpecResidueField
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
 theorem AlgebraicGeometry.exists_mem_and_isIso_pullbackMap_opens_of_isIso_pullbackMap_fromSpecResidueField
@@ -1123,10 +1087,8 @@ theorem AlgebraicGeometry.exists_mem_and_isIso_pullbackMap_opens_of_isIso_pullba
       IsIso (pullback.map p V.ι q V.ι h (𝟙 _) (𝟙 _)
           (by rw [Category.comp_id, w]) (by rw [Category.comp_id, Category.id_comp])) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_exists_mem_and_isIso_pullbackMap_opens_of_isIso_pullbackMap_fromSpecResidueField.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_isIso_pullbackMap_fromSpecResidueField_of_isIso_pullbackMap_opens
 
-set_option autoImplicit false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
 namespace PullbackMapOpensIso
@@ -1194,10 +1156,8 @@ theorem solution
     (IsOpenImmersion.lift V.ι (Y.fromSpecResidueField y) hsub) (IsOpenImmersion.lift_fac _ _ _) hV
 end S_AlgebraicGeometry_isIso_pullbackMap_fromSpecResidueField_of_isIso_pullbackMap_opens
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
 theorem AlgebraicGeometry.isIso_pullbackMap_fromSpecResidueField_of_isIso_pullbackMap_opens
@@ -1208,10 +1168,8 @@ theorem AlgebraicGeometry.isIso_pullbackMap_fromSpecResidueField_of_isIso_pullba
     IsIso (pullback.map p (Y.fromSpecResidueField y) q (Y.fromSpecResidueField y) h (𝟙 _) (𝟙 _)
           (by rw [Category.comp_id, w]) (by rw [Category.comp_id, Category.id_comp])) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_isIso_pullbackMap_fromSpecResidueField_of_isIso_pullbackMap_opens.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_isIso_pullbackMap_opens_of_forall_exists_le_isIso_pullbackMap_opens
 
-set_option autoImplicit false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
 namespace PullbackMapOpensIso
@@ -1309,10 +1267,8 @@ theorem solution
   infer_instance
 end S_AlgebraicGeometry_isIso_pullbackMap_opens_of_forall_exists_le_isIso_pullbackMap_opens
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
 theorem AlgebraicGeometry.isIso_pullbackMap_opens_of_forall_exists_le_isIso_pullbackMap_opens
@@ -1324,10 +1280,8 @@ theorem AlgebraicGeometry.isIso_pullbackMap_opens_of_forall_exists_le_isIso_pull
     IsIso (pullback.map p U.ι q U.ι h (𝟙 _) (𝟙 _)
           (by rw [Category.comp_id, w]) (by rw [Category.comp_id, Category.id_comp])) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_isIso_pullbackMap_opens_of_forall_exists_le_isIso_pullbackMap_opens.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_exists_isOpen_mem_iff_isIso_fibre_and_isIso_restrict_of_isProper_of_isProper_of_flat
 
-set_option autoImplicit false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
 theorem solution
@@ -1366,10 +1320,8 @@ theorem solution
     exact ⟨V, hyV, hle V hV, hV⟩
 end S_AlgebraicGeometry_exists_isOpen_mem_iff_isIso_fibre_and_isIso_restrict_of_isProper_of_isProper_of_flat
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
 theorem AlgebraicGeometry.exists_isOpen_mem_iff_isIso_fibre_and_isIso_restrict_of_isProper_of_isProper_of_flat

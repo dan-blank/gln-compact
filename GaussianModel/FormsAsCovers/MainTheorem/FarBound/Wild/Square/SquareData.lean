@@ -46,7 +46,6 @@ structure Rows (N : ℕ) where
 
 attribute [instance] Rows.finite
 
-set_option linter.defProp false in
 def exists_regraded_reading (q : Level) := exists_regrade_le (g := R.ω q.1 + R.ray q) (R.ample q) (Rays.vol_pos R.big (R.ample q)) (add_le_add (R.le q.1).2.2 le_rfl)
 
 variable (B : half.AveragingModelData c.M.X Q true) (F : Level → Type) [∀ q, OpField (F q)] [∀ q, Algebra ℚ (F q)] (U : Set (X.self.all.Alg H))

@@ -2,7 +2,6 @@ import Results.AllFields.OpenVarieties.CompactificationStatement
 import Results.AllFields.CohomologyOfPairs.Statement
 import Results.AllFields.WeightFiltration.RepresentationStatements
 
-set_option autoImplicit false
 
 noncomputable section
 

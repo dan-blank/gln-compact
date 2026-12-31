@@ -3,8 +3,6 @@ import ForMathlib.Compatibility.MemLp
 import Reciprocity.RegularWeight.ModuliSpaces.ExtremeCell.LevelHeckeMaps
 import Reciprocity.RegularWeight.ModuliSpaces.IwahoriModels.FieldExtensionPoints
 section
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory Limits AlgebraicGeometry
@@ -121,8 +119,6 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory Limits AlgebraicGeometry
@@ -239,8 +235,6 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory Limits AlgebraicGeometry
@@ -373,8 +367,6 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory Limits AlgebraicGeometry
@@ -528,7 +520,6 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory Limits AlgebraicGeometry
@@ -680,7 +671,6 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory Limits AlgebraicGeometry

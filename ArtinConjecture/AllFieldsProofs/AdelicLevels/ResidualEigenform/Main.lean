@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.AdelicLevels.ResidualEigenform.EigenformModP
 import ArtinConjecture.AllFieldsProofs.RankInduction.AutomorphicCount.Count.LocalDecomposition
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.ResidualEigenfunction
 open NumberField

@@ -38,7 +38,6 @@ def foxThetaOfHypothesesAtEveryPrime : Prop := MarkedGroupDataExist₂AtEveryPri
 
 end
 
-section
 
 noncomputable section
 
@@ -140,6 +139,5 @@ theorem foxThetaOfHypotheses_holds_atEveryPrime (p : ℕ) [Fact p.Prime] : foxTh
 
 end
 
-end
 
 end AbsoluteGrothendieck.ClosedSurfaceClasses.EigensectionInduction

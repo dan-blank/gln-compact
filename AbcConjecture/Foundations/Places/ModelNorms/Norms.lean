@@ -12,7 +12,6 @@ noncomputable section
 namespace AbcFoundations
 open HCone Hadamard
 set_option warn.classDefReducibility false
-set_option linter.unusedSectionVars false
 universe u
 
 variable {N : Type} [Alphabet N] [DecidableEq N] {Q : LeveledPartitionParty N → Prop} {J f : SysFun N} {Δ : ℕ → SysFun N}
@@ -162,7 +161,6 @@ theorem VolumeRealization.atPrime {ℓ : ℕ} (hℓ : ℓ.Prime) (R : VolumeReal
 theorem VolumeRealization.atZero (R : VolumeRealization Q J) (hQ : IsLeveledPartitionClass Q) (h : IsModel Q J Δ) : R.T.AtZero := by
   intro ι _ _ S hS q hq
   rw [← PP.Sub.smul_eq, R.smul_eq_uniformizerPow hQ (fun s => h.unit s true q hq) hS, Closed.uniformizerPow_zero hS]
-set_option linter.unusedVariables false in
 theorem Under.sub_le (hQ : IsLeveledPartitionClass Q) (h : IsModel Q J Δ) (hf : Under Q J f) {ρ κ : Type} [Fintype ρ]
     [DecidableEq ρ] [Fintype κ] (s : Sys N ρ κ) (x' : κ → LeveledPartitionParty N) (hs : s.Valid Q) (hx' : ∀ i, Q (x' i)) :
     f s - f ⟨s.v, x', s.β⟩ ≤ ∑ i, J (Sys.pair (s.x i) (x' i) 0) := by

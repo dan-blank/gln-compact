@@ -1,7 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModularCurve.ModularFunctionField
 import Mathlib.RingTheory.Algebraic.Basic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_ModularCurve_coeff_jqModC_pow_of_lt
 
 noncomputable section
@@ -35,7 +34,6 @@ theorem solution (K : Type*) [CommRing K] {b : ℕ} {m : ℤ} (hm : m < -(b : �
   CharLRows.coeff_jExpansionOverField_pow_of_lt K hm
 end S_ModularCurve_coeff_jqModC_pow_of_lt
 end FermatProofs
-end
 section
 
 open ModularCurve

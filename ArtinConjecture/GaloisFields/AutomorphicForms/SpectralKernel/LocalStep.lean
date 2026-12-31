@@ -1,8 +1,6 @@
 import ArtinConjecture.GaloisFields.AutomorphicForms.SpectralKernel.CosetIndicatorTranslates
 import ArtinConjecture.GaloisFields.AutomorphicForms.SpectralKernel.WhittakerModel
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 open NumberField Topology
 open scoped Classical
 noncomputable section

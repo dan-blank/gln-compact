@@ -61,7 +61,6 @@ end
 section
 open NumberField IsDedekindDomain Filter Topology
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields
 namespace EllipticModularityTranslation
@@ -135,7 +134,6 @@ end
 section
 open NumberField IsDedekindDomain Filter Topology
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields
 namespace EllipticModularityTranslation
@@ -316,7 +314,6 @@ end
 section
 open scoped Classical
 open NumberField IsDedekindDomain Matrix Complex
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields
 namespace EllipticModularityTranslation
@@ -378,7 +375,6 @@ end
 section
 open NumberField IsDedekindDomain Filter Topology
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields
 namespace EllipticModularityTranslation

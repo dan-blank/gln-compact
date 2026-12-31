@@ -1,7 +1,6 @@
 import GaussianModel.FormsAsCovers.MainTheorem.Robustness.QuotientComparison.Sums.SummandTwists
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 
 namespace FormsAsCovers.Summit.Prime.Pairs
 

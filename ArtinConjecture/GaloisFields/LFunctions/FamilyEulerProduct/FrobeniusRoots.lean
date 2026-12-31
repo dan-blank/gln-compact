@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.LFunctions.FamilyEulerProduct.UnramifiedTensorFactor
 import ArtinConjecture.GaloisFields.AutomorphicForms.DescentBaseChange.ReverseCharpoly
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField IsDedekindDomain Filter Topology Matrix Polynomial
 noncomputable section
 open scoped Classical

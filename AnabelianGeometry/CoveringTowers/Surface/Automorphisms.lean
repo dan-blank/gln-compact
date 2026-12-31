@@ -1,7 +1,6 @@
 import AnabelianGeometry.CoveringTowers.Profinite.FinitelyGenerated
 import AnabelianGeometry.CoveringTowers.Surface.OuterStatement
 
-set_option autoImplicit false
 
 noncomputable section
 

@@ -7,8 +7,6 @@ import Functoriality.SmallRank.AutomorphicForms.QuadraticInduction.FunctionalEqu
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace UnitaryConverseTheorem.SolubleBaseChangeInduction
@@ -58,8 +56,6 @@ end
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace UnitaryConverseTheorem.SolubleBaseChangeInduction
@@ -163,6 +159,4 @@ theorem temperedFromInduction_of_halfIntegral {r : ℕ} (hd : TensorProductLocal
   exact (hT M (cf ρ hn) tw.1).1.2 (hz hzA) 
 end UnitaryConverseTheorem.SolubleBaseChangeInduction
 end
-end
-section
 end

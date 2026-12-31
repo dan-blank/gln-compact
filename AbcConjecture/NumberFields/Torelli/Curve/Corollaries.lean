@@ -2,7 +2,6 @@ import AbcConjecture.NumberFields.Torelli.Curve.StatementGroups
 import AbcConjecture.NumberFields.Torelli.Curve.Integral.LocalIntegrability
 import AbcConjecture.NumberFields.Torelli.Curve.Plane.CauchyTransform
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace AbcNumberFields.Torelli
 open Complex MeasureTheory Set Filter Metric

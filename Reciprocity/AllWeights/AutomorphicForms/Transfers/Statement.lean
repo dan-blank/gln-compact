@@ -1,6 +1,5 @@
 import Reciprocity.AllWeights.AutomorphicForms.Transfers.Prerequisites
 
-set_option autoImplicit false
 
 namespace ReciprocityAllWeights
 

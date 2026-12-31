@@ -16,7 +16,6 @@ open IwahoriModel (Rank)
 open FramedDeformation (TaylorWilesPrimes GlobalLiftingData OPt BlockMatrix₃)
 open ChangeOfWeight.PatchingLocalRings ChangeOfWeight.WeightChangeSteps
 
-set_option linter.unusedVariables false
 open ChangeOfWeight ChangeOfWeight.T ChangeOfWeight.WeightDictionary ChangeOfWeight.WeightChangeData
 noncomputable section
 namespace SemistableCompatibility.ParahoricLifting
@@ -96,7 +95,6 @@ open IwahoriModel (Rank)
 open FramedDeformation (TaylorWilesPrimes GlobalLiftingData OPt BlockMatrix₃)
 open ChangeOfWeight ChangeOfWeight.T
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace SemistableCompatibility.RowHypothesesVerification
 
@@ -243,7 +241,6 @@ open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing P
 open AutomorphicRepresentationsGL (Cusp)
 open NormFunctor
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace SemistableCompatibility.RowParahoricFixedVectors
 open SemistableCompatibility.ParahoricLifting
@@ -308,7 +305,6 @@ open IwahoriModel (Rank)
 open FramedDeformation (TaylorWilesPrimes GlobalLiftingData OPt BlockMatrix₃ spanAlgebraMapPow TanLe)
 open FramedDeformation.GlobalPatchedRing FramedDeformation.PatchedFullnessStatements ChangeOfWeight.PatchingLocalRings ChangeOfWeight.WeightChangeSteps
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace SemistableCompatibility.CoefficientRingExistence
 

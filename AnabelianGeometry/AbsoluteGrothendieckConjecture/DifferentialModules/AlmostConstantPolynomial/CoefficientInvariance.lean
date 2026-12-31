@@ -1,6 +1,5 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.DifferentialModules.AlmostConstantPolynomial.ConstantDegree
 
-set_option autoImplicit false
 
 namespace AbsoluteGrothendieck.DifferentialModuleFamily
 open Polynomial

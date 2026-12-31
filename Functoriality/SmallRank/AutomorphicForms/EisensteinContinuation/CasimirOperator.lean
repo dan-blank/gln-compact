@@ -28,7 +28,6 @@ end
 end
 section
 open Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EisensteinContinuation.M
 variable {W ι : Type} [Fintype W] [DecidableEq W] [Fintype ι] [DecidableEq ι]
@@ -138,7 +137,6 @@ end
 end
 section
 open Filter Topology MeasureTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EisensteinContinuation.M
 theorem contDiff_parametric_setIntegral {A Z X : Type} [NormedAddCommGroup A] [NormedSpace ℝ A] [ProperSpace A] [NormedAddCommGroup Z]
@@ -185,8 +183,6 @@ end
 end
 section
 open Filter Topology Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace EisensteinContinuation.M
 variable {W ι : Type} [Fintype W] [DecidableEq W] [Fintype ι] [DecidableEq ι]
@@ -201,7 +197,6 @@ end
 end
 section
 open Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EisensteinContinuation.M
 variable {W ι : Type} [Fintype W] [DecidableEq W] [Fintype ι] [DecidableEq ι]

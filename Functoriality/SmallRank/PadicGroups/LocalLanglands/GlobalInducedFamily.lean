@@ -161,7 +161,6 @@ end
 section
 open NumberField
 open scoped Classical Pointwise
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace LocalLanglandsCorrespondence.ml
@@ -1143,7 +1142,6 @@ end
 end
 section
 open scoped Classical Pointwise
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalLanglandsCorrespondence
 open CharactersWithLocalConditions
@@ -1377,7 +1375,6 @@ end
 section
 open NumberField
 open scoped Classical Pointwise
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace LocalLanglandsCorrespondence.ml

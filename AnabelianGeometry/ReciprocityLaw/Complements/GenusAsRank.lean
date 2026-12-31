@@ -1,7 +1,6 @@
 import AnabelianGeometry.ReciprocityLaw.Layers.RiemannExistence
 import AnabelianGeometry.ReciprocityLaw.Layers.RiemannExistenceFunctionFields
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Complements
 open IntermediateField Layers.SectionRiemann

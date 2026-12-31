@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.RepresentationTheory.WeylModuleDual.LowestWeightVector
 set_option autoImplicit false
-set_option linter.unusedSimpArgs false
 open Matrix ArtinGalois.Fam Module
 open scoped Classical
 noncomputable section

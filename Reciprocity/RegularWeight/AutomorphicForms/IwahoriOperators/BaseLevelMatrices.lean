@@ -232,10 +232,8 @@ theorem iwEig_of (hT : FramedDeformation.IwahoriOrbitPullback.T.IwahoriOperatorG
 end FramedDeformation.IwahoriEigenvectorCriterion
 end
 end
-section
 
 theorem FramedDeformation.IwahoriOrbitPullback.locGood_holds : FramedDeformation.IwahoriOrbitPullback.T.LocGood := fun _ _ _ π w _ => FramedDeformation.AtBLc.good π w
-end
 section
 
 open scoped Matrix Classical Pointwise

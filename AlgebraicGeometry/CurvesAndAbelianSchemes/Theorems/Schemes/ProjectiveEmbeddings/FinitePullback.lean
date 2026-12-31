@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.ProjPresentation
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Frames.GeneratorPullback
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_FiniteBySections_pullback_of_isFinite
 
-set_option autoImplicit false
 
 p2m_open "CategoryTheory CategoryTheory.Limits AlgebraicGeometry FermatProofs.S_AlgebraicGeometry_Scheme_Modules_FiniteBySections_pullback_of_isFinite.AlgebraicGeometry"
 
@@ -113,10 +111,8 @@ theorem solution
   exact ⟨N, AlgebraicGeometry.Scheme.Modules.PresPre.precomp p 𝔓, inferInstanceAs (IsFinite (p ≫ 𝔓.toProj))⟩
 end S_AlgebraicGeometry_Scheme_Modules_FiniteBySections_pullback_of_isFinite
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

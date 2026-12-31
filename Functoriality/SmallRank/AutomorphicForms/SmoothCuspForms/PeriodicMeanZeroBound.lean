@@ -4,8 +4,6 @@ import Functoriality.SmallRank.AutomorphicForms.CuspidalBasics.CentralCharacter
 section
 open MeasureTheory Set Filter Topology
 open scoped ContDiff
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.A2
 
@@ -99,8 +97,6 @@ end
 section
 open MeasureTheory Set Filter Topology
 open scoped ContDiff
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.A2
 
@@ -223,8 +219,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory
 open AutomorphicRepresentationsGL
@@ -325,8 +319,6 @@ end
 section
 open NumberField MeasureTheory Set Filter Topology
 open scoped ContDiff
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.A2
 open AutomorphicRepresentationsGL
@@ -418,8 +410,6 @@ end
 section
 open NumberField MeasureTheory Set Filter Topology
 open scoped ContDiff
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.A2
 open AutomorphicRepresentationsGL
@@ -481,8 +471,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
 open scoped ComplexConjugate ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.C2
 open SymplecticTransfer AdelicSymplecticBasics WhittakerFunctionals EisensteinContinuation.L LocalHarmonicAnalysis LocalHarmonicAnalysis.StrongMultiplicityOne₂

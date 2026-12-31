@@ -15,8 +15,6 @@ open UnitaryLift (cP)
 open AutomorphicRepresentationsGL (Cusp)
 open CharactersWithLocalConditions LocalLiftingRing
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers
 namespace TraceFieldTower
@@ -147,7 +145,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryTraceFormula
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers
 theorem iwahoriBaseChange_holds : IwahoriBaseChange := by
@@ -187,8 +184,6 @@ open UnitaryLift (cP)
 open AutomorphicRepresentationsGL (Cusp)
 open CharactersWithLocalConditions LocalLiftingRing
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers
 namespace CyclicTowerAvoidance

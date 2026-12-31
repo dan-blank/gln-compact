@@ -3,7 +3,6 @@ import ArtinConjecture.GaloisFields.LFunctions.RankinSelbergBounds.PowerSumData
 import ArtinConjecture.GaloisFields.AutomorphicForms.Twists.SatakeParameters
 import ArtinConjecture.GaloisFields.GaloisRepresentations.OperationsExistence.Main
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open NumberField IsDedekindDomain Filter Complex
 open scoped Classical ComplexConjugate
 noncomputable section

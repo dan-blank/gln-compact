@@ -1,6 +1,5 @@
 import Reciprocity.RegularWeight.Families.Patching.FiniteSlopeFunctor
 import Reciprocity.RegularWeight.Families.ChangeOfWeight.CoefficientFunctor
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -119,8 +118,6 @@ end
 end ConeExactSequence
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -188,5 +185,4 @@ end
 
 end ConeExactSequence
 end ChangeOfWeight
-end
 end

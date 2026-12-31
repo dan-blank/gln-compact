@@ -6,9 +6,6 @@ import ArtinConjecture.GaloisFields.Parts.Part01Key05
 import ArtinConjecture.GaloisFields.Parts.Part01Key06
 import ArtinConjecture.GaloisFields.AutomorphicForms.ConvolutionKernel.LatticePointCounting
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 set_option maxHeartbeats 800000
 open NumberField MeasureTheory Filter Topology Set Complex
 open scoped Classical Pointwise ENNReal
@@ -82,7 +79,6 @@ theorem lint_sq_lt (Z : Fix k r) {f : RamanujanSelberg.G k r → ℂ} (hf : MemL
 
 set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
-set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in
 theorem int_prod [IsTotallyComplex k] (Z : Fix k r) (a b γ : RamanujanSelberg.G k r → ℂ) (ha : Continuous a) (hb : Continuous b)
     (hbi : ∀ (c : RationalGeneralLinear k r) x, b (c.1 * x) = b x) (ha2 : MemLp a 2 (Z.μ.restrict Z.D)) (hb2 : MemLp b 2 (Z.μ.restrict Z.D))
@@ -113,7 +109,6 @@ theorem int_prod [IsTotallyComplex k] (Z : Fix k r) (a b γ : RamanujanSelberg.G
 
 set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
-set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in
 theorem adj_gen [IsTotallyComplex k] (Z : Fix k r) (Sg : Finset (RamanujanSelberg.Pl k)) (β : RamanujanSelberg.G k r → ℂ) (hβ : IsAdelicTestFunction₂ Sg β)
     (u u' : RamanujanSelberg.G k r → ℂ) (hu : Z.L2 Sg u) (hu' : Z.L2 Sg u') :

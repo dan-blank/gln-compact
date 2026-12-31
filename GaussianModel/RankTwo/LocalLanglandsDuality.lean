@@ -4,7 +4,6 @@ import Functoriality.SmallRank.AutomorphicForms.CuspFormVectors.LocalHeckeOperat
 import Functoriality.SmallRank.AutomorphicForms.CuspFormVectors.FiniteVectors
 import AutomorphicForms.GeneralLinear.NumberFields.PadicGroups.LocalLanglandsComparison.Main
 
-set_option autoImplicit false
 
 namespace Collection.Top
 

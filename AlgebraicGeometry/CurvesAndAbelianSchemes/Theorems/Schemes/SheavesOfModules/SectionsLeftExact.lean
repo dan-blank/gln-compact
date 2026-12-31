@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_exists_app_eq_of_exact_of_app_eq_zero
 
-set_option autoImplicit false
 
 universe u
 
@@ -65,10 +63,8 @@ theorem solution {X : Scheme.{u}} (S : ShortComplex X.Modules) (hS : S.Exact) [M
   AlgebraicGeometry.Scheme.Modules.exists_app_eq_of_exact_of_app_eq_zero S hS U m hm
 end S_AlgebraicGeometry_Scheme_Modules_exists_app_eq_of_exact_of_app_eq_zero
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

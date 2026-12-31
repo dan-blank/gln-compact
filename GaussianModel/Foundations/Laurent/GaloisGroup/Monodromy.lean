@@ -8,7 +8,6 @@ variable {R R' L L' : Type} [OpField R] [OpField R'] [OpField L] [OpField L'] {G
   [Group H] [TopologicalSpace H] [MeasurableSpace H] [CGroup H] {Δ Δ' : Type} [Group Δ] [TopologicalSpace Δ] [Group Δ'] [TopologicalSpace Δ']
   {T U : Type*} [MeasurableSpace T] [MulAction G T] [MeasurableSMul₂ G T] [StandardBorelSpace T] [MeasurableSpace U]
   {φ : R →ₒ L} {ρ : OpAction Δ L} {u u' : Frame →[Sym] Label L G} {f f' : Δ →ₜ* G} {Y Y' : Cover R G} {m : Link R G}
-set_option linter.unusedSectionVars false
 
 theorem Label.mul_translate {c d : Label R G} (h : c.Commute d) (t : G) : c * d.map (· * t) = (c * d).map (· * t) := by
   obtain ⟨P, rfl, rfl⟩ := h.exists_pair; simp [mul_assoc]

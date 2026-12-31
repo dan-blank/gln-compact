@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.EulerCharacteristic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.GlobalSectionsEquivH0
-section
 namespace FermatProofs.S_AlgebraicGeometry_OModulePresheaf_finrank_sections_eq_eulerChar_of_iso_of_forall_subsingleton_HSucc
 
-set_option autoImplicit false
 
 universe u
 
@@ -58,10 +56,8 @@ theorem solution
     simp only [hcs, Nat.cast_zero, mul_zero, Finset.sum_const_zero, zero_add, pow_zero, one_mul, hc0]
 end S_AlgebraicGeometry_OModulePresheaf_finrank_sections_eq_eulerChar_of_iso_of_forall_subsingleton_HSucc
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

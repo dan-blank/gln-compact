@@ -178,7 +178,6 @@ end InducedFunctionInclusion
 end ChangeOfWeight
 end
 end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -188,5 +187,4 @@ theorem iwahori_hyperspecial_holds : ChangeOfWeight.T.IwahoriHyperspecialCompari
 
 
 end ChangeOfWeight
-end
 end

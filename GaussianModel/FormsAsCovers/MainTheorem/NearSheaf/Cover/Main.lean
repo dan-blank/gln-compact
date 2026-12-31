@@ -19,7 +19,6 @@ variable {P : Type} [Divisors P] {n N : ℕ} (d : ℕ) [HasField n] [IsPrincipal
   {pr : P → Pair n} {φ : RamanujanBound.Cusp.GA (frank n) (Fld n) → ℂ} {α : Place (Fld n) → Fin (frank n) → ℂ} {f : Lattices n N → ℝ} {η c : ℝ} {V W D : P → ℝ}
   {s S : Finset (Place (Fld n))} {Y : GaussianFoundations.Flow} {Fr : DegOne (Fld n) → Y} (G : Summit.Cover.Graphs (n := base n) Fr fun p => (pr p).det)
 
-set_option linter.unusedSectionVars false
 
 structure IsFarBandMeetingOverPrimes (s : Finset (Place (Fld n))) (θ : Y → ℝ) (L w : ℝ) (V D : P → ℝ) : Prop where
   div : D ∈ (whole P).Div

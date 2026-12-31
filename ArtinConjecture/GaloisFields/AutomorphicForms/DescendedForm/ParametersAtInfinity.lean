@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.AutomorphicForms.DescendedForm.ConjugateWeig
 import ArtinConjecture.GaloisFields.AutomorphicForms.DihedralDescent.Uniqueness
 
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 set_option maxHeartbeats 800000
 open NumberField IsDedekindDomain Filter
 open scoped Classical

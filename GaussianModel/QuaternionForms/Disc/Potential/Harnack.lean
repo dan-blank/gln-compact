@@ -2,7 +2,6 @@ import GaussianModel.QuaternionForms.Disc.Potential.Jensen
 import GaussianModel.QuaternionForms.Disc.Equation.TheoremsPart02
 import GaussianModel.QuaternionForms.ValuedField.Law.Fraction
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionForms
 open GaussianFoundations.Laurent Set Function Filter Topology MeasureTheory

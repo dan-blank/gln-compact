@@ -3,8 +3,6 @@ import Functoriality.SmallRank.RealGroups.LanglandsClassification.Statement
 section
 open MeasureTheory Polynomial
 open scoped FourierTransform
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace LocalHarmonicAnalysis.Lr.Z
 theorem char_zero_of {E : Type} [MeasurableSpace E] (μ : Measure E) (f : E → ℂ) (l : E → ℝ) (hl : Measurable l)
@@ -116,8 +114,6 @@ end
 end
 section
 open Matrix MvPolynomial
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace LocalHarmonicAnalysis.Lr.Z
 theorem ex_phi {σ V : Type} [AddCommGroup V] [Module ℂ V] (D : σ → Module.End ℂ V)
@@ -317,8 +313,6 @@ end
 section
 open MeasureTheory Set Complex
 open scoped Real
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace LocalHarmonicAnalysis.Lr.Z
 open AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification
@@ -467,8 +461,6 @@ end
 section
 open Matrix MeasureTheory Complex
 open scoped Real NNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace LocalHarmonicAnalysis.Lr.Z
 open AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification
@@ -665,8 +657,6 @@ end
 section
 open Matrix MeasureTheory Complex
 open scoped Real NNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace LocalHarmonicAnalysis.Lr.Z
 open AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification
@@ -797,8 +787,6 @@ end
 section
 open Matrix MeasureTheory Complex MvPolynomial
 open scoped Real NNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace LocalHarmonicAnalysis.Lr.Z
 open AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification
@@ -968,8 +956,6 @@ end
 section
 open Matrix MeasureTheory Complex
 open scoped Real NNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace LocalHarmonicAnalysis.Lr.Z
 open AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification

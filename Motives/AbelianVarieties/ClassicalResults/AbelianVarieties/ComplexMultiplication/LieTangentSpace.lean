@@ -1,8 +1,6 @@
 import Motives.AbelianVarieties.ClassicalResults.AbelianVarieties.ComplexMultiplication.Defs
 import Results.Clauses.AbelianVarieties.Endomorphisms.LieAlgebra
 
-set_option autoImplicit false
-set_option linter.style.haveILetI false
 
 noncomputable section
 namespace AbelianMotives.ClassicalResults₂.ComplexMultiplication

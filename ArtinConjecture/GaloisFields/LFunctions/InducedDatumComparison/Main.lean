@@ -4,8 +4,6 @@ import ArtinConjecture.GaloisFields.LFunctions.InducedDatumComparison.TwistExist
 import ArtinConjecture.GaloisFields.LFunctions.InducedDatumComparison.LandauConvergence
 set_option autoImplicit false
 set_option maxHeartbeats 800000
-set_option linter.style.haveILetI false
-set_option linter.tacticAnalysis false
 open NumberField IsDedekindDomain Filter
 open scoped Classical
 noncomputable section

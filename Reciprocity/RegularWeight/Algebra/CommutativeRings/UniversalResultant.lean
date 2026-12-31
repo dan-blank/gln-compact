@@ -65,7 +65,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -127,7 +126,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -198,12 +196,10 @@ end GenericElementDivisibility
 end WeightedShifting
 end
 end
-section
 namespace WeightedShifting
 theorem famProd_holds (hP : PtSum) : FamProd :=
   FamilyProductAssembly.asm HeckePolynomialProduct.heckeProd hP GenericElementDivisibility.genDiv BezoutPairVanishingKernel.pairVanishingIdealSum_holds
 end WeightedShifting
-end
 section
 open NumberField Polynomial
 open AdelicSymplecticBasics (Pl Fv)
@@ -379,18 +375,15 @@ theorem cyc : Cyc := by
 end WeightedShifting.InverseCyclotomicCharacter
 end
 end
-section
 namespace WeightedShifting
 theorem divGal_holds (hk : CyclotomicTwistStatements.Core) : DivGal :=
   CyclotomicTwistAssembly.asm InverseCyclotomicCharacter.cyc GaloisTwist₂.twist hk
 end WeightedShifting
-end
 section
 open NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace ResidueCardCoefficient
@@ -429,7 +422,6 @@ open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdelicGL localComponentGL prodGL dbl)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂ siegel)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -572,7 +564,6 @@ end
 section
 open NumberField
 open ArithmeticGroupCohomology (GLq GLa rationalToAdelicGL₅)
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace LeftTranslationConjugation
@@ -956,8 +947,6 @@ end
 end
 section
 open scoped Matrix
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace SiegelProjection
@@ -998,7 +987,6 @@ open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdelicGL localComponentGL prodGL dbl)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂ siegel)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -1057,8 +1045,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (Level GLa prodGL localComponentGL)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace BlockDiagonalLevel
@@ -1206,8 +1192,6 @@ end BlockDiagonalLevel
 end WeightedShifting
 end
 end
-section
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace GlobalSatakeAssembly
@@ -1222,7 +1206,6 @@ theorem satUg_of (hK : SatakeGeneratorStatements.UgK) (hG : SatakeGeneratorState
 end GlobalSatakeAssembly
 end WeightedShifting
 end
-end
 section
 open scoped NumberField Matrix
 open NumberField Matrix
@@ -1230,8 +1213,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (Level GLa prodGL localComponentGL localToAdelicGL dbl)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace LocalParabolicEmbedding
@@ -1324,8 +1305,6 @@ end LocalParabolicEmbedding
 end WeightedShifting
 end
 end
-section
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace LocalSatakeBlock
@@ -1337,7 +1316,6 @@ theorem locSatB_of (hN : LocSatN) (hI : SatakeGeneratorStatements.LocSatInv) : S
 end LocalSatakeBlock
 end WeightedShifting
 end
-end
 section
 open NumberField
 open AdelicSymplecticBasics (Pl Fv)
@@ -1347,7 +1325,6 @@ open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdelicGL localComponentGL prodGL dbl)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂ siegel)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting

@@ -1,14 +1,9 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.Basic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_exists_isClosedImmersion_projSpace_pullback_of_isClosedImmersion
 
-set_option autoImplicit false
 set_option maxHeartbeats 6400000
 set_option synthInstance.maxHeartbeats 1600000
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
 
 noncomputable section
 
@@ -832,10 +827,8 @@ theorem solution
 end
 end S_AlgebraicGeometry_exists_isClosedImmersion_projSpace_pullback_of_isClosedImmersion
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

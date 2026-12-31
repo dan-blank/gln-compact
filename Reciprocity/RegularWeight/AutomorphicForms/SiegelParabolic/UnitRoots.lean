@@ -152,7 +152,6 @@ end IntegralUnitRoots
 end Classicality
 end
 end
-section
 
 noncomputable section
 namespace Classicality
@@ -188,7 +187,6 @@ theorem inv_fixed (W : Type) [Group W] [MulSemiringAction W R] (u : Rˣ) (hx : (
 end EsymmBoundaryValues
 end Classicality
 end
-end
 section
 
 open ChangeOfWeight Filter NumberField
@@ -203,7 +201,6 @@ open IwahoriModel (Rank)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 section
@@ -260,7 +257,6 @@ end
 section
 
 open MvPolynomial CategoryTheory
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace Classicality
@@ -334,7 +330,6 @@ open ArithmeticGroupCohomology (GLa)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace CoefficientFieldEnlargement
@@ -387,7 +382,6 @@ open ArithmeticGroupCohomology (GLa)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace IndexMapTransitivity
@@ -428,7 +422,6 @@ open ArithmeticGroupCohomology (GLa)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace EsymmValueStatements

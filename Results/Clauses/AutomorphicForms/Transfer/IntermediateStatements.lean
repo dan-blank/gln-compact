@@ -1,6 +1,5 @@
 import Results.Clauses.AutomorphicForms.Transfer.Statement
 
-set_option autoImplicit false
 
 open NumberField Filter Matrix Complex
 open scoped Classical Pointwise

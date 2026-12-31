@@ -1,6 +1,5 @@
 import Functoriality.Statements.Statements.AutomorphicRepresentations.Defs
 
-set_option autoImplicit false
 
 open NumberField Matrix
 

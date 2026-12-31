@@ -2,7 +2,6 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProd
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.GaussFields.GaussPointClasses
 
 
-section
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.LevelTower.ScAtEveryPrime
 open AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Sc
@@ -44,9 +43,7 @@ end
 
 end AbsoluteGrothendieck.WeakMarkings.U.LevelTower.ScAtEveryPrime
 
-end
 
-section
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.LevelTower.ScAtEveryPrime
 open AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Sc
@@ -111,9 +108,7 @@ end
 
 end AbsoluteGrothendieck.WeakMarkings.U.LevelTower.ScAtEveryPrime
 
-end
 
-section
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.LevelTower.ScAtEveryPrime
 open AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Sc
@@ -179,4 +174,3 @@ end
 
 end AbsoluteGrothendieck.WeakMarkings.U.LevelTower.ScAtEveryPrime
 
-end

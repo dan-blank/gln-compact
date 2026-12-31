@@ -6,7 +6,6 @@ noncomputable section
 namespace ArtinGaloisProofs.TranslationKernelConjugation
 open NumberField IsDedekindDomain DworkFamily.St ArtinGalois.PW ArtinGalois.SliceCentralCharacter ArtinGaloisProofs.ThetaSpectralExpansion
 
-set_option linter.unusedSectionVars false
 variable {k : Fld} [NumberField k] [IsCMField k] (g : GlobalChoices k)
 
 theorem snd_mul (X Y : RamanujanSelberg.Ad k) (u : RamanujanSelberg.Pl k) : (X * Y).2 u = X.2 u * Y.2 u := rfl

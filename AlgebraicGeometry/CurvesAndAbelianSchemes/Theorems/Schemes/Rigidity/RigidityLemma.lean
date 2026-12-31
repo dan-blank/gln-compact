@@ -1,11 +1,9 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GlobalSections.BijectiveBaseChange
-section
 namespace FermatProofs.S_AlgebraicGeometry_exists_eq_snd_comp_of_comp_eq_const_of_isProper
 
 set_option synthInstance.maxHeartbeats 1600000
 set_option maxHeartbeats 3200000
 
-set_option autoImplicit false
 
 universe u
 
@@ -400,15 +398,12 @@ theorem solution
   exact Scheme.Cover.hom_ext 𝒰 _ _ fun y => (hU y).2
 end S_AlgebraicGeometry_exists_eq_snd_comp_of_comp_eq_const_of_isProper
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-set_option synthInstance.maxHeartbeats 400000
 set_option maxHeartbeats 800000
 
 theorem AlgebraicGeometry.exists_eq_snd_comp_of_comp_eq_const_of_isProper

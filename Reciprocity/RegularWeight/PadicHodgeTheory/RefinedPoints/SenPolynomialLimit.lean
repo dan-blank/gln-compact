@@ -230,7 +230,6 @@ end
 end BlockSenLimit
 end PeriodModule
 end
-section
 
 namespace PeriodModule
 
@@ -238,4 +237,3 @@ theorem senLim (p : ℕ) [Fact p.Prime] : SenLim p :=
   BlockSenLimit.senLim_of p (PhiModuleTheory.T.deRhamBasis_laws p) (PhiModuleTheory.T.lawSMain p) (PhiModuleTheory.T.clPMain p)
 
 end PeriodModule
-end

@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Motives.FaltingsDictionary
 import AnabelianGeometry.ProPReciprocityLaw.Motives.SubvarietiesGalois
 import AnabelianGeometry.TeichmullerForms.Siegel.Galois.Faltings
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Motives.Adelic

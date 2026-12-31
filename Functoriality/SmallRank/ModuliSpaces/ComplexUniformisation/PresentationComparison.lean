@@ -7,7 +7,6 @@ import Functoriality.SmallRank.ModuliSpaces.ComplexUniformisation.HermitianDomai
 section
 open NumberField Matrix Complex
 open scoped Real
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace Pres
@@ -184,7 +183,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.unusedSectionVars false
 open NumberField Matrix Complex
 noncomputable section
 namespace MiddleDegreeVanishing.UniformisationPointEquality
@@ -321,7 +319,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.unusedSectionVars false
 open CategoryTheory AlgebraicGeometry NeronModelInfra GoodReductionJacobian NumberField
 open Complex Multiplicative
 noncomputable section
@@ -480,7 +477,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.unusedSectionVars false
 open CategoryTheory AlgebraicGeometry NeronModelInfra GoodReductionJacobian NumberField
 open Complex Matrix
 noncomputable section
@@ -668,7 +664,6 @@ end
 section
 open NumberField Matrix Complex
 open scoped Real
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace Pres

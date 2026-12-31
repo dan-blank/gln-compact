@@ -1,7 +1,6 @@
 import Results.AllFields.WeilDeligne.GrothendieckFrobeniusChange
 import Results.AllFields.WeilDeligne.BlockRepresentation
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Matrix Topology Filter

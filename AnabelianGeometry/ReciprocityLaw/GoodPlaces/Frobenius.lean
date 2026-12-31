@@ -2,7 +2,6 @@ import AnabelianGeometry.ReciprocityLaw.GoodPlaces.Generic
 import AnabelianGeometry.ReciprocityLaw.GoodPlaces.FrobeniusDensity
 import AnabelianGeometry.ReciprocityLaw.GaloisRepresentations.Frobenius
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.GoodPlaces

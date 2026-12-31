@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.HomologicalAlgebra.UnipotentRadicalCohomology.ResolutionStatements
 open CategoryTheory groupCohomology ArithmeticGroupCohomology.HochschildSerrePairMaps
-set_option linter.unusedSectionVars false
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section

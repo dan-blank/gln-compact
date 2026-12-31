@@ -1,7 +1,6 @@
 import Motives.AbelianVarieties.ClassicalResults.AbelianVarieties.PeriodTheorem.TorusStatements
 import Motives.AbelianVarieties.ClassicalResults.Heights.CanonicalThetaHeight.ThetaConstants
 
-set_option autoImplicit false
 
 noncomputable section
 namespace AbelianMotives.ClassicalResults₂.PeriodTheorem

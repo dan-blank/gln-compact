@@ -4,7 +4,6 @@ import Reciprocity.RegularWeight.Statements.WeightChange.LocalBase
 import Mathlib.RingTheory.AdicCompletion.Topology
 import Reciprocity.RegularWeight.Statements.WeightChange.GaloisDatum
 import Reciprocity.RegularWeight.Families.Patching.GeneratingSets
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -50,8 +49,6 @@ theorem parameterIdeal_shifted_eq_span {O : Type} [CommRing O] {N r : ℕ} (j : 
 end ShiftedParameterIdeal
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -113,7 +110,6 @@ theorem shiftedPowerSeries_holds : ChangeOfWeight.T.ShiftedPowerSeriesVariables 
     exact quoCore (vSet j r) _ (Fintype.equivFinOfCardEq hcard).symm (hb r n) (hb' r n) (bVal_out j r _)
 
 end ChangeOfWeight
-end
 end
 section
 

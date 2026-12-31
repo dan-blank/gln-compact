@@ -2,7 +2,6 @@ import Results.Clauses.LFunctions.Poles.Statement
 import Reciprocity.AllWeights.GaloisRepresentations.AutomorphicToGalois.InfinitesimalCharacter
 import Reciprocity.LocalLanglands.Characters.Main
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Complex

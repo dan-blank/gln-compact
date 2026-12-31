@@ -13,7 +13,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Depth.KrullFre
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.RegularRings.KrullDepthEqDimension
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Depth.RegularElementQuotient
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Depth.KrullAssociatedPrimeBound
-section
 namespace FermatProofs.S_IsRegularLocalRing_quotient_span_singleton_of_notMem_sq_of_forall_minimalPrimes_notMem
 
 open IsLocalRing RingTheory
@@ -41,11 +40,8 @@ theorem _root_.IsRegularLocalRing.quotient_span_singleton_of_notMem_sq_of_forall
   RegularLocalRingBasic.No4PatchingCore.isRegularLocalRing_quotient_span_singleton_of_forall_notMem_minimalPrimes R hx hx2 hxmin
 end S_IsRegularLocalRing_quotient_span_singleton_of_notMem_sq_of_forall_minimalPrimes_notMem
 end FermatProofs
-end
-section
 namespace FermatProofs.S_UniqueFactorizationMonoid_of_isLocalization_away_of_prime
 
-set_option autoImplicit false
 
 namespace NagataCriterion
 
@@ -161,8 +157,6 @@ theorem _root_.UniqueFactorizationMonoid.of_isLocalization_away_of_prime
   NagataCriterion.main S hx
 end S_UniqueFactorizationMonoid_of_isLocalization_away_of_prime
 end FermatProofs
-end
-section
 namespace FermatProofs.S_isSMulRegular_iff_of_free
 
 theorem _root_.isSMulRegular_iff_of_free {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M] [Module.Free R M] [Nontrivial M] {r : R} :
@@ -182,8 +176,6 @@ theorem _root_.isSMulRegular_iff_of_free {R M : Type*} [CommRing R] [AddCommGrou
     exact H h
 end S_isSMulRegular_iff_of_free
 end FermatProofs
-end
-section
 namespace FermatProofs.S_RingTheory_Sequence_isWeaklyRegular_of_free_aux
 
 open scoped Pointwise TensorProduct
@@ -213,8 +205,6 @@ theorem _root_.RingTheory.Sequence.isWeaklyRegular_of_free_aux.{u, v} {R : Type 
     exact IH (by simp_all)
 end S_RingTheory_Sequence_isWeaklyRegular_of_free_aux
 end FermatProofs
-end
-section
 namespace FermatProofs.S_RingTheory_Sequence_isWeaklyRegular_of_free
 
 open scoped Pointwise TensorProduct
@@ -226,11 +216,8 @@ theorem _root_.RingTheory.Sequence.isWeaklyRegular_of_free {R M : Type*} [CommRi
   rw [b.repr.isWeaklyRegular_congr, RingTheory.Sequence.isWeaklyRegular_of_free_aux]
 end S_RingTheory_Sequence_isWeaklyRegular_of_free
 end FermatProofs
-end
-section
 namespace FermatProofs.S_Module_depth_le_ringKrullDim
 
-set_option autoImplicit false
 
 open IsLocalRing RingTheory
 
@@ -249,8 +236,6 @@ theorem _root_.Module.depth_le_ringKrullDim {R M : Type*} [CommRing R] [IsLocalR
   (depth_le_dim_annihilator R M).trans (ringKrullDim_quotient_le _)
 end S_Module_depth_le_ringKrullDim
 end FermatProofs
-end
-section
 namespace FermatProofs.S_Module_exists_mem_maximalIdeal_isSMulRegular_isSMulRegular
 
 theorem _root_.Module.exists_mem_maximalIdeal_isSMulRegular_isSMulRegular {R : Type*} [CommRing R] [IsLocalRing R] [IsNoetherianRing R] (N₁ N₂ : Type*) [AddCommGroup N₁] [Module R N₁] [Module.Finite R N₁] [AddCommGroup N₂] [Module R N₂] [Module.Finite R N₂] (h₁ : ¬ IsAssociatedPrime (IsLocalRing.maximalIdeal R) N₁) (h₂ : ¬ IsAssociatedPrime (IsLocalRing.maximalIdeal R) N₂) :
@@ -258,11 +243,8 @@ theorem _root_.Module.exists_mem_maximalIdeal_isSMulRegular_isSMulRegular {R : T
   _root_.FermatProofs.S_Module_depth_le_ringKrullDim_quotient_of_mem_associatedPrimes.DepthRegularRingsAndInertia.Module.exists_mem_maximalIdeal_isSMulRegular_isSMulRegular N₁ N₂ h₁ h₂
 end S_Module_exists_mem_maximalIdeal_isSMulRegular_isSMulRegular
 end FermatProofs
-end
-section
 namespace FermatProofs.S_IsRegularRing_uniqueFactorizationMonoid_of_isLocalRing
 
-set_option autoImplicit false
 
 open IsLocalRing RingTheory.Sequence
 open scoped TensorProduct
@@ -753,7 +735,6 @@ lemma isRegularRing_localization [IsRegularRing R] (M : Submonoid R) :
 
 end regular
 
-section induction
 
 lemma exists_prime_mem_maximalIdeal (R : Type u) [CommRing R] [IsDomain R] [IsRegularLocalRing R]
     (h : maximalIdeal R ≠ ⊥) : ∃ x ∈ maximalIdeal R, x ∉ maximalIdeal R ^ 2 ∧ Prime x := by
@@ -883,7 +864,6 @@ theorem ufd_of_ringKrullDim_le (d : ℕ) :
   have : Module.IsStablyFree S P := Module.IsStablyFree.equiv eP
   exact isPrincipal_of_isStablyFree P hP0 hloc
 
-end induction
 
 end AuslanderBuchsbaumUFD
 
@@ -897,4 +877,3 @@ theorem _root_.IsRegularRing.uniqueFactorizationMonoid_of_isLocalRing
   exact (IsRegularLocalRing.spanFinrank_maximalIdeal (R := R)).symm
 end S_IsRegularRing_uniqueFactorizationMonoid_of_isLocalRing
 end FermatProofs
-end

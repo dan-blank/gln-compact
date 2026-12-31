@@ -10,7 +10,6 @@ open DworkFamily.St (Fld Qb Zb Ql AbsGaloisRat Gal IsFrob Ine)
 open ArtinGalois.Data (LieOverSamePlace)
 open ArtinGalois.Fam.GaloisReciprocityTransfer (compositeField)
 
-set_option linter.unusedSectionVars false
 section place
 variable {B : Base} {D : Datum B} (A : F0 D) (η : A.Wax →* (Ql B.p)ˣ)
   (F : WeilDeligneTheory.Ab (Gal (compositeField A)) →* (Ql B.p)ˣ)

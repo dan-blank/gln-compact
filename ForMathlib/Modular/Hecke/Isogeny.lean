@@ -20,7 +20,6 @@ def HasNoComplexMultiplication (τ : ℍ) : Prop := GeneratesIsogenies 1 τ τ
 
 variable {X Y : MatInt} {τ τ' τ'' : ℍ}
 
-section Action
 
 theorem im_div_pos_iff (X : MatInt) (τ : ℍ) :
     0 < ((X 0 0 * (τ : ℂ) + X 0 1) / (X 1 0 * (τ : ℂ) + X 1 1)).im ↔ 0 < X.det := by
@@ -94,9 +93,7 @@ theorem HasQExpansion.comp_moebiusAct_upperTriangular {N M a d e : ℕ} [NeZero 
     coeff_rescale]
   ring
 
-end Action
 
-section Isogeny
 
 theorem isIsogeny_coe (g : SL(2, ℤ)) (τ : ℍ) : IsIsogeny g τ (g • τ) :=
   ⟨by simp, moebiusAct_coe g τ⟩
@@ -143,9 +140,7 @@ theorem GeneratesIsogenies.reduce_ne_zero (h : GeneratesIsogenies X τ τ') (hX 
     (by simp only [mul_smul, ← eq, one_smul])
   exact hN.ne' (mod_cast Int.eq_one_of_mul_eq_one_left N.cast_nonneg one)
 
-end Isogeny
 
-section Lattice
 
 theorem IsIsogeny.denom_mul_latticePoint (hX : IsIsogeny X τ τ') (v : Fin 2 → ℤ) :
     (X 1 0 * (τ : ℂ) + X 1 1) * latticePoint τ' v = latticePoint τ (X.adjugate *ᵥ v) := by
@@ -215,9 +210,7 @@ theorem jInvariant_eq_iff : jInvariant τ = jInvariant τ' ↔ ∃ g : SL(2, ℤ
   exact exists_smul_eq_of_homothetic_lattice hc
     (mul_mem_lattice_iff hc (by simpa using h₄) (by simpa using h₆))
 
-end Lattice
 
-section NonCM
 
 theorem hasNoComplexMultiplication_of_mul_mem (h : ∀ α : ℂ,
     (∀ z ∈ (periodPair τ).lattice, α * z ∈ (periodPair τ).lattice) → ∃ n : ℤ, α = n) : HasNoComplexMultiplication τ := by
@@ -321,6 +314,5 @@ theorem GeneratesIsogenies.sum_heckeReps_le_sum_multiples (hX : GeneratesIsogeni
     have dvd : n x ∣ x.1 := Int.natCast_dvd_natCast.1 ⟨_, by rw [det_eq x hx, sq, mul_assoc]⟩
     exact mem_Icc.2 ⟨Nat.pos_of_dvd_of_pos dvd m_pos, (Nat.le_of_dvd m_pos dvd).trans m_le⟩
 
-end NonCM
 
 end Modular

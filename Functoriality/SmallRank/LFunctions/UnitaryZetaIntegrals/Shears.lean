@@ -1,7 +1,5 @@
 import Functoriality.SmallRank.LFunctions.ZetaIntegralNonvanishing.MatrixIdentities
 open MeasureTheory Filter Topology Set
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.ZetaIntegralNonvanishing₂
 open SymplecticTransfer.E5

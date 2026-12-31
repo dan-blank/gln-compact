@@ -13,7 +13,6 @@ import Reciprocity.RegularWeight.ModuliSpaces.HeckeMaps.Specialisation
 import Reciprocity.RegularWeight.ModuliSpaces.ParahoricCells.ChainTypeLocal
 import Reciprocity.RegularWeight.ModuliSpaces.IwahoriModels.BaseSchemes
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory Limits AlgebraicGeometry
 noncomputable section
 namespace UnitaryVanishing.GenericFibreDensity
@@ -49,7 +48,6 @@ end UnitaryVanishing.GenericFibreDensity
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory Limits AlgebraicGeometry IsLocalRing
@@ -125,7 +123,6 @@ end UnitaryVanishing.GenericFibreDensity
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory Limits AlgebraicGeometry IsLocalRing
@@ -200,7 +197,6 @@ end UnitaryVanishing.GenericFibreDensity
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory Limits AlgebraicGeometry IsLocalRing
@@ -280,7 +276,6 @@ end UnitaryVanishing.GenericFibreDensity
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory Limits AlgebraicGeometry IsLocalRing
@@ -343,7 +338,6 @@ end UnitaryVanishing.GenericFibreDensity
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory Limits AlgebraicGeometry IsLocalRing
@@ -444,7 +438,6 @@ end UnitaryVanishing.GenericFibreDensity
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory Limits AlgebraicGeometry IsLocalRing
@@ -478,7 +471,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory Limits AlgebraicGeometry IsLocalRing
 noncomputable section
 open IwahoriModel (Rank)
@@ -574,7 +566,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory Limits AlgebraicGeometry IsLocalRing
 noncomputable section
 open IwahoriModel (Rank)
@@ -684,7 +675,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory Limits AlgebraicGeometry IsLocalRing
 noncomputable section
 open IwahoriModel (Rank)
@@ -732,8 +722,6 @@ end DifferentialDeterminantBaseChange
 end UnitaryVanishing
 end
 end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 open IwahoriModel (Rank)
 variable [Rank]
@@ -745,9 +733,7 @@ theorem degreesExist_of (hK : ModuliProblemHypotheses) (hD : DK) (hX : LevelChar
 
 end UnitaryVanishing
 end
-end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory Limits AlgebraicGeometry NumberField IsLocalRing
 noncomputable section
 open IwahoriModel (Rank)
@@ -845,7 +831,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency.types false
 open CategoryTheory Limits AlgebraicGeometry NumberField IsLocalRing
 noncomputable section
@@ -1095,7 +1080,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency.types false
 open CategoryTheory Limits AlgebraicGeometry NumberField IsLocalRing
 noncomputable section
@@ -1177,7 +1161,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency.types false
 open CategoryTheory Limits AlgebraicGeometry NumberField IsLocalRing
 noncomputable section
@@ -1312,7 +1295,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency.types false
 open CategoryTheory Limits AlgebraicGeometry NumberField IsLocalRing
 noncomputable section
@@ -1465,7 +1447,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency.types false
 open CategoryTheory Limits AlgebraicGeometry NumberField IsLocalRing
 noncomputable section
@@ -1598,7 +1579,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory Limits AlgebraicGeometry NumberField IsLocalRing
 noncomputable section
 open IwahoriModel (Rank)
@@ -1650,7 +1630,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory Limits AlgebraicGeometry NumberField IsLocalRing
 noncomputable section
 open IwahoriModel (Rank)
@@ -1693,7 +1672,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 namespace UnitaryVanishing

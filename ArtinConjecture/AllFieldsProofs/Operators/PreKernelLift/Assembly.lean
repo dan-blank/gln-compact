@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.Operators.PreKernelLift.BoxCycleVanishing
 import ArtinConjecture.AllFieldsProofs.Operators.PreKernelLift.BoxDecomposition
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 open Matrix Filter NumberField Function IsLocalRing
@@ -10,7 +9,6 @@ open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.Op
 open Ch ArtinAllFields.Cx
 open ArtinSoluble.L.Loc (Curve Model Z2)
 open ArtinSoluble.L.Op (Quad Periods Idx Good)
-set_option linter.unusedSectionVars false
 
 theorem isTest_empty {X : Type} [TopologicalSpace X] (O : Set X) : Kron.IsTest O ∅ :=
   ⟨isCompact_empty, isOpen_empty, Set.empty_subset _⟩

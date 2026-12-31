@@ -7,7 +7,6 @@ import Functoriality.SmallRank.Adeles.AdelicGroups.LocalField
 import Functoriality.SmallRank.HeckeAlgebras.Congruences.InducedPrime
 open NumberField IsDedekindDomain Matrix Filter Topology
 open scoped Pointwise Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicRepresentationsGL.LB
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory WeilDeligneTheory.F WeilDeligneTheory.R WeilDeligneTheory.A

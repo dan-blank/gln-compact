@@ -3,8 +3,6 @@ import Functoriality.SmallRank.LFunctions.RankinSelberg.DecayStatements
 import Functoriality.SmallRank.AutomorphicForms.StrongMultiplicityOne.ArchimedeanGroup
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped ENNReal NNReal Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.L1
 open AutomorphicRepresentationsGL

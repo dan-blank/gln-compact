@@ -2,7 +2,6 @@ import AnabelianGeometry.ReciprocityLaw.Degeneration.HomologyCovers.ToricRank
 import AnabelianGeometry.ReciprocityLaw.Degeneration.HomologyCovers.InertiaFrobenius
 import AnabelianGeometry.ReciprocityLaw.HodgeTateWeights.FillingExists
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Degeneration
 open Filter Levels Roots Weights Weights.Filling

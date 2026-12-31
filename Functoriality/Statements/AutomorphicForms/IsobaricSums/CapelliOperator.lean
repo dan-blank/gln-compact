@@ -1,8 +1,6 @@
 import Functoriality.SmallRank.RealGroups.Capelli.Determinant
 import Functoriality.SmallRank.RealGroups.Capelli.DifferentialOperators
 open Matrix
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace IsobaricSumTheory.CapC1

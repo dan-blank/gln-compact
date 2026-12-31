@@ -9,7 +9,6 @@ namespace ArtinGaloisProofs.CyclicAdmissibilityWeights
 open ArtinGalois.Par ArtinGalois.Pair ArtinGalois.Aut ArtinGaloisProofs.ParameterInductionRestriction ArchimedeanWeilGroup
 open LocalCorrespondence (lf)
 
-set_option linter.unusedSectionVars false
 variable {F : Type} [Field F] [NumberField F] {n : ℕ}
 
 theorem cplxEquiv (τ : F →+* ℂ) (h : (InfinitePlace.mk τ).IsComplex) :

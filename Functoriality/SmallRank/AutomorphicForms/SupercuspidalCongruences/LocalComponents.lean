@@ -6,7 +6,6 @@ open scoped NumberField TensorProduct Matrix Topology Classical Pointwise
 open IsDedekindDomain NumberField AutomorphyLiftingStatement CharactersWithLocalConditions DefiniteUnitaryGroup LocalLiftingRing
 open AutomorphicRepresentationsGL (Cusp)
 
-set_option linter.unusedSectionVars false
 namespace TameTaylorWilesSystems.SupercuspidalCongruence
 
 variable {m : ℕ} {K : Fld} [NumberField K] [IsCMField K] {T : Finset (Ideal Zb)} {t : Ideal Zb → ℕ}

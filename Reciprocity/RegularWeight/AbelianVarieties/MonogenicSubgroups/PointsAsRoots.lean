@@ -2,7 +2,6 @@ import Reciprocity.RegularWeight.AbelianVarieties.MonogenicSubgroups.EtaleOrMono
 import Functoriality.SmallRank.ModuliSpaces.UnitaryCorrespondences.SpecialFibre
 import Functoriality.SmallRank.AbelianVarieties.AbelianSchemes.UnramifiedAlgebraPoints
 section
-set_option linter.unusedSectionVars false
 open Polynomial IsLocalRing CategoryTheory AlgebraicGeometry
 noncomputable section
 namespace UnitaryVanishing
@@ -116,7 +115,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open Polynomial IsLocalRing CategoryTheory AlgebraicGeometry
 noncomputable section
 namespace UnitaryVanishing
@@ -189,7 +187,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open Polynomial IsLocalRing CategoryTheory AlgebraicGeometry
 noncomputable section
 namespace UnitaryVanishing
@@ -307,7 +304,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open Polynomial IsLocalRing CategoryTheory AlgebraicGeometry
 noncomputable section
 namespace UnitaryVanishing
@@ -469,7 +465,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing Polynomial
 noncomputable section
 namespace UnitaryVanishing
@@ -518,7 +513,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing Polynomial
 noncomputable section
 namespace UnitaryVanishing

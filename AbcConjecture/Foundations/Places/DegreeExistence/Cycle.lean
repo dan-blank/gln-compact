@@ -70,7 +70,6 @@ private theorem le_sum_depth {k : ℕ} (hk : 0 < k) {L : ℝ} (hL : L = 2 * k) :
   calc L ^ k * (k / 2) = ∑ _j ∈ Finset.range k, L ^ k / 2 := by simp; ring
     _ ≤ _ := Finset.sum_le_sum h
 
-set_option linter.unusedVariables false in
 theorem run (hc : 0 ≤ c.gain) (L : ℕ) (hL : 1 ≤ L) (k : ℕ) (α : ℝ) : A.Closable (copies (L ^ k) c.S) α
     (α * (L ^ k * FiniteLengthSystem.lg c.S) + c.gain * ∑ j ∈ Finset.range k, ((L : ℝ) - 1) ^ j * L ^ (k - j)) := by
   obtain ⟨q, rfl⟩ : ∃ q, L = q + 1 := ⟨L - 1, by omega⟩

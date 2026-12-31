@@ -9,8 +9,6 @@ open NumberField Matrix Module
 open RankinSelbergTheory AutomorphicRepresentationsGL
 open AdelicSymplecticBasics (Pl Fv toV)
 open LocalHarmonicAnalysis.FlathNumberField (ArchimedeanCompletionProduct AdeleRingProduct tG jG adelicMatrixHom₂ jG_tG_eq_self φK)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C
@@ -206,8 +204,6 @@ open NumberField Matrix MeasureTheory Filter Topology IsDedekindDomain Module
 open RankinSelbergTheory AutomorphicRepresentationsGL
 open AdelicSymplecticBasics (Pl Fv toV)
 open scoped ENNReal Nat
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C
@@ -363,8 +359,6 @@ open NumberField Matrix MeasureTheory Filter Topology Module
 open RankinSelbergTheory AutomorphicRepresentationsGL
 open RankinSelbergTheory.D (FiniteSchwartzBruhat HasFiniteAdelicLevel isCompact_hasFiniteAdelicLevel)
 open scoped ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C
@@ -536,8 +530,6 @@ section
 open NumberField Matrix MeasureTheory Filter Topology Module
 open RankinSelbergTheory AutomorphicRepresentationsGL
 open RankinSelbergTheory.D (FiniteSchwartzBruhat HasFiniteAdelicLevel)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C

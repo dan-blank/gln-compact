@@ -16,7 +16,6 @@ universe u
 
 namespace LeveledPartitionParty
 variable {I I' : Finset Name} {x x' : LeveledPartitionParty Name} (k : ℕ)
-set_option linter.unusedVariables false in
 theorem pull_isOn (hx : x.Chain) (h : x.IsOn I) : (x.pull k).Chain ∧ (x.pull k).IsOn (Name.bits k I) :=
   BinaryApprox.pull_isOn k h
 theorem disjoint_bits (h : Disjoint I I') (k' : ℕ) : Disjoint (Name.bits k I) (Name.bits k' I') := by
@@ -30,7 +29,6 @@ theorem pull_add (x x' : LeveledPartitionParty Name) : (x.add x').pull k = (x.pu
   · simp [pull, add, ht]
   · simp only [pull, add, ht.not_ge, ite_false]
     rfl
-set_option linter.unusedVariables false in
 theorem pull_oneChain (hx : x.Chain) (hx' : x'.Chain) (h : OneChain I x x') :
     OneChain (Name.bits k I) (x.pull k) (x'.pull k) := by
   obtain ⟨c, on⟩ := BinaryApprox.pull_isOn k h.1

@@ -3,7 +3,6 @@ import AnabelianGeometry.CoveringTowers.Action.DeckScalar
 import AnabelianGeometry.CoveringTowers.Profinite.Large
 import AnabelianGeometry.CoveringTowers.Surface.Main
 
-set_option autoImplicit false
 
 noncomputable section
 

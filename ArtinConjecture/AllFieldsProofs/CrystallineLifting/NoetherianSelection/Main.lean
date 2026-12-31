@@ -1,8 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.CrystallineLifting.NoetherianSelection.TopologicalGenerators
 import ArtinConjecture.AllFieldsProofs.CrystallineLifting.NoetherianSelection.Evaluation
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArtinAllFieldsProofs.NoetherianSelection
 open ArtinAllFieldsProofs.CrystallinePath ArtinAllFields.EF ArtinAllFields.EF.EveryFieldAutomorphy ArtinSoluble ArtinSoluble.L Filter Topology

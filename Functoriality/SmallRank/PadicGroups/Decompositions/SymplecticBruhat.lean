@@ -4,7 +4,6 @@ import Functoriality.SmallRank.PadicGroups.MetaplecticCover.ParabolicSubgroups
 section
 open NumberField IsDedekindDomain Matrix Filter Topology
 open scoped Pointwise
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WhittakerFunctionals
 open SymplecticTransfer SymplecticTransfer.G1 AdelicSymplecticBasics
@@ -109,7 +108,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology
 open scoped Pointwise
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WhittakerFunctionals
 open SymplecticTransfer SymplecticTransfer.G1 AdelicSymplecticBasics

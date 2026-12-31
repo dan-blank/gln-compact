@@ -3,7 +3,6 @@ import GaussianModel.MaassForms.Variety.Axiomatic.Sheaves.LineBundleDivision
 namespace Maass.Varieties.Printed.Sheaves
 open GaussianFoundations GaussianFoundations.Galois Filter Topology
 noncomputable section
-set_option linter.unusedSectionVars false
 
 variable {I : Type} {Ω : I → Lin} [∀ n, Tensor (Ω n)] [∀ n, Complete (Ω n)] {ι : Type} [Fintype ι] {𝓕 : Varieties Ω ι}
   {W W' Y Y' Z K : ∀ n, (Ω n).Sub Unit} {u u' : I → ℝ} {w c Λ : ℝ} {ξ η : 𝓕.Cl} {S : I → Set Site}

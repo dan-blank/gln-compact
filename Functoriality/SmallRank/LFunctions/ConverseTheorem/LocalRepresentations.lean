@@ -4,8 +4,6 @@ import Functoriality.SmallRank.LFunctions.QuadraticBaseChangeGL2.WhittakerFamily
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.Cp.C2
 open UnitaryConverseTheorem.Cp
@@ -115,8 +113,6 @@ end
 section
 open NumberField Filter Matrix
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.Cp
 open AutomorphicRepresentationsGL hiding WBC

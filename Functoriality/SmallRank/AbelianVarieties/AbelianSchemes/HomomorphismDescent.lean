@@ -4,7 +4,6 @@ import Functoriality.SmallRank.ModuliSpaces.UnitaryShimuraModels.MarkingsBaseCha
 import Functoriality.SmallRank.AbelianVarieties.AbelianSchemes.WeilPairingCalculus
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 open NumberField
 noncomputable section
@@ -103,7 +102,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 open NumberField
 noncomputable section

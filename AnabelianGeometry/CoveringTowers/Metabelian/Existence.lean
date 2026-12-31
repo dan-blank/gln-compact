@@ -3,7 +3,6 @@ import AnabelianGeometry.CoveringTowers.Lifts.Main
 import AnabelianGeometry.CoveringTowers.Metabelian.Twists
 import AnabelianGeometry.CoveringTowers.Metabelian.Unimodular
 
-set_option autoImplicit false
 
 noncomputable section
 

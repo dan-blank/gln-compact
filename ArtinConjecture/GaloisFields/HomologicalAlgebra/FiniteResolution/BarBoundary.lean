@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.Statements.LocallySymmetricSpaces.FiniteFreeResolution
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical
 namespace ArtinGaloisProofs.CellResolutionFiniteness

@@ -6,8 +6,6 @@ noncomputable section
 namespace ArtinGaloisProofs.InertOutsideComparison
 open DworkFamily.St ArtinGalois.PW ArtinGalois.EllipticWhittakerLocal ArtinGalois.AutomorphicAnalyticInputs ArtinGalois.SliceCentralCharacter
 
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 variable {k : Fld} [NumberField k] [IsCMField k]
 
 def io (w : RamanujanSelberg.Pl k) (y : w.adicCompletion k) : RamanujanSelberg.Ad k :=

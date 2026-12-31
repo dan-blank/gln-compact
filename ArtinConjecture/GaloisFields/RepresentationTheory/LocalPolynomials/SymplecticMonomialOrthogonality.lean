@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.RepresentationTheory.LocalPolynomials.UnitaryMonomialOrthogonality
 import ForMathlib.Compatibility.MemLp
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField MeasureTheory Complex Filter Topology Matrix
 open scoped Classical ComplexConjugate
 noncomputable section

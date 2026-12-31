@@ -11,7 +11,6 @@ open MumfordTateTateForms.N (mx)
 open PeriodBoundJetGap (Fld)
 open MvPolynomial hiding funext
 open Vl
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 attribute [-instance] CStarMatrix.instHMulOfFintypeOfMulOfAddCommMonoid
 open Lg BoxFamily MumfordTateTateForms.AW

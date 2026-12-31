@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFields.EveryField.BlockStep.PatchedFunctorDefs
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.ClassFunctionLimit.LcChi
 open ArtinAllFields CategoryTheory _root_.ArtinAllFields.Cx ArtinAllFields.EF.Sh ArtinAllFields.EF.BlockStep₂ IsLocalRing

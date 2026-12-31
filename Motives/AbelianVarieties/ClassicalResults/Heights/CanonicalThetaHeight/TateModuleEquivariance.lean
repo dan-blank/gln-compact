@@ -1,7 +1,6 @@
 import Motives.AbelianVarieties.ClassicalResults.Heights.CanonicalThetaHeight.AutomorphismAction
 import Motives.AbelianVarieties.ClassicalResults.Heights.CanonicalThetaHeight.CanonicalLiftTransport
 
-set_option autoImplicit false
 
 noncomputable section
 namespace AbelianMotives.ClassicalResults₂.CanonicalThetaHeight

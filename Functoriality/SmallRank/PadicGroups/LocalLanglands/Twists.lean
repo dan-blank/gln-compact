@@ -9,7 +9,6 @@ import Functoriality.SmallRank.PadicGroups.LocalSections.FlatSections
 section
 open NumberField IsDedekindDomain Matrix Filter
 open scoped TensorProduct
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AutomorphicRepresentationsGL.Lc
@@ -104,7 +103,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Filter
 open scoped TensorProduct
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AutomorphicRepresentationsGL.Lc
@@ -232,7 +230,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Filter
 open scoped TensorProduct
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AutomorphicRepresentationsGL.Lc
@@ -397,7 +394,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Filter
 open scoped TensorProduct
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AutomorphicRepresentationsGL
@@ -509,7 +505,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AutomorphicRepresentationsGL.Ld
@@ -732,7 +727,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Filter
 open scoped TensorProduct
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AutomorphicRepresentationsGL.Red

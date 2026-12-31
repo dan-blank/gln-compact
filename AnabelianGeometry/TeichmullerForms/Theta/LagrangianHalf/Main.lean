@@ -4,7 +4,6 @@ import AnabelianGeometry.TeichmullerForms.Theta.LagrangianHalf.Span
 import AnabelianGeometry.TeichmullerForms.Theta.States.Main
 import AnabelianGeometry.TeichmullerForms.Theta.Statement
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Theta.Half

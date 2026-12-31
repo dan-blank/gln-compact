@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.Analysis.KoszulPermutation.KoszulIsogeny
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 namespace ArtinAllFieldsProofs.KoszulPermutation.PermJoinCore

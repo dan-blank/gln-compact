@@ -4,7 +4,6 @@ import Functoriality.SmallRank.LFunctions.SplitPlaceEntireness.Main
 import Functoriality.SmallRank.LFunctions.RankinSelberg.DensityTheorem
 import Functoriality.SmallRank.AutomorphicForms.UnitaryLift.LiftStatements
 open NumberField
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange
 open SymplecticTransfer UnitaryLift

@@ -148,7 +148,6 @@ end DeRhamReciprocity.F
 
 end
 end
-section
 
 namespace DeRhamReciprocity.F.AlgebraicCharacterPurity
 
@@ -162,4 +161,3 @@ theorem trC_of_pur_of_locCh (h1 : CharacterPurityAwayFromP) (hl : GaloisCharacte
 
 end DeRhamReciprocity.F.AlgebraicCharacterPurity
 
-end

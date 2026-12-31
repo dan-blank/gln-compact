@@ -201,7 +201,6 @@ end
 section
 set_option backward.isDefEq.respectTransparency.types false
 set_option maxHeartbeats 1000000
-set_option linter.style.haveILetI false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 open IsLocalRing
 noncomputable section
@@ -367,7 +366,6 @@ end
 section
 set_option backward.isDefEq.respectTransparency.types false
 set_option maxHeartbeats 1000000
-set_option linter.style.haveILetI false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 open IsLocalRing
 noncomputable section
@@ -735,7 +733,6 @@ end LevelGroupActionPolarization
 end UnitaryShimuraModels
 end
 end
-section
 noncomputable section
 namespace UnitaryShimuraModels
 
@@ -747,11 +744,9 @@ theorem Act_of (bc : AbelianSchemeBaseChangeExists) (hQ : LevelGroupActionPolari
 
 end UnitaryShimuraModels
 end
-end
 section
 set_option backward.isDefEq.respectTransparency.types false
 set_option maxHeartbeats 1000000
-set_option linter.style.haveILetI false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 open IsLocalRing
 noncomputable section
@@ -919,7 +914,6 @@ end
 section
 set_option backward.isDefEq.respectTransparency.types false
 set_option maxHeartbeats 1000000
-set_option linter.style.haveILetI false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 open IsLocalRing
 noncomputable section
@@ -1037,7 +1031,6 @@ end
 section
 set_option backward.isDefEq.respectTransparency.types false
 set_option maxHeartbeats 1000000
-set_option linter.style.haveILetI false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 open IsLocalRing
 noncomputable section
@@ -1153,7 +1146,6 @@ end
 section
 set_option backward.isDefEq.respectTransparency.types false
 set_option maxHeartbeats 1000000
-set_option linter.style.haveILetI false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 open IsLocalRing
 noncomputable section
@@ -1338,7 +1330,6 @@ theorem goodRed (hT : TateModuleUnipotence) (hI : InertLift) (hSP : SpecialPrope
 end UnitaryShimuraModels.GoodReductionCriterion₂
 end
 end
-section
 namespace UnitaryShimuraModels
 theorem goodRed_of_specialProper_of_degCen (hSP : SpecialProper) (hD : DegCen) (bc : AbelianSchemeBaseChangeExists) (bh : HomBaseChange) : GoodRed :=
   GoodReductionCriterion₂.goodRed (fun g _ ha hf _ hm _ hn =>
@@ -1346,4 +1337,3 @@ theorem goodRed_of_specialProper_of_degCen (hSP : SpecialProper) (hD : DegCen) (
     (fun _ _ _ _ _ _ M _ A τ h => ValuationSubring.exists_mem_inertiaSubgroupIn_restrictNormal_eq M A τ h)
     hSP hD bc bh
 end UnitaryShimuraModels
-end

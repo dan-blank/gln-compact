@@ -617,11 +617,9 @@ theorem symPower : SymPower.{u} := by
 
 end DirichletSeriesPositivity
 end
-section
 namespace DirichletSeriesPositivity
 universe u
 
 theorem main_symPower : SymPower.{u} := symPower
 end DirichletSeriesPositivity
 
-end

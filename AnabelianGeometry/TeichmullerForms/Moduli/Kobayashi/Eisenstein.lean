@@ -1,6 +1,5 @@
 import AnabelianGeometry.TeichmullerForms.Rigidity.BoundedFunctionals
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Moduli.Kobayashi.Eisenstein

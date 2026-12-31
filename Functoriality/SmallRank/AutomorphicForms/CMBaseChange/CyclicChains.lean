@@ -4,7 +4,6 @@ section
 open NumberField IsDedekindDomain
 open scoped Classical Pointwise
 noncomputable section
-set_option linter.style.haveILetI false
 namespace CMBaseChange
 open CharactersWithLocalConditions AutomorphyLiftingStatement AutomorphicRepresentationsGL
 
@@ -114,7 +113,6 @@ section
 open NumberField IsDedekindDomain
 open scoped Classical Pointwise
 noncomputable section
-set_option linter.style.haveILetI false
 namespace CMBaseChange
 open CharactersWithLocalConditions AutomorphyLiftingStatement AutomorphicRepresentationsGL AutomorphicRepresentationsGL.La WeilDeligneTheory IntermediateField
 
@@ -242,8 +240,6 @@ section
 open NumberField IsDedekindDomain Filter
 open scoped Classical Pointwise
 noncomputable section
-set_option linter.style.haveILetI false
-set_option linter.unusedSectionVars false
 namespace CMBaseChange
 open CharactersWithLocalConditions AutomorphyLiftingStatement AutomorphicRepresentationsGL WeilDeligneTheory AutomorphicTensorProduct
 

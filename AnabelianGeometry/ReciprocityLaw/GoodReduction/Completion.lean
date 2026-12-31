@@ -1,6 +1,5 @@
 import AnabelianGeometry.ReciprocityLaw.GoodReduction.Statements
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Reduction
 open NumberField IsDedekindDomain.HeightOneSpectrum IsLocalRing

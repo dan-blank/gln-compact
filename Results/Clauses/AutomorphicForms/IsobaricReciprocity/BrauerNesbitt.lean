@@ -1,7 +1,6 @@
 import Results.Clauses.AutomorphicForms.IsobaricReciprocity.Steps
 import Functoriality.SmallRank.GaloisRepresentations.WeilDeligne.Statement
 
-set_option autoImplicit false
 
 open Matrix Polynomial
 

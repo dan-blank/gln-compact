@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.PatchedComplexes.InitialPoints.Main
 import ArtinConjecture.AllFields.CharacterSpaces.Ends.Step
 noncomputable section
-section
 namespace ArtinAllFields.Fld.Lev
 open ArtinSoluble Iwasawa
 variable {p : ℕ} [Fact p.Prime] {E : ImagQuad p} {F : Fld E} (S : F.Lev) {N : ℕ} {O R : Type} [CommRing O] [CommRing R]
@@ -26,9 +25,7 @@ structure NearWeakSeed [IsLocalRing R] (x : Pt O (S.Tor N) R) : Prop where
   seed : S.IsWeakSeedPoint x.centre
 
 end ArtinAllFields.Fld.Lev
-end
 
-section
 namespace ArtinAllFields
 open ArtinSoluble Iwasawa Polynomial Fld.Lev IsLocalRing
 variable {p : ℕ} [Fact p.Prime]
@@ -82,9 +79,7 @@ structure PartOneWeakLinkStatement : Prop where
 
 end Ends
 end ArtinAllFields
-end
 
-section
 namespace ArtinAllFields.CyclicPatchedModules
 open CategoryTheory ArtinSoluble Iwasawa Fld.Lev
 variable {p : ℕ} [Fact p.Prime] {E : ImagQuad p} {F : Fld E} {S : F.Lev} {N n : ℕ} {O Γ R : Type} [CommRing O] [IsCoef p O]
@@ -108,9 +103,7 @@ def toWeakEnds : Ends E O where
 
 end Patched
 end ArtinAllFields.CyclicPatchedModules
-end
 
-section
 namespace ArtinAllFields.Fld.Lev
 open ArtinSoluble Iwasawa IsLocalRing
 variable {p : ℕ} [Fact p.Prime] {E : ImagQuad p} {F F' : Fld E} {S T : F.Lev} {S' : F'.Lev} {N : ℕ} {O R R' : Type}
@@ -146,9 +139,7 @@ theorem NearWeakSeed.trunc {x : Pt O (S.Tor (N + 1)) R} (h : S.NearWeakSeed x) :
     h.seed.trunc.seed
 
 end ArtinAllFields.Fld.Lev
-end
 
-section
 namespace ArtinAllFields.CyclicPatchedModules.PolarWords
 open ArtinSoluble Iwasawa IsLocalRing Fld.Lev
 variable {p : ℕ} [Fact p.Prime] {E : ImagQuad p} {F : Fld E} {S T : F.Lev} {N n : ℕ} {O Γ Γ' : Type} [CommRing O] [IsCoef p O]
@@ -189,9 +180,7 @@ theorem exists_integ_notMem_weakLink {δ : S.Tor N →ₜ* Γ} {𝔰 : Ideal (Iw
     exact e.1 (un k e.2 ((ra _ _).2 m))
 
 end ArtinAllFields.CyclicPatchedModules.PolarWords
-end
 
-section
 namespace ArtinAllFields.CyclicPatchedModules
 open scoped PolarWords
 open CategoryTheory ArtinSoluble ArtinSoluble.CA Iwasawa IsLocalRing Fld.Lev
@@ -218,4 +207,3 @@ end Patched.Imports
 namespace Patched.IsAdapted
 end Patched.IsAdapted
 end ArtinAllFields.CyclicPatchedModules
-end

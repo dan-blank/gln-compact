@@ -3,7 +3,6 @@ import Results.Clauses.AutomorphicForms.Eigenforms.IntegrabilityModuloCentre
 import Functoriality.SmallRank.AutomorphicForms.Temperedness.XiExponent
 import Functoriality.Statements.ArchimedeanParameters.LocalComparison
 
-set_option autoImplicit false
 
 open Matrix MeasureTheory
 open scoped InnerProductSpace

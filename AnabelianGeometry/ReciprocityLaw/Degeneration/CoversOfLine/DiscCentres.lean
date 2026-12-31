@@ -1,7 +1,6 @@
 import AnabelianGeometry.ReciprocityLaw.Degeneration.CoversOfLine.DiscInertia
 import AnabelianGeometry.ReciprocityLaw.Degeneration.CoversOfLine.GaussPoints
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Degeneration.Line.Disc
 open Pointwise Polynomial IntermediateField MulAction

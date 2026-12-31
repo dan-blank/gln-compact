@@ -8,8 +8,6 @@ import Reciprocity.RegularWeight.AutomorphicForms.SiegelParabolic.LeviProjection
 import Reciprocity.RegularWeight.HeckeAlgebras.IwahoriFaces.CellFiltration
 import Reciprocity.RegularWeight.AutomorphicForms.SiegelParabolic.UnipotentElements
 import Reciprocity.RegularWeight.AutomorphicForms.SiegelParabolic.LeviImageOfLevel
-section
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace AlgebraicLatticeStatements
@@ -66,14 +64,12 @@ end arith
 end AlgebraicLatticeStatements
 end WeightedShifting
 end
-end
 section
 open NumberField MvPolynomial
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting.IwahoriLevelDatumStatements
@@ -126,7 +122,6 @@ open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdelicGL localComponentGL prodGL dbl)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂ siegel)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -204,7 +199,6 @@ open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdelicGL localComponentGL prodGL dbl)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂ siegel)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -245,8 +239,6 @@ end SiegelLeviQuotientStatements
 end WeightedShifting
 end
 end
-section
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace PrimeUnitDivisibility
@@ -309,7 +301,6 @@ theorem factor_dvd (p : ℕ) [Fact p.Prime] (uI ew0 : Ol p) (huI : uI * (1 + (p 
 end PrimeUnitDivisibility
 end WeightedShifting
 end
-end
 section
 open NumberField Matrix
 open AdelicSymplecticBasics (Pl Fv)
@@ -317,8 +308,6 @@ open UnitaryLift (cP)
 open ArithmeticGroupCohomology (GLa GLq rationalToAdelicGL₅ localComponentGL)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent siegel)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace IwahoriBlockCriteria
@@ -377,8 +366,6 @@ open UnitaryLift (cP)
 open ArithmeticGroupCohomology (GLa GLq rationalToAdelicGL₅ localComponentGL)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent siegel)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace LeviBlockLevel
@@ -419,8 +406,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open CharactersWithLocalConditions (Fld)
 open ArithmeticGroupCohomology (GLa GLq rationalToAdelicGL₅ prodGL localComponentGL IsLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace GeneralLinearProductLevel
@@ -480,8 +465,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open CharactersWithLocalConditions (Fld)
 open ArithmeticGroupCohomology (GLa GLq rationalToAdelicGL₅ prodGL localComponentGL IsLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace IwahoriLevelNeat
@@ -538,7 +521,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting.IwahoriInteriorHighDegree
@@ -584,7 +566,6 @@ open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdelicGL localComponentGL prodGL dbl)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂ siegel)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -637,7 +618,6 @@ open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdelicGL localComponentGL prodGL dbl)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂ siegel)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -702,8 +682,6 @@ open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdelicGL localComponentGL prodGL dbl)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂ siegel)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -849,13 +827,11 @@ end IwahoriStrongApproximation
 end WeightedShifting
 end
 end
-section
 namespace WeightedShifting
 theorem siegDatW_holds' (hM : SiegelLeviQuotientStatements.SiegelLeviQuotientNormal) (hY : SiegelLeviQuotientStatements.SiegelCrossedHomomorphism) : SiegDatW :=
   SiegelTwoStepAssembly.assemble hM hY SiegelMapSurjectivity.rationalSiegelMapsToAdelic_holds SiegelMapSurjectivity.siegelProjectionCompatible_holds SiegelMapSurjectivity.siegelProjectionSurjective_holds IwahoriUnipotentPower.sgStabW
     IwahoriStrongApproximation.sgDenseW ParabolicLatticeSubgroup.pLatSub_holds
 end WeightedShifting
-end
 section
 open scoped NumberField Classical
 open NumberField
@@ -863,8 +839,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open CharactersWithLocalConditions (Fld)
 open ArithmeticGroupCohomology (GLa GLq rationalToAdelicGL₅ prodGL localComponentGL IsLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace IntermediateIwahoriLevel
@@ -941,8 +915,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions (Fld)
 open AutomorphyLiftingStatement (Ol)
 open ArithmeticGroupCohomology (GLa GLq rationalToAdelicGL₅ prodGL)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace IwahoriLevelDatumProof

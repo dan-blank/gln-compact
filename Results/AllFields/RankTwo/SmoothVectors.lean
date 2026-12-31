@@ -3,7 +3,6 @@ import Results.AllFields.RankTwo.MatrixCalculus
 import Results.Clauses.AutomorphicForms.CuspFormCorrespondence.CuspidalBijection
 import Results.Clauses.AutomorphicForms.CuspFormCorrespondence.FiniteVectors
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Matrix

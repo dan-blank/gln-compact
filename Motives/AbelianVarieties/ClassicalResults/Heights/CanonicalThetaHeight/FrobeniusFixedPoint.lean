@@ -2,7 +2,6 @@ import Motives.AbelianVarieties.ClassicalResults.Heights.CanonicalThetaHeight.De
 import Motives.AbelianVarieties.ClassicalResults.Families.VersalFamily.ValuationRing
 import Motives.AbelianVarieties.ClassicalResults.ModuliSpaces.SiegelFamily.HolomorphicMapLinear
 
-set_option autoImplicit false
 
 noncomputable section
 namespace AbelianMotives.ClassicalResults₂.CanonicalThetaHeight

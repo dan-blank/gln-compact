@@ -8,8 +8,6 @@ section
 open scoped NumberField Matrix Topology Classical
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (GLv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace ParabolicCosetFibres
@@ -144,8 +142,6 @@ section
 open scoped NumberField Matrix Topology Classical
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (GLv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace CosetSumFormula
@@ -229,8 +225,6 @@ open NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (GLv)
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdelicGL localComponentGL prodGL)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace LeviCosetHeckeOperator
@@ -401,8 +395,6 @@ open NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (GLv)
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdelicGL localComponentGL prodGL)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace LocalSatakeProof
@@ -457,8 +449,6 @@ end
 end
 section
 open scoped Matrix
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicCohomology
 namespace BlockMatrixDecomposition
@@ -592,8 +582,6 @@ end
 section
 open scoped NumberField Matrix Kronecker
 open NumberField
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicCohomology
 namespace BlockCoordinateBases
@@ -728,8 +716,6 @@ end
 section
 open scoped NumberField Matrix Kronecker
 open NumberField
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicCohomology
 namespace BlockAdjointAction
@@ -835,8 +821,6 @@ end
 end
 section
 open scoped Matrix
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicCohomology
 namespace UnipotentCoordinateConjugation
@@ -1005,8 +989,6 @@ open scoped NumberField Matrix
 open NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open ArithmeticGroupCohomology (GLq GLa rationalToAdelicGL₅)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicCohomology
 namespace UnipotentPolynomialAction
@@ -1066,8 +1048,6 @@ open scoped NumberField Matrix
 open NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open ArithmeticGroupCohomology (GLq GLa rationalToAdelicGL₅)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicCohomology
 namespace AdelicUnipotentLattice
@@ -1165,8 +1145,6 @@ open scoped NumberField Matrix
 open NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open ArithmeticGroupCohomology (GLq GLa rationalToAdelicGL₅)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicCohomology
 namespace UnipotentRadicalAssembly
@@ -1258,8 +1236,6 @@ end
 end
 section
 open scoped Matrix
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicCohomology
 namespace RationalSubgroupLattice
@@ -1366,17 +1342,13 @@ end RationalSubgroupLattice
 end AutomorphicCohomology
 end
 end
-section
 namespace AutomorphicCohomology
 namespace UnipotentRadicalStructureProof
 theorem unipotentTranslationsFiniteSupport_holds : UnipotentTranslationsFiniteSupport := UnipotentRadicalAssembly.unipotentTranslationsFiniteSupport_of RationalSubgroupLattice.lvLat UnipotentLevelBoundsProof.unipotentLevelBounds_holds FactorwiseAlgebraicity.algebraicInEachFactor_holds
 end UnipotentRadicalStructureProof
 end AutomorphicCohomology
-end
-section
 namespace AutomorphicCohomology
 theorem levi_holds : Levi :=
   LeviReduction.levi_of resAct_holds RationalParabolicEmbedding.lvProj RationalParabolicEmbedding.lvIota ParabolicCohomologyProof.lvCoh_holds (LeviSatakeFromLocal.leviSatakeAction_of_locSat LocalSatakeProof.locSat_holds)
     LeviImageOfLevel.leviLevelImage_holds UnipotentRadicalStructureProof.unipotentTranslationsFiniteSupport_holds
 end AutomorphicCohomology
-end

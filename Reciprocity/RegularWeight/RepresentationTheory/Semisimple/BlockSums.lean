@@ -467,7 +467,6 @@ end
 end
 section
 open groupCohomology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace CocycleClassDescent
@@ -530,7 +529,6 @@ end
 end
 section
 open CategoryTheory groupCohomology
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace EigenvectorPolynomialAction
@@ -604,7 +602,6 @@ end
 end
 section
 open CategoryTheory groupCohomology
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace SubrepresentationProjection
@@ -630,7 +627,6 @@ theorem wd (π : Γ →* Q) (V : Rep T Γ) {S S' : Submodule T V.V} (hS : ∀ γ
   apply hS
   rw [← neg_sub]
   exact S.neg_mem (hN _ hk v hv)
-section quo
 abbrev low (V : Rep T Γ) (S S' : Submodule T V.V) : Submodule T S' := S.comap S'.subtype
 
 theorem mkEq (π : Γ →* Q) (V : Rep T Γ) {S S' : Submodule T V.V}
@@ -686,14 +682,12 @@ def proj (π : Γ →* Q) (hπ : Function.Surjective π) (V : Rep T Γ) {S S' : 
     ⟨(low V S S').mkQ, fun γ => by
       apply LinearMap.ext; intro x
       exact (qρ_pi π hπ V hS hS' hN γ x).symm⟩
-end quo
 end SubrepresentationProjection
 end WeightedShifting
 end
 end
 section
 open CategoryTheory groupCohomology
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace SubrepresentationShortExact

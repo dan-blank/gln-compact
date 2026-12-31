@@ -4,7 +4,6 @@ import AnabelianGeometry.ReciprocityLaw.DeRham.Semisimple
 import AnabelianGeometry.ReciprocityLaw.Jacobians.Action
 import AnabelianGeometry.ReciprocityLaw.GoodReduction.Homology
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.DeRham

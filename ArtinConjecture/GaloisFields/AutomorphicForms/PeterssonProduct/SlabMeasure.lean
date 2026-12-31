@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.AutomorphicForms.PeterssonProduct.FiniteVolume
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open NumberField MeasureTheory
 noncomputable section
 namespace ArtinGaloisProofs.PeterssonFiniteVolume₂

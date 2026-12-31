@@ -164,12 +164,10 @@ theorem localParameterDetOne_of_supercuspidal (S : SupercuspidalCorrespondenceEx
 end ModularityOverCMFields.LocalParameterDetOne
 end
 end
-section
 noncomputable section
 namespace ModularityOverCMFields.Z
 theorem localParameterDetOne_of (S : AutomorphicRepresentationsGL.SupercuspidalCorrespondenceExists) : LocalParameterDetOne₂ := ModularityOverCMFields.LocalParameterDetOne.localParameterDetOne_of_supercuspidal S
 end ModularityOverCMFields.Z
-end
 end
 section
 open scoped Classical

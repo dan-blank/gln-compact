@@ -2,8 +2,6 @@ import ArtinConjecture.GaloisFields.AutomorphicForms.SpectralKernel.CosetSums
 import ArtinConjecture.GaloisFields.PadicGroups.JacquetModules.BlockWeight
 import Functoriality.SmallRank.PadicGroups.WhittakerAsymptotics.CentralCharacter
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 open MeasureTheory
 open scoped Classical
 noncomputable section

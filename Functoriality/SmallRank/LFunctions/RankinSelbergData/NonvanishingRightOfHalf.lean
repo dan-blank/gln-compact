@@ -26,8 +26,6 @@ import Functoriality.SmallRank.Assembly.SimpleTraceFormula.BaseChangeIdentity
 section
 open NumberField Filter Matrix Polynomial
 open scoped Classical Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace BaseChangeAndInduction.NonvanishingRightOfHalf
@@ -139,11 +137,9 @@ end
 end BaseChangeAndInduction.NonvanishingRightOfHalf
 end
 end
-section
 namespace BaseChangeAndInduction
 theorem twistedFactorsNonvanishingRightOfHalf_of_shalika (hS : RankinSelbergTheory.Sha) : CuspFormLocalComponents₂.TwistedFactorsNonvanishingRightOfHalf := NonvanishingRightOfHalf.twistedFactors_ne_zero_right_of_half hS
 end BaseChangeAndInduction
-end
 section
 open DefiniteUnitaryGroup
 
@@ -842,12 +838,9 @@ theorem hd : TameDivisionAlgebraExists := by
 
 end BaseChangeAndInduction.LocalFieldAuxiliary
 end
-section
 
 theorem BaseChangeAndInduction.tameGL : SimpleTraceFormula.LocalJacquetLanglandsTransfer → BaseChangeAndInduction.TameGL := BaseChangeAndInduction.LocalFieldAuxiliary.tame_of BaseChangeAndInduction.LocalFieldAuxiliary.hd
 
-end
-section
 namespace BaseChangeAndInduction.Main
 theorem glob : Glob := CuspFormLocalComponents₂.glob' RankinSelbergTheory.Main.sha
 theorem poleX : PoleOrderAtOneComparison := BaseChangeAndInduction.poleOrderAtOneComparison_of_partial RankinSelbergTheory.Main.part glob
@@ -880,4 +873,3 @@ theorem arch2 (g : RankinSelbergTheory.GodementJacquetGammaFactor) (m : RankinSe
 theorem infOfGam (g : RankinSelbergTheory.GodementJacquetGammaFactor) (m : RankinSelbergTheory.ArchimedeanComponentProperty) : InfOfGam := BaseChangeAndInduction.infOfGam RankinSelbergTheory.Main.fe g m
 theorem twC (h : RankinSelbergTheory.H2) : TwistComponentsAgree := BaseChangeAndInduction.twC h glob
 end BaseChangeAndInduction.Main
-end

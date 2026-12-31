@@ -1,7 +1,5 @@
 import ArtinConjecture.GaloisFields.LFunctions.TwistComparison.StableDeterminant
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 open scoped Classical Kronecker
 noncomputable section
 namespace ArtinGaloisProofs.e_swap0

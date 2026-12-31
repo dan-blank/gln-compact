@@ -10,7 +10,6 @@ open ArtinSoluble Gal RankInduction₂ Filter Topology
 open ArtinSoluble.L (PField Chars Emb cmType)
 open ArtinSoluble.L.Blk (weilToGalois recip)
 open scoped Classical Matrix TensorProduct MC An ArtinSoluble.L.Blk.GalAux ArtinSoluble.L.Blk.Sen
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 800000
 variable {p : ℕ} [Fact p.Prime] {O : Type} [CommRing O] [IsScal p O] {D : Setting p} {A : D.Cls} {S : D.K.Lev} {C : Companions₂.CompleteFieldOverPadicComplex p} [CharZero C] [Algebra O C]
   {N : Num O C} {k : Kind O D} {u : DistinguishedWildPrimes D} {n : ℕ} {R : ArtinLocalAlgebra N.E.κ} {B : Bases O A}

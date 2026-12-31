@@ -3,7 +3,6 @@ import Mathlib.MeasureTheory.Constructions.Polish.Basic
 import Mathlib.Analysis.Normed.Group.Tannery
 open MeasureTheory Filter Topology
 open scoped ENNReal NNReal
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SymplecticTransfer.E6
 open AbstractUnfolding

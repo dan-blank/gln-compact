@@ -14,7 +14,6 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProd
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.CappedGroups.ConjugateTower
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.CappedGroups.AlgebraicClosureForms
 
-section
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers
 open AbsoluteGrothendieck.WeakMarkings.U.W71
@@ -32,4 +31,3 @@ theorem conjugationStatement_holds₂ : ConjugationStatement p := OM.conj_main (
 theorem gaussPointLambdaExists_holds : GaussPointLambdaExists p := LA.lam_main p (galoisTheoryStatement_holds₃ p) (homomorphism_forms_exist p) (w76_Cus p)
 
 end AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers
-end

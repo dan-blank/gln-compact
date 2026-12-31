@@ -1,7 +1,6 @@
 import ZilberPink.Siegel.ThetaHeightComparison.ProjectiveNormality
 import AbcConjecture.NumberFields.ThetaHeights.ThetaMap.InjectiveLevelTwo
 
-set_option autoImplicit false
 
 noncomputable section
 namespace SiegelZilberPink.Bridge

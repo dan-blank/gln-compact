@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EisensteinDivisor.Continuation.Family.Smooth
 import ArtinConjecture.AllFields.EisensteinDivisor.Continuation.Sheet.LeadingPart
 import ArtinConjecture.AllFields.CharacterSpaces.Measure
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.EisensteinContinuation₃.FamilyConstruction
 open ArtinSoluble CA Gal IsLocalRing Function Iwasawa
 variable {p : ℕ} [Fact p.Prime] {E : ImagQuad p} {F : Fld E} {n : ℕ} {b : Frame F} {S : F.Lev} {O A A' R R₀ Γ : Type} [CommRing O] [IsCoef p O]

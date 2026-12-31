@@ -2,8 +2,6 @@ import Functoriality.Statements.Statements.LanglandsQuotients.InfinitePlaces
 import Functoriality.SmallRank.AutomorphicForms.LocalComponents.RealStandardModules
 import Functoriality.SmallRank.PadicGroups.LocalLanglands.InductionInStages
 open Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule.InductionInStages
 open SymplecticTransfer (rt)

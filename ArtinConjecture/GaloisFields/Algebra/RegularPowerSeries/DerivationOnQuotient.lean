@@ -1,7 +1,5 @@
 import ArtinConjecture.GaloisFields.Algebra.RegularPowerSeries.DerivationOnCompletion
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 open IsLocalRing
 namespace ArtinGaloisProofs.F8A_setup

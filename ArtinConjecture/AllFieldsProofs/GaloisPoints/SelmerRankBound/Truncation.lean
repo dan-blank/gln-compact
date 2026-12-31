@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.GaloisPoints.ConeDefs
 import ArtinConjecture.AllFields.GaloisPoints.GroupIdentities
 noncomputable section
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 namespace ArtinAllFieldsProofs.YCone
 open ArtinAllFields.Gal Matrix Finset Polynomial
 variable {n : ℕ} {R R' : Type} [CommRing R] [CommRing R'] {t : Fin (n + 1) → R}

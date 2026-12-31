@@ -3,7 +3,6 @@ import ArtinConjecture.AllFieldsProofs.CrystallineLifting.FrobeniusPolynomial.Bo
 import ArtinConjecture.AllFieldsProofs.CrystallineLifting.FrobeniusPolynomial.Compactness
 import ArtinConjecture.SolubleLayers.LinearMethod.LocalClassFieldTheory
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open ArtinAllFields.EF ArtinAllFields.EF.EveryFieldAutomorphy ArtinSoluble ArtinSoluble.L ArtinAllFields.Gal
 namespace ArtinAllFieldsProofs.BoundedPeriodFrobeniusPoly

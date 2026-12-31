@@ -1,9 +1,6 @@
 import ArtinConjecture.GaloisFields.LFunctions.TwistComparison.LocalGammaFactor
 import ArtinConjecture.GaloisFields.Statements.BaseChange.NormPowerCharacters
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
 open scoped Classical Kronecker
 noncomputable section
 namespace ArtinGaloisProofs.e_swap0

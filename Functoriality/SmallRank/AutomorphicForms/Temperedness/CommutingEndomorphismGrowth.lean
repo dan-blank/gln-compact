@@ -138,7 +138,6 @@ end
 section
 open NumberField IsDedekindDomain MeasureTheory Matrix Complex Filter
 open scoped Classical ComplexConjugate
-set_option linter.unusedVariables false
 noncomputable section
 namespace RamanujanSelberg
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk
@@ -161,7 +160,6 @@ section
 open NumberField IsDedekindDomain MeasureTheory Matrix Complex Filter
 open NumberField.InfinitePlace.Completion
 open scoped Classical ComplexConjugate
-set_option linter.unusedVariables false
 noncomputable section
 namespace RamanujanSelberg
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk
@@ -193,7 +191,6 @@ end
 section
 open NumberField IsDedekindDomain MeasureTheory Matrix Complex Filter
 open scoped Classical ComplexConjugate
-set_option linter.unusedVariables false
 noncomputable section
 namespace RamanujanSelberg.CoefficientDecayFromExponents
 open AutomorphicComparison (Rp GLv)
@@ -221,7 +218,6 @@ end
 section
 open NumberField IsDedekindDomain MeasureTheory Matrix Complex Filter
 open scoped Classical ComplexConjugate ENNReal
-set_option linter.unusedVariables false
 noncomputable section
 namespace RamanujanSelberg.CoefficientDecayFromExponents
 open AutomorphicComparison (Rp GLv)
@@ -345,7 +341,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix
 open scoped Classical
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace RamanujanSelberg.CoefficientDecayFromExponents
@@ -409,14 +404,11 @@ theorem AntitoneWeightCover.cov0 : Cov := by
 end RamanujanSelberg.CoefficientDecayFromExponents
 end
 end
-section
 theorem RamanujanSelberg.CoefficientDecayFromExponents.cov : RamanujanSelberg.CoefficientDecayFromExponents.Cov := RamanujanSelberg.CoefficientDecayFromExponents.AntitoneWeightCover.cov0
-end
 section
 open NumberField IsDedekindDomain Filter
 open NumberField.InfinitePlace.Completion
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace RamanujanSelberg
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk
@@ -550,8 +542,6 @@ section
 open NumberField IsDedekindDomain MeasureTheory Matrix Complex Filter
 open NumberField.InfinitePlace.Completion
 open scoped Classical ComplexConjugate ENNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RamanujanSelberg
 namespace CentralEquivariantCoefficient
@@ -1174,7 +1164,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RamanujanSelberg.HarishChandraXiIntegrability.Lim
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr LocalHarmonicAnalysis.Lr.L
@@ -1363,7 +1352,6 @@ end
 section
 open MeasureTheory Matrix
 open scoped ENNReal
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RamanujanSelberg.HarishChandraXiIntegrability.Lim
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr LocalHarmonicAnalysis.Lr.L
@@ -1459,7 +1447,6 @@ end
 section
 open MeasureTheory Matrix
 open scoped ENNReal Nat
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RamanujanSelberg.HarishChandraXiIntegrability.XiExponentBound
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr LocalHarmonicAnalysis.Lr.B SymplecticTransfer AutomorphicRepresentationsGL.BadulescuRenardClassification AutomorphicRepresentationsGL.Loc LocalHarmonicAnalysis.NumberFieldFlath
@@ -1828,7 +1815,6 @@ theorem exists_m (u : Matrix (Fin n) (Fin n) 𝕜) (hu : u.BlockTriangular id) (
 end RamanujanSelberg.HarishChandraXiIntegrability.Lil
 end
 end
-section
 namespace RamanujanSelberg.CoefficientDecayFromExponents
 
 theorem spec : Spec := by
@@ -1837,4 +1823,3 @@ theorem spec : Spec := by
 
 end RamanujanSelberg.CoefficientDecayFromExponents
 
-end

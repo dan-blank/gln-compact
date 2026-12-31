@@ -5,7 +5,6 @@ open scoped Classical ComplexConjugate InnerProductSpace
 noncomputable section
 namespace ArtinGaloisProofs.A6Core8
 open ArtinGalois.BalanceStatements ContinuousLinearMap
-set_option linter.unusedSectionVars false
 
 variable {d : ℕ} {I : Type} [Fintype I]
 

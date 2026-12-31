@@ -1,6 +1,5 @@
 import Mathlib
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Galois.InductionTraces
 open Matrix Polynomial

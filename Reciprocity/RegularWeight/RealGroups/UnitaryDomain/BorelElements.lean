@@ -1,7 +1,6 @@
 import Reciprocity.RegularWeight.Analysis.HermitianMatrices.MatrixInequalities
 import Functoriality.SmallRank.Lattices.Minkowski.CovolumeNoShortVectors
 section
-set_option linter.unusedSectionVars false
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder MatrixOrder
 noncomputable section
@@ -204,7 +203,6 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
 noncomputable section
@@ -290,7 +288,6 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
 noncomputable section
@@ -417,7 +414,6 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField Matrix
 noncomputable section
 namespace UnitaryCusps
@@ -436,7 +432,6 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField Matrix
 open scoped ComplexOrder
 noncomputable section
@@ -487,11 +482,9 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField Matrix
 open scoped ComplexOrder
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UnitaryCusps
 variable [IwahoriModel.Rank]
 namespace HermitianBlockCoordinates
@@ -540,11 +533,9 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField Matrix
 open scoped ComplexOrder
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UnitaryCusps
 variable [IwahoriModel.Rank]
 namespace HermitianBlockCoordinates
@@ -599,11 +590,9 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField Matrix
 open scoped ComplexOrder
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UnitaryCusps
 variable [IwahoriModel.Rank]
 open UniformisedCompactification (minkCov realBasis)

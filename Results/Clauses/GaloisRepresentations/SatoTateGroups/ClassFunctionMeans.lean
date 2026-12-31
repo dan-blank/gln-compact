@@ -3,7 +3,6 @@ import Mathlib.Topology.Algebra.ContinuousMonoidHom
 import Mathlib.Topology.UrysohnsLemma
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 
-set_option autoImplicit false
 
 noncomputable section
 

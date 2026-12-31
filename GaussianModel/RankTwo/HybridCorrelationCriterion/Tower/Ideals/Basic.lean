@@ -2,7 +2,6 @@ import GaussianModel.RankTwo.HybridCorrelationCriterion.Tower.Ideals.Defs
 import GaussianModel.RankTwo.HybridCorrelationCriterion.Tower.NumericalClasses.Basic
 import GaussianModel.RankTwo.TameSystems.GeneralSubspaces.Submodularity
 
-set_option linter.unusedSectionVars false
 namespace RankTwoForms.Hybrid
 open GaussianFoundations GaussianFoundations.Galois Maass Filter Topology SubsystemClass Lin.Sub
 variable {I : Type} {Ω : I → Lin} [∀ n, Tensor (Ω n)] [∀ n, Complete (Ω n)] {ι : Type} [Fintype ι] [Nonempty ι] {𝓕 : Varieties Ω ι}

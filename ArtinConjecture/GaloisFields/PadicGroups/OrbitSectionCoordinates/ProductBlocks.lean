@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.PadicGroups.OrbitSectionCoordinates.Stabiliser
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open NumberField IsDedekindDomain MeasureTheory Matrix Filter
 open scoped Classical ComplexConjugate Topology
 noncomputable section

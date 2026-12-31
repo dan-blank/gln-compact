@@ -1212,11 +1212,9 @@ theorem nearbyPointsGalois_of_separation (hS : EigenvalueSeparation.Sep) : Endom
 end FramedDeformation.GaloisZDeduction
 end
 end
-section
 
 theorem FramedDeformation.EndomorphismDenseSet.nearbyPointsGalois_holds₂ : FramedDeformation.EndomorphismDenseSet.NearbyPointsGalois := FramedDeformation.GaloisZDeduction.nearbyPointsGalois_of_separation FramedDeformation.EigenvalueSeparation.sep_holds
 
-end
 section
 
 open scoped Matrix Classical Topology

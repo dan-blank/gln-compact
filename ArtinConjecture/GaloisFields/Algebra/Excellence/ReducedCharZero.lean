@@ -4,7 +4,6 @@ import ArtinConjecture.GaloisFields.Algebra.Excellence.ReducedBaseChange
 set_option autoImplicit false
 set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 200000
-set_option linter.style.haveILetI false
 noncomputable section
 open IsLocalRing ArtinGalois.ReciprocityTheoremAssembly
 

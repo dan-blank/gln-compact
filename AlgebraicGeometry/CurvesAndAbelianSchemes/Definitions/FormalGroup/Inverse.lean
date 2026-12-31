@@ -1,6 +1,5 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.FormalGroup.EndomorphismRing
 
-set_option autoImplicit false
 
 noncomputable section
 

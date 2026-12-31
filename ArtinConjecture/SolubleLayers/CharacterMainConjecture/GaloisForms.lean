@@ -7,7 +7,6 @@ open Matrix Lines
 
 variable {p : ℕ} [Fact p.Prime] {A R ι σ : Type} [CommRing A] [CA.IsCNL A] [CommRing R] [Algebra A R] [Fintype ι] [DecidableEq ι]
   [Fintype σ] [DecidableEq σ] {K L : LimitField p} {S T Z : Set (Place p)} {z : Place p} {Q : σ → Marked p}
-set_option linter.unusedSectionVars false
 
 section Algebra
 variable {G I R' n m : Type} [CommRing R'] [Fintype n] [DecidableEq n] [Fintype m] {Δ Δ' : (ι → G) → R}

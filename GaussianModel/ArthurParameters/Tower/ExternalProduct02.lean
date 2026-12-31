@@ -7,7 +7,6 @@ open CategoryTheory Limits Module Function RamanujanBound Variety Spectator Towe
 
 noncomputable section
 
-set_option linter.unusedSectionVars false
 
 attribute [local instance] Abelian.hasFiniteBiproducts
 

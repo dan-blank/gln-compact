@@ -7,7 +7,6 @@ import Reciprocity.RegularWeight.Adeles.UnitaryGroup.IntegralAdelesLattice
 import Functoriality.SmallRank.ModuliSpaces.ComplexUniformisation.Purity
 import Functoriality.SmallRank.AbelianVarieties.ComplexUniformization.ComplexStructures
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory AlgebraicGeometry NumberField IsLocalRing
 open scoped Matrix Classical
 noncomputable section
@@ -232,7 +231,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open NumberField Matrix
@@ -355,7 +353,6 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open NumberField Matrix
@@ -444,7 +441,6 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open NumberField Matrix
@@ -495,7 +491,6 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open NumberField Matrix CategoryTheory AlgebraicGeometry
@@ -569,7 +564,6 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open NumberField Matrix CategoryTheory AlgebraicGeometry
@@ -648,7 +642,6 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open NumberField Matrix CategoryTheory AlgebraicGeometry
@@ -724,7 +717,6 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 section
@@ -966,7 +958,6 @@ end
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 section
@@ -1180,7 +1171,6 @@ end
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open NumberField Matrix Topology
@@ -1378,7 +1368,6 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 noncomputable section

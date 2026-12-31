@@ -3,7 +3,6 @@ import Functoriality.SmallRank.GaloisRepresentations.SolubleArtin.FrobeniusMatch
 import Functoriality.SmallRank.AutomorphicForms.FieldTransport.IntegralModel
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArchimedeanWeilGroup.FrobeniusMatchingOnModel
 open AutomorphicRepresentationsGL hiding WBC

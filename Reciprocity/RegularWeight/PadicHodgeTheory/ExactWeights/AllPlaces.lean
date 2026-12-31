@@ -15,8 +15,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.ExactWeightsConjugation
 
@@ -91,8 +89,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.PointDataEmbeddingTransport
 variable {k : Fld} [NumberField k] [IsCMField k] {p : ℕ} [Fact p.Prime] (ι : Ql p ≃+* ℂ) (n : ℕ) (S T : Finset (Pl k))
@@ -153,8 +149,6 @@ open NumberField IsDedekindDomain
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphyLiftingStatement (Ql)
 open CharactersWithLocalConditions UnitaryBaseChange UnitaryTraceFormula PadicHodge
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.SurjectiveEmbeddingMap
 variable {k : Fld} [NumberField k] {p : ℕ} [Fact p.Prime] (ι : Ql p ≃+* ℂ) (j0 : Qb →+* Ql p)
@@ -226,8 +220,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula PadicHodge PadicHodge.Z PadicHodge.W
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.NewtonHodgeFinalInequality
 
@@ -342,14 +334,12 @@ theorem core {N : ℕ} {w : Pl k} (v : UnitarySimilitudeShimura.Over k w) {r : R
 end NonPolarizableAndCovers.NewtonHodgeFinalInequality
 end
 end
-section
 namespace NonPolarizableAndCovers
 
 theorem newtonHodgeImplication_holds : NewtonHodgeImplication := fun hLM hLF _ _ k _ _ p _ ι N w v r A β W τ₀ hw h₀ hr hcris hFM hch hinj hW J =>
   NonPolarizableAndCovers.NewtonHodgeFinalInequality.core ι v hLM hLF hw h₀ hr hcris hFM hch hinj hW J
 
 end NonPolarizableAndCovers
-end
 section
 open scoped NumberField Matrix Classical Topology
 open NumberField Polynomial Filter
@@ -358,7 +348,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers
 def IsSeparatedProgressionFree (M : Multiset ℤ) : Prop := IsSeparatedMultiset M ∧ ∀ a ∈ M, ∀ b ∈ M, ∀ c ∈ M, a + b = 2 * c → a = b
@@ -430,7 +419,6 @@ end world
 end NonPolarizableAndCovers
 end
 end
-section
 noncomputable section
 
 namespace NonPolarizableAndCovers.SeparationInduction
@@ -473,7 +461,6 @@ theorem isSeparatedProgressionFree_cons {L : Multiset ℤ} {a m : ℤ} {N : ℕ}
       · exact hs.2 x hx y hy z hz hxyz
 
 end NonPolarizableAndCovers.SeparationInduction
-end
 end
 section
 open Polynomial Filter Topology
@@ -829,8 +816,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.PlaceEmbeddingLimit
 open PointDataEmbeddingTransport

@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.Statements.TestFunctions.LocalTestFunctions
 import ForMathlib.Compatibility.MemLp
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField Matrix MeasureTheory Filter IsDedekindDomain
 open scoped Classical
 noncomputable section

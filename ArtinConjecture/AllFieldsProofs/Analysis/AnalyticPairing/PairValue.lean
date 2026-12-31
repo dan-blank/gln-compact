@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.Analysis.AnalyticPairing.PairOverconverge
 import ArtinConjecture.AllFieldsProofs.Analysis.AnalyticPairing.CosetValue
 import ArtinConjecture.AllFieldsProofs.Analysis.AnalyticPairing.PairValueSum
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Polynomial
 namespace ArtinAllFieldsProofs.AnalyticPairing

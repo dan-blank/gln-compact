@@ -1,7 +1,6 @@
 import Results.AllFields.Transfers.Statement
 import Results.AllFields.Lifts.Reduction
 
-set_option autoImplicit false
 
 open NumberField Filter Matrix Complex Kronecker
 open scoped Classical

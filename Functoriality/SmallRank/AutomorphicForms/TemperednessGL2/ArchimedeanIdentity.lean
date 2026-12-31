@@ -6,7 +6,6 @@ import Functoriality.SmallRank.RealGroups.ArchimedeanWhittaker.Defs
 section
 open NumberField Filter Complex
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace GT.H
 open AutomorphicRepresentationsGL hiding WBC
@@ -63,7 +62,6 @@ end
 section
 open NumberField Filter Complex
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace GT.H
 open AutomorphicRepresentationsGL hiding WBC

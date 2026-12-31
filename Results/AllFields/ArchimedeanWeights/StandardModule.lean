@@ -2,7 +2,6 @@ import Results.AllFields.ClassicalForms.Steps
 import Results.AllFields.ArchimedeanComponents.Main
 import Functoriality.Statements.Assembly.AutomorphicRepresentations.CuspidalTheorems
 
-set_option autoImplicit false
 
 open NumberField Matrix NumberField.InfinitePlace.Completion
 open scoped InnerProductSpace

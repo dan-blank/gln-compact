@@ -11,7 +11,6 @@ open scoped NNReal
 variable {p : ℕ} [hp : Fact p.Prime] {ζ : Qb p} (z : IsPrimitiveRoot ζ p)
 variable {F : Type} [Field F] [Algebra (Qb p) F] {v : AbsoluteValue F ℝ} {L : IntermediateField (Qb p) F} {s : F}
 include z
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in

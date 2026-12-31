@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.DeformationComponents.Statements.ComponentExistence
 import ArtinConjecture.SolubleLayers.LinearMethod.LocalClassFieldTheory
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.TowerPoint₂
 open ArtinAllFields.EF ArtinAllFields.EF.EveryFieldAutomorphy ArtinSoluble ArtinSoluble.L ArtinAllFieldsProofs.CrystallinePath

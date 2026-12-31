@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.Family.Varieties.Conjugates
 import AnabelianGeometry.ProPReciprocityLaw.Motives.SubvarietiesComplexStructure
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Index.Specialise

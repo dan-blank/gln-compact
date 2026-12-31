@@ -7,7 +7,6 @@ import Reciprocity.AllWeights.EtaleCohomology.WeightMonodromy.Main
 import Reciprocity.AllWeights.PadicHodgeTheory.LocalGlobalCompatibility.HodgeTateWeights
 import Reciprocity.AllWeights.GaloisRepresentations.IwahoriSemistable.UnipotentAwayFromEll
 
-set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 200000
 
 open NumberField IsDedekindDomain Matrix Filter FontaineMazurTheory.Automorphy.CMFields

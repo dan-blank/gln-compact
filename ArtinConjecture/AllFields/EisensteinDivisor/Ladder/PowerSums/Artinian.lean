@@ -13,7 +13,6 @@ variable {p : ℕ} [Fact p.Prime] {E : ImagQuad p} {F : Fld E} {n : ℕ} {S : F.
 namespace ArtinianPointMasses
 variable {O B B' R R' Γ Δ : Type} [CommRing O] [IsCoef p O] [CommRing B] [CA.IsCNL B] [CommRing B'] [CA.IsCNL B'] [CommRing R] [CommRing R']
   [CommGroup Γ] [TopologicalSpace Γ] [CommGroup Δ] [TopologicalSpace Δ]
-set_option linter.unusedSectionVars false
 
 theorem exists_ev [PComplete p B] {W : Polynomial B} (mo : W.Monic) (d : W.map (residue B) = (Polynomial.X - 1) ^ W.natDegree) {g : B →+* R} {u}
     (z : W.eval₂ g u = 0) : ∃ ψ : Iwasawa B (Multiplicative ℤ_[p]) →+* R, (∀ b, ψ (algebraMap B _ b) = g b) ∧ ψ (of B (.ofAdd 1)) = u := by

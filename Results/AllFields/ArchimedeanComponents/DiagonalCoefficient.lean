@@ -1,7 +1,6 @@
 import Results.AllFields.ArchimedeanComponents.Steps
 import Results.Clauses.AutomorphicForms.Eigenforms.IntegrabilityModuloCentre
 
-set_option autoImplicit false
 
 open MeasureTheory Matrix
 open scoped ENNReal InnerProductSpace Pointwise

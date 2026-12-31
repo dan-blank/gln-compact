@@ -4,7 +4,6 @@ import AnabelianGeometry.TeichmullerForms.Transfer.FinitePlaces.PolynomialNorms
 import AnabelianGeometry.TeichmullerForms.Transfer.FinitePlaces.BrianconSkoda
 import AnabelianGeometry.TeichmullerForms.Transfer.Coordinates
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Transfer.Nonarch

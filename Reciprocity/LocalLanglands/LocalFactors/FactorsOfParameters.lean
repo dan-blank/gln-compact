@@ -6,7 +6,6 @@ import AutomorphicForms.GeneralLinear.NumberFields.PadicGroups.LocalLanglandsCom
 import AutomorphicForms.GeneralLinear.NumberFields.PadicGroups.LocalLanglandsComparison.SymmetricPowerTerm
 import AutomorphicForms.GeneralLinear.NumberFields.LFunctions.GodementJacquetLocalEquation.ZetaIntegralIdeal
 
-set_option autoImplicit false
 
 open NumberField Complex MeasureTheory
 

@@ -25,8 +25,6 @@ import Functoriality.SmallRank.ClassFieldTheory.CMHeckeCharacters.InfinityType
 section
 open NumberField IsDedekindDomain
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula
 namespace RankInductionImplications
@@ -173,8 +171,6 @@ end
 section
 open NumberField IsDedekindDomain Polynomial
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula
 namespace RankInductionImplications
@@ -310,8 +306,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceFormula.ConjugateSelfDualSatake
 variable {k : Fld} [NumberField k] [IsCMField k]
@@ -352,8 +346,6 @@ section
 open NumberField Filter
 open scoped Classical
 open AdelicSymplecticBasics (Fv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula
 namespace RamifiedTwistIsobaric
@@ -434,8 +426,6 @@ end
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula
 namespace RankInductionImplications
@@ -514,8 +504,6 @@ section
 open NumberField Filter
 open scoped Classical
 open AdelicSymplecticBasics (Fv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula
 namespace ConjugateSelfDualLift
@@ -607,8 +595,6 @@ end
 section
 open NumberField IsDedekindDomain Polynomial
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula
 namespace RankInductionImplications
@@ -746,7 +732,6 @@ end
 end
 section
 open NumberField
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula
 
@@ -760,8 +745,6 @@ section
 open NumberField Filter
 open scoped Classical
 open AdelicSymplecticBasics (Fv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula
 namespace GaloisRepBaseChangeInduction
@@ -825,12 +808,10 @@ theorem GaloisRepBaseChangeInduction.bcU {k k' : Fld} [NumberField k] [NumberFie
 end UnitaryTraceFormula
 end
 end
-section
 namespace UnitaryTraceFormula
 theorem galW_of (h : GaloisRepresentationsOfCuspForms) : WeakGaloisRepresentationsOfCuspForms := (aSM patching_holds qF bCQ pLC conjugateSelfDualPolarisation_holds₃ h).2
 theorem galoisTotallyRealSelfDual_reduction (h : GaloisRepresentationsOfCuspForms) : GaloisTotallyRealSelfDual := totallyRealReduction_holds patching_holds qFT bCT pLC CyclicBaseChange.Top.inn.glob (galW_of h)
 end UnitaryTraceFormula
-end
 section
 open scoped NumberField Matrix Classical
 open NumberField Polynomial Filter
@@ -839,8 +820,6 @@ open UnitaryLift (cP)
 open AutomorphicRepresentationsGL (Cusp CycExt Hecke iC CP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceFormula
 namespace GaloisRepBaseChangeInduction

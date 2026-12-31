@@ -45,7 +45,6 @@ open CharactersWithLocalConditions
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryLift (cP)
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace IwahoriTwistingCharacter
@@ -91,8 +90,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdelicGL prodGL dbl)
 open UnitaryCusps.Face (iwahoriPairLevel TIw IsIwahoriOperatorAction HIw sPlus IxI)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -172,18 +169,14 @@ end IwahoriTwistKilling
 end WeightedShifting
 end
 end
-section
 namespace WeightedShifting
 theorem iwahoriTwistAnnihilation_holds : IwahoriTwistAnnihilation :=
   IwahoriTwistKilling.iwahoriTwistAnnihilation_of (UnitNormTrivial.normTr_of OrderProductFormula.productFormulaAwayFromS_holds NormCongruenceProof.normCg_holds) LocalDeterminantCongruence.detLoc
 end WeightedShifting
-end
-section
 namespace WeightedShifting
 theorem iwahoriTorsionGaloisFamily_of_interior (hI : ∀ n, 0 < n → InteriorIwahoriGaloisFamily n) (hP : PtSumI) : ∀ n, 0 < n → IwahoriTorsionGaloisFamily n :=
   iwahoriGaloisFamilyInduction_holds hI flagStdI_holds UnitaryCusps.Face.parKillI IntegralDuality.bdK nilI_holds (famProdI_holds hP) iwahoriTwistAnnihilation_holds UnitaryCusps.Face.iwahoriOperatorsAct₂
 end WeightedShifting
-end
 section
 open NumberField
 open AdelicSymplecticBasics (Pl Fv)
@@ -191,7 +184,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryCusps.Face (iwahoriAtConjugatePair)
-set_option linter.unusedVariables false
 open scoped Classical
 attribute [local instance 2000] PadicHodge.instAlgebraPadicIntAinf PadicHodge.instCommRingBdR PadicHodge.instAlgebraBdRpBdR PadicHodge.instAlgebraPadicIntBdR PadicHodge.instAlgebraAinfPBdRp PadicHodge.instIsLocalizationBdRpDeRhamSubmonoidBdR
 noncomputable section
@@ -228,7 +220,6 @@ end IwahoriLevelDoubleCoset
 end WeightedShifting
 end
 end
-section
 namespace WeightedShifting
 open IwahoriEigensystemShift
 
@@ -240,7 +231,6 @@ theorem bridge_holds : Bridge := RefinementEigenvalueFilter.bridge_holds
 
 end WeightedShifting
 
-end
 section
 open scoped NumberField Classical
 open NumberField MvPolynomial
@@ -249,7 +239,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions (Fld)
 open AutomorphyLiftingStatement (Ol Ql)
 open UnitaryCusps.Face (sPlus iwahoriAtConjugatePair IxI)
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace IntegralActionAntitoneCoweight
@@ -316,8 +305,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open CharactersWithLocalConditions (Fld)
 open AutomorphyLiftingStatement (Ol)
 open ArithmeticGroupCohomology (GLa GLq rationalToAdelicGL₅ prodGL)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 open AutomorphicCohomology.CongruenceLevelIdempotent WeightedShifting.CongruenceLevelNeat WeightedShifting.IntermediateLevelNeat WeightedShifting.IwahoriLevelIntersection
@@ -343,7 +330,6 @@ theorem geoGI_holds (n : ℕ) : WeightedShifting.IwahoriInteriorStatements.Geome
 end WeightedShifting
 end
 end
-section
 namespace WeightedShifting
 theorem iwahoriCuspGaloisRepresentation_of (hV : ∀ [IwahoriModel.Rank], UnitaryVanishing.Van) (hS : UnitaryIwahoriStatements.IwahoriSiegelSatakeCompatibility) (hL : ∀ [IwahoriModel.Rank], IwahoriLevelLifting) (hP : PtSumI) (hM : IwahoriRefinementLimits) :
     IwahoriCuspGaloisRepresentation :=
@@ -353,7 +339,6 @@ theorem iwahoriCuspGaloisRepresentation_of (hV : ∀ [IwahoriModel.Rank], Unitar
       (iwahoriLowDegreeReduction_holds (intLoG_van hV) hS hL unitaryIwahoriActionExists_holds siegelProjectionExists_holds deepAtPLevelNeat_holds interiorAnnihilationCongruence_holds₂)) hP)
     iwahoriTwistAnnihilation_holds (AutomorphicCohomology.eigPiJ_of IntegralDuality.baseCh_holds IntegralDuality.finTop_holds) AutomorphicCohomology.pureSat_holds UnitaryCusps.Face.iwahoriOperatorsAct₂ hM divGalI_holds div_holds multisetEqOfPowerSumsEq_holds
 end WeightedShifting
-end
 section
 open scoped NumberField Matrix
 open NumberField Matrix
@@ -363,8 +348,6 @@ open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (Level GLa prodGL localComponentGL)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa siegel unitaryLocalComponent unitaryProductLevel₂ reindexGL₃ ix4)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace IwahoriReindexLevi
@@ -513,8 +496,6 @@ end IwahoriReindexLevi
 end WeightedShifting
 end
 end
-section
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace IwahoriGeneratorSatakeRelation
@@ -527,8 +508,6 @@ end IwahoriGeneratorSatakeRelation
 theorem iwahoriSiegelSatakeCompatibility_holds : UnitaryIwahoriStatements.IwahoriSiegelSatakeCompatibility := IwahoriSiegelSatakeAssembly.iwahoriSiegelSatakeCompatibility_of IwahoriReindexLevi.kI IwahoriGeneratorSatakeRelation.genI
 end WeightedShifting
 end
-end
-section
 noncomputable section
 namespace WeightedShifting
 namespace EigenvalueExponentSums
@@ -588,7 +567,6 @@ theorem uev_alp_eq_mul {E : Type} [Field E] [NumberField E] (w : AdelicSymplecti
 end EigenvalueExponentSums
 end WeightedShifting
 end
-end
 section
 open NumberField MvPolynomial
 open AdelicSymplecticBasics (Pl Fv)
@@ -596,7 +574,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryCusps.Face (sPlus)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -734,7 +711,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryCusps.Face (sPlus)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -794,8 +770,6 @@ open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open SymplecticTransfer SymplecticTransfer.LB LocalHarmonicAnalysis.Jac AutomorphicRepresentationsGL SimpleTraceFormula SimpleTraceFormula.Iw
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace IwahoriEigenvalueRefinement
@@ -847,8 +821,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open IwahoriModel (Rank)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace WeightZeroCuspGaloisPointProof
@@ -894,8 +866,6 @@ theorem weightZeroCuspGaloisPoint_holds [IwahoriModel.Rank] : IwahoriLiftingStat
 end WeightedShifting
 end
 end
-section
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 theorem iwahoriLevelLiftingOfInputs_of (hGen : ∀ [IwahoriModel.Rank], IwahoriLiftingStatements.GenericElementAndOperatorSupport) (hDec : ∀ [IwahoriModel.Rank], IwahoriLiftingStatements.DecompositionForSubsetOfPlaces)
@@ -910,8 +880,6 @@ theorem iwahoriLevelLiftingOfInputs_holds : IwahoriLevelLiftingOfInputs :=
     refinementEigenvaluesIntegral_holds iwahoriEigenvectorGivesRefinement_holds iwahoriDoubleCosetOperatorEq_holds crSat_holds
 end WeightedShifting
 end
-end
-section
 namespace WeightedShifting
 theorem iwahoriLevelLifting_of (hP : EichlerShimuraIwahori.CharpolyFrobeniusIwahori) [IwahoriModel.Rank] : IwahoriLevelLifting :=
   iwahoriLevelLiftingOfInputs_holds iwDim_holds polZ_holds hP NonPolarizableAndCovers.iwLoc UnitaryTraceFormula.Top.galW IntegralDuality.unitarySPartExists_holds IwahoriModel.VC.localUnitaryEmbedding_exists
@@ -920,4 +888,3 @@ theorem iwahoriLevelLifting_of (hP : EichlerShimuraIwahori.CharpolyFrobeniusIwah
 theorem iwahoriCuspGaloisRepresentation_main (hP : EichlerShimuraIwahori.CharpolyFrobeniusIwahori) : IwahoriCuspGaloisRepresentation :=
   iwahoriCuspGaloisRepresentation_of (fun [IwahoriModel.Rank] => NearbyCycles.vanishing) iwahoriSiegelSatakeCompatibility_holds (fun [IwahoriModel.Rank] => iwahoriLevelLifting_of hP) ptSumI_holds iwahoriRefinementLimits_holds
 end WeightedShifting
-end

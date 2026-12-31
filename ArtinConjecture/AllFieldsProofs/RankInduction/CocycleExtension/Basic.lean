@@ -4,7 +4,6 @@ import ArtinConjecture.AllFields.EveryField.RankInduction.Representability
 import ArtinConjecture.SolubleLayers.SelmerGroups.Representations.Basic
 import ArtinConjecture.SolubleLayers.SelmerGroups.Duality.TatePairingDefs
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.CupInvariantExtension
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.RankInduction₂ ArtinAllFields.Gal ArtinAllFields.Gal.Det ArtinSoluble ArtinSoluble.CA IsLocalRing ArtinAllFieldsProofs.TwoBlockLinking

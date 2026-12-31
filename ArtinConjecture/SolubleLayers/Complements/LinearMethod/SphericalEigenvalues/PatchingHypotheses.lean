@@ -2,7 +2,6 @@ import ArtinConjecture.SolubleLayers.LinearMethod.PatchedFamilies.AuxiliaryFamil
 set_option maxHeartbeats 2000000
 set_option synthInstance.maxHeartbeats 200000
 variable (hFalse : False)
-set_option synthInstance.maxHeartbeats 200000
 open Filter
 namespace ArtinSoluble.L.PatchedFamilies
 

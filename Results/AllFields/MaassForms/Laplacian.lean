@@ -1,6 +1,5 @@
 import Mathlib.Analysis.InnerProductSpace.Laplacian
 
-set_option autoImplicit false
 
 open Complex
 open scoped ContDiff

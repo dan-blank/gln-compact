@@ -2,7 +2,6 @@ import Functoriality.Statements.AutomorphicForms.IrreducibleQuotient.Places
 import Functoriality.Statements.AutomorphicForms.IrreducibleQuotient.LocalTypes
 open NumberField
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule.TypeSpaceFiniteDim
 open SymplecticTransfer (rt)

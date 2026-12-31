@@ -1,8 +1,6 @@
 import Functoriality.SmallRank.LFunctions.Asai.Statement
 section
 open NumberField IsDedekindDomain Module Filter Topology
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CMBaseChange
 open AutomorphicRepresentationsGL BaseChangeAndInduction.QuadraticCharacterInduction
@@ -89,9 +87,6 @@ end
 end CMBaseChange
 end
 end
-section
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CMBaseChange
 theorem embEx : EmbEx := fun K L _ _ _ _ _ h h2 => by
@@ -103,5 +98,4 @@ theorem embEx : EmbEx := fun K L _ _ _ _ _ h h2 => by
            R_norm := norm_infiniteAdeleMap h, R_smul := infiniteAdeleMap_smul h, F_cont := continuous_finiteAdeleMap, F_ev := ev_Fm_eq_lcm_ev, rat := infiniteAdeleMap_finiteAdeleMap_diagonal h
            dk := absDegree_eq_two_mul_of_finrank_eq_two h2, trR := tr_R h (δ : L) t, prodAdditiveCharacterTrivial := tr_v h (δ : L) t, trA := addChar_mul_adeleMap_eq_one h (δ : L) t, ae := ae_spl h2 }⟩
 end CMBaseChange
-end
 end

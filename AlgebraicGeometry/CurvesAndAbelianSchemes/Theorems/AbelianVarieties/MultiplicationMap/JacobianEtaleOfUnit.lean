@@ -1,8 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.MultiplicationMap.JacobianUnramifiedOfUnit
-section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_etale_schemeNsmul_of_isUnit_of_smoothOfRelativeDimension
 
-set_option autoImplicit false
 
 p2m_open "KaehlerDifferential Algebra TensorProduct Algebra.TensorProduct"
 
@@ -115,7 +113,6 @@ theorem etale_of_formallyUnramified_of_isStandardSmoothOfRelativeDimension (n : 
 
 end algebra
 
-section ringHom
 
 theorem ringHom_etale_of_formallyUnramified_of_isStandardSmoothOfRelativeDimension
     {R S T : Type*} [CommRing R] [CommRing S] [CommRing T] (n : ℕ)
@@ -202,7 +199,6 @@ theorem ringHom_etale_of_formallyUnramified_of_locally_isStandardSmoothOfRelativ
   exact (RingHom.locally_iff_of_localizationSpanTarget RingHom.Etale.respectsIso
     RingHom.Etale.ofLocalizationSpanTarget _).mp hloc
 
-end ringHom
 
 section scheme
 
@@ -284,7 +280,6 @@ theorem solution
   R1NeronObjE4.groupLaw_etale_schemeNsmul G hcomm d n hn
 end S_GoodReductionJacobian_RelativeGroupLaw_etale_schemeNsmul_of_isUnit_of_smoothOfRelativeDimension
 end FermatProofs
-end
 section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian

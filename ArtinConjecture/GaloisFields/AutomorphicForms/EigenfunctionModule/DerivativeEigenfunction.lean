@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.AutomorphicForms.EigenfunctionModule.Derivat
 import ArtinConjecture.GaloisFields.AutomorphicForms.LevelConjugation.StableLattice
 import Functoriality.SmallRank.AutomorphicForms.CuspFormVectors.LocalHeckeOperators
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField Filter Complex
 open scoped Classical
 noncomputable section

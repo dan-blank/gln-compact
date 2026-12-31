@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ThetaGroups.LevelGroup
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_ThetaLevel_schrodMat_one_and_schrodMat_mul
 
-set_option autoImplicit false
 
 open scoped BigOperators
 open AlgebraicGeometry AlgebraicGeometry.ThetaLevel
@@ -48,10 +46,8 @@ theorem solution
       Matrix.submatrix_mul_equiv]
 end S_AlgebraicGeometry_ThetaLevel_schrodMat_one_and_schrodMat_mul
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open scoped BigOperators
 open AlgebraicGeometry AlgebraicGeometry.ThetaLevel

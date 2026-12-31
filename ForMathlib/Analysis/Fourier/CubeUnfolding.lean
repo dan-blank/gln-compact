@@ -5,7 +5,6 @@ namespace AnalyticNumberTheory
 open BoxIntegral MeasureTheory Complex Set
 open scoped Classical
 
-set_option linter.unusedSectionVars false
 
 variable {ι : Type} [Fintype ι]
 

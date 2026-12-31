@@ -1,7 +1,6 @@
 import Results.Clauses.NumberFields.HasseWeilTransport.Steps
 import Results.Clauses.NumberFields.HasseWeilTransport.LocalFactors
 
-set_option autoImplicit false
 
 namespace MainClauses.ArithmeticGeometry.Field
 open LocalFactorTransport

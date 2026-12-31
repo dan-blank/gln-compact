@@ -1,7 +1,6 @@
 import AutomorphicForms.GeneralLinear.EveryPlace.Statement
 import Results.Clauses.AbelianVarieties.Statements.Defs
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AbelianCuspForms

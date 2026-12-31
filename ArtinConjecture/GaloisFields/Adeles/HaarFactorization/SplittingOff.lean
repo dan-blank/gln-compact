@@ -1,13 +1,10 @@
 import ArtinConjecture.GaloisFields.Adeles.HaarFactorization.LocalMeasures
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField MeasureTheory
 open scoped Classical SimpleTraceFormula
 noncomputable section
 namespace ArtinGaloisProofs.GlobalFubiniFactorization
 open ArtinGalois.PW ArtinGalois.AutomorphicAnalyticInputs
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 attribute [-instance] ArtinGalois.AdelicMeasuresSpectralDensities.instMeasurableSpaceGT
 
 variable {k : DworkFamily.St.Fld} [NumberField k] [IsCMField k] {N : ℕ}

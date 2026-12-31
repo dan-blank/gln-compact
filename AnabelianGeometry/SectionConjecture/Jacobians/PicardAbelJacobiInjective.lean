@@ -3,7 +3,6 @@ import AnabelianGeometry.SectionConjecture.Jacobians.PicardVariety
 import AnabelianGeometry.SectionConjecture.Jacobians.IdealSheafIsomorphisms
 import AnabelianGeometry.SectionConjecture.Jacobians.IdealOfAPoint
 
-set_option autoImplicit false
 
 namespace SectionsAndComplements.Jac
 open Picard

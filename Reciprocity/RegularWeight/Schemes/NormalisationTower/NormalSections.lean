@@ -542,7 +542,6 @@ end
 end
 section
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryCusps
 namespace LocalBijectionIso
@@ -691,7 +690,6 @@ end
 section
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup NumberField IsDedekindDomain IsLocalRing
 open scoped Classical
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryCusps.NormalisationTower
 open UnitarySimilitudeShimura

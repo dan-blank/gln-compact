@@ -7,8 +7,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (Rp GLv)
 open AutomorphicRepresentationsGL (Cusp)
 open WeilDeligneTheory (Mat)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange
 namespace UQ

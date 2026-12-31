@@ -1,7 +1,6 @@
 import AnabelianGeometry.CoveringTowers.Cyclic.BrauerLifting
 import AnabelianGeometry.CoveringTowers.Cyclic.BrauerSections
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower.Cyclic.Brauer
 

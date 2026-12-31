@@ -25,7 +25,6 @@ end
 end
 section
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing.SG
 namespace LocalizationAwayDedekind
@@ -64,7 +63,6 @@ end
 end
 section
 open NumberField Matrix
-set_option linter.unusedSectionVars false
 open scoped ComplexOrder
 noncomputable section
 namespace MiddleDegreeVanishing
@@ -134,7 +132,6 @@ end
 section
 open NumberField Matrix Complex
 open scoped ComplexOrder
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace HolomorphicDeterminantProduct
@@ -350,7 +347,6 @@ end
 section
 open NumberField Matrix Complex Topology
 open scoped ComplexOrder
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace BaireIdentityTheorem
@@ -471,7 +467,6 @@ end
 section
 open NumberField Matrix Topology
 open scoped ComplexOrder
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace RationalOrbitDensity

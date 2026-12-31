@@ -2,10 +2,8 @@ import ForMathlib.Compatibility.Declarations
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.HenselianRings.OfFiniteExtension
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Smooth.HenselianSectionLift
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.RationalPoints.SeparablePointOfSmooth
-section
 namespace FermatProofs.DiscreteEtaleResidueFieldExtension
 
-set_option autoImplicit false
 
 universe u v
 
@@ -162,10 +160,8 @@ theorem solution
     by rw [← h𝔪', hmR'], ⟨(θ.trans e₃).symm⟩⟩
 end DiscreteEtaleResidueFieldExtension
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u v
 
@@ -179,10 +175,8 @@ theorem IsDiscreteValuationRing.exists_finite_etale_discreteValuationRing_residu
       Ideal.map (algebraMap R R') (IsLocalRing.maximalIdeal R) = IsLocalRing.maximalIdeal R' ∧
       Nonempty (k' ≃ₐ[IsLocalRing.ResidueField R] IsLocalRing.ResidueField R') := by p2m_exact_reverting @_root_.FermatProofs.DiscreteEtaleResidueFieldExtension.solution
 end
-section
 namespace FermatProofs.SeparablePointHenselianLift
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
@@ -238,10 +232,8 @@ theorem solution
   exact ⟨R', i1, i2, i3, i4, i5, i6, i7, i8, i9, φ, _, hmap, h₁, h₂⟩
 end SeparablePointHenselianLift
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
@@ -265,10 +257,8 @@ theorem AlgebraicGeometry.Smooth.exists_etale_discreteValuationRing_of_isSeparab
       Spec.map (CommRingCat.ofHom (algebraMap R' (IsLocalRing.ResidueField R'))) ≫ s =
         Spec.map (CommRingCat.ofHom φ.toRingEquiv.toRingHom) ≫ x₀ := by p2m_exact_reverting @_root_.FermatProofs.SeparablePointHenselianLift.solution
 end
-section
 namespace FermatProofs.FiniteEtalePointHenselian
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
@@ -344,10 +334,8 @@ theorem solution
   exact hO
 end FiniteEtalePointHenselian
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 

@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.GaloisRepresentations.AdaptedIntegralModel.ExtendedModel
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 800000
 open scoped Matrix Topology Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing ArtinGalois.Lift

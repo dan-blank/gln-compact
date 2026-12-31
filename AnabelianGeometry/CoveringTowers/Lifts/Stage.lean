@@ -2,7 +2,6 @@ import AnabelianGeometry.CoveringTowers.Lifts.Magnus
 import AnabelianGeometry.CoveringTowers.Profinite.Cover
 import AnabelianGeometry.CoveringTowers.Surface.Automorphisms
 
-set_option autoImplicit false
 
 noncomputable section
 

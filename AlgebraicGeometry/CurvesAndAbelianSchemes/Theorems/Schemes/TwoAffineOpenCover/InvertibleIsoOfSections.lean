@@ -2,10 +2,8 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SheavesOfModul
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SheavesOfModules.IsomorphismOnCover
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.QuasiCoherent.TildeOfLocallyTrivial
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.TwoAffineOpenCover.OverlapSectionsBaseChange
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_hom_ext_of_isIso_fromTildeGamma
 
-set_option autoImplicit false
 
 universe u
 
@@ -28,10 +26,8 @@ theorem solution {R : CommRingCat.{u}}
   exact n2
 end S_AlgebraicGeometry_Scheme_Modules_hom_ext_of_isIso_fromTildeGamma
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 
@@ -41,10 +37,8 @@ theorem AlgebraicGeometry.Scheme.Modules.hom_ext_of_isIso_fromTildeGamma {R : Co
     {M N : (Spec (.of R)).Modules} [IsIso (Scheme.Modules.fromTildeΓ M)] (φ ψ : M ⟶ N)
     (h : ∀ m : Γ(M, ⊤), φ.app ⊤ m = ψ.app ⊤ m) : φ = ψ := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_Scheme_Modules_hom_ext_of_isIso_fromTildeGamma.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_exists_hom_restrict_eq_of_isOpenImmersion
 
-set_option autoImplicit false
 
 universe u v
 
@@ -605,10 +599,8 @@ theorem solution
 end
 end S_AlgebraicGeometry_Scheme_Modules_exists_hom_restrict_eq_of_isOpenImmersion
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 
@@ -627,10 +619,8 @@ theorem AlgebraicGeometry.Scheme.Modules.exists_hom_restrict_eq_of_isOpenImmersi
             (Scheme.Modules.restrictFunctorComp g₁ f₁).inv.app N ≫ (Scheme.Modules.restrictFunctorCongr hg).inv.app N) :
     ∃ φ : M ⟶ N, (Scheme.Modules.restrictFunctor f₀).map φ = ψ₀ ∧ (Scheme.Modules.restrictFunctor f₁).map φ = ψ₁ := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_Scheme_Modules_exists_hom_restrict_eq_of_isOpenImmersion.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_TwoAffineOpenCover_nonempty_iso_of_sectionsOf_linearEquiv_of_isInvertible
 
-set_option autoImplicit false
 
 universe u
 
@@ -1329,14 +1319,12 @@ theorem solution
 end
 end S_AlgebraicGeometry_Scheme_TwoAffineOpenCover_nonempty_iso_of_sectionsOf_linearEquiv_of_isInvertible
 end FermatProofs
-end
 section
 
 universe u
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TensorProduct
 
-set_option autoImplicit false
 
 theorem AlgebraicGeometry.Scheme.TwoAffineOpenCover.nonempty_iso_of_sectionsOf_linearEquiv_of_isInvertible
     {R : Type u} [CommRing R] {X : Scheme.{u}} (𝒱 : X.TwoAffineOpenCover) (c : X ⟶ Spec (.of R))

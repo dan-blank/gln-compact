@@ -9,7 +9,6 @@ import Results.Clauses.AbelianVarieties.Endomorphisms.ComplexTorusLattice
 import Results.Clauses.AbelianVarieties.Endomorphisms.BettiHomologyLattice
 import Results.Clauses.AbelianVarieties.Endomorphisms.LieAlgebra
 
-set_option autoImplicit false
 
 noncomputable section
 namespace AbelianMotives.ClassicalResults₂.HalfTwist₂

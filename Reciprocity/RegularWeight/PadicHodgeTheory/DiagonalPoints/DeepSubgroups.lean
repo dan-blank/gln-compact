@@ -95,7 +95,6 @@ def DiagLoc : Prop := ∀ (n c : ℕ) (H : Subgroup (Γ p)) (χ' χ : Fin n → 
       (∀ δ, ∃! δ', δ' ∈ T ∧ Classicality.SameFixedFieldEmbedding H'' δ δ') → ∀ x : Qp p, ‖x‖ = 1 → (∀ h ∈ H'', h x = x) →
       ‖∏ δ ∈ T, (δ x) ^ (S k).dθ b δ - 1‖ ≤ ‖(4 * (p : Qp p) ^ c)‖
 
-section sub
 def sortIncreasing {n : ℕ} (v : Fin n → ℤ) : Fin n → ℤ := fun l => ((Finset.univ.val.map v).sort (· ≤ ·)).getD l.val 0
 def sortDecreasing {n : ℕ} (v : Fin n → ℤ) : Fin n → ℤ := fun l => sortIncreasing v (Fin.rev l)
 
@@ -186,7 +185,6 @@ def HodgeTateWeightsCharacterSum : Prop := ∀ (n : ℕ) (H : Subgroup (Γ p)) (
   ∀ δ, HasHT H (SemistableCompatibility.sumCharTensor (m := 1) ψ fun _ => 1) δ (Finset.univ.val.map fun x => w x δ)
 def EpsDeg : Prop := ∀ H : Subgroup (Γ p), IsOpen (H : Set (Γ p)) →
   ∃ g ∈ H, ∃ d : ℕ, 0 < d ∧ Deg g 0 d ∧ ∀ i : ℕ, 0 < i → epsL g ^ i ≠ 1
-end sub
 
 section glob
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
@@ -462,7 +460,6 @@ theorem existsOpenSubgroupTwoEmbeddings_holds (p : ℕ) [Fact p.Prime] : ExistsO
     rw [map_pow, hq, hs, map_natCast]
 end PeriodModule
 end
-section
 
 namespace PeriodModule
 namespace SortedWeightsNoBreak
@@ -532,8 +529,6 @@ theorem sortingNoBreak_holds (p : ℕ) [Fact p.Prime] : SortingNoBreak p :=
    fun _ B w h1 h2 hB hN k hk hkn => SortedWeightsNoBreak.noBrk B w h1 h2 hB hN k hk hkn⟩
 
 end PeriodModule
-end
-section
 
 namespace PeriodModule
 
@@ -543,4 +538,3 @@ theorem characterProductRestriction_holds (p : ℕ) [Fact p.Prime] : CharacterPr
     fun _ _ _ _ _ hl ho h => EichlerShimuraIwahori.CrystallineCharacterProducts.crystallineChar_restrict_openSubgroup h hl ho⟩
 
 end PeriodModule
-end

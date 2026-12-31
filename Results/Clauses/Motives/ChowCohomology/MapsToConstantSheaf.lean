@@ -2,7 +2,6 @@ import Functoriality.SmallRank.EtaleCohomology.Lefschetz.Kunneth
 import Functoriality.SmallRank.EtaleCohomology.Lefschetz.TraceExtension
 import Functoriality.SmallRank.Schemes.TopForms.Statement
 
-set_option autoImplicit false
 
 noncomputable section
 

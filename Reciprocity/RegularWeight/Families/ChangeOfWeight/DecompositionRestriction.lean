@@ -270,7 +270,6 @@ section
 
 open MvPowerSeries MvPowerSeries.WithPiTopology ChangeOfWeight.ShiftedPointRestriction ChangeOfWeight.PatchingLocalRings
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ChangeOfWeight
 namespace BallPointValues
@@ -363,7 +362,6 @@ section
 
 open MvPowerSeries MvPowerSeries.WithPiTopology ChangeOfWeight.ShiftedPointRestriction ChangeOfWeight.PatchingLocalRings
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ChangeOfWeight
 namespace BallPointValues
@@ -436,7 +434,6 @@ section
 
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing PolarisedDeformation IsLocalRing MvPowerSeries ChangeOfWeight.PatchingLocalRings
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ChangeOfWeight
 namespace BallPointValues

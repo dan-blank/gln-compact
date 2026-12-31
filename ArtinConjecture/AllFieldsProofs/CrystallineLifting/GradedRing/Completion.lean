@@ -2,8 +2,6 @@ import ArtinConjecture.AllFieldsProofs.DeformationComponents.Statements.LargeCoe
 import ArtinConjecture.AllFields.EveryField.Automorphy.DomainFamilies
 import ArtinConjecture.SolubleLayers.Algebra.CompleteLocalRings.ScalarExtension
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinAllFieldsProofs.CompletedGradedRing
 open ArtinAllFieldsProofs.CrystallinePath ArtinAllFields.EF ArtinAllFields.EF.EveryFieldAutomorphy ArtinSoluble ArtinSoluble.L ArtinAllFields.Gal IsLocalRing

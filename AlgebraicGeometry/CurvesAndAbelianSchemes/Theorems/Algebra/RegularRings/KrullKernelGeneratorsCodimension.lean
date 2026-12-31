@@ -1,8 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.RegularRings.IsDomain
-section
 namespace FermatProofs.S_IsRegularLocalRing_spanFinrank_ker_add_ringKrullDim_eq
 
-set_option autoImplicit false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 1600000
 
@@ -282,7 +280,6 @@ theorem spanFinrank_maximalIdeal_eq_finrank_quotient_cotImage :
 
 end Surjection
 
-section Main
 
 theorem main {A B : Type*} [CommRing A] [CommRing B] [IsRegularLocalRing A] [IsRegularLocalRing B]
     (f : A →+* B) (hf : Function.Surjective f) :
@@ -415,7 +412,6 @@ theorem main {A B : Type*} [CommRing A] [CommRing B] [IsRegularLocalRing A] [IsR
   have : a - b + b = a := by omega
   exact_mod_cast congrArg (fun n : ℕ => ((n : ℕ∞) : WithBot ℕ∞)) this
 
-end Main
 
 end RegularSurjectionKernelGenerators
 
@@ -428,7 +424,6 @@ theorem solution
   RegularSurjectionKernelGenerators.main f hf
 end S_IsRegularLocalRing_spanFinrank_ker_add_ringKrullDim_eq
 end FermatProofs
-end
 section
 
 open IsLocalRing

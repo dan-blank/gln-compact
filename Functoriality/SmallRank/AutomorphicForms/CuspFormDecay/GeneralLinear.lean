@@ -4,8 +4,6 @@ import Functoriality.SmallRank.AutomorphicForms.CuspFormSeparation.NormOneProjec
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology Pointwise
 open scoped ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.CuspFormDecay
 open SymplecticTransfer AdelicSymplecticBasics EisensteinContinuation.K EisensteinContinuation.C AdelicThetaCover

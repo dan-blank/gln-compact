@@ -2,7 +2,6 @@ import Mathlib
 import Reciprocity.RegularWeight.AutomorphicForms.UnitaryLevels.CharacterTwist
 import Reciprocity.RegularWeight.HeckeAlgebras.IwahoriBruhat.OrbitDecomposition
 import Reciprocity.RegularWeight.HeckeAlgebras.IwahoriHecke.BruhatDecomposition
-section
 
 namespace Classicality
 namespace AbstractDoubleCoset
@@ -55,7 +54,6 @@ theorem abstract_doubleCoset_lemma (lam : G₂ →* G₁) (J₁ : Subgroup G₁)
     exact congrArg lam (hu z' ⟨hz', (key z' hz' a ha m b hb).1 hzc⟩)
 end AbstractDoubleCoset
 end Classicality
-end
 section
 
 open Matrix NumberField

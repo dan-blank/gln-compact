@@ -3,7 +3,6 @@ import ArtinConjecture.GaloisFields.LFunctions.RankinSelberg.ArchimedeanExponent
 import ArtinConjecture.GaloisFields.AutomorphicForms.LocalParameters.ArchimedeanCharacters
 import Mathlib
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 open NumberField Complex
 open scoped Classical Quaternion

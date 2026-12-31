@@ -4,7 +4,6 @@ import ArtinConjecture.AllFieldsProofs.Analysis.AnalyticPairing.LocalFormula
 import ArtinConjecture.AllFieldsProofs.Analysis.AnalyticPairing.PairOverconvergenceBoxes
 import ArtinConjecture.AllFieldsProofs.Analysis.AnalyticPairing.PairOverconvergenceSum
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Polynomial
 namespace ArtinAllFieldsProofs.AnalyticPairing

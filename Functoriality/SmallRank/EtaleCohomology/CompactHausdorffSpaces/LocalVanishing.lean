@@ -441,7 +441,6 @@ noncomputable section
 namespace UniformisedCohomology
 namespace InverseLimitContinuityLocalization
 open InverseSystemSeparation PointLocalRingStrictlyHenselian LimitLocalizationHenselian SpecLimitCohomologyClasses GermRingAcyclicity AcyclicityFromPointCartesian GermRingSpectrum
-set_option linter.unusedSectionVars false
 variable {Λ : Type} [CommRing Λ]
 section
 variable {T : Type} [TopologicalSpace T] [CHaus T] {I : Type} [Preorder I] [IsDirectedOrder I] [Nonempty I]

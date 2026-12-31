@@ -2,10 +2,8 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Deformations.Square
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Cotangent.LinearMapOfSquareZeroLift
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Cotangent.SquareZeroLiftUnique
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CerednikDrinfeld.FakeEllipticModuli
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_exists_tangentPoints_equiv_linearMap_cotangentSpace
 
-set_option autoImplicit false
 
 universe u
 
@@ -312,10 +310,8 @@ theorem solution
   rw [Equiv.symm_apply_apply, Equiv.symm_apply_apply, LinearMap.comp_assoc]
 end S_AlgebraicGeometry_Scheme_exists_tangentPoints_equiv_linearMap_cotangentSpace
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 
@@ -335,10 +331,8 @@ theorem AlgebraicGeometry.Scheme.exists_tangentPoints_equiv_linearMap_cotangentS
         (φ : V →ₗ[K] W) (v : TangentPoints x pt V),
         γ W (v.map φ) = φ ∘ₗ γ V v := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_Scheme_exists_tangentPoints_equiv_linearMap_cotangentSpace.solution
 end
-section
 namespace FermatProofs.CerednikDrinfeldTangentVectors
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian CerednikDrinfeld.QM
 
@@ -620,12 +614,10 @@ theorem solution
     · rw [hγ, Equiv.apply_symm_apply, LinearMap.add_comp, LinearMap.fst_prod, LinearMap.snd_prod]
 end CerednikDrinfeldTangentVectors
 end FermatProofs
-end
 section
 attribute [-instance] AlgebraicGeometry.SquareZero.isLocalRing' AlgebraicGeometry.SquareZero.isLocalRing AlgebraicGeometry.Scheme.Hom.opensMapFinal AlgebraicGeometry.RelPicard.RigidifiedLineBundle.setoid AlgebraicGeometry.RelPicard.RigidifiedLineBundle.instInhabited
 attribute [-simp] AlgebraicGeometry.TangentPoints.map_coe AlgebraicGeometry.SquareZero.basePoint_toBase_assoc AlgebraicGeometry.SquareZero.basePoint_toBase AlgebraicGeometry.SquareZero.basePoint_specMap AlgebraicGeometry.SquareZero.basePointOver_coe AlgebraicGeometry.SquareZero.specMap_toBase_assoc AlgebraicGeometry.SquareZero.specMapOver_coe AlgebraicGeometry.RelPicard.TrivialModDeformations.map_coe AlgebraicGeometry.SquareZero.specMap_toBase AlgebraicGeometry.SquareZero.basePoint_specMap_assoc AlgebraicGeometry.RelPicard.RigidifiedLineBundle.mk.sizeOf_spec AlgebraicGeometry.RelPicard.RigidifiedLineBundle.mk.injEq
 
-set_option autoImplicit false
 
 open CategoryTheory AlgebraicGeometry NeronModelInfra GoodReductionJacobian CerednikDrinfeld.QM
 

@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.PadicHodgeTheory.SlopesInExtensions.BlockMatrices
 set_option autoImplicit false
 set_option maxHeartbeats 800000
-set_option linter.unusedSectionVars false
 open scoped Matrix
 open PadicHodge PadicHodge.Z PadicHodge.W Polynomial Matrix
 

@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Prym.Kummer
 import AnabelianGeometry.TeichmullerForms.Rigidity.Markings
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Prym.VanishingCycles

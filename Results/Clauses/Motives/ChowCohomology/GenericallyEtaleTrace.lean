@@ -1,7 +1,6 @@
 import Results.Clauses.Motives.Correspondences.CohomologicalSteps
 import Results.Clauses.Motives.ChowCohomology.MapsToConstantSheaf
 
-set_option autoImplicit false
 
 noncomputable section
 

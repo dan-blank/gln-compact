@@ -6,7 +6,6 @@ import Results.Clauses.LFunctions.RankinSelberg.RiemannHypothesis
 import Results.Clauses.LFunctions.Poles.NormCharacters
 import Results.Clauses.LFunctions.Poles.TateCharacter
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Matrix Complex

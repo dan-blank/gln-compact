@@ -5,7 +5,6 @@ import Functoriality.SmallRank.PadicHodgeTheory.AdmissibleRepresentations.WittId
 section
 
 open Matrix
-set_option linter.unusedSectionVars false
 
 namespace EichlerShimuraIwahori.TupleKroneckerPowers
 noncomputable section
@@ -160,7 +159,6 @@ end
 section
 
 open Matrix Polynomial
-set_option linter.unusedSectionVars false
 
 namespace EichlerShimuraIwahori.HankelSeparabilityCriterion
 open EichlerShimuraIwahori.TupleKroneckerPowers
@@ -282,7 +280,6 @@ end
 section
 
 open Matrix
-set_option linter.unusedSectionVars false
 
 namespace EichlerShimuraIwahori.PluckerVectorScalar
 open EichlerShimuraIwahori.TupleKroneckerPowers
@@ -394,7 +391,6 @@ end
 section
 
 open Matrix
-set_option linter.unusedSectionVars false
 
 namespace EichlerShimuraIwahori.VectorizedLeftMultiplication
 open EichlerShimuraIwahori.TupleKroneckerPowers EichlerShimuraIwahori.PluckerVectorScalar
@@ -582,7 +578,6 @@ end
 section
 
 open Matrix
-set_option linter.unusedSectionVars false
 
 namespace EichlerShimuraIwahori.StableSpanScalarAction
 open EichlerShimuraIwahori.TupleKroneckerPowers EichlerShimuraIwahori.PluckerVectorScalar EichlerShimuraIwahori.VectorizedLeftMultiplication
@@ -707,7 +702,6 @@ end
 section
 
 open Matrix
-set_option linter.unusedSectionVars false
 
 namespace EichlerShimuraIwahori.KroneckerScalarCriterion
 open EichlerShimuraIwahori.TupleKroneckerPowers EichlerShimuraIwahori.PluckerVectorScalar EichlerShimuraIwahori.VectorizedLeftMultiplication EichlerShimuraIwahori.StableSpanScalarAction
@@ -775,7 +769,6 @@ end
 section
 
 open Matrix CharactersWithLocalConditions AutomorphyLiftingStatement
-set_option linter.unusedSectionVars false
 
 namespace EichlerShimuraIwahori.NonSeparableElementsSpan
 open EichlerShimuraIwahori.TupleKroneckerPowers EichlerShimuraIwahori.HankelSeparabilityCriterion EichlerShimuraIwahori.VectorizedLeftMultiplication
@@ -870,7 +863,6 @@ end
 section
 
 open Matrix PadicHodge PadicHodge.G PadicHodge.W
-set_option linter.unusedSectionVars false
 
 namespace EichlerShimuraIwahori.WeightEigenbasisDual
 open EichlerShimuraIwahori.TupleKroneckerPowers

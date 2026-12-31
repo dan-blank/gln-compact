@@ -2,7 +2,6 @@ import Motives.AbelianVarieties.Shtukas.FixedLattice.Existence
 open scoped FiniteCoverTheory.Flags
 
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ShtukaTheory.Speed
 open Filter Module Fibre Shtuka Real
 

@@ -3,7 +3,6 @@ import ArtinConjecture.AllFieldsProofs.BaseChange.TensorPowerTrace.ExtraDegenera
 import ArtinConjecture.AllFieldsProofs.BaseChange.TensorPowerTrace.ExtraDegeneracy
 
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 set_option backward.isDefEq.respectTransparency false
 
 noncomputable section

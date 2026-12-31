@@ -2,7 +2,6 @@ import ArtinConjecture.SolubleLayers.CharacterMainConjecture.GaloisFormsDefs
 import ArtinConjecture.SolubleLayers.SelmerGroups.Selmer.Shapiro
 import ArtinConjecture.SolubleLayers.SelmerGroups.Representations.Presentations
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinSoluble.C.Gal.ArtinFormalism
 open Matrix Lines
 open scoped Kronecker

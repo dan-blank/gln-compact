@@ -9,7 +9,6 @@ section
 open CategoryTheory EtaleCohomologyTheory Set
 noncomputable section
 namespace UniformisedCohomology
-set_option linter.style.haveILetI false
 variable {Λ : Type} [CommRing Λ] {M : ModuleCat.{0} Λ}
 variable {X : Type} [TopologicalSpace X] [CHaus X]
 
@@ -67,7 +66,6 @@ section
 open CategoryTheory EtaleCohomologyTheory Set
 noncomputable section
 namespace UniformisedCohomology
-set_option linter.style.haveILetI false
 variable {Λ : Type} [CommRing Λ] {M : ModuleCat.{0} Λ}
 variable {X : Type} [TopologicalSpace X] [CHaus X] (Z : C(X, OnePoint ℂ))
 
@@ -173,7 +171,6 @@ section
 open CategoryTheory EtaleCohomologyTheory Set Complex
 noncomputable section
 namespace UniformisedCohomology
-set_option linter.style.haveILetI false
 variable {Λ : Type} [CommRing Λ] {M : ModuleCat.{0} Λ}
 variable {X : Type} [TopologicalSpace X] [CHaus X] (Z : C(X, OnePoint ℂ))
 
@@ -331,7 +328,6 @@ section
 open Set
 noncomputable section
 namespace UniformisedCohomology
-set_option linter.style.haveILetI false
 variable {K : Type} [Field K] [Algebra (RatFunc ℂ) K] [Algebra ℂ K] [IsScalarTower ℂ (RatFunc ℂ) K]
 
 theorem MobiusCoordinate.ne (z₀ : ℂ) : zc K - algebraMap ℂ K z₀ ≠ 0 := by
@@ -386,7 +382,6 @@ section
 open CategoryTheory EtaleCohomologyTheory Set
 noncomputable section
 namespace UniformisedCohomology
-set_option linter.style.haveILetI false
 variable {Λ : Type} [CommRing Λ] {M : ModuleCat.{0} Λ}
 
 variable (K : Type) [Field K] [Algebra (RatFunc ℂ) K] [Algebra ℂ K] [IsScalarTower ℂ (RatFunc ℂ) K] in
@@ -505,7 +500,6 @@ section
 open CategoryTheory EtaleCohomologyTheory Set
 noncomputable section
 namespace UniformisedCohomology
-set_option linter.style.haveILetI false
 variable {Λ : Type} [CommRing Λ] {M : ModuleCat.{0} Λ}
 
 theorem BoxExterior.out_subset_boxPreimage {K : Type} [Field K] [Algebra (RatFunc ℂ) K] [Algebra ℂ K] [IsScalarTower ℂ (RatFunc ℂ) K]
@@ -569,7 +563,6 @@ section
 open CategoryTheory EtaleCohomologyTheory
 noncomputable section
 namespace UniformisedCohomology
-set_option linter.style.haveILetI false
 
 theorem placeSpaceHTwoVanishing_holds (Λ : Type) [CommRing Λ] (n : ℕ) [Tor Λ n] (hC : PlacesCompactHausdorff) (hR : PlaceRestrictionContinuous) (hCO : InverseLimitContinuity Λ)
     (hMV : ClosedMayerVietoris Λ) (hTA : CohomologyTautness Λ) (h0 : CohDimTotallyDisconnected Λ) (h1 : CohDimEuclideanSubspace Λ) (h2 : CohDimFibreBound Λ) (hH1c : ConstantCoeffHOne Λ)

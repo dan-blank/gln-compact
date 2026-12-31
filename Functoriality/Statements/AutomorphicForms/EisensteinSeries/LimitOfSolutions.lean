@@ -2,7 +2,6 @@ import Functoriality.Statements.AutomorphicForms.EisensteinSeries.Statement
 import Functoriality.SmallRank.AutomorphicForms.SiegelEisenstein.MaximalCompactSubgroups
 open Matrix Filter Topology
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace IsobaricSumTheory
 namespace LimitOfSolutions

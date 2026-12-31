@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.Index.DiscSteps
 import AbelianVarieties.MumfordTate.TateForms.Families.TorsionTower.Defs
 
-set_option autoImplicit false
 
 noncomputable section
 

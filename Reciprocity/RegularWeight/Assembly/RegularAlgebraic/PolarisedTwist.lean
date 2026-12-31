@@ -19,7 +19,6 @@ import Reciprocity.RegularWeight.PadicHodgeTheory.ExactWeights.PolarisedForms
 section
 open scoped NumberField Classical Matrix
 open NumberField DworkFamily.St
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.CMCompositumTwist
 open RegularReciprocity RegularReciprocity.St RegularReciprocity.World
@@ -111,7 +110,6 @@ end
 section
 open scoped NumberField Classical Matrix
 open NumberField DworkFamily.St
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.TwistedCuspForm
 open RegularReciprocity RegularReciprocity.St RegularReciprocity.World
@@ -219,7 +217,6 @@ open NumberField Polynomial Filter
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open AutomorphicRepresentationsGL (Cusp)
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers
 namespace TrivialPolarisation
@@ -330,7 +327,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.DeRhamWeightExistence
 open RegularReciprocity RegularReciprocity.St RegularReciprocity.World
@@ -408,7 +404,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.ConjSelfDualGeometric
 open RegularReciprocity RegularReciprocity.St RegularReciprocity.World
@@ -444,7 +439,6 @@ end
 section
 open scoped NumberField Classical Matrix
 open NumberField DworkFamily.St
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.PolarisedGeometric
 open RegularReciprocity RegularReciprocity.St RegularReciprocity.World
@@ -499,7 +493,6 @@ end
 section
 open scoped NumberField Classical Matrix
 open NumberField DworkFamily.St
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.PolarisedDeRhamReduction
 open RegularReciprocity RegularReciprocity.St RegularReciprocity.World
@@ -583,7 +576,6 @@ end
 end
 section
 open scoped NumberField Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers
 open RegularReciprocity RegularReciprocity.St RegularReciprocity.World
@@ -599,23 +591,17 @@ theorem polarisedDeRhamExact_holds : NonPolarizableAndCovers.PolarisedDeRhamExac
 end NonPolarizableAndCovers
 end
 end
-section
 
 namespace DeRhamReciprocity.Top
 open RegularReciprocity (W0)
 theorem fil : FIL := F.fil_of_pZero FramedDeformation.pZero
 theorem potentialAutomorphy_zero_potCrystalline : W0.PotentialAutomorphyPolarised .pcr := pa0 fil FramedDeformation.pZero
 end DeRhamReciprocity.Top
-end
-section
 namespace NonPolarizableAndCovers.Top
 open RegularReciprocity RegularReciprocity.St
 theorem geoPol : GeoPol := NonPolarizableAndCovers.geoPol DeRhamReciprocity.Top.potentialAutomorphy_zero_potCrystalline
 theorem geoPol2 : GeoPol2 := NonPolarizableAndCovers.geoPol2 DeRhamReciprocity.Top.potentialAutomorphy_zero_potCrystalline
 end NonPolarizableAndCovers.Top
-end
-section
 namespace NonPolarizableAndCovers.Top
 theorem polarisedFormDeRham_holds : PolarisedFormDeRham True := polarisedDeRhamExact_holds worldLaws_holds glue geoPol
 end NonPolarizableAndCovers.Top
-end

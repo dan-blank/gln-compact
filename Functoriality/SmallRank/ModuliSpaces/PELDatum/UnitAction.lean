@@ -2,7 +2,6 @@ import Functoriality.SmallRank.ModuliSpaces.PELDatum.CentralElements
 section
 open scoped NumberField TensorProduct Matrix Classical Topology
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryShimuraModels.PELDatumLattice
 open UnitaryShimuraModels.PELDatumExistence UnitaryShimuraModels UnitarySimilitudeShimura.AdelicSimilitudeGroup
@@ -141,7 +140,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix Classical Topology
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryShimuraModels.PELDatumLattice
 open UnitaryShimuraModels.PELDatumExistence UnitaryShimuraModels UnitarySimilitudeShimura.AdelicSimilitudeGroup
@@ -277,7 +275,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix Classical Topology
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryShimuraModels.PELDatumLattice
 open UnitaryShimuraModels.PELDatumExistence UnitaryShimuraModels UnitarySimilitudeShimura.AdelicSimilitudeGroup
@@ -384,7 +381,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix Classical Topology
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryShimuraModels.PELDatumLattice
 open UnitaryShimuraModels.PELDatumExistence UnitaryShimuraModels UnitarySimilitudeShimura.AdelicSimilitudeGroup

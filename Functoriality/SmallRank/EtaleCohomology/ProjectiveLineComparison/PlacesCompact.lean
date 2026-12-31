@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.EtaleCohomology.ProjectiveLineComparison.Statements
 import ForMathlib.Compatibility.MemLp
 import Functoriality.SmallRank.EtaleCohomology.ProjectiveLineComparison.PlaceValues
-section
 noncomputable section
 namespace UniformisedCohomology
 namespace PlaceRestrictionSurjective
@@ -47,8 +46,6 @@ theorem stPlRes : PlaceRestrictionContinuous := fun K K' _ _ _ _ _ _ =>
 
 end UniformisedCohomology
 end
-end
-section
 noncomputable section
 open Polynomial Filter Topology
 namespace UniformisedCohomology
@@ -132,7 +129,6 @@ theorem places_compute_charpoly : PlaceSpaceProperties.PlacesComputeCharpoly K :
 end ff
 end PlaceCharpolyFormula
 end UniformisedCohomology
-end
 end
 section
 open Topology Filter Set
@@ -251,7 +247,6 @@ theorem phLin : BasisIndependentOnFibres := by
 end UniformisedCohomology
 end
 end
-section
 noncomputable section
 open Polynomial
 namespace UniformisedCohomology
@@ -337,8 +332,6 @@ end ff
 end PsO
 end UniformisedCohomology
 end
-end
-section
 noncomputable section
 open Polynomial Filter Topology
 namespace UniformisedCohomology
@@ -456,8 +449,6 @@ theorem stLemO : PlaceSpaceProperties.StLemO K := by
 end PsO
 end UniformisedCohomology
 end
-end
-section
 noncomputable section
 namespace UniformisedCohomology
 section ff
@@ -474,5 +465,4 @@ theorem stConnK : StConnK K := PlaceIndicator.stConnFrom (K := K) (stCoefG K) (s
 
 end ff
 end UniformisedCohomology
-end
 end

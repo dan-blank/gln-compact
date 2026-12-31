@@ -1,7 +1,6 @@
 import AbelianVarieties.MumfordTate.ThetaModels.Foundations.AbelianVariety.EtaleChart
 import AbelianVarieties.MumfordTate.ThetaModels.Foundations.Computability.ClosureRules
 
-section
 
 section
 open Abc.Galois
@@ -48,4 +47,3 @@ end Abc.AbelianVariety
 
 end
 
-end

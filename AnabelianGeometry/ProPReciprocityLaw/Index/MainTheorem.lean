@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.Index.Steps
 import AnabelianGeometry.ProPReciprocityLaw.Count.Steps
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Index
 open Filter Family ProP.Count

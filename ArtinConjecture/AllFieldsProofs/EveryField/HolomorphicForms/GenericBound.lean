@@ -5,7 +5,6 @@ import ArtinConjecture.AllFieldsProofs.EveryField.HolomorphicForms.GenericRank
 import ArtinConjecture.AllFieldsProofs.EveryField.HolomorphicForms.GenericSpan
 import ArtinConjecture.AllFieldsProofs.EveryField.HolomorphicForms.GenericIndependence
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical Matrix PowerSeries
 namespace ArtinAllFieldsProofs.CochainLinearForms

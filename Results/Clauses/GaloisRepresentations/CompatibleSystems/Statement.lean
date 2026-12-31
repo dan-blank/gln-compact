@@ -1,7 +1,6 @@
 import Results.Clauses.AutomorphicForms.IsobaricReciprocity.Statement
 import Reciprocity.AllWeights.PadicHodgeTheory.LocalGlobalCompatibility.TateTwistDefs
 
-set_option autoImplicit false
 
 open NumberField IsDedekindDomain Polynomial Filter
 

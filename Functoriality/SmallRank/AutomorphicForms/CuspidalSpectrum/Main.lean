@@ -4,7 +4,6 @@ open scoped Topology ENNReal
 open MeasureTheory Filter Set
 open AutomorphicRepresentationsGL (GA rationalToAdelicGL₄ scA aI G1 Γ1 tG pj res1 Cen Cusp finitePlaceEmbeddingGL)
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.CuspidalSpectrum
 open LocalHarmonicAnalysis EisensteinContinuation.N

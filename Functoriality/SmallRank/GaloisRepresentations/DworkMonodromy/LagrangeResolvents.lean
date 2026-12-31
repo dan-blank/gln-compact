@@ -1,6 +1,5 @@
 import Mathlib
 import ForMathlib.Compatibility.Statements
-section
 
 noncomputable section
 namespace DworkFamily.M.KummerLagrangeResolvent
@@ -130,8 +129,6 @@ theorem eigen_exists (Hs : Subgroup (Ω ≃ₐ[F] Ω)) (S : Finset Ω)
 
 end DworkFamily.M.KummerLagrangeResolvent
 end
-end
-section
 
 noncomputable section
 namespace DworkFamily.M.KummerLagrangeResolvent
@@ -338,8 +335,6 @@ end
 
 end DworkFamily.M.KummerLagrangeResolvent
 end
-end
-section
 
 noncomputable section
 namespace DworkFamily.M.KummerLagrangeResolvent
@@ -527,5 +522,4 @@ theorem inertia_of_stab [IsAlgClosed k] (s : Ω) (ht : Transcendental k s)
 
 end
 end DworkFamily.M.KummerLagrangeResolvent
-end
 end

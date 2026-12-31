@@ -4,7 +4,6 @@ import Mathlib.Data.Matrix.Mul
 import Reciprocity.RegularWeight.Statements.WeightChange.WeightedSubstitution
 import Reciprocity.RegularWeight.LinearAlgebra.Matrices.UnitriangularElimination
 import Reciprocity.RegularWeight.Families.Classicality.StrictMapsAndIsogenies
-section
 
 noncomputable section
 namespace PhiModuleTheory.RestrictedSeriesMatrixEvaluation
@@ -96,8 +95,6 @@ end
 end PhiModuleTheory.RestrictedSeriesMatrixEvaluation
 
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.PowerSeriesDecay
@@ -289,8 +286,6 @@ end
 end PhiModuleTheory.PowerSeriesDecay
 
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.DecayInverseElimination
@@ -445,8 +440,6 @@ end
 end PhiModuleTheory.DecayInverseElimination
 
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.RootHeightWeights
@@ -560,8 +553,6 @@ end
 end PhiModuleTheory.RootHeightWeights
 
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.IwahoriGenerators
@@ -646,8 +637,6 @@ end
 end PhiModuleTheory.IwahoriGenerators
 
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.DecayUnitPowerCongruence
@@ -773,5 +762,4 @@ end
 
 end PhiModuleTheory.DecayUnitPowerCongruence
 
-end
 end

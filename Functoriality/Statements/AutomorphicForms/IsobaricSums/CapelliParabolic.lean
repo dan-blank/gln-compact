@@ -15,8 +15,6 @@ import Functoriality.Statements.AutomorphicForms.ModelComparison.Archimedean
 import Functoriality.SmallRank.Assembly.MainTheorems.ConditionalDeclarations
 section
 open Matrix
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IsobaricSumTheory.CapelliDeterminantNilradical
 open RamanujanSelberg RamanujanSelberg.CapelliConjugation
@@ -294,8 +292,6 @@ end
 section
 open Matrix Complex
 open scoped TensorProduct
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace IsobaricSumTheory.InducedCapelliEigenvalue
@@ -332,8 +328,6 @@ end
 section
 open NumberField Matrix Complex
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace IsobaricSumTheory.InducedInfinitesimalCharacter

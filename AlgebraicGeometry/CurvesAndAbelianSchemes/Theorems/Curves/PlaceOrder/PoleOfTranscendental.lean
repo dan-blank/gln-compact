@@ -5,10 +5,8 @@ import Mathlib.RingTheory.Algebraic.Basic
 import Mathlib.FieldTheory.RatFunc.Degree
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RationalFunctionField.NonfinitePlaceExistence
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RationalFunctionField.NonfinitePlaceOrder
-section
 namespace FermatProofs.S_AlgebraicCurve_Place_exists_comap_eq_toValuationSubring
 
-set_option autoImplicit false
 
 open IsDedekindDomain
 
@@ -97,16 +95,13 @@ theorem solution {K F F' : Type*} [Field K] [Field F] [Field F'] [Algebra K F] [
   AlgebraicCurve.Place.rowMain v
 end S_AlgebraicCurve_Place_exists_comap_eq_toValuationSubring
 end FermatProofs
-end
 section
 
 open AlgebraicCurve
 theorem AlgebraicCurve.Place.exists_comap_eq_toValuationSubring {K F F' : Type*} [Field K] [Field F] [Field F'] [Algebra K F] [Algebra K F'] [Algebra F F'] [IsScalarTower K F F'] [FiniteDimensional F F'] [Algebra.IsSeparable F F'] (v : Place K F) : ∃ w : Place K F', w.toValuationSubring.comap (algebraMap F F') = v.toValuationSubring := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicCurve_Place_exists_comap_eq_toValuationSubring.solution
 end
-section
 namespace FermatProofs.S_AlgebraicCurve_Place_exists_ord_algebraMap_eq_mul_ord
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -230,18 +225,15 @@ theorem solution {K F F' : Type*} [Field K] [Field F] [Field F'] [Algebra K F] [
   AlgebraicCurve.Place.rowMain w v hv
 end S_AlgebraicCurve_Place_exists_ord_algebraMap_eq_mul_ord
 end FermatProofs
-end
 section
 
 open AlgebraicCurve
 theorem AlgebraicCurve.Place.exists_ord_algebraMap_eq_mul_ord {K F F' : Type*} [Field K] [Field F] [Field F'] [Algebra K F] [Algebra K F'] [Algebra F F'] (w : Place K F') (v : Place K F) (hv : v.toValuationSubring = w.toValuationSubring.comap (algebraMap F F')) : ∃ e : ℕ, 0 < e ∧ ∀ f : F, w.ord (algebraMap F F' f) = e * v.ord f := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicCurve_Place_exists_ord_algebraMap_eq_mul_ord.solution
 end
-section
 namespace FermatProofs.S_AlgebraicCurve_Place_exists_ord_neg_of_transcendental
 attribute [-instance] AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation
 attribute [-simp] AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply
 
-set_option autoImplicit false
 
 open AlgebraicCurve
 open scoped nonZeroDivisors
@@ -310,7 +302,6 @@ theorem solution {K F : Type*} [Field K] [CharZero K] [Field F] [Algebra K F] (x
   exact_mod_cast he0
 end S_AlgebraicCurve_Place_exists_ord_neg_of_transcendental
 end FermatProofs
-end
 section
 attribute [-instance] AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation
 attribute [-simp] AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply

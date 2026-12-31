@@ -1,12 +1,10 @@
 import ArtinConjecture.SolubleLayers.SelmerGroups.Models.CocycleCount
 import ArtinConjecture.SolubleLayers.SelmerGroups.Duality.LocalInvariant
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.LocalSecondCohomologyAnnihilator
 open ArtinSoluble ArtinSoluble.LocalPair Topology
 
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [Fact p.Prime] {K : LimitField p} {w : Place p}
 
 theorem exists_N {V : Set (LG K w)} (hV : V ∈ 𝓝 (1 : LG K w)) :

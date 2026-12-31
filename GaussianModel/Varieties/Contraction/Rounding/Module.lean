@@ -2,7 +2,6 @@ import GaussianModel.Varieties.Contraction.Rounding.OperatorRing
 import GaussianModel.Varieties.Contraction.Rounding.Weight
 import GaussianModel.Varieties.Contraction.CurveKernel
 
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace GaussianVarieties.Contract.Layout

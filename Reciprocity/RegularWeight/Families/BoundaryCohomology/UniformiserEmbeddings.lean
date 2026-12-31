@@ -5,7 +5,6 @@ section
 open LocalLiftingRing (Cf OE)
 open AutomorphyLiftingStatement (Ql Ol)
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace FramedDeformation
 namespace EntrySumsAndNorms
@@ -85,7 +84,6 @@ section
 open LocalLiftingRing (Cf OE)
 open AutomorphyLiftingStatement (Ql Ol)
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace FramedDeformation
 namespace UniformiserNormProduct
@@ -149,7 +147,6 @@ open LocalLiftingRing (Cf OE)
 open AutomorphyLiftingStatement (Ql Ol)
 open FramedDeformation.UniformiserNormProduct
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace FramedDeformation
 namespace UniformiserNormCoincidence
@@ -202,7 +199,6 @@ open AutomorphyLiftingStatement (Ql Ol)
 open Filter
 open FramedDeformation.UniformiserNormProduct FramedDeformation.UniformiserNormCoincidence
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace FramedDeformation
 namespace UniformiserEmbeddings₂

@@ -14,7 +14,6 @@ import Functoriality.SmallRank.AutomorphicForms.RankOne.Lemmas
 import Functoriality.SmallRank.EllipticCurves.TateModule.TorsionFields
 section
 open scoped Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 section
 open NumberField IsDedekindDomain Polynomial
@@ -201,7 +200,6 @@ end
 section
 open NumberField Polynomial
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TotallyRealModularity.ChebotarevDegreeOne₃
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
@@ -309,7 +307,6 @@ end
 section
 open NumberField Polynomial
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TotallyRealModularity.ChebotarevDegreeOne₃
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing

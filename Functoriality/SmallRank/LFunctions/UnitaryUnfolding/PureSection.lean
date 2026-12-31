@@ -1,8 +1,6 @@
 import Functoriality.SmallRank.LFunctions.UnitaryUnfolding.UnramifiedUniqueness
 import Functoriality.SmallRank.LFunctions.EulerProducts.HeckeEigenvalueBound
 open NumberField Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.UnramifiedFixedVectorUnique
 open SymplecticTransfer UnitaryLift

@@ -3,7 +3,6 @@ import Results.Clauses.GaloisRepresentations.WeightMonodromy.Statement
 import Results.Clauses.GaloisRepresentations.CompatibleSystems.IsobaricSum
 import Results.Clauses.LFunctions.Poles.TateCharacter
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField IsDedekindDomain Filter Polynomial

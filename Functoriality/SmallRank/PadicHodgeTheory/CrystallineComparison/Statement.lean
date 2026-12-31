@@ -61,13 +61,11 @@ def CrystallineOfEmbeddingInEtaleCohomology : Prop := ∀ {R₀ : Type} [CommRin
     (∀ x (k : ℕ), (∀ n, (p : ℤ_[p]) ^ k • α n x = 0) → q x = 0) → IsCrystallineWithWeights (Fix ι) τ (Set.Ici 0)
 end PerfectRingCohomology.T
 end
-section
 
 namespace PerfectRingCohomology
 variable (p : ℕ) [Fact p.Prime]
 theorem maxPeriodRingEquiv_holds : T.MaxPeriodRingEquiv p := ⟨Q.eM p, Q.eM_alg, Q.eM_σ⟩
 end PerfectRingCohomology
-end
 section
 
 open CategoryTheory AlgebraicGeometry PadicHodge

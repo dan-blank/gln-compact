@@ -5,8 +5,6 @@ import ArtinConjecture.GaloisFields.AutomorphicForms.Slices.RightInvariance
 import ArtinConjecture.GaloisFields.AutomorphicForms.Slices.ColumnAutomorphism
 import ArtinConjecture.GaloisFields.Adeles.AdditiveCharacter.OpenKernel
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open NumberField Matrix MeasureTheory IsDedekindDomain
 open scoped Classical
 noncomputable section

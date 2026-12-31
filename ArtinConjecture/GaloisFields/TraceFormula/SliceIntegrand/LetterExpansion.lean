@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.TraceFormula.SliceIntegrand.UniformDerivativeBound
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open Matrix
 noncomputable section
 namespace ArtinGaloisProofs.BlockRightDerivatives

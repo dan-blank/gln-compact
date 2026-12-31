@@ -1,6 +1,5 @@
 import Results.AllFields.Lifts.AlongModels
 
-set_option autoImplicit false
 
 open NumberField Filter Matrix Complex
 

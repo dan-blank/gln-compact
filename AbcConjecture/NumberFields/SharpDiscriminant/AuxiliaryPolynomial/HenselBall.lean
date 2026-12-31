@@ -11,7 +11,6 @@ namespace HenselBall
 
 open MvPolynomial WittJetsTheory
 
-section Recursion
 
 def seqRec {S : Type} [Zero S] (step : (ℕ → S) → ℕ → S) (j : ℕ) : S :=
   step (fun k => if _h : k < j then seqRec step k else 0) j
@@ -23,7 +22,6 @@ theorem seqRec_eq {S : Type} [Zero S] (step : (ℕ → S) → ℕ → S)
   rw [seqRec]
   exact hstep _ _ _ fun k hk => by simp [hk]
 
-end Recursion
 
 section Degree
 
@@ -44,12 +42,10 @@ theorem totalDegree_pderiv_le {σ Λ : Type} [CommRing Λ] (i : σ) (Q : MvPolyn
 
 end Degree
 
-section Basic
 
 theorem tr_coeff_eq {p : ℕ} {S : Type} [CommRing S] (j n : ℕ) (a : WittVector p S) :
     (Iso.tr j a).coeff n = if n ≤ j then a.coeff n else 0 := rfl
 
-end Basic
 
 end HenselBall
 

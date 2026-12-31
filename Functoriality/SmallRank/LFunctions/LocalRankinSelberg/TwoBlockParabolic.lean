@@ -6,9 +6,6 @@ section
 open NumberField IsDedekindDomain Matrix Filter Topology MeasureTheory Polynomial
 open scoped Pointwise
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.RankinSelbergGammaFactors
 open SymplecticTransfer AdelicSymplecticBasics WeilRepresentationPresentation SymplecticTransfer.LB AutomorphicRepresentationsGL MirabolicRankinSelberg Jac WhittakerFunctionals SymplecticTransfer.GeometricLemmaDoubleCoset
@@ -172,9 +169,6 @@ section
 open NumberField IsDedekindDomain Matrix Filter Topology MeasureTheory Polynomial
 open scoped Pointwise ENNReal
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.RankinSelbergGammaFactors
 open SymplecticTransfer AdelicSymplecticBasics WeilRepresentationPresentation SymplecticTransfer.LB AutomorphicRepresentationsGL MirabolicRankinSelberg WhittakerFunctionals SymplecticTransfer.GeometricLemmaDoubleCoset MeasureTheory.Measure
@@ -341,9 +335,6 @@ section
 open NumberField IsDedekindDomain Matrix Filter Topology MeasureTheory Polynomial
 open scoped Pointwise ENNReal
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.RankinSelbergGammaFactors
 open SymplecticTransfer AdelicSymplecticBasics WeilRepresentationPresentation SymplecticTransfer.LB AutomorphicRepresentationsGL MirabolicRankinSelberg WhittakerFunctionals SymplecticTransfer.GeometricLemmaDoubleCoset MeasureTheory.Measure
@@ -472,9 +463,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology MeasureTheory Polynomial
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.RankinSelbergGammaFactors
 open SymplecticTransfer AdelicSymplecticBasics WeilRepresentationPresentation SymplecticTransfer.LB AutomorphicRepresentationsGL MirabolicRankinSelberg E2
@@ -497,9 +485,6 @@ section
 open NumberField IsDedekindDomain Matrix Filter Topology MeasureTheory Polynomial
 open scoped Pointwise
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.RankinSelbergGammaFactors
 open SymplecticTransfer AdelicSymplecticBasics WeilRepresentationPresentation SymplecticTransfer.LB AutomorphicRepresentationsGL MirabolicRankinSelberg E2 WhittakerFunctionals SymplecticTransfer.GeometricLemmaDoubleCoset
@@ -680,9 +665,6 @@ section
 open NumberField IsDedekindDomain Matrix Filter Topology MeasureTheory Polynomial
 open scoped Pointwise
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.RankinSelbergGammaFactors
 open SymplecticTransfer AdelicSymplecticBasics WeilRepresentationPresentation SymplecticTransfer.LB AutomorphicRepresentationsGL MirabolicRankinSelberg E2 WhittakerFunctionals MeasureTheory.Measure
@@ -907,9 +889,6 @@ section
 open NumberField IsDedekindDomain Matrix Filter Topology MeasureTheory Polynomial
 open scoped Pointwise
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.RankinSelbergGammaFactors
 open SymplecticTransfer AdelicSymplecticBasics WeilRepresentationPresentation SymplecticTransfer.LB AutomorphicRepresentationsGL MirabolicRankinSelberg E2
@@ -1135,9 +1114,6 @@ section
 open NumberField IsDedekindDomain Matrix Filter Topology MeasureTheory Polynomial
 open scoped Pointwise
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.RankinSelbergGammaFactors
 open SymplecticTransfer AdelicSymplecticBasics WeilRepresentationPresentation SymplecticTransfer.LB AutomorphicRepresentationsGL MirabolicRankinSelberg E2 MeasureTheory.Measure
@@ -1292,8 +1268,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology MeasureTheory Polynomial
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace LocalHarmonicAnalysis.RankinSelbergGammaFactors.X
@@ -1426,8 +1400,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology MeasureTheory Polynomial
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace LocalHarmonicAnalysis.RankinSelbergGammaFactors.X
@@ -1580,8 +1552,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology MeasureTheory Polynomial
 open scoped TensorProduct
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace LocalHarmonicAnalysis.RankinSelbergGammaFactors.X
@@ -1722,9 +1692,6 @@ section
 open NumberField IsDedekindDomain Matrix Filter Topology MeasureTheory Polynomial
 open scoped Pointwise
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.RankinSelbergGammaFactors
 open SymplecticTransfer AdelicSymplecticBasics WeilRepresentationPresentation SymplecticTransfer.LB AutomorphicRepresentationsGL MirabolicRankinSelberg E2 MeasureTheory.Measure
@@ -1906,9 +1873,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology MeasureTheory Polynomial
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.RankinSelbergGammaFactors
 open SymplecticTransfer AdelicSymplecticBasics WeilRepresentationPresentation SymplecticTransfer.LB AutomorphicRepresentationsGL MirabolicRankinSelberg E2 MeasureTheory.Measure X
@@ -1992,8 +1956,6 @@ theorem axP (hc : Continuous ψ) (h1 : ψ ≠ 1) : AxP ψ (Pad ψ) :=
 end LocalHarmonicAnalysis.RankinSelbergGammaFactors
 end
 end
-section
 namespace LocalHarmonicAnalysis
 theorem j31 : AutomorphicRepresentationsGL.RankinSelbergGammaMultiplicative := RankinSelbergGammaFactors.jpss_gamma_multiplicativity_of (fun _ _ h => RankinSelbergGammaFactors.X.axA h.1 h.2) fun _ _ h => ⟨_, RankinSelbergGammaFactors.axP h.1 h.2⟩
 end LocalHarmonicAnalysis
-end

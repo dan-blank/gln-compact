@@ -2,7 +2,6 @@ import AnabelianGeometry.PadicSection.Covers.SmoothModels.DegreeLattice
 import AnabelianGeometry.PadicSection.Covers.SmoothModels.DegreePoles
 import AnabelianGeometry.PadicSection.Covers.SmoothModels.DegreeRamification
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.PadicSection.Covers.Model

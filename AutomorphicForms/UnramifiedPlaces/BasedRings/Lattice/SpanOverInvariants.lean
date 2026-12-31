@@ -1,6 +1,5 @@
 import AutomorphicForms.UnramifiedPlaces.BasedRings.BasisCoefficients
 import AutomorphicForms.UnramifiedPlaces.BasedRings.Chamber.VandermondeAlternant
-set_option autoImplicit false
 open Filter Topology
 open scoped Classical
 noncomputable section

@@ -1,7 +1,6 @@
 import Results.Clauses.AutomorphicForms.LanglandsParameters.ComparisonSteps
 import Functoriality.SmallRank.PadicGroups.JacquetExponents.PolynomialRoots
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Matrix Topology RamanujanSelberg

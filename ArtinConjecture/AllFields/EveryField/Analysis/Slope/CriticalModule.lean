@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFields.EveryField.Analysis.Slope.Classicality
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped Classical Polynomial TensorProduct
 namespace ArtinAllFields.EF.An.SmallSlope
 open ArtinSoluble.L ArtinSoluble.L.Loc Filter

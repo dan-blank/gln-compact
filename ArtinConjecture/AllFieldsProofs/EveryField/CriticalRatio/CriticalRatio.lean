@@ -17,7 +17,6 @@ import ArtinConjecture.AllFields.EveryField.Compressions.FormsAreMeasures
 import ArtinConjecture.AllFields.EveryField.Compressions.Faces.CurveOperators
 attribute [-instance] ArtinAllFields.GaloisLifts.Classicality₂.ClassicalControl.instFactPrimeCh
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ThetaMeasures.CriticalRatio
 open ArtinAllFields ArtinAllFields.EF ArtinSoluble RankInduction₂ LocalAtP

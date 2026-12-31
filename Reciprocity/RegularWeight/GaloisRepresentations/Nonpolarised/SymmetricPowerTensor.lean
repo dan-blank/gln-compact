@@ -226,7 +226,6 @@ theorem lastTowerData_of (hFl : PolarisedDeformation.K.Fl) (hBc : BcX) (hJ : DeR
 end DeRhamReciprocity.F.TowerDecompositionInertia
 end
 end
-section
 
 namespace DeRhamReciprocity.F.WeightChoice.LastTowerStatements
 
@@ -236,7 +235,6 @@ theorem lastTowerExists_holds : LastTowerExists := by
 
 end DeRhamReciprocity.F.WeightChoice.LastTowerStatements
 
-end
 section
 
 open scoped Matrix Pointwise Classical

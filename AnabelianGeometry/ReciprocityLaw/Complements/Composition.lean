@@ -3,7 +3,6 @@ import AnabelianGeometry.ReciprocityLaw.Complements.SurfaceType
 import AnabelianGeometry.ReciprocityLaw.GoodReduction.Composition
 import AnabelianGeometry.ReciprocityLaw.HodgeTateWeights.Embeddings
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Complements
 open CategoryTheory AlgebraicGeometry NumberField Schemes

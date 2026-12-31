@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.AutomorphicForms.SliceSum.DyadicConvergence
 import ForMathlib.Compatibility.MemLp
 import ArtinConjecture.GaloisFields.Statements.TestFunctions.StandardSystems
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField MeasureTheory
 open scoped Classical ENNReal NNReal
 noncomputable section

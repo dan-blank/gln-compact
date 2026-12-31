@@ -8,7 +8,6 @@ import Functoriality.Statements.AutomorphicRepresentations.CapelliCasimir
 section
 open NumberField MeasureTheory Matrix Filter Topology Set
 open scoped Classical ContDiff Matrix.Norms.Operator
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicRepComparison.V.ConstantTermBasic
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk
@@ -158,8 +157,6 @@ end
 section
 open NumberField MeasureTheory Matrix Filter Topology Set
 open scoped Classical ContDiff
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicRepComparison.V
 namespace ConstantTermBasic

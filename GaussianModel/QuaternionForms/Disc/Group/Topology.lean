@@ -5,7 +5,6 @@ noncomputable section
 namespace QuaternionForms
 open Set Function Filter Topology MeasureTheory
 open scoped ENNReal Pointwise
-set_option linter.unusedSectionVars false
 
 variable {D D' : Type} [Group D] [TopologicalSpace D] [MeasurableSpace D] [Scaled D]
   [Group D'] [TopologicalSpace D'] [MeasurableSpace D'] [Scaled D'] {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

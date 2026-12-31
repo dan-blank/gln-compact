@@ -3,7 +3,6 @@ import AnabelianGeometry.CoveringTowers.Cyclic.BrauerFrame
 import AnabelianGeometry.CoveringTowers.Cyclic.BrauerGluing
 import AnabelianGeometry.CoveringTowers.Cyclic.BrauerSplitting
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower.Cyclic
 

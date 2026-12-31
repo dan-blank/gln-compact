@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.Statements.LocalMeans.LocalIdentityProductLimit
 import ArtinConjecture.GaloisFields.Statements.LocalMeans.UniquenessFixedParameters
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField MeasureTheory Complex
 open scoped Classical
 noncomputable section

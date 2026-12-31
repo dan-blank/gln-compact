@@ -3,7 +3,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Family.Boundary.Twist
 import AnabelianGeometry.ProPReciprocityLaw.Family.Boundary.Valuation
 import AnabelianGeometry.ProPReciprocityLaw.Family.Relations
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Family.Boundary

@@ -2,7 +2,6 @@ import AnabelianGeometry.ReciprocityLaw.GaloisRepresentations.FrobeniusDense
 import AnabelianGeometry.ProPReciprocityLaw.Motives.Defs
 import AnabelianGeometry.ProPReciprocityLaw.Motives.GlobalMembersHomology
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Motives.GlobalMembers

@@ -6,7 +6,6 @@ import Mathlib.RingTheory.PowerSeries.WeierstrassPreparation
 import Mathlib.RingTheory.Localization.FractionRing
 import Functoriality.SmallRank.GaloisRepresentations.LocalLiftingRings.UniversalProperty
 import Reciprocity.RegularWeight.Algebra.CompleteLocalRings.FiniteDomains
-section
 
 noncomputable section
 namespace FramedDeformation
@@ -199,7 +198,6 @@ theorem exists_dom {S A : Type} [CommRing S] [IsDomain S] [IsIntegrallyClosed S]
 
 end GaloisMovePrimes
 end FramedDeformation
-end
 end
 section
 
@@ -653,10 +651,8 @@ end FramedDeformation
 
 end
 end
-section
 
 theorem FramedDeformation.dilate_holds : FramedDeformation.T.Dilate :=
   FramedDeformation.DilatationAssembly.dilate_of FramedDeformation.NoetherNormalizationAtPoint.normPt FramedDeformation.DilatationStatements.finiteLocalCNL_holds FramedDeformation.DilatationStatements.compPt_holds FramedDeformation.DilatationStatements.intSc_holds
     FramedDeformation.AdjoinScaling.adjSc FramedDeformation.LastCoordinatePoint.lastPt
 
-end

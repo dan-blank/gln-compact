@@ -310,9 +310,7 @@ theorem exists_localDatum_of_halfPlaces_decomposition (hB : T.TensorEqProdComple
 
 end Classicality
 end
-section
 
 namespace Classicality
 theorem locEx_holds : T.LocEx := exists_localDatum_of_halfPlaces_decomposition halfPlaces_product_decomposition
 end Classicality
-end

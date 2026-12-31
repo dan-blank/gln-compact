@@ -1,8 +1,6 @@
 import Reciprocity.RegularWeight.AutomorphicForms.BaseChange.SplitFieldEmbeddings
 open scoped NumberField Pointwise Classical
 open NumberField
-set_option linter.unusedVariables false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace NonPolarizableAndCovers
 namespace EmbeddingCountOverPlace

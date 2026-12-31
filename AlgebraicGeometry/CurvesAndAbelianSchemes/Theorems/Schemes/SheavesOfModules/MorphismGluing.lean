@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_existsUnique_hom_app_eq_of_iSup_eq_top
 
-set_option autoImplicit false
 
 open CategoryTheory Opposite AlgebraicGeometry
 
@@ -73,10 +71,8 @@ theorem solution
   rw [hG (B b) b.2 x, hF (B b) b.2 x]
 end S_AlgebraicGeometry_Scheme_Modules_existsUnique_hom_app_eq_of_iSup_eq_top
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory Opposite AlgebraicGeometry
 

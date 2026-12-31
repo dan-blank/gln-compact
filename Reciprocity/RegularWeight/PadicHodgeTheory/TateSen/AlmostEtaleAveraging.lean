@@ -6,7 +6,6 @@ open PadicHodge Matrix Filter
 
 namespace PhiModuleTheory.T
 noncomputable section
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [Fact p.Prime]
 
 namespace AlmostEtaleAveraging
@@ -261,7 +260,6 @@ open PadicHodge Matrix Filter
 
 namespace PhiModuleTheory.T
 noncomputable section
-set_option linter.unusedSectionVars false
 
 open SmallSequenceLimit FixedMatricesTower AlmostEtaleAveraging in
 theorem additive_H1_of_almostEtaleDescent (p : ℕ) [Fact p.Prime] : AlmostEtaleDescent p → AdditiveH1Vanishing p := by
@@ -377,7 +375,6 @@ open PadicHodge Matrix Filter
 
 namespace PhiModuleTheory.T
 noncomputable section
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [Fact p.Prime]
 
 namespace DecompletionInduction
@@ -602,7 +599,6 @@ open PadicHodge Matrix Filter
 
 namespace PhiModuleTheory.T
 noncomputable section
-set_option linter.unusedSectionVars false
 
 namespace DecompletionConstants
 

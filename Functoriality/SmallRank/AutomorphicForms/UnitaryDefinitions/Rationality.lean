@@ -4,7 +4,6 @@ open NumberField Polynomial
 open AdelicSymplecticBasics (Pl)
 open UnitaryLift (cP)
 open CharactersWithLocalConditions UnitaryBaseChange
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula
 def DefiniteFormHeckeRationality : Prop := AllK fun k _ _ => ∀ n (l : AlgebraicWeight₂ (A0 k n)) (D : DefiniteUnitaryForms₂ l) Y, UnitaryLift.Unr k → IsIrreducibleSubrepresentation D.M Y → IsSphericalAtInertPlaces D.q D.M Y →

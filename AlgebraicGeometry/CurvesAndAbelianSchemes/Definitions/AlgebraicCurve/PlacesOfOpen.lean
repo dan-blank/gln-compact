@@ -1,7 +1,6 @@
 import Mathlib.AlgebraicGeometry.FunctionField
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.CurveModel
 
-set_option autoImplicit false
 
 noncomputable section
 

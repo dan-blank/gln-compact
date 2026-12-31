@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.AutomorphicForms.UnitaryGroupDimension.DivisionAlgebraUnits
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open scoped Classical Matrix
 open NumberField
 open AutomorphicComparison (Rp)

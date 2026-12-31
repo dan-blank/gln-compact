@@ -9,7 +9,6 @@ import Mathlib
 import Functoriality.SmallRank.ModuliSpaces.PELModuli.NoetherianSpectrum
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 open NumberField
 noncomputable section
@@ -74,7 +73,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 open NumberField
 noncomputable section
@@ -180,7 +178,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryShimuraModels.ShimuraModelAssembly
 open Polynomial
@@ -286,7 +283,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryShimuraModels.ShimuraModelAssembly
 variable {O : Type} [Ring O] [IsDomain O] [Module.Finite ℤ O] [CharZero O]
@@ -391,7 +387,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 open NumberField
 open scoped TensorProduct
@@ -469,7 +464,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 open NumberField
 open scoped TensorProduct
@@ -529,7 +523,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 open NumberField
 open scoped Matrix

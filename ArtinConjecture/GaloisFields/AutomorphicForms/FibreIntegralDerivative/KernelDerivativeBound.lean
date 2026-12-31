@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.AutomorphicForms.FibreIntegralDerivative.Coo
 import ForMathlib.Compatibility.MemLp
 set_option autoImplicit false
 set_option maxHeartbeats 800000
-set_option linter.unusedSectionVars false
 open NumberField Matrix Complex
 open scoped Classical ContDiff ComplexOrder Nat
 noncomputable section

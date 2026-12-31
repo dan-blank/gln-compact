@@ -8,7 +8,6 @@ import Reciprocity.RegularWeight.AutomorphicForms.UnitaryCusps.StabiliserUnit
 import Functoriality.SmallRank.AutomorphicForms.HermitianDomainU22.BorelElements
 import Reciprocity.RegularWeight.ModuliSpaces.PELModuli.HodgeBundleFrames
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open NumberField Matrix Complex
@@ -51,7 +50,6 @@ end IwahoriModel.UnitaryUniformisation.UniformizationStabilizerGroups
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open NumberField Matrix Complex
@@ -122,7 +120,6 @@ end IwahoriModel.UnitaryUniformisation.UniformizationStabilizerGroups
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open NumberField Matrix CategoryTheory AlgebraicGeometry
@@ -285,7 +282,6 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open NumberField Matrix CategoryTheory AlgebraicGeometry
@@ -379,7 +375,6 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open NumberField Matrix CategoryTheory AlgebraicGeometry

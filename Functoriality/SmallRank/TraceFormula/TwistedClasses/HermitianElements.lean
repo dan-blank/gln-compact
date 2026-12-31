@@ -5,7 +5,6 @@ open NumberField Polynomial Matrix UniqueFactorizationMonoid
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open SimpleTraceFormula UnitaryBaseChange UnitaryBaseChange.UnitaryTorusNorm UnitaryBaseChange.Ct
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceFormula.TwistedConjugacyHermitianForms
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {n : ℕ}

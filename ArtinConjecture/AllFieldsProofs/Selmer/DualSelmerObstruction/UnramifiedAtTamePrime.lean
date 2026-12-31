@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.Selmer.DualSelmerObstruction.DualCocycleLocal
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.TraceZeroAdjointModule.DualCocycleLocal
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.EveryFieldAutomorphy ArtinSoluble ArtinSoluble.L ArtinAllFields.Gal IsLocalRing ArtinSoluble.DiscreteCohomology ArtinSoluble.Dual ArtinAllFieldsProofs.SquareZeroLiftDefects ArtinAllFieldsProofs.TraceZeroAdjointModule

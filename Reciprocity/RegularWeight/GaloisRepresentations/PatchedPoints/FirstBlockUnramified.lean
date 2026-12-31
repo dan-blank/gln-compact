@@ -171,11 +171,9 @@ end IntegralDuality
 
 end
 end
-section
 
 namespace IntegralDuality
 theorem galInOf (hG : ReciprocityAssembly.A.PatchedGaloisPointExistence) (hL : ChangeOfWeight.T.GalLoc) : ChangeOfWeight.T.GalInOf :=
   IntegralDuality.PatchedGaloisInputAssembly.galInOf_aux hG hL IntegralDuality.locCl_of IntegralDuality.hkCl_holds IntegralDuality.detCl_of IntegralDuality.intCl2_of
 end IntegralDuality
 
-end

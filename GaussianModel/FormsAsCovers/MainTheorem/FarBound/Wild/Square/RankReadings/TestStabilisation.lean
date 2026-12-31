@@ -5,7 +5,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.Robustness.SideComparison.SlowerM
 noncomputable section
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 
 namespace FormsAsCovers.Summit.Robustness.Whole.SquareSetting
 

@@ -30,7 +30,6 @@ end
 section
 open scoped Matrix ComplexConjugate
 open Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryShimuraModels.UniformisationSurjectivity
 variable {n : Type} [Fintype n] [DecidableEq n]
@@ -82,7 +81,6 @@ end
 section
 open scoped Matrix ComplexConjugate
 open Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryShimuraModels.UniformisationSurjectivity
 variable {n : Type} [Fintype n] [DecidableEq n]
@@ -241,7 +239,6 @@ end
 section
 open scoped Matrix ComplexConjugate TensorProduct
 open Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryShimuraModels.UniformisationSurjectivity
 variable {N : ℕ} {k B : Type} [Field k] [DivisionRing B] [Algebra k B] [FiniteDimensional k B]
@@ -321,7 +318,6 @@ end
 section
 open scoped Matrix ComplexConjugate TensorProduct
 open Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryShimuraModels.UniformisationSurjectivity
 variable {n : Type} [Fintype n] [DecidableEq n]
@@ -463,7 +459,6 @@ end
 section
 open scoped Matrix ComplexConjugate
 open Matrix Complex
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryShimuraModels.UniformisationSurjectivity
 variable {n : Type} [Fintype n] [DecidableEq n]
@@ -558,7 +553,6 @@ end
 section
 open scoped Matrix ComplexConjugate TensorProduct
 open Matrix Complex
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryShimuraModels.UniformisationSurjectivity
 theorem trace_mulLeft_matrix {N : ℕ} (A : Matrix (Fin N) (Fin N) ℂ) :
@@ -628,7 +622,6 @@ end
 section
 open scoped Matrix ComplexConjugate TensorProduct
 open Matrix Complex
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryShimuraModels.UniformisationSurjectivity
 structure Sys (k B : Type) [Field k] [CharZero k] [DivisionRing B] [StarRing B] [Algebra k B] (N : ℕ) where
@@ -697,7 +690,6 @@ end
 section
 open scoped Matrix ComplexConjugate TensorProduct
 open Matrix Complex
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryShimuraModels.UniformisationSurjectivity
 variable {k B : Type} [Field k] [CharZero k] [DivisionRing B] [StarRing B] [Algebra k B] [FiniteDimensional k B]
@@ -803,7 +795,6 @@ end
 section
 open scoped Matrix ComplexConjugate TensorProduct
 open Matrix Complex
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryShimuraModels.UniformisationSurjectivity
 variable {k B : Type} [Field k] [CharZero k] [DivisionRing B] [StarRing B] [Algebra k B] [FiniteDimensional k B]
@@ -871,7 +862,6 @@ end
 section
 open scoped Matrix ComplexConjugate TensorProduct
 open Matrix Complex
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryShimuraModels.UniformisationSurjectivity
 variable {k B : Type} [Field k] [CharZero k] [DivisionRing B] [StarRing B] [Algebra k B] [FiniteDimensional k B]
@@ -919,7 +909,6 @@ end
 section
 open scoped Matrix ComplexConjugate TensorProduct
 open Matrix Complex
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryShimuraModels.UniformisationSurjectivity
 variable {k B : Type} [Field k] [CharZero k] [DivisionRing B] [StarRing B] [Algebra k B] [FiniteDimensional k B]

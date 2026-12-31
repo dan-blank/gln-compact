@@ -2,7 +2,6 @@ import AnabelianGeometry.TeichmullerForms.Siegel.Galois.Existence
 import AnabelianGeometry.TeichmullerForms.Siegel.Galois.Automorphisms
 import AnabelianGeometry.TeichmullerForms.Siegel.Uniqueness
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Siegel.Galois

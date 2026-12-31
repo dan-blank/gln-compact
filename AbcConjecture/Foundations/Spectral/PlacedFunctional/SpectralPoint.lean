@@ -9,7 +9,6 @@ open Finset
 
 namespace AbcFoundations.Point
 
-set_option linter.unusedSectionVars false
 
 variable {P V : Type} {X Y : V → Type} [Fintype V] [DecidableEq V] [∀ v, Fintype (X v)] [∀ v, Fintype (Y v)]
   [Fintype P] [DecidableEq P] [Inhabited P] {φ : SpectralPoints.BundledTensor ℚ P → ℝ}

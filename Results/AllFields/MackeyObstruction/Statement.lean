@@ -3,7 +3,6 @@ import Results.AllFields.NonUnitaryPairs.Statement
 import Results.AllFields.Covers.Statement
 import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
 
-set_option autoImplicit false
 
 open NumberField Matrix groupCohomology
 open scoped Classical Pointwise

@@ -130,7 +130,6 @@ theorem coords_sub_of_chord {lam x₀ y₀ x₁ y₁ xq yq : F} (hx : x₁ ≠ x
 
 end U8B
 
-section U8C
 theorem norm_pt_sub_one_le₂ {r : ℕ} {S K : Type} [NormedCommRing S] [NormedCommRing K] (L : Lr r S K) (j : Fin (r + 1)) (z : S) :
     ‖L.pt j z - 1‖ ≤ ‖z‖ := by
   set g : LaurentCoefficientFamily r S := Pi.single j (Pi.single (-1) z) with hg
@@ -149,9 +148,7 @@ theorem norm_pt_sub_one_le₂ {r : ℕ} {S K : Type} [NormedCommRing S] [NormedC
 
 theorem class_one_eq_zero {K : Type} [NormedCommRing K] (C : Ce K) : C.cl 1 = 0 := by
   simp [Ce.cl]
-end U8C
 
-section U8D
 theorem chordFunctionClassFormula_of_factorisation (hG : G1) (h1 : ChordFunctionFactorisation) : ChordFunctionClassFormula := by
   intro l f _ k ρ R Ω κ _ _ _ P b a ε E xs x y hxs1 hxs2 hxs3 hco hxA hyA hEq
   obtain ⟨-, hSs, -, -, ⟨c, hcj, hcr⟩, hW, hGa⟩ := E.ok
@@ -280,6 +277,5 @@ theorem chordFunctionClassFormula_of_factorisation (hG : G1) (h1 : ChordFunction
     · rw [γneg _ hclG1, ← htdef, htd, ← hdd, neg_sub]
     · rw [hcl, neg_add_cancel]
       exact zero_mem _
-end U8D
 
 end PadicSections.G.LocalCurveModels

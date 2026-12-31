@@ -15,8 +15,6 @@ import Functoriality.SmallRank.ModuliSpaces.PeriodMap.Normalisation
 import Functoriality.SmallRank.ModuliSpaces.PeriodMap.ExponentialMap
 import Functoriality.SmallRank.AbelianVarieties.ComplexUniformization.PeriodExistence
 import Functoriality.SmallRank.AbelianVarieties.ComplexUniformization.ContinuousFamiliesWeilPairing
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 section
@@ -199,9 +197,6 @@ end
 end
 end HilbertGaloisRepresentation
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 section
@@ -419,9 +414,6 @@ end
 end
 end HilbertGaloisRepresentation
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 section
@@ -668,9 +660,6 @@ end
 end
 end HilbertGaloisRepresentation
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 section
@@ -816,9 +805,6 @@ end
 end
 end HilbertGaloisRepresentation
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 section
@@ -1035,9 +1021,6 @@ end
 end
 end HilbertGaloisRepresentation
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 section
@@ -1282,9 +1265,6 @@ end
 end
 end HilbertGaloisRepresentation
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 section
@@ -1562,9 +1542,6 @@ end
 end
 end HilbertGaloisRepresentation
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 section
@@ -1824,9 +1801,6 @@ end
 end
 end HilbertGaloisRepresentation
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 section
@@ -1935,12 +1909,8 @@ end
 end
 end HilbertGaloisRepresentation
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
-section
 namespace TwistedShimuraGeometry
 open _root_.UnitaryShimuraModels
 export _root_.UnitaryShimuraModels (ModuliObjectBaseChange UniformisationInFamilies)
@@ -1952,7 +1922,5 @@ theorem period_exists_of_uniformisation (per : UniformisationInFamilies) (unifor
     weilPairing_continuity, chart_localisation_holds, shrink_holds, vector_normalisation, matrix_det_normalisation, projective_free_after_localisation, per, uniformisationExists₄, unsurj, uniff, ent, lv, rc, ob⟩
 end TwistedShimuraGeometry
 
-end
 end HilbertGaloisRepresentation
-end
 end

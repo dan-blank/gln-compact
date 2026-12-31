@@ -6,7 +6,6 @@ import Functoriality.Statements.AutomorphicForms.InducedModules.Slices
 section
 open NumberField Matrix
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicRepComparison.V.Cv
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk
@@ -62,7 +61,6 @@ end
 section
 open NumberField Matrix
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicRepComparison.V.Cv
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk

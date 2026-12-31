@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.Adeles.AdelicGroups.StrongApproximation
 import Functoriality.SmallRank.Adeles.AdelicGroups.ProductMeasures
 open MeasureTheory Filter Topology SymplecticTransfer
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicRepresentationsGL
 variable {H H' : Type} [Group H] [TopologicalSpace H] [IsTopologicalGroup H] [MeasurableSpace H] [BorelSpace H]

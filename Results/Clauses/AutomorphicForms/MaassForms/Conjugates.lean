@@ -3,7 +3,6 @@ import Results.Clauses.AutomorphicForms.MaassForms.Inflation
 import AutomorphicForms.GeneralLinear.NumberFields.Statements.Complements.Statement
 import Reciprocity.AllWeights.AutomorphicForms.GaloisConjugates.Main
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Topology Polynomial Matrix

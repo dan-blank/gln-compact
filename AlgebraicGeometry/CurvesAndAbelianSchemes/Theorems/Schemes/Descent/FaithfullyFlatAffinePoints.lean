@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_existsUnique_specMap_comp_eq_of_faithfullyFlat
 
-set_option autoImplicit false
 
 universe u
 
@@ -39,10 +37,8 @@ theorem solution
   refine ⟨EffectiveEpi.desc _ φ' hco, EffectiveEpi.fac _ φ' hco, fun φ hφ => EffectiveEpi.uniq _ φ' hco φ hφ⟩
 end S_AlgebraicGeometry_existsUnique_specMap_comp_eq_of_faithfullyFlat
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

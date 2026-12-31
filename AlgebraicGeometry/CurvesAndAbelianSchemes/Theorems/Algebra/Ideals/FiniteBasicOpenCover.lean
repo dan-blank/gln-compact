@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_Ideal_exists_finset_span_eq_top_of_forall_prime_exists_not_mem
 
-set_option autoImplicit false
 
 theorem solution
     {S : Type} [CommRing S] (P : S → Prop)
@@ -31,13 +29,9 @@ theorem solution
     · intro hx; exact ⟨e.symm ⟨x, hx⟩, by simp⟩
 end S_Ideal_exists_finset_span_eq_top_of_forall_prime_exists_not_mem
 end FermatProofs
-end
-section
 
-set_option autoImplicit false
 
 theorem Ideal.exists_finset_span_eq_top_of_forall_prime_exists_not_mem
     {S : Type} [CommRing S] (P : S → Prop)
     (h : ∀ 𝔭 : PrimeSpectrum S, ∃ g : S, g ∉ 𝔭.asIdeal ∧ P g) :
     ∃ (k : ℕ) (g : Fin k → S), Ideal.span (Set.range g) = ⊤ ∧ ∀ i, P (g i) := by p2m_exact_reverting @_root_.FermatProofs.S_Ideal_exists_finset_span_eq_top_of_forall_prime_exists_not_mem.solution
-end

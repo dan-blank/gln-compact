@@ -1,10 +1,8 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.PartialAction
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.AlgebraicGroupStructure.JacobianIdentityComponentGeometricallyConnected
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Smooth.Reduced
-section
 namespace FermatProofs.S_GoodReductionJacobian_PartialAction_unitActs_and_assoc_of_compatible_of_maximal
 
-set_option autoImplicit false
 
 universe u
 
@@ -1014,7 +1012,6 @@ theorem defined_iteratedDom_product_of_maximal {V : G.Opens} (ι : (V : Scheme.{
 
 end Definedness
 
-section Assembly
 
 theorem unitActs_and_assoc (k : Type u) [Field k] [IsAlgClosed k] {G : Scheme.{u}}
     (f : G ⟶ Spec (CommRingCat.of k)) [IsSeparated f] [QuasiCompact f] [ConnectedSpace G]
@@ -1036,7 +1033,6 @@ theorem unitActs_and_assoc (k : Type u) [Field k] [IsAlgClosed k] {G : Scheme.{u
       (schemeHomOverComp (𝟙 (O a)) (Category.id_comp _) (zO a)) := by rwa [h1, h2]
   rw [← act_congr a h1 h2 hdef hA, act_comp_μO L a ι hι hc (𝟙 (O a)) (Category.id_comp _) hdef, h3]
 
-end Assembly
 
 end MaximalActionAssociative
 p2m_reactivate "FermatProofs.S_GoodReductionJacobian_PartialAction_unitActs_and_assoc_of_compatible_of_maximal.GoodReductionJacobian.PartialAction.MaximalActionAssociative"
@@ -1065,11 +1061,9 @@ theorem solution
   GoodReductionJacobian.PartialAction.MaximalActionAssociative.unitActs_and_assoc k f L p V ι hι a hc hm
 end S_GoodReductionJacobian_PartialAction_unitActs_and_assoc_of_compatible_of_maximal
 end FermatProofs
-end
 section
 attribute [-simp] GoodReductionJacobian.RelativeGroupLaw.baseChangePointToBase_ofBase GoodReductionJacobian.RelativeGroupLaw.baseChangePointToBase_coe GoodReductionJacobian.RelativeGroupLaw.baseChangePointOfBase_coe GoodReductionJacobian.RelativeGroupLaw.baseChange_inv GoodReductionJacobian.RelativeGroupLaw.baseChangePointOfBase_toBase GoodReductionJacobian.RelativeGroupLaw.baseChange_mul GoodReductionJacobian.RelativeGroupLaw.baseChange_one GoodReductionJacobian.RelativeGroupLaw.nsmul_zero GoodReductionJacobian.RelativeGroupLaw.mem_torsionSubset GoodReductionJacobian.RelativeGroupLaw.nsmul_succ NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_snd NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_fst NeronSpecialFibreInfra.neronEndRestrictEquiv_apply NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_fst_assoc NeronSpecialFibreInfra.specClosedFibreInclusion_eq NeronSpecialFibreInfra.homOverId_coe NeronSpecialFibreInfra.homOverComp_coe NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_snd_assoc GoodReductionJacobian.RelativeGroupLaw.fibre_inv GoodReductionJacobian.RelativeGroupLaw.fibrePointToBase_coe GoodReductionJacobian.RelativeGroupLaw.fibrePointOfBase_toBase GoodReductionJacobian.RelativeGroupLaw.fibre_mul GoodReductionJacobian.RelativeGroupLaw.fibrePointToBase_ofBase GoodReductionJacobian.RelativeGroupLaw.fibre_one GoodReductionJacobian.RelativeGroupLaw.fibrePointOfBase_coe
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 

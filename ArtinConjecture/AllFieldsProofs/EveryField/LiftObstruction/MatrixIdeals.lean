@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFields.EveryField.Automorphy.RealTowers
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFields.EF.EveryFieldAutomorphy.GaloisApproximation.LiftObstruction
 open ArtinAllFields.EF.EveryFieldAutomorphy

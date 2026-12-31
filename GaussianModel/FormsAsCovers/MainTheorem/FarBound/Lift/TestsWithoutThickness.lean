@@ -4,7 +4,6 @@ import GaussianModel.FormsAsCovers.PresentedModules.ThickAlongDivisor.ThickPart
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 namespace FormsAsCovers.Summit.Far.Lift
 open CategoryTheory Limits RamanujanBound RamanujanBound.Axes RamanujanBound.Axes.Large FormsAsCovers.Language Language.True Transport Filter Topology Scales
 open FormsAsCovers.Shear (tw sec)

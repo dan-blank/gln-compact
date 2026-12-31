@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EisensteinDivisor.Ladder.IndependentLetters
 import ArtinConjecture.AllFields.EisensteinDivisor.Ladder.InvariantForms
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.EisensteinLadder.Low
 variable {n : ℕ} {R S Γ ι J J' : Type} [CommRing R] [CommRing S] [Monoid Γ] [Fintype ι] [DecidableEq ι]
   [Fintype J] [Fintype J']

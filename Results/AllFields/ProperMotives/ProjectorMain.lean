@@ -3,7 +3,6 @@ import Results.AllFields.ProperMotives.ProjectorTransport
 import Results.Clauses.Motives.Projectors.Main
 import Results.Clauses.NumberFields.HasseWeilTransport.Main
 
-set_option autoImplicit false
 
 open NumberField IsDedekindDomain AlgebraicGeometry CategoryTheory Filter ReciprocityAllWeights.EtaleCohomologyOfVarieties
 

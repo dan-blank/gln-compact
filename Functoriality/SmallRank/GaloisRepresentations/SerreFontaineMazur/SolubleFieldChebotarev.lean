@@ -9,7 +9,6 @@ open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing I
 open EllipticTateModule (IsOpenKernelHom ez um IsEllipticCurveOver GoodAt TorIso Cen E₁ SplC IsComplexConjugation₄ tf)
 open EllipticTateModule.TeichmullerQuadraticTwisting (nat_smul_mem off_smul)
 open TotallyRealModularity.PotentialModularityFields₂
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TotallyRealModularity.SolubleFieldChebotarev
 variable {l : ℕ} [Fact l.Prime]

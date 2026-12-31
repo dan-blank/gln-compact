@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFields.EveryField.MainConjecture.Interpolation.LimitOfMeasures
 import ArtinConjecture.AllFields.EveryField.Operators.RankOneMainConjecture.ExplicitUnit.Defs
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinAllFields.EF.MC.ExplicitLocalUnit
 open scoped Classical Matrix PowerSeries

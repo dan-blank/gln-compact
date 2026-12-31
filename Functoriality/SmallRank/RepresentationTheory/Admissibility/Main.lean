@@ -2,7 +2,6 @@ import Functoriality.SmallRank.RepresentationTheory.Admissibility.PolynomialIden
 import Functoriality.SmallRank.RealGroups.Symplectic.KostantConvexity
 import Functoriality.SmallRank.Assembly.AutomorphicComparison.LocalStatement
 open Set Filter Topology Function MeasureTheory Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalHarmonicAnalysis
 open SymplecticTransfer WhittakerFunctionals AdelicSymplecticBasics HarishChandraAdmissibility

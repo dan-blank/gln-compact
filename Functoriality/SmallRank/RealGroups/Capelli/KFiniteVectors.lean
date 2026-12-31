@@ -5,7 +5,6 @@ import Functoriality.SmallRank.RealGroups.Capelli.Transport
 import Functoriality.SmallRank.AutomorphicForms.ArthurClozel.InfinitesimalCharacters
 section
 open NumberField Matrix Complex
-set_option linter.unusedVariables false
 noncomputable section
 namespace RamanujanSelberg.CapelliAlongHomomorphism
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk
@@ -127,7 +126,6 @@ end
 section
 open NumberField Matrix Complex
 open scoped ContDiff
-set_option linter.unusedVariables false
 noncomputable section
 namespace RamanujanSelberg.CapelliAlongHomomorphism
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk
@@ -223,10 +221,8 @@ theorem kFiniteVectorInfChar_holds : KFiniteVectorInfChar₂ := by
 end RamanujanSelberg.CapelliAlongHomomorphism
 end
 end
-section
 namespace RamanujanSelberg
 theorem stdS : KFiniteSpannedByStandardModules := CapelliAlongHomomorphism.stdS
 theorem jAll : ArchimedeanEmbeddingConditions := CapelliAlongHomomorphism.jAll
 theorem kFiniteVectorInfChar : KFiniteVectorInfChar₂ := CapelliAlongHomomorphism.kFiniteVectorInfChar_holds
 end RamanujanSelberg
-end

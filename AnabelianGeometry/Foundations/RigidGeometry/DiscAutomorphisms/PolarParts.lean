@@ -3,7 +3,6 @@ import AnabelianGeometry.Foundations.RigidGeometry.DiscAutomorphisms.PolePreserv
 import AnabelianGeometry.Foundations.RigidGeometry.DiscAutomorphisms.Statement
 noncomputable section
 open Classical Filter Topology
-set_option linter.unusedSectionVars false
 namespace PadicSections.G.LocalCurveModels
 open PadicSections.B PadicSections.G.SectionDatumSenTheory
 open ArtinSchreierPicard (Val IsPrincipalDivisorOf Ac OnK PicardTorsionBasis)

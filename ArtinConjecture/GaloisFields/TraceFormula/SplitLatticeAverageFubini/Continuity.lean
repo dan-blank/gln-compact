@@ -7,7 +7,6 @@ open NumberField MeasureTheory Matrix Filter Topology
 open scoped Classical ComplexConjugate ENNReal
 noncomputable section
 namespace ArtinGaloisProofs.SplitLatticeFubini
-set_option linter.unusedSectionVars false
 open ArtinGalois.EllipticWhittakerLocal LocalCorrespondence LocalCorrespondence.LF ArtinGalois.EllipticWhittakerLocal.QS
 
 theorem inv_cont {T : Type} [TopologicalSpace T] {x : LocalCorrespondence.LF} {n : ℕ} {A : T → Matrix (Fin n) (Fin n) x.K}

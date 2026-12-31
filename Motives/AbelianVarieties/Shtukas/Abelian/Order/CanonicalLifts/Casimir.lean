@@ -2,7 +2,6 @@ import Motives.AbelianVarieties.Shtukas.Abelian.Order.CanonicalLifts.HilbertSchm
 import Motives.AbelianVarieties.Shtukas.Abelian.Order.Frames.LatticeGeneration
 
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ShtukaTheory.Abelian.Order.Lifts
 open Matrix Polynomial WeilPolynomialFrames
 

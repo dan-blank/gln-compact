@@ -1,6 +1,5 @@
 import AnabelianGeometry.TeichmullerForms.LGroup.PointPushing.Handle
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Forms.HyperbolicCurveLGroup.Heisenberg
 open SurfaceGroup Push

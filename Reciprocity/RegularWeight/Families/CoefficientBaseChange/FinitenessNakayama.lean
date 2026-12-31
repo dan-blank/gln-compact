@@ -8,7 +8,6 @@ section
 open ChangeOfWeight Classicality
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers
 namespace FiniteUpToPowersNakayama
@@ -158,7 +157,6 @@ section
 open ChangeOfWeight Classicality Filter Matrix
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers
 namespace MatrixPresentationFibre

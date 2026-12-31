@@ -10,7 +10,6 @@ import Functoriality.SmallRank.EllipticCurves.TotallyRealModularity.TwistAndSpli
 import Functoriality.SmallRank.GaloisRepresentations.DworkMonodromy.DecompositionAndGeometricGroups
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Valuations.ValuationExtensions.ResidueFieldAlgebraicallyClosed
 section
-set_option linter.unusedSectionVars false
 open Finset
 open scoped Classical
 noncomputable section
@@ -159,7 +158,6 @@ end TotallyRealModularity.D.k
 end
 end
 section
-set_option linter.unusedSectionVars false
 open Finset
 open scoped Classical
 noncomputable section

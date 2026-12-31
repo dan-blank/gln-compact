@@ -3,7 +3,6 @@ import ArtinConjecture.GaloisFields.HeckeAlgebras.BaseChangeMap.IwasawaMapLimit
 import ArtinConjecture.GaloisFields.Families.EisensteinPoints.OccurringValuesIntegral
 set_option autoImplicit false
 set_option maxHeartbeats 400000
-set_option linter.unusedSectionVars false
 open NumberField IsDedekindDomain Filter
 open scoped Classical
 noncomputable section

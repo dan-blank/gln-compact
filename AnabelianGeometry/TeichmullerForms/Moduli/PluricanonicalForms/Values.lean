@@ -4,7 +4,6 @@ import AnabelianGeometry.TeichmullerForms.Moduli.Points
 import AnabelianGeometry.TeichmullerForms.Moduli.PluricanonicalForms.Frames
 import AnabelianGeometry.TeichmullerForms.Moduli.PluricanonicalForms.RegularFunctions
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Moduli.Rules

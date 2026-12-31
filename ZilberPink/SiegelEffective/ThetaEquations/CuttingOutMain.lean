@@ -4,7 +4,6 @@ import ZilberPink.SiegelEffective.EffectiveHeightBound.Part03
 import ZilberPink.Siegel.AuxiliaryFunction.Main
 import ZilberPink.Siegel.HeightBound.GenericPoint.ScalePreliminaries
 
-set_option autoImplicit false
 namespace SiegelEffective.Q
 open SiegelZilberPink
 

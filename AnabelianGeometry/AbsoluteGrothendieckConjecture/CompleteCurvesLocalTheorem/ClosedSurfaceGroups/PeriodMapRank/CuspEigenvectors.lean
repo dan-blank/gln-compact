@@ -9,7 +9,6 @@ open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFie
 noncomputable section
 variable {p : ℕ} [Fact p.Prime]
 
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in
@@ -51,7 +50,6 @@ theorem r1_res_eig (hO : RestrictionToSigmaRingHom p) (hS : TorsionTranslationRi
   rw [Matrix.mulVec, dotProduct]
   exact Finset.sum_congr rfl fun l _ => (translateRes_mul io β hS hζ (hT i l) (hm l)).symm
 
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 theorem r1_cusp (hEx : MarkedGroupDataExist₂ p) (hE : r1_Eig_Cut p) {X : Ctx p} {M M' : Mod X} (z : Pt M)
     (π : M'.B →ₗ[ℤ_[p]] M.B) (hle : M'.V ≤ M.V) (hπ : ∀ w ∈ M'.V, M.ab w = π (M'.ab w)) (ψ : AddChar M'.B ℂ_[p])

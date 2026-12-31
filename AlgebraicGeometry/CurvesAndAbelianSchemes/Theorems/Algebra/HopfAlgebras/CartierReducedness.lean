@@ -7,10 +7,8 @@ import Mathlib.RingTheory.HopfAlgebra.TensorProduct
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 import Mathlib.RingTheory.FiniteStability
 import Mathlib.RingTheory.Flat.Basic
-section
 namespace FermatProofs.S_HopfAlgebra_mul_not_mem_ker_counitAlgHom_pow_succ_of_lift_basis_charZero
 
-set_option autoImplicit false
 set_option maxHeartbeats 6400000
 
 noncomputable section
@@ -641,8 +639,6 @@ theorem solution
 end
 end S_HopfAlgebra_mul_not_mem_ker_counitAlgHom_pow_succ_of_lift_basis_charZero
 end FermatProofs
-end
-section
 
 theorem HopfAlgebra.mul_not_mem_ker_counitAlgHom_pow_succ_of_lift_basis_charZero
     (K : Type*) [Field K] [CharZero K]
@@ -659,8 +655,6 @@ theorem HopfAlgebra.mul_not_mem_ker_counitAlgHom_pow_succ_of_lift_basis_charZero
     (hyn : y ∈ (RingHom.ker (Bialgebra.counitAlgHom K A).toRingHom) ^ n)
     (hyn' : y ∉ (RingHom.ker (Bialgebra.counitAlgHom K A).toRingHom) ^ (n + 1)) :
     x * y ∉ (RingHom.ker (Bialgebra.counitAlgHom K A).toRingHom) ^ (m + n + 1) := by p2m_exact_reverting @_root_.FermatProofs.S_HopfAlgebra_mul_not_mem_ker_counitAlgHom_pow_succ_of_lift_basis_charZero.solution
-end
-section
 namespace FermatProofs.S_HopfAlgebra_exists_fin_lift_basis_ker_counitAlgHom_sq_of_finiteType
 
 open Bialgebra Coalgebra
@@ -758,8 +752,6 @@ theorem solution
 end
 end S_HopfAlgebra_exists_fin_lift_basis_ker_counitAlgHom_sq_of_finiteType
 end FermatProofs
-end
-section
 
 theorem HopfAlgebra.exists_fin_lift_basis_ker_counitAlgHom_sq_of_finiteType
     (K : Type*) [Field K]
@@ -770,8 +762,6 @@ theorem HopfAlgebra.exists_fin_lift_basis_ker_counitAlgHom_sq_of_finiteType
         (fun i ↦ Ideal.Quotient.mk ((RingHom.ker (Bialgebra.counitAlgHom K A).toRingHom) ^ 2) (ξ i)) ∧
       (∀ a ∈ RingHom.ker (Bialgebra.counitAlgHom K A).toRingHom,
         ∃ c : Fin n → K, a - ∑ i, c i • ξ i ∈ (RingHom.ker (Bialgebra.counitAlgHom K A).toRingHom) ^ 2) := by p2m_exact_reverting @_root_.FermatProofs.S_HopfAlgebra_exists_fin_lift_basis_ker_counitAlgHom_sq_of_finiteType.solution
-end
-section
 namespace FermatProofs.S_HopfAlgebra_isDomain_localization_atPrime_ker_counitAlgHom_of_finiteType_of_charZero
 
 open Bialgebra
@@ -881,8 +871,6 @@ theorem solution
 end
 end S_HopfAlgebra_isDomain_localization_atPrime_ker_counitAlgHom_of_finiteType_of_charZero
 end FermatProofs
-end
-section
 
 theorem HopfAlgebra.isDomain_localization_atPrime_ker_counitAlgHom_of_finiteType_of_charZero
     (K : Type*) [Field K] [CharZero K]
@@ -890,8 +878,6 @@ theorem HopfAlgebra.isDomain_localization_atPrime_ker_counitAlgHom_of_finiteType
     haveI : (RingHom.ker (Bialgebra.counitAlgHom K A).toRingHom).IsPrime :=
       RingHom.ker_isPrime (Bialgebra.counitAlgHom K A).toRingHom
     IsDomain (Localization.AtPrime (RingHom.ker (Bialgebra.counitAlgHom K A).toRingHom)) := by p2m_exact_reverting @_root_.FermatProofs.S_HopfAlgebra_isDomain_localization_atPrime_ker_counitAlgHom_of_finiteType_of_charZero.solution
-end
-section
 namespace FermatProofs.S_HopfAlgebra_exists_algEquiv_comap_ker_counitAlgHom_eq_ker_algHom
 
 p2m_open "Bialgebra Coalgebra TensorProduct Bialgebra.TensorProduct Coalgebra.TensorProduct"
@@ -1073,8 +1059,6 @@ theorem solution
   exact HopfRightTranslate.comap_ker_counitAlgHom_rightTranslate χ
 end S_HopfAlgebra_exists_algEquiv_comap_ker_counitAlgHom_eq_ker_algHom
 end FermatProofs
-end
-section
 
 theorem HopfAlgebra.exists_algEquiv_comap_ker_counitAlgHom_eq_ker_algHom
     (K : Type*) [Field K]
@@ -1082,8 +1066,6 @@ theorem HopfAlgebra.exists_algEquiv_comap_ker_counitAlgHom_eq_ker_algHom
     ∃ e : A ≃ₐ[K] A,
       (RingHom.ker (Bialgebra.counitAlgHom K A).toRingHom).comap e.toRingEquiv.toRingHom
         = RingHom.ker χ.toRingHom := by p2m_exact_reverting @_root_.FermatProofs.S_HopfAlgebra_exists_algEquiv_comap_ker_counitAlgHom_eq_ker_algHom.solution
-end
-section
 namespace FermatProofs.S_HopfAlgebra_isDomain_localization_atPrime_ker_algHom_of_finiteType_of_charZero
 
 open Bialgebra
@@ -1127,8 +1109,6 @@ theorem solution
   exact E.injective.isDomain _
 end S_HopfAlgebra_isDomain_localization_atPrime_ker_algHom_of_finiteType_of_charZero
 end FermatProofs
-end
-section
 
 theorem HopfAlgebra.isDomain_localization_atPrime_ker_algHom_of_finiteType_of_charZero
     (K : Type*) [Field K] [CharZero K]
@@ -1136,8 +1116,6 @@ theorem HopfAlgebra.isDomain_localization_atPrime_ker_algHom_of_finiteType_of_ch
     (χ : A →ₐ[K] K) :
     haveI : (RingHom.ker χ.toRingHom).IsPrime := RingHom.ker_isPrime χ.toRingHom
     IsDomain (Localization.AtPrime (RingHom.ker χ.toRingHom)) := by p2m_exact_reverting @_root_.FermatProofs.S_HopfAlgebra_isDomain_localization_atPrime_ker_algHom_of_finiteType_of_charZero.solution
-end
-section
 namespace FermatProofs.S_HopfAlgebra_isReduced_of_finiteType_of_isAlgClosed_of_charZero
 
 set_option maxHeartbeats 6400000
@@ -1179,15 +1157,11 @@ theorem solution
 end
 end S_HopfAlgebra_isReduced_of_finiteType_of_isAlgClosed_of_charZero
 end FermatProofs
-end
-section
 
 theorem HopfAlgebra.isReduced_of_finiteType_of_isAlgClosed_of_charZero
     (K : Type*) [Field K] [CharZero K] [IsAlgClosed K]
     (A : Type*) [CommRing A] [HopfAlgebra K A] [Algebra.FiniteType K A] :
     IsReduced A := by p2m_exact_reverting @_root_.FermatProofs.S_HopfAlgebra_isReduced_of_finiteType_of_isAlgClosed_of_charZero.solution
-end
-section
 namespace FermatProofs.S_HopfAlgebra_isReduced_of_finiteType_of_charZero
 
 set_option maxHeartbeats 3200000
@@ -1210,11 +1184,8 @@ theorem solution
     (Algebra.TensorProduct.includeRight : A →ₐ[K] Ω ⊗[K] A).toRingHom hinj
 end S_HopfAlgebra_isReduced_of_finiteType_of_charZero
 end FermatProofs
-end
-section
 
 theorem HopfAlgebra.isReduced_of_finiteType_of_charZero
     (K : Type*) [Field K] [CharZero K]
     (A : Type*) [CommRing A] [HopfAlgebra K A] [Algebra.FiniteType K A] :
     IsReduced A := by p2m_exact_reverting @_root_.FermatProofs.S_HopfAlgebra_isReduced_of_finiteType_of_charZero.solution
-end

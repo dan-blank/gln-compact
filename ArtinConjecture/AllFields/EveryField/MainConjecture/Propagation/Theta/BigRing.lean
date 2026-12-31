@@ -5,7 +5,6 @@ import ArtinConjecture.AllFields.EveryField.Operators.Boundary.CoefficientsOrder
 import ArtinConjecture.AllFields.EveryField.Operators.Boundary.CentralCharacter
 import ArtinConjecture.AllFields.EveryField.Operators.Pole
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped Classical
 namespace ArtinAllFields.EF.MC.MainConjecturePropagation.ThetaPropagation
 open ArtinSoluble hiding eps

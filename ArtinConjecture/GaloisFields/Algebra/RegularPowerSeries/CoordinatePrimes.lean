@@ -1,8 +1,6 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.CommutativeRings.PowerSeriesNoetherian
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 open MvPowerSeries IsLocalRing
 namespace ArtinGaloisProofs.F8A_setup

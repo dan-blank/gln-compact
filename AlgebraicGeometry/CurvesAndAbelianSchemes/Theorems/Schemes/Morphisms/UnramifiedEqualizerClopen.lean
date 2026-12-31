@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_isClopen_preimage_diagonal_of_formallyUnramified_of_isSeparated
 
-set_option autoImplicit false
 
 universe u
 
@@ -50,10 +48,8 @@ theorem solution
       rw [← Scheme.Hom.comp_apply, ← hfac, Scheme.Hom.comp_apply]
 end S_AlgebraicGeometry_isClopen_preimage_diagonal_of_formallyUnramified_of_isSeparated
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

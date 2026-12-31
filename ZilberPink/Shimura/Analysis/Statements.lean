@@ -3,7 +3,6 @@ import ZilberPink.Siegel.PointCounting.Statement
 import ZilberPink.Shimura.LieTheory.Statements
 import ZilberPink.Siegel.ModularFormStatements
 import ZilberPink.Siegel.AxSchanuel.Defs
-set_option autoImplicit false
 noncomputable section
 namespace ShimuraZilberPink.Analysis₂
 open Matrix Complex Filter Topology Metric

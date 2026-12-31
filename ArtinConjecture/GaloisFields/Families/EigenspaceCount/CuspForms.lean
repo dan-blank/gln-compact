@@ -5,7 +5,6 @@ import ArtinConjecture.GaloisFields.HeckeAlgebras.SatakeData.WeakTransfers
 import ArtinConjecture.GaloisFields.AutomorphicForms.LocalComponents.Existence02
 import ArtinConjecture.GaloisFields.Families.SolubleDescent.FormPredicates
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open NumberField IsDedekindDomain Filter
 open scoped Classical
 noncomputable section

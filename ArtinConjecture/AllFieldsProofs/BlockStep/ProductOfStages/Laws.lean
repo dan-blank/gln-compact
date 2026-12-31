@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EveryField.BlockStep.LawsDefs
 import ArtinConjecture.AllFields.PatchedComplexes.Patching.FrameProduct
 
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.StageProductLaws
 open CategoryTheory ArtinAllFields.CyclicPatchedModules ArtinAllFields.Pat.FrameProduct ArtinAllFields.EF.BlockStep₂

@@ -3,7 +3,6 @@ import ArtinConjecture.GaloisFields.Statements.Orbits.IntegralSupport
 import Functoriality.SmallRank.AutomorphicForms.PoincareSeries.GaussIntegral
 set_option autoImplicit false
 set_option maxHeartbeats 800000
-set_option linter.unusedSectionVars false
 open NumberField MeasureTheory Matrix IsDedekindDomain
 open scoped Classical
 noncomputable section

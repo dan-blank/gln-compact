@@ -15,7 +15,6 @@ open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing P
 open IwahoriModel (Rank)
 open FramedDeformation.GlobalPatchedRing ChangeOfWeight.PatchingLocalRings ChangeOfWeight.WeightChangeSteps
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace ReciprocityAssembly.ClassicalWeightFiniteness
 variable [Rank] {l : ℕ} [Fact l.Prime] {E : Cf l} {L : Fld} [NumberField L] [IsCMField L] {q : ℕ}
@@ -45,7 +44,6 @@ open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing P
 open IwahoriModel (Rank)
 open FramedDeformation.GlobalPatchedRing ChangeOfWeight.PatchingLocalRings ChangeOfWeight.WeightChangeSteps ChangeOfWeight.WeightChangeData
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace ReciprocityAssembly
 
@@ -67,7 +65,6 @@ open IwahoriModel (Rank)
 open FramedDeformation (TaylorWilesPrimes GlobalLiftingData OPt BlockMatrix₃ spanAlgebraMapPow TanLe)
 open FramedDeformation.GlobalPatchedRing FramedDeformation.PatchedFullnessStatements ChangeOfWeight.PatchingLocalRings ChangeOfWeight.WeightChangeSteps ChangeOfWeight.WeightDescent₂
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace ReciprocityAssembly.BlockCharpolyRoots
 theorem pt_apply {l : ℕ} [Fact l.Prime] {E : Cf l} {A : CompleteNoetherianLocalAlgebra E} (ψ : OPt A) (a : A.R) : (OPt.pt ψ : A.R →+* Ql l) a = ((ψ a : OE E) : Ql l) := rfl
@@ -127,7 +124,6 @@ open IwahoriModel (Rank)
 open FramedDeformation (TaylorWilesPrimes GlobalLiftingData OPt BlockMatrix₃)
 open ChangeOfWeight.PatchingLocalRings ChangeOfWeight.WeightChangeSteps
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace ReciprocityAssembly
 open ChangeOfWeight
@@ -199,7 +195,6 @@ open IwahoriModel (Rank)
 open FramedDeformation (TaylorWilesPrimes GlobalLiftingData OPt BlockMatrix₃)
 open ChangeOfWeight
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace ReciprocityAssembly.NormRankBound
 variable {L : Fld} [NumberField L] [IsCMField L] {n₀ mC l : ℕ} [Fact l.Prime] {ι : Ql l ≃+* ℂ} {E : Cf l}
@@ -247,7 +242,6 @@ open IwahoriModel (Rank)
 open FramedDeformation (TaylorWilesPrimes GlobalLiftingData OPt BlockMatrix₃)
 open ChangeOfWeight ChangeOfWeight.T
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace ReciprocityAssembly
 

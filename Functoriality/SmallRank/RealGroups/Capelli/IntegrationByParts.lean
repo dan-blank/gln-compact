@@ -3,8 +3,6 @@ import Functoriality.SmallRank.AutomorphicForms.RamanujanSelbergGL2.IntegrationB
 section
 open MeasureTheory Filter Topology Set Function ComplexConjugate Matrix
 open AutomorphicRepresentationsGL AutomorphicRepresentationsGL.Loc
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RamanujanSelberg.GLIntegrationByParts
 open GT.FlowIntegrationByParts (Flow ibp integ)
@@ -111,8 +109,6 @@ end
 section
 open MeasureTheory Filter Topology Set Function Matrix
 open AutomorphicRepresentationsGL AutomorphicRepresentationsGL.Loc
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RamanujanSelberg
 namespace GLIntegrationByParts

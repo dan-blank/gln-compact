@@ -3,7 +3,6 @@ import Mathlib.RingTheory.Ideal.Quotient.Operations
 import Reciprocity.RegularWeight.Algebra.PowerSeriesVariables.NilpotentEvaluation
 import Mathlib.RingTheory.MvPowerSeries.Inverse
 import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -92,8 +91,6 @@ end
 end VariableZeroRestriction
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -147,8 +144,6 @@ theorem exists_coeff_equiv_quotient {A σ O : Type} [CommRing A] [CommRing O] [D
 end VariableZeroRestriction
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -193,8 +188,6 @@ theorem specialisation_setVarsZero_comm (V : Finset σ) (b : σ → O) (e : τ �
 end VariableZeroRestriction
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -231,5 +224,4 @@ theorem exists_variable_free_add_X_mul_of_mem_pow (y : σ) (i : ℕ) (m : MvPowe
 
 end VariableZeroRestriction
 end ChangeOfWeight
-end
 end

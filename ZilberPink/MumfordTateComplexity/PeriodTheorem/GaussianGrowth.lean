@@ -1,7 +1,6 @@
 import Mathlib
 import ZilberPink.MumfordTateComplexity.PeriodStatements
 
-set_option autoImplicit false
 namespace MumfordTateComplexity
 
 private theorem exists_entire_quotient (F : ℂ → ℂ) (hF : Differentiable ℂ F)

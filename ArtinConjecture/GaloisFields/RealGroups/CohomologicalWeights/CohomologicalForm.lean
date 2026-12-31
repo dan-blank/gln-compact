@@ -7,7 +7,6 @@ open scoped NumberField Matrix Classical
 open NumberField Filter CategoryTheory
 open ArithmeticGroupCohomology (Level GLa localToAdelicGL localComponentGL prodGL dbl)
 open AutomorphicCohomology.DoubleCosetOrbitIsotypic (cmp_loc cmp_loc_ne)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinGaloisProofs.pipar
 open ArtinGalois.Fam ArtinGalois.CohomologicalHeckeSystems ArtinGalois.Aut ArtinGalois.CuspidalCohomologyInputs ArtinGalois.HarmonicCochainModel ArtinGaloisProofs.c1

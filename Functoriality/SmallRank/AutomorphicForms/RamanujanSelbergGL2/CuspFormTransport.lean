@@ -3,7 +3,6 @@ import Functoriality.SmallRank.AutomorphicForms.RamanujanSelbergGL2.UnipotentMea
 import Functoriality.SmallRank.AutomorphicForms.CuspidalBasics.AdelicGroup
 open NumberField IsDedekindDomain MeasureTheory Matrix Complex
 open NumberField.InfinitePlace.Completion
-set_option linter.unusedVariables false
 noncomputable section
 namespace GT
 open AutomorphicRepresentationsGL hiding IsCusp

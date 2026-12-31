@@ -3,7 +3,6 @@ import Results.Clauses.AbelianVarieties.Parts.Traces
 import Results.Clauses.AbelianVarieties.TateModules.Uniqueness
 import Results.Clauses.AbelianVarieties.TateModules.CompatibleSystem
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AbelianCuspForms

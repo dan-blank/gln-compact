@@ -340,7 +340,6 @@ theorem momentNonzero_holds (hpow : NzPow) : MomentNonzero := by
 end DeRhamReciprocity.MonodromyResidualImage.TwistingGaloisCharacter
 end
 end
-section
 
 namespace DeRhamReciprocity.MonodromyResidualImage.TwistingGaloisCharacter.CarryDigits
 
@@ -390,7 +389,6 @@ theorem digit_le (N' e Q s : ℕ) (hs : s < N') : N' * e ≤ N' * Q + s ↔ e �
     omega
 
 end DeRhamReciprocity.MonodromyResidualImage.TwistingGaloisCharacter.CarryDigits
-end
 section
 
 open scoped Classical
@@ -974,7 +972,6 @@ end DeRhamReciprocity.MonodromyResidualImage.TorusJacobiSum₂
 
 end
 end
-section
 
 namespace DeRhamReciprocity.MonodromyResidualImage.TwistingGaloisCharacter
 
@@ -986,8 +983,6 @@ theorem twTor_holds : TwTor :=
 
 end DeRhamReciprocity.MonodromyResidualImage.TwistingGaloisCharacter
 
-end
-section
 
 noncomputable section
 namespace DeRhamReciprocity.MonodromyResidualImage.TwistingGaloisCharacter
@@ -1013,5 +1008,4 @@ theorem monodromyNontrivialSquarefree_of_unitEval (U : DeRhamReciprocity.Monodro
 
 end DeRhamReciprocity.MonodromyResidualImage
 
-end
 end

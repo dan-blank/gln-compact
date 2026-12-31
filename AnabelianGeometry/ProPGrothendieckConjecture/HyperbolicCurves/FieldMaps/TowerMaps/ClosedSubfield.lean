@@ -1,6 +1,5 @@
 import AnabelianGeometry.ProPGrothendieckConjecture.HyperbolicCurves.FieldMaps.TowerMaps.PPowerRoots
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ProPGrothendieck.HyperbolicCurves
 open IntermediateField

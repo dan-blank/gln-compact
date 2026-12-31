@@ -16,7 +16,6 @@ open PolarisedDeformation (PS)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace FrobeniusSequenceUnitNorms
@@ -58,8 +57,6 @@ open PolarisedDeformation (PS)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace RepresentationCharacterCloseness
@@ -131,8 +128,6 @@ open PolarisedDeformation (PS)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace ConjugationCharacterStep
@@ -194,7 +189,6 @@ open PolarisedDeformation (PS)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace TwistChoiceExistence
@@ -283,7 +277,6 @@ end TwistChoiceExistence
 end Classicality
 end
 end
-section
 
 noncomputable section
 namespace Classicality
@@ -294,7 +287,6 @@ theorem twChoice_holds (hX : PlaceIndexingDefs.SxX) (hM : PlaceIndexingDefs.SxM)
 
 end Classicality
 
-end
 end
 section
 
@@ -347,13 +339,11 @@ open IwahoriModel (Rank)
 open ArithmeticGroupCohomology (rationalToAdelicGL₅ prodGL localComponentGL localToAdelicGL)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace AuxiliaryPlaceUniformizer
 open T UnitTorsionStatements CentralUnitDefs SatakeSubmultiset ScalarNearOneLevel LocalComponentDiagonalMembership
 section
-set_option linter.unusedSectionVars false
 variable {L : Fld} [NumberField L] [IsCMField L]
 theorem n1 {v : Pl L} (P : Fv L v) (h : ‖P - 1‖ < 1) : ‖P‖ = 1 := by
   have h1 : ‖(1 : Fv L v)‖ ≠ ‖P - 1‖ := by rw [norm_one]; exact ne_of_gt h
@@ -381,7 +371,6 @@ theorem norm_pi {v : Pl L} {π : (Fv L v)ˣ} (h : TameTaylorWilesSystems.Unif π
   rw [SymplecticTransfer.norm_of_val v h, SymplecticTransfer.norm_unif, zpow_neg_one]
 end
 section
-set_option linter.unusedSectionVars false
 variable [Rank] {l : ℕ} [Fact l.Prime] {E : Cf l} {L : Fld} [NumberField L] [IsCMField L] {q : ℕ} {U : Ultrafilter ℕ}
   {F : UnitaryHeckeFrame l E L q U} {Z : TwistedFamilyData F} {𝒢 : PointGaloisData Z}
 theorem double_place_mem_Sn (hD : IsDbl F.Λ F.Λ₂) (n : ℕ) (i : Fin (q + q)) : F.Λ₂.w n i ∈ F.PlacesWithAuxiliary n := by
@@ -430,13 +419,11 @@ open IwahoriModel (Rank)
 open ArithmeticGroupCohomology (rationalToAdelicGL₅ prodGL localComponentGL localToAdelicGL)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace IwahoriComponentLimit
 open T UnitTorsionStatements CentralUnitDefs SatakeSubmultiset ScalarUnitMatrixComponents AuxiliaryPlaceUniformizer
 section
-set_option linter.unusedSectionVars false
 variable [Rank] {L : Fld} [NumberField L] [IsCMField L] {l : ℕ} [Fact l.Prime] {O E : Type} [CommRing O] [Field E] [Algebra O E]
   [Algebra ℚ_[l] E] {Lc : LocalDataAtPrime l O E} {pv : Lc.V → Pl L} {κ : ∀ v, Lc.K v ≃+* Fv L (pv v)}
 def yb (pv : Lc.V → Pl L) (v : Lc.V) (b : Bool) (γ : Lˣ) : Fv L (pv v) :=
@@ -477,7 +464,6 @@ theorem norm_yb_sub_one_le {T : Finset (Pl L)} {e : Pl L → ℕ} {d : Pl L →�
     exact hk
 end
 section
-set_option linter.unusedSectionVars false
 variable [Rank] {l : ℕ} [Fact l.Prime] {E : Cf l} {L : Fld} [NumberField L] [IsCMField L] {q : ℕ} {U : Ultrafilter ℕ}
   {F : UnitaryHeckeFrame l E L q U}
 theorem exA : ∃ A : ℕ, 1 ≤ A ∧ ∀ v : F.Lc.V, ‖(SymplecticTransfer.unif (F.pv v) : Fv L (F.pv v))‖ ^ A ≤ ‖F.κ v (F.Lc.ϖ v)‖ := by

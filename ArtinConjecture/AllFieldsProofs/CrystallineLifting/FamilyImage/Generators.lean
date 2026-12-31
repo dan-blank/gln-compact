@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EveryField.Automorphy.DomainFamilies
 import ArtinConjecture.SolubleLayers.PadicPeriods.PeriodRings.FiniteGeneration
 import ArtinConjecture.AllFieldsProofs.CrystallineLifting.FamilyImage.ClosedSubrings
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.ClosedGeneratedSubring
 open IsLocalRing ArtinSoluble ArtinSoluble.L ArtinAllFields.EF.EveryFieldAutomorphy ArtinAllFields.Gal Filter Topology

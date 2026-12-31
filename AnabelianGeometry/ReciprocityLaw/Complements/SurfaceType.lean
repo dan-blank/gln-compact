@@ -1,6 +1,5 @@
 import AnabelianGeometry.ReciprocityLaw.Layers.Cusps
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Complements.SurfaceType
 open Layers.Cusps

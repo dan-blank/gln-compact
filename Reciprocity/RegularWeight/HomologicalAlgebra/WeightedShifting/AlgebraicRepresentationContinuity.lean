@@ -4,8 +4,6 @@ open scoped Classical
 open NumberField
 open AutomorphyLiftingStatement (Ql Ol)
 open WeightedShifting.NearIdentityValueClosure (Good good_const good_add good_mul good_sum good_prod good_pow good_inv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace AlgebraicRepEntryContinuity

@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.Companions.HyperplaneJets
 import ArtinConjecture.AllFields.EveryField.Analysis.Measure.ScalarsOfSum
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical Matrix PowerSeries
 namespace ArtinAllFieldsProofs.MildCentre

@@ -1,7 +1,6 @@
 import AnabelianGeometry.ReciprocityLaw.Local.TowerGaloisGroup
 import AnabelianGeometry.ReciprocityLaw.Local.Cusps
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Local
 

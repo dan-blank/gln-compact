@@ -162,17 +162,14 @@ theorem maxT : Max p := fun n H ρ f E T ho hr => by
 end
 end EichlerShimuraIwahori.BmaxPeriodColumns
 end
-section
 namespace EichlerShimuraIwahori
 theorem fixPhi (p : ℕ) [Fact p.Prime] : FixPhi p := CrystallineFrobeniusInjective.fix_all
 theorem span_holds₂ (p : ℕ) [Fact p.Prime] : Span p := CrystallineFrobeniusSpan.span
 theorem maxT (p : ℕ) [Fact p.Prime] : Max p := BmaxPeriodColumns.maxT
 end EichlerShimuraIwahori
-end
 section
 open scoped TensorProduct Matrix
 open PadicHodge Polynomial
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori.FrobeniusOnPeriodVectors
 variable {p : ℕ} [Fact p.Prime] {n m : ℕ}
@@ -253,7 +250,6 @@ end
 section
 open scoped TensorProduct Matrix
 open PadicHodge Polynomial EichlerShimuraIwahori.FrobeniusOnPeriodVectors
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori.PeriodMatrixDeterminant
 variable {p : ℕ} [Fact p.Prime] {n : ℕ}
@@ -394,7 +390,6 @@ end
 section
 open scoped TensorProduct Matrix
 open PadicHodge Polynomial EichlerShimuraIwahori.FrobeniusOnPeriodVectors EichlerShimuraIwahori.PeriodMatrixDeterminant
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori.FrobeniusMatrixUniqueness
 theorem ex_pt (K S : Type) [Field K] [IsAlgClosed K] [CommRing S] [Nontrivial S] [Algebra K S] [Algebra.FiniteType K S] :
@@ -488,7 +483,6 @@ section
 open scoped TensorProduct Matrix
 open PadicHodge Polynomial EichlerShimuraIwahori.FrobeniusOnPeriodVectors EichlerShimuraIwahori.PeriodMatrixDeterminant
 open PerfectRingCohomology.PhiModuleAlgebra (mv_mv mv_app cm_mv)
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori.CrystallineSubquotientRelation
 variable {p : ℕ} [Fact p.Prime]
@@ -562,7 +556,6 @@ end
 section
 open scoped TensorProduct Matrix
 open PadicHodge Polynomial EichlerShimuraIwahori.FrobeniusOnPeriodVectors EichlerShimuraIwahori.PeriodMatrixDeterminant
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori.BcrisInvariantsFrobeniusDegree
 variable {p : ℕ} [Fact p.Prime]

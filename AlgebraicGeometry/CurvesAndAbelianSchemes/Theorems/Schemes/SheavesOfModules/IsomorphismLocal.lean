@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SheavesOfModules.IsomorphismOnCover
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_Hom_isIso_of_forall_exists_isIso_pullback_map
 
-set_option autoImplicit false
 
 universe u
 
@@ -47,10 +45,8 @@ theorem _root_.FermatProofs.S_AlgebraicGeometry_Scheme_Modules_Hom_isIso_of_fora
 end AlgebraicGeometry.Scheme.Modules
 end S_AlgebraicGeometry_Scheme_Modules_Hom_isIso_of_forall_exists_isIso_pullback_map
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.EveryField.TriangularFamily.GradedComplet
 import ArtinConjecture.AllFieldsProofs.EveryField.TriangularDiagonal.DiagonalCharacters
 import ArtinConjecture.AllFieldsProofs.EveryField.TriangularOffDiagonal.Main
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.WeightedGradedCompletion
 open ArtinSoluble ArtinSoluble.L ArtinAllFields ArtinAllFields.Gal ArtinAllFields.EF.EveryFieldAutomorphy

@@ -6,7 +6,6 @@ import Functoriality.SmallRank.ModuliSpaces.UnitaryShimuraHecke.HeckeMaps
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField
 open CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup
 open scoped Matrix
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryShimuraModels
 namespace LevelGroupFixedPoints

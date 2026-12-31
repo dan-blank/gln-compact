@@ -7,7 +7,6 @@ import AbcConjecture.Foundations.Heights.JetTiling.TilingLaws
 
 @[expose] public section
 open scoped NNReal BigOperators
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AbcFoundations.WittJets
 open HCone JetTheory

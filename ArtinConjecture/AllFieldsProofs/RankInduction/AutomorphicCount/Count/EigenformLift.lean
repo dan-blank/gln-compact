@@ -4,7 +4,6 @@ import ArtinConjecture.AllFieldsProofs.RankInduction.AutomorphicCount.Count.Heck
 import ArtinConjecture.AllFieldsProofs.RankInduction.AutomorphicCount.Count.CompleteReducibility
 import ArtinConjecture.AllFieldsProofs.AdelicLevels.EigenformLifting.Main
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.EligibleFormCount.Count
 

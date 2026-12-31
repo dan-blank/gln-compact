@@ -3,8 +3,6 @@ set_option autoImplicit false
 open scoped NumberField Matrix Topology Classical Kronecker
 open NumberField Matrix
 open ArithmeticGroupCohomology (GLq)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArtinGaloisProofs.TotallyComplexHighestWeight
 open AutomorphicCohomology.HighestWeightReduction AutomorphicCohomology.RationalRepDecomposition₂ AutomorphicCohomology.TensorUniformDenominator ArtinGalois.RCt

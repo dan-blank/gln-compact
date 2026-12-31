@@ -20,7 +20,6 @@ import Functoriality.SmallRank.TraceFormula.OrdinaryFixedPoints.ParabolicSubgrou
 import Reciprocity.RegularWeight.HeckeAlgebras.DoubleCosets.AbstractCosetCount
 import Reciprocity.RegularWeight.ModuliSpaces.IwahoriModel.RealValuation
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 open CategoryTheory AlgebraicGeometry UnitaryShimuraModels UnitaryShimuraModels.AbS NumberField
 open scoped Classical TensorProduct
@@ -177,7 +176,6 @@ end NearbyCycles.IsogenyKernelPoints
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 open CategoryTheory AlgebraicGeometry UnitaryShimuraModels UnitaryShimuraModels.AbS NumberField
 open scoped Classical TensorProduct
@@ -273,7 +271,6 @@ end NearbyCycles.IsogenyKernelPoints
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 open CategoryTheory AlgebraicGeometry UnitaryShimuraModels UnitaryShimuraModels.AbS NumberField
 open scoped Classical TensorProduct
@@ -411,7 +408,6 @@ end NearbyCycles.IsogenyKernelPoints
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 open CategoryTheory AlgebraicGeometry UnitaryShimuraModels UnitaryShimuraModels.AbS NumberField
 open scoped Classical TensorProduct
@@ -631,8 +627,6 @@ end NearbyCycles.IsogenyKernelPoints
 end
 end
 section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open NumberField IsDedekindDomain Matrix
 open scoped Classical
 noncomputable section
@@ -733,7 +727,6 @@ end IwahoriModel.IwahoriLevelModel₂
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 open CategoryTheory AlgebraicGeometry UnitaryShimuraModels UnitaryShimuraModels.AbS NumberField
 open scoped Classical TensorProduct
@@ -902,7 +895,6 @@ end NearbyCycles.IsogenyKernelPoints
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 open CategoryTheory AlgebraicGeometry UnitaryShimuraModels UnitaryShimuraModels.AbS NumberField
 open scoped Classical TensorProduct
@@ -969,8 +961,6 @@ end NearbyCycles.IsogenyKernelPoints
 end
 end
 section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup NumberField IsDedekindDomain Matrix
@@ -1059,8 +1049,6 @@ end IwahoriModel.IwahoriLevelModel₂.FrameDeterminantsIsogenyFactors
 end
 end
 section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup NumberField IsDedekindDomain Matrix
@@ -1231,8 +1219,6 @@ end ReciprocityAssembly.QuadraticEndomorphisms
 end
 end
 section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open IwahoriModel (Rank)
 open UnitaryShimuraModels UnitaryShimuraModels.AbS NumberField
 open scoped Classical TensorProduct
@@ -1336,8 +1322,6 @@ end ReciprocityAssembly.PlusPartSplitting
 end
 end
 section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open IwahoriModel (Rank)
 open UnitaryShimuraModels UnitaryShimuraModels.AbS NumberField
 open scoped Classical TensorProduct
@@ -1423,8 +1407,6 @@ end NearbyCycles.IsogenyKernelPoints
 end
 end
 section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open IwahoriModel (Rank)
 open UnitaryShimuraModels UnitaryShimuraModels.AbS NumberField
 open scoped Classical TensorProduct
@@ -1505,8 +1487,6 @@ end NearbyCycles.IsogenyKernelPoints
 end
 end
 section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open IwahoriModel (Rank)
 open UnitaryShimuraModels UnitaryShimuraModels.AbS NumberField
 open scoped Classical TensorProduct
@@ -1556,8 +1536,6 @@ end NearbyCycles.IsogenyKernelPoints
 end
 end
 section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup NumberField IsDedekindDomain Matrix
@@ -1661,7 +1639,6 @@ theorem familyFrameDeterminants_holds : FamilyFrameDeterminants := familyFrameDe
 end ReciprocityAssembly.IsogenyFrameDeterminants
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup NumberField IsDedekindDomain Matrix
 open scoped Classical
@@ -1728,10 +1705,8 @@ theorem celMtAll : IwahoriModel.IwahoriLevelModel₂.Top.CellFrobeniusMatchingAl
   exact CellFrobeniusCount.cellFrobeniusMatching₂_of Z KI v c D (AbstractCosetCounting.frobA_of_cjK ReciprocityAssembly.LevelConjugation.cjK_holds) (AbstractCosetCounting.unitaryCosetCount_of c ReciprocityAssembly.LevelConjugation.cjK_holds)
 end ReciprocityAssembly.CellFrobeniusMatching
 end
-section
 namespace ReciprocityAssembly
 theorem shVarI : EichlerShimuraIwahori.J.ShVarI :=
   letI : IwahoriModel.Rank := IwahoriModel.IwahoriLevelModel₂.Top.rankOne
   IwahoriModel.IwahoriLevelModel₂.Top.shVarI₂ ReciprocityAssembly.IsogenyFrameDeterminants.familyFrameDeterminants_holds ReciprocityAssembly.CellFrobeniusMatching.celMtAll
 end ReciprocityAssembly
-end

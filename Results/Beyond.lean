@@ -2,7 +2,6 @@ import GaussianModel.ArthurParameters.Main
 import GaussianModel.ArthurParameters.Ramified.Main
 import Results.AllFields.SplitGroups.Main
 
-set_option autoImplicit false
 
 namespace Results
 

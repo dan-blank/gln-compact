@@ -95,8 +95,6 @@ section
 open scoped NumberField Classical Matrix
 open IsDedekindDomain CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
 open AutomorphicRepresentationsGL (Cusp)
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 
 namespace TameTaylorWilesSystems
 namespace UnitaryFormTowers
@@ -123,8 +121,6 @@ section
 open scoped NumberField Classical Matrix
 open IsDedekindDomain CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
 open AutomorphicRepresentationsGL (Cusp)
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 
 namespace TameTaylorWilesSystems
 namespace UnitaryFormTowers
@@ -243,8 +239,6 @@ section
 open scoped NumberField Classical Matrix
 open IsDedekindDomain CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
 open AutomorphicRepresentationsGL (Cusp)
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 
 namespace TameTaylorWilesSystems
 namespace UnitaryFormTowers

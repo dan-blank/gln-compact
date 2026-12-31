@@ -4,8 +4,6 @@ import Functoriality.SmallRank.AutomorphicForms.FlathGeneralLinear.RestrictedPro
 import Functoriality.SmallRank.PadicGroups.GelfandKazhdan.WhittakerUniqueness
 import Functoriality.SmallRank.PadicGroups.GelfandKazhdan.SphericalWhittaker
 open NumberField Matrix Set Filter Topology MeasureTheory
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.StrongMultiplicityOne₂
 open SymplecticTransfer EisensteinContinuation.N

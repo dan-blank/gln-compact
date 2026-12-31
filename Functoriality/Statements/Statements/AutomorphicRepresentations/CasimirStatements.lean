@@ -4,7 +4,6 @@ import Functoriality.SmallRank.AutomorphicForms.RamanujanInfinitePlaces.CyclicSu
 import Functoriality.Statements.Statements.AutomorphicRepresentations.Consistency
 open NumberField IsDedekindDomain MeasureTheory Matrix Complex Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicRepComparison
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk Langlands

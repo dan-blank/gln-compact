@@ -119,7 +119,6 @@ theorem prescribedCurveExists_of (hC : EllipticCurveWithReduction) : PrescribedC
 end DeRhamReciprocity.F.BlockFamilyStatements.CurveOverRealSubfield
 end
 end
-section
 
 namespace DeRhamReciprocity.F.BlockFamilyStatements
 
@@ -127,7 +126,6 @@ theorem prescribedCurveExists_holds : PrescribedCurveExists := CurveOverRealSubf
 
 end DeRhamReciprocity.F.BlockFamilyStatements
 
-end
 section
 
 open scoped Matrix Pointwise Classical

@@ -1,6 +1,5 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.DivisorClassGroup
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicCurve_Divisor_degree_eq_sum
 
 open IsDedekindDomain WithZero IsLocalRing
@@ -15,7 +14,6 @@ theorem solution {K F : Type*} [Field K] [Field F] [Algebra K F] (D : Divisor K 
   Finsupp.liftAddHom_apply (fun v : Place K F => AddMonoidHom.mulRight (v.deg : ℤ)) D
 end S_AlgebraicCurve_Divisor_degree_eq_sum
 end FermatProofs
-end
 section
 
 open AlgebraicCurve

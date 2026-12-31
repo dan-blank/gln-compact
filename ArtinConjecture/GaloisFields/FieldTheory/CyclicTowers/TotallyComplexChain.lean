@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.FieldTheory.CyclicTowers.PrimeDegreeSteps
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 open NumberField IntermediateField
 noncomputable section
 namespace ArtinGaloisProofs.CyclicTowerBaseChangeForm

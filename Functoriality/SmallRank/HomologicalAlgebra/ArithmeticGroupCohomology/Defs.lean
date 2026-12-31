@@ -1,7 +1,6 @@
 import Mathlib
 section
 open CategoryTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 variable {S 𝒢 : Type} [CommRing S] [Group 𝒢]
@@ -123,7 +122,6 @@ end
 end
 section
 open CategoryTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 variable {Γ 𝒢 : Type} [Group Γ] [Group 𝒢]
@@ -207,7 +205,6 @@ end
 end
 section
 open CategoryTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 section cup
@@ -355,8 +352,6 @@ def LerayH : Prop := ∀ (Λ Γ Q : Type) [CommRing Λ] [Group Γ] [Group Q] (π
 end ArithmeticGroupCohomology
 end
 end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 namespace CupProductInjectivity₂
@@ -510,10 +505,8 @@ end dF
 end CupProductInjectivity₂
 end ArithmeticGroupCohomology
 end
-end
 section
 open CategoryTheory groupCohomology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 namespace CupProductInjectivity₂
@@ -656,7 +649,6 @@ end
 end
 section
 open CategoryTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 namespace ShapiroFreeRep
@@ -742,7 +734,6 @@ end
 end
 section
 open CategoryTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 namespace ShapiroFreeRep
@@ -888,7 +879,6 @@ end
 end
 section
 open CategoryTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 namespace ShapiroFreeRep
@@ -994,7 +984,6 @@ end
 end
 section
 open CategoryTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 variable {Γ 𝒢 T : Type} [Group Γ] [Group 𝒢] [CommRing T] {ι : Γ →* 𝒢} {K : Subgroup 𝒢} {n : ℕ} (X : Geom ι K n)
@@ -1016,7 +1005,6 @@ end
 end
 section
 open CategoryTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 namespace StratumEmbeddingCup
@@ -1140,7 +1128,6 @@ end
 end
 section
 open CategoryTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 def DiesAdicLift : Prop := ∀ (O T Γ : Type) [CommRing O] [IsNoetherianRing O] [CommRing T] [Algebra O T] [Group Γ] (ϖ : O)
@@ -1162,7 +1149,6 @@ end
 end
 section
 open CategoryTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 
@@ -1176,7 +1162,6 @@ end
 end
 section
 open CategoryTheory Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 def restrictTo {Γ : Type} [Group Γ] (N : Subgroup Γ) (φ : Γ →* Γ) (hφ : ∀ x ∈ N, φ x ∈ N) : N →* N :=
@@ -1198,7 +1183,6 @@ def MultiFix : Prop := ∀ (k A V : Type) [CommRing k] [Group A] [AddCommGroup V
   (_ : A ≃* Multiplicative (Fin r → ℤ)) (φ : A →* A), (∀ a, ∃ c, φ a = a * c ^ l) → (∀ v : V, l • v = 0) → ∀ b x,
   (groupCohomology.map φ (Rep.ofHom (⟨LinearMap.id, fun _ => rfl⟩ :
     (Rep.res φ (Rep.trivial k A V)).ρ.IntertwiningMap (Rep.trivial k A V).ρ)) b).hom x = x
-section lat
 def klingenParabolic (F : Type) [Field F] : Subgroup (GL (Fin 4) F) where
   carrier := {g | ∀ i, i ≠ 0 → g.val i 0 = 0 ∧ (g⁻¹).val i 0 = 0}
   one_mem' i hi := by simp [hi]
@@ -1213,7 +1197,6 @@ def klingenParabolic (F : Type) [Field F] : Subgroup (GL (Fin 4) F) where
     rw [_root_.mul_inv_rev]
     exact key b⁻¹ a⁻¹ (fun j hj => (hb j hj).2) (fun j hj => (ha j hj).2)
   inv_mem' {a} ha i hi := ⟨(ha i hi).2, by simpa using (ha i hi).1⟩
-end lat
 def integralGLFour (O F : Type) [CommRing O] [Field F] [Algebra O F] : Subgroup (GL (Fin 4) F) :=
   (Matrix.GeneralLinearGroup.map (algebraMap O F)).range
 def diagPrefix {F : Type} [Field F] (x : Fˣ) (i : ℕ) : GL (Fin 4) F :=

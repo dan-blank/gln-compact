@@ -6,7 +6,6 @@ open scoped ENNReal NNReal
 noncomputable section
 namespace ArtinGaloisProofs.z6swap
 open SymplecticTransfer AdelicSymplecticBasics WhittakerFunctionals LocalCorrespondence LocalCorrespondence.LF ArtinGaloisProofs.SupercuspidalFixedPlace
-set_option linter.unusedSectionVars false
 variable {x : LocalCorrespondence.LF} {n : ℕ}
 
 instance locallyCompactSpace_unipotentGroup : LocallyCompactSpace (WhittakerFunctionals.UpperUnipotentGroup n x.v) := locallyCompactSpace_closed_subgroup isClosed_unitriangularGroup

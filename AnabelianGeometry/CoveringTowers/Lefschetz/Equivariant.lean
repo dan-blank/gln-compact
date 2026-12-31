@@ -1,6 +1,5 @@
 import AnabelianGeometry.CoveringTowers.Lefschetz.Homology
 
-set_option autoImplicit false
 
 noncomputable section
 

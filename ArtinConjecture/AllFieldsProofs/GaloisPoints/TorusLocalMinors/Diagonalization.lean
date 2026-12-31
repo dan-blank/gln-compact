@@ -2,7 +2,6 @@ import Mathlib
 import ArtinConjecture.AllFields.GaloisPoints.GroupIdentities
 noncomputable section
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 namespace ArtinAllFieldsProofs.YTorus2
 open ArtinAllFields.Gal Polynomial IsLocalRing
 variable {n : ℕ} {R R' : Type} [CommRing R] [CommRing R'] (t : Fin n → R) (f : R →+* R')

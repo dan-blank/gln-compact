@@ -1,9 +1,6 @@
 import ArtinConjecture.GaloisFields.AutomorphicForms.CoefficientLattice.UnitaryInvolution
 import ArtinConjecture.GaloisFields.Statements.AutomorphyLifting.UnitaryGroupProperties
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
-set_option linter.unusedVariables false
 
 open NumberField IsDedekindDomain
 open AutomorphyLiftingStatement (Ql conjPlace)

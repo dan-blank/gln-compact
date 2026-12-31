@@ -1,7 +1,6 @@
 import GaussianModel.ArthurParameters.BottSamelson.Cone.PluckerWeights
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArthurParameters.Limit
 open Matrix Cartan Chevalley Word Function

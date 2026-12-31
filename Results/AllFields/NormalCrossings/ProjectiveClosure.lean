@@ -1,7 +1,6 @@
 import Results.AllFields.NormalCrossings.Statement
 import Reciprocity.AllWeights.Schemes.Bertini.GoodModels
 
-set_option autoImplicit false
 
 noncomputable section
 

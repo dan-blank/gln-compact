@@ -6,7 +6,6 @@ section
 open scoped NumberField TensorProduct Topology
 open IsDedekindDomain NumberField AutomorphyLiftingStatement Filter
 
-set_option linter.unusedSectionVars false
 
 namespace DefiniteUnitaryGroup
 
@@ -138,7 +137,6 @@ section
 open scoped NumberField TensorProduct Topology Matrix
 open IsDedekindDomain NumberField AutomorphyLiftingStatement Filter
 
-set_option linter.unusedSectionVars false
 
 namespace DefiniteUnitaryGroup
 

@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Rigidity.Expansions
 import AnabelianGeometry.TeichmullerForms.Rigidity.TateResidues
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Rigidity

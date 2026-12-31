@@ -8,7 +8,6 @@ import Functoriality.SmallRank.PadicGroups.ZelevinskyClassification.DualQuotient
 section
 
 open Polynomial
-set_option linter.unusedSectionVars false
 
 namespace TameTaylorWilesSystems
 namespace S1
@@ -59,7 +58,6 @@ section
 
 open Polynomial
 open scoped Classical
-set_option linter.unusedSectionVars false
 
 namespace TameTaylorWilesSystems
 namespace S1
@@ -145,7 +143,6 @@ section
 
 open scoped Matrix Classical NumberField
 open IsDedekindDomain IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement
-set_option linter.unusedSectionVars false
 
 namespace TameTaylorWilesSystems
 namespace S1
@@ -215,7 +212,6 @@ section
 
 open scoped Matrix Classical NumberField
 open IsDedekindDomain IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing Polynomial
-set_option linter.unusedSectionVars false
 
 namespace TameTaylorWilesSystems
 namespace S1
@@ -313,7 +309,6 @@ section
 
 open scoped Matrix Classical NumberField
 open IsDedekindDomain IsLocalRing
-set_option linter.unusedSectionVars false
 
 namespace TameTaylorWilesSystems
 namespace S1
@@ -433,7 +428,6 @@ section
 
 open scoped Matrix Classical NumberField
 open IsDedekindDomain IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
-set_option linter.unusedSectionVars false
 
 namespace TameTaylorWilesSystems
 namespace S1
@@ -472,7 +466,6 @@ section
 
 open scoped Matrix Classical NumberField
 open IsDedekindDomain IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
-set_option linter.unusedSectionVars false
 
 namespace TameTaylorWilesSystems
 namespace S1
@@ -561,7 +554,6 @@ section
 
 open scoped Matrix Classical NumberField
 open IsDedekindDomain IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
-set_option linter.unusedSectionVars false
 
 namespace TameTaylorWilesSystems
 namespace S1
@@ -611,7 +603,6 @@ section
 
 open scoped Matrix Classical NumberField Kronecker
 open IsDedekindDomain IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
-set_option linter.unusedSectionVars false
 
 namespace TameTaylorWilesSystems
 namespace S1
@@ -666,7 +657,6 @@ section
 
 open scoped Matrix Classical NumberField Kronecker
 open IsDedekindDomain IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
-set_option linter.unusedSectionVars false
 
 namespace TameTaylorWilesSystems
 open S1

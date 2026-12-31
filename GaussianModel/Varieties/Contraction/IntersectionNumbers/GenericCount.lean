@@ -2,7 +2,6 @@ import GaussianModel.Varieties.Contraction.IntersectionNumbers.SolutionLength
 import GaussianModel.Varieties.Contraction.Limit
 import GaussianModel.Varieties.Transfer.UnitMultiples
 
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace GaussianVarieties.Contract

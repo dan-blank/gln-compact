@@ -5,7 +5,6 @@ noncomputable section
 namespace GaussianVarieties.Contract
 open Filter Matrix TensorProduct Submodule Module
 open scoped Kronecker
-set_option linter.unusedSectionVars false
 
 local notation "ℚ̄" => AlgebraicClosure ℚ
 

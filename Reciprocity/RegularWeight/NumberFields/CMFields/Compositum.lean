@@ -114,7 +114,6 @@ end GaloisOverRealSubfield
 end DeRhamReciprocity.F
 end
 end
-section
 
 noncomputable section
 namespace DeRhamReciprocity.F
@@ -126,7 +125,6 @@ theorem existsSplitExtensionIrreducible_holds (hs : TotallyRealTowerCyclotomicSt
 end CyclicStepExtension
 end DeRhamReciprocity.F
 
-end
 end
 section
 
@@ -438,7 +436,6 @@ theorem filPre_of (hY : RankTwoBlockExtension) (hK : AvoidFieldsAndWitnesses) (h
 end DeRhamReciprocity.F.StagewiseFieldConstruction
 end
 end
-section
 
 namespace DeRhamReciprocity.F.FirstFieldsSplitting
 
@@ -448,7 +445,6 @@ theorem filPre_of (hY : DeRhamReciprocity.F.RankTwoBlockExtension) (hK : DeRhamR
 
 end DeRhamReciprocity.F.FirstFieldsSplitting
 
-end
 section
 
 open scoped Pointwise Classical

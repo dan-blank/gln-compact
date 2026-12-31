@@ -1,6 +1,5 @@
 import ZilberPink.SiegelEffective.UniformBounds.FibrePowerStatements
 
-set_option autoImplicit false
 noncomputable section
 namespace SiegelEffective.U.FibrePowerGrowthStatement
 open Submodule Module Finset

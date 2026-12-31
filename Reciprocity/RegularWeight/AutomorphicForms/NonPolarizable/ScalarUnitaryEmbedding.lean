@@ -11,8 +11,6 @@ open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
 open UnitaryTraceFormula UnitaryTraceFormula.MatrixAlgebraLatticeDatum OrbitalEulerProduct UnitaryTraceFormula.UnitaryOrbitalIntegral UnitaryTraceFormula.SplitPlaceFrame
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 attribute [local instance 2000] PadicHodge.instAlgebraPadicIntAinf PadicHodge.instCommRingBdR PadicHodge.instAlgebraBdRpBdR PadicHodge.instAlgebraPadicIntBdR PadicHodge.instAlgebraAinfPBdRp PadicHodge.instIsLocalizationBdRpDeRhamSubmonoidBdR
 noncomputable section
 namespace NonPolarizableAndCovers.UnitaryScalarEmbedding
@@ -160,8 +158,6 @@ open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
 open UnitaryTraceFormula NonPolarizableAndCovers.UnitaryScalarEmbedding
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.ScalarHighestWeightAction
 theorem prod_zpow_eq_zpow_sum_complex {ι : Type} (s : Finset ι) (f : ι → ℤ) {z : ℂ} (hz : z ≠ 0) : ∏ i ∈ s, z ^ f i = z ^ ∑ i ∈ s, f i := by
@@ -239,8 +235,6 @@ open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
 open UnitaryTraceFormula NonPolarizableAndCovers.UnitaryScalarEmbedding NonPolarizableAndCovers.ScalarHighestWeightAction
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.CentralCharacterConstruction
 section sub
@@ -304,8 +298,6 @@ open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
 open UnitaryTraceFormula NonPolarizableAndCovers.UnitaryScalarEmbedding NonPolarizableAndCovers.ScalarHighestWeightAction NonPolarizableAndCovers.CentralCharacterConstruction
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.CentralCharacterLine
 theorem line_irr {G : Type} [Group G] {M : Rp G} {y1 : M.Y} (y0 : y1 ≠ 0) (χ : G → ℂ) (h : ∀ g, M.π g y1 = χ g • y1) :
@@ -390,8 +382,6 @@ open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
 open UnitaryTraceFormula UnitaryTraceFormula.SplitPlaceFrame NonPolarizableAndCovers.UnitaryScalarEmbedding NonPolarizableAndCovers.ScalarHighestWeightAction NonPolarizableAndCovers.CentralCharacterConstruction NonPolarizableAndCovers.CentralCharacterLine
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.CentralCharacterHeckeAction
 section loc
@@ -491,8 +481,6 @@ open AutomorphicComparison (Rp GLv)
 open AutomorphicRepresentationsGL (Cusp)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
 open UnitaryTraceFormula NonPolarizableAndCovers.UnitaryScalarEmbedding NonPolarizableAndCovers.ScalarHighestWeightAction NonPolarizableAndCovers.CentralCharacterConstruction NonPolarizableAndCovers.CentralCharacterLine NonPolarizableAndCovers.CentralCharacterHeckeAction
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers
 namespace CentralCharacterWeightSum

@@ -1,5 +1,4 @@
 import ArtinConjecture.SolubleLayers.LinearMethod.Blocks.Rank.EulerCharacteristicTateDuality
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinSoluble.L.Crys.CrystallineLifts
 open Matrix Module Blk Blk.BlockBundleRank Blk.BlockBundleRank.EulerCharacteristicDuality

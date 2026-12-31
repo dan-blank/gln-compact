@@ -2,7 +2,6 @@ import Results.AllFields.NormalCone.Statement
 import Results.AllFields.NormalCone.Vanishing
 import Functoriality.SmallRank.EtaleCohomology.ProperBaseChange.AffineSpace
 
-set_option autoImplicit false
 
 noncomputable section
 

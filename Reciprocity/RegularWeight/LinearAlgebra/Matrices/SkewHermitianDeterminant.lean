@@ -204,7 +204,6 @@ end
 section
 open NumberField Matrix
 open CharactersWithLocalConditions (Fld)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicCohomology
 namespace SkewPartKernelRank
@@ -248,6 +247,4 @@ end AutomorphicCohomology
 
 end
 end
-section
 theorem AutomorphicCohomology.detA_holds : WeightedShifting.UnipotentRadicalActionDeterminant := AutomorphicCohomology.SkewHermitianKernelForm.detA_of AutomorphicCohomology.skDim_holds AutomorphicCohomology.skDet_holds AutomorphicCohomology.LatticeAbsoluteDeterminant.absLat
-end

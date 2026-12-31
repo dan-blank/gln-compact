@@ -2,9 +2,6 @@ import ArtinConjecture.GaloisFields.Statements.AutomorphyLifting.UnitaryGroupPro
 import Functoriality.SmallRank.TraceFormula.EigenspaceSeparation.BlockTraces
 import Functoriality.SmallRank.AutomorphicForms.DefiniteUnitaryGroups.WeightsExist
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.style.haveILetI false
-set_option linter.unusedSectionVars false
 open scoped Matrix Classical Topology DefiniteUnitaryGroup UnitaryBaseChange
 open NumberField
 open AdelicSymplecticBasics (Pl Fv)

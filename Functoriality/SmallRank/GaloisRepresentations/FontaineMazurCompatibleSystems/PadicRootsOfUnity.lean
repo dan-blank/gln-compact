@@ -607,7 +607,6 @@ section
 set_option backward.isDefEq.respectTransparency false
 open scoped NumberField Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField IsDedekindDomain Filter Topology WeilDeligneTheory WeilDeligneTheory.F WeilDeligneTheory.R
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace DworkFamily.StickelbergerRootsOfUnity
 section
@@ -760,7 +759,6 @@ end
 end
 section
 open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField Finset
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace DworkFamily.StickelbergerRootsOfUnity
 variable {p m : ℕ} [Fact p.Prime] {P : Ideal Zb}
@@ -834,7 +832,6 @@ end
 end
 section
 open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField Finset Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace DworkFamily.StickelbergerRootsOfUnity
 variable {p m e : ℕ} [Fact p.Prime] {P : Ideal Zb}
@@ -974,7 +971,6 @@ end
 end
 section
 open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField Finset
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace DworkFamily.StickelbergerRootsOfUnity
 variable {p m e : ℕ} [Fact p.Prime] {P : Ideal Zb}
@@ -1142,7 +1138,6 @@ end
 end
 section
 open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField Finset
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace DworkFamily.StickelbergerRootsOfUnity
 variable {p m : ℕ} [Fact p.Prime] {P : Ideal Zb}
@@ -1305,7 +1300,6 @@ end
 end
 section
 open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField Finset
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace DworkFamily.StickelbergerRootsOfUnity
 variable {p m : ℕ} [Fact p.Prime] {P : Ideal Zb} [NumberField (cyc m)]
@@ -1367,7 +1361,6 @@ end
 end
 section
 open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField Finset
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace DworkFamily.StickelbergerRootsOfUnity
 
@@ -1444,7 +1437,6 @@ end
 section
 open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField Finset
 open PolarisedDeformation
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace DworkFamily.Z
 open DworkFamily.StickelbergerRootsOfUnity

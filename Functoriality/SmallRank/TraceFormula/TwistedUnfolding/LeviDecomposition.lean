@@ -3,8 +3,6 @@ import Functoriality.SmallRank.TraceFormula.TwistedTruncation.LeviCovering
 import Functoriality.SmallRank.TraceFormula.TwistedTruncation.AdelicInvolution
 section
 open NumberField Matrix Module
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C
@@ -142,8 +140,6 @@ end
 end
 section
 open NumberField Matrix Module MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C

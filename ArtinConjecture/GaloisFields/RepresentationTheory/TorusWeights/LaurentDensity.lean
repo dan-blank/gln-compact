@@ -3,7 +3,6 @@ import Mathlib.RingTheory.Discriminant
 import Mathlib.Combinatorics.Nullstellensatz
 import Mathlib.Algebra.MvPolynomial.Monad
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open MvPolynomial
 noncomputable section
 namespace ArtinGaloisProofs.TorusLaurentCharacters

@@ -7,7 +7,6 @@ open CategoryTheory Limits Function RamanujanBound Variety TensorProduct Pairing
 
 noncomputable section
 
-set_option linter.unusedSectionVars false
 
 variable {k : Type} [Field k] {q : ℕ} {P : Variety k} {B : P.Params}
 

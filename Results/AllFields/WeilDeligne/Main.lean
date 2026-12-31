@@ -7,7 +7,6 @@ import Results.AllFields.WeilDeligne.ComplexConjugation
 import Results.AllFields.WeilDeligne.Semisimplification
 import Results.AllFields.WeilDeligne.LocalGlobalCompatibility
 
-set_option autoImplicit false
 
 namespace MainClauses.ArithmeticGeometry.Place
 

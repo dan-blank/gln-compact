@@ -46,7 +46,6 @@ theorem stableSubspaceRestriction_bijective (hTM : ArtinSchreierPicard.TM) (T : 
     rw [map_zero, map_torsion_basis_eq_matrix_apply hTM, map_smul, hv1, smul_zero, map_zero]
   exact ⟨hinj, LinearMap.injective_iff_surjective.1 hinj⟩
 
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in

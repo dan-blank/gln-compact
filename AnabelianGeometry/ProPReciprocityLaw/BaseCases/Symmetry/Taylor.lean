@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.BaseCases.Forms.Basic
 import AnabelianGeometry.ProPReciprocityLaw.BaseCases.Symmetry.Series
 
-set_option autoImplicit false
 
 open scoped MatrixGroups ModularForm Manifold Topology
 open UpperHalfPlane hiding I

@@ -124,7 +124,6 @@ theorem lev_pow (χ : Arith D) (hL : χ.Lev n) (d : DiamondGroupModPow D n) : (�
   refine Multiplicative.toAdd.injective (funext fun i => ?_)
   simp [diamondRepresentativeLift, nsmul_eq_mul]
 
-set_option maxHeartbeats 800000 in
 theorem ker_small (χ : Arith D) (hμ : IsOfFinOrder χ.μ) (hL : χ.Lev n)
     (g : MonoidAlgebra (WeightIwasawaAlgebra D c) (DiamondGroupModPow D n) →+* Ql B.p) (hW : IsIwasawaCharacterExtension (c := c) χ (g.comp (algebraMap (WeightIwasawaAlgebra D c) (MonoidAlgebra (WeightIwasawaAlgebra D c) (DiamondGroupModPow D n)))))
     (hd : ∀ d, g (MonoidAlgebra.of (WeightIwasawaAlgebra D c) (DiamondGroupModPow D n) d) = χ.δ (diamondRepresentativeLift d)) :
@@ -174,7 +173,6 @@ end ArtinGaloisProofs.CharacterKernelOpenness
 namespace ArtinGalois.Fam
 open ArtinGaloisProofs.CharacterKernelOpenness
 
-set_option maxHeartbeats 800000 in
 theorem fMOpen_holds : ArtinGalois.Fam.PreimageIdealsOpen := by
   intro B D c n χ f φ hμ _ hL _ _ hEv hle I hI m
   have hiff : ∀ (k : ℕ) (x : MonoidAlgebra (WeightIwasawaAlgebra D c) (DiamondGroupModPow D n)),

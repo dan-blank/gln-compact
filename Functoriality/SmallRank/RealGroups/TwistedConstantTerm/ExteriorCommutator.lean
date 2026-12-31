@@ -3,8 +3,6 @@ import Functoriality.SmallRank.RealGroups.ChainMapKernels.Defs
 import Functoriality.SmallRank.RealGroups.ChainMapKernels.WignerData
 section
 open Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace ArchimedeanBlockDecomposition
@@ -66,8 +64,6 @@ end
 section
 open Matrix
 open scoped Kronecker Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace ArchimedeanBlockDecomposition
@@ -152,8 +148,6 @@ end
 section
 open Matrix
 open scoped Kronecker Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace ArchimedeanBlockDecomposition
@@ -286,8 +280,6 @@ end
 section
 open Matrix
 open scoped Kronecker Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace ArchimedeanBlockDecomposition

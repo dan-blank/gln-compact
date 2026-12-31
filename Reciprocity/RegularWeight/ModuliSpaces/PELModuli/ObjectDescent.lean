@@ -12,7 +12,6 @@ import Functoriality.SmallRank.AbelianVarieties.AbelianSchemes.UnramifiedAlgebra
 import Functoriality.SmallRank.ModuliSpaces.UnitaryShimuraModels.FiniteAlgebras
 import Functoriality.SmallRank.ModuliSpaces.UnitaryCorrespondences.InvariantDerivations
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 noncomputable section
@@ -134,7 +133,6 @@ end SG
 
 end
 end
-section
 namespace SG
 open _root_.UnitaryShimuraModels
 theorem objectBaseChange_of_pullback (hS : SymmetricPullback) (hR : RosatiCompatiblePullback) (bc : AbelianSchemeBaseChangeExists) (bh : HomBaseChange) : ObjectBaseChange₂ := by
@@ -144,15 +142,12 @@ theorem objectBaseChange_of_pullback (hS : SymmetricPullback) (hR : RosatiCompat
       fun L L' t hL hL' hi hk => Obj.kEq_of_isBC_of_lIso hb hL hL' hi hk⟩⟩
 end SG
 
-end
-section
 namespace SG
 open _root_.UnitaryShimuraModels
 export _root_.UnitaryShimuraModels (rosatiCompatiblePullback_holds symmetricPullback_holds)
 theorem objectBaseChange_of_hom_baseChange (bc : AbelianSchemeBaseChangeExists) (bh : HomBaseChange) : ObjectBaseChange₂ := objectBaseChange_of_pullback symmetricPullback_holds rosatiCompatiblePullback_holds bc bh
 end SG
 
-end
 section
 set_option backward.isDefEq.respectTransparency.types false
 open CategoryTheory AlgebraicGeometry
@@ -212,7 +207,6 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 noncomputable section
@@ -262,7 +256,6 @@ end SG
 
 end
 end
-section
 namespace SG
 open _root_.UnitaryShimuraModels
 def DescInjK : Prop := ∀ (k : Type) [Field k] [NumberField k] (D : Dat k) (i : Lev D) (T : Type) [CommRing T]
@@ -274,7 +267,6 @@ theorem injective_descent_of_kernel_descent (hK : DescInjK) : DescInj := fun k _
   ⟨ObjectDescent.kottwitz_descent D i T s u hok H, hK k D i T s u hok H⟩
 end SG
 
-end
 section
 set_option backward.isDefEq.respectTransparency.types false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry GoodReductionJacobian NeronModelInfra
@@ -313,7 +305,6 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
@@ -495,7 +486,6 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
@@ -646,11 +636,9 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-set_option linter.style.haveILetI false
 noncomputable section
 namespace IwahoriModel.KernelSplittingProjector
 open _root_.UnitaryShimuraModels _root_.UnitaryShimuraModels.AbS _root_.UnitaryShimuraModels.FiniteSubgroupOrder _root_.IwahoriModel.OrderActionQuasiInverse
@@ -855,7 +843,6 @@ end IwahoriModel.KernelSplittingProjector
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
@@ -1011,7 +998,6 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
@@ -1157,7 +1143,6 @@ end IwahoriModel.DifferentialTangentAction
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry

@@ -4,7 +4,6 @@ import Functoriality.SmallRank.PadicGroups.SmoothRepresentations.SchurLemmaHeise
 section
 open MeasureTheory Measure Topology Set
 open scoped NNReal ENNReal
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker.DualPairNonvanishing
 open SymplecticTransfer
@@ -145,7 +144,6 @@ end
 section
 open MeasureTheory Measure Topology Set
 open scoped NNReal ENNReal
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker.DualPairNonvanishing
 open SymplecticTransfer
@@ -261,7 +259,6 @@ end
 section
 open MeasureTheory Matrix Topology Filter
 open scoped Kronecker NNReal ENNReal
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker.DualPairNonvanishing
 open SymplecticTransfer LocalHarmonicAnalysis

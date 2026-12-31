@@ -3,7 +3,6 @@ import Mathlib.AlgebraicGeometry.AffineScheme
 import Mathlib.AlgebraicGeometry.Pullbacks
 import Mathlib.AlgebraicGeometry.Morphisms.Affine
 
-set_option autoImplicit false
 
 noncomputable section
 

@@ -92,8 +92,6 @@ theorem ent : AbelianSurfaceModularity.T.IsobaricLFunctionEntire := by
 end AbelianSurfaceModularity.UnitarySumsOverRat
 end
 end
-section
 namespace AbelianSurfaceModularity
 theorem ent : T.IsobaricLFunctionEntire := UnitarySumsOverRat.ent
 end AbelianSurfaceModularity
-end

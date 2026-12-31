@@ -9,7 +9,6 @@ import AbcConjecture.Foundations.Tiling.ClosedArrays.LocalMaps
 open Finset
 noncomputable section
 namespace AbcFoundations.Tiling.ClosedArrays
-set_option linter.unusedSectionVars false
 variable {V A : Type} {X : V → Type} [Fintype V] [DecidableEq V] [Fintype A] [∀ v, Fintype (X v)] {m ν : ℕ}
   {Y E : (∀ v, X v) → ℚ} (r : (V → Fin m) → A → ∀ v, Fin ν → X v) {θ : (V → Fin m) → A → ℚ}
 

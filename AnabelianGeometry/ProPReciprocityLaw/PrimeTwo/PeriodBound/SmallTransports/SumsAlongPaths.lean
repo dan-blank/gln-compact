@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.HeckeTranslates.TaylorSums
 import AbelianVarieties.PadicPeriodBound.SiegelFamilies.Isogenies.SmallDiscValues
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Two.SmallDisc.Flow

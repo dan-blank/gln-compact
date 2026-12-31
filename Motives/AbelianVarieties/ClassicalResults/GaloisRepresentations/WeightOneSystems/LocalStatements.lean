@@ -1,7 +1,6 @@
 import Results.Clauses.LFunctions.SerreFactors.Conductor
 import Reciprocity.AllWeights.GaloisRepresentations.IwahoriSemistable.IwahoriSpherical
 
-set_option autoImplicit false
 
 noncomputable section
 

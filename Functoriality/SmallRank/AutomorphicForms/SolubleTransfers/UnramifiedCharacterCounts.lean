@@ -18,7 +18,6 @@ section
 open NumberField Filter
 open scoped Classical
 noncomputable section
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 namespace SolubleTowers.UnramifiedCharacterCounts
 open AutomorphicRepresentationsGL hiding WBC
@@ -72,7 +71,6 @@ section
 open NumberField Filter
 open scoped Classical
 noncomputable section
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 namespace SolubleTowers.UnramifiedCharacterCounts
 open AutomorphicRepresentationsGL hiding WBC
@@ -165,7 +163,6 @@ section
 open NumberField Filter
 open scoped Classical
 noncomputable section
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 namespace SolubleTowers.UnramifiedCharacterCounts
 open AutomorphicRepresentationsGL hiding WBC
@@ -236,7 +233,6 @@ section
 open NumberField Filter
 open scoped Classical
 noncomputable section
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 namespace SolubleTowers.UnramifiedCharacterCounts
 open AutomorphicRepresentationsGL hiding WBC
@@ -340,7 +336,6 @@ section
 open NumberField Filter
 open scoped Classical
 noncomputable section
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 namespace SolubleTowers.UnramifiedCharacterCounts
 open AutomorphicRepresentationsGL hiding WBC
@@ -420,18 +415,14 @@ theorem wXt (I : AutomorphicTensorProduct.In) : WXt := by
 end SolubleTowers.UnramifiedCharacterCounts
 end
 end
-section
 namespace SolubleTowers
 theorem wXa (I : AutomorphicTensorProduct.In) : WXa := UnramifiedCharacterCounts.wXa I
 theorem wXb (I : AutomorphicTensorProduct.In) : WXb := UnramifiedCharacterCounts.wXb I
 theorem wXt (I : AutomorphicTensorProduct.In) : WXt := UnramifiedCharacterCounts.wXt I
 end SolubleTowers
-end
 section
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SolubleTowers
@@ -521,8 +512,6 @@ end
 section
 open NumberField Filter
 open scoped Classical Pointwise Kronecker
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SolubleTowers
@@ -577,7 +566,6 @@ theorem virtualIrreducibleCuspidal_of (I : AutomorphicTensorProduct.In) (hA : Mt
 end SolubleTowers
 end
 end
-section
 namespace SolubleTowers.Sh
 theorem extC : IdeleClassUnitaryCharacterExtension := SolubleTowers.extC extA
 theorem xG : GaloisCharactersWithGivenValues := SolubleTowers.xG xH art
@@ -591,4 +579,3 @@ theorem exU (Z : AutomorphicRepresentationsGL.SupercuspidalCorrespondenceExists)
 theorem all (Z : AutomorphicRepresentationsGL.SupercuspidalCorrespondenceExists) : SplitSMO ∧ SplitC ∧ FiniteOrderCharactersWithComponents ∧ GaloisCharactersWithGivenValues ∧ IdeleClassUnitaryCharacterExtension ∧ RtH ∧ RtG ∧ WXa ∧ WXb ∧ WXt ∧ MtA ∧ MtB ∧ ArtinReciprocityForCharacters ∧ VirtualIrreducibleCuspidal ∧ ExU ∧ LFactorsAtAllFinitePlaces :=
   ⟨splitSMO I, splitC I, xH, xG, extC, rtH, rtG, wXa I, wXb I, wXt I, mtA I, mtB I, art, virtualIrreducibleCuspidal_holds I, exU I Z, lFac I Z⟩
 end SolubleTowers.Sh
-end

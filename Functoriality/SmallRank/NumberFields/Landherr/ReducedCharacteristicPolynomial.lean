@@ -6,7 +6,6 @@ section
 
 open scoped NumberField TensorProduct
 open IsDedekindDomain NumberField AutomorphyLiftingStatement WithZero DefiniteUnitaryGroup Polynomial
-set_option linter.unusedSectionVars false
 namespace UnitaryTraceComparison.LandherrPencil
 
 section val
@@ -113,7 +112,6 @@ section
 
 open scoped NumberField TensorProduct ComplexOrder
 open IsDedekindDomain NumberField AutomorphyLiftingStatement WithZero DefiniteUnitaryGroup Polynomial
-set_option linter.unusedSectionVars false
 namespace UnitaryTraceComparison.LandherrPencil
 
 variable {n : ℕ} {E : Type} [Field E] [NumberField E] [IsCMField E]

@@ -89,7 +89,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open AutomorphicComparison (Rp GLv)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -162,7 +161,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open AutomorphicComparison (Rp GLv)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -249,7 +247,6 @@ open NumberField
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphicComparison (Rp GLv)
 open SymplecticTransfer.LB (cv)
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 def GExFun : Prop := ∀ (x : Pt) (a : ℕ) (ρ : Rp (GLv (Fin a) x.v)) (S : Submodule ℂ ρ.Y) (l₀ : ρ.Y →ₗ[ℂ] ℂ)
@@ -263,7 +260,6 @@ end
 end
 section
 open SymplecticTransfer.LB (cv)
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace ParahoricExponentCore
@@ -278,7 +274,6 @@ end
 end
 section
 open SymplecticTransfer.LB (cv)
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 theorem expQOf_holds (hV : GExVecS) (hF : GExFun) : ExpQOf := by
@@ -291,7 +286,6 @@ end
 end
 section
 open SymplecticTransfer.LB (cv action_sub_mem_coinvariantsKer coinvariantsKer_le₂)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -349,7 +343,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open AutomorphicComparison (Rp GLv)
 open SymplecticTransfer.LB (cv action_sub_mem_coinvariantsKer coinvariantsKer_le₂)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -490,19 +483,16 @@ end ExponentEigenvector
 end WeightedShifting
 end
 end
-section
 noncomputable section
 namespace WeightedShifting
 theorem gExFun_holds : GExFun := fun _x _a _ρ S l₀ lam hg hS hne hc he h1 =>
   StableEigenspaceSup.main_aux hg.1 hg.2 S l₀ lam hS hne hc he h1
 end WeightedShifting
 end
-end
 section
 open NumberField
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphicComparison (GLv)
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace TorusBlockValues
@@ -572,7 +562,6 @@ end TorusBlockValues
 end WeightedShifting
 end
 end
-section
 namespace WeightedShifting
 
 theorem gExCont_holds : GExCont := fun x => ⟨TorusBlockValues.continuous_leftBlock x, TorusBlockValues.continuous_rightBlock x⟩
@@ -580,4 +569,3 @@ theorem gExCont_holds : GExCont := fun x => ⟨TorusBlockValues.continuous_leftB
 theorem gExTorT_holds : GExTorT := TorusBlockValues.torusCharacter_eq_one_of_tame
 
 end WeightedShifting
-end

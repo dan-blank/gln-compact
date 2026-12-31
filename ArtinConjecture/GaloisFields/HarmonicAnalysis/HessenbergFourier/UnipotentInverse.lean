@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.Statements.LocalZetaIntegrals.Unfolding
 import ArtinConjecture.GaloisFields.HarmonicAnalysis.HessenbergFourier.PartialFourierInversion
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 open MeasureTheory Matrix ArtinGalois.LocalZetaUnfolding
 open scoped Classical NNReal
 noncomputable section

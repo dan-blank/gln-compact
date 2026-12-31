@@ -54,7 +54,6 @@ open AutomorphyLifting.E (IsAttachedHalfExponent hf)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (Cusp)
 open FramedDeformation (CyclotomicTowerGroup)
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace SemistableCompatibility.IwahoriInnerWeight
@@ -120,8 +119,6 @@ open CharactersWithLocalConditions NumberField
 open AutomorphyLiftingStatement hiding Pl
 open AdelicSymplecticBasics (Pl Fv)
 open ArithmeticGroupCohomology (Level GLa GLq localToAdelicGL localComponentGL prodGL IsLev)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace NormFunctor
@@ -197,7 +194,6 @@ open PolarisedDeformation hiding IsAttachedIntegerExponent hp hf Rg Known Out Re
 open AutomorphyLifting.E (IsAttachedHalfExponent hf)
 open AutomorphicRepresentationsGL (Cusp)
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace SemistableCompatibility
@@ -261,12 +257,10 @@ theorem liftingGenericAtPlace_of_degreeShifting (hP : ChangeOfWeight.T.LiftingWi
 end SemistableCompatibility
 end
 end
-section
 
 namespace SemistableCompatibility.BlockY
 theorem semistableConnectionAtP_holds : T.SemistableLocalConditionsAtP := atPWS_of_tupleTensorBasePointSingle fun p _ _ _ => PeriodModule.tuple_base_point_holds p
 end SemistableCompatibility.BlockY
-end
 section
 
 open scoped Matrix Kronecker Classical
@@ -733,7 +727,6 @@ theorem expC_of_pw (p : ℕ) [Fact p.Prime] : ∀ n (x : WeilDeligneTheory.Pt) j
 end SemistableCompatibility.Z
 end
 end
-section
 
 namespace SemistableCompatibility.Z
 theorem localDictionaryAtP_holds (p : ℕ) [Fact p.Prime] : LocalDictionaryAtP p :=
@@ -741,7 +734,6 @@ theorem localDictionaryAtP_holds (p : ℕ) [Fact p.Prime] : LocalDictionaryAtP p
 theorem allLoc : AllLoc := fun p _ => localDictionaryAtP_holds p
 theorem allGn : AllLocalGenericity := fun p _ => gnL p
 end SemistableCompatibility.Z
-end
 section
 
 open scoped Matrix Pointwise Classical
@@ -839,7 +831,6 @@ section
 
 open scoped Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace SemistableCompatibility.LatticeGenericityOverFields
@@ -958,7 +949,6 @@ theorem genericityAtP_of_lifting (i : DeRhamReciprocity.DeRhamPotentialAutomorph
 end SemistableCompatibility.Z
 end
 end
-section
 
 namespace SemistableCompatibility.SemistableDegreeShifting
 open RegularReciprocity RegularReciprocity.St
@@ -972,16 +962,12 @@ theorem gnC : RegularReciprocity.LocalGlobal₂.GnC .dR := RegularReciprocity.Ge
     (ReciprocityAssembly.liftingWithMonodromyAtP_of_changeOfWeight t) (SenCharacterInfiniteImage.chInf' fun p _ => PadicHodge.local_admissibility_laws p) (coReg2_of regM2_holds) (AutomorphyLifting.T.bfF DeRhamReciprocity.kFl) I.pairLocC) (liftingGenericAtPlace_holds t s)
 theorem localGlobalFull_holds : LocalGlobalFull := ReciprocityAssembly₂.full_local_global_of_generic ReciprocityAssembly.galoisRepExistsAlmostEverywhere_holds (ReciprocityAssembly.l4d t).1 (ReciprocityAssembly.top t).2.2.2.2.2.2.1 s (gnC t s)
 end SemistableCompatibility.SemistableDegreeShifting
-end
-section
 namespace ReciprocityAssembly
 open RegularReciprocity RegularReciprocity.St
 theorem localGlobalSemisimple_of_charpolyFrobenius (h : EichlerShimuraIwahori.CharpolyFrobeniusIwahori) : LocalGlobal₂.LocalGlobalSemisimple₂ := ReciprocityAssembly₂.localGlobalSemisimple_of galoisRepExistsAlmostEverywhere_holds (WeightedShifting.iwahoriCuspGaloisRepresentation_main h)
 theorem lgFull (t : ChangeOfWeight.T.LiftingWithWeightChange) (h : EichlerShimuraIwahori.CharpolyFrobeniusIwahori) : LocalGlobalFull ∧ FontaineMazurExactUnramified .dR :=
   ⟨SemistableCompatibility.SemistableDegreeShifting.localGlobalFull_holds t (localGlobalSemisimple_of_charpolyFrobenius h), (ReciprocityAssembly₂.full_local_global_and_level_of_generic galoisRepExistsAlmostEverywhere_holds (l4d t).1 (localGlobalSemisimple_of_charpolyFrobenius h) (SemistableCompatibility.SemistableDegreeShifting.gnC t (localGlobalSemisimple_of_charpolyFrobenius h))).2⟩
 end ReciprocityAssembly
-end
-section
 
 namespace SemistableCompatibility.Z
 open RegularReciprocity RegularReciprocity.St
@@ -995,4 +981,3 @@ theorem genericityAtP_holds : GenericityAtP := genericityAtP_of_lifting
 theorem lgFullp : FullLocalGlobalAtP := fullpOf allLoc ReciprocityAssembly.galoisRepExistsAlmostEverywhere_holds (ReciprocityAssembly.l4d t).1 (ReciprocityAssembly.top t).2.2.2.2.2.2.1 s (genericityAtP_holds t s y)
 theorem localGlobalFullAtP_semistable : LocalGlobalFullAtP := brFullp ReciprocityAssembly.galoisRepExistsAlmostEverywhere_holds (lgFullp t s y)
 end SemistableCompatibility.Z
-end

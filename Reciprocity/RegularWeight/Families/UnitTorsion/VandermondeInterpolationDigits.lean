@@ -1,6 +1,5 @@
 import Mathlib
 import Reciprocity.RegularWeight.Families.Classicality.StrictMapsAndIsogenies
-section
 
 noncomputable section
 namespace Classicality
@@ -65,8 +64,6 @@ theorem dvd_cancel {O : Type} [CommRing O] [IsDomain O] {ϖ Δ z : O} {d A : ℕ
 end VandermondeDivisibility
 end Classicality
 end
-end
-section
 
 noncomputable section
 namespace Classicality
@@ -147,8 +144,6 @@ theorem mem_span_pow_of_dvd_eval {O : Type} [CommRing O] [IsDomain O] [CharZero 
 end PowerSeriesIdealPow
 end Classicality
 end
-end
-section
 
 noncomputable section
 namespace Classicality
@@ -201,8 +196,6 @@ theorem prod_pt {O : Type} [CommRing O] (ϖ : O) (a m : ℕ) (t : O) (l : J →�
 end KroneckerSubstitution
 end Classicality
 end
-end
-section
 
 noncomputable section
 namespace Classicality
@@ -241,7 +234,6 @@ theorem dual_mul (g h : GL (Fin N) K) : dual (g * h) = dual g * dual h := by
   rw [← antiTranspose_mul₃, mul_inv_rev, Units.val_mul]
 end DualReversal
 end Classicality
-end
 end
 section
 
@@ -373,7 +365,6 @@ section
 open ChangeOfWeight IsLocalRing Filter MvPolynomial
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace CentralKillingStatements
@@ -401,7 +392,6 @@ section
 open IsLocalRing
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace EmbeddingCount
@@ -465,7 +455,6 @@ section
 
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace PositionGapSum
@@ -529,7 +518,6 @@ section
 
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace PadicUnitDigits
@@ -627,7 +615,6 @@ section
 
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace PadicUnitPowerDigits
@@ -703,7 +690,6 @@ section
 
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace FactorExponentBound
@@ -832,7 +818,6 @@ section
 open ChangeOfWeight MvPolynomial
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace ExponentProduct
@@ -890,7 +875,6 @@ section
 open ChangeOfWeight
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace FactorGeneric
@@ -951,7 +935,6 @@ section
 open ChangeOfWeight IsLocalRing Filter MvPolynomial
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace FactorConclusion
@@ -1107,7 +1090,6 @@ end FactorConclusion
 end Classicality
 end
 end
-section
 
 namespace Classicality
 
@@ -1115,8 +1097,6 @@ theorem concreteClassicalityOfInputs_holds (hK : CentralKillingStatements.T.Main
 
 end Classicality
 
-end
-section
 
 noncomputable section
 namespace Classicality
@@ -1170,7 +1150,6 @@ theorem map_alg {n n' : ℕ} (A : ValuationSubring K) (A' : ValuationSubring K')
   ring
 end AlgebraMembership
 end Classicality
-end
 end
 section
 

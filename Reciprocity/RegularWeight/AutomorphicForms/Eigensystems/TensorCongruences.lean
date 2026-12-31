@@ -4,8 +4,6 @@ import Functoriality.SmallRank.PadicGroups.SupercuspidalCongruences.PadicWeight
 import Reciprocity.RegularWeight.AutomorphicForms.Eigensystems.PolynomialIdentity
 section
 open scoped Matrix Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace MatrixRepresentationTensor
@@ -79,8 +77,6 @@ open CharactersWithLocalConditions (Fld)
 open AutomorphyLiftingStatement (Ol Ql)
 open ArithmeticGroupCohomology (GLq)
 open WeightedShifting (cong)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace MatrixRepresentationSubring
@@ -196,9 +192,6 @@ end MatrixRepresentationSubring
 end AutomorphicCohomology
 end
 end
-section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 
@@ -206,5 +199,4 @@ theorem wMod_holds : SphericalLevelStatements.IntegralWeightModelExists := Matri
 
 end AutomorphicCohomology
 
-end
 end

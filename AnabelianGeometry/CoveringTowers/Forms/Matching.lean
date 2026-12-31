@@ -2,7 +2,6 @@ import AnabelianGeometry.CoveringTowers.Forms.Clifford.DepthOne
 import AnabelianGeometry.CoveringTowers.Forms.Families
 import AnabelianGeometry.CoveringTowers.Forms.Steps
 
-set_option autoImplicit false
 
 noncomputable section
 

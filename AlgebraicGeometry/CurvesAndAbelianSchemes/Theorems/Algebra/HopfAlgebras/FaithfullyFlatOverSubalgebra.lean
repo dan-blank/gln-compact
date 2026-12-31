@@ -1,10 +1,8 @@
 import ForMathlib.Compatibility.Declarations
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.HopfAlgebras.TranslationBijective
-section
 namespace FermatProofs.S_HopfAlgebra_exists_subalgebra_pow_char_pow_isReduced
 
-set_option autoImplicit false
 
 open scoped TensorProduct
 
@@ -137,10 +135,7 @@ theorem _root_.HopfAlgebra.exists_subalgebra_pow_char_pow_isReduced
     exact hpowK' _ (hS x hx)
 end S_HopfAlgebra_exists_subalgebra_pow_char_pow_isReduced
 end FermatProofs
-end
-section
 namespace FermatProofs.S_HopfAlgebra_exists_hopfAlgebra_bialgHom_surjective_ker_eq_of_hopfIdeal
-set_option autoImplicit false
 universe u v
 
 open scoped TensorProduct
@@ -408,11 +403,8 @@ theorem _root_.HopfAlgebra.exists_hopfAlgebra_bialgHom_surjective_ker_eq_of_hopf
       ext a; rfl
 end S_HopfAlgebra_exists_hopfAlgebra_bialgHom_surjective_ker_eq_of_hopfIdeal
 end FermatProofs
-end
-section
 namespace FermatProofs.S_HopfAlgebra_exists_hopfAlgebra_surjective_ker_eq_span_of_comul_mem_span_of_antipode_mem
 
-set_option autoImplicit false
 
 open scoped TensorProduct
 
@@ -616,11 +608,8 @@ theorem _root_.HopfAlgebra.exists_hopfAlgebra_surjective_ker_eq_span_of_comul_me
     exact Subalgebra.mem_map.mpr ⟨_, hS x hx, rfl⟩
 end S_HopfAlgebra_exists_hopfAlgebra_surjective_ker_eq_span_of_comul_mem_span_of_antipode_mem
 end FermatProofs
-end
-section
 namespace FermatProofs.S_HopfAlgebra_exists_algEquiv_subalgebraTensor_tensorQuotient_of_comul_mem_span
 
-set_option autoImplicit false
 set_option maxHeartbeats 1600000
 
 open scoped TensorProduct
@@ -903,11 +892,8 @@ theorem _root_.HopfAlgebra.exists_algEquiv_subalgebraTensor_tensorQuotient_of_co
   ⟨HopfSubalgebraTorsor.βEquiv K hΔ, fun h₁ h₂ => HopfSubalgebraTorsor.β_tmul K hΔ h₁ h₂⟩
 end S_HopfAlgebra_exists_algEquiv_subalgebraTensor_tensorQuotient_of_comul_mem_span
 end FermatProofs
-end
-section
 namespace FermatProofs.S_HopfAlgebra_free_subalgebra_of_isNilpotent_ker_counit
 
-set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 1600000
 
 open scoped TensorProduct
@@ -1180,15 +1166,10 @@ theorem _root_.HopfAlgebra.free_subalgebra_of_isNilpotent_ker_counit
   exact Module.Free.of_equiv (LinearEquiv.ofBijective (Λ K e) hbij)
 end S_HopfAlgebra_free_subalgebra_of_isNilpotent_ker_counit
 end FermatProofs
-end
-section
 namespace FermatProofs.S_HopfAlgebra_faithfullyFlat_map_toAlgHom_tensor_of_free_map_of_ker_eq_span
 
-set_option autoImplicit false
 set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 800000
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 
 open scoped TensorProduct
 
@@ -1491,13 +1472,10 @@ theorem _root_.HopfAlgebra.faithfullyFlat_map_toAlgHom_tensor_of_free_map_of_ker
   exact faithfullyFlat_map_inclusion_id K' K hΔ' hΔ
 end S_HopfAlgebra_faithfullyFlat_map_toAlgHom_tensor_of_free_map_of_ker_eq_span
 end FermatProofs
-end
-section
 namespace FermatProofs.S_HopfAlgebra_faithfullyFlat_subalgebra_of_forall_isReduced_of_perfectField
 
 set_option maxHeartbeats 800000
 
-set_option autoImplicit false
 
 open scoped TensorProduct
 
@@ -1710,4 +1688,3 @@ theorem _root_.HopfAlgebra.faithfullyFlat_subalgebra_of_forall_isReduced_of_perf
   exact h1
 end S_HopfAlgebra_faithfullyFlat_subalgebra_of_forall_isReduced_of_perfectField
 end FermatProofs
-end

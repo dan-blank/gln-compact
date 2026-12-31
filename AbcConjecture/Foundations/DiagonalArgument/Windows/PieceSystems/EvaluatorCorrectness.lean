@@ -9,7 +9,6 @@ open Finset SortingNetworks Classical
 open SpectralPoints (Bits)
 open W (F)
 open Fintype (card)
-set_option linter.unusedSectionVars false
 set_option maxRecDepth 8000
 noncomputable section
 

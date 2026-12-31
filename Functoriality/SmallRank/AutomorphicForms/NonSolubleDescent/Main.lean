@@ -23,9 +23,6 @@ import Functoriality.SmallRank.AutomorphicForms.NonSolubleDescent.FiniteFieldGen
 section
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace NonSolubleDescent
@@ -116,9 +113,6 @@ end
 section
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace NonSolubleDescent
@@ -247,9 +241,6 @@ end
 section
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace NonSolubleDescent
@@ -433,17 +424,13 @@ theorem fibB (hA : FsA) (hR : FsR) (hF : Fl) (hU : AuA) : BaseChangeOfLift := by
 end NonSolubleDescent
 end
 end
-section
 namespace NonSolubleDescent
 theorem gA1 : AdelicTestFunctionStatement := ConjugationDeterminantMultiplier.ga1 SimpleTraceFormula.AP_holds
 theorem determinantMultiplierProperties_holds : DeterminantMultiplierProperties := ConjugationDeterminantMultiplier.mk
 end NonSolubleDescent
-end
 section
 open scoped NumberField Topology ENNReal ComplexConjugate Classical InnerProductSpace
 open MeasureTheory Filter Matrix NumberField
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonSolubleDescent.SeparationAwayFromPlaces
 open SimpleTraceFormula SimpleTraceFormula.SpectralComparison LocalHarmonicAnalysis SymplecticTransfer EisensteinContinuation.N TensorTestFunction SimpleTraceFormula.Sep JacquetLanglandsIdentity ApproxIdentitySeparation
@@ -556,8 +543,6 @@ open MeasureTheory Filter Matrix NumberField
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA finitePlaceEmbeddingGL Cusp Fixes)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonSolubleDescent.ProductTestFunction
 open SimpleTraceFormula SimpleTraceFormula.SpectralComparison SimpleTraceFormula.SpectralComparison.UpperFieldFiniteness SimpleTraceFormula.Side LocalHarmonicAnalysis SymplecticTransfer SimpleTraceFormulaKernel TensorTestFunction Soft
@@ -733,8 +718,6 @@ end
 section
 open scoped NumberField Topology Classical
 open MeasureTheory Filter Matrix NumberField
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonSolubleDescent.TwistedOperatorSubspace
 open SimpleTraceFormula SimpleTraceFormula.SpectralComparison LocalHarmonicAnalysis SymplecticTransfer EisensteinContinuation.N
@@ -862,8 +845,6 @@ end
 section
 open scoped NumberField Topology Classical
 open MeasureTheory Filter Matrix NumberField
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonSolubleDescent.TwistedOperatorSubspace
 open SimpleTraceFormula SimpleTraceFormula.SpectralComparison LocalHarmonicAnalysis SymplecticTransfer EisensteinContinuation.N
@@ -921,11 +902,9 @@ theorem twistedTraceFormulaCriterion_of_inputs (h1 : SimpleTwistedTraceFormula) 
 end NonSolubleDescent
 end
 end
-section
 namespace NonSolubleDescent
 namespace C
 open B
 theorem fc : FrC := frC bM formsTransferToModel_holds (fsT fl) (fsC fl)
 end C
 end NonSolubleDescent
-end

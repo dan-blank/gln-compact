@@ -1,10 +1,8 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Morphisms.UniversallyClosedAffineSpace
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.LocalRings.KrullDimensionOneQuotientAvoiding
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Proper.ResidueValuativeSquareDiscreteValuation
-section
 namespace FermatProofs.S_IsConstructible_isClosed_of_forall_specializes_mem_of_jacobsonSpace
 
-set_option autoImplicit false
 
 universe u
 
@@ -104,10 +102,8 @@ theorem solution
   exact hzD.2 (key z hzD.1 hzc)
 end S_IsConstructible_isClosed_of_forall_specializes_mem_of_jacobsonSpace
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 
@@ -119,10 +115,8 @@ theorem IsConstructible.isClosed_of_forall_specializes_mem_of_jacobsonSpace
     (h : ∀ x ∈ C, ∀ y : X, x ⤳ y → IsClosed ({y} : Set X) → y ∈ C) :
     IsClosed C := by p2m_exact_reverting @_root_.FermatProofs.S_IsConstructible_isClosed_of_forall_specializes_mem_of_jacobsonSpace.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_universallyClosed_of_forall_isDiscreteValuationRing_finite_residueField_hasLift
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
@@ -448,10 +442,8 @@ theorem solution
   exact DVRValCritFin.mem_image_of_specializes_of_isClosed hfinC _ HC Z hZ himg ht' hst htc
 end S_AlgebraicGeometry_universallyClosed_of_forall_isDiscreteValuationRing_finite_residueField_hasLift
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 

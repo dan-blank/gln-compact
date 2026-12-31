@@ -2,7 +2,6 @@ import AnabelianGeometry.CoveringTowers.Exact.Defs
 import AnabelianGeometry.CoveringTowers.Iwasawa.Basic
 import AnabelianGeometry.CoveringTowers.Profinite.Derived
 
-set_option autoImplicit false
 
 noncomputable section
 

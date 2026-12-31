@@ -2,7 +2,6 @@ import AnabelianGeometry.TeichmullerForms.Moduli.Nodal
 import AnabelianGeometry.TeichmullerForms.Moduli.Nodal.Global
 import AnabelianGeometry.TeichmullerForms.Prym.Eigendifferentials
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Prym

@@ -6,8 +6,6 @@ section
 open scoped Matrix Topology Classical ContDiff Pointwise
 open MeasureTheory Filter Set
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace CutoffConvolution
@@ -126,8 +124,6 @@ open scoped Matrix Topology Classical
 open MeasureTheory Filter Set
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open LocallySymmetricDeRham (Cusps)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace RegionCutoff
@@ -237,8 +233,6 @@ open scoped Matrix Topology Classical ComplexConjugate Kronecker
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open LocallySymmetricDeRham (complexify₂ contr ParabolicData Cusps latticeImage Repr OpenLev IsIsotypicVector)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace BoundedFormDecay
@@ -338,8 +332,6 @@ open scoped Matrix Topology Classical ComplexConjugate Kronecker
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open LocallySymmetricDeRham (complexify₂ contr ParabolicData Cusps latticeImage Repr OpenLev IsIsotypicVector)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace DecayingPrimitiveLimit
@@ -551,8 +543,6 @@ open scoped Matrix Topology Classical ComplexConjugate Kronecker
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open LocallySymmetricDeRham (complexify₂ contr ParabolicData Cusps latticeImage Repr OpenLev IsIsotypicVector)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace DecayingPrimitiveLimit
@@ -669,8 +659,6 @@ open scoped Matrix Topology Classical ComplexConjugate Kronecker
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open LocallySymmetricDeRham (complexify₂ contr ParabolicData Cusps latticeImage Repr OpenLev IsIsotypicVector)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace DecayingPrimitiveLimit
@@ -747,10 +735,8 @@ end DecayingPrimitiveLimit
 end AutomorphicCohomology
 end
 end
-section
 namespace AutomorphicCohomology
 
 theorem decayingFormReduction_holds : DecayingFormReduction := BoundedFormDecay.decayingFormReduction_of_cuspStep (CuspDecayStep.decayReductionCuspStep_of_deepCuspPrimitive DecayingPrimitiveLimit.deepCuspPrimitive_holds)
 
 end AutomorphicCohomology
-end

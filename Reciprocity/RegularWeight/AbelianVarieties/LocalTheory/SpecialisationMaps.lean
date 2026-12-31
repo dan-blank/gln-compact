@@ -1,13 +1,11 @@
 import Reciprocity.RegularWeight.AbelianVarieties.LocalTheory.ReductionSystems
 import Reciprocity.RegularWeight.AbelianVarieties.LocalTheory.OrdersAndHeight
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField IsLocalRing
 open scoped Matrix
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace IwahoriModel
 namespace ReductionSubspaceTransport
@@ -148,13 +146,11 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField IsLocalRing
 open scoped Matrix
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace IwahoriModel
 namespace ReductionSubspaceInclusion
@@ -301,13 +297,11 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField IsLocalRing
 open scoped Matrix
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace IwahoriModel
 namespace DualReductionSystem

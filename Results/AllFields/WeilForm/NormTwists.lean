@@ -2,7 +2,6 @@ import Results.AllFields.WeilForm.Reduction
 import Results.Clauses.AutomorphicForms.Functoriality.HolomorphicRepresentations
 import Results.Clauses.AutomorphicForms.Functoriality.BlockDiagonalEmbedding
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Matrix Complex

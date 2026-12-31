@@ -3,8 +3,6 @@ import ArtinConjecture.AllFieldsProofs.EveryField.StageFrame.FrobeniusReciprocit
 import ArtinConjecture.AllFields.Complexes.OrdinaryChains.Basic.CompactInduction
 import ArtinConjecture.AllFields.Complexes.OrdinaryChains.Local.Components
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical Pointwise
 namespace ArtinAllFieldsProofs.StepFrameModP

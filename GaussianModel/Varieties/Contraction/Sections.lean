@@ -4,7 +4,6 @@ import GaussianModel.Varieties.Jets.Main
 import GaussianModel.Varieties.MarkedSpace.Divisor
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace GaussianVarieties.Contract
 open Module RamanujanBound Function TensorProduct Local Local.Value

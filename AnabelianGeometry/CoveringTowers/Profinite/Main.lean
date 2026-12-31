@@ -1,6 +1,5 @@
 import AnabelianGeometry.CoveringTowers.Profinite.Limit
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower
 

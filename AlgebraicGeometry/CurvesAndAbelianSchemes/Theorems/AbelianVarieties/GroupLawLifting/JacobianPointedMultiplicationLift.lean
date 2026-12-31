@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.NilpotentThickenings.Isomorphism
-section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_mul_lift_comp_eq_of_exists_mul_lift
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian IsLocalRing
 
@@ -81,10 +79,8 @@ theorem solution
   · rw [← Category.assoc, hm'μ, Category.assoc, (IsIso.comp_inv_eq ρ).mpr hgρ.symm]
 end S_GoodReductionJacobian_RelativeGroupLaw_exists_mul_lift_comp_eq_of_exists_mul_lift
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 p2m_open "CategoryTheory CategoryTheory.Limits AlgebraicGeometry~isIso_of_isPullback_of_isIso_of_isNilpotent_ker NeronModelInfra GoodReductionJacobian IsLocalRing"
 

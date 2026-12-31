@@ -9,7 +9,6 @@ open ProPGrothendieck.SenTheoryCharts (Qb)
 open AbsoluteGrothendieck.ProcyclicUniformWeights (Cyc MaxCyc)
 open AbsoluteGrothendieck.LevelTreeComparison (Op cj)
 open AbsoluteGrothendieck.ProfiniteSurfaceGroupLocal (Up)
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [Fact p.Prime] {Q G E E₁ : Type} [Group Q] [TopologicalSpace Q] [IsTopologicalGroup Q] [CompactSpace Q] [T2Space Q] [TotallyDisconnectedSpace Q]
   [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [T2Space G] [Group E] [TopologicalSpace E] [IsTopologicalGroup E] [CompactSpace E] [Group E₁] [TopologicalSpace E₁] [IsTopologicalGroup E₁] [T2Space E₁]
   {N : Subgroup Q} {q : N →* G} {R : OpenSubgroup E} {m : R →* E₁}

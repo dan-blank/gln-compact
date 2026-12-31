@@ -17,7 +17,6 @@ variable {α β Γ : Type} [Fintype α] [Nonempty α] [Fintype β] [Nonempty β]
   {𝔭 : HeightOneSpectrum (𝓞 F)} {R R' t : ℝ} {c c' Δ Δ' : ℕ} {u v : RealFiltration G.Sub}
   {y y' : α → RealFiltration G.Sub}
 
-section Weights
 
 theorem translate_mem {a b a' b' : ℝ} (h : u ∈ Icc (const a) (const b)) (ha : a' ≤ a + t) (hb : b + t ≤ b') :
     u.translate t ∈ Icc (const a') (const b') :=
@@ -70,7 +69,6 @@ theorem isTame_of_nonpos {f : (α → RealFiltration G.Sub) → ℝ} {C : ℝ} (
     simp only [translate hy, translate hy', mean_translate_eq, add_sub_add_right_eq_sub] at this
     linarith
 
-end Weights
 
 theorem coker_marked_sub_mem {Y Y' : G.Lat} {d : ℝ} (pos : 0 < R) (hY : Y ≤ Y') (hY' : Y' ≤ G.o) (near : -((d * R) • V 𝔭) +ᵥ Y' ≤ Y)
     (hy : ∀ a, y a ∈ Icc (const (-R)) (const 0)) (hy' : ∀ a, y' a ∈ Icc (const (-R)) (const 0)) (le : y ≤ y') :

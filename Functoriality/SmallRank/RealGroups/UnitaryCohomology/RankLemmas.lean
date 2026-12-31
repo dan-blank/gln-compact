@@ -1,8 +1,5 @@
 import Functoriality.SmallRank.LieTheory.UnitaryCohomology.LowestComponents
 open Matrix Module Finset
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryModuleCohomology
 theorem stRank : StRank := by

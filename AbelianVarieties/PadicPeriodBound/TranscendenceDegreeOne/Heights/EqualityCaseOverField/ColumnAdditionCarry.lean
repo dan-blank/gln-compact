@@ -8,7 +8,6 @@ namespace TranscendenceDegreeOne.E.ER
 open AbcFoundations HeightLimitLattices PeriodBoundConeSystems JetModuleSystems Classical
 open JetModuleSystems.S MumfordTateTateForms.LG MumfordTateTateForms.LG.Raw Rc Cx TN
 open JetTheory (NameSampleSpace Ren coord iv nm variableMap₂)
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 section
 variable {I C S : Type} [Fintype I] [DecidableEq I] [Fintype C] [DecidableEq C] [CommRing S]

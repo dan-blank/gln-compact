@@ -6,8 +6,6 @@ import Functoriality.SmallRank.AutomorphicForms.ConstantTerms.InvariantFamilies
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
 open scoped TensorProduct
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.B
 open AdelicSymplecticBasics (Pl Fv)
@@ -182,8 +180,6 @@ end UnitaryConverseTheorem.B
 theorem UnitaryConverseTheorem.heckeRelationsLocalMaps : UnitaryConverseTheorem.HeckeRelationsLocalMaps₂ := UnitaryConverseTheorem.B.heckeRelationsLocalMaps_holds
 end
 end
-section
 namespace UnitaryConverseTheorem
 theorem sec5 : SemilocalConverseTheorem := semilocalConverseTheorem_of_realisation t51 tSpec existsCuspidalRealisation heckeRelationsLocalMaps
 end UnitaryConverseTheorem
-end

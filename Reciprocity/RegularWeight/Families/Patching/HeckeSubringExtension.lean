@@ -11,7 +11,6 @@ section
 
 open ChangeOfWeight Classicality Classicality.T CategoryTheory IntegralDuality.InducedCoefficientMaps IntegralDuality.LevelKilledModules IntegralDuality.PatchedVariableExtension
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace ChangeOfWeight.HeckeVariableExtension₂
 
@@ -114,7 +113,6 @@ open IwahoriModel (Rank)
 open FramedDeformation (TaylorWilesPrimes GlobalLiftingData OPt BlockMatrix₃ spanAlgebraMapPow TanLe)
 open FramedDeformation.GlobalPatchedRing FramedDeformation.PatchedFullnessStatements ChangeOfWeight.PatchingLocalRings ChangeOfWeight.WeightChangeSteps
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace ChangeOfWeight.WeightDescent₂
 namespace T
@@ -161,7 +159,6 @@ open IwahoriModel (Rank)
 open FramedDeformation (TaylorWilesPrimes GlobalLiftingData OPt BlockMatrix₃ spanAlgebraMapPow TanLe)
 open FramedDeformation.GlobalPatchedRing FramedDeformation.PatchedFullnessStatements ChangeOfWeight.PatchingLocalRings
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace ChangeOfWeight.WeightStepBaseData
 variable [Rank] {l : ℕ} [Fact l.Prime] {E : Cf l} {L : Fld} [NumberField L] [IsCMField L] {q : ℕ}
@@ -259,7 +256,6 @@ open IwahoriModel (Rank)
 open FramedDeformation (TaylorWilesPrimes GlobalLiftingData OPt BlockMatrix₃ spanAlgebraMapPow TanLe)
 open FramedDeformation.GlobalPatchedRing FramedDeformation.PatchedFullnessStatements ChangeOfWeight.PatchingLocalRings
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace ChangeOfWeight.WeightChangeSteps
 
@@ -282,7 +278,6 @@ open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing P
 open IwahoriModel (Rank)
 open ChangeOfWeight.PatchingLocalRings
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace ChangeOfWeight.HeckeVariableExtension₂
 section
@@ -337,7 +332,6 @@ open FramedDeformation (TaylorWilesPrimes GlobalLiftingData)
 open ChangeOfWeight.PatchingLocalRings
 open ChangeOfWeight.UnipotentCoordinates ChangeOfWeight.LoFn ChangeOfWeight.LoCm ChangeOfWeight.MinorMonomialLattice PhiModuleTheory.D
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace ChangeOfWeight.HeckeVariableExtension₂
 theorem fam_mem {R : Type} [CommRing R] (T : Subring R) (x : ℕ → R) (m : ℕ)
@@ -396,7 +390,6 @@ open IwahoriModel (Rank)
 open FramedDeformation (TaylorWilesPrimes GlobalLiftingData)
 open ChangeOfWeight.PatchingLocalRings
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace ChangeOfWeight.HeckeVariableExtension₂
 section
@@ -435,7 +428,6 @@ open IwahoriModel (Rank)
 open FramedDeformation (TaylorWilesPrimes GlobalLiftingData)
 open ChangeOfWeight.PatchingLocalRings
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace ChangeOfWeight.HeckeVariableExtension₂
 section

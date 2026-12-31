@@ -1,8 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Etale.UnramifiedOfLocalizations
-section
 namespace FermatProofs.S_AlgebraicGeometry_Flat_of_forall_pullback_snd_localization_atPrime
 
-set_option autoImplicit false
 
 universe u
 
@@ -90,10 +88,8 @@ theorem solution
   exact H p
 end S_AlgebraicGeometry_Flat_of_forall_pullback_snd_localization_atPrime
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 
@@ -105,10 +101,8 @@ theorem AlgebraicGeometry.Flat.of_forall_pullback_snd_localization_atPrime
       Flat (pullback.snd g (Spec.map (CommRingCat.ofHom (algebraMap R (Localization.AtPrime p)))))) :
     Flat g := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_Flat_of_forall_pullback_snd_localization_atPrime.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_Etale_of_forall_pullback_snd_localization_atPrime
 
-set_option autoImplicit false
 
 universe u
 
@@ -126,10 +120,8 @@ theorem solution
   exact Etale.of_formallyUnramified_of_flat g
 end S_AlgebraicGeometry_Etale_of_forall_pullback_snd_localization_atPrime
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

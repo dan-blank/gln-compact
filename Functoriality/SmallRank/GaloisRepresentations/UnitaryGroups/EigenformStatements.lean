@@ -4,7 +4,6 @@ import Functoriality.SmallRank.GaloisRepresentations.Basics.FrobeniusEigenvalues
 section
 open scoped NumberField TensorProduct Matrix Classical
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura
 def dualHeckePolynomial (N q : ℕ) (H : ℂ[X]) : ℂ[X] := (H.roots.map fun a => X - C ((q : ℂ) ^ (N - 1) / a)).prod
@@ -85,7 +84,6 @@ end
 section
 open scoped NumberField Matrix Classical
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura.E
 variable {N l : ℕ} [Fact l.Prime]
@@ -210,7 +208,6 @@ end
 section
 open scoped NumberField Matrix Classical
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura.E
 variable {k E₀ : Fld} [NumberField k] [IsCMField k] {B : Type} [DivisionRing B] [Algebra k B] [StarRing B]
@@ -277,7 +274,6 @@ end
 section
 open scoped NumberField Matrix Classical
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura.E
 variable {N l : ℕ} [Fact l.Prime]

@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.GaloisPoints.SelmerMatrices.DualNumbers
 import ArtinConjecture.AllFields.GaloisPoints.SelmerMatrixDefs
 import ArtinConjecture.AllFields.BaseChange.Towers.UnitsKummerClasses
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.Gal.Mx
 open ArtinSoluble ArtinSoluble.CA Module Matrix Tate
 variable {p : ℕ} [Fact p.Prime] {E : ImagQuad p} {F : Fld E} {S : F.Lev} {A k ι m X : Type} [CommRing A] [IsCNL A]

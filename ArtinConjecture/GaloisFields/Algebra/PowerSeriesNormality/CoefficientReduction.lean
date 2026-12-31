@@ -3,8 +3,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Flatness.Local
 import Reciprocity.RegularWeight.Families.Patching.PowerSeriesFlatness
 
 set_option autoImplicit false
-set_option linter.style.haveILetI false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace ArtinGaloisProofs.PowerSeriesExtensionFlat
 open IsLocalRing

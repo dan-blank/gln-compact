@@ -2,8 +2,6 @@ import Functoriality.SmallRank.TraceFormula.FundamentalLemma.LatticeQuotientRepr
 import ForMathlib.Compatibility.Statements
 section
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceFormula.LatticeQuotientRepresentatives
 open UnitaryTraceFormula.Fl Polynomial
@@ -130,8 +128,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceFormula.LatticeQuotientRepresentatives
 open UnitaryTraceFormula.Fl
@@ -263,8 +259,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceFormula.LatticeQuotientRepresentatives
 open UnitaryTraceFormula.Fl
@@ -400,8 +394,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceFormula.LatticeQuotientRepresentatives
 open UnitaryTraceFormula.Fl

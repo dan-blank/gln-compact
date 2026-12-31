@@ -2,7 +2,6 @@ import ArtinConjecture.SolubleLayers.LinearMethod.Purity.LeadingForms.Regularity
 import ArtinConjecture.SolubleLayers.LinearMethod.Purity.LeadingForms.BlocksWithLines
 import ArtinConjecture.SolubleLayers.LinearMethod.Purity.PurityInBlocks
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinSoluble.L.Purity₂.Site
 open Filter Chars PurityLeadingForms PreBlocks
 variable {p : ℕ} [Fact p.Prime] {C ι σ : Type} [NontriviallyNormedField C] [CompleteSpace C] [IsUltrametricDist C] [IsAlgClosed C]

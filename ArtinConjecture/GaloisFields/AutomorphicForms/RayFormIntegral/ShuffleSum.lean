@@ -4,7 +4,6 @@ import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinGaloisProofs.RayFormEdgeVectors
 open Equiv Finset Function ArtinGaloisProofs.OmegaSignIdentity

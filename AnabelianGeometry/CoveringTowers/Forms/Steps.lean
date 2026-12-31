@@ -2,7 +2,6 @@ import AnabelianGeometry.CoveringTowers.Forms.Statement
 import AnabelianGeometry.CoveringTowers.Forms.TypeSteps
 import AnabelianGeometry.ReciprocityLaw.GaloisRepresentations.Statements
 
-set_option autoImplicit false
 
 noncomputable section
 

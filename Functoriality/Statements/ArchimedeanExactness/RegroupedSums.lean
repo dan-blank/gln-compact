@@ -4,7 +4,6 @@ import Functoriality.SmallRank.RealGroups.ArchimedeanTransfer.TrivialCharacter
 import Functoriality.SmallRank.GaloisRepresentations.WeilDeligne.CharacterDecomposition
 open NumberField Complex Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArchimedeanWeilGroup.ArchParameterSumRegrouping
 open AutomorphicRepresentationsGL hiding WBC
@@ -38,7 +37,6 @@ theorem tenC_singleton_comm (ψ : ComplexParameter₄) (c : ℤ × ℂ) : tensor
   exact Multiset.map_congr rfl fun a _ => add_comm _ _
 theorem realCharacterParameter_mul_I (e : ℕ) (t : ℝ) : realCharacterParameter e (t * I) = {(.inl (decide (Odd e), t), 0)} := by simp [realCharacterParameter]
 section
-set_option linter.unusedSectionVars false
 variable {F K : Fld} [NumberField F] [NumberField K]
 def sg (h : F ≤ K) (v : CP F) (w : CP K) : K →+* ℂ :=
   if w.1.embedding.comp (incl h) = v.1.embedding then w.1.embedding else AutomorphicRepresentationsGL.GaloisRepresentationBasics.conjugateEmbedding₄ w.1.embedding

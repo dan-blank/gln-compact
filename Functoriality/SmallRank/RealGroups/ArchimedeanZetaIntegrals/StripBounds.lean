@@ -3,8 +3,6 @@ import Functoriality.SmallRank.RealGroups.JacquetIntegrals.ArchimedeanHeight
 import Functoriality.SmallRank.RealGroups.ArchimedeanZetaIntegrals.Statements
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical Matrix.Norms.Operator ComplexConjugate
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker.ArchimedeanZetaAssembly
 open AutomorphicRepresentationsGL RankinSelbergTheory ArchimedeanWhittakerTheory ArchimedeanWhittakerTheory.R SymplecticTransfer ArchimedeanWhittakerTheory.ArchimedeanWhittakerEstimates BaseChangeAndInduction

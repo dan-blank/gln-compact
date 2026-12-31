@@ -6,8 +6,6 @@ import Functoriality.SmallRank.Lattices.ClassNumberFiniteness.AdelicLatticeFinit
 section
 open scoped Topology ENNReal Classical Matrix
 open MeasureTheory Filter UnitaryTraceComparison.FiniteTraceFormula
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.CocompactLatticeForms
 variable {G Γ κ : Type} [Group G] [TopologicalSpace G] [MeasurableSpace G] [SimpleTraceFormula.LG G] [Group Γ] [Fintype κ] [DecidableEq κ]
@@ -158,8 +156,6 @@ end
 section
 open scoped Topology ENNReal Classical Matrix
 open MeasureTheory Filter UnitaryTraceComparison.FiniteTraceFormula
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.CocompactLatticeForms
 variable {G Γ κ : Type} [Group G] [TopologicalSpace G] [MeasurableSpace G] [SimpleTraceFormula.LG G] [Group Γ] [Fintype κ] [DecidableEq κ]
@@ -284,8 +280,6 @@ end
 section
 open scoped Topology ENNReal Classical Matrix
 open MeasureTheory Filter UnitaryTraceComparison.FiniteTraceFormula
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.CocompactLatticeForms
 variable {G Γ κ : Type} [Group G] [TopologicalSpace G] [MeasurableSpace G] [SimpleTraceFormula.LG G] [Group Γ] [Fintype κ] [DecidableEq κ]
@@ -466,8 +460,6 @@ end
 section
 open scoped Topology ENNReal Classical Matrix
 open MeasureTheory Filter UnitaryTraceComparison.FiniteTraceFormula
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.CocompactLatticeForms
 variable {G Γ κ : Type} [Group G] [TopologicalSpace G] [MeasurableSpace G] [SimpleTraceFormula.LG G] [Group Γ] [Fintype κ] [DecidableEq κ]
@@ -738,8 +730,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix Topology Classical ComplexOrder
 open NumberField MeasureTheory
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.CocompactLatticeForms
 theorem exU {R ι : Type} [Ring R] [StarRing R] [Algebra ℚ R] [Fintype ι] (pos : ∀ z : R, star z * z = 0 → z = 0)
@@ -877,8 +867,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix Topology Classical
 open NumberField MeasureTheory
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.CocompactLatticeForms
 open UnitaryBaseChange.Sf (bB)
@@ -1039,8 +1027,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix Topology Classical
 open NumberField MeasureTheory
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.CocompactLatticeForms
 variable {E : Type} [Field E] [NumberField E] [IsCMField E]
@@ -1149,8 +1135,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix Topology Classical
 open NumberField MeasureTheory
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.CocompactLatticeForms
 variable {E : Type} [Field E] [NumberField E] [IsCMField E]

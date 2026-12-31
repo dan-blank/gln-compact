@@ -6,7 +6,6 @@ import AnabelianGeometry.ReciprocityLaw.HodgeTateWeights.Embeddings
 import AnabelianGeometry.ReciprocityLaw.HodgeTateWeights.FillingLayers
 import AnabelianGeometry.ReciprocityLaw.HodgeTateWeights.LocalFrobenius
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Cuts
 open NumberField Filter Matrix Weights

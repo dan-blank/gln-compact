@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModel.TopFormOrder
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.NeronIntegralTopFormsSpan
 
-set_option autoImplicit false
 
 universe u
 
@@ -153,10 +151,8 @@ theorem solution
   rw [AdditiveOrderLemmas.addOrd_mul O F ha₁ hcF, (AdditiveOrderLemmas.addOrd_algebraMap_eq_zero_iff O F hc0).mpr hcu, add_zero]
 end NeronIntegralTopFormsSpan
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

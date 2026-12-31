@@ -4,7 +4,6 @@ import AnabelianGeometry.Foundations.LFunctions.EulerProducts.Additivity
 import AnabelianGeometry.Foundations.LFunctions.EulerProducts.Splitting
 
 noncomputable section
-set_option linter.unusedSectionVars false
 
 namespace PadicSections
 namespace G

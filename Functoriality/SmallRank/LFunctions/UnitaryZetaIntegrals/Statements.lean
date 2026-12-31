@@ -7,8 +7,6 @@ import Functoriality.SmallRank.RealGroups.UnitaryDiscreteSeries.Defs
 import Functoriality.SmallRank.AutomorphicForms.PoincareSeries.PureTensorContourShift
 section
 open NumberField Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker
 open SymplecticTransfer UnitaryLift
@@ -113,8 +111,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker
 open SymplecticTransfer UnitaryLift
@@ -179,8 +175,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker
 open SymplecticTransfer UnitaryLift
@@ -209,8 +203,6 @@ end
 end
 section
 open NumberField Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.UnramifiedFixedVectorUnique
 open SymplecticTransfer UnitaryLift

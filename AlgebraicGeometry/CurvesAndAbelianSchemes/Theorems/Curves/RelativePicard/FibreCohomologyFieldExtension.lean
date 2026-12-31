@@ -2,12 +2,10 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Alge
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.ThetaBundle
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.TwoAffineOpenCover.CohomologyFieldExtension
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.TwoAffineOpenCover.CohomologyOfIso
-section
 
 namespace FermatProofs.S_AlgebraicGeometry_RelPicard_exists_twoAffineOpenCover_fibre_finrank_H0_eq_and_subsingleton_H1_iff
 attribute [-simp] AlgebraicGeometry.tilde.functorCompPullbackSpecIso_app
 
-set_option autoImplicit false
 
 universe u
 
@@ -54,11 +52,9 @@ theorem solution
   exact ⟨𝒲', f0.finrank_eq.trans h0, f1.toEquiv.subsingleton_congr.trans h1⟩
 end S_AlgebraicGeometry_RelPicard_exists_twoAffineOpenCover_fibre_finrank_H0_eq_and_subsingleton_H1_iff
 end FermatProofs
-end
 section
 attribute [-simp] AlgebraicGeometry.tilde.functorCompPullbackSpecIso_app
 
-set_option autoImplicit false
 
 universe u
 

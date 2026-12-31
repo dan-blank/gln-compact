@@ -1,6 +1,5 @@
 import GaussianModel.FormsAsCovers.MainTheorem.FarBound.Wild.Base.ChainMonomials
 
-set_option linter.unusedSectionVars false
 
 namespace FormsAsCovers.Summit.Far.Wild
 

@@ -1,6 +1,5 @@
 import AnabelianGeometry.PadicSection.Covers.InertiaFreeCovers
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.PadicSection.Covers

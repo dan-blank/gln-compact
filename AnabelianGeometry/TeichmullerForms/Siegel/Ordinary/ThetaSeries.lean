@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Siegel.Ordinary.AtkinOperatorLattices
 import AnabelianGeometry.TeichmullerForms.Siegel.Basic
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Siegel.Ordinary

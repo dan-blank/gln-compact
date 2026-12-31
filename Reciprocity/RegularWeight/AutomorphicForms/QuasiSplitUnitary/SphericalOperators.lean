@@ -13,8 +13,6 @@ open scoped Classical
 open NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open ArithmeticGroupCohomology (Level GLa localToAdelicGL localComponentGL prodGL IsLev dbl)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace SphericalOperatorsAllLevels
@@ -200,8 +198,6 @@ end
 end
 section
 open NumberField Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.RadicalIwahoriInclusion
 open AdelicSymplecticBasics (Pl Fv)
@@ -312,8 +308,6 @@ end
 end
 section
 open NumberField Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.CuspidalTypeRadical
 open AdelicSymplecticBasics (Pl Fv)
@@ -465,8 +459,6 @@ end
 end
 section
 open NumberField Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.IwahoriRadicalMembership
 open AdelicSymplecticBasics (Pl Fv)
@@ -610,8 +602,6 @@ end
 end
 section
 open NumberField Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.CuspidalTypeUnipotent
 open AdelicSymplecticBasics (Pl Fv)
@@ -696,7 +686,6 @@ theorem cusp {F : Type} [Field F] [NumberField F] (w : Pl F) (n p k r₀ : ℕ) 
 end AutomorphicCohomology.CuspidalTypeUnipotent
 end
 end
-section
 namespace AutomorphicCohomology
 
 theorem fsCusp_holds : CuspidalTypeStatements.FsCusp :=
@@ -704,4 +693,3 @@ theorem fsCusp_holds : CuspidalTypeStatements.FsCusp :=
 
 end AutomorphicCohomology
 
-end

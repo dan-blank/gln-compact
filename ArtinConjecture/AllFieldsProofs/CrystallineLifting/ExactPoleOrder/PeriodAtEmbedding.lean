@@ -3,8 +3,6 @@ import Reciprocity.RegularWeight.PadicHodgeTheory.SemistableBase.Main
 import Reciprocity.RegularWeight.PadicHodgeTheory.RefinedPoints.TorsionLimits
 import Reciprocity.RegularWeight.Families.WeightChange.FramedBlocks
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedSimpArgs false
 noncomputable section
 open scoped TensorProduct Matrix
 open PadicHodge

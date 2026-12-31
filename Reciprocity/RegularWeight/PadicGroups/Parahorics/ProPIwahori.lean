@@ -23,8 +23,6 @@ open AutomorphicComparison (Rp GLv ParabolicInducedSpace Quo mem_parabolicInduce
 open AdelicSymplecticBasics (Pl Fv)
 open SymplecticTransfer hiding IndS dualP
 open SymplecticTransfer.LB LocalHarmonicAnalysis.Jac AutomorphicRepresentationsGL AutomorphicTensorProduct.ParahoricSubgroups
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting.ProPIwahoriInParahoric
 variable {F : Type} [Field F] [NumberField F] {v : Pl F} {n : ℕ} {ι ι' : Type} [Fintype ι] [DecidableEq ι]
@@ -94,7 +92,6 @@ end
 section
 open NumberField Matrix
 open AutomorphicComparison (Rp GLv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting.ParahoricDimensionBound
 open WeightedShifting.ParahoricRadical WeightedShifting.ProPIwahoriInParahoric WeightedShifting.ProPIwahoriFixedInjection
@@ -125,7 +122,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -189,7 +185,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -219,7 +214,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open AutomorphicComparison (Rp GLv)
 open SymplecticTransfer.LB (cv)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -306,7 +300,6 @@ open NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -378,7 +371,6 @@ open NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -429,7 +421,6 @@ open NumberField Polynomial
 open AdelicSymplecticBasics (Pl Fv)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -473,7 +464,6 @@ open NumberField Polynomial
 open AdelicSymplecticBasics (Pl Fv)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -573,7 +563,6 @@ open NumberField Polynomial
 open AdelicSymplecticBasics (Pl Fv)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -618,7 +607,6 @@ open NumberField Polynomial
 open AdelicSymplecticBasics (Pl Fv)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -668,7 +656,6 @@ open NumberField Polynomial
 open AdelicSymplecticBasics (Pl Fv)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -725,7 +712,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open scoped Matrix
-set_option linter.unusedSectionVars false
 namespace WeightedShifting
 namespace ConjugateSelfDualRelation
 
@@ -878,7 +864,6 @@ section
 open NumberField
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphicComparison (Rp GLv)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -900,7 +885,6 @@ section
 open scoped Classical NumberField
 open AutomorphicComparison (Rp GLv)
 open WeilDeligneTheory (Pt)
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace UnramifiedCharacterSupport
@@ -939,7 +923,6 @@ section
 open scoped Classical NumberField
 open AutomorphicComparison (Rp GLv)
 open WeilDeligneTheory (Pt)
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace SegmentCharacter
@@ -992,7 +975,6 @@ section
 open scoped Classical NumberField
 open AutomorphicComparison (Rp GLv)
 open WeilDeligneTheory (Pt)
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace SphericalEmbedding
@@ -1053,7 +1035,6 @@ open NumberField
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open SymplecticTransfer.LB (cv)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -1074,7 +1055,6 @@ section
 open NumberField
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -1117,14 +1097,11 @@ end SecondBlockReduction
 end WeightedShifting
 end
 end
-section
 namespace WeightedShifting
 theorem blkTwo_holds (h : SecondBlockStatement.BlkTwoI) : BlkTwo := SecondBlockReduction.red h
 end WeightedShifting
-end
 section
 open scoped Classical NumberField
-set_option linter.unusedVariables false
 namespace WeightedShifting
 namespace SecondBlockEigenvalues
 
@@ -1151,7 +1128,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open AutomorphicComparison (Rp GLv)
 open SymplecticTransfer.LB (cv)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -1252,7 +1228,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open SymplecticTransfer.LB (cv action_sub_mem_coinvariantsKer coinvariantsKer_le₂)
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace UnipotentExhaustion
@@ -1281,8 +1256,6 @@ end
 end
 section
 open SymplecticTransfer.LB (cv action_sub_mem_coinvariantsKer coinvariantsKer_le₂)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace SmoothSubrepExtension

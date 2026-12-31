@@ -6,7 +6,6 @@ import Results.Clauses.IntegralRepresentations.FinitePlaces
 import Results.Clauses.IntegralRepresentations.Towers
 import Results.Clauses.IntegralRepresentations.InducedCharacter
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.IntegralRep

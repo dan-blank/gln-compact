@@ -394,8 +394,6 @@ open scoped Matrix Pointwise Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField Polynomial
 open AutomorphicRepresentationsGL (Cusp Fixes Hecke)
 
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace PolarisedDeformation
@@ -558,8 +556,6 @@ open scoped Matrix Pointwise Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField Polynomial
 open AutomorphicRepresentationsGL (Cusp Fixes Hecke)
 
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace PolarisedDeformation
@@ -771,8 +767,6 @@ open scoped Matrix Pointwise Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField Polynomial
 open AutomorphicRepresentationsGL (Cusp Fixes Hecke)
 
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace PolarisedDeformation
@@ -877,8 +871,6 @@ open scoped Matrix Pointwise Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField Polynomial
 open AutomorphicRepresentationsGL (Cusp Fixes Hecke)
 
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace PolarisedDeformation
@@ -1020,8 +1012,6 @@ open scoped Matrix Pointwise Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField Polynomial
 open AutomorphicRepresentationsGL (Cusp Fixes Hecke)
 
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace PolarisedDeformation
@@ -1124,8 +1114,6 @@ open scoped Matrix Pointwise Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField Polynomial
 open AutomorphicRepresentationsGL (Cusp Fixes Hecke)
 
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace PolarisedDeformation
@@ -1253,8 +1241,6 @@ open scoped Matrix Pointwise Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField Polynomial
 open AutomorphicRepresentationsGL (Cusp Fixes Hecke)
 
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace PolarisedDeformation
@@ -1433,8 +1419,6 @@ open scoped Matrix Pointwise Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField Polynomial
 open AutomorphicRepresentationsGL (Cusp Fixes Hecke)
 
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace PolarisedDeformation
@@ -1544,8 +1528,6 @@ open scoped Matrix Pointwise Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField Polynomial
 open AutomorphicRepresentationsGL (Cusp Fixes Hecke)
 
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace PolarisedDeformation
@@ -1930,7 +1912,6 @@ theorem B.de (hGAL : GaloisRepresentationAtSplitPlace) (hAt : K.At) (hUp : K.Up)
 end PolarisedDeformation
 end
 end
-section
 
 namespace PolarisedDeformation
 theorem IsobaricInputs.bSeed (I : IsobaricInputs) (g : GaloisRepresentationAtSplitPlace) : B.Seed := B.seed hi.seedIn (da.aiT I.sp) I.baseChangeExists_holds (I.attachedRepresentation_of_galois g) I.up K.ch
@@ -1961,4 +1942,3 @@ theorem bMain (c : UnitaryBaseChange.ClozelU) : B.Main := B.main X.single_factor
   irrTMain H.imUp flMain X.attachedProperties_of_chain X.S.baseChangeSupercuspidalSplit_holds X.S.up X.S.lo X.gt X.S.kill X.R.cong1 X.R.w2 X.g
 end ChainHypotheses
 end PolarisedDeformation
-end

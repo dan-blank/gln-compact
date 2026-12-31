@@ -1,11 +1,7 @@
 import ArtinConjecture.AllFields.EveryField.RankInduction.Representability
 import ArtinConjecture.AllFields.GaloisPoints.GroupIdentities
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
-set_option linter.unusedSimpArgs false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 namespace ArtinAllFieldsProofs.FrameExchangeSubstitution
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.RankInduction₂ ArtinAllFields.Gal ArtinSoluble ArtinSoluble.CA IsLocalRing Topology
 open scoped Classical

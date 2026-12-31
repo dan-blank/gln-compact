@@ -8,7 +8,6 @@ import ArtinConjecture.AllFields.EveryField.BlockStep.FormalDisc.SimpleZeroStabi
 import ArtinConjecture.AllFields.EveryField.BlockStep.FormalDisc.Measures
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.UniversalComplex
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.StageRingChange
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.BlockStep₂ ArtinAllFields.EF.Sh ArtinAllFields.Cx CategoryTheory IsLocalRing

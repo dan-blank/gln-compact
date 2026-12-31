@@ -1,7 +1,6 @@
 import Mathlib.RingTheory.LaurentSeries
 import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
 
-set_option autoImplicit false
 
 noncomputable section
 

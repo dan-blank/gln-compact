@@ -3,7 +3,6 @@ import ArtinConjecture.GaloisFields.Families.FamilyCount.EllipticComponents
 import ArtinConjecture.GaloisFields.AutomorphicForms.Genericity.TwistedCharacter
 import ArtinConjecture.GaloisFields.AutomorphicForms.Duality.SelfDual
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField
 open scoped Classical
 noncomputable section

@@ -549,10 +549,8 @@ theorem main (hp : 4 * h + 7 ≤ p) (σ : Γ p → GL (Fin m) K) (ρ : Γ p → 
 end LocalGlobalTorsion.FontaineLaffailleDualNumbers₂.DualNumberCoordinates
 end
 end
-section
 
 theorem LocalGlobalTorsion.FontaineLaffailleDualNumbers₂.epsK_holds (p : ℕ) [Fact p.Prime] : LocalGlobalTorsion.FontaineLaffailleDualNumbers₂.FontaineLaffailleDualNumbers p := by
   intro h m n K _ _ σ ρ e hK hp hσ hS
   exact LocalGlobalTorsion.FontaineLaffailleDualNumbers₂.DualNumberCoordinates.main hp σ ρ e hσ hS
 
-end

@@ -20,7 +20,6 @@ theorem additive_eq_zero_of_surface_generators [CompactSpace Q] {g : ℕ} {a b :
   have := ClosedSurfaceTowers.Cv.locallyConstant_hom_ext_of_generators h (IsPGroup.of_card he) (QuotientGroup.mk' N) 1 ((IsLocallyConstant.iff_continuous _).2 QuotientGroup.continuous_mk) (IsLocallyConstant.const _)
     (fun i => k (.inl i)) (fun i => k (.inr i)) fun i => i.elim0
   exact lt_irrefl _ ((hN u).1 ((QuotientGroup.eq_one_iff _).1 (DFunLike.congr_fun this u)))
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in

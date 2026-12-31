@@ -2,7 +2,6 @@ import Results.Clauses.AutomorphicForms.Transfer.Statement
 import Results.Clauses.GaloisRepresentations.Artin.Statement
 import Results.Clauses.Statements.Definitions.ChosenObjects
 
-set_option autoImplicit false
 
 open NumberField Filter Matrix Complex
 open scoped Classical Kronecker

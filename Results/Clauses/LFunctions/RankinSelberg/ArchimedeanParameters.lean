@@ -1,6 +1,5 @@
 import Reciprocity.LocalLanglands.Archimedean.RealPlacesSum
 
-set_option autoImplicit false
 
 open Complex
 open scoped Classical

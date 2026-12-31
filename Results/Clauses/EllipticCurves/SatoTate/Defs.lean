@@ -5,7 +5,6 @@ import Mathlib.LinearAlgebra.UnitaryGroup
 import Mathlib.LinearAlgebra.Matrix.IsDiag
 import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 
-set_option autoImplicit false
 
 noncomputable section
 

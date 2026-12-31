@@ -6,7 +6,6 @@ import AnabelianGeometry.TeichmullerForms.Transfer.FinitePlaces.Boundary.Main
 import AnabelianGeometry.TeichmullerForms.Transfer.Analytic.Separation
 import AnabelianGeometry.TeichmullerForms.Transfer.Analytic.Skoda
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Forms.Transfer
 

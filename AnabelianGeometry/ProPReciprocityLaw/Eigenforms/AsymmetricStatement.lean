@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.Eigenforms.TowerStatement
 import AnabelianGeometry.CoveringTowers.Exact.Forms.Statement
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP
 open CategoryTheory AlgebraicGeometry Tower

@@ -4,7 +4,6 @@ import Functoriality.Statements.LFunctions.CompletedLFunctions.ArchimedeanCompar
 section
 open NumberField Complex Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace CompletedLFunctionTheory.La
 open AutomorphicRepresentationsGL (restrictRealParameterToComplex weilInductionComplexReal RP CP incl)
@@ -175,7 +174,6 @@ end
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace CompletedLFunctionTheory
 open La

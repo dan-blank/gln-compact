@@ -249,7 +249,6 @@ theorem blockMatrixLogPure_of (hC : CommutingGradingShift) (hU : PureWeightMul) 
 end DeRhamReciprocity.F.GaloisPurity
 end
 end
-section
 
 namespace DeRhamReciprocity.F.GaloisPurity
 
@@ -259,7 +258,6 @@ theorem galPure_of_symmetricPower_inputs (hG : GaloisLocalMatrixData) (hC : Comm
 
 end DeRhamReciprocity.F.GaloisPurity
 
-end
 section
 
 open scoped Matrix
@@ -634,7 +632,6 @@ end InertiaGeneratorConjugation
 end DeRhamReciprocity.F
 end
 end
-section
 
 noncomputable section
 namespace DeRhamReciprocity.F
@@ -651,7 +648,6 @@ theorem galoisLocalMatrixData_of_frobenius (hF : LocalFrobeniusWeights.ExistsFro
 end GaloisWeightAssembly
 end DeRhamReciprocity.F
 
-end
 end
 section
 
@@ -914,7 +910,6 @@ theorem PureMonodromyGeneric.pureLoweringOperatorVanishes_holds : PureMonodromyG
 end DeRhamReciprocity.F
 end
 end
-section
 
 namespace DeRhamReciprocity.F
 
@@ -922,4 +917,3 @@ theorem genericityFromPurity_of_galPure (h : PureMonodromyGeneric.GalPure) : Gen
 
 end DeRhamReciprocity.F
 
-end

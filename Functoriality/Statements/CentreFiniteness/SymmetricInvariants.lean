@@ -2,7 +2,6 @@ import Functoriality.Statements.CentreFiniteness.Defs
 section
 open NumberField Matrix MvPolynomial
 open scoped ContDiff Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicRepComparison.Z.E
 open AutomorphicRepresentation AutomorphicRepComparison.Z

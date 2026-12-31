@@ -2,7 +2,6 @@ import AbelianVarieties.UniformBounds.LatticeMarkingStatements
 import ZilberPink.Siegel.WeaklySpecial.WeightedComparison
 import ZilberPink.SiegelEffective.EffectiveSizes.IntegralMatrices
 
-set_option autoImplicit false
 noncomputable section
 namespace AbelianUniformBounds.P.ReducedBasisGenerators
 open Matrix SiegelZilberPink SiegelEffective

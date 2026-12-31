@@ -9,7 +9,6 @@ import Mathlib.AlgebraicGeometry.Limits
 import Mathlib.FieldTheory.RatFunc.AsPolynomial
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.CurveModelSmooth
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -705,7 +704,6 @@ theorem liftOfRange_spec (j : R →+* F) (hj : Function.Injective j) (g : B →+
 
 end RingLemmas
 
-section SpecLemmas
 
 theorem SpecMap_cancel {R F Y : CommRingCat.{u}} (j : R ⟶ F) (hj : Function.Injective j)
     (u v : Spec R ⟶ Spec Y) (h : Spec.map j ≫ u = Spec.map j ≫ v) : u = v := by
@@ -721,7 +719,6 @@ theorem fromSpecStalk_comp {X : Scheme.{u}} {A : CommRingCat.{u}} (f : X ⟶ Spe
   rw [Spec.map_comp, ← Scheme.SpecMap_stalkMap_fromSpecStalk, Spec.fromSpecStalk_eq']
   rfl
 
-end SpecLemmas
 
 section LiftLemma
 

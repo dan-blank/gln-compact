@@ -2,7 +2,6 @@ import Functoriality.Statements.AutomorphicForms.EisensteinSeries.Statement
 import Functoriality.SmallRank.AutomorphicForms.FlathNumberField.AdeleRing
 open NumberField IsDedekindDomain MeasureTheory Matrix Complex Filter Topology
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
 noncomputable section
 namespace IsobaricSumTheory
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk

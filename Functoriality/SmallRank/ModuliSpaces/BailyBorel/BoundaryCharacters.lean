@@ -410,7 +410,6 @@ end
 section
 open CategoryTheory Limits AlgebraicGeometry NumberField Matrix Filter Topology
 open scoped ComplexOrder
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UniformisedCompactification
 namespace Cex
@@ -636,7 +635,6 @@ open CategoryTheory Limits AlgebraicGeometry NumberField Matrix Filter Topology
 open UnitaryShimuraModels (Coc evalAt Chart)
 open EtaleCohomologyTheory (SmallScheme₂ Sp specMapOfRingHom₂ GPt IsQuasiCompactSeparated)
 open UnitarySimilitudeShimura.AutomorphicAmpleness (ComplexPointsOver In ev)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UniformisedCompactification
 namespace Cex
@@ -713,7 +711,6 @@ open CategoryTheory Limits AlgebraicGeometry NumberField Matrix Filter Topology
 open UnitaryShimuraModels (Coc evalAt Chart)
 open EtaleCohomologyTheory (SmallScheme₂ Sp specMapOfRingHom₂ GPt IsQuasiCompactSeparated)
 open UnitarySimilitudeShimura.AutomorphicAmpleness (ComplexPointsOver In ev)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UniformisedCompactification
 namespace Cex
@@ -823,7 +820,6 @@ open CategoryTheory Limits AlgebraicGeometry NumberField Matrix Filter Topology
 open UnitaryShimuraModels (Coc evalAt Chart)
 open EtaleCohomologyTheory (SmallScheme₂ Sp specMapOfRingHom₂ GPt IsQuasiCompactSeparated)
 open UnitarySimilitudeShimura.AutomorphicAmpleness (ComplexPointsOver In ev)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UniformisedCompactification
 namespace Cex
@@ -898,7 +894,6 @@ open CategoryTheory Limits AlgebraicGeometry NumberField Matrix Filter Topology
 open UnitaryShimuraModels (Coc evalAt Chart)
 open EtaleCohomologyTheory (SmallScheme₂ Sp specMapOfRingHom₂ GPt IsQuasiCompactSeparated)
 open UnitarySimilitudeShimura.AutomorphicAmpleness (ComplexPointsOver In ev)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UniformisedCompactification
 namespace Cex
@@ -995,7 +990,6 @@ open CategoryTheory Limits AlgebraicGeometry NumberField Matrix Filter Topology
 open UnitaryShimuraModels (Coc evalAt Chart)
 open EtaleCohomologyTheory (SmallScheme₂ Sp specMapOfRingHom₂ GPt IsQuasiCompactSeparated)
 open UnitarySimilitudeShimura.AutomorphicAmpleness (ComplexPointsOver In ev)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UniformisedCompactification
 namespace Cex

@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.Statements.GammaFactors.FunctionalEquationHypotheses
 import ArtinConjecture.GaloisFields.LFunctions.ExponentialSeries.BoundedMeasurableNorms
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField Filter Complex
 open scoped Classical ComplexConjugate
 noncomputable section

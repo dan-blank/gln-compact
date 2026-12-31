@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.Statements.Slices.SliceDerivatives
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField MeasureTheory Matrix Filter Topology
 open scoped Classical
 noncomputable section

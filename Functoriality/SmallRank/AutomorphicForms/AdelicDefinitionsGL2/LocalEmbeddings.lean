@@ -2,7 +2,6 @@ import Functoriality.SmallRank.Statements.RamanujanSelbergGL2.DefinitionProperti
 import Functoriality.SmallRank.AutomorphicForms.LocalComponents.AdelicTopology
 open NumberField IsDedekindDomain MeasureTheory Matrix Complex
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace GT
 theorem sanRot : ExpEqRotation := fun θ => by

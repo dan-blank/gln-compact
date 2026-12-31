@@ -6,7 +6,6 @@ import ArtinConjecture.GaloisFields.Statements.CuspidalCohomology.WeightComparis
 import ArtinConjecture.GaloisFields.Statements.CuspidalCohomology.RegularAlgebraicWeight
 import ArtinConjecture.GaloisFields.Families.FamilyThroughPoint.LimitPoint
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 800000
 open CategoryTheory Matrix NumberField IsDedekindDomain Filter
 open scoped Classical TensorProduct

@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.Analysis.AnalyticProduct.ReferenceFunctionRows
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 namespace ArtinAllFieldsProofs.DistributionProduct
 
 theorem prodMul_append_bound {N M : ℕ} [NeZero M] {w : Fin N → ℤ} {w' : Fin M → ℤ} {b : ℤ}

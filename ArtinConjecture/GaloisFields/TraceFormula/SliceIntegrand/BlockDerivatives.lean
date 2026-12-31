@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.AutomorphicForms.ThetaConvergence.ArchimedeanDecay
 import ArtinConjecture.GaloisFields.AutomorphicForms.Slices.LowerLeftMinor
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open Matrix
 open scoped ContDiff
 noncomputable section

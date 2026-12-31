@@ -1,5 +1,4 @@
 import Functoriality.SmallRank.GaloisRepresentations.ImprimitiveImage.ArithmeticStatement
-section
 
 namespace ImprimitiveImage
 
@@ -166,8 +165,6 @@ theorem zP0 : ExistsSplitPrimeNotOneMod.{u} := by
   rw [frob_root hF hd.pos ((Nat.coprime_primes hp hd).mpr hpd) hζ.1, hmod]
 
 end ImprimitiveImage
-end
-section
 
 namespace ImprimitiveImage
 
@@ -282,8 +279,6 @@ theorem zP1 : ExistsPrimeConjugationFrobenius.{u} := by
       inv_mul_cancel₀ (hζ.ne_zero hn.ne')]
 
 end ImprimitiveImage
-end
-section
 
 namespace ImprimitiveImage
 
@@ -336,4 +331,3 @@ theorem reductionInducedFromUnramified_holds : ReductionInducedFromUnramified.{u
     Module.algebraMap_end_apply, one_pow, mul_one]
 
 end ImprimitiveImage
-end

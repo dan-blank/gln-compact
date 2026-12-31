@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.LocalBigMonodromy.HodgeTateFiltrationNotKept
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.LocalBigMonodromy.GenericCharacters
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Two

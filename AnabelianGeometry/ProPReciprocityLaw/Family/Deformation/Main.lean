@@ -1,6 +1,5 @@
 import AnabelianGeometry.ProPReciprocityLaw.Family.Deformation.Polar
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Family

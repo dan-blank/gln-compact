@@ -4,7 +4,6 @@ import Motives.AbelianVarieties.ClassicalResults.ModuliSpaces.SiegelFamily.Theta
 import Motives.AbelianVarieties.ClassicalResults.ModuliSpaces.SiegelFamily.PeriodMatrix
 import Motives.AbelianVarieties.ClassicalResults.ModuliSpaces.SiegelFamily.ParameterExistence
 
-set_option autoImplicit false
 
 noncomputable section
 namespace AbelianMotives.ClassicalResults₂.CanonicalThetaHeight

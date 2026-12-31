@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Transfer.Analytic.Algebraic
 import AnabelianGeometry.TeichmullerForms.Transfer.Analytic.Substitution
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Transfer.Analytic

@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.Basic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_ProjSpace_map_preimage_basicOpen_X
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -22,7 +20,6 @@ theorem solution (R A : Type u) [CommRing R] [CommRing A] [Algebra R A] (n : ℕ
 end
 end S_AlgebraicGeometry_ProjSpace_map_preimage_basicOpen_X
 end FermatProofs
-end
 section
 
 open CategoryTheory AlgebraicGeometry

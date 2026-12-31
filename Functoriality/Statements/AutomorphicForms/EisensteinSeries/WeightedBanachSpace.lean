@@ -2,7 +2,6 @@ import Functoriality.Statements.AutomorphicForms.EisensteinSeries.Statement
 section
 open MeasureTheory Filter Topology
 open scoped ENNReal
-set_option linter.unusedVariables false
 noncomputable section
 namespace IsobaricSumTheory.WeightedBoundedFunctions
 section space
@@ -187,7 +186,6 @@ end
 end
 section
 open NumberField MeasureTheory Filter Topology
-set_option linter.unusedVariables false
 noncomputable section
 namespace IsobaricSumTheory.WeightedBoundedFunctions
 open AutomorphicRepComparison (Fa)

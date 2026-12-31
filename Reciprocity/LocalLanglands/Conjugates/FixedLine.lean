@@ -1,6 +1,5 @@
 import Reciprocity.LocalLanglands.Conjugates.Propositions
 
-set_option autoImplicit false
 
 namespace LocalLanglandsTheory.ConjugatesUnderAutComplex
 open AutomorphicComparison (Rp)

@@ -6,7 +6,6 @@ import Reciprocity.RegularWeight.AbelianVarieties.IsogenyChains.Defs
 import Reciprocity.RegularWeight.AbelianVarieties.IsogenyChains.FiniteAlgebraLocalisation
 import Reciprocity.RegularWeight.ModuliSpaces.PELModuli.ObjectDescent
 section
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency.types false
 open CategoryTheory Limits AlgebraicGeometry NumberField
 noncomputable section
@@ -75,7 +74,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing
 open scoped TensorProduct
 noncomputable section

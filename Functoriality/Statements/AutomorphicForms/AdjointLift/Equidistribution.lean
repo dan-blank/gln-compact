@@ -11,7 +11,6 @@ import Functoriality.Statements.AutomorphicForms.CuspidalRepresentations.Transfe
 section
 open NumberField Filter Topology Set
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace CompletedLFunctionTheory.LowRankEquidistribution
 open RamanujanSelberg CyclicBaseChange CyclicBaseChange.SatoTateFromSymPowers CyclicBaseChange.SatoTateGLThree
@@ -159,7 +158,6 @@ end
 section
 open NumberField Filter Topology Set
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace CompletedLFunctionTheory.LowRankEquidistribution
 open RamanujanSelberg CyclicBaseChange
@@ -221,7 +219,6 @@ end
 section
 open NumberField Filter Topology
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace CompletedLFunctionTheory.LowRankEquidistribution
 open RamanujanSelberg CyclicBaseChange
@@ -272,10 +269,8 @@ theorem liftTwo (K : AutomorphicRepComparison.AutomorphicHypotheses) (x : Transf
 end CompletedLFunctionTheory.LowRankEquidistribution
 end
 end
-section
 namespace CompletedLFunctionTheory
 theorem sT2 : SatoTateRankTwoReduction := fun x tr sc fl F _ _ hF => ⟨LowRankEquidistribution.satoTate_of_admissible x tr sc fl hF, LowRankEquidistribution.forms2 (tr.1 F hF)⟩
 theorem sT3 : RankThreeFormsReduction := fun tr s F _ _ hF => LowRankEquidistribution.forms3 (tr.1 F hF) (s F hF)
 theorem s2L : S2L := fun K x l sq _ _ _ hF f hn hu => LowRankEquidistribution.liftTwo K x l sq hF f hn hu
 end CompletedLFunctionTheory
-end

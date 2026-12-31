@@ -24,7 +24,6 @@ import AnabelianGeometry.SectionConjecture.OpenCurves.DecompositionGroupSplits
 import AnabelianGeometry.SectionConjecture.OpenCurves.FunctionFieldForm
 import AnabelianGeometry.SectionConjecture.OpenCurves.SchemeForms
 
-set_option autoImplicit false
 
 namespace SectionsAndComplements
 

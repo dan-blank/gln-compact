@@ -4,7 +4,6 @@ import Mathlib.RingTheory.MvPolynomial.IrreducibleQuadratic
 import Mathlib.RingTheory.TotallySplit
 import AbelianVarieties.MumfordTate.ThetaModels.Foundations.ProjectiveModel.Basic
 
-section
 
 namespace Abc.ProjectiveModel
 
@@ -60,7 +59,6 @@ open Abc.Galois
 namespace Abc.ProjectiveModel
 
 open CategoryTheory AlgebraicGeometry Limits MvPolynomial
-section
 
 theorem nonempty_gradedAlgebra_of_homogeneous_ker {K A ι : Type} [Field K] [CommRing A]
     [Algebra K A]
@@ -90,7 +88,6 @@ theorem nonempty_gradedAlgebra_of_homogeneous_ker {K A ι : Type} [Field K] [Com
     mul_mem := fun _ _ _ _ ⟨p, hp, e⟩ ⟨q, hq, e'⟩ =>
       ⟨p * q, IsHomogeneous.mul hp hq, e ▸ e' ▸ map_mul π p q⟩ }⟩
 
-end
 
 end Abc.ProjectiveModel
 
@@ -203,7 +200,6 @@ end Abc.ProjectiveModel
 
 end
 
-end
 
 section
 

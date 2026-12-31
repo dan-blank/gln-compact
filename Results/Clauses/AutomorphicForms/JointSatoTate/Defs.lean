@@ -1,6 +1,5 @@
 import AutomorphicForms.GeneralLinear.NumberFields.Statements.Representations.Statement
 
-set_option autoImplicit false
 
 noncomputable section
 

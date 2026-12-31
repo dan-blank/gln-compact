@@ -5,7 +5,6 @@ import ArtinConjecture.GaloisFields.AutomorphicForms.ScalarProducts.CompositumFo
 import ArtinConjecture.GaloisFields.RepresentationTheory.BrauerInduction.FixedFieldsAndAverages
 set_option autoImplicit false
 set_option maxHeartbeats 800000
-set_option linter.style.haveILetI false
 open NumberField IsDedekindDomain Filter
 open scoped Classical
 noncomputable section

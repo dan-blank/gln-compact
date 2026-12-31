@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.BlockStep.BlockDescent.TwoOutOfThree
 import ArtinConjecture.AllFields.EveryField.Operators.BlockPoles.BoundedChains
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.TotalComplexRank
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.KoszulConeDescent
 open CategoryTheory CategoryTheory.Limits ArtinAllFields.CyclicPatchedModules ArtinAllFields.EF.Sh

@@ -4,7 +4,6 @@ import Functoriality.SmallRank.LFunctions.EulerProducts.AdditiveEulerProduct
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.GodementJacquetArchimedean
 open AutomorphicRepresentationsGL SymplecticTransfer RankinSelbergTheory.GodementJacquetGlobal RankinSelbergTheory.E5
@@ -136,7 +135,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.GodementJacquetArchimedean
 open AutomorphicRepresentationsGL SymplecticTransfer RankinSelbergTheory.GodementJacquetGlobal RankinSelbergTheory.E5

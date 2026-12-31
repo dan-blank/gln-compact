@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.Statements.KTypes.TorusCharacters
 import Functoriality.SmallRank.AutomorphicForms.LocalComponents.AdelicTopology
 set_option autoImplicit false
 noncomputable section
-set_option linter.style.haveILetI false
 open MeasureTheory
 open scoped ComplexConjugate
 namespace ArtinGaloisProofs.InvariantComplement

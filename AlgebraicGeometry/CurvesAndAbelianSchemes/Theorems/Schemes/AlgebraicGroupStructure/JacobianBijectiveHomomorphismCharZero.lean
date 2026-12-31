@@ -4,10 +4,8 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.Endomor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.HenselianRings.IdempotentLifting
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GroupSchemeHopfAlgebras.JacobianGlobalSectionsHopfAlgebra
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.HopfAlgebras.CartierReducedness
-section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_relativeGroupLaw_schemeKer_forall_mem_torsionSubset_iff
 
-set_option autoImplicit false
 
 universe u
 
@@ -214,10 +212,8 @@ theorem solution
       exact KerGrp.ι_mem L n t y
 end S_GoodReductionJacobian_RelativeGroupLaw_exists_relativeGroupLaw_schemeKer_forall_mem_torsionSubset_iff
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 
@@ -244,10 +240,8 @@ theorem GoodReductionJacobian.RelativeGroupLaw.exists_relativeGroupLaw_schemeKer
         x ∈ L.torsionSubset t n ↔
           ∃ y : SchemeHomOver t (pullback.fst (L.schemeNsmul n) (L.one (𝟙 (Spec (CommRingCat.of R)))).1 ≫ f), NeronModelInfra.schemeHomOverComp y ⟨pullback.fst (L.schemeNsmul n) (L.one (𝟙 (Spec (CommRingCat.of R)))).1, rfl⟩ = x) := by p2m_exact_reverting @_root_.FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_relativeGroupLaw_schemeKer_forall_mem_torsionSubset_iff.solution
 end
-section
 namespace FermatProofs.S_HenselianLocalRing_exists_isIdempotentElem_moduleFinite_quotient_of_quasiFinite
 
-set_option autoImplicit false
 
 namespace FinitePart
 
@@ -292,7 +286,6 @@ theorem exists_isIdempotentElem_notMem_iff {C : Type*} [CommRing C] [IsArtinianR
     rw [ite_eq_left h]
     exact one_ne_zero
 
-section finiteAlg
 
 theorem map_maximalIdeal_le_of_isMaximal {R : Type*} [CommRing R] [IsLocalRing R]
     {A : Type*} [CommRing A] [Algebra R A] [Module.Finite R A] (𝔑 : Ideal A) [𝔑.IsMaximal] :
@@ -339,7 +332,6 @@ theorem exists_isIdempotentElem_notMem_iff_of_moduleFinite (R : Type*) [CommRing
     rw [← hεē, ← Ideal.mem_comap, hcomap]
   rw [hmem, hēT _ hmax, hTbar, Set.mem_ofPred_eq, hcomap]
 
-end finiteAlg
 
 section finitePart
 
@@ -484,7 +476,6 @@ theorem solution
   FinitePart.exists_finitePart
 end S_HenselianLocalRing_exists_isIdempotentElem_moduleFinite_quotient_of_quasiFinite
 end FermatProofs
-end
 section
 
 universe u v
@@ -496,10 +487,8 @@ theorem HenselianLocalRing.exists_isIdempotentElem_moduleFinite_quotient_of_quas
       Module.Finite R (S ⧸ Ideal.span ({1 - e} : Set S)) ∧
       ∀ 𝔮 : Ideal S, 𝔮.IsPrime → 𝔮.comap (algebraMap R S) = IsLocalRing.maximalIdeal R → e ∉ 𝔮 := by p2m_exact_reverting @_root_.FermatProofs.S_HenselianLocalRing_exists_isIdempotentElem_moduleFinite_quotient_of_quasiFinite.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_exists_isFinite_isOpenImmersion_disjoint_cover_of_locallyQuasiFinite_of_henselianLocalRing
 
-set_option autoImplicit false
 
 universe u
 
@@ -693,10 +682,8 @@ theorem solution
     exact y.2 (hsp _ hy)
 end S_AlgebraicGeometry_exists_isFinite_isOpenImmersion_disjoint_cover_of_locallyQuasiFinite_of_henselianLocalRing
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 
@@ -713,10 +700,8 @@ theorem AlgebraicGeometry.exists_isFinite_isOpenImmersion_disjoint_cover_of_loca
       Disjoint (Set.range i) (Set.range j) ∧
       IsLocalRing.closedPoint R ∉ Set.range (j ≫ g) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_exists_isFinite_isOpenImmersion_disjoint_cover_of_locallyQuasiFinite_of_henselianLocalRing.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_exists_isFinite_isOpenImmersion_isClosed_cover_isEmpty_pullback_of_locallyQuasiFinite_of_henselianLocalRing
 
-set_option autoImplicit false
 
 universe u
 
@@ -754,10 +739,8 @@ theorem solution
     rw [← hs, Spec.map_apply, CommRingCat.hom_ofHom, IsLocalRing.PrimeSpectrum.comap_residue]
 end S_AlgebraicGeometry_exists_isFinite_isOpenImmersion_isClosed_cover_isEmpty_pullback_of_locallyQuasiFinite_of_henselianLocalRing
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 
@@ -777,10 +760,8 @@ theorem AlgebraicGeometry.exists_isFinite_isOpenImmersion_isClosed_cover_isEmpty
       IsEmpty ↑(pullback (j ≫ g)
         (Spec.map (CommRingCat.ofHom (IsLocalRing.residue R)))) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_exists_isFinite_isOpenImmersion_isClosed_cover_isEmpty_pullback_of_locallyQuasiFinite_of_henselianLocalRing.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_existsUnique_comp_eq_of_universallyClosed_of_closedPoint_notMem_range
 
-set_option autoImplicit false
 
 universe u
 
@@ -816,10 +797,8 @@ theorem solution
   rw [← cancel_mono i, hf', IsOpenImmersion.lift_fac]
 end S_AlgebraicGeometry_existsUnique_comp_eq_of_universallyClosed_of_closedPoint_notMem_range
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 
@@ -834,11 +813,9 @@ theorem AlgebraicGeometry.existsUnique_comp_eq_of_universallyClosed_of_closedPoi
     (f : T ⟶ X) [UniversallyClosed (f ≫ g)] :
     ∃! f' : T ⟶ Xf, f' ≫ i = f := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_existsUnique_comp_eq_of_universallyClosed_of_closedPoint_notMem_range.solution
 end
-section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_hopfAlgebra_finitePart_schemeKer_of_henselianLocalRing
 attribute [-simp] GoodReductionJacobian.relativeGroupLawOfGrpObj_inv GoodReductionJacobian.relativeGroupLawOfGrpObj_mul GoodReductionJacobian.overHomEquivSchemeHomOver_apply_coe GoodReductionJacobian.relativeGroupLawOfGrpObj_one GoodReductionJacobian.overHomEquivSchemeHomOver_symm_apply_left
 
-set_option autoImplicit false
 
 universe u
 
@@ -1180,11 +1157,9 @@ theorem solution
 
 end S_GoodReductionJacobian_RelativeGroupLaw_exists_hopfAlgebra_finitePart_schemeKer_of_henselianLocalRing
 end FermatProofs
-end
 section
 attribute [-simp] NeronModelInfra.schemeHomOverComp_id_left NeronModelInfra.schemeHomOverComp_id_right NeronModelInfra.schemeHomOverId_coe NeronModelInfra.NeronModelPropertyBundle.endExtensionEquiv_apply NeronModelInfra.schemeHomOverComp_coe GoodReductionJacobian.relativeGroupLawOfGrpObj_inv GoodReductionJacobian.relativeGroupLawOfGrpObj_mul GoodReductionJacobian.overHomEquivSchemeHomOver_apply_coe GoodReductionJacobian.relativeGroupLawOfGrpObj_one GoodReductionJacobian.overHomEquivSchemeHomOver_symm_apply_left
 
-set_option autoImplicit false
 
 universe u
 
@@ -1221,11 +1196,9 @@ theorem GoodReductionJacobian.RelativeGroupLaw.exists_hopfAlgebra_finitePart_sch
           ((e T' (.toConv (g.comp φ.ofConv))).val : SchemeHomOver _ f).1 =
             Spec.map (CommRingCat.ofHom g.toRingHom) ≫ (e T φ).val.1) := by p2m_exact_reverting @_root_.FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_hopfAlgebra_finitePart_schemeKer_of_henselianLocalRing.solution
 end
-section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_hopfAlgebra_iso_of_isClosedImmersion_of_isFinite_of_subgroup
 attribute [-simp] NeronModelInfra.schemeHomOverComp_id_left NeronModelInfra.schemeHomOverComp_id_right NeronModelInfra.schemeHomOverId_coe NeronModelInfra.NeronModelPropertyBundle.endExtensionEquiv_apply NeronModelInfra.schemeHomOverComp_coe GoodReductionJacobian.relativeGroupLawOfGrpObj_inv GoodReductionJacobian.relativeGroupLawOfGrpObj_mul GoodReductionJacobian.overHomEquivSchemeHomOver_apply_coe GoodReductionJacobian.relativeGroupLawOfGrpObj_one GoodReductionJacobian.overHomEquivSchemeHomOver_symm_apply_left
 
-set_option autoImplicit false
 
 universe u
 
@@ -1526,11 +1499,9 @@ theorem solution
   FiniteSubgroupHopfAlgebra.main L hcomm ι hone hmul
 end S_GoodReductionJacobian_RelativeGroupLaw_exists_hopfAlgebra_iso_of_isClosedImmersion_of_isFinite_of_subgroup
 end FermatProofs
-end
 section
 attribute [-simp] GoodReductionJacobian.RelativeGroupLaw.nsmul_zero GoodReductionJacobian.RelativeGroupLaw.mem_torsionSubset GoodReductionJacobian.RelativeGroupLaw.nsmul_succ NeronModelInfra.schemeHomOverComp_id_left NeronModelInfra.schemeHomOverComp_id_right NeronModelInfra.schemeHomOverId_coe NeronModelInfra.NeronModelPropertyBundle.endExtensionEquiv_apply NeronModelInfra.schemeHomOverComp_coe GoodReductionJacobian.relativeGroupLawOfGrpObj_inv GoodReductionJacobian.relativeGroupLawOfGrpObj_mul GoodReductionJacobian.overHomEquivSchemeHomOver_apply_coe GoodReductionJacobian.relativeGroupLawOfGrpObj_one GoodReductionJacobian.overHomEquivSchemeHomOver_symm_apply_left
 
-set_option autoImplicit false
 
 universe u
 
@@ -1568,11 +1539,9 @@ theorem GoodReductionJacobian.RelativeGroupLaw.exists_hopfAlgebra_iso_of_isClose
           ((e T' (.toConv (g.comp φ.ofConv))).val : SchemeHomOver _ f).1 =
             Spec.map (CommRingCat.ofHom g.toRingHom) ≫ (e T φ).val.1) := by p2m_exact_reverting @_root_.FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_hopfAlgebra_iso_of_isClosedImmersion_of_isFinite_of_subgroup.solution
 end
-section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_isIso_of_isProper_of_bijective_schemeHomOverComp_of_charZero
 attribute [-simp] GoodReductionJacobian.RelativeGroupLaw.nsmul_zero GoodReductionJacobian.RelativeGroupLaw.mem_torsionSubset GoodReductionJacobian.RelativeGroupLaw.nsmul_succ GoodReductionJacobian.relativeGroupLawOfGrpObj_inv GoodReductionJacobian.relativeGroupLawOfGrpObj_mul GoodReductionJacobian.overHomEquivSchemeHomOver_apply_coe GoodReductionJacobian.relativeGroupLawOfGrpObj_one GoodReductionJacobian.overHomEquivSchemeHomOver_symm_apply_left
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 
@@ -1847,11 +1816,9 @@ theorem solution
   BijHomIsoSol.main LG hcG LH p hp hbij
 end S_GoodReductionJacobian_RelativeGroupLaw_isIso_of_isProper_of_bijective_schemeHomOverComp_of_charZero
 end FermatProofs
-end
 section
 attribute [-simp] GoodReductionJacobian.RelativeGroupLaw.nsmul_zero GoodReductionJacobian.RelativeGroupLaw.mem_torsionSubset GoodReductionJacobian.RelativeGroupLaw.nsmul_succ GoodReductionJacobian.relativeGroupLawOfGrpObj_inv GoodReductionJacobian.relativeGroupLawOfGrpObj_mul GoodReductionJacobian.overHomEquivSchemeHomOver_apply_coe GoodReductionJacobian.relativeGroupLawOfGrpObj_one GoodReductionJacobian.overHomEquivSchemeHomOver_symm_apply_left
 
-set_option autoImplicit false
 
 universe u
 

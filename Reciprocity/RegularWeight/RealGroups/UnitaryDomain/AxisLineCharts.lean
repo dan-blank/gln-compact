@@ -8,7 +8,6 @@ import Reciprocity.RegularWeight.RealGroups.UnitaryDomain.FrameCoordinates
 import Functoriality.SmallRank.Analysis.SeveralComplexVariables.Osgood
 import Reciprocity.RegularWeight.AutomorphicForms.UnitaryCusps.UniformisedVarieties
 section
-set_option linter.unusedSectionVars false
 open MvPolynomial
 noncomputable section
 namespace UnitaryCusps
@@ -66,7 +65,6 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open MvPolynomial
 noncomputable section
 namespace UnitaryCusps
@@ -122,7 +120,6 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory AlgebraicGeometry MvPolynomial
 open NumberField
 open UnitaryShimuraModels (Coc)
@@ -195,7 +192,6 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory AlgebraicGeometry MvPolynomial
 open NumberField
 open UnitaryShimuraModels (Coc)
@@ -300,11 +296,9 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UnitaryCusps
 variable [IwahoriModel.Rank]
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]

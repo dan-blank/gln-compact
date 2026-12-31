@@ -3,7 +3,6 @@ import Results.Clauses.AbelianVarieties.Assembly.HypothesesFromGeometry
 import Results.Clauses.AbelianVarieties.Endomorphisms.PowerSums
 import Results.Clauses.AbelianVarieties.WeilPairing.AdjointTrace
 
-set_option autoImplicit false
 
 namespace MainClauses.AbelianCuspForms
 

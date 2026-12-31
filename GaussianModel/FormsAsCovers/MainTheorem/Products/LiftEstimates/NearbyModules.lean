@@ -3,7 +3,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.Products.LiftEstimates.SubmoduleL
 import GaussianModel.FormsAsCovers.MainTheorem.Products.FirstSlices.Statement
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 

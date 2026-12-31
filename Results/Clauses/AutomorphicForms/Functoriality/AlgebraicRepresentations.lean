@@ -1,6 +1,5 @@
 import Results.Clauses.LieTheory.MaximalCompactSubgroups.Defs
 
-set_option autoImplicit false
 
 open Matrix MvPolynomial
 

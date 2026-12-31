@@ -1,6 +1,5 @@
 import Mathlib
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 noncomputable section
 open Polynomial
 namespace ArtinGaloisProofs.F11_one

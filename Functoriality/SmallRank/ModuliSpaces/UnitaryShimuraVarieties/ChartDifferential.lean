@@ -549,7 +549,6 @@ theorem chart_period_bound_with_pole : ChartPeriodBoundWithPole := by
 end UniformisedCompactification
 end
 end
-section
 noncomputable section
 namespace UniformisedCompactification
 namespace OdeUnitBallBound
@@ -640,7 +639,6 @@ theorem odeGap : OdePathEscapeBound := by
 
 end UniformisedCompactification
 
-end
 end
 section
 open MvPolynomial CategoryTheory AlgebraicGeometry

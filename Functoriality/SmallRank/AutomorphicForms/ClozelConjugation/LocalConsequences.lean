@@ -9,7 +9,6 @@ open UnitaryLift (V Ov cP Split LocalOddUnitary chosenPlaceAbove₂ uEig)
 open AutomorphicComparison (Rp GLv)
 open AutomorphicRepresentationsGL (Cusp)
 open DefiniteUnitaryGroup (IsConjugateRep cjR isConjugateRep_conjugate)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.ClozelConjugateForm
 section misc

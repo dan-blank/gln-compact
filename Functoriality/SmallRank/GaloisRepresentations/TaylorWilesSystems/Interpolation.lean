@@ -2,8 +2,6 @@ import Functoriality.SmallRank.HeckeAlgebras.CongruenceInterpolation.GroupRingFo
 import Functoriality.SmallRank.GaloisRepresentations.TaylorWilesSystems.CongruenceGradedPieces
 import Functoriality.SmallRank.HeckeAlgebras.CongruenceInterpolation.Interpolation
 import Functoriality.SmallRank.HeckeAlgebras.TaylorWilesSystems.AbstractAutomorphicData
-section
-set_option linter.unusedSectionVars false
 namespace AutomorphyLifting
 section
 open scoped Matrix Classical NumberField TensorProduct
@@ -212,9 +210,6 @@ end
 end LR
 end
 end AutomorphyLifting
-end
-section
-set_option linter.unusedSectionVars false
 namespace AutomorphyLifting
 section
 open scoped Matrix Classical NumberField TensorProduct
@@ -471,4 +466,3 @@ end
 end LR
 end
 end AutomorphyLifting
-end

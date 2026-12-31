@@ -10,7 +10,6 @@ import Functoriality.SmallRank.AutomorphicForms.FourierExpansion.PartialWhittake
 import Functoriality.SmallRank.AutomorphicForms.PoincareSeries.SymplecticBasic
 section
 open NumberField IsDedekindDomain Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryConverseTheorem
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -86,8 +85,6 @@ end
 end
 section
 open NumberField IsDedekindDomain NumberField.InfinitePlace NumberField.Units NumberField.Units.dirichletUnitTheorem
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.P
 open CellEstimates
@@ -258,8 +255,6 @@ end
 end
 section
 open NumberField IsDedekindDomain 
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.P
 open CellEstimates
@@ -448,8 +443,6 @@ end
 end
 section
 open NumberField IsDedekindDomain 
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.P
 open CellEstimates
@@ -573,8 +566,6 @@ end
 end
 section
 open NumberField IsDedekindDomain 
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.P
 open CellEstimates
@@ -763,8 +754,6 @@ end
 end
 section
 open NumberField IsDedekindDomain 
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.P
 open CellEstimates
@@ -841,8 +830,6 @@ end
 end
 section
 open NumberField IsDedekindDomain 
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.P
 open CellEstimates
@@ -979,8 +966,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.P
 open CellEstimates
@@ -1133,8 +1118,6 @@ end
 end
 section
 open NumberField IsDedekindDomain 
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.P
 open CellEstimates
@@ -1157,7 +1140,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryConverseTheorem.Cell
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -1313,7 +1295,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryConverseTheorem
 open Cell CellEstimates
@@ -1429,7 +1410,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryConverseTheorem
 open AdelicSymplecticBasics (Pl Fv toV)

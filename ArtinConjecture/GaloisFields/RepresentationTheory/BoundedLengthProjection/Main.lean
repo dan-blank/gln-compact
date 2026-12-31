@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.Statements.MeanValueTheory.BasicEstimates
 import ArtinConjecture.GaloisFields.RepresentationTheory.BoundedLengthProjection.TensorProjector
 import ArtinConjecture.GaloisFields.RepresentationTheory.BoundedLengthProjection.BoundedLengthFunctions
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open MeasureTheory Complex Filter
 open scoped Classical ComplexConjugate InnerProductSpace
 noncomputable section

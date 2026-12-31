@@ -3,8 +3,6 @@ import Functoriality.SmallRank.RealGroups.JacquetIntegrals.TorusScaling
 import Functoriality.SmallRank.RealGroups.GodementSections.ApproximateIdentity
 section
 open Matrix MeasureTheory Finset
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.GodementSections
 namespace GindikinKarpelevichCone

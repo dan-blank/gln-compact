@@ -3,7 +3,6 @@ import Functoriality.SmallRank.LFunctions.LocalZetaIntegrals.CompactIntegration
 import Functoriality.SmallRank.LFunctions.LocalFactors.LaurentEntire
 import Functoriality.SmallRank.Adeles.AdelicGroups.ProductMeasures
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SymplecticTransfer.LF
 open AdelicSymplecticBasics

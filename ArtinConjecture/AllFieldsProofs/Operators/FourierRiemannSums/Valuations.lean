@@ -2,7 +2,6 @@ import Mathlib
 import ArtinConjecture.SolubleLayers.ZetaCocycles.KroneckerCocycle.Adele.StrongApproximation
 import ArtinConjecture.AllFieldsProofs.Operators.FourierRiemannSums.GridSums
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open NumberField IsDedekindDomain
 namespace ArtinAllFieldsProofs.AdelicMatrixGridSums

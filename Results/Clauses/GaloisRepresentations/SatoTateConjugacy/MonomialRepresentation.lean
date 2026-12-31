@@ -5,7 +5,6 @@ import Mathlib.Topology.Algebra.ContinuousMonoidHom
 import Mathlib.Topology.Algebra.OpenSubgroup
 import Mathlib.GroupTheory.Index
 
-set_option autoImplicit false
 
 noncomputable section
 

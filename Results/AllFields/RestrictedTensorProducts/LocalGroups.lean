@@ -3,7 +3,6 @@ import Functoriality.Statements.CentreFiniteness.PlaceLocalGroups
 import Functoriality.Statements.AutomorphicForms.IrreducibleQuotient.OpenSubgroups
 import Functoriality.SmallRank.AutomorphicForms.CuspFormVectors.LocalHeckeOperators
 
-set_option autoImplicit false
 
 open NumberField Filter Matrix NumberField.InfinitePlace NumberField.InfinitePlace.Completion
 open scoped Classical

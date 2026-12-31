@@ -6,7 +6,6 @@ import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.OpenImag
 import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.SenTheory.AlmostPurity.InertiaLifting
 import AnabelianGeometry.Foundations.Curves.Shafarevich.RankOneClosure
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Prym.Specialise
 open NumberField Filter IntermediateField

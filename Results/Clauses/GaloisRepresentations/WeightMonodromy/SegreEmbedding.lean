@@ -1,6 +1,5 @@
 import Reciprocity.AllWeights.Schemes.Bertini.SegreEmbedding
 
-set_option autoImplicit false
 
 noncomputable section
 

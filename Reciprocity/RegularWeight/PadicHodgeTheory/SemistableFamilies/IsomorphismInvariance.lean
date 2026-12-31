@@ -131,7 +131,6 @@ end SemistableBoxTangent
 end EichlerShimuraIwahori
 end
 end
-section
 
 namespace EichlerShimuraIwahori
 
@@ -142,7 +141,6 @@ theorem boxSLaw (hCl : SemistableCompatibility.T.ClJ) (hReg : SemistableCompatib
 
 end EichlerShimuraIwahori
 
-end
 section
 
 open CharactersWithLocalConditions AutomorphyLiftingStatement IsLocalRing LocalLiftingRing LocalLiftingRing.A MvPowerSeries
@@ -1643,7 +1641,6 @@ theorem locC_of_famC_fPtC_artC (hE : T.NilpotentExpLaws p) (hC : T.LogCocycleLaw
     · rw [Units.val_mul]; congr 1; ext a b; exact hq' _
 end SemistableCompatibility
 end
-section
 
 namespace SemistableCompatibility
 
@@ -1671,4 +1668,3 @@ theorem semistableLinksAtPRefined_of_purityLaws (hE : ∀ (p : ℕ) [Fact p.Prim
 
 end SemistableCompatibility
 
-end

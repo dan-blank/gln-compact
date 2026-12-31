@@ -157,7 +157,6 @@ def LevelModelGeometricPoints : Prop := ∀ (c : AllPlacesAboveLSetting) (S : Se
 end UnitaryVanishing
 end
 end
-section
 noncomputable section
 namespace UnitaryVanishing
 open IwahoriModel (Rank)
@@ -196,10 +195,8 @@ structure ModuliProblemHypotheses : Prop where
   strEq : IwahoriModel.IsogenyCorrespondence.StrEq
 end UnitaryVanishing
 end
-end
 section
 open CategoryTheory Limits AlgebraicGeometry NumberField IsLocalRing
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryVanishing
 open IwahoriModel (Rank)
@@ -264,7 +261,6 @@ end
 end
 section
 open CategoryTheory Limits AlgebraicGeometry IsLocalRing
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryVanishing
 open _root_.UnitaryShimuraModels (SmallScheme₄ Sp spm)
@@ -376,8 +372,6 @@ end
 end
 section
 open CategoryTheory Limits AlgebraicGeometry NumberField IsLocalRing
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryVanishing
 open IwahoriModel (Rank)
@@ -424,10 +418,6 @@ end
 end
 section
 open CategoryTheory Limits AlgebraicGeometry
-set_option linter.unusedSimpArgs false
-set_option linter.style.haveILetI false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryVanishing
 open IwahoriModel (Rank)
@@ -523,8 +513,6 @@ end
 section
 open CategoryTheory Limits AlgebraicGeometry
 open scoped Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryVanishing
 open IwahoriModel (Rank LocalGL₃ VLf)
@@ -572,8 +560,6 @@ end
 section
 open CategoryTheory Limits AlgebraicGeometry
 open scoped Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryVanishing
 open IwahoriModel (Rank LocalGL₃ VLf)
@@ -625,8 +611,6 @@ end
 section
 open CategoryTheory Limits AlgebraicGeometry
 open scoped Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryVanishing
 open IwahoriModel (Rank LocalGL₃ VLf)
@@ -735,8 +719,6 @@ end
 end
 section
 open CategoryTheory Limits AlgebraicGeometry
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryVanishing
 open IwahoriModel (Rank LocalGL₃ VLf)
@@ -909,7 +891,6 @@ open _root_.UnitaryShimuraModels (SmallScheme₄ Sp spm AbS IsOrderLinearHom)
 open _root_.UnitaryShimuraModels.AbS IwahoriModel.SG IwahoriModel.IsogenyCorrespondence
 namespace TorsionBijectionInverse
 open TorsionBijectionTransport
-set_option linter.unusedSectionVars false
 
 section Gen
 variable {A B : Type} [AddCommGroup A] [AddCommGroup B] {β : A → B}
@@ -995,7 +976,6 @@ open _root_.UnitaryShimuraModels (SmallScheme₄ Sp spm AbS IsOrderLinearHom)
 open _root_.UnitaryShimuraModels.AbS IwahoriModel.SG IwahoriModel.IsogenyCorrespondence
 namespace TorsionBijectionEquivalence
 open TorsionBijectionTransport TorsionBijectionInverse
-set_option linter.unusedSectionVars false
 
 variable {c : AllPlacesAboveLSetting} {I : Type} {Ω₁ Ω₂ Ω₃ : Type} [Field Ω₁] [Field Ω₂] [Field Ω₃] {u₁ : NaiveModuliObject c.i Ω₁} {u₂ : NaiveModuliObject c.i Ω₂}
   {u₃ : NaiveModuliObject c.i Ω₃} {u₁' : I → AbS Ω₁ c.D.g} {u₂' : I → AbS Ω₂ c.D.g} {u₃' : I → AbS Ω₃ c.D.g}
@@ -1143,7 +1123,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField
 open scoped Matrix
 noncomputable section
@@ -1231,7 +1210,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField
 open scoped Matrix Classical
 noncomputable section
@@ -1311,7 +1289,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField
 open scoped Matrix Classical
 noncomputable section

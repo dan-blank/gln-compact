@@ -1,7 +1,6 @@
 import Reciprocity.RegularWeight.Families.Classicality.StrictMapsAndIsogenies
 import Reciprocity.RegularWeight.Algebra.LiftingAlgebra.SaturatedIdeal
 import Reciprocity.RegularWeight.Statements.WeightChange.EndPoint
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -49,8 +48,6 @@ theorem card_idx {R : Type} [CommRing R] (I : Ideal R) : Nat.card (R ⧸ I) = I.
 end PowerIdealIndex
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -133,8 +130,6 @@ end
 end PowerIdealIndex
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -195,7 +190,6 @@ theorem d_eq {f m : ℕ} {u : (LC.Ov v)ˣ}
 end
 end PowerIdealIndex
 end ChangeOfWeight
-end
 end
 section
 

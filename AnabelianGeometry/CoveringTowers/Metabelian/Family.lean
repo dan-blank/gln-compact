@@ -2,7 +2,6 @@ import AnabelianGeometry.CoveringTowers.Metabelian.Defs
 import AnabelianGeometry.CoveringTowers.Profinite.Cover
 import AnabelianGeometry.CoveringTowers.Traces.Reidemeister
 
-set_option autoImplicit false
 
 noncomputable section
 

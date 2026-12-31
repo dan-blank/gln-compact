@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.Bound.Approximate.Size
 import AnabelianGeometry.ProPReciprocityLaw.Bound.Approximate.Newton
 
-set_option autoImplicit false
 
 open MvPolynomial
 

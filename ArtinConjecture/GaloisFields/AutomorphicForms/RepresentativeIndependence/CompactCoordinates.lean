@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.Statements.HarmonicForms.ComparisonMap
 import ArtinConjecture.GaloisFields.AutomorphicForms.FormTransport.LieAlgebraDecomposition
 import ArtinConjecture.GaloisFields.AutomorphicForms.DeterminantTwist.Twist
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open NumberField IsDedekindDomain Filter
 open scoped Classical TensorProduct Matrix Kronecker Matrix.Norms.Operator
 noncomputable section

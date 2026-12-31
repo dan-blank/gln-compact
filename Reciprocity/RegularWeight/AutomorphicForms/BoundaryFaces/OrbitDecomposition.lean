@@ -5,7 +5,6 @@ import Reciprocity.RegularWeight.HomologicalAlgebra.WeightedShifting.DimensionSh
 section
 open ArithmeticGroupCohomology (Level)
 open AutomorphicCohomology (coefficientCohomology)
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 def componentConjugateStabiliser {Γ 𝒢 : Type} [Group Γ] [Group 𝒢] (ι : Γ →* 𝒢) (e : 𝒢 →* 𝒢) (K : Subgroup 𝒢) (x : 𝒢) : Subgroup Γ :=
@@ -24,7 +23,6 @@ end
 section
 open ArithmeticGroupCohomology (Level Fn transl)
 open AutomorphicCohomology (coefficientRepresentation coefficientModule)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting.AwayFromPlacesComponent
 section grp
@@ -72,7 +70,6 @@ end
 section
 open ArithmeticGroupCohomology (Level Fn transl)
 open AutomorphicCohomology (coefficientRepresentation coefficientModule)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting.OrbitProjectionEquivariance
 open WeightedShifting.AwayFromPlacesComponent
@@ -133,7 +130,6 @@ section
 open ArithmeticGroupCohomology (Level Fn transl)
 open AutomorphicCohomology (coefficientRepresentation coefficientModule)
 open CategoryTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting.OrbitRelationRepresentatives
 open WeightedShifting.AwayFromPlacesComponent WeightedShifting.OrbitProjectionEquivariance
@@ -187,7 +183,6 @@ section
 open ArithmeticGroupCohomology (Level Fn transl)
 open AutomorphicCohomology (coefficientRepresentation coefficientModule)
 open CategoryTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting.OrbitLinearEquiv
 open WeightedShifting.AwayFromPlacesComponent WeightedShifting.OrbitProjectionEquivariance WeightedShifting.OrbitRelationRepresentatives
@@ -241,7 +236,6 @@ section
 open ArithmeticGroupCohomology (Level Fn transl)
 open AutomorphicCohomology (coefficientRepresentation coefficientModule)
 open CategoryTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting.OrbitValueRecovery
 open WeightedShifting.AwayFromPlacesComponent WeightedShifting.OrbitProjectionEquivariance WeightedShifting.OrbitRelationRepresentatives WeightedShifting.OrbitLinearEquiv
@@ -299,7 +293,6 @@ section
 open ArithmeticGroupCohomology (Level Fn transl)
 open AutomorphicCohomology (coefficientRepresentation coefficientModule)
 open CategoryTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting.OrbitPreimageSection
 open WeightedShifting.AwayFromPlacesComponent WeightedShifting.OrbitProjectionEquivariance WeightedShifting.OrbitRelationRepresentatives WeightedShifting.OrbitLinearEquiv WeightedShifting.OrbitValueRecovery
@@ -363,7 +356,6 @@ section
 open ArithmeticGroupCohomology (Level Fn transl)
 open AutomorphicCohomology (coefficientRepresentation coefficientModule)
 open CategoryTheory groupCohomology
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace WeightedShifting.CoinducedOrbitKilling
@@ -412,16 +404,13 @@ theorem holds : PlaceProjectionOrbitDecomposition := by
 end WeightedShifting.CoinducedOrbitKilling
 end
 end
-section
 namespace WeightedShifting
 
 theorem placeProjectionOrbitDecomposition_holds : PlaceProjectionOrbitDecomposition := CoinducedOrbitKilling.holds
 
 end WeightedShifting
-end
 section
 open MvPolynomial
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -486,7 +475,6 @@ end SupportCongruenceAdditivity
 end WeightedShifting
 end
 end
-section
 noncomputable section
 namespace WeightedShifting
 namespace KillingIdealPowerDescent
@@ -505,5 +493,4 @@ theorem kills_pow_succ_of_kills_subgroup {Λ T 𝒢 Γ₁ H N : Type} [CommRing 
   rwa [map_smul, LinearEquiv.symm_apply_apply, map_zero] at h2
 end KillingIdealPowerDescent
 end WeightedShifting
-end
 end

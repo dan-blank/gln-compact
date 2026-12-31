@@ -1,6 +1,5 @@
 import AnabelianGeometry.CoveringTowers.Forms.Weil.Correspondence
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower.Forms
 

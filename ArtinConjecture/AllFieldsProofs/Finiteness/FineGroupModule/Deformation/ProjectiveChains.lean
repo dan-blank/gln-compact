@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.Complexes.OrdinaryChains.Basic.BaseChange
 import ArtinConjecture.AllFields.Complexes.OrdinaryChains.Basic.BorelIwasawa
 import ArtinConjecture.AllFieldsProofs.Finiteness.FineGroupModule.Deformation.Closure
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical TensorProduct
 namespace ArtinAllFieldsProofs.FineGroupModule

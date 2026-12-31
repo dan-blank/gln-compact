@@ -11,7 +11,6 @@ import Functoriality.SmallRank.LFunctions.GammaFactors.Telescoping
 section
 open NumberField IsDedekindDomain Complex Filter
 open scoped Classical
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace CompletedLFunctionTheory.Sh
@@ -88,7 +87,6 @@ end
 section
 open NumberField IsDedekindDomain Complex Filter
 open scoped Classical Topology
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace CompletedLFunctionTheory.Sh
@@ -139,7 +137,6 @@ end
 section
 open NumberField IsDedekindDomain Complex Filter
 open scoped Classical
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace CompletedLFunctionTheory

@@ -9,8 +9,6 @@ open MeasureTheory Filter
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (GLv)
 open SimpleTraceFormula (IsLocallyConstantCompactSupport₂ BiInv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.HeckeDoubleCosetSums
 section gen
@@ -167,8 +165,6 @@ open MeasureTheory Filter
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (GLv)
 open SimpleTraceFormula (IsLocallyConstantCompactSupport₂ BiInv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.HeckeDoubleCosetSums
 open UnitaryTraceFormula.UltrametricIntegralMatrices
@@ -254,8 +250,6 @@ open MeasureTheory Filter
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (GLv)
 open SimpleTraceFormula (IsLocallyConstantCompactSupport₂ BiInv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.HeckeDoubleCosetSums
 open UnitaryTraceFormula.UltrametricIntegralMatrices
@@ -443,8 +437,6 @@ open MeasureTheory Filter
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (GLv)
 open SimpleTraceFormula (IsLocallyConstantCompactSupport₂ BiInv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.HeckeDoubleCosetSums
 open UnitaryTraceFormula.UltrametricIntegralMatrices
@@ -626,8 +618,6 @@ open MeasureTheory Filter
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (GLv)
 open SimpleTraceFormula (IsLocallyConstantCompactSupport₂ BiInv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.HeckeDoubleCosetSums
 open UnitaryTraceFormula.UltrametricIntegralMatrices
@@ -765,8 +755,6 @@ open MeasureTheory Filter
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (GLv)
 open SimpleTraceFormula (IsLocallyConstantCompactSupport₂ BiInv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.HeckeDoubleCosetSums
 open UnitaryTraceFormula.UltrametricIntegralMatrices
@@ -834,8 +822,6 @@ open MeasureTheory Filter
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (GLv)
 open SimpleTraceFormula (IsLocallyConstantCompactSupport₂ BiInv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.HeckeDoubleCosetSums
 open UnitaryTraceFormula.UltrametricIntegralMatrices

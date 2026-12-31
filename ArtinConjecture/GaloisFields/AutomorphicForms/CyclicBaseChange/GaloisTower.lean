@@ -4,8 +4,6 @@ import Functoriality.SmallRank.AutomorphicForms.RamanujanExtensions.CentralChara
 set_option autoImplicit false
 open NumberField IsDedekindDomain Filter
 noncomputable section
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 namespace ArtinGaloisProofs.F8B_loc
 open DworkFamily.St (Fld Qb Zb AbsGaloisRat Gal)
 

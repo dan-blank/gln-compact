@@ -160,7 +160,6 @@ theorem realId {n : ℕ} (E K : Fin m → ℕ) (C : Fin m → ℂ) (E' K' : Fin 
 
 end rp
 
-section cx
 def complexGammaFactor₂ (Q : ArchimedeanWeilGroup.ComplexParameter₄) (s : ℂ) : ℂ := CompletedLFunctionTheory.eC 1 Q s * CompletedLFunctionTheory.LC Q s / CompletedLFunctionTheory.LC (Q.map fun a => (-a.1, -a.2)) (1 - s)
 
 theorem chC_one (k : ℤ) (u : ℂ) : AutomorphicRepresentationsGL.chC k u 1 = 1 := by simp [AutomorphicRepresentationsGL.chC]
@@ -180,7 +179,6 @@ theorem complexId {m n : ℕ} (l : Fin m → ℤ) (z : Fin m → ℂ) (l' : Fin 
     Prod.fst_add, Prod.snd_add]
   refine Finset.prod_congr rfl fun j _ => Finset.prod_congr rfl fun i _ => ?_
   rw [add_comm (l' j), add_comm (z' j)]
-end cx
 
 theorem archId {k : CharactersWithLocalConditions.Fld} [NumberField k] {n m : ℕ} (ρ : AutomorphicRepresentationsGL.Cusp k (Fin n)) (φ : TotallyRealAndCMFunctoriality.Fam k)
     (e : AutomorphicRepresentationsGL.RP k → Fin m → ℕ) (l : AutomorphicRepresentationsGL.CP k → Fin m → ℤ) (kk : AutomorphicRepresentationsGL.RP k → Fin m → ℕ) (c : ArchimedeanWhittakerTheory.Par k m)

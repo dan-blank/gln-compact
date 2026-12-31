@@ -4,8 +4,6 @@ import Functoriality.SmallRank.Assembly.AutomorphicComparison.IrreducibleSubquot
 section
 open NumberField IsDedekindDomain Matrix Filter Topology Finset
 open scoped TensorProduct
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.GammaVerticalStrips
 open SymplecticTransfer WhittakerFunctionals LocalHarmonicAnalysis LocalHarmonicAnalysis.Sph LocalHarmonicAnalysis.GelfandKazhdan AutomorphicRepresentationsGL LocalHarmonicAnalysis.WeilRepresentationPresentation AutomorphicRepresentationsGL.Lc PiTensorProduct
@@ -108,8 +106,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology Finset
 open scoped TensorProduct
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.GammaVerticalStrips
 open SymplecticTransfer AutomorphicRepresentationsGL AutomorphicRepresentationsGL.Lc
@@ -187,8 +183,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.GammaVerticalStrips
 open SymplecticTransfer AutomorphicRepresentationsGL AutomorphicRepresentationsGL.Lc

@@ -24,7 +24,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
 open NonPolarizableAndCovers (HasIwahoriEigenvector refinementEigenvalue fundamentalCoweight)
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori.SplitSupercuspidalBaseChange
 
@@ -55,7 +54,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
 open NonPolarizableAndCovers (HasIwahoriEigenvector refinementEigenvalue fundamentalCoweight)
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori.SolubleBaseChangeStatements
 
@@ -102,7 +100,6 @@ open scoped NumberField Matrix Classical Pointwise
 open NumberField
 open CharactersWithLocalConditions
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori.SolubleChainConjugation
 
@@ -215,8 +212,6 @@ open CharactersWithLocalConditions
 open AutomorphyLiftingStatement hiding Pl
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori.HeckeOperatorUniformizerChange
 
@@ -306,7 +301,6 @@ section
 open scoped NumberField Matrix Classical
 open NumberField
 open CharactersWithLocalConditions AutomorphyLiftingStatement
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori.MonomialNonvanishingStatements
 def MonoKill : Prop := ∀ (k : Fld) (B : Finset ℕ) (N p : ℕ) [Fact p.Prime], FiniteDimensional ℚ k → N.Prime →
@@ -328,8 +322,6 @@ def DistinctInfinityTypeCharactersDiffer : Prop := ∀ (k : Fld) [NumberField k]
 end EichlerShimuraIwahori.MonomialNonvanishingStatements
 end
 end
-section
-set_option linter.unusedVariables false
 noncomputable section
 section
 open scoped Matrix Classical
@@ -478,9 +470,6 @@ theorem exists_derangement_of_transitive_prime_card {M X : Type} [Group M] [Fint
 end EichlerShimuraIwahori.PermutationTraceDerangement
 end
 end
-end
-section
-set_option linter.unusedVariables false
 noncomputable section
 section
 open scoped Matrix Classical
@@ -737,9 +726,6 @@ theorem monoKill : MonomialNonvanishingStatements.MonoKill := by
 end EichlerShimuraIwahori.MonomialAnnihilation
 end
 end
-end
-section
-set_option linter.unusedVariables false
 noncomputable section
 section
 open scoped Matrix
@@ -810,6 +796,5 @@ theorem farC : MonomialNonvanishingStatements.DistinctInfinityTypeCharactersDiff
   simp only [e] at u
   exact hτ (Multiset.singleton_inj.1 u)
 end EichlerShimuraIwahori.TraceCharacterNonvanishing
-end
 end
 end

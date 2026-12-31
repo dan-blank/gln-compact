@@ -23,7 +23,6 @@ theorem exists_solution_with_independent_coordinates {N s : ℕ} (y : Fin s → 
   obtain ⟨c, o⟩ := (Submodule.mem_span_range_iff_exists_fun C).1 (mem_span_of_dotProduct_eq_zero y (v := algebraMap F C ∘ n) fun w o =>
     (Submodule.span_le (p := LinearMap.ker (dotProductBilin C C (algebraMap F C ∘ n)))).2 (Set.range_subset_iff.2 (congrFun z)) (b.ge (funext o)))
   exact h n c o.symm
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in

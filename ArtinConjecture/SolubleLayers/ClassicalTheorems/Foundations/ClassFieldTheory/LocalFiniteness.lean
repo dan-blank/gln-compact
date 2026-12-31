@@ -50,7 +50,6 @@ namespace ComplementsTheory
 section
 open NumberField IsDedekindDomain WithZero
 namespace TC9
-set_option linter.unusedSectionVars false
 variable {E : Type} [Field E] [NumberField E]
 noncomputable def vl (w : HeightOneSpectrum (𝓞 E)) :
     (FiniteAdeleRing (𝓞 E) E)ˣ →* WithZero (Multiplicative ℤ) where
@@ -186,7 +185,6 @@ open NumberField Filter Polynomial
 open WeilGroupLocal
 
 open scoped Classical Matrix
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalCyclicSolvable
 namespace T
@@ -196,7 +194,6 @@ end T
 end LocalCyclicSolvable
 end
 end
-section
 
 namespace LocalCyclicSolvable
 namespace KummerFinitenessCyclicSolvable
@@ -209,7 +206,6 @@ def Solv : Prop := ∀ (k : Fld) (P : Ideal Zb) (Δ : Type) [Group Δ] [Finite �
   ∃ M : Subgroup Δ, M.Normal ∧ M.index.Prime
 end KummerFinitenessCyclicSolvable
 end LocalCyclicSolvable
-end
 section
 
 open scoped Classical
@@ -249,7 +245,6 @@ theorem smooth_codRestrictOrOne {Δ : Type} [Group Δ] {H : Subgroup G} {f : G �
 end KummerFinitenessHom
 end LocalCyclicSolvable
 end
-section
 
 namespace LocalCyclicSolvable
 namespace KummerFinitenessOpenSubgroups
@@ -305,8 +300,6 @@ theorem finite_subgroups_between_decomposition (k N : Fld) (P : Ideal Zb) [Finit
   exact Subtype.ext (le_antisymm (key U U' he) (key U' U he.symm))
 end KummerFinitenessOpenSubgroups
 end LocalCyclicSolvable
-end
-section
 namespace LocalCyclicSolvable
 namespace KummerFinitenessPrimeIndex
 theorem prime_index {Δ : Type} [Group Δ] [Finite Δ] (M : Subgroup Δ) [M.Normal] (hp : M.index.Prime) :
@@ -343,7 +336,6 @@ theorem card_lt_ne {Δ : Type} [Group Δ] [Finite Δ] (M : Subgroup Δ) (h : M �
   nlinarith
 end KummerFinitenessPrimeIndex
 end LocalCyclicSolvable
-end
 section
 open LocalCyclicSolvable.KummerFinitenessHom LocalCyclicSolvable.KummerFinitenessOpenSubgroups LocalCyclicSolvable.KummerFinitenessPrimeIndex LocalCyclicSolvable.KummerFinitenessCyclicSolvable
 namespace LocalCyclicSolvable
@@ -449,7 +441,6 @@ theorem claim_succ (hc : CycFin) (hs : Solv) (n : ℕ) (ih : Claim n) : Claim (n
 end KummerFinitenessInductionStep
 end LocalCyclicSolvable
 end
-section
 namespace LocalCyclicSolvable
 namespace KummerFinitenessCyclicGenerator
 theorem cyc_gen {Γ : Type} [Group Γ] {H U : Subgroup Γ} (hn : ∀ g ∈ H, ∀ u ∈ U, g * u * g⁻¹ ∈ U)
@@ -500,7 +491,6 @@ theorem cyc_gen {Γ : Type} [Group Γ] {H U : Subgroup Γ} (hn : ∀ g ∈ H, �
       inv_mul_cancel]
 end KummerFinitenessCyclicGenerator
 end LocalCyclicSolvable
-end
 section
 open LocalCyclicSolvable.KummerFinitenessCyclicSolvable LocalCyclicSolvable.KummerFinitenessOpenSubgroups LocalCyclicSolvable.KummerFinitenessCyclicGenerator
 namespace LocalCyclicSolvable
@@ -732,7 +722,6 @@ end
 section
 open NumberField IsDedekindDomain
 open scoped Classical
-set_option linter.style.haveILetI false
 noncomputable section
 namespace RationalBaseField
 namespace RationalPrimeIdeal

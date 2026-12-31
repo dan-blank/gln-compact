@@ -1,7 +1,6 @@
 import Results.Clauses.LFunctions.SerreFactors.ConductorStatement
 import AutomorphicForms.GeneralLinear.NumberFields.Statements.ClassicalForms.Statement
 
-set_option autoImplicit false
 
 open NumberField Filter Complex
 open scoped ComplexConjugate

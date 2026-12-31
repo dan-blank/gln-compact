@@ -24,7 +24,6 @@ structure Obj (P B : Type) : Type 1 where
 
 attribute [instance] Obj.finZ Obj.finW Obj.finV Obj.decV Obj.finX
 
-set_option linter.unusedSectionVars false
 variable {B P : Type} [Fintype B] [DecidableEq B]
 
 theorem familyTensor_add {Z W V Z' W' V' : Type} {X : V → Type} {X' : V' → Type} (U : Fam B Z' W' V' X')

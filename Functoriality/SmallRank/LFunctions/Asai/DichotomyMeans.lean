@@ -343,7 +343,6 @@ theorem orthogonalSymplecticDichotomy_of_frobeniusSchurSign (hE : ExtSq) (hFS : 
 end CyclicBaseChange.A
 end
 end
-section
 namespace CyclicBaseChange
 open A
 theorem A.op : TotallyRealFunctoriality.Open := LocalLanglandsCorrespondence.LocalLanglandsMain.op LocalLanglandsCorrespondence.Top.coh
@@ -351,19 +350,14 @@ theorem A.asFMain : AsF := asF' A.op.core.gl
 theorem sym2GL3 : SymmetricSquareAdjointLiftsGL3 := A.sym2GL3 (a1' A.op) (tm5 A.op.op4.op3.op2.tensorSymmetricClause_cmField) dual_cusp_form_properties plK' corrEx modF
 theorem frobSchur : FrobSchur := A.frobSchur (fS' A.op) dual_cusp_form_properties plK' meanB corrEx modF
 end CyclicBaseChange
-end
-section
 namespace CyclicBaseChange
 open A
 theorem asaiPole : AsaiPole := A.asaiPole A.asFMain corrEx A.modQ plK'
 theorem orthogonalSymplecticDichotomy_of_exteriorSquare (h : ExtSq) : OrthogonalSymplecticDichotomy := A.orthogonalSymplecticDichotomy_of_frobeniusSchurSign h (fS' A.op) ip' dual_cusp_form_properties plK' logEulerProductOrderEqMean_holds meanB corrEx modF
 end CyclicBaseChange
-end
-section
 namespace CyclicBaseChange
 open A A.AsaiPoleEmbedding
 theorem asaiPoleAll (hE : ∀ (K L : Type) [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L],
     Module.finrank K L = 2 → Nonempty (CMBaseChange.Emb K L)) : AsaiPoleAll :=
   asaiPole' (twistedAsaiOrdersAnyBase_of A.op.core.gl (asaiPoleAnyBase_of_flicker_distinction hE (globP dominatedFamilyContinuation_holds) (dist hkE)) (unramifiedHeckeExtensionAnyBase_of hE (SolubleTowers.extC SolubleTowers.extA)) (splitStrongMultiplicityOneAnyBase_of (SolubleTowers.splitC A.op.core.gl))) corrEx quadraticModelAnyBase_holds
 end CyclicBaseChange
-end

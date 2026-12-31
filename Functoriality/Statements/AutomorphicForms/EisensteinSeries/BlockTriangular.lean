@@ -1,7 +1,6 @@
 import Functoriality.Statements.AutomorphicForms.EisensteinSeries.Statement
 section
 open Matrix Topology
-set_option linter.unusedVariables false
 noncomputable section
 namespace IsobaricSumTheory.Hex
 open AutomorphicRepresentation (HasLeviBlocks)
@@ -67,7 +66,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Topology
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace IsobaricSumTheory.Hex
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk

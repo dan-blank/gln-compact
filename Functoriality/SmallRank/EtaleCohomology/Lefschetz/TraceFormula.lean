@@ -1293,11 +1293,9 @@ theorem artin' [hΛ : Coef Λ l k] {κ : Type} [Field κ] [IsAlgClosed κ] (hl :
 end EtaleCohomologyTheory
 end
 end
-section
 namespace EtaleCohomologyTheory
 alias artin := artin'
 end EtaleCohomologyTheory
-end
 section
 open CategoryTheory Limits AlgebraicGeometry Opposite
 noncomputable section
@@ -1533,14 +1531,12 @@ theorem van' {U : SmallScheme₂} (j : U ⟶ X) [IsOpenImmersion j] [IsAffine U]
 end EtaleCohomologyTheory
 end
 end
-section
 namespace EtaleCohomologyTheory
 alias lefschetz_trace_field := lefschetz_alternating_trace_field
 alias sp_gen := isPush_u_genericFibre
 alias sp_sp := acycMap_specialFibre
 alias wt_lift := wt_lift'
 end EtaleCohomologyTheory
-end
 section
 open CategoryTheory Limits AlgebraicGeometry
 noncomputable section

@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Transfer.FinitePlaces.RootSeparationStatement
 import AnabelianGeometry.TeichmullerForms.Transfer.FinitePlaces.ChartEstimates
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Forms.Transfer
 open Filter Nonarch Nonarch.Level

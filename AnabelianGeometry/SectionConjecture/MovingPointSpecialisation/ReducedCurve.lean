@@ -1,6 +1,5 @@
 import AnabelianGeometry.SectionConjecture.MovingPointSpecialisation.Uniqueness
 
-set_option autoImplicit false
 
 noncomputable section
 namespace SectionsAndComplements.FunctionField₂.MovingPointSpecialisation

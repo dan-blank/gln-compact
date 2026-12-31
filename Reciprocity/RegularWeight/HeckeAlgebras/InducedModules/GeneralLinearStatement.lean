@@ -9,7 +9,6 @@ open NormFunctor (LvJ IwahoriPowerSubgroupPi)
 open Classicality Classicality.T
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 namespace GeneralLinearInducedInput

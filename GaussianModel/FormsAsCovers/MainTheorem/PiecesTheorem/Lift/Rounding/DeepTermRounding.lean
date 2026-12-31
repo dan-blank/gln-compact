@@ -4,7 +4,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.TestFunctionals.Cel
 import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.TestFunctionals.Cells.KoszulHomologyBound
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 

@@ -228,8 +228,6 @@ open scoped Classical TensorProduct
 
 noncomputable section
 namespace DworkFamily.DworkGeometryAllRanks.JacobiEigenspaceCharacterAnyRank
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 variable {l : ℕ} [Fact l.Prime] {j : Qb →+* Ql l} {m M : ℕ} [NeZero m]
 
 instance finV (p : FermatCohomologyData₂ l j m M) : Module.Finite ℚ_[l] p.V := p.fin
@@ -338,9 +336,6 @@ open scoped Classical TensorProduct
 
 noncomputable section
 namespace DworkFamily.DworkGeometryAllRanks.JacobiEigenspaceCharacterAnyRank
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.style.haveILetI false
 variable {l : ℕ} [Fact l.Prime] {j : Qb →+* Ql l} {m M : ℕ} [NeZero m]
 
 lemma exists_P (l m : ℕ) (hl0 : 0 < l) (hm : 0 < m) : ∃ P : Ideal Zb, P.IsMaximal ∧ (l : Zb) ∉ P ∧ (m : Zb) ∉ P := by
@@ -544,9 +539,6 @@ open scoped Classical TensorProduct
 
 noncomputable section
 namespace DworkFamily.DworkGeometryAllRanks.JacobiEigenspaceCharacterAnyRank
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.style.haveILetI false
 variable {l : ℕ} [Fact l.Prime] {j : Qb →+* Ql l} {m M : ℕ} [NeZero m]
 
 def bb (p : FermatCohomologyData₂ l j m M) : LinearMap.BilinForm (Ql l) (FermatCohomologyBaseChange p) := LinearMap.BilinForm.baseChange (Ql l) p.b
@@ -700,9 +692,6 @@ open scoped Classical TensorProduct
 
 noncomputable section
 namespace DworkFamily.DworkGeometryAllRanks.JacobiEigenspaceCharacterAnyRank
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.style.haveILetI false
 variable {l : ℕ} [Fact l.Prime] {j : Qb →+* Ql l}
 
 lemma gen_c1 (θ : G → (Ol l)ˣ) (g : G) :

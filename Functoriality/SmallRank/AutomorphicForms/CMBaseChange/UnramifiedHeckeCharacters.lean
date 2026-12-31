@@ -3,7 +3,6 @@ import Functoriality.SmallRank.PadicGroups.LocalLanglands.VirtualAtSplitPlaces
 import Functoriality.SmallRank.PadicGroups.LocalLanglands.UnramifiedEulerFactors
 open NumberField Polynomial
 open scoped Classical Pointwise
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace CMBaseChange

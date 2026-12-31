@@ -6,7 +6,6 @@ import Functoriality.SmallRank.ModuliSpaces.ComplexUniformisation.HermitianDomai
 section
 open NumberField Matrix CategoryTheory AlgebraicGeometry
 open EtaleCohomologyTheory (Sp specMapOfRingHom₂)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 def FiniteDoubleCosets₃ : Prop := ∀ (F : Type) [Field F] [NumberField F] [IsCMField F] (c : UnitarySimilitudeSetting F) (i : MiddleDegreeVanishing.SG.Lev c.D), UnitaryLift.Unr F →
@@ -72,7 +71,6 @@ end
 end
 section
 open NumberField Matrix CategoryTheory AlgebraicGeometry Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 def FinRed : Prop := ∀ (F : Type) [Field F] [NumberField F] [IsCMField F], UnitaryLift.Unr F →

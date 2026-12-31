@@ -6,7 +6,6 @@ open NumberField Filter IsDedekindDomain
 open scoped Classical
 noncomputable section
 namespace ArtinGaloisProofs.ClassFieldTheoryCharacters
-set_option linter.unusedSectionVars false
 
 theorem gl_fin_one_mul_comm₂ {A : Type} [CommRing A] (t k : GL (Fin 1) A) : t * k = k * t := by
   ext i j; fin_cases i; fin_cases j; simp [Matrix.mul_apply, mul_comm]

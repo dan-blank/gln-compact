@@ -10,9 +10,6 @@ open scoped Matrix Topology Classical ComplexConjugate Kronecker
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open LocallySymmetricDeRham (ParabolicData Cusps latticeImage OpenLev IsStarShapedChart Disc)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace AutomorphicCohomology
 namespace PrimitiveOfKilling
@@ -180,9 +177,6 @@ open scoped Matrix Topology Classical ComplexConjugate Kronecker
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open LocallySymmetricDeRham (ParabolicData Cusps latticeImage OpenLev IsStarShapedChart Disc)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace AutomorphicCohomology
 namespace DiscreteLatticeParabolic
@@ -261,9 +255,6 @@ open scoped Matrix Topology Classical ComplexConjugate Kronecker
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open LocallySymmetricDeRham (ParabolicData Cusps latticeImage OpenLev IsStarShapedChart Disc)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace AutomorphicCohomology
 namespace HeckeKillingCore
@@ -369,13 +360,11 @@ end HeckeKillingCore
 end AutomorphicCohomology
 end
 end
-section
 namespace AutomorphicCohomology
 theorem coreN_holds : EigensystemOffParabolicCohomology := by
   intro hI hD hMV hP hF G A ι κ Gf δ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ S w hG hS g L Kf m C F T _ _ a θ k hK hO hC hDies hND
   exact HeckeKillingCore.core w hI hD hMV hP hF hG hS g L Kf m C F T a θ k hK hO hC hDies hND
 end AutomorphicCohomology
-end
 section
 open scoped NumberField Matrix Topology Classical Kronecker
 open NumberField
@@ -383,8 +372,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (Rp GLv)
 open AutomorphicRepresentationsGL (Cusp)
 open ArithmeticGroupCohomology (Level LocalisationVanishes GLa GLq rationalToAdelicGL₅ localToAdelicGL prodGL IsLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace DoubleCosetOrbitIsotypic
@@ -480,8 +467,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (Rp GLv)
 open AutomorphicRepresentationsGL (Cusp)
 open ArithmeticGroupCohomology (Level LocalisationVanishes GLa GLq rationalToAdelicGL₅ localToAdelicGL prodGL IsLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace SphericalHeckeSystem
@@ -615,7 +600,6 @@ end
 end
 section
 open ArithmeticGroupCohomology
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace MonoidAlgebraImageCommute
@@ -685,7 +669,6 @@ end
 end
 section
 open ArithmeticGroupCohomology
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace ModelPolynomialCalculus

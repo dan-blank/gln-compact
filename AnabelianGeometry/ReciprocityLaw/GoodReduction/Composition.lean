@@ -2,7 +2,6 @@ import AnabelianGeometry.ReciprocityLaw.GoodReduction.Statements
 import AnabelianGeometry.ReciprocityLaw.Layers.Basic
 import AnabelianGeometry.ReciprocityLaw.LocalToGlobal
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Reduction
 open NumberField Filter Matrix

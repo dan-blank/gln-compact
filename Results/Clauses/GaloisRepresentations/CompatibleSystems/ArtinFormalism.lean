@@ -4,7 +4,6 @@ import Functoriality.SmallRank.AutomorphicForms.WeakLifts.EulerPolynomials
 import Functoriality.SmallRank.AutomorphicForms.WhittakerFunctions.SphericalWhittaker
 import Reciprocity.FontaineMazur.Automorphy.Poles.Induced
 
-set_option autoImplicit false
 
 open NumberField IsDedekindDomain Matrix Filter Polynomial
 open scoped Pointwise

@@ -1,7 +1,6 @@
 import Results.AllFields.ArchimedeanComponents.Steps
 import Functoriality.SmallRank.RepresentationTheory.UnitaryRepresentations.HilbertStatement
 
-set_option autoImplicit false
 
 open Set Filter Matrix
 open scoped InnerProductSpace

@@ -10,8 +10,6 @@ set_option autoImplicit false
 open scoped NumberField Topology Classical
 open NumberField IsDedekindDomain AutomorphicRepresentationsGL
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArtinGaloisProofs.l1c
 open Filter in

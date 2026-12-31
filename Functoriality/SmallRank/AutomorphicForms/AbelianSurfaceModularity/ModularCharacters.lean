@@ -12,7 +12,6 @@ noncomputable section
 namespace AbelianSurfaceModularity
 namespace CharacterExactModularity
 open GaloisCharacterHeckeWeights EllipticTateModule.UnitaryHeckeCharacterCM.UnitaryHeckeCharacter
-set_option linter.unusedSectionVars false
 variable {l : ℕ} [Fact l.Prime] {k : Fld} [NumberField k]
 
 theorem twist_character_infinite_embedding {w : ℕ} {η : Hecke k} {a : (k →+* ℂ) → ℤ} (h : LocalCoefficients.Alg η a) (hp : ∀ τ, a τ + a (AutomorphicRepresentationsGL.conjugation₂ τ) = w)
@@ -148,7 +147,6 @@ noncomputable section
 namespace AbelianSurfaceModularity
 namespace CharacterExactModularity
 open CMTypeCharacterWeights₂
-set_option linter.unusedSectionVars false
 variable {l : ℕ} [Fact l.Prime] {F k : Fld} {m : Ideal Zb → ℤ} {p : ℕ}
 
 lemma cyclotomic_eq_one_of_mem_inertia (fd : FiniteDimensional ℚ k) {P : Ideal Zb} (hP : P.IsMaximal) (lP : (l : Zb) ∉ P) {g : G}
@@ -259,6 +257,4 @@ theorem cmTypeCharacterExact_holds : T.CMTypeCharacterExact := by
 
 end AbelianSurfaceModularity
 end
-end
-section
 end

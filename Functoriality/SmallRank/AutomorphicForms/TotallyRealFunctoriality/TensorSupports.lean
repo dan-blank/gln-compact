@@ -5,7 +5,6 @@ import Functoriality.SmallRank.NumberFields.QuadraticCMExtensions.SplitAndUnrami
 import Functoriality.SmallRank.AutomorphicForms.CyclicBaseChange.Compositum
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace TotallyRealFunctoriality

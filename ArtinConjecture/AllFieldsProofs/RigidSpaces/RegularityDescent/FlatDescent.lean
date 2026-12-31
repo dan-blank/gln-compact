@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.RigidSpaces.RegularityDescent.FlatBaseCha
 import ArtinConjecture.AllFieldsProofs.FiniteFreeResolutions.Schanuel
 import ArtinConjecture.AllFieldsProofs.FiniteFreeResolutions.SerreCriterion
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 namespace ArtinAllFieldsProofs.RRegular3
 

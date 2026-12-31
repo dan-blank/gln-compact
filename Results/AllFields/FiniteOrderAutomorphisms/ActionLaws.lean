@@ -2,7 +2,6 @@ import Results.AllFields.FiniteOrderAutomorphisms.Statement
 import Results.AllFields.OpenVarieties.Models
 import Results.Clauses.EtaleCohomology.Mixed.ExtTransport
 
-set_option autoImplicit false
 
 noncomputable section
 

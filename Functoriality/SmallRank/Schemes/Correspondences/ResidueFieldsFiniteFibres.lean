@@ -11,7 +11,6 @@ import Functoriality.SmallRank.Schemes.TopForms.Statement
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.LineBundleCohomology.MumfordBundleEulerCharacteristic
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
 open CategoryTheory Limits AlgebraicGeometry EtaleCohomologyTheory IsLocalRing TopologicalSpace
 noncomputable section
 namespace MiddleDegreeVanishing.HeckeCorrespondence.GroundPointFibreDim
@@ -377,7 +376,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
 open CategoryTheory Limits AlgebraicGeometry EtaleCohomologyTheory IsLocalRing
 noncomputable section
 namespace MiddleDegreeVanishing.HeckeCorrespondence
@@ -511,7 +509,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
 open CategoryTheory Limits AlgebraicGeometry EtaleCohomologyTheory IsLocalRing TensorProduct
 noncomputable section
 namespace MiddleDegreeVanishing.HeckeCorrespondence
@@ -769,7 +766,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
 open CategoryTheory Limits AlgebraicGeometry EtaleCohomologyTheory IsLocalRing TopologicalSpace
 noncomputable section
 namespace MiddleDegreeVanishing.HeckeCorrespondence
@@ -932,7 +928,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
 open CategoryTheory Limits AlgebraicGeometry EtaleCohomologyTheory IsLocalRing TopologicalSpace
 noncomputable section
 namespace MiddleDegreeVanishing.HeckeCorrespondence

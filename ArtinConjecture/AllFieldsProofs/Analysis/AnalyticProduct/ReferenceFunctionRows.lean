@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.EveryField.Operators.MeasureConstantTerm
 import ArtinConjecture.AllFieldsProofs.Analysis.AnalyticProduct.ReferenceFunctionExponents
 import ArtinConjecture.AllFieldsProofs.Analysis.AnalyticProduct.TwistedRow
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Polynomial
 namespace ArtinAllFieldsProofs.DistributionProduct

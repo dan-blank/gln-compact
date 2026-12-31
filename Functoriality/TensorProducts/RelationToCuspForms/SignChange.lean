@@ -3,8 +3,6 @@ import Functoriality.SmallRank.LFunctions.ArchimedeanRankinSelberg.ConvolvedKern
 import Functoriality.SmallRank.RealGroups.GodementSections.LocalFunctionalEquation
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace FontaineMazurTheory.Z
 namespace AlternatingSignChange

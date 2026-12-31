@@ -1,6 +1,5 @@
 import AnabelianGeometry.CoveringTowers.Forms.Clifford.DepthOne
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower
 

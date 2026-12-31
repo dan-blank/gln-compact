@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.LocallyFreeOfRank
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsLocallyFreeOfRank_pullback
 
-set_option autoImplicit false
 
 universe u
 
@@ -50,7 +48,6 @@ theorem solution
   AlgebraicGeometry.Scheme.Modules.IsLocallyFreeOfRank.pullback' ψ hE
 end S_AlgebraicGeometry_Scheme_Modules_IsLocallyFreeOfRank_pullback
 end FermatProofs
-end
 section
 
 universe u

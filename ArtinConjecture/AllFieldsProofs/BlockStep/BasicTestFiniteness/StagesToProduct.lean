@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.RigidSpaces.ChangeOfCoefficients
 import ArtinConjecture.AllFields.PatchedComplexes.Patching.LimitDefs
 
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 namespace ArtinAllFieldsProofs.BasicTestFiniteness
 open CategoryTheory ArtinAllFields.OperatorCalculus

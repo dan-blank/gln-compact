@@ -1,6 +1,5 @@
 import AnabelianGeometry.ReciprocityLaw.LObject.Topology
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.LObject.Artin

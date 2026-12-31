@@ -1,8 +1,6 @@
 import ArtinConjecture.GaloisFields.Assembly.InductionBaseChange.TwistedFamilies
 import ArtinConjecture.GaloisFields.GaloisRepresentations.ParameterFamilies.WeilDeligneInductionCongruence
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open NumberField IsDedekindDomain Matrix Complex
 open scoped Classical Quaternion
 noncomputable section

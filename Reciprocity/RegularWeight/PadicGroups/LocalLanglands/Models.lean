@@ -949,7 +949,6 @@ open NumberField Polynomial LocalCorrespondence LocalCorrespondence.LF Filter To
 noncomputable section
 namespace LocalCorrespondence
 namespace ExtensionUniformizerNorm
-set_option linter.unusedSectionVars false
 variable {x y : LF}
 
 theorem lt_one (f : x.K →+* y.K) (hf : Continuous f) {a : x.K} (h : ‖a‖ < 1) : ‖f a‖ < 1 := by

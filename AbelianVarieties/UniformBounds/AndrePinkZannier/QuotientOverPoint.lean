@@ -2,7 +2,6 @@ import AbelianVarieties.UniformBounds.RelativeStatements
 import ZilberPink.SiegelEffective.OptimalSubvarieties.SpecialDimensionCount
 import ZilberPink.SiegelEffective.OptimalSubvarieties.NoetherianQuotients
 
-set_option autoImplicit false
 namespace AndrePinkZannierTheory.P
 open SiegelZilberPink SiegelEffective Matrix
 

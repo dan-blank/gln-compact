@@ -6,8 +6,6 @@ import Functoriality.SmallRank.Adeles.AdelicGroups.ProductMeasures
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
 open scoped ENNReal NNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace SymplecticTransfer.IntertwiningOperatorMajorants
 open AdelicSymplecticBasics

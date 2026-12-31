@@ -6,9 +6,6 @@ import Functoriality.SmallRank.PadicHodgeTheory.PotentialDiagonalisability.Swiss
 section
 
 open scoped Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
 
 namespace PhiModuleTheory.X.SenTraceBound
 open PadicHodge PhiModuleTheory.X.CongruenceKernelIndex PhiModuleTheory.X.CongruenceQuotientCharacter PhiModuleTheory.X.DualCharacterExistence PhiModuleTheory.X.HomArithmeticBounds PhiModuleTheory.X.ConductorGrowthStep PhiModuleTheory.X.KernelConductorSum
@@ -124,9 +121,6 @@ end
 section
 
 open scoped Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
 
 namespace PhiModuleTheory.X.MatrixNormBound
 open PadicHodge PhiModuleTheory.X.CongruenceKernelIndex PhiModuleTheory.X.CongruenceQuotientCharacter PhiModuleTheory.X.SenTraceBound
@@ -231,9 +225,6 @@ end
 section
 
 open scoped Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
 
 namespace PhiModuleTheory.X.AxSenStep
 open PadicHodge PhiModuleTheory.X.CongruenceKernelIndex PhiModuleTheory.X.CongruenceQuotientCharacter PhiModuleTheory.X.SenTraceBound PhiModuleTheory.X.MatrixNormBound
@@ -387,9 +378,6 @@ end
 section
 
 open scoped Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
 
 namespace PhiModuleTheory.X.SenTrivialCase
 open PadicHodge PhiModuleTheory.X.CongruenceKernelIndex PhiModuleTheory.X.CongruenceQuotientCharacter PhiModuleTheory.X.ConductorGrowthStep PhiModuleTheory.X.KernelConductorSum PhiModuleTheory.X.SenTraceBound PhiModuleTheory.X.MatrixNormBound PhiModuleTheory.X.AxSenStep
@@ -472,9 +460,6 @@ end
 section
 
 open scoped Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
 
 namespace PhiModuleTheory.X.StableLatticeReduction
 open PadicHodge PhiModuleTheory.X.CongruenceKernelIndex PhiModuleTheory.X.MatrixNormBound PhiModuleTheory.X.AxSenStep PhiModuleTheory.X.SenTrivialCase
@@ -1141,7 +1126,6 @@ namespace PhiModuleTheory.X
 namespace NormedDualRepresentation
 open PadicHodge
 noncomputable section
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [Fact p.Prime] {E : PadicCoeffField p}
 
 theorem norm_coe_mul_coefficientField (a b : E) : ‖((a * b : E) : Qp p)‖ = ‖(a : Qp p)‖ * ‖(b : Qp p)‖ := by
@@ -1280,7 +1264,6 @@ namespace PhiModuleTheory.X
 namespace BoundedScaling
 open PadicHodge NormedDualRepresentation
 noncomputable section
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [Fact p.Prime] {E : PadicCoeffField p} {ι : Type} [Fintype ι] [DecidableEq ι] {H : Subgroup (Γ p)}
 
 theorem norm_p_lt_one₂ : ‖(p : Qp p)‖ < 1 := by

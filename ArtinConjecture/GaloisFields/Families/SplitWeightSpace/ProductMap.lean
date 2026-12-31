@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.Families.SplitWeightSpace.LocalUnitMaps
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 open NumberField IsDedekindDomain
 open scoped Classical
 noncomputable section

@@ -9,7 +9,6 @@ open NumberField
 open CharactersWithLocalConditions WeilDeligneTheory
 open ArithmeticGroupCohomology (GLq)
 open scoped Matrix
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace KroneckerFactorStatements
@@ -334,16 +333,13 @@ end PermutationDecomposition
 end AutomorphicCohomology
 end
 end
-section
 namespace AutomorphicCohomology
 
 theorem tensorLatticeShifting_cx_holds : WeightedShifting.TensorLatticeShifting.TwistedWeightDirectSummand := KroneckerProductRepresentation.tensorLatticeShifting_of_factor_decomposition KroneckerFactorization.fac_holds PermutationDecomposition.dec_holds
 
 end AutomorphicCohomology
-end
 section
 open scoped Matrix
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.TensorRootPowerMap
 
@@ -390,7 +386,6 @@ end
 end
 section
 open scoped Matrix
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.CharacterTwistedRepresentation
 open AutomorphicCohomology.TensorRootPowerMap (rootPow rootPow_one rootPow_mul)
@@ -442,8 +437,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open AutomorphyLiftingStatement (Ql Ol)
 open IwahoriModel (Rank)
 open scoped Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.IntegralTensorRepresentation
 open AutomorphicCohomology.TensorRootPowerMap (tprod_map append_map append_mul)
@@ -523,8 +516,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open AutomorphyLiftingStatement (Ql Ol)
 open IwahoriModel (Rank)
 open scoped Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.IntegralTensorCongruence
 open AutomorphicCohomology.TensorRootPowerMap (tprod_map append_map)
@@ -593,8 +584,6 @@ open AutomorphyLiftingStatement (Ql Ol)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUq UUa rationalToAdelicUnitary₂ unitaryLocalComponent)
 open scoped Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace IntegralLatticeRepresentation
@@ -657,7 +646,6 @@ open NumberField Matrix
 open AutomorphyLiftingStatement (Ol Ql)
 open ArithmeticGroupCohomology (IsLatticeSubgroup)
 open CharactersWithLocalConditions (Fld)
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace SkewHermitianStatements
@@ -715,7 +703,6 @@ open IwahoriModel.VH (UUq siegel)
 open ArithmeticGroupCohomology (GLq)
 open WeightedShifting (nDet)
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace SkewHermitianKernelForm
@@ -843,7 +830,6 @@ section
 open Matrix
 open AutomorphyLiftingStatement (Ol Ql)
 open ArithmeticGroupCohomology (IsLatticeSubgroup)
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace LatticeAbsoluteDeterminant

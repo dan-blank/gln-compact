@@ -1,7 +1,6 @@
 import Results.Clauses.GaloisRepresentations.LGroup.Statement
 import Results.Clauses.GaloisRepresentations.LGroup.GeometricMatrixCoefficients
 
-set_option autoImplicit false
 
 open NumberField Matrix
 

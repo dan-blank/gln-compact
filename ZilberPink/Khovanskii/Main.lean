@@ -13,8 +13,6 @@ import ZilberPink.Khovanskii.Approximation.Approximation
 import ZilberPink.Khovanskii.Bezout.Bezout
 import ZilberPink.Khovanskii.Bezout.Determinant
 
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 namespace KhovanskiiBound.Final
 

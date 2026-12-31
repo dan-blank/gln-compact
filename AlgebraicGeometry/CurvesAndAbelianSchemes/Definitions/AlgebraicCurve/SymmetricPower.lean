@@ -1,7 +1,6 @@
 import Mathlib.AlgebraicGeometry.Morphisms.Proper
 import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits
 

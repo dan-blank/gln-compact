@@ -5,7 +5,6 @@ import ArtinConjecture.GaloisFields.PadicGroups.CompactInduction.SmoothIrreducib
 import Functoriality.SmallRank.Adeles.AdelicGroups.Topology
 import ArtinConjecture.GaloisFields.PadicGroups.SupercuspidalTestFunctions.Periods
 set_option autoImplicit false
-set_option linter.all false
 open NumberField IsDedekindDomain Matrix Filter Topology
 open scoped Classical
 noncomputable section

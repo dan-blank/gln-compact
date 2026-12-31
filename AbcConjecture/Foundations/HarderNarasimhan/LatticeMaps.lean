@@ -14,7 +14,6 @@ namespace HarderNarasimhan
 variable {K : Type} [Field K] [Infinite K] {Λ : Lev K} {M : FiniteLengthSystem.{0} K}
 
 namespace Cv
-set_option linter.unusedSectionVars false
 section Hom
 variable {N : FiniteLengthSystem.{0} K} (φ : M.toPP.Hom N.toPP)
   (hφ : ∀ A : M.Sub Unit, FiniteLengthSystem.lg (M := N) (φ.app Unit A) = FiniteLengthSystem.lg A)

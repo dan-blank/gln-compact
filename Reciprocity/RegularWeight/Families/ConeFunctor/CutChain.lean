@@ -488,11 +488,9 @@ end HeckeComponentSurjection
 end ChangeOfWeight
 end
 end
-section
 
 namespace ChangeOfWeight
 
 theorem piConeHolds : T.PiCone := fun _ _ _ _ _ _ _ 𝔇 t u M => ConeExactSequence.coneEx 𝔇 t u M
 
 end ChangeOfWeight
-end

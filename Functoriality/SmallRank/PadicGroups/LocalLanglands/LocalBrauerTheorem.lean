@@ -16,7 +16,6 @@ import Functoriality.SmallRank.ClassFieldTheory.Reciprocity.Chebotarev
 section
 open scoped NumberField Classical Topology Pointwise
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory WeilDeligneTheory.F ClassFieldsTheory ClassFieldsTheory.X IsDedekindDomain NumberField Finset MeasureTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalLanglandsCorrespondence.sl
 theorem brauerF (hB : T.Brauer0) (x : Pt) {n} (ρ : x.D →* Mat n ℂ) {N₀ : Fld} (h0 : FiniteDimensional ℚ N₀)
@@ -173,7 +172,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalLanglandsCorrespondence.tr
 open WeilDeligneTheory CharactersWithLocalConditions AutomorphyLiftingStatement
@@ -225,7 +223,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalLanglandsCorrespondence.tr
 open WeilDeligneTheory CharactersWithLocalConditions AutomorphyLiftingStatement

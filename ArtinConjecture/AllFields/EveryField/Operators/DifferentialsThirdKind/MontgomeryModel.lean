@@ -1,7 +1,6 @@
 import ArtinConjecture.SolubleLayers.LinearMethod.ZetaOperator.Deuring
 import ArtinConjecture.SolubleLayers.LinearMethod.ZetaOperator.EllipticFunctions.IntegralParametrisation
 import ArtinConjecture.AllFields.EveryField.Operators.MatrixCocycle
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical
 namespace ArtinAllFields.EF.Op.DifferentialsThirdKind

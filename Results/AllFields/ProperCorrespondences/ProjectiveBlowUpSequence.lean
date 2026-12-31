@@ -2,7 +2,6 @@ import Results.AllFields.ProperCorrespondences.Steps
 import Results.Clauses.EtaleCohomology.SmoothProper.BlowupSequence
 import AlgebraicGeometry.Flattening.Comap
 
-set_option autoImplicit false
 
 noncomputable section
 

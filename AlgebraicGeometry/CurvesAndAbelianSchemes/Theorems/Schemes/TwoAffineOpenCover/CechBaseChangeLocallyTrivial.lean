@@ -3,11 +3,9 @@ import Mathlib.LinearAlgebra.TensorProduct.Prod
 import Mathlib.RingTheory.TensorProduct.Basic
 import Mathlib.RingTheory.Flat.Basic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.TwoAffineOpenCover.SectionsBaseChangeLocallyTrivial
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_TwoAffineOpenCover_exists_cech_sectionsOf_baseChange_equiv_of_locallyTrivial
 attribute [-simp] AlgebraicGeometry.tilde.functorCompPullbackSpecIso_app
 
-set_option autoImplicit false
 
 universe u
 
@@ -155,7 +153,6 @@ theorem solution
     exact ⟨g ≪≫ₗ f⟩
 end S_AlgebraicGeometry_Scheme_TwoAffineOpenCover_exists_cech_sectionsOf_baseChange_equiv_of_locallyTrivial
 end FermatProofs
-end
 section
 attribute [-simp] AlgebraicGeometry.tilde.functorCompPullbackSpecIso_app
 

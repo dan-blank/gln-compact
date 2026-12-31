@@ -56,7 +56,6 @@ theorem exists_bound_lieCoords_on_small (hW : W4Norm S) : ∃ Kb : ℝ, 0 ≤ Kb
     refine (norm_continuous_addHom_le_of_mem_lat S (S.up l) (S.up_cont l) n0 htl).trans ?_
     exact mul_le_mul_of_nonneg_left ((hs2 l).trans (le_add_of_nonneg_left hA)) (by positivity)
 
-section Lie
 
 def truncExpPolynomial (K : ℕ) (f : MvPolynomial (Fin (S.d + 1) ⊕ Fin S.e) Cp) :
     MvPolynomial (Fin (S.d + 1) ⊕ Fin S.e) Cp :=
@@ -130,7 +129,6 @@ theorem target_prod (t : padicRationalSpace p S.h) (δ : Fin (S.d + 1) → Cp) (
   rw [prod_mul_distrib, ← map_prod, ← normedFieldExpSeries_sum S.norm_p univ _ fun i _ => hκ i, ← hp,
     ← expLin_sum, Finset.univ_sum_single]
 
-end Lie
 
 section Core
 

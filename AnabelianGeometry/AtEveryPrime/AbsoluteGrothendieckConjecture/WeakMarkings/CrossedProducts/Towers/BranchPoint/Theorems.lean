@@ -12,7 +12,6 @@ import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.WeakMarking
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.BranchPoint.LeadingVector
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.BranchPoint.CoordinateLimit
 
-section
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.W82
 variable (p : ℕ) [Fact p.Prime]
@@ -67,4 +66,3 @@ theorem picardReductionImplication_holds₅_atEveryPrime : GaussPointClassStatem
 
 end AbsoluteGrothendieck.WeakMarkings.U.W82
 
-end

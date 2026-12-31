@@ -1,11 +1,9 @@
 import ArtinConjecture.AllFieldsProofs.CrystallineLifting.CrystallineFamily.NoetherNormalisation
 import ArtinConjecture.AllFieldsProofs.DeformationComponents.Components.ProductFamily
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.FiniteAlgebraDilation
 open IsLocalRing MvPowerSeries ArtinAllFields.EF.EveryFieldAutomorphy ArtinSoluble ArtinSoluble.L
-set_option linter.unusedSectionVars false
 set_option synthInstance.maxHeartbeats 200000
 variable {p : ℕ} [Fact p.Prime]
 

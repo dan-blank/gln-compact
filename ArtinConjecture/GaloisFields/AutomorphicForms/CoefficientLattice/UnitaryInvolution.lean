@@ -2,9 +2,6 @@ import ArtinConjecture.GaloisFields.AutomorphicForms.CoefficientLattice.WeylLatt
 import ArtinConjecture.GaloisFields.LocalFields.LocalNorm.NormRelation
 import Functoriality.SmallRank.AutomorphicForms.UnitaryDefinitions.AscentDescent
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
-set_option linter.unusedVariables false
 
 open NumberField IsDedekindDomain AutomorphyLiftingStatement LocalLiftingRing
 open scoped Matrix

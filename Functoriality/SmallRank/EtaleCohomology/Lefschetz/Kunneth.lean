@@ -1416,14 +1416,12 @@ theorem pair_D (p₁ p₂ : W ⟶ X) {d : ℕ} (t : EtaleHypercohomology (done �
 end EtaleCohomologyTheory
 end
 end
-section
 namespace EtaleCohomologyTheory
 alias fix_finite := fix_finite'
 alias exists_perfect_prod := exists_perfect_prod'
 alias perfect_of_inj := perfect_of_inj'
 alias loc := loc'
 end EtaleCohomologyTheory
-end
 section
 open CategoryTheory Limits AlgebraicGeometry Opposite
 noncomputable section

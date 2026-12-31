@@ -1,10 +1,8 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.DivisorClassGroup
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModularCurve.LaurentCoefficientBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicCurve_Place_exists_algHom_laurentSeries_of_deg_eq_one
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -515,7 +513,6 @@ theorem solution {K F : Type*} [Field K] [Field F] [Algebra K F] (w : Place K F)
 
 end S_AlgebraicCurve_Place_exists_algHom_laurentSeries_of_deg_eq_one
 end FermatProofs
-end
 section
 
 open AlgebraicCurve ModularCurve

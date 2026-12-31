@@ -6,9 +6,7 @@ import ZilberPink.Siegel.ShortGeneratorsPunctures.Part05
 import ZilberPink.Siegel.HeightBound.GenericPoint.Steps.Part01
 import ZilberPink.Siegel.HeightBound.GenericPoint.GridBound
 import ZilberPink.Siegel.HeightBound.GenericPoint.Steps.Part06
-set_option autoImplicit false
 noncomputable section
-section
 namespace SiegelZilberPink.SiegelHeightBound
 open Matrix Complex Filter Topology Metric
 open SiegelZilberPink.AxSchanuelOnArc (NN SymmetricCoordinateSpace sym upperTriangleCoords HS actV SiegelComplexStructureOfCoords spR AdR Fib Tot actF IsCov UpperHalfPlaneSet₃ kap Normal)
@@ -85,9 +83,7 @@ theorem effectiveSeparatedPointsBound_of_segmentChainBound : SegmentChainBound �
   exact ((((steps_one.2 s1).trans s2).trans (s3.symm IsShortStepOff.symm)).trans (steps_one.2 (s4.symm _ _))).pad hk₂
     (hop _ _ z4 (by rw [sub_self, norm_zero]; positivity))
 end SiegelZilberPink.SiegelHeightBound
-end
 
-section
 namespace SiegelZilberPink.SiegelHeightBound
 open Matrix Complex Filter Topology Metric
 open SiegelZilberPink.AxSchanuelOnArc (NN SymmetricCoordinateSpace sym upperTriangleCoords HS actV SiegelComplexStructureOfCoords spR AdR Fib Tot actF IsCov UpperHalfPlaneSet₃ kap Normal)
@@ -181,9 +177,7 @@ theorem shortGenerators_n : AxSchanuelOnArc.J2 → AxSchanuelOnArc.C2d → LineH
   · obtain ⟨γ, a⟩ := G2 ⟨(0, q), (fib _).2 hq⟩ rfl
     exact ⟨γ.1, γ.2, _, last _ γ _ a, congrArg (fun x : Fib g e => actV γ.1 x.1) (H1 _ ((fib _).2 hq)).1.2⟩
 end SiegelZilberPink.SiegelHeightBound
-end
 
-section
 namespace SiegelZilberPink.SiegelHeightBound
 open Matrix Complex Filter Topology Metric
 open SiegelZilberPink.AxSchanuelOnArc (NN SymmetricCoordinateSpace sym upperTriangleCoords HS actV SiegelComplexStructureOfCoords spR AdR Fib Tot actF IsCov UpperHalfPlaneSet₃ kap Normal)
@@ -246,9 +240,7 @@ theorem eq1_n : L1 → L2 → EffectiveEquivarianceBound := by
     rw [← eq1_act l2 γ τ hτ, hx, ← e]
     exact (hE x).1.trans (mul_le_mul_of_nonneg_right (by nlinarith) (hn τ hτ x))
 end SiegelZilberPink.SiegelHeightBound
-end
 
-section
 namespace SiegelZilberPink.SiegelHeightBound
 open Matrix Complex Filter Topology Metric
 open SiegelZilberPink.AxSchanuelOnArc (NN SymmetricCoordinateSpace sym upperTriangleCoords HS actV SiegelComplexStructureOfCoords spR AdR Fib Tot actF IsCov UpperHalfPlaneSet₃ kap Normal)
@@ -390,9 +382,7 @@ theorem heightGeometryBound_n : DiscriminantOnLine → IntegerRootSeparation →
       push_cast
       field_simp
 end SiegelZilberPink.SiegelHeightBound
-end
 
-section
 namespace SiegelZilberPink.SiegelHeightBound
 open Matrix Complex Filter Topology Metric
 open SiegelZilberPink.AxSchanuelOnArc (NN SymmetricCoordinateSpace sym upperTriangleCoords HS actV SiegelComplexStructureOfCoords spR AdR Fib Tot actF IsCov UpperHalfPlaneSet₃ kap Normal)
@@ -583,4 +573,3 @@ theorem effectiveTopologicalBound_of_parts : AxSchanuelOnArc.J2 → AxSchanuelOn
         (le_trans (by nlinarith [sq_nonneg ((per i : ℝ) - 2)]) hp)
       exact (((E1 _ (hs₀ j)).2.2.2 _ hb.1).2 _ hVV (f2 _ _ (Real.exp_pos V).le e2)).2.1 _ hVW2
 end SiegelZilberPink.SiegelHeightBound
-end

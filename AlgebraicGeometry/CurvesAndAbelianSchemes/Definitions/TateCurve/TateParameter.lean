@@ -1,6 +1,5 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.TateCurve.QSeries
 
-set_option autoImplicit false
 
 open scoped NNReal
 open IsUltrametricDist Filter
@@ -94,7 +93,6 @@ namespace TateCurve
 
 variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K]
 
-section PowSub
 
 theorem nnnorm_pow_succ_sub_pow_succ_le (x y : K) (n : ℕ) :
     ‖x ^ (n + 1) - y ^ (n + 1)‖₊ ≤ (max ‖x‖₊ ‖y‖₊) ^ n * ‖x - y‖₊ := by
@@ -121,7 +119,6 @@ theorem nnnorm_pow_succ_sub_pow_succ_le (x y : K) (n : ℕ) :
           = ‖x * (x ^ (k + 1) - y ^ (k + 1)) + (x - y) * y ^ (k + 1)‖₊ := by rw [← hsplit]
         _ ≤ (max ‖x‖₊ ‖y‖₊) ^ (k + 1) * ‖x - y‖₊ := nnnorm_add_le_of_le h₁ h₂
 
-end PowSub
 
 section CoeffSumDiff
 

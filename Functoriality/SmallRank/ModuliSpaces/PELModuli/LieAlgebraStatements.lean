@@ -2,7 +2,6 @@ import Functoriality.SmallRank.Statements.UnitaryShimuraVariety.HasseInvariant
 import Functoriality.SmallRank.ModuliSpaces.PELModuli.LocalData
 import Functoriality.SmallRank.Statements.UnitaryShimuraVariety.ComplexAnalysis
 import Functoriality.SmallRank.ModuliSpaces.PELModuli.Defs02
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 section

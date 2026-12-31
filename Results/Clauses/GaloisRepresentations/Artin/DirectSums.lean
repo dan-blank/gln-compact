@@ -1,6 +1,5 @@
 import Results.Clauses.GaloisRepresentations.Artin.Steps
 
-set_option autoImplicit false
 
 open Matrix
 open scoped Classical

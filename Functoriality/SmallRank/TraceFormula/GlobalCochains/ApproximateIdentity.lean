@@ -7,8 +7,6 @@ open scoped InnerProductSpace NumberField Matrix Topology Classical Matrix.Norms
 open NumberField MeasureTheory Filter LocalHarmonicAnalysis
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (GLv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace S
@@ -171,8 +169,6 @@ open scoped InnerProductSpace NumberField Matrix Topology Classical Matrix.Norms
 open NumberField MeasureTheory Filter LocalHarmonicAnalysis
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (GLv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace S
@@ -275,8 +271,6 @@ open scoped InnerProductSpace NumberField Matrix Topology Classical Matrix.Norms
 open NumberField MeasureTheory Filter LocalHarmonicAnalysis
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (GLv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace S
@@ -404,7 +398,6 @@ end S
 end TwistedTraceFormula
 end
 end
-section
 noncomputable section
 namespace TwistedTraceFormula
 namespace S
@@ -412,5 +405,4 @@ theorem invSubC (hHN : HeckeN) : ApproximateIdentityCommutant.InvSubC := Approxi
 theorem commutant_pseudoJointSpectrum_of_pseudoEigenvector (hP : JointSpectrumPseudoEigenvector) : ApproximateIdentityCommutant.PseudoJointSpectrum := ApproximateIdentityCommutant.pseudoJointSpectrum_of_pseudoEigenvector hP
 end S
 end TwistedTraceFormula
-end
 end

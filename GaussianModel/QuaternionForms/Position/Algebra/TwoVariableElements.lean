@@ -5,7 +5,6 @@ noncomputable section
 namespace QuaternionForms.Position
 open Set Function Filter Topology MeasureTheory Walls Quaternion
 open scoped ENNReal
-set_option linter.unusedSectionVars false
 
 section
 variable {X X' ι : Type} [Fintype ι] [TopologicalSpace X] [MeasurableSpace X] [BorelSpace X] [T2Space X] [SigmaCompactSpace X] {H : Set (X → ℝ≥0∞)} [Boxed H]

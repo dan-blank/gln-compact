@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.Complexes.OrdinaryChains.AdicGroups.Modulus
 import ArtinConjecture.AllFields.Complexes.OrdinaryChains.AdelicCoordinates
 import ArtinConjecture.AllFields.Complexes.KroneckerClass.RestrictionOfScalars.FiniteAdeles
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.Cx.Adic
 open NumberField IsDedekindDomain Filter Topology Matrix ArtinSoluble.Z.K.Ad
 open Kron.RestrictionOfScalars (up adelicExtension up_alg adelicExtension_algebraMap adelicExtension_mul continuous_up continuous_adelicExtension)

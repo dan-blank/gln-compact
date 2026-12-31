@@ -1,7 +1,6 @@
 import GaussianModel.ArthurParameters.ShtukaModuli.Main
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArthurParameters.Ramified
 open Cartan Chevalley Ground _root_.ArthurParameters.Carrier Finset

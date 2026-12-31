@@ -5,7 +5,6 @@ import ZilberPink.Siegel.WeaklySpecial.ComplexStructure
 import ZilberPink.Siegel.WeaklySpecial.RationalSubspaces
 import ZilberPink.Siegel.WeaklySpecial.TraceProjector
 
-set_option autoImplicit false
 namespace SiegelZilberPink
 
 theorem effectiveProjectorSizeBound_holds : SiegelEffective.EffectiveProjectorSizeBound := effectiveProjectorSizeBound_of L1_holds L5_holds

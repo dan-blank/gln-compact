@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFields.EveryField.Operators.MayerVietoris.IncreasingLists
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped Classical
 open Function ArtinSoluble.Z.K
 namespace ArtinAllFields.EF.Op.EulerCycleRatio.GaussianSeries₂

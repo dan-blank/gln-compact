@@ -6,8 +6,6 @@ section
 open ArithmeticGroupCohomology (Level dbl transl)
 open scoped Classical
 
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 namespace TranslationPushforwardHecke
@@ -149,8 +147,6 @@ open ArithmeticGroupCohomology (GLa localComponentGL localToAdelicGL prodGL dbl 
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 namespace RightTranslationEvaluation

@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.AdelicLevels.OrdinaryCrystalline.Triangularity
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open DworkFamily.St ArtinGalois.Data
 namespace ArtinAllFieldsProofs.SlopesEqualWeights

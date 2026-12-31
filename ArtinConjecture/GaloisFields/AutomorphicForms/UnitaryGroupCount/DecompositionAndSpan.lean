@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.AutomorphicForms.UnitaryGroupCount.RationalP
 import ArtinConjecture.GaloisFields.AutomorphicForms.UnitaryGroupCount.IrreducibleSummands
 import Functoriality.SmallRank.AutomorphicForms.DefiniteUnitaryGroups.SystemOfLevels
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open scoped Matrix Classical
 noncomputable section
 

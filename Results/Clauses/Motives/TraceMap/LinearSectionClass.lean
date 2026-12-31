@@ -1,6 +1,5 @@
 import Results.Clauses.Motives.TraceMap.LinearSubspaceWeights
 
-set_option autoImplicit false
 
 noncomputable section
 

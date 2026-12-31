@@ -6,8 +6,6 @@ import Functoriality.SmallRank.LFunctions.RankinSelbergUnfolding.InverseTranspos
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped ComplexConjugate InnerProductSpace Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.RankinSelbergArchimedeanGL2
 open SymplecticTransfer LocalHarmonicAnalysis LocalHarmonicAnalysis.NumberFieldFlath LocalHarmonicAnalysis.GlobalFlathSymplectic AutomorphicRepresentationsGL RankinSelbergTheory.WhittakerModels
@@ -73,8 +71,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped ComplexConjugate Classical Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.RankinSelbergArchimedeanGL2
 open SymplecticTransfer LocalHarmonicAnalysis LocalHarmonicAnalysis.NumberFieldFlath AutomorphicRepresentationsGL RankinSelbergTheory.A1 RankinSelbergTheory.S1
@@ -132,8 +128,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped ComplexConjugate Classical InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.RankinSelbergArchimedeanGL2
 open SymplecticTransfer LocalHarmonicAnalysis LocalHarmonicAnalysis.NumberFieldFlath AutomorphicRepresentationsGL RankinSelbergTheory.A1 RankinSelbergTheory.S1 RankinSelbergTheory.WhittakerModels
@@ -184,8 +178,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped ComplexConjugate Classical InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.RankinSelbergArchimedeanGL2
 open SymplecticTransfer LocalHarmonicAnalysis LocalHarmonicAnalysis.NumberFieldFlath AutomorphicRepresentationsGL RankinSelbergTheory.A1 RankinSelbergTheory.S1 RankinSelbergTheory.WhittakerModels
@@ -241,8 +233,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped ComplexConjugate Classical InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.RankinSelbergArchimedeanGL2
 open SymplecticTransfer LocalHarmonicAnalysis LocalHarmonicAnalysis.NumberFieldFlath AutomorphicRepresentationsGL RankinSelbergTheory.A1 RankinSelbergTheory.S1 RankinSelbergTheory.WhittakerModels
@@ -284,8 +274,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped ComplexConjugate Classical InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.RankinSelbergArchimedeanGL2
 open SymplecticTransfer LocalHarmonicAnalysis LocalHarmonicAnalysis.NumberFieldFlath AutomorphicRepresentationsGL RankinSelbergTheory.A1 RankinSelbergTheory.S1 RankinSelbergTheory.WhittakerModels
@@ -319,8 +307,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped ComplexConjugate Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.RankinSelbergArchimedeanGL2
 open SymplecticTransfer LocalHarmonicAnalysis LocalHarmonicAnalysis.NumberFieldFlath AutomorphicRepresentationsGL RankinSelbergTheory.A1 RankinSelbergTheory.S1 RankinSelbergTheory.WhittakerModels
@@ -414,8 +400,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped ComplexConjugate Classical Matrix.Norms.Operator ContDiff
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.RankinSelbergArchimedeanGL2
 open SymplecticTransfer LocalHarmonicAnalysis LocalHarmonicAnalysis.NumberFieldFlath AutomorphicRepresentationsGL RankinSelbergTheory.A1 RankinSelbergTheory.S1 RankinSelbergTheory.WhittakerModels

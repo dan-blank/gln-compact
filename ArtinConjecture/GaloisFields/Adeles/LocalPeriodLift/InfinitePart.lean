@@ -1,8 +1,6 @@
 import ArtinConjecture.GaloisFields.Statements.Periods.PeriodInvariance
 import ArtinConjecture.GaloisFields.Adeles.AdditiveCharacter.ConjugatePlace
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open NumberField IsDedekindDomain
 open scoped Classical
 noncomputable section

@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.Eigenforms.BigImage.Conjugates
 import AnabelianGeometry.ProPReciprocityLaw.Eigenforms.BigImage.Germs
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Eigenforms.Big
 open Filter Module

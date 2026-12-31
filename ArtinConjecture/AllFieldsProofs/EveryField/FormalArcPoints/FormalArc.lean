@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EveryField.Companions.Defs
 import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryRing.Evaluation
 import ArtinConjecture.SolubleLayers.LinearMethod.Multivectors.Germ.AbstractRings
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped PowerSeries
 namespace ArtinAllFieldsProofs.FormalArcTruncation

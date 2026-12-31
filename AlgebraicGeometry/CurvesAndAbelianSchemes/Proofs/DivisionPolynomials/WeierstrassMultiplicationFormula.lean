@@ -29,7 +29,6 @@ import Mathlib.Algebra.Module.Torsion.Basic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 namespace FermatProofs.S_WeierstrassCurve_Affine_Point_zsmul_some_eq_some_div
 
-section MultipleXCoordinate
 
 namespace DivisionPolynomialMultiple
 
@@ -80,7 +79,6 @@ theorem zsmul_some_eq_some_div {x y : F} (h : W.toAffine.Nonsingular x y) {n : �
 
 end DivisionPolynomialMultiple
 
-end MultipleXCoordinate
 
 theorem solution {F : Type*} [Field F] [DecidableEq F] (W : WeierstrassCurve F) {x y : F} (h : W.toAffine.Nonsingular x y) {n : ℤ} (hψ : (W.ψ n).evalEval x y ≠ 0) : ∃ (y' : F) (h' : W.toAffine.Nonsingular ((W.Φ n).eval x / (W.ΨSq n).eval x) y'), n • WeierstrassCurve.Affine.Point.some x y h = WeierstrassCurve.Affine.Point.some ((W.Φ n).eval x / (W.ΨSq n).eval x) y' h' :=
   DivisionPolynomialMultiple.zsmul_some_eq_some_div W h hψ

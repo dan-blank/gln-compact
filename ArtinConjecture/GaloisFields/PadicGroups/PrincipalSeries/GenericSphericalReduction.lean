@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.Statements.PrincipalSeries.Basic
 import ArtinConjecture.GaloisFields.Statements.PrincipalSeries.GeneralisedEigenspace
 import Reciprocity.RegularWeight.PadicGroups.LocalLanglands.FiniteExtensions
 set_option autoImplicit false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArtinGaloisProofs.GenericPrincipalSeriesReduction
 open ArtinGalois.CyclicBaseChangeInputs ArtinGalois.ParahoricJacquetModule ArtinGalois.PrincipalSeriesJacquet

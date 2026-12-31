@@ -5,8 +5,6 @@ import Functoriality.SmallRank.AutomorphicForms.SmoothCuspForms.RadialAverage
 import Functoriality.SmallRank.AutomorphicForms.RankOne.Lemmas
 open NumberField Set Filter Topology Function MeasureTheory Matrix
 open scoped ContDiff Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace GT.Bd
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis LocalHarmonicAnalysis.NumberFieldFlath

@@ -1,7 +1,6 @@
 import AnabelianGeometry.Foundations.Curves.KummerGroupCount.Main
 import AnabelianGeometry.ReciprocityLaw.Degeneration.CoversOfLine.ResidueInertia
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Degeneration.Line.Residue

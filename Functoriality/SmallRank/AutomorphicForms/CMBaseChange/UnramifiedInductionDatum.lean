@@ -3,7 +3,6 @@ import Functoriality.SmallRank.AutomorphicForms.AutomorphicInduction.GenericClas
 import Functoriality.SmallRank.NumberFields.QuadraticCMExtensions.SplitAndUnramifiedPlaces
 open NumberField Filter Topology
 open scoped Classical
-set_option linter.style.haveILetI false
 noncomputable section
 namespace CMBaseChange
 open AutomorphicRepresentationsGL hiding WBC

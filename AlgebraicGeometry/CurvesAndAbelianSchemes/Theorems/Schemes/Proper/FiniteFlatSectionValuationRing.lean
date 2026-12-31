@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_exists_section_comp_eq_of_finite_flat_valuationSubring
 
-set_option autoImplicit false
 
 open CategoryTheory AlgebraicGeometry
 
@@ -172,10 +170,8 @@ theorem solution
       Iso.hom_inv_id, Category.comp_id]
 end S_AlgebraicGeometry_exists_section_comp_eq_of_finite_flat_valuationSubring
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory AlgebraicGeometry
 

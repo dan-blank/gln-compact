@@ -3,7 +3,6 @@ import Functoriality.SmallRank.HarmonicAnalysis.WeilRepresentation.AdditiveChara
 import Functoriality.SmallRank.AutomorphicForms.CuspidalBasics.AdelicGroup
 open NumberField IsDedekindDomain MeasureTheory Matrix
 open NumberField.InfinitePlace NumberField.InfinitePlace.Completion NumberField.mixedEmbedding
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace GT
 namespace San

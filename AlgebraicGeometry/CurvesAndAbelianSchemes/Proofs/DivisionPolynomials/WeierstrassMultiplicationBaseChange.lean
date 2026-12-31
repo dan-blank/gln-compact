@@ -29,7 +29,6 @@ import Mathlib.Algebra.Module.Torsion.Basic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 namespace FermatProofs.S_WeierstrassCurve_Affine_Point_exists_zsmul_some_eq_some_baseChange
 
-section MultipleCoordinates
 
 namespace DivisionPolynomialMultiple
 
@@ -93,7 +92,6 @@ theorem exists_zsmul_some_eq_some_baseChange {R : Type u} [CommRing R] (W : Weie
 
 end DivisionPolynomialMultiple
 
-end MultipleCoordinates
 
 universe u v
 

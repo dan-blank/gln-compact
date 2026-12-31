@@ -4,7 +4,6 @@ import Mathlib.RingTheory.Finiteness.Defs
 import Mathlib.LinearAlgebra.Quotient.Defs
 import Mathlib.LinearAlgebra.Pi
 
-set_option autoImplicit false
 
 noncomputable section
 

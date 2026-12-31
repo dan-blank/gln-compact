@@ -6,7 +6,6 @@ import Functoriality.Statements.LFunctions.EpsilonFactors.LambdaFinitePlaces
 import Functoriality.Statements.LFunctions.CompletedLFunctions.Contragredient
 open NumberField IsDedekindDomain Complex Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace CompletedLFunctionTheory
 namespace AdjointFactorisation

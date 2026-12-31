@@ -3,7 +3,6 @@ import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.Examples.Ell
 import AutomorphicForms.GeneralLinear.NumberFields.Assembly.Frames.BaseChangeFrame
 import AutomorphicForms.GeneralLinear.Assembly.Towers.Eigenforms
 
-set_option autoImplicit false
 
 namespace MainClauses.ArithmeticGeometry.Eigen
 open RamanujanSelberg

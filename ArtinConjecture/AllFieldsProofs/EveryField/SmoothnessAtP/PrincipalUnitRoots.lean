@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFields.EveryField.RankInduction.Levels
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 namespace ArtinAllFieldsProofs.LiftingAtP
 
 variable {p : ℕ} [hp : Fact p.Prime]

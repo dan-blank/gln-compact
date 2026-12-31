@@ -5,7 +5,6 @@ import Functoriality.SmallRank.ModuliSpaces.HeckeAction.IsogenyLifting
 import Functoriality.SmallRank.Statements.UnitaryShimuraVariety.AbelianSchemes
 import Functoriality.SmallRank.ModuliSpaces.PELLocalTheory.Statements
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry

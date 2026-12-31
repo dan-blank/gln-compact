@@ -10,7 +10,6 @@ import AnabelianGeometry.ReciprocityLaw.GaloisRepresentations.Subquotient
 import AnabelianGeometry.ReciprocityLaw.GaloisRepresentations.Tame
 import AnabelianGeometry.ReciprocityLaw.GaloisRepresentations.WeilPolynomials
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Galois
 

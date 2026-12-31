@@ -4,8 +4,6 @@ import Functoriality.SmallRank.HomologicalAlgebra.ArithmeticGroupCohomology.Mult
 import Functoriality.SmallRank.HomologicalAlgebra.ArithmeticGroupCohomology.CocyclesAsFunctions
 import Functoriality.SmallRank.AutomorphicForms.SiegelBoundaryCohomology.CupProductCocycles
 import Functoriality.SmallRank.AutomorphicForms.SiegelBoundaryCohomology.ConnectingMap
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.AntisymmetrizedCoboundary
 open Equiv
@@ -79,9 +77,6 @@ theorem antisymmetrize_d_eq_zero (n : ℕ) (ψ : (Fin n → G) → M) (g : Fin (
 
 end ArithmeticGroupCohomology.AntisymmetrizedCoboundary
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.AntisymmetrizedCoboundary
 variable {V M : Type} [AddCommGroup M]
@@ -213,9 +208,6 @@ theorem prism (π : V → V) : ∀ (m : ℕ) (Φ : (Fin (m + 1) → V) → M) (x
 
 end ArithmeticGroupCohomology.AntisymmetrizedCoboundary
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.AntisymmetrizedCoboundary
 variable {V M : Type} [AddCommGroup V] [AddCommGroup M]
@@ -373,9 +365,6 @@ theorem cobd_smul_eq_cupWithAddHom (m : ℕ) (W : (Fin (m + 1) → V) → M) (hW
 
 end ArithmeticGroupCohomology.AntisymmetrizedCoboundary
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.AntisymmetrizedCoboundary
 variable {V M : Type} [AddCommGroup V] [AddCommGroup M]
@@ -454,9 +443,6 @@ theorem step (hs : Split p π e t) (n : ℕ) (Φ : (Fin (n + 2) → V) → M) (h
 
 end ArithmeticGroupCohomology.AntisymmetrizedCoboundary
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.AntisymmetrizedCoboundary
 variable {M : Type} [AddCommGroup M] {r : ℕ}
@@ -556,9 +542,6 @@ theorem Good_mono {k n : ℕ} {m : (Fin n → Fin r) → M} (h : Good (k + 1) m)
 
 end ArithmeticGroupCohomology.AntisymmetrizedCoboundary
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.AntisymmetrizedCoboundary
 variable {M : Type} [AddCommGroup M] {r : ℕ}
@@ -640,9 +623,6 @@ theorem lev_zero : StandardCocycleAtLevel M r 0 := by
 
 end ArithmeticGroupCohomology.AntisymmetrizedCoboundary
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.AntisymmetrizedCoboundary
 open Equiv
@@ -731,9 +711,6 @@ theorem cobd_eq_sum_succAbove {V : Type} : ∀ (m : ℕ) (Φ : (Fin m → V) →
 
 end ArithmeticGroupCohomology.AntisymmetrizedCoboundary
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.AntisymmetrizedCoboundary
 open Multiplicative
@@ -832,9 +809,6 @@ theorem norm_form (z : (Fin b → Multiplicative (Fin r → ℤ)) → M) (hz : I
 
 end ArithmeticGroupCohomology.AntisymmetrizedCoboundary
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 open AntisymmetrizedCoboundary
@@ -878,10 +852,8 @@ theorem zrAlt : FreeAbelianAlternatingCohomology := by
 
 end ArithmeticGroupCohomology
 end
-end
 section
 open CategoryTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.LerayHirschCup
 variable {Γ : Type} [Group Γ]
@@ -1080,7 +1052,6 @@ end
 end
 section
 open CategoryTheory groupCohomology
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace ArithmeticGroupCohomology.LerayHirschCup
@@ -1205,7 +1176,6 @@ end
 end
 section
 open CategoryTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.LerayHirschCup
 variable {Λ Γ Q W : Type} [CommRing Λ] [Group Γ] [Group Q] [AddCommGroup W] [Module Λ W]
@@ -1361,7 +1331,6 @@ end
 end
 section
 open CategoryTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.LerayHirschCup
 variable {Λ Γ Q W : Type} [CommRing Λ] [Group Γ] [Group Q] [AddCommGroup W] [Module Λ W]
@@ -1437,7 +1406,6 @@ end
 end
 section
 open CategoryTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.LerayHirschCup
 variable {Λ Γ Q W : Type} [CommRing Λ] [Group Γ] [Group Q] [AddCommGroup W] [Module Λ W]
@@ -1526,7 +1494,6 @@ end
 end
 section
 open CategoryTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.LerayHirschCup
 variable {Λ Γ Q : Type} [CommRing Λ] [Group Γ] [Group Q]
@@ -1618,7 +1585,6 @@ end
 end
 section
 open CategoryTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.LerayHirschCup
 variable {Λ Γ Q : Type} [CommRing Λ] [Group Γ] [Group Q]
@@ -1806,7 +1772,6 @@ end
 end
 section
 open CategoryTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 namespace LerayHirschCup
@@ -1873,9 +1838,7 @@ theorem lerayH : LerayH := by
 end ArithmeticGroupCohomology
 end
 end
-section
 namespace ArithmeticGroupCohomology
 theorem grpInj_holds : GrpInj := grpInj zrAlt lerayH
 theorem emb_holds : Emb := emb cupMap (cupInj grpInj_holds compTest)
 end ArithmeticGroupCohomology
-end

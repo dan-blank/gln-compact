@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.DoubleComplex
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_DoubleComplex_nonempty_HTot_equiv_of_levelwise_equiv
 
-set_option autoImplicit false
 
 universe u
 
@@ -91,10 +89,8 @@ theorem solution
   TotalCohomologyLevelwiseEquiv.main D D' e hH hV n
 end S_DoubleComplex_nonempty_HTot_equiv_of_levelwise_equiv
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

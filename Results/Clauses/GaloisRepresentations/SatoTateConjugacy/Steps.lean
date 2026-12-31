@@ -2,7 +2,6 @@ import Results.Clauses.GaloisRepresentations.SatoTateGroups.Steps
 import Results.Clauses.GaloisRepresentations.SatoTateConjugacy.Statement
 import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.SatoTateUniqueness.Steps
 
-set_option autoImplicit false
 
 noncomputable section
 

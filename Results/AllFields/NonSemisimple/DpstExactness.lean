@@ -1,7 +1,6 @@
 import Results.AllFields.NonSemisimple.JordanHolderBlocks
 import Results.Clauses.GaloisRepresentations.PureRepresentations.FontaineSemisimplification
 
-set_option autoImplicit false
 
 open PeriodRingTheory NumberField Matrix Filter Topology FontaineMazurTheory.Local FontaineMazurTheory.Local.Parameters.AtEll FontaineMazurTheory.Automorphy.CMFields FontaineMazurTheory.Automorphy.CMFields.Above ReciprocityAllWeights.EtaleCohomologyOfVarieties
 

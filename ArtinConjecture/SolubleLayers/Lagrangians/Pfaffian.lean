@@ -1,6 +1,5 @@
 import ArtinConjecture.SolubleLayers.Lagrangians.ExteriorAlgebra
 import ArtinConjecture.SolubleLayers.Lagrangians.Identities
-set_option linter.unusedSectionVars false
 namespace ArtinSoluble.T
 open Finset
 variable {ι : Type} [LinearOrder ι] [Fintype ι] {R : Type} [CommRing R] {M M' : Matrix ι ι R}

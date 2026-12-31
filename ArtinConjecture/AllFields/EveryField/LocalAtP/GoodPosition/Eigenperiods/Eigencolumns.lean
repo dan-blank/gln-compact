@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.LocalAtP.GoodPosition.Defs
 open scoped Matrix
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.EF.LocalAtP.CriticalPoints₂
 open ArtinSoluble ArtinSoluble.L ArtinSoluble.L.Blk ArtinSoluble.L.Blk.Sen
 variable {p : ℕ} [Fact p.Prime] {K : PField p} [FiniteDimensional ℚ_[p] K] {C R S ν ι n n' : Type}

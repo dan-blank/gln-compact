@@ -1,8 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.Automorphy.LocalPathDefs
 import ArtinConjecture.AllFields.EveryField.Automorphy.PotentialDiagonalisabilityDefs
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArtinAllFieldsProofs.CrystallinePath
 open ArtinAllFields.EF ArtinAllFields.EF.EveryFieldAutomorphy ArtinSoluble ArtinSoluble.L ArtinAllFields.Gal

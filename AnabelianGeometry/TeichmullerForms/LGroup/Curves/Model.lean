@@ -3,7 +3,6 @@ import AnabelianGeometry.TeichmullerForms.LGroup.Curves.Cover
 import AnabelianGeometry.TeichmullerForms.LGroup.Curves.OuterAction
 import AnabelianGeometry.TeichmullerForms.LGroup.Curves.Projection
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.HyperbolicCurveLGroup.Curves

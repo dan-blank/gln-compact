@@ -110,7 +110,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryConverseTheorem
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -293,7 +292,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryConverseTheorem
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -333,7 +331,6 @@ end
 end
 section
 open NumberField Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryConverseTheorem
 namespace GLAdeles
@@ -409,7 +406,6 @@ end
 end
 section
 open NumberField Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryConverseTheorem
 namespace GLAdeles
@@ -512,7 +508,6 @@ end
 end
 section
 open NumberField Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryConverseTheorem
 namespace GLAdeles
@@ -594,7 +589,6 @@ end
 end
 section
 open NumberField Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryConverseTheorem
 namespace GLAdeles
@@ -731,7 +725,6 @@ end
 section
 open NumberField Matrix
 open LocalHarmonicAnalysis.FlathNumberField (ArchimedeanCompletionProduct φK)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryConverseTheorem
 namespace GLAdeles
@@ -817,7 +810,6 @@ end
 end
 section
 open NumberField Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryConverseTheorem
 namespace GLAdeles
@@ -916,7 +908,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryConverseTheorem
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -968,7 +959,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryConverseTheorem
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -1062,7 +1052,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryConverseTheorem
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -1112,7 +1101,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology Complex MeasureTheory CellEstimates.ExpPolynomialsAndLatticeHeights
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryConverseTheorem
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -1160,7 +1148,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology Complex MeasureTheory CellEstimates.ExpPolynomialsAndLatticeHeights
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryConverseTheorem
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -1229,7 +1216,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology Complex MeasureTheory CellEstimates.ExpPolynomialsAndLatticeHeights
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryConverseTheorem
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -1290,7 +1276,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology Complex MeasureTheory CellEstimates.ExpPolynomialsAndLatticeHeights
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryConverseTheorem
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -1356,9 +1341,7 @@ end NonvanishingMellinArgument
 end UnitaryConverseTheorem
 end
 end
-section
 namespace UnitaryConverseTheorem
 theorem tPk : TPk := NonvanishingMellinArgument.tPk'
 theorem tNv : TNv := NonvanishingMellinArgument.tNv'
 end UnitaryConverseTheorem
-end

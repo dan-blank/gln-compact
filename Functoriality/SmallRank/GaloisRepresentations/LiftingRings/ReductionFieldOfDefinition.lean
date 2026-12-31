@@ -55,7 +55,6 @@ section
 
 open scoped Matrix Classical NumberField
 open IsDedekindDomain IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
-set_option linter.unusedSectionVars false
 
 namespace TameTaylorWilesSystems
 namespace HeckeEigensystems

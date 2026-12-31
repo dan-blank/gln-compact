@@ -1,7 +1,6 @@
 import Motives.AbelianVarieties.ClassicalResults.Heights.CanonicalLifts.Defs
 import Motives.AbelianVarieties.ClassicalResults.ModuliSpaces.SiegelFamily.ThetaSeriesConvergence
 
-set_option autoImplicit false
 
 noncomputable section
 namespace AbelianMotives.ClassicalResults₂.CanonicalLiftHeight

@@ -1,7 +1,6 @@
 import AnabelianGeometry.CoveringTowers.Metabelian.Basic
 import AnabelianGeometry.CoveringTowers.Metabelian.Rouquier
 
-set_option autoImplicit false
 
 noncomputable section
 

@@ -329,7 +329,6 @@ def ClAe : Prop := ∀ (n : ℕ) (H : Subgroup (Γ p)) (E : PadicCoeffField p) (
 end
 end PeriodModule
 end
-section
 
 namespace PeriodModule
 noncomputable section
@@ -350,7 +349,6 @@ theorem xK1 (p : ℕ) [Fact p.Prime] : PeriodIdealVanishing p := by
 
 end
 end PeriodModule
-end
 section
 
 open IsLocalRing

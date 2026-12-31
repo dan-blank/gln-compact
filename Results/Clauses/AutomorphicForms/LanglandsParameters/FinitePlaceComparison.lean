@@ -1,7 +1,6 @@
 import Results.Clauses.AutomorphicForms.LanglandsParameters.Defs
 import Reciprocity.LocalLanglands.WeilGroups.FrobeniusElements
 
-set_option autoImplicit false
 
 open NumberField Matrix Complex RamanujanSelberg
 open scoped ComplexConjugate

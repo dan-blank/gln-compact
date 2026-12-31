@@ -1,7 +1,6 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.PadicPeriodAnalysis.AxLemma.Induction
 import AnabelianGeometry.ReciprocityLaw.DeRham.TateCyclotomicTower.AlmostEtale
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.DeRham.Tate
 

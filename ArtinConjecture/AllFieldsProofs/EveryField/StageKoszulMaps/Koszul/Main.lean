@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.EveryField.StageKoszulMaps.Koszul.TwistedMaps
 import ArtinConjecture.AllFieldsProofs.EveryField.StageKoszulMaps.Koszul.Naturality
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical TensorProduct
 namespace ArtinAllFieldsProofs.StageKoszulMapReduction

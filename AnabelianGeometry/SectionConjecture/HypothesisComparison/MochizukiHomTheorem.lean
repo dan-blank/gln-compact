@@ -1,6 +1,5 @@
 import AnabelianGeometry.SectionConjecture.HypothesisComparison.GeometricGaloisGroup
 
-set_option autoImplicit false
 
 noncomputable section
 namespace SectionsAndComplements.FunctionField₂

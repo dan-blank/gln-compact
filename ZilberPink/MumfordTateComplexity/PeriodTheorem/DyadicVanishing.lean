@@ -1,6 +1,5 @@
 import Mathlib
 import ZilberPink.MumfordTateComplexity.PeriodStatements
-set_option autoImplicit false
 
 noncomputable section
 namespace MumfordTateComplexity

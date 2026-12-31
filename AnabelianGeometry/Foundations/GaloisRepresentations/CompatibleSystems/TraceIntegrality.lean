@@ -1,7 +1,6 @@
 import Mathlib
 import AnabelianGeometry.Foundations.GaloisRepresentations.CompatibleSystems.ElementsOfGivenNorm
 
-set_option linter.unusedVariables false
 
 noncomputable section
 

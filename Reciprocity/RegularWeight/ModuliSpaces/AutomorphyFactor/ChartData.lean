@@ -5,7 +5,6 @@ import Reciprocity.RegularWeight.HeckeAlgebras.OrdinaryCount.Degrees
 import Reciprocity.RegularWeight.AbelianVarieties.LocalTheory.ReductionSystems
 import Functoriality.SmallRank.HeckeAlgebras.UnitarySimilitude.SubspaceProjections
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open NumberField Matrix CategoryTheory AlgebraicGeometry Complex
@@ -34,7 +33,6 @@ end IwahoriModel.UnitaryUniformisation
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open NumberField Matrix CategoryTheory AlgebraicGeometry Complex
@@ -59,7 +57,6 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory Limits AlgebraicGeometry NumberField IsLocalRing
@@ -200,7 +197,6 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory Limits AlgebraicGeometry NumberField IsLocalRing
@@ -256,7 +252,6 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField IsDedekindDomain IsLocalRing
 open scoped Matrix
 noncomputable section
@@ -507,7 +502,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField IsDedekindDomain IsLocalRing
 open scoped Matrix
 noncomputable section
@@ -760,7 +754,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField
 open scoped Matrix
 noncomputable section
@@ -920,7 +913,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField IsDedekindDomain IsLocalRing
 open scoped Matrix
 noncomputable section
@@ -1006,7 +998,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open scoped Matrix
 noncomputable section
 namespace UnitaryVanishing
@@ -1112,7 +1103,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField IsDedekindDomain IsLocalRing
 open scoped Matrix
 noncomputable section
@@ -1185,7 +1175,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField IsDedekindDomain IsLocalRing
 open scoped Matrix
 noncomputable section

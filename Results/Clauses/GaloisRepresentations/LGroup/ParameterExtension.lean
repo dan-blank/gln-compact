@@ -5,7 +5,6 @@ import Results.Clauses.AutomorphicForms.Transfer.InfinitePlaces
 import Results.Clauses.AutomorphicForms.Transfer.GlobalParameter
 import Results.Clauses.GaloisRepresentations.CompatibleSystems.InductionAssembly
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Matrix Complex

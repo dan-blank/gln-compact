@@ -168,7 +168,6 @@ theorem gram_coe {l : ℕ} [Fact l.Prime] {E : Cf l} {ι : Type} [Fintype ι] [D
 
 end NormFunctor.PwA
 end
-section
 
 noncomputable section
 namespace NormFunctor
@@ -348,7 +347,6 @@ end
 end RootContinuity
 end NormFunctor
 end
-end
 section
 
 open ChangeOfWeight
@@ -436,7 +434,6 @@ end LengthAnnihilatorSupport
 end NormFunctor
 end
 end
-section
 
 noncomputable section
 namespace NormFunctor
@@ -506,8 +503,6 @@ theorem norm_sub_le_ultrametric_trans {K : Type} [NormedField K] [IsUltrametricD
 end UltrametricNormEstimates
 end NormFunctor
 end
-end
-section
 
 noncomputable section
 namespace NormFunctor
@@ -521,8 +516,6 @@ theorem charpoly_conj {R : Type} [CommRing R] {n : ℕ} (P M P' : Matrix (Fin n)
 end NearbyRootSeparation
 end NormFunctor
 end
-end
-section
 
 noncomputable section
 namespace NormFunctor
@@ -591,5 +584,4 @@ theorem poly_near {R K σ : Type} [CommRing R] [NormedField K] [Algebra R K] (P 
 
 end SupportAnnihilatorApproximation
 end NormFunctor
-end
 end

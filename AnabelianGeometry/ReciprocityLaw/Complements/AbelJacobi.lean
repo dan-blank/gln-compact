@@ -2,7 +2,6 @@ import AnabelianGeometry.ReciprocityLaw.Complements.Albanese
 import AnabelianGeometry.ReciprocityLaw.Jacobians.ConstantExtension
 import AnabelianGeometry.ReciprocityLaw.Jacobians.Descent
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Complements

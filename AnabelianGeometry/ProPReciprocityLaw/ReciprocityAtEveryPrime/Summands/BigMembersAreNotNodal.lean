@@ -4,7 +4,6 @@ import AnabelianGeometry.ProPReciprocityLaw.ReciprocityAtEveryPrime.Summands.Loc
 import AnabelianGeometry.ProPReciprocityLaw.Eigenforms.AbelianSummands.Inflation
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.ConditionalLawAtEveryPrime
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Dyadic.Summands
 

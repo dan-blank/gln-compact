@@ -4,7 +4,6 @@ import GaussianModel.MaassForms.Variety.Axiomatic.Sheaves.ClassRelations
 namespace Maass.Varieties
 open GaussianFoundations GaussianFoundations.Galois Filter Topology
 noncomputable section
-set_option linter.unusedSectionVars false
 
 variable {I : Type} {Ω : I → Lin} [∀ n, Tensor (Ω n)] [∀ n, Complete (Ω n)] {𝓕 : Varieties Ω (Fin 2)}
   {X Y Z X' Y' : ∀ n, (Ω n).Sub Unit} {α ξ : 𝓕.Cl} {c ε τ : ℝ}

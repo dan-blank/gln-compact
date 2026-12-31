@@ -1,10 +1,8 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.BaseChangeHom
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SheavesOfModules.OpenImmersionUnit
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_isIso_baseChangeHom_of_isOpenImmersion
 
-set_option autoImplicit false
 
 universe u
 
@@ -54,10 +52,8 @@ theorem solution
     ((Scheme.Modules.pushforward π).obj F)).app (j ''ᵁ V)) ((Scheme.Modules.baseChangeHom hu.w F).app (j ⁻¹ᵁ (j ''ᵁ V)))
 end S_AlgebraicGeometry_Scheme_Modules_isIso_baseChangeHom_of_isOpenImmersion
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

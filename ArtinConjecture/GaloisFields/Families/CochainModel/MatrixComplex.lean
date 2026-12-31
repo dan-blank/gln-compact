@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.Families.CochainModel.Differentials
 set_option autoImplicit false
-set_option linter.unusedVariables false
 set_option maxHeartbeats 400000
 noncomputable section
 open CategoryTheory

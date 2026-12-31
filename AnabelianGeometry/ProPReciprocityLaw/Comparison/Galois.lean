@@ -1,7 +1,6 @@
 import AnabelianGeometry.ReciprocityLaw.DeRham.Basic
 import AnabelianGeometry.ProPReciprocityLaw.Comparison.PeriodSteps
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Comparison

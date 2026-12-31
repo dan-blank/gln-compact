@@ -861,7 +861,6 @@ theorem existsPlaceLabels_of (hb : JordanTypesAtPlaces) (hg : PlacesOverRealSubf
 end DeRhamReciprocity.F.PlaceLabelAssembly
 end
 end
-section
 
 namespace DeRhamReciprocity.F.FirstFieldsAndLabels
 
@@ -870,7 +869,6 @@ theorem existsPlaceLabels_holds (hb : DeRhamReciprocity.F.PlaceLabelStatements.J
 
 end DeRhamReciprocity.F.FirstFieldsAndLabels
 
-end
 section
 
 open scoped Matrix Pointwise Classical
@@ -1223,7 +1221,6 @@ end PlaceOrbitRepresentatives
 end DeRhamReciprocity.F.PlaceLabelStatements
 end
 end
-section
 
 namespace DeRhamReciprocity.F.PlaceLabelStatements
 
@@ -1236,7 +1233,6 @@ theorem placesOverRealSubfieldPlace_holds : PlacesOverRealSubfieldPlace := by
 
 end DeRhamReciprocity.F.PlaceLabelStatements
 
-end
 section
 
 open scoped Matrix Pointwise Classical

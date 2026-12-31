@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.RegularPoints.RegularPoint
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.DiagonalRingLocalPoints
 open ArtinSoluble ArtinSoluble.CA ArtinAllFields ArtinAllFields.Gal IsLocalRing

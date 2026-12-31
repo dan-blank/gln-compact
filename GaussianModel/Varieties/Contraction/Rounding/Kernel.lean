@@ -1,7 +1,6 @@
 import GaussianModel.Varieties.Contraction.Rounding.Module
 import GaussianModel.Varieties.Contraction.ApproximateExactness
 
-set_option linter.unusedSectionVars false
 set_option maxSynthPendingDepth 5
 noncomputable section
 namespace GaussianVarieties.Contract.Layout

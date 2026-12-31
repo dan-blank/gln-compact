@@ -1,7 +1,6 @@
 import Motives.AbelianVarieties.ClassicalResults.Heights.CanonicalThetaHeight.WeilHeights
 import Mathlib.RingTheory.Valuation.LocalSubring
 
-set_option autoImplicit false
 
 noncomputable section
 namespace AbelianMotives.ClassicalResults₂.CanonicalThetaHeight

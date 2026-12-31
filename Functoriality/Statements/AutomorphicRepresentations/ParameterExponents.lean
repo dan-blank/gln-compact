@@ -5,7 +5,6 @@ import Functoriality.SmallRank.GaloisRepresentations.Basics.ArchimedeanWeights
 import Functoriality.SmallRank.ClassFieldTheory.AlgebraicCharacters.Conductors
 open NumberField IsDedekindDomain Matrix Complex Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicRepComparison
 namespace ParameterExponents

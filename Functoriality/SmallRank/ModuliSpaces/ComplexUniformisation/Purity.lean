@@ -3,7 +3,6 @@ import Functoriality.SmallRank.Statements.UnitaryShimuraVariety.ComplexAnalysis
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SmoothRelativeDimension.KrullDimensionLowerBound
 section
 open MeasureTheory Set Metric Module Topology
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitarySimilitudeShimura
 namespace UniformisationPurity
@@ -150,7 +149,6 @@ end
 end
 section
 open CategoryTheory AlgebraicGeometry Set Topology UnitaryShimuraModels
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitarySimilitudeShimura
 namespace UniformisationPurity
@@ -712,7 +710,6 @@ end
 section
 open CategoryTheory AlgebraicGeometry Set Metric Module Topology UnitaryShimuraModels
 open scoped Matrix
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitarySimilitudeShimura
 namespace UniformisationPurity
@@ -808,7 +805,6 @@ end
 section
 open CategoryTheory AlgebraicGeometry Set Topology UnitaryShimuraModels
 open scoped Matrix
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitarySimilitudeShimura
 namespace UniformisationPurity

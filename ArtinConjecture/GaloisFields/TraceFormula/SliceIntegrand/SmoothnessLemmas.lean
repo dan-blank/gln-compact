@@ -1,8 +1,6 @@
 import ArtinConjecture.GaloisFields.TraceFormula.SliceIntegrand.InfinitePlacesProduct
 import ArtinConjecture.GaloisFields.TraceFormula.SliceIntegrand.PointwiseReduction
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open Matrix NumberField
 open scoped ContDiff Classical
 noncomputable section

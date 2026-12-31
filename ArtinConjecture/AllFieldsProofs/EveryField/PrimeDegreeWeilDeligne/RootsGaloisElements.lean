@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.RankInduction.AutomorphicCount.Statement
 import Functoriality.SmallRank.PadicHodgeTheory.FontaineLaffailleRankTwo.KummerClasses
 import Functoriality.SmallRank.PadicHodgeTheory.FontaineLaffailleRankTwo.LevelTwoTraces
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.PrimeDegreeInertia
 open PadicHodge IsLocalRing

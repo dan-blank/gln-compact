@@ -1,6 +1,5 @@
 import Reciprocity.RegularWeight.ModuliSpaces.Uniformisation.ComplexTorusLattice
 import Functoriality.SmallRank.ModuliSpaces.ComplexUniformisation.ComplexStructure
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open NumberField Matrix

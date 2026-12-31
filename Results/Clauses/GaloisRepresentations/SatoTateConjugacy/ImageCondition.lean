@@ -1,7 +1,6 @@
 import Results.Clauses.GaloisRepresentations.SatoTateConjugacy.Steps
 import Results.Clauses.GaloisRepresentations.SatoTateConjugacy.CompactGroupImages
 
-set_option autoImplicit false
 
 open Function
 open GeneralLinearForms.Unique (CentralIsogenyKernel Der Mx)

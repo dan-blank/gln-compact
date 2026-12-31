@@ -1,6 +1,5 @@
 import AnabelianGeometry.SectionConjecture.GaussValuation.ValuationRings
 
-set_option autoImplicit false
 
 noncomputable section
 namespace SectionsAndComplements.FunctionField₂.GaussValuationExtension

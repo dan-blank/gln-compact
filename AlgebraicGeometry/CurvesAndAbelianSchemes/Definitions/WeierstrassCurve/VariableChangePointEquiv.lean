@@ -1,7 +1,6 @@
 import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
 import Mathlib.AlgebraicGeometry.EllipticCurve.VariableChange
 
-set_option autoImplicit false
 
 namespace WeierstrassCurve.Affine
 

@@ -3,7 +3,6 @@ import AnabelianGeometry.ReciprocityLaw.Layers.Classes
 import AnabelianGeometry.ReciprocityLaw.HodgeTateWeights.FillingExists
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedProfiniteNodal.SurfaceGroups.ProfiniteMaps
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Cuts.ProTwo

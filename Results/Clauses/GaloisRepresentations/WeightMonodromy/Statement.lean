@@ -4,7 +4,6 @@ import Results.Clauses.LFunctions.Poles.Statement
 import Reciprocity.AllWeights.GaloisRepresentations.WeightMonodromy.Statement
 import Reciprocity.FontaineMazur.WeightMonodromyStatement
 
-set_option autoImplicit false
 
 open NumberField IsDedekindDomain Matrix Filter FontaineMazurTheory.Automorphy.CMFields
 

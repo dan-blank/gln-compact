@@ -1,10 +1,8 @@
 import ForMathlib.Compatibility.Declarations
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.MappingProperty
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_SchemeHomOver_ext_of_forall_algebraicClosure_point_of_isReduced_of_flat
 
-set_option autoImplicit false
 
 universe u
 
@@ -134,10 +132,8 @@ theorem solution
     (fun x hx => h ⟨x, hx⟩)
 end S_AlgebraicGeometry_SchemeHomOver_ext_of_forall_algebraicClosure_point_of_isReduced_of_flat
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

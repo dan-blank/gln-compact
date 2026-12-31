@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.AutomorphicForms.UnitaryGroupDimension.RightTranslation
 import Functoriality.SmallRank.Adeles.AdelicGroups.Topology
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open scoped Classical Matrix
 open NumberField
 open AutomorphicComparison (Rp)

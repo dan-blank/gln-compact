@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_RingHom_isPushout_eqLocus_of_finiteLocallyFree_equivalenceRelation
 
-set_option autoImplicit false
 
 open CategoryTheory TensorProduct Polynomial
 
@@ -605,7 +603,6 @@ open L1
 
 noncomputable def 𝓔₀ : Envelope R S := Classical.choice (nonempty_envelope R S)
 
-set_option linter.unusedVariables false in
 
 private noncomputable def _root_.QuotientFiniteLocallyFree.charpoly (r : ℕ) (hr : ∀ p, Module.rankAtStalk (R := R) S p = r) (b : S) :
     R[X] :=
@@ -823,7 +820,6 @@ theorem L3_isIntegral_of_charpoly_invariant
     rw [map_zero, key, hP0]
   exact ⟨Q, hQm, h0⟩
 
-set_option linter.unusedVariables false in
 
 theorem L3_isIntegral
     (hequiv : ∀ (T : Type u) [CommRing T], _root_.Equivalence (Rel s t T))
@@ -2390,10 +2386,8 @@ theorem solution
   exact ⟨hfin, hproj, hff, isPushout_of_bijective_theta t hinv₁ hbij⟩
 end S_RingHom_isPushout_eqLocus_of_finiteLocallyFree_equivalenceRelation
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory
 

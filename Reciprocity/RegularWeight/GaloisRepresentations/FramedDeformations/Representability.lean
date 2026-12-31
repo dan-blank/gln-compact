@@ -455,7 +455,6 @@ theorem invertiblePairingChoice_holds : InvertiblePairingChoice := fun l _ E m Î
 end FramedDeformation.PseudoRepRealisationStatements
 end
 end
-section
 
 namespace FramedDeformation.PseudoRepRealisation
 
@@ -465,7 +464,6 @@ theorem repOne_of_charpolyRootQuotient (hQ : FramedDeformation.PseudoRepRealisat
 
 end FramedDeformation.PseudoRepRealisation
 
-end
 section
 
 open scoped Matrix Classical
@@ -898,11 +896,9 @@ theorem hankel_charpoly_from_traces : HankelCharpolyFromTraces := by
 end FramedDeformation.HankelCharpolyProof
 end
 end
-section
 
 theorem FramedDeformation.HankelCharpolyStatements.hankelCharpolyFromTraces_holds : FramedDeformation.HankelCharpolyStatements.HankelCharpolyFromTraces := FramedDeformation.HankelCharpolyProof.hankel_charpoly_from_traces
 
-end
 section
 
 open scoped Matrix Classical

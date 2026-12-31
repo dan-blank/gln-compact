@@ -3,7 +3,6 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.PadicPeriodAnalysis.Inva
 namespace AbsoluteGrothendieck.LeafAlmostInvariantDescent.AxLemma₃
 open Polynomial
 noncomputable section
-set_option linter.style.haveILetI false
 
 theorem ax_gal {CC S : Type} [Field CC] [Group S] [MulSemiringAction S CC]
     (L : IntermediateField (FixedPoints.subfield S CC) CC) [FiniteDimensional (FixedPoints.subfield S CC) L]

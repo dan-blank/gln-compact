@@ -9,7 +9,6 @@ open PolarisedDeformation (PS)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace PhiModuleTheory.TensorKernelExistenceStatement
 open Classicality Classicality.InteriorCohomologyKernel PhiModuleTheory.WeightedKernelStatements
@@ -29,7 +28,6 @@ open PolarisedDeformation (PS)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace PhiModuleTheory.TensorKernelHeckeStatement
 open Classicality Classicality.InteriorCohomologyKernel PhiModuleTheory.WeightedKernelStatements

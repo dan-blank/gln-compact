@@ -3,8 +3,6 @@ import Functoriality.SmallRank.LFunctions.RankinSelberg.Seminorms
 section
 open NumberField MeasureTheory Set Filter Topology
 open scoped Matrix.Norms.Operator ContDiff
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.A2
 open AutomorphicRepresentationsGL
@@ -102,8 +100,6 @@ end
 end
 section
 open NumberField MeasureTheory Set Filter Topology Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.A2
 open AutomorphicRepresentationsGL
@@ -172,8 +168,6 @@ end
 section
 open NumberField MeasureTheory Set Filter Topology Matrix
 open scoped Matrix.Norms.Operator ContDiff
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.A2
 open AutomorphicRepresentationsGL

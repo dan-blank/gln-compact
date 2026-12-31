@@ -3,7 +3,6 @@ import ArtinConjecture.SolubleLayers.PadicPeriods.PeriodRings.FrobeniusInvariant
 
 open scoped TensorProduct Matrix
 
-set_option linter.unusedSectionVars false
 
 namespace ArtinAllFieldsProofs.BoundedSuccessiveApproximation
 open PadicHodge PadicHodge.Ab

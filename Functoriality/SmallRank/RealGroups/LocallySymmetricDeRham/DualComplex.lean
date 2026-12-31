@@ -3,7 +3,6 @@ import Mathlib.LinearAlgebra.Isomorphisms
 import Mathlib
 import Mathlib.RepresentationTheory.Homological.GroupCohomology.LongExactSequence
 import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
-section
 namespace LocallySymmetricDeRham
 namespace FunctionalFactorsThroughMap
 theorem factor {K V W : Type} [Field K] [AddCommGroup V] [Module K V] [AddCommGroup W] [Module K W]
@@ -20,9 +19,7 @@ theorem factor {K V W : Type} [Field K] [AddCommGroup V] [Module K V] [AddCommGr
   simp only [F2, LinearMap.comp_apply, LinearEquiv.coe_coe, h2, Submodule.liftQ_apply]
 end FunctionalFactorsThroughMap
 end LocallySymmetricDeRham
-end
 section
-set_option linter.unusedSectionVars false
 open scoped TensorProduct
 noncomputable section
 namespace ArithmeticGroupCohomology
@@ -223,7 +220,6 @@ end
 end
 section
 open CategoryTheory groupCohomology
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace KernelRepresentationShift
@@ -459,7 +455,6 @@ end
 end
 section
 open CategoryTheory groupCohomology
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace ContractionAcyclic

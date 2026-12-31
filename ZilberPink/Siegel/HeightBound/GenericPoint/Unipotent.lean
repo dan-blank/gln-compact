@@ -1,6 +1,5 @@
 import ZilberPink.Siegel.HeightBound.PunctureStatements
 
-set_option autoImplicit false
 
 open Matrix
 

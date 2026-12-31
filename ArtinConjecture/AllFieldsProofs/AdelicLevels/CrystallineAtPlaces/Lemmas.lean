@@ -9,7 +9,6 @@ import ArtinConjecture.GaloisFields.Assembly.MainTheorems.SatakeReciprocity
 import ArtinConjecture.GaloisFields.AutomorphicForms.SpanOfForm.CuspidalRepresentation
 import ArtinConjecture.GaloisFields.AutomorphicForms.UnramifiedCompatibility.Main
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.LocalCrystallineSign
 open ArtinSoluble ArtinSoluble.L NumberField ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.EveryFieldAutomorphy ArtinAllFieldsProofs.EligibleFormCount ArtinAllFieldsProofs.EligibleFormCount.Count

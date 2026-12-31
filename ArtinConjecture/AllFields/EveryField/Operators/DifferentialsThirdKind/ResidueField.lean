@@ -1,5 +1,4 @@
 import ArtinConjecture.AllFields.EveryField.Operators.DifferentialsThirdKind.AdditionFormula
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical
 namespace ArtinAllFields.EF.Op.DifferentialsThirdKind

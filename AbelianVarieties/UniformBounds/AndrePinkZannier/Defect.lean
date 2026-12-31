@@ -1,6 +1,5 @@
 import AbelianVarieties.UniformBounds.RelativeStatements
 
-set_option autoImplicit false
 namespace AndrePinkZannierTheory.P
 open SiegelZilberPink
 

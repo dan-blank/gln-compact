@@ -1,8 +1,6 @@
 import Functoriality.SmallRank.LFunctions.RankinSelbergGL2.CuspidalAndEisenstein
 import Functoriality.SmallRank.Statements.BaseChangeAndInduction.Part04
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology Finset
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.GlobalIntegralRelations
 open SymplecticTransfer LocalHarmonicAnalysis AutomorphicRepresentationsGL LocalHarmonicAnalysis.StrongMultiplicityOne₂ RankinSelbergTheory.C4 Polynomial

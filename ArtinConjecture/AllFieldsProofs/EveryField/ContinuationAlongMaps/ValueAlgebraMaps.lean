@@ -1,8 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.Companions.HyperplaneJets
 import ArtinConjecture.AllFieldsProofs.EveryField.ContinuationAlongMaps.ScalarFunctoriality
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.style.haveILetI false
 noncomputable section
 namespace ArtinAllFieldsProofs.OverconvergentValueMap
 open ArtinSoluble ArtinSoluble.L ArtinSoluble.CA ArtinAllFields.EF ArtinAllFields.EF.Companions₂ Filter Topology

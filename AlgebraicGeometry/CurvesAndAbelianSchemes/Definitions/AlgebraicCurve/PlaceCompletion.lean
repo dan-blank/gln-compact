@@ -1,7 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.DivisorPushforwardPullback
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.DedekindDomain.CompletionResidueField
 
-set_option synthInstance.maxHeartbeats 400000
 set_option maxHeartbeats 1600000
 
 instance instAlgebraSubtypeMemValuationSubring {K L : Type*} [Field K] [Semiring L] (O : ValuationSubring K) [Algebra K L] :
@@ -11,10 +10,8 @@ instance instAlgebraSubtypeMemValuationSubring {K L : Type*} [Field K] [Semiring
   commutes' _ _ := by simp [Algebra.commutes]
   smul_def' _ _ := by simp [← Algebra.smul_def]; rfl
 
-set_option autoImplicit false
 
 set_option synthInstance.maxHeartbeats 800000
-set_option maxHeartbeats 1600000
 
 noncomputable section
 
@@ -166,10 +163,7 @@ end CompletionComap
 
 end AlgebraicCurve.Place
 
-set_option autoImplicit false
 
-set_option synthInstance.maxHeartbeats 800000
-set_option maxHeartbeats 1600000
 
 noncomputable section
 
@@ -205,9 +199,6 @@ end IntegerComap
 
 end AlgebraicCurve.Place
 
-set_option autoImplicit false
-set_option synthInstance.maxHeartbeats 800000
-set_option maxHeartbeats 1600000
 
 noncomputable section
 
@@ -312,9 +303,6 @@ end ClosedAdjoin
 
 end AlgebraicCurve.Place
 
-set_option autoImplicit false
-set_option synthInstance.maxHeartbeats 800000
-set_option maxHeartbeats 1600000
 
 noncomputable section
 
@@ -402,10 +390,6 @@ end CompletionTrace
 
 end AlgebraicCurve.Place
 
-set_option autoImplicit false
-set_option maxHeartbeats 1600000
-set_option synthInstance.maxHeartbeats 800000
-set_option linter.unusedSectionVars false
 
 open AlgebraicCurve AlgebraicCurve.Place IsDedekindDomain
 
@@ -488,10 +472,6 @@ end LocalResidueCompletion
 
 end AlgebraicCurve
 
-set_option autoImplicit false
-set_option maxHeartbeats 1600000
-set_option synthInstance.maxHeartbeats 800000
-set_option linter.unusedSectionVars false
 
 open AlgebraicCurve AlgebraicCurve.Place LinearMap Submodule
 open IsDedekindDomain IsDedekindDomain.HeightOneSpectrum IsLocalRing

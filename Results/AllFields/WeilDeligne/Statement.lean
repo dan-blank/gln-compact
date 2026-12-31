@@ -1,7 +1,6 @@
 import Results.Clauses.NumberFields.HasseWeilTransport.Statement
 import Results.Clauses.PadicHodgeTheory.PeriodRingComparison.NumberFieldStatement
 
-set_option autoImplicit false
 
 open NumberField IsDedekindDomain Matrix
 

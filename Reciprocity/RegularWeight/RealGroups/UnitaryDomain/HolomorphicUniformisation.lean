@@ -8,7 +8,6 @@ import Reciprocity.RegularWeight.Lattices.GeometryOfNumbers.ShortVectorsTheorem
 import Reciprocity.RegularWeight.Analysis.HermitianMatrices.ConvexitySublevelSets
 import Functoriality.SmallRank.ModuliSpaces.BailyBorel.ReversedPolynomial
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory AlgebraicGeometry Filter Topology NumberField
 open UnitaryShimuraModels (Coc evalAt)
 open EtaleCohomologyTheory (SmallScheme₂ Sp specMapOfRingHom₂)
@@ -28,12 +27,10 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory AlgebraicGeometry Filter Topology NumberField Matrix
 open UnitaryShimuraModels (Coc evalAt)
 open EtaleCohomologyTheory (SmallScheme₂ Sp specMapOfRingHom₂)
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UnitaryCusps
 variable [IwahoriModel.Rank]
 namespace SectionsAsForms
@@ -149,7 +146,6 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory AlgebraicGeometry MvPolynomial Filter Topology
 open NumberField Matrix
 open UnitaryShimuraModels (Coc evalAt)
@@ -173,13 +169,11 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory AlgebraicGeometry MvPolynomial Filter Topology NumberField Matrix
 open UnitaryShimuraModels (Coc evalAt)
 open EtaleCohomologyTheory (SmallScheme₂ Sp specMapOfRingHom₂ GPt IsQuasiCompactSeparated)
 open UnitarySimilitudeShimura.AutomorphicAmpleness (ComplexPointsOver In ev jpA PullbackCoverOpen)
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UnitaryCusps
 variable [IwahoriModel.Rank]
 namespace SeriesExtension
@@ -231,13 +225,11 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory AlgebraicGeometry MvPolynomial Filter Topology NumberField Matrix
 open UnitaryShimuraModels (Coc evalAt)
 open EtaleCohomologyTheory (SmallScheme₂ Sp specMapOfRingHom₂ GPt IsQuasiCompactSeparated)
 open UnitarySimilitudeShimura.AutomorphicAmpleness (ComplexPointsOver In ev jpA PullbackCoverOpen)
 noncomputable section
-set_option linter.unusedSectionVars false
 attribute [local instance] Matrix.normedAddCommGroup Matrix.normedSpace
 namespace UnitaryCusps
 variable [IwahoriModel.Rank]
@@ -308,13 +300,11 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory AlgebraicGeometry MvPolynomial Filter Topology
 open UnitaryShimuraModels (Coc evalAt)
 open EtaleCohomologyTheory (SmallScheme₂ Sp specMapOfRingHom₂ GPt IsQuasiCompactSeparated)
 open UnitarySimilitudeShimura.AutomorphicAmpleness (ComplexPointsOver In ev jpA PullbackCoverOpen)
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UnitaryCusps
 variable [IwahoriModel.Rank]
 open UniformisedCompactification (LineReg2 pointCoordinates₂)
@@ -400,13 +390,11 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory AlgebraicGeometry MvPolynomial Filter Topology NumberField Matrix
 open UnitaryShimuraModels (Coc evalAt)
 open EtaleCohomologyTheory (SmallScheme₂ Sp specMapOfRingHom₂ GPt IsQuasiCompactSeparated)
 open UnitarySimilitudeShimura.AutomorphicAmpleness (ComplexPointsOver In ev jpA PullbackCoverOpen)
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UnitaryCusps
 variable [IwahoriModel.Rank]
 open UniformisedCompactification (LineReg2 LocalSectionFamily₂ lineReg2)
@@ -463,13 +451,11 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory AlgebraicGeometry MvPolynomial Filter Topology NumberField Matrix
 open UnitaryShimuraModels (Coc evalAt)
 open EtaleCohomologyTheory (SmallScheme₂ Sp specMapOfRingHom₂ GPt IsQuasiCompactSeparated)
 open UnitarySimilitudeShimura.AutomorphicAmpleness (ComplexPointsOver In ev jpA PullbackCoverOpen)
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UnitaryCusps
 variable [IwahoriModel.Rank]
 open UniformisedCompactification (pointCoordinates₂)
@@ -579,7 +565,6 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory AlgebraicGeometry Filter Topology NumberField
 open UnitaryShimuraModels (Coc evalAt)
 open EtaleCohomologyTheory (SmallScheme₂ Sp specMapOfRingHom₂)
@@ -676,14 +661,12 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory AlgebraicGeometry Filter Topology NumberField
 open EtaleCohomologyTheory (SmallScheme₂ Sp specMapOfRingHom₂)
 noncomputable section
 namespace UnitaryCusps
 variable [IwahoriModel.Rank]
 namespace BranchSections
-set_option linter.unusedSectionVars false
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]
 theorem frame_action_mul (g g' : Matrix BlockIndex₅ BlockIndex₅ F) (Z : InfiniteFrame F) : actF (g * g') Z = actF g (actF g' Z) := by
   funext w
@@ -786,7 +769,6 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open Filter Topology NumberField
 noncomputable section
 namespace UnitaryCusps
@@ -870,7 +852,6 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open Filter Topology Set NumberField
 noncomputable section
 namespace UnitaryCusps
@@ -990,13 +971,11 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory AlgebraicGeometry MvPolynomial Filter Topology NumberField Matrix
 open UnitaryShimuraModels (Coc evalAt)
 open EtaleCohomologyTheory (SmallScheme₂ Sp specMapOfRingHom₂ GPt IsQuasiCompactSeparated)
 open UnitarySimilitudeShimura.AutomorphicAmpleness (ComplexPointsOver In ev jpA PullbackCoverOpen)
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UnitaryCusps
 variable [IwahoriModel.Rank]
 open UniformisedCompactification (pointCoordinates₂)
@@ -1133,7 +1112,6 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory AlgebraicGeometry MvPolynomial Filter Topology NumberField Matrix
 open UnitaryShimuraModels (Coc evalAt)
 open EtaleCohomologyTheory (SmallScheme₂ Sp specMapOfRingHom₂ GPt IsQuasiCompactSeparated)
@@ -1164,13 +1142,11 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory AlgebraicGeometry MvPolynomial Filter Topology NumberField Matrix
 open UnitaryShimuraModels (Coc evalAt)
 open EtaleCohomologyTheory (SmallScheme₂ Sp specMapOfRingHom₂ GPt IsQuasiCompactSeparated)
 open UnitarySimilitudeShimura.AutomorphicAmpleness (ComplexPointsOver In ev jpA PullbackCoverOpen)
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UnitaryCusps
 variable [IwahoriModel.Rank]
 open UniformisedCompactification (pointCoordinates₂)
@@ -1351,7 +1327,6 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory AlgebraicGeometry MvPolynomial
 open EtaleCohomologyTheory (SmallScheme₂ Sp specMapOfRingHom₂)
 open UnitarySimilitudeShimura.AutomorphicAmpleness (ComplexPointsOver In jpA)

@@ -24,11 +24,8 @@ import Reciprocity.RegularWeight.ModuliSpaces.AutomorphyFactor.ChartData
 import Reciprocity.RegularWeight.EtaleCohomology.UnitaryVanishing.GeometricData
 import Reciprocity.RegularWeight.ModuliSpaces.Correspondences.TowerProductStructure
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
-set_option linter.style.haveILetI false
-set_option linter.unusedVariables false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 open scoped TensorProduct
 noncomputable section
@@ -170,10 +167,8 @@ end IwahoriModel.AdelicLattices.OrdinaryCMPoints
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
-set_option linter.unusedVariables false
 noncomputable section
 namespace IwahoriModel
 open _root_.UnitaryShimuraModels _root_.UnitaryShimuraModels.AbS _root_.IwahoriModel.AdelicLattices.OrdinaryCMPoints
@@ -187,7 +182,6 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 set_option backward.isDefEq.respectTransparency.types false
@@ -246,7 +240,6 @@ theorem IwahoriModel.SG.isogenyReductionAlgebraicModels_of_commonRing (hO : Iwah
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 namespace IwahoriModel.LocDone
@@ -259,7 +252,6 @@ theorem isogenyReductionAlgebraicModels_holds : SG.IsogenyReductionAlgebraicMode
 end IwahoriModel.LocDone
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 set_option backward.isDefEq.respectTransparency.types false
@@ -423,12 +415,9 @@ end IwahoriModel.LocDone
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory Limits AlgebraicGeometry IsLocalRing NumberField
-set_option linter.style.haveILetI false
-set_option linter.unusedVariables false
 noncomputable section
 namespace IwahoriModel.ModuliPoints.EndomorphismCMEquation
 open _root_.DerivedPatching.EndomorphismCMEquation (HasQuadraticEndScalarDifferential base quadraticEndScalarDifferential_descends ce_baseChange chart exists_section fac ftype noeth specMap_comp₂₅ specMap_injective₁₁)
@@ -531,7 +520,6 @@ end IwahoriModel.IsogenyCorrespondence
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory Limits AlgebraicGeometry IsLocalRing
@@ -629,7 +617,6 @@ end IwahoriModel.ModuliPoints.CMPointLiftSpread
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory Limits AlgebraicGeometry IsLocalRing
@@ -765,8 +752,6 @@ theorem IwahoriModel.IsogenyCorrespondence.ordAll_of (hPt : IwahoriModel.CMPoint
 end
 end
 section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory Limits AlgebraicGeometry NumberField IsLocalRing
@@ -907,8 +892,6 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory Limits AlgebraicGeometry NumberField IsLocalRing
@@ -1006,8 +989,6 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory Limits AlgebraicGeometry NumberField IsLocalRing

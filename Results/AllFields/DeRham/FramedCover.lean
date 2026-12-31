@@ -1,7 +1,6 @@
 import Results.AllFields.DeRham.PeriodSheafDefs
 import Reciprocity.AllWeights.RigidGeometry.EtaleCharts.RationalCover
 
-set_option autoImplicit false
 
 noncomputable section
 

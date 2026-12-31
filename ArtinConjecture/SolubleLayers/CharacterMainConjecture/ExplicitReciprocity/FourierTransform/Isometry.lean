@@ -3,7 +3,6 @@ import ArtinConjecture.SolubleLayers.CharacterMainConjecture.ExplicitReciprocity
 import ArtinConjecture.SolubleLayers.CharacterMainConjecture.ExplicitReciprocity.FourierTransform.BoxVolume
 noncomputable section
 open Filter Topology
-set_option linter.unusedSectionVars false
 namespace ArtinSoluble.C.Rec.FT
 open scoped Symb
 variable {p : ℕ} [hp : Fact p.Prime] {K : Type} [NormedField K] [NormedAlgebra ℚ_[p] K] [FiniteDimensional ℚ_[p] K]

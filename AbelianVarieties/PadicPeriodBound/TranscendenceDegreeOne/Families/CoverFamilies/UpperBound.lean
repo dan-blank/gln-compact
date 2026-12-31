@@ -6,7 +6,6 @@ noncomputable section
 namespace TranscendenceDegreeOne.E
 open AbcFoundations HCone HeightLimitLattices HeightLimitLattices.Gr HeightLimitLattices.WF FiniteLengthSystem PeriodBoundConeSystems JetModuleSystems JetModuleSystems.Vl JetModuleSystems.UltrafilterModuleSystem PP
 open MumfordTateTateForms.N (mx Tri)
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 attribute [-instance] CStarMatrix.instHMulOfFintypeOfMulOfAddCommMonoid
 variable {k S G ι κ σ σ' ν ν' μ τ : Type} [CommRing k] [CommRing S] [Group G] [Fintype ι] [Fintype κ] [Fintype σ] [Fintype σ'] [Fintype μ] [Fintype τ]

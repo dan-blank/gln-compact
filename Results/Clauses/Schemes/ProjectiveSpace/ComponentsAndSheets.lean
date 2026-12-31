@@ -1,7 +1,6 @@
 import Results.Clauses.Motives.Correspondences.GeometricSteps
 import Functoriality.SmallRank.Schemes.TopForms.Statement
 
-set_option autoImplicit false
 
 noncomputable section
 

@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.Bound.Rank.Data
 import AbelianVarieties.PadicPeriodBound.TranscendenceDegreeOne.Assembly.PeriodBound.BaseOverTranscendentalPoint
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Bound
 

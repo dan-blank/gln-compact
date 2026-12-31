@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Motives.FaltingsField
 import AnabelianGeometry.ProPReciprocityLaw.Motives.FaltingsLattices
 import AnabelianGeometry.ProPReciprocityLaw.Motives.FaltingsRosati
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Motives

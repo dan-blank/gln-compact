@@ -3,7 +3,6 @@ import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.NonsplitLoc
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Towers.TowerOfLevels.StableChainsInduction
 
 
-section
 
 namespace AbsoluteGrothendieck.CrossedProductExtension.LevelTower.ScAtEveryPrime
 open AbsoluteGrothendieck.CrossedProductExtension.LevelTower.Sc
@@ -51,9 +50,7 @@ end
 
 end AbsoluteGrothendieck.CrossedProductExtension.LevelTower.ScAtEveryPrime
 
-end
 
-section
 
 namespace AbsoluteGrothendieck.CrossedProductExtension.LevelTower.ScAtEveryPrime
 open AbsoluteGrothendieck.CrossedProductExtension.LevelTower.Sc
@@ -225,9 +222,7 @@ end
 
 end AbsoluteGrothendieck.CrossedProductExtension.LevelTower.ScAtEveryPrime
 
-end
 
-section
 
 namespace AbsoluteGrothendieck.CrossedProductExtension.LevelTower.ScAtEveryPrime
 open AbsoluteGrothendieck.CrossedProductExtension.LevelTower.Sc
@@ -286,9 +281,7 @@ end
 
 end AbsoluteGrothendieck.CrossedProductExtension.LevelTower.ScAtEveryPrime
 
-end
 
-section
 
 namespace AbsoluteGrothendieck.CrossedProductExtension.LevelTower.ScAtEveryPrime
 open AbsoluteGrothendieck.CrossedProductExtension.LevelTower.Sc
@@ -361,9 +354,7 @@ end
 
 end AbsoluteGrothendieck.CrossedProductExtension.LevelTower.ScAtEveryPrime
 
-end
 
-section
 
 namespace AbsoluteGrothendieck.CrossedProductExtension.LevelTower.ScAtEveryPrime
 open AbsoluteGrothendieck.CrossedProductExtension.LevelTower.Sc
@@ -414,4 +405,3 @@ end
 
 end AbsoluteGrothendieck.CrossedProductExtension.LevelTower.ScAtEveryPrime
 
-end

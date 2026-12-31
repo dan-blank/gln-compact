@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.HomologicalAlgebra.UnipotentRadicalCohomo
 import ArtinConjecture.AllFieldsProofs.HomologicalAlgebra.UnipotentRadicalCohomology.KoszulEquivariance
 import Reciprocity.RegularWeight.AutomorphicForms.DeRhamCohomology.Defs
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 noncomputable section
 open ArtinAllFieldsProofs.P3_11 ArtinAllFieldsProofs.P3_11.KosQ
 namespace ArtinAllFieldsLemmas.RadicalAnnihilation₂

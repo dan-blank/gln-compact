@@ -1,7 +1,6 @@
 import Functoriality.Statements.ArchimedeanParameters.InductionLemmas
 open NumberField Complex Representation
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArchimedeanWeilGroup.IndFinal
 open AdmissibleField.In (atEm IndInf)

@@ -1,6 +1,5 @@
 import AnabelianGeometry.TeichmullerForms.Rigidity.Mochizuki.Completion
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Two.Gauss

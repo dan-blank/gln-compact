@@ -8,7 +8,6 @@ noncomputable section
 namespace ArtinGaloisProofs.e_moments
 open DworkFamily.St ArtinGalois.FieldTowers ArtinGalois.Pair ArtinGalois.InducedDatumApproximation
 
-set_option linter.unusedSectionVars false
 variable {k : Fld} [NumberField k] [IsCMField k]
 
 def upto (Tw : Tower k) (Y : ℝ) : Finset (PS Tw) := (finite_primePowerPairs_le Tw Y).toFinset

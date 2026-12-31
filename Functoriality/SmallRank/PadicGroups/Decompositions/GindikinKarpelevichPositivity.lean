@@ -5,7 +5,6 @@ import Functoriality.SmallRank.PadicGroups.Decompositions.IwasawaExponents
 section
 open NumberField IsDedekindDomain Matrix Set Filter Topology MeasureTheory MeasureTheory.Measure
 open scoped Pointwise ENNReal NNReal
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WhittakerFunctionals
 open SymplecticTransfer AdelicSymplecticBasics SymplecticTransfer.G1
@@ -179,7 +178,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Set Filter Topology MeasureTheory MeasureTheory.Measure
 open scoped Pointwise ENNReal NNReal
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WhittakerFunctionals
 open SymplecticTransfer AdelicSymplecticBasics SymplecticTransfer.G1
@@ -265,7 +263,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Set MeasureTheory MeasureTheory.Measure
 open scoped ENNReal NNReal
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WhittakerFunctionals
 open SymplecticTransfer AdelicSymplecticBasics SymplecticTransfer.G1

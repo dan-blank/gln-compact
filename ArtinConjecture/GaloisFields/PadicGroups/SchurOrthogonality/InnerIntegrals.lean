@@ -5,7 +5,6 @@ open scoped ComplexConjugate
 noncomputable section
 namespace ArtinGaloisProofs.SplitSchurOrthogonality
 open SymplecticTransfer AdelicSymplecticBasics SymplecticTransfer.G1 WhittakerFunctionals LocalCorrespondence LocalCorrespondence.LF ArtinGalois.EllipticWhittakerLocal ArtinGaloisProofs.SupercuspidalFixedPlace
-set_option linter.unusedSectionVars false
 variable {F k : Type} [Field F] [NumberField F] [Field k] [NumberField k] [Algebra F k] {G : Glob F k} {Q : QS G}
   {m n : ℕ} {σ₁ σ₂ : LocalCorrespondence.Irr Q.x (m + 1)} {W₁ W₂ u₁ u₂ : Q.x.G (m + 1) → ℂ} {ρ : ℂ}
 

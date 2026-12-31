@@ -6,7 +6,6 @@ open scoped Classical Matrix
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing ArtinGalois.Loc ArtinGalois.Lift ArtinGalois.Newton Filter
 noncomputable section
 namespace ArtinGaloisProofs.LevelCocycleSignTwist
-set_option linter.unusedSectionVars false
 
 variable {p : ℕ} [Fact p.Prime] {E : Cf p} {A : Type} [CommRing A] [IsLocalRing A] [Algebra E A]
 

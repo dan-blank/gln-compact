@@ -3,7 +3,6 @@ import AnabelianGeometry.TeichmullerForms.Moduli.LocalModels
 import AnabelianGeometry.TeichmullerForms.Moduli.CoverBasic
 import AnabelianGeometry.TeichmullerForms.Moduli.SeriesBasic
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Prym

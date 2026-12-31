@@ -4,7 +4,6 @@ import Results.Clauses.AutomorphicForms.CuspFormCorrespondence.RealExponents
 import Mathlib.Analysis.CStarAlgebra.Matrix
 import Mathlib.Analysis.CStarAlgebra.Spectrum
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 noncomputable section

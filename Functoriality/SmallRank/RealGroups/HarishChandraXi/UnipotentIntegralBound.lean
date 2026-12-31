@@ -4,7 +4,6 @@ import Functoriality.SmallRank.AutomorphicForms.PoincareSeries.RealIwasawa
 import Functoriality.SmallRank.Statements.SymplecticTransfer.SectionStatements
 section
 open MeasureTheory Filter Topology Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SymplecticTransfer.HeightCountXiIntegral
 open AdelicSymplecticBasics
@@ -19,7 +18,6 @@ end
 end
 section
 open MeasureTheory Filter Topology Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SymplecticTransfer.HeightCountXiIntegral
 open AdelicSymplecticBasics

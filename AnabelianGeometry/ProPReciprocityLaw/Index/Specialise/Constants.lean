@@ -1,6 +1,5 @@
 import AnabelianGeometry.ProPReciprocityLaw.Index.Specialise.Lifts
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Index

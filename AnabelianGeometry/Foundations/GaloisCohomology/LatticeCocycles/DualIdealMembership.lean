@@ -2,7 +2,6 @@ import Mathlib
 import AnabelianGeometry.Foundations.GaloisCohomology.LatticeCocycles.StableLatticeStatement
 import AnabelianGeometry.Foundations.GaloisCohomology.FreeProLCocycles.AdicModules
 
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace PadicSections

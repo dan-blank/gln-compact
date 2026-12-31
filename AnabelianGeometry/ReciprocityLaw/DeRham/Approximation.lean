@@ -4,7 +4,6 @@ import AnabelianGeometry.ReciprocityLaw.DeRham.ApproximationHomology
 import AnabelianGeometry.ReciprocityLaw.DeRham.ApproximationRiemann
 import AnabelianGeometry.ReciprocityLaw.DeRham.GeometricStatements
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.DeRham

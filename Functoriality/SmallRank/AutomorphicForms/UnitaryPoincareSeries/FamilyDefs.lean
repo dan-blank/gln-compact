@@ -16,8 +16,6 @@ import Functoriality.SmallRank.LFunctions.UnitaryZetaIntegrals.QuotientIntegrals
 import Functoriality.SmallRank.PadicGroups.QuasiSplitUnitaryGroups.IwasawaDecomposition
 section
 open NumberField Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.SectionFamilyProducts
 section fam
@@ -49,8 +47,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.SectionFamilyProducts
 open SymplecticTransfer
@@ -135,8 +131,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter Topology Complex
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.SectionFamilyProducts
 open UnitaryLift SymplecticTransfer
@@ -250,8 +244,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter Topology Complex
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.SectionFamilyProducts
 open UnitaryLift SymplecticTransfer
@@ -296,8 +288,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter Topology Complex
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.SectionFamilyProducts
 open UnitaryLift SymplecticTransfer
@@ -396,8 +386,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter Topology Complex
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.FunctionalEquationConstant
 open AdelicSymplecticBasics (Pl)
@@ -475,8 +463,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter Topology Complex
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.FunctionalEquationConstant
 open UnitaryLift
@@ -568,8 +554,6 @@ end
 end
 section
 open Complex MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.SectionFamilyProducts
 namespace Sh
@@ -687,8 +671,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter Topology Complex
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.GlobalOrbitSplitting
 open UnitaryLift SymplecticTransfer
@@ -835,8 +817,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter Topology Complex
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.FunctionalEquationConstant
 open UnitaryLift
@@ -970,8 +950,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter Topology Complex
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.InverseLFactorBounds
 open UnitaryLift SymplecticTransfer
@@ -1142,8 +1120,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter Topology Complex
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.SectionFamilyProducts
 open UnitaryLift SymplecticTransfer
@@ -1194,8 +1170,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter Topology Complex
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.SectionFamilyProducts
 open UnitaryLift SymplecticTransfer
@@ -1309,8 +1283,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter Topology Complex
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.SectionFamilyProducts
 open UnitaryLift SymplecticTransfer
@@ -1350,8 +1322,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter Topology Complex
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.SectionFamilyProducts
 open UnitaryLift SymplecticTransfer
@@ -1457,8 +1427,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter Topology Complex
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.SectionFamilyProducts
 open UnitaryLift SymplecticTransfer
@@ -1522,8 +1490,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.LocalSectionFamily
 open UnitaryLift SymplecticTransfer
@@ -1565,8 +1531,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter Topology Complex
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.LocalSectionFamily
 open UnitaryLift SymplecticTransfer

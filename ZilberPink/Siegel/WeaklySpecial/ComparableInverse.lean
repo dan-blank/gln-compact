@@ -1,7 +1,6 @@
 import Mathlib
 import ZilberPink.Siegel.SizeStatements
 
-set_option autoImplicit false
 namespace SiegelZilberPink
 
 open Matrix

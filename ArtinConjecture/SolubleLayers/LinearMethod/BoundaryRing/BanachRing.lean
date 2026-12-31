@@ -1,6 +1,5 @@
 import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryRing.BoundaryValues
 open Filter Topology IsLocalRing
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinSoluble.L
 namespace Bdry

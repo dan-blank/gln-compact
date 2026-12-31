@@ -6,7 +6,6 @@ import ArtinConjecture.AllFieldsProofs.EveryField.StageFrame.ParabolicScalarChar
 import ArtinConjecture.AllFieldsProofs.Finiteness.FineGroupModule.Deformation.TwistedModule
 import ArtinConjecture.AllFieldsProofs.Finiteness.FineGroupModule.TwistedBound
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 namespace ArtinAllFieldsProofs.StepFrameModP

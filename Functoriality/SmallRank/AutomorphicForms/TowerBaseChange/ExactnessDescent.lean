@@ -8,8 +8,6 @@ import Functoriality.SmallRank.AutomorphicForms.TowerBaseChange.Towers
 section
 open NumberField Filter Polynomial
 open scoped Classical Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicTensorProduct.TowerSupportLifts
 open AutomorphicRepresentationsGL hiding WBC
@@ -97,8 +95,6 @@ end
 section
 open NumberField Filter Polynomial
 open scoped Classical Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicTensorProduct.TowerSupportLifts
 open AutomorphicRepresentationsGL hiding WBC

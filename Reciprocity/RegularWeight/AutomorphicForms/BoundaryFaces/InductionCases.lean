@@ -14,7 +14,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdelicGL prodGL dbl)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -40,7 +39,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -96,7 +94,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -173,7 +170,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -252,7 +248,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -300,7 +295,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -377,8 +371,6 @@ end InteriorInductionCase
 end WeightedShifting
 end
 end
-section
-set_option linter.unusedVariables false
 namespace WeightedShifting
 theorem torsionGaloisInduction_holds : TorsionGaloisInduction := by
   have hF := BoundaryFaceCase.properFaceInductionStep_holds
@@ -389,7 +381,6 @@ theorem torsionGaloisInduction_holds : TorsionGaloisInduction := by
     have h₁ := hF hPK hFP hTw hAct n hn fun a ha hlt => ih a hlt ha
     exact FaceInductionReduction.tgn_of_two_cases n h₁ (hI hInt hFl hBd hNil n hn h₁)
 end WeightedShifting
-end
 section
 open NumberField IsDedekindDomain
 open AdelicSymplecticBasics (Pl Fv)
@@ -454,7 +445,6 @@ open ArithmeticGroupCohomology (GLa GLq rationalToAdelicGL₅ localToAdelicGL lo
 open CharactersWithLocalConditions
 open AutomorphyLiftingStatement hiding Pl
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace LocalDeterminantOrder
@@ -505,7 +495,6 @@ open ArithmeticGroupCohomology (GLa GLq rationalToAdelicGL₅ localToAdelicGL lo
 open CharactersWithLocalConditions
 open AutomorphyLiftingStatement hiding Pl
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace NormCharacterValues
@@ -553,7 +542,6 @@ open ArithmeticGroupCohomology (GLa GLq rationalToAdelicGL₅ localToAdelicGL lo
 open CharactersWithLocalConditions
 open AutomorphyLiftingStatement hiding Pl
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace NormCharacterStatements
@@ -584,7 +572,6 @@ open ArithmeticGroupCohomology (GLa GLq rationalToAdelicGL₅ localToAdelicGL lo
 open CharactersWithLocalConditions
 open AutomorphyLiftingStatement hiding Pl
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace NormCharacterRational
@@ -638,7 +625,6 @@ open ArithmeticGroupCohomology (GLa GLq rationalToAdelicGL₅ localToAdelicGL lo
 open CharactersWithLocalConditions
 open AutomorphyLiftingStatement hiding Pl
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace LocalDeterminantCongruence
@@ -690,7 +676,6 @@ open ArithmeticGroupCohomology (GLa GLq rationalToAdelicGL₅ localToAdelicGL lo
 open CharactersWithLocalConditions
 open AutomorphyLiftingStatement hiding Pl
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace OrderProductFormula
@@ -922,7 +907,6 @@ end NormCongruenceModPrimePower
 end WeightedShifting
 end
 end
-section
 noncomputable section
 namespace WeightedShifting
 namespace NormCongruenceProof
@@ -931,5 +915,4 @@ theorem normCg_holds : NormCharacterStatements.NormCg := by
   exact NormCongruenceModPrimePower.gen p hp.out k x (fun w hw => h w hw)
 end NormCongruenceProof
 end WeightedShifting
-end
 end

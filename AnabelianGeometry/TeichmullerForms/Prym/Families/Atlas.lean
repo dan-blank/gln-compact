@@ -2,7 +2,6 @@ import AnabelianGeometry.TeichmullerForms.Prym.Families.Cocycles
 import AnabelianGeometry.TeichmullerForms.Prym.Families.CircleMaps
 import AnabelianGeometry.TeichmullerForms.Prym.RiemannSurface
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Prym.Families

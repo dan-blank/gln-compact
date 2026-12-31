@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.RankInduction.AutomorphicCount.Statement
 import ArtinConjecture.AllFieldsProofs.AdelicLevels.TwistingCharacter.Existence
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.EligibleFormCount
 open ArtinSoluble ArtinSoluble.L NumberField ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.EveryFieldAutomorphy

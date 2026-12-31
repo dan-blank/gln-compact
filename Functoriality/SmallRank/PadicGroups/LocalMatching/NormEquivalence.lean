@@ -4,7 +4,6 @@ import Functoriality.SmallRank.TraceFormula.UnitaryTori.HermitianCommutant
 section
 open Matrix
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.LocalDoubleCosetMatching
 open SymplecticTransfer SymplecticTransfer.LB LocalHarmonicAnalysis.Jac AdelicSymplecticBasics
@@ -50,7 +49,6 @@ end
 section
 open Matrix
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.LocalDoubleCosetMatching
 open SymplecticTransfer SymplecticTransfer.LB LocalHarmonicAnalysis.Jac AdelicSymplecticBasics
@@ -141,7 +139,6 @@ end
 section
 open Matrix
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.LocalDoubleCosetMatching
 open SymplecticTransfer SymplecticTransfer.LB LocalHarmonicAnalysis.Jac AdelicSymplecticBasics
@@ -163,7 +160,6 @@ end
 section
 open Matrix
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange
 open LocalDoubleCosetMatching SymplecticTransfer SymplecticTransfer.LB LocalHarmonicAnalysis.Jac AdelicSymplecticBasics
@@ -279,7 +275,6 @@ end
 section
 open Matrix
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.LocalDoubleCosetMatching
 open SymplecticTransfer SymplecticTransfer.LB LocalHarmonicAnalysis.Jac AdelicSymplecticBasics

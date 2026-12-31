@@ -3,7 +3,6 @@ import AnabelianGeometry.Foundations.Statements.CurveModels.Covers
 import AnabelianGeometry.Foundations.GaloisRepresentations.Commutant.AdjoinRootAction
 noncomputable section
 open Classical
-set_option linter.style.haveILetI false
 namespace PadicSections.G.AdjoinRootFinrank
 
 set_option maxHeartbeats 800000 in

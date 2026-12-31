@@ -5,7 +5,6 @@ open scoped NumberField Classical Topology
 open NumberField IsDedekindDomain Filter
 open AdelicSymplecticBasics (Pl Fv toV)
 open AutomorphicRepresentationsGL (IdeleGroup₃ FiniteAdeles₄ ev principalIdele₂ localIdeleEmbedding₂ IntegralFiniteAdeleUnits Uf)
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori.UniformiserIdeleRatio
 open UnitaryTraceFormula.UnramifiedReciprocity UnitaryTraceFormula.CMHeckeCharacter
@@ -92,7 +91,6 @@ open AutomorphicRepresentationsGL (IdeleGroup₃ FiniteAdeles₄ CP RP principal
 open CharactersWithLocalConditions
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori.TwoCharactersOfWeightExistence
 open UnramifiedReciprocity CMHeckeCharacter Crystallinity.ResiduallyMultiplicityFree

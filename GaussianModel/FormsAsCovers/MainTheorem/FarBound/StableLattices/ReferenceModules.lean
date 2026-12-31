@@ -2,7 +2,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.FarBound.StableLattices.Defs
 import GaussianModel.FormsAsCovers.MainTheorem.FarBound.TorsionSheavesShort.LocalComparison.CriterionProof
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace FormsAsCovers.Summit.Far.Cone
 open FormsAsCovers.Bound.Flat GaussianFoundations GaussianFoundations.Laurent QuaternionForms Grand.Variety Words Orders Filter Topology

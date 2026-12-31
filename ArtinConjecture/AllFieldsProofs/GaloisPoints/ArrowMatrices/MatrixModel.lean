@@ -5,7 +5,6 @@ import ArtinConjecture.SolubleLayers.Algebra.PluckerCharts.Rank
 import ArtinConjecture.SolubleLayers.LinearMethod.Blocks.Rank.ThreeTermComplex
 
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 

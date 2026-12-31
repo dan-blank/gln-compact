@@ -3,7 +3,6 @@ import Functoriality.SmallRank.PadicHodgeTheory.TameInertiaWeights.EmbeddingsKra
 import Functoriality.SmallRank.PadicHodgeTheory.AdmissibleRepresentations.UnramifiedCrystalline
 import Functoriality.SmallRank.PadicHodgeTheory.AdmissibleRepresentations.DeRhamLaws
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.ClosedDeRhamCriterion
 variable {p : ℕ} [Fact p.Prime] {n : ℕ}

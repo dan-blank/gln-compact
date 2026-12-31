@@ -1,7 +1,6 @@
 import Results.AllFields.WeightFiltration.Defs
 import Results.Clauses.EtaleCohomology.Mixed.GeometricSteps
 
-set_option autoImplicit false
 
 noncomputable section
 

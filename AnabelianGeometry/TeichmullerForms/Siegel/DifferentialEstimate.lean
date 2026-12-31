@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Siegel.Neighbourhoods
 import AnabelianGeometry.TeichmullerForms.Siegel.Anticanonical
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Siegel

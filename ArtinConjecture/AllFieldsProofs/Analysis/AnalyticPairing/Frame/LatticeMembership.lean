@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.Analysis.AnalyticPairing.LocalFamilyVector
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.AnalyticPairing.Frame
 open ArtinSoluble ArtinSoluble.L ArtinSoluble.L.Loc Filter Topology

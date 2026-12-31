@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_isUnit_natCast_succ_of_pow_eq_one_of_forall_isUnit_one_sub_pow
 
-set_option autoImplicit false
 
 universe u
 
@@ -121,10 +119,8 @@ theorem solution
   StrongRootUnit.main N ζ hζ hζu
 end S_isUnit_natCast_succ_of_pow_eq_one_of_forall_isUnit_one_sub_pow
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

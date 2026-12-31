@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Prym.TorusMaps
 import AnabelianGeometry.TeichmullerForms.Prym.AbelMaps
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Prym.TorusMaps

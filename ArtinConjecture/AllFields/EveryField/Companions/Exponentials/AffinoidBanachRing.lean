@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.Analysis.Continuation.IdentityPrinciple
 import ArtinConjecture.SolubleLayers.LinearMethod.Blocks.ConeExponentials
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped Classical Matrix
 namespace ArtinAllFields.EF.Companions₂.RigidExponentials
 open ArtinSoluble ArtinSoluble.L ArtinSoluble.L.Blk ArtinSoluble.L.Blk.Sen Filter Topology Chars

@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFields.EveryField.Analysis.Continuation.BoundaryVector
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Polynomial
 namespace ArtinAllFieldsProofs.AnalyticCoefficientValues.SymU_Core

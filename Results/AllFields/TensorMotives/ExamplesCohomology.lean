@@ -1,7 +1,6 @@
 import Results.Clauses.Motives.HomologicalMotives.ChowMain
 import Results.AllFields.TensorMotives.ExamplesLinearAlgebra
 
-set_option autoImplicit false
 
 noncomputable section
 

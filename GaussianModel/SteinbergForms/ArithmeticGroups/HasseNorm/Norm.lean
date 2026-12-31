@@ -8,7 +8,6 @@ noncomputable section
 namespace SteinbergForms.Hasse
 open Module TensorProduct Finset
 open Algebra (leftMulMatrix)
-set_option linter.unusedSectionVars false
 
 variable {F K R R' : Type} [Field F] [Field K] [Algebra F K] [FiniteDimensional F K] [CommRing R] [Algebra F R] [CommRing R'] [Algebra F R'] {a b : F}
 

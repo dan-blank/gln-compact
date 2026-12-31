@@ -3,7 +3,6 @@ import ForMathlib.Compatibility.MemLp
 import Functoriality.SmallRank.TraceFormula.UnitaryComparison.Defs
 section
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TwistedTraceFormula.HeckeCommutation
 variable {W σ : Type} [AddCommGroup W] [Module ℂ W] [Fintype σ]
@@ -36,7 +35,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TwistedTraceFormula.HeckeCommutation
 variable {G : Type} [Group G] (K : Subgroup G)

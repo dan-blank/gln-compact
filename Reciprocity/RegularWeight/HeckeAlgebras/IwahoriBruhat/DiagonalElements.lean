@@ -449,7 +449,6 @@ theorem th_main (L : CharactersWithLocalConditions.Fld) [NumberField L] [IsCMFie
 end IntegralDuality.DiagonalMatrixIdentities
 end
 end
-section
 
 noncomputable section
 namespace IntegralDuality
@@ -462,5 +461,4 @@ theorem thetaDiagonalFormula_holds : ThetaDiagonalFormula := fun L _ _ w u h h' 
 
 end IntegralDuality
 
-end
 end

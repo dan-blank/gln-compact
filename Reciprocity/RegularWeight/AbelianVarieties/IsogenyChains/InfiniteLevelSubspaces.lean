@@ -185,7 +185,6 @@ variable [Rank]
 open _root_.UnitaryShimuraModels (SmallScheme₄ Sp spm AbS IsOrderLinearHom orderActionOnPoints)
 open _root_.UnitaryShimuraModels.AbS IwahoriModel.SG IwahoriModel.IsogenyCorrespondence
 namespace KernelComparisonAtReduction
-set_option linter.unusedSectionVars false
 variable {O : Type} [CommRing O] [StarRing O] {W : Type} [Fintype W] {R : Type} [CommRing R] {g : ℕ}
 
 theorem app_id {X : AbS R g} {T : SmallScheme₄} (t : T ⟶ Sp R) (x : X.Pt t) : Hom.app (Hom.id X) t x = x :=
@@ -284,7 +283,6 @@ variable [Rank]
 open _root_.UnitaryShimuraModels (SmallScheme₄ Sp spm AbS IsOrderLinearHom orderActionOnPoints)
 open _root_.UnitaryShimuraModels.AbS IwahoriModel.SG IwahoriModel.IsogenyCorrespondence
 namespace DeltaIntegralDeterminant
-set_option linter.unusedSectionVars false
 variable {O : Type} [CommRing O] [StarRing O] [IsDomain O] [Module.Free ℤ O] [Module.Finite ℤ O] {W : Type} [Fintype W]
   {R : Type} [CommRing R] [IsNoetherianRing R] {g : ℕ} (L : SplitPlaceIdempotents O W)
 
@@ -386,7 +384,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing
 open scoped TensorProduct Matrix
 noncomputable section

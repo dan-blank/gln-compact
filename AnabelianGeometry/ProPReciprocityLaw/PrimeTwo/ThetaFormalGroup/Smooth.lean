@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.ThetaFormalGroup.LocalProjectiveNormality
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.ThetaFormalGroup.HomogeneousTangentSpace
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Two.Model.Sections

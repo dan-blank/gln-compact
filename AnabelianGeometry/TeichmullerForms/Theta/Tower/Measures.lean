@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Theta.Nilsequences.ConvexHull
 import AnabelianGeometry.TeichmullerForms.Theta.Statement
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Theta.Tower

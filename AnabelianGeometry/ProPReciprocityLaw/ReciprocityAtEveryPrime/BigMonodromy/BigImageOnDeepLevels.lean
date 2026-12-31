@@ -11,7 +11,6 @@ import AnabelianGeometry.ProPReciprocityLaw.ReciprocityAtEveryPrime.BigMonodromy
 import AnabelianGeometry.ProPReciprocityLaw.ReciprocityAtEveryPrime.BigMonodromy.BigImageOfMagnusRepresentation
 import AnabelianGeometry.ProPReciprocityLaw.Eigenforms.BigImage.Defs
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Dyadic.Big

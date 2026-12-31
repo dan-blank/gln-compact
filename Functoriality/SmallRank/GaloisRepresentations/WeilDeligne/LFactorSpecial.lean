@@ -3,7 +3,6 @@ import Functoriality.SmallRank.LocalFields.WeilGroup.RegularNilpotent
 section
 open scoped Classical Matrix
 open Module Finset CharactersWithLocalConditions GaloisComparison
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeilDeligneTheory.P
 variable {x : Pt} {n : ℕ}
@@ -158,7 +157,6 @@ end
 section
 open scoped Classical Matrix Kronecker
 open Module Finset CharactersWithLocalConditions GaloisComparison
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeilDeligneTheory.P
 theorem primitiveTrace_prodMap {E V V' : Type} [Field E] [AddCommGroup V] [Module E V] [FiniteDimensional E V]
@@ -329,7 +327,6 @@ end
 section
 open scoped Classical Matrix
 open Module Finset CharactersWithLocalConditions GaloisComparison
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeilDeligneTheory.P
 section

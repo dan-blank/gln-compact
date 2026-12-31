@@ -1,6 +1,5 @@
 import AnabelianGeometry.ProPReciprocityLaw.Descent.Defs
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Eigenforms.Nodes.Graph
 open Finset

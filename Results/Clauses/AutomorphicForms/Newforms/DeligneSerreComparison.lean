@@ -1,7 +1,6 @@
 import Results.Clauses.AutomorphicForms.Newforms.Steps
 import Reciprocity.LocalLanglands.Compatibility.LocalGlobal
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Complex

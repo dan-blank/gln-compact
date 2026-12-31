@@ -7,7 +7,6 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Tow
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Towers.TowersToLine.ImageDerivation
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Towers.TowersToLine.WeightOneForm
 
-section
 
 namespace AbsoluteGrothendieck.CrossedProductExtension.W82.Md
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.CrossedProductExtension.L0 AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers Filter Topology
@@ -43,9 +42,7 @@ theorem exists_pullback_full_module (h : In p) {X Y : Ctx p} {A : Arith X} {A' :
 
 end
 end AbsoluteGrothendieck.CrossedProductExtension.W82.Md
-end
 
-section
 
 namespace AbsoluteGrothendieck.CrossedProductExtension.W82.Md
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.CrossedProductExtension.L0 AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers Filter Topology
@@ -106,9 +103,7 @@ theorem cuspKillingLatticeExists_of_in₂ (h : In p) : CuspKillingLatticeExists 
 
 end
 end AbsoluteGrothendieck.CrossedProductExtension.W82.Md
-end
 
-section
 
 namespace AbsoluteGrothendieck.CrossedProductExtension.W82.Md
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.CrossedProductExtension.L0 AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers Filter Topology
@@ -165,9 +160,7 @@ theorem exists_mem_cyc_cusp_forms_eq {X : Ctx p} {A : Arith X} {W : Subgroup X.F
 
 end
 end AbsoluteGrothendieck.CrossedProductExtension.W82.Md
-end
 
-section
 
 namespace AbsoluteGrothendieck.CrossedProductExtension.W82.Md
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.CrossedProductExtension.L0 AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers Filter Topology
@@ -232,4 +225,3 @@ theorem exists_forms_separating_cusp_groups (h : In p) (X : Ctx p) (A : Arith X)
 
 end
 end AbsoluteGrothendieck.CrossedProductExtension.W82.Md
-end

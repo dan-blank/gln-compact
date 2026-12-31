@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.FieldTheory.CyclicTowers.TotallyComplexChain
 import ArtinConjecture.GaloisFields.AutomorphicForms.IsobaricSums.StrongMultiplicityOne
 import ArtinConjecture.GaloisFields.LFunctions.EulerPolynomials.SatakeParameters
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 open NumberField Filter
 open scoped Classical
 noncomputable section

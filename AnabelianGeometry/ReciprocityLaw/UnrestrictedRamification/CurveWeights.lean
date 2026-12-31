@@ -4,7 +4,6 @@ import AnabelianGeometry.ReciprocityLaw.UnrestrictedRamification.LocalCurveDeter
 import AnabelianGeometry.ReciprocityLaw.UnrestrictedRamification.LocalCurveModel
 import AnabelianGeometry.ReciprocityLaw.UnrestrictedRamification.MultiplierComposition
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Strong
 open NumberField Weights

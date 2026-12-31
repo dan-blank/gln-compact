@@ -10,7 +10,6 @@ section
 open scoped NumberField Topology TensorProduct
 open Matrix Polynomial NumberField
 open AutomorphicRepresentationsGL (FiniteAdeles₄)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.Fn
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {𝔅 : Type} [Ring 𝔅] [Algebra E 𝔅] [StarRing 𝔅]
@@ -73,7 +72,6 @@ section
 open scoped NumberField Topology TensorProduct
 open Matrix Polynomial NumberField
 open AutomorphicRepresentationsGL (FiniteAdeles₄)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.Fn
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {𝔅 : Type} [Ring 𝔅] [Algebra E 𝔅] [StarRing 𝔅]

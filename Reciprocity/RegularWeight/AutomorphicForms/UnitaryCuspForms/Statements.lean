@@ -15,7 +15,6 @@ open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 def FamilyAtQLastClause {l : ℕ} [Fact l.Prime] {E : Cf l} {q N : ℕ} (ϖ : OE E) (B : Finset (Fin N)) (τ : PlaceRankIndex q N → (OE E)ˣ) (η' : Fin q → OE E) (κ : ℕ → ℕ)

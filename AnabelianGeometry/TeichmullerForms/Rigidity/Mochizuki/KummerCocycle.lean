@@ -1,6 +1,5 @@
 import AnabelianGeometry.TeichmullerForms.Rigidity.Mochizuki.FaltingsExtension
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Rigidity.MochizukiProPIsomorphism

@@ -2,7 +2,6 @@ import AnabelianGeometry.ReciprocityLaw.Complements.GenusConstants
 import AnabelianGeometry.ReciprocityLaw.Complements.IntermediateStatements
 import AnabelianGeometry.ReciprocityLaw.Schemes.FieldOfCurve
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Complements
 open AlgebraicGeometry Schemes IntermediateField

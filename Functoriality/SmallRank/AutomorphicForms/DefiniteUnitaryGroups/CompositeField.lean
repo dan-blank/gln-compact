@@ -9,7 +9,6 @@ open CellEstimates.HeckeCongruences (forms StabTriv)
 open AutomorphicComparison (Rp)
 open WeilDeligneTheory (Mat Pt)
 
-set_option linter.unusedSectionVars false
 namespace DefiniteUnitaryGroup
 
 theorem fin_over {k : Type} [Field k] [NumberField k] {N : ℕ} (h : N ≠ 0) :

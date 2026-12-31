@@ -2,7 +2,6 @@ import Mathlib
 import ZilberPink.SiegelEffective.EffectiveSizes.SiegelQuadraticForm
 import ZilberPink.SiegelEffective.EffectiveSizes.IntegralMatrices
 
-set_option autoImplicit false
 noncomputable section
 namespace SiegelZilberPink
 open Matrix

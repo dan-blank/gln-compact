@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.KaehlerModule
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Localization.LocalizedModuleGluing
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Hom_kaehlerToSections_bijective_of_isAffineOpen
 
-set_option autoImplicit false
 
 open CategoryTheory Opposite AlgebraicGeometry TopologicalSpace
 
@@ -240,10 +238,8 @@ theorem solution
   exact ⟨KaehlerSectionsAffine.toSh_injective f hU, KaehlerSectionsAffine.toSh_surjective f hU⟩
 end S_AlgebraicGeometry_Scheme_Hom_kaehlerToSections_bijective_of_isAffineOpen
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory Opposite AlgebraicGeometry
 

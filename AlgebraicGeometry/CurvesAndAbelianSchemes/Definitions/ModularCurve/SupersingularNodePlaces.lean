@@ -1,7 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModularCurve.SpecialFibrePlaces
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModularCurve.ModuliPoint
 
-set_option autoImplicit false
 
 noncomputable section
 

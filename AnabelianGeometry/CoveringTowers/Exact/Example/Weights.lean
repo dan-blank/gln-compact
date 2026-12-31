@@ -3,7 +3,6 @@ import AnabelianGeometry.CoveringTowers.Exact.Statement
 import AnabelianGeometry.CoveringTowers.Lefschetz.Homology
 import AnabelianGeometry.CoveringTowers.Surface.Automorphisms
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower.Exact.Example
 

@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.TraceFormula.UnitaryComparison.Defs
 section
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.ContractingHeckeOperators
 open UnitaryTraceComparison
@@ -133,7 +132,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.ContractingHeckeOperators
 open UnitaryTraceComparison

@@ -1,5 +1,4 @@
 import ArtinConjecture.SolubleLayers.Lagrangians.Hermitian
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinSoluble.T.Weil
 open Finset Module

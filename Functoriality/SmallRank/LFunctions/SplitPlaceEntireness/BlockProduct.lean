@@ -7,8 +7,6 @@ import Functoriality.SmallRank.LFunctions.UnitaryZetaIntegrals.Main
 section
 open NumberField Filter Matrix MeasureTheory
 open scoped Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.SplitPlaceEntireness
 open AutomorphicRepresentationsGL WeilDeligneTheory UnitaryLift.LPolynomialDegreeBound
@@ -118,8 +116,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.SplitPlaceEntireness
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -228,8 +224,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.SplitPlaceEntireness
 open AdelicSymplecticBasics (Pl Fv toV)

@@ -151,7 +151,6 @@ theorem Incl.comp (h : 𝓕.Incl X Y) (h' : 𝓕.Incl Y Z) : 𝓕.Incl X Z := fu
   filter_upwards [h (ε / 4) (by positivity), h' (min 1 (ε / 4)) (by positivity)] with n h h'
   exact (h.trans h' (by positivity)).mono (by nlinarith [min_le_left 1 (ε / 4), min_le_right 1 (ε / 4)])
 
-set_option linter.unusedVariables false
 
 theorem Incl.trans (h : 𝓕.Incl X Y) (h' : 𝓕.Incl Y Z) (x : 𝓕.Over X) (y : 𝓕.Over Y) (z : 𝓕.Over Z) : 𝓕.Incl X Z := h.comp h'
 

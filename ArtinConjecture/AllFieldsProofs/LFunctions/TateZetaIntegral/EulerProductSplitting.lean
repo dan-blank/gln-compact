@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.LFunctions.TateZetaIntegral.LocalGammaFac
 import ArtinConjecture.AllFieldsProofs.LFunctions.TateZetaIntegral.IdeleCharacterData
 import ArtinConjecture.SolubleLayers.CharacterMainConjecture.Zeta.HeckeSeries.Euler
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 set_option maxHeartbeats 800000
 noncomputable section
 open NumberField IsDedekindDomain Filter Topology

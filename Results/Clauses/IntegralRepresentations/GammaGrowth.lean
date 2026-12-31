@@ -1,6 +1,5 @@
 import Results.Clauses.IntegralRepresentations.FunctionalEquationStatements
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.IntegralRep
@@ -245,7 +244,6 @@ theorem order : St_order := by
 end MainClauses.IntegralRep
 end
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.IntegralRep

@@ -5,8 +5,6 @@ import Functoriality.SmallRank.RealGroups.EulerPoincareKernels.LocalCalculus
 section
 open Matrix Complex Module
 open scoped ComplexConjugate Kronecker
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.Wt
 open UnitaryBaseChange.Sy
@@ -111,8 +109,6 @@ end
 section
 open Matrix Complex Module Filter Topology
 open scoped ComplexConjugate Kronecker ContDiff Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.Wt
 open AutomorphicRepresentationsGL hiding ev
@@ -194,8 +190,6 @@ end
 section
 open Matrix Complex Module Filter Topology
 open scoped ComplexConjugate Kronecker ContDiff Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.Wt
 open AutomorphicRepresentationsGL hiding ev
@@ -309,8 +303,6 @@ end
 section
 open Matrix Complex Module Filter Topology
 open scoped ComplexConjugate Kronecker ContDiff Matrix.Norms.Operator InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.Wt
 open AutomorphicRepresentationsGL hiding ev
@@ -359,8 +351,6 @@ end
 section
 open Matrix
 open scoped Kronecker Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.Wt
 def CsInf : Prop := ∀ (n : ℕ) (δ : Type) [Fintype δ] [DecidableEq δ] (w : (complexGLSymmetricSpace n).CoefficientSystem δ) (π : LocalHarmonicAnalysis.UnitaryContinuousRep (GL (Fin n) ℂ))
@@ -372,8 +362,6 @@ end
 section
 open Matrix Complex Module Filter Topology
 open scoped ComplexConjugate Kronecker ContDiff Matrix.Norms.Operator InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.Wt
 open AutomorphicRepresentationsGL.Loc UnitaryBaseChange.Sy LocalHarmonicAnalysis.NumberFieldFlath

@@ -5,7 +5,6 @@ import AbcConjecture.NumberFields.HeightInequalities.Effective.VojtaInequality.P
 import AbcConjecture.NumberFields.AlgebraicPoints.Main
 import AbcConjecture.NumberFields.Vojta.GaussMap.BlockEulerRelation
 
-set_option autoImplicit false
 
 namespace ThetaHeightTheory
 open NumberField Module AbcNumberFields AbcNumberFields.V AbcNumberFields.V.EffectiveHeightInequalities AbcNumberFields.DegreeFree AbcNumberFields.DegreeFree.Vojta

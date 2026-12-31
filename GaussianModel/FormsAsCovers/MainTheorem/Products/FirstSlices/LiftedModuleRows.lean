@@ -1,7 +1,6 @@
 import GaussianModel.FormsAsCovers.MainTheorem.Products.FirstSlices.ChainLifting
 import GaussianModel.FormsAsCovers.MainTheorem.Products.FirstSlices.HilbertFunctionLinearity
 
-set_option linter.unusedSectionVars false
 
 noncomputable section
 

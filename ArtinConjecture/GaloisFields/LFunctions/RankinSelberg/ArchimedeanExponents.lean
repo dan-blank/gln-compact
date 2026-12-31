@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.Statements.LocalConstants.BrauerOrthogonality
 import Functoriality.Statements.Statements.CompletedLFunctions.Statement
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open NumberField Filter Complex
 open scoped Classical Quaternion
 noncomputable section

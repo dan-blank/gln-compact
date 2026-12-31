@@ -1,7 +1,6 @@
 import Results.Clauses.GaloisRepresentations.SatoTateConjugacy.Statement
 import Results.Clauses.NumberFields.HasseWeilTransport.Statement
 
-set_option autoImplicit false
 
 noncomputable section
 

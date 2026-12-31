@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.PatchedComplexes.ArithmeticHomologyFinite
 import ArtinConjecture.AllFieldsProofs.PatchedComplexes.ArithmeticHomologyFiniteness.HighDegreeVanishing.NeatSplitting
 import ArtinConjecture.AllFieldsProofs.PatchedComplexes.ArithmeticHomologyFiniteness.Complexes.RankOfRetract
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 open CategoryTheory Limits

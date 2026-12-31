@@ -1,6 +1,5 @@
 import Reciprocity.RegularWeight.HeckeAlgebras.IwahoriHecke.RelationsAndIntertwiners
 import Reciprocity.RegularWeight.LinearAlgebra.LUDecomposition.IwahoriValuedField
-section
 
 noncomputable section
 namespace EichlerShimuraIwahori
@@ -92,8 +91,6 @@ end
 end LocalResidueIwahori
 end EichlerShimuraIwahori
 end
-end
-section
 
 noncomputable section
 namespace EichlerShimuraIwahori
@@ -164,5 +161,4 @@ end
 
 end SplittingAwayFromPlace
 end EichlerShimuraIwahori
-end
 end

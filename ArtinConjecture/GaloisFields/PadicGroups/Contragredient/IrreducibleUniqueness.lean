@@ -1,7 +1,6 @@
 import Reciprocity.RegularWeight.PadicGroups.LocalLanglands.Statement
 import Functoriality.SmallRank.PadicGroups.ZelevinskyClassification.DualQuotients
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
 noncomputable section

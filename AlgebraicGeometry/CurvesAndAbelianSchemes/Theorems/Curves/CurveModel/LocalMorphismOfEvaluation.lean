@@ -7,10 +7,8 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.CurveModel.Sect
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.PlaceEvaluation.Multiplicative
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.PlaceEvaluation.Constants
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.AffineOpens.RationalPoints
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_existsUnique_section_algebraMap_germ_eq_of_forall_mem_range
 
-set_option autoImplicit false
 
 universe u
 
@@ -95,10 +93,8 @@ theorem solution
     exact KLiftAux.section_eq_of_isEmpty W hne u' u
 end S_AlgebraicGeometry_Scheme_existsUnique_section_algebraMap_germ_eq_of_forall_mem_range
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 
@@ -110,10 +106,8 @@ theorem AlgebraicGeometry.Scheme.existsUnique_section_algebraMap_germ_eq_of_fora
     ∃! u : Γ(X, W), ∀ (x : X) (hx : x ∈ W),
       algebraMap (X.presheaf.stalk x) X.functionField (X.presheaf.germ W x hx u) = s := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_Scheme_existsUnique_section_algebraMap_germ_eq_of_forall_mem_range.solution
 end
-section
 namespace FermatProofs.S_AlgebraicCurve_CurveModel_surjective_and_eq_genericPoint_or_isClosed_singleton_of_isIso_stalkMap
 
-set_option autoImplicit false
 
 universe u v
 
@@ -178,10 +172,8 @@ theorem solution
     rwa [Set.image_singleton] at this
 end S_AlgebraicCurve_CurveModel_surjective_and_eq_genericPoint_or_isClosed_singleton_of_isIso_stalkMap
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u v
 
@@ -194,10 +186,8 @@ theorem AlgebraicCurve.CurveModel.surjective_and_eq_genericPoint_or_isClosed_sin
     (hbir : IsIso (ν.stalkMap (genericPoint M.C))) :
     Function.Surjective ν.base ∧ ∀ z : C, z = genericPoint C ∨ IsClosed ({z} : Set C) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicCurve_CurveModel_surjective_and_eq_genericPoint_or_isClosed_singleton_of_isIso_stalkMap.solution
 end
-section
 namespace FermatProofs.S_AlgebraicCurve_CurveModel_exists_opens_hom_comp_eq_of_existsUnique_evalAt_eq_appLE
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -385,7 +375,6 @@ theorem exists_ringHom_sections {R : Type} [CommRing R] (θ : R →+* F)
 
 end Sections
 
-section LocalPieces
 
 theorem hom_eq_toSpecΓ {X : Scheme.{0}} {R : CommRingCat.{0}} (f : X ⟶ Spec R) :
     f = X.toSpecΓ ≫ Spec.map ((Scheme.ΓSpecIso R).inv ≫ f.appTop) := by
@@ -426,7 +415,6 @@ theorem fromSpec_comp_eq_SpecMap {Y : Scheme.{0}} {R : CommRingCat.{0}} (pY : Y 
   change pY.appLE ⊤ (U.ι ''ᵁ ⊤) le_top ≫ Y.presheaf.map _ = _
   rw [Scheme.Hom.appLE_map]
 
-end LocalPieces
 
 section Morphism
 variable {F : Type} [Field F] [Algebra ℂ F] (M : CurveModel ℂ F)
@@ -609,12 +597,10 @@ theorem solution
 end
 end S_AlgebraicCurve_CurveModel_exists_opens_hom_comp_eq_of_existsUnique_evalAt_eq_appLE
 end FermatProofs
-end
 section
 attribute [-instance] PresheafOfModules.ExteriorPower.instModulePresheafAb TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup TwoChartCech.Cover.A0_commRing TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA TwoChartCech.Sections.M1_addCommGroup TwoChartCech.Cover.A01_commRing TwoChartCech.Sections.M01_tower CoherentBaseChange.TwoTermComplex.C0_module CoherentBaseChange.TwoTermComplex.C0_addCommGroup CoherentBaseChange.TwoTermComplex.C1_module CoherentBaseChange.TwoTermComplex.C1_addCommGroup CoherentBaseChange.TwoTermComplex.C0_free CoherentBaseChange.TwoTermComplex.C1_finite CoherentBaseChange.TwoTermComplex.C0_finite CoherentBaseChange.TwoTermComplex.C1_free
 attribute [-simp] AlgebraicGeometry.Scheme.Hom.kaehlerPresheaf_obj PresheafOfModules.exteriorPower_map_ιMulti PresheafOfModules.ExteriorPower.appₗ_apply AlgebraicGeometry.Scheme.Modules.exteriorPower_obj AlgebraicCurve.coe_cechH0Equiv_apply AlgebraicCurve.cechH1ToH1_mk AlgebraicCurve.lSpaceOn_univ TwoChartCech.Sections.mk.injEq TwoChartCech.Cover.mk.injEq TwoChartCech.GrothendieckComplex.mk.injEq TwoChartCech.Sections.mk.sizeOf_spec TwoChartCech.Cover.mk.sizeOf_spec TwoChartCech.Cover.lineBundle_r0_apply TwoChartCech.GrothendieckComplex.mk.sizeOf_spec TwoChartCech.Cover.lineBundle_r1_apply CoherentBaseChange.TwoTermComplex.mk.sizeOf_spec CoherentBaseChange.TwoTermComplex.mk.injEq AlgebraicGeometry.Scheme.TwoAffineOpenCover.mk.injEq AlgebraicGeometry.Scheme.TwoAffineOpenCover.mk.sizeOf_spec AlgebraicGeometry.Scheme.TwoAffineOpenCover.pullback_U1 AlgebraicGeometry.Scheme.TwoAffineOpenCover.pullback_U0
 
-set_option autoImplicit false
 
 open CategoryTheory AlgebraicGeometry AlgebraicCurve
 

@@ -1,6 +1,5 @@
 import Functoriality.Statements.AutomorphicForms.InducedModules.OrthogonalProjection
 
-set_option autoImplicit false
 
 open NumberField
 

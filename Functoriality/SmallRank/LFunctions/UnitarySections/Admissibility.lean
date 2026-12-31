@@ -2,8 +2,6 @@ import Functoriality.SmallRank.LFunctions.UnitaryZetaIntegrals.Statements02
 import Functoriality.SmallRank.PadicGroups.QuasiSplitUnitaryGroups.CompactSubgroupsHaarMeasures
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift.Sec
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -149,8 +147,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift.Sec
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -222,8 +218,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift.Sec
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -287,8 +281,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift.Sec
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -376,8 +368,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift.Sec
 open AdelicSymplecticBasics (Pl Fv toV)

@@ -16,7 +16,6 @@ variable {p : ℕ} [Fact p.Prime] {D : Setting p} {X : R.Slice D.toR} [X.Princip
 include hx a odd
 
 namespace ResidualLeadingForm
-set_option linter.unusedSectionVars false
 
 omit hx a in
 theorem exists_pow : ∃ k : ℕ, ∀ g, η (B.toGal g) ^ p ^ k = 1 := by

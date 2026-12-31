@@ -4,7 +4,6 @@ import Functoriality.SmallRank.AutomorphicForms.ModelComparison.SO2Invariants
 section
 open NumberField Matrix Complex
 open scoped ComplexConjugate
-set_option linter.unusedVariables false
 noncomputable section
 namespace GT
 open AutomorphicRepresentationsGL hiding IsCusp
@@ -69,7 +68,6 @@ end
 section
 open NumberField Matrix Complex
 open scoped ComplexConjugate
-set_option linter.unusedVariables false
 noncomputable section
 namespace GT
 open AutomorphicRepresentationsGL hiding IsCusp
@@ -165,6 +163,4 @@ theorem asmC : AsmC := by
     rw [ca, ch]
 end GT
 end
-end
-section
 end

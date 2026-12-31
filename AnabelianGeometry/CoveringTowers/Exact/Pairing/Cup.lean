@@ -1,7 +1,6 @@
 import AnabelianGeometry.CoveringTowers.Algebra.Koszul
 import AnabelianGeometry.CoveringTowers.Exact.Pairing.Cap
 
-set_option autoImplicit false
 
 noncomputable section
 

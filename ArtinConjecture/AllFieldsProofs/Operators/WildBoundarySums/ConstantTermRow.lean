@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.Operators.WildBoundarySums.ConstantTermRowLemmas
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 open Filter Topology Function IsLocalRing
@@ -9,7 +8,6 @@ open ArtinAllFields.EF.Op
 open ArtinSoluble.C.Rec (Pole)
 open ArtinSoluble.L.Loc (Curve Model Z2)
 open scoped Weak
-set_option linter.unusedSectionVars false
 
 variable {p : ℕ} [Fact p.Prime] [Fact (7 ≤ p)] {𝔈 : Curve p} {L : ArtinSoluble.L.PField p} [FiniteDimensional ℚ_[p] L]
   (F : Model 𝔈 L) (s : Bool) {a b : ℕ} [NeZero a] [NeZero b]

@@ -4,8 +4,6 @@ import Functoriality.SmallRank.HomologicalAlgebra.ArithmeticGroupCohomology.Defs
 import Functoriality.SmallRank.RealGroups.EulerPoincareKernels.Defs
 section
 open CategoryTheory groupCohomology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AutomorphicCohomology.CochainPullbackContraction
@@ -76,8 +74,6 @@ end
 end
 section
 open CategoryTheory groupCohomology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AutomorphicCohomology.CocycleAdditiveEquivalence
@@ -246,8 +242,6 @@ end
 section
 open scoped Matrix Topology Classical ComplexConjugate Kronecker
 open MeasureTheory Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace AbstractFiniteness
@@ -289,8 +283,6 @@ end
 end
 section
 open ArithmeticGroupCohomology (Level)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace ProductLevelAction
@@ -528,8 +520,6 @@ end
 end
 section
 open MvPolynomial
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace PolynomialScalingEuler
@@ -618,8 +608,6 @@ end
 section
 open MvPolynomial Matrix
 open UnitaryBaseChange (eps)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace PolynomialFormHomotopy

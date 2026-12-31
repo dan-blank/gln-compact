@@ -1,6 +1,5 @@
 import ZilberPink.MumfordTateComplexity.PeriodTheorem.Estimate.Casts
 
-set_option autoImplicit false
 noncomputable section
 namespace MumfordTateComplexity
 open Matrix Complex

@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.Statements.MassFormula.NormalizedMassChain
 import ArtinConjecture.GaloisFields.TraceFormula.GeometricSide.CommonMeasure
 set_option autoImplicit false
-set_option linter.unusedVariables false
 set_option maxHeartbeats 800000
 open NumberField Filter Topology Complex MeasureTheory
 noncomputable section

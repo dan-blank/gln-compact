@@ -171,7 +171,6 @@ end WeightChoice
 end DeRhamReciprocity.F
 end
 end
-section
 
 namespace DeRhamReciprocity.F
 namespace WeightChoice
@@ -184,7 +183,6 @@ end RepresentativeChangeAssembly
 end WeightChoice
 end DeRhamReciprocity.F
 
-end
 section
 
 open scoped Matrix Pointwise Classical
@@ -414,7 +412,6 @@ end DeRhamReciprocity.F
 
 end
 end
-section
 
 namespace DeRhamReciprocity.F
 namespace TensorCrystallineAssembly
@@ -427,7 +424,6 @@ theorem weightClusterArgument_of_xrzt (h : CrystallineProductTransfer.BlockWeigh
 end TensorCrystallineAssembly
 end DeRhamReciprocity.F
 
-end
 section
 
 open scoped Matrix Pointwise Classical

@@ -19,7 +19,6 @@ import Results.Clauses.EtaleCohomology.Mixed.Filtrations
 import Results.Clauses.EtaleCohomology.Mixed.InverseLimits
 import GaussianModel.RankTwo.SupplementaryTheorems
 
-set_option autoImplicit false
 
 open MainClauses.ArithmeticGeometry.Mixed
 

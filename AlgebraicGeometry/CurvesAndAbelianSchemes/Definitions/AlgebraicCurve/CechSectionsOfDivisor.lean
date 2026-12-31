@@ -1,7 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.Repartitions
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.TwoChartCech
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -125,7 +124,6 @@ def cechH0Equiv {S₀ S₁ : Set (Place K F)} (hcover : S₀ ∪ S₁ = Set.univ
     (D : Divisor K F) (p : cechH0 S₀ S₁ D) :
     (cechH0Equiv hcover D p : F) = ((p.1.1 : lSpaceOn S₀ D) : F) := rfl
 
-section ToH1
 
 variable (K) in
 open Classical in
@@ -230,7 +228,6 @@ def cechH1ToH1 {S₀ S₁ : Set (Place K F)} (hcover : S₀ ∪ S₁ = Set.univ)
     cechH1ToH1 hcover D (Submodule.Quotient.mk f)
       = Submodule.Quotient.mk (extendOffChart K S₀ (f : F)) := rfl
 
-end ToH1
 
 end AlgebraicCurve
 

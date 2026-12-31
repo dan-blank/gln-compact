@@ -1,7 +1,6 @@
 import Mathlib
 import ArtinConjecture.SolubleLayers.Algebra.CompleteLocalRings.Completeness
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.ClassicalPointWeights.ChevalleyLemma
 open IsLocalRing

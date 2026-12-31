@@ -1,7 +1,6 @@
 import Results.Clauses.AutomorphicForms.JointSatoTate.LawsAssembly
 import Results.Clauses.EllipticCurves.SatoTate.Main
 
-set_option autoImplicit false
 
 namespace MainClauses.ArithmeticGeometry.Joint
 

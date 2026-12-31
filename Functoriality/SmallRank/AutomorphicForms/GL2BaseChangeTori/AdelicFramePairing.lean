@@ -9,8 +9,6 @@ import Functoriality.SmallRank.NumberFields.QuadraticCMExtensions.GaloisGroups
 import Functoriality.SmallRank.AutomorphicForms.GL2BaseChangeTori.GlobalStatement
 section
 open NumberField Module Filter Topology Matrix
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.E.TorusFrameConstruction
 open AutomorphicRepresentationsGL CMBaseChange
@@ -72,8 +70,6 @@ end
 end
 section
 open NumberField Module Filter Topology Matrix Set
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.E.TorusFrameConstruction
 open AutomorphicRepresentationsGL CMBaseChange
@@ -241,8 +237,6 @@ end
 end
 section
 open NumberField Module Filter Topology Matrix Set MeasureTheory
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.E.TorusFrameConstruction
 open AutomorphicRepresentationsGL CMBaseChange
@@ -263,8 +257,6 @@ end
 end
 section
 open NumberField Module Filter Topology Matrix Set
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.E.TorusFrameConstruction
 open AutomorphicRepresentationsGL CMBaseChange
@@ -284,8 +276,6 @@ end
 section
 open NumberField Module Filter Topology Matrix Set
 open scoped ContDiff
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.E.TorusFrameConstruction
 open AutomorphicRepresentationsGL CMBaseChange BaseChangeAndInduction.QuadraticCharacterInduction
@@ -322,8 +312,6 @@ end
 end
 section
 open NumberField Module Filter Topology Matrix Set
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.E.TorusFrameConstruction
 open AutomorphicRepresentationsGL CMBaseChange BaseChangeAndInduction.QuadraticCharacterInduction
@@ -403,8 +391,6 @@ end
 end
 section
 open NumberField Module Filter Topology Matrix Set IntermediateField
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.E.TorusFrameConstruction
 open AutomorphicRepresentationsGL CMBaseChange
@@ -422,8 +408,6 @@ end
 section
 open NumberField Module Filter Topology Matrix Set
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.E.TorusFrameConstruction
 open AutomorphicRepresentationsGL CMBaseChange BaseChangeAndInduction.QuadraticCharacterInduction
@@ -444,8 +428,6 @@ end
 section
 open NumberField Module Filter Topology Matrix Set
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.E.TorusFrameConstruction
 open AutomorphicRepresentationsGL CMBaseChange BaseChangeAndInduction.QuadraticCharacterInduction
@@ -557,8 +539,6 @@ theorem TorusFrameConstruction.theta0 : Theta := fun k L _ _ h n hn hpos => by
 end CyclicBaseChange.E
 end
 end
-section
 namespace CyclicBaseChange.E
 theorem theta (I : AutomorphicTensorProduct.In) : Theta := TorusFrameConstruction.theta0
 end CyclicBaseChange.E
-end

@@ -9,7 +9,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.FarBound.TorsionSheavesShort.Kern
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 namespace FormsAsCovers.Summit.Robustness.Join
 open GaussianFoundations GaussianFoundations.Galois Grand Grand.Limit Filter Topology Set
 open FormsAsCovers.Summit.Transport (cost cost_twist_constant_pos AreSmall IsAmple Dom)

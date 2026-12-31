@@ -6,7 +6,6 @@ open MvPolynomial
 
 noncomputable section
 
-section GenericHyperplaneConjugate
 
 def hyperplaneSubstHom (k : Type*) [Field k] (n : ℕ) :
     MvPolynomial (Fin (n + 1)) (MvPolynomial (Fin (n + 1)) k) →+*
@@ -68,7 +67,6 @@ theorem closure_le_alg {k L : Type*} [Field k] [Field L] [Algebra k L]
       inv_mem' := fun z hz => A.inv_mem_of_algebraic (x := ⟨z, hz⟩) (halg z hz) }
   exact fun z hz => (Subfield.closure_le (t := SA)).mpr hG hz
 
-end GenericHyperplaneConjugate
 
 variable {K : Type} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
   [CharZero K] {d : ℕ}

@@ -2,8 +2,6 @@ import ArtinConjecture.GaloisFields.PadicHodgeTheory.KisinCrystallineRing.Tensor
 import Functoriality.SmallRank.PadicHodgeTheory.AinfModules.Spanning
 set_option autoImplicit false
 set_option maxHeartbeats 800000
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 open scoped Matrix
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing ArtinGalois.Loc
 noncomputable section

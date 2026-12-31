@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.EveryField.Analysis.CriticalModule.Overconverge
 import ArtinConjecture.AllFields.EveryField.Analysis.Classical.CentralActionLattice
 import ArtinConjecture.AllFieldsProofs.Analysis.ThetaAnalyticContinuation.ZetaMeasure
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Polynomial
 namespace ThetaMeasures.MeasureCoefficientBound.cval
@@ -19,7 +18,6 @@ variable {p N : ℕ} [Fact p.Prime] [Fact (7 ≤ p)] {𝔈 : Curve p} {K : PFiel
   {B : Type} [Ring B] [Algebra (NormalClosureIntegers K)[X] B] {P : Par N} {ρ : GL (Fin N) K → B} {Z : (G → Pole p (F.Idx N) → B) →ₗ[(NormalClosureIntegers K)[X]] Λ}
   {θ : E.𝔸 Λ} {z : Kˣ} {ω : Λ}
 
-set_option linter.unusedSectionVars false
 
 theorem poleMeasure_add₂ (α : Pole p (F.Idx N)) (v w : B) : poleMeasure Z α (v + w) = poleMeasure Z α v + poleMeasure Z α w := by
   refine Iwasawa.ext_coeff fun U g => ?_

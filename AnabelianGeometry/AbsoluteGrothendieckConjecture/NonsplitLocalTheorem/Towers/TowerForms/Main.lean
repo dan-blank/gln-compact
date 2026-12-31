@@ -14,7 +14,6 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Tow
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Towers.TowerForms.ConjugateTower
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Towers.TowerForms.Existence
 
-section
 
 namespace AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers
 open AbsoluteGrothendieck.CrossedProductExtension.W71
@@ -32,4 +31,3 @@ theorem conjugationStatement_holds₃ : ConjugationStatement p := OM.conj_main (
 theorem gaussPointLambdaExists_holds₂ : GaussPointLambdaExists p := LA.lam_main p (galoisTheoryStatement_holds₄ p) (homomorphismFormsExist_holds p) (w76_Cus p)
 
 end AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers
-end

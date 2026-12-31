@@ -1,7 +1,6 @@
 import AnabelianGeometry.CoveringTowers.Exact.Basic.Stable
 import AnabelianGeometry.CoveringTowers.Exact.Kernel.Constants
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower.Exact.Kernel
 

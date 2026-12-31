@@ -1,6 +1,5 @@
 import ZilberPink.SiegelEffective.ScaleArithmetic
 import ZilberPink.MumfordTateComplexity.EstimateStatements
-set_option autoImplicit false
 noncomputable section
 namespace MumfordTateComplexity
 open Matrix Complex

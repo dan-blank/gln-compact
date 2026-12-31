@@ -8,7 +8,6 @@ open NumberField IsDedekindDomain Filter RamanujanSelberg CyclicBaseChange
 open scoped Classical Pointwise
 noncomputable section
 namespace TransferCuspidality.RankOneMemberNotCuspidal
-set_option linter.unusedSectionVars false
 
 section one
 variable {L : Type} [Field L] [NumberField L]
@@ -89,7 +88,6 @@ open NumberField IsDedekindDomain Filter RamanujanSelberg CyclicBaseChange Polyn
 open scoped Classical Pointwise
 noncomputable section
 namespace TransferCuspidality.BaseChangeInductionTower
-set_option linter.unusedSectionVars false
 
 section
 variable {F K L : Type} [Field F] [NumberField F] [Field K] [NumberField K] [Field L] [NumberField L]
@@ -186,7 +184,6 @@ open NumberField IsDedekindDomain Filter RamanujanSelberg CyclicBaseChange
 open scoped Classical Pointwise Topology
 noncomputable section
 namespace TransferCuspidality.RestrictedCharacterContinuity
-set_option linter.unusedSectionVars false
 
 section
 variable {K L : Type} [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L]
@@ -258,7 +255,6 @@ open NumberField IsDedekindDomain Filter RamanujanSelberg CyclicBaseChange Polyn
 open scoped Classical Pointwise
 noncomputable section
 namespace TransferCuspidality.FrobeniusChoiceIndependence
-set_option linter.unusedSectionVars false
 
 section
 variable {F K Ω : Type} [Field F] [NumberField F] [Field K] [NumberField K] [Algebra F K] [Field Ω] [Algebra K Ω]
@@ -315,7 +311,6 @@ open NumberField IsDedekindDomain Filter RamanujanSelberg CyclicBaseChange
 open scoped Classical Pointwise
 noncomputable section
 namespace TransferCuspidality.FrobeniusEigenvaluePowers
-set_option linter.unusedSectionVars false
 
 section
 variable {K L : Type} [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L]
@@ -367,7 +362,6 @@ open NumberField IsDedekindDomain Filter RamanujanSelberg CyclicBaseChange
 open scoped Classical Pointwise
 noncomputable section
 namespace TransferCuspidality.FrobeniusPowerCard
-set_option linter.unusedSectionVars false
 
 section
 variable {K L : Type} [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L]
@@ -456,7 +450,6 @@ open NumberField IsDedekindDomain Filter RamanujanSelberg CyclicBaseChange
 open scoped Classical Pointwise
 noncomputable section
 namespace TransferCuspidality.FrobeniusEigenvalueResidueDegree
-set_option linter.unusedSectionVars false
 
 section
 variable {K L : Type} [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L]
@@ -495,7 +488,6 @@ open NumberField IsDedekindDomain Filter RamanujanSelberg CyclicBaseChange Polyn
 open scoped Classical Pointwise
 noncomputable section
 namespace TransferCuspidality.ScaledEigenvalueCard
-set_option linter.unusedSectionVars false
 
 theorem cardY {e : ℕ} (M : Matrix (Fin e) (Fin e) ℂ) (z : ℂ) : (M.charpoly.roots.map (z * ·)).card = e := by
   rw [Multiset.card_map, IsAlgClosed.card_roots_eq_natDegree, Matrix.charpoly_natDegree_eq_dim, Fintype.card_fin]

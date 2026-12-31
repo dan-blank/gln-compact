@@ -6,7 +6,6 @@ import Reciprocity.FontaineMazur.EllipticCurves.Defs
 import Reciprocity.FontaineMazur.EllipticCurves.SatoTate.Statement
 import AutomorphicForms.GeneralLinear.NumberFields.Statements.Varieties.EllipticCurvesStatement
 
-set_option autoImplicit false
 
 noncomputable section
 

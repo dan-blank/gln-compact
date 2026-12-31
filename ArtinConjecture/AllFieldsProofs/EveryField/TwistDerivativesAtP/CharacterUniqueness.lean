@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.EveryField.TwistDerivativesAtP.ScalarContinuity
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 namespace ArtinAllFieldsProofs.KuranishiAtP
 open IsLocalRing ArtinSoluble ArtinAllFields Topology Filter

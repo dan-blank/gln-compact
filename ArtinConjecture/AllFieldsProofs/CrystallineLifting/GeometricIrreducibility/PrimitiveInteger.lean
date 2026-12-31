@@ -1,8 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.DeformationComponents.Statements.ComponentExistence
 import ArtinConjecture.AllFields.EveryField.Automorphy.DomainFamilies
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArtinAllFieldsProofs.GeometricallyIrreduciblePrime
 open ArtinAllFields.EF ArtinAllFields.EF.EveryFieldAutomorphy ArtinSoluble ArtinSoluble.L ArtinAllFields.Gal ArtinAllFieldsProofs.CrystallinePath Polynomial

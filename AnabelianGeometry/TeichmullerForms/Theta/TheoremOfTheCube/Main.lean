@@ -2,7 +2,6 @@ import AnabelianGeometry.TeichmullerForms.Theta.TheoremOfTheCube.Curvature
 import AnabelianGeometry.TeichmullerForms.Theta.TheoremOfTheCube.Defs
 import AnabelianGeometry.TeichmullerForms.Theta.TheoremOfTheCube.Field
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Theta

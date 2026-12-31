@@ -2,7 +2,6 @@ import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryRing.Integration
 import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryRing.BoundedFunctions
 import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryRing.Characters
 open Filter Topology IsLocalRing
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinSoluble.L
 open Iwasawa Chars Integ

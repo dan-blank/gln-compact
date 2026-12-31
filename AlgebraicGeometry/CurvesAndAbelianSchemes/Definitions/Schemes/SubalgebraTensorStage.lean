@@ -1,6 +1,5 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Schemes.FinitelyGeneratedSubalgebra
 
-set_option autoImplicit false
 
 universe u
 

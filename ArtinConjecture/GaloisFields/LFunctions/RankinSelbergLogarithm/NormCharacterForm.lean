@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.ClassFieldTheory.AdaptedCharacters.IdeleNormCharacters
 import ArtinConjecture.GaloisFields.AutomorphicForms.Twists.CuspForms
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open NumberField IsDedekindDomain Filter Complex Matrix
 open scoped Classical ContDiff
 noncomputable section

@@ -1,6 +1,5 @@
 import AnabelianGeometry.TeichmullerForms.Siegel.Anticanonical.Frobenius
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Siegel.Anticanonical

@@ -97,7 +97,6 @@ end Lists
   @MarkedTriple.mk S.base S.instField X' (q ≫ S.structMap) (S.ideal.comap q) S.mult
     (MarkedTriple.nontrivialPart (S.boundary.map fun D => D.comap q))
 
-section Splitting
 
 theorem topBoundary_eq_append (R : MarkedTriple.{u})
     (t : MarkedBlowupData R.structMap R.ideal R.mult R.boundary) :
@@ -127,9 +126,7 @@ theorem topBoundary_getElem (R : MarkedTriple.{u})
   have h := topBoundary_eq_append R t
   rw [List.getElem_of_eq h, List.getElem_append_left hmap, List.getElem_map]
 
-end Splitting
 
-section Count
 
 noncomputable def survCount (S : MarkedTriple.{u}) {X' : Scheme.{u}} (q : X' ⟶ S.scheme)
     (n : ℕ) : ℕ :=
@@ -266,7 +263,6 @@ theorem trim_boundary_getElem (S : MarkedTriple.{u}) {X' : Scheme.{u}} (q : X' �
       (getElem_append_cons_length _ _ _ hbound)
   exact (getElem_eq_getElem_of_eq _ _ _ _ htb hsc (survCount_lt S q i hi hlive) hlt).trans main
 
-end Count
 
 section Comparison
 

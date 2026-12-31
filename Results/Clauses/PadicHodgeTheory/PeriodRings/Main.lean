@@ -12,7 +12,6 @@ import Results.Clauses.PadicHodgeTheory.PeriodRings.SemistableFullyFaithful
 import Results.Clauses.PadicHodgeTheory.PeriodRings.WeakAdmissibility
 import Results.Clauses.PadicHodgeTheory.PeriodRings.WeilDeligne
 
-set_option autoImplicit false
 
 namespace MainClauses.ArithmeticGeometry.Ring
 

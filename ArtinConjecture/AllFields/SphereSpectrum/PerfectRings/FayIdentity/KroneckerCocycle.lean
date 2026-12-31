@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.SphereSpectrum.PerfectRings.HalfAdeles
 import ArtinConjecture.AllFields.Complexes.KroneckerClass.Basic
 import ArtinConjecture.AllFields.Complexes.KroneckerClass.Affine.DirectSum
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinAllFields.SphereSpectrum.PerfectRings.FayIdentity
 open ArtinSoluble.Z.K (Af Pl idem cob)

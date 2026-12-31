@@ -1,7 +1,6 @@
 import AnabelianGeometry.CoveringTowers.Exact.Kernel.Nonvanishing
 import AnabelianGeometry.CoveringTowers.Exact.Kernel.Relations
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower.Exact
 

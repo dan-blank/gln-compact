@@ -1,7 +1,6 @@
 import AnabelianGeometry.CoveringTowers.Crowell.Fibre
 import AnabelianGeometry.CoveringTowers.First.Derivations
 
-set_option autoImplicit false
 
 noncomputable section
 

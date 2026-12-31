@@ -5,7 +5,6 @@ import ZilberPink.Siegel.WeaklySpecial.RationalSubspaces
 import ZilberPink.Siegel.WeaklySpecial.BoundedModel
 import ZilberPink.Siegel.WeaklySpecial.SliceChart
 import ZilberPink.Siegel.WeaklySpecial.DomainsThroughPoint
-set_option autoImplicit false
 
 namespace SiegelZilberPink
 

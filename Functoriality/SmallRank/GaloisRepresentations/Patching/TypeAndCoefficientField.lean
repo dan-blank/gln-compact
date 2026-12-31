@@ -8,8 +8,6 @@ section
 
 open scoped Matrix Classical NumberField Pointwise
 open IsDedekindDomain CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing TameTaylorWilesSystems IsLocalRing
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 
 noncomputable section
 namespace RankTwoModularityLifting
@@ -143,7 +141,6 @@ section
 
 open scoped Matrix Classical NumberField
 open IsDedekindDomain CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing TameTaylorWilesSystems IsLocalRing
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace RankTwoModularityLifting

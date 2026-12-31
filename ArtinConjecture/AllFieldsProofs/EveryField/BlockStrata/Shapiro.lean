@@ -7,7 +7,6 @@ import ArtinConjecture.AllFields.Complexes.OrdinaryChains.Epsilon.Norm
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.ParabolicInduction.CompactSection
 
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 open scoped Classical Pointwise
@@ -435,7 +434,6 @@ end StratumShapiroLemma
 variable {p N M : ℕ} [Fact p.Prime] {K : Type} [Field K] [NumberField K]
 open CategoryTheory
 
-set_option linter.unusedVariables false in
 theorem shapiro_key {R : Type} [CommRing R] [IsSt p R] [Algebra ℤ_[p] R] (X : Side p K) {S : Set (Pl K)}
     {δ : Fin N → (Af K)ˣ →* Rˣ} (hδ : IsChar p S δ) (B : Blk N M K) (le : B.V ⊆ wild p K) (V : Rep.{0} R (GA K M)) (hV : IsSmoothRep V)
     {A₁ A : Set (Pos K)} (s₁ : X.IsSupp S A₁) (sA : X.IsSupp S A) (j₁ : B.Inv X A₁) (jA : B.Inv X A) (le₁ : A₁ ⊆ A)

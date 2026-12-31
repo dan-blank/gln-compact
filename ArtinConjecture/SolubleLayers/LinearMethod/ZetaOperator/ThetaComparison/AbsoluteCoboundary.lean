@@ -2,7 +2,6 @@ import ArtinConjecture.SolubleLayers.LinearMethod.ZetaOperator.Kernel
 noncomputable section
 open Matrix
 namespace ArtinSoluble.L.Op.ThetaComparison
-set_option linter.unusedSectionVars false
 open Loc
 open C.Rec ArtinSoluble.L.Op.Ker MeasureTheory
 open Z.K (cob herm Frac gauss push prism)

@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.Families.BlockPolynomials.ArbitraryFrobenius
 import ArtinConjecture.GaloisFields.Statements.FamilyAssembly.Implications
 set_option autoImplicit false
 set_option maxHeartbeats 400000
-set_option linter.unusedSectionVars false
 open NumberField IsDedekindDomain Filter Topology Polynomial
 open scoped Classical
 noncomputable section

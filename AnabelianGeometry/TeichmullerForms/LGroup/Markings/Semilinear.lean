@@ -1,6 +1,5 @@
 import AnabelianGeometry.TeichmullerForms.LGroup.Markings.Points
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.HyperbolicCurveLGroup.Markings

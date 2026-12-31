@@ -2,7 +2,6 @@ import AnabelianGeometry.ReciprocityLaw.DeRham.AxSenTate
 import AnabelianGeometry.ReciprocityLaw.DeRham.Duality
 import AnabelianGeometry.ReciprocityLaw.DeRham.MultiplierForm
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Cuts.ProTwo

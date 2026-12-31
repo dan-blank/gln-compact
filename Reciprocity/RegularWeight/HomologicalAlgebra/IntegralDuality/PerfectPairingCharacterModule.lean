@@ -17,7 +17,6 @@ import Reciprocity.RegularWeight.HomologicalAlgebra.IntegralDuality.LevelChangeM
 section
 open Matrix Filter Topology
 open scoped ComplexOrder
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryCusps.UnitarySymmetricSpace₂
 namespace PositiveDefiniteCell
@@ -134,7 +133,6 @@ end
 section
 open Matrix Filter Topology
 open scoped ComplexOrder
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryCusps.UnitarySymmetricSpace₂
 namespace PositiveDefiniteCell
@@ -372,7 +370,6 @@ section
 open Matrix
 open scoped ComplexOrder
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UnitaryCusps.UnitarySymmetricSpace₂.PositiveDefiniteCell
 variable {r : ℕ}
 
@@ -508,7 +505,6 @@ end
 section
 open Matrix
 open scoped ComplexOrder
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryCusps.UnitarySymmetricSpace₂
 namespace PositiveDefiniteCell
@@ -568,7 +564,6 @@ end
 section
 open Matrix Topology NumberField
 open scoped ComplexOrder
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryCusps.PositiveDefiniteChart
 open UnitaryCusps.InverseQuadraticConcavity (Msq)
@@ -720,7 +715,6 @@ end
 section
 open Matrix UnitaryLift ArithmeticGroupCohomology.PowerSubgroupHom
 open scoped ComplexOrder
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryCusps
 namespace UnitaryUnipotentElements
@@ -854,7 +848,6 @@ open scoped ComplexOrder
 open ArithmeticGroupCohomology (GLq atC)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUq)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryCusps
 namespace UnitaryUnipotentElements
@@ -985,7 +978,6 @@ section
 open NumberField Matrix
 open scoped ComplexOrder
 open LocalHarmonicAnalysis.FlathNumberField (AdeleRingProduct ArchimedeanCompletionProduct φK eC eR)
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 open ArithmeticGroupCohomology (GLq GLa rationalToAdelicGL₅ prodGL IsLev atC absF finiteLatticeHeight alg_star)
 open IwahoriModel.VH (UUq UUa rationalToAdelicUnitary₂ unitaryProductLevel₂)
@@ -1026,7 +1018,6 @@ section
 open NumberField Matrix
 open scoped ComplexOrder
 open LocalHarmonicAnalysis.FlathNumberField (AdeleRingProduct ArchimedeanCompletionProduct φK eC eR)
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 open ArithmeticGroupCohomology (GLq GLa rationalToAdelicGL₅ prodGL IsLev atC absF finiteLatticeHeight alg_star)
 open IwahoriModel.VH (UUq UUa rationalToAdelicUnitary₂ unitaryProductLevel₂)
@@ -1161,7 +1152,6 @@ end
 section
 open NumberField Matrix
 open scoped ComplexOrder
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 open ArithmeticGroupCohomology (atC finiteLatticeHeight prodGL)
 open IwahoriModel.VH (UUq UUa rationalToAdelicUnitary₂ unitaryProductLevel₂)
@@ -1218,7 +1208,6 @@ section
 open NumberField Matrix
 open scoped ComplexOrder
 open LocalHarmonicAnalysis.FlathNumberField (AdeleRingProduct ArchimedeanCompletionProduct φK eC eR)
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 open ArithmeticGroupCohomology (atC finiteLatticeHeight prodGL)
 open IwahoriModel.VH (UUq UUa rationalToAdelicUnitary₂ unitaryProductLevel₂)
@@ -1269,15 +1258,12 @@ theorem unitary_core_of_heights (h : HtAll) : UnitaryCoreCompactness := by
 end UnitaryCusps.UnitarySymmetricSpace₂
 end
 end
-section
 namespace UnitaryCusps.UnitarySymmetricSpace₂
 theorem generalLinearGeometricData_holds : IntegralDuality.GeneralLinearGeometricData :=
   geoGL_of_height_and_cell_properties htAll (lfinAll htAll) propAll cntAll generalLinear_cell_holds orientation_statement_holds (smallG htAll) convex_chart_holds (generalLinearCoreCompactness_of_heights htAll)
 theorem unitaryGeometricData_holds : IntegralDuality.UnitaryGeometricData :=
   unitaryGeometricData_of_components htAll (lfinAll htAll) propAll cntAll unitary_cell_holds unitaryOrientation_holds (smallU htAll) unitaryConvexity_holds (unitary_core_of_heights htAll)
 end UnitaryCusps.UnitarySymmetricSpace₂
-end
-section
 noncomputable section
 namespace IntegralDuality
 theorem compactSupportVanishingAboveMiddle_holds : CompactSupportVanishingAboveMiddle := vanC_of_duality_of_universalCoefficientKilling Top.dual uctDual uctKill vanH
@@ -1287,5 +1273,4 @@ theorem congruenceTorsionFree_holds₂ : CongruenceTorsionFree := UnitaryCusps.U
 theorem partGL : PartGL := UnitaryCusps.UnitarySymmetricSpace₂.partGL
 theorem unitarySPartExists_holds : UnitarySPartExists := UnitaryCusps.UnitarySymmetricSpace₂.unitarySPartExists_holds₂
 end IntegralDuality
-end
 end

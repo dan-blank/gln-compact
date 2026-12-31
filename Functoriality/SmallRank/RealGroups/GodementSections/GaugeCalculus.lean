@@ -458,8 +458,6 @@ end
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ENNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.GodementSections
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr
@@ -535,7 +533,6 @@ end
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ENNReal
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.GodementSections
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr
@@ -609,8 +606,6 @@ end
 end
 section
 open Matrix MeasureTheory Filter Topology Set Finset
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.GaugeIntegrability₃
 open ArchimedeanWhittakerTheory.GodementSections Real
@@ -971,8 +966,6 @@ end
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ENNReal InnerProductSpace FourierTransform
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.GodementSections.SchwartzFourierTransform
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr
@@ -1060,8 +1053,6 @@ end
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ENNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.GodementSections.SchwartzFourierTransform
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr
@@ -1149,8 +1140,6 @@ end
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ENNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.GodementSections.SchwartzFourierTransform
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr
@@ -1231,8 +1220,6 @@ end
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ENNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.GodementSections.EuclideanFourierIntegrals
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr
@@ -1325,8 +1312,6 @@ end
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ENNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.GodementSections.SchwartzFourierTransform
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr
@@ -1347,8 +1332,6 @@ end
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ENNReal Kronecker
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.GodementSections.SchwartzFourierTransform
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr
@@ -1438,8 +1421,6 @@ end
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ENNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.GodementSections.SchwartzFourierTransform
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr
@@ -1482,8 +1463,6 @@ end
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ENNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.GodementSections.EuclideanFourierIntegrals
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr
@@ -1622,8 +1601,6 @@ end
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ENNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.GodementSections.EuclideanFourierIntegrals
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr
@@ -1781,8 +1758,6 @@ end
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ENNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.GodementSections.ArchimedeanLocalAssembly
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr

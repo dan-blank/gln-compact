@@ -7,7 +7,6 @@ import Mathlib.RingTheory.TensorProduct.Free
 import Mathlib.RingTheory.Flat.Basic
 import Mathlib.LinearAlgebra.TensorProduct.Finiteness
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_GeometricallyIrreducible_of_irreducibleSpace_of_isAlgClosed
 
 universe u v w
@@ -221,7 +220,6 @@ theorem solution {k : Type u} [Field k] [IsAlgClosed k] {X : Scheme.{u}}
   exact IsAlgClosed.BaseChangeIrreducible.irreducibleSpace_pullback f K
 end S_AlgebraicGeometry_GeometricallyIrreducible_of_irreducibleSpace_of_isAlgClosed
 end FermatProofs
-end
 section
 
 universe u

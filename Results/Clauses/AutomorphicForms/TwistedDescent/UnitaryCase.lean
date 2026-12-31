@@ -1,7 +1,6 @@
 import Results.Clauses.AutomorphicForms.TwistedDescent.IntermediateStatements
 import Results.Clauses.GaloisRepresentations.LGroup.ParameterExtension
 
-set_option autoImplicit false
 
 open NumberField
 

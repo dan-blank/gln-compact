@@ -10,8 +10,6 @@ open scoped NumberField Matrix Kronecker
 open NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open ArithmeticGroupCohomology (Level LocalisationVanishes GLa GLq rationalToAdelicGL₅ localToAdelicGL prodGL IsLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArtinGaloisProofs.t5_step
 open AutomorphicCohomology AutomorphicCohomology.ProductLevelAction AutomorphicCohomology.ParabolicPrincipalLevel

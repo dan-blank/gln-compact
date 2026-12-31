@@ -4,7 +4,6 @@ import Functoriality.SmallRank.HeckeAlgebras.UnitarySimilitude.SubspaceProjectio
 import Reciprocity.RegularWeight.HeckeAlgebras.OrdinaryCount.MatchedTerms
 import Reciprocity.RegularWeight.ModuliSpaces.Correspondences.GL4Generation
 section
-set_option linter.unusedSectionVars false
 open NumberField
 open scoped Matrix
 noncomputable section
@@ -99,7 +98,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField
 open scoped Matrix
 noncomputable section
@@ -179,7 +177,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField
 open scoped Matrix Classical
 noncomputable section
@@ -246,7 +243,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField
 open scoped Matrix Classical
 noncomputable section
@@ -328,7 +324,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory NumberField
 open scoped Matrix Classical
 noncomputable section
@@ -410,7 +405,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory NumberField
 open scoped Matrix Classical
 noncomputable section
@@ -495,7 +489,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory NumberField
 open scoped Matrix Classical
 noncomputable section
@@ -626,7 +619,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField
 open scoped Classical Matrix
 noncomputable section
@@ -710,7 +702,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField
 open scoped Classical
 noncomputable section
@@ -783,7 +774,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField CategoryTheory
 open scoped Classical
 noncomputable section
@@ -847,7 +837,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField CategoryTheory
 open scoped Classical
 noncomputable section
@@ -893,7 +882,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField CategoryTheory
 open scoped Classical
 noncomputable section
@@ -980,7 +968,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField CategoryTheory
 open scoped Classical
 noncomputable section
@@ -1051,7 +1038,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField CategoryTheory
 open scoped Classical
 noncomputable section
@@ -1130,7 +1116,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField CategoryTheory
 open scoped Classical
 noncomputable section
@@ -1217,7 +1202,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField CategoryTheory
 open scoped Classical
 noncomputable section
@@ -1326,7 +1310,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField CategoryTheory
 open scoped Classical
 noncomputable section

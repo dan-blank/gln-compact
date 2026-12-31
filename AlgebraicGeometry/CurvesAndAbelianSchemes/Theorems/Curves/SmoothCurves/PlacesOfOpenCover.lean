@@ -2,10 +2,8 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.Plac
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothCurves.ClosedPointOfPlace
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothCurves.PlaceOfClosedPoint
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothCurves.PointDeterminedByStalk
-section
 namespace FermatProofs.S_AlgebraicCurve_placesOf_union_eq_univ_of_sup_eq_top
 
-set_option autoImplicit false
 
 open CategoryTheory AlgebraicGeometry
 
@@ -75,7 +73,6 @@ theorem solution {K : Type u} [Field K] {C : Scheme.{u}} (c : C ⟶ Spec (CommRi
   placesOf_union_eq_univ_of_sup_eq_top' c U V hUV hU hV
 end S_AlgebraicCurve_placesOf_union_eq_univ_of_sup_eq_top
 end FermatProofs
-end
 section
 
 open CategoryTheory AlgebraicGeometry

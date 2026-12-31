@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.Reduction.Steps
 import AnabelianGeometry.ProPReciprocityLaw.Reduction.PartSteps
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Reduction
 open Matrix Family Motives Polynomial Filter Topology

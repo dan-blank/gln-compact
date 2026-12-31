@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.Comparison.Conjugates.Closure
 import AnabelianGeometry.ProPReciprocityLaw.Comparison.Conjugates.Taylor
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Comparison.Conjugates

@@ -1,8 +1,5 @@
 import ArtinConjecture.AllFields.EveryField.Operators.MatrixCocycleDefs
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 open scoped Classical
 open Matrix Filter NumberField Function IsLocalRing IsDedekindDomain

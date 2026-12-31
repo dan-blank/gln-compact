@@ -7,7 +7,6 @@ import Mathlib.RingTheory.Valuation.LocalSubring
 import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
 import Mathlib.Algebra.GCDMonoid.IntegrallyClosed
 
-set_option autoImplicit false
 
 noncomputable section
 namespace SectionsAndComplements.Jac.Local

@@ -3,7 +3,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Family.Dimension
 import AnabelianGeometry.ProPReciprocityLaw.Family.Relations
 import AbelianVarieties.PadicPeriodBound.SiegelFamilies.One
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Family

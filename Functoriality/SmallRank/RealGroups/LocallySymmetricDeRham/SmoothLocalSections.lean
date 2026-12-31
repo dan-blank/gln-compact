@@ -18,8 +18,6 @@ section
 open scoped Matrix Topology ContDiff
 open Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace FlowLocalSections
@@ -165,8 +163,6 @@ section
 open scoped Matrix Topology ContDiff
 open Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace FlowLocalSections
@@ -285,8 +281,6 @@ section
 open scoped Matrix Topology ContDiff
 open Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace FlowLocalSections
@@ -401,8 +395,6 @@ section
 open scoped Matrix Topology ContDiff
 open Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace FlowLocalSections
@@ -516,8 +508,6 @@ end
 section
 open scoped Matrix Topology
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 open FlowLocalSections in
@@ -534,8 +524,6 @@ section
 open Matrix Filter Topology MeasureTheory
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open scoped ContDiff Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace FlowPullbackHomotopy
@@ -611,8 +599,6 @@ section
 open scoped Matrix Topology Classical ComplexConjugate ContDiff Matrix.Norms.Operator Pointwise
 open MeasureTheory Filter Set
 open LocalHarmonicAnalysis UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace SmoothingOperatorForms
@@ -704,8 +690,6 @@ section
 open scoped Matrix Topology
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace CuspHeightOrbitBound
@@ -795,8 +779,6 @@ section
 open scoped Matrix Topology Classical
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace CuspHeightOrbitBound
@@ -859,8 +841,6 @@ section
 open scoped Matrix Topology Classical
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace CuspHeightOrbitBound
@@ -911,8 +891,6 @@ section
 open scoped Matrix Topology Classical Pointwise
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace CuspHeightOrbitBound
@@ -1101,20 +1079,15 @@ end CuspHeightOrbitBound
 end LocallySymmetricDeRham
 end
 end
-section
 namespace LocallySymmetricDeRham
 
 theorem decC_holds : DecayingFormsCompactDifferential := CuspHeightOrbitBound.decC_of_eta cuspPrimitiveProperties_holds
 
 end LocallySymmetricDeRham
-end
 section
 open MeasureTheory Matrix Filter Topology
 open LocalHarmonicAnalysis LocalHarmonicAnalysis.IntertwinerWhittakerLemmas UnitaryBaseChange UnitaryBaseChange.SmoothVectorEstimates
 open scoped Kronecker InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace NearUniformOrthogonality
@@ -1285,9 +1258,6 @@ section
 open MeasureTheory Matrix Filter Topology
 open LocalHarmonicAnalysis LocalHarmonicAnalysis.IntertwinerWhittakerLemmas UnitaryBaseChange UnitaryBaseChange.SmoothVectorEstimates UnitaryBaseChange.HarmonicModuleAction
 open scoped Kronecker InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace NearUniformOrthogonality
@@ -1371,9 +1341,6 @@ section
 open MeasureTheory Matrix Filter Topology
 open LocalHarmonicAnalysis LocalHarmonicAnalysis.IntertwinerWhittakerLemmas UnitaryBaseChange UnitaryBaseChange.SmoothVectorEstimates UnitaryBaseChange.HarmonicModuleAction
 open scoped Kronecker InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace NearUniformOrthogonality
@@ -1576,9 +1543,6 @@ section
 open scoped Matrix Topology Classical ComplexConjugate Kronecker InnerProductSpace
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange UnitaryBaseChange.SmoothVectorEstimates UnitaryBaseChange.HarmonicModuleAction
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace NearUniformOrthogonality
@@ -1698,9 +1662,6 @@ section
 open scoped Matrix Topology Classical ComplexConjugate Kronecker InnerProductSpace
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange UnitaryBaseChange.SmoothVectorEstimates UnitaryBaseChange.HarmonicModuleAction
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace NearUniformOrthogonality
@@ -1791,7 +1752,6 @@ theorem primL2_holds : SmoothRepresentativeWeakClosed.PrimL2 := by
 end LocallySymmetricDeRham
 end
 end
-section
 namespace LocallySymmetricDeRham
 theorem eulerPoincareProperties_holds : EulerPoincareProperties := ⟨UnitaryBaseChange.eulerPoincareExists_holds, UnitaryBaseChange.eulerPoincare_homotopic_id, UnitaryBaseChange.eulerPoincare_casimir_eigenvalue, UnitaryBaseChange.eulerPoincare_decomposition⟩
 theorem flowC_holds : GeodesicActionProperties := FlowProjection.flowC_of_flowTop_of_flowCartanHomotopy flowTop_holds (flowCartanHomotopy_holds flowTop_holds)
@@ -1800,4 +1760,3 @@ theorem surjC_holds : CuspidalClassesHarmonic := surjC_of_poincareLemma_of_retra
 theorem deRhamInputs_holds₂ : DeRhamInputs₂ :=
   ⟨eulerPoincareProperties_holds, star_holds, calc_holds, flowC_holds, smoothingOperatorProperties_holds, decC_holds, dual_holds, hRepC_holds, hodge_holds⟩
 end LocallySymmetricDeRham
-end

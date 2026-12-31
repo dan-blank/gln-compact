@@ -5,7 +5,6 @@ import Functoriality.SmallRank.PadicGroups.MetaplecticCover.ModulusCharacter
 import Functoriality.SmallRank.LFunctions.LocalZetaIntegrals.CompactIntegration
 open NumberField IsDedekindDomain Matrix Set Filter Topology MeasureTheory MeasureTheory.Measure
 open scoped Pointwise ENNReal NNReal
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WhittakerFunctionals
 open SymplecticTransfer AdelicSymplecticBasics

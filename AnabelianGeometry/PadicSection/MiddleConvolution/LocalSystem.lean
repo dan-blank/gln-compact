@@ -6,7 +6,6 @@ import AnabelianGeometry.PadicSection.MiddleConvolution.Conjugation
 import AnabelianGeometry.PadicSection.MiddleConvolution.Eigenspaces
 import AnabelianGeometry.PadicSection.IntermediateStatements
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.PadicSection.Convolution.Square

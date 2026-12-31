@@ -1,8 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.EveryField.KoszulRegularity.LaurentRegular
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedSectionVars false
-set_option linter.deprecated false
 noncomputable section
 open scoped Classical
 namespace ArtinAllFieldsProofs.KoszulCohomologyAnnihilator

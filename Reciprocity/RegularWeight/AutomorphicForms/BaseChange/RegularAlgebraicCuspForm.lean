@@ -11,7 +11,6 @@ open NumberField Polynomial Filter
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open AutomorphicRepresentationsGL (Cusp)
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers
 namespace BaseChangeRegularAlgebraicTwist
@@ -160,7 +159,6 @@ open NumberField Polynomial Filter
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open AutomorphicRepresentationsGL (Cusp)
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers
 namespace BaseChangeTowerExistence
@@ -229,11 +227,9 @@ end BaseChangeTowerExistence
 end NonPolarizableAndCovers
 end
 end
-section
 noncomputable section
 namespace NonPolarizableAndCovers
 open RegularReciprocity
 theorem tower_true_of_laws (h : WorldLaws W0) : RegularAlgebraicBaseChange True := BaseChangeTowerExistence.cuspFormBaseChange_of_laws h
 end NonPolarizableAndCovers
-end
 end

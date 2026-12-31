@@ -4,7 +4,6 @@ import AnabelianGeometry.ReciprocityLaw.Degeneration.CoversOfLine.ResidueFrobeni
 import AnabelianGeometry.ReciprocityLaw.Degeneration.CoversOfLine.ResidueRiemannHurwitz
 import AnabelianGeometry.ReciprocityLaw.Degeneration.CoversOfLine.Defs
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Degeneration.Line

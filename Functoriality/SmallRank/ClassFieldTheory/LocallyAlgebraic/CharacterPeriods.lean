@@ -1098,8 +1098,6 @@ theorem locAlg (hc : CFT) : LocAlg := fun l _ x χ hl hχ => by
 end ClassFieldsTheory.LA
 end
 end
-section
 namespace ClassFieldsTheory
 theorem locAlg (hc : WeilDeligneTheory.CFT) : WeilDeligneTheory.LocAlg := LA.locAlg hc
 end ClassFieldsTheory
-end

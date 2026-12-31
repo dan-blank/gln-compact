@@ -4,7 +4,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.NearSheaf.FieldExtension.TameProd
 import GaussianModel.FormsAsCovers.MainTheorem.Model.ThickAlongDivisor
 import GaussianModel.FormsAsCovers.MainTheorem.Model.DirectImage
 
-set_option linter.unusedSectionVars false
 
 noncomputable section
 

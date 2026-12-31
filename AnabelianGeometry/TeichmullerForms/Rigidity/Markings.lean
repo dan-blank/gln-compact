@@ -2,7 +2,6 @@ import AnabelianGeometry.TeichmullerForms.Rigidity.Frames
 import AnabelianGeometry.TeichmullerForms.Rigidity.SurfaceGroups
 import AnabelianGeometry.TeichmullerForms.Rigidity.Unramified
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms

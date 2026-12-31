@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.Topology.KoecherCells.Statements
 import ArtinConjecture.GaloisFields.Analysis.KoszulVinberg.OpenDualCone
 
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace ArtinGaloisProofs.HullLocallyFinite

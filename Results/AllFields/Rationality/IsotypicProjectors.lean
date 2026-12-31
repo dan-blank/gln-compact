@@ -5,7 +5,6 @@ import Reciprocity.LocalLanglands.Conjugates.FixedLinearForms
 import Functoriality.SmallRank.TraceFormula.UnitaryAscent.SphericalLine
 import Functoriality.SmallRank.PadicGroups.JacquetModules.CuspidalSupport
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter

@@ -29,7 +29,6 @@ def fullActionTower (T : Pre0 A) (hF : IsFullTower T) : Pre A where
     · exact ⟨⟨0, X.hyp.2.1.1⟩, 1, fun e he hO => by rw [q _ (k e he hO)]; exact one_mem _⟩
     · exact ⟨c, t, fun e he hO => (q _).1 (k e he hO)⟩
 
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in

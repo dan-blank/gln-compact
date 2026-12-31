@@ -14,8 +14,6 @@ import Functoriality.SmallRank.TraceFormula.TwistedTruncation.PolygonInvariance
 section
 open NumberField Module Matrix
 open TwistedTraceFormula.C
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace HeightDegreeRational
@@ -115,8 +113,6 @@ open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open UnitaryTraceFormula (A0 StandardMatrixAlgebra e0 eH)
 open LocallySymmetricDeRham (latticeImage)
 open TwistedTraceFormula.C
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace HeightInvariance
@@ -181,8 +177,6 @@ open scoped NumberField Matrix Topology Classical Matrix.Norms.Operator
 open NumberField Module Matrix MeasureTheory
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange UnitaryBaseChange.MatrixLatticeDatum TwistedTraceFormula.C
 open UnitaryTraceFormula (A0 StandardMatrixAlgebra e0 eH)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace HeightLocalMeasurability
@@ -252,9 +246,6 @@ end
 section
 open Matrix Set Filter Topology MeasureTheory
 open scoped Pointwise ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace AutomorphicCohomology
 namespace GapDecayL2Bound
@@ -398,9 +389,6 @@ open SimpleTraceFormula
 open LocalHarmonicAnalysis.FlathNumberField (AdeleRingProduct jG tG isClosedEmbedding_jG aT)
 open LocalHarmonicAnalysis.Red (IsUpperUnitriangularGL dU)
 open LocallySymmetricDeRham.UpperTriangularParabolicGL2 (fundamentalDomainL2Norm fin_arith)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace AutomorphicCohomology
 namespace CuspidalDecayBound
@@ -525,8 +513,6 @@ open NumberField MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open UnitaryTraceFormula (A0 StandardMatrixAlgebra e0)
 open LocallySymmetricDeRham (ParabolicData Cusps latticeImage)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace MatrixFamilyEntries
@@ -570,8 +556,6 @@ end
 end
 section
 open Module Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace RankConvexity
@@ -780,9 +764,6 @@ section
 open scoped Matrix
 open NumberField Matrix Module
 open TwistedTraceFormula.C
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace AutomorphicCohomology
 namespace FlagLinearMap
@@ -910,9 +891,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open SimpleTraceFormula UnitaryBaseChange TwistedTraceFormula.C
 open UnitaryTraceFormula (A0 StandardMatrixAlgebra e0 eH)
 open LocallySymmetricDeRham (latticeImage)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace AutomorphicCohomology
 namespace HeightReduction
@@ -1048,9 +1026,6 @@ section
 open scoped Matrix Topology Classical Matrix.Norms.Operator
 open Matrix MeasureTheory Filter NormedSpace
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange LocallySymmetricDeRham
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace AutomorphicCohomology.ParabolicIwasawaData
 variable {I : Type} [Fintype I] {N : ℕ}
@@ -1291,9 +1266,6 @@ section
 open NumberField Matrix Module
 open AdelicSymplecticBasics (Pl Fv toV)
 open TwistedTraceFormula.C TwistedTraceFormula.C.MinorNorms
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace AutomorphicCohomology.StandardSubspaceScaling
 section mat
@@ -1510,8 +1482,6 @@ end
 section
 open NumberField Module Matrix
 open TwistedTraceFormula.C
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace ParabolicHeightDegree
@@ -1591,8 +1561,6 @@ end
 section
 open NumberField Matrix Module
 open TwistedTraceFormula.C
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace GraysonHeightFlagChain
@@ -1664,8 +1632,6 @@ open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange UnitaryBaseChang
 open UnitaryTraceFormula (A0 StandardMatrixAlgebra e0 eH)
 open LocallySymmetricDeRham (latticeImage ParabolicData)
 open TwistedTraceFormula.C
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace CuspRegionCut
@@ -1826,11 +1792,9 @@ theorem czPar_holds : GeneralLinearCuspStatements.StandardParabolicFlows := by
 end AutomorphicCohomology
 end
 end
-section
 noncomputable section
 namespace AutomorphicCohomology
 theorem cuspN_holds : GeneralLinearCusps :=
   GeneralLinearCuspStatements.cusps_of_height_properties HeightInvariance.czInv_holds HeightLocalMeasurability.heightLocalProperties_holds HeightReduction.czRed_holds czPar_holds czDec_holds
 end AutomorphicCohomology
-end
 end

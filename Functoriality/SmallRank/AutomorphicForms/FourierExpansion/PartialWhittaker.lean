@@ -4,8 +4,6 @@ import Functoriality.SmallRank.AutomorphicForms.ThetaSeries.Main
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
 open scoped ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.Four
 open SymplecticTransfer AdelicSymplecticBasics WhittakerFunctionals CellEstimates.MirabolicSeriesAndConstantTerms
@@ -160,8 +158,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
 open scoped ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.Four
 open SymplecticTransfer AdelicSymplecticBasics WhittakerFunctionals LocalHarmonicAnalysis.Red AdelicThetaCover
@@ -210,8 +206,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology Pointwise
 open scoped ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.Four
 open SymplecticTransfer AdelicSymplecticBasics WhittakerFunctionals LocalHarmonicAnalysis.Red AdelicThetaCover EisensteinContinuation.K LocalHarmonicAnalysis.CuspFormDecay
@@ -239,8 +233,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology Pointwise
 open scoped ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.Four
 open SymplecticTransfer AdelicSymplecticBasics WhittakerFunctionals LocalHarmonicAnalysis.Red AdelicThetaCover EisensteinContinuation.K LocalHarmonicAnalysis.CuspFormDecay
@@ -266,8 +258,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology Pointwise
 open scoped ComplexConjugate ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.Four
 open SymplecticTransfer AdelicSymplecticBasics WhittakerFunctionals LocalHarmonicAnalysis.Red EisensteinContinuation.L SymplecticTransfer.AbstractUnfolding
@@ -459,7 +449,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology Pointwise
 open scoped ENNReal NNReal
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalHarmonicAnalysis.PoissonWeilSplitting
 open SymplecticTransfer AdelicSymplecticBasics LocalHarmonicAnalysis.Red LocalHarmonicAnalysis.Four WhittakerFunctionals SymplecticTransfer.AdelicThetaCover

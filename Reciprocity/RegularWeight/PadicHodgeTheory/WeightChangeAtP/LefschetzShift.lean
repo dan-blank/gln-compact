@@ -17,7 +17,6 @@ open scoped Matrix
 open Module.End
 
 namespace SemistableCompatibility.GradedLefschetzSplitting
-set_option linter.unusedSectionVars false
 variable {K : Type*} [Field K] {n : ℕ}
 variable {V : ℤ → Submodule K (Fin n → K)} {N : Matrix (Fin n) (Fin n) K}
 
@@ -196,7 +195,6 @@ open scoped Matrix
 open Module.End SemistableCompatibility.GradedLefschetzSplitting
 
 namespace SemistableCompatibility.LefschetzRaisingRelations
-set_option linter.unusedSectionVars false
 variable {K : Type*} [Field K] {n : ℕ}
 variable {V : ℤ → Submodule K (Fin n → K)} {N : Matrix (Fin n) (Fin n) K}
 
@@ -352,7 +350,6 @@ open scoped Matrix
 open Module.End SemistableCompatibility.GradedLefschetzSplitting SemistableCompatibility.LefschetzRaisingRelations
 
 namespace SemistableCompatibility.NilpotentSlTwoTriple
-set_option linter.unusedSectionVars false
 variable {K : Type*} [Field K] {n : ℕ}
 variable {V : ℤ → Submodule K (Fin n → K)} {N : Matrix (Fin n) (Fin n) K}
 

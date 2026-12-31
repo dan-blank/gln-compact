@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_exists_unique_monoidHom_multiplicative_eq_of_forall_norm_lt_map_add
 
-set_option autoImplicit false
 
 open Topology
 
@@ -143,10 +141,8 @@ theorem solution
     rw [h1, h2]
 end S_exists_unique_monoidHom_multiplicative_eq_of_forall_norm_lt_map_add
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open Topology
 

@@ -1,6 +1,5 @@
 import ArtinConjecture.SolubleLayers.FittingIdeals.Bundles.Defs
 
-set_option linter.unusedSectionVars false
 
 namespace ArtinSoluble.R.Bundle
 

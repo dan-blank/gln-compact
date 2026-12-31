@@ -8,7 +8,6 @@ noncomputable section
 namespace RankTwoForms.Descent.Twist
 open GaussianFoundations GaussianFoundations.Galois Maass Lin.Sub Hulls
 variable {Ω k : Lin} [Tensor Ω] [Complete Ω] [Tensor k] {S : GenericSurface Ω} {f : SitedFieldEmbedding S.const.lin k} {Y : Presented k S} {R T : Set Site}
-set_option linter.unusedSectionVars false
 
 theorem excess_inf_inf_of_indep {X Z Q : k.Sub Unit} (x : Indep X Q) (z : Indep Z Q) : exc (X ⊓ Q) (Z ⊓ Q) = exc X Z * rk Q := isProduct_inf.excess_tensor_eq x z
 

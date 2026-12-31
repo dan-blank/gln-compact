@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.EveryField.Analysis.Classical.LocallyAlgebraic
 import ArtinConjecture.AllFieldsProofs.RankOne.ContinuationAlongCurve.CharacterFromPoint
 import ArtinConjecture.SolubleLayers.LinearMethod.Multivectors.BalancedPairs.Basic
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical Matrix PowerSeries
 namespace ArtinAllFieldsProofs.RankOneLaplace

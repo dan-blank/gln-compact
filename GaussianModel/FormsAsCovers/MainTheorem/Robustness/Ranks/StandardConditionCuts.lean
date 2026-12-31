@@ -3,7 +3,6 @@ import GaussianModel.FormsAsCovers.ShtukaSquare.NearlyRegularModules.LowPart
 import GaussianModel.FormsAsCovers.PresentedModules.ThickComplexes.Cuts
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace FormsAsCovers.Summit.Robustness.Ranks

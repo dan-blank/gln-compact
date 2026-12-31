@@ -3,7 +3,6 @@ import GaussianModel.RankTwo.Descent.DirectImageModel
 noncomputable section
 namespace RankTwoForms.Descent
 open GaussianFoundations GaussianFoundations.Galois Maass Lin.Sub Filter Topology Equiv
-set_option linter.unusedSectionVars false
 
 section
 variable {L L' : Lin} [Sited L] [Sited L'] {R T U : Set Site} {g h : Perm Site}

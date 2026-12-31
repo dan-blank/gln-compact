@@ -9,7 +9,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.Mono
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.TensorPower
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AbelianCuspForms

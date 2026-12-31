@@ -12,8 +12,6 @@ import Functoriality.SmallRank.LFunctions.QuadraticBaseChangeGL2.GammaIntegrals
 section
 open NumberField Filter Complex Polynomial
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace BaseChangeAndInduction.RamifiedMonomialFactors
@@ -78,15 +76,12 @@ theorem ramifiedPlaceMonomialFactors_holds : RamifiedPlaceMonomialFactors₂ := 
 end BaseChangeAndInduction.RamifiedMonomialFactors
 end
 end
-section
 namespace BaseChangeAndInduction
 theorem ramifiedPlaceMonomialFactors : QuadraticCharacterInduction.RamifiedPlaceMonomialFactors₂ := RamifiedMonomialFactors.ramifiedPlaceMonomialFactors_holds
 end BaseChangeAndInduction
-end
 section
 open NumberField IsDedekindDomain
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicTensorProduct
 open AutomorphicRepresentationsGL WeilDeligneTheory CharactersWithLocalConditions BaseChangeAndInduction
@@ -139,10 +134,8 @@ theorem twist_ramified (P : Places) : QuadraticCharacterInduction.TwRam := by
 end AutomorphicTensorProduct
 end
 end
-section
 namespace BaseChangeAndInduction
 theorem ai2 (cp : CPS2) (T : TateG) (L : GammaComparisonOverExtensions) (gl : Glob) (P : AutomorphicTensorProduct.Places) (WO : WeakLiftFormalProperties) (UW : WeakLiftUnitarity)
     (hS : RankinSelbergTheory.Sha) (hP : RankinSelbergTheory.Part) (hE : RankinSelbergTheory.Ent) (hN : RankinSelbergTheory.LocalFactorsHaveNoPoles₂) (hF : RankinSelbergTheory.GlobalFunctionalEquation₂) : AI2 :=
   QuadraticCharacterInduction.quadraticInduction_of_hypotheses cp P gl T WO UW AutomorphicTensorProduct.archimedean_family_holds (AutomorphicTensorProduct.twist_ramified P) (heckeL hS hP hE hN hF gl T) (omgFin P) (locMatch' L gl P) ramifiedPlaceMonomialFactors
 end BaseChangeAndInduction
-end

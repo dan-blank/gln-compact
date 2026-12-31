@@ -4,8 +4,6 @@ import Functoriality.SmallRank.LFunctions.RankinSelberg.Seminorms
 section
 open NumberField Matrix MeasureTheory Filter Topology
 open scoped ComplexConjugate ENNReal Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.C2
 open SymplecticTransfer WhittakerFunctionals EisensteinContinuation.L SymplecticTransfer.AbstractUnfolding LocalHarmonicAnalysis.StrongMultiplicityOne₂ CellEstimates.MirabolicSeriesAndConstantTerms
@@ -94,8 +92,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.C2
 open AutomorphicRepresentationsGL
@@ -156,8 +152,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.C2
 open AutomorphicRepresentationsGL
@@ -212,8 +206,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.C2
 open AutomorphicRepresentationsGL
@@ -285,8 +277,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.C2
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis.StrongMultiplicityOne₂
@@ -377,7 +367,6 @@ theorem fourierCoefficientMajorant_of_decay (hD : Decay) : FourierCoefficientMaj
 end RankinSelbergTheory.C2
 end
 end
-section
 noncomputable section
 namespace RankinSelbergTheory.C2
 theorem unfoldingFirstStep_of_decay (hD : Decay) : UnfoldingFirstStep := unfoldingFirstStep_of_majorant (fourierCoefficientMajorant_of_decay hD)
@@ -385,12 +374,9 @@ theorem unf_of_decay (hD : Decay) : CuspidalUnfolding := unfolding_of_majorant_o
 theorem ient' (hD : Decay) : GlobalIntegralEntire := globalIntegralEntire_of_majorant (fourierCoefficientMajorant_of_decay hD)
 end RankinSelbergTheory.C2
 end
-end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped ComplexConjugate ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.UnfoldingMajorant
 open AutomorphicRepresentationsGL RankinSelbergTheory.C2
@@ -510,8 +496,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.UnfoldingMajorant
 open AutomorphicRepresentationsGL RankinSelbergTheory.C2
@@ -712,8 +696,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.UnfoldingMajorant
 open AutomorphicRepresentationsGL RankinSelbergTheory.C2
@@ -793,8 +775,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology
 open scoped ComplexConjugate ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.UnfoldingMajorant
 open SymplecticTransfer WhittakerFunctionals EisensteinContinuation.L SymplecticTransfer.AbstractUnfolding LocalHarmonicAnalysis.StrongMultiplicityOne₂ CellEstimates.MirabolicSeriesAndConstantTerms RankinSelbergTheory.C2
@@ -951,8 +931,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology
 open scoped ComplexConjugate ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.UnfoldingMajorant
 open SymplecticTransfer WhittakerFunctionals EisensteinContinuation.L SymplecticTransfer.AbstractUnfolding LocalHarmonicAnalysis.StrongMultiplicityOne₂ CellEstimates.MirabolicSeriesAndConstantTerms RankinSelbergTheory.C2
@@ -1065,8 +1043,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology
 open scoped ComplexConjugate ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.UnfoldingMajorant
 open SymplecticTransfer WhittakerFunctionals EisensteinContinuation.L SymplecticTransfer.AbstractUnfolding LocalHarmonicAnalysis.StrongMultiplicityOne₂ CellEstimates.MirabolicSeriesAndConstantTerms RankinSelbergTheory.C2

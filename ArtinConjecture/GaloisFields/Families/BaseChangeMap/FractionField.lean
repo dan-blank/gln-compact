@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.Families.BaseChangeMap.ClassicalPointInjectivity
 import ArtinConjecture.GaloisFields.Families.BaseChangeMap.Kernel
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 open NumberField IsDedekindDomain Filter Polynomial Topology
 open scoped Classical
 noncomputable section

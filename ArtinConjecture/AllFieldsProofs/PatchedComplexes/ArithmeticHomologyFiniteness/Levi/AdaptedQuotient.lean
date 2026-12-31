@@ -1,10 +1,8 @@
 import ArtinConjecture.AllFieldsProofs.PatchedComplexes.ArithmeticHomologyFiniteness.Levi.ArithmeticProducts
 import ArtinConjecture.AllFieldsProofs.PatchedComplexes.ArithmeticHomologyFiniteness.Levi.AdelicBlocks
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
-set_option linter.unusedSectionVars false
 open Topology
 
 namespace ArtinAllFieldsProofs.NeatLevelResolution.ParabolicLevi

@@ -3,7 +3,6 @@ import ArtinConjecture.SolubleLayers.LinearMethod.Slice.EulerFactors
 noncomputable section
 namespace ArtinSoluble.L.SliceTheory.SliceFunctionalEquation
 open Function KuriharaNumbers
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [Fact p.Prime] {D : Setting p} {X : R.Slice D.toR} {O ι : Type} [CommRing O] [IsLocalRing O] [Fintype ι] [DecidableEq ι]
   {M : Meas X} (hM : M.Laws) {L : Fld D} {t b : Bool} {Q : ι → Marked p}
 include hM

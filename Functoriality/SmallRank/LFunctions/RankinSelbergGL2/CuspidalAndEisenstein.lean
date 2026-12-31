@@ -9,8 +9,6 @@ import Functoriality.SmallRank.LFunctions.RankinSelbergLocal.TestVectors
 section
 open NumberField Matrix MeasureTheory Filter Topology
 open scoped ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.GlobalIntegralRelations
 open SymplecticTransfer AutomorphicRepresentationsGL LocalHarmonicAnalysis.StrongMultiplicityOne₂ RankinSelbergTheory.C4
@@ -138,8 +136,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Finset
 open scoped ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.GlobalIntegralRelations
 open SymplecticTransfer LocalHarmonicAnalysis AutomorphicRepresentationsGL LocalHarmonicAnalysis.StrongMultiplicityOne₂ RankinSelbergTheory.C4 Polynomial
@@ -188,8 +184,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Finset
 open scoped ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.GlobalIntegralRelations
 open SymplecticTransfer LocalHarmonicAnalysis AutomorphicRepresentationsGL LocalHarmonicAnalysis.StrongMultiplicityOne₂ RankinSelbergTheory.C4 Polynomial
@@ -290,8 +284,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter Topology Finset
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.GlobalIntegralRelations
 open SymplecticTransfer LocalHarmonicAnalysis AutomorphicRepresentationsGL LocalHarmonicAnalysis.StrongMultiplicityOne₂ RankinSelbergTheory.C4 Polynomial
@@ -326,8 +318,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology Finset
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.GlobalIntegralRelations
 open SymplecticTransfer LocalHarmonicAnalysis AutomorphicRepresentationsGL Polynomial RankinSelbergTheory.C4
@@ -360,8 +350,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology Finset
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.GlobalIntegralRelations
 open SymplecticTransfer LocalHarmonicAnalysis AutomorphicRepresentationsGL LocalHarmonicAnalysis.StrongMultiplicityOne₂ RankinSelbergTheory.C4 Polynomial
@@ -446,8 +434,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology Finset
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.GlobalIntegralRelations
 open SymplecticTransfer LocalHarmonicAnalysis AutomorphicRepresentationsGL Polynomial RankinSelbergTheory.C4

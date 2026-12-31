@@ -1,7 +1,6 @@
 import Results.Clauses.AutomorphicForms.Transfer.Statement
 import Results.Clauses.LFunctions.LanglandsLifts.BrauerNesbittUnitary
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open Matrix

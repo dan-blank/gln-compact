@@ -14,7 +14,6 @@ import Results.Clauses.LFunctions.Poles.Main
 import Results.Clauses.AutomorphicForms.Newforms.Main
 import Results.Clauses.LFunctions.Varieties.Main
 
-set_option autoImplicit false
 
 namespace MainClauses.ArithmeticGeometry.Joint
 

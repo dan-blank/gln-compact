@@ -5,7 +5,6 @@ import ArtinConjecture.AllFields.EveryField.Operators.TameConstantTerm.CocycleIn
 import ArtinConjecture.SolubleLayers.LinearMethod.ZetaOperator.ThetaComparison.Global
 import ArtinConjecture.SolubleLayers.Complements.LinearMethod.ZetaOperator.Existence
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped Classical
 open Matrix Filter Topology Function
 namespace ArtinAllFields.EF.Op.EulerCycleRatio.GaussianSeries₂

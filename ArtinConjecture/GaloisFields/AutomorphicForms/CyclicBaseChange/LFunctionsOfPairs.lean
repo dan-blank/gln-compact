@@ -5,7 +5,6 @@ import Functoriality.SmallRank.LFunctions.EulerProducts.FinitePart
 import Functoriality.SmallRank.Analysis.IntegralTransforms.GammaVerticalStrips
 set_option autoImplicit false
 set_option maxHeartbeats 800000
-set_option linter.all false
 open NumberField IsDedekindDomain Filter
 open scoped Classical Topology
 noncomputable section
@@ -14,7 +13,6 @@ open ArtinGalois.Data CharactersWithLocalConditions AutomorphyLiftingStatement
 open ArtinGaloisProofs.l1b (E eul_eq)
 open ArtinGaloisProofs.b1_b91 (dg)
 
-section alg
 
 theorem prod_root {f : ℕ} (hf : 0 < f) {ζ : ℂ} (hζ : IsPrimitiveRoot ζ f) (y : ℂ) :
     ∏ i ∈ Finset.range f, (1 - ζ ^ i * y) = 1 - y ^ f := by
@@ -71,7 +69,6 @@ theorem E_chars {l : ℕ} (he : l.Prime) {c x : ℂ} (hx : x ^ l = 1) (X : ℂ)
     rw [pow_one, show 1 - X ^ l = 1 - (c * X) ^ l by rw [mul_pow, hc, one_mul], ← prod_root he.pos hp.inv]
     exact Finset.prod_congr rfl fun k _ => by rw [inv_pow]; ring
 
-end alg
 
 section sys
 variable {F : Type} [Field F] [NumberField F]

@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Siegel.Galois.TateModule
 import AnabelianGeometry.TeichmullerForms.Siegel.Galois.Moduli
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Siegel.Galois

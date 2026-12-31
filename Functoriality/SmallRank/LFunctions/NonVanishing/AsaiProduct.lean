@@ -7,7 +7,6 @@ import Functoriality.SmallRank.LFunctions.UnitaryZetaIntegrals.AdditiveCharacter
 import Functoriality.SmallRank.LFunctions.ArchimedeanRankinSelberg.ThreeCircles
 open NumberField IsDedekindDomain Filter Topology
 open scoped Classical
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace CyclicBaseChange.IrreducibleSupportProducts

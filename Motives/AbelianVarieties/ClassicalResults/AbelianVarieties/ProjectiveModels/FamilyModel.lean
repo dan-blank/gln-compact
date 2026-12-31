@@ -1,7 +1,6 @@
 import Motives.AbelianVarieties.ClassicalResults.AbelianVarieties.ProjectiveModels.Defs
 import Results.Clauses.AbelianVarieties.GroupSchemes.BaseChange
 
-set_option autoImplicit false
 
 noncomputable section
 namespace AbelianMotives.ClassicalResults₂.Cv

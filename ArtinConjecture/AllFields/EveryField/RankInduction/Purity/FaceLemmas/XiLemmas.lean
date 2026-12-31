@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.Monodromy.InitialPointLemmas
 import ArtinConjecture.SolubleLayers.SelmerGroups.Representations.SelmerIdeal
 import ArtinConjecture.SolubleLayers.CharacterMainConjecture.SelmerDeterminant
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.EF.RankInduction₂.Purity₃.FaceLemmas
 open ArtinSoluble ArtinSoluble.CA Gal EisensteinContinuation₃.SelmerMatrixPencil Iwasawa IsLocalRing
 open Fld.Lev (isFn_one isFn_dε isFn_of_mem)

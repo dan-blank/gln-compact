@@ -4,7 +4,6 @@ import ArtinConjecture.AllFields.CharacterSpaces.Lowering
 import ArtinConjecture.AllFields.PatchedComplexes.Points.SpecialPointDefs
 noncomputable section
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 namespace ArtinAllFieldsProofs.SheetModuleAgreement
 open ArtinAllFields ArtinSoluble ArtinSoluble.CA Iwasawa IsLocalRing Fld.Lev
 variable {p : ℕ} [Fact p.Prime] {E : ImagQuad p} {F : Fld E} {S : F.Lev} {O : Type} [CommRing O] [IsCoef p O]

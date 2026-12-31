@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.Statements.Selmer.CountingLemmas
 import ArtinConjecture.GaloisFields.GaloisRepresentations.LiftingInduction.LevelField
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open scoped Matrix Classical
 noncomputable section
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing ArtinGalois.Loc ArtinGalois.Lift ArtinGalois.Newton

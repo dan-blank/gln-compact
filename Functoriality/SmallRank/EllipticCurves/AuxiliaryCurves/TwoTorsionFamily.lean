@@ -1243,14 +1243,12 @@ theorem core (hS : T.SplitPrimesBoundedPPart) (hR : ModularityOverCMFields.M.Fro
 end ModularityOverCMFields.QuadraticCMExtensionChoice
 end
 end
-section
 noncomputable section
 namespace ModularityOverCMFields.U
 
 theorem auxiliaryField_exists : UnramifiedSplitFieldExists := ModularityOverCMFields.QuadraticCMExtensionChoice.core EllipticTateModule.L.sel ModularityOverCMFields.M.frobenius_eigenvalue_roots (WeilDeligneTheory.solvableExtPrescribedCompletions_of_cft_of_cheb ClassFieldsTheory.classFieldTheory_of_reciprocity ClassFieldsTheory.chebotarev_holds₂)
 
 end ModularityOverCMFields.U
-end
 end
 section
 open scoped Matrix Pointwise Classical
@@ -1605,7 +1603,6 @@ open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField Polyno
 open AutomorphicRepresentationsGL (Cusp Hecke)
 open AutomorphicTensorProduct (cf satI und fd)
 open TotallyRealModularity (pl hs sI)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields
 theorem U.baseChange_cuspidal_of_degreeOne_match (I : AutomorphicTensorProduct.In) (hB : TotallyRealFunctoriality.WeakBaseChangeRealOrCM) (hX : TotallyRealFunctoriality.X2) (hCC : TotallyRealModularity.CentralCharacterFromSatake) (h0 : WeightZeroOrTowerImplication) (hW : WtC) (hE : SphericalBaseChangeExactCM)
@@ -1800,7 +1797,6 @@ theorem cgKOf : CgKOf := by
 end ModularityOverCMFields.U
 end
 end
-section
 namespace ModularityOverCMFields.U
 open CyclicBaseChange.T (op)
 theorem curveC : CurveC := curveCOf (locCOf (manyCOf (DworkFamily.F.hi1 (DworkFamily.F.hilbert_irreducibility_galois_of_root DworkFamily.F.hilbert_irreducibility_root_form)))) (glob3Of redJ) tGen TotallyRealModularity.shapeF
@@ -1820,8 +1816,6 @@ theorem potentialModularityGaloisDisjoint_of_cm (b : Prop) (h : PotentialModular
 theorem tru : TrU := trU TotallyRealModularity.FontaineLaffaille.ordBox TotallyRealModularity.mdlEx TotallyRealModularity.lat RamanujanSelberg.tr RamanujanSelberg.up
 theorem resU : ResOfU := resOfU imIrr
 end ModularityOverCMFields.U
-end
-section
 namespace ModularityOverCMFields.U
 open CyclicBaseChange.T (op)
 theorem fontaineMazurCrystalline_of_liftingSteps (b : Prop) (h : ModularityLiftingOnePlaceBound) (g : LGp) (s : SplitLiftingStep b) (u : UnramifiedLiftingStep₂ b) (w : CgAllD) : FontaineMazurCrystalline₂ b :=
@@ -1832,8 +1826,6 @@ theorem fontaineMazurCrystalline_of_lifting (h : ModularityLiftingOnePlaceBound)
 theorem fontaineMazurCM_of_lifting (h : ModularityLiftingOnePlaceBound) (g : LGp) (s : Lift) (u : Lift0U) (w : CgAllD) : FontaineMazurWithoutRamanujan := tru.2.1 (fontaineMazurCrystalline_of_lifting h g s u w)
 theorem modLift0 (s : Lift) : ModularityLiftingWithoutRamanujan := tru.2.2 (modularityLiftingOverBase_of_splitLiftingStep False (liftOf.2.1 s))
 end ModularityOverCMFields.U
-end
-section
 namespace ModularityOverCMFields.U
 open CyclicBaseChange.T (op)
 theorem fontaineMazur_of_lifting (h : ModularityLiftingOnePlaceBound) (g : LGp) (s : Lift) (u : Lift0U) (w : CgAllD) : WithoutGenericity.FontaineMazurCrystallineCMSplit ∧ CrystallineAutomorphyCMField.Main ∧ OrdinaryModularityCMField.Main :=
@@ -1851,4 +1843,3 @@ theorem fontaineMazurUnram_of_lifting (b : Prop) (h : ModularityLiftingOnePlaceB
 theorem fontaineMazurGL2CMUnramified_of_lifting (h : ModularityLiftingOnePlaceBound) (g : LGp) (u : Lift0U) (w : CgAllD) (x : FontaineLaffailleInertialCharsUnram) : WithoutGenericity.FontaineMazurGL2CMUnramified :=
   (trV RamanujanSelberg.up).1 (fontaineMazurUnram_of_lifting False h g (liftOf.2.2.2 u) w x)
 end ModularityOverCMFields.U
-end

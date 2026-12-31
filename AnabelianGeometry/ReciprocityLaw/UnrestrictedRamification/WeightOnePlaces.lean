@@ -1,7 +1,6 @@
 import AnabelianGeometry.ReciprocityLaw.UnrestrictedRamification.WeightOneForm
 import AnabelianGeometry.ReciprocityLaw.HodgeTateWeights.CurvePlaceCompletion
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Strong.WeightOne

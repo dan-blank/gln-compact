@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.Operators.BoundaryMeasure.FormalSumRules
 import ArtinConjecture.AllFields.EveryField.Operators.Measure
 import ArtinConjecture.AllFields.EveryField.Operators.LocalMeasure.WittCoefficients
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 open Filter Topology Function IsLocalRing Matrix

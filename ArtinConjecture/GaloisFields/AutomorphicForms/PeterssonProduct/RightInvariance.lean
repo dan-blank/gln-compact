@@ -1,7 +1,5 @@
 import ArtinConjecture.GaloisFields.AutomorphicForms.PeterssonProduct.FiniteVolumeStatement
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open NumberField MeasureTheory
 open scoped Classical ComplexConjugate Pointwise
 noncomputable section

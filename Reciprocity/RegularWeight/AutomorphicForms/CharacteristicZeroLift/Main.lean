@@ -20,8 +20,6 @@ open AutomorphyLiftingStatement (Ol Ql)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂)
 open ArithmeticGroupCohomology (IsLev Level)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace SphericalScalarAction
@@ -52,8 +50,6 @@ end
 end
 section
 open IwahoriModel (Rank)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 variable [Rank]
@@ -67,14 +63,10 @@ theorem small_holds : CharZeroLiftStatements.Small :=
 end AutomorphicCohomology
 end
 end
-section
 namespace AutomorphicCohomology
 theorem liftGOf_holds [IwahoriModel.Rank] : LiftGOf :=
   CharZeroLiftStatements.asm AbstractCohomologyComparison.bridgeOf unitaryBridgeImplication_holds HeckeSupportLevel.shrunkLevelAction_holds sphSc_holds small_holds FunctionComparison.final
 end AutomorphicCohomology
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicCohomology
 namespace TypeVectorSphericalPoint
@@ -84,13 +76,10 @@ theorem galoisPointOfCuspForm_holds : LiftingSubstatements.GaloisPointOfCuspForm
 end TypeVectorSphericalPoint
 end AutomorphicCohomology
 end
-end
-section
 noncomputable section
 namespace AutomorphicCohomology
 variable [IwahoriModel.Rank]
 theorem liftCOf_holds : LiftCOf :=
   ComplexLiftAssembly.liftCOf_of GenericElementExistence₂.ldGen PadicCoefficientRing.coefficientsContinuousFreeFinite_holds characterDecompositionWeightZero_holds TypeVectorSphericalPoint.ldIso_holds TypeVectorSphericalPoint.galoisPointOfCuspForm_holds
 end AutomorphicCohomology
-end
 end

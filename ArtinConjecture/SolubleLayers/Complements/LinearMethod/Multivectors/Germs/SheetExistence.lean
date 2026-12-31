@@ -26,8 +26,6 @@ variable {J : ArtinGalois.Fam.Base} {D : ArtinGalois.Fam.Datum J} {c : ArtinGalo
   {B : Base J.p} {L : LimitField J.p} [B.Over L.toSubgroup] {R A : Type} [NormedCommRing R] [Nontrivial R] [NormedCommRing A] [Algebra R A]
   [NormedAlgebra (Ultra ℂ_[J.p]) A] {g : 𝓕.TT →+* R}
 
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem Chart.exists_sheet (U : Chart 𝓕) (hF : Main.FamilyTheorems) (ho : 𝓕.χ0.IsOrigin) (fits : B.toZ.Fits) (hL : ∀ g, g ∈ L ↔ toAbsoluteGalois J.p g ∈ D.K.fixingSubgroup)
     {Y : Z.Family B.toZ L 𝓕.HeckeRingScalarExtension} (hY : Y.IsClassicalPointFamily 𝓕) (hg : IsGerm 𝓕 g) (κ : 𝓕.HeckeRingScalarExtension →+* A) (comp : ∀ t, κ (𝓕.toW t) = algebraMap R A (g t))
     {i : (Tr.coef c).WW ≃+* c.WW} (hi : ∀ w, (i w).1 = w.1) (lin : ∀ w, κ (𝓕.sW (algebraMap _ _ (i w))) = algebraMap _ A w.1)

@@ -330,7 +330,6 @@ end
 section
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing
 open scoped Matrix Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalGlobalTorsion.T.UnramifiedUntwistWeights
 variable {l : ℕ} [Fact l.Prime]

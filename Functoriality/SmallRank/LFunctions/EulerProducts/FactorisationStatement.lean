@@ -2,8 +2,6 @@ import Functoriality.SmallRank.LFunctions.RankinSelberg.DecayStatements
 import Functoriality.SmallRank.LFunctions.RankinSelberg.Defs
 open NumberField MeasureTheory Set Filter
 open scoped ENNReal NNReal Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.IntegralFactorisation
 open AutomorphicRepresentationsGL AutomorphicRepresentationsGL.Loc SymplecticTransfer AdelicSymplecticBasics

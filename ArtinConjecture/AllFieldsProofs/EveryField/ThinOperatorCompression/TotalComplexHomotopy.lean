@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.TotalComplex
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.ThinOperatorCompressionProduct.ThinHeckeCommutation
 open CategoryTheory ArtinAllFields.EF ArtinAllFields.EF.Sh

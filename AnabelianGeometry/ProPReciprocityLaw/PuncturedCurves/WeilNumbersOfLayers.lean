@@ -3,7 +3,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Eigenforms.Statement
 import AnabelianGeometry.ProPReciprocityLaw.PuncturedCurves.CurvesOfGivenType
 import AnabelianGeometry.CoveringTowers.Forms.Layers.Quotient
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Punctured
 open Filter Topology Function AnabelianReciprocityLaw Tower.Forms.Layers

@@ -4,7 +4,6 @@ import Functoriality.SmallRank.LFunctions.Unfolding.FourierExpansion
 import Functoriality.SmallRank.AutomorphicForms.GlobalIntertwiningOperator.WhittakerContinuity
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
 open scoped Pointwise
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EisensteinContinuation.L
 open SymplecticTransfer AdelicSymplecticBasics AdelicThetaCover

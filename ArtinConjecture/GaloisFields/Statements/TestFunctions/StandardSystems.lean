@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.Statements.Slices.SliceMeasureTransport
 import ArtinConjecture.GaloisFields.PadicGroups.CompactInduction.TestFunctionSize
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField MeasureTheory
 open scoped Classical
 noncomputable section

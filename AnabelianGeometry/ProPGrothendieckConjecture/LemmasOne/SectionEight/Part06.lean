@@ -31,7 +31,6 @@ theorem up_key {l : ℕ} [Fact l.Prime] {A Z ι : Type} [AddCommGroup A] [Module
   rw [Finset.sum_eq_zero fun s _ => by rw [hs s, map_zero]] at h5
   exact eq_zero_of_zsmul_eq_zero_padic_module (l := l) (N := (N : ℤ)) (by exact_mod_cast N0.ne') (by rw [natCast_zsmul]; exact h5)
 
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in

@@ -2,7 +2,6 @@ import Results.AllFields.RestrictedTensorProducts.IrreducibleModuleMaps
 import Functoriality.Statements.Statements.AutomorphicRepresentations.ParameterExistence
 import Functoriality.Statements.AutomorphicForms.Parameters.Uniqueness
 
-set_option autoImplicit false
 
 open NumberField Filter Matrix Module
 open scoped TensorProduct Classical

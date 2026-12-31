@@ -1,7 +1,5 @@
 import GaussianModel.ArthurParameters.Spectrum.Induction.HeckeNormCriterion
 
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SectionsAndComplements.Close.SplitReductiveGroups
 open MeasureTheory Filter Topology Set ArthurParameters.Spectrum.Induce

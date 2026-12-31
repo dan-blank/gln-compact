@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.BaseChange.Main.Defs
 import ArtinConjecture.AllFields.Monodromy.InitialPointLemmas
 import ArtinConjecture.SolubleLayers.Algebra.IwasawaAlgebra.Subgroup
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.SphereSpectrum.LeadingCoefficient₂
 open ArtinSoluble Fld BaseChange₃
 variable {p : ℕ} [hp : Fact p.Prime] {E : ImagQuad p} {B C : Type} [CommGroup B] [TopologicalSpace B] [IsFiniteZpModule p B]

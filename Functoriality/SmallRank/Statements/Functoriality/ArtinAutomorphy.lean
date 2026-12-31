@@ -19,14 +19,12 @@ import Functoriality.SmallRank.AutomorphicForms.SymmetricPowerDeduction.Paramete
 import Functoriality.SmallRank.GaloisRepresentations.WeilDeligne.Statement
 import Functoriality.SmallRank.GaloisRepresentations.ArtinRepresentations.LocalParameters
 import Functoriality.SmallRank.GaloisRepresentations.ArtinRepresentations.QuadraticTwist
-section
 namespace AutomorphicRepresentationsGL
 open SymmetricPowerDeduction
 def C5 [Fact CharCusp] : Prop := ∀ (F : TotallyRealSubfield) (N : ℕ) (ρ : GG F →* WeilDeligneTheory.Mat N ℂ), Continuous ρ → WeilDeligneTheory.Irred ρ →
   (∀ (v : TotallyRealFieldInfinitePlace F) (c : GG F), WeilDeligneTheory.IsConjAt F.K v c → ∃ a : ℂ, ρ c = a • 1) →
   ∃ π : UC F.K, π.1.1 = N ∧ UC.par π = WeilDeligneTheory.artinLocalParameters F (WeilDeligneTheory.ch ρ)
 end AutomorphicRepresentationsGL
-end
 section
 open NumberField IsDedekindDomain Filter
 open scoped Classical Pointwise

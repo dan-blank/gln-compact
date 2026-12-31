@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.ReciprocityAtEveryPrime.BigMonodromy
 import AnabelianGeometry.ProPReciprocityLaw.ReciprocityAtEveryPrime.BigMonodromy.BigImageStatements
 import AnabelianGeometry.ProPReciprocityLaw.ReciprocityAtEveryPrime.Weights.FrameOfWeilLayers
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Dyadic.Big
 open AnabelianReciprocityLaw

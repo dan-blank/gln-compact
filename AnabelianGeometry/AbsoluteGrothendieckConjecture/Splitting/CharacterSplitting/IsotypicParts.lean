@@ -13,7 +13,6 @@ variable {F : Type} [Group F] [TopologicalSpace F] [IsTopologicalGroup F] [Compa
   [TotallyDisconnectedSpace F] {W N : Subgroup F} {g h : ℕ} {s : ProPSurfaceGroupDuality.Gen g 0 → W} {ab : F → Fin h → ℤ_[p]}
   {ψ : W →* (padicIntMvPowerSeries p h)ˣ} {M : Subgroup F} {k : ℕ} {Ξ : Set (Fin h → ℂ_[p])}
 open AbsoluteGrothendieck.WeightTowerSplitting.ChainComplexLemmas AbsoluteGrothendieck.ProcyclicUniformWeights.UniformWeights₂
-set_option linter.unusedSectionVars false
 
 theorem sh_span_dot {L K : Type} [CommRing L] [Field K] {m : ℕ} (E : L →+* K) (f : L → K) (hE : ∀ t, E t = f t)
     (S : Set (Fin m → L)) (x : Fin m → K) (h0 : ∀ c ∈ S, x ⬝ᵥ (fun r => f (c r)) = 0) :

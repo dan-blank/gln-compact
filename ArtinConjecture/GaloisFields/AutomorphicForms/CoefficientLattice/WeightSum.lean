@@ -2,9 +2,6 @@ import ArtinConjecture.GaloisFields.AutomorphicForms.CoefficientLattice.Embeddin
 import Functoriality.SmallRank.PadicGroups.TemperedGL2.LocalField
 import Functoriality.SmallRank.GaloisRepresentations.AutomorphyLifting.DoubleCosetCount
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
-set_option linter.unusedVariables false
 
 open NumberField IsDedekindDomain AutomorphyLiftingStatement
 noncomputable section

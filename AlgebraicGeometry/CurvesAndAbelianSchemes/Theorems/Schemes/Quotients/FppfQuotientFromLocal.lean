@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_exists_fppf_quotient_of_forall_exists_quotient_restrict
 
-set_option autoImplicit false
 
 p2m_open "CategoryTheory CategoryTheory.Limits AlgebraicGeometry FermatProofs.S_AlgebraicGeometry_Scheme_exists_fppf_quotient_of_forall_exists_quotient_restrict.AlgebraicGeometry TopologicalSpace"
 
@@ -876,10 +874,8 @@ theorem solution
   exact ⟨Y, p, w, hfl, hlfp, hqc, hsurj, hpb, hcol⟩
 end S_AlgebraicGeometry_Scheme_exists_fppf_quotient_of_forall_exists_quotient_restrict
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 

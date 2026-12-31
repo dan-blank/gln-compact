@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_Module_Invertible_of_projective_of_forall_finrank_eq_one
 
-set_option autoImplicit false
 
 universe u v
 
@@ -129,7 +127,6 @@ theorem solution
   ⟨Module.Invertible.RankOneAux.injective_contractLeft h, Module.Invertible.RankOneAux.surjective_contractLeft h⟩
 end S_Module_Invertible_of_projective_of_forall_finrank_eq_one
 end FermatProofs
-end
 section
 
 universe u v

@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.CharacterSpaces.Lowering
 import ForMathlib.Compatibility.MemLp
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.TowerStepSmoothness
 open ArtinSoluble CA Iwasawa IsLocalRing Function ArtinAllFields ArtinAllFields.Common Fld.Lev

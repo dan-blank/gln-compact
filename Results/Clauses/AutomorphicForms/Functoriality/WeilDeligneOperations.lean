@@ -2,7 +2,6 @@ import Results.Clauses.AutomorphicForms.Functoriality.Steps
 import Reciprocity.RegularWeight.PadicGroups.LocalLanglands.InductionAndRestriction
 import Reciprocity.AllWeights.GaloisRepresentations.FrobeniusSemisimplicity.SemisimpleMatrices
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open Matrix Kronecker

@@ -4,7 +4,6 @@ import ArtinConjecture.AllFields.EveryField.RankInduction.Representability
 import ArtinConjecture.AllFields.EveryField.RankInduction.SmoothMaps
 import ArtinConjecture.AllFields.EveryField.FieldsWeightsLevelsLemmas
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.DecompositionCharacterLifts
 open ArtinSoluble ArtinSoluble.CA IsLocalRing Filter Function ArtinAllFields ArtinAllFields.Gal ArtinAllFields.EF ArtinAllFields.EF.RankInduction₂

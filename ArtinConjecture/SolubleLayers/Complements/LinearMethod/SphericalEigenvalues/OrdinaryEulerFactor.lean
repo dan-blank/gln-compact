@@ -7,7 +7,6 @@ namespace ArtinSoluble.L.PatchedFamilies
 open Filter Topology Polynomial Main.LayerFamilies
 variable {J : ArtinGalois.Fam.Base} {Δ : Main.Data J} {c : ArtinGalois.Fam.Coef J} {G : Main.Ground Δ c} {B : Base J.p} {v : QPlace}
 
-set_option synthInstance.maxHeartbeats 200000
 namespace OrdinaryEulerFactors
 
 open ArtinGalois.Fam in

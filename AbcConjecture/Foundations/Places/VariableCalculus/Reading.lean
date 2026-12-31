@@ -54,7 +54,6 @@ theorem exists_Ioc (hf : Stair f) (t : ℝ) : ∃ ε > 0, ∀ s ∈ Set.Ioc (t -
 
 end Stair
 
-set_option linter.unusedSectionVars false
 set_option warn.classDefReducibility false
 variable {N : Type} [Alphabet N] [DecidableEq N] {I I' : Finset N} {x x' : LeveledPartitionParty N} {Y Y' : ℝ → Var N}
 

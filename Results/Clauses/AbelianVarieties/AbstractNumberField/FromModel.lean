@@ -4,7 +4,6 @@ import Results.Clauses.NumberFields.HasseWeilTransport.Assembly
 import Results.Clauses.AbelianVarieties.Modularity.CuspForms
 import Results.Clauses.AbelianVarieties.Modularity.GaloisForm
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter

@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Prym.Periods
 import AnabelianGeometry.TeichmullerForms.Prym.AlternatingForms
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Prym

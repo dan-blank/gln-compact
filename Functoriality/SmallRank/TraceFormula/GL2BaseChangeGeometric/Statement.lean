@@ -4,7 +4,6 @@ import Functoriality.SmallRank.MeasureTheory.QuotientMeasures.FundamentalDomains
 section
 open NumberField Matrix MeasureTheory Filter Topology
 open scoped Classical ComplexConjugate ContDiff ENNReal
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.E
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk WBC
@@ -34,9 +33,6 @@ end
 section
 open Matrix
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace CyclicBaseChange.E.GeometricSideTranspose
 open SymplecticTransfer (UniT supA)
@@ -59,8 +55,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology
 open scoped Classical ComplexConjugate ContDiff ENNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.E.GeometricSideSumBound
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk WBC

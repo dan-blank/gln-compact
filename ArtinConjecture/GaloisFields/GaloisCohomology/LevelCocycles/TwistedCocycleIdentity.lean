@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.GaloisRepresentations.Rigidity.CrystallineConjugation
 import ArtinConjecture.GaloisFields.GaloisRepresentations.JetDeformations.IntegralModel
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 set_option synthInstance.maxHeartbeats 200000
 open scoped Matrix
 open IsLocalRing LocalLiftingRing CharactersWithLocalConditions AutomorphyLiftingStatement ArtinGalois.Lift

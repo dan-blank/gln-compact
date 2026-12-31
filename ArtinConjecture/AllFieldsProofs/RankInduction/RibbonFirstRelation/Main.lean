@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.RankInduction.RibbonFirstRelation.Jets
 import ArtinConjecture.AllFieldsProofs.RankInduction.RibbonFirstRelation.Twist
 import ArtinConjecture.AllFields.GaloisPoints.LargeLevels
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 namespace ArtinAllFieldsProofs.RibbonJetWeight
 open ArtinAllFields.EF ArtinAllFields.EF.RankInduction₂ ArtinAllFields.Gal ArtinSoluble IsLocalRing Filter Ideal.Quotient

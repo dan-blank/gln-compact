@@ -285,7 +285,6 @@ section
 open scoped Matrix Classical
 open PadicHodge
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace PeriodModule
 namespace MatrixUnitVectors
@@ -362,7 +361,6 @@ section
 open scoped Matrix Classical
 open PadicHodge
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace PeriodModule
 namespace DeterminantDeRhamWeights
@@ -471,7 +469,6 @@ section
 open scoped Matrix Classical
 open PadicHodge
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace PeriodModule
 namespace DeterminantGroupRingRelation
@@ -523,7 +520,6 @@ section
 open scoped Matrix Classical
 open PadicHodge
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace PeriodModule
 namespace DeterminantRelationCoefficients
@@ -614,7 +610,6 @@ section
 open scoped Matrix Classical
 open PadicHodge Polynomial
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace PeriodModule
 namespace DeterminantWeightBound
@@ -667,7 +662,6 @@ section
 open scoped Matrix Classical
 open PadicHodge
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace PeriodModule
 namespace GroupRingRelationBound
@@ -732,7 +726,6 @@ section
 open scoped Matrix Classical
 open PadicHodge
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace PeriodModule
 namespace WeightCountPermutation
@@ -1011,7 +1004,6 @@ section
 
 open scoped NumberField Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory WeilDeligneTheory.F ClassFieldsTheory ClassFieldsTheory.LT PadicHodge Filter Topology
-set_option linter.unusedSectionVars false
 
 namespace PeriodModule
 namespace CrystallineCharacterOverBase
@@ -1061,7 +1053,6 @@ section
 
 open scoped NumberField Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory WeilDeligneTheory.F ClassFieldsTheory ClassFieldsTheory.LT PadicHodge Filter Topology
-set_option linter.unusedSectionVars false
 
 namespace PeriodModule
 namespace SingleWeightCrystallineCharacter
@@ -1369,7 +1360,6 @@ section
 
 open scoped NumberField Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory WeilDeligneTheory.F ClassFieldsTheory ClassFieldsTheory.LT ClassFieldsTheory.LA PadicHodge Filter Topology
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace PeriodModule

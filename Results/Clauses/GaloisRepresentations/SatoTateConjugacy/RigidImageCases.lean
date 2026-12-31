@@ -4,7 +4,6 @@ import Results.Clauses.GaloisRepresentations.SatoTateGroups.ParameterExistence
 import Results.Clauses.AutomorphicForms.JointSatoTate.Chebotarev
 import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.SatoTateUniqueness.ImageComparison
 
-set_option autoImplicit false
 
 noncomputable section
 

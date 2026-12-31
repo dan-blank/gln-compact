@@ -12,7 +12,6 @@ open PolarisedDeformation hiding IsAttachedIntegerExponent hp hf Rg Known Out Re
 open AutomorphyLifting.E (IsAttachedHalfExponent hf)
 open AutomorphicRepresentationsGL (Cusp)
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace SemistableCompatibility

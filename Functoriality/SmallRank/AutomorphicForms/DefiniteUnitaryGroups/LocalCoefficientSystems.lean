@@ -8,7 +8,6 @@ open IsDedekindDomain NumberField AutomorphyLiftingStatement CharactersWithLocal
 open AutomorphicComparison (Rp)
 open WeilDeligneTheory (Mat Pt)
 
-set_option linter.unusedSectionVars false
 namespace DefiniteUnitaryGroup
 
 theorem ex_half {X : Type} (c : X → X) (hc : ∀ x, c (c x) = x) (S U : Set X) (hS : ∀ x ∈ S, c x ≠ x ∧ c x ∈ S)
@@ -55,7 +54,6 @@ open CellEstimates.HeckeCongruences (forms StabTriv)
 open AutomorphicComparison (Rp)
 open WeilDeligneTheory (Mat Pt)
 
-set_option linter.unusedSectionVars false
 namespace DefiniteUnitaryGroup
 
 variable {k : Fld} [NumberField k] [IsCMField k]

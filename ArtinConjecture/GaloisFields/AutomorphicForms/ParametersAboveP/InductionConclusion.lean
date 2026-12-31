@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.AutomorphicForms.ParametersAboveP.GlobalInduction
 import ArtinConjecture.GaloisFields.LocalFields.Completions.LocalDegree
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 open NumberField IsDedekindDomain Filter Polynomial Topology Matrix
 open scoped Classical Pointwise
 noncomputable section

@@ -1,7 +1,5 @@
 import ArtinConjecture.GaloisFields.HarmonicAnalysis.KernelVectors.HermitianBlocks
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 open MeasureTheory Complex Matrix
 open scoped Classical ComplexConjugate ComplexOrder
 noncomputable section

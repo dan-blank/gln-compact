@@ -1,7 +1,6 @@
 import Results.AllFields.MackeyObstruction.Steps
 import Results.AllFields.MackeyObstruction.CliffordCounting
 
-set_option autoImplicit false
 
 open NumberField Multiset
 open scoped Classical

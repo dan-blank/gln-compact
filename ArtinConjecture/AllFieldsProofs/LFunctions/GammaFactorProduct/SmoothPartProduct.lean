@@ -3,7 +3,6 @@ import ArtinConjecture.AllFieldsProofs.Adeles.IdeleCharacters.LocalIdeles
 import ArtinConjecture.AllFieldsProofs.Adeles.IdeleCharacters.AlgebraicValues
 import ArtinConjecture.AllFieldsProofs.LFunctions.GammaFactorProduct.SmoothPartNorm
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open NumberField IsDedekindDomain
 open scoped Classical

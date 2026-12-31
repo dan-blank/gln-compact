@@ -6,8 +6,6 @@ import Functoriality.SmallRank.LFunctions.RankinSelbergLocal.LocalFunctionalEqua
 section
 open MeasureTheory Filter Topology
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.E.FreeActionSection
 structure Act (G Y : Type) [Group G] [TopologicalSpace G] [TopologicalSpace Y] where
@@ -89,8 +87,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.E
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk WBC
@@ -109,9 +105,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace CyclicBaseChange.E
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk WBC
@@ -129,8 +122,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.E.DescentPointSupport
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk WBC

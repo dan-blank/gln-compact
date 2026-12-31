@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.Analysis.Slope.FiniteSlope
 import ArtinConjecture.AllFields.EveryField.Analysis.Slope.GeometricSeries
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped Classical TensorProduct
 namespace ArtinAllFields.EF.An.SmallSlope
 open CategoryTheory _root_.ArtinAllFields.Cx Sh Places Function

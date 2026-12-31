@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.RankInduction.PseudocharacterLifting.PartialFrobeniusSum
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 namespace ArtinAllFieldsProofs.NyssenRouquierDualNumbers
 open ArtinAllFields.EF.RankInduction₂ Matrix

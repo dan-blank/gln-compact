@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.Adeles.IntegralFactorisation.UnipotentCompon
 import ForMathlib.Compatibility.MemLp
 import ArtinConjecture.GaloisFields.Statements.Orbits.IdentityOrbitFactorization
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField IsDedekindDomain Filter Topology Complex MeasureTheory Matrix
 open NumberField.InfinitePlace.Completion
 open scoped Classical

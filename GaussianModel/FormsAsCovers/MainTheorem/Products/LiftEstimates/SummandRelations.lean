@@ -2,7 +2,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.Products.LiftEstimates.SecondRoun
 import GaussianModel.FormsAsCovers.MainTheorem.Products.Slices.Rounding.RegularRounding
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 

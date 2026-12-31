@@ -10,8 +10,6 @@ import Functoriality.SmallRank.GaloisRepresentations.Patching.Statement
 section
 open NumberField IsDedekindDomain Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace UnitaryTraceFormula
@@ -154,8 +152,6 @@ end
 section
 open NumberField IsDedekindDomain Filter Polynomial
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace UnitaryTraceFormula
@@ -265,8 +261,6 @@ end
 section
 open NumberField IsDedekindDomain Filter Polynomial
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace UnitaryTraceFormula
@@ -358,8 +352,6 @@ end
 section
 open NumberField IsDedekindDomain Filter Polynomial
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace UnitaryTraceFormula

@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Transfer.Points
 import AnabelianGeometry.TeichmullerForms.Transfer.IntegralClosure
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Transfer

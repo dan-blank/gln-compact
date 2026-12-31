@@ -1,7 +1,6 @@
 import AnabelianGeometry.CoveringTowers.Surface.Schreier
 import AnabelianGeometry.CoveringTowers.Surface.Similitude
 
-set_option autoImplicit false
 
 noncomputable section
 

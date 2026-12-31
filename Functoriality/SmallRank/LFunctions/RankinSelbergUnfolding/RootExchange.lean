@@ -6,8 +6,6 @@ import Functoriality.SmallRank.LFunctions.RankinSelberg.DecayStatements
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.RootExchange₂
 open AutomorphicRepresentationsGL SymplecticTransfer
@@ -264,8 +262,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.RootExchange₂
 open AutomorphicRepresentationsGL SymplecticTransfer LocalHarmonicAnalysis.MirabolicRankinSelberg CellEstimates.MirabolicSeriesAndConstantTerms LocalHarmonicAnalysis.StrongMultiplicityOne₂
@@ -451,8 +447,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.RootExchange₂
 open AutomorphicRepresentationsGL SymplecticTransfer LocalHarmonicAnalysis.MirabolicRankinSelberg CellEstimates.MirabolicSeriesAndConstantTerms LocalHarmonicAnalysis.StrongMultiplicityOne₂

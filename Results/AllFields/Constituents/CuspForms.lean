@@ -2,7 +2,6 @@ import Results.AllFields.Constituents.Defs
 import Results.AllFields.ProperMotives.TwistsAndSubquotients
 import Results.AllFields.Constituents.Companions
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open ReciprocityAllWeights.EtaleCohomologyOfVarieties

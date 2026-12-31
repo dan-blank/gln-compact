@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.TwistingSheaf
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_ProjSpace_exists_linearMap_homogeneousSubmodule_twistObj_top_val_eq
 
-set_option autoImplicit false
 
 universe u
 
@@ -304,10 +302,8 @@ theorem solution
       exact (congrArg _ (h i)).trans (map_zero _)
 end S_AlgebraicGeometry_ProjSpace_exists_linearMap_homogeneousSubmodule_twistObj_top_val_eq
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

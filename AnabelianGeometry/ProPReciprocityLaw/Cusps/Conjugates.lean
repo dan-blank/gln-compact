@@ -4,7 +4,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Density.Levels
 import AnabelianGeometry.ProPReciprocityLaw.Descent.Curves
 import AnabelianGeometry.ProPReciprocityLaw.Descent.Mochizuki
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Cusps

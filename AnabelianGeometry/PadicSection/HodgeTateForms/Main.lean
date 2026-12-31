@@ -4,7 +4,6 @@ import AnabelianGeometry.PadicSection.HodgeTateForms.DiscExistence
 import AnabelianGeometry.PadicSection.HodgeTateForms.FixedPoint
 import AnabelianGeometry.PadicSection.HodgeTateForms.Vanishing
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.PadicSection
 open Forms Covers

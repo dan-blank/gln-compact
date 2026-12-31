@@ -10,7 +10,6 @@ open DefiniteUnitaryGroup (LocalAlgebraAt Spl)
 open scoped DefiniteUnitaryGroup
 open AutomorphyLiftingStatement (Ad)
 open AutomorphicComparison (Rp GLv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula
 theorem smo_of_divisionIdeleGroupProperties_of_div (hs : DivisionIdeleGroupProperties) (hdv : DivisionAlgebraUnitsProperties) : SmoothingStatement := by

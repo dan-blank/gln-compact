@@ -2,7 +2,6 @@ import ZilberPink.SiegelEffective.EffectiveStatements.ComplexityEstimate
 import ZilberPink.SiegelEffective.EffectiveSizes.GoodLevelData
 import ZilberPink.MumfordTateComplexity.RationalMatrixSpaces
 
-set_option autoImplicit false
 noncomputable section
 namespace MumfordTateComplexity.Z
 open Matrix Finset

@@ -770,7 +770,6 @@ end ShimuraModelExistence
 end UnitaryShimuraModels
 end
 end
-section
 noncomputable section
 namespace UnitaryShimuraModels
 
@@ -779,7 +778,6 @@ theorem ShEx_pf3 (hME : ModEx) (hOB : ModuliObjectBaseChange) (hDI : DescInj) (h
   ShEx_pf2 hME hOB hDI hLv hCl ShimuraModelExistence.redSub hN2
 
 end UnitaryShimuraModels
-end
 end
 section
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
@@ -972,7 +970,6 @@ end ShimuraModelExistence
 end UnitaryShimuraModels
 end
 end
-section
 noncomputable section
 namespace UnitaryShimuraModels
 
@@ -981,7 +978,6 @@ theorem shimuraModel_exists (hME : ModEx) (hOB : ModuliObjectBaseChange) (hDI : 
   ShEx_pf3 hME hOB hDI hLv hCl (ShimuraModelExistence.admLocus hOB hAC hLv)
 
 end UnitaryShimuraModels
-end
 end
 section
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing
@@ -1006,7 +1002,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 open NumberField
 noncomputable section
@@ -1080,7 +1075,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 open NumberField
 noncomputable section
@@ -1170,7 +1164,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 open NumberField
 open scoped TensorProduct

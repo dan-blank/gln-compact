@@ -1,6 +1,5 @@
 import Results.Clauses.AbelianVarieties.InfinitePlaces.ColumnDeterminant
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AbelianCuspForms.Central

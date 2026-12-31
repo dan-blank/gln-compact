@@ -14,7 +14,6 @@ section
 open ChangeOfWeight CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing PolarisedDeformation IsLocalRing
 open scoped Classical
 
-set_option linter.style.haveILetI false
 noncomputable section
 namespace NonPolarizableAndCovers
 namespace SupportPointFiniteValues
@@ -87,8 +86,6 @@ open IwahoriModel (Rank)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel)
 open scoped Classical
 
-set_option linter.style.haveILetI false
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers
 namespace StandardToFullModule
@@ -220,8 +217,6 @@ open IwahoriModel (Rank)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel)
 open scoped Classical
 
-set_option linter.style.haveILetI false
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers
 namespace StandardModuleAnnihilation

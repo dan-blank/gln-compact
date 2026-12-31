@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.Bound.Readings.Descent
 import AnabelianGeometry.ProPReciprocityLaw.Bound.Readings.Transfer
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open Filter Fintype Matrix

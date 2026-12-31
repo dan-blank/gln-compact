@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Rigidity.Divisors
 import AnabelianGeometry.TeichmullerForms.Rigidity.Twists
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Rigidity

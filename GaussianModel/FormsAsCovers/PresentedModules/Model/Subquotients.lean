@@ -3,7 +3,6 @@ import GaussianModel.FormsAsCovers.GenericFibre.Descent.SuperadditiveLowerBound
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 namespace FormsAsCovers.Language.Model
 open CategoryTheory.Limits hiding span
 open CategoryTheory RamanujanBound RamanujanBound.OfObject GaussianFoundations FormsAsCovers.Tuples FormsAsCovers.GenericFibreTheory ZeroObject

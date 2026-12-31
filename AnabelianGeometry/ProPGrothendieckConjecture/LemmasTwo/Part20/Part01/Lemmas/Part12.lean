@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Part20.Part01.Lemmas.Part20
 import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Part20.Part01.Lemmas.Part26
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ProPGrothendieck.MotivicMarkedExtensions.CurveAtEachPlace.S
 open Filter Topology Module ProPGrothendieck.IR

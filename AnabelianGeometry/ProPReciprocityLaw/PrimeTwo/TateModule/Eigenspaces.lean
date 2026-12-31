@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Motives.FaltingsEigenspaces
 import AnabelianGeometry.ProPReciprocityLaw.Motives.Subvarieties
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.TateModule.Basic
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Two.Tate

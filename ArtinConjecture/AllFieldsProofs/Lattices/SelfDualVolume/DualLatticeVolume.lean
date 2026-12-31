@@ -8,8 +8,6 @@ open ArtinSoluble.X.Katz ArtinSoluble.X.Katz.MatrixCoordinates₂
 open ArtinSoluble.C.Zeta.Flip.ThetaClass (HaarVolumes.ab HaarVolumes.ball HaarVolumes.dif)
 open scoped Classical
 namespace ArtinAllFieldsLemmas.SelfDualVolumeWittUnit
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 open ArtinAllFieldsLemmas.FourierVariablePoint
 variable {k K n : Type} [Field k] [NumberField k] [Field K] [NumberField K] [Algebra k K] [Fintype n] [DecidableEq n]
   (B : MatrixCoordinates₂.Bases k K n 1) (P : Finset (RamanujanSelberg.Pl k)) (V : Finset (RamanujanSelberg.Pl K))

@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.PeriodBound.Disc.NearbyPoints
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.PeriodBound.Disc.ChangeOfCentre
 
-set_option autoImplicit false
 
 noncomputable section
 

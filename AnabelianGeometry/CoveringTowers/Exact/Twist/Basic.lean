@@ -2,7 +2,6 @@ import AnabelianGeometry.CoveringTowers.Algebra.Burnside
 import AnabelianGeometry.CoveringTowers.Exact.Twist.Defs
 import AnabelianGeometry.CoveringTowers.Traces.Reidemeister
 
-set_option autoImplicit false
 
 noncomputable section
 

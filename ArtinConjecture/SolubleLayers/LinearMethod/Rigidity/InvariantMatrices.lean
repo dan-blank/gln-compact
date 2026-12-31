@@ -4,7 +4,6 @@ import ArtinConjecture.SolubleLayers.TwistPolynomials.CanonicalMatrices.Blocks
 namespace ArtinSoluble.L.GaugeRigidity
 open Matrix Charts G G.Can Finset
 
-set_option linter.unusedSectionVars false
 variable {K K' Q H H' ι σ : Type} [Field K] [Field K'] [Fintype Q] [DecidableEq Q] [Fintype ι] [DecidableEq ι] [Fintype H] [DecidableEq H]
   [Group H] [Fintype H'] [DecidableEq H'] [Group H'] [Fintype σ] {φ : H' →* H}
 

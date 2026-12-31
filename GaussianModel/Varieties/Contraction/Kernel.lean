@@ -2,7 +2,6 @@ import GaussianModel.Varieties.Contraction.TorsionTests
 import GaussianModel.Varieties.Contraction.Segre
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 set_option maxSynthPendingDepth 5
 noncomputable section
 namespace GaussianVarieties.Contract

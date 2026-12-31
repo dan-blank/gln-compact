@@ -1,6 +1,5 @@
 import Functoriality.SmallRank.Adeles.AdelicGroups.ProductMeasures
 open NumberField IsDedekindDomain Matrix Finset
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WhittakerFunctionals
 open SymplecticTransfer AdelicSymplecticBasics

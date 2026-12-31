@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.MainConjecture.Propagation.Theta.FaceUnit
 import ArtinConjecture.AllFields.EveryField.Analysis.MatrixCoefficients.TwoVariables.BoundaryTwist
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped Classical
 namespace ArtinAllFields.EF.LocalAtP.TrivialZeros₂.FaceUnit₂
 open ArtinSoluble hiding eps

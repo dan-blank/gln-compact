@@ -4,7 +4,6 @@ import GaussianModel.ArthurParameters.Spectrum.Reductive.CoverOrbits
 import GaussianModel.ArthurParameters.ChevalleyGroup.Existence
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 400000
 noncomputable section
 namespace ArthurParameters.Ramified.Tempered

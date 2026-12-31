@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.BlockStep.BasicTestFiniteness.TrivialModu
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.FixedField.Basic
 
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 

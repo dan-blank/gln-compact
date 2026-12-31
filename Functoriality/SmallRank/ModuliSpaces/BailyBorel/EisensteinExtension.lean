@@ -39,7 +39,6 @@ open UnitaryShimuraModels (Coc evalAt)
 open EtaleCohomologyTheory (SmallScheme₂ Sp specMapOfRingHom₂ GPt IsQuasiCompactSeparated)
 open UnitarySimilitudeShimura.AutomorphicAmpleness (ComplexPointsOver In ev jpA PullbackCoverOpen)
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UniformisedCompactification
 namespace EisensteinAlgebraicity
 variable {X Y : SmallScheme₂} {f : Y ⟶ Sp ℂ} {ω : Coc X} {a : Y ⟶ X} {m : ℕ}
@@ -127,7 +126,6 @@ open UnitaryShimuraModels (Coc evalAt)
 open EtaleCohomologyTheory (SmallScheme₂ Sp specMapOfRingHom₂ GPt IsQuasiCompactSeparated)
 open UnitarySimilitudeShimura.AutomorphicAmpleness (ComplexPointsOver In ev jpA PullbackCoverOpen)
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UniformisedCompactification
 namespace EisensteinAlgebraicity
 variable {F : Type} [Field F] [NumberField F] [IsCMField F] {X Y : SmallScheme₂} {f : Y ⟶ Sp ℂ} {ω : Coc X} {a : Y ⟶ X}
@@ -183,7 +181,6 @@ open UnitaryShimuraModels (Coc evalAt)
 open EtaleCohomologyTheory (SmallScheme₂ Sp specMapOfRingHom₂ GPt IsQuasiCompactSeparated)
 open UnitarySimilitudeShimura.AutomorphicAmpleness (ComplexPointsOver In ev jpA PullbackCoverOpen)
 noncomputable section
-set_option linter.unusedSectionVars false
 attribute [local instance] Matrix.normedAddCommGroup Matrix.normedSpace
 namespace UniformisedCompactification
 namespace EisensteinAlgebraicity
@@ -257,7 +254,6 @@ open UnitaryShimuraModels (Coc evalAt)
 open EtaleCohomologyTheory (SmallScheme₂ Sp specMapOfRingHom₂ GPt IsQuasiCompactSeparated)
 open UnitarySimilitudeShimura.AutomorphicAmpleness (ComplexPointsOver In ev jpA PullbackCoverOpen)
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UniformisedCompactification
 namespace EisensteinAlgebraicity
 variable {X Y : SmallScheme₂} {f : Y ⟶ Sp ℂ} {ω : Coc X} {a : Y ⟶ X} {m : ℕ}
@@ -316,7 +312,6 @@ open UnitaryShimuraModels (Coc evalAt)
 open EtaleCohomologyTheory (SmallScheme₂ Sp specMapOfRingHom₂ GPt IsQuasiCompactSeparated)
 open UnitarySimilitudeShimura.AutomorphicAmpleness (ComplexPointsOver In ev jpA PullbackCoverOpen)
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UniformisedCompactification
 namespace PolynomialGrowthBound
 
@@ -512,7 +507,6 @@ open UnitaryShimuraModels (Coc evalAt)
 open EtaleCohomologyTheory (SmallScheme₂ Sp specMapOfRingHom₂ GPt IsQuasiCompactSeparated)
 open UnitarySimilitudeShimura.AutomorphicAmpleness (ComplexPointsOver In ev jpA PullbackCoverOpen)
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UniformisedCompactification
 namespace PolynomialGrowthBound
 variable {F : Type} [Field F] [NumberField F] [IsCMField F] {X Y : SmallScheme₂} {f : Y ⟶ Sp ℂ} {ω : Coc X} {a : Y ⟶ X}
@@ -683,7 +677,6 @@ open UnitaryShimuraModels (Coc evalAt)
 open EtaleCohomologyTheory (SmallScheme₂ Sp specMapOfRingHom₂ GPt IsQuasiCompactSeparated)
 open UnitarySimilitudeShimura.AutomorphicAmpleness (ComplexPointsOver In ev jpA PullbackCoverOpen)
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UniformisedCompactification
 namespace PolynomialGrowthBound
 variable {F : Type} [Field F] [NumberField F] [IsCMField F] {X Y : SmallScheme₂} {f : Y ⟶ Sp ℂ} {ω : Coc X} {a : Y ⟶ X}
@@ -867,7 +860,6 @@ open EtaleCohomologyTheory (SmallScheme₂ Sp specMapOfRingHom₂ GPt IsQuasiCom
 open UnitarySimilitudeShimura.AutomorphicAmpleness (ComplexPointsOver In ev jpA PullbackCoverOpen)
 open scoped ComplexOrder
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UniformisedCompactification
 namespace PolynomialGrowthBound
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]
@@ -1066,7 +1058,6 @@ open UnitaryShimuraModels (Coc evalAt)
 open EtaleCohomologyTheory (SmallScheme₂ Sp specMapOfRingHom₂ GPt IsQuasiCompactSeparated)
 open UnitarySimilitudeShimura.AutomorphicAmpleness (ComplexPointsOver In ev jpA PullbackCoverOpen)
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UniformisedCompactification
 namespace PolynomialGrowthBound
 
@@ -1144,7 +1135,6 @@ end PolynomialGrowthBound
 end UniformisedCompactification
 end
 end
-section
 noncomputable section
 namespace UniformisedCompactification
 namespace PolynomialGrowthBound
@@ -1153,7 +1143,6 @@ theorem growthWithIndependentExponents_of_local (hL : GrowLoc) : GrowthWithIndep
 
 end PolynomialGrowthBound
 end UniformisedCompactification
-end
 end
 section
 open MvPolynomial

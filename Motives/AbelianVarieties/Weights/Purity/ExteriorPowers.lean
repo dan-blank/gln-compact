@@ -1,7 +1,6 @@
 import Motives.AbelianVarieties.Weights.Purity.EigenvalueMultisets
 
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace Weights.Purity
 
 variable {k G : Type} [Field k] [IsAlgClosed k] [CharZero k] [Group G] {m m' a : G → Multiset k} {b c : ℤ}

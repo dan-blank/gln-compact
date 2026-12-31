@@ -2,7 +2,6 @@ import Functoriality.SmallRank.LFunctions.UnitaryLocalFactors.FromReference
 import Functoriality.SmallRank.LFunctions.UnitaryLocalFactors.ReferenceTheorem
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryLift.Pk
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -32,8 +31,6 @@ theorem tPack58 (H : Hyps) : ∀ (E : Type) [Field E] [NumberField E] [IsCMField
 end UnitaryLift.Pk
 end
 end
-section
-set_option linter.unusedSectionVars false
 namespace UnitaryLift
 theorem tPack (hOK : UnramifiedAdditiveDatumAll) (hIw : IwasawaPropertiesAll) (hFl : FlatFamiliesAll) (hCSL : CasselmanShalikaFamiliesAll) (hSec : SectionPropertiesAll) (hRat : IntertwiningRationalityAll) (hMs : SphericalIntertwiningFactorAll)
     (h22a : LocalZetaIntegralRationalAll) (h22c : ZetaSphericalSectionAll) (h23 : UnramifiedZetaIntegralAll) (h24 : ExistsGammaFactorAll) (hUnr : UnramifiedFamilyComputation) (hComp : LocalComponentsDetermined) (hNV : NonvanishingStatement)
@@ -42,4 +39,3 @@ theorem tPack (hOK : UnramifiedAdditiveDatumAll) (hIw : IwasawaPropertiesAll) (h
   have H : Pk.Hyps := ⟨hOK, hIw, hFl, hCSL, hSec, hRat, hMs, h22a, h22c, h23, h24, hUnr, hComp, hNV, hSph, hTw⟩
   exact ⟨Pk.exists_localPack_valid H φ n1 hb0 hU hL h31, fun hT hG => Pk.tPack58 H E n κ b0 ψ m σ0 ℒ φ n1 hb0 hU hL h31 hT hG⟩
 end UnitaryLift
-end

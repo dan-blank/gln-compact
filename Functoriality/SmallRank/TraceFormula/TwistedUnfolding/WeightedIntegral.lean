@@ -5,8 +5,6 @@ import Functoriality.SmallRank.Lattices.AdelicLatticeDegree.Duality
 import Functoriality.SmallRank.TraceFormula.TwistedTruncation.PolygonInvariance
 section
 open MeasureTheory ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C
@@ -108,8 +106,6 @@ end
 end
 section
 open NumberField Matrix Module MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C
@@ -203,8 +199,6 @@ end
 section
 open NumberField Matrix Module MeasureTheory Filter Topology
 open AdelicSymplecticBasics (Pl Fv toV)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C
@@ -317,8 +311,6 @@ end
 section
 open NumberField Matrix Module MeasureTheory Filter Topology
 open scoped ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C
@@ -417,8 +409,6 @@ end
 section
 open NumberField Matrix Module MeasureTheory Filter Topology
 open scoped ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C
@@ -481,8 +471,6 @@ end
 section
 open NumberField Matrix Module MeasureTheory Filter Topology
 open scoped ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C
@@ -530,8 +518,6 @@ end
 section
 open NumberField Matrix Module MeasureTheory Filter Topology
 open scoped ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C
@@ -673,8 +659,6 @@ end
 section
 open NumberField Matrix Module MeasureTheory Filter Topology
 open scoped ENNReal Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C
@@ -823,8 +807,6 @@ end
 section
 open NumberField Matrix Module MeasureTheory Filter Topology
 open scoped ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C

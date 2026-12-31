@@ -3,7 +3,6 @@ import AnabelianGeometry.TeichmullerForms.Hecke.AndrePinkZannier
 import AnabelianGeometry.TeichmullerForms.Rigidity.RiemannExistence
 import AbelianVarieties.UniformBounds.Main
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Forms
 

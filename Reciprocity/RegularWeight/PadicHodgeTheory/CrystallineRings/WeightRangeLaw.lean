@@ -80,7 +80,6 @@ end BoxLawProofs
 end FramedDeformation
 end
 end
-section
 
 namespace FramedDeformation
 namespace BoxLawStatements
@@ -89,7 +88,6 @@ theorem trB_holds : TrB := BoxLawProofs.trB
 theorem boxClosedUnderTorsionLimits_holds : BoxClosedUnderTorsionLimits := BoxLawProofs.boxClosedUnderTorsionLimits₂
 end BoxLawStatements
 end FramedDeformation
-end
 section
 
 open scoped Matrix Classical

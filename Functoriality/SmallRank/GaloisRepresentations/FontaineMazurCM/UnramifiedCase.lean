@@ -9,7 +9,6 @@ open AutomorphicRepresentationsGL (Cusp Hecke)
 open PolarisedDeformation (pt Sph HasIwahoriFixedVector UnramifiedWithFrobeniusCharpoly Lrg kp Spl)
 open AutomorphicTensorProduct (Isob cf satI WBC)
 open TotallyRealModularity (hp2 pl hs sI)
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 1000000
 noncomputable section
 namespace ModularityOverCMFields

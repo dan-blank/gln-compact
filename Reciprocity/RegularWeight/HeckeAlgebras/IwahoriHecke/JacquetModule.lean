@@ -7,7 +7,6 @@ import Functoriality.SmallRank.PadicGroups.ParahoricTypes.LocalFieldParahorics
 section
 open scoped Matrix Classical NumberField
 open AutomorphicComparison (Rp GLv)
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori.IwahoriOperatorsJacquetModule
 variable {E : CharactersWithLocalConditions.Fld} [NumberField E] {w : IsDedekindDomain.HeightOneSpectrum (𝓞 E)} {N : ℕ}
@@ -75,7 +74,6 @@ end
 section
 open scoped Matrix Classical NumberField
 open AutomorphicComparison (Rp GLv)
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori.CuspidalSupportIwahoriEigenvector
 open EichlerShimuraIwahori.IwahoriOperatorsJacquetModule

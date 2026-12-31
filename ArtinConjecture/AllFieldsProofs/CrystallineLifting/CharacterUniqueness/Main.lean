@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.Automorphy.DomainFamilies
 import ArtinConjecture.SolubleLayers.LinearMethod.Blocks.WeilReciprocity
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.CharacterExtInertiaFrobenius
 open ArtinSoluble ArtinSoluble.L ArtinAllFields.EF.EveryFieldAutomorphy

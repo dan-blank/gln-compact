@@ -1,6 +1,5 @@
 import Results.AllFields.AdelicFamilies.Values
 
-set_option autoImplicit false
 
 open NumberField IsDedekindDomain Filter Matrix Topology
 open scoped Classical nonZeroDivisors

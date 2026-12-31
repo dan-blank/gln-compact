@@ -3,7 +3,6 @@ import ArtinConjecture.SolubleLayers.PadicPeriods.StationaryPhase.AnalyticFuncti
 import ArtinConjecture.SolubleLayers.PadicPeriods.PolydiscSeries
 
 open Filter Topology
-set_option linter.unusedSectionVars false
 
 namespace ArtinSoluble.P.Phase.Val
 noncomputable section

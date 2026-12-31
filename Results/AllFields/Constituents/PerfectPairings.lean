@@ -2,7 +2,6 @@ import Results.AllFields.Constituents.Defs
 import Results.AllFields.WeightFiltration.OperatorMatrices
 import Results.Clauses.EtaleCohomology.SmoothProper.TraceAdditivity
 
-set_option autoImplicit false
 
 noncomputable section
 

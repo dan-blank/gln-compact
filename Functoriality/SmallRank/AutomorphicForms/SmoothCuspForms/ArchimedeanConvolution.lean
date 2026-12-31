@@ -1,8 +1,6 @@
 import Functoriality.SmallRank.AutomorphicForms.StrongMultiplicityOne.ArchimedeanGroup
 open Set Filter Topology MeasureTheory
 open scoped Pointwise NNReal ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.S1
 open SymplecticTransfer LocalHarmonicAnalysis.StrongMultiplicityOne₂

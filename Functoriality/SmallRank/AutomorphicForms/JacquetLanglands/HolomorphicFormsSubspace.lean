@@ -7,7 +7,6 @@ section
 open scoped Classical
 open MeasureTheory Filter Matrix Complex
 open AutomorphicRepresentationsGL (rationalToAdelicGL₄ jR RP)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.HolomorphicFormsSubspace
 variable {F : Type} [Field F] [NumberField F]
@@ -95,7 +94,6 @@ open scoped Classical
 open MeasureTheory
 open AutomorphicComparison (Rp)
 open SimpleTraceFormula (opR trR IsLocallyConstantCompactSupport₂ BiInv finiteRankTrace₃)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.LevelFixedVectors₃
 section gen
@@ -205,7 +203,6 @@ open scoped Classical
 open MeasureTheory
 open AutomorphicComparison (Rp)
 open SimpleTraceFormula (opR trR IsLocallyConstantCompactSupport₂ BiInv finiteRankTrace₃)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.LevelFixedVectors₃
 section tr
@@ -346,7 +343,6 @@ open scoped Classical
 open MeasureTheory
 open AutomorphicComparison (Rp)
 open SimpleTraceFormula (opR trR IsLocallyConstantCompactSupport₂ BiInv finiteRankTrace₃)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.LevelFixedVectors₃
 section iso
@@ -460,7 +456,6 @@ theorem sep_places (hI : QuaternionJacquetLanglands.CharacterIndependenceAtLevel
     refine Finset.sum_congr (Finset.filter_congr fun i _ => ?_) fun _ _ => rfl
     simp
 end places
-section pow
 theorem pow_cancel (hC : SimpleTraceFormula.WeylConeCharacterIndependence) (A B : Multiset ℂ) (hA : ∀ x ∈ A, x ≠ 0) (hB : ∀ x ∈ B, x ≠ 0) (ε : ℂ)
     (h : ∀ m : ℕ, 0 < m → (A.map (· ^ m)).sum = ε * (B.map (· ^ m)).sum) : (A.card : ℂ) = ε * B.card := by
   let s := (A + B).toFinset
@@ -511,7 +506,6 @@ theorem pow_cancel (hC : SimpleTraceFormula.WeylConeCharacterIndependence) (A B 
     simpa using sB (fun _ => 1)
   rw [cA, cB, Finset.mul_sum]
   exact Finset.sum_congr rfl cnt
-end pow
 end QuaternionJacquetLanglands.LevelFixedVectors₃
 end
 end
@@ -520,7 +514,6 @@ open scoped Classical SimpleTraceFormula
 open MeasureTheory Filter
 open SimpleTraceFormula (cv IsTwoSidedHaarMeasure LG IsLocallyConstantCompactSupport₂ cp BiInv doubleCosetIndicator₄ opR trR)
 open AutomorphicComparison (Rp GLv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.TensorProductTraces
 open SimpleTraceFormula.SmoothConvolutionOperator
@@ -592,7 +585,6 @@ open SimpleTraceFormula (cv IsTwoSidedHaarMeasure LG IsLocallyConstantCompactSup
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (Fixes Iw)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.LevelFixedVectors₃
 section v

@@ -2,7 +2,6 @@ import AnabelianGeometry.SectionConjecture.SchemesToFields.EtalePath
 import AnabelianGeometry.ReciprocityLaw.Schemes.FieldOfCurve
 import AnabelianGeometry.ReciprocityLaw.Schemes.Composition
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Schemes

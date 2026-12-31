@@ -12,8 +12,6 @@ open NumberField Matrix IsDedekindDomain
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (EvenUnitaryIndex EvenFormMatrix cP orb chosenPlaceAbove₂ cL conjPlace_conjPlace₆)
 open UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.IntegralHermitianFactorization
 variable [Rank]
@@ -172,8 +170,6 @@ open NumberField Matrix
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (EvenUnitaryIndex EvenFormMatrix)
 open UnitaryBaseChange UnitaryBaseChange.MatrixAlgebraFrames
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.IntegralHermitianFactorization
 variable [Rank]
@@ -283,8 +279,6 @@ open NumberField Matrix
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (EvenUnitaryIndex EvenFormMatrix)
 open UnitaryBaseChange UnitaryBaseChange.MatrixAlgebraFrames
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.IntegralHermitianFactorization
 variable [Rank]
@@ -357,8 +351,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace PolynomialOperatorMap
@@ -409,8 +401,6 @@ end
 section
 open scoped Classical
 open ArithmeticGroupCohomology (Level coh)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace AbstractVanishingTransport
@@ -436,8 +426,6 @@ end
 section
 open CategoryTheory
 open IntegralDuality (InvariantDownwardFamily coch dCo Hy IsCls Mor)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.CohomologyBijectionStatements
 def BijectiveCochainMapInducesBijection : Prop := ∀ (Γ Γ₂ Y Y₂ T T₂ : Type) [Group Γ] [Group Γ₂] [MulAction Γ Y] [MulAction Γ₂ Y₂] [CommRing T]
@@ -489,8 +477,6 @@ open CategoryTheory
 open IntegralDuality (InvariantDownwardFamily coch dCo Hy Hrel IsCls Mor)
 open AutomorphicCohomology.CohomologyBijectionStatements
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.CocycleClassRestriction
 section cls
@@ -579,8 +565,6 @@ end
 section
 open CategoryTheory
 open IntegralDuality (InvariantDownwardFamily coch dCo)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.CochainBijection
 variable {Γ Z T T' : Type} [Group Γ] [MulAction Γ Z] [CommRing T] [CommRing T'] {Γ' : Subgroup Γ}
@@ -644,8 +628,6 @@ end
 section
 open CategoryTheory
 open IntegralDuality (InvariantDownwardFamily coch dCo Hy IsCls Mor boundary₂)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.HypercohomologyEquiv
 theorem map_mem_coboundaries_iff {Γ Γ₂ Y Y₂ T T₂ : Type} [Group Γ] [Group Γ₂] [MulAction Γ Y] [MulAction Γ₂ Y₂] [CommRing T]
@@ -713,8 +695,6 @@ end
 section
 open CategoryTheory
 open IntegralDuality (InvariantDownwardFamily coch dCo Hy IsCls Mor)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.CochainInclusionComparison
 section gen
@@ -822,8 +802,6 @@ end
 section
 open IntegralDuality (SPartProjection)
 open AutomorphicCohomology (coefficientRepresentation coefficientModule)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.AwayPartHomomorphism
 section grp
@@ -897,8 +875,6 @@ section
 open IntegralDuality (SPartProjection)
 open AutomorphicCohomology (coefficientRepresentation coefficientModule)
 open AutomorphicCohomology.AwayPartHomomorphism
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.CosetFunctionRecovery
 variable {Λ T T' Γ 𝒢 M : Type} [CommRing Λ] [CommRing T] [CommRing T'] [Algebra Λ T'] [Group Γ] [Group 𝒢]
@@ -994,7 +970,6 @@ end
 end
 section
 open AutomorphicCohomology.AwayPartHomomorphism AutomorphicCohomology.CosetFunctionRecovery
-set_option linter.unusedVariables false
 theorem AutomorphicCohomology.CohomologyBijectionStatements.coInd_holds : AutomorphicCohomology.CohomologyBijectionStatements.CoInd := by
   intro Λ T T' Γ 𝒢 M _ _ _ _ _ _ _ _ ι K Kp Γ' e κ 𝓜 ev a ρ hS hW hinj hran hev hκ1 hρ
   refine ⟨bHom (a := a) hS hκ1 hran, fun x g => rfl, fun γ x => b_rho hS hκ1 hran hρ hev γ x, fun F hF => ?_⟩

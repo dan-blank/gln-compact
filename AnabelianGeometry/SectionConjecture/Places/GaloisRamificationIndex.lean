@@ -1,7 +1,6 @@
 import AnabelianGeometry.SectionConjecture.Places.RiemannRochConsequences
 import AnabelianGeometry.SectionConjecture.GenusInequality.Reductions
 
-set_option autoImplicit false
 
 noncomputable section
 namespace SectionsAndComplements.FunctionField₂

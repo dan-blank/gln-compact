@@ -1,7 +1,5 @@
 import Functoriality.Statements.Statements.LanglandsQuotients.GlobalBlocks
 open Matrix Finset
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace InducedModule.Grp
 open InducedModule

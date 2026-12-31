@@ -11,8 +11,6 @@ import Functoriality.SmallRank.LFunctions.RankinSelbergUnfolding.WhittakerCoeffi
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped ENNReal NNReal Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.L1
 open AutomorphicRepresentationsGL
@@ -122,8 +120,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.LocalIntegrandEulerProduct
 open SymplecticTransfer WhittakerFunctionals LocalHarmonicAnalysis LocalHarmonicAnalysis.Sph LocalHarmonicAnalysis.GelfandKazhdan AutomorphicRepresentationsGL LocalHarmonicAnalysis.WeilRepresentationPresentation
@@ -261,8 +257,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology
 open scoped Classical ComplexConjugate ComplexOrder Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.LocalIntegrandEulerProduct
 open AutomorphicRepresentationsGL
@@ -372,7 +366,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter Set
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.WhittakerEstimates
 open AutomorphicRepresentationsGL SymplecticTransfer
@@ -457,8 +450,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology
 open scoped Classical ComplexConjugate ComplexOrder ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.LocalIntegrandEulerProduct
 open AutomorphicRepresentationsGL
@@ -599,8 +590,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology
 open scoped Classical ComplexConjugate ComplexOrder ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.LocalIntegrandEulerProduct
 open AutomorphicRepresentationsGL
@@ -681,8 +670,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology
 open scoped Classical ComplexConjugate ComplexOrder ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.LocalIntegrandEulerProduct
 open AutomorphicRepresentationsGL
@@ -758,8 +745,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.ArchimedeanUnfolding₂
 open scoped ENNReal NNReal ComplexConjugate Classical
@@ -938,8 +923,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology
 open scoped Classical ComplexConjugate ComplexOrder ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.LocalIntegrandEulerProduct
 open AutomorphicRepresentationsGL
@@ -1078,8 +1061,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology
 open scoped Classical ComplexConjugate ComplexOrder ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.LocalIntegrandEulerProduct
 open AutomorphicRepresentationsGL
@@ -1232,8 +1213,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology
 open scoped Classical ComplexConjugate ComplexOrder ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.LocalIntegrandEulerProduct
 open AutomorphicRepresentationsGL
@@ -1322,8 +1301,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology
 open scoped Classical ComplexConjugate ComplexOrder ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.LocalIntegrandEulerProduct
 open AutomorphicRepresentationsGL
@@ -1367,8 +1344,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology
 open scoped Classical ComplexConjugate ComplexOrder ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.LocalIntegrandEulerProduct
 open AutomorphicRepresentationsGL
@@ -1520,8 +1495,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology
 open scoped Classical ComplexConjugate ComplexOrder ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.LocalIntegrandEulerProduct
 open AutomorphicRepresentationsGL
@@ -1552,6 +1525,4 @@ theorem dualLt (hG : GenDual) (hF : FacEx) (hU : CuspidalUnfolding) : DualLt := 
   · simpa only [Bool.not_false] using ((L2.inv K n _ hφ).2.2.2 false g).1
 end RankinSelbergTheory.LocalIntegrandEulerProduct
 end
-end
-section
 end

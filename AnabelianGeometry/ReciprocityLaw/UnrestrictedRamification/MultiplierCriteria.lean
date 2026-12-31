@@ -7,7 +7,6 @@ import AnabelianGeometry.ReciprocityLaw.UnrestrictedRamification.LocalCurveHodge
 import AnabelianGeometry.ReciprocityLaw.UnrestrictedRamification.MultiplierLocalCurves
 import AnabelianGeometry.ReciprocityLaw.UnrestrictedRamification.WeightOne
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Strong
 open NumberField Filter

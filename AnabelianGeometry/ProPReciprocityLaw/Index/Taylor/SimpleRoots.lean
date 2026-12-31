@@ -1,6 +1,5 @@
 import AnabelianGeometry.ProPReciprocityLaw.Bound.Approximate.Liouville
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Index.Taylor

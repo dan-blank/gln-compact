@@ -2,14 +2,11 @@ import ArtinConjecture.AllFieldsProofs.DeformationComponents.WeightChoice.Statem
 import Reciprocity.RegularWeight.Families.ChangeOfWeight.PowerSeriesQuotients
 import Functoriality.SmallRank.GaloisRepresentations.LocalLiftingRings.UniversalProperty
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArtinAllFieldsProofs.NoetherianSelection
 open ArtinAllFields.EF.EveryFieldAutomorphy Filter Topology
 open scoped MvPowerSeries.WithPiTopology
 variable {p : ℕ} [Fact p.Prime] {ι : Type} [Fintype ι]
-set_option linter.unusedSectionVars false
 
 def ClosedCoordinateFunctionRing (E : IntermediateField ℚ_[p] (PadicAlgCl p)) (c : Option ℕ → ι → PadicAlgCl p) :
     Subring (Option ℕ → PadicAlgCl p) :=

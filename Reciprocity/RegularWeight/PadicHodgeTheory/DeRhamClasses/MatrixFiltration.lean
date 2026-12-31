@@ -290,7 +290,6 @@ noncomputable section
 variable {p : ℕ} [Fact p.Prime] {E : PadicCoeffField p} {B : Type} [CommRing B] [Algebra E B] {R : SemistablePeriodData E B}
   {n : ℕ} {k : Fin n → ℤ}
 
-section ads
 variable (R k) in
 def AdS (sh : ℤ) (M : Matrix (Fin n) (Fin n) B[X]) : Prop := ∀ i j, IsFrobeniusEigenPolynomial R (k i - k j + sh) (M i j)
 
@@ -340,9 +339,7 @@ theorem adapted_map_C (c : Matrix (Fin n) (Fin n) B)
   · rw [(h i j).1 a, map_zero]; exact isFrobeniusEigenPolynomial_zero _
   · have := (isFrobeniusEigenPolynomial_C_iff_eigen _ _).2 ((h i j).2 a)
     rwa [Int.toNat_of_nonneg (by omega)] at this
-end ads
 
-section deriv
 theorem matrix_map_derivative_mul (M N : Matrix (Fin n) (Fin n) B[X]) :
     (M * N).map derivative = M.map derivative * N + M * N.map derivative := by
   ext i j
@@ -352,7 +349,6 @@ theorem matrix_map_C_map_derivative (M : Matrix (Fin n) (Fin n) B) : (M.map C).m
 theorem map_derivative_map_sX (g : Γ p) (M : Matrix (Fin n) (Fin n) B[X]) :
     (M.map (R.sX g)).map derivative = (M.map derivative).map (R.sX g) := by
   ext i j; simp only [Matrix.map_apply, derivative_polynomialGaloisAction]
-end deriv
 
 end
 end PhiModuleTheory.X.AdaptedPolynomialMatrices

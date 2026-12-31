@@ -11,8 +11,6 @@ open LocallySymmetricDeRham (ParabolicData latticeImage complexify₂ contr)
 open ArtinGalois.ArchimedeanStandardDatum (A0 LatticeDatumChoices₃ GiN GeneralLinearDatum₂ SymmetricSpaceGL₂ eH)
 open AutomorphicCohomology (GfN)
 open scoped ArtinGalois.ArchimedeanStandardDatum
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArtinGaloisProofs.HarmonicClassKunneth
 attribute [local instance] ArtinGalois.ArchimedeanStandardDatum.loI

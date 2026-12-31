@@ -104,7 +104,6 @@ end Cover
 
 namespace CoverTiltAux
 
-set_option linter.unusedSectionVars false
 
 variable {𝒞}
 
@@ -155,7 +154,6 @@ end CoverTiltAux
 
 namespace Cover
 
-set_option linter.unusedSectionVars false
 
 theorem exists_evP (x : A →ₐ[ℂ_[p]] ℂ_[p]) : ∃ e : ModP 𝒞.O p →+* ModP (PadicAlgClIntegers₃ p) p, ∀ (f : 𝒞.O) (a : PadicAlgClIntegers₃ p),
     e (Ideal.Quotient.mk _ f) = Ideal.Quotient.mk _ a ↔ ‖x (𝒞.val f) - toC p a‖ ≤ 𝐪 := by

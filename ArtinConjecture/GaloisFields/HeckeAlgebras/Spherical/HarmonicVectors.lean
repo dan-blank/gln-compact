@@ -18,8 +18,6 @@ open AutomorphicCohomology.TwistCharacterVanishing (nuH OperatorCoefficientsRela
 open AutomorphicCohomology.CharacterTwistCohomology (twist twist_ideal)
 open AutomorphicCohomology.GroupAlgebraIdealTwist (twist_map)
 open ArtinGaloisProofs.HarmonicModuleConstituents ArtinGaloisProofs.t5_a2i
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArtinGaloisProofs.HarmonicUnramifiedEigenvectors
 attribute [local instance] loI

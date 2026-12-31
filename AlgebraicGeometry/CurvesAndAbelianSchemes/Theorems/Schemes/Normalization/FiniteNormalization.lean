@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.DimensionTheory.KrullHeightDimensionFormula
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Dimension.KrullDimensionTranscendenceDegree
-section
 namespace FermatProofs.S_IsIntegralClosure_finite_of_finiteType
 
-set_option autoImplicit false
 
 open Polynomial
 
@@ -470,10 +468,7 @@ theorem solution
     (IsIntegralClosure.equiv A (integralClosure A L) L C).toLinearEquiv
 end S_IsIntegralClosure_finite_of_finiteType
 end FermatProofs
-end
-section
 
-set_option autoImplicit false
 
 theorem IsIntegralClosure.finite_of_finiteType
     (k A K L C : Type*) [Field k] [CommRing A] [IsDomain A] [Algebra k A]
@@ -481,11 +476,8 @@ theorem IsIntegralClosure.finite_of_finiteType
     [Field L] [Algebra K L] [Algebra A L] [IsScalarTower A K L] [FiniteDimensional K L]
     [CommRing C] [Algebra C L] [Algebra A C] [IsScalarTower A C L] [IsIntegralClosure C A L] :
     Module.Finite A C := by p2m_exact_reverting @_root_.FermatProofs.S_IsIntegralClosure_finite_of_finiteType.solution
-end
-section
 namespace FermatProofs.S_Algebra_IsIntegral_ringKrullDim_le_of_injective
 
-set_option autoImplicit false
 
 theorem solution
     {R S : Type*} [CommRing R] [CommRing S] [Algebra R S] [Algebra.IsIntegral R S]
@@ -534,20 +526,14 @@ theorem solution
   exact le_iSup_of_le l' (by rw [hl'])
 end S_Algebra_IsIntegral_ringKrullDim_le_of_injective
 end FermatProofs
-end
-section
 
-set_option autoImplicit false
 
 theorem Algebra.IsIntegral.ringKrullDim_le_of_injective
     {R S : Type*} [CommRing R] [CommRing S] [Algebra R S] [Algebra.IsIntegral R S]
     (hinj : Function.Injective (algebraMap R S)) :
     ringKrullDim R ≤ ringKrullDim S := by p2m_exact_reverting @_root_.FermatProofs.S_Algebra_IsIntegral_ringKrullDim_le_of_injective.solution
-end
-section
 namespace FermatProofs.S_ringKrullDim_le_of_ringHom_isIntegral
 
-set_option autoImplicit false
 
 universe u v
 
@@ -566,10 +552,8 @@ theorem solution
   exact Ideal.under_lt_under_of_integral_mem_sdiff hle ⟨hxQ, hxP⟩ (hφ x)
 end S_ringKrullDim_le_of_ringHom_isIntegral
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u v
 
@@ -577,10 +561,8 @@ theorem ringKrullDim_le_of_ringHom_isIntegral
     {R : Type u} {S : Type v} [CommRing R] [CommRing S] (φ : R →+* S) (hφ : φ.IsIntegral) :
     ringKrullDim S ≤ ringKrullDim R := by p2m_exact_reverting @_root_.FermatProofs.S_ringKrullDim_le_of_ringHom_isIntegral.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_exists_isFinite_isIntegrallyClosed_stalk_isIso_morphismRestrict_of_isIntegral
 
-set_option autoImplicit false
 
 universe u
 
@@ -591,7 +573,6 @@ p2m_export "AlgebraicGeometry" "Scheme.fromSpecStalk_app Scheme.Opens.ι_image_l
 namespace NormalizationOfVariety
 p2m_open "AlgebraicGeometry"
 
-section Algebra
 
 theorem exists_ringKrullDim_eq_natCast (k : Type u) [Field k] (A : Type u) [CommRing A]
     [IsDomain A] [Algebra k A] [Algebra.FiniteType k A] :
@@ -670,7 +651,6 @@ theorem bijective_algebraMap_integralClosure {A L : Type u} [CommRing A] [IsDoma
   obtain ⟨a, ha⟩ := Algebra.mem_bot.mp hx
   exact ⟨a, Subtype.ext ha⟩
 
-end Algebra
 
 theorem subsingleton_sections_of_eq_bot (X : Scheme.{u}) {U : X.Opens} (h : U = ⊥) :
     Subsingleton Γ(X, U) :=
@@ -1083,10 +1063,8 @@ theorem solution
   AlgebraicGeometry.NormalizationOfVariety.main q
 end S_AlgebraicGeometry_exists_isFinite_isIntegrallyClosed_stalk_isIso_morphismRestrict_of_isIntegral
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 

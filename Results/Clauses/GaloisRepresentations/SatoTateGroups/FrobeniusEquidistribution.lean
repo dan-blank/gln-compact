@@ -4,7 +4,6 @@ import Results.Clauses.GaloisRepresentations.SatoTateLaw.GeometricRepresentation
 import Results.Clauses.GaloisRepresentations.SatoTateLaw.Eigenvalues
 import Results.Clauses.GaloisRepresentations.SatoTateLaw.UnitaryPart
 
-set_option autoImplicit false
 
 noncomputable section
 

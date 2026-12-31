@@ -6,7 +6,6 @@ open scoped ComplexConjugate
 noncomputable section
 namespace ArtinGaloisProofs.SupercuspidalFixedPlace
 open SymplecticTransfer AdelicSymplecticBasics SymplecticTransfer.G1 WhittakerFunctionals LocalCorrespondence LocalCorrespondence.LF
-set_option linter.unusedSectionVars false
 variable {x : LocalCorrespondence.LF} {m n : ℕ}
 
 def InCentralPeriodShell (g : x.G n) : Prop := (x.q : ℝ) ^ (-(n : ℤ)) < ‖g.val.det‖ ∧ ‖g.val.det‖ ≤ 1

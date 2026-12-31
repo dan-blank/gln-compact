@@ -10,7 +10,6 @@ import AnabelianGeometry.ReciprocityLaw.Degeneration.Skeleta.Stabilisation
 import AnabelianGeometry.ReciprocityLaw.Degeneration.HomologyCovers.ToricRankGrowth
 import AnabelianGeometry.ReciprocityLaw.Degeneration.VanishingCycles.FiniteRamification
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Degeneration
 open Filter

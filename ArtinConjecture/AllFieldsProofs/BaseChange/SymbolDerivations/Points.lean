@@ -5,7 +5,6 @@ import ArtinConjecture.AllFields.GaloisPoints.LargeLevels
 import ArtinConjecture.AllFields.Monodromy.Lemmas
 noncomputable section
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 namespace ArtinAllFieldsProofs.DerivationDualNumbers
 open IsLocalRing ArtinSoluble ArtinSoluble.CA ArtinAllFields ArtinAllFields.Gal
 

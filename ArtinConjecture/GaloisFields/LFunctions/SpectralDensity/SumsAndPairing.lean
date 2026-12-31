@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.TraceFormula.RelativeTraceFormula.InductionS
 import ArtinConjecture.GaloisFields.LFunctions.ExponentialSeries.Monomials
 import ArtinConjecture.GaloisFields.LFunctions.Continuation.Symmetries
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open Complex Filter
 open scoped Classical ComplexConjugate
 noncomputable section

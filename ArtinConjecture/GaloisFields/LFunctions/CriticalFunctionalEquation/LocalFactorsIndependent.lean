@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.LFunctions.CriticalFunctionalEquation.StandardCharacter
 import ArtinConjecture.GaloisFields.Statements.ZetaTower.LocalDuality
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 open NumberField IsDedekindDomain HeightOneSpectrum Filter Topology WithZero
 open scoped Classical

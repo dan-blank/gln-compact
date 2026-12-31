@@ -3,7 +3,6 @@ import Functoriality.SmallRank.ClassFieldTheory.Reciprocity.FirstInequality
 import Functoriality.SmallRank.AutomorphicForms.StrongMultiplicityOne.Main
 import Functoriality.SmallRank.AutomorphicForms.GeneralLinearGroups.RankinSelberg
 open NumberField Matrix Filter Topology
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace LocalCoefficients.BaseChangeRankOne

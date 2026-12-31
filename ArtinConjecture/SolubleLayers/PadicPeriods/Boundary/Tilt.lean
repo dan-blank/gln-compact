@@ -2,7 +2,6 @@ import ArtinConjecture.SolubleLayers.PadicPeriods.Boundary.TeichmullerDigits
 
 open Filter Topology
 
-set_option linter.unusedSectionVars false
 namespace ArtinSoluble.P.Bdry.Tilting
 open Phase
 noncomputable section

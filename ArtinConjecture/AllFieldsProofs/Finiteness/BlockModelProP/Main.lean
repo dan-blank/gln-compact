@@ -7,7 +7,6 @@ import ArtinConjecture.AllFields.EveryField.PatchedComplexes.InducedModules
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.FixedField
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.Chart
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 namespace ArtinAllFieldsProofs.BlockModelProP

@@ -4,7 +4,6 @@ import ArtinConjecture.AllFields.Monodromy.Conjugation
 import ArtinConjecture.AllFields.EisensteinDivisor.Statement
 import ArtinConjecture.AllFieldsProofs.BaseChange.DistinguishedPolynomials.Flag
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.DistinguishedPolynomialComparison
 open ArtinSoluble ArtinAllFields

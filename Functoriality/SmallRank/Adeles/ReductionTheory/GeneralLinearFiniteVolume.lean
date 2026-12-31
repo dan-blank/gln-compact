@@ -4,7 +4,6 @@ import Functoriality.SmallRank.Assembly.AnalyticHypotheses.Statement
 section
 open NumberField IsDedekindDomain Matrix Set Filter Topology MeasureTheory
 open scoped Pointwise ENNReal
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalHarmonicAnalysis.Red
 open SymplecticTransfer AdelicSymplecticBasics
@@ -172,8 +171,6 @@ end
 section
 open Matrix Set Filter Topology MeasureTheory
 open scoped Pointwise ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.FlathNumberField
 open SymplecticTransfer Red WhittakerFunctionals
@@ -404,8 +401,6 @@ end
 section
 open Matrix Set Filter Topology MeasureTheory
 open scoped Pointwise ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.FlathNumberField
 open SymplecticTransfer Red WhittakerFunctionals

@@ -13,7 +13,6 @@ import Functoriality.SmallRank.AutomorphicForms.SystemsOfForms.DeepCharacterCand
 import Functoriality.SmallRank.AutomorphicForms.SystemsOfForms.MackeyFormula
 import Functoriality.SmallRank.AutomorphicForms.SystemsOfForms.SolubleClosureModels
 import Functoriality.SmallRank.AutomorphicForms.SolubleTransfers.TemperedEverywhere
-section
 namespace SolubleTowers.M
 open SolubleTowers.N
 variable (A : SolubleTowers.Cv.G1A)
@@ -24,23 +23,17 @@ theorem ew : WeakTransferSolubleClosure := endW I Z ws syA (wXa I) qe cmp twF ar
 theorem aa : StrongArtinAdmissible := strongArtinAdmissible_holds (ew A) eig monI vg mA mB v1 art
 theorem nn : NonNormal := nonNormal automorphicTransferInputs_holds I (modelsInAlgClosure_of_towers twF) (plD I) twF (ew A) (aa A) (wXa I) (wXt I) tpall infta c4 core ab inf00
 end SolubleTowers.M
-end
-section
 namespace SolubleTowers
 theorem nonNormal : NonNormal := M.nn N.g1A
 theorem exactLifts : N.ExactTransferSolubleClosure := M.ex N.g1A
 theorem weakLifts : N.WeakTransferSolubleClosure := M.ew N.g1A
 end SolubleTowers
-end
-section
 namespace SolubleTowers
 open M N
 theorem M.second_assembled_auxiliary_statement : TPa := tPa I (tPn I Z (t3n I Z spt (recSp Z) tpu) (bCn I ws xw exactLifts weakLifts) (baseChange_conjugate_members_finite_descents I ws xw exactLifts weakLifts)
   (deep_characters_unramified_at_places xH art) assembled_auxiliary_statement exactLifts ws syA (wXa I) twF art) qe cmp twF arthur_clozel_induction_baseChange nonUnitaryLifts_holds
 theorem tensorAll' : TensorAll := tensorAll automorphicTransferInputs_holds I (modelsInAlgClosure_of_towers twF) (plD I) twF M.second_assembled_auxiliary_statement tpall (wXt I) infta
 end SolubleTowers
-end
-section
 namespace SolubleTowers
 open M N
 theorem temperedAll' : TemperedAll := temperedAll automorphicTransferInputs_holds I Z (modelsInAlgClosure_of_towers twF) UnitaryConverseTheorem.SolubleBaseChangeInduction.fieldX UnitaryConverseTheorem.SolubleBaseChangeInduction.tpInf infO tU tB automorphic_induction_statement_holds bco UnitaryConverseTheorem.SolubleBaseChangeInduction.locEx t4f t4i
@@ -53,4 +46,3 @@ theorem M.mw : WeakTransferTotallyRealCompositum := mixW I Z ws syA qe cmp twF a
 theorem M.mt : MixedTransfers := mixedTransfers automorphicTransferInputs_holds I (plD I) (M.mw S) (wXa I) (modelsInAlgClosure_of_towers twF)
 theorem M.si : StrongInside := strongInside ab (strongArtinRadical_holds I twF (M.mw S) (aa g1A) (brQ eig monI vg) mA mB vg v1 inf00) (modelsInAlgClosure_of_towers twF)
 end SolubleTowers
-end

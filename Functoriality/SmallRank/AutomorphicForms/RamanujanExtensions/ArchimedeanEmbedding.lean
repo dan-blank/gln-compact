@@ -2,8 +2,6 @@ import Functoriality.SmallRank.LFunctions.Asai.FiniteAdeles
 import Functoriality.SmallRank.LFunctions.Asai.Statement
 section
 open NumberField Module Filter Topology
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.InfiniteEmbeddingTrace
 open AutomorphicRepresentationsGL CMBaseChange
@@ -170,9 +168,6 @@ end
 end CyclicBaseChange.InfiniteEmbeddingTrace
 end
 end
-section
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange
 open CyclicBaseChange.InfiniteEmbeddingTrace in
@@ -186,5 +181,4 @@ theorem embAll : ∀ (K L : Type) [Field K] [NumberField K] [Field L] [NumberFie
            R_norm := norm_archimedeanMap, R_smul := archimedeanMap_smul, F_cont := CMBaseChange.continuous_finiteAdeleMap, F_ev := CMBaseChange.ev_Fm_eq_lcm_ev, rat := adelicMap_algebraMap
            dk := CMBaseChange.absDegree_eq_two_mul_of_finrank_eq_two h2, trR := tr_R (δ : L) t, prodAdditiveCharacterTrivial := tr_v (δ : L) t, trA := addChar_mul_adelicMap_eq_one (δ : L) t, ae := CMBaseChange.ae_spl h2 }⟩
 end CyclicBaseChange
-end
 end

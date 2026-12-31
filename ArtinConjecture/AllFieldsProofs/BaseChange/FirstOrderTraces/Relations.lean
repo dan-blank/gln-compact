@@ -1,7 +1,6 @@
 import Mathlib
 import ArtinConjecture.AllFields.EisensteinDivisor.Ladder.Cone
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.TraceCharacterZeroPairing
 open ArtinAllFields.EisensteinLadder

@@ -53,7 +53,6 @@ theorem th_core (co : RestrictionCompositionFormRules) (dd : DD) (fz : FZ) (rp :
     rw [cocycleForm_comp, cocycleForm_comp]
     exact ((co p X hp t B J Q π mp V.toOpenSubgroup).2 1 _ (continuousHom_comp_of_map_mul (z i) v.2.2.1 mu fun _ _ => trivial)).1 1 (m i ∘ ι) (fun _ _ => rfl)
       fun x h => (congrArg (l₁ i) (ew x h)).trans (e₁ i x (le h)).symm
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in

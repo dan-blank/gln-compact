@@ -3,7 +3,6 @@ import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.WeakMarking
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.TowersToLine.DerivationConclusion
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.TowersToLine.OpenStabiliserGenerators
 
-section
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints
 open AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers
@@ -21,4 +20,3 @@ theorem hyperplanePointGivesClass_holds₃_atEveryPrime (h : InAtEveryPrime p) :
 
 end AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints
 
-end

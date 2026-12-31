@@ -1,6 +1,5 @@
 import Reciprocity.LocalLanglands.Archimedean.GammaFactors
 
-set_option autoImplicit false
 
 open NumberField Filter Complex
 open scoped Classical ComplexConjugate

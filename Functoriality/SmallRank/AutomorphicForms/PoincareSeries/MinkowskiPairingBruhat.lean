@@ -5,7 +5,6 @@ import Functoriality.SmallRank.Adeles.AdelicGroups.ProductFormula
 section
 open MeasureTheory Filter Topology
 open scoped ENNReal
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SymplecticTransfer.WhittakerL2Bounds
 section meas
@@ -160,7 +159,6 @@ end
 section
 open MeasureTheory Filter Topology
 open scoped ENNReal
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SymplecticTransfer.WhittakerL2Bounds
 variable {H : Type} [Group H] [TopologicalSpace H] [IsTopologicalGroup H] [LocallyCompactSpace H]
@@ -359,7 +357,6 @@ end
 section
 open NumberField MeasureTheory Filter Topology
 open scoped ENNReal
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SymplecticTransfer.WhittakerL2Bounds
 open AdelicSymplecticBasics
@@ -400,7 +397,6 @@ end
 section
 open NumberField MeasureTheory Filter Topology
 open scoped ENNReal
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SymplecticTransfer.WhittakerL2Bounds
 open AdelicSymplecticBasics
@@ -549,7 +545,6 @@ end
 section
 open NumberField MeasureTheory Filter Topology
 open scoped ENNReal
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SymplecticTransfer.WhittakerL2Bounds
 open AdelicSymplecticBasics

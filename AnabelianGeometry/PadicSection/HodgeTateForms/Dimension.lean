@@ -2,7 +2,6 @@ import AnabelianGeometry.PadicSection.HodgeTateForms.Betti
 import AnabelianGeometry.PadicSection.HodgeTateForms.Kummer
 import AnabelianGeometry.PadicSection.Covers.GenericFibre
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.PadicSection.Forms

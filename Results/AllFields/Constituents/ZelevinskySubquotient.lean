@@ -1,6 +1,5 @@
 import Results.AllFields.Constituents.Products
 
-set_option autoImplicit false
 
 namespace SectionsAndComplements.Close.Gs
 open AutomorphicComparison (Rp GLv ParabolicInducedSpace IsSubquotientRep)

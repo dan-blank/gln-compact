@@ -1,8 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.TateCurve.SymmetricAdditionLaw
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Parts.TateCurvePoint
 
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
 
 namespace WeierstrassCurve
 
@@ -99,7 +97,6 @@ end AnnulusTranslateExtra
 
 end TateCurve
 
-set_option linter.unusedSectionVars false
 
 open WeierstrassCurve.Affine
 open Polynomial
@@ -111,7 +108,6 @@ variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [Complete
   [CharZero K] [DecidableEq K]
 variable {q u v : K}
 
-section Factorization
 
 noncomputable def xPairNum (u v : K) (d : ℕ) : K :=
   (d : K) * (∑ k ∈ Finset.range d, u ^ k * v ^ (d - 1 - k)) *
@@ -360,9 +356,7 @@ theorem eq_or_mul_eq_one_of_pointX_eq (hq0 : q ≠ 0) (hq : ‖q‖₊ < 1) (hu0
   · exact Or.inl (sub_eq_zero.mp h)
   · exact Or.inr (sub_eq_zero.mp h).symm
 
-end Factorization
 
-section TwoTorsion
 
 lemma two_nsmul_point_ne_zero (hyps : SymAddHyps q) (hq0 : q ≠ 0) (hq : ‖q‖₊ < 1)
     (hu0 : u ≠ 0) (hu : OffLattice q u) (hu2 : OffLattice q (u ^ 2))
@@ -390,7 +384,6 @@ lemma two_nsmul_point_ne_zero (hyps : SymAddHyps q) (hq0 : q ≠ 0) (hq : ‖q�
   · rw [Point.add_self_of_Y_ne hy] at h2
     exact Point.some_ne_zero _ h2
 
-end TwoTorsion
 
 end TateCurve
 
@@ -448,7 +441,6 @@ private lemma quad_transfer (x y s t : K)
         - 4 * (x - y) ^ 2 *
           (x ^ 4 - 2 * a₄ q * x ^ 2 - 8 * a₆ q * x - a₆ q + a₄ q ^ 2) ^ 2) * h4
 
-section AuxiliaryPoints
 
 private structure DiamondAux (q u w : K) : Prop where
   ne_zero : w ≠ 0
@@ -800,7 +792,6 @@ private lemma exists_diamond_aux (hq0 : q ≠ 0) (hq : ‖q‖₊ < 1) {u : K} (
       exact one_add_pow_mul_ne_one hq0 hq hn₁.1 (by omega) hone
     · exact hpairgood.2 (by linear_combination h')
 
-end AuxiliaryPoints
 
 private lemma diamond_branch (hq0 : q ≠ 0) (hq : ‖q‖₊ < 1)
     (hsum : ∀ u v : K, AddParams q u v →
@@ -944,7 +935,6 @@ theorem symAddHyps_of_sum_prod (hq0 : q ≠ 0) (hq : ‖q‖₊ < 1)
 
 end TateCurve
 
-set_option linter.unusedSectionVars false
 
 open Polynomial
 open scoped NNReal
@@ -962,7 +952,6 @@ theorem two_mul_pointY_add_pointX_sq (hq0 : q ≠ 0) (hq : ‖q‖₊ < 1) (hu0 
   have h := equation_pointX_pointY hq0 hq hu0 hu
   linear_combination 4 * h
 
-section PerPair
 
 theorem symAdd_prod_of_sum_of_diff_sq (hq0 : q ≠ 0) (hq : ‖q‖₊ < 1)
     (hu0 : u ≠ 0) (hu : OffLattice q u) (hv0 : v ≠ 0) (hv : OffLattice q v)
@@ -1004,6 +993,5 @@ theorem symAdd_prod_of_sum_of_diff (hq0 : q ≠ 0) (hq : ‖q‖₊ < 1)
       symProdNum q (pointX q u) (pointX q v) :=
   symAdd_prod_of_sum_of_diff_sq hq0 hq hu0 hu hv0 hv hne hsum (by rw [hdiff]; ring)
 
-end PerPair
 
 end TateCurve

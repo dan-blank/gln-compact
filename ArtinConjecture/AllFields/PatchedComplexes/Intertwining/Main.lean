@@ -5,7 +5,6 @@ import ArtinConjecture.AllFields.PatchedComplexes.Frames.GradedMapCalculus
 import ArtinConjecture.AllFields.Complexes.OrdinaryChains.Zeta
 import ArtinConjecture.AllFields.IwahoriLevel.Completions
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped Classical Topology
 namespace ArtinAllFields.Cx.IntertwiningIntegral₃
 open Filter Lc Ch

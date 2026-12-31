@@ -1,6 +1,5 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.WeierstrassCurve.RationalPointMap
 
-set_option autoImplicit false
 
 namespace WeierstrassCurve
 

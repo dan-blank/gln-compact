@@ -20,7 +20,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker
 open SymplecticTransfer UnitaryLift
@@ -130,7 +129,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker
 namespace Red
@@ -235,7 +233,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker
 namespace Red
@@ -294,7 +291,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker
 namespace Red
@@ -338,7 +334,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker
 namespace Red
@@ -424,7 +419,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker
 namespace Red

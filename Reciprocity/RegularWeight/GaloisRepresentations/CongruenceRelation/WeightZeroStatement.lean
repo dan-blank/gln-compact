@@ -19,7 +19,6 @@ import Functoriality.SmallRank.GaloisRepresentations.ConjugateSelfDual.HeckePoly
 section
 open scoped NumberField TensorProduct Matrix Classical
 open CategoryTheory AlgebraicGeometry IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Polynomial Filter UnitarySimilitudeShimura
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori
 section
@@ -88,7 +87,6 @@ open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
 open AutomorphyLifting.X (IsCrystallineWeightsIn)
 open Crystallinity (IsPlaceOfEmbedding Free)
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori
 def EichlerShimuraModuleTorsionLimit : Prop := ∀ (p : ℕ) [Fact p.Prime] (N E : ℕ) (lo hi : ℤ) (k : Fld) [NumberField k] (w : Pl k) (v : UnitarySimilitudeShimura.Over k w)
@@ -182,8 +180,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix Classical
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup UnitarySimilitudeShimura UnitarySimilitudeShimura.ShimuraTowerCohomology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori.CongruenceRelationDatum
 open EichlerShimuraIwahori.DeepNormalLevel EichlerShimuraIwahori.LevelQuotientAction EichlerShimuraIwahori.DeepLevelPointSurjective EichlerShimuraIwahori.CorrespondencePointPermutation
@@ -255,8 +251,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix Classical
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup UnitarySimilitudeShimura UnitarySimilitudeShimura.ShimuraTowerCohomology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori
 open EichlerShimuraIwahori.SubrepresentationModel EichlerShimuraIwahori.DeepLevelPointSurjective EichlerShimuraIwahori.CongruenceRelationDatum EichlerShimuraIwahori.HeckeOperatorGenericFibre EichlerShimuraIwahori.HeckeTermIdentity EichlerShimuraIwahori.TowerCohomologyPackage
@@ -410,7 +404,6 @@ end
 section
 open scoped Classical
 open UnitarySimilitudeShimura UnitarySimilitudeShimura.Hk
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori
 namespace HeckeCoefficientCommutation
@@ -500,7 +493,6 @@ end
 section
 open scoped Classical
 open Polynomial UnitarySimilitudeShimura UnitarySimilitudeShimura.Hk IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori
 namespace HeckeCoefficientEigenvalues
@@ -586,7 +578,6 @@ end
 section
 open scoped Classical NumberField TensorProduct Matrix
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement UnitarySimilitudeShimura Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori
 namespace RestrictedCongruenceRelation
@@ -625,7 +616,6 @@ end
 section
 open scoped NumberField Matrix Classical
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori
 namespace EichlerShimuraTwist
@@ -704,7 +694,6 @@ end
 section
 open scoped NumberField Matrix Classical
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori
 namespace GoodRepEichlerShimura
@@ -890,7 +879,6 @@ open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
 open AutomorphyLifting.X (IsCrystallineWeightsIn)
 open Crystallinity (IsPlaceOfEmbedding Free)
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori.HeckePolynomialCongruence
 open UnitarySimilitudeShimura (hpoly qw)

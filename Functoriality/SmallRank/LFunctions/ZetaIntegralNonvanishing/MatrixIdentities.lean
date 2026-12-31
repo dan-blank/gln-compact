@@ -2,7 +2,6 @@ import Functoriality.SmallRank.LFunctions.ZetaIntegralNonvanishing.OpenCell
 import Functoriality.SmallRank.LFunctions.ZetaIntegralNonvanishing.ComplexMeasures
 section
 open Matrix Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SymplecticTransfer.E5
 open AdelicSymplecticBasics
@@ -126,7 +125,6 @@ end
 end
 section
 open Matrix Filter Topology MeasureTheory BoundedContinuousFunction
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SymplecticTransfer.E5
 open AdelicSymplecticBasics
@@ -226,7 +224,6 @@ end
 end
 section
 open Matrix Filter Topology MeasureTheory BoundedContinuousFunction
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SymplecticTransfer.E5
 open AdelicSymplecticBasics
@@ -249,7 +246,6 @@ end
 end
 section
 open Matrix Filter Topology MeasureTheory BoundedContinuousFunction
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SymplecticTransfer.E5
 open AdelicSymplecticBasics

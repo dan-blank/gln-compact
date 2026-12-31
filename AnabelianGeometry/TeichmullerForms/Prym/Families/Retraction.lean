@@ -1,6 +1,5 @@
 import AnabelianGeometry.TeichmullerForms.Prym.Families.Sections
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Prym.Families.Etale

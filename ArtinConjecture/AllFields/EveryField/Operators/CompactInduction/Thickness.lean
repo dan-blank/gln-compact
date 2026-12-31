@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFields.EveryField.Operators.CompactInduction.HNNExtension
 import ArtinConjecture.AllFields.EveryField.Operators.CompactInduction.Defs
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical
 namespace ArtinAllFields.EF.Op.Th

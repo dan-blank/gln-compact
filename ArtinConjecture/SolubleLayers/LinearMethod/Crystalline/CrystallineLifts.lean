@@ -74,7 +74,6 @@ theorem Induct.quotient {B Q} (h : Induct (S := S) ρ B Q) {A₀ D : Type} [Comm
   · exact (o.2.1 a _ b).imp fun _ e => ⟨e.cont, e.mul⟩
   · rw [b]; exact (o.2.2 P w a).imp fun _ e => ⟨e.cont, e.mul⟩
 
-set_option linter.unusedVariables false in
 theorem Induct.isCrys {B Q} (h : Induct (S := S) ρ B Q) {A₀ : Type} [CommRing A₀] [Algebra (PadicAlgCl p) A₀]
     [Module.Finite (PadicAlgCl p) A₀] (f : A₀ →ₐ[PadicAlgCl p] A) (bc : IsBaseChange C f.toLinearMap) {ρ₀ : PadicAbsoluteGaloisGroup₂ p → Matrix ν ν A₀}
     (hρ : ∀ g : S.H S.v, ρ g = (ρ₀ g).map f) (alg : Algebraic p C {a | ∃ (g : S.H S.v) (i j : ν), ρ g i j = a})

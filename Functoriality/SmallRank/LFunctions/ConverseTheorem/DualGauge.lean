@@ -5,8 +5,6 @@ import Functoriality.SmallRank.LFunctions.UnitaryConverse.SemilocalStatements
 section
 open NumberField Filter MeasureTheory Matrix
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.Cp.LocalGauges
 open AutomorphicRepresentationsGL hiding WBC
@@ -169,8 +167,6 @@ end
 section
 open NumberField Filter Matrix
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.Cp.LocalGauges
 open AdelicSymplecticBasics (Pl Fv)
@@ -334,8 +330,6 @@ end
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.Cp.LocalGauges
 open AdelicSymplecticBasics (Pl Fv)
@@ -414,8 +408,6 @@ end
 section
 open NumberField Filter Topology
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.Cp.LocalGauges
 open AutomorphicRepresentationsGL hiding WBC

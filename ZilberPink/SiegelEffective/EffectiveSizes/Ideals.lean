@@ -2,7 +2,6 @@ import ZilberPink.SiegelEffective.EffectiveStatements.Ideals
 import ZilberPink.SiegelEffective.EffectiveSizes.GoodLevelData
 import ZilberPink.Siegel.IdealDenominators.PerfectIdealDenominator
 
-set_option autoImplicit false
 noncomputable section
 namespace SiegelZilberPink
 open Matrix IntegralMatrixEigenvalues

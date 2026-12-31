@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Count.Steps
 import AnabelianGeometry.ProPReciprocityLaw.Count.Relations.Fields
 import AnabelianGeometry.ProPReciprocityLaw.Count.Relations.Linear
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Count.Relations

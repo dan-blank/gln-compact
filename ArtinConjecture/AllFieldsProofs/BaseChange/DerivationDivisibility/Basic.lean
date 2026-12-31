@@ -4,8 +4,6 @@ import ArtinConjecture.AllFields.Monodromy.InitialPointLemmas
 import ArtinConjecture.SolubleLayers.Algebra.IwasawaAlgebra.Main
 import Mathlib
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace ArtinAllFieldsProofs.TaylorMomentDivisibility

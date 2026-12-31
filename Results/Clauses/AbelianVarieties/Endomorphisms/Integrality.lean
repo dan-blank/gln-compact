@@ -1,6 +1,5 @@
 import Results.Clauses.AbelianVarieties.Statements.HomomorphismSteps
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AbelianCuspForms.AbsoluteValuesIntegrality

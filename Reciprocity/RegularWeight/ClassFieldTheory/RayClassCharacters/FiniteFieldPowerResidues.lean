@@ -4,7 +4,6 @@ import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
 import Mathlib.RingTheory.Polynomial.ScaleRoots
 import Mathlib.RingTheory.Polynomial.Resultant.Basic
 import Functoriality.SmallRank.GaloisRepresentations.AutomorphyLifting.AuxiliaryPrimeChoice
-section
 noncomputable section
 namespace WeightedShifting
 namespace PowerResidueAuxPrime
@@ -60,8 +59,6 @@ theorem dvd_of_fix {K : Type*} [Field K] {z : K} {d Q : ℕ} (hz : IsPrimitiveRo
 end PowerResidueAuxPrime
 end WeightedShifting
 end
-end
-section
 noncomputable section
 namespace WeightedShifting
 namespace UnitRootsFiniteSet
@@ -125,9 +122,6 @@ theorem prime_factor_mem {R : Type*} [CommRing R] (P : Ideal R) [P.IsPrime] :
 end UnitRootsFiniteSet
 end WeightedShifting
 end
-end
-section
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace LatticeSmallNormDivisibility
@@ -194,7 +188,6 @@ theorem lat {V : Type} [NormedAddCommGroup V] [NormedSpace ℚ_[p] V] (L : AddSu
 
 end LatticeSmallNormDivisibility
 end WeightedShifting
-end
 end
 section
 open Polynomial

@@ -1,12 +1,10 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.OfModules
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.TwoAffineOpenCover.SectionsFlat
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.LocallyFree.ProjectiveSections
-section
 namespace FermatProofs.S_AlgebraicGeometry_OModulePresheaf_flat_cochain_ofModules_of_locallyTrivial
 
 universe u
 
-set_option autoImplicit false
 section CechFlat
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace
 
@@ -66,7 +64,6 @@ theorem solution
 end CechFlat
 end S_AlgebraicGeometry_OModulePresheaf_flat_cochain_ofModules_of_locallyTrivial
 end FermatProofs
-end
 section
 
 universe u

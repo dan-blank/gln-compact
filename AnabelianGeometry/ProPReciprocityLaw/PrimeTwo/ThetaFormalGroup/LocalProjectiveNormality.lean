@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.ThetaFormalGroup.StoneVonNeumann
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.Reduction.TropicalTheta
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Two.Model.Sections

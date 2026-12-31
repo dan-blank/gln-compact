@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.GaloisRepresentations.DeformationData.FieldC
 import ArtinConjecture.GaloisFields.NumberFields.LargeField.RestrictionSurjective
 
 set_option autoImplicit false
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace ArtinGaloisProofs.B3axis

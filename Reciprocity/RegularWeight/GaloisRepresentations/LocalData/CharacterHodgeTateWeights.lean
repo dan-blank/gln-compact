@@ -181,7 +181,6 @@ end
 end GenericUnitsExistence
 end EichlerShimuraIwahori
 end
-section
 
 namespace EichlerShimuraIwahori
 namespace SeparatedOrderedWeights
@@ -313,7 +312,6 @@ theorem equiv_ordTr {u w : Fin n₀ → ℤ} {G : ℕ} (hu : Function.Injective 
 
 end SeparatedOrderedWeights
 end EichlerShimuraIwahori
-end
 section
 
 open scoped Matrix Classical

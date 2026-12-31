@@ -1,7 +1,6 @@
 import Results.AllFields.Descent.GaloisArtinRepresentations
 import Results.Clauses.NumberFields.HasseWeilTransport.SerreFactors
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Matrix

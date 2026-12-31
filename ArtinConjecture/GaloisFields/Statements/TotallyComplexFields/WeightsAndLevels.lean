@@ -7,8 +7,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (Rp GLv)
 open AutomorphicRepresentationsGL (Cusp)
 open ArithmeticGroupCohomology (Level LocalisationVanishes GLa GLq rationalToAdelicGL₅ localToAdelicGL prodGL IsLev IsTorsionFreeLevel)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArtinGalois.RCt
 open AutomorphicCohomology (cohomologyBottomDegree lz standardParabolic matRep coefficientCohomology TS principalLevel₂ heckeEigensystemOfHom IsSph)

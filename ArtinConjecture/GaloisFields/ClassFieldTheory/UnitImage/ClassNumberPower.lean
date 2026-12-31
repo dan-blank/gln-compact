@@ -5,7 +5,6 @@ open scoped Classical
 noncomputable section
 namespace ArtinGaloisProofs.UnramifiedZpCharacter
 open CharactersWithLocalConditions WeilDeligneTheory
-set_option linter.unusedSectionVars false
 variable {k : Fld} [NumberField k] {A : Type} [CommGroup A] [TopologicalSpace A] [T2Space A]
   [IsTopologicalGroup A]
 

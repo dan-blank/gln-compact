@@ -13,7 +13,6 @@ open scoped Matrix Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing
 open PolarisedDeformation hiding IsAttachedIntegerExponent hp hf Rg Known Out Res
 open AutomorphicRepresentationsGL (Cusp)
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace SemistableCompatibility

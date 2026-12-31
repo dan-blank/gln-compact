@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.RealGroups.UnitaryAverages.SmoothAverage
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open Matrix MeasureTheory
 open scoped ComplexConjugate
 noncomputable section

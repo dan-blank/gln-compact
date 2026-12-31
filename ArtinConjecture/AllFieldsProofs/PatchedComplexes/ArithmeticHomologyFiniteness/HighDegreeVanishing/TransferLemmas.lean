@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.EveryField.PatchedComplexes.PatchingDefs
 import ArtinConjecture.AllFields.Complexes.OrdinaryChains.Convolution
 import ArtinConjecture.AllFields.Complexes.OrdinaryChains.Epsilon.NeatLatticeStabilisers
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 open CategoryTheory Limits
@@ -11,7 +10,6 @@ namespace ArtinAllFieldsProofs.NeatLevelResolution
 open ArtinAllFields.EF.Sh ArtinAllFields.Cx ArtinAllFields.Ch
 
 open ArtinAllFields.Cx.Lc
-set_option linter.unusedSectionVars false
 variable {p N : ℕ} [Fact p.Prime] {K : Type} [Field K] [NumberField K] (X : Side p K)
 
 theorem coef_mono {R W : Type} [CommRing R] [AddCommGroup W] [Module R W] {S : Set (Pl K)} {U U' : Subgroup (GA K N)}

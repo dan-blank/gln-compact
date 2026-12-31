@@ -11,7 +11,6 @@ open AutomorphicRepresentationsGL (GA finitePlaceEmbeddingGL Cusp)
 open DefiniteUnitaryGroup (LocalAlgebraAt Spl)
 open scoped DefiniteUnitaryGroup
 open WeilDeligneTheory (Mat)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.GlobalJacquetLanglandsLemmas
 open LocalHarmonicAnalysis SymplecticTransfer TensorTestFunction JacquetLanglandsIdentity
@@ -135,7 +134,6 @@ open AutomorphicRepresentationsGL (GA finitePlaceEmbeddingGL Cusp abI adelicDet 
 open DefiniteUnitaryGroup (LocalAlgebraAt Spl)
 open scoped DefiniteUnitaryGroup
 open WeilDeligneTheory (Mat)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.GlobalJacquetLanglandsLemmas
 open LocalHarmonicAnalysis SymplecticTransfer TensorTestFunction JacquetLanglandsIdentity LocalJacquetLanglandsExistence
@@ -310,7 +308,6 @@ open AutomorphicRepresentationsGL (GA finitePlaceEmbeddingGL Cusp abI adelicDet 
 open DefiniteUnitaryGroup (LocalAlgebraAt Spl)
 open scoped DefiniteUnitaryGroup
 open WeilDeligneTheory (Mat)
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 1600000
 noncomputable section
 namespace SimpleTraceFormula.GlobalJacquetLanglandsLemmas
@@ -385,7 +382,6 @@ end
 section
 open scoped Topology
 open WeilDeligneTheory (Mat)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.GlobalJacquetLanglandsLemmas
 open LocalHarmonicAnalysis SymplecticTransfer TensorTestFunction
@@ -440,7 +436,6 @@ open AutomorphicRepresentationsGL (GA finitePlaceEmbeddingGL Cusp abI adelicDet 
 open DefiniteUnitaryGroup (LocalAlgebraAt Spl)
 open scoped DefiniteUnitaryGroup
 open WeilDeligneTheory (Mat)
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 1600000
 noncomputable section
 namespace SimpleTraceFormula.GlobalJacquetLanglandsLemmas
@@ -530,7 +525,6 @@ open AutomorphicRepresentationsGL (GA finitePlaceEmbeddingGL Cusp abI adelicDet 
 open DefiniteUnitaryGroup (LocalAlgebraAt Spl)
 open scoped DefiniteUnitaryGroup
 open WeilDeligneTheory (Mat)
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 1600000
 noncomputable section
 namespace SimpleTraceFormula.GlobalJacquetLanglandsLemmas

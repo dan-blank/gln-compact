@@ -1,6 +1,5 @@
 import Results.AllFields.RestrictedTensorProducts.MultilinearMap
 
-set_option autoImplicit false
 
 open Filter Module Function PiTensorProduct
 open scoped TensorProduct Classical

@@ -10,7 +10,6 @@ def mkD {A : Type} (a b : A) : DualNumber A := (a, b)
 @[simp] theorem fst_mkD {A : Type} (a b : A) : (mkD a b).fst = a := rfl
 @[simp] theorem snd_mkD {A : Type} (a b : A) : (mkD a b).snd = b := rfl
 
-set_option linter.style.haveILetI false
 
 section top
 variable {p : ℕ} [Fact p.Prime] (O : Type) [CommRing O] [IsDomain O] [Algebra ℤ_[p] O] [CharZero O]

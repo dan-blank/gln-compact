@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.AutomorphicForms.ClosedFormPrimitive.FrameFormClosed
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open NumberField IsDedekindDomain Filter Topology
 open scoped Classical TensorProduct Matrix Matrix.Norms.Operator
 noncomputable section

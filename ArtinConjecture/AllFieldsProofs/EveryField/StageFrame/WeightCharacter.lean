@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.EveryField.StageFrame.FrobeniusReciprocit
 import ArtinConjecture.AllFieldsProofs.Finiteness.FineGroupModule.Deformation.FineGroup
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.ParabolicInduction.CompactSection
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 namespace ArtinAllFieldsProofs.StepFrameModP

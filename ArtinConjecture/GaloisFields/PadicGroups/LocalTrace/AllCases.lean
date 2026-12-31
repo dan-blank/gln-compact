@@ -6,7 +6,6 @@ set_option autoImplicit false
 open NumberField IsDedekindDomain Matrix
 open scoped Classical
 noncomputable section
-set_option linter.style.haveILetI false
 namespace ArtinGaloisProofs.loctrin
 open ArtinGalois.PrincipalSeriesJacquet (PS rr cK)
 variable {x : LocalCorrespondence.LF} {n : ℕ}

@@ -1,10 +1,8 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.MumfordTruncation
 import Mathlib.RingTheory.Noetherian.Basic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_TwoChartCech_Mumford_finite_K0
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -65,7 +63,6 @@ theorem solution
 end
 end S_TwoChartCech_Mumford_finite_K0
 end FermatProofs
-end
 section
 
 universe u v w

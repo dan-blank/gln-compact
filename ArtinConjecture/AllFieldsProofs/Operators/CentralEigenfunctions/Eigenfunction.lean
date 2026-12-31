@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.Operators.MeasureTwist.CentreAction
 import ArtinConjecture.AllFields.EveryField.Operators.Measure
 import ArtinConjecture.SolubleLayers.LinearMethod.GaloisRepresentations.Systems.ShearAlgebra
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 open Matrix Filter Topology Function IsLocalRing

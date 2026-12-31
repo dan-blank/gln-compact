@@ -7,7 +7,6 @@ import GaussianModel.FormsAsCovers.NearClass.Lift.TowerRegularity
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 namespace FormsAsCovers.Summit.Prime.Ends
 open QuaternionForms hiding len img
 open GaussianFoundations GaussianFoundations.Laurent Grand Grand.Variety Filter Topology Model Model.Over

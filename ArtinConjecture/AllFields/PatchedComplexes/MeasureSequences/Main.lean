@@ -4,7 +4,6 @@ import ArtinConjecture.AllFields.PatchedComplexes.MeasureSequences.InitialPoint
 import ArtinConjecture.AllFields.PatchedComplexes.MeasureSequences.Continuation
 import ArtinConjecture.AllFields.PatchedComplexes.MeasureSequences.LowRank
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.CyclicPatchedModules.MeasureSequences.SequenceDivision
 open CategoryTheory ArtinSoluble ArtinSoluble.CA Iwasawa IsLocalRing Fld.Lev EisensteinContinuation₃
 

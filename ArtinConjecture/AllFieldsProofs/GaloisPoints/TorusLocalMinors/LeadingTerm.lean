@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.GaloisPoints.ConeDefs
 import ArtinConjecture.AllFieldsProofs.GaloisPoints.TorusLocalMinors.MinorProduct
 noncomputable section
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 namespace ArtinAllFieldsProofs.YTorus2
 open ArtinSoluble ArtinSoluble.CA IsLocalRing ArtinAllFields ArtinAllFields.Gal
 variable {p : ℕ} [Fact p.Prime] {E : ImagQuad p} {F : Fld E} {n : ℕ} {b : Frame F} {S : F.Lev}

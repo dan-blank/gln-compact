@@ -6,7 +6,6 @@ open scoped ENNReal NNReal
 noncomputable section
 namespace ArtinGaloisProofs.SplitPlaceFold
 open SymplecticTransfer AdelicSymplecticBasics SymplecticTransfer.G1 WhittakerFunctionals LocalCorrespondence LocalCorrespondence.LF ArtinGaloisProofs.SupercuspidalFixedPlace
-set_option linter.unusedSectionVars false
 variable {x : LocalCorrespondence.LF} {n : ℕ}
 
 theorem key {M M' : Type} [Zero M] (φ : x.G n → M) (hl : IsLocallyConstant φ) {K : Set (x.G n)} (hK : IsCompact K)

@@ -2,7 +2,6 @@ import Functoriality.SmallRank.ModuliSpaces.PeriodMap.TraceForm
 import Functoriality.SmallRank.AbelianVarieties.ComplexUniformization.RiemannForms
 open NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup
 open scoped Matrix TensorProduct Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryShimuraModels.PeriodMap₃
 open TraceFormLinearAlgebra

@@ -1,7 +1,6 @@
 import AnabelianGeometry.CoveringTowers.Action.Independent
 import AnabelianGeometry.CoveringTowers.Action.RegularMeasures
 
-set_option autoImplicit false
 
 noncomputable section
 

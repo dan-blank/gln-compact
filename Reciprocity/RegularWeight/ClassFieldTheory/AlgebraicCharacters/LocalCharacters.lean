@@ -618,7 +618,6 @@ theorem character_potentially_unramified : DeRhamReciprocity.F.RegularAlgebraicP
 end DeRhamReciprocity.F.RankOnePotUnramified
 end
 end
-section
 
 namespace DeRhamReciprocity.F.RegularAlgebraicPotUnramified
 
@@ -628,14 +627,11 @@ theorem characterPotentiallyUnramified_holds : CharacterPotentiallyUnramified :=
 
 end DeRhamReciprocity.F.RegularAlgebraicPotUnramified
 
-end
-section
 
 namespace DeRhamReciprocity.F
 theorem localTransferImplication_holds : LocalTransferImplication := LocalCompatibilityAssembly.localTransferImplication_of RegularAlgebraicPotUnramified.regularAlgebraicOfAutomorphic_holds RegularAlgebraicPotUnramified.characterPotentiallyUnramified_holds
 theorem locZ_from : AutomorphicTransferInputs₂ → BrG → AutomorphicNotionsComparison → AutomorphyLifting.E.GaloisRepresentationExistsEveryRank → DeRhamReciprocity.SphericalLocalCompatibility₂ := LocalCompatibilityAssembly.locZ_of RegularAlgebraicPotUnramified.regularAlgebraicOfAutomorphic_holds RegularAlgebraicPotUnramified.characterPotentiallyUnramified_holds
 end DeRhamReciprocity.F
-end
 section
 
 open scoped Matrix Pointwise Classical

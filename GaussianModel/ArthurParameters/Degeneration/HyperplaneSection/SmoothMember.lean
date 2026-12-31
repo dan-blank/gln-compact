@@ -8,7 +8,6 @@ open RamanujanBound Variety Carrier Total Glue Filter Module
 open Test (chern)
 variable {k : Type} [Field k] [IsGround k] {X : Variety k} [X.Projective] [X.Integral] {Γ : Type} [Group Γ] {C : X.Covering Γ} [C.Smooth] {T : Bool → Cone k}
   {𝒦 : Carrier C T} {D : Datum 𝒦}
-set_option linter.unusedSectionVars false
 
 theorem Hyper.finrank_comap {A B : Type} [AddCommGroup A] [AddCommGroup B] [Module k A] [Module k B] [FiniteDimensional k A] [FiniteDimensional k B]
     {f : A →ₗ[k] B} (s : Function.Surjective f) (U : Submodule k B) : finrank k (U.comap f) + finrank k B = finrank k A + finrank k U := by

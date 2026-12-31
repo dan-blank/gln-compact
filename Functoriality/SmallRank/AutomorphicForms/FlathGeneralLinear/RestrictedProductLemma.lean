@@ -2,8 +2,6 @@ import Functoriality.SmallRank.AutomorphicForms.FlathGeneralLinear.RestrictedPro
 import Functoriality.SmallRank.RepresentationTheory.UnitaryRepresentations.AbstractFlath
 open NumberField IsDedekindDomain Matrix Set Filter Topology MeasureTheory
 open scoped Pointwise ENNReal InnerProductSpace TensorProduct
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis
 open SymplecticTransfer AdelicSymplecticBasics

@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_Module_finite_and_finrank_eq_sum_length_localizedModule_of_forall_subsingleton
 
-set_option autoImplicit false
 
 universe u
 
@@ -235,10 +233,8 @@ theorem solution
   exact finrank_eq_sum_aux (k := k) T (Module.finrank k H) H hT rfl
 end S_Module_finite_and_finrank_eq_sum_length_localizedModule_of_forall_subsingleton
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

@@ -3,8 +3,6 @@ import Functoriality.SmallRank.AutomorphicForms.TensorProduct.WeakProductRanks
 section
 open NumberField Filter Matrix
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace GT.TwoCharacterPrincipalSeries
@@ -82,8 +80,6 @@ end
 section
 open NumberField Filter Matrix
 open scoped Classical TensorProduct
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace GT.TemperedRankTwoDichotomy

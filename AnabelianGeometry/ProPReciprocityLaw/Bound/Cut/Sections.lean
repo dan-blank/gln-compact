@@ -3,7 +3,6 @@ import AbelianVarieties.MumfordTate.TateForms.Heights.TruncatedSections.Truncate
 import AnabelianGeometry.ProPReciprocityLaw.Bound.Cut.SimpleRoot
 import AnabelianGeometry.ProPReciprocityLaw.Bound.Cut.Split
 
-set_option autoImplicit false
 
 open Filter MvPolynomial
 

@@ -6,7 +6,6 @@ open scoped Matrix Pointwise Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField Polynomial
 open EllipticTateModule (IsOpenKernelHom IsComplexConjugation₄ du md)
 open TotallyRealModularity.G (HasLargeImage₂ LargeResidualData entriesInPrimeField ek)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TotallyRealModularity.PrimeFieldRepresentation
 variable {l : ℕ} [Fact l.Prime]

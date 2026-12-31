@@ -7,7 +7,6 @@ open scoped Classical
 noncomputable section
 namespace ArtinGaloisProofs.HeckeCharacterApproximation₂
 open ArtinGaloisProofs.HeckeCharacterOfForm
-set_option linter.unusedSectionVars false
 
 variable {F : Type} [Field F] [NumberField F]
 

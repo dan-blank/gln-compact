@@ -27,8 +27,6 @@ import Reciprocity.RegularWeight.NumberFields.Places.ComplexConjugation
 section
 open NumberField
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace AutomorphicCohomology
@@ -130,7 +128,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace AutomorphicCohomology
@@ -169,12 +166,10 @@ end PurityNonvanishing
 end AutomorphicCohomology
 end
 end
-section
 noncomputable section
 namespace AutomorphicCohomology
 theorem genericValue_nonzero_holds : WeightedShifting.GenericValueCongruence.ExistsPrimeNonzeroGenericValue := PurityNonvanishing.genericValue_nonzero_of_bound PurityExponentWeightBound.sBd PurityTransferToComplex.bridge
 end AutomorphicCohomology
-end
 end
 section
 open NumberField
@@ -182,7 +177,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace AutomorphicCohomology
@@ -268,7 +262,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace AutomorphicCohomology
@@ -324,22 +317,18 @@ end LocalCongruenceAtPlace
 end AutomorphicCohomology
 end
 end
-section
-set_option linter.unusedVariables false
 namespace AutomorphicCohomology
 theorem cong_of_valT (hV : SplittingCongruence.ValueContinuousInFrobenius) : WeightedShifting.GenericValueCongruence.Cong :=
   cong_of CompleteSplittingFrobenius.split_t CyclotomicFrobenius.cyc CyclotomicExtensionRoots.big hV
 theorem cong_of_rest (hA : SplittingCongruence.ValueProductOverPlaces) (hG : SplittingCongruence.ValTOf) : WeightedShifting.GenericValueCongruence.Cong :=
   cong_of_valT (SplittingCongruence.valueContinuousInFrobenius_of_congruence KernelNearIdentity.ker_n LocalCongruenceAtPlace.loc_c hA hG)
 end AutomorphicCohomology
-end
 section
 open NumberField MvPolynomial
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace AutomorphicCohomology
@@ -468,7 +457,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 open scoped Classical Pointwise
 noncomputable section
 namespace AutomorphicCohomology
@@ -494,7 +482,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 open scoped Classical Pointwise
 noncomputable section
 namespace AutomorphicCohomology
@@ -569,7 +556,6 @@ section
 open NumberField
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace AutomorphicCohomology
@@ -608,7 +594,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 open scoped Classical Pointwise
 noncomputable section
 namespace AutomorphicCohomology
@@ -638,19 +623,15 @@ end PlaceFactor
 end AutomorphicCohomology
 end
 end
-section
 namespace AutomorphicCohomology
 theorem valTOf_holds (hM : PlaceMatchingStatements.Match) : SplittingCongruence.ValTOf :=
   TwistValueFactorisation.valTOf_of hM PlaceFactor.place_f IntegralMatrixEntryBound.gen_c
 end AutomorphicCohomology
-end
 section
 open NumberField
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open scoped Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicCohomology
 namespace PlaceMatchingMap
@@ -719,7 +700,6 @@ open NumberField
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open scoped Pointwise
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace PrimeOverConjugatePlace
@@ -767,7 +747,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace AutomorphicCohomology
@@ -893,14 +872,10 @@ end IntegralElementCongruence
 end AutomorphicCohomology
 end
 end
-section
 namespace AutomorphicCohomology
 theorem algC_holds2 : SplittingCongruence.ValueProductOverPlaces := IntegralElementCongruence.main
 end AutomorphicCohomology
-end
-section
 namespace WeightedShifting
 theorem genBd_main : GenBd :=
   GenericElementBound.genBd_of_nonzero_value_of_congruence AutomorphicCohomology.genericValue_nonzero_holds (AutomorphicCohomology.cong_of_rest AutomorphicCohomology.algC_holds2 (AutomorphicCohomology.valTOf_holds AutomorphicCohomology.match_holds))
 end WeightedShifting
-end

@@ -5,7 +5,6 @@ import ArtinConjecture.AllFields.EveryField.Operators.MeasureConstantTerm
 import ArtinConjecture.AllFieldsProofs.Operators.PreKernelLift.PlacesAboveP
 import ArtinConjecture.AllFieldsProofs.Operators.PreKernelLift.FormalSumRules
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 open Matrix Filter NumberField Function IsLocalRing
@@ -15,7 +14,6 @@ open Ch ArtinAllFields.Cx
 open ArtinSoluble.L.Loc (Curve Model Z2)
 open ArtinSoluble.L.Op (Quad Periods Idx Good)
 open ArtinSoluble.C.Rec (Pole)
-set_option linter.unusedSectionVars false
 
 theorem integ_zero {Y R W : Type} [CommRing R] [AddCommGroup W] [Module R W] (μ : Set Y → R) (h : μ ∅ = 0) :
     integ μ (fun _ : Y => (0 : W)) = 0 := by

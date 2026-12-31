@@ -4,7 +4,6 @@ open scoped NumberField TensorProduct Matrix Topology Classical
 open NumberField IsDedekindDomain CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup
 open AutomorphicComparison (Rp GLv)
 open WeilDeligneTheory (Mat)
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitarySimilitudeShimura.Cl
 def Soft4' : Prop := UnitaryBaseChange.ForAllDivisionAlgebraData fun E _ _ _ B _ _ _ _ _ N C S A =>

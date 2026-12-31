@@ -1,10 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Algebra.DirectLimit
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_Algebra_exists_algHom_tensorProduct_map_eq_of_finitePresentation_of_isDirectLimit
 
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
 
 open scoped TensorProduct
 
@@ -279,10 +276,8 @@ theorem solution
   exact AlgHomSpreadDirected.exists_algHom f hR A B φ
 end S_Algebra_exists_algHom_tensorProduct_map_eq_of_finitePresentation_of_isDirectLimit
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open scoped TensorProduct
 
@@ -303,11 +298,8 @@ theorem Algebra.exists_algHom_tensorProduct_map_eq_of_finitePresentation_of_isDi
         φ (Algebra.TensorProduct.map (IsScalarTower.toAlgHom R₀ (G i) R) (AlgHom.id R₀ A) x) =
           Algebra.TensorProduct.map (IsScalarTower.toAlgHom R₀ (G i) R) (AlgHom.id R₀ B) (φ₀ x) := by p2m_exact_reverting @_root_.FermatProofs.S_Algebra_exists_algHom_tensorProduct_map_eq_of_finitePresentation_of_isDirectLimit.solution
 end
-section
 namespace FermatProofs.S_Algebra_exists_tensorProduct_map_apply_eq_of_finiteType_of_isDirectLimit
 
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
 
 open scoped TensorProduct
 
@@ -504,10 +496,8 @@ theorem solution
   exact AlgHomSpreadUnique.exists_apply_eq f hR A B φ₁ φ₂ h
 end S_Algebra_exists_tensorProduct_map_apply_eq_of_finiteType_of_isDirectLimit
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open scoped TensorProduct
 
@@ -530,11 +520,8 @@ theorem Algebra.exists_tensorProduct_map_apply_eq_of_finiteType_of_isDirectLimit
       Algebra.TensorProduct.map (f i j hij) (AlgHom.id R₀ B) (φ₁ x) =
         Algebra.TensorProduct.map (f i j hij) (AlgHom.id R₀ B) (φ₂ x) := by p2m_exact_reverting @_root_.FermatProofs.S_Algebra_exists_tensorProduct_map_apply_eq_of_finiteType_of_isDirectLimit.solution
 end
-section
 namespace FermatProofs.S_Algebra_exists_algEquiv_tensorProduct_map_eq_of_finitePresentation_of_isDirectLimit
 
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
 
 open scoped TensorProduct
 
@@ -742,10 +729,8 @@ theorem solution
   exact AlgEquivSpreadDirected.exists_algEquiv f hR A B e
 end S_Algebra_exists_algEquiv_tensorProduct_map_eq_of_finitePresentation_of_isDirectLimit
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open scoped TensorProduct
 
@@ -766,10 +751,8 @@ theorem Algebra.exists_algEquiv_tensorProduct_map_eq_of_finitePresentation_of_is
         e (Algebra.TensorProduct.map (IsScalarTower.toAlgHom R₀ (G i) R) (AlgHom.id R₀ A) x) =
           Algebra.TensorProduct.map (IsScalarTower.toAlgHom R₀ (G i) R) (AlgHom.id R₀ B) (e₀ x) := by p2m_exact_reverting @_root_.FermatProofs.S_Algebra_exists_algEquiv_tensorProduct_map_eq_of_finitePresentation_of_isDirectLimit.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_Smooth_exists_fg_subalgebra_of_smooth_pullback_snd
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 open scoped TensorProduct
@@ -950,12 +933,10 @@ theorem solution
   exact key
 end S_AlgebraicGeometry_Smooth_exists_fg_subalgebra_of_smooth_pullback_snd
 end FermatProofs
-end
 section
 attribute [-instance] IsDirectLimit.Module.instDirectLimitCoeLinearMapIdOfOfNonempty
 attribute [-simp] IsDirectLimit.Module.linearEquiv_symm_apply IsDirectLimit.linearEquiv_symm_apply IsDirectLimit.lift_of IsDirectLimit.Module.linearEquiv_apply IsDirectLimit.Module.lift_of IsDirectLimit.Equiv_apply
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 

@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.LFunctions.MainTermExpansion.Defs
 import ArtinConjecture.GaloisFields.LFunctions.Moments.DirichletPolynomialTerms
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField Filter Topology Complex MeasureTheory
 open scoped Classical
 noncomputable section

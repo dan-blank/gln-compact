@@ -2,7 +2,6 @@ import AnabelianGeometry.CoveringTowers.Surface.AlexanderMap
 import AnabelianGeometry.CoveringTowers.Surface.Layers
 import AnabelianGeometry.CoveringTowers.Surface.Relator
 
-set_option autoImplicit false
 
 noncomputable section
 

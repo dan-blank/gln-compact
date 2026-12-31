@@ -448,7 +448,6 @@ end
 section
 open Matrix Module Complex
 open scoped ContDiff ComplexConjugate
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalHarmonicAnalysis.Lr.E
 open SymplecticTransfer (rt)
@@ -605,7 +604,6 @@ end
 section
 open Matrix Module Complex
 open scoped ContDiff ComplexConjugate
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalHarmonicAnalysis.Lr.E
 open SymplecticTransfer (rt)
@@ -796,7 +794,6 @@ end
 section
 open Matrix Module Complex
 open scoped ContDiff ComplexConjugate
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalHarmonicAnalysis.Lr.E
 open SymplecticTransfer (rt)
@@ -961,7 +958,6 @@ end
 section
 open Matrix Module Complex
 open scoped ContDiff ComplexConjugate
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalHarmonicAnalysis.Lr.E
 open SymplecticTransfer (rt)
@@ -1104,7 +1100,6 @@ end
 section
 open Matrix Module Complex
 open scoped ContDiff ComplexConjugate
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalHarmonicAnalysis.Lr.E
 open SymplecticTransfer (rt)

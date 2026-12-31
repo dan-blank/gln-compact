@@ -1,6 +1,5 @@
 import AnabelianGeometry.TeichmullerForms.Theta.Height.Places
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Transfer.Place

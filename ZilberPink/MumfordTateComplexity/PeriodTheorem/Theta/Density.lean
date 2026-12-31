@@ -1,6 +1,5 @@
 import ZilberPink.MumfordTateComplexity.EstimateStatements
 
-set_option autoImplicit false
 noncomputable section
 namespace MumfordTateComplexity.D
 open Matrix Complex

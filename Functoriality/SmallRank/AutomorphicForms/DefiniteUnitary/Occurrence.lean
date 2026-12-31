@@ -6,7 +6,6 @@ import Functoriality.SmallRank.GaloisRepresentations.TensorProductLifting.Kronec
 open scoped Matrix Classical NumberField
 open IsDedekindDomain IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
 open AutomorphicRepresentationsGL (Cusp)
-set_option linter.unusedSectionVars false
 
 namespace AutomorphyLifting
 namespace MinimalSystemOccurrence

@@ -5,7 +5,6 @@ import Functoriality.SmallRank.Algebra.PatchingAlgebra.IrreducibleProducts
 import Reciprocity.RegularWeight.Algebra.CompleteLocalRings.IntegralLocalization
 import Reciprocity.RegularWeight.Algebra.LiftingAlgebra.PointHeight
 import Reciprocity.RegularWeight.Statements.WeightChange.EndPoint
-section
 
 namespace ChangeOfWeight.KrullDimension₂
 
@@ -21,7 +20,6 @@ theorem dim_le_of_int {U V : Type} [CommRing U] [CommRing V] [Algebra U V] [Alge
   exact le_iSup_of_le L (by rw [hL])
 
 end ChangeOfWeight.KrullDimension₂
-end
 section
 
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing LocalLiftingRing.A PolarisedDeformation PolarisedDeformation.ca1 PolarisedDeformation.ca2 IsLocalRing

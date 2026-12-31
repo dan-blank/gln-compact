@@ -2,7 +2,6 @@ import Mathlib
 import ZilberPink.Siegel.LieAlgebraStatements
 import ZilberPink.Siegel.WeaklySpecial.ComplexStructure
 import ZilberPink.Siegel.WeaklySpecial.RationalSubspaces
-set_option autoImplicit false
 
 noncomputable section
 namespace SiegelZilberPink

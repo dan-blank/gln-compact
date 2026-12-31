@@ -83,7 +83,6 @@ end FlagConjugationIdentification
 end ChangeOfWeight
 end
 end
-section
 
 namespace ChangeOfWeight
 
@@ -95,7 +94,6 @@ theorem limAt2OfHolds (p : ℕ) [Fact p.Prime] : ChangeOfWeight.T.LimAt2Of p := 
   exact ⟨E', hE', ρ₁, β, h1, ρ', hL2⟩
 
 end ChangeOfWeight
-end
 section
 
 open scoped Classical
@@ -316,7 +314,6 @@ theorem identPHolds (p : ℕ) [Fact p.Prime] (h1 : ChangeOfWeight.T.IdentB p) (h
 end ChangeOfWeight
 end
 end
-section
 
 namespace ChangeOfWeight.RefinedLimit
 theorem trLim : ChangeOfWeight.T.TrLim := ChangeOfWeight.trLimHolds ChangeOfWeight.residueFieldCard_holds
@@ -326,14 +323,10 @@ theorem plainLim (h : ChangeOfWeight.T.PlainA2) : ChangeOfWeight.T.PlainLim := C
 theorem closed : ChangeOfWeight.T.PlaceLocalFieldTheory ∧ ChangeOfWeight.T.PlaceDataExists ∧ ChangeOfWeight.T.PlaceUniformiserConjugates ∧ ChangeOfWeight.T.DeRhamOfBlockCondition ∧ ChangeOfWeight.T.LowIneq ∧ ChangeOfWeight.T.GalLoc ∧ ChangeOfWeight.T.PatchedRingHasInternalPoints :=
   ⟨ChangeOfWeight.placeLocalFacts_holds, ChangeOfWeight.placeDatum_exists_holds, ChangeOfWeight.placeUniformizer_holds, ChangeOfWeight.deRham_of_holds, ChangeOfWeight.lowIneqHolds, ChangeOfWeight.galLocHolds, ChangeOfWeight.patchedRingHasInternalPoints_holds⟩
 end ChangeOfWeight.RefinedLimit
-end
-section
 
 theorem UnitaryCusps.StepRingEndpoints.stepDimEqHolds : UnitaryCusps.StepRingEndpoints.StepDimEq := by
   intro L _ _ n₀ mC l _ ι E I r b hind heV
   exact ChangeOfWeight.OrbitIndexDimension.stepDim_of I r b hind fun v => (heV v).1
-end
-section
 
 namespace UnitaryCusps.StepRingEndpoints
 
@@ -342,4 +335,3 @@ theorem vdOfHolds : PathEndCongruence := by
   exact ChangeOfWeight.PowerIdealReduction.sub_mem_spanAlgebraMapPow_of_mk_eq I c' h1c hcc yS hyS1 hyS3 v d₀ hvd z a' ha
 
 end UnitaryCusps.StepRingEndpoints
-end

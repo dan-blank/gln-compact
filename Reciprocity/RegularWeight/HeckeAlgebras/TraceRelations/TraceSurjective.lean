@@ -11,7 +11,6 @@ open ArithmeticGroupCohomology (GLa GLq localComponentGL)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel MaximalCompactAtQ IwahoriPowerSubgroupPi GQ)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace LevelGroupRepresentatives
@@ -39,7 +38,6 @@ open ArithmeticGroupCohomology (GLa GLq localComponentGL)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel MaximalCompactAtQ IwahoriPowerSubgroupPi GQ)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace TraceSurjective
@@ -112,7 +110,6 @@ end TraceSurjective
 end Classicality
 end
 end
-section
 
 namespace Classicality
 namespace TraceRepresentativeProperties
@@ -120,7 +117,6 @@ theorem trOnto_holds : TrOnto := TraceSurjective.main
 end TraceRepresentativeProperties
 end Classicality
 
-end
 section
 
 open ChangeOfWeight Filter NumberField MvPolynomial CategoryTheory
@@ -130,7 +126,6 @@ open ArithmeticGroupCohomology (GLa GLq)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel MaximalCompactAtQ IwahoriPowerSubgroupPi GQ)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace TraceRelations
@@ -179,8 +174,6 @@ open ArithmeticGroupCohomology (GLa GLq)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel MaximalCompactAtQ IwahoriPowerSubgroupPi GQ diamondEliminationIdeal)
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace TraceKernel
@@ -297,8 +290,6 @@ open ArithmeticGroupCohomology (GLa GLq)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel MaximalCompactAtQ IwahoriPowerSubgroupPi GQ diamondEliminationIdeal)
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace TraceRelationDescent
@@ -388,7 +379,6 @@ open ArithmeticGroupCohomology (GLa GLq)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel MaximalCompactAtQ IwahoriPowerSubgroupPi GQ diamondEliminationIdeal)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace TraceRepresentativeProperties
@@ -418,7 +408,6 @@ open ArithmeticGroupCohomology (GLa GLq)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel MaximalCompactAtQ IwahoriPowerSubgroupPi GQ IwQ)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace IwahoriTrace

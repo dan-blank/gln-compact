@@ -1,7 +1,6 @@
 import Mathlib.Data.Multiset.Bind
 import Mathlib.Data.Multiset.UnionInter
 
-set_option autoImplicit false
 
 open Multiset
 open scoped Classical

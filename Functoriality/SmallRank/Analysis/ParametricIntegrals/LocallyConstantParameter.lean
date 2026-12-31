@@ -6,8 +6,6 @@ section
 open MeasureTheory Filter Topology
 open scoped ContDiff
 open UnitaryBaseChange LocalHarmonicAnalysis LocalHarmonicAnalysis.IntertwinerWhittakerLemmas
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace ConstantTermBasicForms
@@ -91,8 +89,6 @@ section
 open scoped Matrix Topology
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace ConstantTermBasicForms
@@ -206,8 +202,6 @@ section
 open scoped Matrix Topology Classical
 open MeasureTheory Filter Matrix
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace DifferentialFormCalculus
@@ -456,8 +450,6 @@ section
 open scoped Matrix Topology Classical
 open MeasureTheory Filter Matrix
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace InvariantFormHomotopy

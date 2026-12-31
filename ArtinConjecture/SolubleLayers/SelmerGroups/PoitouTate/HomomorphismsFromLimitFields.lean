@@ -1,7 +1,6 @@
 import ArtinConjecture.SolubleLayers.SelmerGroups.PoitouTate.CochainTransfer
 import ArtinConjecture.SolubleLayers.SelmerGroups.PoitouTate.RelaxedConditions
 import ArtinConjecture.SolubleLayers.ClassicalTheorems.PoitouTate
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinSoluble.PoitouTate₃
 open Filter

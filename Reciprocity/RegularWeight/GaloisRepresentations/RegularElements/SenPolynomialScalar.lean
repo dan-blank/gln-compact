@@ -184,11 +184,9 @@ theorem htReg_core (hG : NonPolarizableAndCovers.GeoPol) (hGl : NonPolarizableAn
 end EichlerShimuraIwahori.HodgeTateRegularNotScalar
 end
 end
-section
 namespace EichlerShimuraIwahori
 
 theorem htReg_of (h : NonPolarizableAndCovers.GeoPol) : InducedCharpolyCompatibility.NotScalarOnOpenSubgroup := HodgeTateRegularNotScalar.htReg_core h NonPolarizableAndCovers.glue NonPolarizableAndCovers.locM
 
 end EichlerShimuraIwahori
 
-end

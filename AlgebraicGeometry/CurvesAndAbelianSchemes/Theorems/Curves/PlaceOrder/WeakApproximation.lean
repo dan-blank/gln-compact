@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.DivisorClassGroup
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicCurve_Place_exists_forall_ord_eq
 
-set_option autoImplicit false
 
 open IsDedekindDomain
 
@@ -404,7 +402,6 @@ theorem solution {K F : Type*} [Field K] [Field F] [Algebra K F]
   exact ⟨z, hzv, fun w hw hwv => hzT w (Finset.mem_erase.mpr ⟨hwv, hw⟩)⟩
 end S_AlgebraicCurve_Place_exists_forall_ord_eq
 end FermatProofs
-end
 section
 
 open AlgebraicCurve

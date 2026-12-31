@@ -3,7 +3,6 @@ import Functoriality.SmallRank.Adeles.AdelicGroups.IwasawaDecomposition
 import Functoriality.SmallRank.GaloisRepresentations.AutomorphyLifting.DoubleCosetCount
 import Reciprocity.RegularWeight.GaloisRepresentations.LocalGlobal.WeilDeligneTwists
 set_option autoImplicit false
-set_option linter.all false
 open MeasureTheory Matrix Metric SymplecticTransfer
 open scoped ENNReal
 noncomputable section

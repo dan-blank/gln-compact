@@ -1,7 +1,6 @@
 import AnabelianGeometry.CoveringTowers.Forms.Clifford.Basic
 import AnabelianGeometry.CoveringTowers.Forms.TypeSteps
 
-set_option autoImplicit false
 
 noncomputable section
 

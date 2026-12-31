@@ -1,6 +1,5 @@
 import Results.Clauses.AutomorphicForms.MaassForms.Statement
 
-set_option autoImplicit false
 
 open NumberField Filter Complex
 open UpperHalfPlane hiding I

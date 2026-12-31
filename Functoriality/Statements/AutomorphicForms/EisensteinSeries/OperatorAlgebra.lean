@@ -3,9 +3,6 @@ import Functoriality.Statements.AutomorphicForms.EisensteinSeries.Statement
 section
 open MeasureTheory Filter Topology
 open scoped Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace IsobaricSumTheory
 namespace OpAlg
@@ -234,8 +231,6 @@ end OpAlg
 end IsobaricSumTheory
 end
 end
-section
-set_option linter.unusedVariables false
 noncomputable section
 namespace IsobaricSumTheory
 open OpAlg in
@@ -248,5 +243,4 @@ theorem operator_algebra_properties : OpAlg := by
     fun o o' c => ⟨⟨opComp o o', fun φ h => opCompAct o o' h⟩, ⟨opAdd o o', fun φ h => opAddSum o o' h⟩,
       ⟨opScale c o, fun φ => opScaleAct c o φ⟩⟩⟩
 end IsobaricSumTheory
-end
 end

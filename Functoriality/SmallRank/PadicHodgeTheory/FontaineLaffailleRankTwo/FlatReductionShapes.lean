@@ -1004,9 +1004,7 @@ theorem localCrystallineLiftSplit_of_local_inputs (H : ∀ (p : ℕ) [Fact p.Pri
 end TotallyRealModularity.FontaineLaffaille.w
 end
 end
-section
 namespace TotallyRealModularity.FontaineLaffaille
 theorem flatOf : FlatOf := fun H =>
   ⟨w.localCrystallineLiftSplit_of_local_inputs H, w.boxFl (fun p _ => (H p).2.2.1) (fun p _ => (H p).2.2.2.1)⟩
 end TotallyRealModularity.FontaineLaffaille
-end

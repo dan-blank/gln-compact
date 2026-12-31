@@ -2,7 +2,6 @@ import AnabelianGeometry.TeichmullerForms.Moduli.Slices.Basic
 import AnabelianGeometry.TeichmullerForms.Moduli.Slices.ChartMaps
 import AnabelianGeometry.TeichmullerForms.Moduli.ChartExistence
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Moduli

@@ -3,9 +3,6 @@ import Functoriality.SmallRank.AutomorphicForms.DefiniteUnitary.Occurrence
 open scoped Matrix Classical NumberField
 open IsDedekindDomain IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
 open AutomorphicRepresentationsGL (Cusp)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.style.haveILetI false
 
 namespace AutomorphyLifting
 open _root_.TameTaylorWilesSystems hiding Aut

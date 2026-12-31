@@ -7,7 +7,6 @@ public import AbcConjecture.Foundations.Preliminaries.ProbabilityLemmas.Support
 noncomputable section
 namespace AbcFoundations.NamePerm
 open Supp
-set_option linter.unusedSectionVars false
 
 section Swap
 variable {α : Type} [DecidableEq α] [Nonempty α] {J : Finset α} {f : α → α}

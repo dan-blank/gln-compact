@@ -1,7 +1,6 @@
 import Results.Clauses.LieTheory.MaximalCompactSubgroups.HaarMean
 import Results.Clauses.LieTheory.MaximalCompactSubgroups.ZariskiClosure
 
-set_option autoImplicit false
 
 open Matrix
 open scoped ComplexOrder MatrixOrder

@@ -426,7 +426,6 @@ open PolarisedDeformation hiding IsAttachedIntegerExponent hp hf Rg Known Out Re
 open AutomorphyLifting.E (IsAttachedHalfExponent hf)
 open AutomorphicRepresentationsGL (Cusp)
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace FramedDeformation.DefiniteLevelStatements
 open FramedDeformation.DefiniteUnitaryForms FramedDeformation.AuxiliaryLevelStatements
@@ -597,7 +596,6 @@ open PolarisedDeformation hiding IsAttachedIntegerExponent hp hf Rg Known Out Re
 open AutomorphyLifting.E (IsAttachedHalfExponent hf)
 open AutomorphicRepresentationsGL (Cusp)
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace FramedDeformation.LevelCoinductionStatements
 open FramedDeformation.DefiniteUnitaryForms FramedDeformation.AuxiliaryLevelStatements FramedDeformation.DefiniteLevelStatements
@@ -664,7 +662,6 @@ open PolarisedDeformation hiding IsAttachedIntegerExponent hp hf Rg Known Out Re
 open AutomorphyLifting.E (IsAttachedHalfExponent hf)
 open AutomorphicRepresentationsGL (Cusp)
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace FramedDeformation.FormComparisonStatements
 open FramedDeformation.DefiniteUnitaryForms FramedDeformation.AuxiliaryLevelStatements FramedDeformation.DefiniteLevelStatements FramedDeformation.LevelCoinductionStatements
@@ -750,7 +747,6 @@ section
 
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing PolarisedDeformation IsLocalRing
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace FramedDeformation.UniformizerExistence
 
@@ -792,8 +788,6 @@ section
 open scoped Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace FramedDeformation.DefiniteLevelStatements.LevelRestrictionMap
 open FramedDeformation.DefiniteUnitaryForms
@@ -1285,7 +1279,6 @@ theorem kap_at (𝒜 : DefiniteAutomorphicForms E D C iw ι wt R') {q : ℕ} (Q 
 end FramedDeformation.TWLevelBaseChange
 end
 end
-section
 
 theorem FramedDeformation.TameSemisimpleStatements.taylorWilesFormsFiniteFree_holds : FramedDeformation.TameSemisimpleStatements.T.TaylorWilesFormsFiniteFree := by
   intro l _ E m D _ C iw ι wt R' q Q n 𝒜 h
@@ -1295,7 +1288,6 @@ theorem FramedDeformation.TameSemisimpleStatements.kap_holds : FramedDeformation
   intro l _ E m D _ C iw ι wt R' q Q n 𝒜 h
   exact FramedDeformation.TWLevelBaseChange.kap_at 𝒜 Q n h
 
-end
 section
 
 open scoped Matrix Classical NumberField TensorProduct

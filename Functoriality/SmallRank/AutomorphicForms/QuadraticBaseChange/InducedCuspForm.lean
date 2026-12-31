@@ -2,7 +2,6 @@ import Functoriality.SmallRank.AutomorphicForms.QuadraticBaseChange.SphericalCom
 import Functoriality.SmallRank.ClassFieldTheory.CyclicExtensions.LocalComponents
 open NumberField Filter Complex
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace BaseChangeAndInduction.QuadraticBaseChangeDatum
 open AutomorphicRepresentationsGL hiding WBC

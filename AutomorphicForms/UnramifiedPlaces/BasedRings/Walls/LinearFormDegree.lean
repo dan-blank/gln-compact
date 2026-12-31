@@ -1,7 +1,6 @@
 import AutomorphicForms.UnramifiedPlaces.BasedRings.PositiveSemidefiniteForms
 import AutomorphicForms.UnramifiedPlaces.BasedRings.GenericMaps.AlgebraicRelations
 import AutomorphicForms.UnramifiedPlaces.BasedRings.Chamber.VandermondeAlternant
-set_option autoImplicit false
 open Classical
 noncomputable section
 namespace UnramifiedPlaces.BasedRingRigidity.Wall

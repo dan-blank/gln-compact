@@ -4,7 +4,6 @@ import AnabelianGeometry.CoveringTowers.Exact.Twist.Magnus
 import AnabelianGeometry.CoveringTowers.Exact.Twist.Nakayama
 import AnabelianGeometry.CoveringTowers.First.Main
 
-set_option autoImplicit false
 
 noncomputable section
 

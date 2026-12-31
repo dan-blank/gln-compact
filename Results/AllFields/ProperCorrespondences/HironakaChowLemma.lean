@@ -8,7 +8,6 @@ import AlgebraicGeometry.Resolution.Charts.BlowupSmoothness
 import AlgebraicGeometry.Resolution.Coordinates.SNCEmpty
 import AlgebraicGeometry.Resolution.Coordinates.SmoothRegular
 
-set_option autoImplicit false
 
 noncomputable section
 

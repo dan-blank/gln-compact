@@ -92,7 +92,6 @@ theorem exists_pre_of_grp [CompactSpace Q] [TotallyDisconnectedSpace Q] {k M Ω 
   obtain ⟨_, _, _, _, -⟩ := hM
   have : IsAlgClosure M Ω := ⟨inferInstance, inferInstance⟩
   exact ⟨_, pk p k M Ω Q π S hι h⟩
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in

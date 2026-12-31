@@ -1,7 +1,6 @@
 import Results.Clauses.GaloisRepresentations.SatoTateLaw.Steps
 import Results.Clauses.LieTheory.MaximalCompactSubgroups.ExistenceConjugacy
 
-set_option autoImplicit false
 
 namespace MainClauses.ArithmeticGeometry.SatoTateMaximalCompact
 

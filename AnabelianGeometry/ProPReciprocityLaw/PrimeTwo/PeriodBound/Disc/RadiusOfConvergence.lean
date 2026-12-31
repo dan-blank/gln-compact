@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.PeriodBound.Disc.Basic
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.PeriodBound.Disc.GaloisTransitivity
 
-set_option autoImplicit false
 
 noncomputable section
 

@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.LFunctions.UnitaryLocalFactors.ReferenceChoice
 import Functoriality.SmallRank.LFunctions.UnitaryLocalFactors.Hypotheses
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryLift.Pk
 open AdelicSymplecticBasics (Pl Fv toV)

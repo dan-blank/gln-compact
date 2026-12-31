@@ -13,7 +13,6 @@ variable {V P : Type} {X Y Z : V → Type} [Fintype V] [DecidableEq V] [∀ v, F
   [∀ v, Fintype (Z v)] {F : PFun P} {ℓ : ℕ} [hℓ : Fact ℓ.Prime] {G : ℝ} {y : V → P} {S : (∀ v, X v) → ℚ}
   {T : (∀ v, Y v) → ℚ} {r : ℝ}
 
-set_option linter.unusedSectionVars false
 
 private def coeffImage (A : ∀ v, X v → Y v → Polynomial ℤ) (k : ℕ) (t : (∀ v, Y v) → ℚ) (x : ∀ v, X v) : ℚ :=
   (polyImage A t x).coeff k

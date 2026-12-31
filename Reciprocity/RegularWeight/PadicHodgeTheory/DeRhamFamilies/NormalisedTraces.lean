@@ -897,6 +897,4 @@ theorem senOperator_of_factors_through_cyclotomic (p : ℕ) [Fact p.Prime] : Sen
 end
 end PhiModuleTheory.T
 end
-section
 
-end

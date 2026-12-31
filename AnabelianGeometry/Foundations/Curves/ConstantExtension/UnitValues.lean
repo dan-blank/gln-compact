@@ -12,7 +12,6 @@ namespace G
 namespace TwoPlaceCocycleData
 
 open B V FrobeniusTraceConstantExtension
-set_option linter.unusedSectionVars false
 
 variable {k K Om F : Type} [Field k] [Field K] [Algebra k K] [Field Om] [IsAlgClosed Om]
   [Algebra K Om] [Field F] [Algebra Om F] [Algebra K F]

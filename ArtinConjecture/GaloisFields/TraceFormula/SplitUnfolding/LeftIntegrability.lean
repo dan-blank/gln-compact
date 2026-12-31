@@ -9,7 +9,6 @@ namespace ArtinGaloisProofs.SplitUnfoldingIwasawa
 open LocalCorrespondence LocalCorrespondence.LF ArtinGalois.EllipticWhittakerLocal ArtinGalois.EllipticWhittakerLocal.QS
 attribute [local instance 2000] LocalCorrespondence.LF.instMeasurableSpaceSubtypeGeneralLinearGroupFinAdicCompletionRingOfIntegersFVMemSubgroupKO
 
-set_option linter.unusedSectionVars false
 set_option synthInstance.maxHeartbeats 200000
 open scoped ENNReal NNReal
 

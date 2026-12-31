@@ -89,7 +89,6 @@ instance instMul : Mul (Label L G) :=
 
 instance instInv : _root_.Inv (Label L G) := ⟨fun a => a.map (·⁻¹)⟩
 
-set_option linter.unusedSectionVars false
 
 @[simp] theorem map_mul_map {f g : T → G} {m k} : u.map f m * u.map g k = u.map (fun t => f t * g t) (m.mul k) := by
   have h : ∃ w : Label L (G × G), w.map Prod.fst = u.map f m ∧ w.map Prod.snd = u.map g k := ⟨u.map fun t => (f t, g t), by simp⟩

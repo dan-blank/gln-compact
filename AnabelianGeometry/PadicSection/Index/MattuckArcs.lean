@@ -2,7 +2,6 @@ import AnabelianGeometry.PadicSection.Index.MattuckDefs
 import AnabelianGeometry.PadicSection.Index.Action
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.MattuckTheorem.FromDivisibility
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.PadicSection.Index.MattuckArcs

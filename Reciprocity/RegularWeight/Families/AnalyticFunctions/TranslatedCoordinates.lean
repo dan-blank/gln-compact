@@ -1,7 +1,6 @@
 import Reciprocity.RegularWeight.Families.AnalyticFunctions.WeightedBounds
 import Reciprocity.RegularWeight.Families.AnalyticFunctions.CoordinateChangeMatrices
 import Reciprocity.RegularWeight.LinearAlgebra.LUDecomposition.IwahoriLocalRing
-section
 
 noncomputable section
 open Matrix ChangeOfWeight.IwahoriLUDecomposition ChangeOfWeight.LowerUpperIntegrality ChangeOfWeight.GoodLowerTriangular ChangeOfWeight.UnipotentCoordinates ChangeOfWeight.TateRestrictedSeries
@@ -86,8 +85,6 @@ theorem evF_trSer (b a : ChangeOfWeight.PositiveRoot m → R) {z : ChangeOfWeigh
 
 end ChangeOfWeight.LoFn
 end
-end
-section
 
 noncomputable section
 open Matrix ChangeOfWeight.IwahoriLUDecomposition ChangeOfWeight.LowerUpperIntegrality ChangeOfWeight.GoodLowerTriangular ChangeOfWeight.UnipotentCoordinates ChangeOfWeight.TateRestrictedSeries
@@ -164,8 +161,6 @@ theorem evMat_map_algebraMap (x : ChangeOfWeight.PositiveRoot m → O) (M : Matr
 
 end ChangeOfWeight.LoFn
 end
-end
-section
 
 noncomputable section
 open Matrix ChangeOfWeight.IwahoriLUDecomposition ChangeOfWeight.LowerUpperIntegrality ChangeOfWeight.GoodLowerTriangular ChangeOfWeight.UnipotentCoordinates ChangeOfWeight.TateRestrictedSeries
@@ -256,8 +251,6 @@ theorem claim_pt (hCM : T.ClaimMat) [IsLocalRing O] {s : ℕ} {ϖ ϖ₀ : O}
 
 end ChangeOfWeight.LoFn
 end
-end
-section
 
 noncomputable section
 open Matrix ChangeOfWeight.IwahoriLUDecomposition ChangeOfWeight.LowerUpperIntegrality ChangeOfWeight.GoodLowerTriangular ChangeOfWeight.UnipotentCoordinates ChangeOfWeight.TateRestrictedSeries
@@ -325,8 +318,6 @@ end
 
 end ChangeOfWeight.LoFn
 end
-end
-section
 
 noncomputable section
 open Matrix ChangeOfWeight.IwahoriLUDecomposition ChangeOfWeight.LowerUpperIntegrality ChangeOfWeight.GoodLowerTriangular ChangeOfWeight.UnipotentCoordinates ChangeOfWeight.TateRestrictedSeries
@@ -415,8 +406,6 @@ theorem iwahori_ptAct_coord_eq_add_evF (hCM : T.ClaimMat) (hH : LocalBaseHypothe
 
 end ChangeOfWeight.LoFn
 end
-end
-section
 
 noncomputable section
 open Matrix ChangeOfWeight.IwahoriLUDecomposition ChangeOfWeight.LowerUpperIntegrality ChangeOfWeight.GoodLowerTriangular ChangeOfWeight.UnipotentCoordinates ChangeOfWeight.TateRestrictedSeries
@@ -431,8 +420,6 @@ variable [IsLocalRing O] {ϖ₀ : O} [IsAdicComplete (Ideal.span {ϖ₀}) O]
 
 end ChangeOfWeight.LoFn
 end
-end
-section
 
 noncomputable section
 open Matrix ChangeOfWeight.IwahoriLUDecomposition ChangeOfWeight.LowerUpperIntegrality ChangeOfWeight.GoodLowerTriangular ChangeOfWeight.UnipotentCoordinates ChangeOfWeight.TateRestrictedSeries
@@ -447,8 +434,6 @@ def wtS {S : Finset L.Emb} : S × ChangeOfWeight.PositiveRoot L.m → ℕ := fun
 
 end ChangeOfWeight.LoFn
 end
-end
-section
 
 noncomputable section
 open Matrix ChangeOfWeight.IwahoriLUDecomposition ChangeOfWeight.LowerUpperIntegrality ChangeOfWeight.GoodLowerTriangular ChangeOfWeight.UnipotentCoordinates ChangeOfWeight.TateRestrictedSeries
@@ -528,5 +513,4 @@ theorem comp_core (hEv : T.EvSub) [IsLocalRing A] [Algebra O A]
   rfl
 
 end ChangeOfWeight.LoFn
-end
 end

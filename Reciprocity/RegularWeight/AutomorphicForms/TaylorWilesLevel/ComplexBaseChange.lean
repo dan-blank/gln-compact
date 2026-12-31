@@ -6,12 +6,9 @@ import Reciprocity.RegularWeight.Algebra.CommutativeRings.CoherentRings
 import Functoriality.SmallRank.AutomorphicForms.UnitaryU22.HeckeSystem
 section
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 namespace IntegerRingTorsionBound
-section ring
 section gen
 variable {Λ T H : Type} [CommRing Λ] [CommRing T] [Algebra Λ T] [AddCommGroup H] [Module T H]
 theorem tors_bound [IsNoetherianRing Λ] (hf : Module.Finite Λ (RestrictScalars Λ T H)) (p : Λ) :
@@ -78,7 +75,6 @@ theorem flatC (fd : FiniteDimensional ℚ_[l] E) (ι : Ql l ≃+* ℂ) [Algebra 
   rw [h] at h0
   exact toCx_injective ι (h0.trans (map_zero _).symm)
 end O
-end ring
 section crux
 variable {l : ℕ} [Fact l.Prime] {E : Cf l}
 theorem clear1 (y : E) : ∃ s0 : ℕ, ∀ s ≥ s0, (l : Ql l) ^ s * (y : Ql l) ∈ OE E := by
@@ -235,7 +231,6 @@ theorem aeval_complex_eq_zero_of_smul_eq_zero (N : ℕ)
     _ = 0 := by rw [hkey, map_zero]
 end main
 end crux
-section eig
 theorem eig_ext {I M : Type} [AddCommGroup M] [Module (MvPolynomial I ℂ) M] (ψ : I → ℂ) (y : M)
     (h : ∀ i, (MvPolynomial.X i : MvPolynomial I ℂ) • y = (MvPolynomial.C (ψ i) : MvPolynomial I ℂ) • y)
     (g : MvPolynomial I ℂ) : g • y = (MvPolynomial.C (MvPolynomial.aeval ψ g) : MvPolynomial I ℂ) • y := by
@@ -280,7 +275,6 @@ theorem module_finite_complex_of_baseChange {Λ I H V : Type} [CommRing Λ] [Alg
   obtain ⟨m, c, x, rfl⟩ := hspan y
   rw [Finset.coe_image]
   exact Submodule.sum_mem _ fun i _ => by rw [algebraMap_smul]; exact Submodule.smul_mem _ _ (hmem (x i))
-end eig
 end IntegerRingTorsionBound
 end IntegralDuality
 end
@@ -290,12 +284,9 @@ open CategoryTheory
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing
 open ArithmeticGroupCohomology (Level)
 open AutomorphicCohomology (coefficientModule coefficientCohomology)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 namespace CoefficientCohomologyEigenclass
-section iso
 section iso
 variable {Λ T 𝒢 Γ N N' : Type} [CommRing Λ] [CommRing T] [Algebra Λ T] [Group 𝒢] [Group Γ] [AddCommGroup N]
   [Module Λ N] [AddCommGroup N'] [Module Λ N'] {L : Level Λ 𝒢}
@@ -367,7 +358,6 @@ theorem quotientUniformizerPowEquiv_equivariant {ϖ : OE E} (hmax : maximalIdeal
   funext i
   simp [NormFunctor.latticeRepBaseChange, Matrix.mulVec, dotProduct, Matrix.map_apply]
 end quot
-end iso
 section les
 open PrimePowerCoefficientShortExact
 open PrimePowerCoefficientShortExact
@@ -462,7 +452,6 @@ theorem beta (ι : Γ →* 𝒢) (W : Γ →* Matrix (Fin d) (Fin d) Λ) (j : �
   have : b = bMap a a' d := AddMonoidHom.ext fun F => ArithmeticGroupCohomology.Fn.ext fun g => hb F g
   rw [this]; exact hβ
 end chg
-section eig
 theorem eigen {K T M : Type} [Field K] [CommRing T] [Algebra K T] [AddCommGroup M] [Module T M] [Module K M]
     [IsScalarTower K T M] [Module.Finite K M] (ψ : T →ₐ[K] K)
     (hann : ∀ t : T, (∀ z : M, t • z = 0) → ψ t = 0) : ∃ z : M, z ≠ 0 ∧ ∀ t : T, t • z = ψ t • z := by
@@ -518,7 +507,6 @@ theorem eigen {K T M : Type} [Field K] [CommRing T] [Algebra K T] [AddCommGroup 
   have h2 := (hmem _).1 h1
   rw [hsm, sub_smul, algebraMap_smul, sub_eq_zero] at h2
   exact h2
-end eig
 end CoefficientCohomologyEigenclass
 end IntegralDuality
 end

@@ -1,6 +1,5 @@
 import AnabelianGeometry.CoveringTowers.Lifts.Stage
 
-set_option autoImplicit false
 
 noncomputable section
 

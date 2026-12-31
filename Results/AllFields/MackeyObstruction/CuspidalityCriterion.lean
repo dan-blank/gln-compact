@@ -3,7 +3,6 @@ import Results.AllFields.MackeyObstruction.PoleAtOne
 import Results.AllFields.Descent.CuspFormsAlongModels
 import Results.AllFields.NonUnitaryPairs.Main
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open scoped Classical Pointwise

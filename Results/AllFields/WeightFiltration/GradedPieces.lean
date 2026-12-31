@@ -2,7 +2,6 @@ import Results.AllFields.WeightFiltration.RepresentationStatements
 import Results.AllFields.WeightFiltration.OperatorMatrices
 import Results.Clauses.GaloisRepresentations.WeightMonodromy.Main
 
-set_option autoImplicit false
 
 noncomputable section
 

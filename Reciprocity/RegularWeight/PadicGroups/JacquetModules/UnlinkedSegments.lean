@@ -5,7 +5,6 @@ section
 open AutomorphicComparison (Rp GLv)
 open WeilDeligneTheory (Pt GoodPsi)
 open LocalHarmonicAnalysis.LinkedSegments (Cl cl ClassEmbedsInProduct Cu IsGenericClass Dat)
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace WeightedShifting.GenericEmbeddingReordering
@@ -40,7 +39,6 @@ section
 open AutomorphicComparison (Rp GLv)
 open WeilDeligneTheory (Pt GoodPsi)
 open LocalHarmonicAnalysis.LinkedSegments (Cl cl ClassEmbedsInProduct Cu IsGenericClass Dat IsQuotientOfProduct₂)
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace WeightedShifting.GenericUnlinkedSegments

@@ -8,7 +8,6 @@ import ArtinConjecture.GaloisFields.Adeles.Conjugation.FixedPointIsomorphism
 import ArtinConjecture.GaloisFields.AutomorphicForms.ThetaComponents.DecompositionUniqueness
 import ArtinConjecture.GaloisFields.AutomorphicForms.SpectralKernel.HeckeWordsLinear
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField MeasureTheory
 open scoped Classical ComplexConjugate Pointwise
 noncomputable section

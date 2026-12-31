@@ -506,7 +506,6 @@ end PureGradingProof
 end DeRhamReciprocity.N
 end
 end
-section
 
 noncomputable section
 namespace DeRhamReciprocity.N
@@ -519,7 +518,6 @@ theorem kroneckerProductGrades_holds : KroneckerProductGrades := KroneckerGrades
 end PureGradingSl2Type
 end DeRhamReciprocity.N
 
-end
 end
 section
 

@@ -2,7 +2,6 @@ import AnabelianGeometry.CoveringTowers.Exact.AsymmetricCurves.AdamsOperations
 import AnabelianGeometry.CoveringTowers.Exact.AsymmetricCurves.LeadingTermsOfTraces
 import AnabelianGeometry.CoveringTowers.Exact.AsymmetricCurves.JohnsonMagnusFirstOrder
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower.Exact.Curve
 

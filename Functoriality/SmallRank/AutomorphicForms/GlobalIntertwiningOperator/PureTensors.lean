@@ -1,8 +1,6 @@
 import Functoriality.SmallRank.LFunctions.LocalSections.ZetaIntegralUntwisting
 import Functoriality.SmallRank.AutomorphicForms.PoincareSeries.PureTensorContourShift
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace SymplecticTransfer.GlobalIntertwining
 open AdelicSymplecticBasics

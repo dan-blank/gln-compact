@@ -4,7 +4,6 @@ import ArtinConjecture.AllFields.EveryField.PatchedComplexes.ResidualFiniteness
 import ArtinConjecture.GaloisFields.Statements.TotallyComplexFields.WeightsAndLevels
 import ArtinConjecture.GaloisFields.Statements.AutomorphicForms.Defs
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 namespace ArtinAllFieldsProofs.EfAuto

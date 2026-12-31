@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.Density.Closure
 import AnabelianGeometry.ProPReciprocityLaw.Density.Gram
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Density
 

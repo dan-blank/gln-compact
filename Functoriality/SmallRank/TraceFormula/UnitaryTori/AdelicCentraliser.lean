@@ -5,7 +5,6 @@ open scoped NumberField Topology Classical Matrix
 open Matrix Polynomial MeasureTheory
 open AutomorphicRepresentationsGL (GA FiniteAdeles₄ rationalToAdelicGL₄ scA aI)
 open SimpleTraceFormula
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.Fn
 variable {E : Type} [Field E] [NumberField E] {ι κ ι₁ ι₂ : Type} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
@@ -78,7 +77,6 @@ open scoped NumberField Topology Classical Matrix
 open Matrix Polynomial MeasureTheory
 open AutomorphicRepresentationsGL (GA FiniteAdeles₄ rationalToAdelicGL₄ scA aI)
 open SimpleTraceFormula
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.Fn
 variable {E : Type} [Field E] [NumberField E] {ι κ ι₁ ι₂ : Type} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
@@ -233,7 +231,6 @@ section
 open scoped NumberField Topology Classical Matrix
 open Matrix Polynomial NumberField
 open AutomorphicRepresentationsGL (FiniteAdeles₄ IntegralFiniteAdeles₃)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.Fn
 variable {E : Type} [Field E] [NumberField E] {n : ℕ}

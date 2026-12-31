@@ -1,6 +1,5 @@
 import AnabelianGeometry.TeichmullerForms.Theta.ZhangInequality.Height
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Theta.Zhang

@@ -1,6 +1,5 @@
 import Reciprocity.RegularWeight.HeckeAlgebras.IwahoriHecke.RelationsAndIntertwiners
 import Reciprocity.RegularWeight.HeckeAlgebras.DoubleCosets.KernelConvolution
-section
 
 noncomputable section
 namespace EichlerShimuraIwahori
@@ -31,8 +30,6 @@ theorem ihRelF_of (hinv : IwahoriHeckeIntegralQuasiInverse) : IwahoriHeckeKernel
 end IwahoriHeckeRelationsOfInverse
 end EichlerShimuraIwahori
 end
-end
-section
 
 namespace EichlerShimuraIwahori
 
@@ -42,4 +39,3 @@ theorem ihTau : IwahoriHeckeStatements.IwahoriHeckeIntertwinerRelations := Iwaho
 
 end EichlerShimuraIwahori
 
-end

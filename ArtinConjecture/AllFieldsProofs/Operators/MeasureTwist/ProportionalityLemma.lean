@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.Operators.WittRing
 import ArtinConjecture.AllFieldsProofs.Operators.TwistProportionality.DistributionGluing
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped TensorProduct
 namespace ArtinAllFieldsProofs.CentralActionTwist

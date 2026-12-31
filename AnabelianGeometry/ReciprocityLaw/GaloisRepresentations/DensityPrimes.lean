@@ -2,7 +2,6 @@ import AnabelianGeometry.ReciprocityLaw.Defs
 import AnabelianGeometry.ReciprocityLaw.GaloisRepresentations.DensitySeries
 import Results.Clauses.IntegralRepresentations.Statement
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Galois.Density

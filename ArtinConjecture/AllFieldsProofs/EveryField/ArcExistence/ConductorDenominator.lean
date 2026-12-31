@@ -1,6 +1,5 @@
 import Mathlib
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 namespace ArtinAllFieldsProofs.ArcExistence
 
 theorem down_of_conductor {U B : Type} [CommRing U] [CommRing B] (s : U →+* B) (C : Ideal U) [hC : C.IsPrime]

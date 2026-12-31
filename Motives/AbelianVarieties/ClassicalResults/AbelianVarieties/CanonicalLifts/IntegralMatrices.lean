@@ -1,6 +1,5 @@
 import Motives.AbelianVarieties.ClassicalResults.AbelianVarieties.CanonicalLifts.TorsionPoints
 
-set_option autoImplicit false
 
 noncomputable section
 namespace AbelianMotives.ClassicalResults₂.CanonicalLifts₂

@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.AdelicLevels.ResidualBasisIrreducibility.ResidualBasis
 import ArtinConjecture.AllFieldsProofs.AdelicLevels.ResidualBasisIrreducibility.Conjugation
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open Matrix
 open ArtinSoluble ArtinSoluble.L NumberField ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.EveryFieldAutomorphy ArtinAllFieldsProofs.EligibleFormCount

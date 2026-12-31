@@ -21,7 +21,6 @@ open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing N
 open AutomorphicRepresentationsGL (Cusp Hecke)
 open PolarisedDeformation (pt Sph UnramifiedWithFrobeniusCharpoly IsUnitaryConjSelfDual HasArithmeticProgressionWeights apM)
 open AutomorphicTensorProduct (cf WBC und fd cv sat)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TotallyRealModularity.ConjugateSelfDualTwist
 theorem gl : BaseChangeAndInduction.Glob := BaseChangeAndInduction.CuspFormLocalComponents₂.glob' (RankinSelbergTheory.Main.all).2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1

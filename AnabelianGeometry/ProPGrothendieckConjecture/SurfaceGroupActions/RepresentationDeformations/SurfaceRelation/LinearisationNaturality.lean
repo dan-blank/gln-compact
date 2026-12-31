@@ -3,8 +3,6 @@ import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.Represen
 noncomputable section
 namespace ProPGrothendieck.SurfaceGroupOuterActions.B
 open Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 section
 variable {A n : Type} [CommRing A] [Fintype n] [DecidableEq n]
 

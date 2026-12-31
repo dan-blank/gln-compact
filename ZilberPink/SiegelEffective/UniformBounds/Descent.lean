@@ -2,7 +2,6 @@ import ZilberPink.SiegelEffective.UniformBounds.CongruenceQuotient
 import ZilberPink.SiegelEffective.EffectiveSizes.GoodLevelData
 import ZilberPink.Siegel.ProjectiveModels.AffineChart
 
-set_option autoImplicit false
 noncomputable section
 namespace SiegelEffective.U.FibrePowerRelationDescent
 open SiegelZilberPink MvPolynomial

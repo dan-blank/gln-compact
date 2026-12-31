@@ -4,8 +4,6 @@ import Functoriality.Statements.RepresentationTheory.SimpleModules.UniqueMaximal
 section
 open scoped Classical
 open Function
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace InducedModule.StableSubspacesSchur
 open AutomorphicRepresentation (prods)
@@ -115,8 +113,6 @@ end
 section
 open scoped Classical
 open Function
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace InducedModule.StableSubspacesSchur
 open AutomorphicRepresentation (prods)
@@ -252,6 +248,4 @@ theorem tensorUniqueMaximalStable_holds : TensorUniqueMaximalStable := by
       · rw [Function.update_of_ne hi, Function.update_of_ne hi])
 end InducedModule
 end
-end
-section
 end

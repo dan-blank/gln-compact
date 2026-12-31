@@ -34,7 +34,6 @@ def foxThetaOfHypotheses : Prop := MarkedGroupDataExist₂ p → FunAuxiliarySta
 
 end
 
-section
 noncomputable section
 
 theorem foxThetaOfHypotheses_holds (p : ℕ) [Fact p.Prime] : foxThetaOfHypotheses p := by
@@ -132,7 +131,6 @@ theorem foxThetaOfHypotheses_holds (p : ℕ) [Fact p.Prime] : foxThetaOfHypothes
     · simp [Pi.single_apply, apply_ite J0]
   · simp only [J, th_J_eq]
     exact (hC X M z).2.2.2.2.2.1 _ (hB.2.2.1 j).1
-end
 end
 
 

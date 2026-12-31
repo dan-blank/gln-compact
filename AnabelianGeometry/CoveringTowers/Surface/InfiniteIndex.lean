@@ -2,7 +2,6 @@ import AnabelianGeometry.CoveringTowers.Profinite.Level
 import AnabelianGeometry.CoveringTowers.Surface.DerivedRank
 import AnabelianGeometry.CoveringTowers.Surface.FixedVectors
 
-set_option autoImplicit false
 
 noncomputable section
 

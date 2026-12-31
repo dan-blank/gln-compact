@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.DeformationComponents.Statements.LargeCoefficients
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.PowerSeriesInterpolation
 open ArtinAllFields.EF ArtinAllFields.EF.EveryFieldAutomorphy ArtinSoluble ArtinSoluble.L ArtinAllFields.Gal ArtinAllFieldsProofs.CrystallinePath

@@ -1,8 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.GluingOfCocycle
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_exists_unitCocycle_map_eq_smul_of_isFrameOn
 
-set_option autoImplicit false
 
 p2m_open "CategoryTheory Opposite TopologicalSpace CategoryTheory.MonoidalCategory AlgebraicGeometry FermatProofs.S_AlgebraicGeometry_Scheme_Modules_exists_unitCocycle_map_eq_smul_of_isFrameOn.AlgebraicGeometry"
 
@@ -70,10 +68,8 @@ theorem solution
     erw [hij, hjk, hik]
 end S_AlgebraicGeometry_Scheme_Modules_exists_unitCocycle_map_eq_smul_of_isFrameOn
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory Opposite TopologicalSpace MonoidalCategory AlgebraicGeometry
 

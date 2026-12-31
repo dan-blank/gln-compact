@@ -387,7 +387,6 @@ end GenericSymmetryCast
 end NearbyCycles
 end
 end
-section
 noncomputable section
 namespace NearbyCycles
 namespace GenericSymmetryDeduction
@@ -400,7 +399,6 @@ theorem symGen_of (hK : GenericWeightSymmetry.FieldFunctionalSymmetry Λ l) (hWg
 
 end GenericSymmetryDeduction
 end NearbyCycles
-end
 end
 section
 open CategoryTheory Limits AlgebraicGeometry EtaleCohomologyTheory
@@ -1271,7 +1269,6 @@ theorem csVan (Λ : Type) [CommRing Λ] (l : ℕ) (hT : ThTr Λ) : CsVan Λ l :=
 end NearbyCycles
 end
 end
-section
 noncomputable section
 namespace UnitaryCusps
 open NearbyCycles
@@ -1281,7 +1278,6 @@ theorem csPur : ThomClassFactorization Λ l := by
   exact SpecialFibrePurityFactorisation.csPur_of Λ l (SpecialFibrePurityFactorisation.gammaThomClassFactorisation_of Λ l
     (SpecialFibrePurity.vsPur Λ l (purN_of_smooth_purity_and_trOpen (smoothDivisorPurity_holds Λ l) (mdApi Λ l) (pcApi Λ) (trOpen l)))) k
 end UnitaryCusps
-end
 end
 section
 open EtaleCohomologyTheory

@@ -1,13 +1,11 @@
 import Mathlib
 import ArtinConjecture.AllFieldsProofs.Selmer.DualSelmerCondition.PowerSeriesLimits
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.DualSelmerFiniteLayers
 open IsLocalRing PowerSeries
 
 variable {p : ℕ} [Fact p.Prime] {k : Type} [Field k] [Algebra (ZMod p) k]
-set_option linter.unusedSectionVars false
 variable {R : Type} [CommRing R] [IsLocalRing R] (f : R →+* PowerSeries k) [IsLocalHom f]
 
 theorem exists_J (H : ∀ Y : PowerSeries (ZMod p), ∃ b : R, f b = PowerSeries.map (algebraMap (ZMod p) k) Y) :

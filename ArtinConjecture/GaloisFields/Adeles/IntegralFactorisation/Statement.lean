@@ -3,7 +3,6 @@ import ArtinConjecture.GaloisFields.Adeles.IntegralFactorisation.ArchimedeanFact
 import ArtinConjecture.GaloisFields.Adeles.IntegralFactorisation.IntegralBox
 import ArtinConjecture.GaloisFields.Statements.Orbits.RankZeroFactorization
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField IsDedekindDomain Filter Topology Complex MeasureTheory Matrix
 open NumberField.InfinitePlace.Completion
 open scoped Classical

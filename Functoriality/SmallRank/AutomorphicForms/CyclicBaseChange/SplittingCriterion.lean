@@ -4,7 +4,6 @@ import Functoriality.SmallRank.NumberFields.PlacesInExtensions.CyclicPrimeDegree
 import Functoriality.SmallRank.ClassFieldTheory.CyclicExtensions.PrimeDegreePlaces
 open NumberField IsDedekindDomain
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace BaseChangeAndInduction
 open AutomorphicRepresentationsGL hiding WBC

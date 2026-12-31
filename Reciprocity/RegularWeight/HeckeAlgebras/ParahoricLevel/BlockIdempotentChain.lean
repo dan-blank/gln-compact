@@ -7,7 +7,6 @@ import Reciprocity.RegularWeight.HeckeAlgebras.Refinements.InducedFunctionInclus
 import Reciprocity.RegularWeight.Families.Patching.OccurrenceComparison
 import Reciprocity.RegularWeight.Families.Patching.IndicatorOperators
 import Reciprocity.RegularWeight.Families.ChangeOfWeight.CoefficientFunctor
-section
 
 namespace SemistableCompatibility
 namespace BlockHeckeChain
@@ -141,8 +140,6 @@ theorem dvdDelta (hs : ∀ k, s k ≤ k) (hθ : ∀ a b, Commute (θ a) (θ b)) 
 
 end BlockHeckeChain
 end SemistableCompatibility
-end
-section
 
 noncomputable section
 namespace SemistableCompatibility
@@ -206,7 +203,6 @@ end SemistableCompatibility
 
 end
 
-end
 section
 
 open EichlerShimuraIwahori.IwahoriHeckeStatements SemistableCompatibility.ParahoricLifting

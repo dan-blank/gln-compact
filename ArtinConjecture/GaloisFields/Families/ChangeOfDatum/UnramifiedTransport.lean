@@ -7,8 +7,6 @@ import ArtinConjecture.GaloisFields.AutomorphicForms.Rationality.SatakeAndInfini
 import ArtinConjecture.GaloisFields.AutomorphicForms.DihedralDescent.PowerPolynomials
 
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 open NumberField IsDedekindDomain Filter Polynomial
 open scoped Classical Pointwise
 open DworkFamily.St (Fld Qb Zb Ql AbsGaloisRat)

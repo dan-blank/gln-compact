@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Moduli.Reduction.Laurent
 import AnabelianGeometry.TeichmullerForms.Moduli.CoverBasic
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Moduli.StableReduction

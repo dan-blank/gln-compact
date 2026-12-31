@@ -7,10 +7,8 @@ import ArtinConjecture.AllFieldsProofs.EveryField.BlockStrata.Radical.CellAnnihi
 import ArtinConjecture.AllFieldsProofs.EveryField.BlockStrata.Radical.Dilation
 import ArtinConjecture.AllFieldsProofs.EveryField.BlockStrata.Radical.RationalRadical
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
-set_option linter.unusedSectionVars false
 namespace ArtinAllFieldsProofs.StrataBlockAnnihilation
 open CategoryTheory ArtinAllFields.Ch ArtinAllFields.Cx ArtinAllFields.EF.Sh
 

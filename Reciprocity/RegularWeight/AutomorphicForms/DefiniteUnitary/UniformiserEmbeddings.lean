@@ -13,8 +13,6 @@ open NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphyLiftingStatement (Ql)
 open CharactersWithLocalConditions
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.UniformiserEmbeddings
 variable {k : Fld} [NumberField k] {p : ℕ} [Fact p.Prime] (ι : Ql p ≃+* ℂ)
@@ -109,8 +107,6 @@ open NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphyLiftingStatement (Ql)
 open CharactersWithLocalConditions
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.SlopeNormRatio
 
@@ -334,8 +330,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.GeometricWeightBox
 
@@ -372,7 +366,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers
 def LargeGapsForceSphericity : Prop := AllL fun k _ _ p _ ι => ∀ (N : ℕ) (w : Pl k), w ∈ ovP k p →
@@ -394,8 +387,6 @@ open NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphyLiftingStatement (Ql)
 open CharactersWithLocalConditions
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.SphericityFromGaps
 
@@ -463,13 +454,11 @@ theorem largeGapsForceSphericity_holds : LargeGapsForceSphericity := by
 end NonPolarizableAndCovers.SphericityFromGaps
 end
 end
-section
 namespace NonPolarizableAndCovers
 
 theorem largeGapsForceSphericity_holds₂ : NonPolarizableAndCovers.LargeGapsForceSphericity := SphericityFromGaps.largeGapsForceSphericity_holds
 
 end NonPolarizableAndCovers
-end
 section
 open scoped NumberField Classical
 open NumberField
@@ -478,8 +467,6 @@ open AutomorphicComparison (Rp GLv)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers
 namespace IwahoriEigenvectorPullback
@@ -589,8 +576,6 @@ open NumberField IsDedekindDomain
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphyLiftingStatement (Ql)
 open CharactersWithLocalConditions UnitaryBaseChange UnitaryTraceFormula
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.UniformiserPowerNorm
 variable {k : Fld} [NumberField k] {p : ℕ} [Fact p.Prime] (ι : Ql p ≃+* ℂ)
@@ -769,8 +754,6 @@ section
 open scoped NumberField Classical
 open NumberField Polynomial
 open CharactersWithLocalConditions AutomorphyLiftingStatement PadicHodge
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.FiniteFieldPolynomialRoots
 variable {p : ℕ} [Fact p.Prime]

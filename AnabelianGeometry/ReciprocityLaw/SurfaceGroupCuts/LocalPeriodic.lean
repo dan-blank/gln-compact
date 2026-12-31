@@ -9,7 +9,6 @@ import AnabelianGeometry.ProPGrothendieckConjecture.MarkedGroups.InertiaAndFinit
 import AnabelianGeometry.ProPGrothendieckConjecture.MarkedGroups.InertiaAndFiniteOrbits.Part04
 import AnabelianGeometry.ProPGrothendieckConjecture.MarkedGroups.InertiaAndFiniteOrbits.CharacteristicLevelsCofinal
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Cuts

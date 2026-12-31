@@ -7,7 +7,6 @@ import ArtinConjecture.AllFields.EveryField.MainConjecture.Integers
 import ArtinConjecture.AllFields.EveryField.MainConjecture.Ring
 import ArtinConjecture.SolubleLayers.LinearMethod.Families.Coefficients.Rings
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.EF.MC.RankOneMainConjecture.RankOneIdentityPrinciple
 open ArtinSoluble ArtinSoluble.L ArtinSoluble.CA IsLocalRing Function Filter Topology PowerSeries Bdry
 open Val (𝔪 C_dvd)

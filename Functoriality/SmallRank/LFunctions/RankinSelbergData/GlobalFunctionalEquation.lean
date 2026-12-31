@@ -2,7 +2,6 @@ import Functoriality.SmallRank.AutomorphicForms.QuadraticBaseChange.SplitPlaces
 import Functoriality.SmallRank.AutomorphicForms.LocalComponents.EulerProduct
 open NumberField Filter Complex Polynomial
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace BaseChangeAndInduction.FunctionalEquationAuxFactorRemoval
 open AutomorphicRepresentationsGL hiding WBC

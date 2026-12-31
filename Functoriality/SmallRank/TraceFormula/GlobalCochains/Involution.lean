@@ -7,8 +7,6 @@ import Functoriality.SmallRank.Analysis.SpectralTheory.CommutingNormalOperators
 section
 open scoped Topology InnerProductSpace
 open MeasureTheory Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.InvariantMultiplierCommutation
 open LocalHarmonicAnalysis SymplecticTransfer EisensteinContinuation.N SimpleTraceFormula
@@ -63,8 +61,6 @@ end
 section
 open scoped Topology InnerProductSpace
 open MeasureTheory Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.InvolutionCommutation
 open LocalHarmonicAnalysis SymplecticTransfer EisensteinContinuation.N SimpleTraceFormula
@@ -118,9 +114,6 @@ end
 section
 open scoped Topology InnerProductSpace ComplexConjugate ENNReal
 open MeasureTheory Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.deprecated false
 noncomputable section
 namespace TwistedTraceFormula.ProductIntegratedOperator
 open SimpleTraceFormula SimpleTraceFormula.SimpleTraceFormulaKernel LocalHarmonicAnalysis SymplecticTransfer EisensteinContinuation.N UnitaryTraceComparison.Tr
@@ -330,9 +323,6 @@ end
 section
 open scoped Topology InnerProductSpace ComplexConjugate ENNReal Pointwise
 open MeasureTheory Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.deprecated false
 noncomputable section
 namespace TwistedTraceFormula.HilbertSchmidtConvolution
 open SimpleTraceFormula SimpleTraceFormula.SimpleTraceFormulaKernel LocalHarmonicAnalysis SymplecticTransfer EisensteinContinuation.N WhittakerL2Bounds TwistedTraceFormula.ProductIntegratedOperator
@@ -430,8 +420,6 @@ end
 section
 open MeasureTheory Filter Topology Set
 open scoped ENNReal NNReal Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace WeightedCountingBound
@@ -547,8 +535,6 @@ end
 section
 open scoped Topology InnerProductSpace ComplexConjugate ENNReal
 open MeasureTheory Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.ProductIntegratedOperator
 open SimpleTraceFormula SimpleTraceFormula.SimpleTraceFormulaKernel LocalHarmonicAnalysis
@@ -626,9 +612,6 @@ end
 section
 open scoped Topology InnerProductSpace ComplexConjugate ENNReal
 open MeasureTheory Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.deprecated false
 noncomputable section
 namespace TwistedTraceFormula.ProductIntegratedOperator
 open SimpleTraceFormula SimpleTraceFormula.SimpleTraceFormulaKernel LocalHarmonicAnalysis
@@ -688,8 +671,6 @@ end
 section
 open MeasureTheory Filter Topology Set
 open scoped ENNReal NNReal Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace WeightedCountingBound

@@ -3,10 +3,8 @@ import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.FreyCurve.Ramification
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import Mathlib
-section
 namespace FermatProofs.S_ValuationSubring_valuation_sub_lt_one_of_mem_inertiaSubgroupIn
 
-set_option autoImplicit false
 
 theorem solution {K L : Type*} [Field K] [Field L] [Algebra K L] (A : ValuationSubring L)
     {σ : L ≃ₐ[K] L} (hσ : σ ∈ A.inertiaSubgroupIn K) {a : L} (ha : a ∈ A) :
@@ -30,11 +28,8 @@ theorem solution {K L : Type*} [Field K] [Field L] [Algebra K L] (A : ValuationS
   exact (A.valuation_lt_one_iff _).mp hmem'
 end S_ValuationSubring_valuation_sub_lt_one_of_mem_inertiaSubgroupIn
 end FermatProofs
-end
-section
 
 theorem ValuationSubring.valuation_sub_lt_one_of_mem_inertiaSubgroupIn {K L : Type*} [Field K]
     [Field L] [Algebra K L] (A : ValuationSubring L) {σ : L ≃ₐ[K] L}
     (hσ : σ ∈ A.inertiaSubgroupIn K) {a : L} (ha : a ∈ A) :
     σ a ∈ A ∧ A.valuation (σ a - a) < 1 := by p2m_exact_reverting @_root_.FermatProofs.S_ValuationSubring_valuation_sub_lt_one_of_mem_inertiaSubgroupIn.solution
-end

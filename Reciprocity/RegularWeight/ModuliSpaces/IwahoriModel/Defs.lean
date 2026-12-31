@@ -138,7 +138,6 @@ end
 section
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup NumberField IsDedekindDomain Matrix
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace IwahoriModel.IwahoriLevelModel₂
 open UnitarySimilitudeShimura
@@ -273,7 +272,6 @@ end
 section
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup NumberField IsDedekindDomain Matrix
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IwahoriModel.IwahoriLevelModel₂
 open UnitarySimilitudeShimura
@@ -302,7 +300,6 @@ end
 section
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup NumberField IsDedekindDomain Matrix
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IwahoriModel.IwahoriLevelModel₂
 open UnitarySimilitudeShimura
@@ -497,7 +494,6 @@ end IwahoriModel.IwahoriLevelModel₂
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup NumberField IsDedekindDomain Matrix

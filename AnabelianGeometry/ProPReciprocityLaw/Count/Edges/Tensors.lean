@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.Count.Edges.ElementaryDivisors
 import AnabelianGeometry.ProPReciprocityLaw.Count.Edges.Rank
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Count.Edges

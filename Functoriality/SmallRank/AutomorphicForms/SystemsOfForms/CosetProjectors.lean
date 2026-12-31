@@ -11,8 +11,6 @@ import Functoriality.SmallRank.AutomorphicForms.SystemsOfForms.WeilGroupMonotoni
 import Functoriality.SmallRank.PadicGroups.LocalLanglands.LocalBrauerTheorem
 section
 open scoped Classical Matrix
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SolubleTowers.DeepCharacterCliffordTheory
 open WeilDeligneTheory
@@ -228,7 +226,6 @@ end
 section
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers.N
 open AutomorphicRepresentationsGL hiding WBC
@@ -428,8 +425,6 @@ end
 section
 open NumberField
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SolubleTowers.DeepCharacterCliffordTheory
 open WeilDeligneTheory CharactersWithLocalConditions AutomorphyLiftingStatement SolubleTowers.N
@@ -819,8 +814,6 @@ end
 section
 open NumberField
 open scoped Classical Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SolubleTowers.WeilGroupMonotonicity
@@ -957,9 +950,6 @@ end
 section
 open NumberField
 open scoped Classical Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.style.haveILetI false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SolubleTowers.WeilGroupMonotonicity
@@ -1064,9 +1054,6 @@ end
 section
 open NumberField
 open scoped Classical Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.style.haveILetI false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SolubleTowers.WeilGroupMonotonicity

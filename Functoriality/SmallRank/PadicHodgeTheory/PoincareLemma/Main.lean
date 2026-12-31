@@ -18,7 +18,6 @@ import Functoriality.SmallRank.Schemes.TopForms.EtaleCharts
 section
 
 open CategoryTheory Ideal PadicHodge Function
-set_option linter.unusedSectionVars false
 
 namespace PerfectRingCohomology.CrystallinePoincareLemma
 noncomputable section
@@ -1367,7 +1366,6 @@ end
 section
 
 open Ideal Function MvPolynomial
-set_option linter.unusedSectionVars false
 
 namespace PerfectRingCohomology.CrystallinePoincareLemma
 noncomputable section
@@ -1472,7 +1470,6 @@ theorem liftEx (p : ℕ) [Fact p.Prime] : CrystallinePoincareLemma.T.LiftEx p :=
 end
 end PerfectRingCohomology.CrystallinePoincareLemma
 end
-section
 
 namespace PerfectRingCohomology.CrystallinePoincareLemma
 variable {p : ℕ} [Fact p.Prime]
@@ -1483,4 +1480,3 @@ theorem loc (hM : ∀ n, GoodOnDirectSums (AmaxModPowFunctor p n)) : T.Loc p := 
 theorem crystallinePoincareLemma_of (hM : ∀ n, GoodOnDirectSums (AmaxModPowFunctor p n)) (h3 : T.Glob p) : PerfectRingCohomology.T.SmoothProperCrystallineComparison p :=
   h3 PerfectRingCohomology.T.existsChartedCover_holds rsEx_holds free (loc hM)
 end PerfectRingCohomology.CrystallinePoincareLemma
-end

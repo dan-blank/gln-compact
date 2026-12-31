@@ -2,7 +2,6 @@ import ArtinConjecture.SolubleLayers.FittingIdeals.StrictSystems
 import ArtinConjecture.SolubleLayers.FittingIdeals.CechComplexes.ThreeSystems
 import ArtinConjecture.SolubleLayers.FittingIdeals.StrictSystems.ProjectiveModels
 import ArtinConjecture.SolubleLayers.FittingIdeals.Divisibility.StalkSheaf
-set_option linter.unusedSectionVars false
 namespace ArtinSoluble.L.Rep.StalkComplexes
 open ArtinSoluble.R TensorProduct LinearMap Function T2 ArtinSoluble.R.Bundle
 variable {S : Type} [CommRing S] {u : S} {T : Submonoid S} {m : ℕ} {K M Q V E E₁ E₂ : Type} [AddCommGroup K] [Module S K]

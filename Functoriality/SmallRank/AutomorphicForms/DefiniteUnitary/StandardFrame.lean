@@ -4,8 +4,6 @@ import Functoriality.SmallRank.AutomorphicForms.DefiniteUnitaryGroups.Intermedia
 open scoped NumberField TensorProduct Matrix Topology Classical
 open NumberField MeasureTheory Polynomial Filter
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula
 namespace SplitPlaceFrame

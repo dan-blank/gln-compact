@@ -158,7 +158,6 @@ end DeRhamReciprocity.DeRhamPotentialAutomorphy
 
 end
 end
-section
 
 namespace DeRhamReciprocity.DeRhamPotentialAutomorphy
 namespace LocalPairNumericalBounds
@@ -218,8 +217,6 @@ theorem localPairNumericalHyp_aux : LocalPairStatements.LocalPairNumericalHyp :=
 
 end LocalPairNumericalBounds
 end DeRhamReciprocity.DeRhamPotentialAutomorphy
-end
-section
 
 namespace DeRhamReciprocity.DeRhamPotentialAutomorphy
 namespace LocalPairStatements
@@ -231,7 +228,6 @@ theorem localPairNumericalHyp_holds : LocalPairNumericalHyp := LocalPairNumerica
 end LocalPairStatements
 end DeRhamReciprocity.DeRhamPotentialAutomorphy
 
-end
 section
 
 open scoped Matrix Pointwise Classical
@@ -287,7 +283,6 @@ end SymPowerBlockMove
 end DeRhamReciprocity.DeRhamPotentialAutomorphy
 end
 end
-section
 
 noncomputable section
 namespace DeRhamReciprocity.DeRhamPotentialAutomorphy
@@ -298,7 +293,6 @@ theorem baseFrameExists_holds : BaseFrameExists := SymPowerBlockInduction.baseFr
 end DeRhamBaseFrame
 end DeRhamReciprocity.DeRhamPotentialAutomorphy
 
-end
 end
 section
 

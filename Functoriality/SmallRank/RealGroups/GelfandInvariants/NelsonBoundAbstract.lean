@@ -2,8 +2,6 @@ import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Analysis.InnerProductSpace.Continuous
 open scoped InnerProductSpace
 open Sum
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.NelsonBound
 variable {ι κ : Type} [Fintype ι] [Fintype κ]

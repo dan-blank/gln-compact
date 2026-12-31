@@ -4,7 +4,6 @@ import GaussianModel.QuaternionForms.Walls.Smooth.Main
 namespace QuaternionForms.Walls.Brackets
 open Set Filter Topology MeasureTheory
 open scoped ENNReal
-set_option linter.unusedSectionVars false
 
 variable {X κ : Type} [TopologicalSpace X] [MeasurableSpace X] {S U : Set X} {φ ψ f : X → ℝ} {x : X} {L L' : (X → ℝ) → ℝ} {P : (X → ℝ) → Prop}
 

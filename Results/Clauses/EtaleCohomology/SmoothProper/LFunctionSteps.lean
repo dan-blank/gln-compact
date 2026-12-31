@@ -3,7 +3,6 @@ import Results.Clauses.EtaleCohomology.SmoothProper.EulerCharacteristicSteps
 import Results.Clauses.EtaleCohomology.SmoothProper.DirectSummandSteps
 import Results.Clauses.Motives.Projectors.PureFrobeniusSystem
 
-set_option autoImplicit false
 
 noncomputable section
 

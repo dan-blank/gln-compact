@@ -5,7 +5,6 @@ import GaussianModel.Foundations.Lines.Points.Main
 noncomputable section
 namespace GaussianFoundations.Lines
 open Galois Function Space Model
-set_option linter.unusedSectionVars false
 variable {Ω Ω' : Lin} [Tensor Ω] [Complete Ω] [Tensor Ω'] [Complete Ω'] {F G : Space Ω} {A A' : Flags Ω}
 
 section

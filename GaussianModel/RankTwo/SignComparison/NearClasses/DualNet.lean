@@ -67,7 +67,6 @@ theorem fixed_value (F : Far W) (g) : (fixed R F g).value = fun m => F.limit.lim
   simp only [Far.value, Points.far_zero]; rfl
 
 include h typ
-set_option linter.unusedSectionVars false
 
 theorem bias_block (u : U ∈ 𝒜) (m : α → Member) (o : 0 < θ) (e : 0 < ε) :
     ∀ᶠ y : ℕ × Far W in atTopTypicalFilter W, ∀ p X, |bias R 𝒩 U y fun x => exc X (redMod θ (blockOf x.value p m))| ≤ ε :=

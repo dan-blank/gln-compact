@@ -1,9 +1,7 @@
 import ForMathlib.Compatibility.Declarations
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.HenselianRings.IdempotentLifting
-section
 namespace FermatProofs.S_HenselianLocalRing_isLocalRing_of_isDomain_of_moduleFinite
 
-set_option autoImplicit false
 set_option maxHeartbeats 1600000
 
 universe u v
@@ -138,10 +136,8 @@ theorem solution
   HenselianFiniteDomainLocal.isLocalRing_of_isDomain_of_moduleFinite (R := R)
 end S_HenselianLocalRing_isLocalRing_of_isDomain_of_moduleFinite
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u v
 

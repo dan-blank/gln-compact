@@ -3,7 +3,6 @@ import GaussianModel.ArthurParameters.BottSamelson.Cone.RetracingClass
 import GaussianModel.ArthurParameters.BottSamelson.ClosedGalleryCycles
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArthurParameters.Limit
 open RamanujanBound Variety Chow Satake Cartan

@@ -494,7 +494,6 @@ theorem psuIw (hS : AutomorphicTensorProduct.UnitaryCuspSmallCentres) (hG : Base
 end
 end TameTaylorWilesSystems.SphericalHeckeEigenvalues₂
 end
-section
 
 namespace TameTaylorWilesSystems.A
 theorem autOf (g : PolarisedDeformation.GaloisRepresentationAtSplitPlace) (gw : T.GaloisWeilCompatibility) (G : BaseChangeAndInduction.Glob) : T.AutOf :=
@@ -511,4 +510,3 @@ theorem iharaAvoidanceSystems_of_global (u : T.DefiniteUnitaryDatumExists) (a : 
   TameTaylorWilesSystems.iharaAvoidanceSystems_of_heckeEigensystems u a sysT finIdx (uComm finIdx) jac T.psi T.principalSeriesOfTraces_holds gw lo at' G S T.formsFreeBaseChange_holds h1 ParahoricCharacters.blkIw
     (g4' u a i at' lo G fl bc up)
 end TameTaylorWilesSystems.A
-end

@@ -4,7 +4,6 @@ noncomputable section
 namespace QuaternionForms.Walls.Brackets
 open Set Filter Topology MeasureTheory
 open scoped ENNReal ContDiff
-set_option linter.unusedSectionVars false
 
 variable {κ E F : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] {Φ Ψ : E → ℝ} {v w y : E}
 

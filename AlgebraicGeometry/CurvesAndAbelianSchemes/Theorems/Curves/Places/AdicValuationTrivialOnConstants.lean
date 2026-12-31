@@ -1,6 +1,5 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.DivisorClassGroup
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicCurve_Place_adicValuation_isTrivialOn
 
 open IsDedekindDomain WithZero IsLocalRing
@@ -49,7 +48,6 @@ theorem solution {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F)
   AlgebraicCurve.Place.rowMain v
 end S_AlgebraicCurve_Place_adicValuation_isTrivialOn
 end FermatProofs
-end
 section
 
 open AlgebraicCurve

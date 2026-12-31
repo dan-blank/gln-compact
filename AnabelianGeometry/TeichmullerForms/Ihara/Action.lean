@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Ihara.DrinfeldPairs
 import AnabelianGeometry.TeichmullerForms.Ihara.Marking
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.HyperbolicCurveLGroup.Ihara

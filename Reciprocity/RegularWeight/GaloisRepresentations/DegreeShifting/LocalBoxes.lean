@@ -13,7 +13,6 @@ open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open WeightedShifting
 open scoped Classical
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace NormFunctor.CrystallineLocalBoxes
@@ -106,7 +105,6 @@ open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open WeightedShifting
 open scoped Classical
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace NormFunctor.InitialPointLevel
@@ -180,7 +178,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open NormFunctor (TaylorWilesLevelData LvJ levelAwayFromPrime levelArithmeticSubgroup arithmeticSubgroupEmbedding sphericalHeckeMultiset IxS TwOf placesOverSplitPrimes heckeComparisonPlaces₂ AnnihilatesLatticeCohomology IntegersModPrimePow LatOf IsHyperspecialOutsideLevel AdmissibleFieldData IsPrincipalCongruenceLevel IsHeckeEigenvalueOfRep TorsionRepOfLevel TorsionLocalCondition mkT incO elementarySymmetricValue Cmn)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 

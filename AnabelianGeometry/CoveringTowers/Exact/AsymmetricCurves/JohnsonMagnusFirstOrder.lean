@@ -2,7 +2,6 @@ import AnabelianGeometry.CoveringTowers.Exact.Basic.Model
 import AnabelianGeometry.CoveringTowers.Exact.AsymmetricCurves.CupPrimitives
 import AnabelianGeometry.CoveringTowers.First.Irreducible
 
-set_option autoImplicit false
 
 noncomputable section
 

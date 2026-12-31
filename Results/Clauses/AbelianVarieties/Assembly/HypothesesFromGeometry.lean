@@ -49,7 +49,6 @@ import Results.Clauses.IntegralRepresentations.PowerSums
 import Results.Clauses.IntegralRepresentations.FinitePlaces
 import Results.Clauses.IntegralRepresentations.FrobeniusElements
 
-set_option autoImplicit false
 
 namespace MainClauses.AbelianCuspForms
 

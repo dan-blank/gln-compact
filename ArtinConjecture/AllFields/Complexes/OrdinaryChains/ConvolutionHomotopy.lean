@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.Complexes.OrdinaryChains.ZetaCorrespondence
 noncomputable section
 open scoped Classical
 open Matrix Function
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.Cx.Cv
 open Ch Lc Ch.Cv
 variable {p N : ℕ} [Fact p.Prime] {K R W W' Q : Type} [Field K] [NumberField K] [CommRing R] [AddCommGroup W] [Module R W] [AddCommGroup W'] [Module R W'] [Fintype Q]

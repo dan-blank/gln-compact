@@ -2,7 +2,6 @@ import Functoriality.SmallRank.AutomorphicForms.PoincareSeries.MinkowskiPairingB
 import Functoriality.SmallRank.AutomorphicForms.ConstantTerms.BlockAlgebra
 import Functoriality.SmallRank.Adeles.AdelicGroups.ProductMeasures
 open MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SymplecticTransfer.E2
 open WhittakerL2Bounds

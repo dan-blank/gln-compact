@@ -3,8 +3,6 @@ import Functoriality.SmallRank.Adeles.AdelicGroups.ProductMeasures
 import Mathlib.Analysis.Complex.Liouville
 import Mathlib.Analysis.Calculus.ParametricIntegral
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace SymplecticTransfer.GlobalIntertwining
 open AdelicSymplecticBasics

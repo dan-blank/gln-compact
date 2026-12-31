@@ -2,9 +2,7 @@ import ZilberPink.SiegelEffective.EffectiveHeightBound.PowerBounds
 import ZilberPink.SiegelEffective.EffectiveStatements.Height.Part04
 import ZilberPink.Siegel.AuxiliaryFunction.Scale.Shear
 import ZilberPink.Siegel.AuxiliaryFunction.NoetherStep
-set_option autoImplicit false
 noncomputable section
-section
 namespace SiegelZilberPink.ScaleAuxiliaryFunction.ScaleShear
 open MvPolynomial
 theorem mul_mul_add_one_le_pow_succ {m C C' a e : ℕ} (he : e ≤ 64) (ha : a ≤ 2 * C + 5) (h : C' ≤ (512 * 64 ^ m * (e * C + 1)) ^ m) :
@@ -160,9 +158,7 @@ theorem effectiveAlgebraicBoundFirst_of (h1 : P1) (hS : ShearLeadingCoefficient)
       | (apply SiegelEffective.Le.lit; decide)
       | (apply SiegelEffective.LeR.lit; norm_num; done)), h⟩
 end SiegelZilberPink.ScaleAuxiliaryFunction.ScaleShear
-end
 
-section
 namespace SiegelZilberPink.ScaleAuxiliaryFunction
 open Polynomial
 variable {σ τ L : Type} [Field L] [CharZero L] {T : σ → L}
@@ -347,4 +343,3 @@ theorem effectiveAlgebraicBoundSecond_of (p1 : P1) (sh : ShearLeadingCoefficient
     rw [MvPolynomial.comp_aeval_apply] at h
     exact h.trans ((map_zero _).trans (map_zero _).symm)
 end SiegelZilberPink.ScaleAuxiliaryFunction
-end

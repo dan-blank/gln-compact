@@ -1,10 +1,8 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.OfModules
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_OModulePresheaf_nonempty_sections_top_equiv_H0_ofModules
 
-set_option autoImplicit false
 
 universe u
 
@@ -133,10 +131,8 @@ theorem solution
   exact ⟨LinearEquiv.ofBijective (toH0 π M K) ⟨toH0_injective π M K, toH0_surjective π M K⟩⟩
 end S_AlgebraicGeometry_OModulePresheaf_nonempty_sections_top_equiv_H0_ofModules
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

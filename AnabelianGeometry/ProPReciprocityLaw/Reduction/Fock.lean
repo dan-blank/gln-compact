@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Reduction.Rosati
 import AnabelianGeometry.ProPReciprocityLaw.Reduction.Theta
 import AnabelianGeometry.TeichmullerForms.Theta.Holomorphic.Fourier
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Reduction.Fock

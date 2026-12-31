@@ -3,7 +3,6 @@ import ArtinConjecture.GaloisFields.LFunctions.SplitLocalConstants.DeligneDualit
 open scoped NumberField Classical Topology Matrix
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory MeasureTheory Finset
 open SymmetricPowerDeduction.Loc (dualP)
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 400000
 set_option autoImplicit false
 noncomputable section

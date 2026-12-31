@@ -4,8 +4,6 @@ import Functoriality.SmallRank.AutomorphicForms.Ramanujan.FinitePlaceExponent
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AdmissibleField
 namespace TemperedOfFinitePlace
@@ -76,8 +74,6 @@ end
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AdmissibleField
 open AutomorphicRepresentationsGL hiding WBC

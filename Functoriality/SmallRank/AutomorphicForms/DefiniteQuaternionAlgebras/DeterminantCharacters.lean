@@ -8,9 +8,6 @@ open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (FiniteAdeles₄ RP CP IdeleGroup₃ reE Hecke)
 open IsDedekindDomain
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace QuaternionJacquetLanglands.OneDimensionalForms
 open QuaternionJacquetLanglands.UnitarySmoothSemisimple QuaternionJacquetLanglands.QuaternionInnerProduct QuaternionJacquetLanglands.FixedVectorFiniteness
@@ -174,9 +171,6 @@ open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (FiniteAdeles₄ RP CP IdeleGroup₃ reE Hecke)
 open IsDedekindDomain
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace QuaternionJacquetLanglands.OneDimensionalForms
 open QuaternionJacquetLanglands.UnitarySmoothSemisimple QuaternionJacquetLanglands.QuaternionInnerProduct QuaternionJacquetLanglands.FixedVectorFiniteness

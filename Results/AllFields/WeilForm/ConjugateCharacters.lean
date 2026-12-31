@@ -1,7 +1,6 @@
 import Results.AllFields.WeilForm.Reduction
 import AutomorphicForms.GeneralLinear.NumberFields.Statements.WeilGroup.StatementComparison
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Matrix Complex

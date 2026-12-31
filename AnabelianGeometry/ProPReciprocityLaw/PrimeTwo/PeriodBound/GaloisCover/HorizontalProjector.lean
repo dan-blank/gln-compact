@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.PeriodBound.GaloisCover.StandardEtaleBase
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.PeriodBound.GaloisCover.OverconvergentSummation
 
-set_option autoImplicit false
 
 noncomputable section
 

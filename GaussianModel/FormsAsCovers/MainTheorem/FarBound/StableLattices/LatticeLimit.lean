@@ -3,7 +3,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.FarBound.Lift.GlobalComparison.Bo
 import GaussianModel.FormsAsCovers.MainTheorem.FarBound.TorsionSheavesShort.LocalComparison.SixPartsCriterion
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace FormsAsCovers.Summit.Far.Cone
 open FormsAsCovers.Bound.Flat GaussianFoundations GaussianFoundations.Laurent QuaternionForms Grand.Variety Words Orders Filter Topology

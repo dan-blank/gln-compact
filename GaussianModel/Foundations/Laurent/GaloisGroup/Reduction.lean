@@ -5,7 +5,6 @@ namespace GaussianFoundations.Laurent
 open Set Function Label
 variable {R : Type} [OpField R] {G H : Type} [Group G] [TopologicalSpace G] [MeasurableSpace G] [CGroup G]
   [Group H] [TopologicalSpace H] [MeasurableSpace H] [CGroup H] {Y : Cover R G} {N : Subgroup G} {π : H →ₜ* G}
-set_option linter.unusedSectionVars false
 
 @[simp] theorem range_subHom : (subHom N : N →* G).range = N := N.range_subtype
 

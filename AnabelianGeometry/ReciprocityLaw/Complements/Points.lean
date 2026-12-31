@@ -2,7 +2,6 @@ import AnabelianGeometry.ReciprocityLaw.Complements.Curves
 import AnabelianGeometry.ReciprocityLaw.Jacobians.Values
 import AnabelianGeometry.ReciprocityLaw.GoodReduction.HomologyField
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Complements.Points

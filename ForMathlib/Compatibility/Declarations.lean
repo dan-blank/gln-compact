@@ -17,7 +17,6 @@ namespace MeasureTheory
 variable {α β : Type*} {m0 : MeasurableSpace α} [MeasurableSpace β] {μ : Measure α}
 variable [IsProbabilityMeasure μ]
 
-set_option linter.unusedVariables false in
 theorem Measure.isProbabilityMeasure_map {f : α → β} (hf : AEMeasurable f μ) :
     IsProbabilityMeasure (map f μ) := inferInstance
 
@@ -152,7 +151,6 @@ class IsDedekindDomainDvr : Prop extends IsNoetherian A A where
   is_dvr_at_nonzero_prime : ∀ P ≠ (⊥ : Ideal A), ∀ _ : P.IsPrime,
     IsDiscreteValuationRing (Localization.AtPrime P)
 
-set_option linter.overlappingInstances false in
 instance IsDedekindDomain.isDedekindDomainDvr [IsDedekindDomain A] : IsDedekindDomainDvr A where
   is_dvr_at_nonzero_prime := fun _ hP _ =>
     IsLocalization.AtPrime.isDiscreteValuationRing_of_dedekind_domain A hP _
@@ -478,7 +476,6 @@ open scoped _root_.TensorProduct
 variable {R : Type*} [CommSemiring R] {M N : Type*} [AddCommMonoid M] [AddCommMonoid N]
   [Module R M] [Module R N]
 
-set_option linter.unusedVariables false in
 @[elab_as_elim, induction_eliminator]
 protected theorem TensorProduct.induction_on {motive : M ⊗[R] N → Prop} (z : M ⊗[R] N)
     (zero : motive 0)
@@ -541,7 +538,6 @@ namespace CompatibilityTheory
 def Equiv.setCongr {α : Type*} {s t : Set α} (h : s = t) : s ≃ t :=
   Equiv.subtypeEquivProp <| h ▸ rfl
 
-set_option linter.unusedVariables false in
 @[expose, reducible, nolint unusedArguments] noncomputable def seminormFromConst {R : Type*}
     [CommRing R] {c : R} {f : RingSeminorm R} (hf1 : f 1 ≤ 1) (hc : f c ≠ 0) (hpm : IsPowMul f) :
     RingSeminorm R :=
@@ -553,10 +549,6 @@ theorem List.TFAE.out {l : List Prop} (h : List.TFAE l) (n₁ n₂ : Nat) {a b :
 
 end CompatibilityTheory
 
-section
-set_option linter.unusedVariables false
-set_option linter.deprecated false
-set_option linter.overlappingInstances false
 
 theorem CompatibilityTheory.mul_le_one'.{u_1} {α : Type u_1} [MulOneClass α] [Preorder α] [MulLeftMono α] {a b : α} (ha : a ≤ (1 : α)) (hb : b ≤ (1 : α)) : a * b ≤ (1 : α) := by
   apply _root_.mul_le_one' <;> assumption
@@ -936,7 +928,6 @@ theorem CompatibilityTheory.MvPolynomial.totalDegree_eq_zero_iff_eq_C.{u, u_1} {
 theorem CompatibilityTheory.MvPowerSeries.coeff_truncTotal_eq_zero.{u_1, u_2} {σ : Type u_1} {R : Type u_2} {n : ℕ} [Finite σ] [CommSemiring R] (p : MvPowerSeries σ R) {x : σ →₀ ℕ} (h : n ≤ (Finsupp.degree : (σ →₀ ℕ) → ℕ) x) : MvPolynomial.coeff x ((MvPowerSeries.truncTotal n : MvPowerSeries σ R → MvPolynomial σ R) p) = (0 : R) := by
   apply _root_.MvPowerSeries.coeff_truncTotal_eq_zero; assumption
 
-end
 
 @[expose, reducible] def CompatibilityTheory.Polynomial.coeff {R : Type*} [Semiring R] :
     Polynomial R → ℕ → R :=

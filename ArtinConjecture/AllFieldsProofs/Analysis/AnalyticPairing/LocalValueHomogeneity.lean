@@ -3,7 +3,6 @@ import ArtinConjecture.AllFieldsProofs.Analysis.AnalyticPairing.Frame.MixedValue
 import ArtinConjecture.AllFieldsProofs.Analysis.AnalyticPairing.Frame.PolynomialSplitting
 import ArtinConjecture.AllFieldsProofs.Analysis.AnalyticPairing.Frame.FarPointData
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.AnalyticPairing.FrameAsm
 open ArtinSoluble ArtinSoluble.L ArtinSoluble.L.Loc

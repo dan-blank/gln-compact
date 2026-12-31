@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Moduli.Hurwitz.LocalStructure
 import AnabelianGeometry.TeichmullerForms.Moduli.Hurwitz.Scheme
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Moduli

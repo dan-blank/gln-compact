@@ -2,10 +2,8 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.Se
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Frames.TensorSectionsMonoidal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.LocallyFree.FreeOfSectionBasis
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.QuasiCoherent.BasicOpenLocalization
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsFrameOn_tensorSections
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 universe u
@@ -92,7 +90,6 @@ p2m_reactivate "FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsFrameOn_tensor
 
 end S_AlgebraicGeometry_Scheme_Modules_IsFrameOn_tensorSections
 end FermatProofs
-end
 section
 
 universe u

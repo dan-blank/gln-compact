@@ -114,8 +114,6 @@ section
 open scoped Matrix Classical NumberField
 open AutomorphicComparison (Rp GLv)
 open WeilDeligneTheory (Pt)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 namespace TameTaylorWilesSystems.PrincipalSeriesSupport
 
 theorem blk_det {R ι κ : Type} [CommRing R] [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
@@ -204,8 +202,6 @@ open AutomorphicComparison (Rp GLv ParabolicInducedSpace)
 open WeilDeligneTheory (Pt)
 open AutomorphicRepresentationsGL (IsSeg reidx reindexToFin borel)
 open AutomorphicRepresentationsGL.ZelevinskyClassification (tr sy)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace TameTaylorWilesSystems.PrincipalSeriesSupport

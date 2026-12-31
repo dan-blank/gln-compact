@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.LFunctions.UnramifiedFactors.HolomorphicFactor
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open Complex Filter Topology
 open scoped Classical ComplexConjugate
 noncomputable section

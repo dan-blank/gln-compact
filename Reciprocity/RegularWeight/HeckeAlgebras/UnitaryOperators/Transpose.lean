@@ -10,7 +10,6 @@ open CharactersWithLocalConditions (Fld)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa unitaryLocalComponent unitaryProductLevel₂ IsLocalUnitaryEmbedding)
 open ArithmeticGroupCohomology (Level)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicCohomology
 variable [Rank]
@@ -79,7 +78,6 @@ end OperatorTransposeCompatibility
 end AutomorphicCohomology
 end
 end
-section
 namespace AutomorphicCohomology
 variable [IwahoriModel.Rank]
 
@@ -88,7 +86,6 @@ theorem opTr_holds (hH : HeckeOperatorsCommuteModIdeal) : OpTr := OperatorTransp
 theorem resultantDependsOnInitialTerms_holds : ResultantDependsOnInitialTerms := HeckePolynomialPresentation.resultantDependsOnInitialTerms₂
 
 end AutomorphicCohomology
-end
 section
 open scoped NumberField Classical
 open NumberField
@@ -97,8 +94,6 @@ open CharactersWithLocalConditions (Fld)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa unitaryLocalComponent unitaryProductLevel₂ IsLocalUnitaryEmbedding)
 open ArithmeticGroupCohomology (Level polyOp cosetCoef)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 variable [Rank]

@@ -4,7 +4,6 @@ namespace ArtinSoluble.L.GaugeRigidity
 open Matrix Charts G G.Can Finset
 open TwistRankBound (Sp)
 
-set_option linter.unusedSectionVars false
 variable {K K' Q H : Type} [Field K] [Field K'] [Fintype Q] [DecidableEq Q] [Fintype H] [DecidableEq H] [Group H]
   {g : Matrix Q Q K} {G : Matrix (Q × H) (Q × H) K}
 

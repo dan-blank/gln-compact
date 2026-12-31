@@ -2,7 +2,6 @@ import AnabelianGeometry.ReciprocityLaw.Curves
 import AnabelianGeometry.ReciprocityLaw.EulerProducts
 import Results.Clauses.NumberFields.HasseWeilTransport.Defs
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw

@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.Motives.CurveMembers
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.TateModule.Basic
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Two.Tate

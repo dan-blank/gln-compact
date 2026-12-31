@@ -5,7 +5,6 @@ import Results.Clauses.AutomorphicForms.CuspFormCorrespondence.GaloisStatement
 import Results.Clauses.EtaleCohomology.SmoothProper.Statement
 import Results.Clauses.PadicHodgeTheory.PeriodRingComparison.NumberFieldStatement
 
-set_option autoImplicit false
 
 open NumberField IsDedekindDomain AlgebraicGeometry CategoryTheory Matrix Filter Topology
 open scoped Classical

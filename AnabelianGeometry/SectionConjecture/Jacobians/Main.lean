@@ -16,7 +16,6 @@ import AnabelianGeometry.SectionConjecture.Jacobians.LocalWeil
 import AnabelianGeometry.SectionConjecture.Jacobians.ClassGroupWeil
 import AnabelianGeometry.SectionConjecture.Jacobians.Faltings
 
-set_option autoImplicit false
 
 namespace SectionsAndComplements.Jac.Main
 

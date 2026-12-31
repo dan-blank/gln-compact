@@ -1,7 +1,6 @@
 import Results.AllFields.ArchimedeanComponents.Steps
 import AutomorphicForms.GeneralLinear.NumberFields.HarmonicAnalysis.KunzeStein.HolderConverse
 
-set_option autoImplicit false
 
 open MeasureTheory
 open scoped ENNReal InnerProductSpace

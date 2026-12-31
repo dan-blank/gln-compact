@@ -1,7 +1,6 @@
 import AnabelianGeometry.CoveringTowers.Exact.Twist.Basic
 import AnabelianGeometry.CoveringTowers.Exact.Twist.Cocycles
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower.Exact.Twist
 

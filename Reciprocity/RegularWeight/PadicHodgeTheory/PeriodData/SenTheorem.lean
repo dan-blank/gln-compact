@@ -5,8 +5,6 @@ section
 
 open scoped Matrix Classical Topology
 open Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 
 namespace PhiModuleTheory.X
 open PadicHodge PadicHodge.G

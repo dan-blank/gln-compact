@@ -3,7 +3,6 @@ import Reciprocity.AllWeights.GaloisRepresentations.AutomorphicToGalois.Infinite
 import Functoriality.SmallRank.GaloisRepresentations.RankOne.ParameterOperations
 import Functoriality.SmallRank.PadicGroups.LocalLanglands.MainTheorems
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField

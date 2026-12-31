@@ -1,7 +1,6 @@
 import ZilberPink.SiegelEffective.ThetaEquations.Statement
 import ZilberPink.Siegel.AuxiliaryFunction.Basic
 
-set_option autoImplicit false
 namespace SiegelEffective.Q
 open MvPolynomial SiegelZilberPink SiegelZilberPink.ScaleAuxiliaryFunction
 

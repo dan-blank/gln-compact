@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.Monodromy.Lemmas
 import ArtinConjecture.AllFields.Monodromy.LocalFiniteGeneration
 import ArtinConjecture.SolubleLayers.SelmerGroups.AuxiliaryPrimes.ExtendLocalCharacters
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.BaseChange₃.UnitsAndCharacters
 open ArtinSoluble Function Module
 

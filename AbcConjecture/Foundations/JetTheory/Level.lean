@@ -38,7 +38,6 @@ structure Good (j : ℕ) (G : UniformVariablePoint W j) : Prop where
   le_f : ShiftLe (G.up (j + 1)) (fOf G)
 
 variable {D η l} [W.IsDense]
-set_option linter.unusedSectionVars false
 open GradedStructure
 private theorem range_sub {i j : ℕ} (h : i ∈ Finset.range j) : Finset.range i ⊆ Finset.range j :=
   Finset.range_subset_range.2 (Finset.mem_range.1 h).le
@@ -312,7 +311,6 @@ private theorem fOf_le (hA : Eqv A) (hF : ShiftLe A (FZ W)) (hA' : Eqv A') (h : 
   simp only [Function.comp_def, hκ]
 end F
 
-set_option linter.unusedVariables false in
 theorem good_zero (h : Par p η l) : Good D η l 0 fun _ => 0 where
   isNormalPoint₂ := ⟨fun g _ _ => g_zero g, fun _ _ => inInvariantPolarCone_zero⟩
   unit _ _ _ := rfl
@@ -447,7 +445,6 @@ theorem f_near {L} (hL : Unif L) : Near (ResidueFiltrationSum W (j + 1) L) (fOf 
   · have prof : levelDigitProfile η l j 1 0 = fun i => if i < j then windowIndicator η l else 0 := funext fun i => by simp [levelDigitProfile]
     rw [dg, prof]
     exact (hG.read_up h j.le_succ).2.2.2.2.2 L hL
-set_option linter.unusedVariables false in
 theorem le_f_succ {G' : UniformVariablePoint W (j + 1)} (hG' : IsNormalPoint G') (hF : ShiftLe G' (FZ W)) (h₁ : ShiftLe (G.up (j + 1)) G')
     (h₂ : ShiftLe G' (fOf G)) : ShiftLe (G'.up (j + 2)) (fOf G') := by
   obtain ⟨isNormalPoint₂, -, le, -⟩ := hG.read_up h j.le_succ

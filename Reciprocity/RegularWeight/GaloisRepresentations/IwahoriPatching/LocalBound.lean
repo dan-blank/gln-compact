@@ -21,7 +21,6 @@ open AutomorphyLifting.E (IsAttachedHalfExponent hf)
 open AutomorphicRepresentationsGL (Cusp)
 
 noncomputable section
-set_option linter.unusedVariables false
 namespace FramedDeformation.LocalBoundAwayFromEll
 
 theorem prime_notMem_comap_ker {l : ℕ} [Fact l.Prime] {E : Cf l} {B Ω Rv A : CompleteNoetherianLocalAlgebra E} (z₀ : FramedDeformation.OPt B) (ι' : B.R →ₐ[OE E] Ω.R)
@@ -96,7 +95,6 @@ open AutomorphyLifting.E (IsAttachedHalfExponent hf)
 open AutomorphicRepresentationsGL (Cusp)
 
 noncomputable section
-set_option linter.unusedVariables false
 namespace FramedDeformation.LocalBoundAtEll
 open FramedDeformation.IwahoriSelfPatching FramedDeformation.ZAsSt2 FramedDeformation.LocalBoundStatements
 
@@ -152,7 +150,6 @@ theorem ll : LL := by
 end FramedDeformation.LocalBoundAtEll
 end
 end
-section
 
 namespace FramedDeformation.IwahoriSelfPatching
 
@@ -160,17 +157,13 @@ theorem localBoundAtEll_holds : FramedDeformation.LocalBoundStatements.LL := Fra
 
 end FramedDeformation.IwahoriSelfPatching
 
-end
-section
 
-set_option linter.unusedVariables false
 
 theorem FramedDeformation.ZAsSt2.discriminantDimensionCount_of_boxDim (hDS : FramedDeformation.IwahoriSelfPatching.T.DimSum) (hDU : FramedDeformation.IwahoriSelfPatching.T.UnipotentLiftDimensionBound) (hFR : FramedDeformation.IwahoriSelfPatching.T.FrobRc)
     (hTD : AutomorphyLifting.X.TameLiftingRingDimension) (hBD : FramedDeformation.IwahoriSelfPatching.T.BoxDim) (hBL : FramedDeformation.T.BoxLaw) : FramedDeformation.ZAsSt2.DiscriminantDimensionCount :=
   FramedDeformation.LocalBoundStatements.discriminantDimensionCount_of_localBounds hDS (FramedDeformation.IwahoriLocalBound.localBoundVanishingDiscriminant_of_dimensionBound hDU hFR) (FramedDeformation.IwahoriLocalBound.localBoundUnipotentPlaces_of_dimensionBound hDU) (FramedDeformation.LocalBoundStatements.localBoundResiduallyTrivial_holds hTD)
     FramedDeformation.IwahoriSelfPatching.localBoundAtEll_holds FramedDeformation.InfinitePlaceCount.placeCount_holds
 
-end
 section
 
 open scoped Matrix Classical

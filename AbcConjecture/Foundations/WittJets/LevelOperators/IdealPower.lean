@@ -12,7 +12,6 @@ namespace AbcFoundations.WittJets
 open HCone AbcFoundations.JetTheory
 variable {p m : ℕ} [Fact p.Prime] {Ω : FiniteLengthSystem.{0} (Kb p)} {κ : ℝ} (X : ExactModuleSystem m Ω κ) {ι : Type}
 
-section Names
 
 private def nm (m i : ℕ) : ℕ := if i ≤ m then i + 2 else 1
 
@@ -90,7 +89,6 @@ private theorem sm_eA_apply_eq_zero_of_ne {a b : ℕ} (h : a ≠ b) (χ : IntMon
     sm χ (eA b : AA p m) t a = 0 := by
   simp [sm, Finsupp.single_eq_of_ne h]
 
-end Names
 
 namespace ExactModuleSystem
 def IsFormalSumTrivialMod (N : Sm p m) (x : FormalSum p m ι) : Prop :=

@@ -1,10 +1,8 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.IsCurveOver
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.AdelicIndex
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicCurve_adeleSpace_eq_of_genusReached
 
-set_option autoImplicit false
 set_option maxHeartbeats 3200000
 
 namespace AlgebraicCurve
@@ -57,7 +55,6 @@ theorem Divisor.degree_nonneg_of_nonneg [IsCurveOver K F]
   exact Finset.sum_nonneg fun v _ => mul_nonneg (hD v) (Int.natCast_nonneg _)
 end AlgebraicCurve
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -147,7 +144,6 @@ end AlgebraicCurve
 
 end
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -485,7 +481,6 @@ end AlgebraicCurve
 
 end
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -541,7 +536,6 @@ theorem finiteDimensional_lSpace [hL0 : FiniteDimensional K (LSpace (0 : Divisor
 
 end FiniteLSpace
 
-set_option maxHeartbeats 3200000 in
 
 theorem range_lSpaceQuotientToAdeleBddQuotient {D₁ D₂ : Divisor K F} (hD : D₁ ≤ D₂) :
     LinearMap.range (lSpaceQuotientToAdeleBddQuotient hD)
@@ -587,7 +581,6 @@ theorem range_lSpaceQuotientToAdeleBddQuotient {D₁ D₂ : Divisor K F} (hD : D
       rw [← hsum, hfδ]; ring
     rw [hβsub]; exact (adeleBdd D₁).neg_mem hγ
 
-set_option maxHeartbeats 3200000 in
 
 theorem finrank_adeleBddSup_quotient [IsCurveOver K F] [Nonempty (Place K F)]
     {D₁ D₂ : Divisor K F} (hD : D₁ ≤ D₂) [hL : FiniteDimensional K (LSpace D₂)] :
@@ -739,12 +732,9 @@ theorem solution {K F : Type*} [Field K] [Field F] [Algebra K F] [IsCurveOver K 
   AlgebraicCurve.adeleSpace_eq_of_genusReached₂ (K := K) (F := F) (γ := γ) (D₀ := D₀) (h := h)
 end S_AlgebraicCurve_adeleSpace_eq_of_genusReached
 end FermatProofs
-end
-section
 
 namespace AlgebraicCurve
 theorem adeleSpace_eq_of_genusReached {K F : Type*} [Field K] [Field F] [Algebra K F] [IsCurveOver K F] [Nonempty (Place K F)] [FiniteDimensional K ↥(LSpace (0 : Divisor K F))]
     {γ : ℤ} {D₀ : Divisor K F} (h : RiemannGenusReachedAt γ D₀) :
     adeleSpace K F = adeleBdd D₀ ⊔ globalSub K F := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicCurve_adeleSpace_eq_of_genusReached.solution
 end AlgebraicCurve
-end

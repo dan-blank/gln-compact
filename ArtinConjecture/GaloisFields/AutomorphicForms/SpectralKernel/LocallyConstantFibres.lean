@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.AutomorphicForms.SpectralKernel.RelationsStatement
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField Filter Topology Complex TopologicalSpace
 open scoped Classical
 noncomputable section

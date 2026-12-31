@@ -5,7 +5,6 @@ noncomputable section
 namespace ArtinSoluble.C.Zeta.Flip.Proj
 open Filter Topology
 open Mix (𝕌)
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [Fact p.Prime] {𝒞 ι : Type} [CommGroup 𝒞] [TopologicalSpace 𝒞] [IsFiniteZpModule p 𝒞] [Fintype ι] [DecidableEq ι]
   {𝒢 N : ι → Type} [∀ i, CommGroup (𝒢 i)] [∀ i, TopologicalSpace (𝒢 i)] [∀ i, NormedAddCommGroup (N i)] [∀ i, NormedSpace ℂ_[p] (N i)]
 

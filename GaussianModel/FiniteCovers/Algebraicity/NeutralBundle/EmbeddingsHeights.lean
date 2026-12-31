@@ -4,7 +4,6 @@ import GaussianModel.FiniteCovers.Averages.RampFunctions
 import GaussianModel.Foundations.Motives.PolynomialValues.Grid
 open scoped FiniteCoverTheory.Flags
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace FiniteCoverTheory.DivisibilityMarkings.Host
 open GaussianFoundations FiniteCoverTheory.Flags

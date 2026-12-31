@@ -1,7 +1,6 @@
 import Mathlib
 noncomputable section
 open Classical Filter Topology
-set_option linter.unusedSectionVars false
 namespace PadicSections.G.LocalCurveModels
 section O6SbD
 variable {S : Type} [NormedField S] [IsUltrametricDist S] [CompleteSpace S]

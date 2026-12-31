@@ -6,8 +6,6 @@ import Functoriality.SmallRank.AutomorphicForms.Ramanujan.Statement
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SolubleTowers
 namespace AlmostEverywhereTempered
@@ -155,7 +153,6 @@ end
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers
 open AutomorphicRepresentationsGL hiding WBC
@@ -192,8 +189,6 @@ end
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.TemperedWeakLiftSoluble
 open AutomorphicRepresentationsGL hiding WBC

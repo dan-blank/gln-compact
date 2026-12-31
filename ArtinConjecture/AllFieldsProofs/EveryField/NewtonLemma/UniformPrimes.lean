@@ -4,7 +4,6 @@ import ArtinConjecture.AllFieldsProofs.EveryField.UniformPrimes.LargerLevel
 import ArtinConjecture.AllFieldsProofs.EveryField.UniformPrimes.FiniteForcing
 import ArtinConjecture.AllFieldsProofs.EveryField.UniformPrimes.ConjugationInvariance
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.NewtonLifting
 open ArtinSoluble ArtinSoluble.L ArtinAllFields ArtinAllFields.Gal ArtinAllFields.EF ArtinAllFields.EF.EveryFieldAutomorphy

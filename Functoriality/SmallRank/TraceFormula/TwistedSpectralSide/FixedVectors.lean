@@ -4,8 +4,6 @@ import Functoriality.SmallRank.TraceFormula.TwistedSpectralSide.CuspidalData
 section
 open NumberField Matrix Set
 open scoped InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.S.LeviCongruenceConjugation
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk
@@ -103,8 +101,6 @@ end
 end
 section
 open NumberField Matrix Set
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.S.KTypeDegreeTranslates
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk
@@ -193,8 +189,6 @@ end
 end
 section
 open NumberField Matrix Filter Topology MeasureTheory
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.S
 namespace LeviCongruenceConjugation

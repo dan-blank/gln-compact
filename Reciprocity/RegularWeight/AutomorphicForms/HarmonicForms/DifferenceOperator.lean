@@ -2,7 +2,6 @@ import Mathlib.Algebra.MvPolynomial.Equiv
 import Mathlib.Algebra.Polynomial.Roots
 import Reciprocity.RegularWeight.HomologicalAlgebra.GroupCohomology.PolynomialResolution
 import Reciprocity.RegularWeight.AutomorphicForms.DeRhamCohomology.Defs
-section
 noncomputable section
 namespace AutomorphicCohomology
 namespace PolynomialDifferenceOperator
@@ -68,10 +67,6 @@ theorem ker_const [IsDomain A] [CharZero A] (P : A[X]) (h : sh P = P) : P = C (P
 end PolynomialDifferenceOperator
 end AutomorphicCohomology
 end
-end
-section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace PolynomialTranslationAction
@@ -203,10 +198,6 @@ theorem zLast_holds : FinalTranslationSurjective := by
 end PolynomialTranslationRep
 end AutomorphicCohomology
 end
-end
-section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace RenameVariablesLattice
@@ -350,11 +341,8 @@ theorem exists_lat {G : Type} [Group G] (w : G → κ → ℝ) (add : ∀ x y, w
 end RenameVariablesLattice
 end AutomorphicCohomology
 end
-end
 section
 open ArithmeticGroupCohomology (Level LocalisationVanishes)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace RenameVariablesAction
@@ -439,8 +427,6 @@ open scoped Matrix Topology Classical ComplexConjugate Kronecker
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open LocallySymmetricDeRham (complexify₂)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.SmoothingKernelForm
 theorem sq_ent {H P : Type} [Fintype P] [MeasurableSpace H] {μ : Measure H} {f : H → P → ℂ}
@@ -493,9 +479,6 @@ end
 end AutomorphicCohomology.SmoothingKernelForm
 end
 end
-section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace CohomologyPullbackLevel
@@ -580,15 +563,12 @@ theorem coh_pull (hI : CohIso) (e : 𝒢' ≃* 𝒢) {L : Level ℂ 𝒢} (a : L
 end CohomologyPullbackLevel
 end AutomorphicCohomology
 end
-end
 section
 open scoped Matrix Topology Classical ComplexConjugate Kronecker
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open LocallySymmetricDeRham (complexify₂ contr ParabolicData Cusps latticeImage Repr OpenLev IsIsotypicVector IsStarShapedChart Disc)
 open ArithmeticGroupCohomology (Level)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.HeckeLevelKilling
 variable {G A ι κ Gf δ : Type} [Group G] [TopologicalSpace G] [MeasurableSpace G] [LG G]

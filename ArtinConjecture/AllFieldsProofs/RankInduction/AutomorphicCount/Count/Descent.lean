@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.RankInduction.AutomorphicCount.Count.DescentStatement
 import ArtinConjecture.AllFieldsProofs.AdelicLevels.IsomorphicComponents.Supercuspidality
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.EligibleFormCount.Count
 

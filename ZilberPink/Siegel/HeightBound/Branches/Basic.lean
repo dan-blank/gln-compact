@@ -2,7 +2,6 @@ import ZilberPink.Siegel.HeightBound.Branches.ThetaMonodromy
 import ZilberPink.Siegel.HeightBound.Classes.GeneratorValues
 import ZilberPink.Siegel.ThetaNullArithmetic.Valuation.LargestNull
 import ZilberPink.Siegel.GaloisAction.Lemmas
-set_option autoImplicit false
 
 noncomputable section
 namespace SiegelZilberPink.SiegelHeightBound.R

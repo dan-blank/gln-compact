@@ -1,6 +1,5 @@
 import AnabelianGeometry.HilbertianFields.SpecializationStatements
 import AnabelianGeometry.HilbertianFields.Proofs.FrobeniusOnCoefficients
-set_option autoImplicit false
 open Polynomial
 
 theorem HilbertianFields.HilbertianProofs.PinkSmallerDefectVanishing.isGenericallySeparable_map {R S : Type} [CommRing R] [CommRing S] (φ : R →+* S) {a b h : R[X]} {d : R}

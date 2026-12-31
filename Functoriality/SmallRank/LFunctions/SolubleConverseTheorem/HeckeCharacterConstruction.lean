@@ -100,7 +100,6 @@ end
 section
 open NumberField Filter Topology WithZero IsDedekindDomain
 open scoped Classical
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SolubleTowers.Cv.E
@@ -184,7 +183,6 @@ end
 section
 open NumberField Filter Topology WithZero IsDedekindDomain
 open scoped Classical
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SolubleTowers.Cv.E
@@ -334,7 +332,6 @@ end
 section
 open NumberField Filter Complex
 open scoped Classical Pointwise Topology
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers.Cv.E
 open AutomorphicRepresentationsGL hiding WBC
@@ -464,7 +461,6 @@ end
 section
 open NumberField Filter Complex
 open scoped Classical Pointwise Topology
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers.Cv
 theorem g1B : G1B := E.hecke_character_of_local_characters

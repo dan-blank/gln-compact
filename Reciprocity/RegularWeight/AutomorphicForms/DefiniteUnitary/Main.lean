@@ -129,7 +129,6 @@ theorem commG : FramedDeformation.TameSemisimpleStatements.T.ScalarOnPiecesCommu
 end FramedDeformation.GaloisOpenContinuity
 end
 end
-section
 
 theorem FramedDeformation.TameSemisimpleStatements.semi_holds (hF : FramedDeformation.TameSemisimpleStatements.T.TaylorWilesFormsFiniteFree) (hS : FramedDeformation.TameSemisimpleStatements.T.Stab) (hG : FramedDeformation.TameHeckeElementStatements.T.GenEig) :
     FramedDeformation.TameSemisimpleStatements.T.Semi :=
@@ -141,8 +140,6 @@ theorem FramedDeformation.TameSemisimpleStatements.tcontU_holds : FramedDeformat
 
 theorem FramedDeformation.TameSemisimpleStatements.commG_holds : FramedDeformation.TameSemisimpleStatements.T.ScalarOnPiecesCommutes := FramedDeformation.GaloisOpenContinuity.commG
 
-end
-section
 
 theorem FramedDeformation.AuxiliaryLevelStatements.existsTaylorWilesHeckeModule_of (hHM : PolarisedDeformation.D.HeckeOperatorsExtend) (h3 : FramedDeformation.TameSemisimpleStatements.T.OpsEx)
     (hI : FramedDeformation.IwahoriEigenformStatements.T.IwahoriEigenformExists) (hG : FramedDeformation.TameHeckeElementStatements.T.GenEig) : FramedDeformation.AuxiliaryLevelStatements.T.ExistsTaylorWilesHeckeModule :=
@@ -152,8 +149,6 @@ theorem FramedDeformation.AuxiliaryLevelStatements.existsTaylorWilesHeckeModule_
     (FramedDeformation.TameSemisimpleStatements.semi_holds FramedDeformation.TameSemisimpleStatements.taylorWilesFormsFiniteFree_holds FramedDeformation.TameSemisimpleStatements.stab_holds hG) FramedDeformation.TameSemisimpleStatements.denseCl_holds
     FramedDeformation.TameSemisimpleStatements.tcontU_holds FramedDeformation.TameSemisimpleStatements.commG_holds FramedDeformation.TameSemisimpleStatements.denseQ_holds
 
-end
-section
 
 noncomputable section
 namespace FramedDeformation.RestrictedPowerIntertwining
@@ -199,8 +194,6 @@ theorem inter_mem {k : Type} [Field k] (e : ℂ ≃+* k) {S Y M : Type} [AddComm
 
 end FramedDeformation.RestrictedPowerIntertwining
 end
-end
-section
 
 noncomputable section
 namespace FramedDeformation.JointEigenspaceSplitting
@@ -297,7 +290,6 @@ theorem FramedDeformation.GeRSt.genE_holds : FramedDeformation.GeRSt.T.Commuting
     have h0 := Submodule.disjoint_def.mp hdisj _ hw2 hw
     rw [hsplitv, h0, add_zero]
 
-end
 end
 section
 
@@ -396,7 +388,6 @@ theorem lLine (hF : FramedDeformation.GeneralizedEigenvectorStatements.T.LocalOp
 end FramedDeformation.EigenlineDimension
 end
 end
-section
 
 theorem FramedDeformation.lFin_holds : FramedDeformation.GeneralizedEigenvectorStatements.T.LocalOperatorsPreserveCommute := FramedDeformation.DiamondCommutation₂.lFin FramedDeformation.uComm_holds
 
@@ -404,13 +395,10 @@ theorem FramedDeformation.lDim_holds (h : FramedDeformation.GeLSt.T.DiamondEigen
 
 theorem FramedDeformation.lLine_holds (h : FramedDeformation.GeLSt.T.UOperatorGenEigenspaceLine) : FramedDeformation.GeneralizedEigenvectorStatements.T.LocalRegularGenEigenspaceLine := FramedDeformation.EigenlineDimension.lLine FramedDeformation.lFin_holds h
 
-end
-section
 
 theorem FramedDeformation.GeneralizedEigenvectorStatements.red_holds : FramedDeformation.GeneralizedEigenvectorStatements.T.Red :=
   FramedDeformation.IwahoriReductionProof.red_of FramedDeformation.GeRSt.proj_holds FramedDeformation.GeRSt.genE_holds FramedDeformation.lFin_holds
 
-end
 section
 
 open scoped Classical NumberField
@@ -1038,14 +1026,11 @@ theorem genEigenspace_inf_coinvariantKernel_eq_bot (hs : _root_.SymplecticTransf
 end FramedDeformation.JacquetProjectionInjective
 end
 end
-section
 
 theorem FramedDeformation.jacInj_holds : FramedDeformation.GlLSt.T.JacInj := by
   intro K _ w m ρ ϖ χ φ hg hϖ hχ hφ
   exact FramedDeformation.JacquetProjectionInjective.genEigenspace_inf_coinvariantKernel_eq_bot (ρ := ρ.π) hχ hϖ hg.1 hφ
 
-end
-section
 
 theorem FramedDeformation.DefiniteSystemTruncation.defSys_holds (hU : AutomorphyLifting.E.UnitaryFormsExistEveryRank) (hGal : AutomorphyLifting.E.GaloisRepresentationExistsEveryRank) (hAt : AutomorphyLifting.E.At)
     (hG : FramedDeformation.TameHeckeElementStatements.T.GenEig) :
@@ -1078,4 +1063,3 @@ theorem FramedDeformation.DefiniteUnitaryForms.genEig_final : FramedDeformation.
 theorem FramedDeformation.DefiniteSystemTruncation.defSys_final (hU : AutomorphyLifting.E.UnitaryFormsExistEveryRank) (hGal : AutomorphyLifting.E.GaloisRepresentationExistsEveryRank) (hAt : AutomorphyLifting.E.At) : FramedDeformation.DefiniteSystemTruncation.T.DefSys :=
   FramedDeformation.DefiniteSystemTruncation.defSys_holds hU hGal hAt FramedDeformation.DefiniteUnitaryForms.genEig_final
 
-end

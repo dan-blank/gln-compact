@@ -1,6 +1,5 @@
 import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryRing.IdentityTheorem
 open Filter Topology IsLocalRing
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinSoluble.L.Edge
 open Iwasawa Chars

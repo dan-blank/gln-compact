@@ -3,7 +3,6 @@ import GaussianModel.ArthurParameters.Chow.SectionRatio
 import GaussianModel.Ramanujan.Cycles.Pushforward.DivisorRestriction
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArthurParameters.Chow
 open RamanujanBound Variety Set

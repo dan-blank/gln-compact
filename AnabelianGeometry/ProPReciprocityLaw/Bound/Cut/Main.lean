@@ -6,7 +6,6 @@ import AbelianVarieties.PadicPeriodBound.TranscendenceDegreeOne.Heights.Equality
 import AnabelianGeometry.ProPReciprocityLaw.Bound.Cut.Polynomials
 import AnabelianGeometry.ProPReciprocityLaw.Bound.Reduction
 
-set_option autoImplicit false
 
 open Filter
 

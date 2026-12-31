@@ -1,6 +1,5 @@
 import Functoriality.SmallRank.AutomorphicForms.ConstantTerms.Main
 import Functoriality.SmallRank.AutomorphicForms.ConstantTerms.SplitCentre02
-section
 noncomputable section
 namespace SymplecticTransfer.HeckeIntegralRelation
 open CellEstimates.MirabolicSeriesAndConstantTerms CellEstimates.ExpPolynomialsAndLatticeHeights
@@ -89,11 +88,9 @@ theorem mid {r : ℕ} (α β : Fin r → ℝ) (Q Q' : Fin r → Polynomial ℂ)
   · simp only [eH', rH ξ hξ, mul_assoc]
 end SymplecticTransfer.HeckeIntegralRelation
 end
-end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
 open scoped TensorProduct
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SymplecticTransfer.HeckeIntegralRelation
 open AdelicSymplecticBasics

@@ -3,7 +3,6 @@ import Functoriality.SmallRank.TraceFormula.UnitaryComparison.FiniteLevels
 section
 open scoped NumberField TensorProduct Matrix Topology Classical
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura.AdelicSimilitudeGroup
 variable {k : Fld} [NumberField k] [IsCMField k] {B : Type} [DivisionRing B] [Algebra k B] [StarRing B]
@@ -82,7 +81,6 @@ end
 section
 open scoped NumberField TensorProduct Classical
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura.AdelicSimilitudeGroup
 variable {k : Fld} [NumberField k] [IsCMField k]
@@ -150,7 +148,6 @@ end
 section
 open scoped NumberField TensorProduct Classical
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura.AdelicSimilitudeGroup
 variable {k : Fld} [NumberField k] [IsCMField k] {E₀ : Fld}

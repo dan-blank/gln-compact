@@ -24,7 +24,6 @@ import Functoriality.Statements.AutomorphicForms.LocalGlobal.GaloisRepresentatio
 section
 open NumberField Filter Matrix
 open scoped Classical
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace ArchimedeanWeilGroup
@@ -34,7 +33,6 @@ open WeilDeligneTheory CharactersWithLocalConditions AutomorphyLiftingStatement 
 open TotallyRealAndCMFunctoriality.RealParameterComparison
 open TotallyRealFunctoriality (realParameterOfSum coI)
 open AdmissibleField.In (tenC)
-section bounded
 def symPowerOfPair (a b : ℤ × ℂ) (j : ℕ) : Multiset (ℤ × ℂ) :=
   (Multiset.range (j + 1)).map fun i : ℕ => (j - i) • a + i • b
 theorem symPowerOfPair_zero (a b : ℤ × ℂ) : symPowerOfPair a b 0 = {0} := by
@@ -119,7 +117,6 @@ theorem symmetricPower_complex_of_recursion_le (a b : ℤ × ℂ) (ψ : ℕ → 
     have e := hr k hj
     rw [p (by omega), q (by omega), tensor_pair_symPowerOfPair_succ] at e
     exact (add_right_cancel e).symm
-end bounded
 section pc
 variable {K : Fld} [NumberField K]
 theorem exists_complexParameter_eq_pair (I : T.LocInf) (f : Cusp K (Fin 2)) {ω : Hecke K} (h : f.IsCC ω) (w : CP K) :
@@ -277,7 +274,6 @@ end
 section
 open NumberField Filter Matrix
 open scoped Classical
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace ArchimedeanWeilGroup
@@ -363,8 +359,6 @@ end
 section
 open NumberField Matrix Filter Topology
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace ArchimedeanWeilGroup
@@ -461,7 +455,6 @@ end
 section
 open NumberField Matrix Filter
 open scoped Classical
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace ArchimedeanWeilGroup
@@ -525,8 +518,6 @@ end
 section
 open NumberField Filter IsDedekindDomain Polynomial
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace ArchimedeanWeilGroup
@@ -629,7 +620,6 @@ theorem trW : TrW := by
 end ArchimedeanWeilGroup
 end
 end
-section
 namespace ArchimedeanWeilGroup
 theorem exactRep : ArchimedeanLanglandsParameter.ExactRep := fun F _ _ =>
   have r := cuspidalRepOnModel_of_dictionary archimedeanDictionary_holds trS
@@ -637,4 +627,3 @@ theorem exactRep : ArchimedeanLanglandsParameter.ExactRep := fun F _ _ =>
   ⟨exactTen wAll archimedeanDictionary_holds mods r s F, exactSym wAll archimedeanDictionary_holds mods r s infSym F, exactGal wAll mods s trG WeilDeligneDictionary.galEx F,
     fun K _ _ _ => ⟨exactInd wAll archimedeanDictionary_holds mods r s trW F K, exactRes wAll archimedeanDictionary_holds mods r s (unitarySumFromIsobaric_of_transport trS) trS trW F K⟩⟩
 end ArchimedeanWeilGroup
-end

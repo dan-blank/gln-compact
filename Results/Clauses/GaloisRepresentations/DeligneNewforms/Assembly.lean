@@ -6,7 +6,6 @@ import Results.Clauses.LFunctions.SerreFactors.InvolutionsAndEmbeddings
 import Results.Clauses.GaloisRepresentations.PureRepresentations.TateTwists
 import Reciprocity.AllWeights.PadicHodgeTheory.LocalGlobalCompatibility.HodgeTateWeights
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Complex Polynomial FontaineMazurTheory.Automorphy.CMFields

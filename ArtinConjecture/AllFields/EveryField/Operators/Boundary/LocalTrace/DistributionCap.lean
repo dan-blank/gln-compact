@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.EveryField.Operators.Boundary.FaceSystem
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.OpenFace.AffineAction
 noncomputable section
 open scoped Classical
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.EF.Op.Bd.Two
 open Ch ArtinAllFields.Cx Lc Md
 open Kron (IsTest IsDist)

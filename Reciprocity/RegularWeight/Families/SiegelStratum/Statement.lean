@@ -12,7 +12,6 @@ open ChangeOfWeight Filter NumberField CharactersWithLocalConditions AutomorphyL
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace T
@@ -43,7 +42,6 @@ open IwahoriModel (Rank)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 def ResidualHeckeRootsOfUnity [Rank] (l : ℕ) [Fact l.Prime] (L : Fld) [NumberField L] [IsCMField L] (J₀ : LvJ L Rank.r) (N₀ : ℕ) : Prop :=
@@ -84,7 +82,6 @@ section
 open ChangeOfWeight Filter IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing PolarisedDeformation
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 def profiniteRestrictScalars {A B Δ : Type} [CommRing A] [CommRing B] [Monoid Δ] (g : A →+* B) (M : ProfiniteCoefficientModule B Δ) : ProfiniteCoefficientModule A Δ :=
@@ -187,7 +184,6 @@ open ChangeOfWeight Filter NumberField CharactersWithLocalConditions AutomorphyL
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace ZeroExponentActsAsOneStatement
@@ -203,7 +199,6 @@ open ChangeOfWeight Filter CategoryTheory NumberField IsLocalRing CharactersWith
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace ZeroExponentActsAsOneProof

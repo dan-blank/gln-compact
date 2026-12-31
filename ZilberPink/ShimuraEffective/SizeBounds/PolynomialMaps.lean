@@ -1,6 +1,5 @@
 import ZilberPink.ShimuraEffective.SizeBounds.AlgebraicSizeBounds
 
-set_option autoImplicit false
 noncomputable section
 namespace ShimuraEffective.K.P
 open MvPolynomial Finset SizeClosure Complex

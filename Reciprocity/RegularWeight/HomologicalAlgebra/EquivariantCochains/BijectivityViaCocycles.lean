@@ -137,7 +137,6 @@ section
 
 open CategoryTheory
 open scoped Classical
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace IntegralDuality

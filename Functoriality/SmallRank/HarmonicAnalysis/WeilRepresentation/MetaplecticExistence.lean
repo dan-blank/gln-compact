@@ -8,7 +8,6 @@ import Functoriality.SmallRank.PadicGroups.SmoothRepresentations.SchurLemmaHeise
 section
 open MeasureTheory Filter Topology Matrix SchwartzMap FourierTransform
 open scoped ContDiff
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalHarmonicAnalysis.RealWeilRepresentation
 open SymplecticTransfer AdelicSymplecticBasics
@@ -143,7 +142,6 @@ end
 end
 section
 open MeasureTheory Filter Topology Matrix SchwartzMap
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalHarmonicAnalysis.RealWeilRepresentation
 open SymplecticTransfer AdelicSymplecticBasics LocalHarmonicAnalysis.WeilRepresentationPresentation
@@ -231,7 +229,6 @@ end
 end
 section
 open MeasureTheory Filter Topology Matrix SchwartzMap
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalHarmonicAnalysis.RealWeilRepresentation
 open SymplecticTransfer AdelicSymplecticBasics LocalHarmonicAnalysis.WeilRepresentationPresentation

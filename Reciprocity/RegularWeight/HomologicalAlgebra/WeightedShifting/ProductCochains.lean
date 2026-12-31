@@ -8,7 +8,6 @@ import Reciprocity.RegularWeight.HomologicalAlgebra.WeightedShifting.Alternating
 import Functoriality.SmallRank.AutomorphicForms.UnitaryU22.HeckeSystem
 section
 open CategoryTheory groupCohomology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace CoefficientMapCochains
@@ -82,7 +81,6 @@ end
 end
 section
 open CategoryTheory groupCohomology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace ProductCoefficientAnnihilation
@@ -152,8 +150,6 @@ end ProductCoefficientAnnihilation
 end WeightedShifting
 end
 end
-section
-set_option linter.unusedVariables false
 namespace WeightedShifting
 
 theorem piKill_holds : PiKill := by
@@ -161,10 +157,8 @@ theorem piKill_holds : PiKill := by
   exact ProductCoefficientAnnihilation.kill a ι I j hK s r hrs
 
 end WeightedShifting
-end
 section
 open CategoryTheory groupCohomology
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace MonomialCocycleBilinear
@@ -363,7 +357,6 @@ section
 open CategoryTheory
 open ArithmeticGroupCohomology (IsCoc IsCob headProd)
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 def MonoPerm : Prop := ∀ (H Λ M : Type) [Group H] [CommRing Λ] [AddCommGroup M] [Module Λ M] (R b : ℕ) (y : H → Fin R → Λ)
@@ -542,7 +535,6 @@ end
 end
 section
 open CategoryTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace MonomialCocycle
@@ -595,7 +587,6 @@ end
 section
 open CategoryTheory
 open ArithmeticGroupCohomology (IsCob)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace AdjacentSwapCoboundary
@@ -715,7 +706,6 @@ end MonomialPermutation
 end WeightedShifting
 end
 end
-section
 namespace WeightedShifting
 
 theorem monoPerm_holds : MonoPerm := MonomialPermutation.mono_perm
@@ -724,12 +714,10 @@ theorem determinantCochainIsCocycle_holds₂ : DeterminantCochainIsCocycle := De
 
 end WeightedShifting
 
-end
 section
 open CategoryTheory
 open ArithmeticGroupCohomology (IsCoc IsCob)
 open ArithmeticGroupCohomology.LerayHirschCup
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace TrivialTopDegreeCohomology
@@ -840,7 +828,6 @@ section
 open CategoryTheory
 open ArithmeticGroupCohomology (IsCoc IsCob)
 open ArithmeticGroupCohomology.LerayHirschCup
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace CupCoboundaryPullback
@@ -936,7 +923,6 @@ section
 open CategoryTheory
 open ArithmeticGroupCohomology (IsCoc IsCob)
 open ArithmeticGroupCohomology.LerayHirschCup
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 
@@ -973,7 +959,6 @@ end
 section
 open ArithmeticGroupCohomology (IsCoc IsCob headProd)
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace CoboundaryFactorization
@@ -1085,7 +1070,6 @@ end
 end
 section
 open ArithmeticGroupCohomology (IsCoc IsCob)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace IncreasingSequenceBasis
@@ -1121,7 +1105,6 @@ end
 section
 open ArithmeticGroupCohomology (IsCoc IsCob headProd)
 open ArithmeticGroupCohomology.LerayHirschCup (dG cupHomCochain)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace LerayHirschCupCochain
@@ -1165,7 +1148,6 @@ end
 section
 open ArithmeticGroupCohomology (IsCoc IsCob headProd)
 open ArithmeticGroupCohomology.LerayHirschCup (dG cupHomCochain)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace CupInjectivity
@@ -1220,7 +1202,6 @@ end
 end
 section
 open ArithmeticGroupCohomology (IsCoc IsCob)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace CoboundaryRestriction

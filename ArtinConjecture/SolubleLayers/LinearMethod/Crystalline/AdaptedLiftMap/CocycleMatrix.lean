@@ -6,7 +6,6 @@ import ArtinConjecture.SolubleLayers.CharacterMainConjecture.ExplicitReciprocity
 open Filter Topology
 open scoped Matrix
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinSoluble.L.Crys.CrystallineNaturality
 open Blk
 variable {p : ℕ} [Fact p.Prime] {K : PField p} [FiniteDimensional ℚ_[p] K] {X Y J R n κ : Type} [NormedCommRing R] [Fintype n] [DecidableEq n] [Fintype κ]

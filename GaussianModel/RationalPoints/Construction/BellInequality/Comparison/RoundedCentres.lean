@@ -9,7 +9,6 @@ variable {L : Lin} [World L] [Sheaves L] [Places L] {Z : Flow} {c : Curve L Z} [
   [ShiftRightModule c.spectrum U] [Finite ι] [FiniteDimensional ℝ U] {k : Type} [Field k] [Module k L.M] [Scalars k L] {K K₀ : Lin} [Ranked K] [Module k K.M] [Linear k K]
   [Ranked K₀] [Module k K₀.M] [Linear k K₀] {V W₀ W : Stages c U I} {𝒰 : Ultrafilter I} {Λ : W.Limit 𝒰 k K} {Λ₀ : W₀.Limit 𝒰 k K₀}
   {F : FlatSheaf k U K} {F₀ : FlatSheaf k U K₀} {A μ : ℝ} {x v : U} {e : c.spectrum.N} {N : Submodule ℝ c.spectrum.N} [IsProbeSpace N]
-set_option linter.unusedSectionVars false
 
 namespace Compare
 

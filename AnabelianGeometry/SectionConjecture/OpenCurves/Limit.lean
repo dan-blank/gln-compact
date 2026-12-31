@@ -4,7 +4,6 @@ import AnabelianGeometry.SectionConjecture.UnramifiedOutsideS.MaximalUnramified
 import AnabelianGeometry.SectionConjecture.FundamentalGroups.SurfaceGroups
 import AnabelianGeometry.SectionConjecture.Places.GaloisRamificationIndex
 
-set_option autoImplicit false
 
 noncomputable section
 namespace SectionsAndComplements.FunctionField₂

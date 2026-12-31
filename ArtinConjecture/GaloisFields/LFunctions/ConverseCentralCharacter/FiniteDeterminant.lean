@@ -7,7 +7,6 @@ set_option autoImplicit false
 open NumberField Filter Complex
 open scoped Classical
 noncomputable section
-set_option linter.unusedSectionVars false
 open AutomorphicRepresentationsGL hiding WBC
 open WeilDeligneTheory CharactersWithLocalConditions AutomorphyLiftingStatement AutomorphicTensorProduct BaseChangeAndInduction SolubleTowers.N SymmetricPowerDeduction.Loc SolubleTowers.Cv SolubleTowers.SmallParameters
 open AutomorphicComparison (Rp GLv)

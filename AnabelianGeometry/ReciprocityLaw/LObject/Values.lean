@@ -2,7 +2,6 @@ import AnabelianGeometry.ReciprocityLaw.LObject.FoxCocycles
 import AnabelianGeometry.ReciprocityLaw.LObject.Determinant
 import AnabelianGeometry.ReciprocityLaw.LObject.Topology
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.LObject

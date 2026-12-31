@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_pullbackComp_hom_app_comp_pullbackUnitIso_hom
 
-set_option autoImplicit false
 set_option maxHeartbeats 1600000
 
 universe u
@@ -81,7 +79,6 @@ theorem solution {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) :
   AlgebraicGeometry.Scheme.Modules.pullbackUnitIso_comp f g
 end S_AlgebraicGeometry_Scheme_Modules_pullbackComp_hom_app_comp_pullbackUnitIso_hom
 end FermatProofs
-end
 section
 
 universe u

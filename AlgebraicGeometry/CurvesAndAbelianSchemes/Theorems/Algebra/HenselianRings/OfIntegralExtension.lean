@@ -1,8 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.HenselianRings.OfFiniteExtension
-section
 namespace FermatProofs.S_HenselianLocalRing_of_isIntegral_of_isLocalRing
 
-set_option autoImplicit false
 
 universe u v
 
@@ -102,10 +100,8 @@ theorem solution
     exact hm
 end S_HenselianLocalRing_of_isIntegral_of_isLocalRing
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u v
 

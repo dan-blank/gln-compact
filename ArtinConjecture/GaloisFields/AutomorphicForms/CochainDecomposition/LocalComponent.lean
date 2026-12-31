@@ -6,7 +6,6 @@ import ArtinConjecture.GaloisFields.AutomorphicForms.TotallyComplexCohomology.Pa
 import ArtinConjecture.GaloisFields.AutomorphicForms.OccurrenceInCohomology.Comparison
 set_option autoImplicit false
 set_option maxHeartbeats 800000
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 open NumberField IsDedekindDomain Filter
 open scoped Classical

@@ -66,7 +66,6 @@ section
 
 open ChangeOfWeight Filter
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace DivisibleModuloTorsion
@@ -206,7 +205,6 @@ end DivisibleModuloTorsion
 end Classicality
 end
 end
-section
 
 namespace Classicality
 
@@ -216,4 +214,3 @@ theorem regTw_holds : Classicality.T.RegTw := DivisibleModuloTorsion.regTw
 
 end Classicality
 
-end

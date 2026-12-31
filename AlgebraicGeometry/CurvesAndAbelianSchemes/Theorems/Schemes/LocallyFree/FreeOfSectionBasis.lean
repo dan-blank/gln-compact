@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_nonempty_pullback_iso_free_of_forall_exists_basis
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 universe u
@@ -323,10 +321,8 @@ theorem solution
   AlgebraicGeometry.Scheme.Modules.nonempty_pullback_iso_free_of_forall_exists_basis' M U e he
 end S_AlgebraicGeometry_Scheme_Modules_nonempty_pullback_iso_free_of_forall_exists_basis
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory Opposite AlgebraicGeometry
 

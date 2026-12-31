@@ -70,7 +70,6 @@ section
 open NumberField IsDedekindDomain Filter
 open scoped Classical
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace BaseChangeAndInduction.Cp
 open SymplecticTransfer AdelicSymplecticBasics LocalHarmonicAnalysis.WeilRepresentationPresentation
 variable {F : Type} [Field F] [NumberField F]
@@ -149,7 +148,6 @@ section
 open NumberField Filter
 open scoped Classical
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace BaseChangeAndInduction.Cp
 open AutomorphicRepresentationsGL hiding WBC
 theorem re_fiber {F : Type} [Field F] [NumberField F] (w : InfinitePlace F) (φ : F →+* ℂ)

@@ -4,7 +4,6 @@ import Mathlib.Topology.Algebra.ClopenNhdofOne
 namespace AbsoluteGrothendieck.GenusZeroProLGluing
 open AbsoluteGrothendieck.SecondMomentDistributions (ProP FreeSys)
 noncomputable section
-set_option autoImplicit false
 variable (l : ℕ) [Fact l.Prime]
 
 theorem ge_fac {G F₀ F : Type} [Group G] [TopologicalSpace G] [CompactSpace G] [Group F₀] [TopologicalSpace F₀]

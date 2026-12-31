@@ -1,12 +1,10 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.SectionsTensor
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_tensorPowSection_smul
 
 universe u
 
 p2m_open "CategoryTheory CategoryTheory.MonoidalCategory AlgebraicGeometry"
 
-set_option autoImplicit false
 
 open AlgebraicGeometry.Scheme.Modules in
 
@@ -21,7 +19,6 @@ theorem solution {X : AlgebraicGeometry.Scheme.{u}} {L : X.Modules} {U : X.Opens
     try rfl
 end S_AlgebraicGeometry_Scheme_Modules_tensorPowSection_smul
 end FermatProofs
-end
 section
 
 universe u

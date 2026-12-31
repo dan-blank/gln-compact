@@ -4,7 +4,6 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.HomologyCharacter.AxSenT
 import AnabelianGeometry.ProPGrothendieckConjecture.MeasureValuedCocycles.Reciprocity.CyclotomicFrobenius
 import AnabelianGeometry.ProPGrothendieckConjecture.MeasureValuedCocycles.LocalFields.PrimeOfEmbedding
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Strong.Hecke

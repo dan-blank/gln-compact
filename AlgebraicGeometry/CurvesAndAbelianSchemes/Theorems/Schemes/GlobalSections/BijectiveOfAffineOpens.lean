@@ -1,6 +1,5 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_bijective_app_of_forall_isAffineOpen
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
@@ -37,7 +36,6 @@ theorem solution {X B : Scheme.{u}} (p : X ⟶ B)
   exact key
 end S_AlgebraicGeometry_bijective_app_of_forall_isAffineOpen
 end FermatProofs
-end
 section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

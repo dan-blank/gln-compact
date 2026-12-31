@@ -10,7 +10,6 @@ import Reciprocity.RegularWeight.EtaleCohomology.Correspondences.InverseRelation
 import Reciprocity.RegularWeight.EtaleCohomology.Correspondences.OpenPoints
 import Reciprocity.RegularWeight.EtaleCohomology.NearbyCycleOperators.ProperBaseChange
 import Reciprocity.RegularWeight.EtaleCohomology.NearbyCycleOperators.ModelsAndPoints
-section
 noncomputable section
 namespace NearbyCycles
 namespace TangentVectorSplittingAlgebra
@@ -96,7 +95,6 @@ theorem exists_ne (hs : Finsupp.linearCombination B id ∘ₗ s = LinearMap.id) 
 
 end TangentVectorSplittingAlgebra
 end NearbyCycles
-end
 end
 section
 open CategoryTheory AlgebraicGeometry

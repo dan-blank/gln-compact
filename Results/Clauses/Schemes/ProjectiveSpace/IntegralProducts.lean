@@ -1,6 +1,5 @@
 import Results.Clauses.Motives.Correspondences.GeometricSteps
 
-set_option autoImplicit false
 
 noncomputable section
 

@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.Companions.Exponentials.PolarParts
 import ArtinConjecture.AllFields.EveryField.LocalAtP.GoodPosition.PositionSections.Bockstein
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped Classical Matrix
 namespace ArtinAllFields.EF.Companions₂.RigidExponentials
 open ArtinSoluble ArtinSoluble.L ArtinSoluble.L.Blk ArtinSoluble.L.Blk.Sen Filter Topology LocalAtP

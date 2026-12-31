@@ -5,8 +5,6 @@ import Functoriality.SmallRank.LFunctions.RankinSelbergLocal.UnramifiedFactors
 import Functoriality.SmallRank.Assembly.AutomorphicComparison.LocalNonvanishing
 section
 open NumberField Matrix MeasureTheory ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.HeckeEigenvalueBound
 open AutomorphicRepresentationsGL SymplecticTransfer
@@ -87,8 +85,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory ComplexConjugate Complex
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.HeckeEigenvalueBound
 open AutomorphicRepresentationsGL SymplecticTransfer
@@ -138,8 +134,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory ComplexConjugate Complex
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.HeckeEigenvalueBound
 variable {P : Type} {n m : ℕ} {q : P → ℝ} {α : P → Fin n → ℂ} {β : P → Fin m → ℂ}

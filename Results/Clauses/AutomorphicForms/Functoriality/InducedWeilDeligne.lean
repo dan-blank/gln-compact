@@ -6,7 +6,6 @@ import Reciprocity.RegularWeight.PadicGroups.LocalLanglands.InductionAndRestrict
 import Functoriality.SmallRank.GaloisRepresentations.WeilDeligne.LFactorSpecial
 import Functoriality.SmallRank.AutomorphicForms.CMFields.GlobalInduction
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Matrix

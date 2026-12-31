@@ -1,6 +1,5 @@
 import Results.AllFields.MaassForms.CasimirGL2
 
-set_option autoImplicit false
 
 open NumberField Filter Matrix Complex
 open NumberField.mixedEmbedding (normAtPlace mixedSpaceOfRealSpace)

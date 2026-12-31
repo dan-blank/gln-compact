@@ -2,7 +2,6 @@ import AnabelianGeometry.PadicSection.MiddleConvolution.Twist
 import AnabelianGeometry.PadicSection.MiddleConvolution.Cohomology
 import AnabelianGeometry.PadicSection.MiddleConvolution.Kummer
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.PadicSection.Convolution.Square.IsTwist

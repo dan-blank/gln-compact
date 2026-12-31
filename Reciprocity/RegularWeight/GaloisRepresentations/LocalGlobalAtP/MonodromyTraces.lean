@@ -5,7 +5,6 @@ import Functoriality.SmallRank.PadicHodgeTheory.AdmissibleRepresentations.Defs
 section
 open scoped Classical
 open Module LinearMap WeilDeligneTheory.P
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RegularReciprocity.PrimitiveSumExponent
 variable {E V : Type} [Field E] [AddCommGroup V] [Module E V] [FiniteDimensional E V]
@@ -87,7 +86,6 @@ end
 section
 open scoped Matrix Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement IsNilpotent WeilDeligneTheory
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace RegularReciprocity.PrimitiveSumExponent
@@ -175,7 +173,6 @@ end
 end
 section
 open scoped Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RegularReciprocity.PrimitiveSumExponent
 variable {K : Type} [Field K] {n t : ℕ} {d : Fin t → ℕ}
@@ -232,7 +229,6 @@ end
 section
 open scoped Matrix Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace RegularReciprocity.PrimitiveSumExponent
@@ -293,7 +289,6 @@ end
 end
 section
 open scoped TensorProduct Matrix
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.WeilGroupConjugation
 

@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.MonoidalLocalization
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_nonempty_iso_tensorUnit_of_field_monoidalV2
 
-set_option autoImplicit false
 
 universe u
 
@@ -28,10 +26,8 @@ theorem solution
     Scheme.Modules.pullbackUnitIso g⟩
 end S_AlgebraicGeometry_Scheme_Modules_IsInvertible_nonempty_iso_tensorUnit_of_field_monoidalV2
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

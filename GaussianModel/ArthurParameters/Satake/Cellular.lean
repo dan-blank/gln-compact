@@ -3,7 +3,6 @@ import GaussianModel.ArthurParameters.Satake.DivisorDuality
 import GaussianModel.ArthurParameters.Satake.TriangularCoordinates
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArthurParameters.Satake
 open Matrix Cartan

@@ -12,7 +12,6 @@ import ArtinConjecture.AllFields.EveryField.RankInduction.BlockSpace
 import ArtinConjecture.AllFieldsProofs.EveryField.RibbonSmoothness.UniversalSolutionMap
 import ArtinConjecture.AllFieldsProofs.EveryField.RibbonSmoothness.GermLength
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.SmoothnessBaseChangeDescent
 open ArtinAllFields.EF ArtinAllFields.EF.RankInduction₂ ArtinAllFields.EF.LocalAtP ArtinAllFields.EF.Rat ArtinSoluble ArtinSoluble.CA Filter

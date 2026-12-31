@@ -412,7 +412,6 @@ namespace PhiModuleTheory.X
 namespace SubgroupCharacterAction
 open PadicHodge NormedDualRepresentation ConstantPeriodAction
 noncomputable section
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [Fact p.Prime] {E : PadicCoeffField p} {ι : Type} [Fintype ι] [DecidableEq ι] {s : ℕ}
 
 def cyclotomicTwistedAction₅ (V : Γ p → Matrix ι ι E) (y : Fin s → Γ p → ι → E) (h : ℕ) (g : Γ p) (x : ι ⊕ Fin s → DDr E) :
@@ -507,7 +506,6 @@ namespace PhiModuleTheory.X
 namespace PeriodDescent
 open PadicHodge NormedDualRepresentation ConstantPeriodAction SubgroupCharacterAction
 noncomputable section
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [Fact p.Prime] {E : PadicCoeffField p} {ι : Type} [Fintype ι] [DecidableEq ι] {s : ℕ}
 
 theorem descend (V : Γ p → Matrix ι ι E) (y : Fin s → Γ p → ι → E) (h : ℕ) {H U : Subgroup (Γ p)}
@@ -587,7 +585,6 @@ namespace PhiModuleTheory.X
 namespace InvariantVectorFamily
 open PadicHodge ConstantPeriodAction SubgroupCharacterAction
 noncomputable section
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [Fact p.Prime] {E : PadicCoeffField p} {ι : Type} [Fintype ι] [DecidableEq ι] {s : ℕ}
 
 theorem padic_smul_eq_constDeRhamTensor_mul (q : ℚ_[p]) (x : DDr E) : algebraMap ℚ_[p] E q • x = constDeRhamTensor E (algebraMap ℚ_[p] (Qp p) q) * x := by

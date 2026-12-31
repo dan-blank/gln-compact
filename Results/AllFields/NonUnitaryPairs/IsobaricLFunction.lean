@@ -3,7 +3,6 @@ import Results.AllFields.NonUnitaryPairs.EpsilonIndependence
 import Results.Clauses.LFunctions.Growth.Main
 import Results.Clauses.NumberFields.ReciprocityModels.Main
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Complex

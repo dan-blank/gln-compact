@@ -3,7 +3,6 @@ import Functoriality.SmallRank.Adeles.UnitarySimilitudeGroup.CharacterExtension
 import Functoriality.SmallRank.GaloisRepresentations.UnitaryGroups.FromShimuraVariety
 open scoped NumberField TensorProduct Matrix Classical Topology ComplexConjugate
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Filter WeilDeligneTheory WeilDeligneTheory.F WeilDeligneTheory.A WithZero Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Crystallinity.ShimuraVarietyDatum
 open UnitarySimilitudeShimura UnitarySimilitudeShimura.E

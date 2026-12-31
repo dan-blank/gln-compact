@@ -6,8 +6,6 @@ import ArtinConjecture.AllFieldsProofs.Operators.MeasureTwist.BoundaryRingFlat
 import ArtinConjecture.AllFieldsProofs.Operators.MeasureTwist.CharacterTwist
 import ArtinConjecture.AllFieldsProofs.Operators.MeasureTwist.UnitCoordinates
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical
 open Matrix Filter Topology Function IsLocalRing

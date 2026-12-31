@@ -1,6 +1,5 @@
 import Functoriality.SmallRank.PadicHodgeTheory.BreuilKisinModules.Main
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.SpecialFibreStepConstruction
 open PadicHodge BreuilKisin BreuilKisin.PowerSeriesFiltrations

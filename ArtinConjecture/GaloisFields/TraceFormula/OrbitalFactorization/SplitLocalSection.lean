@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.TraceFormula.OrbitalFactorization.HaarFubini
 import ArtinConjecture.GaloisFields.TraceFormula.OrbitalFactorization.AntifixedSubgroup
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinGaloisProofs.SplitOrbitMeasureSplitting
 open NumberField IsDedekindDomain MeasureTheory ArtinGalois.PW ArtinGalois.SliceCentralCharacter ArtinGalois.EllipticWhittakerLocal

@@ -9,7 +9,6 @@ open NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdelicGL prodGL localComponentGL)
 open AutomorphicCohomology (GfN eN pulledBackGeneralLinearLevel)
-set_option linter.unusedSectionVars false
 noncomputable section
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open scoped ArtinGalois.ArchimedeanStandardDatum

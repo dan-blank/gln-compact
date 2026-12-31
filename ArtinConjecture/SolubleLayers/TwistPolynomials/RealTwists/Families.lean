@@ -2,7 +2,6 @@ import ArtinConjecture.SolubleLayers.TwistPolynomials.Descent.Lemmas
 noncomputable section
 namespace ArtinSoluble.G.Real
 open R Charts Char Ctx
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [hp : Fact p.Prime] {D : Setting p} {C : Ctx D} {L L' : LimitField p} {ι ι' : Type} {χ χ' ψ : C.UnitValuedFunctions}
   {w : ι → Place p} {c : ι → ι} {v : Place p} {S Z : Set (Place p)} {k : ℕ} [Fintype ι] [DecidableEq ι] [Fintype ι'] [DecidableEq ι']
 open Iwasawa IsLocalRing

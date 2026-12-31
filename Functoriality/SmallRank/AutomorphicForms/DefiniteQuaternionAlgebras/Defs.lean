@@ -7,7 +7,6 @@ open NumberField Matrix Filter
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA RP FiniteAdeles₄ finitePlaceEmbeddingGL Cusp Hecke)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands
 section gen

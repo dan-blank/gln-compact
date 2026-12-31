@@ -22,11 +22,9 @@ import Functoriality.SmallRank.AutomorphicForms.AbelianSurfaceModularity.Isobari
 import Functoriality.SmallRank.AbelianVarieties.AbelianSurfaces.Specialisation
 import Functoriality.SmallRank.Statements.AbelianSurfaces.RealEndomorphisms
 import Functoriality.SmallRank.AbelianVarieties.AbelianSurfaces.QuasiProjective
-section
 namespace AbelianSurfaceModularity.L
 theorem fin : T.AbelianFiniteFieldFacts := AbelianSurfaceModularity.fin deg bas frb weilBoundAbelianVariety_holds
 theorem sys : T.SystemFromGeometry := AbelianSurfaceModularity.sys bas fin prk abelianSpreadingOut_holds (red bas) opn (erd opn bas) frb
 theorem nilpotentGivesRealProjector_holds : T.NilpotentGivesRealProjector := AbelianSurfaceModularity.nilpotentGivesRealProjector_of_projector bas (prj bas)
 theorem pa : T.PotentiallyAbelianCase := AbelianSurfaceModularity.pa jh (clf wt unramifiedAtLFiniteOrder_holds) psi unramifiedAtLFiniteOrder_holds m1 modularSumInduction_holds mt ma sol (rational_projective_traces_of_weights unramifiedAtLFiniteOrder_holds wt)
 end AbelianSurfaceModularity.L
-end

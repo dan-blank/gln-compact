@@ -65,7 +65,6 @@ theorem eq_one_of_mem_procyclic_pow_prime (hP : ProP p G) {w : G} (h : w ∈ Cyc
   rw [← this k, ← e, ← QuotientGroup.mk_pow, (QuotientGroup.eq_one_iff _).2 (N.pow_index_mem w), one_zpow]
 end
 variable {Q : Type} [Group Q] [TopologicalSpace Q] [IsTopologicalGroup Q] [CompactSpace Q] [T2Space Q] [TotallyDisconnectedSpace Q] {N : Subgroup Q} {g n : ℕ} {a b : Fin g → Q} {x : Fin n → Q}
-set_option linter.unusedSectionVars false
 theorem continuous_mulAut_conj₆ (f : Q) : Continuous (MulAut.conj f) := (continuous_const.mul continuous_id).mul continuous_const
 theorem conjSubgroup_procyclic_eq (f c : Q) : cj f (Cyc c) = Cyc (f * c * f⁻¹) := procyclic_map_of_continuous (MulAut.conj f).toMonoidHom (continuous_mulAut_conj₆ f) c
 theorem normal_of_isOpenCharacteristicSubgroup (h : IsOpenCharacteristicSubgroup N) : N.Normal := ⟨fun u m f => h.2 (MulAut.conj f) (continuous_mulAut_conj₆ f) u m⟩

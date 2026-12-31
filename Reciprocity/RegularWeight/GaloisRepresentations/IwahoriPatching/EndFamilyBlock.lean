@@ -283,7 +283,6 @@ open scoped Matrix Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing
 open PolarisedDeformation hiding IsAttachedIntegerExponent hp hf Rg Known Out Res
 open AutomorphyLifting.E (IsAttachedHalfExponent hf)
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace FramedDeformation.ZAsTw
@@ -321,7 +320,6 @@ open AutomorphyLifting.E (IsAttachedHalfExponent hf)
 open AutomorphicRepresentationsGL (Cusp)
 
 noncomputable section
-set_option linter.unusedVariables false
 namespace FramedDeformation.ZAsSt2
 open FramedDeformation.IwahoriSelfPatching
 
@@ -419,7 +417,6 @@ section
 
 open scoped Matrix Classical
 open Polynomial
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace FramedDeformation.ZAsLm2

@@ -2,8 +2,6 @@ import ArtinConjecture.GaloisFields.Families.LocalLiftingRings.TensorPrime
 import ArtinConjecture.GaloisFields.Families.LocalLiftingRings.TensorEvaluation
 import Reciprocity.RegularWeight.Algebra.CompleteLocalRings.FiniteDomains
 set_option autoImplicit false
-set_option linter.style.haveILetI false
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 800000
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing TensorProduct PolarisedDeformation
 

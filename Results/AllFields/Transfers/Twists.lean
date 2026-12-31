@@ -1,7 +1,6 @@
 import Results.AllFields.LHomomorphisms.HeckeCharacters
 import Results.Clauses.AutomorphicForms.LanglandsParameters.HeckeCentralCharacters
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Matrix Complex

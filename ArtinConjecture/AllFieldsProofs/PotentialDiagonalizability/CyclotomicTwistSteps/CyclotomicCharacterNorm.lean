@@ -1,7 +1,6 @@
 import Mathlib
 import ArtinConjecture.AllFieldsProofs.RankInduction.PotentialDiagonalizability.Unbroken.CyclotomicPower
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 namespace ArtinAllFieldsProofs.CyclotomicTwistNorm
 open ArtinAllFieldsProofs.PotentialDiagonalisability
 variable {p : ℕ} [Fact p.Prime]

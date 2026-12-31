@@ -185,7 +185,6 @@ end WeightClusterLocalForm
 end DeRhamReciprocity.DeRhamPotentialAutomorphy
 end
 end
-section
 
 namespace DeRhamReciprocity.DeRhamPotentialAutomorphy.DeRhamStepExistence
 
@@ -193,7 +192,6 @@ theorem stX2_holds : LocalCharactersAndGrid := DeRhamReciprocity.DeRhamPotential
 
 end DeRhamReciprocity.DeRhamPotentialAutomorphy.DeRhamStepExistence
 
-end
 section
 
 open scoped Matrix Pointwise Classical
@@ -435,7 +433,6 @@ end DeRhamAuxiliaryTensorStep
 end DeRhamReciprocity.DeRhamPotentialAutomorphy
 end
 end
-section
 
 namespace DeRhamReciprocity.DeRhamPotentialAutomorphy
 
@@ -444,7 +441,6 @@ theorem xLoopOf_of (hSF : DeRhamExtensionStep.XStepF) : XLoopOf :=
 
 end DeRhamReciprocity.DeRhamPotentialAutomorphy
 
-end
 section
 
 open scoped Matrix Pointwise Classical

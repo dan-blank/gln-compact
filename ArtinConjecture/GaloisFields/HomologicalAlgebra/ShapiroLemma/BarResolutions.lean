@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.Families.ShapiroLemma.HomotopyEquivalence
 set_option autoImplicit false
-set_option linter.unusedSimpArgs false
 noncomputable section
 open CategoryTheory CategoryTheory.Limits Rep groupCohomology Finsupp
 namespace ArtinGaloisProofs.ShapiroLemmaBarResolutions

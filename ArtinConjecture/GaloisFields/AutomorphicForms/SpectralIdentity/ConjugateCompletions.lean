@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.AutomorphicForms.SpectralIdentity.ConjugatePlaces
 import ArtinConjecture.GaloisFields.Families.CyclicAction.CompletionMaps
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField IsDedekindDomain
 open scoped Classical
 noncomputable section

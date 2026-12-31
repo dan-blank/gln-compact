@@ -1,7 +1,6 @@
 import Results.Clauses.Motives.CorrespondenceRing.ChowStatement
 import Results.Clauses.Motives.CorrespondenceRing.OperatorFamilies
 
-set_option autoImplicit false
 
 noncomputable section
 

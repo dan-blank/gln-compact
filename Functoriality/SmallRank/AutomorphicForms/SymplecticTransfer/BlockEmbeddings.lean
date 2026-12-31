@@ -2,7 +2,6 @@ import Functoriality.SmallRank.PadicGroups.LocalLanglands.InductionInStages
 import Mathlib.LinearAlgebra.PiTensorProduct.Generators
 open Matrix PiTensorProduct Function
 open scoped Classical TensorProduct
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicRepresentationsGL.Lt
 section ext

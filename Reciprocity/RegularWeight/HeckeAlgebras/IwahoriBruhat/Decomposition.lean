@@ -12,8 +12,6 @@ open scoped Classical WithZero
 open NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (GLv)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace IwahoriBruhatFiniteness
@@ -66,8 +64,6 @@ open scoped Classical
 open NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (GLv)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace PermutationMaximalCompact
@@ -114,8 +110,6 @@ open scoped Classical
 open NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (GLv)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace IwahoriHeckeGeneration
@@ -192,7 +186,6 @@ end
 section
 
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace HeckeFiniteGenerationBernstein

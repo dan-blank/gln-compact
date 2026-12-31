@@ -9,10 +9,8 @@ import Reciprocity.RegularWeight.AutomorphicForms.UnitaryCusps.BalancingByUnits
 import Reciprocity.RegularWeight.Analysis.HermitianMatrices.MatrixInequalities
 import Reciprocity.RegularWeight.Analysis.HermitianMatrices.SchwarzPick
 section
-set_option linter.unusedSectionVars false
 open NumberField NumberField.InfinitePlace NumberField.mixedEmbedding Matrix
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UnitaryCusps
 variable [IwahoriModel.Rank]
 open UniformisedCompactification (minkCov realBasis)
@@ -177,11 +175,9 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField Matrix
 open scoped ComplexOrder MatrixOrder Matrix.Norms.L2Operator
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UnitaryCusps
 variable [IwahoriModel.Rank]
 namespace MinkowskiGrowthBound
@@ -409,11 +405,9 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UnitaryCusps
 variable [IwahoriModel.Rank]
 namespace MinkowskiGrowthBound
@@ -570,11 +564,9 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UnitaryCusps.InteriorPlaneRigidity
 variable [IwahoriModel.Rank]
 
@@ -696,11 +688,9 @@ end UnitaryCusps.InteriorPlaneRigidity
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UnitaryCusps.InteriorPlaneRigidity
 variable [IwahoriModel.Rank]
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]
@@ -889,11 +879,9 @@ end UnitaryCusps.InteriorPlaneRigidity
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UnitaryCusps.InteriorPlaneRigidity
 variable [IwahoriModel.Rank]
 open UnitaryCusps.SeriesNonvanishing
@@ -1047,7 +1035,6 @@ end UnitaryCusps.InteriorPlaneRigidity
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
 noncomputable section
@@ -1259,11 +1246,9 @@ end UnitaryCusps.SeriesNonvanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UnitaryCusps.HermitianWeakApproximation
 variable [IwahoriModel.Rank]
 open UnitaryCusps.InteriorPlaneRigidity

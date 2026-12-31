@@ -1,5 +1,4 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Flatness.LocalCriterion
-section
 namespace FermatProofs.S_Module_Flat_exists_fg_subalgebra_flat_localization_tensorProduct
 
 open TensorProduct LinearMap
@@ -1156,7 +1155,6 @@ theorem solution
   exact htorE
 end S_Module_Flat_exists_fg_subalgebra_flat_localization_tensorProduct
 end FermatProofs
-end
 section
 
 open TensorProduct

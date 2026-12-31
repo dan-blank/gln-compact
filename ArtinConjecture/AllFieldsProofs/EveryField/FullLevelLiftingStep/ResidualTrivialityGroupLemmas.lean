@@ -2,20 +2,17 @@ import ArtinConjecture.AllFieldsProofs.EveryField.FullLevelLiftingStep.DefectSmo
 import ForMathlib.Compatibility.MemLp
 import ArtinConjecture.AllFieldsProofs.EveryField.FullLevelLiftingStep.MatrixCongruences
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 namespace ArtinAllFieldsProofs.OrderLiftingStep
 open ArtinSoluble ArtinSoluble.DiscreteCohomology ArtinSoluble.Dual ArtinAllFields.EF ArtinAllFields.EF.EveryFieldAutomorphy ArtinAllFields.Gal ArtinAllFieldsProofs.EventuallyFullOrder
 open Topology Filter
 
-section UnitPowers
 theorem isUnit_one_add_of_mem_maximalIdeal {R : Type} [CommRing R] [IsLocalRing R] {m : R}
     (h : m ∈ IsLocalRing.maximalIdeal R) : IsUnit (1 + m) := by
   have := IsLocalRing.isUnit_or_isUnit_one_sub_self (-m)
   rw [sub_neg_eq_add, IsUnit.neg_iff] at this
   exact this.resolve_left ((IsLocalRing.mem_maximalIdeal m).1 h)
-end UnitPowers
 
 variable {p : ℕ} [Fact p.Prime]
 

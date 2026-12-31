@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.EveryField.Analysis.IwahoriHecke.HeckeRepresent
 import ArtinConjecture.AllFields.IwahoriLevel.IwahoriFactorization
 import ArtinConjecture.SolubleLayers.CharacterMainConjecture.ExplicitReciprocity.LocalFields.UniformisersDigits
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.EF.An.IwAux
 open ArtinSoluble ArtinSoluble.L ArtinSoluble.C.Rec
 variable {p N j : ℕ} [Fact p.Prime] {K : PField p} [FiniteDimensional ℚ_[p] K] {x : GL (Fin N) K} {z : Kˣ}

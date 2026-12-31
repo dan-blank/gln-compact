@@ -2,7 +2,6 @@ import AnabelianGeometry.TeichmullerForms.Moduli.Boundary
 import AnabelianGeometry.TeichmullerForms.Moduli.PluricanonicalForms.Families
 import AnabelianGeometry.TeichmullerForms.Moduli.PluricanonicalForms.Values
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Moduli

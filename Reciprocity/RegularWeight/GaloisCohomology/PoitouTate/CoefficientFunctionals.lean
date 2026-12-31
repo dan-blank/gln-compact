@@ -607,17 +607,14 @@ theorem projectiveModPrimePow₂ : FramedDeformation.GreenbergWiles₄.Projectiv
 end FramedDeformation.GreenbergWiles₄.HigmanLifting
 end
 end
-section
 
 theorem FramedDeformation.GreenbergWiles₄.pair_holds : FramedDeformation.GreenbergWiles₄.Pair := FramedDeformation.GreenbergWiles₄.InducedCharacterPairing.pair
 theorem FramedDeformation.GreenbergWiles₄.projectiveModPrimePow_holds : FramedDeformation.GreenbergWiles₄.ProjectiveModPrimePow := FramedDeformation.GreenbergWiles₄.HigmanLifting.projectiveModPrimePow₂
 
-end
 section
 
 open scoped NumberField Pointwise Classical Topology Matrix
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory WeilDeligneTheory.F WeilDeligneTheory.A NumberField Filter PolarisedDeformation.GreenbergWilesCohomology PolarisedDeformation.GreenbergWilesCohomology.SplittingFieldTranslation
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace FramedDeformation.GreenbergWiles₄.ContinuousCocycles
 variable {l : ℕ} {E : Dat l} {M : Type} [AddCommGroup M] [Module (IntegralGroupRing₂ E.Γ) M] (O : Obj E)
@@ -751,7 +748,6 @@ section
 
 open scoped NumberField Pointwise Classical Topology Matrix
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory WeilDeligneTheory.F WeilDeligneTheory.A NumberField Filter PolarisedDeformation.GreenbergWilesCohomology PolarisedDeformation.GreenbergWilesCohomology.SplittingFieldTranslation
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace FramedDeformation.GreenbergWiles₄.OrbitSumTerms
 open FramedDeformation.GreenbergWiles₄.ContinuousCocycles
@@ -855,7 +851,6 @@ section
 
 open scoped NumberField Pointwise Classical Topology Matrix
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory WeilDeligneTheory.F WeilDeligneTheory.A NumberField Filter PolarisedDeformation.GreenbergWilesCohomology PolarisedDeformation.GreenbergWilesCohomology.SplittingFieldTranslation
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace FramedDeformation.GreenbergWiles₄
 namespace SelmerToMapsProof
@@ -1020,7 +1015,6 @@ section
 
 open scoped NumberField Pointwise Classical Topology Matrix
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory WeilDeligneTheory.F WeilDeligneTheory.A IsDedekindDomain NumberField Filter PolarisedDeformation.GreenbergWilesCohomology PolarisedDeformation.GreenbergWilesCohomology.SplittingFieldTranslation
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace FramedDeformation.GreenbergWiles₄
 namespace TameCharacterPowers
@@ -1137,7 +1131,6 @@ section
 
 open scoped NumberField Pointwise Classical Topology Matrix
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory WeilDeligneTheory.F WeilDeligneTheory.A NumberField Filter PolarisedDeformation.GreenbergWilesCohomology PolarisedDeformation.GreenbergWilesCohomology.SplittingFieldTranslation
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace FramedDeformation.GreenbergWiles₄
 namespace CocycleFromMap
@@ -1282,7 +1275,6 @@ section
 
 open scoped NumberField Pointwise Classical Topology Matrix
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory WeilDeligneTheory.F WeilDeligneTheory.A NumberField Filter PolarisedDeformation.GreenbergWilesCohomology PolarisedDeformation.GreenbergWilesCohomology.SplittingFieldTranslation
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace FramedDeformation.GreenbergWiles₄
 namespace SelmerFromMapsProof

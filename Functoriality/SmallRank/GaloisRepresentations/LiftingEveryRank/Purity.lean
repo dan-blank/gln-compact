@@ -10,7 +10,6 @@ open AutomorphicRepresentationsGL (Cusp Hecke CycExt incl)
 open AutomorphicTensorProduct (Isob WBC IsWeakAutomorphicInduction isobaricSupport satI SphI und fd cf localComponentClass)
 open BaseChangeAndInduction (cjI orb isobaricInfinitesimalCharacter ipI)
 open WeilDeligneTheory (ptV chQ)
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AutomorphyLifting.E.IsobaricFrobeniusEigenvalues
@@ -123,7 +122,6 @@ open LocalHarmonicAnalysis.LinkedSegments (Cl cl supp Cu dm)
 open AutomorphicTensorProduct (Isob WBC IsWeakAutomorphicInduction isobaricSupport satI SphI und fd cf localComponentClass eulerPolynomial₂)
 open BaseChangeAndInduction (cjI orb pull tw IsSplitCompletionIso nu ov isobaricInfinitesimalCharacter ch lch cN)
 open WeilDeligneTheory (ptV chQ)
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AutomorphyLifting.X.BaseChangeMembersRegular
@@ -334,9 +332,7 @@ theorem indW_of_inS_at_up (I : PolarisedDeformation.IsobaricInputs) (hAt : E.At)
 end AutomorphyLifting.X.BaseChangeMembersRegular
 end
 end
-section
 
 namespace AutomorphyLifting.X
 theorem indW_of_inS (I : PolarisedDeformation.IsobaricInputs) (hAt : E.At) (hUp : PolarisedDeformation.K.Up) : AutomorphyLifting.X.AbelianAutomorphicInductionAnyWeight := BaseChangeMembersRegular.indW_of_inS_at_up I hAt hUp
 end AutomorphyLifting.X
-end

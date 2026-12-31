@@ -10,8 +10,6 @@ open UnitaryLift (V cP Split)
 open AutomorphicComparison (Rp GLv)
 open WeilDeligneTheory (Mat)
 open DefiniteUnitaryGroup (act)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange
 namespace DefiniteUnitaryForms₃
@@ -162,8 +160,6 @@ open UnitaryLift (V cP Split)
 open AutomorphicComparison (Rp GLv)
 open WeilDeligneTheory (Mat)
 open DefiniteUnitaryGroup (act)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange
 namespace DefiniteUnitaryForms₃
@@ -264,8 +260,6 @@ open AutomorphicComparison (Rp GLv)
 open WeilDeligneTheory (Mat)
 open DefiniteUnitaryGroup
 open AutomorphyLiftingStatement (AdConj conjPlace cPl_cPl)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange
 namespace DefiniteUnitaryForms₃
@@ -375,8 +369,6 @@ open AutomorphicComparison (Rp GLv)
 open WeilDeligneTheory (Mat)
 open DefiniteUnitaryGroup
 open AutomorphyLiftingStatement (AdConj conjPlace cPl_cPl)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange
 namespace DefiniteUnitaryForms₃

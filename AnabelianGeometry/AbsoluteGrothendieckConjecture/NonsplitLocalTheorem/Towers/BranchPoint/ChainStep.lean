@@ -5,7 +5,6 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Tow
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Towers.Levels.QuotientLatticePoint
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Towers.BranchPoint.KernelChains
 
-section
 
 namespace AbsoluteGrothendieck.CrossedProductExtension.W82.Mu
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.CrossedProductExtension.L0 AbsoluteGrothendieck.CrossedProductExtension.W72 AbsoluteGrothendieck.CrossedProductExtension.W72.Th
@@ -73,9 +72,7 @@ theorem mu_one (h : In p) {A : Arith X} {M MA : Mod X} (z : Pt M) {k : ℕ} {W :
 
 end
 end AbsoluteGrothendieck.CrossedProductExtension.W82.Mu
-end
 
-section
 
 namespace AbsoluteGrothendieck.CrossedProductExtension.W82.Mu
 open AbsoluteGrothendieck.CrossedProductExtension.L0 AbsoluteGrothendieck.CrossedProductExtension.W72
@@ -105,4 +102,3 @@ theorem mu_main (p : ℕ) [Fact p.Prime] (h : In p) : TotalMultiplicityOverClass
 
 end
 end AbsoluteGrothendieck.CrossedProductExtension.W82.Mu
-end

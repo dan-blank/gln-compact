@@ -10,7 +10,6 @@ import Functoriality.SmallRank.NumberFields.Towers.CMFields
 import Functoriality.SmallRank.GaloisRepresentations.LocalGlobalTorsion.FrobeniusDensity
 import Functoriality.SmallRank.AutomorphicForms.HilbertModularForms.FieldIsomorphismTransport
 import Functoriality.SmallRank.GaloisRepresentations.HarrisTrick.WildCharacters
-section
 
 namespace LocalGlobalTorsion.GenericElementSelection
 variable {Q Γ : Type} [Group Q] [CommGroup Γ]
@@ -178,7 +177,6 @@ theorem GenericElementHypotheses.choose (h : GenericElementHypotheses H K f s τ
   exact (hg2 a ha).1
 
 end LocalGlobalTorsion.GenericElementSelection
-end
 section
 
 open CharactersWithLocalConditions LocalLiftingRing IsLocalRing Polynomial NumberField
@@ -190,7 +188,6 @@ open LocalGlobalTorsion LocalGlobalTorsion.AdmissibleCharacterExistence
 
 noncomputable section
 namespace LocalGlobalTorsion.GenericElementSelection
-set_option linter.unusedSectionVars false
 variable {l : ℕ} [Fact l.Prime] {E E' : Cf l} {F : Fld} [NumberField F] [IsCMField F] {D : PGL2HeckeData F E}
 
 theorem one_of_hom {M : Type} [Group M] {H : Subgroup G} {f : G → M} (h : IsHom H f) : f 1 = 1 := by
@@ -380,7 +377,6 @@ open LocalGlobalTorsion LocalGlobalTorsion.AdmissibleCharacterExistence
 
 noncomputable section
 namespace LocalGlobalTorsion.GenericElementSelection
-set_option linter.unusedSectionVars false
 
 def T4 {κ : Type} [Field κ] (q : κ) (α : Fin 4 → κ) (i j k m : Fin 4) : Prop :=
   α i * α j ≠ q ^ 2 * (α k * α m) ∧ α i * α j ≠ q ^ 4 * (α k * α m)
@@ -540,7 +536,6 @@ open LocalGlobalTorsion LocalGlobalTorsion.AdmissibleCharacterExistence
 
 noncomputable section
 namespace LocalGlobalTorsion.GenericElementSelection
-set_option linter.unusedSectionVars false
 
 section
 variable {κ : Type} [Field κ]
@@ -694,7 +689,6 @@ open LocalGlobalTorsion LocalGlobalTorsion.AdmissibleCharacterExistence
 
 noncomputable section
 namespace LocalGlobalTorsion.GenericElementSelection
-set_option linter.unusedSectionVars false
 variable {l : ℕ} [Fact l.Prime] {E E' : Cf l} {F : Fld} [NumberField F] [IsCMField F] {D : PGL2HeckeData F E}
 
 theorem lc_eq {H : Subgroup G} {A : Type} {f : G → A} {N : Fld} (h : ∀ g ∈ H, ∀ u ∈ H, u ∈ Gal N → f (g * u) = f g)
@@ -824,7 +818,6 @@ open LocalGlobalTorsion LocalGlobalTorsion.AdmissibleCharacterExistence
 
 noncomputable section
 namespace LocalGlobalTorsion.GenericElementSelection
-set_option linter.unusedSectionVars false
 variable {l : ℕ} [Fact l.Prime] {E E' : Cf l} {F : Fld} [NumberField F] [IsCMField F] {D : PGL2HeckeData F E}
 
 theorem auxCharacter_one : eF E 1 = 1 := by

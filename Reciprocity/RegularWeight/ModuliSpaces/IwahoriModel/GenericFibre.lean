@@ -4,7 +4,6 @@ import Functoriality.SmallRank.Statements.UnitaryShimuraVariety.ShimuraDatum
 import Reciprocity.RegularWeight.ModuliSpaces.IwahoriModel.IwahoriMatrices
 import Functoriality.SmallRank.AutomorphicForms.DefiniteUnitaryGroups.UnitaryGroupDefs
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry EtaleCohomologyTheory NearbyCycles
 noncomputable section
@@ -104,7 +103,6 @@ end IwahoriModel.DegreeCellExistence
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry EtaleCohomologyTheory NearbyCycles
 noncomputable section
@@ -239,7 +237,6 @@ end IwahoriModel.DegreeCellExistence
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open scoped Classical
@@ -290,7 +287,6 @@ end IwahoriModel.IntegralBaseValuation
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open scoped Classical
@@ -391,7 +387,6 @@ end IwahoriModel.IntegralBaseValuation
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup NumberField IsDedekindDomain
@@ -493,7 +488,6 @@ end IwahoriModel.IwahoriDoubleCosetMatrices
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup NumberField IsDedekindDomain
 namespace IwahoriModel.FrobeniusReducedCount
 open UnitarySimilitudeShimura
@@ -576,7 +570,6 @@ theorem exists_prime_pow_eq_residueCard (v : Over k w) : ∃ p r : ℕ, p.Prime 
 end IwahoriModel.FrobeniusReducedCount
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup NumberField IsDedekindDomain
@@ -641,7 +634,6 @@ end IwahoriModel.IwahoriDoubleCosetMatrices
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup NumberField IsDedekindDomain

@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.RankInduction.Exchange.Join.CharacterPartDefs
 import ArtinConjecture.AllFields.PatchedComplexes.Compression.BoundedAbove
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 namespace ArtinAllFieldsProofs.ComplexQuotientBaseChange

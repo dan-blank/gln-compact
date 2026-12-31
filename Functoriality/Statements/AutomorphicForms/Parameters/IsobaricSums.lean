@@ -3,8 +3,6 @@ import Functoriality.Statements.AutomorphicRepresentations.SubquotientSatake
 import Functoriality.SmallRank.Assembly.CuspForms.FunctionsAndRepresentations
 open NumberField IsDedekindDomain Matrix Complex Filter
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicRepComparison
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk Langlands

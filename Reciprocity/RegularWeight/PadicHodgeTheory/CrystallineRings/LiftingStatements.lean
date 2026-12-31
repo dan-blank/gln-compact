@@ -72,7 +72,6 @@ section
 open scoped Matrix Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing
 open PolarisedDeformation hiding IsAttachedIntegerExponent hp hf Rg Known Out Res
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace FramedDeformation.TowerRegularityDescent
@@ -113,7 +112,6 @@ section
 open scoped Matrix Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing
 open PolarisedDeformation hiding IsAttachedIntegerExponent hp hf Rg Known Out Res
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace FramedDeformation.CyclotomicMembership
@@ -154,7 +152,6 @@ section
 open scoped Matrix Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing
 open PolarisedDeformation hiding IsAttachedIntegerExponent hp hf Rg Known Out Res
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace FramedDeformation.InversePolarization
@@ -213,7 +210,6 @@ section
 open scoped Matrix Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing
 open PolarisedDeformation hiding IsAttachedIntegerExponent hp hf Rg Known Out Res
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace FramedDeformation.RepresentationMonotone
@@ -389,7 +385,6 @@ theorem brTower : FramedDeformation.IsBracketStable.T.AllowedTowerExists := by
 end FramedDeformation.AllowedTowerProof
 end
 end
-section
 
 namespace FramedDeformation.IsBracketStable
 
@@ -401,7 +396,6 @@ theorem brEnd_holds : FramedDeformation.IsBracketStable.T.LiftingConclusionOverT
 
 end FramedDeformation.IsBracketStable
 
-end
 section
 
 open scoped Matrix Classical

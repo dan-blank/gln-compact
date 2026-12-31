@@ -2,7 +2,6 @@ import Functoriality.SmallRank.HarmonicAnalysis.UnitaryRepresentations.PeterWeyl
 import Functoriality.SmallRank.Analysis.ExponentialPolynomials.MellinStrips
 section
 open MeasureTheory Filter Topology Complex Set
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace BaseChangeAndInduction.GL2ConverseAnalysis
 section cpt
@@ -188,7 +187,6 @@ end
 end
 section
 open MeasureTheory Filter Topology Complex Set
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace BaseChangeAndInduction.GL2ConverseAnalysis
 variable {G : Type} [CommGroup G] [TopologicalSpace G] [IsTopologicalGroup G] [LocallyCompactSpace G] [T2Space G]

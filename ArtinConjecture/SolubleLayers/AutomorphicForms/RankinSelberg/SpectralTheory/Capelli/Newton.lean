@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.LieTheory.WignerLemma.CharacteristicIdentity
 import Functoriality.SmallRank.RealGroups.Capelli.Determinant
 open Polynomial Matrix UnitaryBaseChange UnitaryBaseChange.ChevalleyEilenbergAlgebra
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinSoluble.X.A12.CapelliOperator.GelfandCapelliNewton
 variable {N : ℕ} {A B : Type} [Ring A] [Algebra ℂ A] [Ring B] [Algebra ℂ B]

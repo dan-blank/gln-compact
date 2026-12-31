@@ -12,8 +12,6 @@ open MeasureTheory Filter Matrix NumberField
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA RP CP rationalToAdelicGL₄ scA aI finitePlaceEmbeddingGL Cusp IsIsomorphicRep Fixes HeckeM)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option autoImplicit false
 noncomputable section
 namespace UnitaryWhittaker.M.QuadraticSeparation
@@ -146,8 +144,6 @@ open MeasureTheory Filter Matrix NumberField
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA RP CP rationalToAdelicGL₄ scA aI finitePlaceEmbeddingGL Cusp IsIsomorphicRep Fixes HeckeM)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option autoImplicit false
 noncomputable section
 namespace UnitaryWhittaker.M.QuadraticSeparation
@@ -240,8 +236,6 @@ open MeasureTheory Filter Matrix NumberField
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA RP CP rationalToAdelicGL₄ scA aI finitePlaceEmbeddingGL Cusp IsIsomorphicRep Fixes HeckeM)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option autoImplicit false
 noncomputable section
 namespace UnitaryWhittaker.M.QuadraticSeparation
@@ -355,8 +349,6 @@ open MeasureTheory Filter Matrix NumberField
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA RP CP rationalToAdelicGL₄ scA aI finitePlaceEmbeddingGL Cusp IsIsomorphicRep Fixes HeckeM)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option autoImplicit false
 noncomputable section
 namespace UnitaryWhittaker.M.QuadraticSeparation
@@ -431,8 +423,6 @@ open MeasureTheory Filter Matrix NumberField
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA RP CP rationalToAdelicGL₄ scA aI finitePlaceEmbeddingGL Cusp IsIsomorphicRep Fixes HeckeM)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option autoImplicit false
 noncomputable section
 namespace UnitaryWhittaker.M.QuadraticSeparation
@@ -538,8 +528,6 @@ end
 section
 open scoped Topology Classical
 open Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option autoImplicit false
 noncomputable section
 namespace UnitaryWhittaker.M.QuadraticTanneryLimit
@@ -692,8 +680,6 @@ open MeasureTheory Filter Matrix NumberField
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Fv)
 open AutomorphicRepresentationsGL (GA finitePlaceEmbeddingGL Cusp IsIsomorphicRep Fixes HeckeM)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 set_option autoImplicit false
 noncomputable section
@@ -751,8 +737,6 @@ open MeasureTheory Filter Matrix NumberField
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Fv)
 open AutomorphicRepresentationsGL (GA finitePlaceEmbeddingGL Cusp IsIsomorphicRep Fixes HeckeM)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 set_option autoImplicit false
 noncomputable section
@@ -888,8 +872,6 @@ open MeasureTheory Filter Matrix NumberField
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Fv)
 open AutomorphicRepresentationsGL (GA finitePlaceEmbeddingGL Cusp IsIsomorphicRep Fixes HeckeM)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 set_option autoImplicit false
 noncomputable section

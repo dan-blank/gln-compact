@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.EveryField.ArcExistence.BoundedPowerSerie
 import ForMathlib.Compatibility.MemLp
 import ArtinConjecture.AllFieldsProofs.EveryField.ArcExistence.ExtensionHomomorphism
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped PowerSeries Topology
 namespace ArtinAllFieldsProofs.ArcExistence

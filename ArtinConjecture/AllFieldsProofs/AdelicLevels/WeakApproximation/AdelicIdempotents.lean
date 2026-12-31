@@ -1,9 +1,7 @@
 import ArtinConjecture.AllFieldsProofs.AdelicLevels.WeakApproximation.CayleyTransform
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 open NumberField Matrix Filter Topology
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 open Classical
 namespace ThetaMeasures.WeakApproximationDensity

@@ -1,6 +1,5 @@
 import AbelianVarieties.PadicPeriodBound.SiegelFamilies.Derivations.BasePointFreeTuples
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Comparison.Endomorphisms
 open Matrix Polynomial MumfordTateTateForms MumfordTateTateForms.LG LevelRing.Q

@@ -4,7 +4,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.FarBound.Local.Line.Shifts.Nearly
 import GaussianModel.FormsAsCovers.MainTheorem.FarBound.Local.Line.Value.Level
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 set_option synthInstance.maxHeartbeats 100000
 set_option maxHeartbeats 800000
 

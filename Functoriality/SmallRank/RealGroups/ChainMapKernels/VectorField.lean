@@ -3,8 +3,6 @@ import Functoriality.SmallRank.RealGroups.EulerPoincareKernels.KoszulComplex
 import Functoriality.SmallRank.RealGroups.EulerPoincareKernels.Defs
 open Matrix Filter Topology
 open scoped Kronecker Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 open UnitaryBaseChange LocalHarmonicAnalysis LocalHarmonicAnalysis.IntertwinerWhittakerLemmas

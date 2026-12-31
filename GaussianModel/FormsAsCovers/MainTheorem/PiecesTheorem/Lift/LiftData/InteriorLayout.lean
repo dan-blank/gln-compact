@@ -2,7 +2,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.Lift.Conclusion.Gro
 import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.Lift.Interior.GenericHypotheses
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 
 namespace FormsAsCovers.Summit.Prime.Interior
 

@@ -1,8 +1,6 @@
 import Functoriality.SmallRank.TraceFormula.SpectralSeparation.TraceCalculus
 open scoped Topology ComplexConjugate InnerProductSpace Classical
 open Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.R.TraceProjectionExpansion
 open SimpleTraceFormula

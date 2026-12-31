@@ -4,7 +4,6 @@ import Results.Clauses.AutomorphicForms.LanglandsParameters.SpecialRepresentatio
 import Results.Clauses.AutomorphicForms.Functoriality.AlgebraicLifts
 import Results.Clauses.LFunctions.Growth.ExponentsAndPoles
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Matrix Complex

@@ -3,7 +3,6 @@ import Functoriality.SmallRank.LFunctions.LocalSections.SphericalLine
 import Functoriality.SmallRank.PadicGroups.LocalSections.SphericalProperties
 import Functoriality.SmallRank.LFunctions.LocalZetaIntegrals.UnramifiedComputation
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SymplecticTransfer.E2
 open AdelicSymplecticBasics

@@ -8,7 +8,6 @@ namespace ArtinGaloisProofs.LevelInclusionWeight
 open ArtinGalois.Fam
 open DworkFamily.St (Ql)
 
-set_option maxHeartbeats 800000 in
 theorem lev_step {B : Base} {D : Datum B} {c : Coef B} {χ : Arith D} {f0 : LevelWeightDiamondAlgebra D c 0 →+* Ql B.p} {W : LowestWeightDataChoice D (lamOf χ)}
     {ε : FiniteAdelicGL₁₁ D → (Ql B.p)ˣ} {εA : FiniteAdelicGL₁₁ D → f0.rangeˣ} {cc c' : ℕ} {R : Type} [CommRing R] [Algebra c.O R]
     {φR : f0.range →+* R} (hc : cc ≤ c') (h1 : 1 ≤ c')

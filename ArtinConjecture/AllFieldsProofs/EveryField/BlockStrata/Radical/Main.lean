@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.EveryField.BlockStrata.Degree.Radical
 import ArtinConjecture.AllFieldsProofs.EveryField.BlockStrata.Radical.UnipotentTrivial
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 namespace ArtinAllFieldsProofs.StrataBlockAnnihilation

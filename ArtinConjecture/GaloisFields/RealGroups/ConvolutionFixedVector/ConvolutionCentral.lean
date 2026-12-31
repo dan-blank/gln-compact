@@ -5,7 +5,6 @@ import Mathlib.LinearAlgebra.Matrix.StdBasis
 import Mathlib.RingTheory.Complex
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 800000
 open Matrix MeasureTheory Filter Topology
 open scoped Kronecker

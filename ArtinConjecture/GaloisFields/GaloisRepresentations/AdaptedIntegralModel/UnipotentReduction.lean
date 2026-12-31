@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.GaloisRepresentations.AdaptedIntegralModel.Reduction
 import ArtinConjecture.GaloisFields.Statements.GaloisDeformations.TwistedGroupLifts
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open scoped Matrix
 open AutomorphyLiftingStatement ArtinGalois.Lift Polynomial
 noncomputable section

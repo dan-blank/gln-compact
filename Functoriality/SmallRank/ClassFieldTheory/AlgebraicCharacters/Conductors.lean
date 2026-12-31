@@ -2,7 +2,6 @@ import Functoriality.SmallRank.ClassFieldTheory.AlgebraicCharacters.IdeleInclusi
 import Functoriality.SmallRank.ClassFieldTheory.AlgebraicCharacters.HodgeTateCharacters
 open scoped NumberField Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement IsDedekindDomain NumberField Filter Topology WithZero WeilDeligneTheory.F WeilDeligneTheory.R
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeilDeligneTheory.A
 variable {l : ℕ} [Fact l.Prime] {K L : Type} [Field K] [NumberField K] [Field L] [NumberField L]

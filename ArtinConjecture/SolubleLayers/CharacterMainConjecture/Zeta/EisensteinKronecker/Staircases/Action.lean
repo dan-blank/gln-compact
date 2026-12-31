@@ -5,7 +5,6 @@ noncomputable section
 open Matrix Filter
 namespace ArtinSoluble.C.Zeta.EisensteinKronecker.StaircaseComplexes
 open Z.K
-set_option linter.unusedSectionVars false
 variable {k : Type} [Field k] [NumberField k] {p : ℕ} [Fact p.Prime] {X : CMTypeData k p} {n : Type} [Fintype n] [DecidableEq n]
   {d c N : ℕ} {G Y D : Type} [CommGroup G] [MulAction G Y] [AddCommGroup D] [DistribMulAction G D] (I : Input X n d c N G Y D)
 

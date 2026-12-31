@@ -3,7 +3,6 @@ import AnabelianGeometry.CoveringTowers.Lefschetz.Multiplier
 import AnabelianGeometry.CoveringTowers.Profinite.Level
 import AnabelianGeometry.CoveringTowers.Surface.Lyndon
 
-set_option autoImplicit false
 
 noncomputable section
 

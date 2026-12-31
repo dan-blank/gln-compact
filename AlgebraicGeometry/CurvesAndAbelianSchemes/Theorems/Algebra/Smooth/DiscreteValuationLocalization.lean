@@ -1,6 +1,5 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_Algebra_IsStandardSmoothOfRelativeDimension_isDiscreteValuationRing_localization_atPrime
 
 universe u v
@@ -134,7 +133,6 @@ theorem solution
   Algebra.IsStandardSmoothOfRelativeDimension.atom_main (k := k) p
 end S_Algebra_IsStandardSmoothOfRelativeDimension_isDiscreteValuationRing_localization_atPrime
 end FermatProofs
-end
 section
 
 universe u v

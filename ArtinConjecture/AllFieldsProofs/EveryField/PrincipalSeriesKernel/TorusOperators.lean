@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.EveryField.PrincipalSeriesKernel.KernelAtQ
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical Topology
 namespace ArtinAllFieldsProofs.PrincipalSeriesInjectivity

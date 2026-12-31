@@ -2,7 +2,6 @@ import Functoriality.SmallRank.EtaleCohomology.ProperBaseChange.Main
 import Results.Clauses.Schemes.Modifications.ProjectiveSpaceComparison
 import AlgebraicGeometry.Flattening.Chow.Main
 
-set_option autoImplicit false
 
 noncomputable section
 

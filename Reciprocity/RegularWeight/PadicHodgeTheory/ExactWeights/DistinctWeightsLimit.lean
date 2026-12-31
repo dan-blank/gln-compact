@@ -7,11 +7,9 @@ import Functoriality.SmallRank.PadicHodgeTheory.AdmissibleRepresentations.Unrami
 import Functoriality.SmallRank.GaloisRepresentations.PotentialAutomorphy.ThorneLifting
 import Functoriality.SmallRank.GroupTheory.Adequacy.Burnside
 import Reciprocity.RegularWeight.PadicHodgeTheory.CrystallineBox.SemisimpleLimit
-section
 noncomputable section
 open scoped Matrix Classical
 open PadicHodge PadicHodge.G Matrix BreuilKisin.LimitsOfData
-set_option linter.unusedVariables false
 namespace NonPolarizableAndCovers
 open NonPolarizableAndCovers.SenOperatorLattice NonPolarizableAndCovers.CornerCommutatorSpan NonPolarizableAndCovers.IntegralCoefficientStep NonPolarizableAndCovers.IntegralCoefficientStep
 
@@ -60,12 +58,9 @@ theorem distinctWeightsLimit_holds : ∀ (p : ℕ) [Fact p.Prime], NonPolarizabl
 
 end NonPolarizableAndCovers
 end
-end
-section
 noncomputable section
 open scoped Matrix Classical
 open PadicHodge PadicHodge.G Matrix BreuilKisin.LimitsOfData
-set_option linter.unusedVariables false
 namespace NonPolarizableAndCovers.DistinctWeightsLimit
 open NonPolarizableAndCovers.SenOperatorLattice NonPolarizableAndCovers.CornerCommutatorSpan NonPolarizableAndCovers.IntegralCoefficientStep NonPolarizableAndCovers.IntegralCoefficientStep NonPolarizableAndCovers.IntegralCoefficientStep
 variable {p : ℕ} [Fact p.Prime]
@@ -250,7 +245,6 @@ theorem weightSetLimit_holds : ∀ (p : ℕ) [Fact p.Prime], NonPolarizableAndCo
   exact mem_of_prod η hη h Wt (ν0 l) this.symm
 
 end NonPolarizableAndCovers
-end
 end
 section
 open scoped Matrix

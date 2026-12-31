@@ -1,10 +1,6 @@
 import Functoriality.SmallRank.AutomorphicForms.PoincareSeries.MinkowskiPairingBruhat
-set_option linter.unusedVariables false
-set_option linter.deprecated false
-set_option linter.unusedSimpArgs false
 open MeasureTheory Filter Topology Asymptotics
 open scoped ENNReal
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicRepresentationsGL.CM
 open SymplecticTransfer

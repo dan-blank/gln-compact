@@ -7,7 +7,6 @@ open AutomorphyLiftingStatement (Ql Ol)
 open LocalLiftingRing (Cf OE)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace DeterminantTrickNilpotent
@@ -202,7 +201,6 @@ open IwahoriModel (Rank)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace DiagonalUOperatorResidueFinite

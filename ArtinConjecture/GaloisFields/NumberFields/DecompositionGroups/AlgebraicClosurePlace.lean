@@ -6,8 +6,6 @@ import Functoriality.SmallRank.NumberFields.CharactersWithLocalConditions.Inerti
 import ArtinConjecture.GaloisFields.AutomorphicForms.ScalarProducts.DegreeOnePlaces
 import ArtinConjecture.GaloisFields.LocalFields.Completions.LocalDegree
 set_option autoImplicit false
-set_option linter.style.haveILetI false
-set_option linter.unusedSectionVars false
 open NumberField DworkFamily.St Polynomial
 open LocalCorrespondence (lf)
 noncomputable section

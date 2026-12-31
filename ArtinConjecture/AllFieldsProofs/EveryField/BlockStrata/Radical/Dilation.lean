@@ -1,10 +1,7 @@
 import ArtinConjecture.AllFieldsProofs.EveryField.BlockStrata.Parabolic.Defs
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 namespace ArtinAllFieldsProofs.StrataBlockAnnihilation
 open Function CategoryTheory ArtinAllFields.Ch ArtinAllFields.Cx ArtinAllFields.Cx.Lc ArtinAllFields.Cx.FlagStrata ArtinAllFields.EF.Sh ArtinAllFields.EF.Sh.Par
 open ArtinSoluble.Z.K.Ad (ev_ext ev_idem integralFiniteAdeles₈)

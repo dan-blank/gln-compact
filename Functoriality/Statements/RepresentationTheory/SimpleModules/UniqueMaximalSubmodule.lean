@@ -2,8 +2,6 @@ import Functoriality.Statements.Statements.LanglandsQuotients.RealQuotients
 import Functoriality.Statements.RealGroups.StandardModules.ParabolicGenerators
 open Matrix
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace InducedModule.StableSubspacesSchur
 open SymplecticTransfer (rt)

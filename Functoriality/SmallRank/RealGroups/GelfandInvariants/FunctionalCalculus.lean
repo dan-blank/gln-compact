@@ -1,8 +1,6 @@
 import Mathlib
 section
 open scoped InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.SelfAdjointFunctionalCalculus
 variable {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
@@ -59,8 +57,6 @@ end
 end
 section
 open scoped InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.SelfAdjointFunctionalCalculus
 def cut (a t : ℝ) : ℝ := max 0 (min 1 ((t - a) / a))
@@ -179,8 +175,6 @@ end
 end
 section
 open scoped InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.SelfAdjointFunctionalCalculus
 theorem peak_abs {q C c : ℝ} (hq0 : 0 ≤ q) (hq : q < 1) (hC : 0 ≤ C) (hc : 0 < c) : ∃ ε : ℝ, 0 < ε ∧ ∀ M : ℝ, ∃ (a : ℕ) (η : ℝ),
@@ -283,8 +277,6 @@ end
 end
 section
 open scoped InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.SelfAdjointFunctionalCalculus
 variable {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
@@ -433,8 +425,6 @@ end
 end
 section
 open scoped InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.SelfAdjointFunctionalCalculus
 variable {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
@@ -534,8 +524,6 @@ end
 end
 section
 open scoped InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.SelfAdjointFunctionalCalculus
 variable {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
@@ -648,8 +636,6 @@ end
 end
 section
 open scoped InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.CompactAveragingDensity
 variable {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
@@ -673,8 +659,6 @@ end
 end
 section
 open scoped InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.SelfAdjointFormLimit
 variable {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H]

@@ -2,7 +2,6 @@ import AnabelianGeometry.CoveringTowers.Exact.Image.Denominators
 import AnabelianGeometry.CoveringTowers.Exact.Image.Razmyslov
 import AnabelianGeometry.CoveringTowers.Exact.Image.TraceRing
 
-set_option autoImplicit false
 
 noncomputable section
 

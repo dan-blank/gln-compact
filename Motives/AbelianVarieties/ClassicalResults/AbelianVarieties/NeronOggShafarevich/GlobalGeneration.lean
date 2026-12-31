@@ -7,7 +7,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CoherentCohomo
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.LineBundles.JacobianVeryAmpleOfGeometricFibres
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.AbelianSchemes.JacobianPullback
 
-set_option autoImplicit false
 
 noncomputable section
 namespace AbelianMotives.ClassicalResults₂.NeronOggShafarevich₂

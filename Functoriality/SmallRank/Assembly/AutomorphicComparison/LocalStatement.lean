@@ -2,7 +2,6 @@ import Functoriality.SmallRank.AutomorphicForms.TemperedForms.Statement
 import Functoriality.SmallRank.Statements.SymmetricPowerDeduction.GaloisHypotheses
 open NumberField IsDedekindDomain Matrix Filter
 open scoped TensorProduct
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicComparison
 open SymmetricPowerDeduction SymmetricPowerDeduction.Loc SymmetricPowerDeduction.AutomorphicData

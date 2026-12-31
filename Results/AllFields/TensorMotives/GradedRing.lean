@@ -3,7 +3,6 @@ import Results.AllFields.Kunneth.CohomologyRing
 import Results.AllFields.TensorMotives.Grading
 import Results.AllFields.ProperCorrespondences.AlgebraicFamilies
 
-set_option autoImplicit false
 
 noncomputable section
 

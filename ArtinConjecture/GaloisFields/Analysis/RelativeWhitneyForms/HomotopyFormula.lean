@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.Analysis.RelativeWhitneyForms.CochainHomotopy
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 800000
 open NumberField Matrix
 open scoped Classical ComplexOrder

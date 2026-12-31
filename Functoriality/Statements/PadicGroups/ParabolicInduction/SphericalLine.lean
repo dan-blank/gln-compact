@@ -16,8 +16,6 @@ open scoped Classical
 open Filter Topology
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule.SphericalLine₃
 open SymplecticTransfer LocalHarmonicAnalysis

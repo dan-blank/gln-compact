@@ -3,7 +3,6 @@ import ArtinConjecture.GaloisFields.AutomorphicForms.ClosedSpan.NearSatake
 import ArtinConjecture.GaloisFields.LFunctions.BrauerInduction.Core
 import ArtinConjecture.GaloisFields.AutomorphicForms.Twists.Main
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 open NumberField IsDedekindDomain Filter
 open scoped Classical
 noncomputable section

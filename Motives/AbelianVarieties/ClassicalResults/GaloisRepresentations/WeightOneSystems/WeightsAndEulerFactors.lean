@@ -3,7 +3,6 @@ import Motives.AbelianVarieties.ClassicalResults.GaloisRepresentations.WeightOne
 import Motives.AbelianVarieties.ClassicalResults.GaloisRepresentations.WeightOneSystems.GaloisStatements
 import Results.Clauses.AbelianVarieties.Modularity.CuspForms
 
-set_option autoImplicit false
 
 noncomputable section
 

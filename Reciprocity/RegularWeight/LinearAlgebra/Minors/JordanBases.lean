@@ -328,7 +328,6 @@ theorem regularConjugator_exists : FramedDeformation.IwahoriSelfPatching.T.RegEx
 end FramedDeformation.RegularConjugatorExistence
 end
 end
-section
 
 namespace FramedDeformation.IwahoriSelfPatching
 
@@ -338,7 +337,6 @@ theorem regEx_holds : FramedDeformation.IwahoriSelfPatching.T.RegEx := FramedDef
 
 end FramedDeformation.IwahoriSelfPatching
 
-end
 section
 
 open scoped Matrix Classical TensorProduct

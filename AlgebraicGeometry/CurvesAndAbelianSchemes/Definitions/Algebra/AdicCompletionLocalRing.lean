@@ -4,7 +4,6 @@ import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
 import Mathlib.RingTheory.Ideal.Quotient.Operations
 import Mathlib.RingTheory.Noetherian.Defs
 
-set_option autoImplicit false
 
 open IsLocalRing
 

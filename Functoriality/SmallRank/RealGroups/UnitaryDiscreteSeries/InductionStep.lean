@@ -4,7 +4,6 @@ import Functoriality.SmallRank.RealGroups.UnitaryDiscreteSeries.Defs
 section
 open MeasureTheory Matrix Topology
 open scoped MatrixOrder ComplexOrder
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker
 open SymplecticTransfer LocalHarmonicAnalysis
@@ -171,8 +170,6 @@ end
 section
 open MeasureTheory Matrix
 open scoped ComplexOrder
-set_option linter.unusedSimpArgs false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker.DualPairNonvanishing
 open SymplecticTransfer
@@ -308,7 +305,6 @@ end
 end
 section
 open MeasureTheory Matrix Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker
 open SymplecticTransfer LocalHarmonicAnalysis
@@ -420,7 +416,6 @@ end
 section
 open MeasureTheory Matrix
 open scoped Kronecker
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker.OscillatorCoefficientDecay
 open SymplecticTransfer LocalHarmonicAnalysis DualPairNonvanishing
@@ -471,7 +466,6 @@ end
 section
 open MeasureTheory Matrix
 open scoped Kronecker
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker.OscillatorCoefficientDecay
 open SymplecticTransfer LocalHarmonicAnalysis DualPairNonvanishing
@@ -601,7 +595,6 @@ end
 end
 section
 open MeasureTheory Matrix Topology Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker.OscillatorCoefficientDecay
 open SymplecticTransfer LocalHarmonicAnalysis DualPairNonvanishing
@@ -688,7 +681,6 @@ end
 end
 section
 open MeasureTheory Matrix Topology Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker.OscillatorCoefficientDecay
 open SymplecticTransfer LocalHarmonicAnalysis DualPairNonvanishing
@@ -796,7 +788,6 @@ end
 section
 open MeasureTheory Matrix Topology Set
 open scoped InnerProductSpace
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker
 open SymplecticTransfer LocalHarmonicAnalysis
@@ -937,7 +928,6 @@ end
 section
 open MeasureTheory Matrix Topology Set
 open scoped InnerProductSpace
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker
 open SymplecticTransfer LocalHarmonicAnalysis
@@ -1046,7 +1036,6 @@ end
 end
 section
 open MeasureTheory Matrix Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker
 open SymplecticTransfer LocalHarmonicAnalysis
@@ -1140,7 +1129,6 @@ end
 section
 open MeasureTheory Matrix Topology Set
 open scoped InnerProductSpace
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker
 open SymplecticTransfer LocalHarmonicAnalysis

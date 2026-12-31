@@ -3,7 +3,6 @@ import Functoriality.SmallRank.HeckeAlgebras.UnitarySimilitude.HeckeOperators
 section
 open scoped Classical
 open MulAction
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura.AdelicSimilitudeGroup.WeightedOrbitSum₂
 variable {D A B : Type} [Group D] [MulAction D A] [MulAction D B]
@@ -193,7 +192,6 @@ end
 end
 section
 open scoped Classical InnerProductSpace
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura.AdelicSimilitudeGroup
 open Hk HS
@@ -289,7 +287,6 @@ end
 end
 section
 open scoped Classical InnerProductSpace
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura.AdelicSimilitudeGroup
 open Hk HS
@@ -409,7 +406,6 @@ end
 section
 open scoped Classical
 open MulAction
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura.AdelicSimilitudeGroup
 open WeightedOrbitSum₂ Hk
@@ -565,7 +561,6 @@ end
 section
 open scoped Classical ComplexConjugate
 open MulAction
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura.AdelicSimilitudeGroup
 open WeightedOrbitSum₂ Hk
@@ -747,7 +742,6 @@ end
 section
 open scoped Classical ComplexConjugate
 open MulAction
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura.AdelicSimilitudeGroup
 open WeightedOrbitSum₂ Hk HS

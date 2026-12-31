@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.NeronGeneralizationInProduct
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -106,10 +104,8 @@ theorem solution
 end
 end NeronGeneralizationInProduct
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 

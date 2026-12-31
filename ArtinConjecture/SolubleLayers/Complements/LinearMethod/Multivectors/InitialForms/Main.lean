@@ -3,7 +3,6 @@ import ArtinConjecture.SolubleLayers.Complements.LinearMethod.Families.ThetaExis
 import ArtinConjecture.SolubleLayers.Complements.LinearMethod.Families.RankOne
 set_option maxHeartbeats 2000000
 set_option synthInstance.maxHeartbeats 200000
-set_option synthInstance.maxHeartbeats 200000
 open Filter IsLocalRing Matrix
 noncomputable section
 namespace ArtinSoluble.L.Multivectors.SeedGaloisForm.Tr

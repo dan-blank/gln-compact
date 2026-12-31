@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.PadicGroups.LocalIdentity.SplitMean
 import ArtinConjecture.GaloisFields.LFunctions.RankinSelbergSmoothing.TestFunctionAverage
 import ArtinConjecture.GaloisFields.LFunctions.SplitMean.IteratedAverages
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 800000
 open NumberField IsDedekindDomain MeasureTheory Matrix Filter
 open scoped Classical ComplexConjugate Topology

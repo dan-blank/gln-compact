@@ -2,7 +2,6 @@ import Functoriality.SmallRank.Statements.CuspForms.SatakeForm
 import ForMathlib.Compatibility.MemLp
 section
 open NumberField IsDedekindDomain
-set_option linter.unusedVariables false
 noncomputable section
 namespace RamanujanSelberg
 namespace RamificationInertiaTransport
@@ -112,7 +111,6 @@ end
 section
 open NumberField IsDedekindDomain
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace RamanujanSelberg
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk
@@ -189,7 +187,6 @@ end
 section
 open NumberField IsDedekindDomain
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace RamanujanSelberg
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk

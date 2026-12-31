@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFields.EveryField.Operators.Cube
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open Matrix
 namespace ArtinAllFieldsProofs.BoxDecompositionLift

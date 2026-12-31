@@ -10,7 +10,6 @@ import AnabelianGeometry.ProPReciprocityLaw.ReciprocityAtEveryPrime.ReductionToP
 import AnabelianGeometry.ProPReciprocityLaw.ReciprocityAtEveryPrime.Weights.WeightsAndLocalLaw
 import AnabelianGeometry.ProPReciprocityLaw.ReciprocityAtEveryPrime.Weights.WeilLayersArePureAndHodgeTate
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP
 

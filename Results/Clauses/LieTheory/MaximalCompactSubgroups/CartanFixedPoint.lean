@@ -1,7 +1,6 @@
 import Results.Clauses.LieTheory.MaximalCompactSubgroups.Defs
 import Results.Clauses.LieTheory.MaximalCompactSubgroups.CartanHilbertSchmidtNorm
 
-set_option autoImplicit false
 
 open Matrix
 open scoped ComplexOrder

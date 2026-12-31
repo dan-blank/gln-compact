@@ -13,7 +13,6 @@ import Results.Clauses.IntegralRepresentations.Towers
 import Results.Clauses.IntegralRepresentations.EulerProducts
 import Results.Clauses.IntegralRepresentations.PadicModel
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.IntegralRep

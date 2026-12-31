@@ -5,8 +5,6 @@ import Functoriality.SmallRank.LFunctions.ZetaIntegralNonvanishing.PeterWeylAver
 import Functoriality.SmallRank.AutomorphicForms.UnitaryPoincareSeries.FamilyDefs
 open Matrix MeasureTheory Filter Topology Set
 open scoped Matrix.Norms.Operator ContDiff Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace FontaineMazurTheory.Z.La
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr ArchimedeanWhittakerTheory.GodementSections

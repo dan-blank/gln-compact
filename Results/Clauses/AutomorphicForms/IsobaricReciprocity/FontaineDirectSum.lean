@@ -4,7 +4,6 @@ import Reciprocity.AllWeights.PadicHodgeTheory.LocalGlobalCompatibility.Unramifi
 import Reciprocity.AllWeights.PadicHodgeTheory.WeightMonodromy.PeriodMatrixBasisChange
 import Reciprocity.FontaineMazur.Automorphy.CMFields.Geometric
 
-set_option autoImplicit false
 
 noncomputable section
 

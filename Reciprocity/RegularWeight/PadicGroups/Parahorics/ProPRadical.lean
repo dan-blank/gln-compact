@@ -7,8 +7,6 @@ open AutomorphicComparison (Rp GLv ParabolicInducedSpace Quo mem_parabolicInduce
 open AdelicSymplecticBasics (Pl Fv)
 open SymplecticTransfer hiding IndS dualP
 open SymplecticTransfer.LB LocalHarmonicAnalysis.Jac AutomorphicRepresentationsGL AutomorphicTensorProduct.ParahoricSubgroups
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting.ParahoricRadical
 variable {F : Type} [Field F] [NumberField F] {v : Pl F} {n : ℕ} {ι ι' : Type} [Fintype ι] [DecidableEq ι]
@@ -139,8 +137,6 @@ open AutomorphicComparison (Rp GLv ParabolicInducedSpace Quo mem_parabolicInduce
 open AdelicSymplecticBasics (Pl Fv)
 open SymplecticTransfer hiding IndS dualP
 open SymplecticTransfer.LB LocalHarmonicAnalysis.Jac AutomorphicRepresentationsGL AutomorphicTensorProduct.ParahoricSubgroups
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting.ProPAdjacentMoves
 variable {F : Type} [Field F] [NumberField F] {v : Pl F} {n : ℕ} {ι ι' : Type} [Fintype ι] [DecidableEq ι]
@@ -258,8 +254,6 @@ open AutomorphicComparison (Rp GLv ParabolicInducedSpace Quo mem_parabolicInduce
 open AdelicSymplecticBasics (Pl Fv)
 open SymplecticTransfer hiding IndS dualP
 open SymplecticTransfer.LB LocalHarmonicAnalysis.Jac AutomorphicRepresentationsGL AutomorphicTensorProduct.ParahoricSubgroups
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting.ProPConjugationInjective
 variable {F : Type} [Field F] [NumberField F] {v : Pl F} {n : ℕ} {ι ι' : Type} [Fintype ι] [DecidableEq ι]
@@ -382,8 +376,6 @@ open LocalHarmonicAnalysis.LinkedSegments (Cl cl supp Cu dm cl_eq dm_class_eq_ca
 open BaseChangeAndInduction (nu ch Chr)
 open LocalCoefficients (chr)
 open AutomorphicRepresentationsGL.ZelevinskyClassification (tr sy)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace WeightedShifting.ProPMackeyFixed
@@ -453,8 +445,6 @@ open LocalHarmonicAnalysis.LinkedSegments (Cl cl supp Cu dm cl_eq dm_class_eq_ca
 open BaseChangeAndInduction (nu ch Chr)
 open LocalCoefficients (chr)
 open AutomorphicRepresentationsGL.ZelevinskyClassification (tr sy)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace WeightedShifting.ProPIwahoriFixedInjection

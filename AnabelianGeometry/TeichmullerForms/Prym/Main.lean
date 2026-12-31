@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Prym.Levels
 import AnabelianGeometry.TeichmullerForms.Prym.Compactification
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Forms.Prym
 

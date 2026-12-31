@@ -2,8 +2,6 @@ import ArtinConjecture.GaloisFields.Families.FamilyCount.UnramifiedCharacter
 import ArtinConjecture.GaloisFields.Families.FamilyCount.Polarization
 import ArtinConjecture.GaloisFields.Families.FamilyCount.CentralCharacterBound
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open NumberField
 open scoped Classical
 noncomputable section

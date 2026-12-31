@@ -30,7 +30,6 @@ structure Link (σ : BandedDegeneration K p) (l : ℝ≥0) (Φ : Fib (l • σ.X
   kept : σ.X.KeepsAt 0 u
 def negB {σ : BandedDegeneration K p} (l : ℝ≥0) (u : σ.S.src.M.F) : σ.S.src.M.F := u ⊞₂ (((p : ℝ≥0) + 1) / 2) • (l • σ.X).h 0
 
-set_option linter.unusedSectionVars false
 namespace Link
 variable {σ : BandedDegeneration K p} {l : ℝ≥0} {Φ : Fib (l • σ.X) 0} {u : σ.S.src.M.F} (h : Link σ l Φ u)
 include h

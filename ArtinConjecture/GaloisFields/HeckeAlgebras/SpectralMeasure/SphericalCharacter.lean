@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.HeckeAlgebras.SpectralMeasure.CartanIndex
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open NumberField Filter MeasureTheory Topology Polynomial
 open scoped Classical ENNReal InnerProductSpace
 noncomputable section

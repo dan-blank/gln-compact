@@ -8,7 +8,6 @@ import Functoriality.SmallRank.NumberFields.PlacesInExtensions.SplitIsomorphisms
 section
 open NumberField IsDedekindDomain Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace BaseChangeAndInduction
 open AutomorphicRepresentationsGL hiding WBC

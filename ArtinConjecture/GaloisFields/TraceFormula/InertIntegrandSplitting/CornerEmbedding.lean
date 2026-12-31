@@ -2,8 +2,6 @@ import ArtinConjecture.GaloisFields.TraceFormula.InertIntegrandSplitting.LocalCo
 import ArtinConjecture.GaloisFields.TraceFormula.HybridData.SobolevBound
 import ArtinConjecture.GaloisFields.AutomorphicForms.ThetaConvergence.ArchimedeanDecay
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open NumberField MeasureTheory IsDedekindDomain Topology Matrix
 open scoped Classical ComplexConjugate
 noncomputable section

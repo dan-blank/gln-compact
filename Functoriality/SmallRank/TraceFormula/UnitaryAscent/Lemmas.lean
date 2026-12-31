@@ -11,12 +11,9 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (V Ov cP Split LocalOddUnitary chosenPlaceAbove₂ uEig orb)
 open AutomorphicComparison (Rp GLv)
 open AutomorphicRepresentationsGL (Cusp)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.Up
 open UnitaryDescentAscent
-section abs
 open LocA in
 theorem fixedVectors_ne_bot_of_occurs {H G1 : Type} [Group H] [TopologicalSpace H] [IsTopologicalGroup H] [T2Space H]
     [Group G1] [TopologicalSpace G1] [IsTopologicalGroup G1] {j1 : G1 →* H} {p : H →* G1} (hs : Spl j1 p)
@@ -54,7 +51,6 @@ theorem fixes_iff {H : Type} [Group H] {ρ : Rp H} {J : Subgroup H} : Automorphi
     let ⟨y, a, b⟩ := (Submodule.ne_bot_iff _).1 h; ⟨y, b, mem_fx_iff₂.1 a⟩⟩
 theorem fixedVectors_ne_bot_mono {H : Type} [Group H] {ρ : Rp H} {J J' : Subgroup H} (h : J ≤ J') (f : fx ρ J' ≠ ⊥) : fx ρ J ≠ ⊥ :=
   let ⟨y, a, b⟩ := fixes_iff.2 f; fixes_iff.1 ⟨y, a, fun k hk => b k (h hk)⟩
-end abs
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {n : ℕ}
   {𝔅 : Type} [Ring 𝔅] [Algebra E 𝔅] [StarRing 𝔅] [StarModule E 𝔅] [FiniteDimensional E 𝔅] {Z : Fr E n 𝔅}
 section uniq
@@ -122,8 +118,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (V Ov cP Split LocalOddUnitary chosenPlaceAbove₂ uEig orb)
 open AutomorphicComparison (Rp GLv)
 open AutomorphicRepresentationsGL (Cusp)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.Up
 open UnitaryDescentAscent
@@ -213,8 +207,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (V Ov cP Split LocalOddUnitary chosenPlaceAbove₂ uEig orb)
 open AutomorphicComparison (Rp GLv)
 open AutomorphicRepresentationsGL (Cusp)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.Up
 open UnitaryDescentAscent
@@ -339,8 +331,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (V Ov cP Split LocalOddUnitary chosenPlaceAbove₂ uEig orb)
 open AutomorphicComparison (Rp GLv)
 open AutomorphicRepresentationsGL (Cusp)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.Up
 open UnitaryDescentAscent

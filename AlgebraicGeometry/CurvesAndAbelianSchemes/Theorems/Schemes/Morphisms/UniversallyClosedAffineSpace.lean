@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_exists_mem_preimage_le_of_directed_subalgebra
 
-set_option autoImplicit false
 
 universe u v
 
@@ -193,10 +191,8 @@ theorem solution
     exact hsU hp₀
 end S_AlgebraicGeometry_Scheme_exists_mem_preimage_le_of_directed_subalgebra
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u v
 
@@ -216,10 +212,8 @@ theorem AlgebraicGeometry.Scheme.exists_mem_preimage_le_of_directed_subalgebra
     ∃ (i : ι) (W : (pullback f (Spec.map (CommRingCat.ofHom (algebraMap R ↥(S i))))).Opens),
       w ∈ (q i) ⁻¹ᵁ W ∧ (q i) ⁻¹ᵁ W ≤ U := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_Scheme_exists_mem_preimage_le_of_directed_subalgebra.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_isClosedMap_pullback_snd_of_directed_subalgebra
 
-set_option autoImplicit false
 
 universe u v
 
@@ -354,10 +348,8 @@ theorem solution
   exact ⟨z, hzx, hzt⟩
 end S_AlgebraicGeometry_isClosedMap_pullback_snd_of_directed_subalgebra
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u v
 
@@ -375,10 +367,8 @@ theorem AlgebraicGeometry.isClosedMap_pullback_snd_of_directed_subalgebra
     (H : ∀ i, IsClosedMap (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap R ↥(S i))))).base) :
     IsClosedMap (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap R A)))).base := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_isClosedMap_pullback_snd_of_directed_subalgebra.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_universallyClosed_of_forall_finite_isClosedMap_pullback_snd_mvPolynomial
 
-set_option autoImplicit false
 
 universe u
 
@@ -524,10 +514,8 @@ theorem solution
   exact isClosedMap_comp _ _ (isClosedMap_of_isIso _) (isClosedMap_pullback_snd f H T t)
 end S_AlgebraicGeometry_universallyClosed_of_forall_finite_isClosedMap_pullback_snd_mvPolynomial
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

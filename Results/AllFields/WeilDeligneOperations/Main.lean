@@ -1,6 +1,5 @@
 import Results.AllFields.WeilDeligneOperations.AlgebraicRepresentations
 
-set_option autoImplicit false
 
 namespace MainClauses.ArithmeticGeometry.Rest.WeilDeligneOperations₂
 

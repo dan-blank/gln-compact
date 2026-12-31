@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.AdelicLevels.HighestWeightCharacter.Defs
 import ArtinConjecture.AllFieldsProofs.AdelicLevels.CharacterCongruence.FermatLittleTheorem
 import ArtinConjecture.AllFieldsProofs.AdelicLevels.CharacterCongruence.UnitNorm
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.CharCongruenceEmbeddings
 open NumberField IsDedekindDomain

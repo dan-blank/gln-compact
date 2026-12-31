@@ -3,8 +3,6 @@ import Functoriality.SmallRank.LFunctions.Asai.Statement
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ENNReal ComplexOrder
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.A
 open AutomorphicRepresentationsGL RankinSelbergTheory CMBaseChange
@@ -88,8 +86,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.BumpFriedbergIntegral.BumpFriedbergEmbeddingBound
 open SymplecticTransfer AdelicSymplecticBasics AutomorphicRepresentationsGL LocalHarmonicAnalysis LocalHarmonicAnalysis.MirabolicRankinSelberg WeilRepresentationPresentation SymplecticTransfer.LB Jac CMBaseChange.AsaiIntegralAuxiliary
@@ -190,8 +186,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.BumpFriedbergIntegral.BumpFriedbergEmbeddingBound
 open SymplecticTransfer AdelicSymplecticBasics AutomorphicRepresentationsGL LocalHarmonicAnalysis LocalHarmonicAnalysis.MirabolicRankinSelberg WeilRepresentationPresentation SymplecticTransfer.LB Jac CMBaseChange.AsaiIntegralAuxiliary
@@ -320,8 +314,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology MeasureTheory
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option synthInstance.maxHeartbeats 400000
 noncomputable section
 namespace CyclicBaseChange.BumpFriedbergIntegral.BumpFriedbergEmbeddingBound
@@ -418,8 +410,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology MeasureTheory
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.BumpFriedbergIntegral
 open SymplecticTransfer AdelicSymplecticBasics AutomorphicRepresentationsGL LocalHarmonicAnalysis LocalHarmonicAnalysis.MirabolicRankinSelberg WeilRepresentationPresentation SymplecticTransfer.LB Jac CMBaseChange.AsaiIntegralAuxiliary BumpFriedbergEmbeddingBound

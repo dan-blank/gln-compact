@@ -13,7 +13,6 @@ import Reciprocity.RegularWeight.ModuliSpaces.HeckeMaps.Specialisation
 import Functoriality.SmallRank.ModuliSpaces.UnitaryShimuraHecke.HeckeMaps
 import Reciprocity.RegularWeight.ModuliSpaces.AutomorphyFactor.CocycleData
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 set_option backward.isDefEq.respectTransparency.types false
@@ -121,7 +120,6 @@ theorem IwahoriModel.unIff' (un0 : _root_.UnitaryShimuraModels.DifferentialInduc
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open NumberField Matrix CategoryTheory AlgebraicGeometry Complex
@@ -250,7 +248,6 @@ end IwahoriModel.UnitaryUniformisation
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open NumberField Matrix CategoryTheory AlgebraicGeometry Complex
@@ -310,7 +307,6 @@ end IwahoriModel.UnitaryUniformisation
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 noncomputable section

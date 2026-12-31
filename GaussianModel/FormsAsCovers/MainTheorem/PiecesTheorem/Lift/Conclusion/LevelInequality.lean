@@ -4,7 +4,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.Matrices.Polynomial
 import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.TestFunctionals.Cells.ConeTwist
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 

@@ -5,7 +5,6 @@ import Motives.AbelianVarieties.Shtukas.Shtuka.GaloisLevels
 import Motives.AbelianVarieties.Shtukas.Basic.AlmostAllPlaces
 
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ShtukaTheory.Speed
 open Filter Module TensorProduct Fibre Shtuka
 

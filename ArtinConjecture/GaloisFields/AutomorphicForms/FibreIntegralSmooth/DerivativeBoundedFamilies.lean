@@ -3,7 +3,6 @@ set_option autoImplicit false
 open NumberField Matrix MeasureTheory Complex Filter
 open scoped Classical ContDiff ComplexOrder Topology
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinGaloisProofs.FiberIntegralSmoothness
 
 section bd

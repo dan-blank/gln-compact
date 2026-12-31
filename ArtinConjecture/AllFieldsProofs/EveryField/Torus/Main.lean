@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.EveryField.Torus.Existence
 import ArtinConjecture.AllFieldsProofs.EveryField.Torus.CompanionMonomials
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 set_option synthInstance.maxHeartbeats 200000
 set_option maxHeartbeats 800000

@@ -3,8 +3,6 @@ import Functoriality.SmallRank.RealGroups.LanglandsClassification.MeasureLemmas
 section
 open MeasureTheory Filter Topology Set Function
 open GT
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace GT.FlowIntegrationByParts
 section flow
@@ -103,8 +101,6 @@ end
 section
 open MeasureTheory Filter Topology Set Function ComplexConjugate
 open GT AutomorphicRepresentationsGL
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace GT.FlowIntegrationByParts
 theorem cs_sum {Z ι : Type} [TopologicalSpace Z] [T2Space Z] [Fintype ι] {f : ι → Z → ℂ} (h : ∀ i, HasCompactSupport (f i)) :
@@ -189,8 +185,6 @@ end
 section
 open MeasureTheory Filter Topology Set Function ComplexConjugate
 open GT AutomorphicRepresentationsGL
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace GT
 open scoped LocalHarmonicAnalysis.Lr in

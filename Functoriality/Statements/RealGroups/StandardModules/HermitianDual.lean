@@ -4,9 +4,6 @@ import Functoriality.Statements.RealGroups.PrincipalSeries.UnitaryIrreducible
 import Functoriality.Statements.RealGroups.StandardModules.BlockSwaps
 open Matrix
 open scoped ComplexConjugate
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace InducedModule.SimpleHermitianDual
 open SymplecticTransfer (rt)

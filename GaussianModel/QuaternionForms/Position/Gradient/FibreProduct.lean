@@ -4,7 +4,6 @@ noncomputable section
 namespace QuaternionForms.Position
 open Set Function Filter Topology MeasureTheory Walls
 open scoped ENNReal ContDiff Quaternion
-set_option linter.unusedSectionVars false
 
 structure Null {X : Type} [MeasurableSpace X] (μ : Measure X) (f : X → ℍ) : Prop where
   integrable : Integrable f μ

@@ -2,8 +2,6 @@ import Functoriality.SmallRank.RealGroups.TwistedConstantTerm.CompactConjugation
 section
 open Matrix
 open scoped Kronecker Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace ArchimedeanBlockDecomposition
@@ -152,8 +150,6 @@ end
 section
 open Matrix
 open scoped Kronecker Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace ArchimedeanBlockDecomposition

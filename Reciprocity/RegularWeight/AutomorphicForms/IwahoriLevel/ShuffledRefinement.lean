@@ -3,7 +3,6 @@ import Mathlib.LinearAlgebra.Vandermonde
 import Mathlib.RingTheory.Ideal.Quotient.Operations
 import Functoriality.SmallRank.Statements.SymplecticTransfer.Defs
 import Mathlib.Topology.Algebra.OpenSubgroup
-section
 noncomputable section
 namespace WeightedShifting
 namespace ShuffledRefinement
@@ -141,8 +140,6 @@ end shuffle
 end ShuffledRefinement
 end WeightedShifting
 end
-end
-section
 noncomputable section
 namespace WeightedShifting
 namespace RefinementOmegaProduct
@@ -172,8 +169,6 @@ theorem prod_shuffledRefinement_pow {a b : â„•} (c : Finset (Fin (a + b))) (hc :
 end RefinementOmegaProduct
 end WeightedShifting
 end
-end
-section
 noncomputable section
 namespace WeightedShifting
 namespace PolynomialVanishingIntegers
@@ -261,7 +256,6 @@ theorem pow_le_of_forall_pow_mem {T : Type*} [CommRing T] (I A : Ideal T) (M : â
 
 end PolynomialVanishingIntegers
 end WeightedShifting
-end
 end
 section
 open SymplecticTransfer

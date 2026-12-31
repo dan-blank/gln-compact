@@ -1,6 +1,5 @@
 import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryRing.IdentityTheorem
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open Filter Topology IsLocalRing
 namespace ArtinAllFieldsProofs.EmbeddingSeparation

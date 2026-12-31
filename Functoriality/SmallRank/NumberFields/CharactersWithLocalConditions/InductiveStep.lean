@@ -329,7 +329,6 @@ theorem lemma91 (hC : Chebotarev) (hA : ExtensionWithPrescribedCompletions) (hPT
 
 end CharactersWithLocalConditions
 end
-section
 
 namespace CharactersWithLocalConditions
 open Subgroup
@@ -504,8 +503,6 @@ theorem step1 : DistinctEigenvaluesPermutedCyclically := by
   rintro _ ⟨i, rfl⟩; exact hu i
 
 end CharactersWithLocalConditions
-end
-section
 
 namespace CharactersWithLocalConditions
 open Module
@@ -680,8 +677,6 @@ theorem clifford : Clifford := by
     exact Or.inl fun d hd => ⟨χ ⟨d, hd⟩, fun v => (this.ge Submodule.mem_top : v ∈ eig Δ χ) ⟨d, hd⟩⟩
 
 end CharactersWithLocalConditions
-end
-section
 
 namespace CharactersWithLocalConditions
 
@@ -831,4 +826,3 @@ theorem step7n : ProjectiveGroupOrderFieldBound := by
   nlinarith
 
 end CharactersWithLocalConditions
-end

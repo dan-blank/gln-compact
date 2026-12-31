@@ -2,8 +2,6 @@ import Mathlib
 section
 open Matrix Complex
 open scoped ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace BottomRowHeight
@@ -68,8 +66,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace BottomRowHeight
@@ -156,8 +152,6 @@ end
 end
 section
 open Topology Set
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace InvariantBumpFunction
@@ -334,8 +328,6 @@ end
 section
 open Topology Set
 open scoped ContDiff
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace BottomRowHeight
@@ -419,8 +411,6 @@ end
 section
 open Topology Set
 open scoped ContDiff
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace BottomRowHeight
@@ -507,8 +497,6 @@ end
 section
 open Topology Set
 open scoped ContDiff Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace BottomRowHeight

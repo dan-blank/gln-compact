@@ -638,7 +638,6 @@ section
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UniformisedCompactification
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]
 namespace PeterssonUnipotentMonotonicity
@@ -815,7 +814,6 @@ section
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UniformisedCompactification
 namespace PeterssonGrowthMinkowski
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]
@@ -974,7 +972,6 @@ section
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UniformisedCompactification
 namespace PeterssonNormComparison
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]
@@ -1079,7 +1076,6 @@ section
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UniformisedCompactification
 namespace PeterssonNormComparison
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]
@@ -1201,12 +1197,9 @@ end MonodromySquareZero
 open MonodromySquareZero
 end UniformisedCompactification
 end
-section
 namespace UniformisedCompactification
 theorem eisensteinSeriesBoundaryValues_holds : EisensteinSeriesBoundaryValues := eisensteinSeriesBoundaryValues_of_forall (fun _ _ _ _ => MonodromySquareZero.eisenstein_moderateGrowth_of_growth eisensteinHermitianForm_growth_holds) (fun _ _ _ _ => MonodromySquareZero.bvF klingen_boundaryValue_holomorphic)
 end UniformisedCompactification
-end
-section
 namespace UniformisedCompactification
 theorem monAll (F : Type) [Field F] [NumberField F] [NumberField.IsCMField F] : DiscMonodromyDichotomy₂ F :=
   MonodromySquareZero.discMonodromy_of_schwarz_disc_sign (schwarzOffDiagonal_holds₂ F) (majorant_disc_sharp_bound F) (monodromySignSemidefinite_holds F)
@@ -1214,9 +1207,6 @@ theorem cuspFormArcDecay_holds : CuspFormArcDecay := cuspFormArcDecay_of_forall 
   arc_estimate_of_decay_monodromy_eisenstein F (uniformArcDecay_of_bound_growth (majorant_polynomial_along_disc F) (monAll F) witt_isotropic_subspace_eq_cusp (htInfA F) hS (exists_stripBound_of_monodromy (monAll F)) (growth_of_monodromy (monAll F))) (monAll F)
     (stdShortA F) (MonodromySquareZero.bvF klingen_boundaryValue_holomorphic) (MonodromySquareZero.eisenstein_moderateGrowth_of_growth eisensteinHermitianForm_growth_holds) hS
 end UniformisedCompactification
-end
-section
 namespace UniformisedCompactification
 theorem existsAdaptedSeries_holds : ExistsAdaptedSeries := existsAdaptedSeries_of_forall fun F _ _ _ => MonodromySquareZero.nzF (EisensteinNonvanishing.klingenDominantTerm_holds F)
 end UniformisedCompactification
-end

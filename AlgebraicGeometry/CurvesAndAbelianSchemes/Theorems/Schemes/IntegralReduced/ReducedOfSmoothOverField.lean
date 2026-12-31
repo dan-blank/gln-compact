@@ -7,10 +7,8 @@ import Mathlib.RingTheory.Etale.Basic
 import Mathlib.RingTheory.Smooth.Flat
 import Mathlib.RingTheory.Flat.Basic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_isReduced_of_smooth_over_field
 
-set_option autoImplicit false
 
 universe u
 
@@ -80,7 +78,6 @@ end SchemeLevel
 
 end S_AlgebraicGeometry_isReduced_of_smooth_over_field
 end FermatProofs
-end
 section
 
 universe u

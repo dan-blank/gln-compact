@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.RankInduction.ObstructionVanishing.ObstructionRepresentation
 import ArtinConjecture.AllFields.GaloisPoints.GeneratorsRelations.FirstOrderGroup
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.LiftOfKilledObstruction
 open ArtinAllFields ArtinAllFields.Gal ArtinAllFields.Gal.Det ArtinAllFields.Gal.Pres TensorProduct

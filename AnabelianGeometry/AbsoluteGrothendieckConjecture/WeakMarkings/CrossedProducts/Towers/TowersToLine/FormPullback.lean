@@ -1,7 +1,6 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Notation
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.GaussFields.GaussPointClasses
 
-section
 namespace AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.KY
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers Filter Topology
 noncomputable section
@@ -123,9 +122,7 @@ theorem exists_limit_element_fixing_place (T : Pre0 A) {V : Subgroup X.F} (hV : 
 
 end
 end AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.KY
-end
 
-section
 namespace AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.KY
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers Filter Topology
 noncomputable section
@@ -186,9 +183,7 @@ theorem weight_one_descends_to_capping {X Y : Ctx p} {A : Arith X} {A' : Arith Y
 
 end
 end AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.KY
-end
 
-section
 namespace AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.KY
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers Filter Topology
 noncomputable section
@@ -289,9 +284,7 @@ end
 
 end
 end AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.KY
-end
 
-section
 namespace AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.KY
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers Filter Topology
 noncomputable section
@@ -317,9 +310,7 @@ theorem point_differentials_scale (hg : CrossedProductTowers.GaloisTheoryStateme
 
 end
 end AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.KY
-end
 
-section
 namespace AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.KY
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers Filter Topology
 noncomputable section
@@ -372,9 +363,7 @@ theorem multiplicity_eq_zero_of_gaussField (h : In p) {Y : Ctx p} {M : Mod Y} (z
 
 end
 end AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.KY
-end
 
-section
 namespace AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.KY
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers Filter Topology
 noncomputable section
@@ -404,4 +393,3 @@ theorem form_eta_mul_theta_eq_pullback_derivation (h : In p) (hsp : AlgebraicFor
 
 end
 end AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.KY
-end

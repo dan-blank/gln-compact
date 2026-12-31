@@ -1,10 +1,8 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.LocallyFreeOfRank
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.TildePullback
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_isLocallyFreeOfRank_tilde
 
-set_option autoImplicit false
 
 universe u
 
@@ -117,11 +115,9 @@ theorem _root_.FermatProofs.S_AlgebraicGeometry_Scheme_Modules_isLocallyFreeOfRa
 end AlgebraicGeometry
 end S_AlgebraicGeometry_Scheme_Modules_isLocallyFreeOfRank_tilde
 end FermatProofs
-end
 section
 attribute [-simp] AlgebraicGeometry.tilde.functorCompPullbackSpecIso_app
 
-set_option autoImplicit false
 
 universe u
 

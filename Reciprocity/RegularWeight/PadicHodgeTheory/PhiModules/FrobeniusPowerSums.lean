@@ -3,7 +3,6 @@ section
 
 open scoped BigOperators
 
-set_option linter.unusedSectionVars false
 
 namespace PhiModuleTheory.C
 namespace FrobeniusPowerTerms
@@ -161,7 +160,6 @@ section
 
 open scoped BigOperators
 
-set_option linter.unusedSectionVars false
 
 namespace PhiModuleTheory.C
 namespace EigenvectorSmallness
@@ -336,7 +334,6 @@ section
 
 open scoped BigOperators
 
-set_option linter.unusedSectionVars false
 
 namespace PhiModuleTheory.C
 namespace EigenvectorDigitSumProduct
@@ -513,7 +510,6 @@ section
 
 open scoped BigOperators
 
-set_option linter.unusedSectionVars false
 
 namespace PhiModuleTheory.C
 namespace CongruenceWindowDecomposition
@@ -689,7 +685,6 @@ section
 
 open scoped BigOperators
 
-set_option linter.unusedSectionVars false
 
 namespace PhiModuleTheory.C
 namespace AnnulusNormalForm

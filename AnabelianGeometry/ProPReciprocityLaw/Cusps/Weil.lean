@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Cusps.Rigid
 import AnabelianGeometry.ProPReciprocityLaw.Cusps.Weil.Cover
 import AnabelianGeometry.TeichmullerForms.LGroup.Curves.Embeddings
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Cusps

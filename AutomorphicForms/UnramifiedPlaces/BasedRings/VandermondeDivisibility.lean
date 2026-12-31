@@ -7,7 +7,6 @@ import AutomorphicForms.UnramifiedPlaces.BasedRings.LocalStep.Main
 import AutomorphicForms.UnramifiedPlaces.BasedRings.Main
 import AutomorphicForms.UnramifiedPlaces.BasedRings.Walls.Main
 
-set_option autoImplicit false
 open Filter Topology MonoidAlgebra
 open scoped Classical
 noncomputable section

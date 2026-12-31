@@ -1,6 +1,5 @@
 import Mathlib
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.Gal.Mx
 open Matrix Module
 variable {k V W n : Type} [Field k] [AddCommGroup V] [Module k V] [AddCommGroup W] [Module k W] [Fintype n] [DecidableEq n]

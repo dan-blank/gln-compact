@@ -2,7 +2,6 @@ import Mathlib
 import AnabelianGeometry.Foundations.ClassFieldTheory.PrimeExponent.RealCyclicChains
 import AnabelianGeometry.Foundations.NumberFields.UnramifiedCharacters.PrimesAndOrbits
 
-set_option linter.unusedVariables false
 
 noncomputable section
 

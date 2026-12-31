@@ -7,7 +7,6 @@ import Reciprocity.RegularWeight.Statements.WeightChange.AutomorphicDatumExisten
 import Reciprocity.RegularWeight.Families.ChangeOfWeight.PowerSeriesQuotients
 import Reciprocity.RegularWeight.HeckeAlgebras.TaylorWilesLevel.PatchedHeckeAlgebra
 import Functoriality.SmallRank.Adeles.AdelicGroups.Topology
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -32,7 +31,6 @@ theorem act_ind {R H σ : Type} {ι : Type*} [CommRing R] [CommRing H] (φ : MvP
 
 end ActionThroughSubring
 end ChangeOfWeight
-end
 end
 section
 
@@ -427,8 +425,6 @@ open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing P
 open ArithmeticGroupCohomology (GLa GLq rationalToAdelicGL₅)
 open IwahoriModel (Rank)
 open ReciprocityAssembly.A (hyperspecialSubgroup hyperspecialAtResidueCharLevel)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace ChangeOfWeight

@@ -113,7 +113,6 @@ private theorem isP_prof_of_sq_eq {γ δ : BoundedBorelProfile} (hδ : (B.prof �
   ring
 theorem isP_prof_ceil (γ : BoundedBorelProfile) : IsUnstablePart (B.prof γ) (B.prof γ.ceil) :=
   B.isP_prof_of_sq_eq hM (B.unstable_ceil hM γ) fun _ hμ => by rw [γ.coe_ceil hμ]
-set_option linter.unusedSectionVars false in
 theorem norm_lev_defect_sq (γ : BoundedBorelProfile) (i) : nrm (B.lev γ.omP γ.omM i) ^ 2 = γ.profileDefectIntegral B.m / 2 := by
   rw [nrm_lev_sq, BoundedBorelProfile.profileDefectIntegral, ← integral_div]
   exact B.integral_congr_on fun μ hμ => by rw [← γ.defectNeg_sub_defectPos hμ]; ring

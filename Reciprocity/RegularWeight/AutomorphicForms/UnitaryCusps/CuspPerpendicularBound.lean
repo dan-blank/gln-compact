@@ -4,10 +4,8 @@ import Reciprocity.RegularWeight.AutomorphicForms.UnitaryCusps.StabilityTheorem
 import Reciprocity.RegularWeight.Lattices.GeometryOfNumbers.LocalisedLattice
 import Reciprocity.RegularWeight.Analysis.HermitianMatrices.ConvexitySublevelSets
 section
-set_option linter.unusedSectionVars false
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace UnitaryCusps
 variable [IwahoriModel.Rank]
@@ -105,11 +103,8 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace UnitaryCusps
 variable [IwahoriModel.Rank]
@@ -152,11 +147,8 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace UnitaryCusps
 variable [IwahoriModel.Rank]
@@ -241,11 +233,8 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace UnitaryCusps
 variable [IwahoriModel.Rank]
@@ -475,11 +464,8 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace UnitaryCusps
 variable [IwahoriModel.Rank]
@@ -692,11 +678,8 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace UnitaryCusps
 variable [IwahoriModel.Rank]
@@ -887,11 +870,8 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace UnitaryCusps
 variable [IwahoriModel.Rank]
@@ -1128,11 +1108,8 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace UnitaryCusps
 variable [IwahoriModel.Rank]
@@ -1246,11 +1223,8 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace UnitaryCusps
 variable [IwahoriModel.Rank]

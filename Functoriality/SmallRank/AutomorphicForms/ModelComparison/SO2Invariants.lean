@@ -1,9 +1,5 @@
 import Functoriality.SmallRank.AutomorphicForms.LocalComponents.AdelicTopology
-set_option linter.unusedVariables false
-set_option linter.deprecated false
-set_option linter.unusedSimpArgs false
 open Matrix Filter Topology MeasureTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicRepresentationsGL.CM
 structure Sys (P : Submodule ℂ (G2R → ℂ)) (Φ : (G2R → ℂ) →ₗ[ℂ] (G2R → ℂ)) : Prop where

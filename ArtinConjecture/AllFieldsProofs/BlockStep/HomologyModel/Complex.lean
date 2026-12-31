@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.BlockStep.HomologyModel.Rank
 import ArtinConjecture.AllFieldsProofs.BlockStep.HomologyModel.CoordinateBlocks
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.StageRingChange
 open CategoryTheory

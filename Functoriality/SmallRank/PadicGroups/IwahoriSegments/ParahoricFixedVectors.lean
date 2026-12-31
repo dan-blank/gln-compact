@@ -12,8 +12,6 @@ open LocalHarmonicAnalysis.LinkedSegments (Cl cl supp Cu dm cl_eq dm_class_eq_ca
 open BaseChangeAndInduction (nu ch Chr)
 open LocalCoefficients (chr)
 open AutomorphicRepresentationsGL.ZelevinskyClassification (tr sy)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AutomorphicTensorProduct.ParahoricSubgroups

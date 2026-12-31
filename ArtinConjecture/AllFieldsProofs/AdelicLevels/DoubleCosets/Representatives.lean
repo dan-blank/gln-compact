@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.AutomorphicForms.UnitaryGroupCount.Main
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 namespace ArtinAllFieldsProofs.DoubleCosetRepresentatives₆
 
 theorem reps_exist {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] (K : Subgroup G)

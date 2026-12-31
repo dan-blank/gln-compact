@@ -7,7 +7,6 @@ set_option maxHeartbeats 2000000
 set_option synthInstance.maxHeartbeats 200000
 namespace ArtinSoluble.L
 open Main
-set_option synthInstance.maxHeartbeats 200000
 variable {B : ArtinGalois.Fam.Base} {Δ : Main.Data B} {c : ArtinGalois.Fam.Coef B} {G : Ground Δ c} {Bl : Base B.p}
 
 theorem Given.crystalline_of (h : Given Δ c Bl) (h2 : PartB2 Δ) (hc : Δ.Large c) (st : Crys.Statement B.p)

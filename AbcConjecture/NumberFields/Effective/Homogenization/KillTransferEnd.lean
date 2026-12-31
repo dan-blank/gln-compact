@@ -6,7 +6,6 @@ open AbcFoundations AbcFoundations.WittJets.WittPolynomials MvPolynomial
 
 variable {p : ℕ} [Fact p.Prime]
 
-section general
 
 theorem ev_congr_of_truncate {ι K S : Type} [CommRing K] [CommRing S] [Algebra K S] {n : ℕ}
     {z w : Pt p ι S} (h : ∀ l, WittVector.truncate n (z l) = WittVector.truncate n (w l))
@@ -26,7 +25,6 @@ theorem ev_ev {ι ι' K : Type} [CommRing K] {dep : ι → ℕ} {dep' : ι' → 
   simp only [ev, Pt.map, WittVector.map_coeff]
   rfl
 
-end general
 
 section scale
 variable {ι φ : Type} {s : ℕ} {K : Type} [Field K]

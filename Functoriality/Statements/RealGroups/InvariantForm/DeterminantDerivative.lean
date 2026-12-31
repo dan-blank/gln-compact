@@ -12,7 +12,6 @@ import Functoriality.Statements.AutomorphicRepresentations.KFiniteVectors
 section
 open NumberField Matrix Finset
 open scoped Classical ComplexConjugate Matrix.Norms.Operator
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace InducedModule.TensorHermitianForm
@@ -99,7 +98,6 @@ end
 section
 open NumberField Matrix MeasureTheory
 open scoped Classical ComplexConjugate
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace InducedModule.TensorHermitianForm
@@ -170,7 +168,6 @@ end
 section
 open NumberField Matrix MeasureTheory
 open scoped Classical ComplexConjugate
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace InducedModule.TensorHermitianForm
@@ -266,7 +263,6 @@ end
 section
 open Matrix
 open scoped Classical ComplexConjugate
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule.TensorHermitianForm
 open AutomorphicRepresentation (prods)
@@ -393,7 +389,6 @@ end
 section
 open NumberField Matrix
 open scoped Classical ComplexConjugate
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule
 open SymplecticTransfer (rt)

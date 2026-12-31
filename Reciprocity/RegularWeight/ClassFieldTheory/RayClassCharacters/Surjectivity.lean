@@ -4,8 +4,6 @@ import Reciprocity.RegularWeight.ClassFieldTheory.RayClassCharacters.LocalCompon
 import Reciprocity.RegularWeight.ClassFieldTheory.RayClassCharacters.ProductFormula
 import Reciprocity.RegularWeight.AutomorphicForms.BoundaryFaces.InductionCases
 import Reciprocity.RegularWeight.ClassFieldTheory.RayClassCharacters.IdeleCharacterExtension
-section
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace ThetaSurjectivity
@@ -55,7 +53,6 @@ theorem surj (L : Fld) [NumberField L] [IsCMField L] {l : ℕ} [Fact l.Prime] (M
 end ThetaSurjectivity
 end WeightedShifting
 end
-end
 section
 open NumberField IsDedekindDomain
 open AdelicSymplecticBasics (Pl Fv)
@@ -63,8 +60,6 @@ open ArithmeticGroupCohomology (GLa GLq rationalToAdelicGL₅ localToAdelicGL lo
 open CharactersWithLocalConditions
 open AutomorphyLiftingStatement hiding Pl
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace RayClassTwistCongruence
@@ -132,9 +127,6 @@ end RayClassTwistCongruence
 end WeightedShifting
 end
 end
-section
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace ThetaFrobeniusValue
@@ -222,5 +214,4 @@ theorem thetaH_of (hE : RayClassExistenceStatements.ExtEx) : WeightedShifting.Th
   thetaH_of' hE (RayClassProductFormula.rcProd_of KernelNeighbourhood.kerNbhd) HenselUnits.henselU
 theorem thetaH_holds : WeightedShifting.ThetaH := thetaH_of extEx_holds
 end WeightedShifting
-end
 end

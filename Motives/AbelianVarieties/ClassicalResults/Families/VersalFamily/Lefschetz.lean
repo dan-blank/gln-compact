@@ -2,7 +2,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.Proje
 import Motives.AbelianVarieties.ClassicalResults.Families.VersalFamily.LefschetzTangent
 import Motives.AbelianVarieties.ClassicalResults.Families.VersalFamily.LefschetzPoints
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits MonoidalCategory AlgebraicGeometry NeronModelInfra
   GoodReductionJacobian AlgebraicGeometry.Polarisation

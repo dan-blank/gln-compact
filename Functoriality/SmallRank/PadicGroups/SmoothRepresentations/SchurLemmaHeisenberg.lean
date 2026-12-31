@@ -5,7 +5,6 @@ import Functoriality.SmallRank.AutomorphicForms.WeilRepresentation.FinitePlace
 import Functoriality.SmallRank.AutomorphicForms.WeilRepresentation.HeisenbergAction
 section
 open Set Filter Topology Polynomial
-set_option linter.unusedSectionVars false
 namespace WhittakerFunctionals
 open SymplecticTransfer AdelicSymplecticBasics
 theorem schur_gen {H V : Type} [Group H] [TopologicalSpace H] [IsTopologicalGroup H]
@@ -97,7 +96,6 @@ end
 section
 open Set Filter Topology MeasureTheory MeasureTheory.Measure
 open scoped Pointwise ENNReal NNReal
-set_option linter.unusedSectionVars false
 namespace WhittakerFunctionals
 open SymplecticTransfer AdelicSymplecticBasics
 theorem inBruhat : InBruhat := by
@@ -180,7 +178,6 @@ end WhittakerFunctionals
 end
 section
 open NumberField IsDedekindDomain Matrix Set MeasureTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WhittakerFunctionals
 open SymplecticTransfer AdelicSymplecticBasics

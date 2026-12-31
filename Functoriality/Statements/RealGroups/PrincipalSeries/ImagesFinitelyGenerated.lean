@@ -7,7 +7,6 @@ import Functoriality.SmallRank.AutomorphicForms.TotallyRealFunctoriality.Isobari
 section
 open NumberField Matrix
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule.PrincipalSeriesImageFinGen
 open SymplecticTransfer (rt)
@@ -86,7 +85,6 @@ end
 section
 open NumberField Matrix
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule.PrincipalSeriesImageFinGen
 open SymplecticTransfer (rt)

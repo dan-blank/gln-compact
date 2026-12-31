@@ -6,7 +6,6 @@ namespace QuaternionForms.Walls
 open Set Filter Topology MeasureTheory
 open scoped ENNReal ContDiff Quaternion RightActions
 namespace Grad
-set_option linter.unusedSectionVars false
 
 def reL : ℍ →L[ℝ] ℝ := ⟨QuaternionAlgebra.reₗ _ _ _, Quaternion.continuous_re⟩
 

@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.BaseChange.WittDivisibility.FunctionalLift
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 namespace ArtinAllFieldsProofs.PadicFunctionalLift
 

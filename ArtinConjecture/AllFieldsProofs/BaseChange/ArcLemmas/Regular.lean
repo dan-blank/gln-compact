@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.Monodromy.InitialPointLemmas
 import ArtinConjecture.SolubleLayers.SelmerGroups.Selmer.Dimensions
 import Mathlib.Topology.Algebra.ClopenNhdofOne
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.CharacterArcRegularity
 open ArtinAllFields ArtinAllFields.BaseChange₃ ArtinSoluble Iwasawa ArtinAllFields.Fld

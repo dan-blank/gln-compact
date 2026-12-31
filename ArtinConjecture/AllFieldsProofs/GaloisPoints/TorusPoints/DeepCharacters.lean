@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.GaloisPoints.Cone
 import ArtinConjecture.AllFields.Monodromy.InitialPointLemmas
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.YTorus1
 open ArtinSoluble ArtinSoluble.CA IsLocalRing ArtinAllFields ArtinAllFields.Gal

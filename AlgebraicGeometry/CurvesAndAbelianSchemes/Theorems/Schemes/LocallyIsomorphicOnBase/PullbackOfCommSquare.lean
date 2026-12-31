@@ -1,8 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationRosati
-section
 namespace FermatProofs.S_AlgebraicGeometry_Polarisation_LocIsoOnBase_pullback_of_comp_eq
 
-set_option autoImplicit false
 
 open CategoryTheory AlgebraicGeometry AlgebraicGeometry.Polarisation
 
@@ -31,10 +29,8 @@ theorem solution
               ((Scheme.Modules.pullbackComp (g' ⁻¹ᵁ (φ ⁻¹ᵁ U)).ι h).app M').symm
 end S_AlgebraicGeometry_Polarisation_LocIsoOnBase_pullback_of_comp_eq
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory AlgebraicGeometry AlgebraicGeometry.Polarisation
 

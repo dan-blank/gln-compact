@@ -122,7 +122,6 @@ theorem basePointFree_of_surjective_on_homs {Q : Type} [Group Q] [TopologicalSpa
   let ⟨m, a, b⟩ := exists_weightOne_form_ne_zero_at G hJ i V
   let ⟨l, c, d⟩ := o m a.1
   ⟨l, c, d ▸ b⟩
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in

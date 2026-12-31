@@ -2,7 +2,6 @@ import Functoriality.Statements.Statements.AutomorphicRepresentations.Parameters
 import Functoriality.Statements.Statements.LanglandsQuotients.GlobalBlocks
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule
 open SymplecticTransfer (rt)

@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.BlockStep.CoefficientDefs
 
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 

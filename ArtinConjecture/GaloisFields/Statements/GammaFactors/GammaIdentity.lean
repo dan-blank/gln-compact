@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.Statements.GammaFactors.FunctionalEquationHypotheses
 import ArtinConjecture.GaloisFields.Statements.ThetaSystems.ConjugateFormPolarization
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField
 noncomputable section
 open scoped Classical

@@ -10,7 +10,6 @@ import Functoriality.SmallRank.PadicGroups.LocalLanglands.ChangeOfAdditiveCharac
 section
 open NumberField IsDedekindDomain Complex Filter
 open scoped Classical
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace CompletedLFunctionTheory.StandardCharacterFactors
@@ -91,7 +90,6 @@ end
 section
 open NumberField IsDedekindDomain Complex Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace CompletedLFunctionTheory.StandardCharacterFactors
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk Langlands

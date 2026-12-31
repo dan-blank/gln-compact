@@ -4,7 +4,6 @@ import AnabelianGeometry.ReciprocityLaw.DeRham.Multiplier
 import AnabelianGeometry.ReciprocityLaw.DeRham.Subquotients
 import AnabelianGeometry.ReciprocityLaw.Layers.Existence
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.LObjectEntireness

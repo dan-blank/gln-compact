@@ -2,7 +2,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.Diagonal.LatticeTests.ChangeOfRin
 import GaussianModel.FormsAsCovers.MainTheorem.Robustness.Hodge.SlightDivisors
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 

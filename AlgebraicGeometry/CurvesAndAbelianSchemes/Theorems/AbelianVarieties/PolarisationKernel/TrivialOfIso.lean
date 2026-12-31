@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawTranslation
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationRosati
-section
 namespace FermatProofs.S_AlgebraicGeometry_Polarisation_kernelTrivial_of_iso
 
-set_option autoImplicit false
 
 p2m_open "CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory AlgebraicGeometry NeronModelInfra GoodReductionJacobian AlgebraicGeometry.Polarisation"
 
@@ -37,10 +35,8 @@ theorem solution
   exact h R t x (locIsoOnBase_of_iso_left _ ((Scheme.Modules.pullback (sliceAt f x)).mapIso (mumfordBundleIso f L e)) hx)
 end S_AlgebraicGeometry_Polarisation_kernelTrivial_of_iso
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits MonoidalCategory AlgebraicGeometry NeronModelInfra GoodReductionJacobian AlgebraicGeometry.Polarisation
 

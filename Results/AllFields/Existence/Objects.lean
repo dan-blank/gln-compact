@@ -6,7 +6,6 @@ import Results.Clauses.GaloisRepresentations.LGroup.Main
 import Results.Clauses.PadicHodgeTheory.PeriodRingComparison.Applications
 import Results.Clauses.EtaleCohomology.SmoothProper.LFunctionMain
 
-set_option autoImplicit false
 
 open NumberField IsDedekindDomain AlgebraicGeometry CategoryTheory
 

@@ -4,10 +4,8 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import Mathlib.Analysis.MellinTransform
 import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
 import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
-section
 namespace FermatProofs.S_LanglandsTunnell_ArchBessel_mellin_besselKernel_eq_mul_Gamma_mul_Gamma
 
-set_option autoImplicit false
 
 p2m_open "MeasureTheory Set Real Complex LanglandsTunnell.ArchBessel FermatProofs.S_LanglandsTunnell_ArchBessel_mellin_besselKernel_eq_mul_Gamma_mul_Gamma.LanglandsTunnell.ArchBessel"
 
@@ -358,10 +356,8 @@ theorem solution (ν s : ℂ) (hs : |ν.re| < s.re) :
 
 end S_LanglandsTunnell_ArchBessel_mellin_besselKernel_eq_mul_Gamma_mul_Gamma
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open Complex MeasureTheory Set LanglandsTunnell.ArchBessel
 
@@ -370,10 +366,8 @@ theorem LanglandsTunnell.ArchBessel.mellin_besselKernel_eq_mul_Gamma_mul_Gamma (
       mellin (fun x : ℝ => besselKernel ν x) s =
         (2 : ℂ) ^ (s - 1) * Complex.Gamma ((s + ν) / 2) * Complex.Gamma ((s - ν) / 2) := by p2m_exact_reverting @_root_.FermatProofs.S_LanglandsTunnell_ArchBessel_mellin_besselKernel_eq_mul_Gamma_mul_Gamma.solution
 end
-section
 namespace FermatProofs.S_LanglandsTunnell_ArchBessel_exists_besselKernel_ne_zero
 
-set_option autoImplicit false
 
 open LanglandsTunnell.ArchBessel
 
@@ -407,10 +401,8 @@ theorem solution (ν : ℂ) :
     (Complex.Gamma_ne_zero_of_re_pos hre2)) hmel.symm
 end S_LanglandsTunnell_ArchBessel_exists_besselKernel_ne_zero
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 p2m_open "LanglandsTunnell.ArchBessel~mellin_besselKernel_eq_mul_Gamma_mul_Gamma"
 

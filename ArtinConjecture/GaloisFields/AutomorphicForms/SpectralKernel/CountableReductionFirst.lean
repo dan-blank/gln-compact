@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.AutomorphicForms.SpectralKernel.CountableReductionSecond
 import Functoriality.SmallRank.Adeles.AdelicGroups.IwasawaDecomposition
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField Filter Topology Complex TopologicalSpace
 open scoped Classical Pointwise
 noncomputable section

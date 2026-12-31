@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.PotentialDiagonalizability.StepDataBaseChange.ComponentMap
 import ArtinConjecture.AllFieldsProofs.PotentialDiagonalizability.StepDataExistence.ProductXi
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.EmbeddingComponentSubfield
 open PadicHodge PadicHodge.O ArtinAllFieldsProofs.PotentialDiagonalisability

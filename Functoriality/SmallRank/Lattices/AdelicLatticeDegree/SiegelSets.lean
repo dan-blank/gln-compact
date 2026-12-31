@@ -1,8 +1,6 @@
 import Functoriality.SmallRank.AutomorphicForms.FlathNumberField.AdeleRing
 open Matrix Set Filter Topology
 open scoped Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.C.Ch
 open LocalHarmonicAnalysis.FlathNumberField WhittakerFunctionals

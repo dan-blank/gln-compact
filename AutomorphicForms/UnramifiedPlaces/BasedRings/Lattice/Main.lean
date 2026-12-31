@@ -1,6 +1,5 @@
 import AutomorphicForms.UnramifiedPlaces.BasedRings.Lattice.SpanOverInvariants
 import AutomorphicForms.UnramifiedPlaces.BasedRings.Lattice.BlockMap
-set_option autoImplicit false
 open Filter Topology
 open scoped Classical
 noncomputable section

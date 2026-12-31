@@ -39,7 +39,6 @@ structure BridgeTransferCompat (t : Transfer 𝒟 𝒟') (b : Bridge 𝒟 R e) (
   fixed {v : ℚ≥0} (z' : W'.Scalar (Dir.fast.by v)) : z'.IsFixed → ∃ z : W.Scalar _, z.IsFixed ∧ Moves t z.endo z'.endo
 
 variable [NeZero d]
-set_option linter.unusedSectionVars false
 
 namespace Twin
 

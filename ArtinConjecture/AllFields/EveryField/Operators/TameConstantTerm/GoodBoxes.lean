@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EveryField.Operators.MayerVietoris.AdelicDomain
 import ArtinConjecture.AllFields.EveryField.Operators.KernelFaces.CosetCount
 import ArtinConjecture.AllFields.EveryField.Operators.TameConstantTerm.RationalPoints
 import ArtinConjecture.AllFields.Complexes.OrdinaryChains.Local.Integration
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical
 open Matrix Filter Function Topology

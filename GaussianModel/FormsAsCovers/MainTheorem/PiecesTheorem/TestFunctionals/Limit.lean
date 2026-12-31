@@ -4,7 +4,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.Robustness.Ranks.NearlyRegularQuo
 import GaussianModel.FormsAsCovers.SheafTests.Complexes.Limit.Main
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace FormsAsCovers.Summit.Generic
 open CategoryTheory Limits RamanujanBound RamanujanBound.Axes Transport Filter Topology GenericFibreTheory.Rational Tests.Limit

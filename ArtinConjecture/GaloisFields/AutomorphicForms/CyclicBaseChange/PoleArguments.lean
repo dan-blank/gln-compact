@@ -3,7 +3,6 @@ import Functoriality.SmallRank.LFunctions.RankinSelberg.Main
 import ArtinConjecture.GaloisFields.AutomorphicForms.Twists.SatakeParameters
 set_option autoImplicit false
 set_option maxHeartbeats 800000
-set_option linter.all false
 open NumberField IsDedekindDomain Filter
 open scoped Classical Topology
 noncomputable section

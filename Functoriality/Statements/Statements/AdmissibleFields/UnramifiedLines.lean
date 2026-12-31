@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.AutomorphicForms.Ramanujan.Statement
 open NumberField IsDedekindDomain Filter Matrix
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace AdmissibleField.UnramifiedLineDominance
 open AutomorphicComparison (Rp GLv ParabolicInducedSpace Quo)

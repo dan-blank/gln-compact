@@ -1,6 +1,5 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Flatness.LocalFibrewiseCriterion
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Flatness.LocalFiniteTypeApproximation
-section
 namespace FermatProofs.S_Module_Flat_of_finitePresentation_of_forall_flat_residueField_tensorProduct
 
 open TensorProduct
@@ -816,8 +815,6 @@ theorem solution
   exact flat_localization_of_model₀ (R₀ := R₀) (A₀ := A₀) (B₀ := B₀) Q (exists_place_above₆ _)
 end S_Module_Flat_of_finitePresentation_of_forall_flat_residueField_tensorProduct
 end FermatProofs
-end
-section
 
 theorem Module.Flat.of_finitePresentation_of_forall_flat_residueField_tensorProduct
     {R A B : Type*} [CommRing R] [CommRing A] [CommRing B]
@@ -827,4 +824,3 @@ theorem Module.Flat.of_finitePresentation_of_forall_flat_residueField_tensorProd
       (Algebra.TensorProduct.map (AlgHom.id p.ResidueField p.ResidueField)
         (IsScalarTower.toAlgHom R A B)).toRingHom.Flat) :
     Module.Flat A B := by p2m_exact_reverting @_root_.FermatProofs.S_Module_Flat_of_finitePresentation_of_forall_flat_residueField_tensorProduct.solution
-end

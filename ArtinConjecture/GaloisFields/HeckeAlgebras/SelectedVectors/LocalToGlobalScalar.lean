@@ -3,7 +3,6 @@ import ArtinConjecture.GaloisFields.Families.EigenspaceCount.ProductOfLocalDimen
 import ArtinConjecture.GaloisFields.Families.EigenspaceCount.LocalFactors
 import ArtinConjecture.GaloisFields.HeckeAlgebras.FlathDecomposition.LocalFixedSpaces
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 800000
 open CategoryTheory Matrix NumberField IsDedekindDomain Filter
 open scoped Classical TensorProduct

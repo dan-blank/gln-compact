@@ -4,7 +4,6 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.ProfiniteSurfaceGroup.In
 namespace AbsoluteGrothendieck.ProfiniteSurfaceGroupLocal.CompactGroupGalois
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.ProfiniteSurfaceGroupLocal
 noncomputable section
-set_option linter.style.haveILetI false
 
 theorem absoluteGalois_surjective_onto_group : Gal_Cut := by
   intro k _ _ _ M _ _ _ _ _ G _ _ _ _ _ _ G1 _ _ _ _ _ _ KK _ _ af j q hL hFx hq hqs hk

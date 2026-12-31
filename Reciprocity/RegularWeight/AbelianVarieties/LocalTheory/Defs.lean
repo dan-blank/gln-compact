@@ -5,7 +5,6 @@ import Functoriality.SmallRank.ModuliSpaces.PELModuli.Defs
 import Functoriality.SmallRank.ModuliSpaces.HeckeAction.Polarisation
 import Functoriality.SmallRank.ModuliSpaces.PELModuli.NoetherianSpectrum
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 open scoped TensorProduct
 noncomputable section
@@ -96,7 +95,6 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 open NumberField IsDedekindDomain Polynomial
 open scoped TensorProduct MonoidalCategory
@@ -292,7 +290,6 @@ end IwahoriModel.SG
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory Limits AlgebraicGeometry NumberField IsLocalRing
@@ -351,7 +348,6 @@ end IwahoriModel.IsogenyCorrespondence
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
@@ -476,7 +472,6 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 noncomputable section
 namespace IwahoriModel
@@ -524,7 +519,6 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 noncomputable section
@@ -628,7 +622,6 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 noncomputable section
@@ -836,7 +829,6 @@ end SG
 
 end
 end
-section
 noncomputable section
 namespace SG
 open _root_.UnitaryShimuraModels
@@ -847,7 +839,6 @@ theorem Act_of_quot_pol (hQ : LevelGroupActionPolarization.Quot) (hP : LevelGrou
 
 end SG
 
-end
 end
 section
 open CategoryTheory AlgebraicGeometry NumberField
@@ -904,7 +895,6 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 noncomputable section
@@ -1053,7 +1043,6 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 noncomputable section

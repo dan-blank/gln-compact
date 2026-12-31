@@ -2,7 +2,6 @@ import AnabelianGeometry.SectionConjecture.ConstantExtensions.TensorProduct
 import AnabelianGeometry.ProPReciprocityLaw.Descent.Converse.ConstantExtension
 import AnabelianGeometry.ProPReciprocityLaw.Descent.Models
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Descent.Converse

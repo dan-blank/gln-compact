@@ -5,7 +5,6 @@ public import AbcConjecture.Preliminaries.Tensor.SpectralPoints.Degeneration
 
 namespace SpectralPoints
 open Finset
-set_option linter.unusedSectionVars false
 
 variable {K V W X Y : Type} [Field K] [Fintype V] [DecidableEq V] [Inhabited V] [Fintype W]
   [DecidableEq W] [Inhabited W] [Fintype X] [Fintype Y] {φ : BundledTensor K V → ℝ}

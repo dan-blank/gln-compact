@@ -142,7 +142,6 @@ theorem fin_pow [IsLocalRing B] [IsNoetherianRing B] (J : Ideal B) (h : Finite (
 end
 end PhiModuleTheory.WeaklyRegularArtinRees
 end
-section
 
 noncomputable section
 namespace PhiModuleTheory.MonomialQuotientDescription
@@ -218,7 +217,6 @@ def presentationModList : ∀ (xs : List B) (J : Mo → Ideal B) (N : ProfiniteC
 
 end
 end PhiModuleTheory.MonomialQuotientDescription
-end
 end
 section
 
@@ -1466,7 +1464,6 @@ section
 open ChangeOfWeight IsLocalRing PhiModuleTheory.AdicSeparatedExtensionality
 open scoped Classical
 
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace PhiModuleTheory.PowerDivisibilityVanishing
@@ -1535,8 +1532,6 @@ section
 open ChangeOfWeight IsLocalRing PhiModuleTheory.AdicSeparatedExtensionality
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace PhiModuleTheory.LimitMonoidAction
 section lim
@@ -1691,8 +1686,6 @@ section
 open ChangeOfWeight IsLocalRing PhiModuleTheory.AdicSeparatedExtensionality PhiModuleTheory.LimitMonoidAction
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace PhiModuleTheory.FullMonomialModule
 
@@ -2064,7 +2057,6 @@ section
 open ChangeOfWeight Filter MvPolynomial IsLocalRing
 open scoped Classical
 
-set_option linter.unusedVariables false
 namespace Classicality
 
 theorem monoA4 : T.ForallMonoidMatrices fun B₀ B Δ Mo _ _ _ _ ϖ deg C 𝔞 f =>
@@ -2094,7 +2086,6 @@ theorem monoA6 : T.ForallMonoidMatrices fun B₀ B Δ Mo _ _ _ _ ϖ deg C 𝔞 f
 
 end Classicality
 end
-section
 
 namespace Classicality
 
@@ -2103,7 +2094,6 @@ theorem monoA_holds : T.MonomialModuleProperties := by
   exact ⟨monoA1 _ _ _ _ _ _ _ 𝔞 f hB, monoA2 _ _ _ _ _ _ _ 𝔞 f hB, monoA3 _ _ _ _ _ _ _ 𝔞 f hB,
     monoA4 _ _ _ _ _ _ _ 𝔞 f hB, monoA5 _ _ _ _ _ _ _ 𝔞 f hB, monoA6 _ _ _ _ _ _ _ 𝔞 f hB⟩
 end Classicality
-end
 section
 
 open scoped Classical
@@ -2486,7 +2476,6 @@ theorem exists_upper_mul_lower_of_mem_iwahori {g : L.G N} (hg : g ∈ L.Semiloca
 end PhiModuleTheory.IwahoriTorusConjugation
 end
 end
-section
 
 noncomputable section
 namespace PhiModuleTheory.IwahoriTorusDoubleCoset
@@ -2529,8 +2518,6 @@ theorem mem_iwahoriMonoid_iff (g : L.G N) : g ∈ L.IwahoriDominantMonoid N ↔ 
 
 end PhiModuleTheory.IwahoriTorusDoubleCoset
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.LocalBasisCoordinateDivisibility
@@ -2600,7 +2587,6 @@ theorem sub_smul_mem {a b : K} (za zb : Fin d → ℤ_[p]) (ha : ∀ k, (za k : 
   exact PadicInt.norm_le_one w
 
 end PhiModuleTheory.LocalBasisCoordinateDivisibility
-end
 end
 section
 
@@ -2728,7 +2714,6 @@ theorem fin_index (a : L.V → Fin N → ℤ) :
 end PhiModuleTheory.IwahoriFiniteIndex
 end
 end
-section
 
 noncomputable section
 namespace PhiModuleTheory.IwahoriFactorMembership
@@ -2762,7 +2747,6 @@ theorem mem_upperUnipotentIwahori_iff (g : L.G N) : g ∈ UpperUnipotentIwahori 
   ⟨fun h => ⟨upperUnipotentIwahori_le_iwahori h, fun v i j => (h v).2 i j⟩, fun h v => ⟨(mem_iwahori_iff_forall_place₂ L g).mp h.1 v, fun i j => h.2 v i j⟩⟩
 
 end PhiModuleTheory.IwahoriFactorMembership
-end
 end
 section
 
@@ -2890,7 +2874,6 @@ theorem dec_tor (hinj : Function.Injective (algebraMap O E)) {a : L.V → Fin N 
 end PhiModuleTheory.UnipotentMatrixTorusDecomposition
 end
 end
-section
 
 noncomputable section
 namespace PhiModuleTheory.AntitoneGapProductDivisibility
@@ -2932,7 +2915,6 @@ theorem dvd_prod_pow (j : ι →₀ ℕ) {ϖ : O} (w : ι → O) (n d : ι → �
   exact Nat.mul_le_mul_right _ (hnd x)
 
 end PhiModuleTheory.AntitoneGapProductDivisibility
-end
 end
 section
 

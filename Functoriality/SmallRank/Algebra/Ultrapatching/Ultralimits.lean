@@ -1,6 +1,5 @@
 import Functoriality.SmallRank.Algebra.Ultrapatching.Statement
 import Mathlib
-section
 
 namespace Ultrapatching
 open MvPowerSeries IsLocalRing
@@ -148,8 +147,6 @@ theorem exists_lift {B : Type*} [CommRing B] (J : Ideal B) [IsAdicComplete J B]
   · simpa using hP (MvPolynomial.X i)
 
 end Ultrapatching
-end
-section
 
 namespace Ultrapatching
 open MvPowerSeries IsLocalRing
@@ -282,7 +279,6 @@ theorem le_dim_ps : ringKrullDim A + Nat.card σ ≤ ringKrullDim (MvPowerSeries
   exact h _
 
 end Ultrapatching
-end
 section
 
 universe u

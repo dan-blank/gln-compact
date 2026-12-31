@@ -204,7 +204,6 @@ theorem phi_span [CharZero F] (hs : SymSpan1) : Submodule.span F (Set.range (phi
 end DeRhamReciprocity.F.SymPowerTensorSpan
 end
 end
-section
 
 noncomputable section
 namespace DeRhamReciprocity.F.SymPowerTensorAssembly
@@ -217,8 +216,6 @@ theorem symPowerProperties_of_mul_span_separable (hm : SymMul) (hs : SymSpan1) (
 
 end DeRhamReciprocity.F.SymPowerTensorAssembly
 end
-end
-section
 
 namespace DeRhamReciprocity.F
 
@@ -229,7 +226,6 @@ theorem symPowerProperties_of_components (hm : SymPowerTensorMap.SymMul) (hs : S
 
 end DeRhamReciprocity.F
 
-end
 section
 
 open scoped Matrix Classical
@@ -346,7 +342,6 @@ theorem span_top [CharZero F] (k : ℕ) :
 end DeRhamReciprocity.F.SymPowerMatrixSpan
 end
 end
-section
 
 noncomputable section
 namespace DeRhamReciprocity.F.SymPowerTensorMap
@@ -357,7 +352,6 @@ theorem symSpan1_holds : SymSpan1 := by
 
 end DeRhamReciprocity.F.SymPowerTensorMap
 
-end
 end
 section
 
@@ -993,7 +987,6 @@ end PolarizationTensor
 end DeRhamReciprocity.F
 end
 end
-section
 
 noncomputable section
 namespace DeRhamReciprocity.F
@@ -1009,7 +1002,6 @@ theorem polarisedProduct_of_sym_of_induced (hA : SymmetricPowerBlockAlgebra) (hZ
 end ProductAutomorphy
 end DeRhamReciprocity.F
 
-end
 end
 section
 

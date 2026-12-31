@@ -1,8 +1,5 @@
 import ArtinConjecture.GaloisFields.Analysis.ThetaSeries.TermDerivative
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.deprecated false
 open NumberField Matrix MeasureTheory Complex ArtinSoluble.Z.K Filter Topology Set
 open scoped Classical ContDiff ComplexOrder
 noncomputable section

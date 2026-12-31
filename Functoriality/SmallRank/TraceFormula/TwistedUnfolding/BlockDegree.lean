@@ -2,8 +2,6 @@ import Functoriality.SmallRank.TraceFormula.TwistedTruncation.Statement
 import Functoriality.SmallRank.TraceFormula.TwistedTruncation.LeviCovering
 section
 open NumberField Matrix Module
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C
@@ -32,8 +30,6 @@ end
 end
 section
 open NumberField Matrix Module
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C
@@ -56,8 +52,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C
@@ -269,8 +263,6 @@ end
 end
 section
 open Matrix MeasureTheory Measure
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C
@@ -382,8 +374,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Measure
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C
@@ -483,8 +473,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Measure Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C
@@ -631,8 +619,6 @@ end
 section
 open Matrix
 open scoped Kronecker
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C

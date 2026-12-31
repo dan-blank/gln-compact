@@ -4,7 +4,6 @@ import AnabelianGeometry.ReciprocityLaw.GaloisRepresentations.DensityPrimes
 import AnabelianGeometry.ReciprocityLaw.GaloisRepresentations.Frobenius
 import AnabelianGeometry.ReciprocityLaw.GaloisRepresentations.PrimeSums
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.LFunctions
 open NumberField Filter Topology Polynomial Galois.PrimeSums

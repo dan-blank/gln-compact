@@ -2,7 +2,6 @@ import Functoriality.SmallRank.ClassFieldTheory.AlgebraicCharacters.LocalArtinTr
 import Functoriality.SmallRank.ClassFieldTheory.AlgebraicCharacters.IdeleProductFormula
 open scoped NumberField Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement IsDedekindDomain NumberField Filter WeilDeligneTheory.F WeilDeligneTheory.R
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeilDeligneTheory.A
 lemma norm_two {A B : Type} [Field A] [Field B] [Algebra A B] [FiniteDimensional A B]

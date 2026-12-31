@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Prym.Nash.Derivations
 import AnabelianGeometry.TeichmullerForms.Prym.Henselization
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Forms.Prym.Nash
 open Polynomial IntermediateField

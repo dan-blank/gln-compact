@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SheavesOfModules.DisjointMorphismGluing
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Descent.CocycleDescentData
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_exists_iso_pullback_forall_mapIso_eq_of_free_of_split
 
-set_option autoImplicit false
 
 universe u v
 
@@ -299,10 +297,8 @@ theorem solution
   rw [star', Loc.loc_def]
 end S_AlgebraicGeometry_Scheme_Modules_exists_iso_pullback_forall_mapIso_eq_of_free_of_split
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u v
 
@@ -325,10 +321,8 @@ theorem AlgebraicGeometry.Scheme.Modules.exists_iso_pullback_forall_mapIso_eq_of
             (Scheme.Modules.pullbackComp (w ≫ a₁) (σ g)).app M ≪≫ (Scheme.Modules.pullbackCongr hw).app M ≪≫
               ((Scheme.Modules.pullbackComp w a₂).app M).symm := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_Scheme_Modules_exists_iso_pullback_forall_mapIso_eq_of_free_of_split.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_cocycle_of_forall_mapIso_eq_of_split
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
@@ -731,10 +725,8 @@ theorem solution
   SplitCocycle.main q G σ hσadd hsplit M ψ hψadd a₁ a₂ ha b₁₂ b₁₃ b₂₃ h₁ h₂ h₃ Ψ hΨ
 end S_AlgebraicGeometry_Scheme_Modules_cocycle_of_forall_mapIso_eq_of_split
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u v
 
@@ -764,10 +756,8 @@ theorem AlgebraicGeometry.Scheme.Modules.cocycle_of_forall_mapIso_eq_of_split
           ((Scheme.Modules.pullbackCongr h₂).app M) ≪≫ ((Scheme.Modules.pullbackComp b₂₃ a₁).app M).symm ≪≫ (Scheme.Modules.pullback b₂₃).mapIso Ψ ≪≫ ((Scheme.Modules.pullbackComp b₂₃ a₂).app M) ≪≫ ((Scheme.Modules.pullbackCongr h₃).app M).symm
         = ((Scheme.Modules.pullbackComp b₁₃ a₁).app M).symm ≪≫ (Scheme.Modules.pullback b₁₃).mapIso Ψ ≪≫ ((Scheme.Modules.pullbackComp b₁₃ a₂).app M) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_Scheme_Modules_cocycle_of_forall_mapIso_eq_of_split.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_exists_descentData_obj_eq_of_cocycle_of_free_of_split
 
-set_option autoImplicit false
 
 universe u v
 
@@ -807,10 +797,8 @@ theorem solution
     q a₁ a₂ (IsPullback.of_hasPullback q q) b₁₂ b₁₃ b₂₃ h₁ h₂ h₃ (IsPullback.of_hasPullback a₂ a₁) M Ψ hcoc
 end S_AlgebraicGeometry_Scheme_Modules_exists_descentData_obj_eq_of_cocycle_of_free_of_split
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u v
 

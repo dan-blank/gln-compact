@@ -3,7 +3,6 @@ import ZilberPink.Siegel.SizeStatements
 import ZilberPink.SiegelEffective.EffectiveSizes.AnnihilatedVectors
 import ZilberPink.Siegel.WeaklySpecial.WeightedComparison
 
-set_option autoImplicit false
 namespace SiegelZilberPink
 
 open Matrix

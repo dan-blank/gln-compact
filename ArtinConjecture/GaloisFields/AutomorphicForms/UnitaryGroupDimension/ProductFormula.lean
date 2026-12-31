@@ -1,7 +1,5 @@
 import ArtinConjecture.GaloisFields.AutomorphicForms.UnitaryGroupDimension.LocalData
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open scoped Classical Matrix
 open NumberField
 open AutomorphicComparison (Rp)

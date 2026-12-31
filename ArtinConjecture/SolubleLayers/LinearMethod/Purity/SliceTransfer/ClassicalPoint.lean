@@ -6,7 +6,6 @@ import ArtinConjecture.SolubleLayers.LinearMethod.Families.Overconvergence.Desce
 noncomputable section
 namespace ArtinSoluble.L.Purity₂.Tr
 open SliceTheory Filter Function
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [Fact p.Prime] {C : Type} [NontriviallyNormedField C] [NormedAlgebra ℚ_[p] C] [IsUltrametricDist C] [CompleteSpace C] {D : Setting p}
   {X : R.Slice D.toR} {σ κ G : Type} [Fintype κ] [DecidableEq κ] [CommGroup G] [TopologicalSpace G] [IsFiniteZpModule p G] {E : Edge p G}
 

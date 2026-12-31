@@ -63,7 +63,6 @@ theorem IndepPair.dvd_of_dvd_mul_field [CharP k p] (h : IndepPair g₁ g₂) {P�
     exact mul_dvd_mul_left _ (ih y hx)
 
 variable [IsLocalRing A] [IsNoetherianRing A] [IsAdicComplete (maximalIdeal A) A] [PComplete p A]
-set_option linter.unusedSectionVars false
 
 theorem IndepPair.dvd_of_dvd_mul (h : IndepPair g₁ g₂) {P₁ P₂ : A[X]} (h₁ : P₁.map (residue A) ≠ 0)
     (h₂ : P₂.map (residue A) ≠ 0) {x : Iwasawa A G} (hx : aeval (of A g₁) P₁ ∣ aeval (of A g₂) P₂ * x) :

@@ -1,10 +1,8 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.Constructions
 import Mathlib.AlgebraicGeometry.Morphisms.Proper
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_OModulePresheaf_exists_basicOpen_sections_free_of_isIntegral
 
-set_option autoImplicit false
 
 universe u
 
@@ -28,7 +26,6 @@ theorem support_vanishingIdeal' {V : Scheme.{u}} (Z : Closeds V) :
 end AlgebraicGeometry.OModulePresheaf.GenericFreenessAux
 end
 
-set_option autoImplicit false
 
 section
 
@@ -453,7 +450,6 @@ theorem solution
     exact (Finset.sum_smul (x := x')).symm.trans (hc ▸ one_smul _ x')
 end S_AlgebraicGeometry_OModulePresheaf_exists_basicOpen_sections_free_of_isIntegral
 end FermatProofs
-end
 section
 
 universe u

@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.HarmonicAnalysis.ThetaPoisson.HolomorphicExtension
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open Matrix Complex
 open scoped Nat
 noncomputable section

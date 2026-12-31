@@ -1,7 +1,6 @@
 import AnabelianGeometry.CoveringTowers.Lefschetz.Additivity
 import AnabelianGeometry.CoveringTowers.Lefschetz.Shapiro
 
-set_option autoImplicit false
 
 noncomputable section
 

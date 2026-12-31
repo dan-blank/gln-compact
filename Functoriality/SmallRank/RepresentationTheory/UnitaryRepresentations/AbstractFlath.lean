@@ -3,8 +3,6 @@ import Functoriality.SmallRank.RepresentationTheory.UnitaryRepresentations.Posit
 section
 open MeasureTheory Filter Topology
 open scoped InnerProductSpace TensorProduct
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis
 open SymplecticTransfer
@@ -196,8 +194,6 @@ end
 section
 open MeasureTheory Filter Topology
 open scoped InnerProductSpace TensorProduct
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis
 open SymplecticTransfer
@@ -365,6 +361,4 @@ theorem smoothFlathProperty_holds : SmoothFlathProperty H := fun G1 G2 _ _ _ _ _
   ⟨loc_ex f ha hi pd inv, fun U _ _ υ => exists_isotypicTensorDecomposition f ha hi pd inv⟩
 end LocalHarmonicAnalysis
 end
-end
-section
 end

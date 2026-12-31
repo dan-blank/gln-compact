@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EveryField.Analysis.LinearForm.Extension
 import ArtinConjecture.AllFields.EveryField.Analysis.TestComplex.FiniteSlope
 import ArtinConjecture.AllFields.EveryField.Analysis.Block.LocalValuation
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical Polynomial TensorProduct
 namespace ArtinAllFieldsProofs.RieszFinitePieces

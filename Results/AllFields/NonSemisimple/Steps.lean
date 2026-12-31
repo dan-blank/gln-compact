@@ -2,7 +2,6 @@ import Results.AllFields.NonSemisimple.Statement
 import Functoriality.Statements.Statements.LanglandsQuotients.FinitePlaces
 import Functoriality.SmallRank.PadicGroups.BernsteinZelevinsky.MultiplicityOne
 
-set_option autoImplicit false
 
 open NumberField IsDedekindDomain Matrix Filter
 open scoped Classical

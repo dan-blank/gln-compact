@@ -1,8 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjPresentation.ClosedImmersionOfSpan
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_ProjPresentation_isClosedImmersion_toProj_of_isSectionBasis_of_closedImmersionBySections
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -23,10 +21,7 @@ theorem solution
 end
 end S_AlgebraicGeometry_Scheme_Modules_ProjPresentation_isClosedImmersion_toProj_of_isSectionBasis_of_closedImmersionBySections
 end FermatProofs
-end
-section
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -41,5 +36,4 @@ theorem AlgebraicGeometry.Scheme.Modules.ProjPresentation.isClosedImmersion_toPr
     (hva : Scheme.Modules.ClosedImmersionBySections 𝓛 f)
     {N : ℕ} (𝔓 : Scheme.Modules.ProjPresentation 𝓛 f N) (hσ : Scheme.Modules.IsSectionBasis f 𝓛 𝔓.σ) :
     IsClosedImmersion 𝔓.toProj := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_Scheme_Modules_ProjPresentation_isClosedImmersion_toProj_of_isSectionBasis_of_closedImmersionBySections.solution
-end
 end

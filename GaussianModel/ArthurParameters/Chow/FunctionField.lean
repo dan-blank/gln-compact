@@ -2,7 +2,6 @@ import GaussianModel.ArthurParameters.Chow.DirectImage02
 import GaussianModel.ArthurParameters.Trace.Limit.FunctionField
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 set_option synthInstance.maxHeartbeats 100000
 noncomputable section
 namespace ArthurParameters.Chow

@@ -3,7 +3,6 @@ import AnabelianGeometry.ReciprocityLaw.Jacobians.Defs
 import AnabelianGeometry.ReciprocityLaw.GaloisRepresentations.MatrixCoefficients
 import Results.Clauses.AbelianVarieties.Statements.Hypotheses
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Motives

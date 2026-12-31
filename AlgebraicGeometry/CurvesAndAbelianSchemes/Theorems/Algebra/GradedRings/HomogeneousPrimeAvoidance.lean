@@ -1,6 +1,5 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_HomogeneousIdeal_exists_homogeneous_pos_mem_forall_notMem
 
 universe u v
@@ -129,7 +128,6 @@ theorem solution
   exact ⟨n, x, hn, hxn, hxI, fun p hp => hx _ (Finset.mem_image_of_mem _ hp)⟩
 end S_HomogeneousIdeal_exists_homogeneous_pos_mem_forall_notMem
 end FermatProofs
-end
 section
 
 universe u v

@@ -3,7 +3,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.FarBound.Lift.LimitModels.Complex
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 namespace FormsAsCovers.Summit.Far.Lift.Worlds
 open CategoryTheory Limits RamanujanBound FormsAsCovers.Language GenericFibreTheory.Rational Filter Topology
 open FormsAsCovers.Bound.Flat (Values)

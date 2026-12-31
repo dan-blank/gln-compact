@@ -5,8 +5,6 @@ import Functoriality.SmallRank.AutomorphicForms.QuadraticInduction.IrreducibleDa
 import Functoriality.SmallRank.AutomorphicForms.QuadraticInduction.TwistLifting
 open NumberField Filter
 open scoped Classical SimpleTraceFormula.SpectralComparison
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace UnitaryConverseTheorem.SolubleBaseChangeInduction

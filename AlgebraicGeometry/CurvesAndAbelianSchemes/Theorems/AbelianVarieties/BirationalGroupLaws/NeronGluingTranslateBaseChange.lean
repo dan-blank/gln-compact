@@ -2,11 +2,8 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.Birat
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.BirationalGroupLaws.NeronGluingTranslateDenseOpen
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.BirationalGroupLaws.NeronOpenImmersionOfExtension
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Descent.ClosedImmersionFiniteTypeModel
-section
 namespace FermatProofs.NeronDenseFibreBaseChangeLift
 
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 
@@ -266,11 +263,8 @@ theorem _root_.NeronModelInfra.exists_lift_forall_dense_preimage_fibre_of_isPull
       rw [hm'y, pp.2, qq.2]
 end NeronDenseFibreBaseChangeLift
 end FermatProofs
-end
-section
 namespace FermatProofs.NeronSeparatedTranslateGluing
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -875,12 +869,8 @@ theorem _root_.NeronModelInfra.exists_isSeparated_isOpenImmersion_isPullback_glu
 end
 end NeronSeparatedTranslateGluing
 end FermatProofs
-end
-section
 namespace FermatProofs.NeronTranslateGluingBaseChange
 
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 
@@ -890,7 +880,6 @@ universe u
 
 namespace GlueTranslateStep
 
-section General
 
 theorem specMap_apply_ne_closedPoint {A B : Type u} [CommRing A] [IsLocalRing A] [CommRing B] [IsDomain B]
     [IsLocalRing B] [Ring.DimensionLEOne B] (hA : IsLocalRing.maximalIdeal A ≠ ⊥) (f : A →+* B)
@@ -954,7 +943,6 @@ theorem maximal_fst_of_maximal {X S Z : Scheme.{u}} (f : X ⟶ S) (g : Z ⟶ S) 
   rw [hζ'ζ] at hζ'ξ
   rw [← hζ'ξ, hφp]
 
-end General
 
 section StrictLaw
 
@@ -1826,4 +1814,3 @@ theorem _root_.NeronModelInfra.exists_glue_translate_baseChange_isOpenImmersion_
 end
 end NeronTranslateGluingBaseChange
 end FermatProofs
-end

@@ -3,7 +3,6 @@ import AnabelianGeometry.TeichmullerForms.Rigidity.Descent
 import AnabelianGeometry.TeichmullerForms.Rigidity.Hilbert90
 import AnabelianGeometry.TeichmullerForms.Rigidity.Translates
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Rigidity

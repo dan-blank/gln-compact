@@ -4,7 +4,6 @@ import GaussianModel.AllRanks.Ball.Radii
 noncomputable section
 namespace Grand.Ball.Gap
 open MeasureTheory Filter Topology Set
-set_option linter.unusedSectionVars false
 
 variable {G Q : Type*} [AddCommGroup G] [TopologicalSpace G] [IsTopologicalAddGroup G] [LocallyCompactSpace G] [T2Space G] [SecondCountableTopology G]
   [MeasurableSpace G] [BorelSpace G] [AddCommGroup Q] [TopologicalSpace Q] [IsTopologicalAddGroup Q] [T2Space Q] {π : G →+ Q} {m : Measure G} {F E : G → ℝ}

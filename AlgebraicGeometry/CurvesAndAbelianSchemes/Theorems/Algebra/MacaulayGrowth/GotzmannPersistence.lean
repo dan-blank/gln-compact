@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.MacaulayGrowth.HilbertFunctionOfMaximalGrowth
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.MacaulayGrowth.HilbertFunctionPolynomialBound
-section
 namespace FermatProofs.S_MvPolynomial_forall_finrank_piece_succ_eq_macaulayPow_of_finrank_piece_succ_eq_macaulayPow
 
-set_option autoImplicit false
 
 open MvPolynomial AlgebraicGeometry.HilbertFunctor
 
@@ -128,4 +126,3 @@ theorem _root_.MvPolynomial.forall_finrank_piece_succ_eq_macaulayPow_of_finrank_
   rw [key (e + 1) (by omega), key e he, h_succ e he]
 end S_MvPolynomial_forall_finrank_piece_succ_eq_macaulayPow_of_finrank_piece_succ_eq_macaulayPow
 end FermatProofs
-end

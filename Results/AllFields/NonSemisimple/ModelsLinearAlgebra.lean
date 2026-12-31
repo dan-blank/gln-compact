@@ -1,6 +1,5 @@
 import Functoriality.SmallRank.GaloisRepresentations.Automorphy.SolubleDescent
 
-set_option autoImplicit false
 
 open Polynomial Matrix
 

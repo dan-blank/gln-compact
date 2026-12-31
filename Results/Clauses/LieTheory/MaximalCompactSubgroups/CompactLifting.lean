@@ -1,7 +1,6 @@
 import Results.Clauses.LieTheory.MaximalCompactSubgroups.Defs
 import Results.Clauses.LieTheory.MaximalCompactSubgroups.SquareZeroLifting
 
-set_option autoImplicit false
 
 open Matrix
 

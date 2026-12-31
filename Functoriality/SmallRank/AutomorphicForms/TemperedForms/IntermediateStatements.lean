@@ -27,7 +27,6 @@ import Functoriality.SmallRank.PadicGroups.WhittakerAsymptotics.GeneralLinearBou
 import Functoriality.SmallRank.LFunctions.LocalZetaIntegrals.SymmetricSquareGammaFactor
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TemperedForms
 open AdelicSymplecticBasics SymplecticTransfer
@@ -59,7 +58,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TemperedForms
 open AdelicSymplecticBasics SymplecticTransfer
@@ -180,7 +178,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TemperedForms
 open AdelicSymplecticBasics SymplecticTransfer

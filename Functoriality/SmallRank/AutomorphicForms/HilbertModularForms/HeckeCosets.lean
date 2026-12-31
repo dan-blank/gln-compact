@@ -4,7 +4,6 @@ import Functoriality.SmallRank.AutomorphicForms.HilbertModularForms.DeligneSerre
 section
 open NumberField IsDedekindDomain Matrix
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers.H
 namespace MatrixExponentialEntries

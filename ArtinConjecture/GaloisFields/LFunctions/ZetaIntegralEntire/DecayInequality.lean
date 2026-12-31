@@ -5,7 +5,6 @@ open scoped Classical ComplexOrder ENNReal
 noncomputable section
 namespace ArtinGaloisProofs.ThetaIntegralHolomorphy
 open ArtinGalois.Z ArtinGaloisProofs.StabilizerFiniteness
-set_option linter.unusedSectionVars false
 variable {K : Type} [Field K] [NumberField K] {N : ℕ} (X : Setup K N)
 
 lemma coneDeterminant_smul_eq (s : ℝ) (y : X.H) : X.detProduct₂ (s • y) = s ^ (N * X.Φ.card) * X.detProduct₂ y := by

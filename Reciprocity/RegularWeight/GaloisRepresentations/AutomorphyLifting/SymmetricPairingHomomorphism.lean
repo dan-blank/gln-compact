@@ -713,7 +713,6 @@ section
 open scoped Classical NumberField
 open CharactersWithLocalConditions AutomorphyLiftingStatement IsDedekindDomain
 open AutomorphicRepresentationsGL (Cusp)
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace FramedDeformation.AtBLoc
@@ -759,7 +758,6 @@ section
 open scoped Classical NumberField
 open CharactersWithLocalConditions AutomorphyLiftingStatement IsDedekindDomain
 open AutomorphicRepresentationsGL (Cusp)
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace FramedDeformation.AtBLc
@@ -817,7 +815,6 @@ section
 open scoped Classical NumberField
 open CharactersWithLocalConditions AutomorphyLiftingStatement IsDedekindDomain
 open AutomorphicRepresentationsGL (Cusp)
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace FramedDeformation.AtBLc2
@@ -893,7 +890,6 @@ section
 open scoped Classical NumberField Matrix
 open CharactersWithLocalConditions AutomorphyLiftingStatement IsDedekindDomain
 open AutomorphicRepresentationsGL (Cusp)
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace FramedDeformation.AutomorphicLevelSubgroups
@@ -992,7 +988,6 @@ section
 open scoped Classical NumberField Matrix
 open CharactersWithLocalConditions AutomorphyLiftingStatement IsDedekindDomain
 open AutomorphicRepresentationsGL (Cusp)
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace FramedDeformation.AutomorphicLevel
@@ -1064,7 +1059,6 @@ section
 open scoped Classical NumberField
 open CharactersWithLocalConditions AutomorphyLiftingStatement IsDedekindDomain
 open AutomorphicRepresentationsGL (Cusp)
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace FramedDeformation.FixedVectorsConjugateLevel
@@ -1114,7 +1108,6 @@ section
 
 open scoped Classical NumberField
 open CharactersWithLocalConditions AutomorphyLiftingStatement IsDedekindDomain
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace FramedDeformation.ConjugateIwahoriHyperspecial
@@ -1181,7 +1174,6 @@ section
 open scoped Classical NumberField
 open CharactersWithLocalConditions AutomorphyLiftingStatement IsDedekindDomain NumberField
 open AutomorphicRepresentationsGL (Cusp)
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace FramedDeformation.ConjugateFixedVectors
@@ -1272,7 +1264,6 @@ theorem FramedDeformation.AtBSt.conjugatePlacesExchanged_holds : FramedDeformati
 end
 
 end
-section
 
 theorem FramedDeformation.AtBSt.fixCj_holds : FramedDeformation.AtBSt.FixedVectorsAtConjugatePlace := FramedDeformation.ConjugateFixedVectors.fixCj
 
@@ -1281,7 +1272,6 @@ theorem FramedDeformation.AtBSt.levelAtConjugatePlace_holds : FramedDeformation.
 
 theorem FramedDeformation.DefiniteSystemInputs.autLvl_holds : FramedDeformation.DefiniteSystemInputs.AutLvl := FramedDeformation.AutomorphicLevel.autLvl FramedDeformation.AtBSt.levelAtConjugatePlace_holds
 
-end
 section
 
 open scoped Matrix Classical

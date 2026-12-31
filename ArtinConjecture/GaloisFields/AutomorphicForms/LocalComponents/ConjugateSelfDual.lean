@@ -3,7 +3,6 @@ import ArtinConjecture.GaloisFields.AutomorphicForms.LocalComponents.ConjugateDu
 open scoped Classical
 open NumberField IsDedekindDomain ArtinGalois.AutZ
 set_option maxHeartbeats 800000
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 set_option autoImplicit false
 noncomputable section

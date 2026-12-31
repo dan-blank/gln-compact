@@ -1,7 +1,6 @@
 import AnabelianGeometry.ReciprocityLaw.IntermediateStatements
 import AnabelianGeometry.ReciprocityLaw.Layers.Existence
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw
 

@@ -37,8 +37,6 @@ import Functoriality.Statements.LFunctions.ArtinLFunctions.AbsoluteValueCharacte
 section
 open NumberField IsDedekindDomain Complex Filter
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CompletedLFunctionTheory.MatchedContragredients
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk Langlands GaloisRepresentationFacts
@@ -290,7 +288,6 @@ end
 section
 open NumberField IsDedekindDomain Complex Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace CompletedLFunctionTheory.Cv
 open AutomorphicRepresentationsGL (RP CP restrictRealParameterToComplex weilInductionComplexReal incl)
@@ -423,7 +420,6 @@ end
 section
 open NumberField IsDedekindDomain Complex Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace CompletedLFunctionTheory
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk Langlands GaloisRepresentationFacts
@@ -525,7 +521,6 @@ end
 section
 open NumberField IsDedekindDomain Complex Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace CompletedLFunctionTheory
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk Langlands GaloisRepresentationFacts
@@ -615,7 +610,6 @@ end
 section
 open NumberField IsDedekindDomain Complex Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace CompletedLFunctionTheory
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk Langlands GaloisRepresentationFacts
@@ -642,7 +636,6 @@ theorem fI1 : InducedFiniteFactors := by
 end CompletedLFunctionTheory
 end
 end
-section
 namespace CompletedLFunctionTheory
 open AutomorphicRepComparison (AdmissibleModelClauses)
 theorem dIc : DIc := dI (dA coord coordW)
@@ -673,4 +666,3 @@ theorem hTwo (n : ArchimedeanLanglandsParameter.NormRep) (d : AdmissibleModelCla
       fun K _ _ _ hK => ⟨(u.2.2 K hK).1, (u.2.2 K hK).2, (formal k a ε rec h F K).2 d hF hK⟩⟩
 end
 end CompletedLFunctionTheory
-end

@@ -1,8 +1,6 @@
 import ArtinConjecture.GaloisFields.GaloisRepresentations.InducedTrace.EmbeddingInjective
 import ArtinConjecture.GaloisFields.LocalFields.Completions.LocalDegree
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.deprecated false
 open NumberField IsDedekindDomain IsDedekindDomain.HeightOneSpectrum
 open scoped Classical
 noncomputable section

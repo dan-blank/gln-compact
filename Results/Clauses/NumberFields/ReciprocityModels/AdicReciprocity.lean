@@ -5,7 +5,6 @@ import Reciprocity.AllWeights.GaloisRepresentations.FrobeniusSemisimplicity.Stro
 import Functoriality.Statements.AutomorphicForms.AdjointLift.FrobeniusEigenvalues
 import Functoriality.Statements.Assembly.LocalGlobal.SymmetricPowerTwists
 
-set_option autoImplicit false
 
 open NumberField Filter
 

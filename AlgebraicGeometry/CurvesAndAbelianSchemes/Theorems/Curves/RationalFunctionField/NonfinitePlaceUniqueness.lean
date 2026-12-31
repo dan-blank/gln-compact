@@ -3,10 +3,8 @@ import Mathlib.RingTheory.DedekindDomain.Factorization
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.DivisorClassGroup
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import Mathlib.FieldTheory.RatFunc.Basic
-section
 namespace FermatProofs.S_AlgebraicCurve_RationalFunctionField_subsingleton_setOf_forall_ne_ofHeightOneSpectrum
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -123,7 +121,6 @@ theorem solution {K : Type*} [Field K] :
   AlgebraicCurve.RationalFunctionField.rowMain
 end S_AlgebraicCurve_RationalFunctionField_subsingleton_setOf_forall_ne_ofHeightOneSpectrum
 end FermatProofs
-end
 section
 
 open AlgebraicCurve

@@ -2,7 +2,6 @@ import GaussianModel.Varieties.Contraction.DeepModules
 import GaussianModel.Varieties.Contraction.CubicCompositeVanishing
 import GaussianModel.Varieties.Fibre.Generic.IntersectionNumber
 
-set_option linter.unusedSectionVars false
 set_option maxSynthPendingDepth 5
 noncomputable section
 namespace GaussianVarieties.Contract

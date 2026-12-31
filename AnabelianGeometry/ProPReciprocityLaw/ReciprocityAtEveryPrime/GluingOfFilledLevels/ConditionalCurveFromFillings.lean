@@ -7,7 +7,6 @@ import AnabelianGeometry.ProPReciprocityLaw.ReciprocityAtEveryPrime.GluingOfFill
 import AnabelianGeometry.ProPReciprocityLaw.ReciprocityAtEveryPrime.GluingOfFilledLevels.OrbifoldOfFilledLevel
 import AnabelianGeometry.ProPReciprocityLaw.ReciprocityAtEveryPrime.GluingOfFilledLevels.CurveFromFillingsStatement
 
-set_option autoImplicit false
 
 noncomputable section
 

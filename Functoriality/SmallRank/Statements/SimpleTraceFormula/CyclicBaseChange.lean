@@ -5,7 +5,6 @@ open MeasureTheory Filter Matrix Polynomial NumberField
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA RP CP FiniteAdeles₄ rationalToAdelicGL₄ scA aI finitePlaceEmbeddingGL jC Cusp)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula
 section gen
@@ -125,8 +124,6 @@ def GeometricSidesAgree : Prop := ForallPrimeCyclicExtension fun F L _ _ _ _ _ �
 end SimpleTraceFormula
 end
 end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.GeometricComparison
 open Fin.NatCast
@@ -182,14 +179,12 @@ theorem nrm_shift {H : Type} [Group H] (m : ℕ) (δ : Fin (m + 1) → H) :
   simp [List.map_reverse, List.map_ofFn, Function.comp_def, shift_iter, Fin.coeSucc_eq_succ]
 end SimpleTraceFormula.GeometricComparison
 end
-end
 section
 open scoped NumberField Topology Classical
 open MeasureTheory Filter Matrix Polynomial NumberField
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA rationalToAdelicGL₄ scA aI)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.GeometricComparison
 variable {K : Type} [Field K] [NumberField K] {n : ℕ}

@@ -4,7 +4,6 @@ import Reciprocity.RegularWeight.AbelianVarieties.IsogenyChains.SchemeCriteria
 import Functoriality.SmallRank.Statements.UnitaryShimuraVariety.HasseInvariant
 import Reciprocity.RegularWeight.AbelianVarieties.IsogenyKernels.AdjointComputation
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 open scoped TensorProduct Matrix
 noncomputable section
@@ -30,7 +29,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 open scoped TensorProduct
 noncomputable section
@@ -88,7 +86,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 open scoped TensorProduct
 noncomputable section

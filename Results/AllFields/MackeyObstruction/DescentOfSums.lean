@@ -1,6 +1,5 @@
 import Results.AllFields.MackeyObstruction.CliffordCorrespondence
 
-set_option autoImplicit false
 
 open NumberField Multiset
 open scoped Classical

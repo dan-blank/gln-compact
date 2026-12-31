@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_iso_hom_comp_eq_and_comp_hom_eq_mul
 
-set_option autoImplicit false
 
 universe u
 
@@ -87,10 +85,8 @@ theorem solution
   exact ⟨⟨th, ti, h1, h2⟩, hth, hti, fun t x => hpt t x, fun t x => hpt' t x⟩
 end S_GoodReductionJacobian_RelativeGroupLaw_exists_iso_hom_comp_eq_and_comp_hom_eq_mul
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

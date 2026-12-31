@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.Families.IwasawaAlgebras.Finiteness
 import ArtinConjecture.SolubleLayers.Algebra.IwasawaAlgebra.Kernel
 import ArtinConjecture.SolubleLayers.LinearMethod.Families.Coefficients.ValuationRings
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace ArtinGaloisProofs.TowerImageFiniteness
 open ArtinSoluble IsLocalRing

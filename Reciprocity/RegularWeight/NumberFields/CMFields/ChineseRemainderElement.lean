@@ -11,7 +11,6 @@ import Reciprocity.RegularWeight.HomologicalAlgebra.WeightedShifting.LatticeCoor
 import Reciprocity.RegularWeight.HomologicalAlgebra.IntegralDuality.UniversalCoefficients
 import Reciprocity.RegularWeight.NumberFields.CMFields.PlacesUnderEmbeddings
 import Functoriality.SmallRank.PadicGroups.QuasiSplitUnitaryGroups.Topology
-section
 namespace IntegralDuality
 
 theorem chineseRemainderElementExists_of : WeightedShifting.SiegelBlockStatements.ChineseRemainderElementExists := by
@@ -19,10 +18,6 @@ theorem chineseRemainderElementExists_of : WeightedShifting.SiegelBlockStatement
   exact ChineseRemainderSelfAdjointElement.exists_selfAdjoint_chineseRemainder_elem p k w hw hc
 
 end IntegralDuality
-end
-section
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality
 namespace ScalarUnitExistence
@@ -177,10 +172,6 @@ end partC
 end ScalarUnitExistence
 end IntegralDuality
 end
-end
-section
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality
 namespace IntegralProductBound
@@ -278,10 +269,6 @@ end partF
 end IntegralProductBound
 end IntegralDuality
 end
-end
-section
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality
 namespace NormOneElementData
@@ -497,14 +484,10 @@ end partI
 end NormOneElementData
 end IntegralDuality
 end
-end
-section
 namespace IntegralDuality
 theorem tW_of : WeightedShifting.SiegelBlockStatements.CentralElementScaling := NormOneElementData.tW_main
 end IntegralDuality
-end
 section
-set_option linter.unusedVariables false
 open scoped Classical
 open Matrix
 noncomputable section
@@ -537,8 +520,6 @@ end IntegralDuality
 end
 end
 section
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open scoped NumberField Classical
 open NumberField
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -647,8 +628,6 @@ open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdelicGL localComponentGL prodGL dbl)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂ siegel)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open scoped Classical
 noncomputable section
 namespace IntegralDuality
@@ -795,8 +774,6 @@ end IntegralDuality
 end
 end
 section
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open scoped Classical
 open Matrix
 noncomputable section
@@ -848,8 +825,6 @@ open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdeli
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂ siegel)
 open WeightedShifting (OvA)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open scoped Classical
 noncomputable section
 namespace IntegralDuality

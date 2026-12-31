@@ -1,6 +1,5 @@
 import AnabelianGeometry.CoveringTowers.Exact.AsymmetricCurves.TripleCover
 
-set_option autoImplicit false
 
 noncomputable section
 

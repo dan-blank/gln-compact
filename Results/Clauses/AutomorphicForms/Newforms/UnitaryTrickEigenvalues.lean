@@ -1,6 +1,5 @@
 import Results.Clauses.AutomorphicForms.Newforms.Steps
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Complex Matrix

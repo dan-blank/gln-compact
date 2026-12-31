@@ -11,8 +11,6 @@ section
 open NumberField
 open scoped Classical
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.RankZeroSatake
 variable {F : CharactersWithLocalConditions.Fld} [NumberField F]
@@ -66,8 +64,6 @@ section
 open NumberField
 open scoped Classical
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.SatakePurityTwist
 variable {F : CharactersWithLocalConditions.Fld} [NumberField F] [IsCMField F]
@@ -110,7 +106,6 @@ theorem pos (I : AutomorphicTensorProduct.In) (pinf : CyclicBaseChange.TemperedO
 end AutomorphicCohomology.SatakePurityTwist
 end
 end
-section
 noncomputable section
 namespace AutomorphicCohomology
 theorem pureSat_holds : WeightedShifting.PureSat := by
@@ -119,5 +114,4 @@ theorem pureSat_holds : WeightedShifting.PureSat := by
   · exact ⟨0, fun w hs z hz => by rw [RankZeroSatake.sat_zero LocalCoefficients.locF_holds P w hs] at hz; exact absurd hz (Multiset.notMem_zero z)⟩
   · exact SatakePurityTwist.pos CyclicBaseChange.Top.inn CyclicBaseChange.Top.pInf CyclicBaseChange.Top.exponentDictionary_holds TwistedTraceFormula.S.twInf TwistedTraceFormula.S.twSat hn P wt hw
 end AutomorphicCohomology
-end
 end

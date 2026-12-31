@@ -12,8 +12,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open DefiniteUnitaryGroup (HasChar Match reducedNorm₂ IsUnramifiedTwist)
 open WeilDeligneTheory (Mat)
 open AutomorphicRepresentationsGL (twC IsIsomorphicRep SC)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace SimpleTraceFormula.LocalJacquetLanglandsExistence
 variable {F : Type} [Field F] [NumberField F] {v : Pl F} {n : ℕ} {D : Type} [Ring D] [Algebra (Fv F v) D]
@@ -140,8 +138,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open DefiniteUnitaryGroup (HasChar Match reducedNorm₂ IsUnramifiedTwist)
 open WeilDeligneTheory (Mat)
 open AutomorphicRepresentationsGL (twC IsIsomorphicRep SC)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace SimpleTraceFormula.LocalJacquetLanglandsExistence
 variable {F : Type} [Field F] [NumberField F] {v : Pl F} {n : ℕ} {D : Type} [Ring D] [Algebra (Fv F v) D]
@@ -298,8 +294,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open DefiniteUnitaryGroup (HasChar Match reducedNorm₂ IsUnramifiedTwist)
 open WeilDeligneTheory (Mat)
 open AutomorphicRepresentationsGL (twC IsIsomorphicRep SC)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace SimpleTraceFormula.LocalJacquetLanglandsExistence
 variable {F : Type} [Field F] [NumberField F] {v : Pl F} {n : ℕ} {D : Type} [Ring D] [Algebra (Fv F v) D]
@@ -489,7 +483,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open DefiniteUnitaryGroup (HasChar Match reducedNorm₂ IsUnramifiedTwist)
 open WeilDeligneTheory (Mat)
 open AutomorphicRepresentationsGL (IsIsomorphicRep SC)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.GlobalJacquetLanglandsLemmas
 open LocalJacquetLanglandsExistence

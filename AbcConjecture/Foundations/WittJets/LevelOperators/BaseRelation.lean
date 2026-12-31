@@ -62,7 +62,6 @@ private theorem torusPlaneModule_mul (s : ZMod (p ^ (m + 1))) (D : ℕ) (r t : (
     X.phT i a b s D (t * r) = ofUnit ((X.nl a).tor p D r)⁻¹ • X.phT i a b s D t := by
   simp only [phT, map_mul, mul_inv_rev, mul_smul]
 include hi h
-set_option linter.unusedSectionVars false in
 theorem moduleWeightFixedProperty_planeModule {s : ZMod (p ^ (m + 1))} (hs : IsUnit s) : X.ModuleWeightFixedProperty (Finsupp.single a 1) (ph i a b s) := TwoPlanes.moduleWeightFixedProperty_ph_of_isUnit X h hs
 theorem baseRel : X.BaseRel i a b := TwoPlanes.baseRel X hi h
 private theorem gam_rel_units (s t r : ι → (Kb p)ˣ) (hr : ∀ x, (s x : Kb p) + t x = r x) :

@@ -1,5 +1,4 @@
 import Functoriality.SmallRank.GaloisRepresentations.Basics.BrauerNesbitt
-section
 noncomputable section
 namespace WeightedShifting
 open AutomorphicRepresentationsGL.GaloisRepresentationBasics (IsSemisimpleMatrixRep)
@@ -19,8 +18,6 @@ def MultisetEqOfPowerSumsEq : Prop := ∀ (K : Type) [Field K] [CharZero K] (s t
   (∀ m : ℕ, 1 ≤ m → m ≤ s.card + t.card → (s.map (· ^ m)).sum = (t.map (· ^ m)).sum) → s = t
 end WeightedShifting
 end
-end
-section
 noncomputable section
 namespace WeightedShifting
 namespace CharacterDivision
@@ -52,8 +49,6 @@ def TwFree : Prop := ∀ (K Γ : Type) [Field K] [CharZero K] [Group Γ] (s : Γ
 end CharacterDivision
 end WeightedShifting
 end
-end
-section
 noncomputable section
 namespace WeightedShifting
 namespace CharacterDivisionAssembly
@@ -142,8 +137,6 @@ theorem asm (hC : Comb) (hS : Split) (hI : TwIrr) (hF : TwFree) : Div := by
 end CharacterDivisionAssembly
 end WeightedShifting
 end
-end
-section
 noncomputable section
 namespace WeightedShifting
 namespace TwistActionFreeness
@@ -207,7 +200,6 @@ theorem twFree : TwFree := by
 
 end TwistActionFreeness
 end WeightedShifting
-end
 end
 section
 open scoped Classical
@@ -455,7 +447,6 @@ theorem multiset_eq_of_power_sums_eq₂ (K : Type) [Field K] [CharZero K] (s t :
 end MultisetPowerSums
 end WeightedShifting
 end
-section
 namespace WeightedShifting
 
 theorem traceEqOfEqOffCharacterKernel_holds : TraceEqOfEqOffCharacterKernel := TwistStabiliserDivision.div0
@@ -463,4 +454,3 @@ theorem traceEqOfEqOffCharacterKernel_holds : TraceEqOfEqOffCharacterKernel := T
 theorem multisetEqOfPowerSumsEq_holds : MultisetEqOfPowerSumsEq := fun K _ _ s t hs ht h => MultisetPowerSums.multiset_eq_of_power_sums_eq₂ K s t hs ht h
 
 end WeightedShifting
-end

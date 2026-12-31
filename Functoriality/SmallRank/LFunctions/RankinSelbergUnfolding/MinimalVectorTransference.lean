@@ -5,8 +5,6 @@ import Functoriality.SmallRank.Adeles.AdelicGroups.MatrixGroups
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.C2
 open AutomorphicRepresentationsGL
@@ -73,8 +71,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.C2
 open AutomorphicRepresentationsGL
@@ -129,8 +125,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.C2
 open AutomorphicRepresentationsGL

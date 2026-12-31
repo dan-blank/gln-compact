@@ -2,7 +2,6 @@ import ArtinConjecture.SolubleLayers.LinearMethod.Purity.LeadingForms.MixedDiffe
 import ArtinConjecture.SolubleLayers.LinearMethod.Purity.LeadingForms.Arcs
 import ArtinConjecture.SolubleLayers.LinearMethod.Purity.LeadingForms.Order
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinSoluble.L.Purity₂
 open Filter Topology Chars PurityLeadingForms Gen
 open Crys (Lead)

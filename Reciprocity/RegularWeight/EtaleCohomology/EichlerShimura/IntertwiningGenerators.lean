@@ -1,6 +1,5 @@
 import Mathlib
 import ForMathlib.Compatibility.Lemmas
-section
 noncomputable section
 namespace EichlerShimuraIwahori.EvaluationIntertwining
 variable {R : Type} [Ring R] {σ : Type}
@@ -15,7 +14,6 @@ theorem evH_apply_X (op : σ → R) (hc : ∀ a b, Commute (op a) (op b)) (a : �
   simp [evH]
 
 end EichlerShimuraIwahori.EvaluationIntertwining
-end
 end
 section
 open Polynomial
@@ -267,7 +265,6 @@ theorem exists_monic_baseChange_aeval_eq_zero {M : Type} [AddCommGroup M] [Modul
 end EichlerShimuraIwahori.KilledTensorLimit
 end
 end
-section
 noncomputable section
 namespace EichlerShimuraIwahori.ListProductReindex
 variable {R : Type} [CommMonoid R]
@@ -286,5 +283,4 @@ theorem prod_equiv_list {Gn : Type} [Fintype Gn] {N : ℕ} (e : Gn ≃ Fin (N + 
   refine Finset.prod_congr rfl fun j _ => ?_
   rw [Fintype.prod_bool, mul_comm]
 end EichlerShimuraIwahori.ListProductReindex
-end
 end

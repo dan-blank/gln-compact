@@ -2,7 +2,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.Riem
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 namespace FermatProofs.S_AlgebraicGeometry_RiemannForm_isConstScalar_pullback_map
 
-set_option autoImplicit false
 
 noncomputable section
 

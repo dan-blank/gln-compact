@@ -4,8 +4,6 @@ import Functoriality.SmallRank.PadicGroups.WhittakerAsymptotics.CentralCharacter
 section
 open NumberField IsDedekindDomain Matrix Filter Topology
 open scoped Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.Jac
 open SymplecticTransfer AdelicSymplecticBasics SymplecticTransfer.LB
@@ -231,8 +229,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology
 open scoped Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.Jac.JD
 open SymplecticTransfer AdelicSymplecticBasics SymplecticTransfer.LB Classical

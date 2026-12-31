@@ -3,7 +3,6 @@ import AnabelianGeometry.SectionConjecture.CompletionReduction.GenusSeparableCon
 import AnabelianGeometry.SectionConjecture.AlmostAllPlaces.Main
 import AnabelianGeometry.PadicSection.Statement
 
-set_option autoImplicit false
 
 noncomputable section
 namespace SectionsAndComplements.FunctionField₂

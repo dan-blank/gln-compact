@@ -115,7 +115,6 @@ end PowerSeriesQuotientDimension
 end ChangeOfWeight
 end
 end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -203,7 +202,6 @@ end
 end PowerSeriesQuotientDimension
 end ChangeOfWeight
 end
-end
 section
 
 open PowerSeries
@@ -271,7 +269,6 @@ theorem tsumEvalRingHom_X (φ : R →+* K) (C : ℝ) (hφ : ∀ r, ‖φ r‖ �
 end ChangeOfWeight.PowerSeriesPointEvaluation
 end
 end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -402,8 +399,6 @@ end
 end VariableZeroRestriction
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -486,8 +481,6 @@ end
 end VariableZeroRestriction
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -565,8 +558,6 @@ theorem exists_coeff_equiv_module {Δ O' Mc A : Type} [Monoid Δ] [CommRing O'] 
 end VariableZeroRestriction
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -634,8 +625,6 @@ theorem isCokernelOfSmul_of_coeff {A Δ : Type} [CommRing A] [Monoid Δ] (yA : A
 end VariableZeroRestriction
 end ChangeOfWeight
 end
-end
-section
 
 namespace ChangeOfWeight
 namespace CharpolyCoefficientIndex
@@ -692,8 +681,6 @@ theorem exists_place_choice_frobenius {Γ Pl ι : Type} [Countable Pl] [Countabl
     exact Classical.epsilon_spec hγ
 end CharpolyCoefficientIndex
 end ChangeOfWeight
-end
-section
 
 namespace ChangeOfWeight
 namespace PatchedChainMapClasses
@@ -732,7 +719,6 @@ theorem liftFin {S T K : Type} [CommRing S] [CommRing T] [Field K] [IsAlgClosed 
 
 end PatchedChainMapClasses
 end ChangeOfWeight
-end
 section
 
 open Polynomial
@@ -762,7 +748,6 @@ theorem rootOf {K : Type*} [Field K] {n : ℕ} (α : Fin n → K) (p : K[X]) (h 
 
 end ChangeOfWeight.RootListBlocks
 end
-section
 
 namespace ChangeOfWeight.RootListBlocks
 
@@ -787,7 +772,6 @@ theorem qZpow (hq : qL * eps = 1) {x y : K} {e : ℤ} (h : x * y * eps ^ e ≠ 1
   rw [hx, ← mul_zpow, hq, one_zpow]
 
 end ChangeOfWeight.RootListBlocks
-end
 section
 
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing Filter Topology

@@ -3,7 +3,6 @@ import ArtinConjecture.GaloisFields.Families.HidaLimit.ClassicalDensity
 import ArtinConjecture.GaloisFields.Families.CoefficientExtension.TensorAlgebra
 set_option autoImplicit false
 set_option maxHeartbeats 800000
-set_option linter.style.haveILetI false
 open Filter ArtinSoluble
 open DworkFamily.St (Ql)
 noncomputable section

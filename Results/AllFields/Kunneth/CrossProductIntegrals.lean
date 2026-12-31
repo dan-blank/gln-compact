@@ -3,7 +3,6 @@ import Results.AllFields.Kunneth.CohomologyRing
 import Results.AllFields.Kunneth.Vanishing
 import Results.AllFields.Kunneth.CrossProductLinearAlgebra
 
-set_option autoImplicit false
 
 noncomputable section
 

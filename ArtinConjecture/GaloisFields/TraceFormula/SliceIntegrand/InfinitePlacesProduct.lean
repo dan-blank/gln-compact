@@ -3,8 +3,6 @@ import ArtinConjecture.GaloisFields.AutomorphicForms.Slices.MinimalSlice
 import ArtinConjecture.GaloisFields.AutomorphicForms.Slices.SupportBox
 import ArtinConjecture.GaloisFields.Statements.Slices.KernelContinuity
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open Matrix NumberField
 open scoped ContDiff Classical
 noncomputable section

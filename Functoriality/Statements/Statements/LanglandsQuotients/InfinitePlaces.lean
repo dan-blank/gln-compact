@@ -4,7 +4,6 @@ import Functoriality.SmallRank.RealGroups.LanglandsClassification.Statement
 import Functoriality.SmallRank.AutomorphicForms.LocalBaseChange.Statement
 open Matrix MeasureTheory
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule
 open SymplecticTransfer (rt)

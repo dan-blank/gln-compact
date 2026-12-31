@@ -114,7 +114,6 @@ theorem exists_reduced_pair (p : k[X]) {q : k[X]} (hq : q ≠ 0) :
 
 end Reduced
 
-section MatrixConditionReduction
 
 theorem solver (d : ℤ → ℤ) (q a : ℤ) (good : ℤ → Prop) (h0 : d 0 = q) (h1 : d 1 = 1 - a + q)
     (hg0 : good 0) (hg1 : good 1) (hgood : ∀ n : ℤ, good n ∨ good (n - 1))
@@ -178,7 +177,6 @@ theorem solver (d : ℤ → ℤ) (q a : ℤ) (good : ℤ → Prop) (h0 : d 0 = q
         rw [show (n : ℤ) - 2 + 2 = n by ring, show (n : ℤ) - 2 - 2 = (n : ℤ) - 4 by ring] at h
         linear_combination h + 2 * e2 - e4
 
-end MatrixConditionReduction
 
 section Curve
 

@@ -7,7 +7,6 @@ import ArtinConjecture.AllFieldsProofs.RankInduction.RibbonInductionStep.ErrorVa
 import ArtinConjecture.AllFieldsProofs.RankInduction.RibbonInductionStep.BlockFunctions
 import ArtinConjecture.AllFieldsProofs.RankInduction.RibbonInductionStep.Regularity
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 namespace ArtinAllFieldsProofs.GaugedNormalField
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.RankInduction₂ ArtinAllFields.Gal ArtinSoluble ArtinSoluble.CA Filter IsLocalRing
 variable {p : ℕ} [Fact p.Prime] {O : Type} [CommRing O] [IsScal p O] {D : Setting p} {A : D.Cls} {n : ℕ} {a b m : ℕ} {𝔜 : Chain O A}

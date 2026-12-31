@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFields.EveryField.BlockStep.BasicTestDefs
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.SmoothModuleBaseChange
 open CategoryTheory Topology TensorProduct _root_.ArtinAllFields.EF ArtinAllFields.EF.Sh ArtinAllFields.EF.BlockStep₂

@@ -1,7 +1,6 @@
 import AnabelianGeometry.ReciprocityLaw.Prym.LiftingSteps
 import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Part08.Part04
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Prym.Lifting.Scalars

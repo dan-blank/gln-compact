@@ -2,7 +2,6 @@ import AnabelianGeometry.PadicSection.Covers.Descent
 import AnabelianGeometry.PadicSection.Covers.LargeRank
 import AnabelianGeometry.PadicSection.Covers.HeisenbergStatement
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.PadicSection.Covers

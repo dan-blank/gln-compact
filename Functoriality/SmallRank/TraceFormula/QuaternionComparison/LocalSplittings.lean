@@ -7,7 +7,6 @@ open NumberField IsDedekindDomain Matrix CharactersWithLocalConditions Automorph
 open AutomorphicRepresentationsGL (FiniteAdeles₄)
 open HilbertGaloisRepresentation.A (CMQuaternionData)
 open UnitarySimilitudeShimura (SplitE)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation.QuaternionMatrixModel
 variable {d : CMQuaternionData}
@@ -103,7 +102,6 @@ open NumberField IsDedekindDomain CharactersWithLocalConditions AutomorphyLiftin
 open AutomorphicRepresentationsGL (RP reE)
 open HilbertGaloisRepresentation.A (CMQuaternionData)
 open UnitarySimilitudeShimura (SplitE)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation.QuaternionMatrixModel
 section loc
@@ -276,7 +274,6 @@ end
 section
 open scoped NumberField Quaternion TensorProduct Matrix ComplexOrder ComplexConjugate
 open NumberField Matrix CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 open HilbertGaloisRepresentation.A (CMQuaternionData)

@@ -49,7 +49,6 @@ end T
 end SemistableCompatibility.ParahoricLifting
 end
 end
-section
 
 noncomputable section
 namespace SemistableCompatibility
@@ -270,5 +269,4 @@ theorem eRec (k : ℕ) (hk1 : 1 ≤ k) (hkm : k < m) :
 end ParahoricBlockIdempotents
 end SemistableCompatibility
 
-end
 end

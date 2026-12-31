@@ -3,7 +3,6 @@ import Reciprocity.RegularWeight.Statements.EndStatements.GaloisDefinitions
 import Functoriality.SmallRank.GaloisRepresentations.PotentialAutomorphy.ThorneLifting
 section
 open scoped NNReal
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RegularReciprocity.FrattiniUltrametricMatrixNorm
 variable {K : Type*} [NormedField K] [IsUltrametricDist K] {ι : Type*} [Fintype ι] [DecidableEq ι]
@@ -68,7 +67,6 @@ end
 end
 section
 open scoped NNReal
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RegularReciprocity.FrattiniUltrametricMatrixNorm
 variable {K : Type*} [NormedField K] [IsUltrametricDist K] {ι : Type*} [Fintype ι] [DecidableEq ι]
@@ -124,7 +122,6 @@ end
 end
 section
 open scoped NNReal
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RegularReciprocity.FrattiniUltrametricMatrixNorm
 variable {K : Type*} [NormedField K] [IsUltrametricDist K] {ι : Type*} [Fintype ι] [DecidableEq ι]
@@ -203,7 +200,6 @@ end
 end
 section
 open scoped NNReal
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RegularReciprocity.FrattiniUltrametricMatrixNorm
 variable {K : Type*} [NormedField K] [IsUltrametricDist K] {ι : Type*} [Fintype ι] [DecidableEq ι]
@@ -252,7 +248,6 @@ end
 end
 section
 open scoped NNReal
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RegularReciprocity.FrattiniUltrametricMatrixNorm
 variable {K : Type*} [NormedField K] [IsUltrametricDist K] {ι : Type*} [Fintype ι] [DecidableEq ι]
@@ -336,7 +331,6 @@ end
 end
 section
 open scoped NNReal
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RegularReciprocity.FrattiniUltrametricMatrixNorm
 variable {K : Type*} [NormedField K] [IsUltrametricDist K] {ι : Type*} [Fintype ι] [DecidableEq ι]
@@ -421,7 +415,6 @@ end
 end
 section
 open scoped NNReal
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RegularReciprocity.FrattiniUltrametricMatrixNorm
 open DworkFamily.St
@@ -496,7 +489,6 @@ end
 end
 section
 open scoped NNReal
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RegularReciprocity.FrattiniUltrametricMatrixNorm
 open DworkFamily.St
@@ -555,7 +547,6 @@ end
 end
 section
 open scoped NNReal
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RegularReciprocity.FrattiniUltrametricMatrixNorm
 open DworkFamily.St
@@ -605,7 +596,6 @@ theorem frattiniAvoidField_of_fGal_fAb (hg : GaloisCorrespondenceLaws) (ha : FAb
 end RegularReciprocity.FrattiniUltrametricMatrixNorm
 end
 end
-section
 noncomputable section
 namespace RegularReciprocity
 open DworkFamily.St
@@ -616,5 +606,4 @@ theorem frattiniAvoidField_of (g : GaloisCorrespondenceLaws) (a : FAb) : Frattin
 
 end RegularReciprocity
 
-end
 end

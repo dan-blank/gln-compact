@@ -10,7 +10,6 @@ import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.WeakMarking
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.LevelTower.CurvePointsInTower
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.LevelTower.ApproximantHyperplanes
 
-section
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.LevelTower
 variable {p : ℕ} [Fact p.Prime]
@@ -66,4 +65,3 @@ theorem towerFieldIsUnionOfCurveFields_holds₇_atEveryPrime (hI : InAtEveryPrim
 
 end AbsoluteGrothendieck.WeakMarkings.U.LevelTower
 
-end

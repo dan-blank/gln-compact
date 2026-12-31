@@ -4,7 +4,6 @@ import Functoriality.SmallRank.Statements.SymplecticTransfer.VolumeAndSpectrum
 import Functoriality.SmallRank.Statements.SymplecticTransfer.WhittakerUniqueness
 import Functoriality.SmallRank.AutomorphicForms.EisensteinContinuation.GenuineBumpFunction
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WhittakerFunctionals
 open SymplecticTransfer AdelicSymplecticBasics

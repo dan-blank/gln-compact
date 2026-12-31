@@ -12,7 +12,6 @@ import Functoriality.SmallRank.ClassFieldTheory.CyclicExtensions.GrunwaldPrimeDe
 section
 open Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers.GroupRingCancellation
 
@@ -204,7 +203,6 @@ end
 section
 open Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers.GroupRingCancellation
 
@@ -396,7 +394,6 @@ end
 section
 open Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers.GroupRingCancellation.SeparationHypotheses₂
 variable {Ψ Ψ' 𝒞 W I : Type} [CommGroup Ψ] [CommGroup Ψ'] [MulAction Ψ 𝒞] [Fintype I]
@@ -782,7 +779,6 @@ end
 section
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers
 open AutomorphicRepresentationsGL hiding WBC
@@ -855,7 +851,6 @@ end
 end
 section
 open Filter Topology
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers.Xc
 open AutomorphicRepresentationsGL
@@ -1025,7 +1020,6 @@ end
 end
 section
 open NumberField Filter Topology
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers
 open AutomorphicRepresentationsGL hiding WBC
@@ -1153,7 +1147,6 @@ end
 section
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers
 open AutomorphicRepresentationsGL hiding WBC
@@ -1395,9 +1388,6 @@ section
 open NumberField Filter WithZero
 open scoped Classical Pointwise
 open scoped Valued
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SolubleTowers
@@ -1537,14 +1527,11 @@ end ImaginaryQuadraticFields
 end SolubleTowers
 end
 end
-section
 namespace SolubleTowers
 theorem extA : CompactAbelianCharacterExtension := fun _ _ _ _ _ _ H μ hH hμ => CharacterNonvanishing.ext H μ hH hμ
 end SolubleTowers
-end
 section
 open Filter
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers
 

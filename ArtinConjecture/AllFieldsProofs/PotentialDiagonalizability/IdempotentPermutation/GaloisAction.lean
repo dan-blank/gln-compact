@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.RankInduction.PotentialDiagonalizability.
 import Functoriality.SmallRank.PadicHodgeTheory.PotentialDiagonalisability.GaloisActionSpecialisation
 import Functoriality.SmallRank.PadicHodgeTheory.PotentialDiagonalisability.SwissCheeseGaussNorms
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.GaloisPermutesIdempotents
 open PadicHodge

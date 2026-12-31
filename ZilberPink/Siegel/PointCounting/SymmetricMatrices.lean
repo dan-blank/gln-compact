@@ -1,6 +1,5 @@
 import ZilberPink.Siegel.PointCounting.IdempotentFiltration
 
-set_option autoImplicit false
 
 noncomputable section
 namespace SiegelZilberPink.Count

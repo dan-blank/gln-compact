@@ -1,7 +1,6 @@
 import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
 import AbelianVarieties.MumfordTate.ThetaModels.Foundations.ThetaFunction.QuasiPeriod
 
-section
 
 section
 open Abc.AbelianVariety Abc.Galois Abc.ThetaFunction
@@ -303,7 +302,6 @@ end Abc.ComplexTorus
 
 end
 
-end
 
 section
 
@@ -316,7 +314,6 @@ variable {g : ℕ} {I : Type} [Fintype I] {Λ : AddSubgroup (Fin g → ℂ)}
   {s : Matrix (Fin g) (Fin g) ℤ} {M : AlgNumberField} {e : AlgNumbers →+* ℂ} {B : Variety M}
     {w : B.X ⟶ B.X}
   {j : RealVector (Fin g) →+ ValuedPoint B (e.comp (algebraMap M AlgNumbers))} {σ : RingAut ℂ}
-section
 section
 variable {G : Type} [AddCommGroup G] {c : G → ℂ} (c0 : ∀ a, c a ≠ 0)
   (q : ∀ a b, c (a + b) * c (a - b) * c 0 ^ 2 = c a ^ 2 * c b ^ 2)
@@ -523,7 +520,6 @@ theorem exists_differentiable_hermitianForm_period (hΩ : IsPeriodMatrix Ω) (h 
     simp only [sy (Pi.single _ 1), dotProduct_single, mul_one]
     exact dotProduct_comm _ _
 
-end
 
 end Abc.ComplexTorus
 

@@ -3,8 +3,6 @@ import Functoriality.Statements.Statements.AdmissibleFields.UnramifiedLines
 section
 open NumberField Filter Matrix Polynomial
 open scoped Classical Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AdmissibleField.SegmentSwap
@@ -78,8 +76,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AdmissibleField.SegmentSwap
 section

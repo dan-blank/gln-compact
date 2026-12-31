@@ -20,8 +20,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂ siegel)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -176,11 +174,9 @@ end SiegelUnipotentApproximation
 end WeightedShifting
 end
 end
-section
 namespace WeightedShifting
 theorem denseJ_holds : DenseJ := SiegelUnipotentApproximation.denseJ
 end WeightedShifting
-end
 section
 open NumberField
 open AdelicSymplecticBasics (Pl Fv)
@@ -189,7 +185,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localComponentGL)
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace TwistingCharacterDeterminant
@@ -246,7 +241,6 @@ open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localComponentGL)
 open IwahoriModel (Rank)
 open scoped Classical Matrix
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace CongruenceSubgroupTranslation
@@ -292,13 +286,11 @@ end CongruenceSubgroupTranslation
 end WeightedShifting
 end
 end
-section
 namespace WeightedShifting
 theorem interiorAllDegreesAnyWeight_of (hTT : TensorLatticeShiftingUntwisted) (hLE : NormDetTwistedWeightLattice) (hG : ∀ n, IwahoriLevelDatumStatements.GeometricDatumIntermediateLevel n) (hF : IntegralDuality.FinTop) (hN1 : IntegralDuality.InteriorMapNaturality)
     (hWM : WeightLatticeStatements.WeightLatticeExists) : ∀ n, 0 < n → InteriorAllDegreesAnyWeight n :=
   AllDegreesAnyWeight.interiorAllDegreesAnyWeight_of hTT hLE hG hF hWM (CongruenceSubgroupTranslation.transW_of hN1)
 end WeightedShifting
-end
 section
 open scoped Classical
 open NumberField MvPolynomial
@@ -307,8 +299,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (Level dbl)
 open IwahoriModel (Rank)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace SplitPlaceUnitaryAction
@@ -424,8 +414,6 @@ open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (Level GLa prodGL localComponentGL localToAdelicGL dbl)
 open IwahoriModel (Rank)
 open UnitaryCusps.Face (iwahoriPairLevel TIw)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace IwahoriLevelDuality
@@ -519,7 +507,6 @@ theorem sPlus_mem {S : Finset (Pl F)} {v w : Pl F} (h1 : w ∉ S) (h2 : w ≠ v)
   simp only [UnitaryCusps.Face.sPlus, Finset.mem_insert, not_or]
   exact ⟨h2, h3, h1⟩
 end lvu
-section dual
 theorem iwahori_le_iwahori₅ {F : Type} [Field F] [NumberField F] {w : Pl F} {n : ℕ} : TameTaylorWilesSystems.IwahoriSubgroup₃ w n ≤ AutomorphicRepresentationsGL.Iw w n := fun x hx => by
   have h := (TameTaylorWilesSystems.DoubleCosetRepresentatives₅.memIw TameTaylorWilesSystems.finIdx).1 hx
   exact AutomorphicCohomology.UnipotentTorusConjugation.memI.2 ⟨fun i j => ⟨(AutomorphicCohomology.UnipotentTorusConjugation.nle _).2 (h.1 i j).1, (AutomorphicCohomology.UnipotentTorusConjugation.nle _).2 (h.1 i j).2⟩,
@@ -528,7 +515,6 @@ theorem dualT_mem_iwahori {F : Type} [Field F] [NumberField F] [IsCMField F] (w 
     (hg : g ∈ AutomorphicRepresentationsGL.Iw w n) : ArithmeticGroupCohomology.SiegelBlockRelations.antiTransposeInv (UnitaryLift.cL (E := F) (w := w) rfl) g ∈ AutomorphicRepresentationsGL.Iw (cP w) n :=
   iwahori_le_iwahori₅ (ArithmeticGroupCohomology.SiegelBlockRelations.antiTransposeInv_mem_parahoric _ (DefiniteUnitaryGroup.valuation_localConj _ rfl) _
     (fun i j h => by simp only [Fin.val_rev] at h ⊢; have := i.2; omega) g (AutomorphicCohomology.UnipotentTorusConjugation.iwahori_le_iwahori₃ hg))
-end dual
 end IwahoriLevelDuality
 end WeightedShifting
 end
@@ -543,8 +529,6 @@ open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (Level GLa prodGL localComponentGL localToAdelicGL dbl)
 open IwahoriModel (Rank)
 open UnitaryCusps.Face (iwahoriPairLevel TIw IsIwahoriOperatorAction sPlus)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace SphericalGeneratorSatakeRelation
@@ -689,8 +673,6 @@ open NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open CharactersWithLocalConditions (Fld)
 open AutomorphyLiftingStatement (Ol Ql)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace IwahoriDoubleCosetComparison
@@ -714,8 +696,6 @@ open NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open CharactersWithLocalConditions (Fld)
 open AutomorphicComparison (Rp GLv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace SphericalMultiplicityOne

@@ -4,7 +4,6 @@ import Functoriality.SmallRank.AutomorphicForms.DefiniteUnitaryGroups.Intermedia
 open scoped NumberField TensorProduct Topology Classical
 open IsDedekindDomain NumberField AutomorphyLiftingStatement Matrix Filter DefiniteUnitaryGroup
 
-set_option linter.unusedSectionVars false
 
 namespace TameTaylorWilesSystems.SupercuspidalCongruence
 variable {E : Type} [Field E] [NumberField E] [IsCMField E]

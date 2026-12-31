@@ -107,7 +107,6 @@ end
 end
 section
 open Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UniformisedCohomology
 namespace CharacterSpaceFibres
@@ -269,7 +268,6 @@ end
 end
 section
 open CategoryTheory Limits AlgebraicGeometry Opposite EtaleCohomologyTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UniformisedCohomology
 namespace SpecMapFunctoriality

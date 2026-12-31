@@ -5,7 +5,6 @@ import Mathlib.Topology.Algebra.Group.Subgroup
 import Mathlib.Topology.Connected.TotallyDisconnected
 import Mathlib.GroupTheory.Commutator.Basic
 
-set_option autoImplicit false
 
 open Function
 

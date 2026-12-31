@@ -5,8 +5,6 @@ import Functoriality.SmallRank.AutomorphicForms.PoincareSeries.MinkowskiPairingB
 import Functoriality.SmallRank.AutomorphicForms.GlobalIntertwiningOperator.IntegralLemmas
 section
 open NumberField Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker
 open SymplecticTransfer UnitaryLift
@@ -149,8 +147,6 @@ end
 end
 section
 open MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.UnitaryHeckeSmoothing
 open SymplecticTransfer
@@ -313,8 +309,6 @@ end
 section
 open MeasureTheory Filter Topology Pointwise
 open scoped ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.UnitaryHeckeSmoothing
 open SymplecticTransfer
@@ -429,8 +423,6 @@ end
 section
 open MeasureTheory Filter Topology Pointwise
 open scoped ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.UnitaryHeckeSmoothing
 open SymplecticTransfer
@@ -563,8 +555,6 @@ end
 end
 section
 open MeasureTheory Filter Topology Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.UnitaryHeckeSmoothing
 open SymplecticTransfer
@@ -686,8 +676,6 @@ end
 end
 section
 open MeasureTheory Filter Topology Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.UnitaryHeckeSmoothing
 open SymplecticTransfer
@@ -772,15 +760,12 @@ theorem R_loc {L : H → ℝ} {c : ℝ} (hl : ∀ x, ∀ y ∈ tsupport h, L x -
 end UnitaryWhittaker.UnitaryHeckeSmoothing
 end
 end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker
 def LeviRestrictionOrthogonal : Prop := ForallSiegelSectionData fun _ d => FiniteDimensional ℂ d.𝒲 → d.𝒲 ≤ d.𝒟 →
   (∀ w ∈ d.𝒲, ∀ x, ∀ c ∈ d.𝒵, d.leviInner (d.res w x) c = 0) ∧
   ∀ Φ ∈ d.𝒟, (∀ t x, Φ (d.z t x) = Real.exp (d.ρ * t) * Φ x) → ∃ w ∈ d.𝒲, ∀ x, d.res (Φ - w) x ∈ d.𝒵
 end UnitaryWhittaker
-end
 end
 section
 open NumberField Matrix MeasureTheory Filter Topology
@@ -796,8 +781,6 @@ end
 section
 open MeasureTheory Filter Topology
 open scoped ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.SmoothedVectors
 open SymplecticTransfer LocalHarmonicAnalysis.CuspFormDecay
@@ -1045,8 +1028,6 @@ end
 section
 open MeasureTheory Filter Topology
 open scoped ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.SmoothedVectors
 open SymplecticTransfer LocalHarmonicAnalysis.CuspFormDecay

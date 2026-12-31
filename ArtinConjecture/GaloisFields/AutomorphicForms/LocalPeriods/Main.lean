@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.AutomorphicForms.LocalPeriods.Assembly
 import ArtinConjecture.GaloisFields.Statements.Periods.LocalFactorizationAssembly
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField MeasureTheory
 
 theorem ArtinGalois.AutomorphicHeckeAnalysis.ProductMeasureFubini.j2_holds : ArtinGalois.AutomorphicHeckeAnalysis.ProductMeasureFubini.J2 := by

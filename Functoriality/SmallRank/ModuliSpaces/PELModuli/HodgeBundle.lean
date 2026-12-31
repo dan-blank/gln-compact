@@ -7,8 +7,6 @@ import Functoriality.SmallRank.ModuliSpaces.PELModuli.ModuliSchemeExistence
 import Functoriality.SmallRank.ModuliSpaces.PELModuli.ObjectBaseChange
 import Functoriality.SmallRank.ModuliSpaces.PELModuli.ShimuraVarietyExistence
 import Functoriality.SmallRank.ModuliSpaces.PELModuli.LieAlgebraStatements
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 section
@@ -276,9 +274,6 @@ end
 end
 end MiddleDegreeVanishing
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 section
@@ -336,5 +331,4 @@ end SG
 end
 end
 end MiddleDegreeVanishing
-end
 end

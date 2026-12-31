@@ -1,6 +1,5 @@
 import AnabelianGeometry.ReciprocityLaw.Defs
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Galois
 open NumberField

@@ -18,9 +18,6 @@ import Functoriality.SmallRank.LFunctions.SatoTate.ParameterWeights
 section
 open NumberField Filter IsDedekindDomain
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.deprecated false
 noncomputable section
 namespace SolubleTowers
 open AutomorphicRepresentationsGL hiding WBC IsCusp SCusp blk
@@ -89,9 +86,6 @@ end
 section
 open NumberField Filter IsDedekindDomain
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.deprecated false
 noncomputable section
 namespace SolubleTowers
 open AutomorphicRepresentationsGL hiding WBC IsCusp SCusp blk
@@ -179,7 +173,6 @@ end
 section
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers
 theorem fib (T : AutomorphicTransferInputs) (I : AutomorphicTensorProduct.In) (m : ModelsInAlgClosure) (hP : PlaceDictionary₃) (hC : CyclicInductionAndBaseChange) : ∀ (K K' : Type) [Field K] [NumberField K] [Field K']
@@ -194,9 +187,6 @@ end
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace CyclicBaseChange.SelfTwistTempered
@@ -279,9 +269,6 @@ end
 section
 open NumberField Filter Polynomial
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace CyclicBaseChange.SelfTwistTempered

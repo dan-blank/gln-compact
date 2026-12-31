@@ -3,7 +3,6 @@ import GaussianModel.QuaternionForms.Walls.Brackets.SecondOrder
 namespace QuaternionForms.Walls
 open Set Filter Topology MeasureTheory
 open scoped ENNReal ContDiff
-set_option linter.unusedSectionVars false
 
 variable {X ι : Type} [TopologicalSpace X] [MeasurableSpace X] [BorelSpace X] [T2Space X] {H : Set (X → ℝ≥0∞)} [Boxed H] {d : ℕ}
   {μ : Multiset (X → ℝ) → Measure X} {I I' : (X → ℝ) → Multiset (Form X) → ℝ} {φ f g : X → ℝ} {c : Multiset (Form X)} {q : Form X} {S : Set X} {x : X}

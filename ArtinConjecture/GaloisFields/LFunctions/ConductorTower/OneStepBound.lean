@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.LFunctions.ConductorTower.PlacesAbove
 import ArtinConjecture.GaloisFields.LocalFields.WeilParameters.RankEquality
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open NumberField IsDedekindDomain Filter
 noncomputable section
 namespace ArtinGaloisProofs.condJ

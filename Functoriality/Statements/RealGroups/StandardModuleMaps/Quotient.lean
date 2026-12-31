@@ -1,6 +1,5 @@
 import Functoriality.Statements.RealGroups.StandardModuleMaps.Invariants
 open Matrix MeasureTheory Complex
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace InducedModule.StandardModuleInvariants
 open SymplecticTransfer (rt)

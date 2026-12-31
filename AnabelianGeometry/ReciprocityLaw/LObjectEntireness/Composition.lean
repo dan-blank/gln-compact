@@ -3,7 +3,6 @@ import AnabelianGeometry.ReciprocityLaw.LObjectEntireness.Numerators
 import AnabelianGeometry.ReciprocityLaw.LObjectEntireness.ZetaFactor
 import AnabelianGeometry.ReciprocityLaw.Composition
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.LObjectEntireness
 open NumberField Filter Topology

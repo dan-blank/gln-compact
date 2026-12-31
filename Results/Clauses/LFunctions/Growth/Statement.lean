@@ -6,7 +6,6 @@ import Results.Clauses.GaloisRepresentations.Artin.Statement
 import Results.Clauses.Motives.Projectors.Defs
 import Results.Clauses.Statements.Definitions.ChosenObjects
 
-set_option autoImplicit false
 
 open NumberField IsDedekindDomain AlgebraicGeometry Filter Complex
 open scoped Classical Pointwise

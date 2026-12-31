@@ -1,8 +1,6 @@
 import ArtinConjecture.GaloisFields.TraceFormula.SliceIntegrand.SmoothnessLemmas
 import ForMathlib.Compatibility.MemLp
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open Matrix NumberField
 open scoped ContDiff Classical
 noncomputable section

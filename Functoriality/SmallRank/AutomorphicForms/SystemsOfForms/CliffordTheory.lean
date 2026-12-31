@@ -2,8 +2,6 @@ import Functoriality.SmallRank.AutomorphicForms.SystemsOfForms.CosetProjectors
 import Functoriality.SmallRank.AutomorphicForms.CMBaseChange.CyclicChains
 open NumberField
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SolubleTowers.DeepCharacterCliffordTheory
 open WeilDeligneTheory CharactersWithLocalConditions AutomorphyLiftingStatement SolubleTowers.N

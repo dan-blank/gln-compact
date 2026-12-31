@@ -2,7 +2,6 @@ import AnabelianGeometry.CoveringTowers.Crowell.Topology
 import AnabelianGeometry.CoveringTowers.Exact.Basic.Translation
 import AnabelianGeometry.CoveringTowers.Exact.Operators.Defs
 
-set_option autoImplicit false
 
 noncomputable section
 

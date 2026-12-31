@@ -706,7 +706,6 @@ theorem intP1 {p : ℕ} [Fact p.Prime] (hE : T.NilpotentExpLaws p) (hC : T.LogCo
     exact admissible_of_isSemistableBoundedWeights (hO.dual _ n h H _ (integers_isCoefficientRing E') a)
 end SemistableCompatibility
 end
-section
 
 namespace SemistableCompatibility
 variable {p : ℕ} [Fact p.Prime]
@@ -715,4 +714,3 @@ theorem adLaws (hE : T.NilpotentExpLaws p) (hC : T.LogCocycleLaws p) (hI : T.Per
       T.IntP1 p :=
   ⟨sStMax hE hC hI, deRham_of_semistable hE hC hI, realN1 hE hC hI, intP1 hE hC hI hS hO⟩
 end SemistableCompatibility
-end

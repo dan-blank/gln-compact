@@ -4,7 +4,6 @@ import Motives.AbelianVarieties.ClassicalResults.Heights.CanonicalThetaHeight.Th
 import Motives.AbelianVarieties.ClassicalResults.AbelianVarieties.ComplexMultiplication.TorusTorsion
 import Motives.AbelianVarieties.ClassicalResults.ModuliSpaces.SiegelFamily.ParameterOfTorus
 
-set_option autoImplicit false
 
 noncomputable section
 namespace AbelianMotives.ClassicalResults₂.CanonicalLiftHeight

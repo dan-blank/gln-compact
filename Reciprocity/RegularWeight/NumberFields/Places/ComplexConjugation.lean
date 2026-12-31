@@ -350,7 +350,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open NormFunctor (LvJ)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -389,7 +388,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -449,7 +447,6 @@ open NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace AuxiliaryPrimeNonDivisibility
@@ -509,14 +506,12 @@ theorem genBd_of (hI : Indep) (hN : ExistsPrimeNonzeroGenericValue) (hC : Cong) 
 end WeightedShifting
 end
 end
-section
 namespace WeightedShifting
 namespace GenericElementBound
 theorem genBd_of_nonzero_value_of_congruence (hN : GenericValueCongruence.ExistsPrimeNonzeroGenericValue) (hC : GenericValueCongruence.Cong) : GenBd :=
   genBd_of GenericValueIndependence.indep_holds hN hC
 end GenericElementBound
 end WeightedShifting
-end
 section
 open CharactersWithLocalConditions AutomorphyLiftingStatement IsLocalRing NumberField
 noncomputable section

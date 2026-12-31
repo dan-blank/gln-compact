@@ -1,6 +1,5 @@
 import Results.AllFields.WeilDeligneOperations.SubquotientsStatement
 
-set_option autoImplicit false
 
 open NumberField
 

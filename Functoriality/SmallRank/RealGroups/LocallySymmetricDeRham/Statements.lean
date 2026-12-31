@@ -3,8 +3,6 @@ section
 open scoped Matrix Topology Classical ComplexConjugate
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 def AllSym (P : ∀ (G A ι κ Gf : Type) [Group G] [TopologicalSpace G] [MeasurableSpace G] [LG G] [NormedRing A]
@@ -132,8 +130,6 @@ section
 open scoped Matrix Topology Classical ComplexConjugate
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace CuspHeightOrbitBound
@@ -163,8 +159,6 @@ section
 open scoped Matrix Topology Classical
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace CuspHeightOrbitBound
@@ -281,8 +275,6 @@ section
 open scoped Matrix Topology Classical ComplexConjugate
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace CuspHeightOrbitBound
@@ -377,8 +369,6 @@ section
 open scoped Matrix Topology Classical ComplexConjugate
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace CuspCutoffLimit
@@ -543,8 +533,6 @@ section
 open scoped Matrix Topology Classical ComplexConjugate
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace BasicFormResolution
@@ -584,8 +572,6 @@ end
 section
 open scoped Matrix Topology Pointwise
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace CentrelessPartitionOfUnity
@@ -663,8 +649,6 @@ end
 section
 open scoped Matrix
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace FormComplexRepresentation
@@ -725,8 +709,6 @@ end
 section
 open scoped Matrix
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace DualityExactnessStatements
@@ -751,8 +733,6 @@ end
 section
 open scoped Matrix
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace CompactSupportCodifferential
@@ -793,8 +773,6 @@ end
 section
 open scoped Matrix
 open MeasureTheory LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace DualFormComplex
@@ -856,8 +834,6 @@ end
 section
 open scoped Matrix
 open MeasureTheory LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace FormPairingChainMap
@@ -928,8 +904,6 @@ end
 section
 open scoped Matrix ComplexConjugate
 open MeasureTheory LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace UnfoldingIntegrationByParts
@@ -963,8 +937,6 @@ end
 section
 open scoped Matrix Topology ComplexConjugate ContDiff
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace ConjugateExtensionCodifferential
@@ -1048,8 +1020,6 @@ end
 section
 open scoped Matrix Topology ComplexConjugate Pointwise Classical
 open Filter LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace AveragingCodifferential
@@ -1204,8 +1174,6 @@ end
 section
 open scoped Matrix Topology ComplexConjugate
 open MeasureTheory Filter LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace UnfoldingIntegral
@@ -1330,8 +1298,6 @@ section
 open scoped Matrix Topology Classical ComplexConjugate
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace SmoothRepresentativeWeakClosed
@@ -1367,8 +1333,6 @@ end SmoothRepresentativeWeakClosed
 end LocallySymmetricDeRham
 end
 end
-section
-set_option linter.unusedVariables false
 namespace LocallySymmetricDeRham
 namespace SmoothRepresentativeWeakClosed
 theorem hodge_of_parts (hW : WeakCl) (hP : PrimL2) (hR : SmoothDecayingRepresentative) : Hodge := by
@@ -1380,4 +1344,3 @@ theorem hodge_of_parts (hW : WeakCl) (hP : PrimL2) (hR : SmoothDecayingRepresent
   exact hR hE hCa hSm G A ι κ Gf S hLG δ w g s₀ M i I hw hSmt hH L Kf m C hDec hOL Φ hΦ c k v u hc hk hB hd hv h1 h2 h3 h4
 end SmoothRepresentativeWeakClosed
 end LocallySymmetricDeRham
-end

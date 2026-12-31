@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.LFunctions.SpectralDensity.PairFactorBound
 import ForMathlib.Compatibility.MemLp
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open MeasureTheory Complex Filter Set
 open scoped Classical Topology
 noncomputable section

@@ -2,8 +2,6 @@ import Functoriality.Statements.Statements.LanglandsQuotients.RealQuotients
 section
 open Matrix
 open scoped ContDiff
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace InducedModule.TranslationTuples
 open SymplecticTransfer (rt)
@@ -132,8 +130,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace InducedModule.TranslationTuples
 open SymplecticTransfer (rt)

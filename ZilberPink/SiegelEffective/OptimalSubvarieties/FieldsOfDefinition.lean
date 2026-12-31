@@ -1,7 +1,6 @@
 import ZilberPink.SiegelEffective.OptimalSubvarieties.Specialisation
 import ZilberPink.SiegelEffective.OptimalSubvarieties.SpecialDimensionCount
 
-set_option autoImplicit false
 noncomputable section
 namespace SiegelEffective
 open SiegelZilberPink Matrix Complex MvPolynomial SpecialDimensionCount

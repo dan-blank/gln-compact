@@ -12,7 +12,6 @@ open AbcNumberFields.ThetaHeights MeasureTheory MvPolynomial
 
 variable {g M : ℕ}
 
-section Analytic
 
 section ThetaSeries
 
@@ -298,6 +297,5 @@ theorem ae_ne_zero_of_differentiable {f : (Fin g → ℂ) → ℂ} (hf : Differe
   rw [ae_iff]
   simpa only [ne_eq, not_not] using volume_zeroSet_of_differentiable g f hf a ha
 
-end Analytic
 
 end AbcNumberFields.ThetaHeights.ArchSqNormAnalytic

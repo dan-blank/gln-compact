@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.Operators.Measure
 import ArtinConjecture.SolubleLayers.LinearMethod.Multivectors.Germ.AbstractRings
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open Filter Topology
 namespace ArtinAllFieldsProofs.EmbeddingSeparation

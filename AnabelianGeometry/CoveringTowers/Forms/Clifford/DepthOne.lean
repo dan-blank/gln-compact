@@ -1,7 +1,6 @@
 import AnabelianGeometry.CoveringTowers.Algebra.Charpoly
 import AnabelianGeometry.CoveringTowers.Forms.Clifford.Components
 
-set_option autoImplicit false
 
 noncomputable section
 

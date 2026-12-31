@@ -4,7 +4,6 @@ noncomputable section
 open scoped Classical
 namespace ArtinAllFields.EF.An.DistributionRules
 open ArtinSoluble ArtinSoluble.L ArtinSoluble.L.Loc Filter Topology ArtinSoluble.C.Rec ArtinSoluble.L.Loc.LocalModelProperties Matrix
-set_option linter.unusedSectionVars false
 variable {p N h : ℕ} [hp : Fact p.Prime] {𝔈 : Loc.Curve p} {K : PField p} [FiniteDimensional ℚ_[p] K] (F : Loc.Model 𝔈 K) (s : Bool)
   {Ψ : Matrix (Fin N) (Fin N) K → ℂ_[p]}
 

@@ -29,7 +29,6 @@ import Results.Clauses.Motives.Chow.DiagonalIntersection
 import Results.Clauses.Motives.ChowCohomology.PoincareDuality
 import Results.Clauses.Motives.TraceMap.Naturality
 
-set_option autoImplicit false
 
 namespace MainClauses.ArithmeticGeometry.Chow.Leaves
 

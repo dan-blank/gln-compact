@@ -6,7 +6,6 @@ import AnabelianGeometry.ReciprocityLaw.Layers.RiemannExistence
 import AnabelianGeometry.ReciprocityLaw.UnrestrictedRamification.MultiplierCriteria
 import AnabelianGeometry.ReciprocityLaw.HodgeTateWeights.Main
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Strong
 variable (purity_and_riemann_hypothesis : IntegralRep.Main) (galois : GaloisSteps) (steps : CurveSteps)

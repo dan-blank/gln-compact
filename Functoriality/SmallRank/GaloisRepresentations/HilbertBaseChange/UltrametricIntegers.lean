@@ -21,7 +21,6 @@ import Functoriality.SmallRank.HeckeAlgebras.UnitarySimilitude.CentralOperators
 import Functoriality.SmallRank.PadicGroups.Characters.GeneralLinearGroup
 section
 open Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation.A.UltrametricIntegers
 variable {k : Type} [NormedField k] [IsUltrametricDist k]
@@ -237,7 +236,6 @@ end
 section
 open Matrix
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation.A.UltrametricIntegers
 variable {k : Type} [NormedField k] [IsUltrametricDist k] {N : ℕ}
@@ -410,7 +408,6 @@ open AutomorphicComparison (Rp GLv)
 open QuaternionJacquetLanglands (U2 FormsOfLevel₃ FormsOfOpenLevel Const Has IsIsotypic₂ IsSplitPlaceEmbedding pw IntegralUnitaryLevel LocalUnitarySubgroup)
 open UnitarySimilitudeShimura (GLw KOs EigV hk subgroupFixedVectors HeckeIndicator₂ SplitE Over CrisBox qw Far)
 open LocalHarmonicAnalysis.LinkedSegments (cl supp)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation.A
 structure CMQuaternionData : Type 1 where
@@ -542,7 +539,6 @@ end
 section
 open scoped NumberField
 open NumberField CharactersWithLocalConditions AutomorphyLiftingStatement
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation.A
 namespace CMQuaternionData
@@ -1264,7 +1260,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation.A.UltrametricIntegers
 open AdelicSymplecticBasics (Pl Fv)
@@ -1656,7 +1651,6 @@ end
 section
 open scoped Classical Matrix
 open Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation.A.UnitaryGroupElements
 section sl
@@ -1706,7 +1700,6 @@ open NumberField Filter CharactersWithLocalConditions AutomorphyLiftingStatement
 open AutomorphicComparison (Rp GLv)
 open QuaternionJacquetLanglands (U2 FormsOfLevel₃ FormsOfOpenLevel Const Has IsIsotypic₂ IsSplitPlaceEmbedding pw IntegralUnitaryLevel LocalUnitarySubgroup)
 open UnitarySimilitudeShimura (GLw KOs EigV hk subgroupFixedVectors HeckeIndicator₂ SplitE)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation.A.UnitaryGroupElements
 variable (d : CMQuaternionData)
@@ -1770,7 +1763,6 @@ open NumberField Filter CharactersWithLocalConditions AutomorphyLiftingStatement
 open AutomorphicComparison (Rp GLv)
 open QuaternionJacquetLanglands (U2 FormsOfLevel₃ FormsOfOpenLevel Const Has IsIsotypic₂ IsSplitPlaceEmbedding pw IntegralUnitaryLevel LocalUnitarySubgroup)
 open UnitarySimilitudeShimura (GLw KOs EigV hk subgroupFixedVectors HeckeIndicator₂ SplitE)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation.A.UnitaryGroupElements
 variable {d : CMQuaternionData}
@@ -1823,7 +1815,6 @@ open scoped NumberField Classical Matrix Topology
 open NumberField Filter CharactersWithLocalConditions AutomorphyLiftingStatement Polynomial
 open AutomorphicComparison (Rp GLv)
 open UnitarySimilitudeShimura (GLw KOs EigV hk subgroupFixedVectors HeckeIndicator₂ SplitE)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation.A.UnitaryGroupElements
 variable {E : Type} [Field E] [NumberField E] {w : Pl E}
@@ -1900,7 +1891,6 @@ open NumberField Filter CharactersWithLocalConditions AutomorphyLiftingStatement
 open AutomorphicComparison (Rp GLv)
 open QuaternionJacquetLanglands (U2 FormsOfLevel₃ FormsOfOpenLevel Const Has IsIsotypic₂ IsSplitPlaceEmbedding pw IntegralUnitaryLevel LocalUnitarySubgroup)
 open UnitarySimilitudeShimura (GLw KOs EigV hk subgroupFixedVectors HeckeIndicator₂ SplitE)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation.A.UnitaryGroupElements
 section gen

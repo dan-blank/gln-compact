@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.Motives.SubvarietiesComplexStructure
 import AnabelianGeometry.TeichmullerForms.Siegel.Galois.Existence
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Motives.Adelic

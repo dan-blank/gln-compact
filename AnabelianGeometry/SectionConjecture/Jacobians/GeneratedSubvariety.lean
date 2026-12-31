@@ -4,7 +4,6 @@ import Results.Clauses.AbelianVarieties.GroupSchemes.KernelAndImage
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.AlgebraicGroupStructure.JacobianReducedClosedSubgroup
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GeometricProperties.IrreducibleOverAlgClosed
 
-set_option autoImplicit false
 
 noncomputable section
 namespace SectionsAndComplements.Jac

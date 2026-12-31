@@ -1,7 +1,6 @@
 import Results.Clauses.LFunctions.Growth.SelbergClassDefs
 import Results.Clauses.LFunctions.GrandRiemannHypothesis.Steps
 
-set_option autoImplicit false
 
 namespace MainClauses.ArithmeticGeometry.Rest.ZerosAndPoles
 

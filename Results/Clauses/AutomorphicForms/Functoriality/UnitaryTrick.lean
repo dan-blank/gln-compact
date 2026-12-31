@@ -2,7 +2,6 @@ import Results.Clauses.AutomorphicForms.Functoriality.PropertiesStatement
 import Results.Clauses.AutomorphicForms.Functoriality.UnitaryTrickProducts
 import Results.Clauses.AutomorphicForms.Transfer.FinitePlaces
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open Matrix

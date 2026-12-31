@@ -6,7 +6,6 @@ open MeasureTheory Filter Polynomial Set
 open AutomorphicComparison (GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open SimpleTraceFormula.ConjugationCharts
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.NonellipticVanishing
 variable {F : Type} [Field F] [NumberField F] {v : Pl F} {n : ℕ}
@@ -115,7 +114,6 @@ open scoped Topology ENNReal TensorProduct
 open MeasureTheory Filter Polynomial Set
 open AutomorphicComparison (GLv)
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula
 theorem clozel_harris_taylor : ConjugationProperFinitePlace → DivisionAlgebraUnitsProperties → EllipticElementsEmbed → QuotientIntegralExistence → MatchingFunctionsIntegralEq := by

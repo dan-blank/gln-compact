@@ -309,7 +309,6 @@ open NumberField ChangeOfWeight CategoryTheory
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace NearbyCycles.KernelTransport
@@ -378,7 +377,6 @@ open NumberField ChangeOfWeight
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace NearbyCycles.InducedTrivialScalarAction

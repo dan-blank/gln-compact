@@ -10,7 +10,6 @@ import ArtinConjecture.GaloisFields.PadicHodgeTheory.Slopes.Uniqueness
 import ArtinConjecture.GaloisFields.PadicHodgeTheory.ExteriorPowers.WeilDeligneExistence
 import ArtinConjecture.GaloisFields.PadicHodgeTheory.ExteriorPowers.Main
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open DworkFamily.St ArtinGalois.Data
 open scoped Matrix

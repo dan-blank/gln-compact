@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.BaseChange.ClosedFibreConnectedness.Smoot
 import ArtinConjecture.AllFieldsProofs.BaseChange.ClosedFibreConnectedness.SmallHeight
 
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 namespace ArtinAllFieldsProofs.HartshorneTwoEquationConnectedness
 open ArtinSoluble Iwasawa IsLocalRing ArtinAllFields ArtinAllFields.Fld ArtinAllFields.EisensteinLadder.LinkLocus ArtinAllFields.BaseChange₃

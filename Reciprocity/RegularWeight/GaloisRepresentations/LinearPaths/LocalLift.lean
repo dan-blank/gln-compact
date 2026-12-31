@@ -272,7 +272,6 @@ theorem kummer_character_holds : FramedDeformation.LpHiSt.Chi := by
 end FramedDeformation.LpHiD
 end
 end
-section
 
 theorem FramedDeformation.LinearPaths.smoothHilbert90_holds : FramedDeformation.LinearPaths.SmoothHilbert90 := FramedDeformation.LpHiB.smoothHilbert90₂
 theorem FramedDeformation.LinearPaths.sign_holds : FramedDeformation.LinearPaths.Sign := FramedDeformation.LpHiC.sign
@@ -280,4 +279,3 @@ theorem FramedDeformation.LinearPaths.existsSeparatingCharacter_holds : FramedDe
   FramedDeformation.LpHiSt.existsSeparatingCharacter_of FramedDeformation.LpHiD.place FramedDeformation.LpHiE.uniformiser FramedDeformation.LpHiR.ramInert FramedDeformation.LpHiD.kummer_character_holds
 theorem FramedDeformation.LinearPaths.locLift_holds : FramedDeformation.LinearPaths.LocLift := FramedDeformation.LpHiA.locLift
 
-end

@@ -3,7 +3,6 @@ import AnabelianGeometry.ProPReciprocityLaw.ReciprocityAtEveryPrime.Nodes.Magnus
 import AnabelianGeometry.ProPReciprocityLaw.ReciprocityAtEveryPrime.Nodes.MagnusInvariants.MinorsAndSemilinearDeterminants
 import AnabelianGeometry.CoveringTowers.Surface.Fox
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Dyadic.Nodes.Invariants

@@ -1,7 +1,6 @@
 import Results.Clauses.PadicHodgeTheory.PeriodRingComparison.GaussRing
 import Reciprocity.AllWeights.PadicHodgeTheory.PeriodRingComparison.DeRham
 
-set_option autoImplicit false
 
 noncomputable section
 

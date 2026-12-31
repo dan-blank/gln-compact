@@ -18,7 +18,6 @@ section
 
 open scoped Classical Matrix
 open IsLocalRing
-set_option linter.unusedVariables false
 noncomputable section
 namespace PhiModuleTheory.ValuationTriangularUnits
 
@@ -104,7 +103,6 @@ end
 section
 
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace PhiModuleTheory.TailCardinalitySplitting
 
@@ -167,7 +165,6 @@ section
 open scoped Classical
 open IsDedekindDomain NumberField
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace PhiModuleTheory
 namespace DiagonalTwistFactorisation
@@ -249,7 +246,6 @@ end DiagonalTwistFactorisation
 end PhiModuleTheory
 end
 end
-section
 
 namespace PhiModuleTheory.O.ArtinReesStrictness
 
@@ -285,8 +281,6 @@ theorem artin_rees_coord [IsNoetherianRing B] [Fintype S'] [DecidableEq S'] (I :
   exact ⟨v', fun j => smul_top_coord I m v' hv' j, he⟩
 
 end PhiModuleTheory.O.ArtinReesStrictness
-end
-section
 
 namespace PhiModuleTheory.O
 namespace MonomialIdentityTheorem
@@ -366,7 +360,6 @@ theorem solve {R σ β₁ : Type} [CommRing R] [IsDomain R] [Fintype β₁] [Dec
 
 end MonomialIdentityTheorem
 end PhiModuleTheory.O
-end
 section
 
 open NumberField Module

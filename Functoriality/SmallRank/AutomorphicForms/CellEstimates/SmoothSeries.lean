@@ -1,6 +1,5 @@
 import Mathlib
 import Functoriality.SmallRank.AutomorphicForms.CellEstimates.GaussExpansion
-section
 noncomputable section
 namespace CellEstimates
 open Filter Topology
@@ -91,8 +90,6 @@ theorem series_smooth {ι E X P : Type} [NormedAddCommGroup E] [NormedSpace ℝ 
     exact tsum_of_norm_bounded hv.hasSum h
 end CellEstimates
 end
-end
-section
 noncomputable section
 namespace CellEstimates
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -195,8 +192,6 @@ theorem DerivativesBoundedAt.cis {K : ℕ} {x : E} {f : E → ℝ} {M : ℝ} (h 
   gcongr
 end CellEstimates
 end
-end
-section
 noncomputable section
 namespace CellEstimates
 open Classical in
@@ -309,5 +304,4 @@ theorem asm_tail {Z : Type} (small : ι → Prop) (gh : ι → Ch → ℂ) (t : 
     · simpa [h] using mul_nonneg hη (h0 i)
     · exact le_trans (mul_le_of_le_one_right (norm_nonneg _) (hs1 i)) ((hw i (hs0 i h)).2 hi)
 end CellEstimates
-end
 end

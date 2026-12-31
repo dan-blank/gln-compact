@@ -1,7 +1,6 @@
 import AnabelianGeometry.ReciprocityLaw.LFunctions.Cyclotomic
 import AnabelianGeometry.ReciprocityLaw.DeRham.Main
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.LFunctions
 open DeRham

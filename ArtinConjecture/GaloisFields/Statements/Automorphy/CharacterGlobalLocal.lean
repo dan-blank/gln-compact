@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.Statements.InducedRepresentation.FieldAndCharacters
 import Functoriality.SmallRank.ClassFieldTheory.ArtinMap.Defs
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open scoped NumberField Pointwise
 open DworkFamily.St ArtinGalois.Data
 noncomputable section

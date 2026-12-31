@@ -4,7 +4,6 @@ import Results.Clauses.Motives.ChowGeometry.DegreeOnFibre
 import Results.Clauses.Schemes.ProjectiveSpace.LinearSegreMaps
 import Results.Clauses.Motives.ChowGeometry.SchemeDimension
 
-set_option autoImplicit false
 
 noncomputable section
 

@@ -5,7 +5,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.FarBound.LongSheaves.GoodPrime.He
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 
 namespace FormsAsCovers.Summit.Far.Wild
 

@@ -1,7 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.LFunctions.KatzMeasure.Defs
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedSectionVars false
 noncomputable section
 open Filter Topology
 open scoped Classical

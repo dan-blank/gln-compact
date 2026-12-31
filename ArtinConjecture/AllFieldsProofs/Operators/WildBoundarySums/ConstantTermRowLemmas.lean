@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.Operators.WildBoundarySums.OneWildPlace
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 open Filter Topology Function IsLocalRing
@@ -9,7 +8,6 @@ open ArtinAllFields.EF.Op
 open ArtinSoluble.C.Rec (Pole)
 open ArtinSoluble.L.Loc (Curve Model Z2)
 open scoped Weak
-set_option linter.unusedSectionVars false
 
 section basic
 variable {p : ℕ} [Fact p.Prime]
@@ -220,7 +218,6 @@ theorem isCont_cterm (hpI : (p : B) ∈ I) {f : GL (Fin (a + b)) K → B} (hf : 
 
 end joint
 
-section gen
 
 theorem isCont_slice {X Y B : Type} [TopologicalSpace X] [TopologicalSpace Y] [T2Space X] [CommRing B] {I : Ideal B}
     {Φ : Y × X → B} (h : IsCont I Φ) (y : Y) : IsCont I fun x => Φ (y, x) := by
@@ -236,7 +233,6 @@ theorem integ_sum_mul {X R : Type} [TopologicalSpace X] [CommRing R] {μ : Set X
   have := ArtinAllFields.Cx.Lc.integ_map d (hg i m) (LinearMap.mulRight R (w i))
   simpa only [LinearMap.mulRight_apply] using this.symm
 
-end gen
 
 section Bd
 variable {p : ℕ} [Fact p.Prime] [Fact (7 ≤ p)] {L : ArtinSoluble.L.PField p} [FiniteDimensional ℚ_[p] L]

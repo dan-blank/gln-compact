@@ -1,8 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.LocallyIsomorphicOnBase.BaseChange
-section
 namespace FermatProofs.S_AlgebraicGeometry_Polarisation_IsSymmetric_pullback_of_isPullback
 
-set_option autoImplicit false
 
 p2m_open "CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory AlgebraicGeometry NeronModelInfra GoodReductionJacobian AlgebraicGeometry.Polarisation"
 
@@ -77,10 +75,8 @@ theorem solution
   exact ⟨U, hs, ⟨(Scheme.Modules.pullback _).mapIso e ≪≫ e'⟩⟩
 end S_AlgebraicGeometry_Polarisation_IsSymmetric_pullback_of_isPullback
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits MonoidalCategory AlgebraicGeometry NeronModelInfra GoodReductionJacobian
   AlgebraicGeometry.Polarisation

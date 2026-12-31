@@ -1,6 +1,5 @@
 import AnabelianGeometry.SectionConjecture.UnramifiedOutsideS.Places
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.PadicSection.Basic

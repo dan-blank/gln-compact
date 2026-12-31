@@ -2,7 +2,6 @@ import Functoriality.Statements.Statements.CompletedLFunctions.ComparisonStateme
 import Functoriality.Statements.AutomorphicForms.ModelComparison.FormalSumsMain
 open NumberField IsDedekindDomain Complex Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace CompletedLFunctionTheory.RankinSelbergIsobaric
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk Langlands GaloisRepresentationFacts

@@ -5,7 +5,6 @@ namespace RankTwoForms.Descent
 open GaussianFoundations GaussianFoundations.Galois Maass Lin.Sub Filter Topology
 variable {Ω k : Lin} [Tensor Ω] [Complete Ω] [Tensor k] {S : GenericSurface Ω} {f : SitedFieldEmbedding S.const.lin k} {I : Type} {l : Filter I} {L : I → Lin}
   [∀ i, Sited (L i)] {P : I → Type} {w : ∀ i, Weight (P i)} {T R R' : Set Site} {δ Λ m m' : ℝ}
-set_option linter.unusedSectionVars false
 
 namespace Target
 variable (τ : Target L P T) (a : ∀ x : Σ i, P i, (L x.1).Sub Unit) (i : I) (X Z : (L i).Sub Unit)

@@ -70,7 +70,6 @@ structure AtPrime : Prop where
 namespace AtPrime
 variable (h : AtPrime N S c d v) {p : S} {x : Frame n}
 include h
-set_option linter.unusedSectionVars false
 
 theorem mass (ne : graph (d p) σ ≠ 0) : min (fibre S c v p) (Real.exp (-σ) * ((c p).fieldMirror.zFin v * step v)) ≤ graph (d p) σ ∧
     (min (fibre S c v p) (Real.exp (-σ) * ((c p).fieldMirror.zFin v * step v)) < graph (d p) σ → Real.exp (-σ) * ((c p).fieldMirror.zFin v * step v) = fibre S c v p) := by

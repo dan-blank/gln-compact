@@ -8,7 +8,6 @@ open Lin.Sub Filter Topology Stages Poincare Finset
 open scoped Classical
 variable {L : Lin} [World L] [Sheaves L] [Places L] {Z : Flow} {c : Curve L Z} [c.Spectral] [c.spectrum.Growth] {U I ι : Type} [AddCommGroup U] [Module ℝ U]
   [ShiftRightModule c.spectrum U] [Finite ι] [FiniteDimensional ℝ U] {N : Submodule ℝ c.spectrum.N} [IsProbeSpace N]
-set_option linter.unusedSectionVars false
 
 theorem le_trace {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] (B : E →ₗ[ℝ] E →ₗ[ℝ] ℝ) (p : ∀ x, 0 ≤ B x x)
     (s : ∀ x y, B x y = B y x) (d : E) : B d d ≤ ‖d‖ ^ 2 * ∑ i, B (stdOrthonormalBasis ℝ E i) (stdOrthonormalBasis ℝ E i) := by

@@ -1,6 +1,5 @@
 import Results.Clauses.AutomorphicForms.NewformSatoTate.EquidistributedClasses
 
-set_option autoImplicit false
 
 noncomputable section
 

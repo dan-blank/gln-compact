@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFields.EveryField.RankInduction.Loci
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.LocusBlockSection
 open ArtinAllFields ArtinAllFields.Gal ArtinSoluble Matrix

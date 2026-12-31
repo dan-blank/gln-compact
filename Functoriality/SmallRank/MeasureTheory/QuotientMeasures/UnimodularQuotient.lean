@@ -3,8 +3,6 @@ import Functoriality.SmallRank.Adeles.AdelicGroups.Topology
 section
 open MeasureTheory Filter Topology Set
 open scoped ENNReal NNReal Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.L1
 variable {H : Type} [Group H] [TopologicalSpace H] [IsTopologicalGroup H] [LocallyCompactSpace H] [T2Space H]
@@ -186,8 +184,6 @@ end
 section
 open MeasureTheory Set
 open scoped ENNReal Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.Eu
 variable {H S : Type} [Group H] [MeasurableSpace H] [MeasurableMul₂ H] [MeasurableSpace S] {Γ U : Subgroup H}
@@ -263,8 +259,6 @@ end
 section
 open MeasureTheory Filter Topology Set
 open scoped ENNReal NNReal Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.L1
 variable {P X : Type} {Y : P → Type} [AddCommGroup X] [TopologicalSpace X] [IsTopologicalAddGroup X]
@@ -360,8 +354,6 @@ end
 section
 open MeasureTheory Set
 open scoped ENNReal Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.MirabolicNormOneGroup
 section bochner_integral_eq_of_lintegral_invariant_eq

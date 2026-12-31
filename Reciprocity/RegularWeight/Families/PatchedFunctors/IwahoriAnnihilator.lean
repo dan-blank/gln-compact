@@ -46,7 +46,6 @@ section
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing PolarisedDeformation Classicality NormFunctor NumberField IsLocalRing Filter MvPolynomial
 open ArithmeticGroupCohomology (GLa GLq rationalToAdelicGL₅)
 open IwahoriModel (Rank)
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace ReciprocityAssembly

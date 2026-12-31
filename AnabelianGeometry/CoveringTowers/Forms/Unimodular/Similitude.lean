@@ -3,7 +3,6 @@ import AnabelianGeometry.CoveringTowers.Iwasawa.Monsky
 import AnabelianGeometry.CoveringTowers.Profinite.Level
 import AnabelianGeometry.CoveringTowers.Traces.Centralizer
 
-set_option autoImplicit false
 
 noncomputable section
 

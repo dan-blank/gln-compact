@@ -9,7 +9,6 @@ open MeasureTheory Filter Matrix Polynomial NumberField
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv toV)
 open AutomorphicRepresentationsGL (GA rationalToAdelicGL₄ scA aI)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.GeometricComparison
 theorem sep_map {K K' : Type} [Field K] [Field K'] {n : ℕ} (f : K →+* K') (γ : GL (Fin n) K)
@@ -50,7 +49,6 @@ end
 section
 open scoped Topology ENNReal
 open MeasureTheory Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.GeometricComparison
 open Subgroup (mem_centralizer_singleton_iff)
@@ -122,7 +120,6 @@ open scoped NumberField Topology Classical ENNReal
 open MeasureTheory Filter
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.GeometricComparison
 theorem of_haar {X : Type} [Group X] [TopologicalSpace X] [MeasurableSpace X] [LG X] (μ : Measure X) [IsTwoSidedHaarMeasure μ]
@@ -155,7 +152,6 @@ end
 section
 open scoped Topology ENNReal
 open MeasureTheory Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.GeometricComparison
 variable {H A C ι T TA TC : Type} {B TB : ι → Type} [Fintype ι]
@@ -230,7 +226,6 @@ open MeasureTheory Filter Matrix Polynomial NumberField
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv toV)
 open AutomorphicRepresentationsGL (GA rationalToAdelicGL₄ scA aI)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.GeometricComparison
 variable {F L : Type} [Field F] [NumberField F] [Field L] [NumberField L] [Algebra F L]
@@ -278,7 +273,6 @@ open MeasureTheory Filter Matrix Polynomial NumberField
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv toV)
 open AutomorphicRepresentationsGL (GA rationalToAdelicGL₄ scA aI)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.GeometricComparison
 variable {F L : Type} [Field F] [NumberField F] [Field L] [NumberField L] [Algebra F L]
@@ -376,7 +370,6 @@ open MeasureTheory Filter Matrix Polynomial NumberField
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv toV)
 open AutomorphicRepresentationsGL (GA rationalToAdelicGL₄ scA aI)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.GeometricComparison
 theorem continuous_and_hasCompactSupport_prod {X : Type} [TopologicalSpace X] [T2Space X] {d : ℕ} (φ : Fin d → X → ℂ)
@@ -419,7 +412,6 @@ open MeasureTheory Filter Matrix Polynomial NumberField
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv toV)
 open AutomorphicRepresentationsGL (GA rationalToAdelicGL₄ scA aI)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.GeometricComparison
 variable {F L : Type} [Field F] [NumberField F] [Field L] [NumberField L] [Algebra F L]
@@ -564,7 +556,6 @@ open MeasureTheory Filter Matrix Polynomial NumberField
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA rationalToAdelicGL₄ scA aI)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula
 def GcVol : Prop := ∀ (T : Type) [Group T] [TopologicalSpace T] [MeasurableSpace T] [LG T] (ν : Measure T) [IsTwoSidedHaarMeasure ν]
@@ -606,7 +597,6 @@ open MeasureTheory Filter Matrix Polynomial NumberField
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA rationalToAdelicGL₄ scA aI)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula
 def GcCompF : Prop := ForallPrimeCyclicExtension fun F L _ _ _ _ _ σ m n => AdelicGroupProperties → AdelicToriProperties → HasseNormTheoremForMatrices → ∀ (T N : Finset (Pl F))
@@ -640,7 +630,6 @@ open MeasureTheory Filter Matrix Polynomial NumberField
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA rationalToAdelicGL₄ scA aI)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.GeometricComparison
 theorem continuous_compactSupport_triple_prod {H A C ι : Type} {B : ι → Type} [Fintype ι] [TopologicalSpace H] [T2Space H] [TopologicalSpace A]
@@ -689,7 +678,6 @@ open MeasureTheory Filter Matrix Polynomial NumberField
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA rationalToAdelicGL₄ scA aI)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.GeometricComparison
 variable {K : Type} [Field K] [NumberField K] {n : ℕ}
@@ -775,7 +763,6 @@ end
 section
 open scoped Topology ENNReal
 open MeasureTheory Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.JacquetLanglandsGeometricSide
 open Subgroup (mem_centralizer_singleton_iff)
@@ -827,7 +814,6 @@ end
 section
 open scoped Topology ENNReal
 open MeasureTheory Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.JacquetLanglandsGeometricSide
 section fac
@@ -888,7 +874,6 @@ end
 section
 open scoped Topology ENNReal
 open MeasureTheory Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.JacquetLanglandsGeometricSide
 section win
@@ -932,7 +917,6 @@ end
 section
 open scoped Topology ENNReal
 open MeasureTheory Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.JacquetLanglandsGeometricSide
 section loc
@@ -967,7 +951,6 @@ end
 section
 open scoped Topology ENNReal
 open MeasureTheory Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.JacquetLanglandsGeometricSide
 section cj
@@ -1006,7 +989,6 @@ end
 section
 open scoped Topology ENNReal
 open MeasureTheory Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.JacquetLanglandsGeometricSide
 section cls
@@ -1046,7 +1028,6 @@ end
 section
 open scoped Topology ENNReal
 open MeasureTheory Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.JacquetLanglandsGeometricSide
 section cls
@@ -1123,7 +1104,6 @@ end
 section
 open scoped Topology ENNReal
 open MeasureTheory Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 open Polynomial
 namespace SimpleTraceFormula.JacquetLanglandsGeometricSide
@@ -1179,7 +1159,6 @@ end
 section
 open scoped Topology ENNReal
 open MeasureTheory Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 open Polynomial
 namespace SimpleTraceFormula.JacquetLanglandsGeometricSide

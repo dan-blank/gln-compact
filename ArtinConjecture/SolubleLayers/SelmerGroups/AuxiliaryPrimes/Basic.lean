@@ -1,7 +1,6 @@
 import ArtinConjecture.SolubleLayers.SelmerGroups.Lines.AuxiliaryPrimesDefs
 import ArtinConjecture.SolubleLayers.SelmerGroups.LimitFields.Main
 namespace ArtinSoluble.Aux
-set_option linter.unusedSectionVars false
 
 variable {p : ℕ} [Fact p.Prime] {K : LimitField p} {S T Q Q' : Set (Place p)} {𝒜 ℬ : Set (𝔾 p)}
   {N : Subgroup (𝔾 p)} {A : Type} [AddCommGroup A] [TopologicalSpace A]

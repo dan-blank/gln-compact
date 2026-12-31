@@ -57,7 +57,6 @@ structure IsSquare : Prop where
 
 def IsCentral (f : Lattices n N → ℝ) : Prop := Cusp.IsWeight f ∧ ∀ z, f z ≠ 0 → |spot z| ≤ 1 / 5
 
-set_option linter.unusedSectionVars false
 
 theorem IsCentral.isShort (h : IsCentral f) : IsShort f 0 := ⟨h.1, fun z => by rw [sub_zero]; linarith [h.2 _ z]⟩
 

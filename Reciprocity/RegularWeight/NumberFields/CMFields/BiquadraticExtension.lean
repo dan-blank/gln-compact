@@ -7,7 +7,6 @@ section
 open NumberField IsDedekindDomain
 open scoped Classical Pointwise
 noncomputable section
-set_option linter.style.haveILetI false
 set_option backward.isDefEq.respectTransparency false
 namespace DeRhamReciprocity.FixedFieldConjugation
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory AutomorphicRepresentationsGL AutomorphicRepresentationsGL.La TotallyRealFunctoriality.V4
@@ -67,7 +66,6 @@ section
 open NumberField IsDedekindDomain
 open scoped Classical Pointwise
 noncomputable section
-set_option linter.style.haveILetI false
 set_option backward.isDefEq.respectTransparency false
 namespace DeRhamReciprocity.BiquadraticExtensionCM
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory AutomorphicRepresentationsGL AutomorphicRepresentationsGL.La TotallyRealFunctoriality.V4 DeRhamReciprocity.FixedFieldConjugation
@@ -115,7 +113,6 @@ theorem up_main (F Y : Fld) [NumberField F] [IsCMField F] (fY : FiniteDimensiona
 end DeRhamReciprocity.BiquadraticExtensionCM
 end
 end
-section
 
 namespace DeRhamReciprocity
 
@@ -126,7 +123,6 @@ theorem fdUp_holds : FdUp := fun F Y hF fY _ => by
 
 end DeRhamReciprocity
 
-end
 section
 
 open scoped Matrix Pointwise Classical

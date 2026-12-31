@@ -2,7 +2,6 @@ import AnabelianGeometry.ReciprocityLaw.Layers.Basic
 import AnabelianGeometry.ReciprocityLaw.GoodReduction.Decomposition
 import AnabelianGeometry.ReciprocityLaw.GoodReduction.Homology
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Strong.LocalCurve

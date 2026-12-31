@@ -4,7 +4,6 @@ import Functoriality.SmallRank.AutomorphicForms.DefiniteUnitary.Congruences
 
 open scoped Matrix Classical NumberField
 open IsDedekindDomain IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
-set_option linter.unusedSectionVars false
 
 namespace AutomorphyLifting
 namespace E

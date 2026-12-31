@@ -1,7 +1,6 @@
 import Results.AllFields.ProperMotives.Steps
 import Results.Clauses.EtaleCohomology.Mixed.Devissage
 
-set_option autoImplicit false
 
 noncomputable section
 

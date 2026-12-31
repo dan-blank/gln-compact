@@ -1,6 +1,5 @@
 import Results.Clauses.EtaleCohomology.Mixed.RelativeCohomologyFunctoriality
 
-set_option autoImplicit false
 
 noncomputable section
 

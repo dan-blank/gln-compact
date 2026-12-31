@@ -8,10 +8,8 @@ import Mathlib.Algebra.Category.Ring.Constructions
 import Mathlib.LinearAlgebra.TensorProduct.RightExactness
 import Mathlib.RingTheory.IsTensorProduct
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_IdealSheafData_comap_injective_of_flat_of_surjective
 
-set_option autoImplicit false
 
 universe u
 
@@ -190,10 +188,8 @@ theorem solution
     ← Ideal.map_map, hIJ]
 end S_AlgebraicGeometry_Scheme_IdealSheafData_comap_injective_of_flat_of_surjective
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

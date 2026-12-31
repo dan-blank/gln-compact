@@ -5,8 +5,6 @@ import Functoriality.SmallRank.HomologicalAlgebra.ArithmeticGroupCohomology.Defs
 section
 open CategoryTheory
 open ArithmeticGroupCohomology (Level LocalisationVanishes)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace PolynomialResolutionStatements
@@ -48,8 +46,6 @@ end
 end
 section
 open CategoryTheory
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace DimensionShifting
@@ -73,8 +69,6 @@ end
 section
 open CategoryTheory
 open ArithmeticGroupCohomology (Level LocalisationVanishes)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace PolynomialFormStatements
@@ -134,8 +128,6 @@ end
 section
 open CategoryTheory
 open ArithmeticGroupCohomology (Level LocalisationVanishes)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace FunctionModuleExactness
@@ -173,8 +165,6 @@ section
 open CategoryTheory
 open ArithmeticGroupCohomology (Level LocalisationVanishes)
 open AutomorphicCohomology.PolynomialFormStatements (PolynomialForms dP incl)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace KernelShortExactSequence
@@ -221,8 +211,6 @@ section
 open CategoryTheory
 open ArithmeticGroupCohomology (Level LocalisationVanishes)
 open AutomorphicCohomology.PolynomialFormStatements (PolynomialForms dP incl)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace PolynomialAcyclicity
@@ -270,8 +258,6 @@ end
 section
 open CategoryTheory
 open ArithmeticGroupCohomology (Level LocalisationVanishes)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace LatticeVanishingStatements
@@ -299,8 +285,6 @@ end
 section
 open CategoryTheory
 open ArithmeticGroupCohomology (Level LocalisationVanishes)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace PolynomialCohomologyVanishing
@@ -334,8 +318,6 @@ end
 section
 open CategoryTheory
 open ArithmeticGroupCohomology (Level LocalisationVanishes)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace OrbitShapiroStatements
@@ -358,8 +340,6 @@ end OrbitShapiroStatements
 end AutomorphicCohomology
 end
 end
-section
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace NormalSubgroupVanishing
@@ -370,12 +350,9 @@ theorem nVan_of (hO : OrbitShapiroStatements.OrbSh) (hL : OrbitShapiroStatements
 end NormalSubgroupVanishing
 end AutomorphicCohomology
 end
-end
 section
 open CategoryTheory
 open ArithmeticGroupCohomology (Level LocalisationVanishes)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace LatticeIsomorphismStatements
@@ -401,8 +378,6 @@ end LatticeIsomorphismStatements
 end AutomorphicCohomology
 end
 end
-section
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace LatticePolynomialVanishing
@@ -418,11 +393,8 @@ theorem latPol_of (hZ : LatticeIsomorphismStatements.TranslationPolynomialAcycli
 end LatticePolynomialVanishing
 end AutomorphicCohomology
 end
-end
 section
 open CategoryTheory
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace IntegerLatticeInduction
@@ -463,7 +435,6 @@ end
 end
 section
 open CategoryTheory
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace LatticeTranslationAcyclicity
@@ -521,8 +492,6 @@ section
 open MvPolynomial Matrix
 open UnitaryBaseChange (eps)
 open ArithmeticGroupCohomology (Level)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace EulerHomotopyPolynomial
@@ -636,9 +605,6 @@ end PolynomialPoincareLemma
 end AutomorphicCohomology
 end
 end
-section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace PolynomialFormPullback
@@ -721,10 +687,6 @@ theorem ext_d (j : ℕ) (φ : PolynomialFormStatements.PolynomialForms κ δ j) 
 end PolynomialFormPullback
 end AutomorphicCohomology
 end
-end
-section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace AffinePartialDerivative
@@ -840,10 +802,6 @@ theorem affineFormAction_one (f : PolynomialFormsAllDegrees κ δ) : actF (1 : M
 end AffinePartialDerivative
 end AutomorphicCohomology
 end
-end
-section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace AffineActionCocycle
@@ -914,10 +872,8 @@ theorem polMul_holds : PolynomialFormStatements.PolMul := by
 end PolynomialFormEquivariance
 end AutomorphicCohomology
 end
-end
 section
 open CategoryTheory
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace CyclicVanishingStatement
@@ -929,7 +885,6 @@ end
 end
 section
 open CategoryTheory
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace LatticeRankInductionStep
@@ -1033,7 +988,6 @@ end
 end
 section
 open CategoryTheory groupCohomology
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace CyclicShiftSurjective
@@ -1118,8 +1072,6 @@ end
 section
 open CategoryTheory
 open ArithmeticGroupCohomology (Level funRep)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AutomorphicCohomology
@@ -1224,9 +1176,6 @@ end OrbitShapiroLemma
 end AutomorphicCohomology
 end
 end
-section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace PolynomialRealEvaluation
@@ -1333,12 +1282,9 @@ end
 end PolynomialRealEvaluation
 end AutomorphicCohomology
 end
-end
 section
 open CategoryTheory
 open ArithmeticGroupCohomology (Level)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace FunctionModuleMaps

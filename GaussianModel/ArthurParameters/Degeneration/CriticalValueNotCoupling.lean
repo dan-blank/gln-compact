@@ -9,7 +9,6 @@ open RamanujanBound Variety Carrier Total Glue Filter
 open Test (twist)
 variable {k : Type} [Field k] [IsGround k] {X : Variety k} [X.Projective] [X.Integral] {Γ H : Type} [Group Γ] [AddCommGroup H] [Module ℂ H]
   {C : X.Covering Γ} [C.Smooth] [C.Small] {ρ : Representation ℂ Γ H} {T : Bool → Cone k} {𝒦 : Carrier C T} {x : ∀ i, (T i).EigenvectorSplitting} {ℓ n : ℕ}
-set_option linter.unusedSectionVars false
 
 theorem Datum.Target.degree_eq_zero (hard : Lefschetz C ρ) {D : Datum 𝒦} (N : D.Target) (det : D.R.Detects N.x) {φ : D.cover.Test ρ}
     (fix : twist D.ω φ = φ) (small : N.hom.pull φ ∈ Covering.below _ ρ 1) : N.cover.degreeOn ρ N.V.generic (N.hom.pull φ) = 0 := by

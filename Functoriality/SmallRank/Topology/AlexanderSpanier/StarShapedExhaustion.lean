@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.Topology.AlexanderSpanier.Defs
 section
 open Topology Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.Top.StarShapedAcyclicity
 open ArithmeticGroupCohomology.Top
@@ -47,7 +46,6 @@ end
 end
 section
 open Topology Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.Top.StarShapedAcyclicity
 open ArithmeticGroupCohomology.Top
@@ -79,7 +77,6 @@ end
 end
 section
 open Topology Filter Metric
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.Top.SmallZeroCochains
 open ArithmeticGroupCohomology.Top
@@ -206,7 +203,6 @@ end
 end
 section
 open Topology Filter Metric
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.Top.SmallZeroCochains
 open ArithmeticGroupCohomology.Top
@@ -254,7 +250,6 @@ theorem openBoxes_succ_subset (n : ℕ) : OpenBoxes (n + 1) ⊆ (fun V => (split
   simp only [Set.mem_preimage, splitLastIsometry_apply, Set.mem_prod, Set.mem_ofPred_eq, Fin.forall_fin_succ' (P := fun i => x i ∈ J i)]
   rfl
 
-section point
 variable (Λ) in
 def onePt : AlexanderSpanierCochain₂ Unit (Fin 0 → ℝ) Λ 0 := fun _ _ => 1
 
@@ -303,7 +298,6 @@ theorem uniformCompactCohomology_zero : UniformCompactCohomology Λ 0 (OpenBoxes
         cases σ
         simp [onePt]
       rw [this]; exact zero_mem _
-end point
 
 theorem uniformCompactCohomology_fin (hA : Alg) : ∀ n : ℕ, ∃ ω : AlexanderSpanierCochain₂ Unit (Fin n → ℝ) Λ n, UniformCompactCohomology Λ n (OpenBoxes n) ω
   | 0 => ⟨_, uniformCompactCohomology_zero⟩
@@ -317,7 +311,6 @@ end
 section
 open Topology Filter Metric
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.Top.SmallZeroCochains
 open ArithmeticGroupCohomology.Top
@@ -485,7 +478,6 @@ end
 end
 section
 open Topology Filter Metric
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.Top.SmallZeroCochains
 open ArithmeticGroupCohomology.Top
@@ -624,7 +616,6 @@ end
 end
 section
 open Topology Filter Metric
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.Top.SmallZeroCochains
 open ArithmeticGroupCohomology.Top
@@ -740,7 +731,6 @@ end
 end
 section
 open Topology Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.Top.StarShapedAcyclicity
 open ArithmeticGroupCohomology.Top
@@ -847,7 +837,6 @@ end
 end
 section
 open Topology Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.Top.StarShapedAcyclicity
 open ArithmeticGroupCohomology.Top
@@ -933,7 +922,6 @@ end
 end
 section
 open Topology Filter Metric
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.Top.StarShapedAcyclicity
 open ArithmeticGroupCohomology.Top
@@ -963,7 +951,6 @@ end
 end
 section
 open Topology Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.Top.StarShapedAcyclicity
 open ArithmeticGroupCohomology.Top
@@ -1026,7 +1013,6 @@ end
 end
 section
 open Topology Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.Top.StarShapedAcyclicity
 open ArithmeticGroupCohomology.Top
@@ -1114,7 +1100,6 @@ end
 end
 section
 open Topology Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.Top.StarShapedAcyclicity
 open ArithmeticGroupCohomology.Top
@@ -1175,17 +1160,14 @@ theorem acyc_of_alg (hA : Alg) : Acyc := by
 end ArithmeticGroupCohomology.Top.StarShapedAcyclicity
 end
 end
-section
 namespace ArithmeticGroupCohomology.Top
 
 theorem acyc : Acyc := StarShapedAcyclicity.acyc_of_alg alg
 
 end ArithmeticGroupCohomology.Top
 
-end
 section
 open Topology Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.Top
 namespace SmallZeroCochains

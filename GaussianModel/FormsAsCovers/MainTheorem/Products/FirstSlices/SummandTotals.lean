@@ -1,6 +1,5 @@
 import GaussianModel.FormsAsCovers.MainTheorem.Products.FirstSlices.ConstantDensity
 
-set_option linter.unusedSectionVars false
 
 noncomputable section
 

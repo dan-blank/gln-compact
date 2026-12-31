@@ -3,7 +3,6 @@ import ArtinConjecture.GaloisFields.Families.EigenspaceCount.SemilinearEigenclas
 import ArtinConjecture.GaloisFields.Families.ComparisonMap.OnCohomology
 import ArtinConjecture.GaloisFields.HeckeAlgebras.SatakeData.NewtonUniqueness
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 800000
 open CategoryTheory Matrix NumberField IsDedekindDomain Filter
 open scoped Classical TensorProduct

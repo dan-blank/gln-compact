@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.Comparison.Model.Inverse
 import AnabelianGeometry.ProPReciprocityLaw.Comparison.Transport.Derivations
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Two.Comparison

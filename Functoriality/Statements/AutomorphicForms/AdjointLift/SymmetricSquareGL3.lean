@@ -13,7 +13,6 @@ import Functoriality.Statements.LFunctions.InducedParameters.LocalFactors
 section
 open NumberField IsDedekindDomain Matrix Filter
 open scoped Classical
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace CompletedLFunctionTheory.SymmetricSquareGL3
@@ -67,7 +66,6 @@ end
 section
 open NumberField Matrix Complex Filter
 open scoped Quaternion Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace CompletedLFunctionTheory.SymmetricSquareGL3
 open ArchimedeanWeilGroup (RealParameter₃ ComplexParameter₄ InC InJ Cls trR trC realParameterDet dimR tensorRealParameter₂)
@@ -223,7 +221,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Filter
 open scoped Classical Quaternion
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace CompletedLFunctionTheory.SymmetricSquareGL3
@@ -293,7 +290,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Filter
 open scoped Classical Quaternion
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace CompletedLFunctionTheory.SymmetricSquareGL3
@@ -344,7 +340,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Filter
 open scoped Classical Quaternion
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace CompletedLFunctionTheory

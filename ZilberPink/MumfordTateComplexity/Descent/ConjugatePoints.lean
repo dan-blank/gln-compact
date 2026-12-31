@@ -1,6 +1,5 @@
 import ZilberPink.MumfordTateComplexity.Descent.Congruences
 
-set_option autoImplicit false
 noncomputable section
 namespace SiegelZilberPink.MumfordTateComplexityBound.T
 open Matrix Complex Filter Topology

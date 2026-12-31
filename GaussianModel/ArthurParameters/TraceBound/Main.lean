@@ -7,7 +7,6 @@ import GaussianModel.ArthurParameters.Satake.Main
 import GaussianModel.ArthurParameters.Satake.Spherical
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArthurParameters.Bound
 open Cartan Word Chevalley Ground RamanujanBound Chow Trace _root_.ArthurParameters.Carrier

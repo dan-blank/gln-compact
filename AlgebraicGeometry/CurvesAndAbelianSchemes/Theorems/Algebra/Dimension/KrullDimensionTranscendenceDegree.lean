@@ -1,9 +1,7 @@
 import ForMathlib.Compatibility.Declarations
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_Algebra_ringKrullDim_eq_toENat_trdeg_of_finiteType
 
-set_option autoImplicit false
 
 universe u v
 
@@ -132,7 +130,6 @@ theorem solution
   Algebra.RingKrullDimEqTrdeg.main k A
 end S_Algebra_ringKrullDim_eq_toENat_trdeg_of_finiteType
 end FermatProofs
-end
 section
 
 universe u v

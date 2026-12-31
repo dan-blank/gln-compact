@@ -3,7 +3,6 @@ import ZilberPink.Siegel.GaloisAction.TransformationLaw
 import ZilberPink.Siegel.AuxiliaryStatements
 import ZilberPink.MumfordTateComplexity.PeriodTheorem.Nondegeneracy
 
-set_option autoImplicit false
 noncomputable section
 namespace ShimuraZilberPink.PS
 open Matrix Complex SiegelZilberPink SiegelZilberPink.ThetaGaloisAction IntermediateField

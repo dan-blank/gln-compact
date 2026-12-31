@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.RankInduction.BlockDiagonalSmooth.Continuity
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.BlockDiagonalPoints
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.RankInduction₂ ArtinSoluble ArtinSoluble.CA ArtinAllFields.Gal IsLocalRing Filter ArtinAllFieldsProofs.DecompositionCharFormalGroup

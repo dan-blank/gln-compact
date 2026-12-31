@@ -1,7 +1,6 @@
 import Results.Clauses.AbelianVarieties.Statements.HomomorphismSteps
 import Results.Clauses.AbelianVarieties.GroupSchemes.BaseChange
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AbelianCuspForms

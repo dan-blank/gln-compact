@@ -3,7 +3,6 @@ import Functoriality.SmallRank.GaloisRepresentations.WeilDeligne.InductionMackey
 import Functoriality.SmallRank.ClassFieldTheory.HeckeCharacters.GaloisCharacters
 open NumberField Complex
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArchimedeanWeilGroup
 namespace MackeyInducedCharacter₂

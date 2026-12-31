@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.Statements.SymplecticTransfer.GeneralLinearDefs
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter
 open scoped TensorProduct
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SymplecticTransfer
 open AdelicSymplecticBasics

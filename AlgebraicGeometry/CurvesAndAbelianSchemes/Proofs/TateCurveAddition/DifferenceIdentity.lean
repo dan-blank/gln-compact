@@ -1,7 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.TateCurveAddition.SymmetricSumOnRegion
 namespace FermatProofs.S_TateCurve_diffHyp_unconditional
 
-set_option linter.unusedSectionVars false
 
 open scoped NNReal
 p2m_open "TateCurve FermatProofs.S_TateCurve_diffHyp_unconditional.TateCurve FLT.DivisorConvolution FLT.DivisorConvolution.BesgeCertificateIdentityProof Finset"
@@ -106,9 +105,7 @@ theorem exists_sqrt_of_isAlgClosed : ∀ {K : Type u_1} [NontriviallyNormedField
 
 end TateCurve
 
-set_option autoImplicit false
 
-set_option linter.unusedSectionVars false
 
 namespace TateCurve
 p2m_open "TateCurve"
@@ -211,7 +208,6 @@ theorem sum_mul_Gz_Gz_eq_sum_fiber_int {α : Type*} (S : Finset α) (w : α → 
 
 end OddCollapse
 
-section MonomialConversion
 
 def oddLaurentMonomialSupport (s : Finset ℤ) : Finset ℤ := s ∪ s.image (fun j => -j)
 
@@ -280,7 +276,6 @@ theorem norm_oddLaurentMonomialCoeff_le (s : Finset ℤ) (a : ℤ → K) {C : �
     · simpa using hC
   linarith
 
-end MonomialConversion
 
 section Composition
 
@@ -361,7 +356,6 @@ theorem diffHyp_of_canonical_square (hq0 : q ≠ 0) (hq : ‖q‖ < 1) (hτ : τ
 
 end Composition
 
-section PsiBlock
 
 def psiBlockIdx (M : ℕ) : Finset (Σ _ : (Σ _ : ℕ, ℕ), ℕ) :=
   ((Finset.Ico 1 M).sigma fun i => i.divisors).sigma fun p => (M - p.1).divisors
@@ -379,14 +373,11 @@ theorem bounds_of_mem_psiBlockIdx {M : ℕ} {x : Σ _ : (Σ _ : ℕ, ℕ), ℕ}
   have heM : x.2 ≤ M - x.1.1 := Nat.le_of_dvd (by omega) he.1
   exact ⟨hd1, by omega, he1, by omega⟩
 
-end PsiBlock
 
 end TateCurve
 p2m_reactivate "FermatProofs.S_TateCurve_diffHyp_unconditional.TateCurve"
 
-set_option autoImplicit false
 
-set_option linter.unusedSectionVars false
 
 namespace TateCurve
 p2m_open "TateCurve"
@@ -451,7 +442,6 @@ p2m_reactivate "FermatProofs.S_TateCurve_diffHyp_unconditional.TateCurve"
 end CanonicalTable
 p2m_reactivate "FermatProofs.S_TateCurve_diffHyp_unconditional.TateCurve"
 
-section DifferenceIdentityLemmas
 
 theorem norm_filterSum_oddLaurentSign_le_one {α : Type*} (S : Finset α) (p : α → Prop) [DecidablePred p]
     (g h : α → ℤ) (w : α → K) (hw : ∀ x ∈ S, ‖w x‖ ≤ 1) :
@@ -535,10 +525,8 @@ theorem norm_two_le_one : ‖(2 : K)‖ ≤ 1 := by
 
 theorem norm_neg_le_one {a : K} (ha : ‖a‖ ≤ 1) : ‖-a‖ ≤ 1 := by simpa using ha
 
-end DifferenceIdentityLemmas
 p2m_reactivate "FermatProofs.S_TateCurve_diffHyp_unconditional.TateCurve"
 
-section PsiBlockTable
 
 theorem hasCanonicalTable_psiBlock :
     HasCanonicalTable K fun u v M => cauchyMulInt (psiCoeffFull u) (psiCoeffFull v) M := by
@@ -564,10 +552,8 @@ theorem hasCanonicalTable_psiBlock :
             ((x.1.2 : K)) ^ 2 * ((x.2 : K)) ^ 2 * Gz u (x.1.2 : ℤ) * Gz v (x.2 : ℤ) :=
           Finset.sum_congr rfl fun x _ => by ring
 
-end PsiBlockTable
 p2m_reactivate "FermatProofs.S_TateCurve_diffHyp_unconditional.TateCurve"
 
-section CrossBlockTable
 
 theorem add_le_of_mem_psiBlockIdx {M : ℕ} {x : Σ _ : (Σ _ : ℕ, ℕ), ℕ}
     (hx : x ∈ psiBlockIdx M) : x.1.2 + x.2 ≤ M := by
@@ -666,10 +652,8 @@ theorem hasCanonicalTable_crossBlock :
                 (Gz u ((i : ℤ) + i' + 1) * Gz v ((i : ℤ) + i' + 1 - d - e)
                   - Gz u ((i : ℤ) + i' + 1 - e) * Gz v ((i : ℤ) + i' + 1 - d)))).symm
 
-end CrossBlockTable
 p2m_reactivate "FermatProofs.S_TateCurve_diffHyp_unconditional.TateCurve"
 
-section CrossInteriorTable
 
 noncomputable def fgCoeff (t : ℕ) : K := if t = 0 then 1 else if t = 1 then -1 else -2
 
@@ -731,7 +715,6 @@ theorem natAbs_threeFactorProductIndex_le {a b c : ℤ} {N : ℕ} (h : a.natAbs 
   repeat' split
   all_goals omega
 
-end CrossInteriorTable
 p2m_reactivate "FermatProofs.S_TateCurve_diffHyp_unconditional.TateCurve"
 
 section Total
@@ -797,9 +780,7 @@ p2m_reactivate "FermatProofs.S_TateCurve_diffHyp_unconditional.TateCurve"
 end TateCurve
 p2m_reactivate "FermatProofs.S_TateCurve_diffHyp_unconditional.TateCurve"
 
-set_option autoImplicit false
 
-set_option linter.unusedSectionVars false
 
 namespace TateCurve
 p2m_open "TateCurve"
@@ -809,7 +790,6 @@ open IsUltrametricDist
 variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
 variable {u v : K}
 
-section RowReadings
 
 theorem fgRow_eval {w : K} (hw : w ≠ 0) (a c : ℤ) :
     ∑ t ∈ Finset.range 3, fgCoeff t * Gz w (fgIdx a c t)
@@ -904,10 +884,8 @@ theorem Gz_mul_xCoeff_eq_sum_divisors (w : K) (hw : w ≠ 0) (d n : ℕ) :
 theorem le_of_mem_divisors' {d n : ℕ} (hd : d ∈ n.divisors) : d ≤ n :=
   Nat.le_of_dvd (Nat.pos_of_ne_zero (Nat.mem_divisors.mp hd).2) (Nat.mem_divisors.mp hd).1
 
-end RowReadings
 p2m_reactivate "FermatProofs.S_TateCurve_diffHyp_unconditional.TateCurve"
 
-section CrossInteriorBlock
 
 def crossInteriorIdx (M : ℕ) : Finset (Σ _ : (Σ _ : ℕ, ℕ), Σ _ : (Σ _ : ℕ, ℕ), ℕ) :=
   ((Finset.Ico 1 M).sigma fun b => b.divisors).sigma fun p => psiBlockIdx (M - p.1)
@@ -1044,10 +1022,8 @@ theorem hasCanonicalTable_crossInteriorBlock :
   simp only [Finset.sum_range_one]
   ring
 
-end CrossInteriorBlock
 p2m_reactivate "FermatProofs.S_TateCurve_diffHyp_unconditional.TateCurve"
 
-section CanonicalTableBlocks
 
 def firstBlockIndex (M : ℕ) : Finset (Σ _ : ℕ, ℕ) :=
   (M.divisors).sigma fun e => Finset.range e
@@ -1423,7 +1399,6 @@ theorem hasCanonicalTable_svComplex [CharZero K] :
   intro u v hu hv hu1 hv1 hm hd M hM
   exact (svComplex_eq_rowBlocks hu hu1 hv hv1 hm hd hM).symm
 
-end CanonicalTableBlocks
 p2m_reactivate "FermatProofs.S_TateCurve_diffHyp_unconditional.TateCurve"
 
 section Final

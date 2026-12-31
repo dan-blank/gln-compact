@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.EveryField.RestrictionHomotopyEquivalence
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.Patching
 noncomputable section
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 open scoped Classical
 namespace ArtinAllFieldsProofs.RestrictionHomotopyEquivalence
 open CategoryTheory ArtinAllFields ArtinAllFields.Cx ArtinAllFields.EF.Sh

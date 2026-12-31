@@ -10,8 +10,6 @@ open IsDedekindDomain NumberField
 open NormFunctor (GQ IwahoriPowerSubgroupPi IwahoriPowerSubgroup piQ)
 open TameTaylorWilesSystems (Gv diagonalPowerOnSet)
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace LocalGroupInclusion
@@ -85,8 +83,6 @@ open IsDedekindDomain NumberField
 open NormFunctor (GQ IwahoriPowerSubgroupPi IwahoriPowerSubgroup piQ HyperspecialFactorData)
 open TameTaylorWilesSystems (Gv diagonalPowerOnSet)
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace InclusionDoubleCoset
@@ -449,7 +445,6 @@ open NumberField
 open NormFunctor (IwahoriPowerSubgroupPi GQ MaximalCompactAtQ IwQ)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace CosetRepresentativeSum

@@ -2,7 +2,6 @@ import AnabelianGeometry.ReciprocityLaw.Schemes.Comparison
 import AnabelianGeometry.ReciprocityLaw.Schemes.CurveOfField
 import AnabelianGeometry.ReciprocityLaw.Schemes.CuspidalInertia
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw
 open Schemes

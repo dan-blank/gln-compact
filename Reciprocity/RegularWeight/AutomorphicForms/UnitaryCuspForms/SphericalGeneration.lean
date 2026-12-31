@@ -7,7 +7,6 @@ open AutomorphicComparison (GLv)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace SphericalDiscriminantGeneration
@@ -93,6 +92,4 @@ theorem twistedDiscriminantPowMemSphericalIdeal_holds (hR : IdealizerIwahoriHeck
 end Classicality
 end
 end
-section
 
-end

@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.EveryField.MainConjecture.Propagation.Defs
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.OperatorPushforward
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.ZetaOperator
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped Classical
 namespace ArtinAllFields.EF.MC.MainConjecturePropagation.ThetaPropagation
 open ArtinSoluble hiding eps

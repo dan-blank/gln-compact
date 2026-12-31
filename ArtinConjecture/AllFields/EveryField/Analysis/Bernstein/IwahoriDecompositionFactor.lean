@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.Analysis.IwahoriHecke.Action
 import ForMathlib.Compatibility.Lemmas
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.EF.An.Bern
 open ArtinSoluble ArtinSoluble.L Filter Topology
 variable {p N q : ℕ} [Fact p.Prime] {K : PField p} [FiniteDimensional ℚ_[p] K] {k : GL (Fin N) K} {ϖ : Kˣ}

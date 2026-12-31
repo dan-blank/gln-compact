@@ -3,7 +3,6 @@ import AnabelianGeometry.ReciprocityLaw.Prym.LiftingEigenspaces
 import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Part08.Part03
 import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Part08.Part05
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Prym.Lifting

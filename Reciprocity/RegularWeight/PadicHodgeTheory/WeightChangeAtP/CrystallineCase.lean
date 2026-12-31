@@ -155,7 +155,6 @@ theorem lam_rel {b : Fin n₀ → Qp p} {β : ℕ → Qp p} (hG : IsGenericFrobe
 end
 end SemistableCompatibility.EigenvalueProductRelation
 end
-section
 
 noncomputable section
 namespace SemistableCompatibility
@@ -257,7 +256,6 @@ theorem linExt {p : ℕ} [Fact p.Prime] : SemistableCompatibility.T.LinExt p := 
   omega
 
 end SemistableCompatibility
-end
 end
 section
 

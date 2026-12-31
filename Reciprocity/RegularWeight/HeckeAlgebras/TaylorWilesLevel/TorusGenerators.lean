@@ -12,8 +12,6 @@ open ArithmeticGroupCohomology (GLa GLq)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel MaximalCompactAtQ IwahoriPowerSubgroupPi GQ)
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace SingleHeckePreservesTrace
@@ -93,7 +91,6 @@ end SingleHeckePreservesTrace
 end Classicality
 end
 end
-section
 
 noncomputable section
 namespace Classicality
@@ -112,8 +109,6 @@ end HeckeProductPreservesTrace
 end Classicality
 
 end
-end
-section
 
 noncomputable section
 namespace Classicality
@@ -131,7 +126,6 @@ theorem trEx_of' (hQ : TraceRelations.TrGenQ) (hC : TraceRelations.TrGenC) (hW :
 end TraceMapCharacterisation
 end Classicality
 end
-end
 section
 
 open ChangeOfWeight Filter NumberField MvPolynomial CategoryTheory
@@ -141,7 +135,6 @@ open ArithmeticGroupCohomology (GLa GLq)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel MaximalCompactAtQ IwahoriPowerSubgroupPi GQ)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace TraceCorestrictionIdentities
@@ -176,7 +169,6 @@ section
 open ChangeOfWeight Filter NumberField MvPolynomial CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace LocalTraceIdentities
@@ -215,7 +207,6 @@ open ArithmeticGroupCohomology (GLa GLq)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel MaximalCompactAtQ IwahoriPowerSubgroupPi GQ fixedVectors₂ hkG piQ)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace ConjugatePlaceHeckeData

@@ -1,7 +1,6 @@
 import Results.Clauses.NumberFields.ReciprocityModels.Main
 import Functoriality.SmallRank.AutomorphicForms.TowerBaseChange.AllPlaces
 
-set_option autoImplicit false
 
 namespace MainClauses.ArithmeticGeometry.DescentOverNumberFields
 open CharactersWithLocalConditions (Fld)

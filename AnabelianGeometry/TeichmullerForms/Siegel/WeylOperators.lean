@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Siegel.Series
 import AnabelianGeometry.TeichmullerForms.Siegel.StrongApproximation
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Siegel

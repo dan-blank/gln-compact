@@ -2,7 +2,6 @@ import Results.Clauses.LFunctions.Growth.SelbergStatement
 import Results.Clauses.NumberFields.ReciprocityModels.AdicDefs
 import Results.Clauses.PadicHodgeTheory.HodgeNumbers.Statement
 
-set_option autoImplicit false
 
 open NumberField IsDedekindDomain AlgebraicGeometry CategoryTheory Polynomial Matrix Filter Topology Complex ReciprocityAllWeights.EtaleCohomologyOfVarieties
 open scoped Classical

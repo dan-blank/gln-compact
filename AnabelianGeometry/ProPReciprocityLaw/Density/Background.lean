@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPGrothendieckConjecture.HyperbolicCurves.MetabelianUnipotent.InvariantSurjection.DerivedGroupClosure
 import AnabelianGeometry.ProPReciprocityLaw.Density.BackgroundStatement
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Density

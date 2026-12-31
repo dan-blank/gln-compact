@@ -12,7 +12,6 @@ variable {F : Type} [Group F] [TopologicalSpace F] [IsTopologicalGroup F] [Compa
   [TotallyDisconnectedSpace F] {W N : Subgroup F} {g h : ℕ} {s : ProPSurfaceGroupDuality.Gen g 0 → W} {ab : F → Fin h → ℤ_[p]}
   {ψ : W →* (padicIntMvPowerSeries p h)ˣ} {M : Subgroup F} {k : ℕ} {Ξ : Set (Fin h → ℂ_[p])}
 open AbsoluteGrothendieck.ProcyclicUniformWeights.UniformWeights₂
-set_option linter.unusedSectionVars false
 
 theorem sh_cup_one {g' : ℕ} (a w : ProPSurfaceGroupDuality.Gen g' 0 → ℂ_[p]) : ProPSurfaceGroupDuality.cup 1 a w =
     ∑ i, (a (ProPSurfaceGroupDuality.ga i) * w (ProPSurfaceGroupDuality.gb i) - a (ProPSurfaceGroupDuality.gb i) * w (ProPSurfaceGroupDuality.ga i)) := by

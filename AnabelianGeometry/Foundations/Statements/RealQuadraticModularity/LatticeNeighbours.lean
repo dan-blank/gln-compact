@@ -2,7 +2,6 @@ import Mathlib
 import AnabelianGeometry.Foundations.Statements.RealQuadraticModularity.LatticesAndSeries
 import AnabelianGeometry.Foundations.Statements.RealQuadraticModularity.LevelGamma1
 
-set_option linter.unusedVariables false
 
 noncomputable section
 

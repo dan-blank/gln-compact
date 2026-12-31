@@ -3,19 +3,15 @@ import Functoriality.SmallRank.AutomorphicForms.TensorProduct.LocalFactorsOnClas
 import Functoriality.SmallRank.AutomorphicForms.CuspidalBasics.CentralCharacter
 import Functoriality.SmallRank.AutomorphicForms.LocalComponents.Basic
 import Functoriality.SmallRank.PadicGroups.IwahoriSegments.IwahoriLevel
-section
 namespace AutomorphicTensorProduct
 theorem segment_first_statement_holds : GenericClassSegments := genericClassSegments_holds
 theorem segment_pole_count_holds : SegmentPairLFactors := segmentPairLFactors_holds
 theorem segment_irreducible_product_holds : IrreducibleProductProperties := irreducibleProductProperties_holds
 theorem segment_global_statement_of_inputs (I : In) : UnitaryCuspSmallCentres := unitaryCuspSmallCentres_of_inputs I
 end AutomorphicTensorProduct
-end
 section
 open NumberField Filter Polynomial
 open scoped Classical Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicTensorProduct.TowerSupportLifts
 open AutomorphicRepresentationsGL WeilDeligneTheory BaseChangeAndInduction
@@ -116,8 +112,6 @@ end
 section
 open NumberField Filter Polynomial
 open scoped Classical Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicTensorProduct.TowerSupportLifts
 open AutomorphicRepresentationsGL WeilDeligneTheory BaseChangeAndInduction
@@ -184,8 +178,6 @@ end
 section
 open NumberField Filter Polynomial
 open scoped Classical Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicTensorProduct.TowerSupportLifts
 open AutomorphicRepresentationsGL WeilDeligneTheory BaseChangeAndInduction
@@ -296,8 +288,6 @@ end
 section
 open NumberField Filter Polynomial
 open scoped Classical Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicTensorProduct.TowerSupportLifts
 open AutomorphicRepresentationsGL WeilDeligneTheory BaseChangeAndInduction
@@ -408,8 +398,6 @@ end
 section
 open NumberField Filter Polynomial
 open scoped Classical Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicTensorProduct.TowerSupportLifts
 open AutomorphicRepresentationsGL WeilDeligneTheory BaseChangeAndInduction

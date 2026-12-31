@@ -1,6 +1,5 @@
 import ZilberPink.SiegelEffective.Statement
 
-set_option autoImplicit false
 namespace SiegelEffective.OptimalSubvarietyConstants
 
 theorem exists_max {k D : ℕ} (U : ℕ) (hk : 0 < k) : ∃ x, x ^ k ≤ U ^ k * D ∧ x ≤ U * D ∧ ∀ y, y ^ k ≤ U ^ k * D → y ≤ x := by

@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EveryField.Analysis.TestComplex.Existence
 import ArtinConjecture.AllFields.EveryField.Analysis.Slope.Koszul
 import ArtinConjecture.AllFields.EveryField.Analysis.Slope.CompactMaps
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped Classical TensorProduct
 namespace ArtinAllFields.EF.An.SmallSlope
 open CategoryTheory CochainComplex _root_.ArtinAllFields.Cx Sh KosBC RankInduction₂.InductionComplexes Places

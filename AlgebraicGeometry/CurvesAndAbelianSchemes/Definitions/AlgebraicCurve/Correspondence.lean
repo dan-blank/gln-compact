@@ -1,7 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.DivisorPushforwardPullback
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.BaseChangeGalois
 
-set_option autoImplicit false
 
 noncomputable section
 

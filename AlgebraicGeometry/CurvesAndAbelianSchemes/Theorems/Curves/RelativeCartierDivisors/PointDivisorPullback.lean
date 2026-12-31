@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CartierDivisors.OfPoint
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_RelEffCartierDiv_pullbackAlong_ofPoint
 
-set_option autoImplicit false
 
 universe u
 
@@ -44,10 +42,8 @@ theorem solution {𝒞 S : Scheme.{u}} (f : 𝒞 ⟶ S) [IsSeparated f] {T T' : 
       f a ha φ hφ).isoPullback_hom_fst, Scheme.Hom.ker_comp_of_isIso]
 end S_AlgebraicGeometry_RelEffCartierDiv_pullbackAlong_ofPoint
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

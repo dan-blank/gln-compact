@@ -18,7 +18,6 @@ variable {K : Type} [Field K] [NumberField K] {n : ℕ}
 variable {χ : AddChar (AdeleRingProduct K) ℂ} {φ : G K n → ℂ} {B : ℝ}
 
 section general
-set_option linter.unusedSectionVars false
 variable {H : Type} [Group H] [TopologicalSpace H] [IsTopologicalGroup H] [MeasurableSpace H] [BorelSpace H] [SecondCountableTopology H]
   [LocallyCompactSpace H] (ν : Measure H) [ν.IsHaarMeasure]
 

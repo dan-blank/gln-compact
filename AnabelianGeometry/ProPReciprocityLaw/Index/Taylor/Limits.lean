@@ -1,6 +1,5 @@
 import AbelianVarieties.MumfordTate.TateForms.Families.AnalyticFunctions.SeriesEvaluation
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Index.Taylor

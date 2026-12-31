@@ -5,7 +5,6 @@ import Functoriality.SmallRank.RealGroups.UnitaryExponents.PartialSums
 import Functoriality.SmallRank.RealGroups.LanglandsClassification.Main
 import Functoriality.SmallRank.AutomorphicForms.Temperedness.XiExponent
 
-set_option autoImplicit false
 
 open Matrix MeasureTheory
 open scoped InnerProductSpace GeneralLinearForms.KunzeStein

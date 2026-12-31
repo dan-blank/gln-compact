@@ -3,7 +3,6 @@ import AnabelianGeometry.ProPGrothendieckConjecture.BigImage.BigImageTheorems
 import AnabelianGeometry.ProPReciprocityLaw.Eigenforms.BigImage.Defs
 import AnabelianGeometry.ProPReciprocityLaw.Eigenforms.Weights.Frame
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Eigenforms.Big

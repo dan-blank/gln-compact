@@ -1,7 +1,6 @@
 import Mathlib
 import Mathlib.RingTheory.MvPowerSeries.Basic
 import Functoriality.SmallRank.Statements.UnitaryShimuraVariety.HasseInvariant
-section
 
 noncomputable section
 namespace NonPolarizableAndCovers.PlaceEqualityTransport
@@ -52,7 +51,6 @@ def valuationSubringEquiv {K K' : Type} [Field K] [Field K'] (ψ : K ≃+* K') (
   map_add' x y := Subtype.ext (map_add ψ (x : K) y)
 
 end NonPolarizableAndCovers.PlaceEqualityTransport
-end
 end
 section
 

@@ -2,7 +2,6 @@ import Results.AllFields.WeilDeligneOperations.SubquotientsStatement
 import Results.AllFields.WeilDeligneOperations.InductionAwayFromEll
 import Results.AllFields.WeilDeligneOperations.Main
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Matrix

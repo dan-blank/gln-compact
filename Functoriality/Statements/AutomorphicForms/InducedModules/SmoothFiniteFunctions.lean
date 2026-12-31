@@ -5,7 +5,6 @@ import Functoriality.SmallRank.AutomorphicForms.CuspidalBasics.FiniteAdeles
 section
 open NumberField Matrix Set Topology
 open scoped Classical Matrix.Norms.Operator ContDiff
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule.SmoothKFiniteFunctions
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk
@@ -87,7 +86,6 @@ end
 section
 open NumberField Matrix Set Topology
 open scoped Classical Matrix.Norms.Operator ContDiff
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace InducedModule.SmoothKFiniteFunctions
@@ -218,7 +216,6 @@ end
 section
 open NumberField Matrix Set Topology
 open scoped Classical Matrix.Norms.Operator ContDiff
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace InducedModule.SmoothKFiniteFunctions
@@ -284,7 +281,6 @@ end
 section
 open NumberField Matrix Set Topology
 open scoped Classical Matrix.Norms.Operator ContDiff
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace InducedModule.SmoothKFiniteFunctions
@@ -373,8 +369,6 @@ theorem smoothFinite_comp_finitePlaceProjection (v : Pl K) {d : GLv (Fin n) v �
 end InducedModule.SmoothKFiniteFunctions
 end
 end
-section
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule
 open InducedModule.SmoothKFiniteFunctions
@@ -383,5 +377,4 @@ theorem finC : InducedModule.SmoothKFiniteClosure₂ := fun K _ _ n =>
     fun φ h => ⟨AutomorphicRepComparison.Cen.fin_cont h, finiteTranslates_adelicCompact_of_smoothFinite h, fin_left h, fun k hk => smoothFinite_translate_adelicCompact h hk, smoothFinite_translate_finiteAdelic h, smoothFinite_lieDeriv_and_hasDerivAt h⟩,
     ⟨fun w d s f => fin_re w s f, fun w d s f => fin_co w s f⟩, fun v d s => smoothFinite_comp_finitePlaceProjection v s⟩
 end InducedModule
-end
 end

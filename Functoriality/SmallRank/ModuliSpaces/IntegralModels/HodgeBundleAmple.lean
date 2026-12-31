@@ -3,7 +3,6 @@ import ForMathlib.Compatibility.MemLp
 import Functoriality.SmallRank.Statements.UnitaryShimuraVariety.ShimuraDatum
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup
 noncomputable section
 namespace UnitaryShimuraModels.AffineOrdinaryLocusAux
@@ -77,7 +76,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup IsLocalRing Polynomial
 noncomputable section
 namespace UnitaryShimuraModels.AffineOrdinaryLocusAux
@@ -151,7 +149,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup IsLocalRing
 noncomputable section
 namespace UnitaryShimuraModels.AffineOrdinaryLocusAux
@@ -239,7 +236,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup IsLocalRing IsDedekindDomain
 noncomputable section
 namespace UnitaryShimuraModels.AffineOrdinaryLocusAux

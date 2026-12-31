@@ -4,7 +4,6 @@ open MeasureTheory Filter Matrix Topology Set NumberField
 open SimpleTraceFormula (ElementCentralizer cp)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA RP CP FiniteAdeles₄ rationalToAdelicGL₄ ev reE coE abI adelicDet principalIdele₂ IdeleGroup₃ scA aI)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.DiagonalTorusHeights
 variable {F : Type} [Field F] [NumberField F]

@@ -203,7 +203,6 @@ theorem coreZ_restrictScalars (Λ : Type) [CommRing Λ] (l : ℕ) (Λ' : Type) [
   exact r2 g' π _ _ _ (X.basicOpen s).isOpen.isClosed_compl isClosed_empty U.isOpen.isClosed_compl (Set.empty_subset _)
     fun K' φ hφ => H π g' (r1 π hp) sq U τ hU hr hτ φ hφ
 namespace GoodChartCover
-set_option linter.unusedSectionVars false
 variable {O K : Type} [CommRing O] [Field K] [Algebra O K] [Trait O K]
 
 theorem ev_cst {A : IntegralModel₂ O K} (y : A.Pt) {W : A.M.Opens} (h : ⊤ ≤ y.1 ⁻¹ᵁ W) (t : O) : y.ev h (A.cst W t) = t := by
@@ -303,7 +302,6 @@ noncomputable section
 namespace NearbyCycles
 open IntegralModel₂ MiddleDegreeVanishing
 namespace RepresentativeChain
-set_option linter.unusedSectionVars false
 variable {O K : Type} [CommRing O] [Field K] [Algebra O K] [Trait O K] {Λ : Type} [CommRing Λ]
 
 theorem rep_mono {A : IntegralModel₂ O K} {μ : ModelModification Λ A} {T T' : Set μ.B.M} {S S' : Set A.Pt} (h : μ.Rep T S) (h' : μ.Rep T' S')

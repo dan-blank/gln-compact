@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EveryField.PatchedComplexes.ResidualFiniteness
 import ArtinConjecture.AllFieldsProofs.PatchedComplexes.ChartFiniteness.BlockDefs
 import ArtinConjecture.AllFieldsProofs.Finiteness.BlockTrivialCoefficients.HomologyBound
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 

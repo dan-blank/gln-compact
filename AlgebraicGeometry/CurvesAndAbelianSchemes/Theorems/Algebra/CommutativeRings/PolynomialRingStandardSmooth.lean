@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_MvPolynomial_isStandardSmoothOfRelativeDimension_natCard
 
-set_option autoImplicit false
 
 universe u v
 
@@ -65,10 +63,8 @@ theorem solution
   MvPolynomialStandardSmooth.isStandardSmoothOfRelativeDimension_mvPolynomial S ι
 end S_MvPolynomial_isStandardSmoothOfRelativeDimension_natCard
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u v
 

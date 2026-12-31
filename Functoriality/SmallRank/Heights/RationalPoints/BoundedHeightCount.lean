@@ -3,7 +3,6 @@ import Functoriality.SmallRank.Adeles.AdelicGroups.StrongApproximation
 import Functoriality.SmallRank.Adeles.AdelicGroups.ProductFormula
 section
 open NumberField Matrix Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SymplecticTransfer.HeightCountXiIntegral
 open AdelicSymplecticBasics

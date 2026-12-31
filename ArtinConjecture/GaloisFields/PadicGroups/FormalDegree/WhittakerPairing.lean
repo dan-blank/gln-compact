@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.PadicGroups.FormalDegree.FrobeniusReciprocity
 set_option autoImplicit false
-set_option linter.all false
 open NumberField IsDedekindDomain Matrix Filter Topology
 open scoped Classical ComplexConjugate
 noncomputable section

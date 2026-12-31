@@ -3,7 +3,6 @@ import ArtinConjecture.SolubleLayers.FittingIdeals.SufficientSets.SelmerBundles
 import ArtinConjecture.SolubleLayers.FittingIdeals.Reduction.SignedPermutation
 import ArtinConjecture.SolubleLayers.SelmerGroups.SelmerBundles.Main
 
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace ArtinSoluble.R

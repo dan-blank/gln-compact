@@ -2,7 +2,6 @@ import Mathlib.LinearAlgebra.Matrix.Integer
 import Mathlib.LinearAlgebra.Semisimple
 import Motives.AbelianVarieties.ClassicalResults.AbelianVarieties.ComplexMultiplication.Defs
 
-set_option autoImplicit false
 
 noncomputable section
 namespace AbelianMotives.ClassicalResults₂.ComplexMultiplication

@@ -1,6 +1,5 @@
 import AnabelianGeometry.ProPReciprocityLaw.Count.Relations.Main
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Eigenforms.Summands
 open Finset ProP.Count Relations

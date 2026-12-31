@@ -3,7 +3,6 @@ import Reciprocity.RegularWeight.Statements.WeightChange.AbstractStep
 import Mathlib.Algebra.Category.ModuleCat.Basic
 import Mathlib.RingTheory.Regular.RegularSequence
 import Mathlib
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -27,8 +26,6 @@ def AnchoredPlainDeltaFunctor : Prop := ∀ (A : Type) [CommRing A] (Δ : Type) 
 end T
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -88,8 +85,6 @@ def Fin0 : Prop := PlainLimitFinite → AnchoredAnnihilation → ∀ (A : Type) 
 end T
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -108,8 +103,6 @@ def DResLen : Prop := ∀ (T T' : Type) [CommRing T] [CommRing T'] (f : T' →+*
 end T
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -137,8 +130,6 @@ end T
 
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -166,8 +157,6 @@ def OneDeg : Prop := ∀ (T : Type) [CommRing T] (Ob : Type 1) (𝒦 : DeltaFunc
 end T
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -194,8 +183,6 @@ def OneDegF : Prop := ∀ (T : Type) [CommRing T] (Ob : Type 1) (𝒦 : DeltaFun
 end T
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -224,8 +211,6 @@ def AnnihilatorFiniteInternal : Prop := ∀ (A : Type) [CommRing A] [IsLocalRing
 end T
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -330,8 +315,6 @@ end
 end CochainCone
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -413,8 +396,6 @@ end
 end CochainCone
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -519,8 +500,6 @@ end
 end CochainCone
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -584,8 +563,6 @@ end
 end CochainCone
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -728,8 +705,6 @@ end
 end Pk
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -924,8 +899,6 @@ end
 end AdicFiniteQuotient
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -1006,8 +979,6 @@ end
 end AdicFiniteQuotient
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -1134,8 +1105,6 @@ end
 end Pk
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -1229,8 +1198,6 @@ end
 end Pk
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -1357,8 +1324,6 @@ end
 end Pk
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -1491,8 +1456,6 @@ end
 end Pk
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -1615,8 +1578,6 @@ end
 end Pk
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -1736,8 +1697,6 @@ end
 end Pk
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -1851,8 +1810,6 @@ end
 end AdicFiniteQuotient
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -1941,8 +1898,6 @@ end
 end AdicFiniteQuotient
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -2107,8 +2062,6 @@ end
 end AdicFiniteQuotient
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -2197,8 +2150,6 @@ end
 end Pk
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -2295,8 +2246,6 @@ end
 end Pk
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -2425,8 +2374,6 @@ end
 end Pk
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -2462,8 +2409,6 @@ theorem anchoredPlainDeltaFunctor_of_snake (hS : Pk.T.Snake) (hE : Pk.T.LimEx) (
 
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -2588,8 +2533,6 @@ end
 end Pk
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -2660,8 +2603,6 @@ end
 end Pk
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -2739,8 +2680,6 @@ end
 end Pk
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -2809,8 +2748,6 @@ end
 end Pk
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -2931,8 +2868,6 @@ end
 end Pk
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -2973,8 +2908,6 @@ theorem anchoredFiniteSlopeDeltaFunctor_of_snake (hS : Pk.T.Snake) (hE : Pk.T.Li
 end ChangeOfWeight
 
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -3016,8 +2949,6 @@ end T
 end FiniteSpanClosure
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -3072,8 +3003,6 @@ end
 end FiniteSpanClosure
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -3175,8 +3104,6 @@ end
 end FiniteSpanClosure
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -3226,8 +3153,6 @@ theorem assemble (hQ : T.FcQ) (hCl : T.FiniteSpanClosed) (hH : T.HeckeDivisibili
 end FiniteSpanClosure
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -3287,8 +3212,6 @@ end
 end FiniteSpanClosure
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -3388,8 +3311,6 @@ theorem finiteSpanClosed_holds : T.FiniteSpanClosed := by
 end FiniteSpanClosure
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -3433,8 +3354,6 @@ end
 end AdicFiniteQuotient
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -3492,8 +3411,6 @@ end
 end AdicFiniteQuotient
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -3567,8 +3484,6 @@ end
 end AdicFiniteQuotient
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -3586,8 +3501,6 @@ theorem finiteSlopeLimitFinite_of_snake (hS : Pk.T.Snake) (hE : Pk.T.LimEx) (hC 
 
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -3610,8 +3523,6 @@ end
 end AdicFiniteQuotient
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -3645,5 +3556,4 @@ end
 
 end LocalizedLimitAnnihilation
 end ChangeOfWeight
-end
 end

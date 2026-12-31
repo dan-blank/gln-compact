@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.BaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Projective.SegreEmbedding
-section
 namespace FermatProofs.S_AlgebraicGeometry_exists_isClosedImmersion_proj_forall_bijective_pullback_points
 
-set_option autoImplicit false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 attribute [local instance] MvPolynomial.gradedAlgebra
 
@@ -114,10 +112,8 @@ theorem solution
         · rw [hcast, pullback.lift_fst_assoc, hsY]
 end S_AlgebraicGeometry_exists_isClosedImmersion_proj_forall_bijective_pullback_points
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 p2m_open "CategoryTheory CategoryTheory.Limits AlgebraicGeometry~exists_isClosedImmersion_projSpace_pullback_of_isClosedImmersion"
 attribute [local instance] MvPolynomial.gradedAlgebra
 

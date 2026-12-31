@@ -18,8 +18,6 @@ import Functoriality.SmallRank.PadicGroups.CasselmanShalika.SplitCase
 import Functoriality.SmallRank.LFunctions.UnitaryLocalFactors.Statements
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift.UnitaryMatrixIdentities
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -118,8 +116,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift.UnitaryMatrixIdentities
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -199,8 +195,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift.UnitaryMatrixIdentities
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -327,16 +321,12 @@ theorem oddUnitary_whittaker_bound (hψ : IsUnramifiedAdditiveDatum ψ) (θ : �
 end UnitaryLift.UnitaryMatrixIdentities
 end
 end
-section
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift
 theorem tMatG : OddUnitaryMatrixExpansionAll := fun E _ _ _ n v ψ hn hψ 𝔉 𝒲 θ h hE W hW =>
   ⟨UnitaryMatrixIdentities.whittaker_eq_matrix_product hψ θ h hE hW, UnitaryMatrixIdentities.oddUnitary_whittaker_bound hψ θ h hE hW⟩
 end UnitaryLift
 end
-end
-section
 namespace UnitaryLift
 theorem sphOne : TSphOne := tSphOne iwasawaPropertiesAll_holds
 theorem sec : SectionPropertiesAll := tSec iwasawaPropertiesAll_holds
@@ -345,8 +335,6 @@ theorem local_zeta_integral_spherical_section : ZetaSphericalSectionAll := T22c_
 theorem unramified_zeta_integral_formula : UnramifiedZetaIntegralAll := unramifiedZetaIntegralAll_of_TIwa iwasawaPropertiesAll_holds
 theorem ext : ExtensionByZeroAll := tExt tQ iwasawaPropertiesAll_holds
 end UnitaryLift
-end
-section
 namespace UnitaryLift
 theorem tLift (cs : UnitaryCasselmanShalikaAll) (hS : RankinSelbergTheory.Sha) (hF : RankinSelbergTheory.GlobalFunctionalEquation₂) (h2 : RankinSelbergTheory.H2) : LocalFactorsLiftProperties :=
   fun k _ _ n κ ψ m σ0 a st τ ℒ hn hu hψ hL =>
@@ -357,4 +345,3 @@ theorem tLift (cs : UnitaryCasselmanShalikaAll) (hS : RankinSelbergTheory.Sha) (
    lift_tw tLF (tFam' hS) hS k n κ ψ m σ0 a st τ ℒ hn hu hψ hL,
    lift_rankinSelberg_functional_equation hS hF h2 k n κ ψ m σ0 a st τ ℒ hn hu hψ hL⟩
 end UnitaryLift
-end

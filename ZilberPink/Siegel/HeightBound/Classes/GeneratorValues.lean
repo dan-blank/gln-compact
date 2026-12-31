@@ -1,6 +1,5 @@
 import ZilberPink.Siegel.HeightBound.ArithmeticStatements
 import ZilberPink.Siegel.AuxiliaryFunction.Basic
-set_option autoImplicit false
 noncomputable section
 namespace SiegelZilberPink.SiegelHeightBound
 open Matrix Complex Filter Topology

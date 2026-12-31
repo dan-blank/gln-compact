@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EveryField.Operators.StandardFlagCohomology.Kos
 import ArtinConjecture.AllFields.Complexes.Boundary.Locality.SchwartzFunctions
 import ArtinConjecture.AllFields.Chains.AcyclicCarriers
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped Classical
 open Filter Topology
 namespace ArtinAllFields.EF.Op.StandardFlagCohomology

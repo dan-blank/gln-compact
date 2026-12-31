@@ -1,6 +1,5 @@
 import ZilberPink.Shimura.SiegelSpace.UnimodularLatticeEmbedding
 
-set_option autoImplicit false
 noncomputable section
 namespace AbelianUniformBounds.P.ZarhinTrick₂
 open Matrix ShimuraZilberPink.PS

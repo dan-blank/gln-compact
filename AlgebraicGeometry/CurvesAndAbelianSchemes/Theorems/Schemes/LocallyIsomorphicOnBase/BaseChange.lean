@@ -1,8 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationRosati
-section
 namespace FermatProofs.S_AlgebraicGeometry_Polarisation_LocIsoOnBase_pullback_of_isPullback
 
-set_option autoImplicit false
 
 p2m_open "CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory AlgebraicGeometry NeronModelInfra GoodReductionJacobian AlgebraicGeometry.Polarisation"
 
@@ -29,10 +27,8 @@ theorem solution
     ((Scheme.Modules.pullbackComp _ g).app M').symm
 end S_AlgebraicGeometry_Polarisation_LocIsoOnBase_pullback_of_isPullback
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits MonoidalCategory AlgebraicGeometry NeronModelInfra GoodReductionJacobian
   AlgebraicGeometry.Polarisation

@@ -5,7 +5,6 @@ section
 open ChangeOfWeight Filter CategoryTheory MvPolynomial IsDedekindDomain NumberField
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace CoeffBaseChangeDefs
@@ -60,7 +59,6 @@ section
 open ChangeOfWeight Filter CategoryTheory MvPolynomial IsDedekindDomain NumberField
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace LevelwiseBaseChange
@@ -103,7 +101,6 @@ section
 
 open ChangeOfWeight Filter
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace ConeKoszulIso
@@ -207,7 +204,6 @@ section
 
 open ChangeOfWeight Filter
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace CohomologyAdditiveIso
@@ -277,7 +273,6 @@ section
 
 open ChangeOfWeight Filter
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace UltraproductTowerIso
@@ -393,7 +388,6 @@ section
 open ChangeOfWeight MvPolynomial
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace OrbitSumCoeffChange
@@ -550,7 +544,6 @@ section
 open ChangeOfWeight MvPolynomial IsDedekindDomain NumberField
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace CoeffRingBaseChange
@@ -702,12 +695,9 @@ end CoeffRingBaseChange
 end Classicality
 end
 end
-section
 
-set_option linter.unusedVariables false
 namespace Classicality
 theorem baseCh_red (h₁ : CoeffBaseChangeDefs.BaseChangeTowerIso) (h₂ : CoeffBaseChangeDefs.TwIsoK) : T.BaseCh :=
   CoeffBaseChangeDefs.asm CoeffRingBaseChange.bcRing (CoeffBaseChangeDefs.asmCoh h₁ h₂)
 end Classicality
 
-end

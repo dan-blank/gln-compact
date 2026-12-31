@@ -2,7 +2,6 @@ import Functoriality.SmallRank.LFunctions.MirabolicIntegrals.MirabolicSubgroup
 set_option autoImplicit false
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexOrder ENNReal Pointwise
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArtinGaloisProofs.a12_as
 open AutomorphicRepresentationsGL CMBaseChange RankinSelbergTheory.ArchimedeanIwasawa

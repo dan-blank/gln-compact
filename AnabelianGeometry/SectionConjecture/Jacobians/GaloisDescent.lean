@@ -3,7 +3,6 @@ import Motives.AbelianVarieties.ClassicalResults.AbelianVarieties.WeilRestrictio
 import Motives.AbelianVarieties.ClassicalResults.AbelianVarieties.WeilRestriction.GaloisDescent
 import AnabelianGeometry.SectionConjecture.Jacobians.Defs
 
-set_option autoImplicit false
 
 noncomputable section
 namespace SectionsAndComplements.Jac.SemilinearAction₂

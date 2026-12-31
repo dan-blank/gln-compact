@@ -7,7 +7,6 @@ open scoped NumberField TensorProduct Matrix Topology Classical Pointwise Kronec
 open NumberField CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsDedekindDomain
 open scoped DefiniteUnitaryGroup UnitaryBaseChange
 open AutomorphicRepresentationsGL (Cusp)
-set_option linter.unusedSectionVars false
 
 namespace TameTaylorWilesSystems
 noncomputable section
@@ -160,7 +159,6 @@ open scoped NumberField TensorProduct Matrix Topology Classical Pointwise Kronec
 open NumberField CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsDedekindDomain
 open scoped DefiniteUnitaryGroup UnitaryBaseChange
 open AutomorphicRepresentationsGL (Cusp)
-set_option linter.unusedSectionVars false
 
 namespace TameTaylorWilesSystems
 noncomputable section

@@ -196,7 +196,6 @@ theorem chevalleySplitModuli_of_chebotarev (hC : CharactersWithLocalConditions.C
     simpa using this
 end ArithmeticGroupCohomology
 end
-section
 namespace ArithmeticGroupCohomology
 theorem pglCohomologyFinite_of_topFin (hF : TopFin) : PGLCohomologyFinite := DerivedPatching.finP_of_topFin_geo_neat hF geoP neatLevelPGL₂ compTest
 theorem pglLevelDescent_of_topFin (hF : TopFin) : PGLLevelDescent :=
@@ -207,15 +206,11 @@ theorem runEx2_top (hO : OpsEx') (hE : SiegelStratumEmbedding₂) : RunEx2 :=
 theorem degreeShifting_of_chebotarev_topFin (hC : CharactersWithLocalConditions.Chebotarev) (hF : TopFin) (hP : PieceEx) (hPs : PsiEx2) : LocalGlobalTorsion.DegreeShiftingUniform :=
   degreeShiftingUniform_of hP (pglLevelDescent_of_topFin hF) siegelSystemExists_holds (pglCohomologyFinite_of_topFin hF) (chevalleySplitModuli_of_chebotarev hC) hPs lamEx lrgSplit fsEx stablePlaceSetExists_holds
 end ArithmeticGroupCohomology
-end
-section
 namespace ArithmeticGroupCohomology
 theorem baseChU_holds : UnitaryCohomologyBaseChange := UniformisedCompactification.GroupCohomologyBaseChange.baseChU Top.topFinH geoU UniformisedCompactification.UniversalCoefficientTorsion.universalCoefficientsDvr_holds levDesc
 end ArithmeticGroupCohomology
-end
 section
 open CategoryTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 namespace CompleteFiltrationCohomologyTorsion
@@ -304,7 +299,6 @@ end
 end
 section
 open CategoryTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 namespace CompleteFiltrationCohomologyTorsion
@@ -576,7 +570,6 @@ end
 end
 section
 open CategoryTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 namespace CompleteFiltrationCohomologyTorsion
@@ -706,7 +699,6 @@ end
 end
 section
 open CategoryTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocallySymmetricDeRham
 open CharactersWithLocalConditions LocalLiftingRing ArithmeticGroupCohomology ArithmeticGroupCohomology.CompleteFiltrationCohomologyTorsion ArithmeticGroupCohomology.ShapiroFreeRep
@@ -773,20 +765,16 @@ theorem s6abs_of (hL : ArithmeticGroupCohomology.DiesAdicLift) : ArithmeticGroup
 end LocallySymmetricDeRham
 end
 end
-section
 namespace ArithmeticGroupCohomology
 theorem siegelMiddleDegreeResidue_of_vanishing_of_finite (hV : MiddleDegreeVanishing.Van) (hB : TopBd) (hF : TopFin) (hH : Top.TopFinH) : SiegelMiddleDegreeResidue :=
   midU2_top BaseChangeAndInduction.Main.glob hV LocallySymmetricDeRham.chr_holds hB hF (LocallySymmetricDeRham.s6abs_of diesLift) (UniformisedCompactification.GroupCohomologyBaseChange.baseChU hH geoU UniformisedCompactification.UniversalCoefficientTorsion.universalCoefficientsDvr_holds levDesc)
 end ArithmeticGroupCohomology
-end
 section
 open Matrix NumberField
 open scoped Classical
 open AdelicSymplecticBasics (Pl)
 open SymplecticTransfer (qv IsIntegralMatrix₃)
 open TameTaylorWilesSystems (Fv Gv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace ArithmeticGroupCohomology.IwahoriLevelLeviDecomposition
 variable {F : Type} [Field F] [NumberField F] {w : Pl F}
@@ -889,8 +877,6 @@ open scoped Classical
 open AdelicSymplecticBasics (Pl)
 open SymplecticTransfer (qv IsIntegralMatrix₃)
 open TameTaylorWilesSystems (Fv Gv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace ArithmeticGroupCohomology.IwahoriLevelLeviDecomposition
 variable {F : Type} [Field F] [NumberField F] {w : Pl F}
@@ -1024,8 +1010,6 @@ open scoped Classical
 open AdelicSymplecticBasics (Pl)
 open SymplecticTransfer (qv IsIntegralMatrix₃)
 open TameTaylorWilesSystems (Fv Gv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace ArithmeticGroupCohomology.IwahoriLevelLeviDecomposition
 variable {F : Type} [Field F] [NumberField F] {w : Pl F}
@@ -1154,8 +1138,6 @@ open scoped Classical
 open AdelicSymplecticBasics (Pl)
 open SymplecticTransfer (qv IsIntegralMatrix₃)
 open TameTaylorWilesSystems (Fv Gv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace ArithmeticGroupCohomology.IwahoriLevelLeviDecomposition
 variable {F : Type} [Field F] [NumberField F] {w : Pl F}
@@ -1283,8 +1265,6 @@ open scoped Classical
 open AdelicSymplecticBasics (Pl)
 open SymplecticTransfer (qv IsIntegralMatrix₃)
 open TameTaylorWilesSystems (Fv Gv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace ArithmeticGroupCohomology.IwahoriLevelLeviDecomposition
 variable {F : Type} [Field F] [NumberField F] {w : Pl F}
@@ -1378,8 +1358,6 @@ open scoped Classical
 open AdelicSymplecticBasics (Pl)
 open SymplecticTransfer (qv IsIntegralMatrix₃)
 open TameTaylorWilesSystems (Fv Gv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace ArithmeticGroupCohomology.IwahoriLevelLeviDecomposition
 variable {F : Type} [Field F] [NumberField F] {w : Pl F}
@@ -1532,8 +1510,6 @@ open scoped Classical
 open AdelicSymplecticBasics (Pl)
 open SymplecticTransfer (qv IsIntegralMatrix₃)
 open TameTaylorWilesSystems (Fv Gv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace ArithmeticGroupCohomology.IwahoriLevelLeviDecomposition
 variable {F : Type} [Field F] [NumberField F] {w : Pl F} {S : Type} [CommRing S]
@@ -1629,8 +1605,6 @@ open scoped Classical
 open AdelicSymplecticBasics (Pl)
 open SymplecticTransfer (qv IsIntegralMatrix₃)
 open TameTaylorWilesSystems (Fv Gv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace ArithmeticGroupCohomology.IwahoriLevelLeviDecomposition
 variable {F : Type} [Field F] [NumberField F] {w : Pl F} {S : Type} [CommRing S]
@@ -1728,7 +1702,6 @@ open Matrix NumberField
 open scoped Classical
 open AdelicSymplecticBasics (Pl)
 open TameTaylorWilesSystems (Fv Gv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 namespace IwahoriLevelLeviDecomposition
@@ -1791,7 +1764,6 @@ theorem locSat (h : LocComm) : LocSat := by
 end ArithmeticGroupCohomology
 end
 end
-section
 namespace ArithmeticGroupCohomology
 theorem siegelStratumEmbedding : SiegelStratumEmbedding₂ := siegelStratumEmbedding_of_embedding emb_holds locStr siegEx
 theorem runEx2_holds : RunEx2 :=
@@ -1800,12 +1772,9 @@ theorem siegelMiddleDegreeResidue_of_vanishing (hV : MiddleDegreeVanishing.Van) 
 theorem degreeShiftingUniform_of_vanishing₂ (hV : MiddleDegreeVanishing.Van) : LocalGlobalTorsion.DegreeShiftingUniform :=
   degreeShifting_of_chebotarev_topFin (WeilDeligneTheory.chebotarev ClassFieldsTheory.chebotarev_holds₂) topFin (LocallySymmetricDeRham.pieceEx_of runEx2_holds (siegelMiddleDegreeResidue_of_vanishing hV) localHeckeRingExists_holds lrgSplit residueMap_holds) psiEx2
 end ArithmeticGroupCohomology
-end
-section
 namespace MiddleDegreeVanishing
 open _root_.ArithmeticGroupCohomology in
 theorem midU3_of_van (hV : Van) : LocallySymmetricDeRham.MiddleDegreeUnitary3 :=
   LocallySymmetricDeRham.midU3_fin BaseChangeAndInduction.Main.glob (diesOverFiniteFieldOfVanishing_holds hV genNe) devChi levDesc baseChU_holds LocallySymmetricDeRham.chr_holds (LocallySymmetricDeRham.s6abs_of diesLift) steinF steinDv
     (strDies l4) (transpU locStr locComm actMk locGlob) topBd topSt geoU' shapiroLemma_holds topFin
 end MiddleDegreeVanishing
-end

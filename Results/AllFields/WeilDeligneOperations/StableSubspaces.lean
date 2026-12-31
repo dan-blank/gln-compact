@@ -2,7 +2,6 @@ import Results.AllFields.WeilDeligneOperations.GrothendieckFixedFrobenius
 import Results.Clauses.GaloisRepresentations.CompatibleSystems.InducedDeRham
 import Results.Clauses.GaloisRepresentations.PureRepresentations.Defs
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open Matrix

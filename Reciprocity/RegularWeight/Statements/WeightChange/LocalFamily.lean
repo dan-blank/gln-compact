@@ -4,7 +4,6 @@ import Reciprocity.RegularWeight.LinearAlgebra.LUDecomposition.Integrality
 import Reciprocity.RegularWeight.Families.AnalyticFunctions.IwahoriAction
 import Reciprocity.RegularWeight.Analysis.BinomialWeights.BinomialSeries
 import Reciprocity.RegularWeight.Families.Classicality.ClassicalQuotient
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -81,8 +80,6 @@ structure IsCoefficientRingSlope {O : Type} [CommRing O] (ϖ : O) (A : Type) [Co
   ram : ∃ w : Oˣ, ((p : ℕ) : O) = ϖ ^ e * w
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -143,8 +140,6 @@ def StandardModulePowerSeries : Prop := ∀ (F : Type) [Field F] (O' : Subring F
 end T
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -191,8 +186,6 @@ def ClassicalIndexAccumulation : Prop := ∀ (Em : Type) [Fintype Em] (m r p h :
 end T
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -250,5 +243,4 @@ def LocEx : Prop := ∀ (F : Type) [Field F] [CharZero F] (O : Subring F) [IsLoc
       (A ⧸ parI σ r (parameterValues A ϖ c₁ n₁)) (wtN ν₀ δ n₁) w (Lf.Bad i)
 end T
 end ChangeOfWeight
-end
 end

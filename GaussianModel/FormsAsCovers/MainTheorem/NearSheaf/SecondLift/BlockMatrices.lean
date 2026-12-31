@@ -1,7 +1,6 @@
 import GaussianModel.FormsAsCovers.MainTheorem.NearSheaf.SecondLift.SingleRows
 import GaussianModel.FormsAsCovers.MainTheorem.NearSheaf.SecondLift.HalfRank
 
-set_option linter.unusedSectionVars false
 
 noncomputable section
 

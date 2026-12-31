@@ -5,7 +5,6 @@ import Functoriality.SmallRank.AutomorphicForms.CuspidalBasics.AdelicGroup
 section
 open NumberField IsDedekindDomain Filter Matrix
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace BaseChangeAndInduction
 open AutomorphicRepresentationsGL WeilDeligneTheory CharactersWithLocalConditions AutomorphicTensorProduct
@@ -61,7 +60,6 @@ end
 section
 open NumberField IsDedekindDomain Filter Matrix Topology
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace BaseChangeAndInduction
 open AutomorphicRepresentationsGL WeilDeligneTheory CharactersWithLocalConditions AutomorphicTensorProduct
@@ -144,7 +142,6 @@ end
 section
 open NumberField IsDedekindDomain Filter Matrix Topology
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace BaseChangeAndInduction
 open AutomorphicRepresentationsGL WeilDeligneTheory CharactersWithLocalConditions AutomorphicTensorProduct

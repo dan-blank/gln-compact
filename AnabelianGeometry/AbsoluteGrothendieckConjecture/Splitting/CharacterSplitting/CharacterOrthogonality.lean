@@ -13,7 +13,6 @@ variable {F : Type} [Group F] [TopologicalSpace F] [IsTopologicalGroup F] [Compa
   [TotallyDisconnectedSpace F] {W N : Subgroup F} {g h : ℕ} {s : ProPSurfaceGroupDuality.Gen g 0 → W} {ab : F → Fin h → ℤ_[p]}
   {ψ : W →* (padicIntMvPowerSeries p h)ˣ} {M : Subgroup F} {k : ℕ} {Ξ : Set (Fin h → ℂ_[p])}
 open AbsoluteGrothendieck.WeightTowerSplitting.ChainComplexLemmas
-set_option linter.unusedSectionVars false
 
 theorem sh_chi_all (hC : Chr p W ab ψ) (hL : sh_L W ab M k Ξ) (θ : W →* ℂ_[p]ˣ)
     (hθ : ∀ m ∈ M.subgroupOf W, θ m = 1) : ∃ i : Ξ, sh_chi W ψ i = θ := by

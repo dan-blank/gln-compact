@@ -1,8 +1,6 @@
 import ArtinConjecture.GaloisFields.HarmonicAnalysis.KernelVectors.TruncationBound
 import ArtinConjecture.GaloisFields.HarmonicAnalysis.KernelVectors.Equivariance
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 open MeasureTheory Complex Matrix ArtinGalois.BalanceStatements ArtinGaloisProofs.A6Kern
 open scoped Classical ComplexConjugate ComplexOrder
 noncomputable section

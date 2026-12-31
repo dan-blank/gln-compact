@@ -4,7 +4,6 @@ import AnabelianGeometry.ReciprocityLaw.Prym.LiftingLattices
 import AnabelianGeometry.ReciprocityLaw.Prym.LiftingScalars
 import AnabelianGeometry.ReciprocityLaw.Prym.LiftingTate
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Prym
 open Lifting

@@ -3,7 +3,6 @@ import ArtinConjecture.AllFieldsProofs.EveryField.TwistedOrder.GenericOrder.Infi
 import ArtinConjecture.AllFieldsProofs.EveryField.TwistedOrder.GenericOrder.Strassmann
 import ArtinConjecture.AllFields.EveryField.Companions.TameTwists.TaylorCoefficient
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical Matrix PowerSeries
 namespace ArtinAllFieldsProofs.RetractionTameTwist

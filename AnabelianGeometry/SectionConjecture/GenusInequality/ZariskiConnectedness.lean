@@ -1,6 +1,5 @@
 import AnabelianGeometry.SectionConjecture.GenusInequality.Reductions
 
-set_option autoImplicit false
 
 noncomputable section
 namespace SectionsAndComplements.FunctionField₂.GenusInequality₂

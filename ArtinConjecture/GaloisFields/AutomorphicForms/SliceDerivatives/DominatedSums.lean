@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.AutomorphicForms.SliceDerivatives.OneParamet
 set_option autoImplicit false
 open NumberField MeasureTheory Filter Topology
 open scoped Classical
-set_option linter.style.haveILetI false
 noncomputable section
 namespace ArtinGaloisProofs.SliceDerivativeRegularity
 open ArtinGalois.AdelicMeasuresSpectralDensities

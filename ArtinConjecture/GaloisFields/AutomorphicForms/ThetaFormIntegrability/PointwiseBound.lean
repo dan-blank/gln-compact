@@ -5,7 +5,6 @@ open scoped Classical ComplexOrder ContDiff
 noncomputable section
 namespace ArtinGaloisProofs.OmegaIntegrability
 open ArtinGalois.Z ArtinGalois.QuotientStokesForms ArtinGaloisProofs.StabilizerFiniteness ArtinGaloisProofs.ThetaIntegralHolomorphy
-set_option linter.unusedSectionVars false
 variable {K : Type} [Field K] [NumberField K] {N : ℕ} (X : Setup K N)
 
 lemma norm_cf_le (η : X.ValuedDifferentialForm X.q) (v : Fin X.q → X.H) (τ : Equiv.Perm (X.ι ⊕ Fin X.q)) (d s t : X.δ) (z : X.Z) :

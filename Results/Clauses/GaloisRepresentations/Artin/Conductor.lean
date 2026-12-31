@@ -13,7 +13,6 @@ import Results.Clauses.LFunctions.Poles.EulerProduct
 import Reciprocity.LocalLanglands.Characters.HeckeTwists
 import Functoriality.SmallRank.ClassFieldTheory.Reciprocity.Main
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Matrix Complex

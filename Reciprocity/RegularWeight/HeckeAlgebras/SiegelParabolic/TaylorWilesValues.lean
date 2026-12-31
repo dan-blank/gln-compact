@@ -7,7 +7,6 @@ open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open FramedDeformation (Trc HasRepresentativeNear TaylorWilesPrimes)
 open NormFunctor (LvJ IxS TwOf placesOverSplitPrimes heckeComparisonPlaces₂ IsHyperspecialOutsideLevel AdmissibleFieldData IsHeckeEigenvalueOfRep TorsionRepOfLevel mkT incO elementarySymmetricValue Cmn)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 

@@ -5,7 +5,6 @@ import Motives.AbelianVarieties.Shtukas.Basic.AlmostAllPlaces
 import Motives.AbelianVarieties.Shtukas.Chart.BetaFlags
 open scoped FiniteCoverTheory.Flags
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ShtukaTheory.Gluing
 open Filter Topology TensorProduct Theta MeasureTheory Index

@@ -2,10 +2,6 @@ import Functoriality.SmallRank.TraceFormula.FundamentalLemma.JacquetRallisLattic
 import Functoriality.SmallRank.TraceFormula.FundamentalLemma.FiniteFourierExpansion
 section
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
-set_option linter.deprecated false
 noncomputable section
 namespace UnitaryTraceFormula.AdditiveCharacterInduction
 open UnitaryTraceFormula.Fl
@@ -121,9 +117,6 @@ end
 end
 section
 open Polynomial
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryTraceFormula.OrbitalIntegralFormula
 open UnitaryTraceFormula.Fl
@@ -345,10 +338,6 @@ end
 end UnitaryTraceFormula.OrbitalIntegralFormula
 end
 end
-section
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryTraceFormula.OrbitalIntegralFormula
 open UnitaryTraceFormula.Fl
@@ -391,14 +380,9 @@ theorem orb_formula (h : IsNormUniformizer ϖ) {p : Aˣ} (hp0 : 0 < algebraNormV
 
 end UnitaryTraceFormula.OrbitalIntegralFormula
 end
-end
 section
 open Polynomial
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
-set_option linter.deprecated false
 noncomputable section
 namespace UnitaryTraceFormula.AdditiveCharacterInduction
 open UnitaryTraceFormula.Fl UnitaryTraceFormula.OrbitalIntegralFormula
@@ -539,10 +523,6 @@ end
 section
 open Polynomial
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
-set_option linter.deprecated false
 noncomputable section
 namespace UnitaryTraceFormula.AdditiveCharacterInduction
 open UnitaryTraceFormula.Fl UnitaryTraceFormula.Fl.LatticeVolumeRatio
@@ -737,7 +717,6 @@ theorem w6core : W6 := by
 end UnitaryTraceFormula.Fl
 end
 end
-section
 namespace UnitaryTraceFormula.Fl
 
 theorem wPsi : ExistsUnitConductorCharacter := exists_character_conductor_integers
@@ -747,12 +726,8 @@ theorem jacquetRallisAssembly_holds₂ : JacquetRallisAssembly := jacquetRallisA
 theorem w6 : W6 := w6core
 
 end UnitaryTraceFormula.Fl
-end
 section
 open Polynomial
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryTraceFormula.Fl.QuadraticNormArithmetic
 open UnitaryTraceFormula.Fl UnitaryTraceFormula.OrbitalIntegralFormula
@@ -966,9 +941,6 @@ end
 end
 section
 open Polynomial
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryTraceFormula.Fl.QuadraticNormArithmetic
 open UnitaryTraceFormula.Fl UnitaryTraceFormula.OrbitalIntegralFormula
@@ -1221,10 +1193,6 @@ end arith
 end UnitaryTraceFormula.Fl.QuadraticNormArithmetic
 end
 end
-section
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryTraceFormula.Fl.NormClassesAtFactor
 open UnitaryTraceFormula.Fl UnitaryTraceFormula.OrbitalIntegralFormula UnitaryTraceFormula.Fl.QuadraticNormArithmetic
@@ -1359,11 +1327,6 @@ theorem no_cls (hl : LF F q ϖ) (h : IsUnramifiedQuadratic F a b) (hn : ∀ r : 
 end fld
 end UnitaryTraceFormula.Fl.NormClassesAtFactor
 end
-end
-section
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryTraceFormula.Fl.FourierQuadraticAlgebra
 open UnitaryTraceFormula.Fl
@@ -1398,5 +1361,4 @@ theorem unitIsNorm_holds : UnitIsNorm := by
   exact UnitaryTraceFormula.Fl.QuadraticNormArithmetic.exists_norm_eq_of_spectralNorm hF hq (UnitaryTraceFormula.Fl.QuadraticNormArithmetic.spectralNorm_of_mem_OAu hu)
 
 end UnitaryTraceFormula.Fl.FourierQuadraticAlgebra
-end
 end

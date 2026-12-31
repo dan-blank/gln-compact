@@ -110,7 +110,6 @@ private theorem fit_of_unif_residue (h : Admissible n a s) {q : ℕ} [NeZero q] 
   linarith
 end Scale
 
-section Numbers
 
 private theorem sqrt_le_of_le_sq {x c : ℝ} (hc : 0 ≤ c) (h : x ≤ c ^ 2) : √x ≤ c :=
   (Real.sqrt_le_sqrt h).trans (Real.sqrt_sq hc).le
@@ -212,7 +211,6 @@ private theorem round_numbers {P Θ ε ρ t l J σ e d : ℝ} (ht : 10 ^ 6 ≤ t
   have hΘε := mul_le_mul_of_nonneg_right hΘ hPε
   refine ⟨he30, by linarith, by linarith, by linarith, by linarith, by linarith, by linarith, by linarith,
     by linarith, by linarith, by linarith, by linarith, by linarith⟩
-end Numbers
 
 private theorem abs_intValue_le_modulus {q : ℕ} [NeZero q] (X : NameSampleSpace → ZMod q) (ω : NameSampleSpace) : |(iv X ω : ℝ)| ≤ q := by
   simp only [iv]

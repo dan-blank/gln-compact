@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.LinearMap
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_ProjSpace_linMap_map_comp_map
 
-set_option autoImplicit false
 
 universe u
 
@@ -50,10 +48,8 @@ theorem solution {R A : Type u} [CommRing R] [CommRing A] [Algebra R A] (n : ℕ
   exact key _ _ _ _ (LinMapBaseChange.linSubst_comp_mvMapGraded n M)
 end S_AlgebraicGeometry_ProjSpace_linMap_map_comp_map
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

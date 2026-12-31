@@ -3,10 +3,8 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Immersions.Clo
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.Basic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.HilbertFunctor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
-section
 namespace FermatProofs.S_Ideal_exists_forall_iff_map_eq_bot_of_forall_away
 
-set_option autoImplicit false
 universe u
 
 namespace IdealCutAux
@@ -185,10 +183,8 @@ theorem solution
   exact IdealCutAux.finite_case A P hPmap hLocalizationImageSubalgebra N (fun k => r (e k)) he (fun k => K (e k)) (fun k => hK (e k))
 end S_Ideal_exists_forall_iff_map_eq_bot_of_forall_away
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 universe u
 
 theorem Ideal.exists_forall_iff_map_eq_bot_of_forall_away
@@ -205,10 +201,8 @@ theorem Ideal.exists_forall_iff_map_eq_bot_of_forall_away
       P A' (χ.comp (algebraMap A (Localization.Away (r i)))) ↔ Ideal.map χ (K i) = ⊥) :
     ∃ I : Ideal A, ∀ (A' : Type u) [CommRing A'] (φ : A →+* A'), P A' φ ↔ Ideal.map φ I = ⊥ := by p2m_exact_reverting @_root_.FermatProofs.S_Ideal_exists_forall_iff_map_eq_bot_of_forall_away.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_exists_isClosedImmersion_forall_factors_iff_of_idealCut
 
-set_option autoImplicit false
 universe u
 open CategoryTheory AlgebraicGeometry
 
@@ -338,10 +332,8 @@ theorem solution
   exact this.symm
 end S_AlgebraicGeometry_exists_isClosedImmersion_forall_factors_iff_of_idealCut
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 universe u
 open CategoryTheory AlgebraicGeometry
 
@@ -365,10 +357,8 @@ theorem AlgebraicGeometry.exists_isClosedImmersion_forall_factors_iff_of_idealCu
       ∀ (A : Type u) [CommRing A] (u : Spec (CommRingCat.of A) ⟶ H),
         (∃ v : Spec (CommRingCat.of A) ⟶ C, v ≫ ι = u) ↔ Q A u := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_exists_isClosedImmersion_forall_factors_iff_of_idealCut.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_exists_isClosedImmersion_locallyOfFinitePresentation_forall_factors_iff_of_fg_idealCut
 
-set_option autoImplicit false
 universe u
 open CategoryTheory AlgebraicGeometry
 
@@ -461,10 +451,8 @@ theorem solution
   exact hres.comp happ
 end S_AlgebraicGeometry_exists_isClosedImmersion_locallyOfFinitePresentation_forall_factors_iff_of_fg_idealCut
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 universe u
 open CategoryTheory AlgebraicGeometry
 
@@ -488,10 +476,8 @@ theorem AlgebraicGeometry.exists_isClosedImmersion_locallyOfFinitePresentation_f
       ∀ (A : Type u) [CommRing A] (u : Spec (CommRingCat.of A) ⟶ H),
         (∃ v : Spec (CommRingCat.of A) ⟶ C, v ≫ ι = u) ↔ Q A u := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_exists_isClosedImmersion_locallyOfFinitePresentation_forall_factors_iff_of_fg_idealCut.solution
 end
-section
 namespace FermatProofs.S_Module_Projective_exists_ideal_fg_forall_tmul_eq_zero_iff_map_eq_bot
 
-set_option autoImplicit false
 
 universe u v
 
@@ -556,10 +542,8 @@ theorem solution
       _ = 0 := by rw [hgx, map_zero]
 end S_Module_Projective_exists_ideal_fg_forall_tmul_eq_zero_iff_map_eq_bot
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 universe u v
 open TensorProduct
 
@@ -569,10 +553,8 @@ theorem Module.Projective.exists_ideal_fg_forall_tmul_eq_zero_iff_map_eq_bot
     ∃ J : Ideal B, J.FG ∧ ∀ (A : Type u) [CommRing A] (φ : B →+* A),
       (letI : Algebra B A := φ.toAlgebra; ((1 : A) ⊗ₜ[B] x : A ⊗[B] M) = 0) ↔ Ideal.map φ J = ⊥ := by p2m_exact_reverting @_root_.FermatProofs.S_Module_Projective_exists_ideal_fg_forall_tmul_eq_zero_iff_map_eq_bot.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_HilbertFunctor_map_mem_iff_tmul_mkQ_piece_eq_zero
 
-set_option autoImplicit false
 open MvPolynomial TensorProduct AlgebraicGeometry.HilbertFunctor
 
 namespace P1Aux
@@ -778,10 +760,8 @@ theorem solution
     exact h1
 end S_AlgebraicGeometry_HilbertFunctor_map_mem_iff_tmul_mkQ_piece_eq_zero
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 open MvPolynomial TensorProduct AlgebraicGeometry.HilbertFunctor
 
 theorem AlgebraicGeometry.HilbertFunctor.map_mem_iff_tmul_mkQ_piece_eq_zero
@@ -793,10 +773,8 @@ theorem AlgebraicGeometry.HilbertFunctor.map_mem_iff_tmul_mkQ_piece_eq_zero
        ((1 : A) ⊗ₜ[B] (Submodule.Quotient.mk ⟨F, (mem_homogeneousSubmodule d F).mpr hF⟩ : piece P.I d) :
           A ⊗[B] piece P.I d) = 0) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_HilbertFunctor_map_mem_iff_tmul_mkQ_piece_eq_zero.solution
 end
-section
 namespace FermatProofs.S_MvPolynomial_mem_ideal_iff_forall_map_mem_map_localizationAway
 
-set_option autoImplicit false
 open MvPolynomial
 
 namespace P3LocalMem
@@ -845,10 +823,8 @@ theorem solution
     exact ⟨n, by simpa [smul_eq_mul] using hn⟩
 end S_MvPolynomial_mem_ideal_iff_forall_map_mem_map_localizationAway
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 open MvPolynomial
 
 theorem MvPolynomial.mem_ideal_iff_forall_map_mem_map_localizationAway
@@ -858,10 +834,8 @@ theorem MvPolynomial.mem_ideal_iff_forall_map_mem_map_localizationAway
       MvPolynomial.map (algebraMap A (Localization.Away (r i))) f ∈
         Ideal.map (MvPolynomial.map (algebraMap A (Localization.Away (r i)))) I := by p2m_exact_reverting @_root_.FermatProofs.S_MvPolynomial_mem_ideal_iff_forall_map_mem_map_localizationAway.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_HilbertFunctor_exists_isClosedImmersion_locallyOfFinitePresentation_forall_factors_iff_forall_mem_of_isHomogeneous_of_le_of_fg
 
-set_option autoImplicit false
 open MvPolynomial CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.HilbertFunctor NeronModelInfra TensorProduct
 attribute [local instance] MvPolynomial.gradedAlgebra
 
@@ -1189,10 +1163,8 @@ theorem solution
     rwa [Subtype.coe_eta, Equiv.symm_apply_apply]
 end S_AlgebraicGeometry_HilbertFunctor_exists_isClosedImmersion_locallyOfFinitePresentation_forall_factors_iff_forall_mem_of_isHomogeneous_of_le_of_fg
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 open MvPolynomial CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.HilbertFunctor NeronModelInfra
 attribute [local instance] MvPolynomial.gradedAlgebra
 

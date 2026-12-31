@@ -8,7 +8,6 @@ open GaussianFoundations GaussianFoundations.Galois Maass Lin.Sub Filter Topolog
 
 variable {Ω k k₁ k₂ : Lin} [Tensor Ω] [Complete Ω] [Tensor k] [Complete k] [Tensor k₁] [Tensor k₂] {S : GenericSurface Ω} {f : SitedFieldEmbedding S.const.lin k}
   {f₁ : SitedFieldEmbedding S.const.lin k₁} {f₂ : SitedFieldEmbedding S.const.lin k₂} (Q : Sample S f) (w : Weight Q.P)
-set_option linter.unusedSectionVars false
 
 abbrev push (x : Galois.Point k k₁) (f₁ : SitedFieldEmbedding S.const.lin k₁) : Sample S f₁ :=
   ⟨Q.P, fun z m => x (Q.value z m), fun _ _ => x.on (Q.on_value ..), fun _ _ => (x.rk_eq _).trans (Q.rk_value ..)⟩

@@ -5,7 +5,6 @@ import Reciprocity.RegularWeight.Families.AnalyticFunctions.LowerFactorWeight
 import Reciprocity.RegularWeight.Families.ClassicalModules.TorusKernelBound
 import Reciprocity.RegularWeight.Families.DistributionModules.Filtration
 import Reciprocity.RegularWeight.Families.Distributions.ConcretePoints
-section
 
 noncomputable section
 namespace ChangeOfWeight.TorsionFreeModuleFiniteness
@@ -58,8 +57,6 @@ end
 end ChangeOfWeight.TorsionFreeModuleFiniteness
 
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight.StandardClassicalModule
@@ -121,8 +118,6 @@ end
 
 end ChangeOfWeight.StandardClassicalModule
 end
-end
-section
 
 namespace ChangeOfWeight
 open ChangeOfWeight.UnipotentCoordinates ChangeOfWeight.TateRestrictedSeries PhiModuleTheory.D IsLocalRing
@@ -154,8 +149,6 @@ theorem stdExHolds : ChangeOfWeight.T.StdEx := by
     ⟨StandardClassicalModule.stdMod hL lam hlam A I hn hf, StandardClassicalModule.stdMod_isStd hL lam hlam A I hn hf⟩⟩
 
 end ChangeOfWeight
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight.LoCc
@@ -198,8 +191,6 @@ def ImL : Prop := ∀ (A Δ : Type) [CommRing A] [Monoid Δ] (𝔪 : Ideal A) (p
 
 end ChangeOfWeight.LoCc
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight.LoCc
@@ -296,8 +287,6 @@ theorem decomposedCoeffs_apply (f : classicalSpace μ s Finset.univ) (l : CosetM
 end
 end ChangeOfWeight.LoCc
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight.LoCc
@@ -363,8 +352,6 @@ theorem gLin_apply (v : CosetMonomialIndex L s S × β → A ⧸ I) (f : classic
 end
 end ChangeOfWeight.LoCc
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight.LoCc
@@ -410,8 +397,6 @@ theorem mem_pow_V (𝔪 : Ideal A) (i : ℕ) (y : Y)
 end
 end ChangeOfWeight.LoCc
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight.LoCc
@@ -474,5 +459,4 @@ theorem gMap_apply_eq_pair_quotientCoeffs (x : M.X) (f : classicalSpace μ s Fin
 
 end
 end ChangeOfWeight.LoCc
-end
 end

@@ -70,7 +70,6 @@ theorem zeroOf : ZeroOf := fun l3 =>
     AutomorphicRepresentationsGL.GaloisRepresentationBasics.cliff))
 end RegularReciprocity.LocalGlobal₂
 end
-section
 namespace RegularReciprocity.RestrictedParameterSupport
 
 theorem baseChangeIwahoriMembers_holds : BaseChangeIwahoriMembers :=
@@ -98,4 +97,3 @@ theorem localGlobalSemisimpleOfIwahori_holds : LocalGlobalSemisimpleOfIwahori :=
 
 end RegularReciprocity.LocalGlobal₂
 
-end

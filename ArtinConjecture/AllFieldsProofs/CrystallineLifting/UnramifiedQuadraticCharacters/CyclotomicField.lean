@@ -7,7 +7,6 @@ noncomputable section
 namespace ArtinAllFieldsProofs.LubinTateCrystallineCharacter
 open PadicHodge Polynomial ArtinAllFieldsProofs.CrystallinePath
 
-set_option linter.unusedSectionVars false
 
 variable {p : ℕ} [hp : Fact p.Prime]
 

@@ -5,7 +5,6 @@ import Mathlib.AlgebraicGeometry.Morphisms.FinitePresentation
 import Mathlib.AlgebraicGeometry.Morphisms.FlatRank
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.UniversalDivisor
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits
 

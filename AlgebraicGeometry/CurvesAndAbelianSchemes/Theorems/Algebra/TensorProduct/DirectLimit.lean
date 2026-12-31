@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Algebra.DirectLimit
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_Algebra_TensorProduct_isDirectLimit_map_of_isDirectLimit
 
-set_option autoImplicit false
 
 open TensorProduct
 
@@ -118,10 +116,8 @@ theorem solution
     exact hcompat i j hij x
 end S_Algebra_TensorProduct_isDirectLimit_map_of_isDirectLimit
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open TensorProduct
 

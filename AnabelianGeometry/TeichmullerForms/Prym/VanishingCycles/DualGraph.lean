@@ -3,7 +3,6 @@ import AnabelianGeometry.TeichmullerForms.Moduli.Nodal.Global
 import AnabelianGeometry.TeichmullerForms.Prym.VanishingCycles.Components
 import AnabelianGeometry.TeichmullerForms.Prym.VanishingCycles.Homology
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Prym.VanishingCycles

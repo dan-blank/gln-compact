@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModel.TopFormOrder
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.NeronBasisTopFormGenerates
 
-set_option autoImplicit false
 
 universe u
 
@@ -116,10 +114,8 @@ theorem solution
     rw [Fintype.sum_eq_single s₀ (fun s hs' => absurd (hs s) hs')]
 end NeronBasisTopFormGenerates
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

@@ -2,8 +2,6 @@ import Functoriality.SmallRank.AutomorphicForms.FlathNumberField.TestFunctions
 import Functoriality.SmallRank.Statements.SimpleTraceFormula.AdelicGeneralLinearGroup
 open Matrix Set Filter Topology MeasureTheory
 open scoped Pointwise ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace SimpleTraceFormula.CuspFormSmoothing
 open LocalHarmonicAnalysis LocalHarmonicAnalysis.FlathNumberField SymplecticTransfer WhittakerFunctionals EisensteinContinuation.K

@@ -1,6 +1,5 @@
 import Mathlib
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Dyadic.Nodes.Invariants
 open Module Submodule Set

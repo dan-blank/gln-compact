@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.KaehlerModule
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Hom_isAffineOpen_preimage_and_isPushout_of_isPullback
 
-set_option autoImplicit false
 
 p2m_open "CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry FermatProofs.S_AlgebraicGeometry_Scheme_Hom_isAffineOpen_preimage_and_isPushout_of_isPullback.AlgebraicGeometry"
 
@@ -70,10 +68,8 @@ theorem solution
       Category.assoc, Category.assoc, Iso.inv_hom_id, Category.comp_id]
 end S_AlgebraicGeometry_Scheme_Hom_isAffineOpen_preimage_and_isPushout_of_isPullback
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
 

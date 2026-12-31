@@ -15,7 +15,6 @@ open JetTheory (NameSampleSpace Ren nm)
 open MumfordTateTateForms.AW (VI)
 attribute [-instance] CStarMatrix.instHMulOfFintypeOfMulOfAddCommMonoid
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 section
 variable {n : ℕ} {Ax ι κ μ β β' β'' R R' : Type} [Fintype Ax] [DecidableEq Ax] [CommRing R] [CommRing R'] {p a : Ax → ℕ} {o : Fin n → ℕ}
 theorem jetRep_map (f : R →+* R') (x : Aj Ax n R) : (jetMatrixRepresentation p o x).map f = jetMatrixRepresentation p o (mA f x) := Matrix.ext fun y z =>

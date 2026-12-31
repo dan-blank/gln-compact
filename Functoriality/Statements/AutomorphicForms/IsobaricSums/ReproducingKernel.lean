@@ -2,7 +2,6 @@ import Functoriality.Statements.AutomorphicForms.IsobaricSums.Defs
 import Functoriality.SmallRank.AutomorphicForms.GenuineSections.Levels
 section
 open MeasureTheory Complex ComplexConjugate
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IsobaricSumTheory.Proj1
 variable {H : Type} [Group H] [TopologicalSpace H] [IsTopologicalGroup H] [CompactSpace H]
@@ -103,7 +102,6 @@ end
 end
 section
 open MeasureTheory Complex ComplexConjugate
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IsobaricSumTheory.Proj2
 open IsobaricSumTheory.Proj1
@@ -174,8 +172,6 @@ end
 section
 open NumberField IsDedekindDomain MeasureTheory Matrix Complex Filter Topology ComplexConjugate
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IsobaricSumTheory
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk

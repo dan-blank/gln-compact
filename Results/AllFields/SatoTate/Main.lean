@@ -6,7 +6,6 @@ import Results.AllFields.SatoTate.Groups
 import Results.AllFields.SatoTate.AlgebraicFamilies
 import Results.AllFields.SatoTate.Components
 
-set_option autoImplicit false
 
 namespace SectionsAndComplements.Close.Gb
 

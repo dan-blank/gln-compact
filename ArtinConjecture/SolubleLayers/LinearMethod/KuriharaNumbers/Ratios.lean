@@ -9,7 +9,6 @@ variable {p : ℕ} [Fact p.Prime] {B : Base p} {L L' : LimitField p} [B.Over L.t
 
 
 namespace Ratio
-set_option linter.unusedSectionVars false
 
 theorem eq_iff (u : IsUnit (θ.val x)) {J a} : θ.poly x Q J = a ↔ θ.kurihara₂ x Q J = θ.val x * a := Ring.inverse_mul_eq_iff_eq_mul _ _ _ u
 

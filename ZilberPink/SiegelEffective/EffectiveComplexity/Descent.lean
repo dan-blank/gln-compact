@@ -4,7 +4,6 @@ import ZilberPink.SiegelEffective.EffectiveSizes.SiegelQuadraticForm
 import ZilberPink.SiegelEffective.EffectiveSizes.IntegralMatrices
 import ZilberPink.MumfordTateComplexity.Descent.AdmissibleAlgebras
 
-set_option autoImplicit false
 noncomputable section
 namespace SiegelZilberPink.MumfordTateComplexityBound.T
 open Matrix Complex Filter Topology Kronecker

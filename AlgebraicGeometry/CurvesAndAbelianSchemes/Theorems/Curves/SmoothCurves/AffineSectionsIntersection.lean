@@ -1,10 +1,8 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.AffineOpens.SectionsAsStalkIntersection
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothCurves.NongenericPointClosed
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothCurves.PlaceOfClosedPoint
-section
 namespace FermatProofs.S_AlgebraicCurve_range_algebraMap_functionField_eq_iInf_of_isAffineOpen
 
-set_option autoImplicit false
 set_option maxHeartbeats 1600000
 
 open CategoryTheory AlgebraicGeometry AlgebraicCurve
@@ -46,7 +44,6 @@ theorem solution
       exact iInf₂_le v ⟨x, hxU, hxcl, hv⟩
 end S_AlgebraicCurve_range_algebraMap_functionField_eq_iInf_of_isAffineOpen
 end FermatProofs
-end
 section
 
 open CategoryTheory AlgebraicGeometry

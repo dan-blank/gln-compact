@@ -15,7 +15,6 @@ import Reciprocity.RegularWeight.AutomorphicForms.SiegelParabolic.NormValuationI
 import Functoriality.SmallRank.PadicGroups.ParahoricTypes.LocalFieldParahorics
 section
 open CategoryTheory groupCohomology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.J.KernelCohomologyMonomialMap
 open WeightedShifting WeightedShifting.MonomialCochainCohomologyMap WeightedShifting.StrictMonoSumBijection
@@ -101,7 +100,6 @@ end
 section
 open CategoryTheory groupCohomology
 open scoped Classical Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.J.KernelCohomologyTwist
 open WeightedShifting WeightedShifting.MonomialCochainCohomologyMap WeightedShifting.AlternatingMapExtension WeightedShifting.LatticeMonomialCochains
@@ -172,7 +170,6 @@ end
 section
 open CategoryTheory groupCohomology
 open scoped Classical Matrix
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace NonPolarizableAndCovers.J.KernelCohomologyIdentification
@@ -219,7 +216,6 @@ end
 section
 open CategoryTheory groupCohomology
 open scoped Classical Matrix
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace NonPolarizableAndCovers.J.KernelCohomologyRepresentation
@@ -285,7 +281,6 @@ end
 end
 section
 open CategoryTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.J.InducedFunctionEvaluation
 open WeightedShifting WeightedShifting.CoefficientMapCochains
@@ -374,8 +369,6 @@ section
 open CategoryTheory groupCohomology
 open ArithmeticGroupCohomology (Level Fn transl)
 open AutomorphicCohomology (coefficientCohomology coefficientModule)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace NonPolarizableAndCovers.J.ProductGroupFactorAnnihilation
@@ -436,8 +429,6 @@ section
 open CategoryTheory groupCohomology
 open ArithmeticGroupCohomology (Level Fn transl)
 open AutomorphicCohomology (coefficientCohomology coefficientModule)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace NonPolarizableAndCovers.J
@@ -531,7 +522,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdelicGL localComponentGL)
 open WeightedShifting (hyperspecialAwayLevel)
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.J
 namespace ParabolicBlockLatticeData
@@ -598,7 +588,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdelicGL localComponentGL)
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.J
 namespace ParabolicLatticeAssembly
@@ -679,7 +668,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.J
 namespace IntegerRingLatticeBasis
@@ -738,8 +726,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.J
 namespace LocallyIntegralElements
@@ -805,8 +791,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdelicGL localComponentGL)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.J
 namespace ParabolicInclusion
@@ -871,8 +855,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdelicGL localComponentGL)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.J
 namespace UnipotentRadicalEntries
@@ -930,8 +912,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdelicGL localComponentGL prodGL)
 open WeightedShifting (hyperspecialAwayLevel)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.J
 namespace UnipotentEntryValuations
@@ -1034,8 +1014,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdelicGL localComponentGL prodGL)
 open WeightedShifting (hyperspecialAwayLevel)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.J
 namespace UnipotentImageLattice
@@ -1164,7 +1142,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdelicGL localComponentGL)
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.J
 namespace ParabolicBlockLatticeData

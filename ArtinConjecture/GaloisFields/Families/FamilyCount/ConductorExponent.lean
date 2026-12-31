@@ -3,8 +3,6 @@ import ArtinConjecture.GaloisFields.Families.FamilyCount.HeckeCharacterUnique
 import ArtinConjecture.GaloisFields.LFunctions.EpsilonGammaBounds.EpsilonIndependence
 import ArtinConjecture.GaloisFields.AutomorphicForms.GaloisBaseChange.RankOfTwist
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open NumberField
 open scoped Classical
 noncomputable section

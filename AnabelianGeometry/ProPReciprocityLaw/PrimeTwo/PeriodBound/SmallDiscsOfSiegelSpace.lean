@@ -3,7 +3,6 @@ import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.PeriodBound.Disc.SmallDiscs
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.PeriodBound.SmallTransports.ExistenceUniqueness
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.PeriodBound.ThetaGerms.AlgebraicHomomorphisms
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Two.SmallDisc
 

@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.LFunctions.IntegrandContinuation.IdentityTheorem
 set_option autoImplicit false
-set_option linter.unusedVariables false
 noncomputable section
 
 theorem ArtinGalois.AutomorphicHeckeAnalysis.Pl.xCont2_holds : ArtinGalois.AutomorphicHeckeAnalysis.Pl.XCont2 :=

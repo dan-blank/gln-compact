@@ -93,7 +93,6 @@ def DegreeShiftingUniformUnramified : Prop := ∃ C₀ : ℕ, ∀ (F : Fld) [Num
 end LocalGlobalTorsion
 end
 end
-section
 
 namespace LocalGlobalTorsion.T
 theorem largeUnramifiedSplitPrime_mono {C C' l : ℕ} {F : CharactersWithLocalConditions.Fld} (h : C' ≤ C) (hL : ModularityOverCMFields.LargeUnramifiedSplitPrime C l F) : ModularityOverCMFields.LargeUnramifiedSplitPrime C' l F :=
@@ -106,7 +105,6 @@ theorem main2U_of (hg : GluingUnramified) (hp : PieceU) : Main2U := by
   exact hg l F ι E D ρb ab 𝔞 δ (largeUnramifiedSplitPrime_mono (le_max_left _ _) hL) hLg hok hres habr hds
     (fun E' c w₀ X hP hY hX => hp l ι E E' F D ρb ab c w₀ X (largeUnramifiedSplitPrime_mono (le_max_right _ _) hL) hP hY hX)
 end LocalGlobalTorsion.T
-end
 section
 
 open CharactersWithLocalConditions LocalLiftingRing IsLocalRing Polynomial NumberField

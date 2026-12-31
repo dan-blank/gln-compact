@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.AutomorphicForms.SliceApproximation.LeftInvariance
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open ArtinGalois.AutomorphicAnalyticInputs ArtinGalois.SliceCentralCharacter IsDedekindDomain IsDedekindDomain.HeightOneSpectrum NumberField
 noncomputable section
 namespace ArtinGaloisProofs.SlicePoincareMembership

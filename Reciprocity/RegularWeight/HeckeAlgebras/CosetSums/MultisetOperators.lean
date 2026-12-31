@@ -91,8 +91,6 @@ open LocalLiftingRing (Cf OE)
 open ArithmeticGroupCohomology (GLa GLq rationalToAdelicGL₅ localToAdelicGL localComponentGL Level Fn)
 open FramedDeformation (TaylorWilesPrimes)
 open NormFunctor (LvJ levelAwayFromPrime levelArithmeticSubgroup arithmeticSubgroupEmbedding TwOf placesOverSplitPrimes AnnihilatesLatticeCohomology IntegersModPrimePow IsHyperspecialOutsideLevel AdmissibleFieldData latticeRepBaseChange opS sphX)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -191,8 +189,6 @@ open LocalLiftingRing (Cf OE)
 open ArithmeticGroupCohomology (GLa GLq rationalToAdelicGL₅ localToAdelicGL localComponentGL Level Fn)
 open FramedDeformation (TaylorWilesPrimes)
 open NormFunctor (LvJ levelAwayFromPrime levelArithmeticSubgroup arithmeticSubgroupEmbedding TwOf placesOverSplitPrimes AnnihilatesLatticeCohomology IntegersModPrimePow IsHyperspecialOutsideLevel AdmissibleFieldData latticeRepBaseChange opS sphX)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -292,7 +288,6 @@ open LocalLiftingRing (Cf OE)
 open ArithmeticGroupCohomology (GLa GLq rationalToAdelicGL₅ localToAdelicGL Level Fn)
 open FramedDeformation (TaylorWilesPrimes)
 open NormFunctor (LvJ levelAwayFromPrime levelArithmeticSubgroup arithmeticSubgroupEmbedding TwOf placesOverSplitPrimes AnnihilatesLatticeCohomology IntegersModPrimePow IsHyperspecialOutsideLevel AdmissibleFieldData latticeRepBaseChange)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting

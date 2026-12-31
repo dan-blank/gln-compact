@@ -1,6 +1,5 @@
 import Functoriality.SmallRank.GaloisRepresentations.ImprimitiveImage.ArithmeticStatement
 import Functoriality.SmallRank.GaloisRepresentations.ImprimitiveImage.FrobeniusElements
-section
 
 namespace ImprimitiveImage
 
@@ -84,8 +83,6 @@ theorem residueCardOrderValuation_holds : ResidueCardOrderValuation.{u} := by
     rw [map_pow, hk, pow_mul, Nat.Coprime.orderOf_pow (by rwa [h3]), h3]
 
 end ImprimitiveImage
-end
-section
 
 namespace ImprimitiveImage
 
@@ -132,4 +129,3 @@ theorem dim_ps (R : Type*) [CommRing R] [IsNoetherianRing R] (n : ℕ) :
       Nat.cast_succ, add_assoc]
 
 end ImprimitiveImage
-end

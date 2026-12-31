@@ -201,7 +201,6 @@ end InductionInvariantAtWeakSeed
 end ArtinAllFields.CyclicPatchedModules.Sd
 end
 
-section
 namespace ArtinAllFields.Sheet
 open ArtinSoluble Iwasawa IsLocalRing Fld.Lev Sheet
 variable {p : ℕ} [Fact p.Prime] {E : ImagQuad p} {F : Fld E} {S : F.Lev} {N n : ℕ} {O R R' : Type}
@@ -225,9 +224,7 @@ theorem exists_isT_of_isWeakSeedPoint (hU : S.HasSplitArtinAndInjectiveUnits) {�
     rw [Ideal.mem_comap, map_natCast]; exact h.eis_le p_mem_eis
 
 end ArtinAllFields.Sheet
-end
 
-section
 namespace ArtinAllFields.CyclicPatchedModules.Sd
 open CategoryTheory ArtinSoluble ArtinSoluble.CA Iwasawa IsLocalRing Fld.Lev
 variable {p : ℕ} [Fact p.Prime] {E : ImagQuad p} {F : Fld E} {S T : F.Lev} {N n : ℕ} {O Γ R R' : Type} [CommRing O] [IsCoef p O]
@@ -268,4 +265,3 @@ theorem exists_regular_of_weakSeed [FFinite p R] [FFinite p R'] (o : IsOverStalk
   simpa only [e₁, e₂, e₃, e₄, map_sub, map_mul] using mi
 
 end ArtinAllFields.CyclicPatchedModules.Sd
-end

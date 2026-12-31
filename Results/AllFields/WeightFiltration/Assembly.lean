@@ -32,7 +32,6 @@ import Results.AllFields.NormalCrossings.Configurations
 import Results.AllFields.NormalCrossings.Crossings
 import Results.Clauses.EtaleCohomology.SmoothProper.LFunctionMain
 
-set_option autoImplicit false
 
 namespace MainClauses.ArithmeticGeometry.Mixed.Base
 

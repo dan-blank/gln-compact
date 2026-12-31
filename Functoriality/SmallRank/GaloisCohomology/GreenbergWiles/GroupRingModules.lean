@@ -115,7 +115,6 @@ section
 
 open scoped Classical
 noncomputable section
-set_option linter.style.haveILetI false
 namespace PolarisedDeformation.GreenbergWilesCohomology.TateCohomologyHigman
 variable {Γ : Type} [Group Γ] [Fintype Γ]
 
@@ -319,7 +318,6 @@ section
 
 open scoped Classical
 noncomputable section
-set_option linter.style.haveILetI false
 namespace PolarisedDeformation.GreenbergWilesCohomology.TateCohomologyHigman
 
 section
@@ -462,7 +460,6 @@ section
 
 open scoped Classical
 noncomputable section
-set_option linter.style.haveILetI false
 namespace PolarisedDeformation.GreenbergWilesCohomology
 namespace TateCohomologyHigman
 variable {Γ : Type} [Group Γ] [Fintype Γ]
@@ -648,7 +645,6 @@ section
 open scoped Classical
 open Function
 noncomputable section
-set_option linter.style.haveILetI false
 namespace PolarisedDeformation.GreenbergWilesCohomology.TateCohomologyHigman
 
 theorem card_mid {V W : Type} [AddCommGroup V] [AddCommGroup W] (g : V →+ W) :

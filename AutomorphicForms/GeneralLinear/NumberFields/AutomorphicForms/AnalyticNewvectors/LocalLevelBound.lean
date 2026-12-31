@@ -4,7 +4,6 @@ open NumberField IsDedekindDomain Filter Complex RamanujanSelberg Matrix Measure
 open scoped Classical ComplexConjugate ENNReal Topology
 
 noncomputable section
-section
 namespace GeneralLinearForms.Proofs₂.LocalLevelBoundFirstStep.LevelBoundBaseStep
 open GeneralLinearForms.SatakeSystemBackground GeneralLinearForms.SymmetricFunctions GeneralLinearForms.RankinSelbergDefinitions GeneralLinearForms.ConverseTheoremPreliminaries GeneralLinearForms.GodementJacquet GeneralLinearForms.WhittakerRays GeneralLinearForms.LocalZetaFunction GeneralLinearForms.SpinorDefinitions GeneralLinearForms.LocalLevelBound
 
@@ -79,8 +78,6 @@ theorem main : ConverseTheoremPreliminaries.St_base → NumberFieldPlaces.St_q1 
     exact (mul_eq_zero.1 (h2.resolve_right pp)).resolve_left kV
 
 end GeneralLinearForms.Proofs₂.LocalLevelBoundFirstStep.LevelBoundBaseStep
-end
-section
 namespace GeneralLinearForms.Proofs₂.LocalLevelBoundSimpleVector.NewvectorExistence
 open GeneralLinearForms.SatakeSystemBackground GeneralLinearForms.SymmetricFunctions GeneralLinearForms.RankinSelbergDefinitions GeneralLinearForms.ReductionTheory GeneralLinearForms.AdelicAnalysis GeneralLinearForms.ConverseTheoremPreliminaries GeneralLinearForms.GodementJacquet GeneralLinearForms.WhittakerRays GeneralLinearForms.LocalZetaFunction GeneralLinearForms.LocalLevelBound GeneralLinearForms.RecurrencesAndSeparation
 
@@ -116,7 +113,6 @@ theorem exists_newvector_in_span [TrivialFieldCondition k] [AdeleTopologyPropert
   exact this.symm
 
 end GeneralLinearForms.Proofs₂.LocalLevelBoundSimpleVector.NewvectorExistence
-end
 namespace GeneralLinearForms.Growth.LocalLevelBoundSteps
 open GeneralLinearForms.Main.Top
 theorem k1 : St_k1 := GeneralLinearForms.Proofs₂.LocalLevelBoundColumnInvariance.CongruenceInvariance.main s_converseTheoremPreliminaries_St_base everyPlace_iwa_holds s_EisensteinSums_St_coC s_RecurrencesAndSeparation_St_coL inj

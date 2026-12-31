@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EveryField.BlockStep.Defs
 import ArtinConjecture.AllFields.PatchedComplexes.Patching.LimitDefs
 import ArtinConjecture.AllFieldsProofs.EveryField.DiscFibreChangeOfRings.ProductBaseChange
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 namespace ArtinAllFieldsProofs.DiscComplexOperators

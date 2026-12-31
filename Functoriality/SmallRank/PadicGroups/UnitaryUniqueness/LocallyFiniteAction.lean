@@ -1,8 +1,6 @@
 import Functoriality.SmallRank.PadicGroups.SymplecticModels.MirabolicDescent
 section
 open NumberField IsDedekindDomain Matrix Filter Topology MeasureTheory
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift.UnitaryFunctionalUniqueness
 open SymplecticTransfer AdelicSymplecticBasics LocalHarmonicAnalysis LocalHarmonicAnalysis.WeilRepresentationPresentation LocalHarmonicAnalysis.GelfandKazhdan LocalHarmonicAnalysis.MirabolicRankinSelberg
@@ -103,8 +101,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology Polynomial
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift.UnitaryFunctionalUniqueness
 open SymplecticTransfer AdelicSymplecticBasics LocalHarmonicAnalysis LocalHarmonicAnalysis.WeilRepresentationPresentation LocalHarmonicAnalysis.GelfandKazhdan LocalHarmonicAnalysis.MirabolicRankinSelberg LocalHarmonicAnalysis.FourierJacobiUniqueness SymplecticTransfer.LB Jac
@@ -189,8 +185,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology Polynomial
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift.UnitaryFunctionalUniqueness
 open SymplecticTransfer AdelicSymplecticBasics LocalHarmonicAnalysis LocalHarmonicAnalysis.WeilRepresentationPresentation LocalHarmonicAnalysis.GelfandKazhdan LocalHarmonicAnalysis.MirabolicRankinSelberg LocalHarmonicAnalysis.FourierJacobiUniqueness SymplecticTransfer.LB Jac
@@ -239,8 +233,6 @@ end
 end
 section
 open Filter Topology Polynomial
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift.UnitaryFunctionalUniqueness
 open SymplecticTransfer LocalHarmonicAnalysis LocalHarmonicAnalysis.FourierJacobiUniqueness SymplecticTransfer.LB Jac

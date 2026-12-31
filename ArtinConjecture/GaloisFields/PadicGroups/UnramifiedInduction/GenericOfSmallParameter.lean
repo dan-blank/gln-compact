@@ -5,7 +5,6 @@ import Functoriality.SmallRank.AutomorphicForms.RankOne.Lemmas
 import Functoriality.SmallRank.PadicGroups.BernsteinZelevinsky.Main
 import Functoriality.SmallRank.PadicGroups.LocalLanglands.GaloisTransport
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField
 noncomputable section
 namespace ArtinGaloisProofs.GenericOfSmallParameter

@@ -4,10 +4,8 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobi
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.NeronModels.JacobianDiagonalDifferenceOpen
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.NeronModels.JacobianExtensionOfDiagonalDifference
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.NeronModels.MappingPropertyQuasiCompact
-section
 namespace FermatProofs.NeronNeighbourhoodExtension
 
-set_option autoImplicit false
 
 universe u
 
@@ -244,10 +242,8 @@ theorem solution
     rw [uK.2, pullback.lift_snd, Category.comp_id]
 end NeronNeighbourhoodExtension
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 
@@ -267,10 +263,8 @@ theorem NeronModelInfra.exists_nhds_extension_of_isProper_of_smooth
         pullback.map (U.ι ≫ t) (specGenericFibreInclusion R K) t (specGenericFibreInclusion R K) U.ι (𝟙 _) (𝟙 _)
           (Category.comp_id _) ((Category.comp_id _).trans (Category.id_comp _).symm) ≫ uK.1 := by p2m_exact_reverting @_root_.FermatProofs.NeronNeighbourhoodExtension.solution
 end
-section
 namespace FermatProofs.NeronOpenExtension
 
-set_option autoImplicit false
 
 universe u
 
@@ -503,10 +497,8 @@ theorem solution
       rw [uK.2, pullback.lift_snd, Category.comp_id]
 end NeronOpenExtension
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 
@@ -526,12 +518,10 @@ theorem NeronModelInfra.exists_opens_extension_of_isProper_of_smooth
         pullback.map (V.ι ≫ t) (specGenericFibreInclusion R K) t (specGenericFibreInclusion R K) V.ι (𝟙 _) (𝟙 _)
           (Category.comp_id _) ((Category.comp_id _).trans (Category.id_comp _).symm) ≫ uK.1 := by p2m_exact_reverting @_root_.FermatProofs.NeronOpenExtension.solution
 end
-section
 namespace FermatProofs.S_GoodReductionJacobian_AbelianSchemePropertyBundle_exists_extension_of_subset_opens
 attribute [-instance] instTopologicallyFGOfFiniteType
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
-set_option autoImplicit false
 
 universe u
 
@@ -553,12 +543,10 @@ theorem solution
   exact GoodReductionJacobian.RelativeGroupLaw.exists_extension_of_diagonal_difference_extension R G t V hVη hVs v W d hd
 end S_GoodReductionJacobian_AbelianSchemePropertyBundle_exists_extension_of_subset_opens
 end FermatProofs
-end
 section
 attribute [-instance] instTopologicallyFGOfFiniteType
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
-set_option autoImplicit false
 
 universe u
 
@@ -573,12 +561,10 @@ theorem GoodReductionJacobian.AbelianSchemePropertyBundle.exists_extension_of_su
     (v : SchemeHomOver (V.ι ≫ t) f) :
     ∃ φ : SchemeHomOver t f, V.ι ≫ φ.1 = v.1 := by p2m_exact_reverting @_root_.FermatProofs.S_GoodReductionJacobian_AbelianSchemePropertyBundle_exists_extension_of_subset_opens.solution
 end
-section
 namespace FermatProofs.S_GoodReductionJacobian_AbelianSchemePropertyBundle_genericFibreRestrict_surjective_of_quasiCompact
 attribute [-instance] instTopologicallyFGOfFiniteType
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
-set_option autoImplicit false
 
 universe u
 
@@ -659,12 +645,10 @@ theorem solution
     _ = uK.1 := by rw [hnm, Category.id_comp]
 end S_GoodReductionJacobian_AbelianSchemePropertyBundle_genericFibreRestrict_surjective_of_quasiCompact
 end FermatProofs
-end
 section
 attribute [-instance] instTopologicallyFGOfFiniteType
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
-set_option autoImplicit false
 
 universe u
 
@@ -677,12 +661,10 @@ theorem GoodReductionJacobian.AbelianSchemePropertyBundle.genericFibreRestrict_s
     (t : T ⟶ Spec (CommRingCat.of R)) [Smooth t] [QuasiCompact t] :
     Function.Surjective (genericFibreRestrict R K f t) := by p2m_exact_reverting @_root_.FermatProofs.S_GoodReductionJacobian_AbelianSchemePropertyBundle_genericFibreRestrict_surjective_of_quasiCompact.solution
 end
-section
 namespace FermatProofs.AbelianSchemeNeronProperty
 attribute [-instance] instTopologicallyFGOfFiniteType
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
-set_option autoImplicit false
 
 universe u
 
@@ -705,7 +687,6 @@ theorem solution
     hA.genericFibreRestrict_surjective_of_quasiCompact R K t⟩
 end AbelianSchemeNeronProperty
 end FermatProofs
-end
 section
 attribute [-instance] instTopologicallyFGOfFiniteType
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply

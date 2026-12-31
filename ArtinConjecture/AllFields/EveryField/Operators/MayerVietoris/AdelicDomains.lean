@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.Complexes.KroneckerClass.Basic.Action
 noncomputable section
 open scoped Classical RestrictedProduct
 open Function Set Filter
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.EF.Op.MayerVietoris₅
 open Ch ArtinAllFields.Cx
 open ArtinSoluble.Z.K.Ad (ev_idem)

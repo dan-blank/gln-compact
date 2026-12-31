@@ -305,7 +305,6 @@ open CategoryTheory Limits AlgebraicGeometry EtaleCohomologyTheory IsLocalRing
 noncomputable section
 namespace EichlerShimuraIwahori.V
 open NearbyCycles NearbyCycles.IntegralModel₂ MiddleDegreeVanishing
-set_option linter.unusedVariables false
 variable (Λ : Type) [CommRing Λ] (l : ℕ)
 
 theorem t5_of (h : NearbyCycleOperatorFacts Λ l) (h1 : StA1 Λ l) (h2 : AnnihilationTransfer Λ l) (t1 : T1 Λ l) (t2 : T2 Λ l) : T5 Λ l := by
@@ -318,8 +317,6 @@ end
 end
 section
 open CategoryTheory Limits AlgebraicGeometry EtaleCohomologyTheory IsLocalRing
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori.ClosedPointImage
 open NearbyCycles NearbyCycles.IntegralModel₂ MiddleDegreeVanishing EichlerShimuraIwahori.V
@@ -371,8 +368,6 @@ end
 end
 section
 open CategoryTheory Limits AlgebraicGeometry EtaleCohomologyTheory IsLocalRing
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori.CellPieceInvariance
 open NearbyCycles NearbyCycles.IntegralModel₂ MiddleDegreeVanishing EichlerShimuraIwahori.V EichlerShimuraIwahori.ClosedPointImage
@@ -462,8 +457,6 @@ end
 end
 section
 open CategoryTheory Limits AlgebraicGeometry EtaleCohomologyTheory IsLocalRing
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori.IdentityTwistRelation
 open NearbyCycles NearbyCycles.IntegralModel₂ MiddleDegreeVanishing EichlerShimuraIwahori.V EichlerShimuraIwahori.ClosedPointImage EichlerShimuraIwahori.CellPieceInvariance
@@ -519,8 +512,6 @@ end
 end
 section
 open CategoryTheory Limits AlgebraicGeometry EtaleCohomologyTheory IsLocalRing
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori.CellRelationImage
 open NearbyCycles NearbyCycles.IntegralModel₂ MiddleDegreeVanishing EichlerShimuraIwahori.V EichlerShimuraIwahori.ClosedPointImage EichlerShimuraIwahori.CellPieceInvariance EichlerShimuraIwahori.IdentityTwistRelation

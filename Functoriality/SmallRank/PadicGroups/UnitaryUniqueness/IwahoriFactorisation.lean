@@ -3,8 +3,6 @@ import Functoriality.SmallRank.PadicGroups.QuasiSplitUnitaryGroups.CompactSubgro
 import Functoriality.SmallRank.PadicGroups.QuasiSplitUnitaryGroups.EmbeddingInGeneralLinear
 section
 open NumberField IsDedekindDomain Matrix Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift.UnitaryFunctionalUniqueness
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -124,8 +122,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift.UnitaryFunctionalUniqueness
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -173,8 +169,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift.UnitaryFunctionalUniqueness
 open AdelicSymplecticBasics (Pl Fv toV)

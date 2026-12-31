@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.Statements.UnramifiedComputations.SplitFunctionalHypotheses
 import ArtinConjecture.GaloisFields.Statements.UnramifiedComputations.AsaiPeriodHypotheses
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField MeasureTheory Matrix
 open scoped Classical ComplexConjugate
 noncomputable section

@@ -4,7 +4,6 @@ import GaussianModel.Varieties.Fibre.Cubic.Main
 import GaussianModel.Varieties.Fibre.Cubic.Cubic
 import GaussianModel.Varieties.Fibre.Cubic.AffineInTwist
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace GaussianVarieties.Contract
 open Filter Topology Module RamanujanBound Function Finset Local Local.Value GaussianCohomology

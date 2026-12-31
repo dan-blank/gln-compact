@@ -5,7 +5,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.Transport.DeepSheafBounds
 import GaussianModel.FormsAsCovers.NearClass.Thick.Main
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 set_option synthInstance.maxHeartbeats 100000
 set_option maxHeartbeats 400000
 

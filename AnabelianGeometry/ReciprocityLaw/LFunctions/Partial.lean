@@ -3,7 +3,6 @@ import AnabelianGeometry.ReciprocityLaw.LocalToGlobal
 import AnabelianGeometry.ReciprocityLaw.LFunctions.PartialLemmas
 import Functoriality.SmallRank.GaloisRepresentations.WeilDeligne.LFactorSpecial
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.LFunctions

@@ -24,7 +24,6 @@ section
 open NumberField IsDedekindDomain Matrix
 open NumberField.InfinitePlace NumberField.InfinitePlace.Completion
 open scoped Matrix.Norms.Operator
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicRepComparison
 namespace Ea
@@ -179,7 +178,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix
 open NumberField.InfinitePlace NumberField.InfinitePlace.Completion
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicRepComparison
 namespace Ea
@@ -299,7 +297,6 @@ end Ea
 end AutomorphicRepComparison
 end
 end
-section
 noncomputable section
 namespace AutomorphicRepComparison
 theorem e0 : E0 := fun K _ _ n e he =>
@@ -307,11 +304,9 @@ theorem e0 : E0 := fun K _ _ n e he =>
     fun _ _ k => Ea.mem_Kmax_iff_mem_KU k, Ea.at_iff he⟩
 end AutomorphicRepComparison
 end
-end
 section
 open NumberField IsDedekindDomain MeasureTheory Matrix Complex Filter Topology
 open scoped Classical ContDiff Matrix.Norms.Operator
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicRepComparison
 namespace Eb
@@ -536,8 +531,6 @@ end
 section
 open NumberField IsDedekindDomain MeasureTheory Matrix Complex Filter
 open scoped Classical ContDiff Matrix.Norms.Operator
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicRepComparison
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk
@@ -616,7 +609,6 @@ end
 section
 open NumberField IsDedekindDomain MeasureTheory Matrix Complex Filter
 open scoped Classical ComplexConjugate ContDiff Matrix.Norms.Operator
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicRepComparison
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk
@@ -650,7 +642,6 @@ theorem d5 : D5 := by
 end AutomorphicRepComparison
 end
 end
-section
 namespace AutomorphicRepComparison
 theorem dnI : CuspidalModuleIsFiniteVectors := d5 u1 u2 u4 u5 u6 twP d0 decM_holds convM_holds mgB pair d3 d4 m1
 theorem upR : UpR := asUp e0 e1 e2 u1 u2 u4 twP u5
@@ -658,4 +649,3 @@ theorem dnR : DnR := asDn e0 e1 e2 dnI
 theorem ofR : FiniteVectorModuleTransfer := asOf e0 e1 e2 u1 u2 u4 u5 u6 twP
 theorem langlands (h : A2I) : AutomorphicRepresentation.Langlands := langlandsFromModuleComparison_holds e0 e1 e2 e3 dnR ofR h
 end AutomorphicRepComparison
-end

@@ -3,7 +3,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.Products.NearlyRegular.FreeSheafC
 import GaussianModel.FormsAsCovers.MainTheorem.Products.Correspondences.TwistedExtension
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 

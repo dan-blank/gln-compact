@@ -3,8 +3,6 @@ import Functoriality.SmallRank.AutomorphicForms.SiegelEisenstein.BruhatRationalC
 section
 open Matrix Module NumberField MeasureTheory Filter Topology
 open scoped ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.SiegelIntertwiningOperator
 open SymplecticTransfer UnitaryLift
@@ -31,8 +29,6 @@ theorem tM : IntertwiningExchangesSections := by
 end UnitaryWhittaker.SiegelIntertwiningOperator
 end
 end
-section
 namespace UnitaryWhittaker
 theorem tBruhat : TBruhat := bruhat_of SiegelIntertwiningOperator.tM
 end UnitaryWhittaker
-end

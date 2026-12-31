@@ -12,7 +12,6 @@ noncomputable section
 variable {p : ℕ} [Fact p.Prime]
 variable {F : Type} [Group F] [TopologicalSpace F] [IsTopologicalGroup F] [CompactSpace F] [T2Space F]
   [TotallyDisconnectedSpace F] [ClosedNormalSubgroupData F] {H0 : Subgroup (padicInertiaSubgroup p)} {ρ : H0 →* MulAut F} {V : Subgroup F}
-set_option linter.unusedSectionVars false
 variable {L : (V → ℂ_[p]) →ₗ[ℂ_[p]] ℂ_[p]} {a b : ℕ}
 
 theorem exists_norm_functional_mul_le_on_level_atEveryPrime (hC : CtxAtEveryPrime p ρ) (hV : IsOpen (V : Set F)) (hb : FunctionalHasOrder ρ L a b) {e : ℕ × ℕ} {m : V → ℂ_[p]}

@@ -5,7 +5,6 @@ import Reciprocity.RegularWeight.Families.DistributionModules.LocalDataCompariso
 import Reciprocity.RegularWeight.Statements.WeightChange.AutomorphicDatumExistence
 import Reciprocity.RegularWeight.Families.LocalDatum.PlaceStatements
 import Functoriality.SmallRank.Adeles.AdelicGroups.MatrixGroups
-section
 
 noncomputable section
 open Matrix Finset ChangeOfWeight.MinorMonomialLattice ChangeOfWeight.PolynomialMatrixFunction NumberField
@@ -78,7 +77,6 @@ theorem asmCore (hW : T.WeightDatumAssembly) {E : Type} [Field E] [CharZero E] {
     show R γ *ᵥ v = _
     rw [key γ]
 end ChangeOfWeight.LoSl
-end
 end
 section
 
@@ -468,7 +466,6 @@ open ChangeOfWeight NumberField IsLocalRing CharactersWithLocalConditions Automo
 open AdelicSymplecticBasics (Fv)
 open scoped Classical Pointwise
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ChangeOfWeight
 namespace PlaceResidueDegrees
@@ -538,7 +535,6 @@ open ChangeOfWeight NumberField IsLocalRing CharactersWithLocalConditions Automo
 open AdelicSymplecticBasics (Fv)
 open scoped Classical Pointwise
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ChangeOfWeight
 namespace PlaceResidueDegrees
@@ -650,7 +646,6 @@ open ChangeOfWeight NumberField IsLocalRing CharactersWithLocalConditions Automo
 open AdelicSymplecticBasics (Fv)
 open scoped Classical Pointwise
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ChangeOfWeight
 namespace PlaceResidueDegrees

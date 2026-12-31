@@ -1,6 +1,5 @@
 import AnabelianGeometry.TeichmullerForms.LGroup.Markings
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.HyperbolicCurveLGroup.Line
@@ -14,7 +13,6 @@ variable {k Ω : Type} [Field k] [Field Ω] [Algebra k[X] Ω] [Algebra (RatFunc 
   {m n : ℕ} {μ : (Ω ≃ₐ[RatFunc k] Ω) →ₜ* ProSurface 0 n} {τ τ₁ : k ≃+* k} {e e₁ : Ω ≃+* Ω}
   {α α₁ : Aut (ProSurface 0 n)} {ι : k →+* k'} {J : Ω →+* Ω'} {τ' : k' ≃+* k'} {e' : Ω' ≃+* Ω'}
 
-set_option linter.unusedSectionVars false
 
 variable (μ τ e α) in
 structure Acts : Prop where

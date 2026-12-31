@@ -5,7 +5,6 @@ open scoped ENNReal NNReal
 noncomputable section
 namespace ArtinGaloisProofs.IwasawaHaarMeasure
 open SymplecticTransfer AdelicSymplecticBasics SymplecticTransfer.G1 WhittakerFunctionals LocalCorrespondence LocalCorrespondence.LF ArtinGaloisProofs.SupercuspidalFixedPlace
-set_option linter.unusedSectionVars false
 variable {x : LocalCorrespondence.LF} {n : ℕ}
 
 theorem sum_int' {I G K U : Type} [Countable I] [MeasurableSpace G]

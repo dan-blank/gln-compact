@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.BaseChange.LefschetzCongruence.Lefschetz.Defs
 import ArtinConjecture.AllFieldsProofs.BaseChange.LefschetzFiniteModel.DualHomology
 import ArtinConjecture.AllFieldsProofs.BaseChange.LefschetzFiniteModel.Model
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 open CategoryTheory Opposite
 noncomputable section
 namespace ArtinAllFieldsProofs.LefschetzFiniteModelHomology.Red

@@ -3,7 +3,6 @@ import AnabelianGeometry.ReciprocityLaw.Prym.Basic
 import AnabelianGeometry.ReciprocityLaw.Prym.Steps
 import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Part26.Main.Part01
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Prym.Orbit

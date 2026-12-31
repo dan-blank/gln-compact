@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFields.EveryField.Operators.Boundary.CauchySeriesUnit
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped Classical ArtinAllFields.EF.MC
 namespace ArtinAllFields.EF.Op.BoundaryOperators
 open Filter _root_.ArtinAllFields.Cx

@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.RankInduction.TwoFlagLocus.Statement
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 namespace ArtinAllFieldsProofs.TwoFlagLocus

@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.RankInduction.ObstructionVanishing.TwistedArtinianLift
 import ArtinConjecture.AllFieldsProofs.RankInduction.KummerDuality.Kummer
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.KummerOrthogonality
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.RankInduction₂ ArtinAllFields.Gal ArtinAllFields.Gal.Det ArtinSoluble ArtinSoluble.CA DiscreteCohomology Dual Filter IsLocalRing TensorProduct ArtinAllFieldsProofs.BasePointObstruction

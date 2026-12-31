@@ -2,10 +2,8 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.OfMo
 import Mathlib.AlgebraicGeometry.Modules.Sheaf
 import Mathlib.AlgebraicGeometry.AffineScheme
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.QuasiCoherent.BasicOpenLocalization
-section
 namespace FermatProofs.S_AlgebraicGeometry_OModulePresheaf_isQuasicoherent_ofModules_of_locallyTrivial
 
-set_option autoImplicit false
 
 universe u
 
@@ -19,7 +17,6 @@ theorem solution
   fun U f => Scheme.Modules.isLocalization_basicOpen_of_locallyTrivial M htriv U f
 end S_AlgebraicGeometry_OModulePresheaf_isQuasicoherent_ofModules_of_locallyTrivial
 end FermatProofs
-end
 section
 
 universe u

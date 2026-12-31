@@ -164,7 +164,6 @@ end WeightFamilyOverP
 end DeRhamReciprocity
 end
 end
-section
 
 namespace DeRhamReciprocity
 namespace WeightFamilyOverP
@@ -176,4 +175,3 @@ end WeightFamilyAssembly
 end WeightFamilyOverP
 end DeRhamReciprocity
 
-end

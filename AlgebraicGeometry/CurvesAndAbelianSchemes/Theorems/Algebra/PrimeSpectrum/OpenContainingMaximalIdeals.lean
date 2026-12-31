@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_PrimeSpectrum_eq_univ_of_isOpen_of_nonempty_of_forall_isMaximal
 
-set_option autoImplicit false
 
 open scoped TensorProduct
 
@@ -54,10 +52,8 @@ theorem solution
   exact hM'c hM'U
 end S_PrimeSpectrum_eq_univ_of_isOpen_of_nonempty_of_forall_isMaximal
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open scoped TensorProduct
 

@@ -5,11 +5,9 @@ import Reciprocity.RegularWeight.AbelianVarieties.LocalTheory.FrobeniusKernel
 import Reciprocity.RegularWeight.ModuliSpaces.PELModuli.HodgeBundleFrames
 import Reciprocity.RegularWeight.ModuliSpaces.PELModuli.ObjectDescent
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing
 open scoped TensorProduct
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryCusps
 namespace FiniteFreeSubfunctorPointLifts
@@ -77,7 +75,6 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing
 open scoped TensorProduct
 set_option backward.isDefEq.respectTransparency.types false
@@ -191,11 +188,9 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing
 open scoped TensorProduct
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryCusps
 namespace FiniteFreeSubfunctorPointLifts
@@ -242,7 +237,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
@@ -350,7 +344,6 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
@@ -455,7 +448,6 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
@@ -576,7 +568,6 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry

@@ -2,15 +2,10 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.Bas
 import ForMathlib.Compatibility.Statements
 import Mathlib.RingTheory.TensorProduct.MvPolynomial
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_ProjSpace_isPullback_map
 
-set_option autoImplicit false
 set_option maxHeartbeats 6400000
 set_option synthInstance.maxHeartbeats 1600000
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
 
 noncomputable section
 
@@ -540,7 +535,6 @@ theorem solution (R A : Type u) [CommRing R] [CommRing A] [Algebra R A] (n : ℕ
 end
 end S_AlgebraicGeometry_ProjSpace_isPullback_map
 end FermatProofs
-end
 section
 
 open CategoryTheory AlgebraicGeometry

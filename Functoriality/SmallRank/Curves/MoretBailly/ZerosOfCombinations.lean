@@ -1828,9 +1828,7 @@ theorem conclusion_of_three_conditions (cv : T.LimitCalculus) (gr : T.Grassmanni
 end MoretBaillyTheory
 end
 end
-section
 namespace MoretBaillyTheory
 theorem mb : MoretBaillyPop :=
   moretBailly_of cv mod arc (localMoretBaillyStable_of_parts cv riemannTheta₂ (zer cv) (auxiliary_statement_holds₄ cv gr riemannTheta₂ (zer cv) (clo cv gr)) (conclusion_of_three_conditions cv gr (zer cv))) baseChangeInput gp
 end MoretBaillyTheory
-end

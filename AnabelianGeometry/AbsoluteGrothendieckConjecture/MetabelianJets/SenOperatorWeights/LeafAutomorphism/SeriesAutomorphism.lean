@@ -5,7 +5,6 @@ namespace AbsoluteGrothendieck.TM.OpenSubgroupModule.LeafAutomorphism
 open AbsoluteGrothendieck.OpenSubgroupModule
 open AbsoluteGrothendieck.T0 MvPowerSeries AbsoluteGrothendieck.OpenSubgroupModule.GaussPointLeaf
 noncomputable section
-set_option autoImplicit false
 variable {CC : Type} [NontriviallyNormedField CC] {m : ℕ}
 
 theorem seriesTwist_seriesTwist_eq_self (γ γ' : CC →+* CC) (u u' : Fin (m + 1) → CC) (h1 : ∀ x, γ' (γ x) = x)

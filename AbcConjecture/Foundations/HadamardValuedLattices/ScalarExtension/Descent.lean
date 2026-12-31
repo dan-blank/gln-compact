@@ -9,7 +9,6 @@ noncomputable section
 namespace AbcFoundations.ScalarExt
 open PP
 universe u
-set_option linter.unusedSectionVars false
 
 variable {K K' F : Type} [Field K] [Field K'] [Field F] [Algebra K K'] [Algebra K F] [Algebra F K']
   [IsScalarTower K F K'] {n ι κ : Type} [Fintype n] [DecidableEq n] [Fintype ι] [Fintype κ]

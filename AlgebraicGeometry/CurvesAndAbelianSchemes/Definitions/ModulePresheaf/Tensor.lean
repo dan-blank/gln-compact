@@ -1,7 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.OfModules
 import Mathlib.LinearAlgebra.TensorProduct.Basic
 
-set_option autoImplicit false
 
 noncomputable section
 

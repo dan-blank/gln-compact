@@ -44,7 +44,6 @@ theorem uc_pi_single (i : Fin M.n) {u : PtL a (M.Fb i)} {J : CoverHom E S} (h : 
   · rw [Pi.single_eq_same, Pi.single_eq_same]; exact h
   · rw [Pi.single_eq_of_ne hj, Pi.single_eq_of_ne hj]; exact Uc_zero_zero hG3 hY0 hU0 hE2 X E j
 end
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in

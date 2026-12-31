@@ -275,7 +275,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix Classical
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori.LevelCosetCount
 open UnitarySimilitudeShimura UnitarySimilitudeShimura.ShimuraTowerCohomology EichlerShimuraIwahori.V EichlerShimuraIwahori.GenericFibrePoints

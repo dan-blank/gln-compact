@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.Assembly.StageAnnihilator.TorusModule
 import ForMathlib.Compatibility.MemLp
 import ArtinConjecture.AllFields.Assembly.StageAnnihilator.Specialisation
 noncomputable section
-set_option linter.unusedSectionVars false
 open NumberField Topology Function
 open scoped Classical
 open AdelicSymplecticBasics (Pl Fv)

@@ -268,7 +268,6 @@ end DeRhamReciprocity.DeRhamPotentialAutomorphy
 
 end
 end
-section
 
 namespace DeRhamReciprocity.DeRhamPotentialAutomorphy
 
@@ -279,7 +278,6 @@ theorem deRhamProperties_of_hypotheses (T : DeRhamReciprocity.SharedTransferHypo
 
 end DeRhamReciprocity.DeRhamPotentialAutomorphy
 
-end
 section
 
 open scoped Matrix Pointwise Classical

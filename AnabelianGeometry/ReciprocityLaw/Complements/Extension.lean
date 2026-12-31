@@ -1,7 +1,6 @@
 import AnabelianGeometry.ReciprocityLaw.Complements.IntermediateStatements
 import AnabelianGeometry.ReciprocityLaw.Schemes.Main
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Complements
 open CategoryTheory AlgebraicGeometry Schemes Schemes.Join

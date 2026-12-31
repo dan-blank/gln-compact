@@ -15,8 +15,6 @@ import Functoriality.SmallRank.RepresentationTheory.UnitaryRepresentations.Hilbe
 section
 open scoped Matrix Topology Matrix.Norms.Operator
 open MeasureTheory
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange
 namespace ArchimedeanProductCochain
@@ -108,8 +106,6 @@ section
 open scoped NumberField Matrix Topology Classical Matrix.Norms.Operator
 open NumberField MeasureTheory
 open UnitaryLift (ixE)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange
 open SimpleTraceFormula LocalHarmonicAnalysis
@@ -189,7 +185,6 @@ end
 section
 open Matrix UnitaryWhittaker
 open scoped Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.IndefiniteUnitarySymmetricSpace
 variable {N : ℕ} (sg : Fin N → ℤˣ)
@@ -202,8 +197,6 @@ end
 section
 open Matrix UnitaryWhittaker Filter Topology
 open scoped ContDiff Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.IndefiniteUnitarySymmetricSpace
 open UnitaryBaseChange.Wt
@@ -296,9 +289,6 @@ section
 open MeasureTheory Matrix Filter Topology Set
 open LocalHarmonicAnalysis LocalHarmonicAnalysis.IntertwinerWhittakerLemmas
 open scoped Kronecker InnerProductSpace Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.KugaCasimir
 open SmoothVectorEstimates
@@ -439,8 +429,6 @@ end
 end
 section
 open scoped InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange
 namespace TensorCochainNonvanishing
@@ -502,8 +490,6 @@ end
 end
 section
 open scoped InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange
 namespace TensorCochainNonvanishing
@@ -703,8 +689,6 @@ end
 section
 open scoped InnerProductSpace Kronecker
 open MeasureTheory Matrix Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange
 open LocalHarmonicAnalysis SymplecticTransfer UnitaryBaseChange.SP SmoothVectorEstimates
@@ -787,7 +771,6 @@ theorem nvp : ProductCochainNonvanishing := by
 end UnitaryBaseChange
 end
 end
-section
 namespace UnitaryBaseChange
 theorem unitaryGroupSideStatement_of_latticeDatum (hA : HarmonicModuleStatement) (e1 : EulerPoincareExists) (e2 : EulerPoincareCasimirEigenvalue) (e3 : EulerPoincareHomotopicToIdentity) (e4 : EulerPoincareDecomposition) (e5 : EulerPoincareLefschetz) (hGeo : Geo) (hP : EllipticOrbitsProper)
     (hR : RegularVanishing) (hF : FiniteLevelHarmonicStatement) (hS : Soft) (hAM : AdelicMatchingOfLocalMatching) (hLM : InertPointwiseMatching) (hV : StV) (hNV : ExistsInvariantCochain) (hSCO : SimpleTraceFormula.SupercuspidalCoefficients) (hAP : SimpleTraceFormula.AdelicToriProperties)
@@ -795,4 +778,3 @@ theorem unitaryGroupSideStatement_of_latticeDatum (hA : HarmonicModuleStatement)
   unitaryGroupSideStatement_of_factorCohomology hA e1 e2 e3 e4 e5 hGeo hP hR hF hS hAM hLM hSCO hAP hSO hM hD hG hAd hGl kuga_inequality isotypic_casimir_eigenvalue nvp UnitaryFactorCohomology.casimirScalarOnIrreducible_holds unitarySymmetricSpace_one_factor
     (fun N => (UnitaryFactorCohomology.V1_of hV N).imp fun _ h k hk => UnitaryFactorCohomology.V2_of (h k hk)) (UnitaryFactorCohomology.eventually_nonvanishingOneFactor hNV)
 end UnitaryBaseChange
-end

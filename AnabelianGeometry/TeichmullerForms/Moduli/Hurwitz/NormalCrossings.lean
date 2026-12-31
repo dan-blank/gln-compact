@@ -1,6 +1,5 @@
 import AnabelianGeometry.TeichmullerForms.Moduli.Hurwitz.Coordinates
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Moduli.Hurwitz

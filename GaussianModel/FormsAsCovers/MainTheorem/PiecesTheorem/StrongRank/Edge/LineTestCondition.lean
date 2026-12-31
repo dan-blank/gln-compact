@@ -2,7 +2,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.StrongRank.Edge.Tes
 import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.StrongRank.Edge.RankCondition
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace FormsAsCovers.Summit.Prime.Term
 open GaussianFoundations GaussianFoundations.Laurent Grand.Variety Filter Yoneda Rays.Edge

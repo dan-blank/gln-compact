@@ -1,7 +1,5 @@
 import ArtinConjecture.GaloisFields.TraceFormula.OrbitSum.TransversalCoordinates
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open Matrix
 open scoped Classical
 noncomputable section

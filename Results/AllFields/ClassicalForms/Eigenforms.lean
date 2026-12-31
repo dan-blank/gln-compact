@@ -5,7 +5,6 @@ import Results.AllFields.RankTwo.InfinitesimalCharacter
 import Results.Clauses.AutomorphicForms.Eigenforms.Inputs
 import GaussianModel.FiniteCovers.MainTheoremPart03
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField IsDedekindDomain Filter Matrix Complex

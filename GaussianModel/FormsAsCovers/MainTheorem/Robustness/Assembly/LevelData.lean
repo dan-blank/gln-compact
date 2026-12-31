@@ -69,7 +69,6 @@ theorem vol_pos {h : Deg H} (big : X.IsBig H) : IsAmple (X.self.all.rich H) h �
   | am@⟨t, p, l⟩ => lt_of_lt_of_le (by rw [X.vol_smul H.2 p.le]; exact mul_pos (pow_pos p d) big.pos)
     ((Summit.Model.Effective.of_convex (X := X) l).vol_le (A := t • H.1) (B := h.1) (Divisors.smul_mem p.le H.2) am.nef)
 
-set_option linter.defProp false in
 def exists_regrade_reading (q : Level) := exists_regrade (g := R.ω q.1 + R.row R.k q) (R.isAmple q) (vol_pos R.big (R.isAmple q)) (add_le_add (R.le q.1).2.2 le_rfl)
 
 variable (B : half.AveragingModelData c.M.X Q) (F : Level → Type) [∀ q, OpField (F q)] [∀ q, Algebra ℚ (F q)] (U : Set (X.self.all.Alg H)) (Z : Level → Set (RamanujanBound.Axes.Form (X.self.all.deg H)))

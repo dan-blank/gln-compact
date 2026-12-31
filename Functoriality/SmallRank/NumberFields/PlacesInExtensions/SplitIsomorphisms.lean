@@ -2,7 +2,6 @@ import Functoriality.SmallRank.NumberFields.PlacesInExtensions.CyclicExtensionCh
 import Functoriality.SmallRank.PadicGroups.TransportOfStructure.WhittakerModels
 open NumberField IsDedekindDomain Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace BaseChangeAndInduction
 open AutomorphicRepresentationsGL WeilDeligneTheory CharactersWithLocalConditions AutomorphicTensorProduct

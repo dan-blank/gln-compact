@@ -443,7 +443,6 @@ end
 end
 section
 open scoped Matrix Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers
 namespace FontaineMazurPairForm
@@ -500,7 +499,6 @@ end
 end
 section
 open scoped Matrix Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers
 namespace SquareAndPlusSignForms
@@ -583,7 +581,6 @@ end
 end
 section
 open scoped Matrix Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers
 namespace FrobeniusTraceFormIdentity
@@ -697,7 +694,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers
 namespace SplitSumAlgebraicity
@@ -759,7 +755,6 @@ end
 end
 section
 open scoped Matrix Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers
 namespace ExactWeights
@@ -875,10 +870,8 @@ end ExactWeights
 end NonPolarizableAndCovers
 end
 end
-section
 namespace NonPolarizableAndCovers
 
 theorem exactWeightsConclusion_holds : NonPolarizableAndCovers.EndWeightsImplication := ExactWeights.exactWeightsConclusion
 
 end NonPolarizableAndCovers
-end

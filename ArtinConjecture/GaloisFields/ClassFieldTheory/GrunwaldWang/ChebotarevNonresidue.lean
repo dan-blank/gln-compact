@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.ClassFieldTheory.GrunwaldWang.KummerExtensio
 import Functoriality.SmallRank.ClassFieldTheory.Reciprocity.Chebotarev
 import Functoriality.SmallRank.ClassFieldTheory.ArtinMap.ReciprocityStatements
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 open NumberField CharactersWithLocalConditions Polynomial
 noncomputable section
 namespace ArtinGaloisProofs.GrunwaldWangTheorem

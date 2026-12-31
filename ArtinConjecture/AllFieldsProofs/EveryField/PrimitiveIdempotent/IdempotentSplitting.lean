@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.EveryField.PrimitiveIdempotent.FittingDecomposition
 import ArtinConjecture.AllFieldsProofs.EveryField.PrimitiveIdempotent.FiniteEndomorphisms
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 namespace ArtinAllFieldsProofs.ComplexEndomorphismFinite
 open CategoryTheory ArtinAllFields.OperatorCalculus ArtinAllFields.OperatorCalculus.Mod Polynomial
 

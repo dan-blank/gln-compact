@@ -10,7 +10,6 @@ section
 
 open CategoryTheory groupCohomology
 open ArithmeticGroupCohomology ArithmeticGroupCohomology.CupProductInjectivity₂
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 
 noncomputable section

@@ -3,7 +3,6 @@ import ArtinConjecture.GaloisFields.LFunctions.RankinSelbergLogarithm.FrobeniusT
 import ArtinConjecture.GaloisFields.TraceFormula.SpectralMeasure.SphericalParameters
 import ArtinConjecture.GaloisFields.AutomorphicForms.CyclicBaseChange.UnramifiedRoots
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField Complex Filter
 noncomputable section
 open scoped Classical

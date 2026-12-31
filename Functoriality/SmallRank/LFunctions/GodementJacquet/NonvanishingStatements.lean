@@ -2,7 +2,6 @@ import Functoriality.SmallRank.LFunctions.GodementJacquet.StabilityStatements
 import Functoriality.SmallRank.LFunctions.RankinSelbergLocal.UnramifiedFactors
 open NumberField Filter Topology Set
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.E5
 def EntireFunctionalEquationCriterion : Prop := ∀ (a₀ b₀ f g Q iG iG' ε M : ℂ → ℂ) (ι : Type) (E Λ Λ' : ι → ℂ → ℂ) (x₁ x₂ : ℝ),

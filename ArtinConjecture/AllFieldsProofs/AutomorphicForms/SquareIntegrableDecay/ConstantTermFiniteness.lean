@@ -3,15 +3,12 @@ set_option autoImplicit false
 open NumberField MeasureTheory Matrix Filter Topology
 open AdelicSymplecticBasics (Pl)
 open AutomorphicComparison (GLv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArtinAllFieldsLemmas.ConstantTermDecay
 open LocalHarmonicAnalysis.FlathNumberField (AdeleRingProduct ArchimedeanCompletionProduct jG tG jG_tG_eq_self tG_jG_eq_self isClosedEmbedding_jG)
 open UnitaryConverseTheorem.A (jH lA)
 open TwistedTraceFormula.S (UB cT constantTermOnLevi MinimalConstantTermHyp BlockUnipotentMatrices₂ pw gelfandInvariantTrace eR eH raiseVan)
 open TwistedTraceFormula.S.BlockUnipotentRadical TwistedTraceFormula.S.ArchimedeanLocalInduction TwistedTraceFormula.S.LeviLieAction UnitaryTraceFormula.ArchimedeanBlockInduction
-section rec
 def δe (r : ℝ) : (ℝ → ℂ) →ₗ[ℂ] ℂ where
   toFun φ := φ r
   map_add' _ _ := rfl
@@ -84,7 +81,6 @@ theorem mem_span_first_values_of_kil {Y : Type} (L : List ℂ) : ∃ k : ℕ, �
       refine Submodule.span_le.2 ?_ this
       rintro _ ⟨j, hj, rfl⟩
       exact ih j hj.2
-end rec
 variable {K : CharactersWithLocalConditions.Fld} [NumberField K] {n : ℕ} {J : ∀ v : Pl K, Subgroup (GLv (Fin n) v)}
   {F : AutomorphicRepresentationsGL.GA K (Fin n) → ℂ} {lam : (K →+* ℂ) → Multiset ℂ} {l : UnitaryConverseTheorem.Lev n} {ρ : ∀ i, AutomorphicRepresentationsGL.Cusp K (Fin (l.m i))}
   {ν : Measure (UB K l.β)} {E : Set (UB K l.β)}

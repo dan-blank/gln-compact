@@ -4,7 +4,6 @@ import ArtinConjecture.AllFields.EveryField.MainConjecture.Duality.Eigenvalue
 import ArtinConjecture.AllFields.EveryField.Operators.Boundary.UnitDistributions
 import ArtinConjecture.AllFields.EveryField.Operators.EulerCycles.ArtinMap
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped Classical
 namespace ArtinAllFields.EF.MC.MainConjecturePropagation.ThetaPropagation.RankOneTheta.ThetaEigenvalueSystem
 open Sh (Oper TruncatedStageRing)

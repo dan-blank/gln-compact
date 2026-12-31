@@ -4,7 +4,6 @@ import Mathlib.Data.Finsupp.Interval
 import Mathlib.RingTheory.MvPowerSeries.Rename
 import Reciprocity.RegularWeight.Families.DistributionModules.KernelDefs
 import Reciprocity.RegularWeight.Families.Distributions.ProductSums
-section
 
 noncomputable section
 namespace PhiModuleTheory.D.WeightDivisibleSeries
@@ -191,8 +190,6 @@ theorem evalRestricted_sub_constantCoeff_mem [Finite ι] {I : Ideal O} [IsAdicCo
 
 end PhiModuleTheory.D.WeightDivisibleSeries
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O.WeightDivisibleRename
@@ -270,8 +267,6 @@ end
 
 end PhiModuleTheory.O.WeightDivisibleRename
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O
@@ -352,8 +347,6 @@ theorem genChain : GenChain := by
 
 end PhiModuleTheory.O
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O
@@ -423,8 +416,6 @@ theorem distributionModuleReindexing_holds : DistributionModuleReindexing := by
 
 end PhiModuleTheory.O
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O.SmallSlopeDevissage
@@ -490,8 +481,6 @@ theorem step (hI : GenIso) (hQ : SubQ) (𝔇 : PatchedFunctor A Δ Tp U) (t : Tp
 end
 end PhiModuleTheory.O.SmallSlopeDevissage
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O
@@ -523,8 +512,6 @@ theorem poRes (hI : GenIso) (hC : GenChain) (hQ : SubQ) : ResolutionSplicing := 
 
 end PhiModuleTheory.O
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O.RestrictionSubExactSequence
@@ -565,5 +552,4 @@ theorem quotientVanishingEquiv_mk (x : M.X) (j : {j // P j}) :
 
 end
 end PhiModuleTheory.O.RestrictionSubExactSequence
-end
 end

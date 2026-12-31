@@ -10,7 +10,6 @@ import ArtinConjecture.GaloisFields.AutomorphicForms.ParametersAboveP.ExtensionC
 import ArtinConjecture.GaloisFields.GaloisRepresentations.OperationsExistence.Uniqueness
 set_option autoImplicit false
 set_option maxHeartbeats 800000
-set_option linter.style.haveILetI false
 open NumberField IsDedekindDomain Filter Polynomial
 open scoped Classical
 noncomputable section

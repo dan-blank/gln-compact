@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_eq_of_base_closedPoint_eq_and_exists_base_closedPoint_eq_and_isClosed_of_isAlgClosed
 
-set_option autoImplicit false
 
 universe u
 
@@ -28,10 +26,8 @@ theorem solution
     exact isClosed_discrete _
 end S_AlgebraicGeometry_eq_of_base_closedPoint_eq_and_exists_base_closedPoint_eq_and_isClosed_of_isAlgClosed
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

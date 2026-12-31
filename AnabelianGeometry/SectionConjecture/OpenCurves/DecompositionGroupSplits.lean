@@ -3,7 +3,6 @@ import AnabelianGeometry.SectionConjecture.UnramifiedOutsideS.Places
 import AnabelianGeometry.SectionConjecture.FundamentalGroups.SurfaceGroups
 import AnabelianGeometry.SectionConjecture.UnramifiedOutsideS.MaximalUnramified
 
-set_option autoImplicit false
 
 noncomputable section
 namespace SectionsAndComplements.FunctionField₂

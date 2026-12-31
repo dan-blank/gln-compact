@@ -3,7 +3,6 @@ import AnabelianGeometry.ReciprocityLaw.DeRham.Composition
 import AnabelianGeometry.ReciprocityLaw.DeRham.Multiplier
 import AnabelianGeometry.ReciprocityLaw.GaloisRepresentations.Pure
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.LFunctions

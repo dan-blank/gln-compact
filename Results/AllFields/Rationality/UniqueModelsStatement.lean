@@ -1,6 +1,5 @@
 import Results.AllFields.Rationality.Statement
 
-set_option autoImplicit false
 
 open NumberField Filter
 

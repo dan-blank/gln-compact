@@ -2,7 +2,6 @@ import Reciprocity.RegularWeight.Families.UnitTorsion.ProductPointApproximation
 import Reciprocity.RegularWeight.ClassFieldTheory.RayClassCharacters.Statements
 import Reciprocity.RegularWeight.HomologicalAlgebra.CochainTowers.LongExactSequences
 import Reciprocity.RegularWeight.AutomorphicForms.SiegelParabolic.KernelMapStatements
-section
 
 noncomputable section
 namespace Classicality
@@ -36,13 +35,11 @@ theorem nuEx_holds : Classicality.T.NuEx := by
 end Classicality
 
 end
-end
 section
 
 open ChangeOfWeight CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace EliminationNormStatements
@@ -83,7 +80,6 @@ section
 open ChangeOfWeight CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace KernelCosetAdditivity
@@ -171,7 +167,6 @@ section
 open ChangeOfWeight CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace CosetKernelConvolution
@@ -272,7 +267,6 @@ section
 open ChangeOfWeight CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace InducedOperatorKernel
@@ -318,7 +312,6 @@ section
 open ChangeOfWeight CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace AdjoinedOperatorTower
@@ -362,7 +355,6 @@ section
 open ChangeOfWeight Filter CategoryTheory CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing PolarisedDeformation
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace InteriorAdjoinAssembly
@@ -408,7 +400,6 @@ section
 open ChangeOfWeight CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 theorem kerLaw_holds : Classicality.T.KerLaw := by

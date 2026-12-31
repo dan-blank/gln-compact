@@ -3,7 +3,6 @@ import ArtinConjecture.AllFieldsProofs.EveryField.ArcExistence.BoundedArc
 import ArtinConjecture.AllFieldsProofs.EveryField.ArcExistence.Extension
 import ArtinConjecture.AllFieldsProofs.EveryField.ArcExistence.Disc
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical Matrix PowerSeries
 namespace ArtinAllFieldsProofs.ArcExistence

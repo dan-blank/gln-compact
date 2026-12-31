@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.EveryField.TwistDerivativesAtP.SummandMatrices
 import ArtinConjecture.AllFieldsProofs.EveryField.TwistDerivativesAtP.TriangularCharpoly
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.KuranishiAtP
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.LocalAtP ArtinSoluble ArtinSoluble.CA Gal RankInduction₂ IsLocalRing

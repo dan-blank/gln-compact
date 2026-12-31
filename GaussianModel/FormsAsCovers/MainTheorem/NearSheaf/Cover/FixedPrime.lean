@@ -20,7 +20,6 @@ variable {P : Type} [Divisors P] {n N d j : ℕ} [HasField n] [IsPrincipalIdealR
   {pr : P → Pair n} {𝔭 𝔮 : Place (Fld n)} {φ : RamanujanBound.Cusp.GA (frank n) (Fld n) → ℂ} {α : Fin (frank n) → ℂ} {ρ ρ' : ℝ → ℂ} {f : Lattices n N → ℝ} {η σ σ' : ℝ}
   {W : P → ℝ} {𝓛 : Submodule ℚ ((P → ℝ) × ℝ)} {p : P}
 
-set_option linter.unusedSectionVars false
 
 variable (pr) in
 noncomputable def fastPencil (p : P) : ℝ := (pr p).det.z / fdeg n

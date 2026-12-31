@@ -2,7 +2,6 @@ import Results.AllFields.Constituents.Defs
 import Results.AllFields.WeightFiltration.OperatorMatrices
 import Results.Clauses.NumberFields.HasseWeilTransport.Main
 
-set_option autoImplicit false
 
 noncomputable section
 

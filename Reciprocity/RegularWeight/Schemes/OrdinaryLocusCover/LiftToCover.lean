@@ -227,7 +227,6 @@ end
 end
 section
 open Polynomial Finset
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryCusps
 open UniformisedCompactification EtaleDuality EtaleDuality.IntegralClosureOfIdeal EtaleDuality.IntegralDependenceIteration UniformisedCompactification.InvariantRingLocalisation

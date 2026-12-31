@@ -3,7 +3,6 @@ import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.ConditionalLawAtEveryPrime
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.TranscendenceDegreeCount.Cusps
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.Cusps.Statement
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP
 open AnabelianReciprocityLaw

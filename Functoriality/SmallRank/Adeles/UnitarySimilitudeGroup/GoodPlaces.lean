@@ -2,7 +2,6 @@ import Functoriality.SmallRank.Adeles.UnitarySimilitudeGroup.Valuations
 import Functoriality.SmallRank.HeckeAlgebras.UnitarySimilitude.MassTransportAdjoint
 open scoped NumberField TensorProduct Classical Topology
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura.AdelicSimilitudeGroup
 variable {k : Fld} [NumberField k] [IsCMField k] {B : Type} [DivisionRing B] [Algebra k B] [StarRing B]

@@ -5,7 +5,6 @@ import Functoriality.SmallRank.Curves.DiagonalCurves.PlacesAndInertia
 
 open scoped Matrix Classical NumberField
 open IsDedekindDomain CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing TameTaylorWilesSystems IsLocalRing RankTwoModularityLifting
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace TotallyRealModularity.FontaineLaffaille.c

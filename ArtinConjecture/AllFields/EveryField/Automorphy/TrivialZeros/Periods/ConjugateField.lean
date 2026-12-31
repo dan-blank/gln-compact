@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFields.EveryField.LocalAtP.GoodPosition.Defs
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped Classical Matrix TensorProduct ArtinSoluble.L.Blk.Sen
 namespace ArtinAllFields.EF.LocalAtP.TrivialZeros₂.FarTwistPeriods
 open ArtinSoluble ArtinSoluble.L ArtinSoluble.L.Blk

@@ -2,7 +2,6 @@ import Results.AllFields.WeilDeligneOperations.Semisimplifications
 import Results.AllFields.WeilDeligneOperations.LieComposite
 import Results.Clauses.AutomorphicForms.Functoriality.PropertiesMain
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Matrix

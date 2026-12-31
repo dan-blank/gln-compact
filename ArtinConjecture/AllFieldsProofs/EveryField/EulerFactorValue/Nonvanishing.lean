@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.EveryField.BlockStep.XiMeasureDefs
 import ArtinConjecture.AllFields.Monodromy.Lemmas
 import ArtinConjecture.SolubleLayers.SelmerGroups.Representations.Basic
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.XiDerivativeEvaluation
 open ArtinSoluble Iwasawa IsLocalRing ArtinAllFields ArtinAllFields.CyclicPatchedModules ArtinAllFields.EF.BlockStep₂

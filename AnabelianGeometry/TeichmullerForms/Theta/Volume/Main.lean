@@ -2,7 +2,6 @@ import AnabelianGeometry.TeichmullerForms.Theta.Holomorphic.Defs
 import AnabelianGeometry.TeichmullerForms.Theta.Volume.KummerTower
 import AnabelianGeometry.TeichmullerForms.Theta.ZhangInequality.Main
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Forms.Theta
 open Filter Nil MomentField Theta.Cube Volume

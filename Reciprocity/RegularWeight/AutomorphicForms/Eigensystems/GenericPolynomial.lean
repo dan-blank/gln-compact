@@ -7,7 +7,6 @@ open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open WeightedShifting
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace CrossFactorNorm
@@ -64,7 +63,6 @@ open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open WeightedShifting
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace CrossFactorUnit
@@ -107,7 +105,6 @@ open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open WeightedShifting
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace TruncatedCongruenceDivision
@@ -191,7 +188,6 @@ open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open WeightedShifting
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace ProductPolynomialEvaluation
@@ -237,7 +233,6 @@ open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open WeightedShifting
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 open CrossFactorNorm

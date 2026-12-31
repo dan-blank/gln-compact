@@ -4,7 +4,6 @@ import ArtinConjecture.AllFields.EveryField.LocalAtP.ParallelSolutions.ParallelL
 import ArtinConjecture.AllFields.EveryField.RankInduction.SmoothMaps
 import ArtinConjecture.AllFields.EveryField.LocalAtP.Tripod.Normalisation
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical Matrix PowerSeries
 namespace ArtinAllFieldsProofs.ArcExistence

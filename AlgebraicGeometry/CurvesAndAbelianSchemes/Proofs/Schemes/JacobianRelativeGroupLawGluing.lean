@@ -1,7 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GroupLawDescent.JacobianInverseCompatibleOnCharts
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_isCommutative_forall_mul_comp_eq_of_charts
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 

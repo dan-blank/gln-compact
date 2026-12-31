@@ -5,7 +5,6 @@ import ArtinConjecture.GaloisFields.PadicGroups.JacquetLifting.ParahoricCongruen
 import ArtinConjecture.GaloisFields.PadicGroups.JacquetLifting.IwahoriFactorisation
 import ArtinConjecture.GaloisFields.PadicGroups.JacquetLifting.Projection
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open Matrix SymplecticTransfer Filter
 open scoped Classical
 noncomputable section

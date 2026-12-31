@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.LieTheory.WignerLemma.ChevalleyEilenberg
 import Functoriality.SmallRank.RealGroups.EulerPoincareKernels.Defs
 open Polynomial Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.ChevalleyEilenbergAlgebra
 variable {σ A B : Type} [Fintype σ] [DecidableEq σ] [Ring A] [Ring B] [Algebra ℂ B]

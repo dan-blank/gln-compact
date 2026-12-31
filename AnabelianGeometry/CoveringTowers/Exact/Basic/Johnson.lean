@@ -2,7 +2,6 @@ import AnabelianGeometry.CoveringTowers.Exact.Basic.CupPrimitive
 import AnabelianGeometry.CoveringTowers.Exact.Basic.MagnusKernel
 import AnabelianGeometry.CoveringTowers.Exact.Basic.Translation
 
-set_option autoImplicit false
 
 noncomputable section
 

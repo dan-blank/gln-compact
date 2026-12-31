@@ -1,6 +1,5 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheorem.ClosedSurfaceGroups.SectionBlock.FiniteQuotientAverage
 
-section
 
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.SectionBlock
 open AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.L0 AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal
@@ -34,9 +33,7 @@ def kernelEigensectionExists₂ : Prop := ∀ (X : Ctx p) (M : Mod X) (z : Pt M)
 
 end
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.SectionBlock
-end
 
-section
 
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.SectionBlock
 open AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.L0 AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal
@@ -55,10 +52,8 @@ theorem point_of_solution_of_eigensection (hR : GaussFieldAbelConverse.Restricti
 
 end
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.SectionBlock
-end
 
 
-section
 
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.SectionBlock
 open AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.L0 AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenSplittingMarkedGroup
@@ -122,4 +117,3 @@ theorem point_of_kernelEigensectionExists (hHy : EtaExistsUnique p) (hCL1 : Clas
 
 end
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.SectionBlock
-end

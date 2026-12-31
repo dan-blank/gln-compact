@@ -1,7 +1,5 @@
 import ArtinConjecture.GaloisFields.LFunctions.ArchimedeanFibreIntegral.PermutationProducts
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 open NumberField Matrix MeasureTheory Complex
 open scoped Classical
 noncomputable section

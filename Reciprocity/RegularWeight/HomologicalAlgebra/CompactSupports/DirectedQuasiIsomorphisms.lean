@@ -4,7 +4,6 @@ import Reciprocity.RegularWeight.Statements.ArithmeticCohomology.FormalPropertie
 import Functoriality.SmallRank.Topology.AlexanderSpanier.EquivariantSection
 section
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.DirectedQuasiIsoComparison
 open IntegralDuality.Top
@@ -238,7 +237,6 @@ end
 section
 open Topology Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.ThinPartNegligibleCochains
 open IntegralDuality IntegralDuality.Top
@@ -386,7 +384,6 @@ end
 section
 open Topology Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.ComparisonDataNaturality
 open IntegralDuality IntegralDuality.Top IntegralDuality.DirectedQuasiIsoComparison IntegralDuality.ThinPartNegligibleCochains
@@ -496,7 +493,6 @@ end
 end
 section
 open ArithmeticGroupCohomology.Top (AlexanderSpanierCochain₂)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.RelativeEquivariantCohomologyEquiv
 open IntegralDuality.Top
@@ -635,7 +631,6 @@ section
 open CategoryTheory
 open ArithmeticGroupCohomology.Top (AlexanderSpanierCochain₂)
 open ArithmeticGroupCohomology (funRep)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.SwapEquivDifferential
 open IntegralDuality.Top
@@ -826,7 +821,6 @@ section
 open CategoryTheory
 open ArithmeticGroupCohomology.Top (AlexanderSpanierCochain₂ IsSec)
 open ArithmeticGroupCohomology (funRep)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.Top
 open IntegralDuality.RelativeEquivariantCohomologyEquiv IntegralDuality.SwapEquivDifferential IntegralDuality.CocycleClassUniqueness IntegralDuality.OrbitSectionPullback

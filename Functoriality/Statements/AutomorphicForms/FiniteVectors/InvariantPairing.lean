@@ -3,7 +3,6 @@ import Functoriality.SmallRank.Assembly.CuspForms.FunctionsAndRepresentations
 import Functoriality.SmallRank.RealGroups.Capelli.SmoothFamilies
 section
 open scoped ComplexConjugate
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicRepComparison.InvariantPairing
 open SymplecticTransfer (rt)
@@ -109,7 +108,6 @@ end
 section
 open NumberField MeasureTheory Topology
 open scoped ComplexConjugate
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicRepComparison
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk

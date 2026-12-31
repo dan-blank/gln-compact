@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.DeformationComponents.Statements.LargeCoefficients
 import ArtinConjecture.AllFieldsProofs.CrystallineLifting.UniversalFamilyImage.Image
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.CrystallinePath
 variable {p : ℕ} [Fact p.Prime]

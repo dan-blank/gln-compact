@@ -1,14 +1,9 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.CechGradedModule
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_ProjSpaceCech_GradedModule_d_sq
 
-set_option autoImplicit false
 set_option maxHeartbeats 6400000
 set_option synthInstance.maxHeartbeats 1600000
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
 
 universe u
 
@@ -110,10 +105,8 @@ theorem solution {R : Type u} [CommRing R] {n : ℕ} (D : ProjSpaceCech.GradedMo
 end
 end S_ProjSpaceCech_GradedModule_d_sq
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

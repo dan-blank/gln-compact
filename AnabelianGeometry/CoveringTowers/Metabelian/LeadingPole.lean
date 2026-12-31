@@ -1,7 +1,6 @@
 import AnabelianGeometry.CoveringTowers.Algebra.PowerSeries
 import AnabelianGeometry.CoveringTowers.Metabelian.Charts
 
-set_option autoImplicit false
 
 noncomputable section
 

@@ -3,7 +3,6 @@ import Motives.AbelianVarieties.ClassicalResults.Families.VersalFamily.Defs
 import Results.Clauses.AbelianVarieties.Endomorphisms.LatticeCoordinates
 import Mathlib.RingTheory.LocalRing.LocalSubring
 
-set_option autoImplicit false
 
 noncomputable section
 namespace AbelianMotives.ClassicalResults₂.HalfTwist₂.Desc

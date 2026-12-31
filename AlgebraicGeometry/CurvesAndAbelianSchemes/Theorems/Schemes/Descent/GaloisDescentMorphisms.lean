@@ -1,10 +1,8 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Descent.DescendToFiniteSubextension
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Descent.MorphismEqOfFieldBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Descent.FiniteGaloisDescentMorphisms
-section
 namespace FermatProofs.S_AlgebraicGeometry_exists_intermediateField_isGalois_galois_twist_comp_pullback_map_eq
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
@@ -304,10 +302,8 @@ theorem solution
     LiftTwistAux.twist_comm k K X Y fX fY f hf hgal L hι g hgL hsq, hsq⟩
 end S_AlgebraicGeometry_exists_intermediateField_isGalois_galois_twist_comp_pullback_map_eq
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
@@ -349,10 +345,8 @@ theorem AlgebraicGeometry.exists_intermediateField_isGalois_galois_twist_comp_pu
             (𝟙 X) (Spec.map (CommRingCat.ofHom (algebraMap L K))) (𝟙 _)
             (by rw [Category.comp_id, Category.id_comp]) (by rw [Category.comp_id, hι]) ≫ g := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_exists_intermediateField_isGalois_galois_twist_comp_pullback_map_eq.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_exists_unique_eq_pullback_map_of_forall_galois_twist_comp_eq
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
@@ -418,10 +412,8 @@ theorem solution
     · rw [hf, pullback.lift_snd, Category.comp_id]
 end S_AlgebraicGeometry_exists_unique_eq_pullback_map_of_forall_galois_twist_comp_eq
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 

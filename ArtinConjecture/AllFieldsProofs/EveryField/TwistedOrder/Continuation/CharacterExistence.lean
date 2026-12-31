@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EveryField.Analysis.Continuation.Rules
 import ArtinConjecture.AllFields.EveryField.Companions.GlobalTwistDefs
 import ArtinConjecture.AllFieldsProofs.EveryField.TwistedOrder.Continuation.CharacterContinuity
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.RetractionTameTwist
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.Companions₂

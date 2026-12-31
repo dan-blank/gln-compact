@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.RepresentationTheory.WeylIntegralMean.UnitaryOrthogonality
 import ForMathlib.Compatibility.MemLp
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open MeasureTheory Complex Filter Topology Matrix
 open scoped Classical ComplexConjugate
 noncomputable section

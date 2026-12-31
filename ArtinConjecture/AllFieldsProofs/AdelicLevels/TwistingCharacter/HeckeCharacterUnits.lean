@@ -8,11 +8,9 @@ import ArtinConjecture.AllFieldsProofs.AdelicLevels.TwistingCharacter.AlgebraicH
 import ArtinConjecture.AllFieldsProofs.AdelicLevels.TwistingCharacter.ResidueField
 import Functoriality.SmallRank.AutomorphicForms.DefiniteQuaternionAlgebras.HeckeCharacterExtension
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.DeterminantTwistingCharacter.CharacterOnLocalUnits
 open ArtinSoluble ArtinSoluble.L NumberField ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.EveryFieldAutomorphy ArtinAllFieldsProofs.EligibleFormCount
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [Fact p.Prime] {C : Const p} {k : DworkFamily.St.Fld} [NumberField k] [IsCMField k] {w : ℕ}
   {ι : PadicAlgCl p ≃+* ℂ} {f : RamanujanSelberg.Form k} {r : DworkFamily.St.Rep p C.N}
 

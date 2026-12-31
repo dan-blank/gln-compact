@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.BlockStep.XiMeasures
 import ArtinConjecture.AllFieldsProofs.BlockStep.SimpleZeros.HenselOneUnitPowers
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 namespace ArtinAllFieldsProofs.CharacterZeros

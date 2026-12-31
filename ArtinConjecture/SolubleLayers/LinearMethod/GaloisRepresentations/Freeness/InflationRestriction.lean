@@ -1,6 +1,5 @@
 import ArtinConjecture.SolubleLayers.FittingIdeals.LargeModuli.InflationRestriction
 import ArtinConjecture.SolubleLayers.SelmerGroups.SelmerBundles.Main
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinSoluble.L.Rep.Free
 open ArtinSoluble.R.Moduli Matrix Lines Function ArtinSoluble.Bundle

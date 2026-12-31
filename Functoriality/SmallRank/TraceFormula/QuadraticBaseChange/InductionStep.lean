@@ -9,8 +9,6 @@ open MeasureTheory Filter Matrix NumberField
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA RP CP finitePlaceEmbeddingGL Cusp IsIsomorphicRep Fixes HeckeM)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option autoImplicit false
 noncomputable section
 namespace UnitaryWhittaker.M.QuadraticInductionStep
@@ -129,8 +127,6 @@ open MeasureTheory Filter Matrix NumberField
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA RP CP finitePlaceEmbeddingGL Cusp IsIsomorphicRep Fixes HeckeM)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option autoImplicit false
 noncomputable section
 namespace UnitaryWhittaker.M.QuadraticInductionStep
@@ -354,15 +350,12 @@ open MeasureTheory Filter Matrix NumberField
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA RP CP finitePlaceEmbeddingGL Cusp IsIsomorphicRep Fixes HeckeM)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 set_option autoImplicit false
 noncomputable section
 namespace UnitaryWhittaker.M.QuadraticInductionStep
 open SimpleTraceFormula SimpleTraceFormula.SpectralComparison
 
-section
 theorem hs_sum {A B : Type} {f : A ⊕ B → ℂ} {a b : ℂ} (h1 : HasSum (fun x => f (.inl x)) a)
     (h2 : HasSum (fun x => f (.inr x)) b) : HasSum f (a + b) := HasSum.sum h1 h2
 theorem summable_sum_type_of_inl_inr {A B : Type} {f : A ⊕ B → ℝ} (h1 : Summable fun x => f (.inl x)) (h2 : Summable fun x => f (.inr x)) :
@@ -398,7 +391,6 @@ theorem comb (hA : TotallyRealFunctoriality.Atom) {E PL PF : Type} [Fintype E] {
     obtain ⟨s, h1, h2⟩ := id a ha
     have := hs_sum (f := fun j : PL ⊕ PF => Sum.elim cL cF j * ∏ u, ((Sum.elim ML MF j u).map fun α => ∏ i, α i ^ a u i).sum) h1 h2
     rwa [add_neg_cancel] at this
-end
 end UnitaryWhittaker.M.QuadraticInductionStep
 end
 end
@@ -408,8 +400,6 @@ open MeasureTheory Filter Matrix NumberField
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA RP CP finitePlaceEmbeddingGL Cusp IsIsomorphicRep Fixes HeckeM)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 set_option autoImplicit false
 noncomputable section
@@ -564,8 +554,6 @@ open MeasureTheory Filter Matrix NumberField
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA RP CP finitePlaceEmbeddingGL Cusp IsIsomorphicRep Fixes HeckeM)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 set_option autoImplicit false
 noncomputable section
@@ -747,8 +735,6 @@ open MeasureTheory Filter Matrix NumberField
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA RP CP finitePlaceEmbeddingGL Cusp IsIsomorphicRep Fixes HeckeM)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 set_option autoImplicit false
 noncomputable section
@@ -867,8 +853,6 @@ open MeasureTheory Filter Matrix NumberField
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA RP CP finitePlaceEmbeddingGL Cusp IsIsomorphicRep Fixes HeckeM)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 set_option autoImplicit false
 noncomputable section
@@ -1118,8 +1102,6 @@ open MeasureTheory Filter Matrix NumberField
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA RP CP finitePlaceEmbeddingGL Cusp IsIsomorphicRep Fixes HeckeM)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 set_option autoImplicit false
 noncomputable section

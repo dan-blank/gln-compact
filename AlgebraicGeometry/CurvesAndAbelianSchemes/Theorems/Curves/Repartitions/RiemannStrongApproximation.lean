@@ -3,10 +3,8 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RiemannRoch.Rie
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.Repartitions.AdeleSpaceDecomposition
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.Places.DegreePositive
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RiemannRochSpace.DimensionAddPrincipal
-section
 namespace FermatProofs.S_AlgebraicCurve_exists_forall_adicValuation_sub_le_of_riemannGenusReachedAt
 
-set_option autoImplicit false
 
 namespace AlgebraicCurve
 p2m_export "AlgebraicCurve" "Place Divisor Divisor.degree Divisor.degree_single HasPrincipalDivisors HasPrincipalDivisors.exists_divisor IsCurveOver LSpace ell mem_lSpace_iff_ord mem_adeleBdd diagonalHom_apply adeleSpace adeleBdd_le_adeleSpace RiemannGenusReachedAt finiteDimensional_lSpace adeleSpace_eq_of_genusReached one_le_deg ell_add_of_forall_eq_ord"
@@ -137,8 +135,6 @@ theorem solution {K F : Type*} [Field K] [Field F] [Algebra K F] [IsCurveOver K 
   exact this
 end S_AlgebraicCurve_exists_forall_adicValuation_sub_le_of_riemannGenusReachedAt
 end FermatProofs
-end
-section
 
 namespace AlgebraicCurve
 theorem exists_forall_adicValuation_sub_le_of_riemannGenusReachedAt {K F : Type*} [Field K] [Field F] [Algebra K F] [IsCurveOver K F]
@@ -148,4 +144,3 @@ theorem exists_forall_adicValuation_sub_le_of_riemannGenusReachedAt {K F : Type*
     (α : Place K F → F) (hα : {v | v ∈ S ∧ ¬ v.adicValuation (α v) ≤ WithZero.exp (D v)}.Finite) :
     ∃ f : F, ∀ v ∈ S, v.adicValuation (α v - f) ≤ WithZero.exp (D v) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicCurve_exists_forall_adicValuation_sub_le_of_riemannGenusReachedAt.solution
 end AlgebraicCurve
-end

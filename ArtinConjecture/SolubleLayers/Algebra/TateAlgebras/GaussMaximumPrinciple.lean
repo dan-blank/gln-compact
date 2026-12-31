@@ -3,7 +3,6 @@ import ForMathlib.Compatibility.Lemmas
 noncomputable section
 open MvPolynomial IsLocalRing
 namespace ArtinSoluble.TateAlg
-set_option linter.unusedSectionVars false
 variable {K Z A σ ι : Type} [NormedField K] [IsUltrametricDist K] [NormedCommRing A] [NormedAlgebra K A]
 
 variable (K) in

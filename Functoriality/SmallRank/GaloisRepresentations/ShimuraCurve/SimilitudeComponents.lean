@@ -16,7 +16,6 @@ open NumberField IsDedekindDomain CharactersWithLocalConditions AutomorphyLiftin
 open QuaternionJacquetLanglands (FiniteAdelicGL2 θ pw IsSplitPlaceEmbedding U2)
 open UnitarySimilitudeShimura (RationalFiniteAdeles SplitE Far Over GLw KOs Opp)
 open HilbertGaloisRepresentation.A (CMQuaternionData AdelicUnitaryGroupFacts)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation.IsDiagonalGL2₂
 variable {d : CMQuaternionData}
@@ -187,7 +186,6 @@ open QuaternionJacquetLanglands (FiniteAdelicGL2 θ pw IsSplitPlaceEmbedding U2)
 open UnitarySimilitudeShimura (RationalFiniteAdeles SplitE Far Over GLw KOs Opp)
 open HilbertGaloisRepresentation.A (CMQuaternionData AdelicUnitaryGroupFacts)
 open HilbertGaloisRepresentation.TwistedShimuraCohomology (isTwistedLocalAtPlace_iff₂ cw)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation.IsDiagonalGL2₂
 variable {d : CMQuaternionData} {s : Pl d.K} {A : InvolutiveAlgebraData d s} (t : A.Tr)
@@ -418,7 +416,6 @@ open QuaternionJacquetLanglands (FiniteAdelicGL2 θ pw IsSplitPlaceEmbedding U2)
 open UnitarySimilitudeShimura (RationalFiniteAdeles SplitE Far Over GLw KOs Opp)
 open HilbertGaloisRepresentation.A (CMQuaternionData AdelicUnitaryGroupFacts)
 open AutomorphicRepresentationsGL (FiniteAdeles₄)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation.IsDiagonalGL2₂
 variable {d : CMQuaternionData}

@@ -14,8 +14,6 @@ import Functoriality.SmallRank.TraceFormula.GeometricComparison.TwistedClasses
 section
 open scoped NumberField Topology ENNReal Classical
 open MeasureTheory Filter Matrix NumberField
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonSolubleDescent
 open SimpleTraceFormula SimpleTraceFormula.SpectralComparison
@@ -67,8 +65,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonSolubleDescent
 namespace LocalEmbeddingCasts
@@ -195,8 +191,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonSolubleDescent
 namespace LocalEmbeddingCasts
@@ -324,7 +318,6 @@ section
 open scoped Topology InnerProductSpace ComplexConjugate
 open Filter
 open ContinuousLinearMap (adjoint)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonSolubleDescent.MatrixCoefficientSumVanishing
 open LocalHarmonicAnalysis SymplecticTransfer SimpleTraceFormula SimpleTraceFormula.Sep
@@ -425,8 +418,6 @@ end
 section
 open NumberField Filter Topology Finset
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace NonSolubleDescent.CoboundaryLemmas
@@ -574,8 +565,6 @@ end
 section
 open NumberField Filter Topology Finset
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace NonSolubleDescent
@@ -688,7 +677,6 @@ section
 open scoped Topology ENNReal Classical
 open MeasureTheory Filter
 open AutomorphicComparison (Rp)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonSolubleDescent.MatrixCoefficientSumVanishing
 open SimpleTraceFormula SimpleTraceFormula.SmoothConvolutionOperator SimpleTraceFormula.SpectralComparison LocalHarmonicAnalysis SymplecticTransfer
@@ -762,8 +750,6 @@ end
 section
 open scoped NumberField Topology ENNReal Classical Pointwise
 open MeasureTheory Filter Matrix Polynomial NumberField
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonSolubleDescent.ConjugationDeterminantMultiplier
 open SimpleTraceFormula SimpleTraceFormula.SpectralComparison
@@ -861,8 +847,6 @@ end
 section
 open scoped NumberField Topology ENNReal Classical
 open MeasureTheory Filter Matrix NumberField
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonSolubleDescent.ConjugationDeterminantMultiplier
 open SimpleTraceFormula SimpleTraceFormula.SpectralComparison

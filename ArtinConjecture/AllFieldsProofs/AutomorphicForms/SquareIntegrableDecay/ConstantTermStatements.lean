@@ -4,8 +4,6 @@ set_option autoImplicit false
 open NumberField MeasureTheory Matrix
 open AdelicSymplecticBasics (Pl)
 open AutomorphicComparison (GLv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArtinAllFieldsProofs.P3_11
 

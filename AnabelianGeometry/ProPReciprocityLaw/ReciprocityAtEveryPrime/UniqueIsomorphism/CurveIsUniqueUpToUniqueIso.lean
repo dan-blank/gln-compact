@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Rigidity.RiemannExistence
 import AnabelianGeometry.ProPReciprocityLaw.ReciprocityAtEveryPrime.UniqueIsomorphism.UniquenessGivenRiemannExistence
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP
 

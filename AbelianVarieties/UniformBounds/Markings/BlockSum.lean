@@ -1,6 +1,5 @@
 import ZilberPink.Siegel.GaloisAction.MarkingsIsogenyKey
 import ZilberPink.Siegel.GaloisAction.ThetaSeries
-set_option autoImplicit false
 
 namespace AbelianUniformBounds.P.MarkedBlockSum
 open Matrix SiegelZilberPink SiegelZilberPink.ThetaGaloisAction Sum

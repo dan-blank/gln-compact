@@ -2,7 +2,6 @@ import ArtinConjecture.SolubleLayers.PadicPeriods.Boundary.TeichmullerDigits
 
 open Filter Topology WittVector
 
-set_option linter.unusedSectionVars false
 namespace ArtinSoluble.P.Bdry
 open Phase
 variable {p : ℕ} [hp : Fact p.Prime] {k F ι : Type} [Field k] [CharP k p] [PerfectRing k p] [NormedField F] [IsUltrametricDist F]

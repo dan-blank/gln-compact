@@ -1,7 +1,6 @@
 import Mathlib
 import ZilberPink.MumfordTateComplexity.PeriodStatements
 
-set_option autoImplicit false
 namespace MumfordTateComplexity
 
 section Tower

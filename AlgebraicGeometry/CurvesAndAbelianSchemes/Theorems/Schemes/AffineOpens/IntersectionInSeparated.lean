@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_IsSeparated_isAffineOpen_inf_and_exists_eq_sum_mul_of_isAffineOpen
 
-set_option autoImplicit false
 
 universe u
 
@@ -31,7 +29,6 @@ theorem exists_eq_specMap {A R : CommRingCat.{u}} (g : Spec A ⟶ Spec R) :
   rw [Spec.map_comp, ← h, Category.assoc, ← Spec.map_comp, Iso.inv_hom_id, Spec.map_id,
     Category.comp_id]
 
-section Main
 
 theorem main {X Y : Scheme.{u}} (f : X ⟶ Y) [IsSeparated f] [IsAffine Y]
     (U V : X.Opens) (hU : IsAffineOpen U) (hV : IsAffineOpen V) :
@@ -138,7 +135,6 @@ theorem main {X Y : Scheme.{u}} (f : X ⟶ Y) [IsSeparated f] [IsAffine Y]
   dsimp only
   rw [← hΦU, ← hΦV, ← map_mul, Algebra.TensorProduct.tmul_mul_tmul, mul_one, one_mul]
 
-end Main
 
 end IntSurj28
 
@@ -151,10 +147,8 @@ theorem solution
   IntSurj28.main f U V hU hV
 end S_AlgebraicGeometry_IsSeparated_isAffineOpen_inf_and_exists_eq_sum_mul_of_isAffineOpen
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

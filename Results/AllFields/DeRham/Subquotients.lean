@@ -2,7 +2,6 @@ import Results.AllFields.DeRham.UnionDefs
 import Results.AllFields.WeightFiltration.OperatorMatrices
 import Results.Clauses.GaloisRepresentations.PureRepresentations.Subquotients
 
-set_option autoImplicit false
 
 open NumberField Matrix FontaineMazurTheory.Checks.DeRhamExamples
 

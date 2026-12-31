@@ -14,7 +14,6 @@ import ArtinConjecture.GaloisFields.Statements.SpectralDecomposition.WhittakerDe
 import ArtinConjecture.GaloisFields.AutomorphicForms.PoincareSeries.SpectralSteps
 import Reciprocity.RegularWeight.PadicGroups.LocalLanglands.SatakeNormalisation
 set_option autoImplicit false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArtinGalois.AutomorphicHeckeAnalysis.L13
 open NumberField MeasureTheory Filter Topology

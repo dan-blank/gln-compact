@@ -7,7 +7,6 @@ import Results.Clauses.AutomorphicForms.Newforms.Main
 import Results.Clauses.GaloisRepresentations.CompatibleSystems.Main
 import Results.Clauses.LFunctions.SerreFactors.PolesConductorMain
 
-set_option autoImplicit false
 
 open MainClauses.ArithmeticGeometry.Deligne Collection.Top in
 theorem MainClauses.ArithmeticGeometry.deligne_main : Newforms :=

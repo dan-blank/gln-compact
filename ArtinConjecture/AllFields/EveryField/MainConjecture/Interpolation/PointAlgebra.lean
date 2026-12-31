@@ -3,7 +3,6 @@ import ForMathlib.Compatibility.MemLp
 import ArtinConjecture.SolubleLayers.Algebra.CohenMacaulay.Dimension
 import ArtinConjecture.SolubleLayers.Algebra.CompleteLocalRings.ScalarExtension
 open scoped TensorProduct
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.EF.MC.Interpolation₂.PointDensity
 open ArtinSoluble ArtinSoluble.CA IsLocalRing Function
 open Algebra.TensorProduct (productMap)

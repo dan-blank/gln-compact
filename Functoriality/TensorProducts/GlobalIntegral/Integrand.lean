@@ -4,8 +4,6 @@ import Functoriality.SmallRank.RealGroups.GodementSections.JacquetIntegralsInCon
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ENNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace FontaineMazurTheory.Z.GlobalIntegrand
 open AutomorphicRepresentationsGL RankinSelbergTheory
@@ -64,8 +62,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ComplexOrder ENNReal Matrix.Norms.Operator
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace FontaineMazurTheory.Z.GlobalIntegrand
 open AutomorphicRepresentationsGL RankinSelbergTheory LocalIntegrandEulerProduct ArchimedeanUnfolding₂

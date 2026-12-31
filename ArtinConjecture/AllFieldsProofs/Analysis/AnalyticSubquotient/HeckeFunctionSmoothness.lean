@@ -1,8 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.Analysis.LinearForm.Main
 import ArtinConjecture.AllFields.EveryField.Analysis.Classical.CentralActionLattice
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinAllFieldsProofs.CompleteSubmoduleRetraction.SubMeas
 open scoped Polynomial

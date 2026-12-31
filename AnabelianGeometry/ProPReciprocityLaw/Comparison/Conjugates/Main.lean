@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Comparison.Conjugates.Congruence
 import AnabelianGeometry.ProPReciprocityLaw.Comparison.Steps
 import AbelianVarieties.MumfordTate.TateForms.Families.AnalyticFunctions.PeriodDeterminant
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Comparison

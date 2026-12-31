@@ -5,7 +5,6 @@ open Classicality CategoryTheory
 open NormFunctor (GQ MaximalCompactAtQ HyperspecialFactorData)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace NormFunctor.InjectiveEmbeddingTransfer
 

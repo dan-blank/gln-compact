@@ -3,7 +3,6 @@ import ForMathlib.Compatibility.ShortNames
 import Functoriality.SmallRank.GroupTheory.LarsenPink.DimensionInequality
 import Functoriality.SmallRank.GaloisRepresentations.DworkMonodromy.PerfectSubgroups
 import Functoriality.SmallRank.GroupTheory.LarsenPink.TriangularNilpotentMatrices
-section
 
 namespace DworkFamily.Q.TorusResultantBound
 
@@ -89,7 +88,6 @@ theorem res_boundT {n : ℕ} (a : Fin n → ℤ) (hs : ∑ i, a i = 0) (ha : a �
   exact Int.natCast_dvd.1 ((ZMod.intCast_zmod_eq_zero_iff_dvd _ _).1 e)
 
 end DworkFamily.Q.TorusResultantBound
-end
 section
 
 open scoped MatrixGroups Matrix

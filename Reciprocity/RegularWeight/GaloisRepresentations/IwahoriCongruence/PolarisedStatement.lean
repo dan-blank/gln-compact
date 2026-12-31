@@ -20,7 +20,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
 open NonPolarizableAndCovers (HasIwahoriEigenvector refinementEigenvalue fundamentalCoweight)
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori.IwahoriCharpolyStatements
 section
@@ -73,7 +72,6 @@ open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open SymplecticTransfer SymplecticTransfer.LB LocalHarmonicAnalysis.Jac AutomorphicRepresentationsGL SimpleTraceFormula SimpleTraceFormula.Iw
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori.IwahoriEigenvalueOfEigenvector
 theorem omg_antitone (N k : ℕ) : Antitone (NonPolarizableAndCovers.fundamentalCoweight N k) := fun i j hij => by
@@ -258,7 +256,6 @@ theorem isClusteredCrystallineTuple_mono {n₀ m G : ℕ} {H H' : Subgroup (Γ p
 end EichlerShimuraIwahori.CrystallineRestrictionMonotone
 end
 end
-section
 
 namespace EichlerShimuraIwahori
 namespace PairOrderRank
@@ -382,4 +379,3 @@ theorem pair_lt_iff {u v : Fin n₀ → ℤ} {m G : ℕ} {S : Finset (Fin n₀)}
 
 end PairOrderRank
 end EichlerShimuraIwahori
-end

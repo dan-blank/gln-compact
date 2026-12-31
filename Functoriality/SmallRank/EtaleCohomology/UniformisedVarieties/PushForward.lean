@@ -383,7 +383,6 @@ open CategoryTheory Limits AlgebraicGeometry Opposite EtaleCohomologyTheory
 noncomputable section
 namespace UniformisedCohomology
 namespace FiniteFibreCoverPushForward
-set_option linter.unusedSectionVars false
 variable {T T' : Type} [TopologicalSpace T] [CHaus T] [TopologicalSpace T'] [CHaus T'] {Λ : Type} [CommRing Λ]
 
 theorem good_w {q q' : LocalHomeoOver T} (w : q.E → (q'.E →₀ Λ))
@@ -543,7 +542,6 @@ open CategoryTheory Limits AlgebraicGeometry Opposite EtaleCohomologyTheory
 noncomputable section
 namespace UniformisedCohomology
 namespace BarTraceCompatibility
-set_option linter.unusedSectionVars false
 open FiniteFibreCoverPushForward
 variable {T T' : Type} [TopologicalSpace T] [CHaus T] [TopologicalSpace T'] [CHaus T'] {Λ : Type} [CommRing Λ]
 

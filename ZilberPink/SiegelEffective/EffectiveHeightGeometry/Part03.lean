@@ -9,9 +9,7 @@ import ZilberPink.Siegel.HeightBound.HodgeTensors.HodgeAlongShortWords
 import ZilberPink.Siegel.HeightBound.HodgeTensors.AdmissibleAlgebra
 import ZilberPink.Siegel.HeightBound.Endomorphisms.Action
 import ZilberPink.Siegel.HeightBound.Generation.Geometry
-set_option autoImplicit false
 noncomputable section
-section
 namespace SiegelZilberPink.SiegelHeightBound.HodgeTensorEquation
 open Matrix Complex Filter Topology Metric
 open SiegelZilberPink.AxSchanuelOnArc (NN SymmetricCoordinateSpace sym upperTriangleCoords HS actV SiegelComplexStructureOfCoords spR AdR Fib Tot actF IsCov UpperHalfPlaneSet₃ kap Normal)
@@ -79,9 +77,7 @@ theorem ops_n : EffectiveOperatorIdentity := by
   rw [mul_one, mul_add, ← mul_assoc (pl3 a) u, h4, zero_mul, add_zero, ← mul_assoc] at h5
   exact h5
 end SiegelZilberPink.SiegelHeightBound.HodgeTensorEquation
-end
 
-section
 namespace SiegelZilberPink.SiegelHeightBound.HodgeTensorEquation
 open Matrix Complex Filter Topology Metric
 open SiegelZilberPink.AxSchanuelOnArc (NN SymmetricCoordinateSpace sym upperTriangleCoords HS actV SiegelComplexStructureOfCoords spR AdR Fib Tot actF IsCov UpperHalfPlaneSet₃ kap Normal)
@@ -196,10 +192,7 @@ theorem equivariantHeightBound_n : L1 → EffectiveEquivarianceBound → Adjoint
     simp [abs_mul]
     linarith [abs_nonneg (D₀ (D₀ y) p q)]
 end SiegelZilberPink.SiegelHeightBound.HodgeTensorEquation
-end
 
-section
-set_option linter.deprecated false
 namespace SiegelZilberPink.SiegelHeightBound
 open Matrix Complex Filter Topology Metric
 open SiegelZilberPink.AxSchanuelOnArc (NN SymmetricCoordinateSpace sym upperTriangleCoords HS actV SiegelComplexStructureOfCoords spR AdR Fib Tot actF IsCov UpperHalfPlaneSet₃ kap Normal)
@@ -342,9 +335,7 @@ theorem effectiveGroupBoundFirst_of : L5 → SpecialDomainsAdmissible → Harnac
     rw [mem_closedBall, dist_eq_norm]
     exact (hnm j).trans_le (ht j (p2 j hj).1)
 end SiegelZilberPink.SiegelHeightBound
-end
 
-section
 namespace SiegelZilberPink.SiegelHeightBound.HodgeTensorEquation
 open Matrix Complex Filter Topology Metric
 open SiegelZilberPink.AxSchanuelOnArc (NN SymmetricCoordinateSpace sym upperTriangleCoords HS actV SiegelComplexStructureOfCoords spR AdR Fib Tot actF IsCov UpperHalfPlaneSet₃ kap Normal)
@@ -468,9 +459,7 @@ theorem effectiveGroupBoundSecond_of : L1 → L2 → EffectiveGramBound → Adjo
     exact LinearMap.mem_ker.2 (hall τ' hτ' i)
   rw [← (hq τ' hτ').2, Module.End.mul_apply, h2, map_zero]
 end SiegelZilberPink.SiegelHeightBound.HodgeTensorEquation
-end
 
-section
 namespace SiegelZilberPink.SiegelHeightBound.HodgeTensorEquation
 open Matrix Complex Filter Topology Metric
 open SiegelZilberPink.AxSchanuelOnArc (NN SymmetricCoordinateSpace sym upperTriangleCoords HS actV SiegelComplexStructureOfCoords spR AdR Fib Tot actF IsCov UpperHalfPlaneSet₃ kap Normal)
@@ -632,9 +621,7 @@ theorem effective_group_bound_of : AxSchanuelOnArc.J2 → L4 → SpecialDomainsA
   exact ⟨F.mem τ' hτ' false, h𝔥.1.2.1,
     ((l4 g).2.2.1 𝔥 _).1 ((hT 𝔥 _ N v (nor _ _ h𝔥) hpr).2.2.2.1 _ (key τ' hτ'))⟩
 end SiegelZilberPink.SiegelHeightBound.HodgeTensorEquation
-end
 
-section
 namespace SiegelZilberPink.SiegelHeightBound.G
 open Matrix Complex Filter Topology Metric
 open SiegelZilberPink.AxSchanuelOnArc (NN SymmetricCoordinateSpace sym upperTriangleCoords HS actV SiegelComplexStructureOfCoords spR AdR Fib Tot actF IsCov UpperHalfPlaneSet₃ kap Normal)
@@ -948,10 +935,7 @@ theorem effectiveGroupBoundThird_of : L2 → SpecialDomainsAdmissible → Effect
       generalize α * κ⁻¹ = δ
       linear_combination (norm := noncomm_ring) AdjointTensor δ * x * adjointTensor_inv_mul α * v * AdjointTensor α⁻¹ - AdjointTensor δ * v' * adjointTensor_inv_mul δ * x * AdjointTensor α⁻¹
 end SiegelZilberPink.SiegelHeightBound.G
-end
 
-section
-set_option linter.deprecated false
 namespace SiegelZilberPink.SiegelHeightBound
 open Matrix Complex Filter Topology Metric
 open SiegelZilberPink.AxSchanuelOnArc (NN SymmetricCoordinateSpace sym upperTriangleCoords HS actV SiegelComplexStructureOfCoords spR AdR Fib Tot actF IsCov UpperHalfPlaneSet₃ kap Normal)
@@ -1040,4 +1024,3 @@ theorem geo_n : AxSchanuelOnArc.J2 → DoublingSiegelSpace → EffectiveTopologi
         ≤ (X + K) * ((X + K) * (X + K) ^ ((c1 + 2) * (c2 + c3))) := by gcongr <;> linarith
       _ = _ := by ring
 end SiegelZilberPink.SiegelHeightBound
-end

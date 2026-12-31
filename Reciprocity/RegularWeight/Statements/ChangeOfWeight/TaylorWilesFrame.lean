@@ -9,7 +9,6 @@ open IwahoriModel (Rank)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace ReciprocityAssembly.A
 def iwahoriAtResidueCharLevel [Rank] {L : Fld} [NumberField L] (l : ℕ) (J : LvJ L Rank.r) : LvJ L Rank.r :=

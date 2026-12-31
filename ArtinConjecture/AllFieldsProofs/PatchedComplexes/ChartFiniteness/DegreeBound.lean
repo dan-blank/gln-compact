@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EveryField.PatchedComplexes.FixedFieldDefs
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.ResidualFiniteness
 import ArtinConjecture.AllFieldsProofs.Finiteness.NullDegreeRange.Basic
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 

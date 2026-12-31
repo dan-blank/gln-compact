@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.LFunctions.FamilyFunctionalEquation.Statement
 import ForMathlib.Compatibility.MemLp
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField
 noncomputable section
 open scoped Classical

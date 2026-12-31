@@ -246,7 +246,6 @@ theorem est {x y : LocalCorrespondence.LF} (μ₁ : Measure y.K) (μ₂ : Measur
 
 set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
-set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in
 theorem or_bound (h : 2 * r < n) : ∃ κ : ℕ,
     ∀ {ω : Q.x.Kˣ →* ℂˣ} {Φ : Matrix (Fin n) (Fin n) Q.x.K → ℂ}, Q.Test ω Φ →

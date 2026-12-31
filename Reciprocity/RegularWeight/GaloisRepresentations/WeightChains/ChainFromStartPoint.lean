@@ -183,7 +183,6 @@ end LiftChainLink
 end FramedDeformation
 end
 end
-section
 
 namespace FramedDeformation
 namespace LiftChainLocalSteps
@@ -193,7 +192,6 @@ theorem linkOverEll_of_tangentBound (h1 : FramedDeformation.T.TanBd) : FramedDef
 end LiftChainLocalSteps
 end FramedDeformation
 
-end
 section
 
 open scoped Matrix Classical

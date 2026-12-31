@@ -10,7 +10,6 @@ open scoped NNReal ENNReal BigOperators
 noncomputable section
 namespace AbcFoundations.JetTheory
 open HCone LeaveOne
-set_option linter.unusedSectionVars false
 
 variable {K : Type} [Field K] [Infinite K] {M : FiniteLengthSystem.{0} K} {ι : Type} [Fintype ι]
 

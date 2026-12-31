@@ -1,6 +1,5 @@
 import AnabelianGeometry.ProPReciprocityLaw.Bound.Approximate.Gelfond
 
-set_option autoImplicit false
 
 open Filter MvPolynomial
 

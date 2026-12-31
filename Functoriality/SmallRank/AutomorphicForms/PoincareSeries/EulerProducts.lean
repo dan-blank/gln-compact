@@ -1,6 +1,5 @@
 import Mathlib
 open MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SymplecticTransfer.AbstractUnfolding
 variable {𝕜 : Type} [RCLike 𝕜] {M : Type} [Countable M]

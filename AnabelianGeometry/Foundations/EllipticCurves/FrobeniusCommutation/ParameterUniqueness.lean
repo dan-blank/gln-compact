@@ -7,7 +7,6 @@ open PadicSections.B PadicSections.G.SectionDatumSenTheory
 open ArtinSchreierPicard (Val IsPrincipalDivisorOf Ac OnK PicardTorsionBasis)
 open WeierstrassCurve.Affine
 
-section Qb
 
 theorem point_eq_of_parameter_eq_of_one_lt_norm {l : ℕ} [Fact l.Prime] {lam : ℂ_[l]} (hlam : ‖lam‖ = 1) {P P' : Pt lam} {x y x' y' t : ℂ_[l]}
     (hP : HasAffineCoordinates₂ P x y) (hP' : HasAffineCoordinates₂ P' x' y') (ht : t ≠ 0) (hx : x = -t * y) (hx' : x' = -t * y') (h1 : 1 < ‖x‖) (h1' : 1 < ‖x'‖) :
@@ -51,6 +50,5 @@ theorem point_eq_of_parameter_eq_of_one_lt_norm {l : ℕ} [Fact l.Prime] {lam : 
     · exact absurd h ht
     · exact sub_eq_zero.1 h
   exact point_eq_of_coords_eq₂ hP (by rw [hxx, hyy]; exact hP')
-end Qb
 
 end PadicSections.G.LocalCurveModels

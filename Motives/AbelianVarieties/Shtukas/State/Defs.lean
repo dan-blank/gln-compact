@@ -16,7 +16,6 @@ def Fibre.IsSum {I : Index} {S : I → System} (φ : Fibre I S) {Ω : I → Type
   ∀ ε > 0, ∀ᶠ c in 𝓝[>] 0, ∀ᶠ i in I.𝒰,
     dist (((φ.red c i).flag (y i)) + ((φ.red c i).flag (z i))) ((φ.red c i).flag (w i)) ≤ ε * √(I.U i)
 
-set_option linter.unusedVariables false in
 set_option maxHeartbeats 2000000 in
 class StateTheory : Prop where
   pairing_oplus : ∀ {I : Index} {S : I → System} {φ : Fibre I S} {Ω Ω' : I → Type} [∀ i, Finite (Ω i)] [∀ i, Nonempty (Ω i)] [∀ i, Finite (Ω' i)] [∀ i, Nonempty (Ω' i)] {y z : ∀ i, (S i).Flag (Ω i)} {y' z' : ∀ i, (S i).Flag (Ω' i)}

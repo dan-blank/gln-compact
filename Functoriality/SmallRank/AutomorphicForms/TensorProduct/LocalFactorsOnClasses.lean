@@ -571,7 +571,6 @@ end
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicTensorProduct
 open BaseChangeAndInduction WeilDeligneTheory
@@ -643,19 +642,15 @@ def IsStableForAllTwists (T : Types k (2 * n + 1)) (l : ArithProgressionWeights 
 end AutomorphicTensorProduct.TensorLocalData
 end
 end
-section
 namespace AutomorphicTensorProduct
 theorem lemGN_of_lemGN (h : BaseChangeAndInduction.GammaComparisonNonunitary) : WeakProductFinitePlacesNonunitary := fun k => h k
 theorem rankinSelbergPoleEitherOrder_of_pole (h : RankinSelbergTheory.Pole') : RankinSelbergPoleEitherOrder := h
 theorem local_baseChange_of_variant (h : BaseChangeAndInduction.LocBC2) : BaseChangeAndInduction.LocalBaseChangeOfSupports := fun k k' _ _ d s σ η C p _ _ a b v w e =>
   (h k k' d s σ η C p a b v w e).imp fun _ h => ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1⟩
 end AutomorphicTensorProduct
-end
 section
 open NumberField Filter Polynomial
 open scoped Classical Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicTensorProduct.TowerSupportLifts
 open AutomorphicRepresentationsGL WeilDeligneTheory BaseChangeAndInduction
@@ -759,7 +754,6 @@ end
 section
 open NumberField Filter Topology
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicTensorProduct
 open AutomorphicRepresentationsGL hiding WBC
@@ -853,7 +847,6 @@ end
 section
 open NumberField Filter Topology
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicTensorProduct
 open AutomorphicRepresentationsGL hiding WBC

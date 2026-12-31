@@ -6,8 +6,6 @@ import Functoriality.SmallRank.PadicGroups.QuasiSplitUnitaryGroups.Topology
 section
 open Polynomial
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula
 namespace CountingSumInterchange
@@ -217,8 +215,6 @@ section
 open scoped NumberField TensorProduct Matrix Topology Classical
 open NumberField MeasureTheory Polynomial Filter
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula
 namespace CountingSumInterchange
@@ -331,8 +327,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula
 namespace CountingSumInterchange
@@ -439,13 +433,10 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula
 namespace TransferEulerRelation
 
-section alg
 theorem key1 {x y : ℂ} (hx : ‖x‖ = 1) (hy : ‖y‖ = 1) :
     (starRingEnd ℂ) (x - y) * (x * y) = -(x - y) := by
   have h1 : (starRingEnd ℂ) x * x = 1 := by
@@ -481,7 +472,6 @@ theorem outer1 (s t : Multiset ℂ) (hs : ∀ y ∈ s, ‖y‖ = 1) (ht : ∀ y 
     linear_combination ((starRingEnd ℂ) (Multiset.map (fun ij : ℂ × ℂ => ij.1 - ij.2) (s ×ˢ t)).prod *
         (s.prod ^ Multiset.card t * t.prod ^ Multiset.card s)) * h2 +
       ((-1) ^ Multiset.card t * (Multiset.map (fun y => x - y) t).prod) * h1
-end alg
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {N a b : ℕ}
 
 theorem emb_ex : Nonempty (E →+* ℂ) := inferInstance
@@ -546,8 +536,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula
 namespace CountingSumInterchange
@@ -638,8 +626,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula
 namespace CountingSumInterchange
@@ -717,14 +703,12 @@ end CountingSumInterchange
 end UnitaryTraceFormula
 end
 end
-section
 namespace UnitaryTraceFormula
 theorem cntu_holds : UnitaryCountOfInputs := fun h0 hW hEu hOU hO hM hC hL E _ _ _ N 𝔅 _ _ _ _ _ A q hN hU hEmb l μ hμ1 hμ2 W τ =>
   CountingSumInterchange.unitaryEllipticCount_aux h0 hW hEu hOU hO hM hC hL A q hN hU hEmb l μ hμ1 hμ2 W τ
 theorem twistedCountReduction_holds : TwistedCountReduction := fun h0 hW hEu hOH hO hM hC E _ _ _ n hB l μ hμ1 hμ2 W τ =>
   CountingSumInterchange.twistedEllipticCount_aux h0 hW hEu hOH hO hM hC n hB l μ hμ1 hμ2 W τ
 end UnitaryTraceFormula
-end
 section
 open scoped NumberField TensorProduct Matrix Topology Classical
 open NumberField MeasureTheory Polynomial Filter
@@ -732,8 +716,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula
 namespace TransferEulerRelation
@@ -822,8 +804,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula
 namespace TransferEulerRelation
@@ -988,8 +968,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula
 namespace TransferEulerRelation
@@ -1079,7 +1057,6 @@ theorem loc_rel (μ : AutomorphicRepresentationsGL.Hecke E) (hO : LocalOrbitalIn
   push_cast
   field_simp
 
-section inert
 theorem zpow_norm {K : Type} [NormedField K] {ϖ x : K} (h0 : ϖ ≠ 0) (h1 : ‖ϖ‖ < 1) (hd : ∀ x : K, ‖x‖ < 1 → ‖x‖ ≤ ‖ϖ‖)
     (hx : x ≠ 0) : ∃ m : ℤ, ‖x‖ = ‖ϖ‖ ^ m := by
   have p0 : 0 < ‖ϖ‖ := norm_pos_iff.2 h0
@@ -1160,7 +1137,6 @@ theorem inert_rel (hFL : UnitaryFundamentalLemma) (hL : InertPlaceStructure) {μ
   rcases Int.even_or_odd m with h' | h'
   · rw [h'.neg_one_zpow, h'.neg.neg_one_zpow]
   · rw [h'.neg_one_zpow, h'.neg.neg_one_zpow]
-end inert
 end TransferEulerRelation
 end UnitaryTraceFormula
 end
@@ -1172,8 +1148,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula
 namespace TransferEulerRelation
@@ -1302,8 +1276,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula
 namespace TransferEulerRelation
@@ -1406,8 +1378,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula
 namespace TransferEulerRelation
@@ -1489,7 +1459,6 @@ theorem fin_pairs : ∃ F : Finset (E[X] × E[X]), ∀ p ∈ TT E a b,
   · exact ⟨∅, fun p hp => absurd ⟨p, hp⟩ hne⟩
 end sum
 
-section fin
 theorem tt_of {A B : E[X]} (hA : IsUnitCircleSeparable a A) (hB : IsUnitCircleSeparable b B) (hs : (A * B).Separable) : (A, B) ∈ TT E a b :=
   ⟨hA, hB.1, isUnitCircleSeparable_mul hA hB hs⟩
 
@@ -1499,7 +1468,6 @@ theorem isUnitCircleSeparable_of_mem_TT {p : E[X] × E[X]} (hp : p ∈ TT E a b)
   have hd := hp.2.2.2.1
   rw [hp.1.1.natDegree_mul hp.2.1, hp.1.2.1] at hd
   rwa [show p.2.natDegree = b by omega] at this
-end fin
 
 theorem eq_sum_sign_mul_stableBoxProduct (h0 : LocalInputs₃) (hFL : UnitaryFundamentalLemma) (hLAP : LaplaceExpansion) (hT : TestFunctionTransfer) (hDs : ParabolicDescent₂) (hM : VolumeMultiplicative) (hEu : OrbitalEulerProduct₂) (W : UnitaryTraceComparison.Half E)
     {μ : AutomorphicRepresentationsGL.Hecke E} (hμ : IsSplittingCharacter μ) (hBig : Big E (a + b)) (l : Wt E (a + b)) (τ : ProductTestFunction₅ E (a + b)) {u : Pl E} (hu : u ∈ W.W)

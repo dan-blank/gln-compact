@@ -8,7 +8,6 @@ section
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace NormFunctor
 namespace CongruenceCancellation
@@ -127,7 +126,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace NormFunctor
 namespace TwistedGramCongruence
@@ -265,7 +263,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace NormFunctor
 namespace TruncatedCharacterPowers
@@ -334,7 +331,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace NormFunctor
 namespace CoefficientExtensionNearness
@@ -415,7 +411,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace NormFunctor
 namespace CharacterFrobeniusValues
@@ -487,7 +482,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace NormFunctor
 namespace FrobeniusPairTraces
@@ -585,7 +579,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace NormFunctor
 namespace CompanionMatrixCharpoly
@@ -645,7 +638,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace NormFunctor
 namespace TwistedTraceIdentities
@@ -743,7 +735,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 theorem glue_holds : WeightedShifting.GaloisTraceStatements.Glue := by

@@ -1,6 +1,5 @@
 import Results.Clauses.AutomorphicForms.MaassForms.IntermediateStatements
 
-set_option autoImplicit false
 
 open Complex
 

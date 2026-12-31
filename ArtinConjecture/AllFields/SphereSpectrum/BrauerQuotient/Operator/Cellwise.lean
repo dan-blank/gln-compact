@@ -4,7 +4,6 @@ import ArtinConjecture.AllFields.SphereSpectrum.BrauerQuotient.Operator.FixedPoi
 import ArtinConjecture.AllFields.SphereSpectrum.EquivariantOperator.GaloisAction
 import ArtinConjecture.AllFields.SphereSpectrum.EquivariantOperator
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.SphereSpectrum.BrauerQuotient.O
 open Ch ArtinAllFields.Cx Lc Function
 open Kron (IsTest IsDist)

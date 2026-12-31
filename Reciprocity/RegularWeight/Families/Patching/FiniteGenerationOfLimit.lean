@@ -3,7 +3,6 @@ import Reciprocity.RegularWeight.Families.Patching.KonigLemma
 import Reciprocity.RegularWeight.Families.Patching.FiniteSlopeFunctor
 import Reciprocity.RegularWeight.HeckeAlgebras.PatchedCohomology.DiagonalUnitDecomposition
 import Reciprocity.RegularWeight.Families.Patching.TorsionFreeFiniteness
-section
 
 namespace ChangeOfWeight.LimitFiniteGenerationExtension
 open KilledUltraproductFinite CompatibleFamilyCombination AdmissibleTransitionMaps LimitSurjectivity ArtinReesFiltration AdmissibleShortExact
@@ -51,8 +50,6 @@ theorem limitFinitelyGenerated_of_sub_of_quotient [IsNoetherianRing A] [Module.F
     (limitFinitelyGenerated_inducedFiltration 𝔇 act hfin S hS hfS j h1) h2
 
 end ChangeOfWeight.LimitFiniteGenerationExtension
-end
-section
 
 namespace ChangeOfWeight.ScalarMulNaturality
 open KilledUltraproductFinite CompatibleFamilyCombination AdmissibleTransitionMaps LimitSurjectivity ArtinReesFiltration AdmissibleShortExact
@@ -93,8 +90,6 @@ theorem ιφ (l : ℕ) : (ιS 𝔇 act hfin (xS x) (act_mem_xS act x) l).comp (�
   induction v using Submodule.Quotient.induction_on; rfl)
 
 end ChangeOfWeight.ScalarMulNaturality
-end
-section
 
 namespace ChangeOfWeight.LimitNakayamaGeneration
 open KilledUltraproductFinite CompatibleFamilyCombination AdmissibleTransitionMaps LimitSurjectivity ArtinReesFiltration AdmissibleShortExact ScalarMulNaturality
@@ -181,8 +176,6 @@ theorem limitFinitelyGenerated_of_nonZeroDivisor [IsNoetherianRing A] [Module.Fi
   simp [u]
 
 end ChangeOfWeight.LimitNakayamaGeneration
-end
-section
 
 namespace ChangeOfWeight.TorsionFiniteGeneration
 open KilledUltraproductFinite CompatibleFamilyCombination AdmissibleTransitionMaps LimitSurjectivity ArtinReesFiltration AdmissibleShortExact ScalarMulNaturality LimitNakayamaGeneration
@@ -241,8 +234,6 @@ theorem fg_tors (𝔞 : Ideal A) (x : A) (IHb : PI 𝔇 hA (𝔞 ⊔ Ideal.span 
           exact ⟨v, rfl⟩
 
 end ChangeOfWeight.TorsionFiniteGeneration
-end
-section
 
 namespace ChangeOfWeight.AllDegreesFiniteGeneration
 open KilledUltraproductFinite CompatibleFamilyCombination AdmissibleTransitionMaps LimitSurjectivity ArtinReesFiltration AdmissibleShortExact ScalarMulNaturality LimitNakayamaGeneration TorsionFiniteGeneration
@@ -294,8 +285,6 @@ theorem fgAll [IsAdicComplete 𝔇.I A] (𝔞 : Ideal A) : PI 𝔇 hA 𝔞 := by
         exact ⟨v, rfl⟩
 
 end ChangeOfWeight.AllDegreesFiniteGeneration
-end
-section
 
 namespace ChangeOfWeight.InfiniteResidueFieldVanishing
 open KilledUltraproductFinite CompatibleFamilyCombination AdmissibleTransitionMaps AnnihilatorRelations
@@ -373,8 +362,6 @@ theorem patched_annihilator_eq_top_of_infinite_residue [IsLocalRing A] (hI : �
     rw [this, smul_zero]
 
 end ChangeOfWeight.InfiniteResidueFieldVanishing
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -435,8 +422,6 @@ end
 end PatchedNakayamaKilling
 end ChangeOfWeight
 end
-end
-section
 
 namespace ChangeOfWeight.ModuleFiniteGeneration
 open KilledUltraproductFinite CompatibleFamilyCombination AdmissibleTransitionMaps ArtinReesFiltration AdmissibleShortExact AnnihilatorRelations InfiniteResidueFieldVanishing
@@ -497,4 +482,3 @@ theorem annihilator_condition_holds : ChangeOfWeight.T.AnnihilatorFiniteInternal
     rwa [sub_add_cancel] at this
 
 end ChangeOfWeight
-end

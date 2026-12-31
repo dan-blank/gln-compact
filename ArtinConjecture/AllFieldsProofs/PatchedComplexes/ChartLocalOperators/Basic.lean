@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.IwahoriLevel.Completions
 import ArtinConjecture.AllFields.IwahoriLevel.HeckeAlgebra
 import ArtinConjecture.AllFieldsProofs.PatchedComplexes.ChartLocalOperators.ProductPermutationModule
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 namespace ArtinAllFieldsProofs.ChartLocalHeckeOperators

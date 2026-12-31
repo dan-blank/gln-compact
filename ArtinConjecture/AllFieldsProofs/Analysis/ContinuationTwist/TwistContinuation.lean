@@ -8,14 +8,12 @@ import ArtinConjecture.AllFields.EveryField.Analysis.Runge.Coordinates
 import ArtinConjecture.AllFieldsProofs.Analysis.ContinuationTwist.TwistHolomorphy
 import ArtinConjecture.AllFields.EveryField.Analysis.Classical.ReferenceFunction
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.ContinuationTwist.RulesTwistCont
 open _root_.ArtinAllFields _root_.ArtinAllFields.EF _root_.ArtinAllFields.EF.An ArtinSoluble ArtinSoluble.L ArtinSoluble.CA IsLocalRing Iwasawa
 open ArtinSoluble.L.Loc (Curve Model Z2)
 open scoped MC
 open MC (𝕆)
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [Fact p.Prime] [Fact (7 ≤ p)] {K : PField p} [FiniteDimensional ℚ_[p] K] {R : Type}
   [CommRing R] [IsCNL R] [PComplete p R] [Algebra (Z2 p) R] {𝒯 : Torus K}
 

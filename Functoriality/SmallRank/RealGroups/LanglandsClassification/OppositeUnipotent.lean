@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.RealGroups.LanglandsClassification.SmoothIwasawa
 open Matrix MeasureTheory
 open scoped ComplexConjugate ContDiff ComplexOrder
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalHarmonicAnalysis.Lr.B
 open SymplecticTransfer AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification AutomorphicRepresentationsGL.Loc LocalHarmonicAnalysis.NumberFieldFlath

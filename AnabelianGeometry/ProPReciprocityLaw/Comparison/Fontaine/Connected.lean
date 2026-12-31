@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Comparison.Fontaine.Torsion
 import AnabelianGeometry.ProPReciprocityLaw.Comparison.Steps
 import AnabelianGeometry.ProPReciprocityLaw.Family.Varieties.Tate
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Comparison.Fontaine

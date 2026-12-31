@@ -5,7 +5,6 @@ open scoped Classical ComplexOrder ENNReal
 noncomputable section
 namespace ArtinGaloisProofs.ThetaIntegralHolomorphy
 open ArtinGalois.Z ArtinGaloisProofs.StabilizerFiniteness
-set_option linter.unusedSectionVars false
 variable {K : Type} [Field K] [NumberField K] {N : ℕ} (X : Setup K N)
 
 def ClassesOfFinset (A : Finset (FiniteAdelicGeneralLinear₂ K N)) : Set (FiniteAdelicGeneralLinear₂ K N ⧸ X.U) := {q | ∃ a₀ ∈ A, q = QuotientGroup.mk a₀}

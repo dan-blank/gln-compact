@@ -160,7 +160,6 @@ end FieldEnlargementLabel
 end DeRhamReciprocity.DeRhamPotentialAutomorphy
 end
 end
-section
 
 noncomputable section
 namespace DeRhamReciprocity.DeRhamPotentialAutomorphy
@@ -171,7 +170,6 @@ theorem fieldEnlargement_of_avoidField (hX : DeRhamReciprocity.FrattiniAvoidFiel
 end FieldEnlargementLabel
 end DeRhamReciprocity.DeRhamPotentialAutomorphy
 
-end
 end
 section
 
@@ -334,7 +332,6 @@ end DeRhamReciprocity.DeRhamPotentialAutomorphy
 
 end
 end
-section
 
 noncomputable section
 namespace DeRhamReciprocity.DeRhamPotentialAutomorphy
@@ -364,8 +361,6 @@ theorem inS (i : DeRhamReciprocity.N.In) (hL : SemistableCompatibility.T.Semista
 
 end DeRhamReciprocity.DeRhamPotentialAutomorphy
 end
-end
-section
 
 noncomputable section
 namespace DeRhamReciprocity.DeRhamPotentialAutomorphy
@@ -380,5 +375,4 @@ theorem pa1 (i : DeRhamReciprocity.N.In) (hL : SemistableCompatibility.T.Semista
 
 end DeRhamReciprocity.DeRhamPotentialAutomorphy
 
-end
 end

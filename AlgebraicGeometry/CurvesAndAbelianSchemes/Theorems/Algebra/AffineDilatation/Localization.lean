@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.AffineDilatation.RegularGenerator
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.AffineDilatation.UniversalProperty
-section
 namespace FermatProofs.S_AffineDilatation_mem_subalgebra_iff_exists_mem_pow
 
-set_option autoImplicit false
 
 universe u
 
@@ -106,10 +104,8 @@ theorem solution
    fun ⟨n, g, hg, hx⟩ => hx ▸ AffineDilatation.PowDescription.frac_mem_of_mem_pow I a n g hg⟩
 end S_AffineDilatation_mem_subalgebra_iff_exists_mem_pow
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 
@@ -119,10 +115,8 @@ theorem AffineDilatation.mem_subalgebra_iff_exists_mem_pow
       ∃ (n : ℕ) (g : A), g ∈ I ^ n ∧
         IsLocalization.mk' (Localization.Away a) g (⟨a ^ n, n, rfl⟩ : Submonoid.powers a) = x := by p2m_exact_reverting @_root_.FermatProofs.S_AffineDilatation_mem_subalgebra_iff_exists_mem_pow.solution
 end
-section
 namespace FermatProofs.S_AffineDilatation_exists_algHom_isLocalization_map
 
-set_option autoImplicit false
 
 universe u v
 
@@ -300,10 +294,8 @@ theorem solution
   exact ⟨φ, AffineDilatation.DilatationLocalization.isLocalization I a M A' ha φ⟩
 end S_AffineDilatation_exists_algHom_isLocalization_map
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u v
 

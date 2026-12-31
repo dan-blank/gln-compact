@@ -1,7 +1,6 @@
 import ArtinConjecture.SolubleLayers.SelmerGroups.Duality.LimitFields
 import ArtinConjecture.AllFields.GaloisPoints.LocalGenerators
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.DecompositionCharacterLifts
 open ArtinSoluble ArtinSoluble.DiscreteCohomology ArtinSoluble.Dual ArtinAllFields ArtinAllFields.Gal Topology Filter Function

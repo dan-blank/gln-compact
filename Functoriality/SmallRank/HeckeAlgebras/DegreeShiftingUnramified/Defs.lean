@@ -12,7 +12,6 @@ open scoped Classical
 open UnitaryLift (cP)
 open AdelicSymplecticBasics (Pl)
 open TameTaylorWilesSystems (Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace LargeUnramifiedPrimes
@@ -86,7 +85,6 @@ end
 section
 open Polynomial Matrix
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace VH
@@ -177,7 +175,6 @@ end
 section
 open Polynomial Matrix
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace VH
@@ -252,7 +249,6 @@ open scoped Classical
 open UnitaryLift (cP)
 open AdelicSymplecticBasics (Pl)
 open TameTaylorWilesSystems (Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace VH
@@ -317,7 +313,6 @@ open scoped Classical
 open UnitaryLift (cP)
 open AdelicSymplecticBasics (Pl)
 open TameTaylorWilesSystems (Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace VH
@@ -482,7 +477,6 @@ open scoped Classical
 open UnitaryLift (cP)
 open AdelicSymplecticBasics (Pl)
 open TameTaylorWilesSystems (Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace VH
@@ -528,7 +522,6 @@ open NumberField IsDedekindDomain Matrix
 open scoped Classical
 open AdelicSymplecticBasics (Pl)
 open TameTaylorWilesSystems (Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace VH
@@ -799,7 +792,6 @@ open NumberField IsDedekindDomain Matrix
 open scoped Classical
 open AdelicSymplecticBasics (Pl)
 open TameTaylorWilesSystems (Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace VH
@@ -929,7 +921,6 @@ open NumberField IsDedekindDomain Matrix
 open scoped Classical
 open AdelicSymplecticBasics (Pl)
 open TameTaylorWilesSystems (Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace VH
@@ -1037,7 +1028,6 @@ open scoped Classical
 open UnitaryLift (cP)
 open AdelicSymplecticBasics (Pl)
 open TameTaylorWilesSystems (Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace VH
@@ -1175,7 +1165,6 @@ open scoped Classical
 open UnitaryLift (cP)
 open AdelicSymplecticBasics (Pl)
 open TameTaylorWilesSystems (Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace VH
@@ -1252,7 +1241,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace VH
@@ -1409,7 +1397,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace VH

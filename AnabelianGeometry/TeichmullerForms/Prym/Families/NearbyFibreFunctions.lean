@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Prym.Families.FibrePoints
 import AnabelianGeometry.TeichmullerForms.Prym.Families.ParametricIntegral
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Prym.Families.Etale

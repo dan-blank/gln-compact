@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.AutomorphicForms.RamanujanSelbergGL2.Defs
 section
 open Matrix
-set_option linter.unusedVariables false
 noncomputable section
 namespace GT
 namespace PrincipalSeriesHeckeU
@@ -196,7 +195,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedVariables false
 noncomputable section
 namespace GT
 namespace PrincipalSeriesHeckeU
@@ -370,7 +368,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedVariables false
 noncomputable section
 namespace GT
 namespace TemperedRankTwoDichotomy
@@ -474,7 +471,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix
-set_option linter.unusedVariables false
 noncomputable section
 namespace GT
 open AutomorphicRepresentationsGL hiding IsCusp

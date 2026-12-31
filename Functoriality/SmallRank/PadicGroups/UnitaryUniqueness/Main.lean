@@ -1,8 +1,6 @@
 import Functoriality.SmallRank.LFunctions.UnitaryZetaIntegrals.Statements02
 import Functoriality.SmallRank.PadicGroups.SymplecticModels.MirabolicDescent
 open NumberField IsDedekindDomain Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift.UnitaryFunctionalUniqueness
 open AdelicSymplecticBasics (Pl Fv toV)

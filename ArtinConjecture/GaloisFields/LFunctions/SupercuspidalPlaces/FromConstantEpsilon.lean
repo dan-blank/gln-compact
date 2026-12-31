@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.LFunctions.SupercuspidalPlaces.MonomialHolomorphy
 set_option autoImplicit false
-set_option linter.unusedVariables false
 set_option maxHeartbeats 800000
 noncomputable section
 open NumberField MeasureTheory Complex

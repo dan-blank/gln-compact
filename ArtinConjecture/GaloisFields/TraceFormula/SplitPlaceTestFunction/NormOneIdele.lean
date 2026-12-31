@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.TraceFormula.SplitPlaceTestFunction.CongruenceCondition
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open NumberField IsDedekindDomain ArtinGalois.PW ArtinGaloisProofs.F8B_cen
 open scoped Classical
 noncomputable section

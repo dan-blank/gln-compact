@@ -1021,7 +1021,6 @@ end SpecialPointFactorisation
 end NearbyCycles
 end
 end
-section
 noncomputable section
 namespace NearbyCycles
 
@@ -1029,7 +1028,6 @@ theorem projectiveChartGeometry_of_gauss (l : ℕ) (h : GaussAlg l) (hl : l.Prim
   GaussDatumBaseChange.projectiveChartGeometry_of_tower_of_factorisation l (pTow l) (GenericPointFactorisation.factorisation_generic_fibre l) (SpecialPointFactorisation.factorisation_special_fibre l) (GaussDatumLocalHom.uniqueGeometricPointLifting_holds l) h hl
 
 end NearbyCycles
-end
 end
 section
 open CategoryTheory Limits AlgebraicGeometry EtaleCohomologyTheory EtaleDuality

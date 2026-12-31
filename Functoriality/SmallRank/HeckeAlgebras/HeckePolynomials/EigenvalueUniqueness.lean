@@ -3,7 +3,6 @@ import Functoriality.SmallRank.HeckeAlgebras.UnitarySimilitude.SubspaceProjectio
 import Functoriality.SmallRank.AutomorphicForms.WeightCongruences.Statements
 section
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura
 namespace HeckeEigenvalueUniqueness
@@ -101,7 +100,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix Classical
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura
 namespace HeckeEigenvalueUniqueness

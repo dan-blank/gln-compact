@@ -3,7 +3,6 @@ import Functoriality.Statements.ArchimedeanExactness.WeakLifts
 import Functoriality.Statements.ArchimedeanExactness.TransportStatement
 open NumberField Complex Filter Representation
 open scoped Classical Quaternion
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArchimedeanWeilGroup.WeakTensorSymmetricRepExactness
 open ArchimedeanLanglandsParameter (W IsSym)

@@ -1,5 +1,4 @@
 import Reciprocity.RegularWeight.Statements.WeightChange.EulerLengths
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -18,8 +17,6 @@ end
 
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -100,5 +97,4 @@ def FinCrit : Prop := ∀ (A : Type) [CommRing A] [IsLocalRing A] [IsNoetherianR
     (((p : ℕ) : ∀ n, 𝔇.H n) ^ c) • x = ∑ y ∈ s, (Pi.ringHom fun n => 𝔇.s n) (coef y) • y
 end T
 end ChangeOfWeight
-end
 end

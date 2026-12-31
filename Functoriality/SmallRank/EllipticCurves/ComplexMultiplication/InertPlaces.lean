@@ -15,7 +15,6 @@ import Functoriality.SmallRank.GaloisRepresentations.AttachedRepresentations.Exi
 section
 open WeierstrassCurve CharactersWithLocalConditions AutomorphyLiftingStatement NumberField IsDedekindDomain Filter
 open scoped Classical Matrix
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace EllipticTateModule.UnitaryHeckeCharacterCM.CyclicExtensionFrobenius
@@ -189,7 +188,6 @@ end
 section
 open WeierstrassCurve CharactersWithLocalConditions AutomorphyLiftingStatement NumberField IsDedekindDomain Filter
 open scoped Classical Matrix
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace EllipticTateModule.UnitaryHeckeCharacterCM.CyclicExtensionFrobenius
@@ -273,7 +271,6 @@ end
 section
 open WeierstrassCurve CharactersWithLocalConditions AutomorphyLiftingStatement NumberField IsDedekindDomain Filter
 open scoped Classical Matrix Pointwise
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace EllipticTateModule.UnitaryHeckeCharacterCM.CyclicExtensionFrobenius

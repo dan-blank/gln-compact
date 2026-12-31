@@ -5,7 +5,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.FarBound.LongSheaves.GlobalPolari
 import GaussianModel.FormsAsCovers.MainTheorem.FarBound.TorsionSheavesShort.LocalComparison.GlobalTestAgreement
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace FormsAsCovers.Summit.Far.Steady
 open CategoryTheory RamanujanBound RamanujanBound.Axes Transport Finset Filter _root_.FormsAsCovers.Summit.Far.Line

@@ -1,8 +1,6 @@
 import Functoriality.SmallRank.LFunctions.LocalRankinSelberg.CuspidalZetaIntegrals
 import Functoriality.SmallRank.PadicGroups.LocalLanglands.InducedEmbeddings
 open NumberField IsDedekindDomain Matrix Filter Topology MeasureTheory Polynomial
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.Ja
 open SymplecticTransfer AdelicSymplecticBasics WeilRepresentationPresentation SymplecticTransfer.LB AutomorphicRepresentationsGL MirabolicRankinSelberg

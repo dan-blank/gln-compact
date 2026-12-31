@@ -11,7 +11,6 @@ import Reciprocity.RegularWeight.Statements.MiddleDegreeVanishing.ComparisonTheo
 import Functoriality.SmallRank.EtaleCohomology.CupProduct.TensorProduct
 import Functoriality.SmallRank.EtaleCohomology.Pushforward.FiniteMorphisms
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory Limits AlgebraicGeometry EtaleCohomologyTheory NumberField IsLocalRing
 open AdelicSymplecticBasics (Pl Fv)
 noncomputable section
@@ -87,7 +86,6 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open NumberField
@@ -109,7 +107,6 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open NumberField Matrix
@@ -237,7 +234,6 @@ theorem IwahoriModel.unitaryLevelProduct_holds : IwahoriModel.UnitaryLevelProduc
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory groupCohomology ArithmeticGroupCohomology ArithmeticGroupCohomology.HochschildSerrePairMaps MiddleDegreeVanishing MiddleDegreeVanishing.FunctionModuleTranslation MiddleDegreeVanishing.CosetTrivialization
@@ -349,7 +345,6 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory groupCohomology ArithmeticGroupCohomology MiddleDegreeVanishing MiddleDegreeVanishing.CoefficientCoordinatePolynomial
@@ -388,7 +383,6 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open MonoidAlgebra
@@ -533,7 +527,6 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory EtaleCohomologyTheory NumberField

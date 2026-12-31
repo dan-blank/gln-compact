@@ -11,7 +11,6 @@ import ZilberPink.Siegel.WeaklySpecial.CuspDecay.PhragmenLindelofHalfPlane
 import ZilberPink.Siegel.WeaklySpecial.CuspDecay.ThetaCuspTransport
 import ZilberPink.Siegel.WeaklySpecial.CuspDecay.HolomorphyOnLines
 
-set_option autoImplicit false
 noncomputable section
 namespace SiegelZilberPink
 open Matrix Complex

@@ -4,7 +4,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.FarBound.TorsionSheavesShort.Loca
 import GaussianModel.FormsAsCovers.MainTheorem.FarBound.Local.Regular.MonomialVolume
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace FormsAsCovers.Summit.Far.Torus
 open GaussianFoundations.Laurent QuaternionForms Grand Grand.Variety Grand.Limit Filter Topology Diagonal Diagonal.Seeds Model.Over

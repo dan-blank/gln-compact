@@ -7,7 +7,6 @@ open scoped Classical
 noncomputable section
 namespace ArtinGaloisProofs.HeckeCharacterApproximation₂
 open ArtinGaloisProofs.HeckeCharacterOfForm
-set_option linter.unusedSectionVars false
 
 theorem approx (M : ArtinGalois.LocalGlobalCompatibilityInputs.Main) : ArtinGalois.HeckeCharacterApproximation.HeckeCharApproxPrescribedComponents := by
   intro a ε r hL F _ _ T ξ e k t δ hξ hδ

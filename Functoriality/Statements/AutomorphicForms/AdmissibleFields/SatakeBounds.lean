@@ -21,8 +21,6 @@ import Functoriality.Statements.AutomorphicForms.AdmissibleFields.CharacterParam
 section
 open NumberField IsDedekindDomain Filter
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AdmissibleField.SatakeParameterBounds
 open AutomorphicRepresentationsGL hiding WBC
@@ -88,8 +86,6 @@ end
 section
 open NumberField IsDedekindDomain Filter
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AdmissibleField.SatakeParameterBounds
 open AutomorphicRepresentationsGL hiding WBC
@@ -174,8 +170,6 @@ end
 section
 open NumberField IsDedekindDomain Filter
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AdmissibleField.SatakeParameterBounds
 open AutomorphicRepresentationsGL hiding WBC
@@ -258,8 +252,6 @@ end
 section
 open NumberField IsDedekindDomain Filter
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AdmissibleField.SatakeParameterBounds
 open AutomorphicRepresentationsGL hiding WBC
@@ -325,8 +317,6 @@ end
 section
 open NumberField IsDedekindDomain Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AdmissibleField.SatakeParameterBounds
@@ -385,8 +375,6 @@ end
 section
 open NumberField IsDedekindDomain Filter
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AdmissibleField.SatakeParameterBounds
 open AutomorphicRepresentationsGL hiding WBC
@@ -427,8 +415,6 @@ end
 section
 open NumberField IsDedekindDomain Filter Topology Matrix
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AdmissibleField.SatakeParameterBounds
 open AutomorphicRepresentationsGL hiding WBC ev
@@ -508,8 +494,6 @@ end
 section
 open NumberField IsDedekindDomain Filter
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AdmissibleField.SatakeParameterBounds
 open AutomorphicRepresentationsGL hiding WBC
@@ -540,8 +524,6 @@ end
 section
 open NumberField IsDedekindDomain Filter
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AdmissibleField
 open AutomorphicRepresentationsGL hiding WBC
@@ -620,7 +602,6 @@ theorem infiniteDominanceAdmissible_of_base (H : Prerequisites₂) (DW : Archime
 end AdmissibleField
 end
 end
-section
 namespace AdmissibleField.AdmissibleFieldTransfers
 open AdmissibleField.In
 variable (H : Prerequisites₂) (O : BaseFieldArchimedeanResults)
@@ -630,4 +611,3 @@ theorem oneInfinite : TemperedOfHalfIntegralExponents := onePlace_archimedean_ex
   (notAllExponentsQuarter_of_dominance H (weakTensorProductsExist_holds H) (congruenceClassTemperedness_holds H.I H.sym H.sh) (hasGoodPlaces_of_prerequisites H) (infiniteExponentInvariant_holds H) (topInf H O) (domInf H O))
 theorem theoremOne : OneTemperedPlaceSuffices := endOne H (oneFinite H) (oneInfinite H O)
 end AdmissibleField.AdmissibleFieldTransfers
-end

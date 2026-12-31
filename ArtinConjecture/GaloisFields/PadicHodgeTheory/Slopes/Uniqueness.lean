@@ -1,8 +1,5 @@
 import ArtinConjecture.GaloisFields.PadicHodgeTheory.Slopes.PowersInOpenSubgroup
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedTactic false
-set_option linter.unreachableTactic false
 open scoped Matrix
 open Polynomial
 

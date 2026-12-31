@@ -4,8 +4,6 @@ import Functoriality.Statements.NumberFields.Places.GaloisAction
 import Functoriality.SmallRank.LFunctions.ArtinConjecture.IntermediateStatements
 open NumberField IsDedekindDomain Filter RamanujanSelberg CyclicBaseChange
 open scoped Classical Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TransferCuspidality.MatchingFamilyInduction
 section base

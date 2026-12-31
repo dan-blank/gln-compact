@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.ClassFieldTheory.ArtinMap.ClassGroupChebotarev
 import Functoriality.SmallRank.GaloisRepresentations.LocalGlobalTorsion.Statements
 import Reciprocity.RegularWeight.ClassFieldTheory.RayClassCharacters.UnramifiedPlaces
-section
 noncomputable section
 namespace WeightedShifting
 namespace IdeleCharacterStatements
@@ -28,8 +27,6 @@ def PsiEx : Prop := ∀ (l : ℕ) [Fact l.Prime] (l₂ : ℕ), l₂.Prime → �
 end IdeleCharacterStatements
 end WeightedShifting
 end
-end
-section
 noncomputable section
 namespace WeightedShifting
 namespace PrincipalIdeleDecomposition
@@ -89,8 +86,6 @@ theorem trivialClassIdeleDecomposition_holds : TrivialClassIdeleDecomposition :=
 end PrincipalIdeleDecomposition
 end WeightedShifting
 end
-end
-section
 noncomputable section
 namespace WeightedShifting
 namespace LocalUnitReduction
@@ -210,8 +205,6 @@ theorem unitIdeleReduction_val (x : UnitIdeles L) : (unitIdeleReduction₂ q x :
 end LocalUnitReduction
 end WeightedShifting
 end
-end
-section
 noncomputable section
 namespace WeightedShifting
 namespace RootOfUnityCharacter
@@ -289,8 +282,6 @@ theorem psiEx_holds : IdeleCharacterStatements.PsiEx := by
 end RootOfUnityCharacter
 end WeightedShifting
 end
-end
-section
 noncomputable section
 namespace WeightedShifting
 namespace IdeleKernelOpen
@@ -351,8 +342,6 @@ theorem oneUnitIdelesContainOpenSubgroup_holds : OneUnitIdelesContainOpenSubgrou
 end IdeleKernelOpen
 end WeightedShifting
 end
-end
-section
 namespace WeightedShifting
 namespace CharacterExtensionLemmas
 variable {G M : Type} [CommGroup G] [CommGroup M] {P : Subgroup G} {U : Subgroup G}
@@ -392,8 +381,6 @@ theorem ext_char (h h' l₂ : ℕ) (hh : h * h' % l₂ = 1)
     exact pow_red (hχ v) hh
 end CharacterExtensionLemmas
 end WeightedShifting
-end
-section
 noncomputable section
 namespace WeightedShifting
 namespace IdeleCharacterExtension
@@ -468,8 +455,6 @@ theorem extEx_of (h1 : TrivialClassIdeleDecomposition) (h2 : UnitIdeleCharacterE
 end IdeleCharacterExtension
 end WeightedShifting
 end
-end
-section
 noncomputable section
 namespace WeightedShifting
 namespace LocalCharacterConstruction
@@ -549,10 +534,7 @@ theorem locCh_holds : UnitIdeleCharacterExists := by
 end LocalCharacterConstruction
 end WeightedShifting
 end
-end
-section
 namespace WeightedShifting
 theorem extEx_holds : RayClassExistenceStatements.ExtEx :=
   IdeleCharacterExtension.extEx_of PrincipalIdeleDecomposition.trivialClassIdeleDecomposition_holds LocalCharacterConstruction.locCh_holds IdeleKernelOpen.oneUnitIdelesContainOpenSubgroup_holds RootOfUnityCharacter.psiEx_holds
 end WeightedShifting
-end

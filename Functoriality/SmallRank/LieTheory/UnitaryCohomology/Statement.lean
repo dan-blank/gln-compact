@@ -3,7 +3,6 @@ import Functoriality.SmallRank.RealGroups.UnitaryDiscreteSeries.Defs
 section
 open Matrix
 open scoped Kronecker
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange
 variable {ι : Type} [Fintype ι] [DecidableEq ι]
@@ -64,8 +63,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryModuleCohomology
 variable {ι : Type} [Fintype ι] [DecidableEq ι]
@@ -239,12 +236,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
-set_option linter.unusedTactic false
-set_option linter.unreachableTactic false
-set_option linter.unnecessarySeqFocus false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryModuleCohomology
 open Module Polynomial
@@ -365,12 +356,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
-set_option linter.unusedTactic false
-set_option linter.unreachableTactic false
-set_option linter.unnecessarySeqFocus false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryModuleCohomology
 open Module Polynomial
@@ -556,12 +541,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
-set_option linter.unusedTactic false
-set_option linter.unreachableTactic false
-set_option linter.unnecessarySeqFocus false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryModuleCohomology
 open Module
@@ -640,12 +619,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
-set_option linter.unusedTactic false
-set_option linter.unreachableTactic false
-set_option linter.unnecessarySeqFocus false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryModuleCohomology
 open Module
@@ -725,12 +698,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
-set_option linter.unusedTactic false
-set_option linter.unreachableTactic false
-set_option linter.unnecessarySeqFocus false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryModuleCohomology
 open PowerSeries
@@ -773,12 +740,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
-set_option linter.unusedTactic false
-set_option linter.unreachableTactic false
-set_option linter.unnecessarySeqFocus false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryModuleCohomology
 open Module Polynomial
@@ -842,12 +803,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
-set_option linter.unusedTactic false
-set_option linter.unreachableTactic false
-set_option linter.unnecessarySeqFocus false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryModuleCohomology
 open Module
@@ -940,12 +895,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
-set_option linter.unusedTactic false
-set_option linter.unreachableTactic false
-set_option linter.unnecessarySeqFocus false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryModuleCohomology
 open Module
@@ -1099,12 +1048,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
-set_option linter.unusedTactic false
-set_option linter.unreachableTactic false
-set_option linter.unnecessarySeqFocus false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryModuleCohomology
 open Module
@@ -1204,12 +1147,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
-set_option linter.unusedTactic false
-set_option linter.unreachableTactic false
-set_option linter.unnecessarySeqFocus false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryModuleCohomology
 open Module
@@ -1311,12 +1248,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
-set_option linter.unusedTactic false
-set_option linter.unreachableTactic false
-set_option linter.unnecessarySeqFocus false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryModuleCohomology
 open Module Polynomial
@@ -1384,12 +1315,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
-set_option linter.unusedTactic false
-set_option linter.unreachableTactic false
-set_option linter.unnecessarySeqFocus false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryModuleCohomology
 open Module
@@ -1456,12 +1381,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
-set_option linter.unusedTactic false
-set_option linter.unreachableTactic false
-set_option linter.unnecessarySeqFocus false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryModuleCohomology
 open Module
@@ -1498,12 +1417,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
-set_option linter.unusedTactic false
-set_option linter.unreachableTactic false
-set_option linter.unnecessarySeqFocus false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryModuleCohomology
 open Module
@@ -1678,12 +1591,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
-set_option linter.unusedTactic false
-set_option linter.unreachableTactic false
-set_option linter.unnecessarySeqFocus false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryModuleCohomology
 open Module

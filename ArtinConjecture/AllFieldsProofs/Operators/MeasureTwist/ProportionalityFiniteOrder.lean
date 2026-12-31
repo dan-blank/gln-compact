@@ -5,7 +5,6 @@ import ArtinConjecture.AllFieldsProofs.Operators.MeasureTwist.MinorsOnIndicators
 import ArtinConjecture.AllFieldsProofs.Operators.MeasureTwist.FiniteOrderSeparation
 import ArtinConjecture.AllFieldsProofs.Operators.MeasureTwist.MinorVanishing
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 open Matrix Filter Topology Function IsLocalRing

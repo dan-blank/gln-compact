@@ -1,10 +1,8 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.OrderedAffineCover
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_nonempty_orderedAffineCover_of_compactSpace
 
-set_option autoImplicit false
 
 open CategoryTheory AlgebraicGeometry
 
@@ -30,10 +28,8 @@ theorem solution
   exact TopologicalSpace.Opens.mem_iSup.2 ⟨t.equivFin ⟨y, hy⟩, by simpa using hxy⟩
 end S_AlgebraicGeometry_Scheme_nonempty_orderedAffineCover_of_compactSpace
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory AlgebraicGeometry
 

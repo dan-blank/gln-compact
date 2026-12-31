@@ -2,7 +2,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.Lift.Functor.OddSub
 import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.Matrices.Product.WeakModule
 import GaussianModel.FormsAsCovers.MainTheorem.NearSheaf.FieldExtension.LargerField
 
-set_option linter.unusedSectionVars false
 
 noncomputable section
 

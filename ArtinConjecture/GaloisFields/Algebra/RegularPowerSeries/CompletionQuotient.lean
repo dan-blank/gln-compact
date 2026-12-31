@@ -4,8 +4,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.AdicCompletion
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Completion.AdicCompletionFaithfullyFlat
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.RegularRings.IsDomain
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 open IsLocalRing TensorProduct
 namespace ArtinGaloisProofs.F8A_setup

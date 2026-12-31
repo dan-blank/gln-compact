@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_existsUnique_comp_eq_of_isClosedImmersion_of_flat_of_genericFibre_comp_eq
 
-set_option autoImplicit false
 
 universe u
 
@@ -53,10 +51,8 @@ theorem solution
   rw [← cancel_mono ι, hψ, IsClosedImmersion.lift_fac]
 end S_AlgebraicGeometry_existsUnique_comp_eq_of_isClosedImmersion_of_flat_of_genericFibre_comp_eq
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

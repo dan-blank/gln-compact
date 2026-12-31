@@ -1,8 +1,6 @@
 import Functoriality.SmallRank.Adeles.AdelicGroups.MatrixGroups
 section
 open Set Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.FourierJacobiUniqueness
 open SymplecticTransfer
@@ -90,8 +88,6 @@ end
 end
 section
 open Set Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.FourierJacobiUniqueness
 open SymplecticTransfer

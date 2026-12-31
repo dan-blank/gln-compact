@@ -1,10 +1,8 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.OfModules
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackLocalSection
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_exists_linearEquiv_tensorProduct_sections_pullback_of_isPullback
 
-set_option autoImplicit false
 
 universe u
 
@@ -213,10 +211,8 @@ theorem solution
   exact Scheme.Modules.pullbackComp_hom_app_app_pullbackLocalSection κ.hom _ M ⊤ m
 end S_AlgebraicGeometry_Scheme_Modules_exists_linearEquiv_tensorProduct_sections_pullback_of_isPullback
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

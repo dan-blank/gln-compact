@@ -3,7 +3,6 @@ import Motives.AbelianVarieties.ClassicalResults.Families.WeilPairing.ReductionS
 import Motives.AbelianVarieties.ClassicalResults.Families.VersalFamily.WeilFiniteField
 import Results.Clauses.AbelianVarieties.GroupSchemes.NeronModel
 
-set_option autoImplicit false
 
 noncomputable section
 namespace AbelianMotives.ClassicalResults₂.ComplexMultiplication

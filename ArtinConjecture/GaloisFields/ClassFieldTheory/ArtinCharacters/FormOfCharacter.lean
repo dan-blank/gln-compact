@@ -4,7 +4,6 @@ open NumberField Filter
 open scoped Classical
 noncomputable section
 namespace ArtinGaloisProofs.ClassFieldTheoryCharacters
-set_option linter.unusedSectionVars false
 variable {F : DworkFamily.St.Fld} [NumberField F]
 
 theorem part1 (hL2 : ArtinGalois.LocalGlobalInputs.Lent2) (hLent : ArtinGalois.AutomorphicParameterComparison.Lent) (ρ : DworkFamily.St.AbsGaloisRat → GL (Fin 1) ℂ)

@@ -48,7 +48,6 @@ theorem exists_pure (O : Obj K (FinitaryGL p)) {ι : Type} (𝒢 : ι → Member
     fun κ _ A => by rw [hφ, FiniteLengthSystem.Degen.lengthGr]
   have fil : ∀ x, FiniteLengthSystem.mapFiltration₂ φ (lg Unit) x = c.fil (j.fil x) := fun x => Fil.ext (funext fun t => hφ Unit _)
   exact ⟨O₂.M, φ, lg, V', fil u ▸ gr.opp, fun x => fil u ▸ fil x ▸ gr.keeps _⟩
-set_option linter.unusedVariables false in
 theorem Fib.inner_bl_swap_bl_le (hM : M.mass = 1) (hc : Central a) {X : Member a} {ε ε' : ℝ} (Φ : Fib X ε) (hΦ : Φ.Stable ε)
     (Ψ : Fib X.dual ε') : ip Φ.bl (a.fil (finitarySwap p 0 1) Ψ.bl) ≤ ε * nrm Ψ.bl := by
   have hw := Ψ.dual_planeBarycenter_fixed

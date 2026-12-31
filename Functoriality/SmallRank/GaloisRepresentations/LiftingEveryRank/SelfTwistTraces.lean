@@ -10,7 +10,6 @@ noncomputable section
 namespace AutomorphyLifting.E
 open PolarisedDeformation hiding IsAttachedIntegerExponent hp hf Rg Known Out Res
 namespace HalfExponentBaseChange
-set_option linter.unusedSectionVars false
 variable {l : ℕ} [Fact l.Prime] {n : ℕ}
 
 lemma tr_zero {K K' : Fld} [NumberField K] (gl : BaseChangeAndInduction.Glob) (fd' : FiniteDimensional ℚ K') {π : Cusp K (Fin n)} {ι : Ql l ≃+* ℂ} {e : ℤ}

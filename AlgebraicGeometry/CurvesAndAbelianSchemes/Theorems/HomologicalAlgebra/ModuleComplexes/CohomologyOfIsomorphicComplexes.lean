@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_LinearMap_nonempty_kerModRange_equiv_of_equiv_comm
 
-set_option autoImplicit false
 
 universe u v w
 
@@ -83,10 +81,8 @@ theorem solution
   LinearMap.nonempty_kerModRange_equiv_of_equiv_comm' d d' e he
 end S_LinearMap_nonempty_kerModRange_equiv_of_equiv_comm
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

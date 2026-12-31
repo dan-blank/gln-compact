@@ -3,7 +3,6 @@ import Results.AllFields.Lifts.ArchimedeanWeilGroups
 import Results.Clauses.NumberFields.ReciprocityModels.Main
 import Results.Clauses.AutomorphicForms.Functoriality.Main
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Matrix Complex

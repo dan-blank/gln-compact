@@ -4,7 +4,6 @@ public import AbcConjecture.Foundations.Tiling.Thickening.PolygonEstimate
 
 @[expose] public section
 
-set_option linter.unusedSectionVars false
 
 open Finset
 noncomputable section

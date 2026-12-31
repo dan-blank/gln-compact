@@ -1,6 +1,5 @@
 import AnabelianGeometry.ProPReciprocityLaw.Reduction.Steps
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Reduction
 

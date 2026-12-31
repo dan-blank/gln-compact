@@ -2,7 +2,6 @@ import AnabelianGeometry.TeichmullerForms.LGroup.Covers.Transfer
 import AnabelianGeometry.TeichmullerForms.LGroup.Covers.Classification
 import AnabelianGeometry.TeichmullerForms.LGroup.Admissible
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.HyperbolicCurveLGroup

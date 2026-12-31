@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.AdelicLevels.HighestWeightCharacter.Defs
 import ArtinConjecture.AllFieldsProofs.RankInduction.AutomorphicCount.Count.LocalDecomposition
 import ArtinConjecture.AllFieldsProofs.AdelicLevels.ResidualEigenform.Model.CharacterNorm.Main
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ThetaMeasures.CharacterCongruences
 open NumberField

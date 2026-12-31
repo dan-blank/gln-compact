@@ -1,9 +1,7 @@
 import Mathlib.AlgebraicGeometry.Geometrically.Connected
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_GeometricallyConnected_of_comp_of_surjective
 
-set_option autoImplicit false
 
 universe u
 
@@ -26,10 +24,8 @@ theorem solution {X Y Z : Scheme.{u}}
   exact isConnected_range φ.continuous
 end S_AlgebraicGeometry_GeometricallyConnected_of_comp_of_surjective
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

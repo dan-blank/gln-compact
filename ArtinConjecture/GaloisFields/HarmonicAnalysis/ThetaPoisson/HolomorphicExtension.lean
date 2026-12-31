@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.HarmonicAnalysis.ThetaPoisson.MonomialSummable
 import ArtinConjecture.GaloisFields.HarmonicAnalysis.ThetaPoisson.LatticeSumIntegral
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open Matrix Complex
 open scoped Nat
 noncomputable section

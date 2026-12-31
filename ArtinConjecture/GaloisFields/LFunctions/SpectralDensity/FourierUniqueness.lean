@@ -1,6 +1,5 @@
 import Mathlib
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open MeasureTheory Complex Filter Set
 open scoped ComplexConjugate
 noncomputable section

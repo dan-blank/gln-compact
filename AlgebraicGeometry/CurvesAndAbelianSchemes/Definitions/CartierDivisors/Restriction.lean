@@ -2,7 +2,6 @@ import Mathlib.AlgebraicGeometry.Morphisms.Separated
 import Mathlib.AlgebraicGeometry.Morphisms.FlatRank
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CartierDivisors.SupportedIn
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits
 
@@ -194,7 +193,6 @@ variable [IsSeparated f] (hg : gV ≫ V.ι = g)
 
 end RestrictionInverse
 
-section Naturality
 
 lemma isPullback_mapOnProdOver_resProdMap {T₁ T₂ : Scheme.{u}} {gV₁ : T₁ ⟶ V} {gV₂ : T₂ ⟶ V}
     {g₁ : T₁ ⟶ S} {g₂ : T₂ ⟶ S} (hg₁ : gV₁ ≫ V.ι = g₁) (hg₂ : gV₂ ≫ V.ι = g₂)
@@ -232,9 +230,7 @@ lemma extendAlong_pullbackAlong {T₁ T₂ : Scheme.{u}} {gV₁ : T₁ ⟶ V} {g
       (isPullback_mapOnProdOver_resProdMap f V U hUV hg₁ hg₂ φ hφV hφ)).flip
   rw [← big.isoPullback_hom_fst, Scheme.Hom.ker_comp_of_isIso]
 
-end Naturality
 
-section Range
 
 include hUV in
 
@@ -256,6 +252,5 @@ lemma range_subset_of_supportedIn {g : T ⟶ S} (D : RelEffCartierDiv f r g)
     Scheme.Hom.comp_apply]
   exact hUV hzU
 
-end Range
 
 end AlgebraicGeometry.RelEffCartierDiv

@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.EveryField.LocalAtP.ParallelSolutions.ParallelL
 import ArtinConjecture.AllFieldsProofs.EveryField.ArcExistence.CentreClosedPoint
 import ArtinConjecture.AllFieldsProofs.EveryField.ArcExistence.MovingCorner
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 namespace ArtinAllFieldsProofs.ArcExistence

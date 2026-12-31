@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.PotentialDiagonalizability.KummerDescent.KummerInvariance
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.FrobeniusIterationDescent
 open PadicHodge

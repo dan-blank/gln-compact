@@ -1,7 +1,6 @@
 import AnabelianGeometry.ReciprocityLaw.Layers.RiemannExistence
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ProPCurveGroup.Main
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.LObject.BranchCycle

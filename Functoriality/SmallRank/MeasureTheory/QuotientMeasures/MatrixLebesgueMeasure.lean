@@ -3,8 +3,6 @@ import Functoriality.SmallRank.LFunctions.EulerProducts.ProductHaarMeasure
 section
 open Matrix MeasureTheory Set
 open scoped ENNReal NNReal Kronecker
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.GodementJacquetTestFunction₂
 open LocalHarmonicAnalysis.Lr LocalHarmonicAnalysis.Lr.Z
@@ -52,8 +50,6 @@ end
 section
 open Matrix MeasureTheory Set Topology
 open scoped ENNReal NNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.GodementJacquetTestFunction₂
 open LocalHarmonicAnalysis.Lr.Z

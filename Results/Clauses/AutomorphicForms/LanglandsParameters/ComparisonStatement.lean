@@ -4,7 +4,6 @@ import Results.Clauses.AutomorphicForms.CuspFormCorrespondence.Statement
 import AutomorphicForms.GeneralLinear.NumberFields.Statements.Complements.Statement
 import AutomorphicForms.GeneralLinear.NumberFields.GaloisRepresentations.LanglandsGroupLocalParameters.CompactSplitting
 
-set_option autoImplicit false
 
 open NumberField Matrix Complex
 open scoped ComplexConjugate

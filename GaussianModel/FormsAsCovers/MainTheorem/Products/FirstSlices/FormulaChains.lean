@@ -1,7 +1,6 @@
 import GaussianModel.FormsAsCovers.MainTheorem.Products.FirstSlices.LiftedModuleRows
 import GaussianModel.FormsAsCovers.MainTheorem.Products.LiftEstimates.SummandRelations
 
-set_option linter.unusedSectionVars false
 
 noncomputable section
 

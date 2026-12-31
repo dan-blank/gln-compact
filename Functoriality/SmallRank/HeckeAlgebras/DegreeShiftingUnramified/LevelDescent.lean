@@ -4,7 +4,6 @@ import Functoriality.SmallRank.HeckeAlgebras.DegreeShiftingUnramified.Subquotien
 import Functoriality.SmallRank.AutomorphicForms.PGL2Cohomology.Defs
 import Functoriality.SmallRank.AutomorphicForms.PGL2Cohomology.SmallLevelSystem
 import Functoriality.SmallRank.GaloisRepresentations.LocalGlobalUnramified.Statements
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 section

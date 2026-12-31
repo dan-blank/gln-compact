@@ -2,7 +2,6 @@ import Results.AllFields.Descent.DescentOnModels
 import Results.Clauses.GaloisRepresentations.LGroup.DescentMain
 import Results.Clauses.AutomorphicForms.TwistedDescent.Main
 
-set_option autoImplicit false
 
 open NumberField Matrix
 open scoped Classical

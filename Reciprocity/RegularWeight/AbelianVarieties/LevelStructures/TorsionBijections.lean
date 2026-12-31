@@ -182,7 +182,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory Limits AlgebraicGeometry NumberField IsLocalRing
 open scoped Matrix
 noncomputable section

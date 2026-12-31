@@ -3,7 +3,6 @@ import Results.Clauses.Schemes.ProjectiveSpace.LinearSegreMaps
 import Results.Clauses.Schemes.ProjectiveSpace.IntegralProducts
 import Results.Clauses.Motives.ChowGeometry.DegreeOnFibre
 
-set_option autoImplicit false
 
 noncomputable section
 

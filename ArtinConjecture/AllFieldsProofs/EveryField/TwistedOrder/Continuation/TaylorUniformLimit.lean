@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFields.EveryField.Analysis.Runge.Cauchy
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.RetractionTameTwist.ContAux
 open ArtinSoluble ArtinSoluble.L Filter Topology ArtinAllFields.EF.An ArtinAllFields.EF.An.Runge

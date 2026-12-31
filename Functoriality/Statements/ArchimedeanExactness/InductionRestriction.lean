@@ -8,8 +8,6 @@ import Functoriality.SmallRank.Assembly.CuspForms.FunctionsAndRepresentations
 section
 open NumberField Complex Representation
 open scoped Classical ComplexConjugate
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWeilGroup.ArchInductionEmbeddings
 open AdmissibleField.In (atEm IndInf)
@@ -179,8 +177,6 @@ end
 section
 open NumberField IsDedekindDomain Complex Filter Representation
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWeilGroup.ArchInductionSingleFamily
 open AdmissibleField.In (atEm IndInf ResInf isobaricFamily)

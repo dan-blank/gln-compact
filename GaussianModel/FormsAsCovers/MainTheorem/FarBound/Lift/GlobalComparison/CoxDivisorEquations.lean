@@ -3,7 +3,6 @@ import GaussianModel.FormsAsCovers.SheafTests.Complexes.IsomorphismClasses
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 namespace FormsAsCovers.Summit.Far.Lift.Wider
 open CategoryTheory Limits RamanujanBound RamanujanBound.Axes RamanujanBound.Axes.Large FormsAsCovers.Language Transport GenericFibreTheory.Rational Robustness.Ranks Filter 
 open FormsAsCovers.Shear (sec)

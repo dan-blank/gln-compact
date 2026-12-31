@@ -3,7 +3,6 @@ import ArtinConjecture.GaloisFields.Adeles.Conjugation.AdeleClosedEmbedding
 import ArtinConjecture.GaloisFields.AutomorphicForms.PeterssonProduct.FiniteVolume
 import Functoriality.SmallRank.Assembly.CuspForms.FunctionsAndRepresentations
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open NumberField Topology Matrix IsDedekindDomain
 noncomputable section
 namespace ArtinGaloisProofs.ConjugationFixedRationalPoints

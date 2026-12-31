@@ -1,6 +1,5 @@
 import Functoriality.SmallRank.PadicHodgeTheory.AdmissibleRepresentations.DecompositionGroup
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.GaloisEntriesFiniteExtension
 open PadicHodge

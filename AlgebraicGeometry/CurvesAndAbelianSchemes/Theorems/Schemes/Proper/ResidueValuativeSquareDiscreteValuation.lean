@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Valuations.DiscreteValuationRings.DominatingLocalRing
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Valuations.ValuationExtensions.DominatingDiscreteValuationRing
-section
 namespace FermatProofs.S_IsLocalRing_exists_valuationSubring_isDiscreteValuationRing_dominates_finite_residueField
 
-set_option autoImplicit false
 
 universe u v w
 
@@ -102,10 +100,8 @@ theorem solution
     (Ideal.quotientMap_surjective e.surjective)
 end S_IsLocalRing_exists_valuationSubring_isDiscreteValuationRing_dominates_finite_residueField
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u v w
 
@@ -121,10 +117,8 @@ theorem IsLocalRing.exists_valuationSubring_isDiscreteValuationRing_dominates_fi
       (∀ a : A, a ∈ maximalIdeal A ↔ algebraMap A L a ∈ V.nonunits) ∧
       Finite (ResidueField ↥V) := by p2m_exact_reverting @_root_.FermatProofs.S_IsLocalRing_exists_valuationSubring_isDiscreteValuationRing_dominates_finite_residueField.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_exists_valuativeCommSq_isDiscreteValuationRing_finite_residueField_of_specializes
 
-set_option autoImplicit false
 
 universe u
 
@@ -301,10 +295,8 @@ theorem solution
     exact specializes_iff_mem_closure.mp hxz
 end S_AlgebraicGeometry_exists_valuativeCommSq_isDiscreteValuationRing_finite_residueField_of_specializes
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

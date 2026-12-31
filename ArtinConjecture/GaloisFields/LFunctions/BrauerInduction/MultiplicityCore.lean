@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.Statements.BrauerInduction.LocalComponentExt
 import ArtinConjecture.GaloisFields.LFunctions.BrauerInduction.TwistedMultiplicities
 set_option autoImplicit false
 set_option maxHeartbeats 800000
-set_option linter.style.haveILetI false
 open NumberField Filter
 noncomputable section
 namespace ArtinGaloisProofs.brauerCoreM

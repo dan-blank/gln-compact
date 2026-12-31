@@ -2,7 +2,6 @@ import AnabelianGeometry.TeichmullerForms.Transfer.FinitePlaces.Boundary.LocalBo
 import AnabelianGeometry.TeichmullerForms.Transfer.FinitePlaces.Boundary.Ramification
 import AnabelianGeometry.TeichmullerForms.Transfer.Division.Generation
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Transfer.Nonarch.Boundary

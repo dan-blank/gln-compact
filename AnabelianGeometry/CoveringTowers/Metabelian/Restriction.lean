@@ -1,7 +1,6 @@
 import AnabelianGeometry.CoveringTowers.Iwasawa.Rigidity
 import AnabelianGeometry.CoveringTowers.Metabelian.Plane
 
-set_option autoImplicit false
 
 noncomputable section
 

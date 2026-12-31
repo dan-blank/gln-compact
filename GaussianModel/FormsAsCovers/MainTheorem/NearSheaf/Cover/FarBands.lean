@@ -17,7 +17,6 @@ open scoped ContDiff
 variable {P : Type} [Divisors P] {n : ℕ} [HasField n] [IsPrincipalIdealRing (𝓞 (Fld n))] [NeZero n] [IsGauss (Fld n)] {pr : P → Pair n} {η L w r ℓ : ℝ} {V W B : P → ℝ}
   {s : Finset (Place (Fld n))} {Y : GaussianFoundations.Flow} {Fr : DegOne (Fld n) → Y} (G : Summit.Cover.Graphs (n := base n) Fr fun p => (pr p).det) {θ : Y → ℝ} {ψ : ℝ → ℝ}
 
-set_option linter.unusedSectionVars false
 
 variable (n) in
 theorem exists_steps_le : ∃ M, ∀ᶠ L in atTop, ∀ s : Finset (Place (Fld n)), (∀ 𝔭 ∈ s, ∃ j : ℕ, |j * step 𝔭 - L| ≤ 1) → exp (-L) * ∑ 𝔭 ∈ s, step 𝔭 ≤ M := by

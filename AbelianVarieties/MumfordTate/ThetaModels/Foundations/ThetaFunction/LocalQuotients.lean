@@ -1,7 +1,6 @@
 import AbelianVarieties.MumfordTate.ThetaModels.Foundations.AbelianVariety.PointHom
 import AbelianVarieties.MumfordTate.ThetaModels.Foundations.Constructible.Cone
 
-section
 
 namespace Abc.ThetaFunction.Quotient
 
@@ -293,4 +292,3 @@ end Abc.ThetaFunction.Quotient
 
 end
 
-end

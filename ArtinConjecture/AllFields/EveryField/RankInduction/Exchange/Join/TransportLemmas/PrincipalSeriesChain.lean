@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EveryField.RankInduction.Exchange.Join.Transpor
 import ArtinConjecture.AllFields.EveryField.RankInduction.Exchange.UnipotentRadical.Main
 import ArtinConjecture.AllFields.EveryField.RankInduction.Complexes.PrincipalSeriesTriangle
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.EF.RankInduction₂.Ex.TransportLemmas
 open CategoryTheory Function Sh UnipotentRadical₂ CochainComplex
 open ArtinAllFields.OperatorCalculus (tens)

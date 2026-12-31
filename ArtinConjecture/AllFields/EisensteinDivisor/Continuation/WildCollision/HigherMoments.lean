@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EisensteinDivisor.Continuation.Sheet.Derivations
 import ArtinConjecture.AllFields.EisensteinDivisor.Continuation.WildCollision.Defs
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.EisensteinContinuation₃.WildCollision.HigherMoments
 open ArtinSoluble ArtinSoluble.CA Iwasawa IsLocalRing Fld.Lev Sh
 open Sheet hiding IsCoord ev

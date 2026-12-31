@@ -14,7 +14,6 @@ open MumfordTateTateForms.AW (VI)
 open MumfordTateTateForms.AS (hd)
 attribute [-instance] CStarMatrix.instHMulOfFintypeOfMulOfAddCommMonoid
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 section
 variable {n : ℕ} {Ax V ν μ R : Type} [Fintype Ax] [DecidableEq Ax] [CommRing R] {p : Ax → ℕ} {o : Fin n → ℕ}
 theorem jetRepresentation_C (F : PS n R) : jetMatrixRepresentation p o (.C F) = (1 : Matrix (ExponentBox₅ p) (ExponentBox₅ p) R) ⊗ₖ jH o F := by

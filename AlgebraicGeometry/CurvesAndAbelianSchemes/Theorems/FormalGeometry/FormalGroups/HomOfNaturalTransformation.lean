@@ -2,10 +2,8 @@ import ForMathlib.Compatibility.Statements
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.FormalGroup.Points
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.FormalGeometry.FormalGroups.GroupLawOfFunctor
-section
 namespace FermatProofs.S_MvFormalGroup_existsUnique_hom_apply_eq_adicEval_of_natural_of_isNilpotent
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -225,4 +223,3 @@ theorem _root_.MvFormalGroup.existsUnique_hom_apply_eq_adicEval_of_natural_of_is
 end
 end S_MvFormalGroup_existsUnique_hom_apply_eq_adicEval_of_natural_of_isNilpotent
 end FermatProofs
-end

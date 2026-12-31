@@ -3,7 +3,6 @@ import ArtinConjecture.SolubleLayers.AutomorphicForms.RankinSelberg.UnitaryTrace
 noncomputable section
 open Filter Topology MeasureTheory Submodule
 open scoped Pointwise ComplexConjugate
-set_option linter.unusedSectionVars false
 namespace ArtinSoluble.X.A12.DefiniteUnitaryTraceFormula
 variable {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {Γ K : Subgroup G}
 

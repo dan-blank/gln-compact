@@ -28,7 +28,6 @@ theorem equivalence {G : Type} [Group G] (U : Subgroup (G × G)) {V : Set (G × 
   convert (QuotientGroup.leftRel U).iseqv.comap fun k : G × G => (k.1, k.2⁻¹) using 1
   ext k l; simp [onFun, QuotientGroup.leftRel_apply, h]
 
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [Fact p.Prime] {𝔈 : Curve p} {K : PField p} [FiniteDimensional ℚ_[p] K] {N : ℕ} (F : Model 𝔈 K)
 
 theorem cen_comm (z) (g : GL (Fin N) K) : Commute (cen N F z) g := Units.ext (Algebra.commutes (ofUnramifiedQuadraticIntegers F z) g.1)

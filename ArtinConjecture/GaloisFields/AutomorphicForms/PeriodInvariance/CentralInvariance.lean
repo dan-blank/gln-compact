@@ -3,7 +3,6 @@ import ArtinConjecture.GaloisFields.Statements.Periods.PeriodInvariance
 import ArtinConjecture.GaloisFields.AutomorphicForms.CuspFormSpan.SphericalCuspidal
 import ArtinConjecture.GaloisFields.TraceFormula.KernelUnfolding.RationalCentre
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open NumberField MeasureTheory
 open scoped Classical
 noncomputable section

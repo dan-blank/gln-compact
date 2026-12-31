@@ -1,14 +1,11 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.IdealSheafModule
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_IdealSheafData_range_moduleIota_app_and_injective
 
-set_option autoImplicit false
 
 universe u
 
 open CategoryTheory CategoryTheory.Limits
 
-set_option maxHeartbeats 4000000 in
 set_option synthInstance.maxHeartbeats 800000 in
 open AlgebraicGeometry Opposite in
 
@@ -57,10 +54,8 @@ theorem solution {X : Scheme.{u}} (I : X.IdealSheafData) (U : X.affineOpens) :
     exact Subtype.val_injective.comp hbij.injective
 end S_AlgebraicGeometry_Scheme_IdealSheafData_range_moduleIota_app_and_injective
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

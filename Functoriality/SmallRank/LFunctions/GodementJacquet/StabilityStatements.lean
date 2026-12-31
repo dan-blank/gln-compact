@@ -11,7 +11,6 @@ section
 
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.E5
 open AutomorphicRepresentationsGL SymplecticTransfer
@@ -66,7 +65,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set Complex
 open scoped Classical ComplexConjugate Real
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RankinSelbergTheory.E5
 open AutomorphicRepresentationsGL
@@ -211,7 +209,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.E5
 open AutomorphicRepresentationsGL SymplecticTransfer
@@ -253,8 +250,6 @@ end
 section
 open Matrix MeasureTheory Complex
 open scoped Real NNReal ContDiff
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.GodementJacquetTestFunction₂
 open LocalHarmonicAnalysis.Lr LocalHarmonicAnalysis.Lr.Z
@@ -346,7 +341,6 @@ end
 section
 open NumberField Filter Topology Finset
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RankinSelbergTheory.E5
 open AutomorphicRepresentationsGL
@@ -402,7 +396,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.LocalMatrixFourier
 open AutomorphicRepresentationsGL SymplecticTransfer RankinSelbergTheory.E5
@@ -523,7 +516,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.LocalMatrixFourier
 open AutomorphicRepresentationsGL SymplecticTransfer RankinSelbergTheory.E5
@@ -642,7 +634,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.LocalMatrixFourier
 open AutomorphicRepresentationsGL SymplecticTransfer RankinSelbergTheory.E5
@@ -774,8 +765,6 @@ end
 section
 open Matrix MeasureTheory Complex
 open scoped Real NNReal ContDiff
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.GodementJacquetTestFunction₂
 open LocalHarmonicAnalysis.Lr LocalHarmonicAnalysis.Lr.Z
@@ -836,8 +825,6 @@ end
 section
 open Matrix MeasureTheory Complex
 open scoped Real NNReal ContDiff
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.GodementJacquetTestFunction₂
 open LocalHarmonicAnalysis.Lr LocalHarmonicAnalysis.Lr.Z
@@ -870,8 +857,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.GodementJacquetArchimedean
 open SymplecticTransfer LocalHarmonicAnalysis LocalHarmonicAnalysis.NumberFieldFlath AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification WhittakerModels E5
@@ -1058,7 +1043,6 @@ open scoped NumberField Classical Topology WithZeroTopology
 open WeilDeligneTheory hiding ind dg
 open Matrix hiding zpow_neg zpow_neg_one zpow_mul zpow_add
 open WeilDeligneTheory.F ClassFieldsTheory.H IsDedekindDomain NumberField Filter MeasureTheory WithZero SymplecticTransfer AutomorphicRepresentationsGL LocalHarmonicAnalysis LocalHarmonicAnalysis.MirabolicRankinSelberg LocalHarmonicAnalysis.Ja LocalCoefficients.Loc LocalCoefficients.Stab LocalCoefficients
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace RankinSelbergTheory.LocalMatrixFourier

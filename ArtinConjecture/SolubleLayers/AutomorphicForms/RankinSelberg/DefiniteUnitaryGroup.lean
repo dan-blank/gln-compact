@@ -5,7 +5,6 @@ import Functoriality.SmallRank.Adeles.ReductionTheory.ProductFormulaRings
 import ArtinConjecture.GaloisFields.Statements.FamilySystems.Defs
 noncomputable section
 open Filter Topology NumberField MeasureTheory Submodule
-set_option linter.unusedSectionVars false
 namespace ArtinSoluble.X.A12.DefiniteUnitaryTraceFormula
 open ArtinGalois.AutomorphicAnalyticInputs
 open AutomorphicRepresentationsGL (FiniteAdeles₄ CP)
@@ -37,7 +36,6 @@ theorem exists_good : ∃ K, Good (UnitaryRationalPoints₂ c N) K := by
   rintro ⟨g, γ, e⟩ m
   exact ⟨γ, ⟨_, ⟨g, m, e.symm⟩, RamanujanSelberg.AdelicModelIsomorphism.e_rat RamanujanSelberg.AdelicModelIsomorphism.isAdelicModelComparison_productModelEquiv γ⟩, e⟩
 
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in
@@ -84,7 +82,6 @@ theorem automorphicForms_eq_sSup_irreducible [ComplementedLattice (Subrepresenta
 end DefiniteUnitaryTraceFormula
 open DefiniteUnitaryTraceFormula ArtinGalois.AutomorphicAnalyticInputs
 
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in

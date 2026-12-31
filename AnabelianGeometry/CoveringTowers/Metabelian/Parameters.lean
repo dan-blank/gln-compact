@@ -2,7 +2,6 @@ import AnabelianGeometry.CoveringTowers.Iwasawa.Cotangent
 import AnabelianGeometry.CoveringTowers.Iwasawa.Transvection
 import AnabelianGeometry.CoveringTowers.Metabelian.Defs
 
-set_option autoImplicit false
 
 noncomputable section
 

@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_IsLocalizedModule_existsUnique_forall_eq_of_span_range_eq_top
 
-set_option autoImplicit false
 
 namespace ModuleGlue
 
@@ -128,10 +126,7 @@ theorem solution
     _ = m j := h5 _
 end S_IsLocalizedModule_existsUnique_forall_eq_of_span_range_eq_top
 end FermatProofs
-end
-section
 
-set_option autoImplicit false
 
 theorem IsLocalizedModule.existsUnique_forall_eq_of_span_range_eq_top
     {R : Type*} [CommRing R] {M : Type*} [AddCommGroup M] [Module R M]
@@ -144,4 +139,3 @@ theorem IsLocalizedModule.existsUnique_forall_eq_of_span_range_eq_top
     (hρ : ∀ i j, (ρ i j).comp (fi i) = fij i j) (hρ' : ∀ i j, (ρ' i j).comp (fi j) = fij i j)
     (m : ∀ i, Mi i) (hm : ∀ i j, ρ i j (m i) = ρ' i j (m j)) :
     ∃! x : M, ∀ i, fi i x = m i := by p2m_exact_reverting @_root_.FermatProofs.S_IsLocalizedModule_existsUnique_forall_eq_of_span_range_eq_top.solution
-end

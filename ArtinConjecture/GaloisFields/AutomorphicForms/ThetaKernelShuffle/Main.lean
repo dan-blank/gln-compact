@@ -5,7 +5,6 @@ set_option maxHeartbeats 800000
 open NumberField Matrix MeasureTheory Complex ArtinSoluble.Z.K
 open scoped Classical ContDiff ComplexOrder
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinGaloisProofs.OmegaSignIdentity
 open ArtinGalois.Z ArtinGaloisProofs.KernelOperatorEquivariance
 

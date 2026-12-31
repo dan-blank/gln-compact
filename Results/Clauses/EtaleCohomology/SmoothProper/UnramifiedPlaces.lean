@@ -1,7 +1,6 @@
 import Results.Clauses.EtaleCohomology.SmoothProper.GoodReductionSteps
 import Results.Clauses.LFunctions.Varieties.Main
 
-set_option autoImplicit false
 
 noncomputable section
 

@@ -1,7 +1,6 @@
 import ZilberPink.SiegelEffective.UniformBounds.FibrePowerStatements
 import ZilberPink.SiegelEffective.UniformBounds.ProductDimension
 
-set_option autoImplicit false
 noncomputable section
 namespace SiegelEffective.U.GenericTupleIndependence
 open SiegelZilberPink

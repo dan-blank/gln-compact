@@ -2,7 +2,6 @@ import AnabelianGeometry.ReciprocityLaw.DeRham.GeometricStatements
 import AnabelianGeometry.ReciprocityLaw.Layers.Classes
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.HomologyCharacter.SecondHomologyWeight.AutomorphismActionOnForm
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.DeRham

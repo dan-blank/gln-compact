@@ -137,7 +137,6 @@ end quot
 end ArtinGaloisProofs.FiniteModelCoefficientChange.OperatorBaseChange
 
 
-set_option autoImplicit false
 open CategoryTheory Matrix NumberField TensorProduct
 open scoped Classical
 noncomputable section

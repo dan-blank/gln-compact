@@ -57,8 +57,6 @@ open AutomorphicRepresentationsGL (Cusp Hecke CycExt incl)
 open AutomorphicTensorProduct (Isob WBC IsWeakAutomorphicInduction isobaricSupport satI SphI und fd cf localComponentClass)
 open BaseChangeAndInduction (cjI)
 
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 
 noncomputable section
@@ -130,7 +128,6 @@ open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing I
 noncomputable section
 namespace DworkFamily.AutomorphicInductionAllRanks
 open PolarisedDeformation DworkFamily DworkFamily.CyclotomicCyclicStep DworkFamily.F.RootOfUnityExponent
-set_option linter.unusedSectionVars false
 variable {l N n u : ℕ} [Fact l.Prime] {K : Fld}
 
 theorem cyclotomic_pow_mul_twist_mul_conj_eq_one {jl : Qb →+* Ql l} (J : Jac l jl) (par : IsDworkParameterAnyRank N n u) (hN : 1 < N) (hlN : ¬ l ∣ N)
@@ -212,8 +209,6 @@ open AutomorphicRepresentationsGL (Cusp)
 noncomputable section
 namespace DworkFamily.AutomorphicInductionAllRanks
 open PolarisedDeformation DworkFamily DworkFamily.ClearedFamilyPolarisation
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 namespace InducedWeightRegularity
 lemma apX (n : ℕ) (hn : 0 < n) :
@@ -294,7 +289,6 @@ theorem seedX_of' (twr : CyclotomicPrimeCyclicTower) (che : ChE) (aix : Automorp
 end DworkFamily.AutomorphicInductionAllRanks
 end
 end
-section
 
 noncomputable section
 namespace DworkFamily.AutomorphicInductionAllRanks
@@ -305,14 +299,10 @@ theorem seedX_of (S : PolarisedDeformation.da.Sp) (hD : BaseChangeAndInduction.D
 
 end DworkFamily.AutomorphicInductionAllRanks
 end
-end
 section
 
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 set_option backward.isDefEq.respectTransparency false
 
 noncomputable section

@@ -436,7 +436,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 open scoped TensorProduct
 noncomputable section
@@ -589,7 +588,6 @@ theorem hasseOrd_loc : HasseOrd := by
 end MiddleDegreeVanishing.SG
 end
 end
-section
 noncomputable section
 open NumberField
 namespace ModularityOverCMFields.HodgeFrameComparison
@@ -605,10 +603,7 @@ theorem hodgeLineBundleExists_of_shimura_exists (sx : ShEx) (ob : ObjectBaseChan
   exact ⟨ω, ⟨ModularityOverCMFields.HodgeFrameComparison.lieFramesOfHodgeBundleFrameData o⟩⟩
 end MiddleDegreeVanishing.SG
 end
-end
 section
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 set_option backward.isDefEq.respectTransparency.types false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian NumberField
 noncomputable section
@@ -749,7 +744,6 @@ theorem isogeny_determinant_glues (ob : ObjectBaseChangeCompatibility) (hD : Hec
 end MiddleDegreeVanishing.SG
 end
 end
-section
 
 namespace MiddleDegreeVanishing.SG
 open _root_.UnitaryShimuraModels _root_.UnitaryShimuraModels.AbS
@@ -795,8 +789,6 @@ theorem main_hasse :
 
 end MiddleDegreeVanishing.SG
 
-end
-section
 
 namespace MiddleDegreeVanishing.SG
 open _root_.UnitaryShimuraModels _root_.UnitaryShimuraModels.AbS
@@ -818,4 +810,3 @@ theorem main_corEx_open (hHS : HomSpread) : CorEx :=
 
 end MiddleDegreeVanishing.SG
 
-end

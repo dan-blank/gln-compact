@@ -1,6 +1,5 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_LinearMap_isOpen_setOf_surjective_baseChange_residueField
 
 universe u v w
@@ -31,7 +30,6 @@ theorem solution
   exact Module.isClosed_support.isOpen_compl
 end S_LinearMap_isOpen_setOf_surjective_baseChange_residueField
 end FermatProofs
-end
 section
 
 universe u v w

@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.Statements.UnramifiedComputations.KirillovNo
 import ArtinConjecture.GaloisFields.LFunctions.UnramifiedFactors.ConjugateCoefficients
 import ArtinConjecture.GaloisFields.PadicHodgeTheory.Slopes.PowersInOpenSubgroup
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField Complex
 open scoped Classical ComplexConjugate
 noncomputable section

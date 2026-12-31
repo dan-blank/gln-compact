@@ -4,7 +4,6 @@ section
 open NumberField Filter Polynomial
 open scoped Classical
 noncomputable section
-set_option linter.style.haveILetI false
 set_option backward.isDefEq.respectTransparency false
 namespace TotallyRealFunctoriality.QuadraticStepLifting
 open AutomorphicRepresentationsGL hiding WBC
@@ -108,7 +107,6 @@ section
 open NumberField Filter Polynomial
 open scoped Classical
 noncomputable section
-set_option linter.style.haveILetI false
 set_option backward.isDefEq.respectTransparency false
 namespace TotallyRealFunctoriality.QuadraticStepLifting
 open AutomorphicRepresentationsGL hiding WBC
@@ -193,7 +191,6 @@ section
 open NumberField Filter Polynomial
 open scoped Classical
 noncomputable section
-set_option linter.style.haveILetI false
 set_option backward.isDefEq.respectTransparency false
 namespace TotallyRealFunctoriality.QuadraticStepLifting
 open AutomorphicRepresentationsGL hiding WBC
@@ -314,7 +311,6 @@ section
 open NumberField Filter Polynomial
 open scoped Classical
 noncomputable section
-set_option linter.style.haveILetI false
 set_option backward.isDefEq.respectTransparency false
 namespace TotallyRealFunctoriality.QuadraticStepLifting
 open AutomorphicRepresentationsGL hiding WBC
@@ -444,7 +440,6 @@ section
 open NumberField Filter Polynomial
 open scoped Classical
 noncomputable section
-set_option linter.style.haveILetI false
 set_option backward.isDefEq.respectTransparency false
 namespace TotallyRealFunctoriality.QuadraticStepLifting
 open AutomorphicRepresentationsGL hiding WBC

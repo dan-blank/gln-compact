@@ -1,7 +1,6 @@
 import Results.Clauses.LFunctions.Growth.Families
 import Results.Clauses.LFunctions.Growth.SelbergOrthogonality
 
-set_option autoImplicit false
 
 open MainClauses.ArithmeticGeometry.Growth in
 theorem MainClauses.ArithmeticGeometry.Growth.selbergClass : MainClauses.ArithmeticGeometry.Growth.SelbergClass :=

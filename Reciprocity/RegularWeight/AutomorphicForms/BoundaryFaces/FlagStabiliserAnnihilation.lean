@@ -17,7 +17,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -58,7 +57,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -116,8 +114,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -179,8 +175,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -224,17 +218,12 @@ end StabiliserKilling
 end WeightedShifting
 end
 end
-section
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 theorem flagStabiliserKilledByPower_holds (hO : PlaceProjectionOrbitDecomposition) : DeepLevelFlagStatements.FlagStabiliserKilledByPower :=
   FlagKillingAssembly.flag_stabiliser_killing_of_orbits hO OffSupportVanishing.offZ GeometricKillingProduct.levelPairAndProjection_holds (StabiliserKilling.cosetStabiliserKilledByPower_of_congruence_le PrincipalCongruenceInclusion.kmKone)
 end WeightedShifting
 end
-end
-section
 namespace WeightedShifting
 theorem flagStabiliserKilledByPower_main : DeepLevelFlagStatements.FlagStabiliserKilledByPower := flagStabiliserKilledByPower_holds placeProjectionOrbitDecomposition_holds
 end WeightedShifting
-end

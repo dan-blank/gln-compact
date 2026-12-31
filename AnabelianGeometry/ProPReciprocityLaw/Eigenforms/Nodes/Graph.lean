@@ -5,7 +5,6 @@ import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Part20.Lemmas.Part
 import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Part20.Part01.Lemmas.Part07
 import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Part20.Part02.Lemmas.Part24
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Eigenforms.Nodes
 open Filter AbsoluteGrothendieck.MarkedGraphOfGroups ProPGrothendieck.MotivicMarkedExtensions.CurveAtEachPlace

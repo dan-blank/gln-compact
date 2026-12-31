@@ -3,7 +3,6 @@ import AutomorphicForms.GeneralLinear.NumberFields.PadicGroups.LocalLanglandsCor
 import Reciprocity.LocalLanglands.GodementJacquet.ParameterStatement
 import Results.Clauses.LFunctions.SerreFactors.ConductorStatement
 
-set_option autoImplicit false
 
 open NumberField Complex MeasureTheory
 

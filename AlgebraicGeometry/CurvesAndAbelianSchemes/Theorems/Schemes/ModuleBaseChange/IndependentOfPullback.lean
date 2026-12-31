@@ -1,10 +1,8 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.BaseChangeHom
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ModulePullback.AdjunctionUnitComposition
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_isIso_baseChangeHom_iff_of_isPullback
 
-set_option autoImplicit false
 
 universe u
 
@@ -121,10 +119,8 @@ theorem _root_.FermatProofs.S_AlgebraicGeometry_Scheme_Modules_isIso_baseChangeH
 end AlgebraicGeometry.Scheme.Modules
 end S_AlgebraicGeometry_Scheme_Modules_isIso_baseChangeHom_iff_of_isPullback
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

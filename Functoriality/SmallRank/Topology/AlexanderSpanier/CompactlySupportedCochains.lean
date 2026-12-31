@@ -4,7 +4,6 @@ import Functoriality.SmallRank.Topology.AlexanderSpanier.Defs
 import Functoriality.SmallRank.Topology.AlexanderSpanier.StarShapedExhaustion
 section
 open Topology Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.CochainClassMaps
 open ArithmeticGroupCohomology.Top
@@ -139,7 +138,6 @@ end
 end
 section
 open Topology Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.GermExactnessChase
 open ArithmeticGroupCohomology.Top
@@ -297,7 +295,6 @@ end
 end
 section
 open Topology Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.GermExactnessChase
 open ArithmeticGroupCohomology.Top
@@ -396,7 +393,6 @@ end
 end
 section
 open Topology Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.GermExactnessChase
 open ArithmeticGroupCohomology.Top
@@ -539,8 +535,6 @@ theorem rawBd_of (hm : MayerVietorisThinPart) : BoundaryAnnihilatorChase := by
 end ArithmeticGroupCohomology.Top
 end
 end
-section
-set_option linter.unusedSectionVars false
 namespace ArithmeticGroupCohomology.Top
 open ArithmeticGroupCohomology.MinimalHeightLines
 
@@ -550,14 +544,9 @@ theorem mvGeo : MayerVietorisThinPart := fun _ _ _ _ _ _ _ X Λ _ ε hε hε1 =>
     fun q e he => mvThree X Λ hε1 q e he⟩
 
 end ArithmeticGroupCohomology.Top
-end
-section
 namespace ArithmeticGroupCohomology.Top
 theorem epsSurj : EpsSurj := ThinPartSurjectivity.epsSurj_of mvGeo
 end ArithmeticGroupCohomology.Top
-end
-section
 namespace ArithmeticGroupCohomology.Top
 theorem rawBd : BoundaryAnnihilatorChase := rawBd_of mvGeo
 end ArithmeticGroupCohomology.Top
-end

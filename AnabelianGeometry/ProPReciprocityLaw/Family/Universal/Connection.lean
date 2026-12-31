@@ -3,7 +3,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Family.Steps
 import AbelianVarieties.PadicPeriodBound.SiegelFamilies.ThetaSeries.RegularConnection
 import AbelianVarieties.PadicPeriodBound.SiegelFamilies.ThetaSeries.ClassicalPropertiesProofs
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Family.Universal

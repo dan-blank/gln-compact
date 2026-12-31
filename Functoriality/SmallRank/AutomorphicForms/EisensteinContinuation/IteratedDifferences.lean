@@ -68,7 +68,6 @@ theorem mean_zero {N : Type} [Group N] [MeasurableSpace N] {ν : Measure N} {E S
       simpa [e f hf] using h1 Y hY
     rw [integral_sub (h0 f hf).1 (integrableOn_const hfin.ne), (h0 f hf).2] at h2
     simpa [Measure.real, hE] using h2
-section calc_
 def st {M : Type} [NormedAddCommGroup M] [NormedSpace ℝ M] (T : M →L[ℝ] M) : M → M := fun m => m + T m
 theorem fderiv_iteratedDifference {M : Type} [NormedAddCommGroup M] [NormedSpace ℝ M] {φ : M → ℂ}
     (h : ContDiff ℝ (⊤ : ℕ∞) φ) (l : List (M →L[ℝ] M)) : Differentiable ℝ (IteratedDifference₅ (l.map st) φ) ∧
@@ -122,7 +121,6 @@ theorem norm_iteratedDifference_le_mul_pow (j : ℕ) : ∀ (M : Type) [NormedAdd
     refine this.trans ?_
     rw [st, add_sub_cancel_left, abs_of_nonneg hR, pow_succ]
     exact (mul_le_mul_of_nonneg_left hT (by positivity)).trans_eq (by ring)
-end calc_
 theorem small_prod {H : Type} [Group H] [TopologicalSpace H] [IsTopologicalGroup H] (j : ℕ) :
     ∀ W ∈ 𝓝 (1 : H), ∃ V ∈ 𝓝 (1 : H), ∃ P : ℕ → Set H, 1 ∈ P 0 ∧ (∀ k, P k ⊆ P (k + 1)) ∧
       (∀ k, ∀ x ∈ P k, ∀ y ∈ V, x * y ∈ P (k + 1)) ∧ ∀ k ≤ j, P k ⊆ W := by

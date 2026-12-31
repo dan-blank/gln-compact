@@ -5,7 +5,6 @@ import Reciprocity.AllWeights.AutomorphicForms.GaloisConjugates.Main
 import Reciprocity.AllWeights.GaloisRepresentations.AutomorphicToGalois.InfinitesimalCharacter
 import Reciprocity.AllWeights.GaloisRepresentations.FrobeniusSemisimplicity.StrongCompatibility
 
-set_option autoImplicit false
 
 open NumberField IsDedekindDomain Polynomial Filter FontaineMazurTheory FontaineMazurTheory.Automorphy FontaineMazurTheory.Automorphy.CMFields
 

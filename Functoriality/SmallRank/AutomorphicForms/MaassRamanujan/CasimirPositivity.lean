@@ -6,11 +6,7 @@ import Functoriality.SmallRank.LFunctions.RankinSelberg.Statements
 import Functoriality.SmallRank.RealGroups.LanglandsClassification.Main
 import Functoriality.SmallRank.AutomorphicForms.TensorProduct.Defs
 section
-set_option linter.unusedVariables false
-set_option linter.deprecated false
-set_option linter.unusedSimpArgs false
 open Matrix Filter Topology MeasureTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicTensorProduct
 open SymplecticTransfer AutomorphicRepresentationsGL AutomorphicRepresentationsGL.CM
@@ -168,8 +164,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Topology Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicTensorProduct
 section
@@ -191,12 +185,8 @@ end AutomorphicTensorProduct
 end
 end
 section
-set_option linter.unusedVariables false
-set_option linter.deprecated false
-set_option linter.unusedSimpArgs false
 open NumberField Matrix Filter Topology MeasureTheory UpperHalfPlane
 open scoped MatrixGroups
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicTensorProduct
 open SymplecticTransfer AutomorphicRepresentationsGL AutomorphicRepresentationsGL.CM MaassForm
@@ -371,8 +361,6 @@ end
 section
 open NumberField IsDedekindDomain UpperHalfPlane Matrix MeasureTheory Topology CongruenceSubgroup Filter
 open scoped MatrixGroups TensorProduct
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicTensorProduct
 open MaassForm SymplecticTransfer AdelicSymplecticBasics SymplecticTransfer.HeckeIntegralRelation AutomorphicRepresentationsGL.CM

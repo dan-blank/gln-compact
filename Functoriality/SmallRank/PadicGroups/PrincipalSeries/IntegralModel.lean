@@ -13,7 +13,6 @@ open AutomorphicComparison (Rp)
 open WeilDeligneTheory (Mat Pt)
 open TensorProductLifting.W (Near chi)
 
-set_option linter.unusedSectionVars false
 namespace DefiniteUnitaryGroup
 
 section loc
@@ -69,7 +68,6 @@ open AutomorphicComparison (Rp)
 open WeilDeligneTheory (Mat Pt)
 open TensorProductLifting.W (Near chi)
 
-set_option linter.unusedSectionVars false
 namespace DefiniteUnitaryGroup
 
 variable {k : Fld} [NumberField k] [IsCMField k]
@@ -108,7 +106,6 @@ open AutomorphicComparison (Rp)
 open WeilDeligneTheory (Mat Pt)
 open TensorProductLifting.W (Near chi)
 
-set_option linter.unusedSectionVars false
 namespace DefiniteUnitaryGroup
 
 variable {k : Fld} [NumberField k] [IsCMField k]

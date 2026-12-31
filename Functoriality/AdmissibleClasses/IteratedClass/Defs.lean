@@ -3,7 +3,6 @@ import Functoriality.SmallRank.Assembly.SolubleTransfers.BaseChangeInduction
 import Functoriality.SmallRank.AutomorphicForms.Ramanujan.Main
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
 noncomputable section
 namespace AdmissibleClasses.Q
 open AutomorphicRepresentationsGL hiding WBC

@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EveryField.LocalAtP.KuriharaDefs
 import ArtinConjecture.AllFields.EveryField.LocalAtP.ParallelSolutions.Basic
 import ArtinConjecture.AllFields.EveryField.MainConjecture.MeasureSystem
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.KuranishiAtP
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.LocalAtP ArtinSoluble ArtinSoluble.CA Gal RankInduction₂ Filter IsLocalRing

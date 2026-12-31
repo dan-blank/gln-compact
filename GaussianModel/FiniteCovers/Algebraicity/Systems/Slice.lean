@@ -3,7 +3,6 @@ import GaussianModel.FiniteCovers.Algebraicity.Averages.Defs
 open scoped FiniteCoverTheory.Flags
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace FiniteCoverTheory.DivisibilityMarkings.Completion
 open Shtuka₂ FiniteCoverTheory.Flags Filter Topology Lens LiftableMetricFamily

@@ -1,7 +1,6 @@
 import Mathlib
 import ZilberPink.Siegel.LieAlgebraStatements
 import ZilberPink.Siegel.WeaklySpecial.ComplexStructure
-set_option autoImplicit false
 
 noncomputable section
 namespace SiegelZilberPink

@@ -1,6 +1,5 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedSurfaceGroups.PointBlocks.EtaOfSolution
 
-section
 
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem.Pt
 open AbsoluteGrothendieck.CompleteCurveLocalTheorem.L0 AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenSplittingMarkedGroup
@@ -75,10 +74,8 @@ theorem exists_sub_eq_neg_beta_ab (hHy : EtaExistsUnique p) (X : Ctx p) (M : Mod
 
 end
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem.Pt
-end
 
 
-section
 
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem.Pt
 open AbsoluteGrothendieck.CompleteCurveLocalTheorem.L0 AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenSplittingMarkedGroup Filter Topology
@@ -157,4 +154,3 @@ theorem exists_norm_chi_mul_sub_add_beta_lt (X : Ctx p) (M : Mod X) (z : Pt M) (
 
 end
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem.Pt
-end

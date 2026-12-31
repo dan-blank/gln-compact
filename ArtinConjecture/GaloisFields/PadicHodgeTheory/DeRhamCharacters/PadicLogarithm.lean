@@ -3,7 +3,6 @@ import Reciprocity.RegularWeight.PadicHodgeTheory.TangentBound.Statements
 
 set_option autoImplicit false
 
-set_option linter.unusedSectionVars false
 
 namespace ArtinGaloisProofs.p82
 noncomputable section

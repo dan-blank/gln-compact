@@ -1,6 +1,5 @@
 import AnabelianGeometry.ProPGrothendieckConjecture.FreeCase.Part04
 
-set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 200000
 
 noncomputable section

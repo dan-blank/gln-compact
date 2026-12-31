@@ -8,7 +8,6 @@ import Functoriality.SmallRank.LFunctions.RankinSelberg.DensityTheorem
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CMBaseChange
 open AutomorphicRepresentationsGL hiding WBC
@@ -90,7 +89,6 @@ end
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CMBaseChange
 open AutomorphicRepresentationsGL hiding WBC
@@ -189,7 +187,6 @@ end
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CMBaseChange
 open AutomorphicRepresentationsGL hiding WBC

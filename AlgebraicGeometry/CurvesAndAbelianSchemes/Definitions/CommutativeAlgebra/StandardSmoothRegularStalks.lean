@@ -1,8 +1,6 @@
 import Mathlib
 
-set_option autoImplicit false
 set_option maxHeartbeats 400000
-set_option synthInstance.maxHeartbeats 400000
 
 universe u
 

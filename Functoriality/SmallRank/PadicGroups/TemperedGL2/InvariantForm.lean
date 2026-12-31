@@ -1,7 +1,6 @@
 import Mathlib
 import Functoriality.SmallRank.Adeles.AdelicGroups.Topology
 open Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace GT.InvariantFormRiesz
 variable {H Y : Type} [Group H] [TopologicalSpace H] [IsTopologicalGroup H] [AddCommGroup Y] [Module ℂ Y]

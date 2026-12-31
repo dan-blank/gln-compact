@@ -2,7 +2,6 @@ import Results.Clauses.GaloisRepresentations.SatoTateConjugacy.Steps
 import Results.Clauses.GaloisRepresentations.SatoTateGroups.ParameterExistence
 import Results.Clauses.AutomorphicForms.LanglandsParameters.ArchimedeanPlaces
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 noncomputable section

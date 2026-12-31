@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.EveryField.TwistDerivativesAtP.ArtinianHensel
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 namespace ArtinAllFieldsProofs.KuranishiAtP
 open Polynomial IsLocalRing ArtinAllFields ArtinAllFields.EF.LocalAtP ArtinSoluble ArtinSoluble.CA

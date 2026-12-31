@@ -179,7 +179,6 @@ end Mod
 end AutomorphicRepComparison
 end
 end
-section
 noncomputable section
 namespace AutomorphicRepComparison
 
@@ -188,5 +187,4 @@ theorem models : Models :=
     fun K _ _ h => h.elim (Mod.adm_real K) (Mod.adm_cm K), fun _ _ _ _ _ ρ hc hS => Mod.adm_ker ρ hc hS⟩
 
 end AutomorphicRepComparison
-end
 end

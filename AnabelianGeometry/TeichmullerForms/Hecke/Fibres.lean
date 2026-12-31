@@ -5,7 +5,6 @@ import AnabelianGeometry.TeichmullerForms.Moduli.CompactLevel
 import AnabelianGeometry.TeichmullerForms.Moduli.Points
 import AnabelianGeometry.TeichmullerForms.Prym.Embeddings
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Hecke

@@ -308,7 +308,6 @@ theorem algebraicTateTheorem_of_substatements (h1 : CxQ) (h2 : HomologyDegreesTw
 end FramedDeformation.GreenbergWiles₄.SelmerMatrixAssembly
 end
 end
-section
 
 namespace FramedDeformation.GreenbergWiles₄.SelmerAlgebraOfParts
 
@@ -319,13 +318,11 @@ theorem algebraicTateTheorem_of_parts (h1 : CxQ) (h2 : HomologyDegreesTwoThree) 
 
 end FramedDeformation.GreenbergWiles₄.SelmerAlgebraOfParts
 
-end
 section
 
 open scoped NumberField Pointwise Classical Topology
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory WeilDeligneTheory.F WeilDeligneTheory.A NumberField PolarisedDeformation.GreenbergWilesCohomology PolarisedDeformation.GreenbergWilesCohomology.SplittingFieldTranslation
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace FramedDeformation.GreenbergWiles₄.KummerOrderModL
 variable {l : ℕ} {E : Dat l} {O : Obj E} {w : ClassFieldsTheory.Pl E.K}

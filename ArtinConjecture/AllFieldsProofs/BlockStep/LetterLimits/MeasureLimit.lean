@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.BlockStep.LetterLimits.OperatorLimit
 noncomputable section
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 open scoped Classical
 namespace ArtinAllFieldsProofs.MeasureFamilyLimit
 open _root_.ArtinAllFields _root_.ArtinAllFields.EF _root_.ArtinAllFields.EF.Sh _root_.ArtinAllFields.Cx IsLocalRing

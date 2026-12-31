@@ -1597,7 +1597,6 @@ end UnitaryShimuraModels
 end
 end
 section
-set_option linter.style.haveILetI false
 set_option backward.isDefEq.respectTransparency.types false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing NumberField Polynomial
 noncomputable section

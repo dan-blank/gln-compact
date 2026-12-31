@@ -121,8 +121,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology Finset
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.C4
 open SymplecticTransfer LocalHarmonicAnalysis AutomorphicRepresentationsGL Polynomial
@@ -282,8 +280,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology Finset
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.C4
 open SymplecticTransfer LocalHarmonicAnalysis AutomorphicRepresentationsGL Polynomial
@@ -383,8 +379,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology Finset
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.C4
 open SymplecticTransfer LocalHarmonicAnalysis AutomorphicRepresentationsGL Polynomial
@@ -548,8 +542,6 @@ end
 section
 open NumberField Filter Topology
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.GammaVerticalStrips
 open AutomorphicRepresentationsGL
@@ -572,8 +564,6 @@ end
 section
 open NumberField Filter Topology Matrix
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.GammaVerticalStrips
 open SymplecticTransfer LocalHarmonicAnalysis LocalHarmonicAnalysis.Sph AutomorphicRepresentationsGL
@@ -632,8 +622,6 @@ end
 section
 open NumberField Filter Topology Matrix
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.GammaVerticalStrips
 open SymplecticTransfer AutomorphicRepresentationsGL
@@ -721,8 +709,6 @@ end
 section
 open NumberField Filter Topology Matrix
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.GammaVerticalStrips
 open SymplecticTransfer AutomorphicRepresentationsGL
@@ -788,8 +774,6 @@ end
 section
 open NumberField Filter Topology
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.GammaVerticalStrips
 open SymplecticTransfer AutomorphicRepresentationsGL
@@ -910,8 +894,6 @@ end
 section
 open NumberField Filter Topology
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.GammaVerticalStrips
 open SymplecticTransfer AutomorphicRepresentationsGL
@@ -988,8 +970,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology Finset
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.GlobalIntegralRelations
 open SymplecticTransfer LocalHarmonicAnalysis AutomorphicRepresentationsGL Polynomial RankinSelbergTheory.C4
@@ -1049,8 +1029,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology Finset
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.GlobalIntegralRelations
 open SymplecticTransfer LocalHarmonicAnalysis AutomorphicRepresentationsGL Polynomial RankinSelbergTheory.C4
@@ -1109,8 +1087,6 @@ end
 section
 open NumberField Filter Topology
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.GammaVerticalStrips
 open AutomorphicRepresentationsGL SymmetricPowerDeduction SymmetricPowerDeduction.Loc
@@ -1180,8 +1156,6 @@ end
 section
 open NumberField Filter Topology
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.GammaVerticalStrips
 open AutomorphicRepresentationsGL SymmetricPowerDeduction SymmetricPowerDeduction.Loc
@@ -1288,7 +1262,6 @@ end
 section
 open NumberField Filter Topology Polynomial
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RankinSelbergTheory.LocalZetaIntegrals₂
 open AutomorphicRepresentationsGL
@@ -1366,8 +1339,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology Finset
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.GlobalIntegralRelations
 open SymplecticTransfer LocalHarmonicAnalysis AutomorphicRepresentationsGL Polynomial RankinSelbergTheory.C4

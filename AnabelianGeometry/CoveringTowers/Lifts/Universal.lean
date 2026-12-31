@@ -2,7 +2,6 @@ import AnabelianGeometry.CoveringTowers.Crowell.Transition
 import AnabelianGeometry.CoveringTowers.Lifts.Stage
 import AnabelianGeometry.CoveringTowers.Surface.AlexanderMap
 
-set_option autoImplicit false
 
 noncomputable section
 

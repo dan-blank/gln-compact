@@ -7,8 +7,6 @@ import ArtinConjecture.AllFields.EisensteinDivisor.Ladder.SelmerDeterminant
 import ArtinConjecture.AllFields.EisensteinDivisor.Ladder.Raising
 import ArtinConjecture.AllFields.EisensteinDivisor.Ladder.Local
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinAllFieldsProofs.DistinguishedPolynomialComparison
 open ArtinSoluble ArtinAllFields

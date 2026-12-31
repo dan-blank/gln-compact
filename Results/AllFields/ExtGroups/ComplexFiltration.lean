@@ -1,6 +1,5 @@
 import Results.AllFields.ExtGroups.Cone
 
-set_option autoImplicit false
 
 noncomputable section
 

@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Rigidity.Mochizuki.KummerCocycle
 import AnabelianGeometry.ReciprocityLaw.DeRham.Basic
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Two.Gauss

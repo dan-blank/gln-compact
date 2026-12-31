@@ -3,7 +3,6 @@ import ArtinConjecture.SolubleLayers.Algebra.CompleteLocalRings.Completeness
 import ArtinConjecture.SolubleLayers.Algebra.CohenMacaulay.FlatRegularElements
 import ArtinConjecture.SolubleLayers.Algebra.CohenMacaulay.Dimension
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 namespace ArtinAllFieldsProofs.RCm3
 open IsLocalRing RingTheory.Sequence
 

@@ -3,7 +3,6 @@ import Results.Clauses.AutomorphicForms.CuspFormCorrespondence.CuspidalBijection
 import Results.Clauses.AutomorphicForms.CuspFormCorrespondence.FiniteVectors
 import Results.Clauses.LFunctions.RankinSelberg.RiemannHypothesis
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Matrix Complex

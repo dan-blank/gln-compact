@@ -6,8 +6,6 @@ import Functoriality.Statements.Statements.AutomorphicRepresentations.ParameterE
 import Functoriality.Statements.AutomorphicForms.ConstantTerm.Admissibility
 import Functoriality.Statements.Assembly.AutomorphicRepresentations.Main
 open NumberField
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AdmissibleClasses.P
 class ClassCuspidalityHypotheses [AdmissibleFieldClass] : Prop where

@@ -7,7 +7,6 @@ noncomputable section
 namespace ArtinGaloisProofs.PeriodTestFunction
 open ArtinGalois.AdelicMeasuresSpectralDensities ArtinGalois.SliceCentralCharacter DworkFamily.St
 
-set_option linter.unusedSectionVars false
 section selfDualEulerProduct_of_whittakerL1Bound
 variable {k : Fld} [NumberField k] [IsCMField k]
 

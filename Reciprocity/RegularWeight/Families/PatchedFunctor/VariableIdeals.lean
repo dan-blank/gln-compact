@@ -196,7 +196,6 @@ end ThreeVariableFiniteQuotient
 end Classicality
 end
 end
-section
 
 namespace Classicality
 
@@ -205,12 +204,10 @@ theorem rings_holds (hR : ThreeVariableHeightRegularity.WeaklyRegularThreeVar) (
 
 end Classicality
 
-end
 section
 
 open ChangeOfWeight Filter CategoryTheory
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace MultiplicationHomFiniteness
@@ -249,7 +246,6 @@ theorem MultiplicationHomFiniteness.main : HeckeConeTransportStatements.UnitMult
 end Classicality
 end
 end
-section
 
 namespace Classicality
 theorem unitMultipleConeFiniteness_holds : HeckeConeTransportStatements.UnitMultipleConeFiniteness := MultiplicationHomFiniteness.main
@@ -257,7 +253,6 @@ theorem indTr_holds : HeckeConeTransportStatements.IndTr := InducedRestrictionTr
 theorem modTr_holds : HeckeConeTransportStatements.ModTr := ModuleRangeTransport.main
 end Classicality
 
-end
 section
 
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing PolarisedDeformation IsLocalRing MvPowerSeries
@@ -300,8 +295,6 @@ section
 open ChangeOfWeight CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace HeckeOperatorOnCochains

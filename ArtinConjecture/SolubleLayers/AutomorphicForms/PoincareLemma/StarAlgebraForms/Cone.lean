@@ -4,7 +4,6 @@ noncomputable section
 namespace ArtinSoluble.X.PoincareLemmaSymmetricSpace
 open Set Function Filter Topology NormedSpace
 open scoped ContDiff
-set_option linter.unusedSectionVars false
 variable {A : Type} [NormedRing A] [NormedAlgebra ℝ A] [FiniteDimensional ℝ A] [CompleteSpace A] [StarRing A] [StarModule ℝ A] {n : ℕ}
 
 def expUnit₂ (Y : A) : Aˣ := (isUnit_exp_of_mem_ball (𝕂 := ℝ) (x := Y) (by simp [expSeries_radius_eq_top])).unit

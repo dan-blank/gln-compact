@@ -295,14 +295,12 @@ theorem local_galois_tame : LocalGlobalTorsion.T.LocalCharactersTame := by
 end DerivedPatching.TameLocalGalois
 end
 end
-section
 
 theorem LocalGlobalTorsion.T.local_galois_field_holds : LocalGlobalTorsion.T.RootOfUnityExtension := DerivedPatching.TameLocalGalois.local_galois_field
 theorem LocalGlobalTorsion.T.local_galois_character_holds : LocalGlobalTorsion.T.TameCharacterExists := DerivedPatching.TameLocalGalois.local_galois_character
 theorem LocalGlobalTorsion.T.local_galois_integral_holds : LocalGlobalTorsion.T.TriangularDiagonalIntegral := DerivedPatching.TameLocalGalois.local_galois_integral
 theorem LocalGlobalTorsion.T.local_galois_tame_holds : LocalGlobalTorsion.T.LocalCharactersTame := DerivedPatching.TameLocalGalois.local_galois_tame
 
-end
 section
 
 open CharactersWithLocalConditions LocalLiftingRing NumberField

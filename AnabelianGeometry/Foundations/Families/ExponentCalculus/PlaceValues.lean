@@ -4,7 +4,6 @@ import AnabelianGeometry.Foundations.LFunctions.PermutationZeta.Statements
 import AnabelianGeometry.Foundations.Families.DefinableFunctions.BasisOrders
 
 noncomputable section
-set_option linter.unusedSectionVars false
 
 namespace PadicSections
 namespace G

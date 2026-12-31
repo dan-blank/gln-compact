@@ -3,7 +3,6 @@ import Functoriality.SmallRank.Adeles.AdelicGroups.HaarMeasures
 import Functoriality.SmallRank.LFunctions.Unfolding.AbstractUnfolding
 open MeasureTheory Filter Topology
 open scoped ENNReal NNReal Pointwise
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EisensteinContinuation.L
 open SymplecticTransfer SymplecticTransfer.AbstractUnfolding

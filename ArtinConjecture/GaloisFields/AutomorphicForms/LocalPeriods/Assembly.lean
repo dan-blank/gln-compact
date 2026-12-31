@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.AutomorphicForms.LocalPeriods.PeriodInvariance
 import ArtinConjecture.GaloisFields.Statements.Periods.ProductMeasureFubini
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField MeasureTheory
 open scoped Classical ComplexConjugate
 noncomputable section

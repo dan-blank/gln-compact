@@ -10,7 +10,6 @@ open NumberField CharactersWithLocalConditions AutomorphyLiftingStatement LocalL
 open AdelicSymplecticBasics (Pl Fv)
 open WeilDeligneTheory (Mat)
 
-set_option linter.unusedSectionVars false
 namespace TameTaylorWilesSystems
 noncomputable section
 namespace UnitaryDatumConstruction₂
@@ -134,7 +133,6 @@ open scoped NumberField TensorProduct Matrix Topology Classical Pointwise
 open NumberField CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsDedekindDomain
 open WeilDeligneTheory (Mat)
 
-set_option linter.unusedSectionVars false
 namespace TameTaylorWilesSystems
 noncomputable section
 namespace UnitaryDatumConstruction₂
@@ -206,7 +204,6 @@ open scoped UnitaryBaseChange
 open WeilDeligneTheory (Mat)
 open DefiniteUnitaryGroup (FiniteAdelicUnitaryGroup₄ prG act Datum)
 
-set_option linter.unusedSectionVars false
 namespace TameTaylorWilesSystems
 noncomputable section
 namespace UnitaryDatumConstruction₂

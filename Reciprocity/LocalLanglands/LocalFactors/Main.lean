@@ -3,7 +3,6 @@ import AutomorphicForms.GeneralLinear.NumberFields.PadicGroups.LocalLanglandsCor
 import AutomorphicForms.GeneralLinear.NumberFields.PadicGroups.LocalLanglandsComparison.Main
 import AutomorphicForms.GeneralLinear.NumberFields.Parts.Footing
 
-set_option autoImplicit false
 
 namespace LocalLanglandsTheory.LocalFactorsConductors
 open GeneralLinearForms.LocalBijection GeneralLinearForms.LocalLanglandsComparisonSteps

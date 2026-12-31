@@ -5,7 +5,6 @@ import ArtinConjecture.AllFieldsProofs.PatchedComplexes.ChartPrincipalSeries.Kos
 import ArtinConjecture.AllFieldsProofs.PatchedComplexes.ChartPrincipalSeries.ProjectionEigenvalues
 import ArtinConjecture.AllFieldsProofs.PatchedComplexes.ChartLocalOperators.TorusOperatorFormula
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical Topology
 namespace ArtinAllFieldsProofs.PrincipalSeriesInjectivity

@@ -7,15 +7,12 @@ import Functoriality.SmallRank.RealGroups.GodementSections.LocalFunctionalEquati
 import Functoriality.SmallRank.LFunctions.ShiftedNonvanishing.Main
 import Functoriality.SmallRank.RealGroups.ArchimedeanZetaIntegrals.Main
 import Functoriality.SmallRank.Assembly.TensorProduct.Main
-section
 namespace LocalLanglandsCorrespondence
 theorem M.bt (I : GlobalFamilyInputs) : CyclicBaseChangeOnSupports := bcT (end1_holds I) I.gl galA M.is M.ol (M.pg I.gl) (M.sg I) (M.tg I) M.mr M.ri M.rf M.rs M.rt
   (M.et I) PolarisedDeformation.flMain
 theorem M.bx (I : GlobalFamilyInputs) : BcX := bcX (end1_holds I) I.gl.glob (M.bt I) M.rt exP (M.up I)
 theorem cyc (C : AutomorphicTensorProduct.Core) (f : BaseChangeAndInduction.InfinitesimalCharacterOfLifts) (g : PolarisedDeformation.GaloisRepresentationAtSplitPlace) : CyclicBaseChangeOnSupports ∧ BcX := ⟨M.bt (inp C f g), M.bx (inp C f g)⟩
 end LocalLanglandsCorrespondence
-end
-section
 namespace LocalLanglandsCorrespondence.LocalLanglandsMain
 open AutomorphicTensorProduct.TensorProductFromCohomology
 variable (h : UnitarySimilitudeShimura.HasCoh)
@@ -30,12 +27,9 @@ theorem op : TotallyRealFunctoriality.Open := ⟨core_of_hasCoh h, galois_repres
 theorem tensor : TensorProductLocalParameters.T2 ∧ TotallyRealFunctoriality.SatakeTensorOverCMFields := TotallyRealFunctoriality.tensor (op h)
 theorem thmC : TotallyRealAndCMFunctoriality.FunctorialityTheorems := TotallyRealFunctoriality.theoremC (op h)
 end LocalLanglandsCorrespondence.LocalLanglandsMain
-end
-section
 namespace LocalLanglandsCorrespondence.Top
 theorem coh : UnitarySimilitudeShimura.HasCoh := AutomorphicTensorProduct.hasCoh AutomorphicTensorProduct.etCoh
 theorem localLanglands_supercuspidal : AutomorphicRepresentationsGL.SupercuspidalCorrespondenceExists := LocalLanglandsCorrespondence.LocalLanglandsMain.supercuspidalCorrespondenceExists_holds₂ coh
 theorem tensor : TensorProductLocalParameters.T2 ∧ TotallyRealFunctoriality.SatakeTensorOverCMFields := LocalLanglandsCorrespondence.LocalLanglandsMain.tensor coh
 theorem theoremC : TotallyRealAndCMFunctoriality.FunctorialityTheorems := LocalLanglandsCorrespondence.LocalLanglandsMain.thmC coh
 end LocalLanglandsCorrespondence.Top
-end

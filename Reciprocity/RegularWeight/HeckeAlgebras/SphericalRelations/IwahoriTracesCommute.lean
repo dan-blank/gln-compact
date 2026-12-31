@@ -1,6 +1,5 @@
 import Reciprocity.RegularWeight.HeckeAlgebras.SphericalRelations.OrbitSumsSubspaceCount
 import ForMathlib.Compatibility.MemLp
-set_option linter.unusedSectionVars false
 open scoped Classical
 noncomputable section
 namespace UnitaryVanishing

@@ -2,7 +2,6 @@ import ArtinConjecture.SolubleLayers.ZetaCocycles.FormHecke
 import Functoriality.SmallRank.AutomorphicForms.CuspidalBasics.FieldIsomorphismTransport
 import Functoriality.SmallRank.ClassFieldTheory.HeckeCharacters.CMCharacters
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 namespace ArtinAllFieldsLemmas.KatzMeasureConjugateExistence

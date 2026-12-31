@@ -21,7 +21,6 @@ structure Level (q : Flow.line × G →ₜ* Z) where
 
 namespace Level
 variable {q : Flow.line × G →ₜ* Z} (l : Level α β i q) (x : β.Extends α i (.fst _ G))
-set_option linter.unusedSectionVars false
 
 abbrev restrict (z : Special L E) : Special l.X.L E := z.comp l.j fun _ m =>
   let ⟨a, m, e⟩ := l.X.out.mem_consts.1 m; z.finite.const_mem (x.mem_consts.2 ⟨a, m, e ▸ (l.base a).symm⟩)

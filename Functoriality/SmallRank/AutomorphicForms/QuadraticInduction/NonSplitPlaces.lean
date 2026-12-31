@@ -8,8 +8,6 @@ import Functoriality.SmallRank.NumberFields.PlacesInExtensions.CyclicExtensionCh
 section
 open NumberField Filter Matrix
 open scoped Classical Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace BaseChangeAndInduction.QuadraticCharacterInduction
@@ -98,7 +96,6 @@ end
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace BaseChangeAndInduction.QuadraticCharacterInduction
@@ -128,7 +125,6 @@ theorem splitDatum_eq_continuous_character (P : AutomorphicTensorProduct.Places)
     ∃ φ : Chr (ptV k v), Continuous φ ∧ dS C χ v w = ch φ := by
   obtain ⟨e, he, h⟩ := exists_SplE_dS_eq_of_splitIn (χ := χ) P hv hw
   exact ⟨_, cont_comp e he.1 (continuous_heckeChar_localChar χ w), h⟩
-section pl
 theorem splitIn_iff_loc_eq_one (P : AutomorphicTensorProduct.Places) (C : CycExt k k' 2 s σ η) (v : AutomorphicTensorProduct.Pl k) : SplitIn C.le v ↔ η.loc v = 1 := (P k k' 2 s σ η C Nat.prime_two v).2.1
 theorem not_splitIn_iff_exists_ov_eq_singleton (P : AutomorphicTensorProduct.Places) (C : CycExt k k' 2 s σ η) (v : AutomorphicTensorProduct.Pl k) : ¬ SplitIn C.le v ↔ ∃ w, ov C.le v = {w} := (P k k' 2 s σ η C Nat.prime_two v).2.2.1
 theorem unramifiedIn_iff_conductor_eq_zero (P : AutomorphicTensorProduct.Places) (C : CycExt k k' 2 s σ η) (v : AutomorphicTensorProduct.Pl k) : UnrIn C.le v ↔ WeilDeligneTheory.cond (ptV k v) (η.loc v) = 0 := (P k k' 2 s σ η C Nat.prime_two v).2.2.2.1
@@ -138,7 +134,6 @@ theorem quadratic_place_above_properties (P : AutomorphicTensorProduct.Places) (
     (∀ z, cN C.le w (nu (ptV k v) z) = nu (ptV k' w) z) ∧
     (SplitIn C.le v → fd C.le w = 1 ∧ ∃ e, IsSplitCompletionIso (incl C.le) v w e) :=
   (P k k' 2 s σ η C Nat.prime_two v).2.2.2.2.2.1 w hw
-end pl
 theorem φN_spec (P : AutomorphicTensorProduct.Places) {v : AutomorphicTensorProduct.Pl k} (hv : ¬ SplitIn C.le v) (hb : ¬ Bad C χ v) :
     Continuous (φN C χ v) ∧ ∀ w ∈ ov C.le v, cN C.le w (φN C χ v) = lch χ w := by
   refine Classical.epsilon_spec (p := fun φ : Chr (ptV k v) => Continuous φ ∧ ∀ w ∈ ov C.le v, cN C.le w φ = lch χ w) ?_
@@ -188,7 +183,6 @@ end
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace BaseChangeAndInduction.QuadraticCharacterInduction
@@ -235,7 +229,6 @@ end
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace BaseChangeAndInduction.QuadraticCharacterInduction
@@ -280,7 +273,6 @@ end
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace BaseChangeAndInduction.QuadraticCharacterInduction
@@ -423,7 +415,6 @@ end
 section
 open NumberField Filter Matrix
 open scoped Classical
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace BaseChangeAndInduction.QuadraticCharacterInduction

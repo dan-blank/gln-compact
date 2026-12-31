@@ -4,8 +4,6 @@ import Functoriality.SmallRank.LFunctions.RankinSelberg.EqualRankStatements
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped ComplexConjugate InnerProductSpace Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.SignTwist₂
 open SymplecticTransfer LocalHarmonicAnalysis LocalHarmonicAnalysis.NumberFieldFlath LocalHarmonicAnalysis.GlobalFlathSymplectic AutomorphicRepresentationsGL RankinSelbergTheory.WhittakerModels LocalHarmonicAnalysis.Lr AutomorphicRepresentationsGL.BadulescuRenardClassification AutomorphicRepresentationsGL.Loc
@@ -79,8 +77,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped ComplexConjugate InnerProductSpace Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.SignTwist₂
 open SymplecticTransfer LocalHarmonicAnalysis LocalHarmonicAnalysis.NumberFieldFlath LocalHarmonicAnalysis.GlobalFlathSymplectic AutomorphicRepresentationsGL RankinSelbergTheory.WhittakerModels LocalHarmonicAnalysis.Lr AutomorphicRepresentationsGL.BadulescuRenardClassification AutomorphicRepresentationsGL.Loc
@@ -157,8 +153,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped ComplexConjugate Classical Matrix.Norms.Operator ContDiff
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.SignTwist₂
 open SymplecticTransfer LocalHarmonicAnalysis LocalHarmonicAnalysis.NumberFieldFlath AutomorphicRepresentationsGL RankinSelbergTheory.A1 RankinSelbergTheory.S1
@@ -263,8 +257,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped ComplexConjugate Classical InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.SignTwist₂
 open SymplecticTransfer LocalHarmonicAnalysis LocalHarmonicAnalysis.NumberFieldFlath AutomorphicRepresentationsGL RankinSelbergTheory.A1 RankinSelbergTheory.S1 RankinSelbergTheory.WhittakerModels
@@ -362,8 +354,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped ComplexConjugate Classical InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.SignTwist₂
 open SymplecticTransfer LocalHarmonicAnalysis LocalHarmonicAnalysis.NumberFieldFlath AutomorphicRepresentationsGL RankinSelbergTheory.A1 RankinSelbergTheory.S1 RankinSelbergTheory.WhittakerModels
@@ -536,7 +526,6 @@ end
 end
 section
 open MeasureTheory Set Filter Topology Matrix
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.SignTwist₂
 open LocalHarmonicAnalysis.Lr AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification
@@ -725,7 +714,6 @@ end
 end
 section
 open MeasureTheory Set Filter Topology Matrix
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.SignTwist₂
 open LocalHarmonicAnalysis.Lr AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification
@@ -784,7 +772,6 @@ theorem hasDerivAt_integral_orthogonal {F F' : ℝ → MaximalCompactGL ℝ 2 �
     ((cF t₀).integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)) (cF' t₀).aestronglyMeasurable
     (.of_forall fun k t ht => hC k t (Ioo_subset_Icc_self ht)) (integrable_const C)
     (.of_forall fun k t ht => hd k t)).2
-section
 theorem cC : Continuous fun p : MaximalCompactGL ℝ 2 × ℝ => cc p.1.1 := cc_cont.comp (continuous_subtype_val.comp continuous_fst)
 theorem cS : Continuous fun p : MaximalCompactGL ℝ 2 × ℝ => ss p.1.1 := continuous_orthogonal_sin.comp (continuous_subtype_val.comp continuous_fst)
 theorem cR : Continuous fun p : MaximalCompactGL ℝ 2 × ℝ => CoshSubSinh (cc p.1.1) p.2 := by
@@ -803,7 +790,6 @@ theorem continuous_orthogonal_param : Continuous fun p : MaximalCompactGL ℝ 2 
   unfold PP; exact cRd.neg.div cR Rne
 theorem cA : Continuous fun p : MaximalCompactGL ℝ 2 × ℝ => AA p.1.1 p.2 := by
   unfold AA; exact (cS.const_mul _).div (cR.pow 2) fun p => pow_ne_zero 2 (Rne p)
-end
 theorem logHeight_zero₂ (k : GL (Fin 2) ℝ) : LL k 0 = 0 := by simp [LL, CoshSubSinh]
 theorem unipotentCoordinate_zero (k : GL (Fin 2) ℝ) : XX k 0 = 0 := by simp [XX]
 theorem logHeightDeriv_zero (k : GL (Fin 2) ℝ) : PP k 0 = 2 * cc k := by simp [PP, CoshSubSinh, SinhCoshCombination]
@@ -887,8 +873,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped ComplexConjugate Classical ContDiff Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.SignTwist₂
 open SymplecticTransfer LocalHarmonicAnalysis LocalHarmonicAnalysis.NumberFieldFlath AutomorphicRepresentationsGL RankinSelbergTheory.A1 RankinSelbergTheory.S1 RankinSelbergTheory.WhittakerModels
@@ -971,8 +955,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped ComplexConjugate Classical ContDiff Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.SignTwist₂
 open SymplecticTransfer LocalHarmonicAnalysis LocalHarmonicAnalysis.NumberFieldFlath AutomorphicRepresentationsGL RankinSelbergTheory.A1 RankinSelbergTheory.S1 RankinSelbergTheory.WhittakerModels
@@ -1105,8 +1087,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped ComplexConjugate Classical ContDiff Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.SignTwist₂
 open SymplecticTransfer LocalHarmonicAnalysis LocalHarmonicAnalysis.NumberFieldFlath AutomorphicRepresentationsGL RankinSelbergTheory.A1 RankinSelbergTheory.S1 RankinSelbergTheory.WhittakerModels
@@ -1192,8 +1172,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped ComplexConjugate Classical ContDiff Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.SignTwist₂
 open SymplecticTransfer LocalHarmonicAnalysis LocalHarmonicAnalysis.NumberFieldFlath AutomorphicRepresentationsGL RankinSelbergTheory.A1 RankinSelbergTheory.S1 RankinSelbergTheory.WhittakerModels
@@ -1256,8 +1234,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped ComplexConjugate Classical ContDiff Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.SignTwist₂
 open SymplecticTransfer LocalHarmonicAnalysis LocalHarmonicAnalysis.NumberFieldFlath AutomorphicRepresentationsGL RankinSelbergTheory.A1 RankinSelbergTheory.S1 RankinSelbergTheory.WhittakerModels
@@ -1332,8 +1308,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped ComplexConjugate Classical ContDiff Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.SignTwist₂
 open SymplecticTransfer LocalHarmonicAnalysis LocalHarmonicAnalysis.NumberFieldFlath AutomorphicRepresentationsGL RankinSelbergTheory.A1 RankinSelbergTheory.S1 RankinSelbergTheory.WhittakerModels

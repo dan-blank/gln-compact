@@ -1,5 +1,4 @@
 import Mathlib
-section
 
 namespace HilbertGaloisRepresentation
 open Polynomial
@@ -172,8 +171,6 @@ theorem eq_zero_of_normalisedTrace_mul_eq_zero [CharZero k] (hn : 0 < n) {S : Se
   simp [this, kill a aI]
 
 end HilbertGaloisRepresentation
-end
-section
 
 namespace HilbertGaloisRepresentation
 open Polynomial
@@ -192,8 +189,6 @@ def SemisimpleMultipleOfTwoDimensional : Prop :=
       ∀ g x i, e ((ρ g).val.mulVec x) i = (r g).val.mulVec (e x i)
 
 end HilbertGaloisRepresentation
-end
-section
 
 namespace HilbertGaloisRepresentation
 open Polynomial
@@ -208,8 +203,6 @@ def RM' : Prop :=
       ∀ g x i, e ((ρ g).val.mulVec x) i = (r g).val.mulVec (e x i)
 
 end HilbertGaloisRepresentation
-end
-section
 
 namespace HilbertGaloisRepresentation
 open Polynomial
@@ -437,8 +430,6 @@ theorem exists_polynomial_curve_unipotent_pow [CharZero k] {N : A} (hN : IsNilpo
     exact Finset.sum_congr rfl fun i _ => by ring
 
 end HilbertGaloisRepresentation
-end
-section
 
 namespace HilbertGaloisRepresentation
 open Polynomial
@@ -627,8 +618,6 @@ theorem exists_corner_eq_smul [CharZero k] [IsAlgClosed k] (hn : 0 < n) {S : Set
     rw [sub_mul, map_sub, this, smul_mul_assoc, map_smul, smul_eq_mul, sub_self]
 
 end HilbertGaloisRepresentation
-end
-section
 
 namespace HilbertGaloisRepresentation
 open Polynomial
@@ -834,4 +823,3 @@ theorem rm' : RM' := by
   linear_combination (1 / 2 : k) * ((r h).val 0 0 + (r h).val 1 1 + a + b) * t1 - (1 / 2 : k) * t2
 
 end HilbertGaloisRepresentation
-end

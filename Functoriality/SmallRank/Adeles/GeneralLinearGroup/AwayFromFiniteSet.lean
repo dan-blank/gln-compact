@@ -5,7 +5,6 @@ open scoped NumberField Topology
 open Matrix Polynomial Filter
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (GLv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.AdelicGroupAwayFromS
 variable {K : Type} [Field K] [NumberField K] {n : ℕ}
@@ -53,7 +52,6 @@ open scoped NumberField Topology
 open Matrix Polynomial Filter
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (GLv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.AdelicGroupAwayFromS
 variable {K : Type} [Field K] [NumberField K] {n : ℕ}
@@ -99,7 +97,6 @@ open scoped NumberField Topology
 open Matrix Polynomial Filter
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (GLv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.AdelicGroupAwayFromS
 variable {K : Type} [Field K] [NumberField K] {n : ℕ}
@@ -170,7 +167,6 @@ open scoped NumberField Topology
 open Matrix Polynomial Filter
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA rationalToAdelicGL₄ scA aI)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula
 theorem ap1 (hs : AdelicGroupProperties) (hp : ConjugationProperFinitePlace) (K : Type) [Field K] [NumberField K] (n : ℕ) (hn : 0 < n) :

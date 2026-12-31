@@ -572,7 +572,6 @@ noncomputable section
 namespace NearbyCycles
 namespace DegreeNonneg
 open IntegralModel₂ MiddleDegreeVanishing ModificationOverBasic ValuationEvaluation DegreeLocusRepresentatives IdentityModificationPullback GraphCorrespondence₂ TraceOperatorComparison
-set_option linter.unusedSectionVars false
 variable {O K : Type} [CommRing O] [Field K] [Algebra O K] [Trait O K]
 
 theorem deg_nonneg {ν : TraitValuation O} {A : IntegralModel₂ O K} {J : Type} (Δ : DegreeFunctions ν A J)
@@ -622,7 +621,6 @@ noncomputable section
 namespace NearbyCycles
 namespace ModificationMapUniqueness
 open IntegralModel₂ MiddleDegreeVanishing ModificationOverBasic
-set_option linter.unusedSectionVars false
 variable {Λ : Type} [CommRing Λ] {O K : Type} [CommRing O] [Field K] [Algebra O K] [Trait O K]
 
 theorem d_same {A : IntegralModel₂ O K} {μ' μ : ModelModification Λ A} (o₁ o₂ : μ'.Over μ) : o₁.d = o₂.d := by
@@ -661,7 +659,6 @@ noncomputable section
 namespace NearbyCycles
 namespace NearbyCyclesPullbackEquality
 open IntegralModel₂ MiddleDegreeVanishing ModificationOverBasic IdentityModificationPullback ModificationMapUniqueness
-set_option linter.unusedSectionVars false
 variable {Λ : Type} [CommRing Λ] {O K : Type} [CommRing O] [Field K] [Algebra O K] [Trait O K]
 
 theorem pre_le {X Y : SmallScheme₂} (s : TruncationPiece X) (g : Y ⟶ X) : (s.pre g).TruncationPieceLeOver g s :=

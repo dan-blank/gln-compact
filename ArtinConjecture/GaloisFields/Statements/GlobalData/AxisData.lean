@@ -4,7 +4,6 @@ import ArtinConjecture.GaloisFields.Statements.GlobalData.CharacterAtPrimes
 import ArtinConjecture.GaloisFields.Statements.GlobalData.EvenSurjective
 import ArtinConjecture.GaloisFields.Statements.GlobalData.Basic
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open scoped Classical Pointwise
 open DworkFamily.St ArtinGalois.Data ArtinGalois.BMid ArtinGalois.Lift ArtinGalois.Newton ArtinGalois.Loc
 noncomputable section

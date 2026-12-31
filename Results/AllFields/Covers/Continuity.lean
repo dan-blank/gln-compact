@@ -2,7 +2,6 @@ import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.Topology.Instances.Matrix
 import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 
-set_option autoImplicit false
 
 open Matrix Complex
 

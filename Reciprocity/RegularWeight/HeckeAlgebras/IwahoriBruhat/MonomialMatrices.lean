@@ -4,10 +4,7 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
 import Mathlib.Algebra.Group.Pi.Lemmas
 import Mathlib.Data.Finset.Image
 import Mathlib.Algebra.Group.Subgroup.Defs
-section
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace MonomialMatrixDichotomy
@@ -143,11 +140,7 @@ theorem monomial_conj_mem_iwahori_dichotomy {i : ℕ} (hi : i + 1 < m) (π : Equ
 end MonomialMatrixDichotomy
 end Classicality
 end
-end
-section
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace MonomialConjugationNormalizer
@@ -262,12 +255,10 @@ theorem tau_nrm' {g : GL (Fin (n + 1)) K} (hg : g ∈ iwahoriSubgroup L (n + 1))
 end MonomialConjugationNormalizer
 end Classicality
 end
-end
 section
 open NumberField Matrix
 open AdelicSymplecticBasics (Pl Fv)
 open IwahoriModel (Rank)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality
 namespace BlockSwapUnitary

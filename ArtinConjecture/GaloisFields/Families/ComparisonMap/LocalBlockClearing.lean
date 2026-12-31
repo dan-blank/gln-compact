@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.Families.ComparisonMap.DiagonalOperators
 import ArtinConjecture.GaloisFields.HeckeAlgebras.OperatorsAtP.DiagonalCommutation
 import ArtinConjecture.GaloisFields.Families.CoefficientLattice.NormalizedDiagonalPreservesLattice
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 800000
 open NumberField IsDedekindDomain
 open scoped Classical

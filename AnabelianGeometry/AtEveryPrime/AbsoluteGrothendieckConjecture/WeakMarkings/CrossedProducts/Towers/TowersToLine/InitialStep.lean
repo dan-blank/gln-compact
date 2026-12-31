@@ -3,7 +3,6 @@ import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.WeakMarking
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.TowersToLine.QuotientLatticePoint
 
 
-section
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.W80
 open AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.WeakMarkings.U.W71
@@ -13,4 +12,3 @@ theorem oneStepClusters_holds₂_atEveryPrime : StepZeroStatementAtEveryPrime p 
 
 end AbsoluteGrothendieck.WeakMarkings.U.W80
 
-end

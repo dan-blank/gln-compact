@@ -3,7 +3,6 @@ import Results.Clauses.LFunctions.RankinSelberg.Main
 import Results.Clauses.LFunctions.Poles.NormCharacters
 import Reciprocity.LocalLanglands.WeilGroups.SatakeParameters
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Complex

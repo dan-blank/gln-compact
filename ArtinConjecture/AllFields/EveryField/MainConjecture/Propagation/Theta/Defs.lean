@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.MainConjecture.ThetaDefs
 import ArtinConjecture.AllFields.EveryField.MainConjecture.Ring.Laurent
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped Classical
 namespace ArtinAllFields.EF.MC.MainConjecturePropagation.ThetaPropagation
 open ArtinSoluble hiding eps

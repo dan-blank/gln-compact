@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_exists_SpecMap_comp_eq_of_isAlgClosed_of_isClosed_singleton
 
-set_option autoImplicit false
 
 universe u
 
@@ -42,10 +40,8 @@ theorem solution
     exact hmem
 end S_AlgebraicGeometry_Scheme_exists_SpecMap_comp_eq_of_isAlgClosed_of_isClosed_singleton
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.GaloisRepresentations.InducedTrace.WeilGroupFixer
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open NumberField
 open scoped Classical
 noncomputable section

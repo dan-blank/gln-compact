@@ -2,7 +2,6 @@ import Results.Clauses.NumberFields.HasseWeilTransport.Assembly
 import Results.Clauses.PadicHodgeTheory.HodgeNumbers.Main
 import Results.Clauses.GaloisRepresentations.SatoTateLaw.Main
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField IsDedekindDomain AlgebraicGeometry Filter ReciprocityAllWeights.EtaleCohomologyOfVarieties

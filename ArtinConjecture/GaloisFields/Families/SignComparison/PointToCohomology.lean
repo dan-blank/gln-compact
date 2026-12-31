@@ -4,7 +4,6 @@ import ArtinConjecture.GaloisFields.Statements.CohomologyComparison.GaloisOperat
 import ArtinConjecture.GaloisFields.Families.CohomologyComparison.BracketOperators
 import ArtinConjecture.GaloisFields.Families.FibreComparison.RankEquality
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 800000
 open CategoryTheory Matrix
 open scoped Classical

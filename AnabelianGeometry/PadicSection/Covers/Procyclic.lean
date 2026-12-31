@@ -1,6 +1,5 @@
 import AnabelianGeometry.PadicSection.Basic.Padic
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.PadicSection.Covers

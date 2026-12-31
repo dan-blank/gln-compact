@@ -2,7 +2,6 @@ import GaussianModel.ArthurParameters.BaseChange.KatoIdentity.Spectrum
 import GaussianModel.ArthurParameters.BaseChange.ConvolutionKernel
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArthurParameters.Change.KatoIdentity
 open NumberField Matrix MeasureTheory Filter Topology Chevalley

@@ -3,7 +3,6 @@ import AnabelianGeometry.ProPGrothendieckConjecture.CuspidalExtensions.Extension
 import AnabelianGeometry.ProPGrothendieckConjecture.CuspidalExtensions.Extensions.FixedField
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.JacobiSumWeights.MetabelianRigidity.CyclotomicCharacter
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.PadicSection.Point.Config

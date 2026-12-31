@@ -1,8 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.NilpotentThickenings.Homeomorphism
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Hom_map_germ_ker_ideal_eq_ker_stalkMap
 
-set_option autoImplicit false
 
 universe u
 
@@ -81,10 +79,8 @@ theorem solution {X Y : Scheme.{u}} (σ : Y ⟶ X) [IsClosedImmersion σ]
   PtGerm.map_germ_ker_ideal_eq_ker_stalkMap σ y U hx
 end S_AlgebraicGeometry_Scheme_Hom_map_germ_ker_ideal_eq_ker_stalkMap
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 
@@ -94,10 +90,8 @@ theorem AlgebraicGeometry.Scheme.Hom.map_germ_ker_ideal_eq_ker_stalkMap {X Y : S
     (y : Y) (U : X.affineOpens) (hx : σ.base y ∈ (U : X.Opens)) :
     Ideal.map (X.presheaf.germ (U : X.Opens) (σ.base y) hx).hom (σ.ker.ideal U) = RingHom.ker (σ.stalkMap y).hom := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_Scheme_Hom_map_germ_ker_ideal_eq_ker_stalkMap.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_stalkMap_surjective_and_ker_stalkMap_eq_map_ker_of_isPullback_of_surjective
 
-set_option autoImplicit false
 
 p2m_open "CategoryTheory CategoryTheory.Limits AlgebraicGeometry FermatProofs.S_AlgebraicGeometry_stalkMap_surjective_and_ker_stalkMap_eq_map_ker_of_isPullback_of_surjective.AlgebraicGeometry"
 
@@ -229,10 +223,8 @@ theorem solution
   rw [show (Scheme.Hom.app g U) = g.app U from rfl, hKJ, Ideal.map_map, hcomp]
 end S_AlgebraicGeometry_stalkMap_surjective_and_ker_stalkMap_eq_map_ker_of_isPullback_of_surjective
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
@@ -247,10 +239,8 @@ theorem AlgebraicGeometry.stalkMap_surjective_and_ker_stalkMap_eq_map_ker_of_isP
         Ideal.map ((X.presheaf.germ ⊤ (g.base y) trivial).hom.comp
           ((f.appTop).hom.comp (Scheme.ΓSpecIso (CommRingCat.of O)).inv.hom)) (RingHom.ker q) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_stalkMap_surjective_and_ker_stalkMap_eq_map_ker_of_isPullback_of_surjective.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_isIso_of_isPullback_of_isIso_of_isNilpotent_ker
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
@@ -536,10 +526,8 @@ theorem solution
     exact (ConcreteCategory.isIso_iff_bijective _).mpr hbij
 end S_AlgebraicGeometry_isIso_of_isPullback_of_isIso_of_isNilpotent_ker
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 

@@ -8,8 +8,6 @@ section
 open CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace LaurentIntertwiner
@@ -68,7 +66,6 @@ open ArithmeticGroupCohomology (GLa GLq)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace InvariantMapsStatements
@@ -148,7 +145,6 @@ end InvariantMapsStatements
 end Classicality
 end
 end
-section
 
 noncomputable section
 namespace Classicality
@@ -160,7 +156,6 @@ theorem rhoEx_holds : Classicality.T.RhoEx := by
 
 end Classicality
 
-end
 end
 section
 
@@ -266,7 +261,6 @@ end UnitExistence
 end Classicality
 end
 end
-section
 
 namespace Classicality
 
@@ -276,7 +270,6 @@ theorem prinEx_holds : Classicality.T.PrincipalSplitPrimeExists := PrincipalElem
 
 end Classicality
 
-end
 section
 
 open NumberField

@@ -3,8 +3,6 @@ import Functoriality.SmallRank.RealGroups.SymmetricSpaces.CayleyTransform
 section
 open Matrix Complex Module
 open scoped ComplexConjugate Kronecker
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.Wt
 open AutomorphicRepresentationsGL hiding ev
@@ -110,8 +108,6 @@ end
 section
 open Matrix Complex Module MeasureTheory
 open scoped ComplexConjugate Kronecker ComplexOrder MatrixOrder
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.Wt
 open AutomorphicRepresentationsGL hiding ev
@@ -256,8 +252,6 @@ end
 section
 open Matrix Complex Module
 open scoped ComplexConjugate Kronecker
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.Wt
 open AutomorphicRepresentationsGL hiding ev

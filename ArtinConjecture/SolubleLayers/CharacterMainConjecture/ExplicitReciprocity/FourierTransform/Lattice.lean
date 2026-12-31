@@ -2,7 +2,6 @@ import ArtinConjecture.SolubleLayers.CharacterMainConjecture.ExplicitReciprocity
 import ArtinConjecture.SolubleLayers.CharacterMainConjecture.ExplicitReciprocity.FourierTransform.FrobeniusNorm
 noncomputable section
 open Filter Topology
-set_option linter.unusedSectionVars false
 namespace ArtinSoluble.C.Rec.Disc.ReciprocityFractions
 open scoped Symb
 variable {p : ℕ} [hp : Fact p.Prime] {ι κ X Y V : Type} [Fintype ι] [Fintype κ] [DecidableEq ι]

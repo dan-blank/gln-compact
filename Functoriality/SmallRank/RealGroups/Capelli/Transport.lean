@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.Statements.CuspForms.Defs
 open NumberField Matrix Complex
 open scoped ContDiff
-set_option linter.unusedVariables false
 noncomputable section
 namespace RamanujanSelberg.CapelliAlongHomomorphism
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk

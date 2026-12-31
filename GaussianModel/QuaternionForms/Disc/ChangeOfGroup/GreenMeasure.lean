@@ -124,7 +124,6 @@ theorem greenPt_eq (Δ Δ' : Disc S) : Δ.greenPt = Δ'.greenPt := funext fun p 
 
 theorem nonempty_comp (Δ : Disc S) (h : IsOpenEmbedding π) : Nonempty (Disc (S.comp π h.injective)) := ⟨Change.sub Δ h⟩
 
-set_option linter.unusedVariables false
 
 theorem green_comp (Δ : Disc S) (h : IsOpenEmbedding π) {S' : Scaling F D'} (k : ∀ σ, S' σ = S (π σ)) (Δ' : Disc S') {x y : Point e}
     (d : x.depth ≠ ∞ ∨ y.depth ≠ ∞) : Δ'.green x y = (π.index : ℝ≥0∞) • (Δ.green x y).comap π := by

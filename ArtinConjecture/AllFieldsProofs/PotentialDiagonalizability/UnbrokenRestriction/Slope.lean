@@ -5,7 +5,6 @@ import Reciprocity.RegularWeight.GaloisRepresentations.RefinementsAtP.FrobeniusF
 import Reciprocity.RegularWeight.PadicHodgeTheory.CrystallineClasses.FrobeniusSemilinear
 import Reciprocity.RegularWeight.PadicHodgeTheory.CrystallineFrobenius.RankOneSlope
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.CrystallineRestrictionSlopes
 open Polynomial ArtinSoluble ArtinSoluble.L

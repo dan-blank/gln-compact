@@ -5,7 +5,6 @@ open scoped ComplexConjugate Classical ENNReal SimpleTraceFormula
 open MeasureTheory Filter Topology NumberField
 open SimpleTraceFormula (LG IsTwoSidedHaarMeasure Op LC AdelicUnipotentRadicals HasTr IsLocallyConstantCompactSupport₂ BiInv cv adj)
 open AutomorphicRepresentationsGL (RP jR)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands
 namespace CompactOperatorEigenspace
@@ -122,8 +121,6 @@ open MeasureTheory Filter Topology NumberField
 open SimpleTraceFormula (LG IsTwoSidedHaarMeasure Op LC AdelicUnipotentRadicals HasTr IsLocallyConstantCompactSupport₂ BiInv cv adj)
 open AutomorphicRepresentationsGL (RP jR rationalToAdelicGL₄)
 open AutomorphicComparison (Rp)
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace QuaternionJacquetLanglands
 namespace CompactOperatorEigenspace
@@ -270,8 +267,6 @@ open MeasureTheory Filter Topology NumberField
 open SimpleTraceFormula (LG IsTwoSidedHaarMeasure Op LC AdelicUnipotentRadicals HasTr IsLocallyConstantCompactSupport₂ BiInv cv adj)
 open AutomorphicRepresentationsGL (RP jR rationalToAdelicGL₄)
 open AutomorphicComparison (Rp)
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace QuaternionJacquetLanglands
 namespace CompactOperatorEigenspace

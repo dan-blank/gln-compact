@@ -9,8 +9,6 @@ section
 open ArithmeticGroupCohomology (Level LocalisationVanishes)
 open LocallySymmetricDeRham (pullLev)
 open AutomorphicCohomology.CharacterTwistCohomology (twist twist_single twist_coeff twist_ideal)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.GroupAlgebraIdealTwist
 variable {𝒢 𝒢' H : Type} [Group 𝒢] [Group 𝒢'] [Group H]
@@ -152,8 +150,6 @@ open ArithmeticGroupCohomology (Level LocalisationVanishes GLa GLq rationalToAde
 open LocallySymmetricDeRham (ParabolicData Cusps latticeImage OpenLev IsIsotypicVector pullLev)
 open AutomorphicCohomology.CharacterTwistCohomology (twist twist_single twist_coeff twist_ideal)
 open AutomorphicCohomology.GroupAlgebraIdealTwist
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.TwistCharacterVanishing
 variable (E : CharactersWithLocalConditions.Fld) [NumberField E] [IsCMField E] (N : ℕ)
@@ -295,8 +291,6 @@ open ArithmeticGroupCohomology (Level LocalisationVanishes GLa GLq rationalToAde
 open LocallySymmetricDeRham (ParabolicData Cusps latticeImage OpenLev IsIsotypicVector pullLev)
 open AutomorphicCohomology.CharacterTwistCohomology (twist twist_single twist_coeff twist_ideal)
 open AutomorphicCohomology.GroupAlgebraIdealTwist AutomorphicCohomology.TwistCharacterVanishing AutomorphicCohomology.HeckeLevelKilling
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.TranslationOperatorMap
 section tr
@@ -410,8 +404,6 @@ open ArithmeticGroupCohomology (Level LocalisationVanishes GLa GLq rationalToAde
 open LocallySymmetricDeRham (ParabolicData Cusps latticeImage OpenLev IsIsotypicVector pullLev)
 open AutomorphicCohomology.CharacterTwistCohomology (twist twist_single twist_coeff twist_ideal)
 open AutomorphicCohomology.GroupAlgebraIdealTwist AutomorphicCohomology.TwistCharacterVanishing AutomorphicCohomology.HeckeLevelKilling AutomorphicCohomology.TranslationOperatorMap
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.LocalComponentTwistIso
 attribute [local instance] TwistedTraceFormula.complexPlaceLinearOrder
@@ -461,8 +453,6 @@ open ArithmeticGroupCohomology (Level LocalisationVanishes GLa GLq rationalToAde
 open LocallySymmetricDeRham (ParabolicData Cusps latticeImage OpenLev IsIsotypicVector pullLev)
 open AutomorphicCohomology.CharacterTwistCohomology (twist twist_single twist_coeff twist_ideal)
 open AutomorphicCohomology.GroupAlgebraIdealTwist AutomorphicCohomology.TwistCharacterVanishing AutomorphicCohomology.HeckeLevelKilling AutomorphicCohomology.TranslationOperatorMap AutomorphicCohomology.LocalComponentTwistIso
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.TwistEigenspaceDegree
 attribute [local instance] TwistedTraceFormula.complexPlaceLinearOrder
@@ -601,8 +591,6 @@ open scoped NumberField Matrix Topology Classical Kronecker Matrix.Norms.Operato
 open NumberField MeasureTheory Filter
 open AdelicSymplecticBasics (Pl Fv)
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.CentralDirectionStep
 def CentralDirectionWedgeContraction : Prop := ForAllGeneralLinearData fun E _ _ n _ _ l u => ∀ Zs Pi y (k : ℕ), u.d.cor Zs Pi → y ≠ 0 → (∀ p, u.i y p ∈ Zs) →

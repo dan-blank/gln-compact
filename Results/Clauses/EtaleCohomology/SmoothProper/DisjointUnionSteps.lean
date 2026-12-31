@@ -1,6 +1,5 @@
 import Reciprocity.AllWeights.EtaleCohomology.WeightMonodromy.Defs
 
-set_option autoImplicit false
 
 open AlgebraicGeometry CategoryTheory Limits ReciprocityAllWeights.EtaleCohomologyOfVarieties
 

@@ -1,10 +1,6 @@
 import ArtinConjecture.GaloisFields.LieTheory.WeylIntegrationSpecialUnitary.TracePowers
 import Mathlib.Algebra.MonoidAlgebra.Basic
 set_option autoImplicit false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedTactic false
-set_option linter.unreachableTactic false
-set_option linter.unnecessarySeqFocus false
 open MvPolynomial
 noncomputable section
 namespace ArtinGaloisProofs.SpecialUnitaryWeylMoments

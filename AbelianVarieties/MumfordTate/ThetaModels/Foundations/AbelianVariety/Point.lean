@@ -6,7 +6,6 @@ import Mathlib.Combinatorics.Quiver.ReflQuiver
 import Mathlib.RingTheory.PicardGroup
 import AbelianVarieties.MumfordTate.ThetaModels.Foundations.Galois.AlgebraicNumbers
 
-section
 
 section
 open Abc.Galois
@@ -56,9 +55,7 @@ theorem geometricallyIntegral_of_isSchemeTheoreticallyDominant {F : Type} [Field
 
 end Abc.AbelianVariety
 
-end
 
-section
 
 section
 open Abc.Galois
@@ -156,7 +153,6 @@ namespace Abc.AbelianVariety
 open CategoryTheory AlgebraicGeometry Limits NumberField IsDedekindDomain
 open scoped Polynomial
 variable {K F : AlgNumberField}
-section Neron
 
 open Classical in
 noncomputable def sectionValue {R : Type} [CommRing R] {Y : Scheme} (P : Spec (.of R) ⟶ Y)
@@ -174,7 +170,6 @@ structure IsExponential {X : Variety F} {σ : F →+* ℂ} {I : Type} [Fintype I
   deriv : HasFDerivAt (fun z i => sectionValue (u z).toSchemeHom U (t i)) (ContinuousLinearMap.id ℂ
     (I → ℂ)) 0
 
-end Neron
 
 end Abc.AbelianVariety
 
@@ -300,7 +295,6 @@ namespace Abc.AbelianVariety
 
 open CategoryTheory AlgebraicGeometry Matrix
 variable {f f' : ℂ → ℂ → ℂ}
-section
 
 theorem eval_specMap_comp {Y : Scheme.{0}} (σ : ℂ →+* ℂ) (x : Spec (.of ℂ) ⟶ Y) (U : Y.Opens)
     (h' : ⊤ ≤ (specMorphism σ ≫ x) ⁻¹ᵁ U) :
@@ -316,8 +310,6 @@ theorem eval_specMap_comp {Y : Scheme.{0}} (σ : ℂ →+* ℂ) (x : Spec (.of �
   exact congrArg (fun g => g.hom (x.appLE _ ⊤ h s))
     (Scheme.ΓSpecIso_naturality (CommRingCat.ofHom σ))
 
-end
 
 end Abc.AbelianVariety
 
-end

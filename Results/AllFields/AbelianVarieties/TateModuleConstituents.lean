@@ -5,7 +5,6 @@ import Results.Clauses.Motives.Projectors.PureFrobeniusSystem
 import Results.Clauses.AbelianVarieties.Assembly.HypothesesFromFaltings
 import Results.Clauses.AbelianVarieties.Assembly.GeometricTheorems
 
-set_option autoImplicit false
 
 open NumberField Matrix
 

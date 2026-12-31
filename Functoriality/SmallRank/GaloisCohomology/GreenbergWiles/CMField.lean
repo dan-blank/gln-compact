@@ -6,7 +6,6 @@ section
 
 open scoped Pointwise Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing PolarisedDeformation Module GreenbergWilesCohomology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace DerivedPatching.GreenbergWilesShapiro
 variable {H K : Subgroup G} {s : G}
@@ -141,7 +140,6 @@ section
 
 open scoped Pointwise Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing PolarisedDeformation Module GreenbergWilesCohomology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace DerivedPatching.GreenbergWilesShapiro
 variable {F₀ F : Fld} {s : G}
@@ -346,7 +344,6 @@ section
 
 open scoped Pointwise Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing PolarisedDeformation Module GreenbergWilesCohomology PolarisedDeformation.GreenbergWilesCohomology.U
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace DerivedPatching.GreenbergWilesShapiro
 
@@ -576,7 +573,6 @@ section
 
 open scoped Pointwise Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing PolarisedDeformation Module GreenbergWilesCohomology PolarisedDeformation.GreenbergWilesCohomology.U
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace DerivedPatching.GreenbergWilesShapiro
 variable {k M : Type} {s : G} [Field k] [AddCommGroup M] [Module k M]

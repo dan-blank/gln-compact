@@ -1054,7 +1054,6 @@ theorem cores : FramedDeformation.LinearPaths.Cores := by
 end FramedDeformation.CorestrictionProof
 end
 end
-section
 
 namespace FramedDeformation.LinearPaths
 
@@ -1064,7 +1063,6 @@ theorem cores_holds : FramedDeformation.LinearPaths.Cores := FramedDeformation.C
 
 end FramedDeformation.LinearPaths
 
-end
 section
 
 open scoped Classical

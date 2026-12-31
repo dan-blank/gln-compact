@@ -6,7 +6,6 @@ open NumberField MeasureTheory Matrix Filter
 open scoped Classical ComplexConjugate ENNReal
 noncomputable section
 namespace ArtinGaloisProofs.SplitLatticeFubini
-set_option linter.unusedSectionVars false
 open ArtinGalois.EllipticWhittakerLocal LocalCorrespondence LocalCorrespondence.LF ArtinGalois.EllipticWhittakerLocal.QS
 
 theorem sFinite_dk {x : LocalCorrespondence.LF} (D : LocalCorrespondence.Ms x) (m : ℕ) : SFinite (D.dk m) := by

@@ -7,7 +7,6 @@ import Reciprocity.RegularWeight.Families.Patching.FiniteSlopeFunctor
 import Reciprocity.RegularWeight.Families.ConeFunctor.ExactSequence
 import Reciprocity.RegularWeight.HeckeAlgebras.TaylorWilesLevel.PatchedHeckeAlgebra
 import Reciprocity.RegularWeight.PadicHodgeTheory.RefinedPoints.Statements
-section
 
 noncomputable section
 namespace Classicality
@@ -70,7 +69,6 @@ theorem locEx {R : Type} [CommRing R] (S : Submonoid R) {X Y : Type} [AddCommMon
 end NakayamaAtPrime
 end Classicality
 end
-end
 section
 
 open ChangeOfWeight Filter NumberField IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing PolarisedDeformation
@@ -81,7 +79,6 @@ open IwahoriModel (Rank)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace T
@@ -111,7 +108,6 @@ end T
 end Classicality
 end
 end
-section
 
 noncomputable section
 namespace Classicality
@@ -173,7 +169,6 @@ theorem coneNz_holds : T.ConeNz := by
   exact (congrArg e0.symm hv').trans (e0.symm_apply_apply x)
 
 end Classicality
-end
 end
 section
 
@@ -364,7 +359,6 @@ open IwahoriModel (Rank)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace PlaceSplittingCast
@@ -459,7 +453,6 @@ open IwahoriModel (Rank)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 theorem ConjugationLimitDoubleCoset.placeDictionary_holds : ConjugationLimitDoubleCoset.PlaceDictionary₂ := by
@@ -521,7 +514,6 @@ section
 open scoped Matrix
 open PadicHodge Matrix
 
-set_option linter.unusedVariables false
 attribute [local instance 2000] PadicHodge.instAlgebraPadicIntAinf PadicHodge.instCommRingBdR PadicHodge.instAlgebraBdRpBdR PadicHodge.instAlgebraPadicIntBdR PadicHodge.instAlgebraAinfPBdRp PadicHodge.instIsLocalizationBdRpDeRhamSubmonoidBdR
 noncomputable section
 namespace Classicality

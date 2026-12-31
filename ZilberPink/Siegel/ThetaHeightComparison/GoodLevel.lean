@@ -4,7 +4,6 @@ import AbcConjecture.NumberFields.ThetaHeights.SiegelRelations.Statements.Main
 import AbcConjecture.NumberFields.ThetaHeights.BiconeDimension.SiegelBound
 import AbcConjecture.NumberFields.ThetaHeights.SiegelReduction.Defs
 
-set_option autoImplicit false
 
 noncomputable section
 namespace SiegelZilberPink.Bridge

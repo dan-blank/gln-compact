@@ -4,8 +4,6 @@ import Functoriality.SmallRank.Assembly.CuspForms.FunctionsAndRepresentations
 section
 open scoped NumberField Classical
 open NumberField Filter
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RegularReciprocity
 namespace PrimeDegreeCyclicDescent
@@ -69,8 +67,6 @@ end
 section
 open NumberField
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RegularReciprocity
 namespace InductionInfinityType

@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Transfer.FinitePlaces.TraceMaps
 import AnabelianGeometry.TeichmullerForms.Transfer.TopForms
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Transfer.Nonarch.Lifting

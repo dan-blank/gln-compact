@@ -7,7 +7,6 @@ import AnabelianGeometry.CoveringTowers.Lefschetz.Main
 import AnabelianGeometry.CoveringTowers.Profinite.Limit
 import AnabelianGeometry.CoveringTowers.Surface.Example
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower
 

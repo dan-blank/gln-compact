@@ -3,7 +3,6 @@ import Functoriality.SmallRank.ClassFieldTheory.CMExtension.ArtinMap
 section
 open scoped NumberField Classical
 open NumberField CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory WeilDeligneTheory.F
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation.LocalQuadraticNorms
 theorem sq_case {k : Type} [Field k] [CharZero k] {a b r : k} (h : r ^ 2 = a) (r0 : r ≠ 0) :
@@ -222,7 +221,6 @@ end
 section
 open scoped NumberField Classical
 open NumberField CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory WeilDeligneTheory.F WithZero
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation.LocalQuadraticNorms
 section ani

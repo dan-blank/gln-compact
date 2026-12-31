@@ -4,7 +4,6 @@ import ArtinConjecture.GaloisFields.AutomorphicForms.SpanOfForm.Spherical
 import ArtinConjecture.SolubleLayers.AutomorphicForms.RankinSelberg.NonemptyTowersLemmas
 import ArtinConjecture.SolubleLayers.ZetaCocycles.PadicHeckeCharacter
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.DeterminantTwistingCharacter.ConjugateSelfDualDeterminant
 open ArtinSoluble NumberField Filter

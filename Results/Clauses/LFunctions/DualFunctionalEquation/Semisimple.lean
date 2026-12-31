@@ -9,7 +9,6 @@ import Results.Clauses.GaloisRepresentations.PureRepresentations.SatakeParameter
 import Results.Clauses.GaloisRepresentations.PureRepresentations.GeometricRepresentations
 import Functoriality.SmallRank.ClassFieldTheory.Reciprocity.Main
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField IsDedekindDomain Matrix Filter

@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.RankInduction.SmoothMaps
 import ArtinConjecture.AllFieldsProofs.EveryField.ClosedFibreWildCharacters.CharacteristicPDerivations
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 namespace ArtinAllFieldsProofs.CharacteristicPDerivations
 open ArtinAllFields ArtinAllFields.EF IsLocalRing ArtinSoluble.CA Ideal.Quotient
 

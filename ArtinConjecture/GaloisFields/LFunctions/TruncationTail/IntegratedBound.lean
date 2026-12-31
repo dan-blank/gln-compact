@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.LFunctions.TruncationTail.Positivity
 import ForMathlib.Compatibility.MemLp
 set_option autoImplicit false
-set_option linter.unusedVariables false
 set_option maxHeartbeats 8000000
 open NumberField Complex Filter Topology MeasureTheory
 open scoped Classical

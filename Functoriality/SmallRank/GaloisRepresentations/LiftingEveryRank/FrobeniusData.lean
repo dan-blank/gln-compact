@@ -11,7 +11,6 @@ open LocalHarmonicAnalysis.LinkedSegments (supp)
 noncomputable section
 namespace AutomorphyLifting.E.HalfExponentFrobenius
 open PolarisedDeformation hiding IsAttachedIntegerExponent hp hf Rg Known Out Res
-set_option linter.unusedSectionVars false
 variable {l n : ℕ} [Fact l.Prime] {K : Fld} [NumberField K]
 
 theorem hp_HP (hn : 0 < n) (π : Cusp K (Fin n)) (P : Ideal Zb) (hP : P.IsMaximal) :
@@ -53,7 +52,6 @@ open AutomorphicRepresentationsGL (Cusp)
 noncomputable section
 namespace AutomorphyLifting.E.HalfExponentFrobenius
 open PolarisedDeformation hiding IsAttachedIntegerExponent hp hf Rg Known Out Res
-set_option linter.unusedSectionVars false
 variable {l : ℕ} [Fact l.Prime] {n : ℕ}
 
 lemma half_ne {q : ℂ} (q0 : q ≠ 0) (z : ℂ) : q ^ z ≠ 0 := by

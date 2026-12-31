@@ -2,8 +2,6 @@ import Mathlib
 section
 open MeasureTheory Set
 open scoped ENNReal Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.C.Cl
 variable {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [MeasurableSpace G]
@@ -187,8 +185,6 @@ end
 section
 open MeasureTheory Set
 open scoped ENNReal Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.C.Cv
 open TwistedTraceFormula.C.Cl

@@ -3,7 +3,6 @@ import Reciprocity.RegularWeight.GaloisRepresentations.LocalGlobal.WeilDeligneTw
 
 open scoped NumberField Classical Topology
 open LocalCorrespondence LocalCorrespondence.LF
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 400000
 set_option autoImplicit false
 noncomputable section

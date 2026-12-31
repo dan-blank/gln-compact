@@ -7,8 +7,6 @@ import Functoriality.SmallRank.RealGroups.GodementSections.FiniteDifferences
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.ArchimedeanIwasawaCoordinates
 open AutomorphicRepresentationsGL
@@ -110,8 +108,6 @@ end
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.ArchimedeanIwasawaCoordinates
 open AutomorphicRepresentationsGL
@@ -194,8 +190,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Matrix.Norms.Operator ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.ArchimedeanIwasawaCoordinates
 open AutomorphicRepresentationsGL RankinSelbergTheory
@@ -291,8 +285,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set Module
 open scoped Matrix.Norms.Operator ENNReal NNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.ArchimedeanIwasawaCoordinates
 open AutomorphicRepresentationsGL RankinSelbergTheory
@@ -379,8 +371,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Matrix.Norms.Operator ENNReal NNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.ArchimedeanIwasawaCoordinates
 open AutomorphicRepresentationsGL RankinSelbergTheory
@@ -574,8 +564,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Matrix.Norms.Operator ENNReal NNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.ArchimedeanIwasawaCoordinates
 open AutomorphicRepresentationsGL RankinSelbergTheory
@@ -682,8 +670,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set Module
 open scoped Matrix.Norms.Operator ENNReal NNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.ArchimedeanIwasawaCoordinates
 open AutomorphicRepresentationsGL RankinSelbergTheory
@@ -841,8 +827,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set Module
 open scoped Matrix.Norms.Operator ENNReal NNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.ArchimedeanIwasawaCoordinates
 open AutomorphicRepresentationsGL RankinSelbergTheory
@@ -940,8 +924,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set Module
 open scoped Matrix.Norms.Operator ENNReal NNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.ArchimedeanIwasawaCoordinates
 open AutomorphicRepresentationsGL RankinSelbergTheory
@@ -1100,8 +1082,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set Module
 open scoped ENNReal NNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.ArchimedeanIwasawaCoordinates
 open AutomorphicRepresentationsGL RankinSelbergTheory

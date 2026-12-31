@@ -3,7 +3,6 @@ import ForMathlib.Compatibility.MemLp
 import ArtinConjecture.GaloisFields.HarmonicAnalysis.ThetaPoisson.TranslateDifference
 import ArtinConjecture.GaloisFields.HarmonicAnalysis.ThetaPoisson.RapidDecay
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open Matrix Complex MeasureTheory
 open scoped Nat
 noncomputable section

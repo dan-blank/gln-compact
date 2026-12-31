@@ -4,7 +4,6 @@ import Functoriality.SmallRank.TraceFormula.UnitaryGeometricSide.CoefficientCont
 section
 open scoped NumberField TensorProduct Topology Pointwise Matrix SimpleTraceFormula
 open NumberField SimpleTraceFormula Classical Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.ConjugationProperness
 section ring
@@ -39,7 +38,6 @@ end
 section
 open scoped NumberField TensorProduct Topology Pointwise Matrix SimpleTraceFormula
 open NumberField SimpleTraceFormula Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.ConjugationProperness
 section div

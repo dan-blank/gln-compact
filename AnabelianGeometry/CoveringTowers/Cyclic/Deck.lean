@@ -1,7 +1,6 @@
 import AnabelianGeometry.CoveringTowers.Cyclic.Defs
 import AnabelianGeometry.CoveringTowers.Cyclic.Intertwiner
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower.Cyclic.Intertwiner
 

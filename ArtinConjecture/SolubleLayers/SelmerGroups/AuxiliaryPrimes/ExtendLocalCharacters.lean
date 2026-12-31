@@ -3,7 +3,6 @@ import ArtinConjecture.SolubleLayers.SelmerGroups.AuxiliaryPrimes.CyclicVanishin
 noncomputable section
 namespace ArtinSoluble.Aux.AuxiliaryPrimeExistence₃
 open DiscreteCohomology Dual Filter Topology
-set_option linter.unusedSectionVars false
 
 theorem mem_of_ker_le {X : Type} [AddCommGroup X] [Finite X] {N : ℕ} [NeZero N]
     (L : AddSubgroup (X →+ ZMod N)) (ψ : X →+ ZMod N) (h : ∀ x, (∀ l ∈ L, l x = 0) → ψ x = 0) : ψ ∈ L := by

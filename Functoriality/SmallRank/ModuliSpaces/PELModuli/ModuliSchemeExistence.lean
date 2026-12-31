@@ -5,7 +5,6 @@ import Functoriality.SmallRank.ModuliSpaces.UnitaryShimuraModels.ModuliBaseChang
 import Functoriality.SmallRank.ModuliSpaces.UnitaryShimuraModels.ModuliScheme
 import Functoriality.SmallRank.ModuliSpaces.PELModuli.Defs02
 import Functoriality.SmallRank.ModuliSpaces.PELModuli.Statements
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 section

@@ -4,10 +4,8 @@ import Mathlib.RingTheory.Finiteness.Defs
 import Mathlib.RingTheory.Finiteness.Basic
 import Mathlib.RingTheory.Ideal.Span
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.QuasiCoherent.BasicOpenLocalization
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_finite_sections_of_locallyTrivial
 
-set_option autoImplicit false
 
 universe u
 
@@ -251,7 +249,6 @@ theorem solution
   AlgebraicGeometry.Scheme.Modules.finite_sections_of_locallyTrivial' M htriv U
 end S_AlgebraicGeometry_Scheme_Modules_finite_sections_of_locallyTrivial
 end FermatProofs
-end
 section
 
 universe u

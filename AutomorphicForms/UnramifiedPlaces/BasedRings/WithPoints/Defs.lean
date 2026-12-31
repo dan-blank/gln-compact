@@ -1,5 +1,4 @@
 import Mathlib
-set_option autoImplicit false
 open Filter Topology MeasureTheory MonoidAlgebra
 open scoped Classical ComplexConjugate
 noncomputable section

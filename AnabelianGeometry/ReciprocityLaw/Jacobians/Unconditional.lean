@@ -2,7 +2,6 @@ import AnabelianGeometry.SectionConjecture.Jacobians.Faltings
 import AnabelianGeometry.SectionConjecture.Jacobians.Main
 import AnabelianGeometry.ReciprocityLaw.Jacobians.Main
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Jacobians
 

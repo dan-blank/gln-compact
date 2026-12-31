@@ -136,7 +136,6 @@ theorem Lift.unit (hq : O.Lift ϱ γ q) (β : (ZMod (p ^ (j + 1)))ˣ) {L} (hL : 
   rw [← form]
   refine O.eq_of_gr h hG ((hq.inU h hG g 0).congr h hG theta).mem (hq.inU h hG 1 0).mem ?_
   rw [hq.gr_at h hG (reduceVecModP_fr_ne g 0), hq.gr_at h hG d, unit, hg, reduceVecModP_smul, O.Z.F_unit hq.prof hβ]
-set_option linter.unusedSectionVars false in
 theorem Lift.smul (hq : O.Lift ϱ γ q) (c : ℝ≥0) : O.Lift (c * ϱ) (c • γ) fun E => c • q E where
   prof := hq.prof.smul c
   isNormalPoint₂ := ⟨hq.isNormalPoint₂.eqv.smul c, fun E hE => (hq.isNormalPoint₂.inN E hE).smul c⟩

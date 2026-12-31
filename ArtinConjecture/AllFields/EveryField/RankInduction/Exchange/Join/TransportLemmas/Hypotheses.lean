@@ -4,7 +4,6 @@ import ArtinConjecture.AllFields.EveryField.RankInduction.Exchange.Join.Ordering
 import ArtinConjecture.AllFields.EveryField.RankInduction.Purity.CriticalTestBaseChange
 import ArtinConjecture.AllFields.EveryField.BaseField
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped Classical
 namespace ArtinAllFields.EF.RankInduction₂.Ex.TransportLemmas
 open CategoryTheory Gal InductionComplexes

@@ -1192,7 +1192,6 @@ theorem p_pow_dvd_principalUnitLog {u : LocalLiftingRing.OE E} (hu : (p : LocalL
 
 end PeriodModule.PadicLogarithmUnits
 end
-section
 
 namespace PeriodModule.ExponentialContinuity
 
@@ -1210,7 +1209,6 @@ theorem ex_nsmul {a : R} (ha : (p : R) ^ 2 ∣ a) (n : ℕ) : ex (n * a) = ex a 
 end
 
 end PeriodModule.ExponentialContinuity
-end
 section
 
 open scoped Classical

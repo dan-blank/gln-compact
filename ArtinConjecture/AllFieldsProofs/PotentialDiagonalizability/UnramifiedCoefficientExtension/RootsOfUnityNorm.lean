@@ -2,7 +2,6 @@ import Functoriality.SmallRank.PadicHodgeTheory.PeriodRings.TiltAndAinf
 import Functoriality.SmallRank.PadicHodgeTheory.PotentialDiagonalisability.BreuilKisinCrystallineLattices
 import ArtinConjecture.SolubleLayers.LinearMethod.ArtinMap
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.UnramifiedCyclotomicExtension
 open Polynomial

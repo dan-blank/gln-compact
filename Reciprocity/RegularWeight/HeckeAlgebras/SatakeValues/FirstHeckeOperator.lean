@@ -10,7 +10,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 open WeightedShifting
@@ -204,7 +203,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 open WeightedShifting
@@ -266,11 +264,9 @@ theorem tauR_holds : NRCRjSt.TauR := by
 end AutomorphicCohomology
 end
 end
-section
 namespace AutomorphicCohomology
 
 theorem satOne_holds : NRCRjSt.SatOne := SatakeValueAtFirstHecke.main
 
 end AutomorphicCohomology
 
-end

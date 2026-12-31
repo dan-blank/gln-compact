@@ -4,7 +4,6 @@ import ArtinConjecture.GaloisFields.Families.CoefficientEnlargement.AxisPoints
 import ArtinConjecture.GaloisFields.Families.HeckeRingBaseChange.CoordinatesAndPlaces
 set_option autoImplicit false
 set_option maxHeartbeats 800000
-set_option linter.style.haveILetI false
 open ArtinSoluble ArtinSoluble.R IsLocalRing Polynomial
 open scoped Classical
 noncomputable section

@@ -6,7 +6,6 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedSurfaceGroups.Free
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedSurfaceGroups.FreeModules.PointsAndTransports.PairingSenOperatorDuality
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedSurfaceGroups.FreeModules.PointsAndTransports.WeightOneFormsSpan
 
-section
 
 namespace AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.W71
 open AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.L0
@@ -15,9 +14,7 @@ variable (p : ℕ) [Fact p.Prime]
 theorem freeModule_existence : MarkedGroupDataExist p := Ex.ex_main p (Gf.isCompatibleRootsOfUnity_eps p) (Gf.nonempty_gaussField p)
 
 end AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.W71
-end
 
-section
 
 namespace AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.W71
 open AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.L0
@@ -27,9 +24,7 @@ theorem freeModule_classesOfPoint : ClassesOfPoint p :=
   Ch.classesOfPoint_of_descent (freeModule_existence p) (discFunctionProperties_holds₃ p) (restrictionToSigmaRingHom_holds p) (freeModuleSplittingOnSigma_holds p) (splittingProperty_holds p) (equivariantMapCommutesWithTheta_holds p) (restrictionEquivariance_holds p) (denseArithmeticFormsExist_holds p) (etaExistsUnique_holds₂ p)
     (etaBoundByIndex_holds p) GaussFieldAbelConverse.restrictionToOpenSubgroup_holds₂ GaussFieldAbelConverse.axFixedFieldsTwistedInvariants_holds₂ GaussFieldAbelConverse.etaFormProperties_holds₂ GaussFieldAbelConverse.descentTheorem_holds₄ GaussFieldAbelConverse.eigenvectorSumsEqKernel_holds₂
 end AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.W71
-end
 
-section
 
 namespace AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.W71
 open AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.L0
@@ -39,4 +34,3 @@ theorem freeModule_dualityThetaCompatibility : DualityThetaCompatibility p := Du
   (ProPSurfaceGroupDuality.coefficientProperties_holds p) (thetaEigenvalueOnJets_holds p) (functionJetsEigenvalue_holds p) (equivariantMapCommutesWithTheta_holds p)
 
 end AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.W71
-end

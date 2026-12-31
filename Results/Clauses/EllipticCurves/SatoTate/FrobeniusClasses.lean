@@ -5,7 +5,6 @@ import Results.Clauses.GaloisRepresentations.SatoTateLaw.UnitaryPart
 import Results.Clauses.GaloisRepresentations.SatoTateLaw.PureRepresentations
 import Reciprocity.FontaineMazur.EllipticCurves.Purity
 
-set_option autoImplicit false
 
 noncomputable section
 

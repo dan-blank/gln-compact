@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AdjoinRoot_finite_free_faithfullyFlat_etale_cyclotomic_of_isUnit
 
-set_option autoImplicit false
 
 open Polynomial
 
@@ -85,10 +83,8 @@ theorem solution
   rw [Module.finrank_eq_card_basis B.basis, Fintype.card_fin, hdim]
 end S_AdjoinRoot_finite_free_faithfullyFlat_etale_cyclotomic_of_isUnit
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open Polynomial
 

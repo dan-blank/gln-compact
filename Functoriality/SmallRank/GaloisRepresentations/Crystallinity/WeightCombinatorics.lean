@@ -16,8 +16,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Crystallinity.TowerInductionStep
 
@@ -247,7 +245,6 @@ end
 section
 open scoped Matrix Classical Kronecker
 open PadicHodge CharactersWithLocalConditions AutomorphyLiftingStatement
-set_option linter.unusedVariables false
 noncomputable section
 namespace Crystallinity.WeightCharacterTwist
 variable {l : ℕ} [Fact l.Prime] {n : ℕ}
@@ -364,7 +361,6 @@ end
 section
 open scoped Matrix Classical
 open Polynomial AutomorphyLiftingStatement CharactersWithLocalConditions UnitaryTraceFormula.HeckePolynomialLimits
-set_option linter.unusedVariables false
 noncomputable section
 namespace Crystallinity
 namespace ResiduallyMultiplicityFree
@@ -466,7 +462,6 @@ end
 section
 open scoped Matrix Classical
 open Polynomial AutomorphyLiftingStatement CharactersWithLocalConditions UnitaryTraceFormula.HeckePolynomialLimits
-set_option linter.unusedVariables false
 noncomputable section
 namespace Crystallinity
 namespace ResiduallyMultiplicityFree
@@ -608,8 +603,6 @@ open AutomorphicRepresentationsGL (IdeleGroup₃ FiniteAdeles₄ CP RP principal
 open CharactersWithLocalConditions
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace Crystallinity
 open UnramifiedReciprocity CMHeckeCharacter ResiduallyMultiplicityFree

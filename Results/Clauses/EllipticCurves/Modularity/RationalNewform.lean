@@ -4,7 +4,6 @@ import Functoriality.SmallRank.EllipticCurves.TotallyRealModularity.GoodModelTra
 import Functoriality.SmallRank.EllipticCurves.TotallyRealModularity.GoodModels
 import Functoriality.SmallRank.AutomorphicForms.TowerBaseChange.NonunitaryBaseChange
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Complex Polynomial

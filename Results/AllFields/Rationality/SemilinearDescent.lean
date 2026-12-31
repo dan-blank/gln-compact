@@ -1,7 +1,6 @@
 import Reciprocity.LocalLanglands.Conjugates.FixedLine
 import Reciprocity.AllWeights.AutomorphicForms.GaloisConjugates.ComplexAutomorphisms
 
-set_option autoImplicit false
 
 namespace SectionsAndComplements.Close.RationalityOfParameters
 open AutomorphicComparison (Rp)

@@ -1,11 +1,9 @@
 import ArtinConjecture.AllFieldsProofs.EveryField.BlockStrata.Fibres.Defs
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 namespace ArtinAllFieldsProofs.StrataBlockAnnihilation
 open Function Set ArtinAllFields.Ch ArtinAllFields.Cx ArtinAllFields.Cx.FlagStrata ArtinAllFields.Cx.Ind ArtinAllFields.Ch.Sys
-set_option linter.unusedSectionVars false
 
 section fibres
 variable {p : ℕ} [Fact p.Prime] {R G P Q Γ I : Type} [CommRing R] [Algebra ℤ_[p] R] [Group G] [TopologicalSpace G]

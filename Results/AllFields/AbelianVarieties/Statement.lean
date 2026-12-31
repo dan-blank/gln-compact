@@ -2,7 +2,6 @@ import Results.Clauses.AbelianVarieties.AbstractNumberField.Statement
 import Motives.AbelianVarieties.ClassicalResults.GaloisRepresentations.WeightOneSystems.Statement
 import Motives.AbelianVarieties.ClassicalResults.AbelianVarieties.NeronOggShafarevich.Statement
 
-set_option autoImplicit false
 
 open NumberField Filter AlgebraicGeometry CategoryTheory Matrix ReciprocityAllWeights.EtaleCohomologyOfVarieties
 open scoped Classical

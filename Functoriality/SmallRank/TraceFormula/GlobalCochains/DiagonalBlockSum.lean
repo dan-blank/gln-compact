@@ -3,9 +3,6 @@ import Functoriality.SmallRank.TraceFormula.SpectralSeparation.TraceCalculus
 import Functoriality.SmallRank.TraceFormula.JacquetLanglandsGeometric.Statement
 import Functoriality.SmallRank.TraceFormula.GlobalCochains.TraceIdentity
 import Functoriality.SmallRank.TraceFormula.GlobalCochains.BoundedOperators
-section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace S
@@ -120,11 +117,8 @@ end PlacewiseOperatorProducts
 end S
 end TwistedTraceFormula
 end
-end
 section
 open MeasureTheory
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace S
@@ -222,8 +216,6 @@ end
 end
 section
 open scoped InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace S
@@ -308,8 +300,6 @@ open scoped InnerProductSpace NumberField Matrix Topology Classical Matrix.Norms
 open NumberField MeasureTheory Filter LocalHarmonicAnalysis
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (GLv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 open UnitaryBaseChange UnitaryTraceFormula LocalHarmonicAnalysis SymplecticTransfer EisensteinContinuation.N S
@@ -367,8 +357,6 @@ end
 end
 section
 open MeasureTheory Filter LocalHarmonicAnalysis
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace S
@@ -427,8 +415,6 @@ end
 end
 section
 open MeasureTheory Filter LocalHarmonicAnalysis
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace S
@@ -510,8 +496,6 @@ open scoped InnerProductSpace NumberField Matrix Topology Classical Matrix.Norms
 open NumberField MeasureTheory Filter LocalHarmonicAnalysis
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (GLv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 open UnitaryBaseChange UnitaryTraceFormula LocalHarmonicAnalysis SymplecticTransfer EisensteinContinuation.N S

@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_isIntegral_of_isLocallyNoetherian_of_connectedSpace_of_forall_isDomain_stalk
 
-set_option autoImplicit false
 
 universe u
 
@@ -153,7 +151,6 @@ theorem exists_isClopen_isPreirreducible_mem_of_forall_isDomain_localizationAtPr
 
 end Ring
 
-section SchemeTransport
 
 theorem isDomain_localizationAtPrime_of_isLocalization {R : Type u} [CommRing R]
     (p : Ideal R) [p.IsPrime] (S : Type u) [CommRing S] [Algebra R S]
@@ -204,7 +201,6 @@ theorem isPreirreducible_connectedComponent_of_forall_isDomain_stalk
   isPreirreducible_connectedComponent_of_forall_isPreirreducible_nhd
     (exists_isOpen_mem_isPreirreducible_of_forall_isDomain_stalk T hstalk) x
 
-end SchemeTransport
 
 end IntegralOfDomainStalks
 
@@ -222,10 +218,8 @@ theorem solution
 
 end S_AlgebraicGeometry_isIntegral_of_isLocallyNoetherian_of_connectedSpace_of_forall_isDomain_stalk
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

@@ -2,7 +2,6 @@ import Results.Clauses.AutomorphicForms.CuspFormCorrespondence.AdicRepresentatio
 import Results.Clauses.GaloisRepresentations.PureRepresentations.Defs
 import Reciprocity.AllWeights.EtaleCohomology.WeightMonodromy.CohomologyStatements
 
-set_option autoImplicit false
 
 open Matrix AlgebraicGeometry CategoryTheory
 

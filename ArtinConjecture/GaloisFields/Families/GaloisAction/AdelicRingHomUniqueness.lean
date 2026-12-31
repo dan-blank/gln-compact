@@ -1,6 +1,5 @@
 import Mathlib
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open IsDedekindDomain IsDedekindDomain.HeightOneSpectrum Filter Topology
 open scoped Classical RestrictedProduct
 noncomputable section

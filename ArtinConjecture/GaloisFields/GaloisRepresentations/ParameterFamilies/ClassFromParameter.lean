@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.Statements.LocalConstants.Propositions
 import Functoriality.Statements.ArchimedeanWeilGroups.ClassDeterminesRepresentation
 import Functoriality.Statements.ArchimedeanWeilGroups.Traces
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField
 open scoped Classical Quaternion
 noncomputable section

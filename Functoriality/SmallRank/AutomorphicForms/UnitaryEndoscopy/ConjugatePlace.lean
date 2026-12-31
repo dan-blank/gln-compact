@@ -16,8 +16,6 @@ open AutomorphicComparison (Rp GLv)
 open LocalHarmonicAnalysis.LinkedSegments (Cl cl supp Cu dm)
 open LocalHarmonicAnalysis.ClassTwistDual (mirrorClass mirrorClass_cl mirrorClass_mirrorClass)
 open WeilDeligneTheory (ptV)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.ConjugatePlaceRepresentation
 variable {E : CharactersWithLocalConditions.Fld} [NumberField E] [IsCMField E] {N : ℕ} {u w : Pl E}
@@ -124,8 +122,6 @@ section
 open NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula
 open ConjugatePlaceRepresentation

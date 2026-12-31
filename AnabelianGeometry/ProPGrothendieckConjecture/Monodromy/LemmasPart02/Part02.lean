@@ -9,7 +9,6 @@ open ProPGrothendieck.SurfaceGroupOuterActions.C (IsZeroExtendedHom)
 open ProPGrothendieck.MonodromyTensorLemmas.K (IsSlotTensor ac PreservesLinesSemilinearly od lf wg)
 open AbsoluteGrothendieck.IwasawaAlgebraModules (th)
 open scoped MvPowerSeries.WithPiTopology Classical Matrix
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [hp : Fact p.Prime] {h : ℕ} {ev : Pt p h} {D : CharacterVariety.DerivationFamily p h}
 variable {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {W : GermWeightData p G} {g : G →* (Fin h → ℤ_[p]) ≃ₗ[ℤ_[p]] Fin h → ℤ_[p]} {σ : G →* RingAut (padicIntMvPowerSeries p h)} {Y : Type} [Fintype Y] {A : G → Matrix Y Y (padicIntMvPowerSeries p h)} {δ : Y → padicIntMvPowerSeries p h}
 theorem isLineMultiplier_of_eq_smul (o : δ ≠ 0) (l : A 1 *ᵥ δ = δ ∧ ∀ e e', A (e * e') *ᵥ (σ (e * e') ∘ δ) = A e *ᵥ (σ e ∘ (A e' *ᵥ (σ e' ∘ δ)))) {c : G → _} (q : ∀ e, A e *ᵥ (σ e ∘ δ) = c e • δ) : IsLineMultiplier σ A δ c :=

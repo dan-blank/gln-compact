@@ -1,7 +1,6 @@
 import Results.AllFields.Descent.Statement
 import Results.Clauses.GaloisRepresentations.ArtinFormalism.Statement
 
-set_option autoImplicit false
 
 open NumberField Matrix
 

@@ -1,6 +1,5 @@
 import Results.AllFields.MaassForms.SlashAction
 
-set_option autoImplicit false
 
 open NumberField Filter Complex Function MeasureTheory
 open NumberField.mixedEmbedding (normAtPlace latticeBasis mixedSpaceOfRealSpace)

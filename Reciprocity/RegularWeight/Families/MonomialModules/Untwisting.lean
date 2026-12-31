@@ -13,7 +13,6 @@ open AutomorphyLiftingStatement (Ql)
 open LocalLiftingRing (Cf OE)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace IndexChangeNonvanishing
@@ -110,7 +109,6 @@ open AutomorphyLiftingStatement (Ql)
 open LocalLiftingRing (Cf OE)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace ReindexUntwist
@@ -209,10 +207,8 @@ end Classicality
 
 end
 end
-section
 
 namespace Classicality
 theorem reTw_holds : PointExistenceSteps.ReTw := ReindexUntwist.reTw
 end Classicality
 
-end

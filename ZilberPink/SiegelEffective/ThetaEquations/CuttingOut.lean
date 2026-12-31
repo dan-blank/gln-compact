@@ -3,7 +3,6 @@ import ZilberPink.SiegelEffective.TraceDivisibility.IntegralNullstellensatz
 import ZilberPink.SiegelEffective.EffectiveStatements.Height.Part04
 import ZilberPink.SiegelEffective.EffectiveStatements.Height.Relations
 
-set_option autoImplicit false
 noncomputable section
 namespace SiegelEffective.Q
 open MvPolynomial SiegelZilberPink SiegelZilberPink.ScaleAuxiliaryFunction Finset

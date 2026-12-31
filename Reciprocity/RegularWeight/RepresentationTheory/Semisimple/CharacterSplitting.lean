@@ -5,7 +5,6 @@ import Functoriality.SmallRank.Adeles.AdelicGroups.IwasawaDecomposition
 import Reciprocity.RegularWeight.AutomorphicForms.IwahoriLevel.ShuffledRefinement
 import Functoriality.SmallRank.Assembly.AutomorphicComparison.LocalStatement
 import Functoriality.SmallRank.AutomorphicForms.Definitions.FinitePlaces
-section
 noncomputable section
 open scoped Classical Matrix
 namespace WeightedShifting
@@ -165,7 +164,6 @@ theorem split : CharacterDivision.Split := by
 
 end SemisimpleCharacterSplit
 end WeightedShifting
-end
 end
 section
 open Matrix

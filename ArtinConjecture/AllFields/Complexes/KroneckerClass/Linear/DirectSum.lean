@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFields.Complexes.KroneckerClass.Linear.ProductOfLattices
 import ArtinConjecture.AllFields.Complexes.KroneckerClass.Affine.DirectSum
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinAllFields.Kron.Lin
 open ArtinSoluble.Z.K (Af Pl idem cob)

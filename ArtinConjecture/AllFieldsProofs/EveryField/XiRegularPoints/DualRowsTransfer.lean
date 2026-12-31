@@ -3,8 +3,6 @@ import ArtinConjecture.AllFields.EveryField.MainConjecture.PositionDefs
 import ArtinConjecture.AllFields.EveryField.MainConjecture.Position
 import ArtinConjecture.AllFields.Monodromy.PointsAndMoments
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical Matrix
 namespace ArtinAllFieldsProofs.RetractionRegularForms

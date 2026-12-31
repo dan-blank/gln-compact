@@ -2,7 +2,6 @@ import AnabelianGeometry.TeichmullerForms.Rigidity.Markings
 import AnabelianGeometry.TeichmullerForms.Rigidity.Hilbert90
 import AnabelianGeometry.TeichmullerForms.Rigidity.Mochizuki.HodgeTate
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Cuts.Dyadic

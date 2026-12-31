@@ -3,7 +3,6 @@ import Functoriality.SmallRank.Statements.SimpleTraceFormula.QuotientIntegrals
 section
 open Matrix Polynomial NumberField MeasureTheory SimpleTraceFormula
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryGeometricSide
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {𝔅 : Type} [Ring 𝔅] [Algebra E 𝔅] [StarRing 𝔅]
@@ -108,10 +107,8 @@ theorem geoH (hN : 0 < N) (hlef : EulerPoincareLefschetz) (hs : SoftAt A) (hP : 
 end UnitaryBaseChange.UnitaryGeometricSide
 end
 end
-section
 namespace UnitaryBaseChange
 theorem geo : Geo := by
   intro hlef hs E _ _ _ 𝔅 _ _ _ _ _ N A hN hP hF _ _ _ _ A' ι κ δ _ _ _ _ _ _ _ _ _
   exact ⟨UnitaryGeometricSide.geoH hN hlef (hs E 𝔅 N A hN) hP hF, UnitaryGeometricSide.geoU A hN hlef (hs E 𝔅 N A hN) hP hF A' ι κ δ⟩
 end UnitaryBaseChange
-end

@@ -14,8 +14,6 @@ open AutomorphicCohomology.CharacterTwistCohomology (twist twist_single twist_co
 open AutomorphicCohomology.GroupAlgebraIdealTwist (twist_map)
 open ArtinGalois.ArchimedeanStandardDatum (GeneralLinearDatum₂ GiN SymmetricSpaceGL₂ ιN δN A0 LatticeDatumChoices₃ loI)
 open scoped ArtinGalois.ArchimedeanStandardDatum
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArtinGaloisProofs.t5_a2i
 attribute [local instance] loI

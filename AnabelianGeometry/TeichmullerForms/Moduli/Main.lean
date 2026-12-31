@@ -1,6 +1,5 @@
 import AnabelianGeometry.TeichmullerForms.Moduli.TowerComponents
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Forms.Moduli
 open Transfer

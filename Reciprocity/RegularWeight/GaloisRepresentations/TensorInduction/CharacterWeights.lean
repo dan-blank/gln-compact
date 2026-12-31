@@ -864,7 +864,6 @@ end SelfConjugateMonodromy
 end SemistableCompatibility
 end
 end
-section
 
 namespace SemistableCompatibility
 
@@ -884,7 +883,6 @@ theorem wExtDr (hT : SelfConjugateMonodromy.SelfConjugateMonodromyTypeSymm) : T.
 
 end SemistableCompatibility
 
-end
 section
 
 open scoped Matrix Pointwise Classical

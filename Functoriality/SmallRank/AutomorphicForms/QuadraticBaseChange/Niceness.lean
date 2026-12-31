@@ -4,7 +4,6 @@ import Functoriality.SmallRank.NumberFields.PlacesInExtensions.SplitIsomorphisms
 import Functoriality.SmallRank.LFunctions.EulerProductComparison.FunctionalEquation
 open NumberField Filter Complex Polynomial
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace BaseChangeAndInduction.QuadraticBaseChangeDatum
 open AutomorphicRepresentationsGL hiding WBC

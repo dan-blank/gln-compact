@@ -3,7 +3,6 @@ import ArtinConjecture.GaloisFields.PadicGroups.WhittakerAverage.ClosureUnderInt
 import ArtinConjecture.GaloisFields.PadicGroups.SupercuspidalTestFunctions.DeltaVectors
 import Functoriality.SmallRank.Adeles.AdelicGroups.Topology
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 800000
 open MeasureTheory Topology Filter
 open scoped Classical

@@ -1,6 +1,5 @@
 import Results.Clauses.LFunctions.GrandRiemannHypothesis.Steps
 
-set_option autoImplicit false
 
 open Complex
 

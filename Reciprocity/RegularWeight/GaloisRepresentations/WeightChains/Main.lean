@@ -4,7 +4,6 @@ import Reciprocity.RegularWeight.GaloisRepresentations.PolarisedLifting.GaloisSi
 import Reciprocity.RegularWeight.GaloisRepresentations.DeformationPaths.TangentBound
 import Functoriality.SmallRank.Assembly.TensorProduct.FromCohomology
 import Reciprocity.RegularWeight.GaloisRepresentations.WeightChains.LocalChain
-section
 
 namespace FramedDeformation.LiftChainLocalSteps
 theorem galoisSetting_of_localDataOverEll (hLW : T.LocalDataOverEll) : ChangeOfWeight.GaloisSetting.ChangeOfWeightGaloisSetting :=
@@ -13,9 +12,6 @@ theorem galoisSetting_of_localDataOverEll (hLW : T.LocalDataOverEll) : ChangeOfW
     CoeffFieldArithmetic.degreeChoice_holds (chainY_of tanBd_holds linPath_holds) (linkOverEll_of_tangentBound tanBd_holds) tanBd_holds pointNearStepPoints_holds locEx_holds
     goodDgp
 end FramedDeformation.LiftChainLocalSteps
-end
-section
 
 theorem FramedDeformation.galoisSetting_of_stepCongruent (hRdy : ∀ (l : ℕ) [Fact l.Prime], @PeriodModule.StepCongruentOnDeepGroups l _) : ChangeOfWeight.GaloisSetting.ChangeOfWeightGaloisSetting :=
   FramedDeformation.LiftChainLocalSteps.galoisSetting_of_localDataOverEll (FramedDeformation.LiftChainLocalSteps.localDataOverEll_holds hRdy)
-end

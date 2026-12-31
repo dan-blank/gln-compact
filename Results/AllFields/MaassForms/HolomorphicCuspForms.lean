@@ -1,6 +1,5 @@
 import Results.AllFields.MaassForms.SlashAction
 
-set_option autoImplicit false
 
 open Filter Complex CongruenceSubgroup Function
 open UpperHalfPlane hiding I

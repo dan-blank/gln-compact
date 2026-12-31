@@ -1,7 +1,6 @@
 import Results.AllFields.LHomomorphisms.ExamplesStatement
 import Results.Clauses.LFunctions.Growth.Statement
 
-set_option autoImplicit false
 
 open NumberField Filter Matrix Complex Kronecker
 open scoped Classical Pointwise

@@ -1,6 +1,5 @@
 import Results.AllFields.WeilDeligneOperations.Statement
 
-set_option autoImplicit false
 
 open NumberField Matrix
 

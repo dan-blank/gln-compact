@@ -3,7 +3,6 @@ import ForMathlib.Compatibility.Statements
 import Functoriality.SmallRank.HomologicalAlgebra.ArithmeticGroupCohomology.Defs
 section
 open scoped TensorProduct
-set_option linter.style.haveILetI false
 noncomputable section
 namespace ModularityOverCMFields.ValuationRingReducedAlgebra
 
@@ -164,7 +163,6 @@ end
 end
 section
 open Finset
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields.CohomologyVanishingAdicLift
 variable {R : Type} [CommRing R]
@@ -309,7 +307,6 @@ end
 end
 section
 open CategoryTheory groupCohomology
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace ModularityOverCMFields.CohomologyVanishingAdicLift
@@ -398,11 +395,8 @@ theorem lift_core [IsNoetherianRing O] (ϖ : O) (M M' : Rep T Γ) (i : M ⟶ M) 
 end ModularityOverCMFields.CohomologyVanishingAdicLift
 end
 end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 theorem ArithmeticGroupCohomology.diesLift : ArithmeticGroupCohomology.DiesAdicLift := by
   intro O T Γ _ _ _ _ _ ϖ M M' i p h hO hM hi hse j
   exact ModularityOverCMFields.CohomologyVanishingAdicLift.lift_core ϖ M M' i p h hO hM hi hse j
-end
 end

@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFields.GaloisPoints.TriangularAlgebra
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 namespace ArtinAllFieldsProofs.YGroup2
 open ArtinAllFields.Gal
 open Polynomial in

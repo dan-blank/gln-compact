@@ -1,7 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModularCurve.ModularFunctionField
 import Mathlib.RingTheory.Algebraic.Basic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_ModularCurve_transcendental_jqModC
 
 noncomputable section
@@ -72,7 +71,6 @@ theorem solution (K : Type*) [CommRing K] :
   CharLRows.transcendental_jExpansionOverField K
 end S_ModularCurve_transcendental_jqModC
 end FermatProofs
-end
 section
 
 open ModularCurve

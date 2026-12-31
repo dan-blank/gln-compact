@@ -9,8 +9,6 @@ open scoped NumberField Classical Pointwise
 open NumberField
 open CharactersWithLocalConditions
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori.BiquadraticCMExtension
 
@@ -217,7 +215,6 @@ theorem solubleChainToSplitField_holds : EichlerShimuraIwahori.SolubleBaseChange
 end EichlerShimuraIwahori.BiquadraticCMExtension
 end
 end
-section
 namespace EichlerShimuraIwahori
 theorem supercuspidalBaseChangeExists_of_span_iwaC : EichlerShimuraIwahori.SolubleBaseChangeStatements.SolubleChainInRangeExists → EichlerShimuraIwahori.SolubleBaseChangeStatements.SolubleBaseChangeApproximant → EichlerShimuraIwahori.SolubleBaseChangeStatements.LatticeSymmetricPairingExists → EichlerShimuraIwahori.SolubleBaseChangeStatements.RegularSemisimpleImagesSpan → EichlerShimuraIwahori.SolubleBaseChangeStatements.IwahoriAtConjugatePlace →
     EichlerShimuraIwahori.SplitSupercuspidalBaseChange.SupercuspidalBaseChangeExists := EichlerShimuraIwahori.SolubleBaseChangeExistence.supercuspidalBaseChangeExists_of
@@ -228,4 +225,3 @@ theorem solubleChainToSplitField₂ : EichlerShimuraIwahori.SolubleBaseChangeSta
 theorem supercuspidalBaseChange_of_lattice_big : EichlerShimuraIwahori.SolubleBaseChangeStatements.SolubleBaseChangeApproximant → EichlerShimuraIwahori.SolubleBaseChangeStatements.LatticeSymmetricPairingExists → EichlerShimuraIwahori.SolubleBaseChangeStatements.RegularSemisimpleImagesSpan → EichlerShimuraIwahori.SolubleBaseChangeStatements.IwahoriAtConjugatePlace → EichlerShimuraIwahori.SplitSupercuspidalBaseChange.SupercuspidalBaseChangeExists :=
   supercuspidalBaseChange_of_solubleChain solubleChainToSplitField₂
 end EichlerShimuraIwahori
-end

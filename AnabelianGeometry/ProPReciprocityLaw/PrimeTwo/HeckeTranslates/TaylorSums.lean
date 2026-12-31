@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Comparison.Model.Taylor
 import AnabelianGeometry.ProPReciprocityLaw.Comparison.Analytic
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.PeriodBound.Transport
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Two.Hecke

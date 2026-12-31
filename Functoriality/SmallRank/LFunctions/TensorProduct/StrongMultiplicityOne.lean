@@ -2,7 +2,6 @@ import Functoriality.SmallRank.AutomorphicForms.TensorProduct.LocalFactorsOnClas
 import Functoriality.SmallRank.AutomorphicForms.LocalComponents.IsobaricSums
 open NumberField Filter Topology
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicTensorProduct
 open AutomorphicRepresentationsGL hiding WBC

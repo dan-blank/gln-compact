@@ -5,7 +5,6 @@ open NumberField Matrix Filter MeasureTheory
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA RP FiniteAdeles₄ reE abI adelicDet principalIdele₂ IdeleGroup₃)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands
 open QuaternionJacquetLanglands.Lat
@@ -108,7 +107,6 @@ open NumberField Matrix Filter MeasureTheory
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA RP FiniteAdeles₄ reE abI adelicDet principalIdele₂ IdeleGroup₃)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands
 open QuaternionJacquetLanglands.Lat
@@ -199,7 +197,6 @@ open NumberField Matrix Filter MeasureTheory
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA RP FiniteAdeles₄ reE abI adelicDet principalIdele₂ IdeleGroup₃)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands
 open QuaternionJacquetLanglands.Lat

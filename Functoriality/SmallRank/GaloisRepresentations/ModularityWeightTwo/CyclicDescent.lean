@@ -438,8 +438,6 @@ open AutomorphicRepresentationsGL (Cusp UC Hecke)
 open PolarisedDeformation (pt Sph)
 open AutomorphicTensorProduct (Isob cf satI WBC und fd)
 open AutomorphicComparison (Rp GLv)
-set_option linter.unusedVariables false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace TotallyRealModularity.CyclicDescentNormLemmas
 theorem loc_prod {K : Type} [Field K] [NumberField K] {n : ℕ} (π : Cusp K (Fin n)) {ω : Hecke K} (hω : π.IsCC ω) (v)

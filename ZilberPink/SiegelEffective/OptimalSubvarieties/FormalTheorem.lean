@@ -4,7 +4,6 @@ import ZilberPink.SiegelEffective.OptimalSubvarieties.AlgebraicElements
 import ZilberPink.SiegelEffective.OptimalSubvarieties.Specialisation
 import ZilberPink.SiegelEffective.OptimalSubvarieties.Complexity
 
-set_option autoImplicit false
 noncomputable section
 namespace SiegelEffective.FT
 open SiegelZilberPink.F SiegelEffective.IsFiniteOverPurelyTranscendental SiegelEffective.AlgebraicElementsCountable MvPolynomial IntermediateField

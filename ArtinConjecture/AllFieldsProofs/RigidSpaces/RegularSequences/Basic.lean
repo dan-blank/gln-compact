@@ -6,7 +6,6 @@ import Mathlib.RingTheory.Regular.Flat
 import Mathlib.RingTheory.Ideal.AssociatedPrime.Finiteness
 
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 open RingTheory.Sequence Ideal IsLocalRing CategoryTheory Abelian Limits Pointwise IsSMulRegular
 open ArtinAllFields (IsCM)

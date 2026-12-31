@@ -229,7 +229,6 @@ theorem fd_all (i : DeRhamReciprocity.DeRhamPotentialAutomorphy.In) (gd : Semist
 end RegularReciprocity.GenericityFromLifting
 end
 end
-section
 
 noncomputable section
 namespace RegularReciprocity.GenericityFromLifting
@@ -249,8 +248,6 @@ theorem genericity_deRham_of_inputs (i : DeRhamReciprocity.DeRhamPotentialAutomo
 
 end RegularReciprocity.GenericityFromLifting
 end
-end
-section
 
 noncomputable section
 namespace RegularReciprocity.GenericityFromLifting
@@ -266,5 +263,4 @@ theorem genericity_deRham_of_liftingGenericAtPlace (i : DeRhamReciprocity.DeRham
 
 end RegularReciprocity.GenericityFromLifting
 
-end
 end

@@ -3,7 +3,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.Products.LiftEstimates.AlmostRegu
 import GaussianModel.FormsAsCovers.MainTheorem.Products.Slices.Rounding.AlmostExactness
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 

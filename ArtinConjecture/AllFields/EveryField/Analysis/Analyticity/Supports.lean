@@ -4,7 +4,6 @@ open scoped Classical
 namespace ArtinAllFields.EF.An.CofactorAnalyticity
 open ArtinSoluble ArtinSoluble.L ArtinSoluble.L.Loc Filter Topology
 open CritCl (IsUniformLimitOn norm_embedding₂ const_mem multiplierSubring NormalClosureCoefficientField)
-set_option linter.unusedSectionVars false
 variable {p N : ℕ} [P : Fact p.Prime] {K : PField p} [FiniteDimensional ℚ_[p] K] [NeZero N] {s o : Bool} {𝒱 : Weight N}
   {m : Emb p K → ℤ} {a : SquareMatrix₁₂ N K} {S S' : Finset (Emb p K)} {φ : AffinoidPoint K N → ℂ_[p]} {𝔰 : Emb p K} {x : GL (Fin N) K}
 

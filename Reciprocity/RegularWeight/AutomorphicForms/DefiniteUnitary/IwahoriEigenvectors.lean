@@ -15,7 +15,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula UnitaryTraceFormula.SplitPlaceFrame UnitaryTraceFormula.UnitaryOrbitalIntegral
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers
 section loc
@@ -124,7 +123,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers
 section defs
@@ -219,8 +217,6 @@ open NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open AutomorphyLiftingStatement (Ql)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.TeichmullerRepresentatives
 variable {k : Type} [Field k] [NumberField k] {p : ℕ} [Fact p.Prime] {w : Pl k}
@@ -290,8 +286,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open AutomorphyLiftingStatement (Ql)
 open CharactersWithLocalConditions WeilDeligneTheory UnitaryBaseChange UnitaryTraceFormula UnitaryTraceFormula.SplitPlaceFrame
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.InverseTransposeAtComplexPlaces
 open ComplexEmbedding (conjugate)
@@ -400,8 +394,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open AutomorphyLiftingStatement (Ql)
 open CharactersWithLocalConditions WeilDeligneTheory UnitaryBaseChange UnitaryTraceFormula UnitaryTraceFormula.SplitPlaceFrame
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.ContragredientHighestWeight
 open ComplexEmbedding (conjugate)
@@ -464,7 +456,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.HeckeGelfandTrick
 variable {G V : Type} [Group G] [AddCommMonoid V] {K : Subgroup G}
@@ -571,7 +562,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.HeckeRightTranslationOperators
 open NonPolarizableAndCovers.HeckeGelfandTrick
@@ -650,7 +640,6 @@ end
 section
 open scoped Classical
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.HeckeTorsionFreeCongruenceSubgroup
 variable {R : Type} [NormedField R] [IsUltrametricDist R] [CharZero R]
@@ -757,8 +746,6 @@ open AutomorphicComparison (Rp GLv)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula UnitaryTraceFormula.SplitPlaceFrame UnitaryTraceFormula.UnitaryOrbitalIntegral UnitaryTraceFormula.SmallMatrixCongruences
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.HeckeIwahoriLevelFreeness
 variable {k : Fld} [NumberField k] [IsCMField k] {n : ℕ} (q : HermitianMatrixFrame (A0 k n)) {p : ℕ} {S T : Finset (Pl k)}
@@ -838,8 +825,6 @@ open AutomorphicComparison (Rp GLv)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula UnitaryTraceFormula.SplitPlaceFrame UnitaryTraceFormula.UnitaryOrbitalIntegral UnitaryTraceFormula.SmallMatrixCongruences
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.HeckeOperatorCosetSums
 variable {k : Fld} [NumberField k] [IsCMField k] {n : ℕ} (q : HermitianMatrixFrame (A0 k n)) {p : ℕ} {S T : Finset (Pl k)}
@@ -884,8 +869,6 @@ open AutomorphicComparison (Rp GLv)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula UnitaryTraceFormula.SplitPlaceFrame UnitaryTraceFormula.UnitaryOrbitalIntegral UnitaryTraceFormula.SmallMatrixCongruences
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.LocalHeckeCommutation
 variable {k : Fld} [NumberField k] [IsCMField k] {n : ℕ} (q : HermitianMatrixFrame (A0 k n)) {V : Type} [AddCommMonoid V]
@@ -959,8 +942,6 @@ open AutomorphicComparison (Rp GLv)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula UnitaryTraceFormula.SplitPlaceFrame UnitaryTraceFormula.UnitaryOrbitalIntegral UnitaryTraceFormula.SmallMatrixCongruences
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.HeckeOperatorDoubleSum
 variable {k : Fld} [NumberField k] [IsCMField k] {n : ℕ} (q : HermitianMatrixFrame (A0 k n)) {p : ℕ} {S T : Finset (Pl k)}
@@ -1007,8 +988,6 @@ open AutomorphicComparison (Rp GLv)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula UnitaryTraceFormula.SplitPlaceFrame UnitaryTraceFormula.UnitaryOrbitalIntegral UnitaryTraceFormula.SmallMatrixCongruences
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.HeckeRepresentativeInvariance
 variable {k : Fld} [NumberField k] [IsCMField k] {n : ℕ} (q : HermitianMatrixFrame (A0 k n)) {p : ℕ} {S T : Finset (Pl k)}
@@ -1057,8 +1036,6 @@ open AutomorphicComparison (Rp GLv)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula UnitaryTraceFormula.SplitPlaceFrame UnitaryTraceFormula.UnitaryOrbitalIntegral UnitaryTraceFormula.SmallMatrixCongruences
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.HeckeOperatorsCommute
 open NonPolarizableAndCovers.HeckeRepresentativeInvariance
@@ -1138,8 +1115,6 @@ open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
 open UnitaryTraceFormula UnitaryTraceFormula.MatrixAlgebraLatticeDatum OrbitalEulerProduct UnitaryTraceFormula.UnitaryOrbitalIntegral UnitaryBaseChange.CocompactLatticeForms UnitaryTraceFormula.SplitPlaceFrame UnitaryTraceFormula.SmallMatrixCongruences
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.IwahoriOperatorSums
 section occ
@@ -1273,8 +1248,6 @@ open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
 open UnitaryTraceFormula UnitaryTraceFormula.MatrixAlgebraLatticeDatum OrbitalEulerProduct UnitaryTraceFormula.UnitaryOrbitalIntegral UnitaryBaseChange.CocompactLatticeForms UnitaryTraceFormula.SplitPlaceFrame UnitaryTraceFormula.SmallMatrixCongruences NonPolarizableAndCovers.IwahoriOperatorSums
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.IwahoriTestVector
 variable {E : CharactersWithLocalConditions.Fld} [NumberField E] [IsCMField E] {n : ℕ} (q : HermitianMatrixFrame (A0 E n))

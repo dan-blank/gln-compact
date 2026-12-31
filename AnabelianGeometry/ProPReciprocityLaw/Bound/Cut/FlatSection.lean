@@ -4,7 +4,6 @@ import AbelianVarieties.MumfordTate.TateForms.Heights.TruncatedSeries.Recursion
 import AbelianVarieties.MumfordTate.TateForms.Heights.TruncatedSections.Quotients
 import AnabelianGeometry.ProPReciprocityLaw.Bound.Cut.Sections
 
-set_option autoImplicit false
 
 open MvPolynomial
 

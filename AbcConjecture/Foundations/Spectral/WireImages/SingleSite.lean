@@ -10,7 +10,6 @@ namespace AbcFoundations
 
 namespace SpectralArray
 
-set_option linter.unusedSectionVars false
 
 variable {Q : Type} [Fintype Q] [DecidableEq Q] {J k : ℕ} (L : Fin 3 → (Leg → Q) → ℚ) (R : Fin J → (Leg → Q) → ℚ)
 

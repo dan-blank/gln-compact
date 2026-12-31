@@ -3,7 +3,6 @@ import ArtinConjecture.GaloisFields.PadicGroups.EllipticRepresentations.Whittake
 import ArtinConjecture.GaloisFields.PadicGroups.DeepLevelTestFunctions.ConductorShift
 import Reciprocity.RegularWeight.PadicGroups.LocalLanglands.FiniteExtensions
 set_option autoImplicit false
-set_option linter.all false
 open NumberField IsDedekindDomain Matrix Filter Topology MeasureTheory
 open scoped Classical ComplexConjugate
 noncomputable section

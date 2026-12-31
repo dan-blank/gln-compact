@@ -6,7 +6,6 @@ import Functoriality.SmallRank.AbelianVarieties.AbelianSchemes.Rigidity
 import Functoriality.SmallRank.ModuliSpaces.PELModuli.Defs02
 import Functoriality.SmallRank.ModuliSpaces.PELModuli.Statements
 import Functoriality.SmallRank.ModuliSpaces.PELModuli.ObjectBaseChange
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 section
@@ -176,12 +175,10 @@ end SG
 
 end
 end
-section
 namespace SG
 open _root_.UnitaryShimuraModels
 export _root_.UnitaryShimuraModels (bcEx_holds bcHom_holds)
 theorem objectExtension_holds₂ : ExtObj := objectExtension_of_objectBaseChange (objectBaseChange_of_baseChange bcEx_holds bcHom_holds)
 end SG
 
-end
 end MiddleDegreeVanishing

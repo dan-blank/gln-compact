@@ -9,7 +9,6 @@ import ArtinConjecture.AllFields.EisensteinDivisor.Ladder.SymbolVanishing.Centra
 import ArtinConjecture.AllFieldsProofs.EveryField.TwistedOrder.TameSplitting.CommonKernel
 import ArtinConjecture.AllFieldsProofs.EveryField.WildCharacterExtension.Main
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical Matrix PowerSeries
 namespace ArtinAllFieldsProofs.RetractionTameTwist

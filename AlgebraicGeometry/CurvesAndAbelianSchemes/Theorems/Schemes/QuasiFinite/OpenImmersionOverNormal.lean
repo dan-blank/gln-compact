@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.IntegralReduced.IntegrallyClosedSections
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.IntegralReduced.IrreducibleComponentOpen
-section
 namespace FermatProofs.S_AlgebraicGeometry_isOpenImmersion_of_locallyQuasiFinite_of_isIntegrallyClosed_stalk_of_denseRange
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -13,7 +11,6 @@ universe u
 
 namespace ZariskiMainTheoremBirational
 
-section Algebra
 
 theorem bijective_algebraMap_integralClosure {A C E K : Type*} [CommRing A] [CommRing C] [CommRing E]
     [Field K] [Algebra A C] [Algebra A K] [IsFractionRing A K] [IsIntegrallyClosed A]
@@ -61,9 +58,7 @@ theorem exists_injective_of_away {A K L : Type*} [CommRing A] [IsDomain A] [Fiel
     rw [hx, IsLocalization.mk'_zero]
   · exact absurd hx (Units.ne_zero _)
 
-end Algebra
 
-section Restrict
 
 theorem map_injective_of_subset_closure {X : Scheme.{u}} [IsReduced X] {O O' : X.Opens} (h : O' ≤ O)
     (hd : (O : Set X) ⊆ closure (O' : Set X)) :
@@ -84,7 +79,6 @@ theorem map_injective_of_subset_closure {X : Scheme.{u}} [IsReduced X] {O O' : X
     exact this
   exact (AlgebraicGeometry.basicOpen_eq_bot_iff x).mp h2
 
-end Restrict
 
 section SectionIso
 
@@ -359,10 +353,8 @@ theorem solution
 end
 end S_AlgebraicGeometry_isOpenImmersion_of_locallyQuasiFinite_of_isIntegrallyClosed_stalk_of_denseRange
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace
 

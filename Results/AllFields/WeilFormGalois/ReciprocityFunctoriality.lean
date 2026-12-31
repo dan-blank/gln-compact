@@ -2,7 +2,6 @@ import Results.AllFields.WeilFormGalois.Steps
 import Results.AllFields.WeilFormGalois.MatrixCoefficients
 import Results.AllFields.Lifts.Main
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Matrix

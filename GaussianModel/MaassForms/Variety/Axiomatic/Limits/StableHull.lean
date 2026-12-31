@@ -4,7 +4,6 @@ namespace Maass.Varieties.Printed.Limits
 open GaussianFoundations GaussianFoundations.Galois Filter Topology
 open Fintype (card)
 noncomputable section
-set_option linter.unusedSectionVars false
 
 variable {I : Type} {Ω : I → Lin} [∀ n, Tensor (Ω n)] [∀ n, Complete (Ω n)] {ι : Type} [Fintype ι] [Nonempty ι] {𝓕 : Varieties Ω ι} [DecidableEq ι]
   {N : ∀ n, Sys (Ω n)} {a : ι → ℝ} {s : Finset ι} {ε Λ : ℝ}

@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.ClassFieldTheory.AlgebraicHeckeCharacters
 import ArtinConjecture.SolubleLayers.CharacterMainConjecture.Zeta.ArtinReciprocityProof
 import Functoriality.SmallRank.AutomorphicForms.BaseChangeGL1.StrongMultiplicityOne
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open NumberField IsDedekindDomain Polynomial Filter
 open scoped Classical

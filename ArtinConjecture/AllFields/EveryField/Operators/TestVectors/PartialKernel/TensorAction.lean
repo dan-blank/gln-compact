@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EveryField.Operators.TestVectors.PartialKernel.
 import ArtinConjecture.AllFields.EveryField.Operators.WittRing
 import ArtinConjecture.SolubleLayers.LinearMethod.ZetaOperator.Existence
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped Classical
 open Matrix Topology Function Filter
 namespace ArtinAllFields.EF.Op.TestVectors₂.PartialKernel

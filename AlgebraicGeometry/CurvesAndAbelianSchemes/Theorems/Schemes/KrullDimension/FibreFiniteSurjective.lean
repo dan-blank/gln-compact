@@ -2,10 +2,8 @@ import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import Mathlib.AlgebraicGeometry.Morphisms.Finite
 import Mathlib.Topology.KrullDimension
-section
 namespace FermatProofs.S_AlgebraicGeometry_topologicalKrullDim_preimage_eq_of_isFinite_of_surjective
 
-set_option autoImplicit false
 
 universe u
 
@@ -141,10 +139,8 @@ theorem solution
       (fun y => p.isDiscrete_preimage_singleton y)
 end S_AlgebraicGeometry_topologicalKrullDim_preimage_eq_of_isFinite_of_surjective
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

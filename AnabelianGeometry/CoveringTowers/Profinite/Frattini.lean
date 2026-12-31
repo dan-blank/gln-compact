@@ -1,7 +1,6 @@
 import AnabelianGeometry.CoveringTowers.Profinite.Derived
 import AnabelianGeometry.CoveringTowers.Profinite.FinitelyGenerated
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower
 

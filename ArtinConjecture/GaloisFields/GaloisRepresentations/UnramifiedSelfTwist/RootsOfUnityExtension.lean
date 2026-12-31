@@ -2,7 +2,6 @@ import Functoriality.SmallRank.EllipticCurves.Conductor.PotentiallyGood
 set_option autoImplicit false
 open scoped Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory
-set_option linter.style.haveILetI false
 noncomputable section
 namespace ArtinGaloisProofs.a5_e2d
 

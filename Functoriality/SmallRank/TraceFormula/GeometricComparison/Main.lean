@@ -86,7 +86,6 @@ open MeasureTheory Filter Matrix Polynomial NumberField
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA rationalToAdelicGL₄ scA aI)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.BaseChangeClassIndex
 theorem cz {G : Type} [Group G] (p d q z w : G) (hz : ∀ g, Commute z g) (hw : ∀ g, Commute w g) :
@@ -214,7 +213,6 @@ open MeasureTheory Filter Matrix Polynomial NumberField
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA rationalToAdelicGL₄ scA aI)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.GeometricComparison
 variable {F L : Type} [Field F] [NumberField F] [IsTotallyComplex F] [Field L] [NumberField L] [Algebra F L]
@@ -316,7 +314,6 @@ open MeasureTheory Filter Matrix Polynomial NumberField
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA rationalToAdelicGL₄ scA aI)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.ConjugacyIndexComparison
 theorem chain {H : Type} [Group H] [TopologicalSpace H] [MeasurableSpace H] (μ : Measure H) :
@@ -388,7 +385,6 @@ end
 section
 open scoped Classical TensorProduct
 open Matrix Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.CyclicCentraliserAlgebra
 open SimpleTraceFormula.GeometricComparison SimpleTraceFormula.SupercuspidalOrbitalVanishing DefiniteUnitaryGroup.CyclicAlgebraConstruction
@@ -551,7 +547,6 @@ open Matrix Polynomial NumberField
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA rationalToAdelicGL₄ scA aI)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.CyclicCentraliserAlgebra
 open SimpleTraceFormula.GeometricComparison DefiniteUnitaryGroup.CyclicAlgebraConstruction
@@ -608,7 +603,6 @@ open Matrix Polynomial NumberField
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA rationalToAdelicGL₄ scA aI)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.CyclicCentraliserAlgebra
 open SimpleTraceFormula.GeometricComparison DefiniteUnitaryGroup.CyclicAlgebraConstruction
@@ -720,7 +714,6 @@ open Matrix Polynomial NumberField IsDedekindDomain
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA rationalToAdelicGL₄ scA aI)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.CyclicCentraliserAlgebra
 open SimpleTraceFormula.GeometricComparison DefiniteUnitaryGroup.CyclicAlgebraConstruction DefiniteUnitaryGroup.HasseNormPrinciple
@@ -869,7 +862,6 @@ open MeasureTheory Filter Matrix Polynomial NumberField
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA rationalToAdelicGL₄ scA aI)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula
 open GeometricComparison in

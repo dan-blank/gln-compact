@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.GaloisPoints.FreePoints
 import ArtinConjecture.AllFieldsProofs.GaloisPoints.PointSymmetries.Conjugation
 
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.YSymm
 open ArtinAllFields ArtinAllFields.Gal ArtinSoluble ArtinSoluble.CA Finset Matrix IsLocalRing TrivSqZeroExt

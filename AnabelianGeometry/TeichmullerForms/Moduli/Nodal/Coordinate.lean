@@ -2,8 +2,6 @@ import AnabelianGeometry.TeichmullerForms.Moduli.Nodal
 import AnabelianGeometry.TeichmullerForms.Moduli.Nodal.Global
 import AnabelianGeometry.TeichmullerForms.Moduli.SeriesBasic
 
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Moduli.Nodal

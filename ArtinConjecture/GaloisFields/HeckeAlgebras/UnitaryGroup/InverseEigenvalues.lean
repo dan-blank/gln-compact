@@ -1,8 +1,5 @@
 import ArtinConjecture.GaloisFields.HeckeAlgebras.UnitaryGroup.SphericalEigenvalues
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.style.haveILetI false
-set_option linter.unusedSectionVars false
 open scoped Matrix Classical Topology DefiniteUnitaryGroup UnitaryBaseChange
 open NumberField Finset
 open AdelicSymplecticBasics (Pl Fv)

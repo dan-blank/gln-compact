@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.LGroup.Main
 import AnabelianGeometry.TeichmullerForms.LGroup.Markings.RiemannExistence
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Forms.HyperbolicCurveLGroup
 

@@ -7,7 +7,6 @@ import Mathlib.LinearAlgebra.Projectivization.Cardinality
 import Mathlib.RingTheory.Ideal.Quotient.Defs
 import Mathlib.Data.Complex.Basic
 
-set_option autoImplicit false
 
 open scoped Matrix
 
@@ -277,7 +276,6 @@ end NeighbourFamily
 
 end LT.LatticeTree
 
-set_option autoImplicit false
 
 open scoped Matrix
 
@@ -535,7 +533,6 @@ def Vertex.galAct (σ : IntegralAut R K) : Vertex R K → Vertex R K :=
 
 end LT.LatticeTree
 
-set_option autoImplicit false
 
 open scoped Matrix
 
@@ -581,7 +578,6 @@ def mulVecPair (M : Matrix (Fin 2) (Fin 2) R) (c d : R) : Fin 2 → R :=
 
 end Engine
 
-section PadicGates
 
 noncomputable def gammaZero : Matrix.GeneralLinearGroup (Fin 2) ℤ_[2] :=
   ((Matrix.isUnit_iff_isUnit_det
@@ -601,11 +597,9 @@ noncomputable def twoAdicTransvection : Matrix.GeneralLinearGroup (Fin 2) ℤ_[2
     (twoAdicTransvection : Matrix (Fin 2) (Fin 2) ℤ_[2]) = !![1, 1; 0, 1] :=
   IsUnit.unit_spec _
 
-end PadicGates
 
 end LT.LatticeTree
 
-set_option autoImplicit false
 
 open scoped Matrix
 

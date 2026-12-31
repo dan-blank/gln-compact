@@ -4,7 +4,6 @@ import GaussianModel.AllRanks.Twisted.CommonBasisHypotheses
 namespace Grand.Twisted
 open GaussianFoundations GaussianFoundations.Galois Lin.Sub Maass Mirror Filter Topology MeasureTheory
 noncomputable section
-set_option linter.unusedSectionVars false
 
 variable {Ω : Lin} [Tensor Ω] [Complete Ω] [IsRich Ω] {G : HaarGroup} [Waves G] [Points G G] {P : Type} [MulAction G P] [Points G P] {C : Curve Ω G P} [C.IsAdditive]
   {v : C.Var} {T T' : Frame Ω G G} {S : Set (PhaseProfile G)} {χ χ' : PhaseProfile G} {δ ε : ℝ} {K : PhaseProfile G → Ω.Sub Unit} {j : PhaseProfile G → Ω.Map Unit Unit} {b : PhaseProfile G → ℝ}

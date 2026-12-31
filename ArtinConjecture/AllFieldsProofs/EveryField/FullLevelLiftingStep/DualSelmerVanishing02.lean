@@ -6,7 +6,6 @@ import ArtinConjecture.AllFieldsProofs.EveryField.FullLevelLiftingStep.ResidualT
 import ArtinConjecture.AllFieldsProofs.EveryField.FullLevelLiftingStep.DualClassInertia
 import ArtinConjecture.AllFieldsProofs.EveryField.FullLevelLiftingStep.KernelClassInvariance
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 namespace ArtinAllFieldsProofs.OrderLiftingStep

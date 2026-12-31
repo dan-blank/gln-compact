@@ -9,8 +9,6 @@ import Functoriality.SmallRank.AutomorphicForms.LocalComponents.AdelicTopology
 section
 open NumberField IsDedekindDomain Matrix Set Filter Topology MeasureTheory
 open scoped Pointwise ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.FlathNumberField
 open AutomorphicRepresentationsGL Red
@@ -154,8 +152,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Set Filter Topology MeasureTheory
 open scoped Pointwise ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.FlathNumberField
 open AutomorphicRepresentationsGL Red
@@ -314,10 +310,7 @@ end LocalHarmonicAnalysis
 end
 end
 section
-end
-section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalHarmonicAnalysis.StrongMultiplicityOne₂
 open SymplecticTransfer AdelicSymplecticBasics
@@ -488,8 +481,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
 open scoped ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.StrongMultiplicityOne₂
 open SymplecticTransfer AdelicSymplecticBasics WhittakerFunctionals EisensteinContinuation.L
@@ -665,8 +656,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
 open scoped ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.StrongMultiplicityOne₂
 open SymplecticTransfer AdelicSymplecticBasics WhittakerFunctionals CellEstimates.MirabolicSeriesAndConstantTerms
@@ -796,8 +785,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
 open scoped ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.StrongMultiplicityOne₂
 open SymplecticTransfer AdelicSymplecticBasics WhittakerFunctionals CellEstimates.MirabolicSeriesAndConstantTerms
@@ -961,8 +948,6 @@ end
 end
 section
 open NumberField Matrix Set Filter Topology MeasureTheory
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.NumberFieldFlath
 open SymplecticTransfer

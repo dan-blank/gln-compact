@@ -3,7 +3,6 @@ section
 
 open scoped Classical Matrix
 open WeilDeligneTheory (Mat)
-set_option linter.unusedSectionVars false
 
 namespace TameTaylorWilesSystems.GlobalTypeForms
 noncomputable section
@@ -193,7 +192,6 @@ section
 
 open scoped Classical Matrix
 open WeilDeligneTheory (Mat)
-set_option linter.unusedSectionVars false
 
 namespace TameTaylorWilesSystems.GlobalTypeForms
 noncomputable section
@@ -376,7 +374,6 @@ section
 
 open scoped Classical Matrix
 open WeilDeligneTheory (Mat)
-set_option linter.unusedSectionVars false
 
 namespace TameTaylorWilesSystems.GlobalTypeForms
 noncomputable section
@@ -495,8 +492,6 @@ end
 section
 
 open scoped Matrix Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 namespace TameTaylorWilesSystems
 noncomputable section

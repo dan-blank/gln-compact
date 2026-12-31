@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.AutomorphicForms.CuspidalSupport.GlobalToLocal
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField Filter Topology Complex MeasureTheory
 open scoped Classical TensorProduct
 noncomputable section

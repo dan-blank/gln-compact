@@ -1,14 +1,10 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.IsCurveOver
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModularCurve.CanonicalDivisor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicCurve_IsCurveOver_exists_separating_transcendental
 
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
 noncomputable section
 
-set_option autoImplicit false
 
 open KaehlerDifferential Algebra IntermediateField
 
@@ -60,7 +56,6 @@ theorem IsCurveOver.trdeg_eq_one [PerfectField K] [IsCurveOver K F]
 end AlgebraicCurve
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_IsCurveOver_exists_separating_transcendental.AlgebraicCurve.IsCurveOver FermatProofs.S_AlgebraicCurve_IsCurveOver_exists_separating_transcendental.AlgebraicCurve"
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -158,7 +153,6 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_IsCurveOver_exists_separating_tran
 end AlgebraicCurve
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_IsCurveOver_exists_separating_transcendental.AlgebraicCurve.IsCurveOver FermatProofs.S_AlgebraicCurve_IsCurveOver_exists_separating_transcendental.AlgebraicCurve"
 
-set_option autoImplicit false
 
 p2m_open "IntermediateField Algebra TensorProduct.Algebra Algebra.TensorProduct.Algebra"
 
@@ -218,7 +212,6 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_IsCurveOver_exists_separating_tran
 end
 end S_AlgebraicCurve_IsCurveOver_exists_separating_transcendental
 end FermatProofs
-end
 section
 
 open IntermediateField Algebra

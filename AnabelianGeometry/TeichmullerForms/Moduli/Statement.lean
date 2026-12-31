@@ -2,7 +2,6 @@ import AnabelianGeometry.TeichmullerForms.Moduli.Generic
 import AnabelianGeometry.TeichmullerForms.Rigidity.Markings
 import AnabelianGeometry.TeichmullerForms.Transfer.Statement
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Moduli

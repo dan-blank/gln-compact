@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.BlockStep.MatrixDefs
 import ArtinConjecture.AllFields.EveryField.BlockStep.LawsDefs
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.PolynomialRealisedMatrices
 open CategoryTheory ArtinAllFields.CyclicPatchedModules ArtinAllFields.EF.BlockStep₂

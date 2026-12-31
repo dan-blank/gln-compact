@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.Topology.AlexanderSpanier.Defs
 section
 open Topology Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.NearMinimalSection
 variable {S D Γ : Type} [Group Γ] [MulAction Γ S] [MulAction Γ D]

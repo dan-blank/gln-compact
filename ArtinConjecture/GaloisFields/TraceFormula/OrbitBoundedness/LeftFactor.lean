@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.TraceFormula.SplitOrbitalConvergence.JointContinuity
 import ArtinConjecture.GaloisFields.TraceFormula.OrbitBoundedness.BoundedFunctions
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField IsDedekindDomain MeasureTheory Matrix Filter
 open scoped Classical ComplexConjugate Topology
 noncomputable section

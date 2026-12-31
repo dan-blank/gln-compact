@@ -116,7 +116,6 @@ theorem mem_span_self_of_isCuspForm {φ : RamanujanSelberg.G K n → ℂ} (hs : 
   Submodule.subset_span ⟨hs, hc, Filter.Eventually.of_forall fun _ _ h => h⟩
 end sat
 
-section gl1
 theorem glOne_mul_comm₂ {R : Type} [CommRing R] (a b : GL (Fin 1) R) : a * b = b * a := by
   apply Units.ext
   ext i j
@@ -135,6 +134,5 @@ theorem glOne_entry_eq_neg_one {R : Type} [Field R] (u : GL (Fin 1) R) (h1 : u �
     fin_cases i; fin_cases j
     simpa using h
   · exact h
-end gl1
 
 end ArtinGaloisProofs.F8_pol

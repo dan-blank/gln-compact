@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.GaloisPoints.LargeLevels
 import ArtinConjecture.SolubleLayers.TwistPolynomials.CanonicalMatrices.Rescaling
 import ArtinConjecture.AllFieldsProofs.EveryField.AnnulusArgument.ModuleLemmas
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 namespace ArtinAllFieldsProofs.CoefficientLiftEvaluation

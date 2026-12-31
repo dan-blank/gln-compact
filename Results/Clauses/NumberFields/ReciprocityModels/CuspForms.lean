@@ -5,7 +5,6 @@ import Functoriality.Statements.AutomorphicForms.ModelComparison.CuspForms
 import Functoriality.Statements.AutomorphicForms.ModelComparison.FormalSums
 import Functoriality.Statements.Assembly.LocalGlobal.SymmetricPowerTwists
 
-set_option autoImplicit false
 
 open NumberField Filter Matrix
 

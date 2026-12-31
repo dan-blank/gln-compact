@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Theta.Span.PeakSections
 import AnabelianGeometry.TeichmullerForms.Theta.Span.PeakPolynomial
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Theta.Span

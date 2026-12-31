@@ -11,7 +11,6 @@ namespace DworkFamily
 open PolarisedDeformation
 namespace ClearedFamilyPolarisation
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 variable {N n u q : ℕ} [Fact q.Prime] {j : Qb →+* Ql q} {J : Jac q j}
 
 lemma iso_gen {m : ℕ} {H : Subgroup G} {r r' : Rep m (Ol q)} (h : Iso H r r') : Iso H (gen r) (gen r') := by
@@ -125,7 +124,6 @@ end ClearedFamilyPolarisation
 
 namespace ClearedFamilyPolarisation
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 variable {l n : ℕ} [Fact l.Prime]
 
 def RemainingBadPlaces (l : ℕ) (D : Set (Ideal Zb)) (B : Finset ℕ) : Set (Ideal Zb) :=

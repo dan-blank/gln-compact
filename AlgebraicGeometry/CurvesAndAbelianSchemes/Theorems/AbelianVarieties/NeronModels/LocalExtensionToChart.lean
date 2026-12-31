@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.NeronModels.StalkIndexOneExtension
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.IntegralReduced.IrreducibleComponentOpen
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_exists_opens_extension_of_fromSpecStalk
 
-set_option autoImplicit false
 
 universe u
 
@@ -19,10 +17,8 @@ theorem solution
   exact ⟨U, hη, v, h2, h1.symm⟩
 end S_AlgebraicGeometry_Scheme_exists_opens_extension_of_fromSpecStalk
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 
@@ -35,10 +31,8 @@ theorem AlgebraicGeometry.Scheme.exists_opens_extension_of_fromSpecStalk
     ∃ (U : G.Opens) (hη : η ∈ U) (v : (U : Scheme.{u}) ⟶ H),
       v ≫ sH = U.ι ≫ sG ∧ U.fromSpecStalkOfMem η hη ≫ v = w := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_Scheme_exists_opens_extension_of_fromSpecStalk.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Hom_eq_of_fromSpecStalk_genericPoint_comp_eq
 
-set_option autoImplicit false
 
 universe u
 
@@ -46,12 +40,9 @@ open CategoryTheory CategoryTheory.Limits TopologicalSpace AlgebraicGeometry Opp
 
 end S_AlgebraicGeometry_Scheme_Hom_eq_of_fromSpecStalk_genericPoint_comp_eq
 end FermatProofs
-end
-section
 namespace FermatProofs.LocalExtensionToChart
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra
 
@@ -246,11 +237,9 @@ theorem solution
   · rw [schemeHomOverComp_coe, ← Category.assoc, hleft, hxval, ← Category.assoc, hright]
 end LocalExtensionToChart
 end FermatProofs
-end
 section
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra
 

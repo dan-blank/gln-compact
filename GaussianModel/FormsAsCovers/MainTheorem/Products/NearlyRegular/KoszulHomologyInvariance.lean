@@ -2,7 +2,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.Products.NearlyRegular.ChangeOfSt
 import GaussianModel.FormsAsCovers.MainTheorem.Products.LiftEstimates.SubspaceCopies
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 

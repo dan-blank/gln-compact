@@ -2,7 +2,6 @@ import Results.AllFields.ClassicalForms.Steps
 import Results.AllFields.ArchimedeanWeights.LaplaceEigenvaluesGL2
 import Results.AllFields.ArchimedeanWeights.PureTensor
 
-set_option autoImplicit false
 
 open NumberField Matrix Complex
 open scoped Classical

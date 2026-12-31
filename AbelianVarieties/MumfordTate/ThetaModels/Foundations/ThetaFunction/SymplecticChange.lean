@@ -2,7 +2,6 @@ import Mathlib.Algebra.Module.StablyFree.Basic
 import AbelianVarieties.MumfordTate.ThetaModels.Foundations.ThetaFunction.FourierCube
 import AbelianVarieties.MumfordTate.ThetaModels.Foundations.ThetaFunction.QuasiPeriod
 
-section
 
 section
 open Abc.Galois
@@ -42,9 +41,7 @@ end Abc.ThetaFunction
 
 end
 
-end
 
-section
 
 section
 open Abc.Galois
@@ -142,4 +139,3 @@ end Abc.ThetaFunction
 
 end
 
-end

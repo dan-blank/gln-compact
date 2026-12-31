@@ -1,9 +1,7 @@
 import ForMathlib.Compatibility.MemLp
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.GaloisRepresentations.TateModule.KernelCardinalityDeterminant
-section
 namespace FermatProofs.S_TateModule_charpoly_toMatrix_rep_eq_map_of_natCard_primaryComponent_ker_aeval
 
-set_option autoImplicit false
 
 open Polynomial
 
@@ -651,10 +649,7 @@ theorem solution
   TateModuleKernelCharpoly.charpoly_toMatrix_rep_eq r hcard α P hP hker hker0 b
 end S_TateModule_charpoly_toMatrix_rep_eq_map_of_natCard_primaryComponent_ker_aeval
 end FermatProofs
-end
-section
 
-set_option autoImplicit false
 
 theorem TateModule.charpoly_toMatrix_rep_eq_map_of_natCard_primaryComponent_ker_aeval
     (p : ℕ) [Fact p.Prime] {M : Type} [AddCommGroup M] (r : ℕ)
@@ -670,4 +665,3 @@ theorem TateModule.charpoly_toMatrix_rep_eq_map_of_natCard_primaryComponent_ker_
     (b : Module.Basis (Fin r) ℤ_[p] (TateModule p M)) :
     (LinearMap.toMatrix b b (TateModule.rep p M (Module.End ℤ M) α.toIntLinearMap)).charpoly =
       P.map (Int.castRingHom ℤ_[p]) := by p2m_exact_reverting @_root_.FermatProofs.S_TateModule_charpoly_toMatrix_rep_eq_map_of_natCard_primaryComponent_ker_aeval.solution
-end

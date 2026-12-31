@@ -3,7 +3,6 @@ import Results.Clauses.AutomorphicForms.Functoriality.LocalParameterCharacters
 import Results.Clauses.GaloisRepresentations.CompatibleSystems.IsobaricSum
 import Results.Clauses.LFunctions.Poles.NormCharacters
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Matrix Complex

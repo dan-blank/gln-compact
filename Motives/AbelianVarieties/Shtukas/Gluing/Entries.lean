@@ -4,7 +4,6 @@ import Motives.AbelianVarieties.Shtukas.Average.Defs
 import Motives.AbelianVarieties.Shtukas.Basic.AlmostAllPlaces
 import Motives.AbelianVarieties.Shtukas.Chart.BetaFlags
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ShtukaTheory.Gluing
 open Filter TensorProduct Theta Index

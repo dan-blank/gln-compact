@@ -3,7 +3,6 @@ import Motives.AbelianVarieties.ClassicalResults.Families.VersalFamily.TorsionSp
 import Motives.AbelianVarieties.ClassicalResults.Families.VersalFamily.Basic
 import Results.Clauses.AbelianVarieties.TateModules.Coordinates
 
-set_option autoImplicit false
 
 noncomputable section
 namespace AbelianMotives.ClassicalResults₂.ComplexMultiplication

@@ -8,7 +8,6 @@ section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace FermatProofs.TateResidueTraceCompatibility
 
-set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 6400000
 set_option maxHeartbeats 12800000
 
@@ -142,10 +141,8 @@ attribute [local instance] FermatProofs.S_AlgebraicCurve_tateChainRule.instAlgeb
 end
 
 section
-section
 
 set_option maxHeartbeats 6400000
-set_option linter.unusedSectionVars false
 
 p2m_open "LinearMap FermatProofs.TateResidueTraceCompatibility.LinearMap Submodule FermatProofs.TateResidueTraceCompatibility.Submodule"
 
@@ -161,10 +158,7 @@ end
 
 end
 
-end
 
-section
-section
 
 noncomputable section
 
@@ -244,12 +238,8 @@ end Place
 end AlgebraicCurve
 
 end
-end
 
-end
 
-section
-section
 
 noncomputable section
 
@@ -267,12 +257,8 @@ end Place
 end AlgebraicCurve
 
 end
-end
 
-end
 
-section
-section
 
 section
 
@@ -281,12 +267,8 @@ variable {F : Type*} [Field F]
 namespace ValuationSubring p2m_export "ValuationSubring" "comap subtype mem_comap subtype_apply toSubring algebraMap_apply ext zero_mem mk mem_top mul_mem algebraMap_injective add_mem eq_top_iff valuation inclusion" end ValuationSubring
 end
 
-end
 
-end
 
-section
-section
 
 noncomputable section
 
@@ -316,11 +298,8 @@ end Divisor
 end AlgebraicCurve
 
 end
-end
 
-end
 
-section
 section
 
 set_option synthInstance.maxHeartbeats 3200000
@@ -340,9 +319,7 @@ end AlgebraicCurve.Place
 end
 end
 
-end
 
-section
 section
 
 set_option synthInstance.maxHeartbeats 3200000
@@ -362,7 +339,6 @@ end AlgebraicCurve.Place
 end
 end
 
-end
 
 section
 section
@@ -702,7 +678,6 @@ section
 
 set_option maxHeartbeats 6400000
 set_option synthInstance.maxHeartbeats 3200000
-set_option linter.unusedSectionVars false
 
 p2m_open "AlgebraicCurve FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve FermatProofs.TateResidueTraceCompatibility.ModularCurve.FiberLocalizedPolarApprox AlgebraicCurve.Place FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve.Place IsDedekindDomain FermatProofs.TateResidueTraceCompatibility.IsDedekindDomain"
 
@@ -739,7 +714,6 @@ section
 
 set_option maxHeartbeats 6400000
 set_option synthInstance.maxHeartbeats 3200000
-set_option linter.unusedSectionVars false
 
 p2m_open "AlgebraicCurve FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve AlgebraicCurve.Place FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve.Place LinearMap FermatProofs.TateResidueTraceCompatibility.LinearMap Submodule FermatProofs.TateResidueTraceCompatibility.Submodule"
 p2m_open "ModularCurve.TateResidue FermatProofs.TateResidueTraceCompatibility.ModularCurve.TateResidue"
@@ -774,7 +748,6 @@ section
 
 set_option maxHeartbeats 6400000
 set_option synthInstance.maxHeartbeats 3200000
-set_option linter.unusedSectionVars false
 
 p2m_open "AlgebraicCurve FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve AlgebraicCurve.Place FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve.Place LinearMap FermatProofs.TateResidueTraceCompatibility.LinearMap Submodule FermatProofs.TateResidueTraceCompatibility.Submodule"
 p2m_open "ModularCurve.TateResidue FermatProofs.TateResidueTraceCompatibility.ModularCurve.TateResidue"
@@ -846,7 +819,6 @@ section
 
 set_option maxHeartbeats 6400000
 set_option synthInstance.maxHeartbeats 3200000
-set_option linter.unusedSectionVars false
 
 noncomputable section
 
@@ -888,7 +860,6 @@ section
 
 set_option maxHeartbeats 6400000
 set_option synthInstance.maxHeartbeats 3200000
-set_option linter.unusedSectionVars false
 
 p2m_open "AlgebraicCurve FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve AlgebraicCurve.Place FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve.Place LinearMap FermatProofs.TateResidueTraceCompatibility.LinearMap Submodule FermatProofs.TateResidueTraceCompatibility.Submodule"
 p2m_open "ModularCurve.TateResidue FermatProofs.TateResidueTraceCompatibility.ModularCurve.TateResidue FermatProofs.TateResidueTraceCompatibility.ModularCurve.PlaceCompletionComparison"
@@ -920,7 +891,6 @@ section
 
 set_option maxHeartbeats 6400000
 set_option synthInstance.maxHeartbeats 3200000
-set_option linter.unusedSectionVars false
 
 p2m_open "AlgebraicCurve FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve AlgebraicCurve.Place FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve.Place LinearMap FermatProofs.TateResidueTraceCompatibility.LinearMap Submodule FermatProofs.TateResidueTraceCompatibility.Submodule"
 p2m_open "ModularCurve.TateResidue FermatProofs.TateResidueTraceCompatibility.ModularCurve.TateResidue"
@@ -980,7 +950,6 @@ section
 
 set_option maxHeartbeats 6400000
 set_option synthInstance.maxHeartbeats 3200000
-set_option linter.unusedSectionVars false
 
 p2m_open "AlgebraicCurve FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve AlgebraicCurve.Place FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve.Place LinearMap FermatProofs.TateResidueTraceCompatibility.LinearMap Submodule FermatProofs.TateResidueTraceCompatibility.Submodule"
 p2m_open "ModularCurve.TateResidue FermatProofs.TateResidueTraceCompatibility.ModularCurve.TateResidue"
@@ -1011,7 +980,6 @@ section
 
 set_option maxHeartbeats 6400000
 set_option synthInstance.maxHeartbeats 3200000
-set_option linter.unusedSectionVars false
 
 p2m_open "AlgebraicCurve FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve AlgebraicCurve.Place FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve.Place LinearMap FermatProofs.TateResidueTraceCompatibility.LinearMap Submodule FermatProofs.TateResidueTraceCompatibility.Submodule"
 p2m_open "ModularCurve.TateResidue FermatProofs.TateResidueTraceCompatibility.ModularCurve.TateResidue"
@@ -1159,8 +1127,6 @@ section
 
 set_option maxHeartbeats 6400000
 set_option synthInstance.maxHeartbeats 3200000
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 
 p2m_open "AlgebraicCurve FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve AlgebraicCurve.Place FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve.Place LinearMap FermatProofs.TateResidueTraceCompatibility.LinearMap Submodule FermatProofs.TateResidueTraceCompatibility.Submodule"
 p2m_open "ModularCurve.TateResidue FermatProofs.TateResidueTraceCompatibility.ModularCurve.TateResidue"
@@ -1193,7 +1159,6 @@ section
 
 set_option maxHeartbeats 6400000
 set_option synthInstance.maxHeartbeats 3200000
-set_option linter.unusedSectionVars false
 
 p2m_open "AlgebraicCurve FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve AlgebraicCurve.Place FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve.Place LinearMap FermatProofs.TateResidueTraceCompatibility.LinearMap Submodule FermatProofs.TateResidueTraceCompatibility.Submodule"
 p2m_open "ModularCurve.TateResidue FermatProofs.TateResidueTraceCompatibility.ModularCurve.TateResidue"
@@ -1225,7 +1190,6 @@ section
 
 set_option maxHeartbeats 6400000
 set_option synthInstance.maxHeartbeats 3200000
-set_option linter.unusedSectionVars false
 
 p2m_open "AlgebraicCurve FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve AlgebraicCurve.Place FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve.Place LinearMap FermatProofs.TateResidueTraceCompatibility.LinearMap Submodule FermatProofs.TateResidueTraceCompatibility.Submodule"
 p2m_open "ModularCurve.TateResidue FermatProofs.TateResidueTraceCompatibility.ModularCurve.TateResidue FermatProofs.TateResidueTraceCompatibility.ModularCurve.PlaceCompletionComparison"
@@ -1255,11 +1219,6 @@ p2m_reactivate "FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve Fermat
 section
 section
 
-set_option maxHeartbeats 12800000
-set_option synthInstance.maxHeartbeats 6400000
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
 
 p2m_open "AlgebraicCurve FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve AlgebraicCurve.Place FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve.Place LinearMap FermatProofs.TateResidueTraceCompatibility.LinearMap Submodule FermatProofs.TateResidueTraceCompatibility.Submodule"
 p2m_open "ModularCurve.TateResidue FermatProofs.TateResidueTraceCompatibility.ModularCurve.TateResidue"
@@ -1320,10 +1279,6 @@ p2m_reactivate "FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve Fermat
 section
 section
 
-set_option maxHeartbeats 12800000
-set_option synthInstance.maxHeartbeats 6400000
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 
 p2m_open "AlgebraicCurve FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve AlgebraicCurve.Place FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve.Place LinearMap FermatProofs.TateResidueTraceCompatibility.LinearMap Submodule FermatProofs.TateResidueTraceCompatibility.Submodule"
 p2m_open "ModularCurve.TateResidue FermatProofs.TateResidueTraceCompatibility.ModularCurve.TateResidue"
@@ -1356,11 +1311,6 @@ p2m_reactivate "FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve Fermat
 section
 section
 
-set_option maxHeartbeats 12800000
-set_option synthInstance.maxHeartbeats 6400000
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
 
 p2m_open "AlgebraicCurve FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve AlgebraicCurve.Place FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve.Place LinearMap FermatProofs.TateResidueTraceCompatibility.LinearMap Submodule FermatProofs.TateResidueTraceCompatibility.Submodule"
 p2m_open "ModularCurve.TateResidue FermatProofs.TateResidueTraceCompatibility.ModularCurve.TateResidue"
@@ -1517,11 +1467,6 @@ p2m_reactivate "FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve Fermat
 section
 section
 
-set_option maxHeartbeats 12800000
-set_option synthInstance.maxHeartbeats 6400000
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
 
 p2m_open "AlgebraicCurve FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve AlgebraicCurve.Place FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve.Place LinearMap FermatProofs.TateResidueTraceCompatibility.LinearMap Submodule FermatProofs.TateResidueTraceCompatibility.Submodule"
 p2m_open "ModularCurve.TateResidue FermatProofs.TateResidueTraceCompatibility.ModularCurve.TateResidue"
@@ -1760,11 +1705,6 @@ p2m_reactivate "FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve Fermat
 section
 section
 
-set_option maxHeartbeats 12800000
-set_option synthInstance.maxHeartbeats 6400000
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
 
 p2m_open "AlgebraicCurve FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve AlgebraicCurve.Place FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve.Place LinearMap FermatProofs.TateResidueTraceCompatibility.LinearMap Submodule FermatProofs.TateResidueTraceCompatibility.Submodule"
 p2m_open "ModularCurve.TateResidue FermatProofs.TateResidueTraceCompatibility.ModularCurve.TateResidue"
@@ -1821,11 +1761,6 @@ p2m_reactivate "FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve Fermat
 section
 section
 
-set_option maxHeartbeats 12800000
-set_option synthInstance.maxHeartbeats 6400000
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
 
 p2m_open "AlgebraicCurve FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve AlgebraicCurve.Place FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve.Place LinearMap FermatProofs.TateResidueTraceCompatibility.LinearMap Submodule FermatProofs.TateResidueTraceCompatibility.Submodule"
 p2m_open "ModularCurve.TateResidue FermatProofs.TateResidueTraceCompatibility.ModularCurve.TateResidue"
@@ -2103,10 +2038,6 @@ section
 section
 
 set_option maxHeartbeats 25600000
-set_option synthInstance.maxHeartbeats 6400000
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
 
 p2m_open "AlgebraicCurve FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve AlgebraicCurve.Place FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve.Place LinearMap FermatProofs.TateResidueTraceCompatibility.LinearMap Submodule FermatProofs.TateResidueTraceCompatibility.Submodule"
 p2m_open "ModularCurve.TateResidue FermatProofs.TateResidueTraceCompatibility.ModularCurve.TateResidue"
@@ -2317,10 +2248,6 @@ section
 section
 
 set_option maxHeartbeats 51200000
-set_option synthInstance.maxHeartbeats 6400000
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
 
 p2m_open "AlgebraicCurve FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve AlgebraicCurve.Place FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve.Place LinearMap FermatProofs.TateResidueTraceCompatibility.LinearMap Submodule FermatProofs.TateResidueTraceCompatibility.Submodule"
 p2m_open "ModularCurve.TateResidue FermatProofs.TateResidueTraceCompatibility.ModularCurve.TateResidue"
@@ -2668,10 +2595,6 @@ section
 section
 
 set_option maxHeartbeats 25600000
-set_option synthInstance.maxHeartbeats 6400000
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
 
 p2m_open "AlgebraicCurve FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve AlgebraicCurve.Place FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve.Place LinearMap FermatProofs.TateResidueTraceCompatibility.LinearMap Submodule FermatProofs.TateResidueTraceCompatibility.Submodule"
 p2m_open "ModularCurve.TateResidue FermatProofs.TateResidueTraceCompatibility.ModularCurve.TateResidue"
@@ -2786,7 +2709,6 @@ section
 
 set_option maxHeartbeats 6400000
 set_option synthInstance.maxHeartbeats 3200000
-set_option linter.unusedSectionVars false
 
 p2m_open "AlgebraicCurve FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve AlgebraicCurve.Place FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve.Place IsDedekindDomain FermatProofs.TateResidueTraceCompatibility.IsDedekindDomain TensorProduct FermatProofs.TateResidueTraceCompatibility.TensorProduct"
 open AlgebraicCurve.ResidueFieldTraceCompat
@@ -2924,7 +2846,6 @@ section
 
 set_option maxHeartbeats 6400000
 set_option synthInstance.maxHeartbeats 3200000
-set_option linter.unusedSectionVars false
 
 p2m_open "AlgebraicCurve FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve AlgebraicCurve.Place FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve.Place IsDedekindDomain FermatProofs.TateResidueTraceCompatibility.IsDedekindDomain TensorProduct FermatProofs.TateResidueTraceCompatibility.TensorProduct IsLocalRing FermatProofs.TateResidueTraceCompatibility.IsLocalRing"
 p2m_open_scoped "AlgebraicCurve.Place FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve.Place Valued FermatProofs.TateResidueTraceCompatibility.Valued NNReal FermatProofs.TateResidueTraceCompatibility.NNReal WithZero FermatProofs.TateResidueTraceCompatibility.WithZero"
@@ -3029,9 +2950,6 @@ section
 
 set_option maxHeartbeats 25600000
 set_option synthInstance.maxHeartbeats 9600000
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
 
 p2m_open "AlgebraicCurve FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve AlgebraicCurve.Place FermatProofs.TateResidueTraceCompatibility.AlgebraicCurve.Place LinearMap FermatProofs.TateResidueTraceCompatibility.LinearMap Submodule FermatProofs.TateResidueTraceCompatibility.Submodule"
 p2m_open "ModularCurve.TateResidue FermatProofs.TateResidueTraceCompatibility.ModularCurve.TateResidue FermatProofs.TateResidueTraceCompatibility.ModularCurve.FiberCompletionSeparable"

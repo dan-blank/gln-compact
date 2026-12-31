@@ -5,8 +5,6 @@ import Functoriality.SmallRank.Statements.UnitaryShimuraVariety.ComplexAnalysis
 import Functoriality.SmallRank.ModuliSpaces.ComplexUniformisation.Purity
 section
 open NumberField Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace MiddleDegreeVanishing
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]
@@ -120,8 +118,6 @@ end
 end
 section
 open NumberField Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace MiddleDegreeVanishing
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]
@@ -218,7 +214,6 @@ end RationalLevelSimilitude
 end MiddleDegreeVanishing
 end
 end
-section
 section
 open CategoryTheory AlgebraicGeometry NumberField
 noncomputable section
@@ -400,8 +395,6 @@ end SmoothnessAlongAction
 end MiddleDegreeVanishing
 end
 end
-end
-section
 section
 open NumberField Set Metric Module Topology
 noncomputable section
@@ -640,8 +633,6 @@ end ClosedSubvarietyMeagre
 end MiddleDegreeVanishing
 end
 end
-end
-section
 section
 open CategoryTheory AlgebraicGeometry NumberField Set Topology Matrix
 open scoped ComplexOrder
@@ -846,6 +837,5 @@ theorem psi_cont {E : Type} [TopologicalSpace E] {v : E → UniformisedCompactif
 
 end FrameBlockCoordinateContinuity
 end MiddleDegreeVanishing
-end
 end
 end

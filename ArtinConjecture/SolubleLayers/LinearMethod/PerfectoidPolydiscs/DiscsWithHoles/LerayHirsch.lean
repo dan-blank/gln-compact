@@ -5,7 +5,6 @@ noncomputable section
 open Filter Topology
 namespace ArtinSoluble.L.BerkovichSpaces.LerayHirsch
 open Cx
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [Fact p.Prime] {R S κ : Type} [CommRing R] [Algebra ℂ_[p] R] [CommRing S] [Algebra ℂ_[p] S] [Fintype κ]
   {f : R →ₐ[ℂ_[p]] S} {Z : Set (Pt p R)} {Z' : Set (Pt p S)} {k l : ℤ} {φ c : AlexanderSpanierDeRhamCochain p R} {n : κ → ℕ} {e : κ → AlexanderSpanierDeRhamCochain p S} {ψ : κ → AlexanderSpanierDeRhamCochain p R}
 

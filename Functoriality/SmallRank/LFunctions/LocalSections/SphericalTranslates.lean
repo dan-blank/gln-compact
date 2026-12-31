@@ -2,7 +2,6 @@ import Functoriality.SmallRank.LFunctions.LocalSections.HolomorphicSections
 import Functoriality.SmallRank.LFunctions.LocalSections.SphericalLine
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SymplecticTransfer.LF
 open AdelicSymplecticBasics
@@ -36,7 +35,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SymplecticTransfer.LF
 open AdelicSymplecticBasics

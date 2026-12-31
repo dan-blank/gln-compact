@@ -4,7 +4,6 @@ open NumberField IsDedekindDomain Filter Complex RamanujanSelberg Matrix Measure
 open scoped Classical ComplexConjugate ENNReal Topology
 
 noncomputable section
-section
 namespace GeneralLinearForms.Proofs₂.LocalLevelBoundColumnInvariance.CongruenceInvariance
 open GeneralLinearForms.SatakeSystemBackground GeneralLinearForms.SymmetricFunctions GeneralLinearForms.RankinSelbergDefinitions GeneralLinearForms.ConverseTheoremPreliminaries GeneralLinearForms.GodementJacquet GeneralLinearForms.WhittakerRays GeneralLinearForms.EigenvectorFromZeros GeneralLinearForms.AdelicAnalysis GeneralLinearForms.ReductionTheory GeneralLinearForms.MirabolicExpansion GeneralLinearForms.LocalZetaFunction
 open GeneralLinearForms.Proofs₂.LocalHeckeEigenvalue₂ GeneralLinearForms.Proofs₂.WhittakerLevelInvariance GeneralLinearForms.Proofs₂.BandIdentitySeriesBounds
@@ -69,8 +68,6 @@ theorem main : ConverseTheoremPreliminaries.St_base → SymmetricFunctions.Local
   · exact fixed_of_newform_level B hw hC hL hJ hU hϖ ht0 ht hCl hN hj
 
 end GeneralLinearForms.Proofs₂.LocalLevelBoundColumnInvariance.CongruenceInvariance
-end
-section
 namespace GeneralLinearForms.Proofs₂.LocalLevelBoundWhittakerSum.LevelBoundHeckeStep
 open GeneralLinearForms.SatakeSystemBackground GeneralLinearForms.SymmetricFunctions GeneralLinearForms.RankinSelbergDefinitions GeneralLinearForms.ConverseTheoremPreliminaries GeneralLinearForms.GodementJacquet GeneralLinearForms.WhittakerRays GeneralLinearForms.LocalZetaFunction GeneralLinearForms.SpinorDefinitions GeneralLinearForms.AdelicAnalysis GeneralLinearForms.ReductionTheory GeneralLinearForms.GammaMultiplicativity GeneralLinearForms.LocalLevelBound
 open GeneralLinearForms.Proofs₂.WhittakerSupportBound (el elementary_apply unipotent_elementary superdiagonal_diagonal_conj_elementary)
@@ -150,4 +147,3 @@ theorem main : ConverseTheoremPreliminaries.St_base → NumberFieldPlaces.St_q1 
   exact this
 
 end GeneralLinearForms.Proofs₂.LocalLevelBoundWhittakerSum.LevelBoundHeckeStep
-end

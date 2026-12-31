@@ -4,11 +4,9 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Smooth.StalkRe
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GeometricProperties.IntegralOverAlgebraicallyClosed
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GeometricProperties.ConnectedOfIrreducible
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GeometricProperties.ConnectedDescendsSurjective
-section
 namespace FermatProofs.S_GoodReductionJacobian_AbelianSchemePropertyBundle_geometricallyIntegral
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
-set_option autoImplicit false
 
 universe u
 
@@ -162,7 +160,6 @@ theorem solution
   exact IsIntegral.of_isIso h.isoPullback.inv
 end S_GoodReductionJacobian_AbelianSchemePropertyBundle_geometricallyIntegral
 end FermatProofs
-end
 section
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 

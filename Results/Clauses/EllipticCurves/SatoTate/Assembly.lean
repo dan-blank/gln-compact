@@ -1,7 +1,6 @@
 import Results.Clauses.EllipticCurves.SatoTate.FrobeniusClasses
 import Reciprocity.FontaineMazur.EllipticCurves.SatoTate.Main
 
-set_option autoImplicit false
 
 noncomputable section
 

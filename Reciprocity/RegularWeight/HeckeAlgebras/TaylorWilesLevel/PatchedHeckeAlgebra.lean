@@ -10,7 +10,6 @@ open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing P
 open DerivedPatching (Cx cc)
 open TameTaylorWilesSystems (Fv Gv firstS)
 open ArithmeticGroupCohomology (Level Fn)
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace NormFunctor
@@ -135,7 +134,6 @@ open scoped Classical Matrix
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing PolarisedDeformation IsLocalRing Filter MvPolynomial
 open DerivedPatching (Cx cc)
 open TameTaylorWilesSystems (firstS)
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace NormFunctor
@@ -204,7 +202,6 @@ open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing P
 open DerivedPatching (Cx cc)
 open TameTaylorWilesSystems (Fv Gv firstS)
 open ArithmeticGroupCohomology (Level Fn)
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace NormFunctor
@@ -361,7 +358,6 @@ open scoped Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing PolarisedDeformation IsLocalRing Filter MvPolynomial
 open DerivedPatching (Cx cc)
 open ArithmeticGroupCohomology (Level)
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace NormFunctor.TowerOccurrenceComparison
@@ -474,7 +470,6 @@ section
 open scoped Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing PolarisedDeformation IsLocalRing Filter MvPolynomial
 open DerivedPatching (Cx cc)
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace NormFunctor.ProductTowerCondition
@@ -611,7 +606,6 @@ section
 open scoped Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing PolarisedDeformation IsLocalRing Filter MvPolynomial
 open TameTaylorWilesSystems (firstS)
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace NormFunctor.PatchedTorsionPoint
@@ -705,7 +699,6 @@ section
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing PolarisedDeformation IsLocalRing
 open DerivedPatching (cc maximalIdealExtension₂)
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NormFunctor.UniformizerQuotient
 variable {l : ℕ} [Fact l.Prime] {E : Cf l}
@@ -826,8 +819,6 @@ section
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing PolarisedDeformation IsLocalRing
 open DerivedPatching (Cx cc maximalIdealExtension₂)
 
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace NormFunctor.CohomologyAnnihilatorReduction
 
@@ -1224,7 +1215,6 @@ section
 open scoped NumberField
 open IsDedekindDomain
 open ArithmeticGroupCohomology (Level Fn)
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace NormFunctor.TaylorWilesProductRep

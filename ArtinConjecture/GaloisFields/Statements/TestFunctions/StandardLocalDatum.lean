@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.Statements.TestFunctions.UniformPureSystems
 import ArtinConjecture.GaloisFields.Statements.ThetaSystems.LevelAndConductorCount
 import ArtinConjecture.GaloisFields.Statements.ConverseTheorem.OrbitSum
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField MeasureTheory
 open scoped Classical
 noncomputable section

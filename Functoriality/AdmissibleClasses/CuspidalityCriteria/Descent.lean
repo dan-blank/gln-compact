@@ -12,7 +12,6 @@ end AdmissibleClasses.P.CuspidalityCriteria₃.GaloisTypeDescent
 namespace AdmissibleClasses.P
 section
 variable [AdmissibleFieldClass] [ClassCuspidalityHypotheses]
-set_option linter.unusedSectionVars false
 set_option synthInstance.maxHeartbeats 400000
 set_option maxHeartbeats 800000
 section
@@ -22,8 +21,6 @@ open Filter
 open _root_.RamanujanSelberg
 open _root_.CyclicBaseChange
 open scoped Classical Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace CuspidalityCriteria₃
 theorem desc : TransferCuspidality.CuspidalityInputs → TransferCuspidality.AdjunctionInExtensions → CuspidalityCriteria₃.PrimeDegreeTransferCriteria → CuspidalityCriteria₃.StrongArtinSolvableImage → TransferCuspidality.ClassFunctionMatching → TransferCuspidality.MatchingFunctoriality → TransferCuspidality.ArtinGaloisTypePairing → TransferCuspidality.FiniteGroupCharacterTheory₂ → TransferCuspidality.InvariantIrreducibleExtends →

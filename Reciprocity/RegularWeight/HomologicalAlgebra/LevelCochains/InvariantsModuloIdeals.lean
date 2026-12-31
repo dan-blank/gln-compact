@@ -417,7 +417,6 @@ section
 open scoped NumberField
 open IsDedekindDomain
 open ArithmeticGroupCohomology (Level Fn)
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace NormFunctor.FixedFunctionCosets
@@ -505,7 +504,6 @@ section
 open scoped NumberField
 open IsDedekindDomain
 open ArithmeticGroupCohomology (Level Fn)
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace NormFunctor.HeckeOperatorValueSum
@@ -611,8 +609,6 @@ section
 
 open ArithmeticGroupCohomology (Level Fn transl)
 
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace NormFunctor.InvariantVectorLiftKernel
 variable {A 𝒢 : Type} [CommRing A] [Group 𝒢] {L : Level A 𝒢} {T : Type} [CommRing T] [Algebra A T]
@@ -717,8 +713,6 @@ section
 open ArithmeticGroupCohomology (Level Fn transl)
 open NormFunctor.InvariantVectorLiftKernel
 
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace NormFunctor.FunctionReductionMap
 variable {A 𝒢 : Type} [CommRing A] [Group 𝒢] {d : ℕ}
@@ -820,8 +814,6 @@ open ArithmeticGroupCohomology (Level Fn transl)
 open DerivedPatching (Cx)
 open NormFunctor.InvariantVectorLiftKernel NormFunctor.FunctionReductionMap
 
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace NormFunctor.CochainReductionKernel
 
@@ -955,8 +947,6 @@ open DerivedPatching (Cx)
 open MvPolynomial
 open NormFunctor.InvariantVectorLiftKernel NormFunctor.FunctionReductionMap NormFunctor.CochainReductionKernel
 
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace NormFunctor.InvariantsLevelComparison
 variable {l : ℕ} [Fact l.Prime] {E : Cf l} {F : Type} [Field F] [NumberField F] {m q n : ℕ} {𝒢 Γ : Type}
@@ -1056,8 +1046,6 @@ open DerivedPatching (Cx)
 open MvPolynomial
 open NormFunctor.InvariantVectorLiftKernel NormFunctor.FunctionReductionMap NormFunctor.CochainReductionKernel
 
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace NormFunctor.IwahoriLevelTrace
 

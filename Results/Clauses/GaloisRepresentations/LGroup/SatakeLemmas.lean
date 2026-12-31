@@ -4,7 +4,6 @@ import Results.Clauses.AutomorphicForms.Functoriality.HolomorphicRepresentations
 import Results.Clauses.AutomorphicForms.Functoriality.CharactersToWeilDeligne
 import Results.Clauses.LFunctions.LanglandsLifts.ShapiroLemma
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Matrix Complex

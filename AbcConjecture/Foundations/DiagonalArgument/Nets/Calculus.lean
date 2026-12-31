@@ -11,8 +11,6 @@ open SpectralPoints (Bits)
 open W (F)
 open Comp (Lit nv vn nv_vn_of_lt_two_pow nv_lt_two_pow binaryValue_injective binaryValue_eq_sum)
 open Fintype (card)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 variable [V₀ : Val]
 lemma ind_and (p q : Prop) : (ind (p ∧ q) : WeightRing) = ind p * ind q := (ind_mul ..).symm

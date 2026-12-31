@@ -3,8 +3,6 @@ import Functoriality.SmallRank.AbelianVarieties.AbelianSchemes.WeilPairingCalcul
 import Functoriality.SmallRank.AbelianVarieties.AbelianSchemes.IsogenyCriterion
 import Functoriality.SmallRank.ModuliSpaces.PELModuli.Defs02
 import Functoriality.SmallRank.ModuliSpaces.PELModuli.Statements
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 section
@@ -264,9 +262,6 @@ end
 end
 end MiddleDegreeVanishing
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 section
@@ -322,5 +317,4 @@ end SG
 end
 end
 end MiddleDegreeVanishing
-end
 end

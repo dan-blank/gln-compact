@@ -9,8 +9,6 @@ open AutomorphicRepresentationsGL (GA Cusp coE jC)
 open SimpleTraceFormula LocalHarmonicAnalysis UnitaryBaseChange UnitaryBaseChange.CuspidalSubspaceClosure
 open UnitaryTraceComparison UnitaryTraceComparison.Arc SymplecticTransfer LocalHarmonicAnalysis.NumberFieldFlath LocalHarmonicAnalysis.GlobalFlathSymplectic AutomorphicRepresentationsGL ContinuousLinearMap LocalHarmonicAnalysis.Lr UnitaryBaseChange.ConjugateCoefficientVector
 open ArtinGalois.ArchimedeanStandardDatum
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArtinGaloisProofs.TotallyComplexLatticeDatum
 variable {E : Type} [Field E] [NumberField E] [IsTotallyComplex E] {n : ℕ}

@@ -8,7 +8,6 @@ import Functoriality.Statements.AutomorphicForms.CentralCharacter.ScalarSubquoti
 section
 open NumberField IsDedekindDomain MeasureTheory Matrix Complex Filter
 open scoped Classical ContDiff Matrix.Norms.Operator
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicRepComparison.V.BlockSlices
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk
@@ -96,7 +95,6 @@ end
 section
 open NumberField IsDedekindDomain MeasureTheory Matrix Complex Filter
 open scoped Classical ContDiff Matrix.Norms.Operator
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicRepComparison.V.BlockSlices
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk
@@ -244,7 +242,6 @@ end
 section
 open NumberField IsDedekindDomain MeasureTheory Matrix Complex Filter
 open scoped Classical ContDiff Matrix.Norms.Operator
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicRepComparison.V.BlockSlices
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk
@@ -343,7 +340,6 @@ end
 section
 open NumberField IsDedekindDomain MeasureTheory Matrix Complex Filter
 open scoped Classical ContDiff Matrix.Norms.Operator
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AutomorphicRepComparison.V.BlockSlices
@@ -460,7 +456,6 @@ end
 section
 open NumberField IsDedekindDomain MeasureTheory Matrix Complex Filter
 open scoped Classical ContDiff Matrix.Norms.Operator
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicRepComparison.V.BlockSlices
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk

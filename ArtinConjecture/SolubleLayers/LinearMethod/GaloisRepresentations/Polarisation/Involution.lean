@@ -7,7 +7,6 @@ open Lines Polynomial IsLocalRing
 open Fix (Lev 𝔸 univ chi lower at')
 variable {p : ℕ} [Fact p.Prime] {D : Setting p} {Λ k : Type} [CommRing Λ] [CA.IsCNL Λ] [PComplete p Λ] [Field k] {S T : Lev D.K}
   {x : 𝔸 D.B Λ S →+* k} {γ : D.GK}
-set_option linter.unusedSectionVars false
 
 theorem map_conj_conj_eq {G : Type} [CommGroup G] (f : D.GK →* G) (g : D.GK) : f (D.cK (D.cK g)) = f g := by
   let n : D.GK := ⟨_, D.N_le_K D.c_sq⟩

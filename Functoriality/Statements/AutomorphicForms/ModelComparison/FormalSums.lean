@@ -1,7 +1,6 @@
 import Functoriality.Statements.Statements.AutomorphicRepresentations.FormalSumStatements
 open NumberField IsDedekindDomain Matrix Complex Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicRepComparison
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk Langlands

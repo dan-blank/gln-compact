@@ -3,7 +3,6 @@ import Functoriality.SmallRank.LFunctions.Unfolding.FunctionalEquationOnLine
 import Functoriality.SmallRank.Adeles.AdelicGroups.MatrixGroups
 section
 open NumberField
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker
 open SymplecticTransfer UnitaryLift
@@ -17,8 +16,6 @@ end
 end
 section
 open NumberField Matrix Filter Topology LocalFactorsTheory
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.UnitaryFunctionalEquation
 open UnitaryLift SymplecticTransfer.LocalZetaIntegrals
@@ -101,8 +98,6 @@ end
 end
 section
 open NumberField Matrix Filter Topology LocalFactorsTheory
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.UnitaryFunctionalEquation
 open UnitaryLift SymplecticTransfer.LocalZetaIntegrals
@@ -239,8 +234,6 @@ end
 end
 section
 open NumberField Matrix Filter Topology LocalFactorsTheory
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.UnitaryFunctionalEquation
 open UnitaryLift SymplecticTransfer.LocalZetaIntegrals
@@ -274,8 +267,6 @@ end
 end
 section
 open NumberField Matrix Filter Topology LocalFactorsTheory
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.UnitaryFunctionalEquation
 open UnitaryLift SymplecticTransfer.LocalZetaIntegrals
@@ -409,10 +400,7 @@ theorem gammaRatioProductOne_of_lift (hn : 1 ≤ n) (hL : Loc) (hG : Glob ψ m) 
 end UnitaryWhittaker.UnitaryFunctionalEquation
 end
 end
-section
-set_option linter.unusedVariables false
 namespace UnitaryWhittaker
 theorem t32 (hLne : PartialLFunctionNonvanishing) : GammaRatioProductOneAll := fun hB hL hJS E _ _ _ n κ ψ m σ0 ℒ hU hn hG hLf hII =>
   UnitaryFunctionalEquation.gammaRatioProductOne_of_lift hn hL hG hLf hII (hLne hB hL hJS E n κ ψ m σ0 ℒ hU hn hG hLf)
 end UnitaryWhittaker
-end

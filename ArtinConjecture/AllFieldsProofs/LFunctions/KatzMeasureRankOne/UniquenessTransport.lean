@@ -5,7 +5,6 @@ import ArtinConjecture.SolubleLayers.ZetaCocycles.Twists
 import ArtinConjecture.SolubleLayers.ZetaCocycles.TwistParameter
 import ArtinConjecture.SolubleLayers.CharacterMainConjecture.Zeta.AlgebraicCharacters
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 namespace ArtinAllFieldsLemmas.KatzUniquenessTransport

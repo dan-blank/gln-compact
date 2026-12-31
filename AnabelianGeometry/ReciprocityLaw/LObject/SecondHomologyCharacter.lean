@@ -1,7 +1,6 @@
 import AnabelianGeometry.ReciprocityLaw.LObject.SecondHomologyLifts
 import AnabelianGeometry.ReciprocityLaw.LObject.Resolution
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.LObject

@@ -1,7 +1,6 @@
 import Results.AllFields.AdelicFamilies.StrongApproximation
 import Results.AllFields.RankTwo.FiniteLevel
 
-set_option autoImplicit false
 
 open NumberField IsDedekindDomain Filter Matrix Topology
 open scoped Classical nonZeroDivisors

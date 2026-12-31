@@ -4,7 +4,6 @@ import ArtinConjecture.AllFieldsProofs.BlockStep.SimpleZeros.Hensel
 import ArtinConjecture.AllFieldsProofs.BlockStep.SimpleZeros.SelmerLine
 import ArtinConjecture.AllFieldsProofs.BlockStep.SimpleZeros.FrobeniusLinearAlgebra
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 namespace ArtinAllFieldsProofs.CharacterZeros

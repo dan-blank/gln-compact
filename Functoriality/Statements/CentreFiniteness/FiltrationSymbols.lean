@@ -3,7 +3,6 @@ import Functoriality.SmallRank.RealGroups.Capelli.Determinant
 section
 open NumberField Matrix MvPolynomial
 open scoped ContDiff Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicRepComparison.Z.A
 open AutomorphicRepresentation AutomorphicRepComparison.Z
@@ -17,7 +16,6 @@ end
 section
 open NumberField Matrix MvPolynomial
 open scoped ContDiff Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicRepComparison.Z.A
 open AutomorphicRepresentation AutomorphicRepComparison.Z
@@ -45,7 +43,6 @@ end
 section
 open NumberField Matrix MvPolynomial
 open scoped ContDiff Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicRepComparison.Z.A
 open AutomorphicRepresentation AutomorphicRepComparison.Z

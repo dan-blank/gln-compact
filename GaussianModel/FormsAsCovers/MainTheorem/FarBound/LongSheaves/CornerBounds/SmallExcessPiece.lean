@@ -3,7 +3,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.FarBound.LongSheaves.CornerBounds
 
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 800000
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace FormsAsCovers.Summit.Far.End

@@ -2,7 +2,6 @@ import Functoriality.SmallRank.EtaleCohomology.Foundations.EtaleSheaves
 section
 open CategoryTheory Limits AlgebraicGeometry Opposite
 noncomputable section
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency.types false
 namespace EtaleCohomologyTheory
 variable {R : Type} [CommRing R]
@@ -117,7 +116,6 @@ end
 section
 open CategoryTheory Limits AlgebraicGeometry Opposite
 noncomputable section
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency.types false
 namespace EtaleCohomologyTheory
 variable {R : Type} [CommRing R]

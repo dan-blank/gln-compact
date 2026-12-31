@@ -4,7 +4,6 @@ import Functoriality.SmallRank.ClassFieldTheory.AlgebraicCharacters.IdelicExiste
 section
 open scoped Matrix Classical Pointwise
 open PadicHodge CharactersWithLocalConditions AutomorphyLiftingStatement TensorProductLifting NumberField
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeilDeligneTheory.A
 variable {l : ℕ} [Fact l.Prime] {F E₀ : Fld}

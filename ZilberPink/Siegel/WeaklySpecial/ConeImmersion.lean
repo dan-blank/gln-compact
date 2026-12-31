@@ -1,7 +1,6 @@
 import Mathlib
 import ZilberPink.Siegel.SiegelMethodStatements
 
-set_option autoImplicit false
 noncomputable section
 namespace SiegelZilberPink
 open Matrix Complex Filter Topology

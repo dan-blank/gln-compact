@@ -1,6 +1,5 @@
 import AbelianVarieties.MumfordTate.TateForms.Heights.TruncatedSections.UniformSize
 
-set_option autoImplicit false
 
 open MvPolynomial
 

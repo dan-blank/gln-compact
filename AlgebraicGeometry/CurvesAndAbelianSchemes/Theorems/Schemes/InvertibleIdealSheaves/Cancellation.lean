@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.RelativeCartierDivisor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_mul_left_cancel
 
-set_option autoImplicit false
 
 universe u
 
@@ -34,10 +32,8 @@ theorem solution {X : Scheme.{u}}
     exact Ideal.span_singleton_mul_right_injective_of_mem_nonZeroDivisors (hg x) hx
 end S_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_mul_left_cancel
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

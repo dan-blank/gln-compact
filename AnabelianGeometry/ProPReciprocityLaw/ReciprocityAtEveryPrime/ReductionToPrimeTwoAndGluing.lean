@@ -5,7 +5,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Eigenforms.ProPReciprocityTheorem
 import AnabelianGeometry.ProPReciprocityLaw.PuncturedCurves.WeilNumbersOfLayers
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.Main
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Dyadic
 

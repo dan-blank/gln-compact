@@ -2,8 +2,6 @@ import Functoriality.SmallRank.AutomorphicForms.EisensteinContinuation.Intermedi
 import Functoriality.SmallRank.AutomorphicForms.GenuineSections.FinitenessAndBounds
 import Functoriality.SmallRank.Statements.SymplecticTransfer.ThetaEisensteinHypotheses
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace EisensteinContinuation.C
 open SymplecticTransfer AdelicSymplecticBasics AdelicThetaCover

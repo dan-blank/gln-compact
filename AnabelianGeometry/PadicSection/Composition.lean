@@ -1,7 +1,6 @@
 import AnabelianGeometry.PadicSection.Composition.Index
 import AnabelianGeometry.PadicSection.Composition.FixedPlaces
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.PadicSection
 open SectionsAndComplements.FunctionField₂ Curve Curve.SectionFixedPlaces

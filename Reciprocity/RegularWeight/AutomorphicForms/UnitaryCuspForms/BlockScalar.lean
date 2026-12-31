@@ -110,7 +110,6 @@ open ChangeOfWeight Filter NumberField
 open AutomorphyLiftingStatement (Ql)
 open IwahoriModel (Rank)
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace CuspidalPointAssembly

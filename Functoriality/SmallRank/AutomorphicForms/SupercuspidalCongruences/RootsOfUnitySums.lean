@@ -3,7 +3,6 @@ import ForMathlib.Compatibility.Statements
 import Functoriality.SmallRank.HeckeAlgebras.Congruences.WeightedAdjoint
 import Functoriality.SmallRank.HeckeAlgebras.Congruences.DoubleCosets
 import Functoriality.SmallRank.HeckeAlgebras.Congruences.CongruentCharacters
-section
 
 namespace TameTaylorWilesSystems.SupercuspidalCongruence
 open Finset
@@ -101,8 +100,6 @@ theorem shortN (Pr : Finset ℕ) (hP : ∀ p ∈ Pr, p.Prime) {J : Type} (s : Fi
   omega
 
 end TameTaylorWilesSystems.SupercuspidalCongruence
-end
-section
 
 namespace TameTaylorWilesSystems.SupercuspidalCongruence
 open scoped ComplexConjugate
@@ -221,8 +218,6 @@ theorem thm62N (hsmall : ∀ z : O, (∀ s : O →+* ℂ, ‖s z‖ < 1) → z =
     exact this k (by rw [pow_succ, hk, zero_mul])
 
 end TameTaylorWilesSystems.SupercuspidalCongruence
-end
-section
 
 namespace TameTaylorWilesSystems.SupercuspidalCongruence
 open scoped ComplexConjugate
@@ -345,8 +340,6 @@ lemma adjoint_formula1 [Fintype (DoubleCosetSpace₂ Γ K)] [DecidableEq (Double
 
 end
 end TameTaylorWilesSystems.SupercuspidalCongruence
-end
-section
 
 namespace TameTaylorWilesSystems.SupercuspidalCongruence
 open scoped ComplexConjugate
@@ -497,7 +490,6 @@ theorem cor64G {Pr : Finset ℕ} {G : Type} [Group G]
 end
 
 end TameTaylorWilesSystems.SupercuspidalCongruence
-end
 section
 
 open scoped NumberField

@@ -1,10 +1,8 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Schemes.SmoothProperCurveFiniteMap
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GeometricProperties.TensorSectionsIsDomain
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SmoothRelativeDimension.SectionStalkDiscreteValuation
-section
 namespace FermatProofs.S_AlgebraicGeometry_SmoothProperCurve_injective_aeval_tensor_of_twoChartPoleDatum
 
-set_option autoImplicit false
 
 universe u
 
@@ -321,7 +319,6 @@ theorem solution
   PoleDatumAevalInjective.main R c ε U V hU hV hUV hUε f g hf hg hfg K hne
 end S_AlgebraicGeometry_SmoothProperCurve_injective_aeval_tensor_of_twoChartPoleDatum
 end FermatProofs
-end
 section
 
 universe u

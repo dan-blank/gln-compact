@@ -2,7 +2,6 @@ import AnabelianGeometry.ReciprocityLaw.Layers.FundamentalGroupComparison
 import AnabelianGeometry.ProPReciprocityLaw.Descent.Defs
 import AnabelianGeometry.ProPGrothendieckConjecture.ProSigmaHomConjecture.KernelAndConstants
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Eigenforms.Smooth

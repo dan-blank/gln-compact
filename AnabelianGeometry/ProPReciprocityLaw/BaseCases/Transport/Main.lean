@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.BaseCases.Transport.Point
 import AnabelianGeometry.ProPReciprocityLaw.BaseCases.Transport.Witness
 
-set_option autoImplicit false
 
 open scoped MatrixGroups ModularForm Topology UpperHalfPlane Real
 open Filter Matrix MumfordTateTateForms MumfordTateTateForms.LG MumfordTateTateForms.LG.LevelRing

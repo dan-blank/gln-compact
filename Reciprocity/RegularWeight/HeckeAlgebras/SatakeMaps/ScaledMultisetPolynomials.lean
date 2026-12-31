@@ -271,7 +271,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace PlaceEigenvalueEvaluation
@@ -436,7 +435,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdelicGL localComponentGL prodGL)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -491,7 +489,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdelicGL localComponentGL prodGL)
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace CongruenceParabolicEmbedding
@@ -529,7 +526,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (GLa GLq rationalToAdelicGL₅ localComponentGL)
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace BlockProjectionSurjective
@@ -597,7 +593,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (GLa GLq rationalToAdelicGL₅ localComponentGL prodGL)
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace IntegralityOffFiniteSet
@@ -642,7 +637,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (GLa GLq rationalToAdelicGL₅ localComponentGL prodGL)
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace UnipotentDensity
@@ -707,7 +701,6 @@ open NumberField
 open AdelicSymplecticBasics (Pl Fv toV)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace PrimeToPPart
@@ -748,7 +741,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (GLa GLq rationalToAdelicGL₅ localComponentGL prodGL)
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace UpperRightBlockCrossTermBound
@@ -790,7 +782,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (GLa GLq rationalToAdelicGL₅ localComponentGL prodGL)
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace UnipotentCoordinateKernel
@@ -844,7 +835,6 @@ open NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace UnipotentLatticeBijection
@@ -898,7 +888,6 @@ open NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace ParabolicLattice
@@ -953,7 +942,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (GLa GLq rationalToAdelicGL₅ localComponentGL prodGL)
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace SmallMatrixSubgroup
@@ -1030,7 +1018,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (GLa GLq rationalToAdelicGL₅ localComponentGL prodGL)
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace DenominatorPowerMembership
@@ -1078,7 +1065,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (GLa GLq rationalToAdelicGL₅ localComponentGL prodGL)
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace LatticeStabiliser
@@ -1132,7 +1118,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (GLa GLq rationalToAdelicGL₅ localComponentGL prodGL)
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace UnipotentCoordinateLattice
@@ -1178,12 +1163,9 @@ end UnipotentCoordinateLattice
 end WeightedShifting
 end
 end
-section
-set_option linter.unusedVariables false
 namespace WeightedShifting
 namespace DeepLevelCoordinateReduction
 theorem deepLevelUnipotentCoordinateHom_of_yc (hYC : UnipotentCoordinateStatements.LatticeCoordinatesAdditive) : DeepLevelUnipotentCoordinateHom :=
   CongruenceParabolicEmbedding.deepLevelUnipotentCoordinateHom_of BlockProjectionSurjective.blk_holds (UnipotentCoordinateLattice.coordinateLattice_of_coordinateHom hYC) UnipotentDensity.dense_holds
 end DeepLevelCoordinateReduction
 end WeightedShifting
-end

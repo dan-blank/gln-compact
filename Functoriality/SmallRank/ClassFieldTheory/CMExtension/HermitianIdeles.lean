@@ -5,7 +5,6 @@ import Functoriality.SmallRank.PadicGroups.HyperspecialSubgroups.Main
 import Functoriality.SmallRank.AutomorphicForms.DefiniteUnitaryGroups.LocalCoefficientSystems
 open scoped NumberField TensorProduct Classical
 open IsDedekindDomain NumberField AutomorphyLiftingStatement DefiniteUnitaryGroup WeilDeligneTheory.F WeilDeligneTheory.A Filter WithZero
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceComparison.CMClassFieldTheory
 section

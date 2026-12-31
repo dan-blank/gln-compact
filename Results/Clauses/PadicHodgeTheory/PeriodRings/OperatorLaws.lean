@@ -1,7 +1,6 @@
 import Results.Clauses.PadicHodgeTheory.PeriodRings.Steps
 import Functoriality.SmallRank.PadicHodgeTheory.PotentialDiagonalisability.Main02
 
-set_option autoImplicit false
 
 noncomputable section
 

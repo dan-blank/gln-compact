@@ -6,7 +6,6 @@ import Functoriality.SmallRank.Topology.AlexanderSpanier.StarShapedExhaustion
 import Functoriality.SmallRank.Topology.AlexanderSpanier.ClusterValuesTranslates
 section
 open Topology Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields.CompactSupportVanishingBoxes
 open ArithmeticGroupCohomology.Top ArithmeticGroupCohomology.DiagonalVanishingSplitting ArithmeticGroupCohomology.CoboundaryZigzag
@@ -242,7 +241,6 @@ end
 end
 section
 open Topology Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields.CompactSupportVanishingBoxes
 open ArithmeticGroupCohomology.Top ArithmeticGroupCohomology.DiagonalVanishingSplitting
@@ -313,7 +311,6 @@ end
 section
 open Topology Filter ArithmeticGroupCohomology.Top
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields.CompactSupportGluing
 variable {S D Λ : Type} [CommRing Λ] [TopologicalSpace D] {q : ℕ}
@@ -524,7 +521,6 @@ end
 end
 section
 open Topology Filter CategoryTheory groupHomology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.CochainClassMaps
 open ArithmeticGroupCohomology.Top
@@ -733,7 +729,6 @@ end
 end
 section
 open Topology Filter CategoryTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.CochainClassMaps
 open ArithmeticGroupCohomology.Top
@@ -762,7 +757,6 @@ theorem compactSupport_vanishing_of_box_fibre (hB : Box) (hF : Fib) (hI : Ind) (
 end ArithmeticGroupCohomology.CochainClassMaps
 end
 end
-section
 noncomputable section
 namespace ArithmeticGroupCohomology.Top
 
@@ -770,11 +764,9 @@ theorem poincareDualityHomology_of_ind (hI : Ind) : PoincareDualityHomology₂ :
 
 end ArithmeticGroupCohomology.Top
 end
-end
 section
 open Topology Filter CategoryTheory
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.QuotientChainShortExact
 open ArithmeticGroupCohomology.Top ArithmeticGroupCohomology.DiagonalVanishingSplitting
@@ -866,7 +858,6 @@ end
 section
 open Topology Filter CategoryTheory Limits
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.QuotientChainShortExact
 open ArithmeticGroupCohomology.Top ArithmeticGroupCohomology.DiagonalVanishingSplitting
@@ -913,7 +904,6 @@ end
 section
 open Topology Filter CategoryTheory Limits
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.QuotientChainShortExact
 section gen
@@ -1001,7 +991,6 @@ end
 section
 open Topology Filter CategoryTheory Limits
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.QuotientChainShortExact
 open ArithmeticGroupCohomology.Top ArithmeticGroupCohomology.DiagonalVanishingSplitting
@@ -1071,7 +1060,6 @@ end
 section
 open Topology Filter CategoryTheory Limits
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.QuotientChainShortExact
 open ArithmeticGroupCohomology.Top ArithmeticGroupCohomology.DiagonalVanishingSplitting
@@ -1160,7 +1148,6 @@ end
 section
 open Topology Filter CategoryTheory Limits
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.QuotientChainShortExact
 open ArithmeticGroupCohomology.Top ArithmeticGroupCohomology.DiagonalVanishingSplitting
@@ -1286,7 +1273,6 @@ end
 end
 section
 open Topology Filter CategoryTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.Top
 open ArithmeticGroupCohomology.QuotientChainShortExact ArithmeticGroupCohomology.DiagonalVanishingSplitting

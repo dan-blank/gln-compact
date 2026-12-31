@@ -13,7 +13,6 @@ open JetModuleSystems.S (one)
 open JetModuleSystems.UltrafilterModuleSystem hiding X
 open Rc hiding C J
 open TranscendenceDegreeOne.E.Cx hiding X
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 attribute [-instance] CStarMatrix.instHMulOfFintypeOfMulOfAddCommMonoid
 

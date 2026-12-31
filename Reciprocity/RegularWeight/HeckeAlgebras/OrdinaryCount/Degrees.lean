@@ -5,7 +5,6 @@ import Reciprocity.RegularWeight.EtaleCohomology.NearbyCycleOperators.ModelsAndP
 import Reciprocity.RegularWeight.AbelianVarieties.IsogenyChains.SchemeCriteria
 import Reciprocity.RegularWeight.Statements.MiddleDegreeVanishing.Vanishing
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing NumberField
 open scoped TensorProduct Matrix
 noncomputable section
@@ -246,7 +245,6 @@ def NonOrdinaryLocusSmoothDivisor : Prop := ∀ (c : AllPlacesAboveLSetting) (Jf
 end UnitaryVanishing
 end
 end
-section
 noncomputable section
 namespace UnitaryVanishing
 open IwahoriModel (Rank)
@@ -275,9 +273,7 @@ structure DK : Prop where
   assOf : AssociatedOfValuation
 end UnitaryVanishing
 end
-end
 section
-set_option linter.unusedSectionVars false
 open NumberField
 open scoped Matrix Classical
 noncomputable section
@@ -417,7 +413,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory AlgebraicGeometry NumberField IsLocalRing
 open scoped Matrix Classical
 noncomputable section
@@ -700,7 +695,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory AlgebraicGeometry NumberField IsLocalRing
 open scoped Matrix Classical
 noncomputable section
@@ -805,7 +799,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField
 open scoped Matrix Classical
 noncomputable section
@@ -880,7 +873,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open scoped Classical
 noncomputable section
 namespace UnitaryVanishing
@@ -1070,7 +1062,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open scoped Classical
 noncomputable section
 namespace UnitaryVanishing
@@ -1273,7 +1264,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField
 open scoped Classical
 noncomputable section

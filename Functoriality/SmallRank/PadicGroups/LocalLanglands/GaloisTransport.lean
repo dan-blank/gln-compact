@@ -6,7 +6,6 @@ import Functoriality.SmallRank.PadicGroups.LocalLanglands.SmoothRepresentations
 import Functoriality.SmallRank.AutomorphicForms.SymmetricPowerDeduction.ParameterAlgebra
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AutomorphicRepresentationsGL.Ld
@@ -254,7 +253,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AutomorphicRepresentationsGL.Ld
@@ -419,7 +417,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AutomorphicRepresentationsGL.Ld
@@ -568,7 +565,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AutomorphicRepresentationsGL.Ld
@@ -679,7 +675,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AutomorphicRepresentationsGL.Ld
@@ -853,7 +848,6 @@ theorem E_all : EpsilonFactorCompatible r ψ ρ ρ' := by
 end AutomorphicRepresentationsGL.Ld
 end
 end
-section
 namespace AutomorphicRepresentationsGL
 open WeilDeligneTheory
 theorem isRec_of (W : WeilGroupTheorems) (D : DeligneEpsilonExistsUnique₂) (J : JPSSRankinSelbergLocalFactors) (J2 : RankinSelbergEpsilonMonomial) (J3 : RankinSelbergGammaMultiplicative) (J8 : Ld.SegmentPairLFactorFormula) (J9 : RankinSelbergLFactorOfInduced) (Z : SegmentProductWhittakerType) {x r}
@@ -869,4 +863,3 @@ theorem localLanglandsGL_of_existsPerField (W : WeilGroupTheorems) (C : CFT) (D 
   obtain ⟨σ, t⟩ := Ld.exists_transport_of_compatible h hc h1 h2
   exact Ld.tr_all C D He (R x) (R y) (W.laws y) t ρ g
 end AutomorphicRepresentationsGL
-end

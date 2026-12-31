@@ -9,7 +9,6 @@ open IwahoriModel (Rank)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace LocalOutputBounds
@@ -52,7 +51,6 @@ open IwahoriModel (Rank)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace LocalOutputAssembly
@@ -116,7 +114,6 @@ section
 
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace NormSmallVanishing
@@ -191,7 +188,6 @@ open ChangeOfWeight Filter NumberField IsLocalRing CharactersWithLocalConditions
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace DimensionEqualityAssembly

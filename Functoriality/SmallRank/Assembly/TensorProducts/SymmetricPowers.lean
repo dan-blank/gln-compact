@@ -103,8 +103,6 @@ end
 section
 open NumberField Filter Polynomial
 open scoped Classical Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace CMBaseChange
 open AutomorphicRepresentationsGL hiding WBC
@@ -206,8 +204,6 @@ end
 section
 open NumberField Filter Polynomial
 open scoped Classical Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace CMBaseChange
 open AutomorphicRepresentationsGL hiding WBC
@@ -300,8 +296,6 @@ end
 section
 open NumberField Filter Polynomial
 open scoped Classical Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace CMBaseChange
 open AutomorphicRepresentationsGL hiding WBC
@@ -528,18 +522,14 @@ end glob
 end CMBaseChange
 end
 end
-section
 noncomputable section
 namespace CMBaseChange
 theorem ex2 (I : AutomorphicTensorProduct.In) : SmallTensorExactness := smallTensorExactness_holds I comb
 end CMBaseChange
 end
-end
 section
 open NumberField Filter Finset
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace CMBaseChange
@@ -626,7 +616,6 @@ theorem tensorAtTowerTop_holds (I : In) : TensorAtTowerTop := fun K _ τ τ' σ 
 end CMBaseChange
 end
 end
-section
 namespace CMBaseChange
 open AutomorphicTensorProduct
 theorem tensorCharacterSupport_holds (I : In) : TensorCharacterSupport := isobaric_tensor_of_local_poles I comb (ex2 I) (local_LFactor_poles I)
@@ -635,4 +624,3 @@ theorem w2I (C : Core) (t : ParahoricTensorTransfer) : W2I := w2i C (own C) t (g
 theorem smP (C : Core) (t : ParahoricTensorTransfer) : SmP := segment_property_of_character_support C (w2I C t) (tensorCharacterSupport_holds C.gl)
 theorem t4F (C : Core) (t : ParahoricTensorTransfer) : TensorProductLocalParameters.T4f := t4f C (smP C t) (smallnessDescent_holds C.gl fl) (principalSeriesOverTower_of_core C (own C))
 end CMBaseChange
-end

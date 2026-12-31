@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.HarmonicAnalysis.ThetaPoisson.MonomialSummand
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open Matrix MeasureTheory Complex MvPolynomial
 open scoped Classical
 noncomputable section

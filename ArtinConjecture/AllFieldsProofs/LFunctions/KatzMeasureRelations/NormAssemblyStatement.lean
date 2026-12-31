@@ -6,7 +6,6 @@ import ArtinConjecture.AllFieldsProofs.LFunctions.KatzMeasureRelations.PullbackC
 import ArtinConjecture.AllFieldsProofs.LFunctions.KatzMeasureRelations.ProjectionExistenceStatement
 import ArtinConjecture.AllFieldsProofs.LFunctions.KatzMeasureRelations.KatzIntegralReadingStatement
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open NumberField IsDedekindDomain Polynomial Filter
 open scoped Classical

@@ -1,7 +1,6 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.DiscClasses.BoundedPoles.HorizontalLimits
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.DiscClasses.BoundedPoles.LaurentCorrespondences
 
-set_option autoImplicit false
 
 namespace AbsoluteGrothendieck.DiscClassDeformation.BoundedPoles
 open AbsoluteGrothendieck.T0 AbsoluteGrothendieck.DiscClassDeformation AbsoluteGrothendieck.OpenSubgroupModule.GaussPointLeaf AbsoluteGrothendieck.OpenSubgroupModule.CoboundaryClassNorm

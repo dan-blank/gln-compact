@@ -17,7 +17,6 @@ theorem finrank_le_finrank_inf_ker_add_one {K V : Type} [Field K] [AddCommGroup 
   rw [← Submodule.map_comap_subtype, Submodule.finrank_map_subtype_eq]
   omega
 
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in

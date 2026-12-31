@@ -7,7 +7,6 @@ import Functoriality.SmallRank.ClassFieldTheory.ArtinMap.ReciprocityStatements
 import Functoriality.SmallRank.NumberFields.SUnits.Chevalley
 import Functoriality.SmallRank.LFunctions.Hecke.GaussianTheta
 import Functoriality.SmallRank.LFunctions.Hecke.FunctionalEquation
-section
 namespace ClassFieldsTheory.S
 variable (h1 : T.FirstInequality) (hF : T.HeckeFunctionalEquation₃)
 theorem ng : T.NormGroupProperties := normGroup_properties (locUnr herbrandQuotientProperties_holds)
@@ -24,8 +23,6 @@ theorem hy : Hy :=
     ch := WeilDeligneTheory.chevalley (WeilDeligneTheory.chebotarev (cheb' h1 hF)) }
 theorem classFieldTheory_holds₂ : WeilDeligneTheory.CFT := WeilDeligneTheory.classFieldTheory_of_rec_of_existence (locRec (hy h1 hF)) (locEx (hy h1 hF)) (globRec (hy h1 hF)) (ge h1 hF)
 end ClassFieldsTheory.S
-end
-section
 namespace ClassFieldsTheory
 theorem heckeFunctionalEquation_holds₃ : T.HeckeFunctionalEquation₃ := hfe theta
 theorem secondInequality_holds : T.SecondInequality := S.i2 heckeFunctionalEquation_holds₃
@@ -33,4 +30,3 @@ theorem recip' : T.Recip := S.rc firstInequality_holds heckeFunctionalEquation_h
 theorem classFieldTheory_of_reciprocity : WeilDeligneTheory.CFT := S.classFieldTheory_holds₂ firstInequality_holds heckeFunctionalEquation_holds₃
 theorem chebotarev_holds₂ : WeilDeligneTheory.Cheb := S.cheb' firstInequality_holds heckeFunctionalEquation_holds₃
 end ClassFieldsTheory
-end

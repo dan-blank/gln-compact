@@ -2,7 +2,6 @@ import Reciprocity.RegularWeight.HomologicalAlgebra.DegreeShifting.HeckeActionSt
 import Functoriality.SmallRank.AutomorphicForms.UnitaryU22.HeckeSystem
 import Functoriality.SmallRank.HomologicalAlgebra.ArithmeticGroupCohomology.CoboundaryAntisymmetrisation
 import Functoriality.SmallRank.HomologicalAlgebra.ArithmeticGroupCohomology.MultilinearCocycle
-section
 noncomputable section
 namespace WeightedShifting
 namespace GeometricSumLeftMulRep
@@ -45,7 +44,6 @@ theorem aRepEx_holds : ARepEx := by
   exact ⟨GeometricSumLeftMulRep.leftMulRep S Γ p k lam hp, fun γ x => rfl⟩
 end WeightedShifting
 
-end
 end
 section
 open CategoryTheory
@@ -101,7 +99,6 @@ end WeightedShifting
 end
 end
 section
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -173,7 +170,6 @@ end WeightedShifting
 end
 end
 section
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -230,7 +226,6 @@ end
 end
 section
 open Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace GeometricSumRoot
@@ -343,7 +338,6 @@ section
 open Polynomial CategoryTheory
 open scoped Classical
 open AutomorphicCohomology (coefficientModule)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace ReductionKernelSection₂
@@ -428,7 +422,6 @@ end
 end
 section
 open ArithmeticGroupCohomology (IsCoc IsCob)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace CoboundaryScalarChange
@@ -502,7 +495,6 @@ end
 end
 section
 open ArithmeticGroupCohomology (IsCoc IsCob)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace MonomialExpansionRep
@@ -538,7 +530,6 @@ end
 section
 open ArithmeticGroupCohomology (IsCoc IsCob headProd)
 open ArithmeticGroupCohomology.LerayHirschCup (dG cupHomCochain)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace LerayCupMonomialCochain
@@ -582,7 +573,6 @@ end
 section
 open ArithmeticGroupCohomology (IsCoc IsCob headProd)
 open ArithmeticGroupCohomology.LerayHirschCup (dG cupHomCochain)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace CupProductInjectivity

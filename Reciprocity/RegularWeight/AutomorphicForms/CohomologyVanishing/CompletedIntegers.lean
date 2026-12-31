@@ -74,7 +74,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions (Fld)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂ ix4)
-set_option linter.unusedSectionVars false
 namespace CompletedIntegersAdicComplete
 variable [Rank] {E : Fld} [NumberField E] [IsCMField E] {w : Pl E}
 
@@ -146,7 +145,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions (Fld)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂)
-set_option linter.unusedSectionVars false
 namespace CompletedIntegersAdicComplete
 variable {L : Fld} [NumberField L] {w : Pl L} {N : ℕ}
 
@@ -232,7 +230,6 @@ open CharactersWithLocalConditions (Fld)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂)
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality
 namespace ConjugateComponentRemoval
@@ -331,7 +328,6 @@ open ArithmeticGroupCohomology (GLa localComponentGL prodGL)
 open NormFunctor (LvJ MaximalCompactAtQ GQ)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 namespace DoubleCosetKernel
@@ -419,8 +415,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent unitaryProductLevel₂ siegel)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open scoped Classical
 noncomputable section
 namespace IntegralDuality

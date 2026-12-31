@@ -11,7 +11,6 @@ import ZilberPink.Siegel.WeaklySpecial.BoundedIntegralMatrices
 import ZilberPink.Siegel.WeaklySpecial.CentraliserAdjoint
 import ZilberPink.Siegel.WeaklySpecial.FiniteAlgebras
 
-set_option autoImplicit false
 namespace SiegelZilberPink
 open Matrix
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra

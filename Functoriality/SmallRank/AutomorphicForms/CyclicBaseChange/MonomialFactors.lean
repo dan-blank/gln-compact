@@ -4,7 +4,6 @@ import Functoriality.SmallRank.LFunctions.RankinSelbergData.NonvanishingRightOfH
 import Functoriality.SmallRank.AutomorphicForms.CyclicBaseChange.Irreducibility
 open NumberField Filter Matrix
 open scoped Classical Topology SimpleTraceFormula.SpectralComparison
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace UnitaryConverseTheorem.SolubleBaseChangeInduction

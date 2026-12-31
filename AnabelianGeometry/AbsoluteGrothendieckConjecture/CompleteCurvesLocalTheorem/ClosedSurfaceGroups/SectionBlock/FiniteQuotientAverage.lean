@@ -1,6 +1,5 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheorem.ClosedSurfaceGroups.SectionBlock.EtaOfSolution
 
-section
 
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.SectionBlock
 open AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.L0 AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenSplittingMarkedGroup
@@ -75,10 +74,8 @@ theorem exists_coboundary_eq_neg_beta_ab (hHy : EtaExistsUnique p) (X : Ctx p) (
 
 end
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.SectionBlock
-end
 
 
-section
 
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.SectionBlock
 open AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.L0 AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenSplittingMarkedGroup Filter Topology
@@ -157,4 +154,3 @@ theorem norm_twisted_coboundary_add_beta_lt (X : Ctx p) (M : Mod X) (z : Pt M) (
 
 end
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.SectionBlock
-end

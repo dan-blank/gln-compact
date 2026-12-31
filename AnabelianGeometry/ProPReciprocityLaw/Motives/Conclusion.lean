@@ -4,7 +4,6 @@ import AnabelianGeometry.ReciprocityLaw.DeRham.AxSenTate
 import AnabelianGeometry.ReciprocityLaw.DeRham.HypothesesProved
 import AnabelianGeometry.ProPReciprocityLaw.Motives.Main
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Motives
 open AnabelianReciprocityLaw.DeRham

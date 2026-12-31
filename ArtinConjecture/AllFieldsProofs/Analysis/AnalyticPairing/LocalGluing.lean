@@ -5,7 +5,6 @@ import ArtinConjecture.AllFieldsProofs.Analysis.AnalyticPairing.MahlerDivisibili
 import ArtinConjecture.AllFieldsProofs.Analysis.AnalyticPairing.LocalValue
 import ArtinConjecture.AllFieldsProofs.Analysis.AnalyticPairing.LocalMonomialMeasure
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Polynomial
 namespace ArtinAllFieldsProofs.AnalyticPairing

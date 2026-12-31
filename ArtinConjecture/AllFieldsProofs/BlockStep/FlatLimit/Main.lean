@@ -5,8 +5,6 @@ import Mathlib.LinearAlgebra.TensorProduct.Quotient
 import Mathlib.Order.Filter.Ultrafilter.Defs
 import Mathlib.RingTheory.Finiteness.Ideal
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.style.haveILetI false
 noncomputable section
 open Filter TensorProduct
 namespace ArtinAllFieldsProofs.FlatLimitRings

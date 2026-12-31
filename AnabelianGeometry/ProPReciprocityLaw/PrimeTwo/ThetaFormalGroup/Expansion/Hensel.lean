@@ -1,6 +1,5 @@
 import AnabelianGeometry.ProPReciprocityLaw.Comparison.Model.Regular
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Two.Model.Expansion
 open ProP.Comparison (BoundedBy evalAt evalAt_C evalAt_add evalAt_mul)

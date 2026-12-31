@@ -4,7 +4,6 @@ import GaussianModel.Varieties.Contraction.TorsionTests
 import GaussianModel.Varieties.Contraction.Kernel
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace GaussianVarieties.Fibre
 open Filter Topology Module RamanujanBound RamanujanBound.Variety Function Finset Contract Local Local.Value GaussianCohomology GaussianFoundations.Laurent

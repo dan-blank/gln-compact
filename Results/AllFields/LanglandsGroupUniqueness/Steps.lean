@@ -1,7 +1,6 @@
 import Results.AllFields.LanglandsGroupUniqueness.Statement
 import Results.AllFields.SatoTateIndependence.Steps
 
-set_option autoImplicit false
 
 noncomputable section
 

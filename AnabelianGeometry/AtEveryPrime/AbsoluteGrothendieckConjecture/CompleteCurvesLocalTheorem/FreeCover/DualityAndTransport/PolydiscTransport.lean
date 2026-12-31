@@ -3,7 +3,6 @@ import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.CompleteCur
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.OpenGroupSplitting.Assembly.Splitting
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.OpenGroupSplitting.Assembly.DeterminantOperator
 
-section
 
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Up.TransportRankOne
 open AbsoluteGrothendieck.ClosedSurfaceClasses.Up.L0
@@ -13,4 +12,3 @@ theorem transportedAction_holds₃_atEveryPrime : TransportedActionAtEveryPrime 
 
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Up.TransportRankOne
 
-end

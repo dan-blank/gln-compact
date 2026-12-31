@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.PotentialDiagonalizability.NearbyData.App
 import Functoriality.SmallRank.PadicHodgeTheory.PeriodRings.MaxToDeRham
 import Functoriality.SmallRank.PadicHodgeTheory.PeriodRings.DeRhamCoefficients
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 namespace ArtinAllFieldsProofs.NearbyUnitMatrix

@@ -5,7 +5,6 @@ import Mathlib.FieldTheory.Galois.Profinite
 import Mathlib.RingTheory.Invariant.Profinite
 import AbelianVarieties.MumfordTate.ThetaModels.Foundations.Galois.ComplexAutomorphism
 
-section
 
 section
 open Abc.AbelianVariety
@@ -127,4 +126,3 @@ end Abc.Galois
 
 end
 
-end

@@ -5,7 +5,6 @@ section
 open scoped NumberField TensorProduct Matrix Topology Classical
 open NumberField MeasureTheory Polynomial
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange
 section ring
@@ -124,7 +123,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix Topology Classical
 open NumberField MeasureTheory Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange
 namespace Sf
@@ -217,7 +215,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix Topology Classical
 open NumberField MeasureTheory Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange
 namespace Sf
@@ -282,7 +279,6 @@ end
 section
 open scoped Topology ENNReal Classical
 open MeasureTheory Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.Ct
 open SimpleTraceFormula
@@ -456,7 +452,6 @@ end
 section
 open scoped ENNReal
 open MeasureTheory SimpleTraceFormula
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryGeometricSide
 variable {H G Gf : Type} [Group H] [TopologicalSpace H] [MeasurableSpace H] [LG H]
@@ -497,7 +492,6 @@ end
 section
 open scoped ENNReal
 open MeasureTheory SimpleTraceFormula
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryGeometricSide
 variable {H G Gf : Type} [Group H] [TopologicalSpace H] [MeasurableSpace H] [LG H]

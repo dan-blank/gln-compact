@@ -5,7 +5,6 @@ import ArtinConjecture.GaloisFields.Statements.CohomologyComparison.CountGeneric
 import ArtinConjecture.GaloisFields.Statements.CochainOperators.WeylModuleLattices
 import ArtinConjecture.GaloisFields.Statements.CuspidalCohomology.HeckeModuleForm
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 open NumberField IsDedekindDomain Matrix
 open scoped Classical
 noncomputable section

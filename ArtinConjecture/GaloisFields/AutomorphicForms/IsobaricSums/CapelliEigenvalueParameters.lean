@@ -6,7 +6,6 @@ import Functoriality.SmallRank.AutomorphicForms.TotallyRealFunctoriality.Charact
 import Functoriality.SmallRank.PadicGroups.LocalLanglands.MainTheorems
 import ArtinConjecture.GaloisFields.Statements.SpectralDecomposition.HeckeOperatorsL2
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open NumberField Filter MeasureTheory Topology
 open scoped Classical
 noncomputable section

@@ -4,7 +4,6 @@ import Functoriality.SmallRank.AutomorphicForms.CuspFormVectors.NumberTheoreticL
 set_option autoImplicit false
 open NumberField IsDedekindDomain Filter
 open scoped Classical
-set_option linter.all false
 set_option maxHeartbeats 800000
 noncomputable section
 namespace ArtinGaloisProofs.F8B_inf

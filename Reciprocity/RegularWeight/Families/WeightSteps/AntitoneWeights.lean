@@ -2,7 +2,6 @@ import Mathlib
 import Reciprocity.RegularWeight.PadicHodgeTheory.WeightChangeAtP.CrystallineCharacterSlope
 import Reciprocity.RegularWeight.GaloisRepresentations.RefinementsAtP.LocalDataOverP
 import Reciprocity.RegularWeight.Families.WeightChange.StepData
-section
 
 namespace UnitaryCusps
 namespace EmbeddingCoverWeights
@@ -76,8 +75,6 @@ theorem weightOfMultiset_bd {m : ℕ} {s : Multiset ℤ} (hc : s.card = m) {A : 
 
 end EmbeddingCoverWeights
 end UnitaryCusps
-end
-section
 
 namespace UnitaryCusps
 namespace EmbeddingCoverWeights
@@ -131,7 +128,6 @@ theorem chain_ends {α : Type} {K : ℕ} (W0 W1 : Fin K → α) (B : Fin K → P
 
 end EmbeddingCoverWeights
 end UnitaryCusps
-end
 section
 
 open PadicHodge
@@ -168,7 +164,6 @@ open IwahoriModel (Rank)
 open FramedDeformation (TaylorWilesPrimes GlobalLiftingData OPt BlockMatrix₃ spanAlgebraMapPow TanLe)
 open FramedDeformation.GlobalPatchedRing FramedDeformation.PatchedFullnessStatements ChangeOfWeight.PatchingLocalRings ChangeOfWeight.WeightChangeSteps
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryCusps
 namespace EmbeddingCoverWeights
@@ -207,7 +202,6 @@ open IwahoriModel (Rank)
 open FramedDeformation (TaylorWilesPrimes GlobalLiftingData OPt BlockMatrix₃ spanAlgebraMapPow TanLe)
 open FramedDeformation.GlobalPatchedRing FramedDeformation.PatchedFullnessStatements ChangeOfWeight.PatchingLocalRings ChangeOfWeight.WeightChangeSteps ChangeOfWeight.WeightChangeSteps.T
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryCusps
 namespace EmbeddingCoverWeights
@@ -246,7 +240,6 @@ open IwahoriModel (Rank)
 open FramedDeformation (TaylorWilesPrimes GlobalLiftingData OPt BlockMatrix₃ spanAlgebraMapPow TanLe)
 open FramedDeformation.GlobalPatchedRing FramedDeformation.PatchedFullnessStatements ChangeOfWeight.PatchingLocalRings ChangeOfWeight.WeightChangeSteps
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryCusps
 namespace EmbeddingCoverWeights

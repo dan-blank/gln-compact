@@ -1,7 +1,6 @@
 import ZilberPink.SiegelEffective.UniformBounds.BlockDiagonal
 import ZilberPink.SiegelEffective.OptimalSubvarieties.SpecialDimensionCount
 
-set_option autoImplicit false
 noncomputable section
 namespace SiegelEffective.U.SingleFactorSupport
 open SiegelZilberPink Matrix SiegelEffective.U.FibrePowerBlockStatement SiegelEffective.SpecialDimensionCount Module Function

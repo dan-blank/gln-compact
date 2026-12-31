@@ -11,7 +11,6 @@ open CharactersWithLocalConditions NumberField
 open AutomorphyLiftingStatement hiding Pl
 open AdelicSymplecticBasics (Pl)
 open AutomorphicRepresentationsGL (Cusp)
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace NormFunctor.SphericalMatching
@@ -62,9 +61,7 @@ theorem frob (l3 : RegularReciprocity.St.GaloisRepExistsConjUnramified) (hm : 1 
 end NormFunctor.SphericalMatching
 end
 end
-section
 
-set_option linter.unusedVariables false
 
 namespace NormFunctor
 theorem C.autWtN_holds : NormFunctor.C.AutWtN := by
@@ -75,4 +72,3 @@ theorem C.endN_holds₂ : NormFunctor.C.EndN := NormFunctor.AbsoluteValueTwist.e
 
 theorem C.gramU_holds : NormFunctor.C.GramU := NormFunctor.GramMatrixNonvanishing.gramU
 end NormFunctor
-end

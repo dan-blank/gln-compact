@@ -4,7 +4,6 @@ open NumberField IsDedekindDomain
 open scoped Pointwise
 noncomputable section
 namespace ArtinSatoTate.EmbeddingsAndPrimes
-set_option linter.all false
 
 section
 variable {F K L : Type} [Field F] [NumberField F] [Field K] [NumberField K] [Field L] [NumberField L]
@@ -68,7 +67,6 @@ open NumberField IsDedekindDomain
 open scoped Pointwise
 noncomputable section
 namespace ArtinSatoTate.EmbeddingsAndPrimes
-set_option linter.all false
 
 theorem dvd_of_pow_dvd {q f m : ℕ} (hq : 2 ≤ q) (hd : q ^ f - 1 ∣ q ^ m - 1) : f ∣ m := by
   have h1 := Nat.pow_sub_one_gcd_pow_sub_one q f m

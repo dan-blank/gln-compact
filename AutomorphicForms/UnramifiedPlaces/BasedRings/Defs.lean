@@ -1,7 +1,6 @@
 import AutomorphicForms.UnramifiedPlaces.BasedRings.WithPoints.FibreMaps
 import AutomorphicForms.UnramifiedPlaces.BasedRings.Chamber.SymmetricGroup
 import AutomorphicForms.UnramifiedPlaces.BasedRings.Chamber.Alternant
-set_option autoImplicit false
 open Filter Topology MonoidAlgebra
 open scoped Classical
 noncomputable section

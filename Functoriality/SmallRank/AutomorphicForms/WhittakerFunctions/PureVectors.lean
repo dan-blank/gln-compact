@@ -2,8 +2,6 @@ import Functoriality.SmallRank.LFunctions.RankinSelberg.EqualRankStatements
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped ComplexConjugate InnerProductSpace Matrix.Norms.Operator Pointwise Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.WhittakerModels
 open SymplecticTransfer LocalHarmonicAnalysis LocalHarmonicAnalysis.StrongMultiplicityOne₂ LocalHarmonicAnalysis.GlobalFlathSymplectic
@@ -66,8 +64,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped ComplexConjugate InnerProductSpace Matrix.Norms.Operator Pointwise Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.WhittakerModels
 open SymplecticTransfer LocalHarmonicAnalysis LocalHarmonicAnalysis.StrongMultiplicityOne₂ LocalHarmonicAnalysis.GlobalFlathSymplectic

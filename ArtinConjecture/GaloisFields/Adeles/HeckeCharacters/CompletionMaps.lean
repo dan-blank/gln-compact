@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.Statements.BaseChange.InducedDeterminant
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.DedekindDomain.CompletionBaseChange
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 noncomputable section
 open NumberField IsDedekindDomain Filter
 

@@ -1,6 +1,5 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_isReduced_of_smooth_of_field
 p2m_open "AlgebraicGeometry FermatProofs.S_AlgebraicGeometry_isReduced_of_smooth_of_field.AlgebraicGeometry CategoryTheory"
 
@@ -85,7 +84,6 @@ end Algebra.Smooth
 p2m_export "" "Algebra.Smooth.isReduced_of_field"
 end RingLevel
 
-section SchemeLevel
 
 private theorem ringHomSmooth_appTop {K : Type u} [Field K] {X : Scheme.{u}}
     [IsAffine X] (g : X ⟶ Spec (CommRingCat.of K)) [Smooth g] :
@@ -114,14 +112,12 @@ theorem AlgebraicGeometry.isReduced_of_smooth_of_field
     exact isReduced_of_isAffine_isReduced U
   exact IsReduced.of_openCover X X.affineCover
 
-end SchemeLevel
 
 theorem solution {K : Type u} [Field K] {X : Scheme.{u}} (sX : X ⟶ Spec (.of K)) [Smooth sX] :
     IsReduced X :=
   AlgebraicGeometry.isReduced_of_smooth_of_field sX
 end S_AlgebraicGeometry_isReduced_of_smooth_of_field
 end FermatProofs
-end
 section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

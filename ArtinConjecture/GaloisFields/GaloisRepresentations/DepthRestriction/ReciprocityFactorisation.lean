@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.Statements.RamifiedPlaces.LocalClassFieldThe
 import ArtinConjecture.GaloisFields.AutomorphicForms.ParametersAboveP.ExtensionComposition
 import ArtinConjecture.GaloisFields.Families.FormBaseChange.DegreeOneExtensions
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace ArtinGaloisProofs.depthResZ
 variable {x y : LocalCorrespondence.LF}

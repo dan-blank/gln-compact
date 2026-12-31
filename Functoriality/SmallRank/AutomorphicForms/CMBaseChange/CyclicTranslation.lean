@@ -3,7 +3,6 @@ import Functoriality.SmallRank.ClassFieldTheory.CyclicExtensions.PrimeDegreePlac
 import Functoriality.SmallRank.NumberFields.PlacesInExtensions.HeckeCharacterComponents
 open NumberField IsDedekindDomain
 open scoped Classical Pointwise
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace CMBaseChange

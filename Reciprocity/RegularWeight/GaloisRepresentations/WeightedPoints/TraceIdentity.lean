@@ -10,7 +10,6 @@ open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open FramedDeformation (Trc HasRepresentativeNear TaylorWilesPrimes)
 open NormFunctor (mkT incO)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -54,7 +53,6 @@ open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open FramedDeformation (Trc HasRepresentativeNear TaylorWilesPrimes)
 open NormFunctor (mkT incO)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -83,9 +81,7 @@ end TwistAtTaylorWilesPlaces
 end WeightedShifting
 end
 end
-section
 namespace WeightedShifting
 theorem traceIdentityAtComparisonPlaces_holds₂ : CharacterTwistStatements.TraceIdentityAtComparisonPlaces := ComparisonPlaceTraceIdentity.traceIdentityAtComparisonPlaces_holds
 theorem twistCharacterAtTaylorWilesPlaces_holds : CharacterTwistStatements.TwistCharacterAtTaylorWilesPlaces := TwistAtTaylorWilesPlaces.tw_all
 end WeightedShifting
-end

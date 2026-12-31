@@ -1,6 +1,5 @@
 import Motives.AbelianVarieties.ClassicalResults.Heights.CanonicalThetaHeight.HeisenbergStoneVonNeumann
 
-set_option autoImplicit false
 
 noncomputable section
 namespace AbelianMotives.ClassicalResults₂.CanonicalThetaHeight

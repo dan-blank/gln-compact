@@ -6,7 +6,6 @@ section
 open Matrix Filter Topology
 open scoped ComplexOrder
 namespace UnitaryCusps.ComplexMatrixInequalities
-set_option linter.unusedSectionVars false
 variable {ι : Type} [Fintype ι] [DecidableEq ι]
 
 open scoped MatrixOrder Matrix.Norms.L2Operator in
@@ -427,7 +426,6 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
 noncomputable section
@@ -505,7 +503,6 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
 noncomputable section
@@ -571,7 +568,6 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
 noncomputable section
@@ -613,7 +609,6 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
 noncomputable section
@@ -843,7 +838,6 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
 noncomputable section
@@ -975,7 +969,6 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
 noncomputable section
@@ -1033,11 +1026,9 @@ end UnitaryCusps.StabiliserUnitReal
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UnitaryCusps.StabiliserUnitReal
 variable [IwahoriModel.Rank]
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]
@@ -1098,11 +1089,9 @@ end UnitaryCusps.StabiliserUnitReal
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField Matrix Filter Topology Metric
 open scoped ComplexOrder
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UnitaryCusps.StabiliserUnitReal
 variable [IwahoriModel.Rank]
 open UniformisedCompactification.EisensteinHermitianForm (hol_tsum')
@@ -1177,11 +1166,9 @@ end UnitaryCusps.StabiliserUnitReal
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField Matrix Filter Topology Metric
 open scoped ComplexOrder
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UnitaryCusps.StabiliserUnitReal
 variable [IwahoriModel.Rank]
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]
@@ -1198,10 +1185,8 @@ end UnitaryCusps.StabiliserUnitReal
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField Matrix Filter Topology ComplexConjugate
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UnitaryCusps.StabiliserUnitReal
 variable [IwahoriModel.Rank]
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]

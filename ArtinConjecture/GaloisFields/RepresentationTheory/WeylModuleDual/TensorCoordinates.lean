@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.Statements.CochainOperators.WeylModuleLattices
 set_option autoImplicit false
-set_option linter.unusedSimpArgs false
 open Matrix
 open scoped Classical
 noncomputable section

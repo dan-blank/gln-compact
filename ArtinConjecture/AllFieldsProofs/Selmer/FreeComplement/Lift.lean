@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.Selmer.FreeComplement.Defs
 import ArtinConjecture.AllFields.EveryField.MainConjecture.Descent.Character
 import ArtinConjecture.SolubleLayers.SelmerGroups.Representations.Basic
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.FreeLiftOfSaturation
 open ArtinAllFields ArtinAllFields.EF ArtinSoluble Gal Filter ArtinSoluble.CA IsLocalRing ArtinAllFields.EF.MC.FlagPathCongruence

@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.Comparison.Periods.Construction
 import AnabelianGeometry.ProPReciprocityLaw.Comparison.Periods.Biextension
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Comparison.Periods

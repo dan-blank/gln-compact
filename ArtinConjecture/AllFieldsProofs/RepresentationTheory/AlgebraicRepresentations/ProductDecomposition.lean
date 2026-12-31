@@ -3,8 +3,6 @@ set_option autoImplicit false
 open Matrix
 open scoped ComplexConjugate Kronecker Classical
 open AutomorphicCohomology.AlgebraicSchurLemma AutomorphicCohomology.IsotypicTensorDecomposition AutomorphicCohomology.HighestWeightReduction AutomorphicCohomology.DecompositionBaseCase AutomorphicCohomology.DecompositionConsStep
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArtinAllFieldsLemmas.ProductGLRepDecomposition
 variable {n d : ℕ} {T : Type} [Fintype T] {H : Type} [Group H]

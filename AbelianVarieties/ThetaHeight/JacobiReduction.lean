@@ -12,7 +12,6 @@ public import Mathlib.Data.Set.Finite.Lemmas
 public import Mathlib.Data.Int.Interval
 public import Mathlib.Data.Fintype.Pi
 
-set_option autoImplicit false
 
 @[expose] public section
 

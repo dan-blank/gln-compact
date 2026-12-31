@@ -6,7 +6,6 @@ import ArtinConjecture.AllFieldsProofs.EveryField.CuspidalBalanced.SmallElements
 import ArtinConjecture.AllFieldsProofs.EveryField.CuspidalBalanced.Places
 import ArtinConjecture.AllFields.Complexes.ZetaOperator.KatzMeasure.BaseField
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 namespace ArtinAllFieldsProofs.ClassicalPointWeights

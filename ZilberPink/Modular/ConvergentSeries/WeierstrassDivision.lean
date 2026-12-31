@@ -2,8 +2,6 @@ import Mathlib
 import ZilberPink.Modular.ConvergentSeries.Statement
 import ZilberPink.Modular.ConvergentSeries.WeightedSeries
 
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 namespace ZilberPinkModular.B.PowerSeriesDivision
 

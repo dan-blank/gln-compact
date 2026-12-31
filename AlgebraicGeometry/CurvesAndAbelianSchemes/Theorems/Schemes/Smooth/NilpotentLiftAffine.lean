@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_Smooth_exists_lift_comp_eq_of_isNilpotent_of_isAffine
 
-set_option autoImplicit false
 
 universe u
 
@@ -79,10 +77,8 @@ theorem solution
   · rw [← Category.assoc, hy2, Category.assoc, Iso.hom_inv_id, Category.comp_id]
 end S_AlgebraicGeometry_Smooth_exists_lift_comp_eq_of_isNilpotent_of_isAffine
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

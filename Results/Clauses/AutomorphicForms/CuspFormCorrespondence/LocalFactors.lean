@@ -1,7 +1,6 @@
 import Results.Clauses.AutomorphicForms.CuspFormCorrespondence.Steps
 import Results.Clauses.AutomorphicForms.CuspFormCorrespondence.GlobalFactors
 
-set_option autoImplicit false
 
 open NumberField Filter Complex
 open scoped Classical ComplexConjugate

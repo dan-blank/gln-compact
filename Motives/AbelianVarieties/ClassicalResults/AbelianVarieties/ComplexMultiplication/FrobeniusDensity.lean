@@ -3,7 +3,6 @@ import Motives.AbelianVarieties.Shtukas.Abelian.Prime
 import Motives.AbelianVarieties.Shtukas.Galois.Main
 import Motives.AbelianVarieties.Shtukas.Galois.SmallPrimesSpan
 
-set_option autoImplicit false
 
 namespace AbelianMotives.ClassicalResults₂.ComplexMultiplication
 open ShtukaTheory.Galois

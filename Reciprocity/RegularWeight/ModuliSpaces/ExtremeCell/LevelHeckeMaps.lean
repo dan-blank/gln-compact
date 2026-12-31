@@ -2,7 +2,6 @@ import Reciprocity.RegularWeight.HeckeAlgebras.OrdinaryCount.StandardFlag
 import Reciprocity.RegularWeight.EtaleCohomology.UnitaryVanishing.ComplexFibre
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.IntegralReduced.ReducedOfEtale
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory Limits AlgebraicGeometry NumberField
@@ -195,7 +194,6 @@ end IwahoriModel.LevelSchemeHeckePoints
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory Limits AlgebraicGeometry NumberField

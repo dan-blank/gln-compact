@@ -9,7 +9,6 @@ section
 open CategoryTheory Limits AlgebraicGeometry
 open UnitaryShimuraModels (Coc evalAt)
 open EtaleCohomologyTheory (SmallScheme₂ Sp specMapOfRingHom₂ GPt IsQuasiCompactSeparated)
-set_option linter.unusedVariables false
 noncomputable section
 namespace UniformisedCompactification
 structure Cpt {κ : Type} [Field κ] {Z : SmallScheme₂} (h : Z ⟶ Sp κ) {M : ℕ} (U : Fin M → Z.Opens)
@@ -295,7 +294,6 @@ end
 end
 section
 open Polynomial Finset
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UniformisedCompactification.InvariantRingLocalisation
 open EtaleDuality EtaleDuality.IntegralClosureOfIdeal EtaleDuality.IntegralDependenceIteration
@@ -440,7 +438,6 @@ end
 end
 section
 open Polynomial Finset
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UniformisedCompactification.InvariantRingLocalisation
 open EtaleDuality EtaleDuality.IntegralClosureOfIdeal EtaleDuality.IntegralDependenceIteration
@@ -601,7 +598,6 @@ end
 end
 section
 open Polynomial Finset
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UniformisedCompactification.InvariantRingLocalisation
 open EtaleDuality EtaleDuality.IntegralClosureOfIdeal EtaleDuality.IntegralDependenceIteration
@@ -658,7 +654,6 @@ end
 end
 section
 open Polynomial Finset
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UniformisedCompactification
 open EtaleDuality EtaleDuality.IntegralClosureOfIdeal EtaleDuality.IntegralDependenceIteration UniformisedCompactification.InvariantRingLocalisation
@@ -971,7 +966,6 @@ open EtaleCohomologyTheory (SmallScheme₂ Sp specMapOfRingHom₂ GPt IsQuasiCom
 noncomputable section
 namespace UniformisedCompactification.QuasiAffineCovers
 
-set_option linter.unusedSectionVars false
 section
 variable {C Y' X T P : SmallScheme₂} (ι : C ⟶ Y') [Mono ι] {F : Y' ⟶ X} {R : C ⟶ T} {j : T ⟶ X} [Mono j]
   {Γ : Type} {σ' : Γ → (Y' ⟶ Y')} {τ : Γ → (C ⟶ C)}
@@ -1221,7 +1215,6 @@ open EtaleCohomologyTheory (SmallScheme₂ Sp specMapOfRingHom₂ GPt IsQuasiCom
 noncomputable section
 namespace UniformisedCompactification.QuasiAffineCovers
 
-set_option linter.unusedSectionVars false
 variable {Y : SmallScheme₂} {Δ : Type} [Group Δ]
 
 open Classical in

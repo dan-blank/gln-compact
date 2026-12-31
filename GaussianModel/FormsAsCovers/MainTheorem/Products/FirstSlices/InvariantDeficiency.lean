@@ -2,7 +2,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.Products.FirstSlices.SummandTotal
 import GaussianModel.FormsAsCovers.MainTheorem.Products.Semistability.ConvexMinimiser
 import GaussianModel.FormsAsCovers.MainTheorem.Products.SubspaceLattice.RankMonotonicity
 
-set_option linter.unusedSectionVars false
 
 noncomputable section
 

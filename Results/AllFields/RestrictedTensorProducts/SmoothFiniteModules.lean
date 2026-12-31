@@ -1,7 +1,6 @@
 import Results.AllFields.RestrictedTensorProducts.Steps
 import Functoriality.Statements.ArchimedeanParameters.LocalComparison
 
-set_option autoImplicit false
 
 namespace MainClauses.ArithmeticGeometry.FlathDecomposition
 variable {𝕜 : Type} [RCLike 𝕜] {n : ℕ}

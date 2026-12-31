@@ -5,8 +5,6 @@ section
 
 open ChangeOfWeight Filter
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace TowerChangeOfVariable
@@ -163,7 +161,6 @@ section
 
 open ChangeOfWeight Filter CategoryTheory
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace NilpotentModuloElement
@@ -256,8 +253,6 @@ section
 
 open ChangeOfWeight CategoryTheory
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace PolynomialModuleCoefficients
@@ -374,8 +369,6 @@ section
 
 open ChangeOfWeight CategoryTheory Classicality.PolynomialModuleCoefficients
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace CohomologyMapBijective
@@ -529,8 +522,6 @@ section
 
 open ChangeOfWeight Filter CategoryTheory Classicality.PolynomialModuleCoefficients Classicality.CohomologyMapBijective
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace SubgroupFiltrationTowers
@@ -680,7 +671,6 @@ section
 
 open ChangeOfWeight Filter CategoryTheory
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace FiltrationTowerFiniteness

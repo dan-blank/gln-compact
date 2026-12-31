@@ -12,13 +12,10 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RationalFunctio
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RationalFunctionField.PlaceAtInfinityOrder
 namespace FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed
 
-set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 6400000
 set_option maxHeartbeats 12800000
 
-section
 namespace IsLocalRing p2m_export "IsLocalRing" "isField_iff_maximalIdeal_eq eq_maximalIdeal ResidueField maximalIdeal residue_eq_zero_iff maximalIdeal.isMaximal mem_maximalIdeal ResidueField.mapEquiv notMem_maximalIdeal residue_surjective local_hom_TFAE residue" end IsLocalRing
-end
 namespace AlgebraicCurve
 p2m_export "AlgebraicCurve" "Place Place.ext Place.deg Place.FiniteResidue Place.ord Divisor Divisor.degree Divisor.degree_single HasPrincipalDivisors Pic0 Place.ofHeightOneSpectrum Place.ofHeightOneSpectrum_toValuationSubring HasPrincipalDivisors.exists_divisor Place.FiniteResidue.finite Place.toValuationSubring IsCurveOver Place.ordDifferential diagonalHom diagonalHom_apply diagonal_mem_adeleSpace HasCanonicalDivisor HasLocalResidue HasCanonicalLocalResidueKStar kaehlerResidueTerm kaehlerResidueTermKFam kaehlerResidueTermKFam_apply kaehlerResidueTermKFam_support_finite_of_adeleSpace weilOfKaehlerK weilOfKaehlerK_apply ResidueTheoremK HasCanonicalLocalResidueKStar.dataKStar Place.mem_fiber Place.valuationSubringAlgebra kaehlerPullback kaehlerCotrace localResidueOnCompletion completionTraceAtPlace CompletionTraceSumFormula FiberKaehlerCotraceResidueIdentityK CotraceResidueIdentityOnFiberLocalizedK residueTraceCompletionCommute Place.ord_prod"
 p2m_open "AlgebraicCurve"
@@ -193,8 +190,6 @@ p2m_export "WithZeroMulInt" "toNNReal"
 p2m_open "WithZeroMulInt"
 end WithZeroMulInt
 
-section
-section
 
 noncomputable section
 
@@ -275,12 +270,8 @@ end Place
 end AlgebraicCurve
 
 end
-end
 
-end
 
-section
-section
 
 noncomputable section
 
@@ -318,9 +309,7 @@ end Place
 end AlgebraicCurve
 
 end
-end
 
-end
 
 section
 section
@@ -2391,7 +2380,6 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.Alg
 section
 section
 
-set_option linter.unusedSectionVars false
 
 set_option synthInstance.maxHeartbeats 3200000
 set_option maxHeartbeats 6400000
@@ -2516,7 +2504,6 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.Alg
 section
 section
 
-set_option linter.unusedSectionVars false
 
 p2m_open "IsDedekindDomain FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.IsDedekindDomain WithZero FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.WithZero Module FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.Module IsLocalRing FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.IsLocalRing Module.IsLocalRing"
 
@@ -2565,7 +2552,6 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.Alg
 section
 section
 
-set_option linter.unusedSectionVars false
 
 p2m_open "IsDedekindDomain FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.IsDedekindDomain WithZero FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.WithZero Module FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.Module IsLocalRing FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.IsLocalRing Module.IsLocalRing"
 
@@ -2629,7 +2615,6 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.Alg
 section
 section
 
-set_option linter.unusedSectionVars false
 
 p2m_open "IsDedekindDomain FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.IsDedekindDomain WithZero FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.WithZero Module FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.Module IsLocalRing FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.IsLocalRing Module.IsLocalRing"
 
@@ -2705,7 +2690,6 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.Alg
 section
 section
 
-set_option linter.unusedSectionVars false
 
 p2m_open "IsDedekindDomain FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.IsDedekindDomain WithZero FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.WithZero Module FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.Module IsLocalRing FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.IsLocalRing Module.IsLocalRing TensorProduct FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.TensorProduct"
 
@@ -2834,7 +2818,6 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.Alg
 section
 section
 
-set_option linter.unusedSectionVars false
 
 p2m_open "IsDedekindDomain FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.IsDedekindDomain WithZero FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.WithZero Module FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.Module IsLocalRing FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.IsLocalRing Module.IsLocalRing TensorProduct FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.TensorProduct"
 
@@ -2883,7 +2866,6 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.Alg
 section
 section
 
-set_option linter.unusedSectionVars false
 
 set_option synthInstance.maxHeartbeats 3200000
 set_option maxHeartbeats 6400000
@@ -3124,7 +3106,6 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.Alg
 section
 section
 
-set_option linter.unusedSectionVars false
 
 noncomputable section
 
@@ -3166,16 +3147,13 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.Alg
 end
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section S18AliasT2
 namespace AlgebraicCurve p2m_export "AlgebraicCurve" "HasPrincipalDivisors.exists_divisor Place.FiniteResidue.finite Place.toValuationSubring HasCanonicalLocalResidueKStar.dataKStar Place.ord_prod" end AlgebraicCurve
-end S18AliasT2
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
 section
 section
 
 set_option maxHeartbeats 6400000
-set_option linter.unusedSectionVars false
 
 noncomputable section
 
@@ -3331,7 +3309,6 @@ open ModularCurve.ElevenA1
 
 local notation "Qbar" => AlgebraicClosure ℚ
 
-set_option linter.unusedSectionVars false
 
 set_option synthInstance.maxHeartbeats 1600000
 set_option maxHeartbeats 3200000
@@ -3401,7 +3378,6 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.Alg
 section
 section
 
-set_option linter.unusedSectionVars false
 
 set_option synthInstance.maxHeartbeats 1600000
 set_option maxHeartbeats 3200000
@@ -3557,7 +3533,6 @@ theorem exists_ord_pos_and_forall_ord_neg (w : Place K F) (S : Finset (Place K F
 end AuxiliaryLemmas₂
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
-section RowB
 
 theorem cotraceFiberLocalizedPolarApprox_holds
     (K F : Type*) [Field K] [Field F] [Algebra K F]
@@ -3658,7 +3633,6 @@ theorem cotraceFiberLocalizedPolarApprox_holds
       have h3 := hrB w' hw'S
       linarith
 
-end RowB
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
 
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve"
@@ -3680,7 +3654,6 @@ section
 section
 
 set_option maxHeartbeats 6400000
-set_option linter.unusedSectionVars false
 
 noncomputable section
 
@@ -3936,7 +3909,6 @@ section
 section
 
 set_option maxHeartbeats 6400000
-set_option linter.unusedSectionVars false
 
 noncomputable section
 
@@ -4045,7 +4017,6 @@ section
 section
 
 set_option maxHeartbeats 6400000
-set_option linter.unusedSectionVars false
 
 noncomputable section
 
@@ -4098,7 +4069,6 @@ section
 section
 
 set_option maxHeartbeats 6400000
-set_option linter.unusedSectionVars false
 
 noncomputable section
 
@@ -4175,7 +4145,6 @@ section
 
 set_option maxHeartbeats 6400000
 set_option synthInstance.maxHeartbeats 3200000
-set_option linter.unusedSectionVars false
 
 p2m_open "AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve.FiberLocalizedPolarApprox AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place IsDedekindDomain FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.IsDedekindDomain"
 
@@ -4234,7 +4203,6 @@ section
 section
 
 set_option maxHeartbeats 6400000
-set_option linter.unusedSectionVars false
 
 noncomputable section
 
@@ -4293,7 +4261,6 @@ section
 section
 
 set_option maxHeartbeats 6400000
-set_option linter.unusedSectionVars false
 
 noncomputable section
 
@@ -4353,7 +4320,6 @@ section
 
 set_option maxHeartbeats 6400000
 set_option synthInstance.maxHeartbeats 3200000
-set_option linter.unusedSectionVars false
 
 p2m_open "AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.FunctionField KaehlerDifferential FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.KaehlerDifferential"
 open ModularCurve.FiberLocalizedPolarApprox
@@ -4494,7 +4460,6 @@ section
 
 set_option maxHeartbeats 6400000
 set_option synthInstance.maxHeartbeats 3200000
-set_option linter.unusedSectionVars false
 
 p2m_open "AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place IsDedekindDomain FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.IsDedekindDomain TensorProduct FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.TensorProduct"
 open AlgebraicCurve.ResidueFieldTraceCompat
@@ -4712,7 +4677,6 @@ theorem trace_algebraMap_eq_completionTraceAt
   rfl
 
 attribute [local instance] FermatProofs.TateResidueTraceCompatibility.ModularCurve.FiberCompletionSemilocal.fiberCompletionSemilocal_instModuleFiberCompletion
-set_option maxHeartbeats 6400000 in
 
 theorem completionTraceSum_of_semilocalBij
     (hbij : CompletionSemilocalBijective K F E) :
@@ -4758,7 +4722,6 @@ section
 
 set_option maxHeartbeats 6400000
 set_option synthInstance.maxHeartbeats 3200000
-set_option linter.unusedSectionVars false
 
 p2m_open "AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place IsDedekindDomain FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.IsDedekindDomain TensorProduct FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.TensorProduct IsLocalRing FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.IsLocalRing"
 p2m_open_scoped "AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place Valued FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.Valued NNReal FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.NNReal WithZero FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.WithZero"
@@ -5083,10 +5046,6 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.Alg
 section
 section
 
-set_option maxHeartbeats 12800000
-set_option synthInstance.maxHeartbeats 6400000
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 p2m_open "AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place KaehlerDifferential FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.KaehlerDifferential"
 p2m_open "ModularCurve.ResidueTraceCompletion FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve.ResidueTraceCompletion FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve.FiberCompletionSeparable FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve.FiberLocalizedPolarApprox"
@@ -5206,18 +5165,12 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.Alg
 end
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve.FiberCompletionSemilocal"
 
-section S18AliasSR
 namespace ModularCurve namespace TateResidueTheorem end TateResidueTheorem end ModularCurve
-end S18AliasSR
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve.FiberCompletionSemilocal"
 
 section
 section
 
-set_option maxHeartbeats 12800000
-set_option synthInstance.maxHeartbeats 6400000
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 p2m_open "AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place LinearMap FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.LinearMap Submodule FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.Submodule"
 p2m_open "ModularCurve.ResidueTraceCompletion FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve.ResidueTraceCompletion ModularCurve.TateResidue FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve.TateResidue FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve.TateResidueTheorem"

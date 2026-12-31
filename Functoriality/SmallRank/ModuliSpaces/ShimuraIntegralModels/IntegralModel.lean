@@ -1,7 +1,5 @@
 import Functoriality.SmallRank.AbelianVarieties.PotentialGoodReduction.EtaleIsogeny
 import Functoriality.SmallRank.ModuliSpaces.UnitaryShimuraModels.ModelExistence
-set_option linter.style.haveILetI false
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency.types false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing NumberField IsDedekindDomain
 open scoped Matrix

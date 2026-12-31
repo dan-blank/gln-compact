@@ -1,6 +1,5 @@
 import AnabelianGeometry.TeichmullerForms.Theta.Holomorphic.WeylTranslates
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Theta.Holomorphic

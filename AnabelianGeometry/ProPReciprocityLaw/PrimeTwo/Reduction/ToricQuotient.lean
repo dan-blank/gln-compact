@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.Reduction.PeriodLattice
 import AnabelianGeometry.ProPReciprocityLaw.Reduction.Assembly
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Two.Tropical
 open Matrix Filter Topology ProP.Reduction

@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Cusps.Unique
 import AnabelianGeometry.ProPReciprocityLaw.Descent.Curves
 import AnabelianGeometry.ProPReciprocityLaw.ReciprocityAtEveryPrime.GluingOfFilledLevels.RamifiedCoverDefs
 
-set_option autoImplicit false
 
 noncomputable section
 

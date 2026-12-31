@@ -1,6 +1,5 @@
 import Mathlib
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 namespace ArtinAllFieldsProofs.AdelicMatrixGridSums
 
 def JInt (j m : ℕ) (x : ℚ) : Prop := ∃ (a : ℤ) (b : ℕ), ¬ j ∣ b ∧ x * b = (j : ℚ) ^ m * a

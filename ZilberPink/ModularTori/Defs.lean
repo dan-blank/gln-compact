@@ -3,8 +3,6 @@ import ZilberPink.Tori.Defs
 import ZilberPink.Modular.AxSchanuel.Statement
 import ZilberPink.Modular.Reduction.Ultrapower
 
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 namespace ModularTori
 

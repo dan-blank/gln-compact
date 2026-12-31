@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AddCommGroup_exists_mvPolynomial_totalDegree_le_eval_eq_of_forall_exists_polynomial_zsmul_add
 
-set_option autoImplicit false
 
 open MvPolynomial Finset
 
@@ -213,10 +211,7 @@ theorem solution
   MvPolynomialIntegerValues.exists_mvPolynomial_totalDegree_le_of_linePoly f d hf e
 end S_AddCommGroup_exists_mvPolynomial_totalDegree_le_eval_eq_of_forall_exists_polynomial_zsmul_add
 end FermatProofs
-end
-section
 
-set_option autoImplicit false
 
 theorem AddCommGroup.exists_mvPolynomial_totalDegree_le_eval_eq_of_forall_exists_polynomial_zsmul_add
     {M : Type*} [AddCommGroup M] {R : Type*} [Field R] [CharZero R] (f : M → R) (d : ℕ)
@@ -225,4 +220,3 @@ theorem AddCommGroup.exists_mvPolynomial_totalDegree_le_eval_eq_of_forall_exists
     {ι : Type*} [Fintype ι] (e : ι → M) :
     ∃ P : MvPolynomial ι R, P.totalDegree ≤ d ∧
       ∀ c : ι → ℤ, MvPolynomial.eval (fun i => (c i : R)) P = f (∑ i, c i • e i) := by p2m_exact_reverting @_root_.FermatProofs.S_AddCommGroup_exists_mvPolynomial_totalDegree_le_eval_eq_of_forall_exists_polynomial_zsmul_add.solution
-end

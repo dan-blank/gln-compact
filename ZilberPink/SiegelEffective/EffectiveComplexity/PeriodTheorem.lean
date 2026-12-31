@@ -1,6 +1,5 @@
 import Mathlib
 import ZilberPink.SiegelEffective.EffectiveComplexity.AuxiliaryParameter
-set_option autoImplicit false
 
 namespace MumfordTateComplexity
 open Matrix

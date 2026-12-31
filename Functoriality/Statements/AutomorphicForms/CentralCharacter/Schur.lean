@@ -5,7 +5,6 @@ import Functoriality.SmallRank.RealGroups.Capelli.Transport
 import Functoriality.SmallRank.LFunctions.RankinSelberg.Seminorms
 open NumberField Matrix
 open scoped Classical
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AutomorphicRepComparison.Cen

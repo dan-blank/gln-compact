@@ -8,8 +8,6 @@ import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical NNReal ENNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace CyclicBaseChange.E.TateProductIntegrals

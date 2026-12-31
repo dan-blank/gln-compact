@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.AutomorphicForms.CyclicTowerBaseChange.RestrictionOfSums
 import ArtinConjecture.GaloisFields.Assembly.MainTheorems.AlgebraicClosurePlaces
 set_option autoImplicit false
-set_option linter.all false
 set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 80000
 open NumberField IsDedekindDomain Filter Polynomial

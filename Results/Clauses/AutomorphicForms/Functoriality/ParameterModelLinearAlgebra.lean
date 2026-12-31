@@ -2,7 +2,6 @@ import Results.Clauses.AutomorphicForms.IsobaricReciprocity.SemisimpleDecomposit
 import Results.Clauses.LieTheory.MaximalCompactSubgroups.HaarMean
 import Functoriality.SmallRank.Statements.Functoriality.ArtinAutomorphy
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open Matrix Polynomial Finset

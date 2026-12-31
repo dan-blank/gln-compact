@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.GaloisCohomology.PoitouTateTame.DualAction
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Pointwise
 open CharactersWithLocalConditions AutomorphyLiftingStatement ArtinSoluble ArtinSoluble.PoitouTate₃

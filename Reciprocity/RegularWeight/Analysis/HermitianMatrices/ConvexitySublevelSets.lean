@@ -128,7 +128,6 @@ end
 section
 open Matrix
 open scoped ComplexOrder
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryCusps.PositiveDefiniteChart
 open UnitaryCusps.InverseQuadraticConcavity (Msq)
@@ -326,7 +325,6 @@ end UnitaryCusps.PositiveDefiniteChart
 end
 end
 section
-set_option linter.unusedSectionVars false
 open MvPolynomial
 noncomputable section
 namespace UnitaryCusps
@@ -425,7 +423,6 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open Complex Filter Topology Function Metric Set
 noncomputable section
 namespace UnitaryCusps
@@ -538,11 +535,9 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UnitaryCusps
 variable [IwahoriModel.Rank]
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]
@@ -595,10 +590,8 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField Matrix Filter Topology
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UnitaryCusps
 variable [IwahoriModel.Rank]
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]
@@ -623,7 +616,6 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField Matrix Filter Topology Complex
 open scoped ComplexOrder
 noncomputable section
@@ -689,7 +681,6 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField Matrix Filter Topology Complex
 open scoped ComplexOrder
 noncomputable section
@@ -770,7 +761,6 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField Matrix Filter Topology Complex
 open scoped ComplexOrder
 noncomputable section
@@ -846,10 +836,8 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField Matrix Filter Topology
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UnitaryCusps
 variable [IwahoriModel.Rank]
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]
@@ -994,11 +982,9 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UnitaryCusps
 variable [IwahoriModel.Rank]
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]
@@ -1072,7 +1058,6 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open Complex Filter Topology Function Metric Set Asymptotics
 noncomputable section
 namespace UnitaryCusps

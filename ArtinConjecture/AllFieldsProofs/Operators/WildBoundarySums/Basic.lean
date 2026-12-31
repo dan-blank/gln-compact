@@ -2,4 +2,3 @@ import ArtinConjecture.AllFields.EveryField.Operators.TestVectors.PartialKernel.
 import ArtinConjecture.AllFieldsProofs.Operators.BoundaryMeasure.FormalSumRules
 import ArtinConjecture.AllFieldsProofs.Operators.BoundaryMeasure.Measure
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3

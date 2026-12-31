@@ -5,7 +5,6 @@ import Mathlib.AlgebraicGeometry.IdealSheaf.Subscheme
 import Mathlib.AlgebraicGeometry.Noetherian
 import Mathlib.AlgebraicGeometry.Properties
 
-set_option autoImplicit false
 
 noncomputable section
 

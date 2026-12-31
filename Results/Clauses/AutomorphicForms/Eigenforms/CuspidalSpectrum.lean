@@ -2,7 +2,6 @@ import Results.Clauses.AutomorphicForms.Eigenforms.Statement
 import AutomorphicForms.GeneralLinear.NumberFields.Statements.Complements.Statement
 import Functoriality.SmallRank.AutomorphicForms.CuspFormVectors.FiniteAndInfinitePlaces
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Matrix MeasureTheory Complex

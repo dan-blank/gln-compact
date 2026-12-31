@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_KaehlerDifferential_bijective_map_comp_mapBaseChange_of_isLocalization_tensorProduct
 
-set_option autoImplicit false
 
 universe u
 
@@ -80,10 +78,8 @@ theorem solution
   exact Φ.bijective
 end S_KaehlerDifferential_bijective_map_comp_mapBaseChange_of_isLocalization_tensorProduct
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

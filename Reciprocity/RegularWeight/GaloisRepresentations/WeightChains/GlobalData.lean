@@ -485,7 +485,6 @@ end LiftChainLocalSteps
 end FramedDeformation
 end
 end
-section
 
 namespace FramedDeformation
 namespace LiftChainLocalSteps
@@ -496,7 +495,6 @@ theorem taylorWilesPrimesInjective_holds : T.TaylorWilesPrimesInjective :=
 end LiftChainLocalSteps
 end FramedDeformation
 
-end
 section
 
 open scoped Matrix Classical

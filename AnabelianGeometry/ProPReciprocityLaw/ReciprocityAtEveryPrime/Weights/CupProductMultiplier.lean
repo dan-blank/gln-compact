@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.ReciprocityAtEveryPrime.Weights.WeightsAndLocalLawStatements
 import AnabelianGeometry.ProPReciprocityLaw.Eigenforms.Weights.Multiplier
 
-set_option autoImplicit false
 
 noncomputable section
 

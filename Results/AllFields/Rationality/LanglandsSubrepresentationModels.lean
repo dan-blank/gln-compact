@@ -6,7 +6,6 @@ import Reciprocity.LocalLanglands.Conjugates.ParabolicInduction
 import Functoriality.SmallRank.PadicGroups.GenericRepresentations.ShalikaGenericity
 import Functoriality.SmallRank.PadicGroups.LocalLanglands.MainTheorems
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open scoped TensorProduct Classical

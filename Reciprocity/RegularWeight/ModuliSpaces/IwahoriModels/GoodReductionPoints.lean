@@ -4,7 +4,6 @@ import Reciprocity.RegularWeight.AbelianVarieties.IsogenyChains.InfiniteLevelSub
 import Reciprocity.RegularWeight.ModuliSpaces.IwahoriModels.CorrespondenceFibreCount
 import Reciprocity.RegularWeight.ModuliSpaces.PELModuli.InfiniteLevelPoints
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory Limits AlgebraicGeometry NumberField IsLocalRing
 noncomputable section
 namespace UnitaryVanishing
@@ -290,7 +289,6 @@ theorem inner (h : ModuliProblemHypotheses) (hm : ModelSchemeHypotheses) (R : Go
 
 end InfiniteLevelPointLift
 open InfiniteLevelPointLift in
-set_option linter.unusedVariables false in
 theorem vertexIsogeniesAreReductions_of (h : ModuliProblemHypotheses) (hd : DK) (hm : ModelSchemeHypotheses) : VertexIsogeniesAreReductions := by
   intro c R Jf X M pt hJ hM p K
   have hu : c.cx.IsObjectAtPoint c.sκ (M.uq (pt p).red ≫ X.π) (R.u p) := by rw [PointIsomorphismAt.pt_eq R X M pt hM p]; exact R.holds_at_field p
@@ -325,13 +323,11 @@ theorem vertexIsogeniesAreReductions_of (h : ModuliProblemHypotheses) (hd : DK) 
 end UnitaryVanishing
 end
 end
-section
 noncomputable section
 namespace UnitaryVanishing
 open IwahoriModel (Rank)
 variable [Rank]
 namespace ChainObjectIsomorphism
-set_option linter.unusedVariables false in
 theorem commonL (h : ModuliProblemHypotheses) (hd : DK) (hm : ModelSchemeHypotheses) (hh : LocalHeckeResults) : KernelComparisonAtReduction.CommonL := by
   intro c R Jf X M pt hJ hM p K a
   obtain ⟨θ, -, -, -, hi, -, hl, -, -, -, -, -, hE⟩ := vertexIsogeniesAreReductions_of h hd hm c R Jf X M pt hJ hM p K
@@ -340,5 +336,4 @@ end ChainObjectIsomorphism
 theorem typP_of_rk_dk_mk_hk (h : ModuliProblemHypotheses) (hd : DK) (hm : ModelSchemeHypotheses) (hh : LocalHeckeResults) : StepTypesFromSubspaces :=
   TypeFromKernelComparison.typP_of_kerCmp hd hh (KernelComparisonAtReduction.kerCmp_of hd (ChainObjectIsomorphism.commonL h hd hm hh))
 end UnitaryVanishing
-end
 end

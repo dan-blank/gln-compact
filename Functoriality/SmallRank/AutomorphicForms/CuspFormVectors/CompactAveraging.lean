@@ -5,8 +5,6 @@ import Functoriality.SmallRank.RealGroups.LanglandsClassification.Main
 import Functoriality.SmallRank.RealGroups.KFiniteVectors.HarishChandraModule
 section
 open NumberField Matrix Set
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RamanujanSelberg.FiniteVectorLocalAveraging
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk
@@ -94,8 +92,6 @@ end
 section
 open NumberField Matrix Set
 open scoped InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RamanujanSelberg.FiniteVectorLocalAveraging
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk
@@ -182,8 +178,6 @@ end
 end
 section
 open NumberField Matrix Set
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RamanujanSelberg
 namespace FiniteVectorLocalAveraging

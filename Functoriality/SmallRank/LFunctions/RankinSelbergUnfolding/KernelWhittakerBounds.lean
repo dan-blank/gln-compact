@@ -7,8 +7,6 @@ import Functoriality.SmallRank.LFunctions.RankinSelbergGeneric.Statements
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.UnfoldingMajorant
 open AutomorphicRepresentationsGL RankinSelbergTheory.C2 RankinSelbergTheory.EqualRankIntegral
@@ -134,8 +132,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.UnfoldingMajorant
 open AutomorphicRepresentationsGL RankinSelbergTheory.C2 RankinSelbergTheory.EqualRankIntegral
@@ -214,8 +210,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.UnfoldingMajorant
 open AutomorphicRepresentationsGL RankinSelbergTheory.C2 RankinSelbergTheory.EqualRankIntegral
@@ -313,8 +307,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ComplexOrder Matrix.Norms.Operator ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.UnfoldingMajorant
 open AutomorphicRepresentationsGL RankinSelbergTheory.EqualRankIntegral RankinSelbergTheory.D
@@ -467,8 +459,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ENNReal ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.UnfoldingMajorant
 open AutomorphicRepresentationsGL RankinSelbergTheory.C2 RankinSelbergTheory.EqualRankIntegral

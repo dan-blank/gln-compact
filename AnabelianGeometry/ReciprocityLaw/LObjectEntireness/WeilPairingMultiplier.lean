@@ -2,7 +2,6 @@ import AnabelianGeometry.ReciprocityLaw.LObjectEntireness.CupProduct
 import AnabelianGeometry.ReciprocityLaw.LObject.ArtinIntegration
 import AnabelianGeometry.ReciprocityLaw.LObject.SecondHomologyCharacter
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.LObjectEntireness

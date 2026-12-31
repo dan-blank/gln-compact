@@ -1,9 +1,6 @@
 import ArtinConjecture.GaloisFields.PadicGroups.ConjugateTransport.WhittakerModels
 import ArtinConjecture.GaloisFields.PadicGroups.ConjugateTransport.WeilGroup
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
 open NumberField IsDedekindDomain
 noncomputable section
 namespace ArtinGaloisProofs.ConjugateCompletionIso

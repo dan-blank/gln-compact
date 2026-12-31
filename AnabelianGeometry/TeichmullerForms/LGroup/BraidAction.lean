@@ -2,7 +2,6 @@ import AnabelianGeometry.TeichmullerForms.LGroup.Action.NestedLoops
 import AnabelianGeometry.TeichmullerForms.LGroup.Action.Sphere
 import AnabelianGeometry.TeichmullerForms.LGroup.TripodMap
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.HyperbolicCurveLGroup

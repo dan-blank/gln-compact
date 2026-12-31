@@ -54,7 +54,6 @@ end top
 end UniformisedCohomology
 end
 end
-section
 noncomputable section
 namespace UniformisedCohomology
 section
@@ -127,8 +126,6 @@ theorem fnFld_alg (L : Type) [Field L] [Algebra ℂ L] (h : FnFld L) :
   ext y; simp [RingHom.algebraMap_toAlgebra, φ]
 end UniformisedCohomology
 end
-end
-section
 noncomputable section
 open Polynomial Filter Topology
 namespace UniformisedCohomology
@@ -163,8 +160,6 @@ end ff
 end PlaceSpaceProperties
 end UniformisedCohomology
 end
-end
-section
 noncomputable section
 open Polynomial
 namespace UniformisedCohomology
@@ -268,8 +263,6 @@ theorem stFibreInf : PlaceSpaceProperties.StFibreInf K := by
 end PsI
 end UniformisedCohomology
 end
-end
-section
 noncomputable section
 open Polynomial Filter
 namespace UniformisedCohomology
@@ -425,8 +418,6 @@ theorem stModGrowth (K : Type) [Field K] [Algebra (RatFunc ℂ) K] [Algebra ℂ 
 end FunctionFieldModerateGrowth
 end UniformisedCohomology
 end
-end
-section
 noncomputable section
 open Polynomial Filter Topology
 namespace UniformisedCohomology
@@ -487,8 +478,6 @@ end ff
 end PlaceCoveringGoodFibres
 end UniformisedCohomology
 end
-end
-section
 noncomputable section
 open Filter Topology
 namespace UniformisedCohomology
@@ -663,8 +652,6 @@ end main
 end PlaceIndicator
 end UniformisedCohomology
 end
-end
-section
 noncomputable section
 open Polynomial Filter Topology
 namespace UniformisedCohomology
@@ -745,8 +732,6 @@ lemma differentiableAt_fibreSum {g F : Pl K → ℂ} {W : Set ℂ} (hW : IsOpen 
 end FibreSumHolomorphy
 end UniformisedCohomology
 end
-end
-section
 noncomputable section
 open Polynomial Filter Topology
 namespace UniformisedCohomology
@@ -812,8 +797,6 @@ lemma solve {n : Type} [Fintype n] [DecidableEq n] (B E : Matrix n n ℂ) (h : E
 end FibreSumGrowth
 end UniformisedCohomology
 end
-end
-section
 noncomputable section
 open Polynomial Filter Topology
 namespace UniformisedCohomology
@@ -887,8 +870,6 @@ lemma ident (b : Module.Basis (Fin (Module.finrank (RatFunc ℂ) K)) (RatFunc �
 end RationalEvaluationIdentity
 end UniformisedCohomology
 end
-end
-section
 noncomputable section
 open Polynomial Filter Topology
 namespace UniformisedCohomology
@@ -962,8 +943,6 @@ theorem local_coefficients_of_covering (hCov : StCov K) (hCP : PlaceSpacePropert
 end CoefficientMeromorphy
 end UniformisedCohomology
 end
-end
-section
 noncomputable section
 open Polynomial Filter Topology
 namespace UniformisedCohomology
@@ -1011,7 +990,6 @@ theorem stCoefFrom : PlaceSpaceProperties.StCoefFrom K := fun hCov hCP => ⟨loc
 
 end FibreSumCoefficients
 end UniformisedCohomology
-end
 end
 section
 open Topology Filter Set CategoryTheory EtaleCohomologyTheory
@@ -1138,8 +1116,6 @@ end
 end
 section
 open Topology Filter Set
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UniformisedCohomology
 namespace LocalHolomorphyCoordinate
@@ -1208,8 +1184,6 @@ end
 end
 section
 open Topology Filter Set Metric
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UniformisedCohomology
 namespace LocalPowerBounds
@@ -1291,8 +1265,6 @@ end
 end
 section
 open Topology Filter Set
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UniformisedCohomology
 namespace RootOfUnityTransitionFunction

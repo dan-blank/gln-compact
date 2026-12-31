@@ -1,6 +1,5 @@
 import AnabelianGeometry.TeichmullerForms.Transfer.Analytic.Domain
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Transfer.Analytic

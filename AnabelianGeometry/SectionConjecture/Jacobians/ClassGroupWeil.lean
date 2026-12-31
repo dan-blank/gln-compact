@@ -1,7 +1,6 @@
 import AnabelianGeometry.SectionConjecture.Jacobians.ClassGroupGoodReduction
 import AnabelianGeometry.ReciprocityLaw.DeRham.ClassGroupWeil
 
-set_option autoImplicit false
 
 namespace SectionsAndComplements.Jac
 open CategoryTheory AlgebraicGeometry MonObj MainClauses.AbelianCuspForms NumberField SectionsAndComplements.Jac.ClassGroup

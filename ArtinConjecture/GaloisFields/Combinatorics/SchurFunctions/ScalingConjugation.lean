@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.Statements.UnramifiedComputations.AsaiPeriodHypotheses
 import ForMathlib.Compatibility.MemLp
 set_option autoImplicit false
-set_option linter.unusedVariables false
 set_option maxHeartbeats 800000
 open MvPolynomial Matrix
 open scoped Classical

@@ -4,7 +4,6 @@ import Reciprocity.RegularWeight.HomologicalAlgebra.IntegralDuality.LevelChangeM
 import Reciprocity.RegularWeight.HomologicalAlgebra.IntegralDuality.PerfectPairingCharacterModule
 open NumberField
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 theorem modcore_of (hB : CohomologyModelComparison) : ModCore := by

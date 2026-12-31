@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.Density.Steps
 import AnabelianGeometry.ProPReciprocityLaw.Motives.Defs
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Count.Members
 open AnabelianReciprocityLaw

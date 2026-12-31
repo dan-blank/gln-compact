@@ -9,7 +9,6 @@ section
 open scoped NumberField Topology Classical ComplexConjugate
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory WeilDeligneTheory.F WeilDeligneTheory.A IsDedekindDomain NumberField Filter WithZero QuaternionJacquetLanglands.HeckeCharacterExtension₃ BaseChangeAndInduction.QuadraticCharacterInduction TotallyRealModularity.IdeleCharacterExtension₃
 open AutomorphicRepresentationsGL (FiniteAdeles₄ Hecke ev afH plE completionTransportEquiv localIdeleEmbedding₂ jIH principalIdele₂ RP CP uR iR iC)
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace TotallyRealModularity.PrescribedInfinityComponent
@@ -47,7 +46,6 @@ open AutomorphicRepresentationsGL
 open PolarisedDeformation (c1 pt)
 open PolarisedDeformation.quotientKrullDim LocalCoefficients.Lift
 open LocalCoefficients.BaseChangeRankOne (IsUnramifiedLocalChar heckeCharCompNorm)
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace TotallyRealModularity.PrescribedInfinityComponent

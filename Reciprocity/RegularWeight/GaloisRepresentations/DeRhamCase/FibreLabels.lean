@@ -927,7 +927,6 @@ end DeRhamOneStepFields
 end DeRhamReciprocity.DeRhamPotentialAutomorphy
 end
 end
-section
 
 noncomputable section
 namespace DeRhamReciprocity.DeRhamPotentialAutomorphy
@@ -941,5 +940,4 @@ theorem conclusion_of_preparation_beta (h1 : DeRhamInducedPairPreparation.OneFil
 
 end DeRhamOneStepAssembly
 end DeRhamReciprocity.DeRhamPotentialAutomorphy
-end
 end

@@ -119,8 +119,6 @@ section
 open scoped NumberField Classical Topology WithZeroTopology
 open WeilDeligneTheory hiding ind
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory.F ClassFieldsTheory.H IsDedekindDomain NumberField Filter MeasureTheory WithZero
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace LocalCoefficients.Stab
 variable {x : Pt} {ψ : AddChar x.K Circle} {dx : Measure x.K} {χ : x.Kˣ →* ℂˣ} {m : ℕ} {γ : x.Kˣ}

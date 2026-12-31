@@ -10,7 +10,6 @@ import ArtinConjecture.AllFields.EveryField.RankInduction.Exchange.Join.Ordering
 import ArtinConjecture.AllFields.EveryField.RankInduction.Exchange.Join.FlatLinePoint
 import ArtinConjecture.AllFields.EveryField.RankInduction.Exchange.Join.ThetaValues
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.EF.RankInduction₂.Purity₃.BranchLemmas
 open CategoryTheory IsLocalRing Gal
 open Pat (OO ultraLimitHom StageIndex₂)

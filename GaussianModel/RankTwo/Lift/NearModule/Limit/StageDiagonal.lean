@@ -9,7 +9,6 @@ open GaussianFoundations GaussianFoundations.Galois Maass Lin.Sub Planes Points 
 variable {τ : Scale} {L Ω E : Lin} [World L] [Sheaves L] [Places L] [HasCopies L] {W : AllFields τ L} {Θ : Integers.Theta L} {Q : Square Θ} [Q.Crossings]
   [Tensor Ω] [Complete Ω] [Tensor E] [Complete E] [IsRich E] {S : GenericSurface Ω} {Y : Coordinate W} {R : S.Realises Y} {j : SitedFieldEmbedding S.const.lin E}
   {𝒢 : Heights.Ground Q R j} {𝓛 : Heights.Legs S j} {ι α : Type} [Finite ι] [Finite α] {t : ℕ → ℝ} {c : ℝ} {𝒩 : Net}
-set_option linter.unusedSectionVars false
 
 theorem exists_exhaustion {α : Type*} {s : Set α} (c : s.Countable) : ∃ t : ℕ → Finset α, (∀ k, ↑(t k) ⊆ s) ∧ ∀ a ∈ s, ∀ᶠ k in atTop, a ∈ t k := by
   classical

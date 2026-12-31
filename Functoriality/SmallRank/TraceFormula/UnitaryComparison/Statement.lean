@@ -11,7 +11,6 @@ open scoped NumberField TensorProduct Matrix Topology Classical ComplexConjugate
 open IsDedekindDomain NumberField AutomorphyLiftingStatement CharactersWithLocalConditions MeasureTheory DefiniteUnitaryGroup Filter
 open AutomorphicComparison (Rp)
 open WeilDeligneTheory (Mat)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceComparison.Gl
 section av
@@ -64,7 +63,6 @@ open scoped NumberField TensorProduct Matrix Topology Classical ComplexConjugate
 open IsDedekindDomain NumberField AutomorphyLiftingStatement CharactersWithLocalConditions MeasureTheory DefiniteUnitaryGroup Filter
 open AutomorphicComparison (Rp)
 open WeilDeligneTheory (Mat)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceComparison
 
@@ -86,7 +84,6 @@ open scoped NumberField TensorProduct Matrix Topology Classical ComplexConjugate
 open IsDedekindDomain NumberField AutomorphyLiftingStatement CharactersWithLocalConditions MeasureTheory DefiniteUnitaryGroup Filter
 open AutomorphicComparison (Rp)
 open WeilDeligneTheory (Mat)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceComparison
 

@@ -13,10 +13,8 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SectionRing.Ba
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SectionRing.CocycleCondition
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.ModuliSpaces.HilbertScheme.FlatClosedSubschemeGluing
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ZeroScheme.FrameOffSupportMonoidal
-section
 namespace FermatProofs.S_Module_FaithfullyFlat_isBaseChange_eqLocus_of_descentDatum
 
-set_option autoImplicit false
 
 open TensorProduct
 
@@ -188,11 +186,8 @@ theorem _root_.Module.FaithfullyFlat.isBaseChange_eqLocus_of_descentDatum
     fun b b' m hm => FaithfullyFlatModuleDescent.φ_tmul_of_mem B φ hφ₁ hφ₂ b b' m hm⟩
 end S_Module_FaithfullyFlat_isBaseChange_eqLocus_of_descentDatum
 end FermatProofs
-end
-section
 namespace FermatProofs.S_Algebra_bijective_tensorProduct_equalizer_of_faithfullyFlat_of_cocycle
 
-set_option autoImplicit false
 
 universe u
 
@@ -423,11 +418,8 @@ theorem _root_.Algebra.bijective_tensorProduct_equalizer_of_faithfullyFlat_of_co
     rw [← hL, ← hR, hinv]
 end S_Algebra_bijective_tensorProduct_equalizer_of_faithfullyFlat_of_cocycle
 end FermatProofs
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_ClosedImmersionBySections_exists_iSup_eq_top_isFrameOn_of_isSectionRing
 
-set_option autoImplicit false
 
 universe u
 
@@ -459,11 +451,8 @@ theorem _root_.AlgebraicGeometry.Scheme.Modules.ClosedImmersionBySections.exists
     exact hfr.map_iso (tensorPowOneIso L).symm
 end S_AlgebraicGeometry_Scheme_Modules_ClosedImmersionBySections_exists_iSup_eq_top_isFrameOn_of_isSectionRing
 end FermatProofs
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsFrameOn_isUnit_of_isFrameOn_smul
 
-set_option autoImplicit false
 
 universe u
 
@@ -477,8 +466,6 @@ theorem _root_.AlgebraicGeometry.Scheme.Modules.IsFrameOn.isUnit_of_isFrameOn_sm
   _root_.FermatProofs.S_AlgebraicGeometry_GradedOAlgebra_IsCanonicalToProj_exists_pow_mul_eq_zero_of_map_eq_zero.InjSol.isUnit_of_isFrameOn_smul s hs hWU hWV g hg
 end S_AlgebraicGeometry_Scheme_Modules_IsFrameOn_isUnit_of_isFrameOn_smul
 end FermatProofs
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_Proj_fromOfGlobalSections_appLE_awayToSection_mk_mul_pow
 
 universe u v
@@ -567,8 +554,6 @@ theorem _root_.AlgebraicGeometry.Proj.fromOfGlobalSections_appLE_awayToSection_m
   exact e2
 end S_AlgebraicGeometry_Proj_fromOfGlobalSections_appLE_awayToSection_mk_mul_pow
 end FermatProofs
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_Proj_hom_ext_of_forall_exists_basicOpen
 
 universe u v
@@ -606,11 +591,8 @@ theorem _root_.AlgebraicGeometry.Proj.hom_ext_of_forall_exists_basicOpen
   rw [← e₁, ← e₂, key]
 end S_AlgebraicGeometry_Proj_hom_ext_of_forall_exists_basicOpen
 end FermatProofs
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_GradedOAlgebra_IsSectionRing_exists_isCanonicalToProj
 
-set_option autoImplicit false
 
 universe u
 
@@ -1014,11 +996,8 @@ theorem _root_.AlgebraicGeometry.GradedOAlgebra.IsSectionRing.exists_isCanonical
     exact (presheaf_map_map_eq _ _ _ _).symm
 end S_AlgebraicGeometry_GradedOAlgebra_IsSectionRing_exists_isCanonicalToProj
 end FermatProofs
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_GradedOAlgebra_IsCanonicalToProj_isIso_morphismRestrict_basicOpen_of_isAffineOpen
 
-set_option autoImplicit false
 
 universe u
 
@@ -1118,11 +1097,8 @@ theorem _root_.AlgebraicGeometry.GradedOAlgebra.IsCanonicalToProj.isIso_morphism
   exact (MorphismProperty.isomorphisms.iff _).mp key
 end S_AlgebraicGeometry_GradedOAlgebra_IsCanonicalToProj_isIso_morphismRestrict_basicOpen_of_isAffineOpen
 end FermatProofs
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_GradedOAlgebra_IsCanonicalToProj_universallyClosed
 
-set_option autoImplicit false
 
 universe u
 
@@ -1148,11 +1124,8 @@ theorem _root_.AlgebraicGeometry.GradedOAlgebra.IsCanonicalToProj.universallyClo
       Spec.map (CommRingCat.ofHom ((GradedRing.projZeroRingHom' 𝓡).comp (algebraMap S R))))
 end S_AlgebraicGeometry_GradedOAlgebra_IsCanonicalToProj_universallyClosed
 end FermatProofs
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_GradedOAlgebra_IsCanonicalToProj_denseRange
 
-set_option autoImplicit false
 
 universe u
 
@@ -1233,11 +1206,8 @@ theorem _root_.AlgebraicGeometry.GradedOAlgebra.IsCanonicalToProj.denseRange
   exact ⟨θ.base x, hfO (hσle hx), x, rfl⟩
 end S_AlgebraicGeometry_GradedOAlgebra_IsCanonicalToProj_denseRange
 end FermatProofs
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_GradedOAlgebra_IsCanonicalToProj_isIso
 
-set_option autoImplicit false
 
 universe u
 
@@ -1300,11 +1270,8 @@ theorem _root_.AlgebraicGeometry.GradedOAlgebra.IsCanonicalToProj.isIso
   exact (MorphismProperty.isomorphisms.iff _).mp key
 end S_AlgebraicGeometry_GradedOAlgebra_IsCanonicalToProj_isIso
 end FermatProofs
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_GradedOAlgebra_IsCanonicalToProj_eq_of_preimage_basicOpen_eq
 
-set_option autoImplicit false
 
 universe u
 
@@ -1386,13 +1353,8 @@ theorem _root_.AlgebraicGeometry.GradedOAlgebra.IsCanonicalToProj.eq_of_preimage
   rw [← e₁, ← e₂, key]
 end S_AlgebraicGeometry_GradedOAlgebra_IsCanonicalToProj_eq_of_preimage_basicOpen_eq
 end FermatProofs
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_GradedOAlgebra_IsCanonicalToProj_preimage_basicOpen_comp_projMap_eq
 
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 universe u
 
@@ -1549,11 +1511,8 @@ theorem _root_.AlgebraicGeometry.GradedOAlgebra.IsCanonicalToProj.preimage_basic
     rwa [Proj.basicOpen_pow 𝓡 _ (k + 1) k.succ_pos] at this
 end S_AlgebraicGeometry_GradedOAlgebra_IsCanonicalToProj_preimage_basicOpen_comp_projMap_eq
 end FermatProofs
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_GradedOAlgebra_IsCanonicalToProj_comp_map_eq_comp
 
-set_option autoImplicit false
 
 universe u
 
@@ -1599,11 +1558,8 @@ theorem _root_.AlgebraicGeometry.GradedOAlgebra.IsCanonicalToProj.comp_map_eq_co
     (fun n hn σ => (hPRE n hn σ).1) (fun n hn σ k => (hPRE n hn σ).2 k)
 end S_AlgebraicGeometry_GradedOAlgebra_IsCanonicalToProj_comp_map_eq_comp
 end FermatProofs
-end
-section
 namespace FermatProofs.S_HomogeneousIdeal_irrelevant_le_map_of_forall_le_span_image
 
-set_option autoImplicit false
 
 universe u
 
@@ -1636,11 +1592,8 @@ theorem _root_.HomogeneousIdeal.irrelevant_le_map_of_forall_le_span_image
     exact Submodule.span_le.mpr hT hmem
 end S_HomogeneousIdeal_irrelevant_le_map_of_forall_le_span_image
 end FermatProofs
-end
-section
 namespace FermatProofs.S_Algebra_TensorProduct_descent_datum_trans_symm_of_apply_tmul
 
-set_option autoImplicit false
 
 universe u
 
@@ -1736,14 +1689,11 @@ theorem _root_.Algebra.TensorProduct.descent_datum_trans_symm_of_apply_tmul
     rw [hφ, AlgEquiv.symm_apply_eq, hβ₁, hβ₂, ← Algebra.TensorProduct.one_def, map_one, mul_one, one_mul]
 end S_Algebra_TensorProduct_descent_datum_trans_symm_of_apply_tmul
 end FermatProofs
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_exists_descent_of_faithfullyFlat_of_cocycle
 attribute [-instance] AlgebraicGeometry.OModulePresheaf.isScalarTower AlgebraicGeometry.Scheme.OrderedAffineCover.instLinearOrder AlgebraicGeometry.OModulePresheaf.module AlgebraicGeometry.Scheme.OrderedAffineCover.instFintype AlgebraicGeometry.Scheme.OrderedAffineCover.instFintypeIdx AlgebraicGeometry.OModulePresheaf.addCommGroup AlgebraicGeometry.Scheme.OrderedAffineCover.instDecidableEqIdx AlgebraicGeometry.OModulePresheaf.moduleSections TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup TwoChartCech.Cover.A0_commRing TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA TwoChartCech.Sections.M1_addCommGroup TwoChartCech.Cover.A01_commRing TwoChartCech.Sections.M01_tower CoherentBaseChange.TwoTermComplex.C0_module CoherentBaseChange.TwoTermComplex.C0_addCommGroup CoherentBaseChange.TwoTermComplex.C1_module CoherentBaseChange.TwoTermComplex.C1_addCommGroup CoherentBaseChange.TwoTermComplex.C0_free CoherentBaseChange.TwoTermComplex.C1_finite CoherentBaseChange.TwoTermComplex.C0_finite CoherentBaseChange.TwoTermComplex.C1_free PresheafOfModules.ExteriorPower.instModulePresheafAb
 attribute [-simp] AlgebraicGeometry.tilde.functorCompPullbackSpecIso_app Algebra.DescentCofaces.i₁_apply Algebra.DescentCofaces.i₂_apply Algebra.DescentCofaces.c₁₂_tmul Algebra.DescentCofaces.c₂₃_tmul Algebra.DescentCofaces.c₁₃_tmul AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_zero AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_sub AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_add AlgebraicGeometry.Scheme.OrderedAffineCover.mk.injEq AlgebraicGeometry.OModulePresheaf.mk.sizeOf_spec AlgebraicGeometry.Scheme.OrderedAffineCover.mk.sizeOf_spec AlgebraicGeometry.OModulePresheaf.mk.injEq AlgebraicGeometry.Scheme.TwoAffineOpenCover.mk.injEq AlgebraicGeometry.Scheme.TwoAffineOpenCover.mk.sizeOf_spec AlgebraicGeometry.Scheme.TwoAffineOpenCover.pullback_U1 AlgebraicGeometry.Scheme.TwoAffineOpenCover.pullback_U0 TwoChartCech.Sections.mk.injEq TwoChartCech.Cover.mk.injEq TwoChartCech.GrothendieckComplex.mk.injEq TwoChartCech.Sections.mk.sizeOf_spec TwoChartCech.Cover.mk.sizeOf_spec TwoChartCech.Cover.lineBundle_r0_apply TwoChartCech.GrothendieckComplex.mk.sizeOf_spec TwoChartCech.Cover.lineBundle_r1_apply CoherentBaseChange.TwoTermComplex.mk.sizeOf_spec CoherentBaseChange.TwoTermComplex.mk.injEq AlgebraicGeometry.Scheme.Hom.kaehlerPresheaf_obj PresheafOfModules.exteriorPower_map_ιMulti PresheafOfModules.ExteriorPower.appₗ_apply AlgebraicGeometry.Scheme.Modules.exteriorPower_obj AlgebraicGeometry.RelEffCartierDiv.toRelEffDivisor_ofRelEffDivisor AlgebraicGeometry.RelEffCartierDiv.toRelEffDivisor_I AlgebraicGeometry.mapOnProdOver_fst_assoc AlgebraicGeometry.RelEffCartierDiv.mk.sizeOf_spec AlgebraicGeometry.RelEffCartierDiv.mk.injEq AlgebraicGeometry.mapOnProdOver_snd AlgebraicGeometry.mapOnProdOver_fst AlgebraicGeometry.mapOnProdOver_snd_assoc
 attribute [-simp] AlgebraicGeometry.mapOnProdOver_id AlgebraicCurve.RelEffDivisor.mk.sizeOf_spec AlgebraicCurve.mapOnProd_fst AlgebraicCurve.mapOnProd_fst_assoc AlgebraicCurve.mapOnProd_snd AlgebraicCurve.UnivDivisorPack.mk.injEq AlgebraicCurve.RelEffDivisor.mk.injEq AlgebraicCurve.UnivDivisorPack.mk.sizeOf_spec AlgebraicCurve.mapOnProd_snd_assoc AlgebraicGeometry.Scheme.Modules.toUnitSection_ofUnitSection AlgebraicGeometry.Scheme.Modules.pullbackSection_def AlgebraicGeometry.Scheme.Modules.ofUnitSection_toUnitSection
 
-set_option autoImplicit false
 
 universe u
 
@@ -1892,4 +1842,3 @@ theorem _root_.AlgebraicGeometry.exists_descent_of_faithfullyFlat_of_cocycle
     hL' X'' f'' a₁ a₂ ha₁ ha₂ X''' f''' b₁₂ b₁₃ b₂₃ hb₁₂ hb₁₃ hb₂₃ h₁ h₂ h₃ ψ hψ (Proj 𝓐) _ _ hc hca
 end S_AlgebraicGeometry_exists_descent_of_faithfullyFlat_of_cocycle
 end FermatProofs
-end

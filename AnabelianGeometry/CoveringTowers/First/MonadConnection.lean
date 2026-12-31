@@ -1,6 +1,5 @@
 import AnabelianGeometry.CoveringTowers.First.Monad
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower.First.Horrocks
 

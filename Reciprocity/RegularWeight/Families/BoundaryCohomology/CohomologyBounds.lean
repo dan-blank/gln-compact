@@ -11,7 +11,6 @@ open PolarisedDeformation (PS)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace FramedDeformation
 namespace TowerBoundStatements
@@ -33,7 +32,6 @@ section
 open ChangeOfWeight IsLocalRing
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace FramedDeformation
 namespace WeightSpreadGap
@@ -75,7 +73,6 @@ section
 open ChangeOfWeight IsLocalRing
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace FramedDeformation
 namespace FamilyTowerTensorMap
@@ -146,7 +143,6 @@ open IwahoriModel (Rank)
 open AutomorphyLiftingStatement (Ql)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace FramedDeformation
 namespace TowerCohomologyEstimate
@@ -215,7 +211,6 @@ open IwahoriModel (Rank)
 open AutomorphyLiftingStatement (Ql)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace FramedDeformation
 namespace InteriorCohomologyFromTowerBounds
@@ -472,8 +467,6 @@ end PowerSeriesQuotientRing
 end FramedDeformation
 end
 end
-section
 
 theorem FramedDeformation.TowerBoundStatements.powerSeriesEvalAtPrimePow_holds : FramedDeformation.TowerBoundStatements.PowerSeriesEvalAtPrimePow := FramedDeformation.PowerSeriesQuotientRing.powerSeriesEvalAtPrimePow₂
 
-end

@@ -3,7 +3,6 @@ import Functoriality.SmallRank.EtaleCohomology.UniformisedVarieties.ShortComplex
 section
 open CategoryTheory Limits AlgebraicGeometry Opposite EtaleCohomologyTheory
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UniformisedCohomology
 namespace PointwiseBarDifferential
 open InhomogeneousChains₂
@@ -59,7 +58,6 @@ end
 section
 open CategoryTheory Limits AlgebraicGeometry Opposite EtaleCohomologyTheory
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UniformisedCohomology
 namespace BarFibreExactness
 open InhomogeneousChains₂ PointwiseBarDifferential
@@ -196,7 +194,6 @@ end
 section
 open CategoryTheory Limits AlgebraicGeometry Opposite EtaleCohomologyTheory
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UniformisedCohomology
 namespace BarSheafDifferential
 open InhomogeneousChains₂ PointwiseBarDifferential BarFibreExactness
@@ -303,7 +300,6 @@ end
 section
 open CategoryTheory Limits AlgebraicGeometry Opposite EtaleCohomologyTheory
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UniformisedCohomology
 namespace BarSheafExactness
 open InhomogeneousChains₂ PointwiseBarDifferential BarFibreExactness BarSheafDifferential
@@ -376,7 +372,6 @@ end
 section
 open CategoryTheory Limits AlgebraicGeometry Opposite EtaleCohomologyTheory
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UniformisedCohomology
 namespace BarTermCohomology
 open BarSheafDifferential
@@ -453,7 +448,6 @@ end
 section
 open CategoryTheory Limits AlgebraicGeometry Opposite EtaleCohomologyTheory
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UniformisedCohomology
 namespace BarPushforwardSquares
 open InhomogeneousChains₂ PointwiseBarDifferential BarSheafDifferential BarTermCohomology
@@ -545,7 +539,6 @@ end
 section
 open CategoryTheory Limits AlgebraicGeometry Opposite EtaleCohomologyTheory
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UniformisedCohomology
 open InhomogeneousChains₂ PointwiseBarDifferential BarFibreExactness BarSheafDifferential BarSheafExactness BarTermCohomology BarPushforwardSquares
 

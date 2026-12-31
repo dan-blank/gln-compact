@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.PeriodBound.GaloisCover.TaylorSeries
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.PeriodBound.GaloisCover.UnramifiedOrigin
 
-set_option autoImplicit false
 
 noncomputable section
 

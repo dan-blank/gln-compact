@@ -1,8 +1,6 @@
 import ArtinConjecture.GaloisFields.AutomorphicForms.HeckeEigenDecomposition.UnramifiedSums
 import ArtinConjecture.GaloisFields.Statements.PairingFiniteness.PairingForms
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open NumberField
 open scoped Classical
 noncomputable section

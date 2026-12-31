@@ -3,7 +3,6 @@ public import AbcConjecture.Preliminaries.WittJets.Defs
 
 @[expose] public section
 
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace WittJetsTheory

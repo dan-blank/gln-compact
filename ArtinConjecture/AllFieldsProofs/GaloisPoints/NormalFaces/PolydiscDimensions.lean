@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.GaloisPoints.JacobianCriterion
 import ArtinConjecture.AllFields.RigidSpaces.RegularLocalRings
 import ArtinConjecture.SolubleLayers.Algebra.CohenMacaulay.Dimension
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.YNice
 open ArtinSoluble.CA IsLocalRing ArtinAllFields ArtinAllFields.Gal

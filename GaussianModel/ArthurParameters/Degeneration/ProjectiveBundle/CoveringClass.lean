@@ -7,7 +7,6 @@ open RamanujanBound Variety Carrier Total Glue Stack
 open Test (twist)
 variable {k : Type} [Field k] {X : Variety k} [X.Projective] [X.Integral] {Γ H : Type} [Group Γ] [AddCommGroup H] [Module ℂ H] {C : X.Covering Γ}
   [C.Smooth] {ρ : Representation ℂ Γ H} {T : Bool → Cone k} {𝒦 : Carrier C T} (D : Datum 𝒦)
-set_option linter.unusedSectionVars false
 
 def cover : D.W.Covering Γ := (covering D.R).comap D.proj
 

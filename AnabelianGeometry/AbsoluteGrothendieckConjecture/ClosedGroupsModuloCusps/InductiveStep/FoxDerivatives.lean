@@ -10,7 +10,6 @@ open AbsoluteGrothendieck.W72 (Cong Lin IsNearModLattice Tate ev0 IsSublatticeBa
 open AbsoluteGrothendieck.SenSplittingMarkedGroup.OpenGroupFoxCalculus AbsoluteGrothendieck.SenSplittingMarkedGroup.SenEquivariantTransport AbsoluteGrothendieck.FreeProPHodgeTateWeights.ActionMatrices AbsoluteGrothendieck.SenOperatorRankOne.Stmt
 open AbsoluteGrothendieck.W72.Fox (theta_intertwining_of_matrix linearMap_pi_eq_sum_single hol_mono_of_range_subset lin_comp_linearMap_eq_sum itw_refl_of_le crossedMap_eq_sum_of_basis onS_iota restriction_pushforward_eq foxMatrix_intertwines_padicComplex isHom_map_pow_eq_nsmul)
 
-section
 noncomputable section
 variable {p : ℕ} [Fact p.Prime]
 
@@ -48,9 +47,7 @@ theorem exists_eq_beta_pi_iff_exists_cong {X : Ctx p} (M M' : Mod X) (k : ℕ) (
     simp [nsmul_eq_mul]
 
 end
-end
 
-section
 noncomputable section
 variable {p : ℕ} [Fact p.Prime]
 
@@ -73,9 +70,7 @@ theorem foxDerivationMatrix_naturality {X : Ctx p} (M M' : Mod X) (π : M'.B →
     exact (hFx.2.2.2.1 k r).comp_continuous hc
 
 end
-end
 
-section
 noncomputable section
 variable {p : ℕ} [Fact p.Prime]
 
@@ -148,9 +143,7 @@ theorem psi_intertwines_theta (hp : 3 ≤ p) (hEq : SenCommutesTwistedEquivarian
   exact k2
 
 end
-end
 
-section
 noncomputable section
 
 theorem hol_beta_onZ (p : ℕ) [Fact p.Prime] (hFun : FunAuxiliaryStatement p) {X : Ctx p} {M : Mod X} (z : Pt M)
@@ -160,7 +153,6 @@ theorem hol_beta_onZ (p : ℕ) [Fact p.Prime] (hFun : FunAuxiliaryStatement p) {
   exact AbsoluteGrothendieck.GaussPointSenTheory.LeafPullback₃.u_int_tate g (le_trans (by positivity) hr.1) hr.2.1
 
 
-end
 end
 
 end AbsoluteGrothendieck.ClosedSurfaceClasses.EigensectionInduction

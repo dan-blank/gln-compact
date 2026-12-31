@@ -1,6 +1,5 @@
 import AnabelianGeometry.HilbertianFields.AbsoluteValueStatements
 import AnabelianGeometry.HilbertianFields.Proofs.LagrangeInterpolationSubmodule
-set_option autoImplicit false
 namespace HilbertianFields.HilbertianProofs
 open scoped Classical
 

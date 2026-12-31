@@ -1,7 +1,6 @@
 import AnabelianGeometry.ReciprocityLaw.Complements.UniquenessMaps
 import AnabelianGeometry.ProPReciprocityLaw.Descent.Steps
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Eigenforms.Smooth

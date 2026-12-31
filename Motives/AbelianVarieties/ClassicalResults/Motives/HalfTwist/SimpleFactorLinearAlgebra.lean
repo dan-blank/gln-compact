@@ -1,7 +1,6 @@
 import Motives.AbelianVarieties.ClassicalResults.Motives.HalfTwist.Defs
 import Results.Clauses.AbelianVarieties.Representations.Eigenspaces
 
-set_option autoImplicit false
 
 noncomputable section
 namespace AbelianMotives.ClassicalResults₂.HalfTwist₂.SimpleFactorLinearAlgebra

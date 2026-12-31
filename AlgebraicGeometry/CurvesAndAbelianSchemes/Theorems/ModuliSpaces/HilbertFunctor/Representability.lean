@@ -4,10 +4,8 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.ModuliSpaces.HilbertFu
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.ModuliSpaces.HilbertFunctor.PointOfProjectivePieces
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.MacaulayGrowth.HilbertFunctionPolynomialBound
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Projective.AffineOpenContainingFiniteSet
-section
 namespace FermatProofs.S_Module_exists_ideal_forall_projective_and_rankAtStalk_eq_iff
 
-set_option autoImplicit false
 
 open scoped TensorProduct
 open TensorProduct
@@ -490,10 +488,8 @@ theorem solution
   FittingClosed.main A M r hr
 end S_Module_exists_ideal_forall_projective_and_rankAtStalk_eq_iff
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open scoped TensorProduct
 
@@ -505,10 +501,8 @@ theorem Module.exists_ideal_forall_projective_and_rankAtStalk_eq_iff
       (Module.Projective B (B ⊗[A] M) ∧ ∀ q : PrimeSpectrum B, Module.rankAtStalk (B ⊗[A] M) q = r) ↔
         ∀ a ∈ 𝔞, algebraMap A B a = 0 := by p2m_exact_reverting @_root_.FermatProofs.S_Module_exists_ideal_forall_projective_and_rankAtStalk_eq_iff.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_HilbertFunctor_exists_ideal_forall_projective_piece_succ_iff
 
-set_option autoImplicit false
 
 open MvPolynomial AlgebraicGeometry.HilbertFunctor
 open scoped TensorProduct
@@ -593,10 +587,8 @@ theorem solution
     exact ⟨Module.Projective.of_equiv eB, fun 𝔮 => by rw [← congrFun hrk 𝔮, hR 𝔮]⟩
 end S_AlgebraicGeometry_HilbertFunctor_exists_ideal_forall_projective_piece_succ_iff
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open MvPolynomial AlgebraicGeometry.HilbertFunctor
 open scoped TensorProduct
@@ -616,10 +608,8 @@ theorem AlgebraicGeometry.HilbertFunctor.exists_ideal_forall_projective_piece_su
           Module.rankAtStalk (piece (I.map (MvPolynomial.map (algebraMap A B))) (m + 1)) 𝔮 = r) ↔
       ∀ a ∈ 𝔞, algebraMap A B a = 0 := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_HilbertFunctor_exists_ideal_forall_projective_piece_succ_iff.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_exists_isClosedImmersion_represents_of_forall_exists_ideal
 
-set_option autoImplicit false
 
 open CategoryTheory AlgebraicGeometry Opposite
 
@@ -1019,10 +1009,8 @@ theorem solution
   ClosedRep.main R F Fmap X p pt pt_natural W closed
 end S_AlgebraicGeometry_Scheme_exists_isClosedImmersion_represents_of_forall_exists_ideal
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory AlgebraicGeometry
 
@@ -1050,11 +1038,9 @@ theorem AlgebraicGeometry.Scheme.exists_isClosedImmersion_represents_of_forall_e
       ∀ (A : Type) [CommRing A] [Algebra R A] (s : {s : F A // W A s}),
         (ptZ A s).1 ≫ ι = (pt A s.1).1 := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_Scheme_exists_isClosedImmersion_represents_of_forall_exists_ideal.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_HilbertFunctor_exists_scheme_represents_and_isClosedImmersion_toProjSpace_of_maximal_growth
 attribute [-simp] CategoryTheory.Functor.OverTotal.ofFibre_fst CategoryTheory.Functor.overTotal_map_fst
 
-set_option autoImplicit false
 
 open MvPolynomial CategoryTheory AlgebraicGeometry AlgebraicGeometry.HilbertFunctor
 open scoped TensorProduct
@@ -1545,11 +1531,9 @@ theorem solution
   rw [← hnatG A B φ.toIntAlgHom (grOf ℤ m h A P), hQ]
 end S_AlgebraicGeometry_HilbertFunctor_exists_scheme_represents_and_isClosedImmersion_toProjSpace_of_maximal_growth
 end FermatProofs
-end
 section
 attribute [-simp] CategoryTheory.Functor.OverTotal.ofFibre_fst CategoryTheory.Functor.overTotal_map_fst
 
-set_option autoImplicit false
 
 open MvPolynomial CategoryTheory AlgebraicGeometry AlgebraicGeometry.HilbertFunctor
 open scoped TensorProduct
@@ -1574,11 +1558,9 @@ theorem AlgebraicGeometry.HilbertFunctor.exists_scheme_represents_and_isClosedIm
       ∃ (N : ℕ) (ι : Hilb ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin (N + 1)) ℤ)),
         IsClosedImmersion ι := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_HilbertFunctor_exists_scheme_represents_and_isClosedImmersion_toProjSpace_of_maximal_growth.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_HilbertFunctor_exists_scheme_represents_and_isClosedImmersion_toProjSpace_hilbertFunctionOf
 attribute [-simp] CategoryTheory.Functor.OverTotal.ofFibre_fst CategoryTheory.Functor.overTotal_map_fst
 
-set_option autoImplicit false
 
 open MvPolynomial CategoryTheory AlgebraicGeometry AlgebraicGeometry.HilbertFunctor
 open scoped TensorProduct
@@ -1643,11 +1625,9 @@ theorem solution
     n m (hilbertFunctionOf n P m) hlow h₂ h₃
 end S_AlgebraicGeometry_HilbertFunctor_exists_scheme_represents_and_isClosedImmersion_toProjSpace_hilbertFunctionOf
 end FermatProofs
-end
 section
 attribute [-simp] CategoryTheory.Functor.OverTotal.ofFibre_fst CategoryTheory.Functor.overTotal_map_fst
 
-set_option autoImplicit false
 
 open MvPolynomial CategoryTheory AlgebraicGeometry AlgebraicGeometry.HilbertFunctor
 open scoped TensorProduct
@@ -1673,11 +1653,9 @@ theorem AlgebraicGeometry.HilbertFunctor.exists_scheme_represents_and_isClosedIm
         ∃ (N : ℕ) (ι : Hilb ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin (N + 1)) ℤ)),
           IsClosedImmersion ι := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_HilbertFunctor_exists_scheme_represents_and_isClosedImmersion_toProjSpace_hilbertFunctionOf.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_HilbertFunctor_exists_scheme_represents_isProper_locallyOfFinitePresentation_hilbertFunctionOf
 attribute [-simp] CategoryTheory.Functor.OverTotal.ofFibre_fst CategoryTheory.Functor.overTotal_map_fst
 
-set_option autoImplicit false
 
 open MvPolynomial CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.HilbertFunctor
 open scoped TensorProduct
@@ -1736,11 +1714,9 @@ theorem solution
       (MvPolynomial.homogeneousSubmodule (Fin (N + 1)) ℤ) ι F
 end S_AlgebraicGeometry_HilbertFunctor_exists_scheme_represents_isProper_locallyOfFinitePresentation_hilbertFunctionOf
 end FermatProofs
-end
 section
 attribute [-simp] CategoryTheory.Functor.OverTotal.ofFibre_fst CategoryTheory.Functor.overTotal_map_fst
 
-set_option autoImplicit false
 
 open MvPolynomial CategoryTheory AlgebraicGeometry open AlgebraicGeometry.HilbertFunctor hiding exists_scheme_represents_and_isClosedImmersion_toProjSpace_hilbertFunctionOf
 open scoped TensorProduct

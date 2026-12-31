@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.AutomorphicForms.LocalComponents.ConjugateDualSatake
 set_option autoImplicit false
 set_option maxHeartbeats 800000
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 open scoped Classical
 open NumberField Filter

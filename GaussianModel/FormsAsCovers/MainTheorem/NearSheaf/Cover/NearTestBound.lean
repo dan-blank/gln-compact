@@ -32,7 +32,6 @@ theorem exists_short {ρ : ℝ → ℂ} (lip : LocallyLipschitz ρ) {η A : ℝ}
 variable {P : Type} [Divisors P] {n N : ℕ} (d : ℕ) [HasField n] [IsPrincipalIdealRing (𝓞 (Fld n))] [NeZero n] [NeZero N] [NeZero d] [IsGauss (Fld n)]
   {pr : P → Pair n} {𝔮 : Place (Fld n)} {φ : RamanujanBound.Cusp.GA (frank n) (Fld n) → ℂ} {f : Lattices n N → ℝ} {Z : P → ℝ} {𝓛 : Submodule ℚ ((P → ℝ) × ℝ)}
 
-set_option linter.unusedSectionVars false
 
 theorem exists_fibre_le (ℓ : ℝ) : ∃ C ≥ 0, ∀ ⦃fast z V : P → ℝ⦄, IsLeg fast Z z V 𝓛 ℓ → ∀ᶠ T in theories P d, ∀ s ∈ Set.Ioc (0 : ℝ) 1, T.Dom s fast →
     ∀ ⦃a t M⦄, T.IsTest (T.LiesOn Z) a t → T.LiesOn V M → |T.res z t M| ≤ C * a * T.mass M * s := by

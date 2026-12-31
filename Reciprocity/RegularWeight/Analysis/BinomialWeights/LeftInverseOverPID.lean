@@ -2,7 +2,6 @@ import Reciprocity.RegularWeight.Families.ClassicalModules.LatticeFiniteness
 import Reciprocity.RegularWeight.Families.Distributions.TorsionCokernel
 import Reciprocity.RegularWeight.Analysis.BinomialWeights.CoefficientRing
 import Reciprocity.RegularWeight.Families.DistributionModules.UnitriangularMinors
-section
 
 noncomputable section
 namespace ChangeOfWeight.LeftInverseOverPID
@@ -74,8 +73,6 @@ theorem leftInverseUpToScalar_holds : ChangeOfWeight.LoCc.LeftInverseUpToScalar 
 
 end ChangeOfWeight.LeftInverseOverPID
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight.LeftInverseOverPID
@@ -177,8 +174,6 @@ end
 
 end ChangeOfWeight.LeftInverseOverPID
 end
-end
-section
 
 namespace ChangeOfWeight.LoCc
 
@@ -191,8 +186,6 @@ theorem linPHolds : LeftInverseUpToScalar := ChangeOfWeight.LeftInverseOverPID.l
 
 end ChangeOfWeight.LoCc
 
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight.LoCc
@@ -219,8 +212,6 @@ theorem imLHolds : ImL := by
 end ChangeOfWeight.LoCc
 
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -266,5 +257,4 @@ theorem kapExHolds : ChangeOfWeight.T.KapEx := by
     exact this
 
 end ChangeOfWeight
-end
 end

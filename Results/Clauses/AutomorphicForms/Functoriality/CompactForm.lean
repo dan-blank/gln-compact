@@ -6,7 +6,6 @@ import Mathlib.Analysis.CStarAlgebra.Matrix
 import Mathlib.FieldTheory.Galois.Profinite
 import Mathlib.Topology.Algebra.Star.Unitary
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Matrix Complex

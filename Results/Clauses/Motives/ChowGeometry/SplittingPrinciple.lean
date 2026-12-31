@@ -1,6 +1,5 @@
 import Results.Clauses.Motives.ChowGeometry.SplittingPrincipleLemmas
 
-set_option autoImplicit false
 
 noncomputable section
 

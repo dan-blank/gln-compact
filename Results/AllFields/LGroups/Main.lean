@@ -7,7 +7,6 @@ import Results.AllFields.LGroups.Multipliers
 import Results.AllFields.LGroups.Signs
 import Results.AllFields.LGroups.AsaiEulerFactors
 
-set_option autoImplicit false
 
 open MainClauses.ArithmeticGeometry.LGroupGaloisRepresentations in
 theorem MainClauses.ArithmeticGeometry.lGroupsMore : Words ∧ LGroupsMainTheorem :=

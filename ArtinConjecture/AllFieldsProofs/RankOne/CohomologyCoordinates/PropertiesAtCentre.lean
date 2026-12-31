@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.RankOne.ContinuationAlongCurve.Defs
 import ArtinConjecture.AllFields.EveryField.Companions.PositionLimit
 import ArtinConjecture.AllFields.EveryField.MainConjecture.Pole.RankLemmas
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical Matrix PowerSeries
 namespace ArtinAllFieldsProofs.CohomologyCoordinates

@@ -7,7 +7,6 @@ import AnabelianGeometry.CoveringTowers.Metabelian.Irreducible
 import AnabelianGeometry.CoveringTowers.Surface.Main
 import AnabelianGeometry.CoveringTowers.Unique.Uniqueness
 
-set_option autoImplicit false
 
 noncomputable section
 

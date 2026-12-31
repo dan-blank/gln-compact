@@ -1,6 +1,5 @@
 import Results.AllFields.Lifts.Statement
 
-set_option autoImplicit false
 
 open NumberField Filter Matrix Complex
 

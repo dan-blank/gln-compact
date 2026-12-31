@@ -6,7 +6,6 @@ open scoped Classical ContDiff ComplexOrder
 noncomputable section
 namespace ArtinGalois.RayForm
 open ArtinGalois.Z
-set_option linter.unusedSectionVars false
 variable {K : Type} [Field K] [NumberField K] {N : ℕ}
 
 lemma hmR_add {n : ℕ} (x y : Fin n → Fin n → ℝ) : hm (x + y) = hm x + hm y := by

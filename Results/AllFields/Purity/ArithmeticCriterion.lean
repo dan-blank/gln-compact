@@ -14,7 +14,6 @@ import Results.Clauses.IntegralRepresentations.CyclotomicCharacter
 import Results.Clauses.IntegralRepresentations.JordanHolder
 import Reciprocity.FontaineMazur.Comparison.DeRham.Examples
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField IsDedekindDomain Filter Matrix RingOfIntegers

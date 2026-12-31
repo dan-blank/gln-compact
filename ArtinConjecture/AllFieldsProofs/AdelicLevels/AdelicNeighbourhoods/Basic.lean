@@ -1,14 +1,11 @@
 import Functoriality.SmallRank.TraceFormula.UnitaryBaseChange.AscentDescent
 import Functoriality.SmallRank.Assembly.TensorProduct.CoreHypotheses
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 open scoped NumberField TensorProduct Topology RestrictedProduct Classical
 open NumberField IsDedekindDomain Filter Topology
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryBaseChange
 attribute [local instance] UnitaryBaseChange.DefiniteFrameBoxes.dS UnitaryBaseChange.DefiniteFrameBoxes.starModule_matrixAlgebra
-set_option linter.style.haveILetI false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ThetaMeasures.AdelicNeighbourhoodBox
 variable {E : Type} [Field E] [NumberField E]

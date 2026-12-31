@@ -2,7 +2,6 @@ import Results.AllFields.LHomomorphisms.Criterion
 import Results.AllFields.LGroups.Main
 import Results.Clauses.LFunctions.Growth.Main
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Matrix Complex

@@ -15,8 +15,6 @@ open MeasureTheory Filter
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (Rp GLv)
 open SimpleTraceFormula (IsLocallyConstantCompactSupport₂ BiInv opR trR finiteRankTrace₃)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.LocalRepresentationTraces
 section gen
@@ -277,8 +275,6 @@ open MeasureTheory Filter
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (Rp GLv)
 open SimpleTraceFormula (IsLocallyConstantCompactSupport₂ BiInv opR trR finiteRankTrace₃)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula
 theorem localTraceProperties_holds : LocalTraceProperties := fun h0 hl E _ N w hN ρ hg => by
@@ -312,8 +308,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (Rp GLv ParabolicInducedSpace IsSubquotientRep)
 open SymplecticTransfer (IntegralGLSubgroup rt qv Blocks)
 open WeilDeligneTheory (ptV)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.InducedLocalComponent
 variable {K : CharactersWithLocalConditions.Fld} [NumberField K] {n : ℕ} {v : Pl K}

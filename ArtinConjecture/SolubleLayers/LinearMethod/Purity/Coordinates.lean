@@ -60,7 +60,6 @@ theorem exists_basis [L.FiniteIndex] (hχ : IsChar L χ) (T : Set B.S) :
 
 section
 omit [Fintype σ] [DecidableEq σ]
-set_option linter.unusedSectionVars false
 @[simp] theorem pt_zero : A.pt 0 = 0 := by simp [pt]
 theorem pt_add (v w) : A.pt (v + w) = A.pt v + A.pt w := by simp [pt, add_smul, Finset.sum_add_distrib]
 theorem pt_smul (t : k) (w) : A.pt (t • w) = t • A.pt w := by simp [pt, mul_smul, Finset.smul_sum]

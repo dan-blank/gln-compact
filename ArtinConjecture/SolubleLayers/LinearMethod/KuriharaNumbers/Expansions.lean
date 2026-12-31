@@ -11,7 +11,6 @@ variable {p : ℕ} [Fact p.Prime] {B : Base p} {L L' : LimitField p} [B.Over L.t
 
 namespace BoundaryExpansions
 open Expansion Iwasawa
-set_option linter.unusedSectionVars false
 variable {S U : KuriharaLevel L} {Z Z' : Set (Place p)} {D D' : Finset ι → R}
 
 theorem lower_lower (h : S ≤ T) (k : T ≤ U) (r : Rg B Λ U) : lower h (lower k r) = lower (h.trans k) r :=

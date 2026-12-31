@@ -1,6 +1,5 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.CurveModel
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicCurve_essFiniteType_functionField
 
 universe u
@@ -41,7 +40,6 @@ theorem solution
   exact Algebra.EssFiniteType.comp K Γ(C, V) C.functionField
 end S_AlgebraicCurve_essFiniteType_functionField
 end FermatProofs
-end
 section
 
 universe u

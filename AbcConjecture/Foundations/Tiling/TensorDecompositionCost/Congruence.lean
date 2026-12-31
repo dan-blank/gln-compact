@@ -11,7 +11,6 @@ variable {V P : Type} {X Y Z : V → Type} [Fintype V] [DecidableEq V] [∀ v, F
   [∀ v, Fintype (Z v)] {F : PFun P} {ℓ : ℕ} [hℓ : Fact ℓ.Prime] {G : ℝ} {y : V → P} {S : (∀ v, X v) → ℚ}
   {T : (∀ v, Y v) → ℚ} {r : ℝ}
 
-set_option linter.unusedSectionVars false
 
 private theorem val_rest_le (hG : F.g y ≤ G) (hG0 : 0 < G) {J : ℕ} {t : Fin J → (∀ v, X v) → ℚ} {m : Fin J → ℤ}
     (hw : ∑ j, Real.exp ((F.val (at' (t j) y) - m j) / G) ≤ Real.exp (r / G)) {B : ℝ} {s : Finset (Fin J)}

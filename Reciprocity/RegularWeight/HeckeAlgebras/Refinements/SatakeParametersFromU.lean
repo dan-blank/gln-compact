@@ -4,7 +4,6 @@ import Reciprocity.RegularWeight.Families.PatchedFunctors.AnnihilatorVanishing
 import Reciprocity.RegularWeight.Statements.WeightChange.AutomorphicDatumExistence
 import Reciprocity.RegularWeight.Families.LocalDatum.MatrixGroupComparison
 import Reciprocity.RegularWeight.Statements.WeightChange.LocalFamily
-section
 
 noncomputable section
 namespace EichlerShimuraIwahori
@@ -178,8 +177,6 @@ end
 end SatakeParameterSwap
 end EichlerShimuraIwahori
 end
-end
-section
 
 namespace EichlerShimuraIwahori
 namespace NormaliserTelescoping
@@ -209,7 +206,6 @@ theorem prod_prod_pow_eq_telescoping_prod {M ι : Type} [CommMonoid M] [Fintype 
 
 end NormaliserTelescoping
 end EichlerShimuraIwahori
-end
 section
 
 open ChangeOfWeight NumberField IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing PolarisedDeformation

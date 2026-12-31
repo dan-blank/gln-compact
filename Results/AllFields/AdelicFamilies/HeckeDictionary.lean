@@ -1,7 +1,6 @@
 import Results.AllFields.ClassicalForms.SelbergBounds
 import Results.Clauses.NumberFields.ReciprocityModels.Main
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField IsDedekindDomain Filter Matrix Complex

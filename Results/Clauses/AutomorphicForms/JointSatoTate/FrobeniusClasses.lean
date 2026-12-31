@@ -3,7 +3,6 @@ import Results.Clauses.AutomorphicForms.JointSatoTate.CharactersSeparateClasses
 import Results.Clauses.AutomorphicForms.LanglandsParameters.BrauerNesbitt
 import Results.Clauses.LFunctions.RankinSelberg.RiemannHypothesis
 
-set_option autoImplicit false
 
 open NumberField Matrix
 

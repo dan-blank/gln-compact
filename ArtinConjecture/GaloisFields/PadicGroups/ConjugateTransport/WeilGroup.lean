@@ -1,7 +1,5 @@
 import Reciprocity.RegularWeight.PadicGroups.LocalLanglands.Statement
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 open Topology
 noncomputable section
 namespace ArtinGaloisProofs.ConjugateCompletionIso

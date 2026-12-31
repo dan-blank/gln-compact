@@ -4,7 +4,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.Robustness.Ranks.SubmoduleHull
 import GaussianModel.FormsAsCovers.MainTheorem.Transport.StabilityConditions.Main
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 

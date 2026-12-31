@@ -2,7 +2,6 @@ import ArtinConjecture.SolubleLayers.LinearMethod.Purity.StableLifts.Tensor
 noncomputable section
 namespace ArtinSoluble.L.Purity₂.StableLifts
 open PreBlocks
-set_option linter.unusedSectionVars false
 variable {k Γ ι E : Type} [Field k] [CharZero k] [Group Γ] [AddCommGroup E] [Module k E] {B : Blocks k Γ} {N M L : Subgroup Γ}
   {F : Subgroup Γ → (Γ → kˣ) → B.Pt → k} {f : B.Pt → k} {T : Set B.S} {x y e W : B.Pt} {φ ψ : B.X → k} {G : B.Mat} {s s' : B.S}
   {D : B.X → B.Pt}

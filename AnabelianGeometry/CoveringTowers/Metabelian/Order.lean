@@ -1,7 +1,6 @@
 import AnabelianGeometry.CoveringTowers.Metabelian.Azumaya
 import AnabelianGeometry.CoveringTowers.Metabelian.Irreducible
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower.Metabelian
 

@@ -8,7 +8,6 @@ import ArtinConjecture.GaloisFields.AutomorphicForms.UnramifiedCompatibility.Mai
 import ArtinConjecture.GaloisFields.AutomorphicForms.SpanOfForm.Spherical
 import ArtinConjecture.GaloisFields.AutomorphicForms.CongruentFormsLowerBound.Main
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.CyclotomicChebotarevSplit
 open scoped Classical Pointwise NumberField

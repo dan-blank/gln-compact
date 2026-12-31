@@ -4,7 +4,6 @@ import ArtinConjecture.GaloisFields.AutomorphicForms.LocalComponents.Isomorphism
 import ArtinConjecture.GaloisFields.GaloisRepresentations.LocalParameters.IrreducibleTensor
 import ArtinConjecture.GaloisFields.AutomorphicForms.SupercuspidalWeights.IsomorphismInvariance
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField
 open scoped Classical
 noncomputable section

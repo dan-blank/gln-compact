@@ -4,7 +4,6 @@ set_option autoImplicit false
 open CategoryTheory Matrix NumberField IsDedekindDomain
 open scoped Classical
 noncomputable section
-set_option linter.style.haveILetI false
 namespace ArtinGaloisProofs.loctrinen
 open ArtinGaloisProofs.loctrin
 open LocalCorrespondence (lf)

@@ -3,10 +3,8 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AutomorphicForm.Iso
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.DedekindDomain.CompletionBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NumberField.ArchimedeanSemilocal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_IsDedekindDomain_HeightOneSpectrum_natCard_adicCompletionIntegers_quot_span_eq_absNorm
 
-set_option autoImplicit false
 
 open NumberField IsDedekindDomain
 
@@ -30,10 +28,8 @@ theorem solution
   rw [Nat.card_congr (e'.toEquiv.trans e.toEquiv.symm), Ideal.absNorm_apply, Submodule.cardQuot_apply]
 end S_IsDedekindDomain_HeightOneSpectrum_natCard_adicCompletionIntegers_quot_span_eq_absNorm
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open NumberField IsDedekindDomain
 

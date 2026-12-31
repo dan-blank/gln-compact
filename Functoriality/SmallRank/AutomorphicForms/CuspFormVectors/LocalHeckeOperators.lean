@@ -6,7 +6,6 @@ import Functoriality.SmallRank.HeckeAlgebras.SphericalRepresentations.ShintaniFo
 section
 open NumberField IsDedekindDomain Matrix
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace RamanujanSelberg
 namespace HeckeCosetSatake
@@ -138,9 +137,7 @@ theorem HeckeCosetSatake.localHeckeOperators_holds : HkL := fun K _ _ n v => by
 end RamanujanSelberg
 end
 end
-section
 namespace RamanujanSelberg
 theorem hkL : HkL := HeckeCosetSatake.localHeckeOperators_holds
 theorem linkedFormLocalComparison_holds : LinkedFormLocalComparison := HeckeCosetSatake.locD0
 end RamanujanSelberg
-end

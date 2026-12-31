@@ -2,8 +2,6 @@ import Functoriality.Statements.Statements.AdmissibleFields.HypothesisExamples
 import Functoriality.SmallRank.GaloisRepresentations.SolubleArtin.ArtinFormalism
 section
 open NumberField IntermediateField
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AdmissibleField
 namespace SolubleGaloisTower
@@ -95,8 +93,6 @@ end
 end
 section
 open NumberField IntermediateField SolubleTowers
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AdmissibleField
 namespace SolubleGaloisTower

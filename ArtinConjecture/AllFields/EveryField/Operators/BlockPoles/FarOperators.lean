@@ -6,7 +6,6 @@ open CategoryTheory MonoidalCategory Ch _root_.ArtinAllFields.Cx Sh
 variable {p N b : ℕ} [Fact p.Prime] {K R ι : Type} [Field K] [NumberField K] [CommRing R] [IsSt p R] [Fintype ι] (X : Side p K) {u : R} {π : RepCochainComplex R (GA K N)}
 
 open Filter Topology
-set_option linter.unusedSectionVars false
 
 theorem deep_mem {O : Set (GA K N)} (h : O ∈ 𝓝 1) : ∀ᶠ n in atTop, ∀ u ∈ cong (p ^ n) K N, part (wild p K) u ∈ O := by
   obtain ⟨q, ne, le⟩ := Lc.hasBasis_cong.mem_iff.1 h

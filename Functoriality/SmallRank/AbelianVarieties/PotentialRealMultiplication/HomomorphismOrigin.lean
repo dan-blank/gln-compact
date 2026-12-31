@@ -42,7 +42,6 @@ end ModularityOverCMFields.S
 
 end
 end
-section
 namespace ModularityOverCMFields
 theorem surfOfVan (v : MiddleDegreeVanishing.Van) : PotentialRMSurfaceModularity ∧ AbelianSurfaceModularityStatement.Main ∧ DerivedPatching.CompatibleSystemModularity.RankTwoCompatibleSystemModularityCM := by
   obtain ⟨h, g, s, -, u, w, -⟩ := DerivedPatching.lifting_local_global_galois_rep_all_hold v
@@ -51,7 +50,6 @@ theorem surfOfVan (v : MiddleDegreeVanishing.Van) : PotentialRMSurfaceModularity
     AbelianSurfaceModularity.endomorphismActionPieces_holds AbelianSurfaceModularity.ordinaryDistinguishedPrimes_holds AbelianSurfaceModularity.ord AbelianSurfaceModularity.L.pa (AbelianSurfaceModularity.pord AbelianSurfaceModularity.endomorphismActionPieces_holds) AbelianSurfaceModularity.pac AbelianSurfaceModularity.modularSumInduction_holds) AbelianSurfaceModularity.i4T AbelianSurfaceModularity.ok2 AbelianSurfaceModularity.endomorphismActionPieces_holds AbelianSurfaceModularity.L.sys AbelianSurfaceModularity.L.nilpotentGivesRealProjector_holds
   exact ⟨f, S.abelianSurfaceModularity_of_surf f, DerivedPatching.sysOf' (U.fontaineMazur_of_lifting h g s u w).1⟩
 end ModularityOverCMFields
-end
 section
 open CharactersWithLocalConditions AutomorphyLiftingStatement Polynomial NumberField
 open EllipticTateModule (IsOpenKernelHom ez um IsComplexConjugation₄ SplC normOfPlaceUnder IsQuadraticExtensionFld Full md du)
@@ -666,13 +664,10 @@ end DerivedPatching
 
 end
 end
-section
 
 namespace DerivedPatching
 theorem boxFlU : ModularityOverCMFields.U.FontaineLaffailleInertialCharsUnram := boxFlU_of fun p _ => ⟨FlatRankTwoStatements.gUniM p, FlatRankTwoStatements.gTriM p, FlatRankTwoStatements.supersingular_level_two p⟩
 end DerivedPatching
-end
-section
 namespace ModularityOverCMFields
 theorem surfLOfVan (v : MiddleDegreeVanishing.Van) : PotentialRMSurfaceLFunction := by
   obtain ⟨h, g, s, -, u, w, -⟩ := DerivedPatching.lifting_local_global_galois_rep_all_hold v
@@ -681,4 +676,3 @@ theorem surfLOfVan (v : MiddleDegreeVanishing.Van) : PotentialRMSurfaceLFunction
     AbelianSurfaceModularity.endomorphismActionPieces_holds AbelianSurfaceModularity.ordinaryDistinguishedPrimes_holds AbelianSurfaceModularity.ord AbelianSurfaceModularity.L.pacc (AbelianSurfaceModularity.pord AbelianSurfaceModularity.endomorphismActionPieces_holds) AbelianSurfaceModularity.pac AbelianSurfaceModularity.modularSumInductionExact_holds)
     (AbelianSurfaceModularity.L.i4c 0 (AbelianSurfaceModularity.fontaineMazur_ordinary_exact_zero (AbelianSurfaceModularity.ordinaryFontaineMazurDescent_of_rankTwo TotallyRealModularity.fontaineMazur_ordinary_unramified TotallyRealModularity.shapeO TotallyRealModularity.FontaineLaffaille.ordBox))) AbelianSurfaceModularity.ok2 AbelianSurfaceModularity.endomorphismActionPieces_holds AbelianSurfaceModularity.L.sys AbelianSurfaceModularity.L.nilpotentGivesRealProjector_holds AbelianSurfaceModularity.ent
 end ModularityOverCMFields
-end

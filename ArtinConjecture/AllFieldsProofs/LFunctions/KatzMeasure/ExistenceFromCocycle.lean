@@ -22,7 +22,6 @@ import ArtinConjecture.AllFieldsProofs.LFunctions.TateLocalTheory.FunctionalEqua
 import ArtinConjecture.AllFieldsProofs.Statements.KatzMeasureConstruction.Assembly
 import ArtinConjecture.AllFieldsProofs.Statements.KatzMeasureConstruction.SignedFundamentalDomain
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 namespace ArtinAllFieldsProofs.Z.Final
 open ArtinAllFieldsProofs.Z
 

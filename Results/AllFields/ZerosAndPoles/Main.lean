@@ -2,7 +2,6 @@ import Results.AllFields.ZerosAndPoles.UnitaryLifts
 import Results.AllFields.ZerosAndPoles.WeightMultiplicities
 import Results.AllFields.ZerosAndPoles.InfinitelyManyZeros
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Complex Matrix

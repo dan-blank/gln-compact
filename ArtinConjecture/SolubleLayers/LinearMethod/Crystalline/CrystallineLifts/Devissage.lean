@@ -1,6 +1,5 @@
 import Mathlib
 import ForMathlib.Compatibility.MemLp
-set_option linter.unusedSectionVars false
 open TensorProduct
 noncomputable section
 namespace ArtinSoluble.L.Crys.CrystallineLifts

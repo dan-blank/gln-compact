@@ -6,7 +6,6 @@ open AutomorphicComparison (Rp GLv)
 open AutomorphicRepresentationsGL (GA G1 Γ1 𝒩 finitePlaceEmbeddingGL rationalToAdelicGL₄ res1 Cen pj scA aI)
 open SymplecticTransfer (rt IntegralGLSubgroup C2 CuspRep)
 open UnitaryTraceComparison.ConstantTermAnalysis LocalHarmonicAnalysis.NumberFieldFlath
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceComparison.CuspidalHeckePairing
 variable {K : Type} [Field K] [NumberField K] {n : ℕ}

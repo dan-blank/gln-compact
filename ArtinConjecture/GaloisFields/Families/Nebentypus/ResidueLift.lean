@@ -1,7 +1,6 @@
 import Mathlib
 import Functoriality.SmallRank.GaloisRepresentations.FontaineMazurCompatibleSystems.Statement
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 open NumberField
 open scoped Pointwise
 open DworkFamily.St (Fld Qb Zb AbsGaloisRat)

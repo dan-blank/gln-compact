@@ -316,17 +316,13 @@ theorem realPlaceAntidiagonalLift : FramedDeformation.RealPlaceSurjectivity.T.Re
 end FramedDeformation.RealPlaceLift
 end
 end
-section
 
 theorem FramedDeformation.RealPlaceSurjectivity.realPlaceAntidiagonalLift_holds : FramedDeformation.RealPlaceSurjectivity.T.RealPlaceAntidiagonalLift₂ := FramedDeformation.RealPlaceLift.realPlaceAntidiagonalLift
 
-end
-section
 
 theorem FramedDeformation.IwahoriSelfPatching.dimSum_holds : FramedDeformation.IwahoriSelfPatching.T.DimSum :=
   FramedDeformation.RealPlaceDimensionSum.dimSum FramedDeformation.UpperBlockHomomorphism.fac (FramedDeformation.RealPlaceSurjectivity.surj FramedDeformation.BlockRepresentationReduction.finitePlaceLift_holds FramedDeformation.RealPlaceSurjectivity.realPlaceAntidiagonalLift_holds)
 
-end
 section
 
 open scoped Matrix Classical

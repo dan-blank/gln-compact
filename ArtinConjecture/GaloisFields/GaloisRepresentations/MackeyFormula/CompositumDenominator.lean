@@ -1,7 +1,5 @@
 import ArtinConjecture.GaloisFields.Statements.BaseChange.IntermediateStatements
 set_option autoImplicit false
-set_option linter.style.haveILetI false
-set_option linter.unusedSectionVars false
 open NumberField TensorProduct
 open scoped Classical
 noncomputable section

@@ -2,10 +2,8 @@ import Mathlib.CategoryTheory.MorphismProperty.Limits
 import Mathlib.CategoryTheory.Limits.Shapes.WidePullbacks
 import Mathlib.CategoryTheory.Limits.Shapes.FiniteLimits
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_CategoryTheory_MorphismProperty_widePullback_base
 
-set_option autoImplicit false
 
 universe v u
 
@@ -104,10 +102,8 @@ theorem solution
   CategoryTheory.MorphismProperty.widePullback_base_aux X f hf
 end S_CategoryTheory_MorphismProperty_widePullback_base
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe v u
 

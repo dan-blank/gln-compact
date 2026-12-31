@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Theta.Nilsequences.Defs
 import AnabelianGeometry.TeichmullerForms.Siegel.Defs
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Theta.Holomorphic

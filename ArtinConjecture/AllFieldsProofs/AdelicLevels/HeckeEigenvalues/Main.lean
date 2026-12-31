@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.RankInduction.AutomorphicCount.Count.UnitaryStatements
 import ArtinConjecture.AllFieldsProofs.AdelicLevels.HeckeEigenvalues.SphericalComponent
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 open scoped Classical
 open NumberField
 noncomputable section

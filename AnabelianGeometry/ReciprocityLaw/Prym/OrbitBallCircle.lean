@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Part26.Reduction.P
 import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Part26.Part02.Lemmas.Part05
 import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Part26.Main.Part02
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Prym.Orbit.Ball

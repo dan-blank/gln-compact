@@ -44,7 +44,6 @@ theorem Composes.sits (h : Composes c c' c'') {π I' I'' J''} (corner : c''.IsCo
 
 variable [NeZero d]
 
-set_option linter.unusedSectionVars false
 
 theorem same_map (t : Transfer 𝒟 𝒟') (a : 𝒟.Def g I) (b : 𝒟.Def g J) (s : Same g I J) : Same g (t.map g I) (t.map g J) :=
   ⟨(t.exc a b).trans_le s.le, (t.exc b a).trans_le s.ge⟩

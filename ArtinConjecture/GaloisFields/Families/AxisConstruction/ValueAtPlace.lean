@@ -9,7 +9,6 @@ open DworkFamily.St (Fld Qb Zb Ql AbsGaloisRat Gal IsFrob)
 open scoped Classical
 
 section maps
-set_option linter.unusedSectionVars false
 variable {O G G' : Type} [CommRing O] [CommGroup G] [TopologicalSpace G] [IsTopologicalGroup G]
   [CommGroup G'] [TopologicalSpace G'] [IsTopologicalGroup G']
   (φ : G →* G') (hφ : Continuous φ)

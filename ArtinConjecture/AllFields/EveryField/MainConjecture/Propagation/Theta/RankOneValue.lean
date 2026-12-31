@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EveryField.Operators.RankOneMainConjecture.Eige
 import ArtinConjecture.AllFields.EveryField.MainConjecture.Propagation.Theta.Defs
 import ArtinConjecture.AllFields.EveryField.MainConjecture.Theta.Patching
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped Classical
 namespace ArtinAllFields.EF.MC.MainConjecturePropagation.ThetaPropagation.RankOneTheta
 open ArtinSoluble hiding eps

@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EveryField.RankInduction.Purity.FaceLemmas.Thet
 import ArtinConjecture.AllFields.EveryField.MainConjecture.Theta.Patching
 import ArtinConjecture.AllFields.EveryField.RankInduction.Coefficients
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped Classical
 namespace ArtinAllFields.EF.RankInduction₂.Purity₃.FaceLemmas.LetterRule
 open IsLocalRing Filter MC

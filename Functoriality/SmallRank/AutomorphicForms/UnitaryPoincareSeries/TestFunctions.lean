@@ -5,8 +5,6 @@ import Functoriality.SmallRank.AutomorphicForms.UnitaryPoincareSeries.UnipotentI
 import Functoriality.SmallRank.AutomorphicForms.UnitaryLift.AdelicComponents
 section
 open NumberField Matrix MeasureTheory Filter Topology Complex
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.LocalTestFunctions
 open UnitaryLift SymplecticTransfer
@@ -179,8 +177,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter Topology Complex
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem
 open UnitaryLift SymplecticTransfer SectionFamilyProducts

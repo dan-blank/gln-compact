@@ -1,7 +1,6 @@
 import AnabelianGeometry.ReciprocityLaw.Prym.RigidAction
 import AnabelianGeometry.ReciprocityLaw.Prym.Basic
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Prym.Rigid

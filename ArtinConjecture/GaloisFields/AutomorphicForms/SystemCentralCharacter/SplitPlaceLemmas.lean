@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.AutomorphicForms.SystemCentralCharacter.Unra
 import ArtinConjecture.GaloisFields.PadicGroups.CompactInduction.CentralCharacter
 import ArtinConjecture.GaloisFields.AutomorphicForms.LocalReciprocity.SatakeInSpan
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open NumberField IsDedekindDomain Filter MeasureTheory
 open scoped Classical
 noncomputable section

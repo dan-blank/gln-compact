@@ -7,7 +7,6 @@ import Functoriality.Statements.Assembly.AutomorphicRepresentations.Functorialit
 import Functoriality.Statements.Assembly.CompletedLFunctions.Main
 import Functoriality.Statements.LFunctions.ArtinLFunctions.DirichletCharacter
 
-set_option autoImplicit false
 
 theorem MainClauses.ArithmeticGeometry.Model.inputs : MainClauses.ArithmeticGeometry.Model.ReciprocityModelsHypotheses :=
   have g := UnitarySimilitudeShimura.galoisRepWeightZeroUnitary_of_cohomology LocalLanglandsCorrespondence.Top.coh

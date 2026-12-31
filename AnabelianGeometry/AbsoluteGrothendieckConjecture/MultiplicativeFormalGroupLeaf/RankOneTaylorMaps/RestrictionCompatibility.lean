@@ -7,7 +7,6 @@ open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.LeafBund
 
 noncomputable section
 
-section Series
 
 def scaledLogFamilyOneVar (p : ℕ) {Cp : Type} [Field Cp] [CharZero Cp] (n : ℕ) :
     Fin 1 → MvPowerSeries (Fin 1) Cp :=
@@ -25,7 +24,6 @@ theorem scaledLogSubst_apply (p : ℕ) {Cp : Type} [Field Cp] [CharZero Cp] (n :
     (g : MvPowerSeries (Fin 1) Cp) : scaledLogSubst p n g = subst (scaledLogFamilyOneVar p n) g := by
   rw [scaledLogSubst, AlgHom.toRingHom_eq_coe, RingHom.coe_coe, coe_substAlgHom]
 
-end Series
 
 variable {p : ℕ} [Fact p.Prime] {Cp : Type} [NontriviallyNormedField Cp]
     [IsUltrametricDist Cp] [CompleteSpace Cp] [IsAlgClosed Cp] [CharZero Cp]

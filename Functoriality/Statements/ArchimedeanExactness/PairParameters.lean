@@ -7,8 +7,6 @@ import Functoriality.SmallRank.AutomorphicForms.SolubleTransfers.SymmetricPowerI
 section
 open NumberField Complex Filter
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWeilGroup.PairParameters₂
 open AutomorphicRepresentationsGL hiding WBC
@@ -178,8 +176,6 @@ end
 section
 open NumberField Complex Filter
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWeilGroup.ParameterMultiplicityCount
 open AutomorphicRepresentationsGL hiding WBC
@@ -308,8 +304,6 @@ end
 section
 open NumberField Complex Filter
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWeilGroup.PairCharacters
 open AutomorphicRepresentationsGL hiding WBC

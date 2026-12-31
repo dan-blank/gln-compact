@@ -457,14 +457,12 @@ theorem clC_holds : FamilyConstructionStatements.ClC := InvariantCongruenceAssem
 end Classicality
 end
 end
-section
 
 namespace Classicality
 namespace UnitTorsionInputs
 theorem familyAtQExists_holds : T.FamilyAtQExists := familyAtQExists_of_clB_of_clC clB_holds clC_holds
 end UnitTorsionInputs
 end Classicality
-end
 section
 
 open ChangeOfWeight Filter NumberField MvPolynomial CategoryTheory
@@ -476,7 +474,6 @@ open IwahoriModel.VH (UUa siegel)
 open NormFunctor (diamondEliminationIdeal)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace BlockPositionRelations

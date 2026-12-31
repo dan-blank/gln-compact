@@ -255,7 +255,6 @@ end CartesianFactorisationBijective
 end NearbyCycles
 end
 end
-section
 noncomputable section
 namespace NearbyCycles
 namespace InvariantTorsionFunctions
@@ -305,8 +304,6 @@ theorem exists_z {p : ℕ} [Fact p.Prime] [Finite Δ] (hΔ : IsPGroup p Δ) {H :
 end InvariantTorsionFunctions
 end NearbyCycles
 end
-end
-section
 noncomputable section
 namespace NearbyCycles
 namespace TranslationPadicLift
@@ -387,8 +384,6 @@ def InvariantTorsionFunctionLifting : Prop := ∀ (p : ℕ) [Fact p.Prime] (Δ :
 end TranslationPadicLift
 end NearbyCycles
 end
-end
-section
 noncomputable section
 namespace NearbyCycles
 namespace NormaliserCyclicExtension
@@ -434,8 +429,6 @@ theorem sup_zpowers_le_mulZpowersSubgroup (hzN : z ∈ Subgroup.normalizer (H : 
 end NormaliserCyclicExtension
 end NearbyCycles
 end
-end
-section
 noncomputable section
 namespace NearbyCycles
 namespace CosetCoordinateExistence
@@ -484,8 +477,6 @@ theorem exists_coord (hzN : z ∈ Subgroup.normalizer (H : Set Δ)) (hzH : z ∉
 end CosetCoordinateExistence
 end NearbyCycles
 end
-end
-section
 noncomputable section
 namespace NearbyCycles
 namespace TranslationDifferenceLift
@@ -549,7 +540,6 @@ theorem zlift : InvariantTorsionFunctionLifting := by
     exact psi_one _ _
 end TranslationDifferenceLift
 end NearbyCycles
-end
 end
 section
 open CategoryTheory Limits AlgebraicGeometry EtaleCohomologyTheory

@@ -5,7 +5,6 @@ import ArtinConjecture.SolubleLayers.CharacterMainConjecture.ExplicitReciprocity
 import ArtinConjecture.SolubleLayers.CharacterMainConjecture.ExplicitReciprocity.LocalFields.Main
 noncomputable section
 open Filter Topology PadicHodge PadicHodge.G
-set_option linter.unusedSectionVars false
 namespace ArtinSoluble.C.Rec
 variable {p : ℕ} [hp : Fact p.Prime] {K : Type} [NormedField K] [NormedAlgebra ℚ_[p] K] [FiniteDimensional ℚ_[p] K]
   {ι κ X Y : Type} [Fintype ι] [Fintype κ] {D : Disc p ι X} {R : Subring ℂ_[p]} {x : X} {ρ : ℝ}

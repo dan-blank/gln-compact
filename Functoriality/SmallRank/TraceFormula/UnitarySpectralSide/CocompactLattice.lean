@@ -6,8 +6,6 @@ section
 open scoped NumberField TensorProduct Matrix Topology Classical ENNReal NNReal
 open NumberField MeasureTheory Filter Set
 open SimpleTraceFormula LocalHarmonicAnalysis UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.AnisotropicLatticeDatum
 section abs
@@ -108,8 +106,6 @@ section
 open scoped NumberField TensorProduct Matrix Topology Classical ENNReal NNReal Matrix.Norms.Operator
 open NumberField MeasureTheory Filter
 open SimpleTraceFormula LocalHarmonicAnalysis UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.AnisotropicLatticeDatum
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {𝔅 : Type} [Ring 𝔅] [Algebra E 𝔅] [StarRing 𝔅]
@@ -195,8 +191,6 @@ end
 section
 open scoped Matrix Topology Matrix.Norms.Operator
 open MeasureTheory
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.AnisotropicLatticeDatum
 open UnitaryBaseChange LocalHarmonicAnalysis BaseChangeAndInduction SP UnitaryBaseChange.ArchimedeanProductCochain

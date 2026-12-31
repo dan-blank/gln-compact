@@ -4,7 +4,6 @@ import AnabelianGeometry.ReciprocityLaw.DeRham.Basic
 import AnabelianGeometry.ReciprocityLaw.DeRham.GlobalStatements
 import AnabelianGeometry.ReciprocityLaw.GoodReduction.Composition
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Weights
 open NumberField Filter Topology Matrix DeRham

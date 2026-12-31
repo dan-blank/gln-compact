@@ -1,6 +1,5 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_IsAdicComplete_of_finite_of_isNoetherianRing
 
 open scoped TensorProduct
@@ -58,11 +57,8 @@ theorem solution
   SolFinComplete.isAdicComplete_of_finite I M
 end S_IsAdicComplete_of_finite_of_isNoetherianRing
 end FermatProofs
-end
-section
 
 theorem IsAdicComplete.of_finite_of_isNoetherianRing
     {R : Type*} [CommRing R] [IsNoetherianRing R] (I : Ideal R) [IsAdicComplete I R]
     (M : Type*) [AddCommGroup M] [Module R M] [Module.Finite R M] :
     IsAdicComplete I M := by p2m_exact_reverting @_root_.FermatProofs.S_IsAdicComplete_of_finite_of_isNoetherianRing.solution
-end

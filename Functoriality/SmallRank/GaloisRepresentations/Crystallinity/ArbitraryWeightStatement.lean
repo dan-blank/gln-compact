@@ -7,7 +7,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
-set_option linter.unusedVariables false
 noncomputable section
 namespace Crystallinity
 def IsResiduallyMultiplicityFree {l N : ℕ} [Fact l.Prime] (H : Subgroup G) (r : Rep N (Ol l)) : Prop := ∃ y : G →₀ kl l,

@@ -4,7 +4,6 @@ import Reciprocity.LocalLanglands.Compatibility.LocalGlobal
 import Reciprocity.LocalLanglands.GodementJacquet.Tensor
 import Reciprocity.LocalLanglands.GodementJacquet.ParameterFactors
 
-set_option autoImplicit false
 
 open NumberField Filter Complex
 open scoped Classical ComplexConjugate

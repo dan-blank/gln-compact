@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.EveryField.PatchedComplexes.TotalComplexLimit
 import ArtinConjecture.AllFields.EveryField.RankInduction.Complexes.FiniteTriangle
 import ArtinConjecture.AllFieldsProofs.EveryField.ThinOperatorCompression.TotalComplexHomotopy
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.ThinOperatorCompressionProduct.ThinHeckeCommutation
 open CategoryTheory ArtinAllFields.EF ArtinAllFields.EF.RankInduction₂

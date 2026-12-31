@@ -2,8 +2,6 @@ import Reciprocity.RegularWeight.AutomorphicForms.Eigensystems.FunctionCompariso
 section
 open scoped Matrix Classical
 open AutomorphyLiftingStatement (Ol Ql)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace PolynomialIdentityPadicTransport
@@ -67,8 +65,6 @@ end
 section
 open scoped Matrix Classical
 open AutomorphyLiftingStatement (Ol Ql)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 
@@ -151,8 +147,6 @@ open NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open CharactersWithLocalConditions (Fld)
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdelicGL prodGL dbl IsLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 open ArithmeticGroupCohomology (localComponentGL)
@@ -252,8 +246,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open CharactersWithLocalConditions (Fld)
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdelicGL prodGL dbl IsLev)
 open WeightedShifting (cong)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 open ArithmeticGroupCohomology (localComponentGL)
@@ -311,8 +303,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open CharactersWithLocalConditions (Fld)
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdelicGL prodGL dbl IsLev)
 open WeightedShifting (cong)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 open ArithmeticGroupCohomology (localComponentGL)

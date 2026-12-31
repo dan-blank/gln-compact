@@ -4,7 +4,6 @@ import Functoriality.SmallRank.Adeles.AdelicGroups.Topology
 import Functoriality.SmallRank.LFunctions.LocalZetaIntegrals.UnramifiedComputation
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter LocalFactorsTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SymplecticTransfer.LocalZetaIntegrals
 open AdelicSymplecticBasics
@@ -103,7 +102,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter LocalFactorsTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SymplecticTransfer.LocalZetaIntegrals
 open AdelicSymplecticBasics

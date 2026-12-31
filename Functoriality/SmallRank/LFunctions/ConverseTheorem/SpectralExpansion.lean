@@ -12,8 +12,6 @@ import Functoriality.SmallRank.LFunctions.UnitaryConverse.SemilocalStatements
 section
 open Matrix Set Filter Topology MeasureTheory
 open scoped Pointwise ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.Cp.CuspidalSpectralExpansion
 open SymplecticTransfer LocalHarmonicAnalysis LocalHarmonicAnalysis.FlathNumberField WhittakerFunctionals EisensteinContinuation.K NumberField UnitaryConverseTheorem.A
@@ -128,8 +126,6 @@ end
 section
 open Matrix Set Filter Topology MeasureTheory
 open scoped Pointwise ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.Cp.CuspidalSpectralExpansion
 open SymplecticTransfer LocalHarmonicAnalysis LocalHarmonicAnalysis.FlathNumberField WhittakerFunctionals EisensteinContinuation.K NumberField UnitaryConverseTheorem.A
@@ -248,8 +244,6 @@ end
 section
 open MeasureTheory Filter Topology
 open scoped ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.Cp.CuspidalSpectralExpansion
 open SymplecticTransfer EisensteinContinuation.N
@@ -309,8 +303,6 @@ end
 section
 open Matrix Set Filter Topology MeasureTheory
 open scoped Pointwise ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.Cp.CuspidalSpectralExpansion
 open NumberField
@@ -367,8 +359,6 @@ end
 section
 open Matrix Set Filter Topology MeasureTheory
 open scoped Pointwise ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.Cp.CuspidalSpectralExpansion
 open NumberField
@@ -454,8 +444,6 @@ end
 section
 open Matrix Set Filter Topology MeasureTheory
 open scoped Pointwise ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.Cp
 open SymplecticTransfer LocalHarmonicAnalysis LocalHarmonicAnalysis.FlathNumberField LocalHarmonicAnalysis.RestrictedProductFlath LocalHarmonicAnalysis.NumberFieldFlath WhittakerFunctionals EisensteinContinuation.K NumberField UnitaryConverseTheorem.A UnitaryConverseTheorem.Spec UnitaryConverseTheorem.Cp.CuspidalSpectralExpansion

@@ -2,7 +2,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.FarBound.Wild.JointIndependence.D
 import GaussianModel.FormsAsCovers.MainTheorem.FarBound.Wild.JointIndependence.RuleProjections
 
 noncomputable section
-set_option linter.unusedSectionVars false
 
 namespace FormsAsCovers.Summit.Far.Words
 

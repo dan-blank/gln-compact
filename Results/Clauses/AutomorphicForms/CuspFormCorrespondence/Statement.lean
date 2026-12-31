@@ -1,7 +1,6 @@
 import Results.Clauses.LFunctions.GrandRiemannHypothesis.Statement
 import AutomorphicForms.GeneralLinear.NumberFields.Statements.Representations.Statement
 
-set_option autoImplicit false
 
 open NumberField Filter Complex
 open scoped Classical ComplexConjugate Pointwise

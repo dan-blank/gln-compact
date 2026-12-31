@@ -6,7 +6,6 @@ import Results.Clauses.LFunctions.DualFunctionalEquation.Pure
 import Results.Clauses.GaloisRepresentations.PureRepresentations.FromSemisimplification
 import Functoriality.SmallRank.AutomorphicForms.Ramanujan.Statement
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Matrix Complex

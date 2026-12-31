@@ -8,8 +8,6 @@ open AutomorphicRepresentationsGL (GA Cusp)
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryBaseChange.RegularElementLinearAlgebra UnitaryBaseChange.AdelicMatching
 open SimpleTraceFormula LocalHarmonicAnalysis
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.SmoothedCuspFormBound
 theorem cusp_sum {H κ : Type} [Group H] [TopologicalSpace H] [IsTopologicalGroup H] [MeasurableSpace H] [BorelSpace H]
@@ -92,8 +90,6 @@ open AutomorphicRepresentationsGL (GA Cusp)
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryBaseChange.RegularElementLinearAlgebra UnitaryBaseChange.AdelicMatching
 open SimpleTraceFormula LocalHarmonicAnalysis
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.SmoothedCuspFormBound
 theorem tens_cpt {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y] [T2Space X] [T2Space Y] {a : X → ℂ} {b : Y → ℂ}

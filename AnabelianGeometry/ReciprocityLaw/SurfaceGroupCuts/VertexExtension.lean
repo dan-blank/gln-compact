@@ -2,7 +2,6 @@ import AnabelianGeometry.ReciprocityLaw.SurfaceGroupCuts.Basic
 import AnabelianGeometry.ReciprocityLaw.Layers.Cusps
 import AnabelianGeometry.ReciprocityLaw.Layers.Levels
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Cuts.Vertex

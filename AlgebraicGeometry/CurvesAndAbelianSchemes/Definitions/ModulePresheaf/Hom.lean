@@ -3,7 +3,6 @@ import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.OrderedAffineCover
 import Mathlib.AlgebraicGeometry.Morphisms.Separated
 
-set_option autoImplicit false
 
 noncomputable section
 

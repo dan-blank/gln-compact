@@ -2,7 +2,6 @@ import Motives.AbelianVarieties.ClassicalResults.AbelianVarieties.ComplexMultipl
 import Results.Clauses.AbelianVarieties.Endomorphisms.LieAlgebra
 import Results.Clauses.AbelianVarieties.Endomorphisms.CotangentSpace
 
-set_option autoImplicit false
 
 noncomputable section
 namespace AbelianMotives.ClassicalResults₂.ComplexMultiplication

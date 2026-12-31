@@ -1,6 +1,5 @@
 import AnabelianGeometry.CoveringTowers.Action.Intertwiner
 
-set_option autoImplicit false
 
 noncomputable section
 

@@ -1,7 +1,6 @@
 import AnabelianGeometry.ReciprocityLaw.Degeneration.CoversOfLine.AnnulusDoubleCover
 import AnabelianGeometry.ReciprocityLaw.Degeneration.CoversOfLine.GaloisSubcovers
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Degeneration.Line
 open Pointwise MulAction IntermediateField Polynomial

@@ -2,7 +2,6 @@ import Results.AllFields.Lifts.Reduction
 import Results.AllFields.Lifts.ChartsGaloisGroups
 import Results.AllFields.Lifts.ChartsReindexing
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Matrix Topology

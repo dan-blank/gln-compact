@@ -1,6 +1,5 @@
 import Results.Clauses.AutomorphicForms.JointSatoTate.CompactUnitaryGroups
 
-set_option autoImplicit false
 
 open Matrix
 open GeneralLinearForms.MainStatements₂ (ComplexUnitaryGroup₂)

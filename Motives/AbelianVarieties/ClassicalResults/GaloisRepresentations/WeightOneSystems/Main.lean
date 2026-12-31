@@ -8,7 +8,6 @@ import Motives.AbelianVarieties.ClassicalResults.GaloisRepresentations.WeightOne
 import Motives.AbelianVarieties.ClassicalResults.GaloisRepresentations.WeightOneSystems.WeilDeligneReading
 import Results.Clauses.AbelianVarieties.Modularity.Main
 
-set_option autoImplicit false
 
 namespace AbelianMotives.ClassicalResults₂.WeightOneSystems
 

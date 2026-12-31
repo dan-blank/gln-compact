@@ -1,6 +1,5 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_comp_section_comp_eq_of_isClosedMap_of_surjective_app
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
@@ -88,7 +87,6 @@ theorem solution
   SolRigidityBase.main p ε hε hp hH0 f hf
 end S_AlgebraicGeometry_comp_section_comp_eq_of_isClosedMap_of_surjective_app
 end FermatProofs
-end
 section
 
 open AlgebraicGeometry CategoryTheory

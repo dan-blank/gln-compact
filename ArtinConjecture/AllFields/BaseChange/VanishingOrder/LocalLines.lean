@@ -369,7 +369,6 @@ theorem LocalLines.exists_lines_at_larger_level (hψ : ψ ∈ S.homs ℤ_[p]) (h
   rw [Submodule.coe_smul, ← e]
   exact funext fun g => (sub_eq_zero.1 (z (toK g) g.2.1)).symm
 
-set_option linter.unusedVariables false in
 theorem exists_level_lines (hS : S.Full) (hψ : ψ ∈ S.homs ℤ_[p]) (h0 : bar ψ ≠ 0)
     (hP : ∃ w ∈ E.P, ∃ g : F.G, ↑g ∈ w.D ∧ F.σ g ≠ 0 ∧ bar ψ g = 0) (hP' : ∃ w ∈ E.ConjugatePlaces, ∃ g : F.G, ↑g ∈ w.D ∧ F.σ g ≠ 0 ∧ bar ψ g = 0) :
     HoldsAtLargerLevel S fun T _ => ∃ ψ' φ₀, bar ψ' = bar ψ ∧ Lines T ψ' φ₀ := LocalLines.exists_lines_at_larger_level hψ h0 hP hP'

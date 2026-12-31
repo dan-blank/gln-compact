@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.Parts.Part07
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField Complex MeasureTheory
 open scoped Classical ComplexConjugate
 noncomputable section

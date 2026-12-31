@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.TraceFormula.LocalMeans.DatumInBall
 import ArtinConjecture.GaloisFields.NumberFields.Places.NormCount
 set_option autoImplicit false
-set_option linter.unusedVariables false
 set_option maxHeartbeats 800000
 open NumberField MeasureTheory Complex Filter Topology
 open scoped Classical

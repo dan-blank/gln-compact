@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.Statements.LocalConstants.BrauerOrthogonalit
 import Functoriality.Statements.ArchimedeanParameters.GaloisRepresentations
 import Functoriality.Statements.ArchimedeanWeilGroups.ClassDeterminesRepresentation
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 open NumberField Matrix
 open scoped Classical Quaternion

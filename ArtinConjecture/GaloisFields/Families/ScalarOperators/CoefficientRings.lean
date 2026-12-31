@@ -8,7 +8,6 @@ open scoped Classical
 noncomputable section
 namespace ArtinGaloisProofs.F8_one
 open ArtinGalois.Fam ArtinSoluble
-set_option linter.unusedSectionVars false
 open DworkFamily.St (Ql)
 variable [CanP] {B : Base} {D : Datum B} {c : Coef B}
 

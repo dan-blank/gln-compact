@@ -1,6 +1,5 @@
 import Results.AllFields.OpenVarieties.CompactificationStatement
 
-set_option autoImplicit false
 
 noncomputable section
 

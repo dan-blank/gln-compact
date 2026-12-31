@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Moduli.Points.UnionOfGoodReductions
 import AnabelianGeometry.TeichmullerForms.Moduli.PluricanonicalForms.ConstantReduction
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Moduli.Rules

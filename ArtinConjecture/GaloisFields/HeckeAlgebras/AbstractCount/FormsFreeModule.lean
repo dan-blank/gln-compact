@@ -1,8 +1,6 @@
 import ArtinConjecture.GaloisFields.HeckeAlgebras.AbstractCount.PadicRankBound
 import ForMathlib.Compatibility.MemLp
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open scoped Classical Matrix Topology
 open AutomorphyLiftingStatement LocalLiftingRing ArtinGalois.UnitaryFormCount
 noncomputable section

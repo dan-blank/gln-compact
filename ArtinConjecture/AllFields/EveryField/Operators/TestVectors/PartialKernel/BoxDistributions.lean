@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EveryField.Operators.TestVectorDefs
 import ArtinConjecture.AllFields.EveryField.Operators.TestVectors.PointsLattices
 import ArtinConjecture.AllFields.EveryField.Operators.LocalMeasure.Existence
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped Classical
 open Matrix Topology Function Filter
 namespace ArtinAllFields.EF.Op.TestVectors₂.PartialKernel

@@ -3,7 +3,6 @@ import Functoriality.SmallRank.AutomorphicForms.ConstantTerms.SplitCentre02
 import Functoriality.SmallRank.Assembly.AutomorphicComparison.Assembly
 section
 open NumberField IsDedekindDomain Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MaassForm
 open SymplecticTransfer AdelicSymplecticBasics

@@ -48,9 +48,7 @@ theorem cauchyMulIntTriple_uvv_eq_sum_Fz : ∀ {K : Type u_1} [NontriviallyNorme
 
 end TateCurve
 
-set_option autoImplicit false
 
-set_option linter.unusedSectionVars false
 
 namespace TateCurve
 p2m_open "TateCurve"
@@ -60,7 +58,6 @@ open FLT.DivisorConvolution
 variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
 variable {u v : K}
 
-section Collapse2
 
 theorem sum_mul_Fz_Fz_eq_sum_lines_nat {α : Type*} (S : Finset α) (w : α → K) (g h : α → ℕ)
     {N : ℕ} (hg : ∀ x ∈ S, g x ≤ N) (hh : ∀ x ∈ S, h x ≤ N) :
@@ -99,9 +96,7 @@ theorem sum_mul_Fz_Fz_eq_sum_lines_int {α : Type*} (S : Finset α) (w : α → 
         sum_mul_Fz_Fz_eq_sum_lines_nat S w (fun x => (g x).natAbs) (fun x => (h x).natAbs)
           hg hh
 
-end Collapse2
 
-section FlatGroups
 
 theorem groupH_eq_sum_lines (u v : K) (M : ℕ) :
     cauchyMulInt (xCoeffFull u) (xCoeffFull v) M
@@ -129,9 +124,7 @@ theorem groupI_eq_sum_lines (u : K) (M : ℕ) :
     (fun x => -((5 * x.1 ^ 3 : ℕ) : K) * (x.2.2.1 : K)) (fun x => x.2.2.1)
     (fun x hx => le_trans (Nat.le_add_left _ _) (add_le_of_mem_Sols hx))
 
-end FlatGroups
 
-section TentRows
 
 theorem groupE1_eq_sum_lines [CharZero K] (hu0 : u ≠ 0) (hu1 : u ≠ 1) (v : K) (M : ℕ) :
     ∑ x ∈ Sols M, (x.1 : K) * tent u x.1 * xDivTerm v x.2.2.1
@@ -213,13 +206,10 @@ theorem groupE2_eq_sum_lines [CharZero K] (u : K) (hv0 : v ≠ 0) (hv1 : v ≠ 1
         have h3 := (Finset.mem_Ico.mp h1.2).2
         omega)
 
-end TentRows
 
 end TateCurve
 
-set_option autoImplicit false
 
-set_option linter.unusedSectionVars false
 
 namespace TateCurve
 p2m_open "TateCurve"
@@ -229,7 +219,6 @@ open FLT.DivisorConvolution
 variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
 variable {u v : K}
 
-section MixedCollapse
 
 theorem sum_mul_Fz_Fz_eq_sum_lines_int_nat {α : Type*} (S : Finset α) (w : α → K) (g : α → ℤ)
     (h : α → ℕ) {N : ℕ} (hg : ∀ x ∈ S, (g x).natAbs ≤ N) (hh : ∀ x ∈ S, h x ≤ N) :
@@ -259,9 +248,7 @@ theorem sum_mul_Fz_Fz_eq_sum_lines_nat_int {α : Type*} (S : Finset α) (w : α 
             * Fz u (k : ℤ) * Fz v (j : ℤ) :=
         sum_mul_Fz_Fz_eq_sum_lines_nat S w g (fun x => (h x).natAbs) hg hh
 
-end MixedCollapse
 
-section TripleIndex
 
 theorem sum_Ico_divisors_Sols_eq_sigma {β : Type*} [AddCommMonoid β] (M : ℕ)
     (f : ℕ → ℕ → ℕ × ℕ × ℕ × ℕ → β) :
@@ -288,9 +275,7 @@ private theorem bounds_of_mem_tripleIdx_C3Collapse2 {M : ℕ}
   have h5 := add_le_of_mem_Sols h1.2
   exact ⟨h3.1, h3.2, Nat.le_of_dvd (by omega) h4, h5⟩
 
-end TripleIndex
 
-section Triples
 
 set_option maxHeartbeats 3200000 in
 
@@ -609,9 +594,7 @@ theorem groupG_eq_sum_lines (u : K) (hv0 : v ≠ 0) (M : ℕ) :
                 - 2 * Fz v (x.1 : ℤ) - 2 * Fz v (x.2.2.1 : ℤ)))
     _ = _ := by rw [hsplit, hc0, hc1, hc2, hc3]
 
-end Triples
 
-section CrossInterior
 
 theorem groupD_cross_diffSq_distrib (hu0 : u ≠ 0) (hv0 : v ≠ 0) (M : ℕ) :
     ∑ a ∈ Finset.Ico 1 M,
@@ -644,13 +627,10 @@ theorem groupD_cross_diffSq_distrib (hu0 : u ≠ 0) (hv0 : v ≠ 0) (M : ℕ) :
   simp only [xDivTerm_eq_mul_Fz]
   ring
 
-end CrossInterior
 
 end TateCurve
 
-set_option autoImplicit false
 
-set_option linter.unusedSectionVars false
 
 namespace TateCurve
 p2m_open "TateCurve"
@@ -660,7 +640,6 @@ open FLT.DivisorConvolution
 variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
 variable {u v : K}
 
-section Flatten
 
 theorem sum_Sols_range_range_eq_sigma {β : Type*} [AddCommMonoid β] (M : ℕ)
     (f : ℕ × ℕ × ℕ × ℕ → ℕ → ℕ → β) :
@@ -712,9 +691,7 @@ private theorem le_of_mem_divisors_C3Collapse3 {d M : ℕ} (h : d ∈ M.divisors
   obtain ⟨h1, h2⟩ := Nat.mem_divisors.mp h
   exact Nat.le_of_dvd (Nat.pos_of_ne_zero h2) h1
 
-end Flatten
 
-section GroupA
 
 set_option maxHeartbeats 6400000 in
 
@@ -950,9 +927,7 @@ theorem groupA_eq_sum_lines (u v : K) (M : ℕ) :
                   - Fz v ((i : ℤ) + i' + 1 - x.1))))
     _ = _ := by rw [hsplit, hc0, hc1, hc2, hc3, hc4, hc5]
 
-end GroupA
 
-section GroupB
 
 set_option maxHeartbeats 6400000 in
 
@@ -1388,7 +1363,6 @@ theorem groupB_eq_sum_lines (u v : K) (M : ℕ) :
           rw [mul_sub, Finset.mul_sum, Finset.mul_sum]
     _ = _ := by rw [hsplitP, hsplitM, hUp, hVp, hWp, hUm, hVm, hWm]
 
-end GroupB
 
 end TateCurve
 

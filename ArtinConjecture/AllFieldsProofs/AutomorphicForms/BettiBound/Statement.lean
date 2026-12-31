@@ -4,7 +4,6 @@ open scoped NumberField
 open NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdelicGL)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ThetaMeasures
 

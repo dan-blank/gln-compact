@@ -3,7 +3,6 @@ import AnabelianGeometry.TeichmullerForms.Moduli.Hurwitz.Universal
 import AnabelianGeometry.TeichmullerForms.Moduli.Covers.Admissible
 import AnabelianGeometry.TeichmullerForms.Moduli.NodalFibre
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Moduli

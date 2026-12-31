@@ -3,7 +3,6 @@ import Reciprocity.RegularWeight.GaloisRepresentations.RegularElements.GelfandFo
 section
 
 open PadicHodge PadicHodge.G PadicHodge.W Matrix EichlerShimuraIwahori.ExtendedKroneckerPower
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace EichlerShimuraIwahori.KroneckerLeftMultiplication
@@ -60,7 +59,6 @@ section
 
 open PadicHodge PadicHodge.G PadicHodge.W Matrix EichlerShimuraIwahori.ExtendedKroneckerPower EichlerShimuraIwahori.LinearInKroneckerPower EichlerShimuraIwahori.SeparabilityPolynomial₂ EichlerShimuraIwahori.KroneckerLeftMultiplication
 
-set_option linter.unusedSimpArgs false
 
 noncomputable section
 namespace EichlerShimuraIwahori.LocalRegularElements
@@ -180,7 +178,6 @@ end EichlerShimuraIwahori.LocalRegularElements
 
 end
 end
-section
 
 noncomputable section
 namespace EichlerShimuraIwahori
@@ -194,4 +191,3 @@ theorem regLoc (p : ℕ) [Fact p.Prime] : RegularElementStatements.RegLoc p :=
 end EichlerShimuraIwahori
 end
 
-end

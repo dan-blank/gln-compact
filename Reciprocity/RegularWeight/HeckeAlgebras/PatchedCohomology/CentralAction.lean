@@ -2,7 +2,6 @@ import Reciprocity.RegularWeight.HeckeAlgebras.PatchedCohomology.CentralDoubleCo
 import Reciprocity.RegularWeight.ClassFieldTheory.RayClassCharacters.Statements
 
 open scoped Classical
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace IntegralDuality

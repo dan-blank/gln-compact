@@ -1354,7 +1354,6 @@ theorem explicitBreuilKisinFargues_holds : SemistableCompatibility.T.ExplicitBre
 
 end SemistableCompatibility
 end
-section
 
 namespace SemistableCompatibility.D
 variable (p : ℕ) [Fact p.Prime]
@@ -1378,8 +1377,6 @@ theorem semistableLink_of (hT : T.DatumTensorProducts p) (hM : T.Move p) (hW : T
     (A.weilDeligneLaws_holds p) (A.lawN p)) (PadicHodge.local_admissibility_laws p) (A.lawN p) (relL2 p))
 end SemistableCompatibility.D
 
-end
-section
 
 namespace SemistableCompatibility.D
 variable (p : ℕ) [Fact p.Prime]
@@ -1392,12 +1389,9 @@ theorem baseL3_of_existsCommonModuleCurves (hH : T.ExistsCommonModuleCurves p) :
     (relL p) (relL2 p) (A.weilDeligneLaws_holds p) (A.lawN p) (attBas p) (attLat p) _root_.SemistableCompatibility.datBas (attNear p (A.realN p))
 end SemistableCompatibility.D
 
-end
-section
 
 namespace SemistableCompatibility.D
 variable (p : ℕ) [Fact p.Prime]
 theorem triC : T.Tri p := _root_.SemistableCompatibility.tri _root_.SemistableCompatibility.smoothElementsInWittProduct_holds _root_.SemistableCompatibility.nForm _root_.SemistableCompatibility.triOne (_root_.SemistableCompatibility.triCore _root_.SemistableCompatibility.explicitBreuilKisinFargues_holds)
 end SemistableCompatibility.D
 
-end

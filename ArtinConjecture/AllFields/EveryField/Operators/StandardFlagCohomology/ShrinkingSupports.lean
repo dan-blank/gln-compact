@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.Operators.StandardFlagCohomology.ClosedSupportChains
 import ArtinConjecture.AllFields.Complexes.KroneckerClass.Linear.Global
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped Classical
 open Set
 namespace ArtinAllFields.EF.Op.StandardFlagCohomology

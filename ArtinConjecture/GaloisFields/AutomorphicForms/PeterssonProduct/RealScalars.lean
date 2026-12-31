@@ -5,7 +5,6 @@ import ArtinConjecture.GaloisFields.AutomorphicForms.CuspFormSpan.CentralCharact
 import ArtinConjecture.GaloisFields.AutomorphicForms.Twists.CuspForms
 import ArtinConjecture.GaloisFields.AutomorphicForms.PeterssonProduct.Disintegration
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open NumberField IsDedekindDomain MeasureTheory Filter Topology
 open NumberField.InfinitePlace NumberField.InfinitePlace.Completion
 open scoped Classical

@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.Count.Members.Parts
 import AnabelianGeometry.ProPReciprocityLaw.Reduction.Conclusion
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Eigenforms.Summands
 open Filter Matrix Polynomial Family ProP.Motives ProP.Reduction ProP.Count.Members

@@ -2,8 +2,6 @@ import ArtinConjecture.GaloisFields.HeckeAlgebras.ConvolutionOperators.ActionMul
 import ArtinConjecture.GaloisFields.Families.RestrictionCorestriction.LevelAction
 import ArtinConjecture.GaloisFields.Families.RestrictionCorestriction.LocalRepresentatives
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.deprecated false
 set_option maxHeartbeats 800000
 open CategoryTheory
 open scoped Classical

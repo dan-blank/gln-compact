@@ -3,10 +3,8 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.Pro
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Frames.LocalGenerator
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ZeroScheme.CoefficientIdeal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ZeroScheme.GenericPointNotInSupportMonoidal
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_isFrameOn_app_of_disjoint_support_zeroSchemeIdeal
 
-set_option autoImplicit false
 
 universe u
 
@@ -188,10 +186,8 @@ theorem solution {X : Scheme.{u}} {M : X.Modules} (hM : Scheme.Modules.IsInverti
   AlgebraicGeometry.Scheme.Modules.FrameOffZero.main hM s V hV
 end S_AlgebraicGeometry_Scheme_Modules_IsInvertible_isFrameOn_app_of_disjoint_support_zeroSchemeIdeal
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

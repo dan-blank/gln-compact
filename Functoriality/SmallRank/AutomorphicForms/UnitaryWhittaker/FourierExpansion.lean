@@ -4,8 +4,6 @@ import Functoriality.SmallRank.Adeles.ThetaSums.PureTensors
 section
 open NumberField Matrix MeasureTheory Filter Topology
 open scoped ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.Four
 open SymplecticTransfer UnitaryLift UnitaryWhittaker.UnitaryUnfolding
@@ -140,8 +138,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology
 open scoped ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.Four
 open SymplecticTransfer UnitaryLift UnitaryWhittaker.UnitaryUnfolding LocalHarmonicAnalysis.CuspFormDecay
@@ -249,8 +245,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology
 open scoped ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.Four
 open SymplecticTransfer UnitaryLift UnitaryWhittaker.UnitaryUnfolding LocalHarmonicAnalysis.CuspFormDecay
@@ -366,8 +360,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology
 open scoped ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.Four
 open SymplecticTransfer UnitaryLift UnitaryWhittaker.UnitaryUnfolding LocalHarmonicAnalysis.CuspFormDecay
@@ -448,8 +440,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology
 open scoped ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.Four
 open SymplecticTransfer UnitaryLift UnitaryWhittaker.UnitaryUnfolding LocalHarmonicAnalysis.CuspFormDecay
@@ -596,8 +586,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology
 open scoped ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.Four
 open SymplecticTransfer UnitaryLift UnitaryWhittaker.UnitaryUnfolding LocalHarmonicAnalysis.CuspFormDecay
@@ -691,8 +679,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology
 open scoped ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.Four
 open SymplecticTransfer UnitaryLift UnitaryWhittaker.UnitaryUnfolding LocalHarmonicAnalysis.CuspFormDecay

@@ -1,8 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.Analysis.LinearForm.Main
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped Polynomial
 namespace ArtinAllFieldsProofs.CompleteSubmoduleRetraction.SubHecke
 open ArtinAllFields.EF.An ArtinSoluble ArtinSoluble.L ArtinSoluble.L.Loc

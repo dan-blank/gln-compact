@@ -3,7 +3,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.FarBound.Local.Line.Value.TestVal
 import GaussianModel.FormsAsCovers.PresentedModules.Model.StandardSpace
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace FormsAsCovers.Summit.Far.Line

@@ -12,10 +12,8 @@ import Mathlib.LinearAlgebra.Dimension.Finrank
 import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 import Mathlib.FieldTheory.Separable
 import Mathlib
-section
 namespace FermatProofs.S_AlgebraicCurve_finrank_frobeniusSubfield_eq_of_transcendental
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -331,19 +329,14 @@ theorem solution {K M : Type*} [Field K] [Field M] [Algebra K M]
 end
 end S_AlgebraicCurve_finrank_frobeniusSubfield_eq_of_transcendental
 end FermatProofs
-end
-section
 
 theorem AlgebraicCurve.finrank_frobeniusSubfield_eq_of_transcendental {K M : Type*} [Field K] [Field M] [Algebra K M]
     [PerfectField K] (p : ℕ) [hp : Fact p.Prime] [CharP K p] (t : M) (htr : Transcendental K t)
     [FiniteDimensional (IntermediateField.adjoin K ({t} : Set M)) M] :
     haveI : ExpChar M p := expChar_of_injective_algebraMap (algebraMap K M).injective p
     Module.finrank ↥(frobenius M p).fieldRange M = p := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicCurve_finrank_frobeniusSubfield_eq_of_transcendental.solution
-end
-section
 namespace FermatProofs.S_Algebra_IsSeparable_of_finrank_fieldRange_frobenius_eq
 
-set_option autoImplicit false
 
 theorem solution
     {E F : Type*} [Field E] [Field F] [Algebra E F] [FiniteDimensional E F]
@@ -411,12 +404,8 @@ theorem solution
   exact Algebra.FormallyUnramified.isSeparable E F
 end S_Algebra_IsSeparable_of_finrank_fieldRange_frobenius_eq
 end FermatProofs
-end
-section
 
 theorem Algebra.IsSeparable.of_finrank_fieldRange_frobenius_eq {E F : Type*} [Field E] [Field F] [Algebra E F] [FiniteDimensional E F] (p : ℕ) [Fact p.Prime] [CharP F p] (hdeg : Module.finrank (frobenius F p).fieldRange F = p) (y : E) (hy : algebraMap E F y ∉ (frobenius F p).fieldRange) : Algebra.IsSeparable E F := by p2m_exact_reverting @_root_.FermatProofs.S_Algebra_IsSeparable_of_finrank_fieldRange_frobenius_eq.solution
-end
-section
 namespace FermatProofs.S_AlgebraicCurve_exists_separating_transcendental_of_perfectField
 
 open IntermediateField
@@ -563,8 +552,6 @@ theorem solution
   AlgebraicCurve.SeparatingTranscendentalOfPerfectField.exists_separating htr hfd
 end S_AlgebraicCurve_exists_separating_transcendental_of_perfectField
 end FermatProofs
-end
-section
 
 theorem AlgebraicCurve.exists_separating_transcendental_of_perfectField
     {K F : Type*} [Field K] [Field F] [Algebra K F] [PerfectField K]
@@ -573,4 +560,3 @@ theorem AlgebraicCurve.exists_separating_transcendental_of_perfectField
     ∃ t : F, Transcendental K t ∧
       FiniteDimensional (IntermediateField.adjoin K ({t} : Set F)) F ∧
       Algebra.IsSeparable (IntermediateField.adjoin K ({t} : Set F)) F := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicCurve_exists_separating_transcendental_of_perfectField.solution
-end

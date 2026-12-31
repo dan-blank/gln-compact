@@ -1,7 +1,6 @@
 import AutomorphicForms.GeneralLinear.NumberFields.Motives.VarietiesAutomorphy.LefschetzSteps
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace GeneralLinearForms.Link.VarietiesAutomorphy
 open GaussianVarieties GaussianVarieties.Fibre Filter Topology Module RamanujanBound RamanujanBound.Variety Function Finset Contract Local Local.Value TensorProduct

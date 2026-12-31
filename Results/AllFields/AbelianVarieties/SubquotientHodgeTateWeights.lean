@@ -1,7 +1,6 @@
 import Results.Clauses.GaloisRepresentations.PureRepresentations.Subquotients
 import Reciprocity.AllWeights.PadicHodgeTheory.LocalGlobalCompatibility.HodgeTateWeights
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open Filter Topology Matrix PeriodRingTheory FontaineMazurTheory FontaineMazurTheory.Automorphy.Serre.Tate ReciprocityAllWeights.LocalGlobalCompatibility

@@ -284,7 +284,6 @@ theorem ltEx : FramedDeformation.GreenbergWiles₄.TaylorWilesStatements.LtEx :=
 end FramedDeformation.GreenbergWiles₄.RootsOfUnityCharacterSeparation
 end
 end
-section
 
 namespace FramedDeformation.GreenbergWiles₄
 
@@ -294,7 +293,6 @@ theorem kill_holds : FramedDeformation.GreenbergWiles₄.TaylorWilesStatements.K
 
 end FramedDeformation.GreenbergWiles₄
 
-end
 section
 
 open scoped Classical Matrix
@@ -446,7 +444,6 @@ theorem cardEq_main (hMat : CoordinatesOfComposite) (hC : HomCoordinatesBijectiv
 end FramedDeformation.GreenbergWiles₄.DualFixedPointCard
 end
 end
-section
 
 theorem FramedDeformation.GreenbergWiles₄.split_holds : FramedDeformation.GreenbergWiles₄.SelmerAlgebraStatements.Split :=
   fun Λ T _ _ _ _ _ ε hε => FramedDeformation.GreenbergWiles₄.SplittingAuxiliary.split_aux Λ T ε hε
@@ -455,7 +452,6 @@ theorem FramedDeformation.GreenbergWiles₄.cardEq_holds (hMat : FramedDeformati
     FramedDeformation.GreenbergWiles₄.SelmerAlgebraStatements.CardEq :=
   FramedDeformation.GreenbergWiles₄.DualFixedPointCard.cardEq_main hMat hC
 
-end
 section
 
 open scoped Classical Matrix
@@ -1203,11 +1199,9 @@ end TameGeneratorReciprocity
 end FramedDeformation.GreenbergWiles₄
 end
 end
-section
 
 theorem FramedDeformation.GreenbergWiles₄.tau_holds (h : FramedDeformation.GreenbergWiles₄.TameCharacterStatements.Hens) : FramedDeformation.GreenbergWiles₄.TameCharacterStatements.Tau := FramedDeformation.GreenbergWiles₄.TameGeneratorReciprocity.tau_core h
 
-end
 section
 
 open scoped Matrix

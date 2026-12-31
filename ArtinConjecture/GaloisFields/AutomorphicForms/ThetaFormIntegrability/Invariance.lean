@@ -6,7 +6,6 @@ open scoped Classical ComplexOrder
 noncomputable section
 namespace ArtinGaloisProofs.OmegaIntegrability
 open ArtinGalois.Z ArtinGalois.QuotientStokesForms ArtinGaloisProofs.StabilizerFiniteness ArtinGaloisProofs.ThetaIntegralHolomorphy
-set_option linter.unusedSectionVars false
 variable {K : Type} [Field K] [NumberField K] {N : ℕ} (X : Setup K N)
 
 lemma single_dot (d : X.δ) (u : X.δ → ℂ) : Pi.single d 1 ⬝ᵥ u = u d := by

@@ -5,11 +5,9 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Tow
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Towers.BranchPoint.RelationStabiliserAction
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Towers.BranchPoint.ConjugateSectionsDistinct
 
-section
 
 namespace AbsoluteGrothendieck.CrossedProductExtension.W82.Ls
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.CrossedProductExtension.L0 AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers AbsoluteGrothendieck.CrossedProductExtension.TowerFormsPoints AbsoluteGrothendieck.CrossedProductExtension.TowerFormsPoints.KY Filter Topology
-set_option autoImplicit false
 noncomputable section
 variable {p : ℕ} [Fact p.Prime]
 
@@ -92,4 +90,3 @@ theorem genusZeroGluingMarkedExtension_of_chain₂ (h : In p) (hch : ChainOpenNo
 
 end
 end AbsoluteGrothendieck.CrossedProductExtension.W82.Ls
-end

@@ -9,7 +9,6 @@ import Functoriality.SmallRank.GaloisRepresentations.Basics.ArchimedeanWeights
 section
 open NumberField Complex Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace CompletedLFunctionTheory.InducedParameterOperations
 open AutomorphicRepresentationsGL (restrictRealParameterToComplex weilInductionComplexReal RP CP incl)
@@ -132,7 +131,6 @@ end
 section
 open NumberField Complex Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace CompletedLFunctionTheory.InducedParameterOperations
 open AutomorphicRepresentationsGL (restrictRealParameterToComplex weilInductionComplexReal RP CP incl)

@@ -5,7 +5,6 @@ import AbelianVarieties.PadicPeriodBound.SiegelFamilies.Conclusion.FrameShape
 import AbelianVarieties.PadicPeriodBound.SiegelFamilies.ThetaSeries.ClassicalPropertiesProofs
 import AbelianVarieties.MumfordTate.TateForms.Families.TorsionTower.LevelInvertible
 
-set_option autoImplicit false
 
 noncomputable section
 

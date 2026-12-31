@@ -12,7 +12,6 @@ open AutomorphicComparison (GLv)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 namespace IwahoriHeckeBernstein
@@ -140,7 +139,6 @@ open IwahoriModel (Rank)
 open IwahoriModel.VH (siegel)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace LatticeComparisonStatement
@@ -166,8 +164,6 @@ open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent u
 open IntegralDuality.SectionFunctorData
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.FunctionRangeComparison
 section abs

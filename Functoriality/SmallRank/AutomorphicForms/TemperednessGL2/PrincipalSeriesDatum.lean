@@ -3,7 +3,6 @@ import Functoriality.SmallRank.AutomorphicForms.ArthurClozel.InfinitesimalCharac
 import Functoriality.SmallRank.LFunctions.RankinSelberg.Main
 open NumberField Filter Complex
 open scoped Classical
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace GT.H

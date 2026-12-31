@@ -3,7 +3,6 @@ import Functoriality.SmallRank.Adeles.AdelicGroups.ProductFormula
 import Functoriality.SmallRank.Adeles.AdelicGroups.HaarMeasures
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 open SymplecticTransfer
 namespace ConstantTermBlocks.SymplecticTransfer
@@ -123,7 +122,6 @@ end
 end
 section
 open MeasureTheory Filter Set
-set_option linter.unusedSectionVars false
 noncomputable section
 open SymplecticTransfer
 namespace ConstantTermBlocks.SymplecticTransfer

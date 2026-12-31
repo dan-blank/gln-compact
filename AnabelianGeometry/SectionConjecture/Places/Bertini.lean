@@ -1,6 +1,5 @@
 import AnabelianGeometry.SectionConjecture.Places.RiemannRochConsequences
 
-set_option autoImplicit false
 
 noncomputable section
 namespace SectionsAndComplements.FunctionField₂

@@ -1,6 +1,5 @@
 import Mathlib
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Galois.Monodromy
 open Filter Topology Matrix Polynomial

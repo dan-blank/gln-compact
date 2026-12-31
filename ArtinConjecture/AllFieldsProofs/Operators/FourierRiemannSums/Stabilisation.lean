@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.Operators.MatrixCocycleDefs
 import ArtinConjecture.AllFieldsProofs.Operators.FourierRiemannSums.Estimates
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 open Matrix Filter NumberField Function IsLocalRing

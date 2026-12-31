@@ -5,7 +5,6 @@ import Results.Clauses.GaloisRepresentations.SatoTateLaw.UnitaryPart
 import Results.Clauses.LieTheory.MaximalCompactSubgroups.JordanDecomposition
 import Results.Clauses.LieTheory.MaximalCompactSubgroups.HaarMean
 
-set_option autoImplicit false
 
 open Matrix FontaineMazurTheory.SatoTate
 

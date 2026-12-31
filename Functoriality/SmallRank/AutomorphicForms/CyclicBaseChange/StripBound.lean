@@ -1,8 +1,6 @@
 import Functoriality.SmallRank.RealGroups.ArchimedeanZetaIntegrals.Gauges
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical Matrix.Norms.Operator ComplexConjugate
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.C.ArchimedeanStripBound
 open AutomorphicRepresentationsGL RankinSelbergTheory ArchimedeanWhittakerTheory ArchimedeanWhittakerTheory.R SymplecticTransfer ArchimedeanWhittakerTheory.ArchimedeanWhittakerEstimates BaseChangeAndInduction UnitaryWhittaker.ArchimedeanZetaAssembly

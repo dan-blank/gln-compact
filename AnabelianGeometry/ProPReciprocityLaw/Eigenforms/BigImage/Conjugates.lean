@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Eigenforms.BigImage.Cohomology
 import AnabelianGeometry.ProPReciprocityLaw.Eigenforms.BigImage.InvariantIwasawaFunctions
 import AnabelianGeometry.ProPReciprocityLaw.Density.Magnus
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Eigenforms.Big

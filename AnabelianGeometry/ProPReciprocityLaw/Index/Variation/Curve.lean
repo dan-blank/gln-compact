@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Index.Steps
 import AnabelianGeometry.ProPReciprocityLaw.Index.Variation.Algebraic
 import AnabelianGeometry.ProPReciprocityLaw.Index.Variation.LevelGroup
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Index.Continuation

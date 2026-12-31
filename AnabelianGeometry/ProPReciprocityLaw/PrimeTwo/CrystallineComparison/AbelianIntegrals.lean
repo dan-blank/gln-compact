@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.CrystallineComparison.WeylOperators
 import AnabelianGeometry.ProPReciprocityLaw.Comparison.Analytic
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Two.Comparison

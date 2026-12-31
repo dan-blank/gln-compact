@@ -6,8 +6,6 @@ import Functoriality.SmallRank.RealGroups.EulerPoincareKernels.LocalCalculus
 section
 open MeasureTheory Matrix Filter Topology
 open scoped Kronecker Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 open UnitaryBaseChange
@@ -89,8 +87,6 @@ end
 section
 open MeasureTheory Matrix Filter Topology LocalHarmonicAnalysis
 open scoped Kronecker Matrix.Norms.Operator InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 open UnitaryBaseChange
@@ -136,8 +132,6 @@ end
 section
 open MeasureTheory Matrix Filter Topology LocalHarmonicAnalysis
 open scoped Kronecker Matrix.Norms.Operator InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 open UnitaryBaseChange
@@ -163,8 +157,6 @@ end
 section
 open MeasureTheory Matrix Filter Topology LocalHarmonicAnalysis
 open scoped Kronecker Matrix.Norms.Operator InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 open UnitaryBaseChange
@@ -185,8 +177,6 @@ end
 section
 open MeasureTheory Matrix Filter Topology LocalHarmonicAnalysis
 open scoped Kronecker Matrix.Norms.Operator InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 open UnitaryBaseChange
@@ -205,8 +195,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace ArchimedeanBlockDecomposition
@@ -351,8 +339,6 @@ end
 section
 open MeasureTheory Matrix Filter Topology LocalHarmonicAnalysis
 open scoped Kronecker Matrix.Norms.Operator InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 open UnitaryBaseChange
@@ -369,8 +355,6 @@ end
 section
 open MeasureTheory
 open scoped Matrix.Norms.Operator ContDiff
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace ArchimedeanBlockDecomposition
@@ -388,8 +372,6 @@ end
 section
 open Matrix Filter Topology
 open scoped Kronecker Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 open UnitaryBaseChange LocalHarmonicAnalysis LocalHarmonicAnalysis.IntertwinerWhittakerLemmas

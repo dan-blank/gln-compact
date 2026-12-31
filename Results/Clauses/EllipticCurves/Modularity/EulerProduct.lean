@@ -2,7 +2,6 @@ import Results.Clauses.EllipticCurves.Modularity.Steps
 import Functoriality.SmallRank.EllipticCurves.TotallyRealModularity.GoodModelTransport
 import Reciprocity.FontaineMazur.EllipticCurves.LocalFactors
 
-set_option autoImplicit false
 
 noncomputable section
 

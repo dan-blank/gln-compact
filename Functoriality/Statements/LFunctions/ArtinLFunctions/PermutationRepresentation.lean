@@ -6,7 +6,6 @@ import Functoriality.Statements.AutomorphicForms.ModelComparison.FormalSumsMain
 section
 open NumberField Complex Filter Matrix
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace CompletedLFunctionTheory
@@ -42,8 +41,6 @@ end
 section
 open NumberField Complex Filter Matrix
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace CompletedLFunctionTheory
@@ -91,8 +88,6 @@ end
 section
 open NumberField Complex Filter Matrix
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace CompletedLFunctionTheory
@@ -156,8 +151,6 @@ end
 section
 open NumberField Complex Filter Matrix
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace CompletedLFunctionTheory
@@ -249,7 +242,6 @@ end
 section
 open NumberField Complex Filter Matrix
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace CompletedLFunctionTheory
 open AutomorphicRepresentation (Fam)

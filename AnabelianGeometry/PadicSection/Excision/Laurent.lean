@@ -1,7 +1,6 @@
 import AnabelianGeometry.PadicSection.Excision.Defs
 import AnabelianGeometry.PadicSection.Excision.Newton
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.PadicSection.Excision.Cartan

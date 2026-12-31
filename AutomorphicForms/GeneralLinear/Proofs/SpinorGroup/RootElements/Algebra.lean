@@ -1,6 +1,5 @@
 import AutomorphicForms.GeneralLinear.SpinorGroup.Statement
 
-set_option linter.unusedSimpArgs false
 namespace GeneralLinearForms.Proofs₂.SpinorCoroots
 section pure
 variable {R M : Type} [CommRing R] [Ring M] [Algebra R M]

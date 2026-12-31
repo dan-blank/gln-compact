@@ -1,5 +1,4 @@
 import Mathlib
-section
 
 noncomputable section
 namespace DeRhamReciprocity.F.FreeRightAction
@@ -45,8 +44,6 @@ end
 
 end DeRhamReciprocity.F.FreeRightAction
 end
-end
-section
 
 noncomputable section
 namespace DeRhamReciprocity.F.CosetEnumeration
@@ -122,8 +119,6 @@ theorem enum {m : ℕ} (s : Multiset ℤ) (hs : Multiset.card s = m) :
 
 end DeRhamReciprocity.F.CosetEnumeration
 end
-end
-section
 
 noncomputable section
 namespace DeRhamReciprocity.F.FibreFunction
@@ -151,8 +146,6 @@ end
 
 end DeRhamReciprocity.F.FibreFunction
 end
-end
-section
 
 noncomputable section
 namespace DeRhamReciprocity.F.DigitSumMultiset
@@ -258,8 +251,6 @@ theorem base_digits_injective (β : ℤ) (hβ : 1 < β) : ∀ (k : ℕ) (f g : F
 
 end DeRhamReciprocity.F.DigitSumMultiset
 end
-end
-section
 
 noncomputable section
 namespace DeRhamReciprocity.F.ProductWeightShape
@@ -358,8 +349,6 @@ theorem setMax_eq : SetMax n Bd = ∑ t : Fin (n - 1), ((t.val + 1 : ℕ) : ℤ)
 
 end DeRhamReciprocity.F.ProductWeightShape
 end
-end
-section
 
 noncomputable section
 namespace DeRhamReciprocity.F.DigitSumNodup
@@ -458,8 +447,6 @@ theorem tot_nodup (hn : 1 ≤ n) (μ : Multiset ℤ) (hμ : μ.Nodup) (hb : ∀ 
 
 end DeRhamReciprocity.F.DigitSumNodup
 end
-end
-section
 
 noncomputable section
 namespace DeRhamReciprocity.F.BoundedWeights
@@ -476,8 +463,6 @@ variable {Γ X : Type*} [Group Γ]
 
 end DeRhamReciprocity.F.BoundedWeights
 end
-end
-section
 
 noncomputable section
 namespace DeRhamReciprocity.F.SectionAntiInvariant
@@ -566,8 +551,6 @@ end
 
 end DeRhamReciprocity.F.SectionAntiInvariant
 end
-end
-section
 
 noncomputable section
 namespace DeRhamReciprocity.F.SumsetOverProduct
@@ -633,8 +616,6 @@ theorem sumset_univ_map_eq_prod_map {α β : Type*} [Fintype α] [Fintype β] (f
 
 end DeRhamReciprocity.F.SumsetOverProduct
 end
-end
-section
 
 noncomputable section
 namespace DeRhamReciprocity.F.CosetIndexInjection
@@ -692,8 +673,6 @@ end
 
 end DeRhamReciprocity.F.CosetIndexInjection
 end
-end
-section
 
 noncomputable section
 namespace DeRhamReciprocity.F.FibreValueVectors
@@ -731,8 +710,6 @@ theorem univ_map_vW_eq_sumset (hn : 1 ≤ n) (r : X) :
 
 end DeRhamReciprocity.F.FibreValueVectors
 end
-end
-section
 
 noncomputable section
 namespace DeRhamReciprocity.F.ClusterLabels
@@ -754,8 +731,6 @@ def clW {n : ℕ} (hn : 1 ≤ n) [NeZero (2 * Nat.factorial n)] (act : X → Γ 
 
 end DeRhamReciprocity.F.ClusterLabels
 end
-end
-section
 
 noncomputable section
 namespace DeRhamReciprocity.F.AntiInvariantWeights₂
@@ -873,5 +848,4 @@ theorem exists_antiInvariant_weights {act : X → Γ → X} (ha : IsFreeRightAct
       generalize ε (sec x) = u; fin_cases b <;> fin_cases u <;> rfl
 
 end DeRhamReciprocity.F.AntiInvariantWeights₂
-end
 end

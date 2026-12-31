@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.TraceFormula.UnipotentTiling.CoordinatePosit
 import ArtinConjecture.GaloisFields.TraceFormula.UnipotentTiling.TriangularTiling
 import ArtinConjecture.GaloisFields.RealGroups.SymmetricSpaceMinors.CornerMinors
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open NumberField Matrix MeasureTheory
 open scoped Classical
 noncomputable section

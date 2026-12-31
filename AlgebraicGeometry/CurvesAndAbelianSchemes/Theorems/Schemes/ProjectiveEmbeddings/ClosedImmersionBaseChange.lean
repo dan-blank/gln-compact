@@ -1,8 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjPresentation.BaseChange
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_ClosedImmersionBySections_pullback_of_isPullback
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
@@ -22,10 +20,8 @@ theorem solution
   exact ⟨N, 𝔓', MorphismProperty.of_isPullback hsq h𝔓⟩
 end S_AlgebraicGeometry_Scheme_Modules_ClosedImmersionBySections_pullback_of_isPullback
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 

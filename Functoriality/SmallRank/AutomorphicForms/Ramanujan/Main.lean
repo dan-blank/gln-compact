@@ -199,7 +199,6 @@ theorem oneFin_of (o : TemperedOfTemperedAtFinitePlace) : OneFin := by
   exact M.tmp (o k tr π ⟨pl v, (jacT k π _ (M.jp _ v hv)).1⟩)
 end CyclicBaseChange
 end
-section
 namespace CyclicBaseChange
 namespace Top
 theorem nonunitaryTensorDominance_holds : NonunitaryTensorAtSplitPrincipalSeries := CyclicBaseChange.nonunitaryTensorDominance_of_tensorDominance o2.core (CMBaseChange.w2I o2.core o2.tt2)
@@ -213,8 +212,6 @@ end Top
 theorem bound : Bound := bound_of Top.upgradeStatement_holds
 theorem quarter : Quarter := quarter_of Top.upgradeStatement_holds
 end CyclicBaseChange
-end
-section
 namespace CyclicBaseChange
 namespace Top
 theorem noT1 : NoQuarterExponents := CyclicBaseChange.noQuarterExponents_holds redP upX (noTypeOneFinitePlace_of_tensorDominance inn (AutomorphicTensorProduct.finalT1 o2.core) sym sh delT invF exponentDictionary_holds nonunitaryTensorDominance_holds)
@@ -222,15 +219,11 @@ theorem oneF : TemperedOfTemperedAtFinitePlace := CyclicBaseChange.oneF inn tGx 
 end Top
 theorem oneFin : OneFin := oneFin_of Top.oneF
 end CyclicBaseChange
-end
-section
 namespace CyclicBaseChange
 theorem ramanujanTemperedOfSquareIntegrableCoefficient_holds : RamanujanTemperedOfSquareIntegrableCoefficient := ramanujanTemperedOfSquareIntegrableCoefficient_of_finite Top.pFin
 theorem temperedOfTemperedAtOnePlace_holds : TemperedOfTemperedAtOnePlace := temperedOfTemperedAtOnePlace_of_finite Top.oneF
 theorem boundU' : HeckeUEigenvalueBound := boundU Top.inn Top.tGx (ramanujanBoundAE_of_inputs Top.inn Top.delT Top.exE) Top.exponentDictionary_holds Top.topC
 end CyclicBaseChange
-end
-section
 namespace CyclicBaseChange
 namespace Top
 theorem mb : TensorProductLocalParameters.StrongMultiplicityOnePair := CMBaseChange.ArchimedeanSeparation.aux_statement_of_cm_statement o2.mb
@@ -244,8 +237,6 @@ end Top
 theorem boundInf' : BoundInf := boundInf Top.hy model Top.tGx (ramanujanBoundAE_of_inputs Top.inn Top.delT Top.exE) Top.topI
 theorem boundInf2' : InfinitePlaceBoundTowardRamanujan := boundInf2 Top.hy model Top.tGx (ramanujanBoundAE_of_inputs Top.inn Top.delT Top.exE) Top.topI
 end CyclicBaseChange
-end
-section
 namespace CyclicBaseChange
 namespace Top
 theorem dominance_at_infinity_of_finite_part_vanishing (tz : FinitePartVanishesToPoleOrder) : MultiplicityDominanceAtPlace := CyclicBaseChange.dominance_at_infinity_of_density o2.core ArchimedeanWhittakerTheory.HeckeCharacterDensity.heckeInfinityTypeDensity_holds (dominance_at_infinity_zero_of_nonvanishing o2.core
@@ -255,13 +246,9 @@ theorem oneI (tz : FinitePartVanishesToPoleOrder) : TemperedOfHalfIntegralAtInfi
 end Top
 theorem oneInf_of (tz : FinitePartVanishesToPoleOrder) : OneInf := oneInf model (Top.oneI tz)
 end CyclicBaseChange
-end
-section
 namespace CyclicBaseChange
 theorem V.l2_converse_at_infinity : V.ArchimedeanTemperedConverse := V.archimedeanTemperedConverse_holds (fun 𝕜 _ => ⟨V.smallLowerBlockVolume_holds 𝕜, V.hold 𝕜, V.kFiniteCoefficientDecay_holds 𝕜, V.langlandsLimitAgainstDecay_holds 𝕜, V.zer 𝕜⟩) V.hilEx V.invariantProbMeasureUnique_holds V.mem
 end CyclicBaseChange
-end
-section
 namespace CyclicBaseChange.I
 theorem hI : ArchimedeanWhittakerTheory.GodementSections.IwasawaMeasureFormula := by open ArchimedeanWhittakerTheory ArchimedeanWhittakerTheory.GodementSections in exact iwasawaMeasureFormula_holds
 theorem auxiliaryRamanujanStatement_holds : PGF := pGF hI
@@ -278,8 +265,6 @@ theorem finite_part_vanishes_to_pole_order_of_link (d : PadL) (l : WhittakerSumO
   trueZ_of hI auxiliaryRamanujanStatement_holds sb (loc' p) d (tC hI) (link facOp sb (irr' p) l) (globI hI g2)
 end
 end CyclicBaseChange.I
-end
-section
 namespace CyclicBaseChange.I
 theorem pi' : PI := pI hI auxiliaryRamanujanStatement_holds compactPolynomialStatement_holds sb
 theorem irrAll : Irr := irr' pi'
@@ -287,16 +272,11 @@ theorem locAll : Loc := loc' pi'
 theorem link1' : WhittakerSumOfKFiniteProducts := link1 hI ArchimedeanWhittakerTheory.Ker.kerT coefB facOp compactPolynomialStatement_holds sb g2 pi' sp irrAll
 theorem linkAll : Link := link facOp sb irrAll link1'
 end CyclicBaseChange.I
-end
-section
 namespace CyclicBaseChange
 theorem finite_part_vanishes_to_pole_order : FinitePartVanishesToPoleOrder := I.finite_part_vanishes_to_pole_order_of_link I.pi' (I.padL I.hI) I.link1'
 theorem oneInfAll : OneInf := oneInf_of finite_part_vanishes_to_pole_order
 end CyclicBaseChange
-end
-section
 namespace CyclicBaseChange.I
 theorem tz (k : CharactersWithLocalConditions.Fld) [NumberField k] [NumberField.IsTotallyComplex k] : CyclicBaseChange.C.CriticalStripHolomorphy k :=
   totallyComplex_exponent_statement_of_bounds hI auxiliaryRamanujanStatement_holds sb locAll (padG hI) (holomorphy_in_exponents hI) har tCG linkAll (globR hI g2) k
 end CyclicBaseChange.I
-end

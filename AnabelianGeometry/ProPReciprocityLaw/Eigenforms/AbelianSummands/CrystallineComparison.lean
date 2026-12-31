@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Comparison.Fontaine.Links
 import AnabelianGeometry.ProPReciprocityLaw.Eigenforms.AbelianSummands.HodgeTate
 import AnabelianGeometry.ProPReciprocityLaw.Eigenforms.AbelianSummands.StableLines
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Eigenforms.Summands

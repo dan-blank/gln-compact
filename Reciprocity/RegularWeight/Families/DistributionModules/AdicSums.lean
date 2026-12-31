@@ -1,5 +1,4 @@
 import Reciprocity.RegularWeight.RigidGeometry.TateSeries.AdicSum
-section
 
 namespace PhiModuleTheory.D.AdicLimitSum
 open ChangeOfWeight.TateRestrictedSeries
@@ -85,8 +84,6 @@ theorem span_map {B' : Type*} [CommRing B'] (f : B →+* B') {x b : B} (n : ℕ)
   exact map_dvd f h
 
 end PhiModuleTheory.D.AdicLimitSum
-end
-section
 
 namespace PhiModuleTheory.D.AdicSumInterchange
 open ChangeOfWeight.TateRestrictedSeries
@@ -195,4 +192,3 @@ theorem adicSum_comm₂ {F : X → Y → B} (hF : IsNull I (fun q : X × Y => F 
   rw [nsum_eq_of_isNull_of_isLimSum (isNull_row_sums hF) (isLimSum_row_adicSum hF hD), nsum_eq_of_isNull_of_isLimSum (isNull_col_sums hF) (isLimSum_col_adicSum hF hD)]
 
 end PhiModuleTheory.D.AdicSumInterchange
-end

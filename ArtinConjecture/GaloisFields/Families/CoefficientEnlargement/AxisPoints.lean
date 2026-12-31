@@ -4,7 +4,6 @@ import ArtinConjecture.GaloisFields.Families.AuxiliaryFamilies.QuotientIsomorphi
 import ArtinConjecture.GaloisFields.Families.IwasawaAlgebra.ArithmeticCharacterExt
 import ArtinConjecture.SolubleLayers.Algebra.IwasawaAlgebra.Basic
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 open ArtinSoluble ArtinSoluble.R IsLocalRing Polynomial
 open scoped Classical
 noncomputable section

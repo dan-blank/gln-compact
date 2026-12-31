@@ -4,7 +4,6 @@ import Results.Clauses.GaloisRepresentations.Artin.RootsOfUnity
 import Functoriality.Statements.AutomorphicForms.LocalGlobal.GaloisRepresentations
 import Functoriality.Statements.LFunctions.ArtinLFunctions.GaloisFamilyUnique
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Matrix Complex

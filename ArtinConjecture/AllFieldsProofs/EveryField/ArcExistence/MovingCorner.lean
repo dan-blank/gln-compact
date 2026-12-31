@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.Automorphy.CriticalPoints.GeneralPoints.CornerEntry
 
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.ArcExistence.Corner
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.LocalAtP ArtinAllFields.EF.LocalAtP.CriticalPoints₂.Pn ArtinSoluble ArtinSoluble.CA Gal RankInduction₂ IsLocalRing Function Filter

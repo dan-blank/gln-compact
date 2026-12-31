@@ -5,7 +5,6 @@ import Functoriality.SmallRank.Analysis.ExponentialPolynomials.MellinStrips
 section
 open NumberField Matrix MeasureTheory Filter Topology
 open scoped Classical ComplexConjugate ContDiff
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.E.S
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk WBC SC
@@ -37,7 +36,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology
 open scoped Classical ComplexConjugate ContDiff
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.E.S
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk WBC SC

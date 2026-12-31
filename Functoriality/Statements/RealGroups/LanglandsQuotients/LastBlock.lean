@@ -1,9 +1,6 @@
 import Functoriality.Statements.RealGroups.LanglandsQuotients.TranslationStep
 section
 open Matrix MeasureTheory Complex
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule.IsRegularModulo
 open SymplecticTransfer (rt)
@@ -132,9 +129,6 @@ end
 end
 section
 open Matrix MeasureTheory Complex
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule.IsRegularModulo
 open SymplecticTransfer (rt)

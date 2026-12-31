@@ -10,7 +10,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Polynomials.Mu
 section
 open CategoryTheory Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian Polynomial
 open GoodReductionJacobian.RelativeGroupLaw
-set_option linter.style.haveILetI false
 noncomputable section
 namespace AbelianSurfaceModularity.IsogenyDegreePolynomial
 

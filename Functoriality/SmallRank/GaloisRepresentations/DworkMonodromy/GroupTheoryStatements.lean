@@ -474,7 +474,6 @@ end
 end DworkFamily.Q.GeometricDetClass
 end
 end
-section
 
 noncomputable section
 namespace DworkFamily.M.KummerLagrangeResolvent
@@ -584,8 +583,6 @@ theorem exists_stab [IsAlgClosed k] {t : Ω} (ht : Transcendental k t) [Algebra.
 end
 end DworkFamily.M.KummerLagrangeResolvent
 end
-end
-section
 
 noncomputable section
 namespace DworkFamily.M.KummerLagrangeResolvent
@@ -751,7 +748,6 @@ theorem fix_of_factor (w : Ω) (Z : Finset k) (M : ℕ) (hM : 0 < M) (y : k → 
 
 end
 end DworkFamily.M.KummerLagrangeResolvent
-end
 end
 section
 

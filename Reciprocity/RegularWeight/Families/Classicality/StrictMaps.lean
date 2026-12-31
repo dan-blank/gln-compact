@@ -6,7 +6,6 @@ import Reciprocity.RegularWeight.Families.DistributionModules.Filtration
 import Reciprocity.RegularWeight.Families.Distributions.WeightedDivisibility
 import Reciprocity.RegularWeight.Families.Distributions.TorsionCokernel
 import Reciprocity.RegularWeight.Families.Classicality.ShortExactSequences
-section
 
 noncomputable section
 namespace PhiModuleTheory.O.ArtinReesStrictness
@@ -92,8 +91,6 @@ theorem strict_low (hK : Ker A Δ ϖ 𝔪 B J deg K) (hK' : Ker A Δ ϖ 𝔪 B J
 
 end PhiModuleTheory.O.ArtinReesStrictness
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O
@@ -120,12 +117,9 @@ theorem degreePreservingMapStrict₂ : DegreePreservingMapStrict := by
 
 end PhiModuleTheory.O
 end
-end
-section
 
 namespace PhiModuleTheory.O
 
 theorem resolution_splicing_holds : ResolutionSplicing := poRes genIso genChain PhiModuleTheory.D.subQ
 
 end PhiModuleTheory.O
-end

@@ -1,7 +1,6 @@
 import AnabelianGeometry.CoveringTowers.Exact.Classes.Fourier
 import AnabelianGeometry.CoveringTowers.Exact.Classes.Member
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower.Exact.Classes
 

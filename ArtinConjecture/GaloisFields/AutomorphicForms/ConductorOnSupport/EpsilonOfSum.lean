@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.AutomorphicForms.ConductorOnSupport.Reductio
 import ArtinConjecture.GaloisFields.LFunctions.LocalFactors.UnramifiedProduct
 import ArtinConjecture.GaloisFields.LFunctions.FunctionalFamilies.SumsTensorsInductions
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField
 open scoped Classical
 noncomputable section

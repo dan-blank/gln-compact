@@ -2,7 +2,6 @@ import ArtinConjecture.SolubleLayers.LinearMethod.Crystalline.Jets.Tower
 import ArtinConjecture.SolubleLayers.Complements.Main.LayerFamilies.CoherentLayers
 set_option maxHeartbeats 2000000
 set_option synthInstance.maxHeartbeats 200000
-set_option synthInstance.maxHeartbeats 200000
 noncomputable section
 namespace ArtinSoluble.L.Crys.CrystallineJets
 open Main LayerFamilies Polynomial

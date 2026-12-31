@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.Adeles.UnitaryGroups.SiegelSets
 import Reciprocity.RegularWeight.RealGroups.UnitaryDomain.BorelElements
 section
-set_option linter.unusedSectionVars false
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
 noncomputable section
@@ -101,10 +100,8 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryCusps
 variable [IwahoriModel.Rank]
@@ -283,9 +280,7 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField Matrix Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryCusps
 variable [IwahoriModel.Rank]
@@ -338,9 +333,7 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryCusps
 variable [IwahoriModel.Rank]
@@ -429,9 +422,7 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryCusps
 variable [IwahoriModel.Rank]
@@ -533,7 +524,6 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
 noncomputable section
@@ -638,7 +628,6 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField
 namespace UnitaryCusps
 variable [IwahoriModel.Rank]

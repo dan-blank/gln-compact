@@ -2,7 +2,6 @@ import AnabelianGeometry.TeichmullerForms.Siegel.Galois.Products
 import AbelianVarieties.UniformBounds.LatticeBounds.NumericalBounds
 import AbelianVarieties.UniformBounds.GaloisAction.ComplexConjugation
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Siegel.Galois

@@ -25,7 +25,6 @@ import Motives.AbelianVarieties.ClassicalResults.AbelianVarieties.ComplexMultipl
 import Motives.AbelianVarieties.ClassicalResults.AbelianVarieties.ComplexMultiplication.UnramifiedKernel
 import Motives.AbelianVarieties.ClassicalResults.AbelianVarieties.ComplexMultiplication.ReductionInjective
 
-set_option autoImplicit false
 
 namespace AbelianMotives.ClassicalResults₂.ComplexMultiplication
 

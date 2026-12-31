@@ -7,7 +7,6 @@ open UnitaryCusps.UnitarySymmetricSpace₂ (congruenceByInverse congruenceByInve
 open UnitaryCusps.UnitarySymmetricSpace₂.MajorantHeightValues (hermitianQuadraticValue₂ qv_congruenceByInverse qv_real_smul congruenceByInverse_smul congruenceByInverse_one_of_unitary congruenceByInverse_one_eq_diagonal posDef_diag qv_diagonal_single UTc det_eq_one_of_unitriangular inv_mulVec_single_zero_of_unitriangular det_congruenceByInverse_of_unitriangular)
 open LocalHarmonicAnalysis.FlathNumberField
 open ArtinGalois.RCt (HtAll CoreG nrmA_pos facG_pos facG_pow)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinGaloisProofs.t6_core
 variable {E : Type} [Field E] [NumberField E] [IsTotallyComplex E]

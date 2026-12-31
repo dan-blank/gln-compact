@@ -964,12 +964,10 @@ end IndexTwoCharacterInduction
 end AbelianSurfaceModularity
 end
 end
-section
 namespace AbelianSurfaceModularity
 theorem SystemCharacterData.ind (h1 : T.M1) (hS : T.ModularSumInduction) : SystemCharacterData.InducedRepresentationModular := IndexTwoCharacterInduction.induction_of_modularSumInduction h1 hS
 theorem SystemCharacterData.coefficientIntegralityPurity_holds₂ : SystemCharacterData.CoefficientIntegralityPurity := IndexTwoCharacterInduction.coefficientIntegralityPurity_holds
 end AbelianSurfaceModularity
-end
 section
 open CharactersWithLocalConditions AutomorphyLiftingStatement Polynomial NumberField
 open EllipticTateModule (IsOpenKernelHom ez um IsComplexConjugation₄ SplC normOfPlaceUnder IsQuadraticExtensionFld Full)

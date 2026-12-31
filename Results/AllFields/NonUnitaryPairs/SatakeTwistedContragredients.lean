@@ -2,7 +2,6 @@ import Results.AllFields.NonUnitaryPairs.Statement
 import Results.Clauses.NumberFields.ReciprocityModels.CuspForms
 import Results.Clauses.LFunctions.Poles.NormCharacters
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Complex

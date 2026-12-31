@@ -12,7 +12,6 @@ open NormFunctor (IwahoriPowerSubgroupPi piQ diamondElementPi)
 open Classicality Classicality.SectionRestrictionMapDefs Classicality.T
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 def RcLev : Prop := ForallSiegelData fun {_} L _ _ l q _ U Λ Λ₂ S Jl Jt 𝒬t 𝒬₂ twistedPlaceIndex ix₂ O E _ _ _ _ Lc pv κ 𝒢 =>
@@ -44,7 +43,6 @@ open IwahoriModel.VH (siegel)
 open Classicality Classicality.T
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 namespace ProductSplitReverse
@@ -128,7 +126,6 @@ open NormFunctor (IwahoriPowerSubgroupPi piQ diamondElementPi)
 open Classicality Classicality.SectionRestrictionMapDefs Classicality.T
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 def RcU : Prop := ForallSiegelData fun {_} L _ _ l q _ U Λ Λ₂ S Jl Jt 𝒬t 𝒬₂ twistedPlaceIndex ix₂ O E _ _ _ _ Lc pv κ 𝒢 =>

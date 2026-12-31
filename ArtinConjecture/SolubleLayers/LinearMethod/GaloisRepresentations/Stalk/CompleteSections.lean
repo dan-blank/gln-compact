@@ -1,5 +1,4 @@
 import ArtinConjecture.SolubleLayers.LinearMethod.GaloisRepresentations.Stalk.FlatComplexes
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinSoluble.L.Rep.StalkComplexes
 open ArtinSoluble.R TensorProduct LinearMap Function T2 ArtinSoluble.R.Bundle Glue ArtinSoluble.Cech

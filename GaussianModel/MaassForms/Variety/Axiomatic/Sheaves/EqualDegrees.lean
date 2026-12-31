@@ -4,7 +4,6 @@ import GaussianModel.MaassForms.Variety.Axiomatic.Sheaves.Slopes
 namespace Maass.Varieties.Printed.Sheaves
 open GaussianFoundations GaussianFoundations.Galois Lin.Sub Filter Topology Counting
 noncomputable section
-set_option linter.unusedSectionVars false
 
 variable {I : Type} {Ω : I → Lin} [∀ n, Tensor (Ω n)] [∀ n, Complete (Ω n)] {ι : Type} [Fintype ι] {𝓕 : Varieties Ω ι}
   {W W' Y Y' Z Z' : ∀ n, (Ω n).Sub Unit} {u u' : I → ℝ} {y z s s' : ℝ} {ξ ξ' η η' α β γ δ : 𝓕.Cl} {S : I → Set Site} {i : ι}

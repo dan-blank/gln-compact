@@ -2,7 +2,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.StrongRank.RankAgre
 import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.StrongRank.Defect.RegularSubquotients
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace FormsAsCovers.Summit.Prime.Strong
 open CategoryTheory GaussianFoundations GaussianFoundations.Laurent QuaternionForms Grand RamanujanBound Filter Finset Tests.Filtration

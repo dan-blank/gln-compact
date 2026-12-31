@@ -3,7 +3,6 @@ import ArtinConjecture.GaloisFields.Adeles.Conjugation.Main
 import Functoriality.SmallRank.AutomorphicForms.CuspidalBasics.AdelicGroup
 set_option autoImplicit false
 set_option maxHeartbeats 800000
-set_option linter.unusedSectionVars false
 open NumberField IsDedekindDomain Filter Topology Set
 open scoped Classical
 noncomputable section

@@ -6,8 +6,6 @@ import Functoriality.SmallRank.Adeles.AlgebrasWithInvolution.FrameExistence
 import Functoriality.SmallRank.TraceFormula.UnitaryAscent.SphericalLine
 import Functoriality.SmallRank.TraceFormula.UnitaryDescent.GeneralisedEigenspaceDimension
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedSectionVars false
 open scoped NumberField TensorProduct Matrix Topology Classical
 open NumberField Filter
 open AdelicSymplecticBasics (Pl Fv)

@@ -62,7 +62,6 @@ theorem prod_map_optionElim (ν : Measure α) [IsProbabilityMeasure ν] :
 
 end Pi
 
-section Box
 noncomputable def box (z : ℝ) : Finset ℤ := Finset.Icc (-⌊Real.exp z⌋) ⌊Real.exp z⌋
 
 theorem zero_mem_box (z : ℝ) : 0 ∈ box z := by
@@ -89,6 +88,5 @@ theorem boxLaw_outside (z : ℝ) : boxLaw z {x | Real.exp z < |(x : ℝ)|} = 0 :
   rw [boxLaw_eq, uniformOn_eq_zero_iff (Finset.finite_toSet _)]
   ext x
   simp [mem_box]
-end Box
 
 end AbcFoundations.Heights.ProductLaws

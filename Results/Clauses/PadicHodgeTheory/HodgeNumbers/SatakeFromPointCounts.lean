@@ -4,7 +4,6 @@ import Reciprocity.AllWeights.GaloisRepresentations.AutomorphicToGalois.Infinite
 import Reciprocity.LocalLanglands.WeilGroups.SatakeParameters
 import Functoriality.SmallRank.AutomorphicForms.TowerBaseChange.NonunitaryBaseChange
 
-set_option autoImplicit false
 
 noncomputable section
 

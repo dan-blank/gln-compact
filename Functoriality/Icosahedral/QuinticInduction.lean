@@ -7,7 +7,6 @@ import Functoriality.SmallRank.Assembly.SolubleTransfers.StatementComparison
 import Functoriality.SmallRank.Statements.SolubleTransfers.NonNormalExtensions
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
 noncomputable section
 namespace IcosahedralArtin.A
 open AutomorphicRepresentationsGL hiding WBC

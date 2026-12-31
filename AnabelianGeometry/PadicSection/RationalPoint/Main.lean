@@ -7,7 +7,6 @@ import AnabelianGeometry.PadicSection.RationalPoint.NoNode
 import AnabelianGeometry.PadicSection.RationalPoint.TameLimit
 import AnabelianGeometry.PadicSection.RationalPoint.Tower
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.PadicSection
 open Point

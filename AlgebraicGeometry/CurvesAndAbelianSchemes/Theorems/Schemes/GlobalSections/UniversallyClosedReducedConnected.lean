@@ -1,6 +1,5 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_bijective_appTop_of_universallyClosed_of_geometricallyReduced_of_geometricallyConnected
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
@@ -69,7 +68,6 @@ theorem isField_of_isReduced_of_isIntegral_of_idem [Nontrivial A] [IsReduced A]
 
 end Algebra
 
-section Idem
 
 theorem idem_trivial_of_connectedSpace {Y : Scheme.{u}} [IsReduced Y] [ConnectedSpace Y]
     (e : Γ(Y, ⊤)) (he : IsIdempotentElem e) : e = 0 ∨ e = 1 := by
@@ -124,7 +122,6 @@ theorem idem_trivial_of_connectedSpace {Y : Scheme.{u}} [IsReduced Y] [Connected
     have := (basicOpen_eq_bot_iff (1 - e)).mp hbot
     exact (sub_eq_zero.mp this).symm
 
-end Idem
 
 theorem nontrivial_sections_top (Y : Scheme.{u}) [Nonempty Y] : Nontrivial Γ(Y, ⊤) := by
   obtain ⟨y⟩ := ‹Nonempty Y›
@@ -255,7 +252,6 @@ theorem solution
   SolFieldCaseH0.main f
 end S_AlgebraicGeometry_bijective_appTop_of_universallyClosed_of_geometricallyReduced_of_geometricallyConnected
 end FermatProofs
-end
 section
 
 open AlgebraicGeometry CategoryTheory

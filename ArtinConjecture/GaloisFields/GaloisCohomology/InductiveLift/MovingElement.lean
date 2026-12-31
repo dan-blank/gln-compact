@@ -5,7 +5,6 @@ open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing A
 noncomputable section
 namespace ArtinGaloisProofs.LiftingIterationStep
 
-section fld
 
 theorem gal_anti {K L : Fld} (h : K ≤ L) : Gal L ≤ Gal K := IntermediateField.fixingSubgroup_antitone h
 
@@ -78,5 +77,4 @@ theorem exists_move {δ : Qb} {F : Fld} (hδ : δ ∉ F) : ∃ c ∈ Gal F, c δ
   rw [← InfiniteGalois.fixedField_fixingSubgroup F]
   exact fun c => h c c.2
 
-end fld
 end ArtinGaloisProofs.LiftingIterationStep

@@ -6,7 +6,6 @@ import Results.Clauses.EtaleCohomology.SmoothProper.DisjointUnion
 import Results.Clauses.Schemes.ProjectiveSpace.ComponentsAndSheets
 import Results.Clauses.Motives.TraceMap.Naturality
 
-set_option autoImplicit false
 
 noncomputable section
 

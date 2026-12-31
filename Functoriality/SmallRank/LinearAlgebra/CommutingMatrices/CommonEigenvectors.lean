@@ -5,7 +5,6 @@ import Functoriality.SmallRank.AutomorphicForms.UnitaryU22.MiddleDegreeStatement
 section
 open scoped TensorProduct
 open Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocallySymmetricDeRham.CommonEigenvectorReduction
 
@@ -73,7 +72,6 @@ end
 section
 open scoped TensorProduct
 open Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocallySymmetricDeRham.CommonEigenvectorReduction
 
@@ -159,7 +157,6 @@ end
 end
 section
 open MvPolynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocallySymmetricDeRham.CommonEigenvectorReduction
 
@@ -314,7 +311,6 @@ open scoped Classical
 open UnitaryLift (cP)
 open TameTaylorWilesSystems (Pl Fv)
 open ArithmeticGroupCohomology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocallySymmetricDeRham
 def Tors (O : Type) [CommRing O] {H : Type} [AddCommGroup H] [Module O H] (x : H) : Prop := ∃ o : O, o ≠ 0 ∧ o • x = 0
@@ -375,7 +371,6 @@ open scoped Classical
 open UnitaryLift (cP)
 open TameTaylorWilesSystems (Pl Fv)
 open ArithmeticGroupCohomology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocallySymmetricDeRham
 def IsLargeUnramifiedPrime (C l : ℕ) (F : Fld) : Prop := C < l ∧ UnramIn l F
@@ -414,12 +409,9 @@ def MiddleDegreeUnitary3 : Prop := ∃ C₀ : ℕ, ∀ (l : ℕ) [Fact l.Prime] 
 end LocallySymmetricDeRham
 end
 end
-section
 theorem LocallySymmetricDeRham.coeffRingLocalFreeReduced_holds : LocallySymmetricDeRham.CoeffRingLocalFreeReduced := fun _ _ E q N m _ hm =>
   ⟨⟨LocallySymmetricDeRham.CoefficientRingLocal.isLocalRing_coefficientRing (E := E) q N m hm, (LocallySymmetricDeRham.CoefficientRingLocal.finite_free_coefficientRing (E := E) q N m).1, (LocallySymmetricDeRham.CoefficientRingLocal.finite_free_coefficientRing (E := E) q N m).2⟩,
     LocallySymmetricDeRham.CoefficientRingLocal.isReduced_coefficientRing (E := E) q N m⟩
-end
-section
 noncomputable section
 namespace LocallySymmetricDeRham
 
@@ -434,11 +426,9 @@ theorem redC_holds : ReducedOfSemisimple := by
   exact CommonEigenvectorReduction.redCore O A I H V Φ hΦ Y c h1 h2 a ha n h3 h4 h5 y
 end LocallySymmetricDeRham
 end
-end
 section
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing ArithmeticGroupCohomology
 open LocallySymmetricDeRham.PointsSeparateAlgebra LocallySymmetricDeRham.LocalIdempotentCore
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace AnnihilatorQuotientFiniteness

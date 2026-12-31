@@ -2,7 +2,6 @@ import Motives.AbelianVarieties.ClassicalResults.Heights.CanonicalLifts.Defs
 import Mathlib.NumberTheory.NumberField.Discriminant.Different
 import Mathlib.RingTheory.LocalRing.Module
 
-set_option autoImplicit false
 
 noncomputable section
 namespace AbelianMotives.ClassicalResults₂.CanonicalLiftHeight

@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFields.EveryField.Analysis.IwahoriHecke.CosetEvaluation
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.EF.An
 open ArtinSoluble ArtinSoluble.L Topology
 variable {p N q h j : ℕ} [Fact p.Prime] {K : PField p} [FiniteDimensional ℚ_[p] K] {x : GL (Fin N) K} {ϖ z : Kˣ}

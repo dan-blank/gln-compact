@@ -8,7 +8,6 @@ import Mathlib.RingTheory.Localization.FractionRing
 import Mathlib.RingTheory.Adjoin.Basic
 import Mathlib.FieldTheory.Separable
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 namespace ArtinAllFieldsProofs.CharacterZeros.ConstAux

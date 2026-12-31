@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.PotentialDiagonalizability.ConjugateFamilies.Circle
 import Functoriality.SmallRank.PadicHodgeTheory.AdmissibleRepresentations.Statements
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.DiagonalConjugationBounds
 open Polynomial

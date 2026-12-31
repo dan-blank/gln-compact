@@ -4,8 +4,6 @@ import Functoriality.SmallRank.AutomorphicForms.BaseChangeGL1.StrongMultiplicity
 section
 open NumberField Filter Topology Set
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.A.HeckeCharacterExtension
 open AutomorphicRepresentationsGL RankinSelbergTheory CMBaseChange RankinSelbergTheory.AsC
@@ -141,8 +139,6 @@ end
 section
 open NumberField Filter Topology Set
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.A.HeckeCharacterExtension
 open AutomorphicRepresentationsGL RankinSelbergTheory CMBaseChange RankinSelbergTheory.AsC

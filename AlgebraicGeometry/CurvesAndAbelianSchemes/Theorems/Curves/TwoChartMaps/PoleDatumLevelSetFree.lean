@@ -1,10 +1,8 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Flatness.ResidueFibrewiseCriterion
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.TwoChartMaps.PoleDatumTranscendental
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.TwoAffineOpenCover.SectionsFlat
-section
 namespace FermatProofs.S_AlgebraicGeometry_SmoothProperCurve_flat_aeval_of_twoChartPoleDatum
 
-set_option autoImplicit false
 
 universe u
 
@@ -130,11 +128,8 @@ end PoleDatumAevalFlat
 
 end S_AlgebraicGeometry_SmoothProperCurve_flat_aeval_of_twoChartPoleDatum
 end FermatProofs
-end
-section
 namespace FermatProofs.S_Algebra_finrank_quotient_span_sub_eq_of_isLocalization_away_of_mul_eq_one
 
-set_option autoImplicit false
 
 universe u
 
@@ -423,11 +418,8 @@ p2m_reactivate "FermatProofs.S_Algebra_finrank_quotient_span_sub_eq_of_isLocaliz
 
 end S_Algebra_finrank_quotient_span_sub_eq_of_isLocalization_away_of_mul_eq_one
 end FermatProofs
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_SmoothProperCurve_nontrivial_tensor_sections_of_twoChartPoleDatum
 
-set_option autoImplicit false
 
 universe u
 
@@ -599,11 +591,8 @@ end PoleDatumNontrivialSections
 
 end S_AlgebraicGeometry_SmoothProperCurve_nontrivial_tensor_sections_of_twoChartPoleDatum
 end FermatProofs
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_SmoothProperCurve_finrank_levelSet_field_of_twoChartPoleDatum
 
-set_option autoImplicit false
 
 universe u
 
@@ -816,11 +805,8 @@ end PoleDatumLevelSetRank
 
 end S_AlgebraicGeometry_SmoothProperCurve_finrank_levelSet_field_of_twoChartPoleDatum
 end FermatProofs
-end
-section
 namespace FermatProofs.S_Algebra_levelSet_finite_free_finrank_of_flat_polynomial
 
-set_option autoImplicit false
 
 universe u
 
@@ -894,11 +880,8 @@ p2m_reactivate "FermatProofs.S_Algebra_levelSet_finite_free_finrank_of_flat_poly
 
 end S_Algebra_levelSet_finite_free_finrank_of_flat_polynomial
 end FermatProofs
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_SmoothProperCurve_levelSet_free_of_twoChartPoleDatum
 
-set_option autoImplicit false
 
 universe u
 
@@ -940,4 +923,3 @@ theorem solution
   exact Algebra.levelSet_finite_free_finrank_of_flat_polynomial R Γ(C, U) f m hfin hflat hrk
 end S_AlgebraicGeometry_SmoothProperCurve_levelSet_free_of_twoChartPoleDatum
 end FermatProofs
-end

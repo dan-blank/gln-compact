@@ -2,7 +2,6 @@ import Mathlib
 import ZilberPink.Siegel.SizeStatements
 import ZilberPink.Siegel.WeaklySpecial.ComparableInverse
 
-set_option autoImplicit false
 
 namespace SiegelZilberPink
 

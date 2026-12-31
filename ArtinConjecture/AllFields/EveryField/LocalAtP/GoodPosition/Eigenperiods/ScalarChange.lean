@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EveryField.LocalAtP.GoodPosition.Defs
 import ArtinConjecture.SolubleLayers.LinearMethod.Blocks.Galois
 open scoped Matrix TensorProduct
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.EF.LocalAtP.CriticalPoints₂
 open ArtinSoluble ArtinSoluble.L ArtinSoluble.L.Blk ArtinSoluble.L.Blk.Sen
 open scoped ArtinSoluble.L.Blk.GalAux

@@ -939,11 +939,9 @@ end EulerLogMeans
 end CyclicBaseChange.RamanujanGL6
 end
 end
-section
 namespace CyclicBaseChange.RamanujanGL6
 theorem meanC : MeanC := fun _ _ hP _ _ _ _ _ =>
   ⟨EulerLogMeans.mean_congr hP, EulerLogMeans.mean_add, EulerLogMeans.mean_smul, EulerLogMeans.mean_le hP,
     EulerLogMeans.mean_shift hP, EulerLogMeans.mean_mul hP, EulerLogMeans.mean_zero hP, EulerLogMeans.q_top hP⟩
 theorem jM : LandauLemmaDifference := EulerLogMeans.jm
 end CyclicBaseChange.RamanujanGL6
-end

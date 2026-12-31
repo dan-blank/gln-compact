@@ -1,7 +1,6 @@
 import GaussianModel.FormsAsCovers.MainTheorem.Robustness.ExactRegularisation.AlmostIsomorphisms
 
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace FormsAsCovers.Summit.Robustness.Exact
 open QuaternionForms Submodule
 open LinearMap (piMap proj)

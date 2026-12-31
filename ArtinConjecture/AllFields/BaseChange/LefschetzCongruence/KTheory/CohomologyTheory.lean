@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.BaseChange.LefschetzCongruence.KTheory.BottPeriodicity
 import ArtinConjecture.AllFields.BaseChange.LefschetzCongruence.KTheory.PeriodicTheory
 import ArtinConjecture.AllFields.BaseChange.LefschetzCongruence.KTheory.LerayHirsch
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.ComplexKTheory
 open Function Set CategoryTheory Topology KTheoryExactness
 

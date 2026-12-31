@@ -6,8 +6,6 @@ open MeasureTheory Filter Matrix Polynomial NumberField
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA RP CP rationalToAdelicGL₄ scA aI finitePlaceEmbeddingGL Cusp IsIsomorphicRep Fixes HeckeM)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.M
 open SimpleTraceFormula SimpleTraceFormula.SpectralComparison
@@ -111,8 +109,6 @@ end
 section
 open scoped NumberField Topology Classical
 open NumberField NumberField.InfinitePlace Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.M
 open SimpleTraceFormula SimpleTraceFormula.SpectralComparison AutomorphicRepresentationsGL
@@ -177,8 +173,6 @@ end
 section
 open scoped NumberField Topology Classical
 open NumberField NumberField.InfinitePlace Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.M.QuadraticCompatibleDecompositions
 open SimpleTraceFormula SimpleTraceFormula.SpectralComparison AutomorphicRepresentationsGL
@@ -305,8 +299,6 @@ section
 open scoped NumberField Topology Classical ENNReal ComplexConjugate
 open MeasureTheory Filter Matrix Polynomial NumberField
 open AutomorphicRepresentationsGL (GA RP CP coE reE cpE tau)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.M.QuadraticAdelicEmbedding
 open SimpleTraceFormula SimpleTraceFormula.SpectralComparison
@@ -438,8 +430,6 @@ section
 open scoped NumberField Topology ENNReal Classical ComplexConjugate
 open MeasureTheory Matrix NumberField
 open AutomorphicRepresentationsGL (RP CP)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.M.MatrixAlgebraDescent
 open SimpleTraceFormula SimpleTraceFormula.SpectralComparison

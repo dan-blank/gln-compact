@@ -2,7 +2,6 @@ import Functoriality.SmallRank.RealGroups.ArchimedeanWhittaker.Defs
 import Functoriality.SmallRank.LFunctions.RankinSelbergUnfolding.EqualRankDuality
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ENNReal
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.GenericDualIntegral
 open AutomorphicRepresentationsGL ArchimedeanWhittakerTheory

@@ -267,7 +267,6 @@ end DualBlockOrthogonality
 end FramedDeformation
 end
 end
-section
 
 namespace FramedDeformation
 namespace GenericAtPFamily
@@ -279,8 +278,6 @@ theorem famS_holds : OrbitBlockFamilies :=
 end GenericAtPFamily
 end FramedDeformation
 
-end
-section
 
 noncomputable section
 namespace FramedDeformation
@@ -298,7 +295,6 @@ theorem atPGen_holds : FramedDeformation.T.AtPGen :=
   GenericAtPOfFamily.atPGen_of_fam GenericAtPFamily.famS_holds
 end FramedDeformation
 
-end
 end
 section
 
@@ -550,7 +546,6 @@ theorem FramedDeformation.AcSt.lRes_holds : FramedDeformation.AcSt.LRes := by
 
 end
 end
-section
 
 namespace FramedDeformation.InversionCountBound
 
@@ -604,7 +599,6 @@ theorem invBd : FramedDeformation.AcSt.InvBd := by
   refine ⟨by omega, fun h => h2 (by omega)⟩
 
 end FramedDeformation.InversionCountBound
-end
 section
 
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
@@ -654,11 +648,9 @@ theorem termBd : FramedDeformation.AcSt.TermBd := by
 
 end FramedDeformation.TermBoundEmbedding
 end
-section
 
 theorem FramedDeformation.AcSt.termBd_holds : FramedDeformation.AcSt.TermBd := FramedDeformation.TermBoundEmbedding.termBd
 
-end
 section
 
 open scoped Matrix Classical Pointwise
@@ -975,7 +967,6 @@ theorem trPol : FramedDeformation.AcSt.TrPol := by
 end FramedDeformation.AcTrG
 end
 end
-section
 
 theorem FramedDeformation.AcSt.trIn_holds : FramedDeformation.AcSt.TrIn := FramedDeformation.AcTrC.trIn
 
@@ -983,11 +974,8 @@ theorem FramedDeformation.AcSt.trOut_holds : FramedDeformation.AcSt.TrOut := Fra
 
 theorem FramedDeformation.AcSt.trPol_holds : FramedDeformation.AcSt.TrPol := FramedDeformation.AcTrG.trPol
 
-end
-section
 
 theorem FramedDeformation.crystallineLinks_of_crystallineFamilies (h1 : FramedDeformation.T.AtPGen) (h2 : FramedDeformation.T.BoxLaw) (h3 : FramedDeformation.T.CrystallineFamilies) : FramedDeformation.T.CrystallineLinks :=
   FramedDeformation.AcAs.crystallineLinks_of_termBd_of_degSum h1 h2 h3 FramedDeformation.AcSt.lRes_holds FramedDeformation.AcSt.termBd_holds FramedDeformation.AcSt.degSum_holds
     FramedDeformation.AcSt.trIn_holds FramedDeformation.AcSt.trOut_holds FramedDeformation.AcSt.trPol_holds
 
-end

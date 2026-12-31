@@ -5,7 +5,6 @@ import Results.AllFields.RestrictedTensorProducts.LocalGroups
 import Results.Clauses.AutomorphicForms.Eigenforms.TemperedBounds
 import Results.Clauses.AutomorphicForms.Eigenforms.Main
 
-set_option autoImplicit false
 
 open NumberField Matrix Complex NumberField.InfinitePlace.Completion
 open scoped Classical

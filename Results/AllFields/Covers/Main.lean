@@ -7,7 +7,6 @@ import Results.AllFields.Covers.Families
 import Results.AllFields.Covers.CuspForms
 import Results.AllFields.Covers.BorelJacquetMain
 
-set_option autoImplicit false
 
 namespace MainClauses.ArithmeticGeometry.AllSums
 

@@ -4,7 +4,6 @@ import Functoriality.SmallRank.Topology.AlexanderSpanier.StarShapedExhaustion
 section
 open CategoryTheory
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality
 section alt
@@ -165,7 +164,6 @@ end
 section
 open CategoryTheory
 open scoped Classical LinearAlgebra.Projectivization
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality
 section cmp
@@ -294,7 +292,6 @@ section
 open Topology Filter CategoryTheory
 open ArithmeticGroupCohomology.Top (AlexanderSpanierCochain₂ IsFibrewiseOpen Cpc sat IsInvariantOpen Nice IsSec Small IsBox StarHull)
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.Top
 abbrev Fam (Λ S D N : Type) [CommRing Λ] [AddCommGroup N] [Module Λ N] : Type := ∀ q, Submodule Λ (AlexanderSpanierCochain₂ S D N q)
@@ -449,7 +446,6 @@ open Topology Filter CategoryTheory
 open ArithmeticGroupCohomology.Top (AlexanderSpanierCochain₂ IsFibrewiseOpen Cpc sat IsInvariantOpen Nice IsSec Small IsBox StarHull)
 open ArithmeticGroupCohomology (funRep)
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.Top
 def Alg : Prop := ∀ (S S' D D' Λ N : Type) [CommRing Λ] [AddCommGroup N] [Module Λ N],
@@ -548,7 +544,6 @@ end
 section
 open Topology Filter
 open ArithmeticGroupCohomology.Top (AlexanderSpanierCochain₂)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality
 namespace CompactSupportChains

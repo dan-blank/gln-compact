@@ -83,8 +83,6 @@ section
 
 open scoped NumberField Pointwise Classical
 open IsDedekindDomain CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 
 namespace TameTaylorWilesSystems
 namespace UnitaryFormTowers

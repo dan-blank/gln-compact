@@ -10,7 +10,6 @@ noncomputable section
 namespace AbcFoundations.Tiling.TileContexts
 variable {V : Type} [Fintype V] [DecidableEq V]
 
-set_option linter.unusedSectionVars false
 
 theorem weightedValue_le_of_projection_substitution (φ : IntegralFunctional V) {X Y : V → Type} [∀ v, Fintype (X v)] [∀ v, Fintype (Y v)] {S : (∀ v, X v) → ℚ}
     {T : (∀ v, Y v) → ℚ} (f : ∀ v, X v → Y v) (p : ∀ v, X v → Prop)

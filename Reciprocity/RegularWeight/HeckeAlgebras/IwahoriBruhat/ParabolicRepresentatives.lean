@@ -7,8 +7,6 @@ open IntegralDuality.UnitaryBlockComponents (blk Nup LowerBlockUnipotentMaximalI
 open IntegralDuality.LeviWeylRepresentatives (pmU PreservesTwoBlocks IsMinimalLeviCosetReps IsLeftTransversalIn DcS)
 open IntegralDuality.IwahoriDiagonalSplitting
 open scoped Classical
-set_option linter.unusedSimpArgs false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace IntegralDuality

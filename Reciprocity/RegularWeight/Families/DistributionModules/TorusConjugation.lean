@@ -6,7 +6,6 @@ import Mathlib.RingTheory.AdicCompletion.Basic
 import Reciprocity.RegularWeight.LinearAlgebra.Matrices.UnitriangularElimination
 import Reciprocity.RegularWeight.Families.DistributionModules.AdicSums
 import Reciprocity.RegularWeight.Families.DistributionModules.KernelDefs
-section
 
 noncomputable section
 namespace PhiModuleTheory.WeightedDegreeMembership
@@ -89,8 +88,6 @@ theorem termBoundL {ϖ : A} {w : ι → ℕ} {d : ℕ} {f : MvPowerSeries ι A} 
 
 end PhiModuleTheory.WeightedDegreeMembership
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.WeightBoundEstimates
@@ -151,8 +148,6 @@ theorem coefSum {I : Ideal A} {κ : Type} (s : Finset κ) (f : κ → MvPowerSer
 
 end PhiModuleTheory.WeightBoundEstimates
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.MatrixClassSchur
@@ -234,8 +229,6 @@ theorem schur {ϖ : A} {w : ι → ℕ} {s n : ℕ} (hs : 1 ≤ s)
 
 end PhiModuleTheory.MatrixClassSchur
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.FixedPointBounds
@@ -307,8 +300,6 @@ theorem invMain : ChangeOfWeight.T.WtInv := by
 
 end PhiModuleTheory.FixedPointBounds
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.WMain
@@ -341,8 +332,6 @@ theorem wtInvHolds : ChangeOfWeight.T.WtInv := PhiModuleTheory.FixedPointBounds.
 
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.WeightBoundDecomposition
@@ -436,8 +425,6 @@ theorem decomp [Fintype ι] {ϖ : A} {w : ι → ℕ} {s : ℕ} (hA : IsAdicComp
 
 end PhiModuleTheory.WeightBoundDecomposition
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.D.KernelModuleAction
@@ -514,5 +501,4 @@ theorem distributionActionHom_apply (hK : Ker A Δ ϖ 𝔪 B J deg K) (δ : Δ) 
     distributionActionHom hK δ μ j = pair ϖ (K δ j) μ := rfl
 
 end PhiModuleTheory.D.KernelModuleAction
-end
 end

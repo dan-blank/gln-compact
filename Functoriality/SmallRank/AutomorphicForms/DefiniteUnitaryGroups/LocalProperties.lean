@@ -102,7 +102,6 @@ open scoped NumberField TensorProduct Matrix Topology Classical Pointwise
 open IsDedekindDomain NumberField AutomorphyLiftingStatement CharactersWithLocalConditions
 open CellEstimates.HeckeCongruences (forms Place IsHecke cyc)
 
-set_option linter.unusedSectionVars false
 namespace DefiniteUnitaryGroup
 
 section hk

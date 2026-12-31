@@ -434,7 +434,6 @@ theorem Spread.gap {n L : ℕ} {lam : Fin n → ℕ} (h : Spread L lam) {p p' : 
   · exact fin _ _ (two i j s t hs ht fun e => hne (by rw [e]))
 end SymmetricPowerDeduction
 end
-section
 namespace SymmetricPowerDeduction.Ex
 open Loc
 noncomputable def realLoc : Loc :=
@@ -564,7 +563,6 @@ theorem laws : realLoc.Laws where
   unramifiedTensor₂ _ _ h := h.elim
   unr_dual _ h := h.elim
 end SymmetricPowerDeduction.Ex
-end
 section
 open Complex Filter
 namespace SymmetricPowerDeduction.GlobalParameters₂

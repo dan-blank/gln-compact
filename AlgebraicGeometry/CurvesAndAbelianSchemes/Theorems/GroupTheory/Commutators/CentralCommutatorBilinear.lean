@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_Subgroup_commutatorElement_eq_and_mul_and_pow_of_forall_commutatorElement_mem_of_le_center
 
-set_option autoImplicit false
 
 open scoped commutatorElement
 
@@ -47,10 +45,8 @@ theorem solution
       | succ n ih => rw [pow_succ, hR, ih, pow_succ]
 end S_Subgroup_commutatorElement_eq_and_mul_and_pow_of_forall_commutatorElement_mem_of_le_center
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open scoped commutatorElement
 

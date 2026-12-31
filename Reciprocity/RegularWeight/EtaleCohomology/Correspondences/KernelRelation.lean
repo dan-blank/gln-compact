@@ -93,7 +93,6 @@ open CategoryTheory Limits AlgebraicGeometry EtaleCohomologyTheory IsLocalRing
 noncomputable section
 namespace NearbyCycles
 open IntegralModel₂ MiddleDegreeVanishing MvPolynomial
-set_option linter.unusedSectionVars false
 namespace PullbackCountSupport
 variable {Λ : Type} [CommRing Λ] {O K : Type} [CommRing O] [Field K] [Algebra O K] [Trait O K] {ν : TraitValuation O} {n q B r : ℕ}
 
@@ -180,7 +179,6 @@ open CategoryTheory Limits AlgebraicGeometry EtaleCohomologyTheory IsLocalRing
 noncomputable section
 namespace NearbyCycles
 open IntegralModel₂ MiddleDegreeVanishing MvPolynomial
-set_option linter.unusedSectionVars false
 namespace SwapKernel
 variable {Λ : Type} [CommRing Λ] {O K : Type} [CommRing O] [Field K] [Algebra O K] [Trait O K] {ν : TraitValuation O} {n q B r : ℕ}
 variable {l : ℕ} [CharZero K] (h : NearbyCycleOperatorFacts Λ l) (h1 : StA1 Λ l) (hl : IsUnit (l : O)) (hL : LiftP O K)
@@ -233,7 +231,6 @@ open CategoryTheory Limits AlgebraicGeometry EtaleCohomologyTheory IsLocalRing
 noncomputable section
 namespace NearbyCycles
 open IntegralModel₂ MiddleDegreeVanishing MvPolynomial
-set_option linter.unusedSectionVars false
 namespace ParahoricKernelChain
 variable {Λ : Type} [CommRing Λ] {O K : Type} [CommRing O] [Field K] [Algebra O K] [Trait O K] {ν : TraitValuation O} {n q B r : ℕ}
 variable {l : ℕ} [CharZero K] (h : NearbyCycleOperatorFacts Λ l) (h1 : StA1 Λ l) (hl : IsUnit (l : O)) (hL : LiftP O K)
@@ -300,7 +297,6 @@ open CategoryTheory Limits AlgebraicGeometry EtaleCohomologyTheory IsLocalRing
 noncomputable section
 namespace NearbyCycles
 open IntegralModel₂ MiddleDegreeVanishing MvPolynomial
-set_option linter.unusedSectionVars false
 namespace KernelOperatorLinearity₂
 variable {Λ : Type} [CommRing Λ] {O K : Type} [CommRing O] [Field K] [Algebra O K] [Trait O K] {ν : TraitValuation O} {n q B r : ℕ}
 theorem lin_map {α β γ : Type} (ρ : β → α →₀ ℤ) (f : γ → β) (v : γ →₀ ℤ) :

@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.Statements.SymplecticTransfer.ThetaEisensteinHypotheses
 import Functoriality.SmallRank.Statements.SymplecticTransfer.SectionStatements
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WhittakerFunctionals
 open SymplecticTransfer AdelicSymplecticBasics

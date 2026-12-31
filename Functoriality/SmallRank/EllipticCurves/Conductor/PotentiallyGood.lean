@@ -6,7 +6,6 @@ import Functoriality.SmallRank.PadicGroups.LocalLanglands.Twists
 section
 open scoped Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory
-set_option linter.style.haveILetI false
 noncomputable section
 namespace TotallyRealModularity.RootsOfUnityModPrime
 
@@ -149,7 +148,6 @@ end
 section
 open scoped Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory WeierstrassCurve
-set_option linter.style.haveILetI false
 noncomputable section
 namespace TotallyRealModularity.InertiaTwelfthRoot
 open TotallyRealModularity.RootsOfUnityModPrime
@@ -306,7 +304,6 @@ end
 section
 open scoped Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory
-set_option linter.style.haveILetI false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace TotallyRealModularity.TameConductorBound
@@ -496,7 +493,6 @@ end
 section
 open scoped Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory
-set_option linter.style.haveILetI false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace TotallyRealModularity.TameEpsilonFactor
@@ -628,7 +624,6 @@ end
 section
 open scoped Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory
-set_option linter.style.haveILetI false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace TotallyRealModularity.PotentiallyGoodEpsilonExponent
@@ -677,7 +672,6 @@ end
 section
 open scoped Classical Matrix
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory
-set_option linter.style.haveILetI false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace TotallyRealModularity.WeilGroupDegreeSpan
@@ -780,7 +774,6 @@ end
 section
 open scoped Classical Matrix
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory
-set_option linter.style.haveILetI false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace TotallyRealModularity.FrobeniusConjugationClifford
@@ -972,7 +965,6 @@ end
 section
 open scoped Classical Matrix
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory
-set_option linter.style.haveILetI false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace TotallyRealModularity.UnramifiedQuadraticInduction
@@ -1109,7 +1101,6 @@ end
 section
 open scoped Classical Matrix
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory
-set_option linter.style.haveILetI false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace TotallyRealModularity.PotGoodIrreducibleCase

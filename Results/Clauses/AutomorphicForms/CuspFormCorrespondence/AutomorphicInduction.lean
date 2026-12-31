@@ -5,7 +5,6 @@ import Results.Clauses.PadicHodgeTheory.HodgeNumbers.SatakeFromPointCounts
 import Reciprocity.AllWeights.AutomorphicForms.Transfers.InducedEulerPolynomial
 import GaussianModel.RankTwo.CombinedTheorems
 
-set_option autoImplicit false
 
 open NumberField IsDedekindDomain Filter Polynomial
 open scoped Classical Pointwise

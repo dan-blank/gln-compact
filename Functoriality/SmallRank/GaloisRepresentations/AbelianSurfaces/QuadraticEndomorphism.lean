@@ -113,7 +113,6 @@ open EllipticTateModule (IsOpenKernelHom ez um IsComplexConjugation₄ SplC norm
 open scoped Classical Matrix Pointwise
 noncomputable section
 namespace AbelianSurfaceModularity.TraceFreeEndomorphismSquare
-set_option linter.unusedSectionVars false
 variable {l : ℕ} [Fact l.Prime] {k : Fld}
 
 theorem mem_bot (g : G) : g ∈ Gal (⊥ : Fld) := CharactersWithLocalConditions.mem_Gal.2 fun x hx => by
@@ -208,7 +207,6 @@ open EllipticTateModule (IsOpenKernelHom ez um IsComplexConjugation₄ SplC norm
 open scoped Classical Matrix Pointwise
 noncomputable section
 namespace AbelianSurfaceModularity.TraceFreeEndomorphismSquare
-set_option linter.unusedSectionVars false
 variable {l : ℕ} [Fact l.Prime] {k : Fld}
 
 lemma nat_zpow {N : ℕ} (h : 1 < N) {a : ℤ} (e : (N : Ql l) ^ a = 1) : a = 0 := by
@@ -375,7 +373,6 @@ open EllipticTateModule (IsOpenKernelHom ez um IsComplexConjugation₄ SplC norm
 open scoped Classical Matrix Pointwise
 noncomputable section
 namespace AbelianSurfaceModularity.TraceFreeEndomorphismSquare
-set_option linter.unusedSectionVars false
 variable {l : ℕ} [Fact l.Prime] {k : Fld}
 
 lemma no_z (hN : T.NoCharacterOverRealField) {S : Sys} {c : G} (hS : S.SystemConsequences) (hO : S.Ord l) (fd : FiniteDimensional ℚ k) (hc : IsComplexConjugation₄ c)
@@ -473,7 +470,6 @@ open EllipticTateModule (IsOpenKernelHom ez um IsComplexConjugation₄ SplC norm
 open scoped Classical Matrix Pointwise
 noncomputable section
 namespace AbelianSurfaceModularity.TraceFreeEndomorphismSquare
-set_option linter.unusedSectionVars false
 variable {l : ℕ} [Fact l.Prime] {k : Fld}
 
 lemma continuous_padicInt_toAlgClosure : Continuous (zq l) := by
@@ -562,7 +558,6 @@ open scoped Classical Matrix Pointwise
 noncomputable section
 namespace AbelianSurfaceModularity
 open TraceFreeEndomorphismSquare (core trc trace_endomorphismMatrixRingHom rat_int int_mat tr_int EndomorphismMatrixRingHom endomorphismMatrixRingHom_injective)
-set_option linter.unusedSectionVars false
 
 theorem traceFreePartSquare_of_pieces (hN : T.NoCharacterOverRealField) (hP : T.EndomorphismActionPieces) (hs : T.OrdinaryDistinguishedPrimes) : T.TraceFreePartSquare := by
   intro S c u hS ⟨cc, acu, hnil⟩

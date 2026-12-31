@@ -9,7 +9,6 @@ public import Mathlib.Analysis.MeanInequalities
 
 namespace SpectralPoints
 open Finset
-set_option linter.unusedSectionVars false
 
 variable {K V X Y ι : Type} [Field K] [Fintype V] [DecidableEq V] [Fintype X] [Fintype Y]
   [Fintype ι] [Inhabited V] {φ : BundledTensor K V → ℝ} {u v w : V}

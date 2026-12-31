@@ -1,6 +1,5 @@
 import AutomorphicForms.UnramifiedPlaces.BasedRings.Characters.FiniteDetermination
 import AutomorphicForms.UnramifiedPlaces.BasedRings.BasisCoefficients
-set_option autoImplicit false
 open Filter Topology MonoidAlgebra
 open scoped Classical
 noncomputable section

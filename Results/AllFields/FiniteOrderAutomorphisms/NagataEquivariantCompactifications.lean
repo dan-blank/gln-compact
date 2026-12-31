@@ -1,7 +1,6 @@
 import Results.AllFields.FiniteOrderAutomorphisms.Statement
 import AlgebraicGeometry.Flattening.NagataMain
 
-set_option autoImplicit false
 
 noncomputable section
 

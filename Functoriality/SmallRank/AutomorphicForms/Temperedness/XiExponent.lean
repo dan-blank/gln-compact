@@ -100,7 +100,6 @@ end
 section
 open MeasureTheory Matrix
 open scoped ENNReal Nat
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RamanujanSelberg.HarishChandraXiIntegrability.XiExponentBound
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr LocalHarmonicAnalysis.Lr.B SymplecticTransfer AutomorphicRepresentationsGL.BadulescuRenardClassification AutomorphicRepresentationsGL.Loc LocalHarmonicAnalysis.NumberFieldFlath
@@ -564,8 +563,6 @@ end
 section
 open MeasureTheory Matrix Set
 open scoped ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RamanujanSelberg.HarishChandraXiIntegrability.XiIntegrability
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr
@@ -675,8 +672,6 @@ end
 section
 open MeasureTheory Matrix Set
 open scoped ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RamanujanSelberg.HarishChandraXiIntegrability
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr XiIntegrability
@@ -759,9 +754,7 @@ theorem xiIntegrabilityOfKAK_holds (𝕜 : Type) [RCLike 𝕜] : XiIntegrability
 end RamanujanSelberg.HarishChandraXiIntegrability
 end
 end
-section
 namespace RamanujanSelberg
 theorem l2I : L2I := StandardModuleCoefficientBound.archimedeanAlmostSquareIntegrable_of_sub fun 𝕜 _ =>
   ⟨HarishChandraXiIntegrability.kakDecomposition_holds 𝕜, HarishChandraXiIntegrability.ser 𝕜, HarishChandraXiIntegrability.sph 𝕜, HarishChandraXiIntegrability.minorBoundOfSpherical_holds 𝕜, HarishChandraXiIntegrability.xiI 𝕜, HarishChandraXiIntegrability.cov 𝕜, HarishChandraXiIntegrability.lat 𝕜, HarishChandraXiIntegrability.volumeBoundOfCoveringAndLattice_holds 𝕜, HarishChandraXiIntegrability.xiIntegrabilityOfKAK_holds 𝕜⟩
 end RamanujanSelberg
-end

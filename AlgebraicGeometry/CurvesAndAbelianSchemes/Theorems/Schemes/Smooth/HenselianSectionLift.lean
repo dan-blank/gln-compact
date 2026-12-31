@@ -1,8 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.HenselianRings.SmoothSectionLift
-section
 namespace FermatProofs.S_AlgebraicGeometry_Smooth_exists_comp_eq_id_and_specMap_comp_eq_of_henselianLocalRing
 
-set_option autoImplicit false
 
 universe u
 
@@ -88,7 +86,6 @@ theorem solution
   HenselSmoothSection.exists_section f x₀ hx₀
 end S_AlgebraicGeometry_Smooth_exists_comp_eq_id_and_specMap_comp_eq_of_henselianLocalRing
 end FermatProofs
-end
 section
 
 universe u

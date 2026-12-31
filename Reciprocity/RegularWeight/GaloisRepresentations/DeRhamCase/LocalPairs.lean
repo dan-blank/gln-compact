@@ -6,7 +6,6 @@ import Reciprocity.RegularWeight.GaloisRepresentations.DeRhamCase.EllipticMonodr
 import Reciprocity.RegularWeight.GaloisRepresentations.DeRhamPotentialAutomorphy.JordanTypeAtP
 import Reciprocity.RegularWeight.GaloisRepresentations.CrystallinePotentialAutomorphy.FrameRestriction
 import Reciprocity.RegularWeight.GaloisRepresentations.CrystallinePotentialAutomorphy.BigImageConjugation
-section
 
 namespace DeRhamReciprocity.DeRhamPotentialAutomorphy
 namespace LocalPairFinSpecialisation
@@ -28,7 +27,6 @@ theorem localPairFin_of_pairLoc_aux {p : ℕ} [Fact p.Prime] (hP : SemistableCom
 
 end LocalPairFinSpecialisation
 end DeRhamReciprocity.DeRhamPotentialAutomorphy
-end
 section
 
 open scoped Matrix Pointwise Classical

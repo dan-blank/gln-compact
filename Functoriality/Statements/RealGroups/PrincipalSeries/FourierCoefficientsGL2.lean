@@ -2,9 +2,6 @@ import Functoriality.SmallRank.RealGroups.LanglandsClassification.RealExistence
 import Functoriality.Statements.RealGroups.PrincipalSeries.FinitelyGenerated
 section
 open Matrix MeasureTheory Complex
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule.DiscreteSeriesFourierCoeff
 open SymplecticTransfer (rt)
@@ -79,9 +76,6 @@ end
 end
 section
 open Matrix MeasureTheory Complex
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule.DiscreteSeriesFourierCoeff
 open SymplecticTransfer (rt)
@@ -162,9 +156,6 @@ end
 end
 section
 open Matrix MeasureTheory Complex
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule.DiscreteSeriesFourierCoeff
 open SymplecticTransfer (rt)
@@ -292,9 +283,6 @@ end
 end
 section
 open Matrix MeasureTheory Complex
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule.DiscreteSeriesFourierCoeff
 open SymplecticTransfer (rt)

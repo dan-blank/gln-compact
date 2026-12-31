@@ -2,7 +2,6 @@ import AnabelianGeometry.CoveringTowers.Metabelian.Dichotomy
 import AnabelianGeometry.CoveringTowers.Metabelian.Restriction
 import AnabelianGeometry.CoveringTowers.Metabelian.Saturation
 
-set_option autoImplicit false
 
 noncomputable section
 

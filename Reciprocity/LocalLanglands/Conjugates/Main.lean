@@ -3,7 +3,6 @@ import Reciprocity.AllWeights.AutomorphicForms.GaloisConjugates.Main
 import Functoriality.SmallRank.LFunctions.RankinSelbergData.NonvanishingRightOfHalf
 import Functoriality.SmallRank.PadicGroups.GenericRepresentations.GelfandKazhdan
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField IsDedekindDomain Filter

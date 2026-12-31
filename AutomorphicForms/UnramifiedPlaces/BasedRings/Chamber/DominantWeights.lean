@@ -1,5 +1,4 @@
 import AutomorphicForms.UnramifiedPlaces.BasedRings.Chamber.Basis
-set_option autoImplicit false
 open Classical
 noncomputable section
 namespace UnramifiedPlaces.ChamberAlternants

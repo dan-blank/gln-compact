@@ -3,7 +3,6 @@ import Functoriality.SmallRank.AutomorphicForms.CuspFormVectors.LocalHeckeOperat
 import Functoriality.SmallRank.Adeles.AdelicGroups.Topology
 set_option autoImplicit false
 set_option maxHeartbeats 800000
-set_option linter.all false
 open NumberField IsDedekindDomain MeasureTheory Matrix Filter
 open scoped Classical Topology
 noncomputable section

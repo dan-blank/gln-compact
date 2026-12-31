@@ -118,7 +118,6 @@ end DeRhamReciprocity.F
 
 end
 end
-section
 
 namespace DeRhamReciprocity.F.AlgebraicCharacterPurity
 
@@ -126,14 +125,10 @@ theorem characterTransfer_of_localCharacter (hl : GaloisCharacterFromLocal.Local
 
 end DeRhamReciprocity.F.AlgebraicCharacterPurity
 
-end
-section
 
 namespace DeRhamReciprocity.F
 theorem characterTransfer_holds : TrC := AlgebraicCharacterPurity.characterTransfer_of_localCharacter AlgebraicCharacterPurity.GaloisCharacterFromLocal.locCh_holds
 end DeRhamReciprocity.F
-end
-section
 
 namespace DeRhamReciprocity.F
 
@@ -142,8 +137,6 @@ theorem inductionSymmetricPowerTransfer_holds : TrB :=
 
 end DeRhamReciprocity.F
 
-end
-section
 
 namespace DeRhamReciprocity.MonodromyResidualImage.FixedMatrixProductInverse
 
@@ -172,7 +165,6 @@ theorem fix_inv (f : ℕ) {A : Matrix (Fin n) (Fin n) K} (hd : A.det ≠ 0) (hA 
   exact (Matrix.inv_eq_right_inv h1).symm
 
 end DeRhamReciprocity.MonodromyResidualImage.FixedMatrixProductInverse
-end
 section
 
 open scoped Matrix
@@ -256,7 +248,6 @@ theorem symmetricFormDiscriminantPower_holds₂ : SymmetricFormDiscriminantPower
 end DeRhamReciprocity.MonodromyResidualImage.SquareInjectiveSymmetry
 end
 end
-section
 
 namespace DeRhamReciprocity.MonodromyResidualImage
 
@@ -264,7 +255,6 @@ theorem symmetricFormDiscriminantPower_holds : SymmetricFormDiscriminantPower :=
 
 end DeRhamReciprocity.MonodromyResidualImage
 
-end
 section
 
 open scoped Matrix Pointwise Classical
@@ -710,7 +700,6 @@ theorem symmetryOfEqualAdjoint_holds : SymmetryOfEqualAdjoint := by
 end DeRhamReciprocity.MonodromyResidualImage.GeometricMonodromyImage
 end
 end
-section
 
 namespace DeRhamReciprocity.MonodromyResidualImage
 
@@ -719,8 +708,6 @@ theorem curveof_holds : CurveStepImplication :=
     GeometricMonodromyImage.symmetryOfEqualAdjoint_holds GeometricMonodromyImage.scX_holds
 
 end DeRhamReciprocity.MonodromyResidualImage
-end
-section
 
 namespace DeRhamReciprocity.MonodromyResidualImage
 
@@ -735,15 +722,12 @@ theorem seed0_holds : Seed0 := seed0_of_unitEval PowerCosetSums.unitEval_holds
 
 end DeRhamReciprocity.MonodromyResidualImage
 
-end
-section
 
 namespace DeRhamReciprocity.F
 theorem coreOf_holds : CoreOf := InducedWeightsAssembly.coreOf_of_regular_of_irreducible BlockFamilyCore.coReg_holds BlockFamilyCore.coIrr_holds
 theorem filCore_of (h0 : JointDensityDichotomy) (hP : BlockProductAutomorphy) (hQ : SymmetricPairingBlocksInduction) (hI : IndX) : FilCore :=
   coreOf_holds h0 jointDensityByDimension_holds jointDensityConjugation_holds cjL_holds separable_charpoly_symProduct_holds regM_holds spanD_holds symA_holds hP hQ genericityFromPurity_holds jTa_holds hI
 end DeRhamReciprocity.F
-end
 section
 
 open scoped Matrix Pointwise Classical
@@ -769,7 +753,6 @@ end DeRhamReciprocity.F.PurityAwayFromP
 
 end
 end
-section
 
 namespace DeRhamReciprocity
 
@@ -793,8 +776,6 @@ theorem seedF0 : InitialAutomorphicRepExists False :=
   seedF_holds False avoidFieldsAndWitnesses_holds MonodromyResidualImage.seed0_holds w2T wBig_holds wPol_holds AutomorphicTransferProperties.trA.2.2.2 AutomorphicTransferProperties.trA.2.2.1 chrX
     AutomorphicTransferProperties.trA.1 locZ crBox frattini_avoidFieldKeepsJointImage_holds jd0 jointDensityByDimension_holds potentiallyCrystallineLaws_holds fun h => h.elim
 end DeRhamReciprocity
-end
-section
 
 namespace DeRhamReciprocity
 open RegularReciprocity (W0)
@@ -815,8 +796,6 @@ theorem potentialAutomorphy_extension (fil : FIL) (gal : W0.GaloisRepOfForms Fal
     (lift : AutomorphyLiftingStatement₂ potCrystallineLocalTheory False False) : W0.PAe .pcr :=
   extSym_holds RegularReciprocity.basic (potentialAutomorphy_symmetricType fil gal lift)
 end DeRhamReciprocity
-end
-section
 
 namespace DeRhamReciprocity.F
 open AutomorphicTensorProduct.TensorProductFromCohomology BlockFamilyStatements UnipotentSeparation BlockInductionStep
@@ -838,12 +817,9 @@ theorem yStepZ_closed (hC : TowerForCurveSplit) (hI : CurveTowerCMGalois.Iwahori
       conjRep_holds) hI purityFromAutomorphyOffP_closed
 theorem yStep_closed (hC : TowerForCurveSplit) (hI : CurveTowerCMGalois.IwahoriUnipotentBigImage) : RankTwoBlockExtension := yStep_of_Z (yStepZ_closed hC hI) irreducibleBigWitness_holds
 end DeRhamReciprocity.F
-end
-section
 
 namespace DeRhamReciprocity.F
 theorem filCore_holds : FilCore :=
   filCore_of DeRhamReciprocity.jd0 (blockProductAutomorphy_holds AutomorphicTransferProperties.trA.2.1 DeRhamReciprocity.symmetricPowerTransfer_holds symA_holds)
     (polarisedProduct_of_symPowerProperties symA_holds ProductAutomorphyPolarization.polSym_holds ProductAutomorphyPolarization.polInd_holds) DeRhamReciprocity.inductionTransfer_holds
 end DeRhamReciprocity.F
-end

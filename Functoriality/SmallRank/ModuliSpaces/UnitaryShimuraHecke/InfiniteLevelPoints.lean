@@ -5,7 +5,6 @@ set_option backward.isDefEq.respectTransparency.types false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField IsDedekindDomain
 open CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup
 open scoped Matrix TensorProduct Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryShimuraModels
 namespace Tw
@@ -129,7 +128,6 @@ set_option backward.isDefEq.respectTransparency.types false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField IsDedekindDomain
 open CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup
 open scoped Matrix TensorProduct Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryShimuraModels
 namespace Tw
@@ -199,7 +197,6 @@ set_option backward.isDefEq.respectTransparency.types false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField IsDedekindDomain
 open CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup
 open scoped Matrix TensorProduct Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryShimuraModels
 namespace Tw
@@ -268,7 +265,6 @@ set_option backward.isDefEq.respectTransparency.types false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField IsDedekindDomain
 open CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup
 open scoped Matrix TensorProduct Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryShimuraModels
 namespace Tw
@@ -372,8 +368,6 @@ set_option backward.isDefEq.respectTransparency.types false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField IsDedekindDomain
 open CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup
 open scoped Matrix TensorProduct Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryShimuraModels
 namespace Tw

@@ -1112,7 +1112,6 @@ theorem horner {R Ω Γ : Type} [CommRing R] [Field Ω] [Algebra R Ω] [LinearOr
 end MoretBaillyTheory.InertiaFieldUnramified
 end
 section
-set_option linter.style.haveILetI false
 open Polynomial
 namespace MoretBaillyTheory.InertiaFieldUnramified
 variable {R F Ω Γ : Type} [CommRing R] [Field F] [Field Ω] [Algebra R F] [Algebra F Ω] [Algebra R Ω]
@@ -1259,7 +1258,6 @@ theorem core [IsDomain R] [IsIntegrallyClosed R] [IsFractionRing R F] [IsGalois 
 end MoretBaillyTheory.InertiaFieldUnramified
 end
 section
-set_option linter.style.haveILetI false
 open Polynomial EllipticTateModule
 namespace MoretBaillyTheory.InertiaFieldUnramified
 variable {K : Type} [Field K] {a : K}

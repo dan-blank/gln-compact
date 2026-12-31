@@ -2,8 +2,6 @@ import Functoriality.Statements.CentreFiniteness.PlaceLocalGroups
 open NumberField Matrix MvPolynomial
 open NumberField.InfinitePlace NumberField.InfinitePlace.Completion
 open scoped ContDiff Classical ComplexConjugate
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicRepComparison.Z.P
 open AutomorphicRepresentation

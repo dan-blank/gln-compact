@@ -871,7 +871,6 @@ theorem linearPath_at_point_one (o : OE F₂ →ₐ[ℤ_[p]] A) (π : A →ₐ[�
   rw [Matrix.map_mul, Matrix.map_mul, c1, c1', map_comp, hπ, hN, Matrix.map_mul, Matrix.map_mul]
 end pts
 
-section move
 theorem famStep (hAN : T.AttachedDatumLaws p) (hMo : T.MonodromyTypeBasicLaws p) (E F₂ : PadicCoeffField p) [FiniteDimensional ℚ_[p] E] (hE : E ≤ F₂)
     (fd₂ : FiniteDimensional ℚ_[p] F₂) (n : ℕ) (lam : Sg E → Fin n → ℕ) (δ₂ : Dat lam (inc hE))
     (N₂ N₂' : Matrix (Fin n) (Fin n) (BmaxPlusWithCoefficients p (OE F₂))) (J : Matrix (Fin n) (Fin n) ℤ) (ρ : LRep p n)
@@ -905,7 +904,6 @@ theorem famStep (hAN : T.AttachedDatumLaws p) (hMo : T.MonodromyTypeBasicLaws p)
   have e1 := linearPath_at_point_one S.o (S.pt S.x1) (S.le S.x1) (S.pt_o S.x1) S.s S.s1 c₂ _ _ hN₂ cs hcsv
   rw [← e1]
   exact hfam (by rw [e0]; exact a0)
-end move
 end
 end PathFamilyStep
 end SemistableCompatibility

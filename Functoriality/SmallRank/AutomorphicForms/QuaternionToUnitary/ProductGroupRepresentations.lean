@@ -13,8 +13,6 @@ import Functoriality.SmallRank.AutomorphicForms.QuaternionToUnitary.QuadraticExt
 section
 open Filter Topology
 open scoped TensorProduct
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace QuaternionJacquetLanglands.Fl
 open SymplecticTransfer LocalHarmonicAnalysis
@@ -215,8 +213,6 @@ end
 section
 open Filter Topology
 open scoped TensorProduct
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace QuaternionJacquetLanglands.Fl
 open SymplecticTransfer LocalHarmonicAnalysis
@@ -433,8 +429,6 @@ end
 end
 section
 open Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace QuaternionJacquetLanglands.Fl
 open SymplecticTransfer LocalHarmonicAnalysis
@@ -604,8 +598,6 @@ open scoped Classical
 open Filter Topology
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace QuaternionJacquetLanglands
 namespace Fl
@@ -685,16 +677,12 @@ theorem flG : FlG := fun F _ _ τ g a => by
 end QuaternionJacquetLanglands
 end
 end
-section
 namespace QuaternionJacquetLanglands.U
 theorem flG : FlG := QuaternionJacquetLanglands.flG
 theorem proj : Proj := QuaternionJacquetLanglands.proj ss
 theorem quaternion_fixed_vector_globalization : QuaternionFixedVectorGlobalization := QuaternionJacquetLanglands.fixed_vector_globalization_of_semisimple ss flG
 end QuaternionJacquetLanglands.U
-end
-section
 namespace QuaternionJacquetLanglands.U
 theorem hil : AdelicHilbert90 := QuaternionJacquetLanglands.hil alg
 theorem uSoft : UnitaryGroupLatticeProperties := QuaternionJacquetLanglands.uSoft alg cls hil
 end QuaternionJacquetLanglands.U
-end

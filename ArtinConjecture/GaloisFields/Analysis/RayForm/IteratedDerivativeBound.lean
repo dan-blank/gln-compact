@@ -5,7 +5,6 @@ open scoped Classical ContDiff ComplexOrder
 noncomputable section
 namespace ArtinGalois.RayForm
 open ArtinGalois.Z
-set_option linter.unusedSectionVars false
 variable {K : Type} [Field K] [NumberField K] {N : ℕ}
 
 lemma fm_add_right (X : Setup K N) (x y y' : X.H) : fm X x (y + y') = fm X x y + fm X x y' := by

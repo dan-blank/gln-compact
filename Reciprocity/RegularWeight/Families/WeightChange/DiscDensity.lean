@@ -777,7 +777,6 @@ theorem etaAll (p : ℕ) [Fact p.Prime] : EtaAll p := by
 
 end PeriodModule
 end
-section
 
 namespace PeriodModule
 
@@ -785,7 +784,6 @@ theorem perFin2 (p : ℕ) [Fact p.Prime] : PerFin2 p :=
   perFin2_of p (wCrisK1_holds p) (periodLimit_holds p) (w2m_holds p) (chrLw p) (chrDir p) (PhiModuleTheory.T.deRhamBasis_laws p) (cycFAll p) (EichlerShimuraIwahori.laws_holds p)
 
 end PeriodModule
-end
 section
 
 open scoped Matrix Classical
@@ -914,7 +912,6 @@ theorem k3B_of (p : ℕ) [Fact p.Prime] (h1 : PerFin2 p) (h2 : SenLim p) (h3 : R
 end
 end PeriodModule
 end
-section
 
 namespace PeriodModule
 variable (p : ℕ) [Fact p.Prime]
@@ -931,7 +928,6 @@ theorem limX_holds : RefinedLimitFirstBlock p := limX_of p (perFin2 p) (senLim p
 theorem k3B_holds : K3B p := k3B_of p (perFin2 p) (senLim p) (refConj p) (clPerM p)
 
 end PeriodModule
-end
 section
 
 open scoped Matrix Classical

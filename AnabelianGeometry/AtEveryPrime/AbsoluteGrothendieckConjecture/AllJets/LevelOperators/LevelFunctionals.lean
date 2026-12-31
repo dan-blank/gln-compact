@@ -13,7 +13,6 @@ variable {p : ℕ} [Fact p.Prime]
 variable {F : Type} [Group F] [TopologicalSpace F] [IsTopologicalGroup F] [CompactSpace F] [T2Space F]
   [TotallyDisconnectedSpace F] [ClosedNormalSubgroupData F] {H0 : Subgroup (padicInertiaSubgroup p)} {ρ : H0 →* MulAut F}
   {T : Module.End ℂ_[p] (F → ℂ_[p])} {V : Subgroup F} {k : ℕ} {D : Set (ℕ × ℕ)}
-set_option linter.unusedSectionVars false
 
 theorem monomial_restrict_mem_monomials_atEveryPrime (hC : CtxAtEveryPrime p ρ) (hV : IsOpenNormalOverN V) {N : Subgroup F} (hN : N ≤ V) {d : ℕ × ℕ} {h : V → ℂ_[p]}
     (hh : h ∈ Mon p ρ V d) : (fun v : N => h ⟨v, hN v.2⟩) ∈ Mon p ρ N d :=

@@ -2,7 +2,6 @@ import Mathlib
 import Reciprocity.RegularWeight.RigidGeometry.TateSeries.IdentityTheorem
 import Reciprocity.RegularWeight.Families.UnitTorsion.VandermondeInterpolationDigits
 import Reciprocity.RegularWeight.Families.Classicality.Lemmas
-section
 
 noncomputable section
 namespace Classicality
@@ -59,7 +58,6 @@ theorem evalPt_X {x : O} (hx : x ∈ I) (a : O) : evalPt hx a PowerSeries.X = x 
 
 end RestrictedSeriesRescaling
 end Classicality
-end
 end
 section
 
@@ -186,7 +184,6 @@ end RestrictedSeriesIdentity
 end Classicality
 end
 end
-section
 
 namespace Classicality
 theorem deep_elements_act_trivially : T.MonomialModuleContinuity := MonomialDegreeFiltration.monoC_of DeepElements.deep RestrictedSeriesIdentity.idt
@@ -195,4 +192,3 @@ theorem duality_of_conjugation (hLI : T.LocalIwahoriFactorisation) (hPI : T.PtsI
   DualCoefficientAssembly.dualC_of MatrixInvolutionTorus.grp SubstitutionComposition.sub hC CoefficientModuleStructure.mod hLI hPI
 end Classicality
 
-end

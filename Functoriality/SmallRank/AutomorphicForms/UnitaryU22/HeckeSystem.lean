@@ -11,7 +11,6 @@ open scoped Classical
 open UnitaryLift (cP)
 open AdelicSymplecticBasics (Pl)
 open TameTaylorWilesSystems (Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 def Level.chi {S 𝒢 : Type} [CommRing S] [Group 𝒢] (L : Level S 𝒢) (g : 𝒢) : S := if h : g ∈ L.K then (L.χ ⟨g, h⟩ : S) else 1
@@ -88,7 +87,6 @@ end
 end
 section
 open MvPolynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 namespace PolynomialOperatorMap₂
@@ -236,7 +234,6 @@ end
 end
 section
 open MonoidAlgebra
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 namespace PolynomialOperatorMap₂
@@ -336,7 +333,6 @@ end
 end
 section
 open groupCohomology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 namespace PolynomialOperatorMap₂
@@ -438,8 +434,6 @@ end PolynomialOperatorMap₂
 end ArithmeticGroupCohomology
 end
 end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 theorem actMk : ActMk := fun _ _ _ _ _ _ =>
@@ -450,11 +444,9 @@ theorem locGlob : LocGlob := fun _ _ _ _ _ _ L j hyp =>
 theorem semiMap : SemiMap := fun _ _ _ _ _ _ _ _ p _ _ _ n hb => PolynomialOperatorMap₂.semi_map p hb n
 end ArithmeticGroupCohomology
 end
-end
 section
 open MvPolynomial
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 namespace ReversedDiagonalTranspose
@@ -631,7 +623,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 namespace ReversedDiagonalTranspose
@@ -748,7 +739,6 @@ end
 end
 section
 open CategoryTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 namespace ShrunkenLevelCoefficientChange
@@ -835,7 +825,6 @@ theorem Lth_unit (hf : ((Lth L).K.subgroupOf L.K).FiniteIndex) : IsUnit (((Lth L
   simpa using this
 end theta
 
-section comm
 theorem hecke_of_comm (L : Level S 𝒢) {y : MonoidAlgebra S 𝒢}
     (h : ∀ k : L.K, MonoidAlgebra.single k.1 1 * y - y * MonoidAlgebra.single k.1 1 ∈ L.ideal) : y ∈ L.hecke := by
   intro x hx
@@ -889,7 +878,6 @@ theorem polyOp_mem {I R : Type} [Ring R] [Algebra S R] (A : Subalgebra S R) (o :
   intro x hx
   obtain ⟨i, -, rfl⟩ := List.mem_map.1 hx
   exact pow_mem (h i) _
-end comm
 end ShrunkenLevelCoefficientChange
 end ArithmeticGroupCohomology
 end
@@ -898,7 +886,6 @@ section
 open NumberField IsDedekindDomain Matrix
 open scoped Classical
 open TameTaylorWilesSystems (Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.FintzenShinCharacter
 variable {F : Type} [Field F] [NumberField F] {w : HeightOneSpectrum (𝓞 F)}

@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_GeometricallyIrreducible_geometricallyConnected
 
-set_option autoImplicit false
 
 universe u
 
@@ -21,7 +19,6 @@ theorem solution {X Y : Scheme.{u}} (f : X ⟶ Y)
 
 end S_AlgebraicGeometry_GeometricallyIrreducible_geometricallyConnected
 end FermatProofs
-end
 section
 
 universe u

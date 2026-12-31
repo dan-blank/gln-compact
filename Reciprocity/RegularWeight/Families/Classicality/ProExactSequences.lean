@@ -103,14 +103,11 @@ end TowerLimitShortExact
 end Classicality
 end
 end
-section
 
 namespace Classicality
 theorem hS_holds (hE : DegreewiseTowerProperties.T.LadderExists) : Classicality.T.HS :=
   DegreewiseTowerProperties.hs_of hE (LadderCalculusIsogeny.ladCalc LevelShortExact.sesLv (TowerLimitShortExact.sesLim Classicality.twLaw_holds))
 end Classicality
-end
-section
 
 namespace Classicality
 namespace IwahoriTowerComparison
@@ -132,4 +129,3 @@ theorem cea : Classicality.T.AbstractClassicality := abstractClassicalityOfInput
   uTop uFin monoA_holds wtFil_holds reidx_holds
 end IwahoriTowerComparison
 end Classicality
-end

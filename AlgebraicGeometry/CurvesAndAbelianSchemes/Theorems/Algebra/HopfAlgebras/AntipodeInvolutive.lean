@@ -1,6 +1,5 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_HopfAlgebra_antipode_antipode
 
 p2m_open "Coalgebra HopfAlgebra FermatProofs.S_HopfAlgebra_antipode_antipode.HopfAlgebra"
@@ -73,10 +72,7 @@ theorem solution {R : Type*} [CommSemiring R]
     LinearMap.congr_fun (HopfAlgebra.antipode_comp_antipode' (R := R) (A := A)) a
 end S_HopfAlgebra_antipode_antipode
 end FermatProofs
-end
-section
 
 theorem HopfAlgebra.antipode_antipode {R : Type*} [CommSemiring R]
     {A : Type*} [CommSemiring A] [HopfAlgebra R A] (a : A) :
     HopfAlgebra.antipode R (HopfAlgebra.antipode R a) = a := by p2m_exact_reverting @_root_.FermatProofs.S_HopfAlgebra_antipode_antipode.solution
-end

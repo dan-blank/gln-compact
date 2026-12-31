@@ -3,8 +3,6 @@ import ArtinConjecture.AllFieldsProofs.Finiteness.FineGroupModule.CoefficientMod
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.ChainsInduction
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.ParabolicInduction.ParabolicGroup
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical
 namespace ArtinAllFieldsProofs.StepFrameModP

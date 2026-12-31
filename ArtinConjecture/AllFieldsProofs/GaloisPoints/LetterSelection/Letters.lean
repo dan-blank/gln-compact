@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFields.GaloisPoints.NormalityAndFlatness
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.YLetters2
 open ArtinAllFields ArtinAllFields.Gal ArtinSoluble ArtinSoluble.CA Module ArtinAllFields.Gal.NonSpan

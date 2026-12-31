@@ -1,7 +1,6 @@
 import Results.Clauses.GaloisRepresentations.Artin.Statement
 import Functoriality.SmallRank.LFunctions.ArtinConjecture.ArtinDedekind
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Matrix

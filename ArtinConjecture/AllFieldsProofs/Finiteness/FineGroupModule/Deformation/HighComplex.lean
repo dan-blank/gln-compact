@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.Finiteness.FineGroupModule.Deformation.Coefficients
 import ArtinConjecture.AllFields.Complexes.OrdinaryChains.Local.Blocks
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical Pointwise Topology
 namespace ArtinAllFieldsProofs.FineGroupModule

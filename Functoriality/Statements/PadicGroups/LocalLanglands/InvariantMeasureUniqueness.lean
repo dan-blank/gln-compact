@@ -1,8 +1,6 @@
 import Functoriality.Statements.Statements.LocalLanglands.Consistency
 open MeasureTheory Set Function
 open scoped ENNReal NNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalCorrespondence
 namespace InvariantMeasureOpenOrbits

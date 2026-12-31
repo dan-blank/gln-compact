@@ -17,7 +17,6 @@ import Mathlib.RingTheory.LocalRing.ResidueField.Instances
 import Mathlib.RingTheory.DedekindDomain.Dvr
 import Mathlib.RingTheory.Flat.TorsionFree
 
-set_option autoImplicit false
 
 noncomputable section
 

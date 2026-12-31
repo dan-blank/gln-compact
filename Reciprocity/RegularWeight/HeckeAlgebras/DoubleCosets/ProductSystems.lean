@@ -5,7 +5,6 @@ section
 
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace DoubleCosetSystemRestriction
@@ -47,7 +46,6 @@ section
 
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace DoubleCosetSystemProduct
@@ -136,7 +134,6 @@ section
 
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace DoubleCosetSystemTrimming
@@ -195,7 +192,6 @@ section
 
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace DoubleCosetSystemCounting
@@ -250,7 +246,6 @@ section
 
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace DoubleCosetSystemSums
@@ -306,7 +301,6 @@ section
 
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace DoubleCosetSystemAbsorption
@@ -380,7 +374,6 @@ open NumberField
 open NormFunctor (MaximalCompactAtQ IwahoriPowerSubgroupPi GQ)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace DoubleCosetSystemLemmas
@@ -423,7 +416,6 @@ open ArithmeticGroupCohomology (GLa GLq)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel MaximalCompactAtQ IwahoriPowerSubgroupPi GQ)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace CoefficientCastComparison

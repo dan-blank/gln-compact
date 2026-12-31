@@ -10,7 +10,6 @@ import Mathlib.Algebra.Ring.Subring.Pointwise
 import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 import Mathlib.RingTheory.Bezout
 
-set_option autoImplicit false
 
 noncomputable section
 

@@ -1,6 +1,5 @@
 import ZilberPink.Siegel.AxSchanuel.Statements.Part03
 
-set_option autoImplicit false
 
 noncomputable section
 namespace SiegelZilberPink.AxSchanuelOnArc.R

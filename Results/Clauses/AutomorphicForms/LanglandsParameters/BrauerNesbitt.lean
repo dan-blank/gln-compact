@@ -2,7 +2,6 @@ import Results.Clauses.AutomorphicForms.LanglandsParameters.Statement
 import Results.Clauses.AutomorphicForms.Transfer.GlobalParameter
 import Results.Clauses.LFunctions.LanglandsLifts.ShapiroLemma
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Matrix

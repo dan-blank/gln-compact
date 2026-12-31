@@ -170,7 +170,6 @@ theorem tendsto_charpoly_coeff_ultralimitRep {γ : ℕ → G} (h : Classicality.
   exact NormFunctor.OccurrenceLimitExistence.tendsto_ultrafilterLimitRingHom fd U _
 end rho
 
-section chi
 theorem invCyclotomicUnit_mem_integers (g : G) : ((invCyclotomicUnit l g : Ol l) : Ql l) ∈ OE E := by
   refine Subring.mem_inf.2 ⟨?_, (invCyclotomicUnit l g : Ol l).2⟩
   rw [invCyclotomicUnit_eq_algebraMap, IsScalarTower.algebraMap_apply ℤ_[l] ℚ_[l] (Ql l)]
@@ -195,7 +194,6 @@ def ultralimitInvCyclotomic (fd : FiniteDimensional ℚ_[l] E) (U : Ultrafilter 
 theorem tendsto_ultralimitInvCyclotomic (fd : FiniteDimensional ℚ_[l] E) (U : Ultrafilter ℕ) (γ : ℕ → G) :
     Tendsto (fun n => ((invCyclotomicUnit l (γ n) : Ol l) : Ql l)) (U : Filter ℕ) (𝓝 (ultralimitInvCyclotomic fd U γ : Ql l)) :=
   NormFunctor.OccurrenceLimitExistence.tendsto_ultrafilterLimitRingHom fd U (chiSeq E γ)
-end chi
 
 end NonPolarizableAndCovers.CyclotomicCharacterLimits
 end

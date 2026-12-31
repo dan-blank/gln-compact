@@ -1,6 +1,5 @@
 import AnabelianGeometry.HilbertianFields.SpecializationStatements
 import AnabelianGeometry.HilbertianFields.Proofs.SeparabilityBezoutIdentity
-set_option autoImplicit false
 
 namespace HilbertianFields.HilbertianProofs
 

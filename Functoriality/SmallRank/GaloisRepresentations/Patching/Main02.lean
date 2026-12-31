@@ -176,7 +176,6 @@ open scoped Matrix Classical NumberField Pointwise
 open IsDedekindDomain CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing TameTaylorWilesSystems Polynomial
 open QuaternionJacquetLanglands (Quat FiniteAdelicGL2 localToFiniteAdelicGL2 productLevelSubgroup FormsOfLevel₃ Const Loc IsIsotypic₂)
 open AutomorphicRepresentationsGL (FiniteAdeles₄ Cusp)
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace RankTwoModularityLifting
@@ -254,7 +253,6 @@ open IsDedekindDomain CharactersWithLocalConditions AutomorphyLiftingStatement L
 open QuaternionJacquetLanglands (Quat FiniteAdelicGL2 U2 IntegralUnitaryLevel bc localToFiniteAdelicGL2 productLevelSubgroup FormsOfLevel₃ Const Loc IsIsotypic₂)
 open AutomorphicRepresentationsGL (FiniteAdeles₄ Cusp)
 open NumberField (IsCMField)
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace RankTwoModularityLifting
@@ -340,7 +338,6 @@ section
 open scoped Matrix Classical NumberField
 open IsDedekindDomain IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing TameTaylorWilesSystems Polynomial
 open TameTaylorWilesSystems.IwahoriCharacters TameTaylorWilesSystems.SphericalAtGoodPlaces TameTaylorWilesSystems.CgF TameTaylorWilesSystems.IntegralTwistedLevel TameTaylorWilesSystems.ReducedTraces TameTaylorWilesSystems.IntegralEigenvalues₂ TameTaylorWilesSystems.FormsBaseChangeConditions TameTaylorWilesSystems.HeckeOperatorCongruence TameTaylorWilesSystems.ReductionIsomorphism TameTaylorWilesSystems.CommonEigenvector₂
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace RankTwoModularityLifting
@@ -458,7 +455,6 @@ section
 open scoped Matrix Classical NumberField
 open IsDedekindDomain IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing TameTaylorWilesSystems
 open TameTaylorWilesSystems.IwahoriCharacters TameTaylorWilesSystems.SphericalAtGoodPlaces TameTaylorWilesSystems.CgF TameTaylorWilesSystems.IntegralTwistedLevel TameTaylorWilesSystems.ReducedTraces TameTaylorWilesSystems.IntegralEigenvalues₂ TameTaylorWilesSystems.FormsBaseChangeConditions TameTaylorWilesSystems.HeckeOperatorCongruence TameTaylorWilesSystems.ReductionIsomorphism TameTaylorWilesSystems.CommonEigenvector₂
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace RankTwoModularityLifting
@@ -611,7 +607,6 @@ section
 
 open scoped Matrix Classical NumberField
 open IsDedekindDomain IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing TameTaylorWilesSystems TameTaylorWilesSystems.ReducedTraces
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace RankTwoModularityLifting
@@ -683,7 +678,6 @@ open IsDedekindDomain CharactersWithLocalConditions AutomorphyLiftingStatement L
 open QuaternionJacquetLanglands (Quat FiniteAdelicGL2 U2 IntegralUnitaryLevel bc localToFiniteAdelicGL2 productLevelSubgroup)
 open AutomorphicRepresentationsGL (Cusp)
 open NumberField (IsCMField)
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace RankTwoModularityLifting
@@ -777,8 +771,6 @@ open IsDedekindDomain CharactersWithLocalConditions AutomorphyLiftingStatement L
 open QuaternionJacquetLanglands (Quat FiniteAdelicGL2 U2 IntegralUnitaryLevel bc localToFiniteAdelicGL2 productLevelSubgroup)
 open AutomorphicRepresentationsGL (Cusp)
 open NumberField (IsCMField)
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 
 noncomputable section
 namespace RankTwoModularityLifting
@@ -949,7 +941,6 @@ end RankTwoModularityLifting
 
 end
 end
-section
 
 namespace RankTwoModularityLifting
 theorem stU (h : In) : TotallyRealModularity.SteinbergIwahoriEigenvector :=
@@ -958,4 +949,3 @@ theorem inOf (h₁ : HilbertGaloisRepresentation.A.GaloisRepSupercuspidalPlace) 
   ⟨QuaternionJacquetLanglands.gj, QuaternionJacquetLanglands.ji, HilbertGaloisRepresentation.A.M.auxiliaryStatements_hold, HilbertGaloisRepresentation.A.M.notDet, HilbertGaloisRepresentation.A.M.galU QuaternionJacquetLanglands.gj QuaternionJacquetLanglands.ji h₁, HilbertGaloisRepresentation.A.M.crisU h₂⟩
 theorem stUMain (h₁ : HilbertGaloisRepresentation.A.GaloisRepSupercuspidalPlace) (h₂ : HilbertGaloisRepresentation.A.GaloisRepSteinbergPlace) : TotallyRealModularity.SteinbergIwahoriEigenvector := stU (inOf h₁ h₂)
 end RankTwoModularityLifting
-end

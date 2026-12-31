@@ -4,7 +4,6 @@ import Functoriality.SmallRank.AutomorphicForms.UnitaryDefinitions.ConjugatePlac
 import Functoriality.SmallRank.AutomorphicForms.DefiniteUnitary.StandardFrame
 noncomputable section
 open Filter Topology NumberField Matrix
-set_option linter.unusedSectionVars false
 namespace ArtinSoluble.X.A12.DefiniteUnitaryTraceFormula
 open RamanujanSelberg.AdelicModelIsomorphism ArtinGalois.AutomorphicAnalyticInputs
 open AutomorphicRepresentationsGL (FiniteAdeles₄ CP RP)

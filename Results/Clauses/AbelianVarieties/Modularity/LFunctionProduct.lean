@@ -5,7 +5,6 @@ import Results.Clauses.EtaleCohomology.Automorphy.CommonIsobaricSum
 import Results.Clauses.AbelianVarieties.Representations.DirectSums
 import Results.Clauses.AbelianVarieties.TateModules.InducedMatrix
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 noncomputable section

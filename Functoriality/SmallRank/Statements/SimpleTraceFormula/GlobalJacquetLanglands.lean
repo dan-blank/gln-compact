@@ -12,7 +12,6 @@ open DefiniteUnitaryGroup (LocalAlgebraAt Spl)
 open scoped DefiniteUnitaryGroup
 open AutomorphyLiftingStatement (Ad)
 open WeilDeligneTheory (Mat)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula
 section defs
@@ -136,7 +135,6 @@ open AutomorphyLiftingStatement (Ad)
 open AutomorphicComparison (Rp GLv)
 open AutomorphicRepresentationsGL (RP CP FiniteAdeles₄ rationalToAdelicGL₄ scA aI finitePlaceEmbeddingGL jC Cusp)
 open WeilDeligneTheory (Mat)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula
 namespace BoundedConductorFiniteness
@@ -202,7 +200,6 @@ open scoped DefiniteUnitaryGroup
 open AutomorphyLiftingStatement (Ad)
 open AutomorphicComparison (Rp GLv)
 open WeilDeligneTheory (Mat)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula
 namespace PoissonOperatorIdentity
@@ -269,7 +266,6 @@ end
 section
 open scoped Topology
 open Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.PoissonOperatorIdentity
 theorem sum_fin {α β : Type} (f : α × β → ℂ) (K : Finset α) (h0 : ∀ p : α × β, p.1 ∉ K → f p = 0)
@@ -341,7 +337,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open DefiniteUnitaryGroup (LocalAlgebraAt Spl)
 open scoped DefiniteUnitaryGroup
 open AutomorphyLiftingStatement (Ad)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.PoissonOperatorIdentity
 def wf (δ r : ℝ) : ℝ := max 0 (1 - |r| / δ)
@@ -437,7 +432,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.DivisionAlgebraPoissonSum
 structure RingCoordinates₂ (R M : Type) [CommRing R] [Ring M] (ι : Type) [Fintype ι] [DecidableEq ι] where
@@ -525,7 +519,6 @@ open DefiniteUnitaryGroup (LocalAlgebraAt Spl)
 open scoped DefiniteUnitaryGroup
 open AutomorphyLiftingStatement (Ad)
 open AutomorphicRepresentationsGL (GA RP CP FiniteAdeles₄ rationalToAdelicGL₄ scA aI finitePlaceEmbeddingGL jC Cusp)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.JacquetLanglandsGeometricSide
 def CentraliserEqAdjoin : Prop := ∀ (E : Type) [Field E] [CharZero E] (B : Type) [DivisionRing B] [Algebra E B] [FiniteDimensional E B]
@@ -560,7 +553,6 @@ open DefiniteUnitaryGroup (LocalAlgebraAt Spl)
 open scoped DefiniteUnitaryGroup
 open AutomorphyLiftingStatement (Ad)
 open AutomorphicRepresentationsGL (GA RP CP FiniteAdeles₄ rationalToAdelicGL₄ scA aI finitePlaceEmbeddingGL jC Cusp)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.JacquetLanglandsGeometricSide
 def TorusLatticeOntoCentraliser : Prop := GlB fun n E _ _ B _ _ _ A _ => ∀ (γ : GL (Fin n) E) (b : Bˣ), Irreducible γ.val.charpoly →
@@ -594,7 +586,6 @@ open MeasureTheory Filter Matrix Polynomial
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA RP CP FiniteAdeles₄ rationalToAdelicGL₄ scA aI finitePlaceEmbeddingGL jC Cusp)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.ConjugacyClassInvariants
 variable {E : Type} [Field E] [NumberField E] {n : ℕ}
@@ -660,7 +651,6 @@ open DefiniteUnitaryGroup (LocalAlgebraAt Spl)
 open scoped DefiniteUnitaryGroup
 open AutomorphyLiftingStatement (Ad)
 open AutomorphicRepresentationsGL (GA RP CP FiniteAdeles₄ rationalToAdelicGL₄ scA aI finitePlaceEmbeddingGL jC Cusp)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.TorusLatticeTransfer
 section grp
@@ -806,7 +796,6 @@ open DefiniteUnitaryGroup (LocalAlgebraAt Spl)
 open scoped DefiniteUnitaryGroup
 open AutomorphyLiftingStatement (Ad)
 open AutomorphicRepresentationsGL (GA RP CP FiniteAdeles₄ rationalToAdelicGL₄ scA aI finitePlaceEmbeddingGL jC Cusp)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.JacquetLanglandsGeometricSide
 theorem scal (hs : AdelicGroupProperties) : ScalarTwoComponents := by
@@ -843,7 +832,6 @@ open DefiniteUnitaryGroup (LocalAlgebraAt Spl)
 open scoped DefiniteUnitaryGroup
 open AutomorphyLiftingStatement (Ad)
 open AutomorphicRepresentationsGL (GA RP CP FiniteAdeles₄ rationalToAdelicGL₄ scA aI finitePlaceEmbeddingGL jC Cusp)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.JacquetLanglandsGeometricSide
 def GeometricSideEllipticSum : Prop := ∀ (E : Type) [Field E] [NumberField E] (n : ℕ) (S : Finset (Pl E))
@@ -889,7 +877,6 @@ open DefiniteUnitaryGroup (LocalAlgebraAt Spl)
 open scoped DefiniteUnitaryGroup
 open AutomorphyLiftingStatement (Ad)
 open AutomorphicRepresentationsGL (GA RP CP FiniteAdeles₄ rationalToAdelicGL₄ scA aI finitePlaceEmbeddingGL jC Cusp)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.CommutingConjugationLemmas
 theorem conj_c {G : Type} [Group G] (g z A : G) (hA : Commute A z) :
@@ -952,7 +939,6 @@ end
 section
 open scoped Topology InnerProductSpace ComplexConjugate
 open MeasureTheory Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.PoissonOperatorIdentity
 def wh (δ r : ℝ) : ℝ := Real.exp (-r) * wf δ r
@@ -1065,7 +1051,6 @@ open MeasureTheory Filter
 open AdelicSymplecticBasics (Pl Fv)
 open DefiniteUnitaryGroup (LocalAlgebraAt Spl)
 open scoped DefiniteUnitaryGroup
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.PoissonOperatorIdentity
 open BoundedConductorFiniteness
@@ -1147,7 +1132,6 @@ open MeasureTheory Filter
 open AdelicSymplecticBasics (Pl Fv)
 open DefiniteUnitaryGroup (LocalAlgebraAt Spl)
 open scoped DefiniteUnitaryGroup
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.PoissonOperatorIdentity
 open BoundedConductorFiniteness
@@ -1198,7 +1182,6 @@ open MeasureTheory Filter
 open AdelicSymplecticBasics (Pl Fv)
 open DefiniteUnitaryGroup (LocalAlgebraAt Spl)
 open scoped DefiniteUnitaryGroup
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.PoissonOperatorIdentity
 open BoundedConductorFiniteness
@@ -1267,7 +1250,6 @@ open MeasureTheory Filter
 open AdelicSymplecticBasics (Pl Fv)
 open DefiniteUnitaryGroup (LocalAlgebraAt Spl)
 open scoped DefiniteUnitaryGroup
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.PoissonOperatorIdentity
 open BoundedConductorFiniteness
@@ -1385,7 +1367,6 @@ open MeasureTheory Filter
 open AdelicSymplecticBasics (Pl Fv)
 open DefiniteUnitaryGroup (LocalAlgebraAt Spl)
 open scoped DefiniteUnitaryGroup
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.PoissonOperatorIdentity
 open BoundedConductorFiniteness
@@ -1424,7 +1405,6 @@ open MeasureTheory Filter
 open AdelicSymplecticBasics (Pl Fv)
 open DefiniteUnitaryGroup (LocalAlgebraAt Spl)
 open scoped DefiniteUnitaryGroup
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.PoissonOperatorIdentity
 open BoundedConductorFiniteness
@@ -1484,7 +1464,6 @@ open MeasureTheory Filter
 open AdelicSymplecticBasics (Pl Fv)
 open DefiniteUnitaryGroup (LocalAlgebraAt Spl)
 open scoped DefiniteUnitaryGroup
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.PoissonOperatorIdentity
 open BoundedConductorFiniteness

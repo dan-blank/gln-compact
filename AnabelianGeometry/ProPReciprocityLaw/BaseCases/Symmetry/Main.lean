@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.BaseCases.Symmetry.Group
 import AnabelianGeometry.ProPReciprocityLaw.BaseCases.Symmetry.Ramanujan
 
-set_option autoImplicit false
 
 open scoped MatrixGroups ModularForm Topology
 open UpperHalfPlane hiding I

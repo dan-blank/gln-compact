@@ -3,7 +3,6 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.GenusZeroGluing.Constant
 namespace AbsoluteGrothendieck.GenusZeroProLGluing
 open AbsoluteGrothendieck.LocalLinesDensityOne AbsoluteGrothendieck.LocalLinesDensityOne.LineInertia Polynomial
 noncomputable section
-set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 200000
 
 section

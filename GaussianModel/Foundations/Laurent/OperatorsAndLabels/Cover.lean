@@ -7,7 +7,6 @@ open Link (Comp)
 variable {R R' R'' : Type} [OpField R] [OpField R'] [OpField R''] {ι κ : Type*} {G H K : Type}
   [Group G] [TopologicalSpace G] [MeasurableSpace G] [CGroup G] [Group H] [TopologicalSpace H] [MeasurableSpace H] [CGroup H]
   [Group K] [TopologicalSpace K] [MeasurableSpace K] [CGroup K] {a b c : Frame}
-set_option linter.unusedSectionVars false
 
 variable (R G) in
 structure Cover extends Link R G where

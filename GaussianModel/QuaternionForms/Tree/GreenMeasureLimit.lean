@@ -5,7 +5,6 @@ noncomputable section
 namespace QuaternionForms.Ram
 open Set Function MeasureTheory Topology Filter
 open scoped ENNReal
-set_option linter.unusedSectionVars false
 
 variable {F E D B R : Type} [VField F] [VComplete F] [VField E] [Group D] [TopologicalSpace D] [MeasurableSpace D] [Scaled D] [Scaled.Discrete D]
   {S : Scaling F D} (Δ : Disc S) {φ ψ : C(inertia D, ℝ)} {σ : inertia D} {r s : ℝ}

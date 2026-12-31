@@ -14,7 +14,6 @@ import ArtinConjecture.AllFieldsProofs.LFunctions.KatzCocycleTransfer.Main
 import ArtinConjecture.AllFieldsProofs.LFunctions.KatzMeasure.ImaginaryQuadraticField
 import ArtinConjecture.AllFieldsProofs.Statements.KatzCocycleTransfer.Transfer
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 namespace ArtinAllFieldsProofs.Z.Final
 open ArtinAllFieldsProofs.Z
 

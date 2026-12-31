@@ -62,7 +62,6 @@ theorem loc {k L : Type} [Field k] [Field L] [Algebra k L] [Algebra.IsIntegral k
   exact (AlgEquiv.symm_apply_eq a).1 this
 end TowerIsomorphism
 
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in

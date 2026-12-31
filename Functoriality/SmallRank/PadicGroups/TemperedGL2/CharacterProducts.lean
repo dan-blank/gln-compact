@@ -3,8 +3,6 @@ import Functoriality.SmallRank.PadicGroups.IwahoriSegments.SegmentLFactors
 import Functoriality.SmallRank.AutomorphicForms.LocalComponents.Basic
 open NumberField Filter Matrix
 open scoped Classical TensorProduct
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace GT.TwoCharacterPrincipalSeries

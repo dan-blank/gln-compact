@@ -2,7 +2,6 @@ import Results.AllFields.ClassicalForms.Steps
 import Results.AllFields.ArchimedeanWeights.LaplaceEigenvalueBounds
 import Results.AllFields.ArchimedeanWeights.LoweringOperator
 
-set_option autoImplicit false
 
 open NumberField Matrix Complex NumberField.InfinitePlace.Completion
 open scoped Classical

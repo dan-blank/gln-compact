@@ -54,7 +54,6 @@ end
 section
 open scoped Classical TensorProduct
 open Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura
 namespace L2
@@ -196,7 +195,6 @@ end
 section
 open scoped Classical
 open Matrix Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura
 namespace L2
@@ -302,7 +300,6 @@ end
 section
 open scoped Classical
 open Matrix Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura
 namespace L2
@@ -435,7 +432,6 @@ end
 section
 open scoped Classical
 open Matrix Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura
 namespace L2

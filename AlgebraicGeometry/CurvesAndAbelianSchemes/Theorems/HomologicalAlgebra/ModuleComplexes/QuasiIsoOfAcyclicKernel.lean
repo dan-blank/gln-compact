@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_LinearMap_exists_ker_linearEquiv_and_quotient_linearEquiv_of_surjective_of_forall_exact
 
-set_option autoImplicit false
 
 universe u v
 
@@ -144,10 +142,8 @@ theorem solution
   AcyclicKernelComparison.main dC dD f hf hdC hsurj eq_zero_of_refineMap_eq_zero_of_cocycle hexS
 end S_LinearMap_exists_ker_linearEquiv_and_quotient_linearEquiv_of_surjective_of_forall_exact
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u v
 

@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.PatchedComplexes.Words.Supports
 import ArtinConjecture.AllFields.Monodromy.InitialPointLemmas
 import ArtinConjecture.AllFields.Monodromy.PointsAndMoments
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 namespace ArtinAllFieldsProofs.SpecialPointSaturation
 open ArtinSoluble ArtinSoluble.CA Iwasawa IsLocalRing ArtinAllFields ArtinAllFields.Fld.Lev ArtinAllFields.EisensteinContinuation₃ ArtinAllFields.CyclicPatchedModules
 variable {p : ℕ} [Fact p.Prime] {E : ImagQuad p} {F : Fld E} {S : F.Lev} {n N : ℕ} {O : Type} [CommRing O] [IsCoef p O]

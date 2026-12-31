@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.Families.HidaControl.PositiveLevel
 import ArtinConjecture.GaloisFields.RepresentationTheory.WeylModules.ExtendedWeightDatum
 import ArtinConjecture.GaloisFields.Families.Nebentypus.IntegralTwistedAction
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 open NumberField IsDedekindDomain
 open scoped Classical
 noncomputable section

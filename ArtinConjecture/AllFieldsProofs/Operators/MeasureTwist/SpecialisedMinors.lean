@@ -5,7 +5,6 @@ import ArtinConjecture.AllFieldsProofs.Operators.MeasureTwist.UniversalCharacter
 import ArtinConjecture.SolubleLayers.LinearMethod.GaloisRepresentations.Systems.ShearAlgebra
 import ArtinConjecture.AllFieldsProofs.Operators.SpecialisedMinors.Lemmas
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 open Matrix Filter Topology Function IsLocalRing

@@ -4,7 +4,6 @@ import Reciprocity.FontaineMazur.EllipticCurves.SatoTate.Statement
 import ForMathlib.Modular.Galois.TorsionRepresentation
 import Reciprocity.FontaineMazur.Local.Periods.TateCurve.Basis
 
-set_option autoImplicit false
 
 noncomputable section
 

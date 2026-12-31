@@ -3,7 +3,6 @@ import Functoriality.Statements.Statements.LanglandsQuotients.InfinitePlaces
 import Functoriality.SmallRank.PadicGroups.LocalLanglands.SmoothRepresentations
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter
 open scoped Classical TensorProduct
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule
 open SymplecticTransfer (rt)

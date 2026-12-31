@@ -3,7 +3,6 @@ import Results.AllFields.Duality.PairingCompatibility
 import Results.Clauses.EtaleCohomology.Mixed.RelativeCohomologyTowers
 import Functoriality.SmallRank.EtaleCohomology.WeilCohomology.PoincareDuality
 
-set_option autoImplicit false
 
 noncomputable section
 

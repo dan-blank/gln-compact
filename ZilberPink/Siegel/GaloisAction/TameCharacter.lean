@@ -1,6 +1,5 @@
 import ZilberPink.Siegel.GaloisAction.Part02
 
-set_option autoImplicit false
 noncomputable section
 namespace SiegelZilberPink.MarkingGaloisAction
 open Matrix Complex SiegelZilberPink.P1

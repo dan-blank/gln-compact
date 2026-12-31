@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.BlockStep.FiniteSlope.Defs
 import ArtinConjecture.AllFieldsProofs.BlockStep.FiniteSlope.LocalizationDescent
 import ArtinConjecture.AllFieldsProofs.BlockStep.FiniteSlope.CayleyHamiltonMinimal
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.FiniteSlopeHomology
 open CategoryTheory ArtinAllFields.CyclicPatchedModules ArtinAllFields.EF.Sh ArtinAllFields.EF.BlockStep₂ IsLocalRing HomologicalComplex

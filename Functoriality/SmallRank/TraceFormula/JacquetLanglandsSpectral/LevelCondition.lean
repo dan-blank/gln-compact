@@ -5,7 +5,6 @@ open AdelicSymplecticBasics (Pl Fv toV)
 open AutomorphicRepresentationsGL (RP CP reE rationalToAdelicGL₄)
 open SimpleTraceFormula (cp)
 open AutomorphicComparison (GLv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.SpectralTestFunctions
 variable {F : Type} [Field F] [NumberField F]

@@ -3,7 +3,6 @@ import Mathlib.RingTheory.Valuation.ValuationSubring
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.FreyCurve.FreyData
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.FreyCurve.TorsionGaloisIrreducibility
 
-set_option autoImplicit false
 
 noncomputable section
 

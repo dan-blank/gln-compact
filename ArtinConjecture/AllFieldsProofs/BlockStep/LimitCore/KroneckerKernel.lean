@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFields.EveryField.BlockStep.PatchedFunctorDefs
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.ClassFunctionLimit
 open ArtinAllFields _root_.ArtinAllFields.Cx

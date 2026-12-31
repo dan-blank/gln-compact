@@ -610,14 +610,12 @@ theorem longRootSubgroupExists_holds : LarsenPinkRootElements.LongRootSubgroupEx
 
 end LarsenPinkRootElements
 end
-section
 
 namespace LarsenPinkRootElements
 theorem groupMain_of' (hN : NormalSL) (hB : GeometryOverInfiniteFields → LarsenPinkInequality → Dims → BigEx) (hT : LongRootSubgroupExists) (hA : ContainsAllTransvections)
     (hS : GeneratedByTransvections → Simp) {m : ℕ} (hm : m.Prime) (h2 : m ≠ 2) : ∃ J, LarsenPink.GroupMain m J :=
   groupMain_of (hB geoT (lpIneq geoT (esc geoT hN)) dims) uni hT r1 form hA transvectionGeneration_holds (hS transvectionGeneration_holds) hm h2
 end LarsenPinkRootElements
-end
 section
 
 open CharactersWithLocalConditions AutomorphyLiftingStatement

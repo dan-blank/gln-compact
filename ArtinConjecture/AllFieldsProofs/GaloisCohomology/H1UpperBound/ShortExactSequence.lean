@@ -1,8 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.GaloisCohomology.H1UpperBound.CocycleClasses
 import ArtinConjecture.AllFieldsProofs.GaloisCohomology.LocalEulerCharacteristic.FiniteLevelDualLattice
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 open ArtinSoluble.P PadicHodge
 open scoped Classical

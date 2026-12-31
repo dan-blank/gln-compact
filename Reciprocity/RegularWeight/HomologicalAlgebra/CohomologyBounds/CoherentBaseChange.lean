@@ -4,9 +4,6 @@ import Functoriality.SmallRank.AutomorphicForms.PoincareSeries.Statement
 import Functoriality.SmallRank.PadicGroups.QuasiSplitUnitaryGroups.StarRingDefs
 import Functoriality.SmallRank.AutomorphicForms.UnitaryDefinitions.AnisotropicGroup
 import Functoriality.SmallRank.GaloisRepresentations.AutomorphyLifting.DoubleCosetCount
-section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 namespace CoherentCohomologyBaseChange
@@ -189,14 +186,12 @@ theorem kerImFlatBaseChange_holds : KerImFlatBaseChange := by
 
 end IntegralDuality
 end
-end
 section
 open NumberField IsDedekindDomain
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 noncomputable section
 open scoped Classical
-set_option linter.unusedSectionVars false
 namespace IntegralDuality
 namespace ChineseRemainderSelfAdjointElement
 

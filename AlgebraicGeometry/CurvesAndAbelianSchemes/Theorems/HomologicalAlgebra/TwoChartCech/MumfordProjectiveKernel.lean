@@ -9,10 +9,8 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.HomologicalAlgebra.Two
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.HomologicalAlgebra.TwoChartCech.MumfordCokernelBaseChange
 import Mathlib
 import Mathlib.LinearAlgebra.Dimension.Finrank
-section
 namespace FermatProofs.S_TwoChartCech_Mumford_projective_K0
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -35,7 +33,6 @@ theorem solution
 end
 end S_TwoChartCech_Mumford_projective_K0
 end FermatProofs
-end
 section
 
 universe u v w
@@ -49,10 +46,8 @@ theorem TwoChartCech.Mumford.projective_K0
     (d : C0 →ₗ[R] C1) [Module.Finite R (LinearMap.ker d)] [Module.Finite R (C1 ⧸ LinearMap.range d)] :
     Module.Projective R (TwoChartCech.Mumford.K0 d) := by p2m_exact_reverting @_root_.FermatProofs.S_TwoChartCech_Mumford_projective_K0.solution
 end
-section
 namespace FermatProofs.S_TwoChartCech_Mumford_projective_ker_of_fibre_surjective
 
-set_option autoImplicit false
 
 universe u v
 
@@ -60,7 +55,6 @@ open scoped TensorProduct
 
 noncomputable section
 
-set_option autoImplicit false
 
 section
 
@@ -240,7 +234,6 @@ theorem solution
   exact ⟨hproj, hbc, fun K _ _ => (LinearEquiv.ofBijective _ (hbc K)).finrank_eq⟩
 end S_TwoChartCech_Mumford_projective_ker_of_fibre_surjective
 end FermatProofs
-end
 section
 attribute [-simp] TwoChartCech.Mumford.dK_apply TwoChartCech.Mumford.ι0_apply TwoChartCech.Mumford.ι1_apply TwoChartCech.KerCoprod.dK_apply TwoChartCech.KerCoprod.ι1_apply TwoChartCech.KerCoprod.ι0_apply
 

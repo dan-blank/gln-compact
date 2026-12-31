@@ -5,7 +5,6 @@ section
 open scoped Topology ENNReal
 open MeasureTheory Filter
 open SimpleTraceFormula (ElementCentralizer IsTwistedConjProperMod qm Inv QuotientIntegralTransport QuotientIntegralExistence IsTwoSidedHaarMeasure LG CptMod)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.OrbitalIntegralVanishing
 open Subgroup (mem_centralizer_singleton_iff)
@@ -155,7 +154,6 @@ open MeasureTheory Filter Matrix Complex NumberField Polynomial Topology
 open SimpleTraceFormula (ElementCentralizer IsTwistedConjProperMod qm Inv LG IsTwoSidedHaarMeasure IsLocallyConstantCompactSupport₂)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA RP CP FiniteAdeles₄ rationalToAdelicGL₄ jR)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.OrbitalIntegralVanishing
 open Subgroup (mem_centralizer_singleton_iff)
@@ -332,7 +330,6 @@ open MeasureTheory Filter Matrix Complex NumberField Polynomial Topology
 open SimpleTraceFormula (ElementCentralizer IsTwistedConjProperMod qm Inv LG IsTwoSidedHaarMeasure IsLocallyConstantCompactSupport₂ TwistedOrbitalIntegral₂)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA RP CP FiniteAdeles₄ rationalToAdelicGL₄ jR)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.OrbitalIntegralVanishing
 open Subgroup (mem_centralizer_singleton_iff)

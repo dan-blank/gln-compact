@@ -15,8 +15,6 @@ import Functoriality.SmallRank.AbelianVarieties.ComplexUniformization.Surjectivi
 import Functoriality.SmallRank.AbelianVarieties.AbelianSchemes.GoodReduction
 import Functoriality.SmallRank.AbelianVarieties.AbelianSchemes.BaseChange
 import Functoriality.SmallRank.AbelianVarieties.AbelianSchemes.BirigidifiedClasses
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 section
@@ -299,9 +297,6 @@ end
 end
 end HilbertGaloisRepresentation
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 section
@@ -575,9 +570,6 @@ end
 end
 end HilbertGaloisRepresentation
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 section
@@ -859,9 +851,6 @@ end
 end
 end HilbertGaloisRepresentation
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 section
@@ -968,9 +957,6 @@ end
 end
 end HilbertGaloisRepresentation
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 section
@@ -1197,16 +1183,11 @@ end TwistedShimuraGeometry.PELDatumTransport
 
 end
 end
-section
 theorem TwistedShimuraGeometry.algebraDatumExists_holds : TwistedShimuraGeometry.AlgebraDatumExists :=
   TwistedShimuraGeometry.algebraDatumExists_of_parts (TwistedShimuraGeometry.datumTransport_of_groupStatement TwistedShimuraGeometry.PELDatumTransport.groupStatement_holds) TwistedShimuraGeometry.PELDatumTransport.divisionPlaceDatum_holds TwistedShimuraGeometry.PELDatumTransport.local_property_holds
 
-end
 end HilbertGaloisRepresentation
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 section
@@ -1490,9 +1471,6 @@ end
 end
 end HilbertGaloisRepresentation
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 section
@@ -1697,9 +1675,6 @@ end
 end
 end HilbertGaloisRepresentation
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 section
@@ -1795,5 +1770,4 @@ end TwistedShimuraGeometry
 end
 end
 end HilbertGaloisRepresentation
-end
 end

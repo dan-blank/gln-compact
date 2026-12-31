@@ -170,7 +170,6 @@ theorem index_nthPowers_sup_congruence_le (n : ℕ) (hn : 0 < n) (ζ : K) (hζ :
   rw [← Finset.prod_coe_sort T]
   exact Finset.prod_le_prod' fun v _ => (hk₁ v k (hloc v)).2
 
-set_option maxSynthPendingDepth 3 in
 lemma powIndex_units_ringOfIntegers {n : ℕ} (hn : 0 < n) {ζ : K} (hζ : IsPrimitiveRoot ζ n) :
     powIndex (𝓞 K)ˣ n = n * n ^ Units.rank K := by
   let b := Units.basisModTorsion K

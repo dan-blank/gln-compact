@@ -6,8 +6,6 @@ import Functoriality.SmallRank.AutomorphicForms.Temperedness.ArchimedeanSeparati
 import Functoriality.SmallRank.AutomorphicForms.TowerBaseChange.NonunitaryBaseChange
 open NumberField IsDedekindDomain Filter
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AdmissibleField.SatakeParameterBounds
 open AutomorphicRepresentationsGL hiding WBC

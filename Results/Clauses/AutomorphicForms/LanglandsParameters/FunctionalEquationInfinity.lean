@@ -1,6 +1,5 @@
 import Results.Clauses.AutomorphicForms.LanglandsParameters.ComparisonSteps
 
-set_option autoImplicit false
 
 open NumberField Filter Matrix Complex RamanujanSelberg
 open scoped ComplexConjugate

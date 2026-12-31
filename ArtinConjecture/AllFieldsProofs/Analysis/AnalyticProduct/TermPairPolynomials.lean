@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.Analysis.AnalyticProduct.TermPairExponents
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.DistributionProduct.WeightPolyExponents
 open Matrix ArtinAllFields.EF.Op ArtinAllFieldsProofs.DistributionProduct.ReferenceLeadingMinors

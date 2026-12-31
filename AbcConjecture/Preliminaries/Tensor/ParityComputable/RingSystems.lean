@@ -3,7 +3,6 @@ public import AbcConjecture.Preliminaries.Tensor.ParityComputable.TernaryConstra
 
 @[expose] public section
 
-set_option linter.unusedSectionVars false
 namespace Comp
 open Finset Classical
 open W (F)

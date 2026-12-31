@@ -1,6 +1,5 @@
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.LocalBigMonodromy.LaplaceTransform.AmiceRing
 
-set_option autoImplicit false
 
 noncomputable section
 

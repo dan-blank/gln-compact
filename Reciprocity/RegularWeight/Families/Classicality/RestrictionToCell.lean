@@ -9,7 +9,6 @@ section
 open ChangeOfWeight CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace CellRestrictionKernel
@@ -56,7 +55,6 @@ section
 open ChangeOfWeight CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace CellRestrictionExtension
@@ -128,7 +126,6 @@ section
 open ChangeOfWeight Filter CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace CochainStrictShortExact
@@ -170,7 +167,6 @@ section
 open ChangeOfWeight Filter CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace SubrepresentationFiltration
@@ -219,19 +215,16 @@ end SubrepresentationFiltration
 end Classicality
 end
 end
-section
 
 namespace Classicality
 theorem cellDevissage_holds (hC : T.Calc) : T.CellDecomposition := CellFiltrationAssembly.cellDevissage_of_filtration hC SubrepresentationFiltration.filt
 end Classicality
 
-end
 section
 
 open ChangeOfWeight CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace CoboundaryPrismNaturality
@@ -445,7 +438,6 @@ section
 open ChangeOfWeight Filter CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace LadderInjectionTowers
@@ -488,7 +480,6 @@ section
 open ChangeOfWeight CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace CocycleMapSurjKernel

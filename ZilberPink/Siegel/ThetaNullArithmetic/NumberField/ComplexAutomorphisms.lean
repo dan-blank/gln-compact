@@ -1,6 +1,5 @@
 import ZilberPink.Siegel.ThetaNullArithmetic.Valuation.LargestNull
 
-set_option autoImplicit false
 
 noncomputable section
 namespace SiegelZilberPink.ThetaNullArithmetic

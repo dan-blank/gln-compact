@@ -5,8 +5,6 @@ open scoped NumberField Classical ComplexConjugate
 open NumberField IsDedekindDomain Filter Topology WithZero
 open AdelicSymplecticBasics (Pl Fv toV)
 open AutomorphicRepresentationsGL (IdeleGroup₃ FiniteAdeles₄ CP RP ev principalIdele₂ coE localIdeleEmbedding₂ IntegralFiniteAdeleUnits Uf uC)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.UnramifiedReciprocity
 variable {E : Type} [Field E] [NumberField E] [IsCMField E]
@@ -185,8 +183,6 @@ section
 open scoped NumberField Classical ComplexConjugate
 open NumberField IsDedekindDomain Filter Topology WithZero Polynomial
 open AdelicSymplecticBasics (Pl Fv toV)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.UnramifiedReciprocity
 theorem card_sq {F : Type} [Field F] [Finite F] (σ : F →+* F) (hσ : ∀ x, σ (σ x) = x) {a : F} (ha : σ a ≠ a) :
@@ -353,8 +349,6 @@ section
 open scoped NumberField Classical ComplexConjugate
 open NumberField IsDedekindDomain Polynomial
 open AdelicSymplecticBasics (Pl Fv toV)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula
 open UnramifiedReciprocity
@@ -398,8 +392,6 @@ open scoped NumberField Classical ComplexConjugate
 open NumberField IsDedekindDomain Filter Topology WithZero
 open AdelicSymplecticBasics (Pl Fv toV)
 open AutomorphicRepresentationsGL (IdeleGroup₃ FiniteAdeles₄ CP RP ev principalIdele₂ coE localIdeleEmbedding₂ IntegralFiniteAdeleUnits Uf uC)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.CMHeckeCharacter
 open UnitaryTraceFormula.UnramifiedReciprocity
@@ -481,8 +473,6 @@ open scoped NumberField Classical ComplexConjugate
 open NumberField IsDedekindDomain Filter Topology WithZero
 open AdelicSymplecticBasics (Pl Fv toV)
 open AutomorphicRepresentationsGL (IdeleGroup₃ FiniteAdeles₄ CP RP ev principalIdele₂ coE localIdeleEmbedding₂ IntegralFiniteAdeleUnits Uf uC)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.CMHeckeCharacter
 open UnitaryTraceFormula.UnramifiedReciprocity

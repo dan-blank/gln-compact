@@ -3,7 +3,6 @@ import ForMathlib.Compatibility.ShortNames
 import Reciprocity.RegularWeight.PadicHodgeTheory.ExactWeights.AbstractSeparation
 section
 open scoped Matrix Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers
 def HoldsForAlgClosedNonarchFields (P : ∀ (K : Type) [Field K], AbsoluteValue K ℝ → Prop) : Prop :=
@@ -102,8 +101,6 @@ def PolynomialModelImplication : Prop := Det → Act → Jap → Core
 end NonPolarizableAndCovers
 end
 end
-section
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers
 namespace FiniteDimensionCriterion
@@ -170,10 +167,8 @@ theorem det_holds : Det := by
   linarith
 end NonPolarizableAndCovers
 end
-end
 section
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers
 namespace GaussNormBounds
@@ -313,7 +308,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers
 namespace GaussNormSupremum
@@ -386,7 +380,6 @@ end
 end
 section
 open scoped Matrix Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers
 namespace GaussBlockDecompositionNearOne
@@ -547,7 +540,6 @@ end
 end
 section
 open scoped Matrix Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers
 namespace GaussBigCellNeighbourhood
@@ -636,7 +628,6 @@ end GaussBigCellNeighbourhood
 end NonPolarizableAndCovers
 end
 end
-section
 namespace NonPolarizableAndCovers
 
 theorem gauss_holds : NonPolarizableAndCovers.Gauss := by
@@ -648,11 +639,8 @@ theorem cell_holds : NonPolarizableAndCovers.Cell := by
   exact GaussBigCellNeighbourhood.cell_of hv N ρ g x h0 h1 hI hx
 
 end NonPolarizableAndCovers
-end
 section
 open scoped Matrix Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers
 namespace CellActionBound
@@ -838,8 +826,6 @@ end
 end
 section
 open scoped Matrix Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers
 namespace BorelCharacterCloseness
@@ -982,8 +968,6 @@ end
 end
 section
 open scoped Matrix Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers
 namespace UnipotentDifference
@@ -1105,8 +1089,6 @@ end
 end
 section
 open scoped Matrix Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers
 open CellActionBound BorelCharacterCloseness UnipotentDifference
@@ -1227,8 +1209,6 @@ end
 end
 section
 open scoped Matrix Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.NonarchimedeanSection
 variable {K : Type} [Field K] {v : AbsoluteValue K ℝ}
@@ -1331,8 +1311,6 @@ end
 end
 section
 open scoped Matrix Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.TranslationContraction
 open NonPolarizableAndCovers.NonarchimedeanSection

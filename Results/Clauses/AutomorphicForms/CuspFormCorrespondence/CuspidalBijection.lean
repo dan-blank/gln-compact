@@ -2,7 +2,6 @@ import Results.Clauses.AutomorphicForms.CuspFormCorrespondence.Statement
 import Results.Clauses.PadicHodgeTheory.HodgeNumbers.SatakeFromPointCounts
 import Functoriality.SmallRank.PadicGroups.JacquetExponents.PolynomialRoots
 
-set_option autoImplicit false
 
 open NumberField Filter Complex
 open scoped Classical Topology

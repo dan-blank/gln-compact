@@ -7,7 +7,6 @@ import Functoriality.SmallRank.PadicGroups.ZelevinskyClassification.SortedCuspid
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
 open scoped TensorProduct Pointwise NNReal
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace LocalHarmonicAnalysis.LinkedSegments
@@ -60,8 +59,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
 open scoped TensorProduct Pointwise NNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace LocalHarmonicAnalysis.ClassTwistDual
@@ -237,9 +234,7 @@ theorem unlinkedSegmentsIrreducible₂ : AutomorphicRepresentationsGL.UnlinkedSe
 end LocalHarmonicAnalysis
 end
 end
-section
 namespace LocalHarmonicAnalysis
 theorem quasiSquareIntegrableIffSegment₂ : AutomorphicRepresentationsGL.QuasiSquareIntegrableIffSegment := LinkedSegments.quasiSquareIntegrableIffSegment_of_unlinkedIrreducible unlinkedSegmentsIrreducible₂
 theorem LinkedSegments.genericEqUnlinkedSegmentProduct_holds : AutomorphicRepresentationsGL.GenericEqUnlinkedSegmentProduct := LinkedSegments.genericEqUnlinkedSegmentProduct_of_unlinkedIrreducible unlinkedSegmentsIrreducible₂
 end LocalHarmonicAnalysis
-end

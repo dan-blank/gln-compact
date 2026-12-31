@@ -7,7 +7,6 @@ public import AbcConjecture.Foundations.Spectral
 open Finset
 noncomputable section
 namespace AbcFoundations.Tiling.ClosedArrays
-set_option linter.unusedSectionVars false
 variable {V P : Type} {X : V → Type} [Fintype V] [DecidableEq V] [∀ v, Fintype (X v)] {Y E : (∀ v, X v) → ℚ}
 
 def words (Y E : (∀ v, X v) → ℚ) (ν k : ℕ) : (∀ v, Fin ν → X v) → ℚ :=

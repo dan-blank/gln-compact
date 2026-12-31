@@ -1,7 +1,5 @@
 import ArtinConjecture.GaloisFields.Topology.ChainPullback.FundamentalDomainIntegrals
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 open NumberField Matrix MeasureTheory Complex ArtinGalois.Z
 open scoped Classical ComplexOrder ENNReal
 noncomputable section

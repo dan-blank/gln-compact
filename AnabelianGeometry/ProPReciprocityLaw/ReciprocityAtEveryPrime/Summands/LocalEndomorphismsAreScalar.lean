@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.ReciprocityAtEveryPrime.Summands.For
 import AnabelianGeometry.ProPReciprocityLaw.ReciprocityAtEveryPrime.Summands.LinkedPartsAreTwistsUpToDuality
 import AnabelianGeometry.ProPReciprocityLaw.ReciprocityAtEveryPrime.Summands.HodgeFiltrationRelations
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Dyadic.Summands
 

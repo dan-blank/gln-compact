@@ -4,7 +4,6 @@ section
 
 open MvPowerSeries NormFunctor.FiB NormFunctor.GradedEnumeration
 
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace NormFunctor.FiD
@@ -193,7 +192,6 @@ theorem filtExM : NormFunctor.C.FiltEx := by
 end NormFunctor.C
 end
 end
-section
 
 noncomputable section
 namespace NormFunctor.C
@@ -330,7 +328,6 @@ theorem twistM : Twist := by
       (RingHom.ker (augMap : AddMonoidAlgebra A (ι → ZMod (l ^ n)) →+* A) ⊔ 𝔟.map alg) j
     rwa [Ideal.map_sup, ← hz, Ideal.map_map, hs'alg] at h3
 end NormFunctor.C
-end
 end
 section
 

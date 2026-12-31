@@ -6,7 +6,6 @@ import Mathlib.MeasureTheory.Group.Integral
 import Mathlib.MeasureTheory.Measure.Haar.Basic
 import Mathlib.Analysis.InnerProductSpace.Adjoint
 
-set_option autoImplicit false
 
 open Filter MeasureTheory Topology ContinuousLinearMap
 open scoped ENNReal InnerProductSpace ComplexConjugate

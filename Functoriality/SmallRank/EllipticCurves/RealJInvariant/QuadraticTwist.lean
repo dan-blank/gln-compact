@@ -288,7 +288,6 @@ theorem goodM_quadratic_twist (K : Fld) [NumberField K] : ∀ (A B δ : K) (y : 
 end TotallyRealModularity.QuadraticTwistPoints
 end
 end
-section
 noncomputable section
 namespace TotallyRealModularity
 
@@ -296,5 +295,4 @@ theorem tw2 : QuadraticTwistAlmostAllPlaces := fun K _ => ⟨QuadraticTwistPoint
 
 end TotallyRealModularity
 
-end
 end

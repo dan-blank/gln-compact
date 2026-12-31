@@ -5,8 +5,6 @@ open scoped NumberField TensorProduct Matrix Topology Classical
 open NumberField
 open UnitaryLift (V OddUnitaryIndex OddFormMatrix)
 open LocalHarmonicAnalysis.FlathNumberField (AdeleRingProduct ArchimedeanCompletionProduct φK eC)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange
 namespace AdelicUnitarySplitting

@@ -1,6 +1,5 @@
 import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.SatoTateUniqueness.ImageComparison
 
-set_option autoImplicit false
 
 noncomputable section
 

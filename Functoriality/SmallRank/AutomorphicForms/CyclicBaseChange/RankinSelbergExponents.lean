@@ -9,7 +9,6 @@ import Functoriality.SmallRank.NumberFields.PlacesInExtensions.HeckeCharacterCom
 section
 open NumberField Filter Topology
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryConverseTheorem.SolubleBaseChangeInduction
 namespace RankinSelbergGoodPlaces
@@ -160,7 +159,6 @@ end
 section
 open NumberField Filter Topology
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryConverseTheorem.SolubleBaseChangeInduction
 namespace RankinSelbergGoodPlaces
@@ -294,7 +292,6 @@ end
 section
 open NumberField Filter Topology
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryConverseTheorem.SolubleBaseChangeInduction
 namespace DL
@@ -438,7 +435,6 @@ end
 section
 open NumberField Filter Topology
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryConverseTheorem.SolubleBaseChangeInduction
 open AutomorphicRepresentationsGL hiding WBC

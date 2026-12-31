@@ -1,7 +1,6 @@
 import Results.Clauses.PadicHodgeTheory.PeriodRings.Defs
 import Reciprocity.AllWeights.EtaleCohomology.WeightMonodromy.LocalRestriction
 
-set_option autoImplicit false
 
 open PadicHodge
 

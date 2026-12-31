@@ -14,7 +14,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
-set_option linter.unusedVariables false
 noncomputable section
 namespace SemistableCompatibility.T
 structure SteinbergPointRep {k : Fld} [NumberField k] [IsCMField k] {p : ℕ} [Fact p.Prime] (ι : Ql p ≃+* ℂ) (w : Pl k)
@@ -118,8 +117,6 @@ open AutomorphicComparison (Rp GLv)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SemistableCompatibility.SphericalLocalComponents
 variable {k : Fld} [NumberField k] [IsCMField k] {p : ℕ} [Fact p.Prime]
@@ -254,8 +251,6 @@ section
 
 open scoped NumberField Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SemistableCompatibility.SemistableDeRhamOfLocal
 variable {l : ℕ} [Fact l.Prime]

@@ -3,7 +3,6 @@ import Results.AllFields.WeilFormLifts.IrreducibleExponent
 import Results.AllFields.BlockLifts.Embedding
 import Results.AllFields.WeilForm.Main
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Matrix Complex

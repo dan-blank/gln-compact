@@ -2,7 +2,6 @@ import Functoriality.SmallRank.LFunctions.UnitaryNonvanishing.IsobaricNiceness
 import Functoriality.SmallRank.AutomorphicForms.UnitarityOfLifts.SatakeTwists
 open NumberField Filter Topology Polynomial
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.IrreducibleSupportProducts
 open AutomorphicRepresentationsGL hiding WBC

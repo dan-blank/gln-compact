@@ -14,8 +14,6 @@ import Functoriality.SmallRank.AutomorphicForms.QuadraticInduction.Halving
 import Functoriality.SmallRank.GaloisRepresentations.AttachedRepresentations.HeckeCharacters
 open NumberField Filter Polynomial
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TotallyRealModularity.BaseChangeInfinitesimalCharacter
 open CharactersWithLocalConditions AutomorphyLiftingStatement AutomorphicTensorProduct BaseChangeAndInduction BaseChangeAndInduction.Ar InfinitePlace

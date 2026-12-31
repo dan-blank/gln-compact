@@ -31,7 +31,6 @@ theorem hf_act (u k : RamanujanSelberg.KO Q.x.v (m + 1)) :
 set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 800000 in
-set_option synthInstance.maxHeartbeats 200000 in
 omit hD in
 theorem isLocallyConstant_Fk : IsLocallyConstant (TranslatedWhittakerPeriod Q t W) := by
   obtain ⟨V, hVo, hV1, hVW⟩ := whittaker_right_invariant_open Q σ _ W hW

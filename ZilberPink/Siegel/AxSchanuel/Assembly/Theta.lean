@@ -1,8 +1,6 @@
 import Mathlib
 import ZilberPink.Siegel.AxSchanuel.Statements.Part06
 import ZilberPink.Siegel.AxSchanuel.Assembly.TautologicalPeriodMap
-set_option autoImplicit false
-set_option linter.deprecated false
 noncomputable section
 namespace SiegelZilberPink.AxSchanuelOnArc
 open Matrix Complex Filter Topology Metric

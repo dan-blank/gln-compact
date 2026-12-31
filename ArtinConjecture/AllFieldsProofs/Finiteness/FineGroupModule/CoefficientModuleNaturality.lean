@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.Finiteness.FineGroupModule.CoefficientModule
 import ArtinConjecture.AllFields.Complexes.OrdinaryChains.Local.Components
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.FineGroupModule
 open ArtinAllFields.Cx ArtinAllFields.Cx.Lc ArtinAllFields.EF.Sh ArtinAllFields.EF.BlockStep₂ Topology

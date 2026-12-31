@@ -4,7 +4,6 @@ import ArtinConjecture.SolubleLayers.LinearMethod.LocalModel.UnramifiedQuadratic
 import ArtinConjecture.SolubleLayers.LinearMethod.WeightLemmas
 import ArtinConjecture.SolubleLayers.CharacterMainConjecture.ExplicitReciprocity.LocalFields.Main
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.EF.An.WeightCharacter
 open ArtinSoluble ArtinSoluble.L ArtinSoluble.L.Loc Filter Topology IntermediateField
 variable {p : ℕ} [P : Fact p.Prime] {K : PField p} [FiniteDimensional ℚ_[p] K]

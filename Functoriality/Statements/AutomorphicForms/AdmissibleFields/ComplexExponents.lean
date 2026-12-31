@@ -6,8 +6,6 @@ import Functoriality.SmallRank.AutomorphicForms.Temperedness.WeightZero
 section
 open NumberField IsDedekindDomain Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AdmissibleField.ComplexPlaceExponents
 open AutomorphicRepresentationsGL hiding WBC
@@ -108,8 +106,6 @@ end
 section
 open NumberField IsDedekindDomain Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AdmissibleField.ComplexPlaceExponents
@@ -192,8 +188,6 @@ end
 section
 open NumberField IsDedekindDomain Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AdmissibleField

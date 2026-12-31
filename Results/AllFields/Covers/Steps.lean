@@ -2,7 +2,6 @@ import Results.AllFields.Covers.Statement
 import Results.Clauses.AutomorphicForms.LanglandsParameters.BrauerNesbitt
 import Results.Clauses.AutomorphicForms.Functoriality.Statement
 
-set_option autoImplicit false
 
 open NumberField Filter Matrix Complex
 open scoped Classical Kronecker

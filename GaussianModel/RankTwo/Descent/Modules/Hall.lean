@@ -8,7 +8,6 @@ namespace RankTwoForms.Descent
 open GaussianFoundations GaussianFoundations.Galois Maass Lin.Sub Filter Topology
 variable {Ω k : Lin} [Tensor Ω] [Complete Ω] [Tensor k] {S : GenericSurface Ω} {f : SitedFieldEmbedding S.const.lin k} {I : Type} {l : Filter I} {L : I → Lin}
   [∀ i, Sited (L i)] {P : I → Type} {w : ∀ i, Weight (P i)} {T R : Set Site} {δ Λ m t ε μ ν η e : ℝ} {X W J : k.Sub Unit} {A : Ω.Sub Unit}
-set_option linter.unusedSectionVars false
 
 theorem Grows.exists_general [Complete k] [IsRich k] (h : Grows R X J t m) (c : R.Countable) (c' : T.Countable) (d : Disjoint T R) (x : On T X) (p : 0 ≤ t)
     (e : 0 < ε) : ∃ U, On Tᶜ U ∧ rk U ≤ t ∧ m - ε ≤ exc (X ⊓ U) J := by

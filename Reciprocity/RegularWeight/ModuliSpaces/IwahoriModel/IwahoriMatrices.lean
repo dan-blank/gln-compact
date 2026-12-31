@@ -8,7 +8,6 @@ import Functoriality.SmallRank.AbelianVarieties.AbelianSchemes.BaseChangeLemmas
 import Functoriality.SmallRank.ModuliSpaces.PELModuli.Defs
 import Functoriality.SmallRank.AbelianVarieties.AbelianSchemes.Rigidity
 section
-set_option linter.unusedSectionVars false
 open scoped NumberField TensorProduct Matrix Classical
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup
 noncomputable section
@@ -149,7 +148,6 @@ end IwahoriModel.IwahoriModelAssembly
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 noncomputable section
@@ -308,7 +306,6 @@ end IwahoriModel.IwahoriDoubleCosetMatrices
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 noncomputable section
@@ -556,7 +553,6 @@ end IwahoriModel.IwahoriDoubleCosetMatrices
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 noncomputable section
@@ -612,7 +608,6 @@ end IwahoriModel.IwahoriDoubleCosetMatrices
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 noncomputable section
@@ -648,7 +643,6 @@ end IwahoriModel.IwahoriLevelModel₂.FrameDeterminantsIsogenyFactors
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 noncomputable section
@@ -732,7 +726,6 @@ end IwahoriModel.IwahoriLevelModel₂.FrameDeterminantsIsogenyFactors
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 noncomputable section
@@ -760,7 +753,6 @@ end IwahoriModel.IwahoriLevelModel₂.FrameDeterminantsIsogenyFactors
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 noncomputable section

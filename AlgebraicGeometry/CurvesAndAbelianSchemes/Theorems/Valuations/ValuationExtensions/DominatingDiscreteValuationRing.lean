@@ -1,9 +1,7 @@
 import ForMathlib.Compatibility.Declarations
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.DimensionTheory.KrullAkizuki
-section
 namespace FermatProofs.S_ValuationSubring_exists_isDiscreteValuationRing_dominates_of_finiteDimensional
 
-set_option autoImplicit false
 
 universe u v
 
@@ -109,10 +107,8 @@ theorem solution
   DvrFiniteExtension.main W hW
 end S_ValuationSubring_exists_isDiscreteValuationRing_dominates_of_finiteDimensional
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u v
 

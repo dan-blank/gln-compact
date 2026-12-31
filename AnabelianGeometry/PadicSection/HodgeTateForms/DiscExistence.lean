@@ -1,7 +1,6 @@
 import AnabelianGeometry.PadicSection.HodgeTateForms.LocalModel
 import AnabelianGeometry.PadicSection.Covers.SpecialFibre
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.PadicSection.Forms

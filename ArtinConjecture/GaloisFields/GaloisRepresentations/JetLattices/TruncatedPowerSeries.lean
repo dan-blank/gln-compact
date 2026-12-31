@@ -1,7 +1,6 @@
 import Mathlib
 set_option autoImplicit false
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinGaloisProofs.BoundedAbstractLattice
 
 variable {σ K O A : Type} [Fintype σ] [Field K] [CommRing O] [CommRing A] [Algebra O A]

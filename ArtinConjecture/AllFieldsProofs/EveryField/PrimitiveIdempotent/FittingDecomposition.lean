@@ -3,7 +3,6 @@ import ArtinConjecture.SolubleLayers.Algebra.CompleteLocalRings.Completeness
 import ArtinConjecture.SolubleLayers.Algebra.CompleteLocalRings.Defs
 import ArtinConjecture.AllFields.RigidSpaces.RieszProjector.FunctionalCalculus
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 namespace ArtinAllFieldsProofs.ComplexEndomorphismFinite
 open Polynomial IsLocalRing
 

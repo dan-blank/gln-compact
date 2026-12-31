@@ -11,7 +11,6 @@ section
 open ChangeOfWeight CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace EquivariantMapOnCochains
@@ -61,7 +60,6 @@ section
 open ChangeOfWeight CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace PolynomialOperatorEvaluation
@@ -102,7 +100,6 @@ section
 open ChangeOfWeight CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace NormMapEquivariance
@@ -174,7 +171,6 @@ section
 open ChangeOfWeight CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace InducedNormInclusion
@@ -240,7 +236,6 @@ section
 open ChangeOfWeight CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace NormOnCohomology
@@ -282,7 +277,6 @@ section
 open ChangeOfWeight CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace InducedPointwiseMap
@@ -363,7 +357,6 @@ section
 open ChangeOfWeight CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace EliminationBaseCase
@@ -429,7 +422,6 @@ section
 open ChangeOfWeight CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace EliminationInductionStep
@@ -518,7 +510,6 @@ section
 open ChangeOfWeight CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace EliminationOnCohomology
@@ -572,7 +563,6 @@ end EliminationOnCohomology
 end Classicality
 end
 end
-section
 
 namespace Classicality
 
@@ -580,7 +570,6 @@ theorem intSh_holds : Classicality.T.IntSh := InteriorKillingAssembly.intSh_of E
 
 end Classicality
 
-end
 section
 
 open CharactersWithLocalConditions
@@ -630,7 +619,6 @@ end LocalGaloisRelation
 end Classicality
 end
 end
-section
 
 namespace Classicality
 theorem uLimLoc_holds : T.ULimLoc :=
@@ -638,14 +626,11 @@ theorem uLimLoc_holds : T.ULimLoc :=
     ⟨ConstantSequenceRepresentation.isIntegralRepOverFiniteExt_local hLF hS hP hj, LocalGaloisRelation.relL detTr_holds hLF hP hBd hX hS htr hGF⟩
 end Classicality
 
-end
-section
 
 namespace Classicality
 theorem invariantsGenerated_holds : Classicality.InvariantMapsStatements.InvariantsGenerated := GenerationAssembly.gen_of DeltaIdealMembership.del_holds InvariantGenerationStep.step_holds GenerationBaseCase.base_holds
 end Classicality
 
-end
 section
 
 open ChangeOfWeight Filter NumberField MvPolynomial CategoryTheory
@@ -657,7 +642,6 @@ open IwahoriModel.VH (UUa siegel)
 open NormFunctor (diamondEliminationIdeal)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace QuotientMapExistence
@@ -690,7 +674,6 @@ section
 open ChangeOfWeight Filter NumberField MvPolynomial CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace DescentToNorms

@@ -11,7 +11,6 @@ import Functoriality.SmallRank.LFunctions.RankinSelbergData.NonvanishingRightOfH
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
 open scoped TensorProduct Pointwise NNReal
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace CyclicBaseChange
@@ -224,7 +223,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.WhittakerModelReference
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -360,7 +358,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.WhittakerModelReference
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -493,7 +490,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange
 namespace WhittakerModelReference
@@ -522,7 +518,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.RestrictedReferenceData
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -693,8 +688,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.RestrictedReferenceData
 def TPackY : Prop := ∀ (E : Type) [Field E] [NumberField E] [IsCMField E] (n : ℕ) (κ b0 : ℝ) (ψ : UnitaryLift.UnramifiedTraceCharacter E)
@@ -832,12 +825,9 @@ end nv
 end CyclicBaseChange.RestrictedReferenceData
 end
 end
-section
 namespace UnitaryConverseTheorem
 theorem uliftK : UnitaryBaseChange.ULiftK := UnitaryBaseChange.uLift BaseChangeAndInduction.Main.isobaricStrongMultiplicityOne_holds₂ BaseChangeAndInduction.Main.glob RankinSelbergTheory.Main.ms RankinSelbergTheory.Main.h2
 end UnitaryConverseTheorem
-end
-section
 namespace CyclicBaseChange
 namespace RestrictedReferenceData
 theorem tPackY' : TPackY := fun _ _ _ _ _ _ _ _ _ _ _ n1 hb0 hU hL hL2 hL3 h31 =>
@@ -849,4 +839,3 @@ theorem nonvanishingUnramifiedCMOrder_of_lift (hE : TEntX) (h3 : TLift3) : Nonva
     hE h3 UnitaryConverseTheorem.uliftK UnitaryWhittaker.existsGenericUnitaryRepLargeStep' UnitaryWhittaker.endGlob_all UnitaryLift.tPsi UnitaryLift.tUnrE (UnitaryLift.tFam' RankinSelbergTheory.Main.sha) UnitaryLift.tLF
     (UnitaryLift.lift RankinSelbergTheory.Main.sha RankinSelbergTheory.Main.fe RankinSelbergTheory.Main.h2) RankinSelbergTheory.Main.sha
 end CyclicBaseChange
-end

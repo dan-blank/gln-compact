@@ -16,8 +16,6 @@ import Functoriality.SmallRank.AutomorphicForms.PGL2Cohomology.FiniteComponents
 import Functoriality.SmallRank.AutomorphicForms.PGL2Cohomology.AuxiliaryLevel
 import Functoriality.SmallRank.HeckeAlgebras.DegreeShiftingUnramified.SubquotientExistence
 import Functoriality.SmallRank.AutomorphicForms.PGL2Cohomology.FinitenessAnyLevel
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 section
@@ -40,9 +38,6 @@ end
 end
 end MiddleDegreeVanishing
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 section
@@ -123,9 +118,6 @@ end
 end
 end MiddleDegreeVanishing
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 section
@@ -164,12 +156,8 @@ end
 end
 end MiddleDegreeVanishing
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
-section
 
 
 namespace UnramifiedAuxiliaryPlaces
@@ -178,7 +166,5 @@ theorem finP_of_topFin_geo_neat (h1 : ArithmeticGroupCohomology.TopFin) (h2 : Ar
   fun l F _ _ S T _ _ _ L a N _ _ j => FiniteDetectionOfClasses.fin_any h1 h2 h3 h5 B.auxiliary_places l F S T L a N j
 end UnramifiedAuxiliaryPlaces
 
-end
 end MiddleDegreeVanishing
-end
 end

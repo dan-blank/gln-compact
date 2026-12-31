@@ -15,7 +15,6 @@ open TameTaylorWilesSystems (Pl Fv)
 
 noncomputable section
 namespace DerivedPatching.AbelianFunctionsCommutators
-set_option linter.unusedSectionVars false
 variable {l : ℕ} [Fact l.Prime] {F : Fld} [NumberField F] [IsCMField F]
 
 theorem hom_comm {A : Type} [CommGroup A] {H : Subgroup G} {f : G → A} (hf : IsHom H f) {h : G} (hh : h ∈ ⁅H, H⁆) :
@@ -279,7 +278,6 @@ open LocalGlobalTorsion
 
 noncomputable section
 namespace DerivedPatching.AbelianFunctionsCommutators
-set_option linter.unusedSectionVars false
 variable {l : ℕ} [Fact l.Prime] {E E' : Cf l} {F : Fld} [NumberField F] [IsCMField F] {D : PGL2HeckeData F E}
 
 def productRayClassChar (c : Pc D E') (θ : RC F (OE E')) : RC F c.T.R where

@@ -3,7 +3,6 @@ import ZilberPink.Siegel.WeaklySpecial.ComplexStructure
 import ZilberPink.Siegel.WeaklySpecial.WeightedComparison
 import ZilberPink.SiegelEffective.EffectiveSizes.SiegelQuadraticForm
 
-set_option autoImplicit false
 noncomputable section
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 namespace AbelianUniformBounds.P.MumfordTateHodgeBound

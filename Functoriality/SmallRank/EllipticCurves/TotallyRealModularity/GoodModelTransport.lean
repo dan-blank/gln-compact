@@ -670,8 +670,6 @@ end
 end
 section
 open Matrix Filter Topology MeasureTheory Function
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TotallyRealModularity.Lo
 open AutomorphicRepresentationsGL AutomorphicRepresentationsGL.Loc GT
@@ -708,8 +706,6 @@ end
 section
 open Matrix Filter Topology MeasureTheory Function NumberField Complex
 open NumberField.InfinitePlace.Completion
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TotallyRealModularity.Lo
 open AutomorphicRepresentationsGL.Loc GT
@@ -739,8 +735,6 @@ end
 section
 open Matrix Filter Topology MeasureTheory Function NumberField Complex
 open NumberField.InfinitePlace.Completion
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace TotallyRealModularity.Lo
@@ -866,8 +860,6 @@ end
 end
 section
 open Matrix Complex
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.RotationCasimirLemmas
 open AutomorphicRepresentationsGL AutomorphicRepresentationsGL.Loc GT RamanujanSelberg.CapelliOperatorCalculus

@@ -2,7 +2,6 @@ import Results.Clauses.LFunctions.Poles.NormCharacters
 import Results.Clauses.LFunctions.Poles.PoleOrder
 import Reciprocity.LocalLanglands.EulerFactors.RankinSelbergFactors
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Complex

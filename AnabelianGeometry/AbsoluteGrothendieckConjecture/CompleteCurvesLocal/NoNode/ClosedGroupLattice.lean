@@ -1,6 +1,5 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocal.NoNode.HyperplaneCocycleStatement
 
-section
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.N.K
 open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.MultivariableSenOperator.Stmt AbsoluteGrothendieck.GaussPointSenTheory.Stmt AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.IwasawaAlgebraModules AbsoluteGrothendieck.SenSplittingMarkedGroup Topology
 open AbsoluteGrothendieck.ClosedSurfaceGroupGalois.L0 (Ctx Mod)
@@ -51,9 +50,7 @@ theorem exists_closed_pair_foxDerivationMatrix (M : Mod X) : IsOpen (M.V : Set X
 
 end
 end AbsoluteGrothendieck.ClosedSurfaceTowers.N.K
-end
 
-section
 
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.N.K
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound Filter Topology
@@ -88,9 +85,7 @@ theorem restrict_mem_weight_one_of_mem_weightOneHoms {X : Ctx p} (A : Arith X.to
 
 end
 end AbsoluteGrothendieck.ClosedSurfaceTowers.N.K
-end
 
-section
 
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.N.K
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound Filter Topology
@@ -174,9 +169,7 @@ theorem additive_map_factor_through_abelianization {X : Ctx p} (M : Mod X) {w : 
 
 end
 end AbsoluteGrothendieck.ClosedSurfaceTowers.N.K
-end
 
-section
 
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.N.K
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound Filter Topology
@@ -279,4 +272,3 @@ theorem algebraicFormsSpan_of_existence (p : ℕ) [Fact p.Prime] (h : ClosedGrou
 
 end
 end AbsoluteGrothendieck.ClosedSurfaceTowers.N.K
-end

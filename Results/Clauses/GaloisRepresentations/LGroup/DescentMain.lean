@@ -3,7 +3,6 @@ import Results.Clauses.GaloisRepresentations.LGroup.CyclicDescent
 import Results.Clauses.GaloisRepresentations.LGroup.CliffordTheory
 import Results.Clauses.AutomorphicForms.Functoriality.Main
 
-set_option autoImplicit false
 
 open MainClauses.ArithmeticGeometry.LGroupGaloisRepresentations in
 theorem MainClauses.ArithmeticGeometry.descents : Words ∧ Descents :=

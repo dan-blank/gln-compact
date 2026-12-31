@@ -2,8 +2,6 @@ import Mathlib
 import ZilberPink.ModularEffective.Relations.GenericPoint
 import ZilberPink.Modular.Reduction.Main
 
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 namespace ModularEffective
 

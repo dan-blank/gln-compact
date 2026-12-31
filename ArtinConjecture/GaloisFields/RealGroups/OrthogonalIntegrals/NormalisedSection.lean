@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.RealGroups.ArchimedeanTestFunction.Positivit
 import ForMathlib.Compatibility.MemLp
 import ArtinConjecture.GaloisFields.RealGroups.OrthogonalIntegrals.TranslationInvariance
 set_option autoImplicit false
-set_option linter.all false
 open Matrix MeasureTheory
 open scoped ComplexConjugate
 noncomputable section

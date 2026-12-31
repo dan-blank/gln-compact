@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.Statements.RamifiedPlaces.StepLemmas
 set_option autoImplicit false
-set_option linter.all false
 open NumberField IsDedekindDomain
 noncomputable section
 namespace ArtinGaloisProofs.locBdJ

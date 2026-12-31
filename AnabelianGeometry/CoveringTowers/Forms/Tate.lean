@@ -1,7 +1,6 @@
 import AnabelianGeometry.CoveringTowers.Forms.Weil.Circle
 import Results.Clauses.AutomorphicForms.TwistedDescent.Main
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower.Forms
 

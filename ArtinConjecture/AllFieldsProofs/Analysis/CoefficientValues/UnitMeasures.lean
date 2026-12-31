@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EveryField.Analysis.CriticalModule.Overconverge
 import ArtinConjecture.AllFields.EveryField.Analysis.Measure.Rules
 import ArtinConjecture.AllFieldsProofs.Analysis.CoefficientValues.AdicContinuity
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Polynomial
 namespace ArtinAllFieldsProofs.AnalyticCoefficientValues

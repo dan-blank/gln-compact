@@ -2,7 +2,6 @@ import Results.AllFields.OpenVarieties.Models
 import Results.Clauses.EtaleCohomology.Mixed.LongExactSequence
 import Results.Clauses.EtaleCohomology.Mixed.ExtTowers
 
-set_option autoImplicit false
 
 open AlgebraicGeometry CategoryTheory UnitarySimilitudeShimura ReciprocityAllWeights.EtaleCohomologyOfVarieties
 

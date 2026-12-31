@@ -10,7 +10,6 @@ open LocalHarmonicAnalysis.LinkedSegments (supp)
 noncomputable section
 namespace AutomorphyLifting.DescentStepTower
 open PolarisedDeformation
-set_option linter.unusedSectionVars false
 variable {l n : ℕ} [Fact l.Prime] {K : Fld} [NumberField K]
 
 def ovr (P : Ideal Zb) (hP : P.IsMaximal) : UnitarySimilitudeShimura.Over K (pt K P hP).v := ⟨P, hP, rfl⟩

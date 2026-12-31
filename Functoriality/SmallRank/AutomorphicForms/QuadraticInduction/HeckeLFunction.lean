@@ -10,7 +10,6 @@ import Functoriality.SmallRank.AutomorphicForms.QuadraticInduction.CentralCharac
 section
 open NumberField Filter Topology Complex
 open scoped Classical
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace BaseChangeAndInduction.CharacterGammaInduction
@@ -109,10 +108,8 @@ theorem heckeL (hS : RankinSelbergTheory.Sha) (hP : RankinSelbergTheory.Part) (h
 end BaseChangeAndInduction.CharacterGammaInduction
 end
 end
-section
 namespace BaseChangeAndInduction
 theorem heckeL (hS : RankinSelbergTheory.Sha) (hP : RankinSelbergTheory.Part) (hE : RankinSelbergTheory.Ent) (hN : RankinSelbergTheory.LocalFactorsHaveNoPoles₂) (hF : RankinSelbergTheory.GlobalFunctionalEquation₂) (G : Glob) (T : TateG) : QuadraticCharacterInduction.HeckeL :=
   CharacterGammaInduction.heckeL hS hP hE hN hF G T
 theorem omgFin (P : AutomorphicTensorProduct.Places) : QuadraticCharacterInduction.CentralCharacterFinitePlace := CharacterGammaInduction.omgFin P
 end BaseChangeAndInduction
-end

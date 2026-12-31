@@ -15,7 +15,6 @@ open IsDedekindDomain NumberField AutomorphyLiftingStatement MeasureTheory Defin
 open AutomorphicComparison (Rp GLv)
 open AutomorphicRepresentationsGL (GA G1 Γ1 𝒩 finitePlaceEmbeddingGL rationalToAdelicGL₄ adelicUnipotentRadical res1 Cen)
 open SymplecticTransfer (rt IntegralGLSubgroup Blocks)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceComparison.ConstantTermAnalysis
 variable {n : ℕ}
@@ -55,7 +54,6 @@ open AutomorphicRepresentationsGL (GA G1 Γ1 𝒩 finitePlaceEmbeddingGL rationa
 open SymplecticTransfer (rt IntegralGLSubgroup Blocks)
 open AdelicSymplecticBasics (Pl Fv)
 open LocalHarmonicAnalysis.FlathNumberField (jG AdeleRingProduct isClosedEmbedding_jG)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceComparison.ConstantTermAnalysis
 variable {n : ℕ} {β : Blocks n}
@@ -75,7 +73,6 @@ open NumberField MeasureTheory Filter
 open AutomorphicRepresentationsGL (GA G1 Γ1 𝒩 rationalToAdelicGL₄ adelicUnipotentRadical res1 Cen)
 open SymplecticTransfer (rt Blocks IsQ Rad)
 open LocalHarmonicAnalysis.FlathNumberField (jG AdeleRingProduct φK)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceComparison.ConstantTermAnalysis.C
 variable {K : Type} [Field K] [NumberField K] {n : ℕ}
@@ -170,7 +167,6 @@ open NumberField MeasureTheory Filter
 open AutomorphicRepresentationsGL (GA G1 Γ1 𝒩 rationalToAdelicGL₄ adelicUnipotentRadical res1 Cen)
 open SymplecticTransfer (rt Blocks IsQ Rad)
 open LocalHarmonicAnalysis.FlathNumberField (jG AdeleRingProduct φK)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceComparison.ConstantTermAnalysis.C
 open AutomorphicRepresentationsGL
@@ -306,7 +302,6 @@ open scoped NumberField TensorProduct Matrix Topology Classical
 open IsDedekindDomain NumberField AutomorphyLiftingStatement MeasureTheory DefiniteUnitaryGroup Filter
 open AutomorphicComparison (Rp GLv)
 open SymplecticTransfer (rt IntegralGLSubgroup Blocks)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceComparison.ConstantTermAnalysis
 open SymplecticTransfer (mem_integralGLSubgroup)
@@ -323,7 +318,6 @@ section
 open scoped Topology Classical InnerProductSpace ComplexConjugate
 open MeasureTheory Filter
 open SymplecticTransfer LocalHarmonicAnalysis EisensteinContinuation.N
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceComparison.CuspidalHeckePairing
 theorem inner_apply_eq_heckeEigenvalue_mul {G : Type} [Group G] {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
@@ -412,7 +406,6 @@ open AutomorphicRepresentationsGL (GA G1 Γ1 𝒩 finitePlaceEmbeddingGL rationa
 open SymplecticTransfer (rt IntegralGLSubgroup Blocks)
 open AdelicSymplecticBasics (Pl Fv)
 open LocalHarmonicAnalysis.FlathNumberField (jG AdeleRingProduct isClosedEmbedding_jG IsNormOneEmbedding KD adK ArchimedeanCompletionProduct pF ComapUnipotentRadical)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceComparison.ConstantTermAnalysis
 variable {n : ℕ} {β : Blocks n} {K : Type} [Field K] [NumberField K]

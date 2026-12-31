@@ -12,7 +12,6 @@ import AnabelianGeometry.ReciprocityLaw.Prym.Specialise
 import AnabelianGeometry.ReciprocityLaw.Prym.TraceTransfer
 import AnabelianGeometry.ReciprocityLaw.Prym.Untwisting
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Prym
 

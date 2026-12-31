@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.AutomorphicForms.RepresentativeIndependence.
 import ArtinConjecture.GaloisFields.AutomorphicForms.DeRhamDifferential.DerivativeSmoothness
 import Functoriality.SmallRank.RealGroups.EulerPoincareKernels.SmoothFunctions
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open NumberField IsDedekindDomain Filter
 open scoped Classical TensorProduct Matrix Kronecker Matrix.Norms.Operator
 noncomputable section

@@ -28,7 +28,6 @@ section
 
 open CategoryTheory Rep Classicality
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality
 namespace ProductCohomologyRetract
@@ -132,7 +131,6 @@ open CharactersWithLocalConditions (Fld)
 open ArithmeticGroupCohomology (GLa GLq rationalToAdelicGL₅ localComponentGL prodGL IsLev)
 open NormFunctor (LvJ levelAwayFromPrime levelArithmeticSubgroup)
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 namespace UnitLevelBound
@@ -299,8 +297,6 @@ open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent u
 open Classicality IntegralDuality.FunctionModelKernelOperator
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality
 namespace UnitaryTopVanishing
@@ -420,7 +416,6 @@ open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent unitaryProductLevel₂)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 
@@ -447,7 +442,6 @@ open ArithmeticGroupCohomology (GLa GLq rationalToAdelicGL₅ localComponentGL)
 open NormFunctor (IwahoriPowerSubgroupPi)
 
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.FunctionModelSection
 variable {L : CharactersWithLocalConditions.Fld} [NumberField L] {m l q : ℕ} {U : Ultrafilter ℕ} {Λ : AuxiliaryLocalData L l q U} (𝒬 : GlobalLevelData Λ m (GLa L m))
@@ -492,7 +486,6 @@ open ArithmeticGroupCohomology (GLa GLq rationalToAdelicGL₅ localComponentGL)
 open NormFunctor (IwahoriPowerSubgroupPi)
 open scoped Classical
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.InducedRestrictionGL
 
@@ -529,10 +522,7 @@ theorem indRep_induced_GL (hC : IsC 𝒬 I (GLq L m) (AdelicGLBiSet L m) 𝒞 e)
 end IntegralDuality.InducedRestrictionGL
 end
 end
-section
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 open ChangeOfWeight CategoryTheory MvPolynomial Classicality
 open scoped Classical
@@ -681,7 +671,6 @@ end kil
 end ConeAnnihilationTwist
 end IntegralDuality
 end
-end
 section
 
 open ChangeOfWeight Classicality
@@ -690,7 +679,6 @@ open CharactersWithLocalConditions (Fld)
 open ArithmeticGroupCohomology (GLa GLq localToAdelicGL)
 open NormFunctor (LvJ levelAwayFromPrime IwahoriPowerSubgroupPi piQ)
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 namespace CharacterOnCosets

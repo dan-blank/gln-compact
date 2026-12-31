@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.RankInduction.SelmerBlockLifting.EquivariantSection
 import ArtinConjecture.AllFieldsProofs.RankInduction.SelmerBlockLifting.TamePrime
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.BlockJoinCoordinates
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.RankInduction₂ ArtinAllFields.Gal ArtinAllFields.Gal.Det ArtinSoluble ArtinSoluble.CA ArtinAllFieldsProofs.TwoBlockLinking

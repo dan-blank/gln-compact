@@ -1,6 +1,5 @@
 import AnabelianGeometry.ProPReciprocityLaw.ReciprocityAtEveryPrime.Summands.FontainePeriods
 
-set_option autoImplicit false
 
 noncomputable section
 

@@ -4,7 +4,6 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.ProPCurveGroup.KummerThe
 namespace AbsoluteGrothendieck.GenusZeroProLGluing
 open AbsoluteGrothendieck.LocalLinesDensityOne AbsoluteGrothendieck.LocalLinesDensityOne.LineInertia Polynomial
 noncomputable section
-set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 200000
 
 theorem valuation_eq_one_of_inv_mem {L : Type} [Field L] {O : ValuationSubring L} {x : L} (h0 : x ≠ 0) (h1 : x ∈ O) (h2 : x⁻¹ ∈ O) :

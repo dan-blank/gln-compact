@@ -1,5 +1,4 @@
 import ArtinConjecture.AllFields.Complexes.KroneckerClass.Linear.SubspaceLattice
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinAllFields.Kron.Lin
 open ArtinSoluble.Z.K (Af Pl idem cob prism)

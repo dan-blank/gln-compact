@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.ReciprocityAtEveryPrime.Weights.Cycl
 import AnabelianGeometry.ProPReciprocityLaw.ReciprocityAtEveryPrime.Weights.FrameOfWeilLayers
 import AnabelianGeometry.ProPReciprocityLaw.Eigenforms.Weights.WeilLayersPureHodgeTate
 
-set_option autoImplicit false
 
 noncomputable section
 

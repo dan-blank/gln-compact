@@ -2,7 +2,6 @@ import Functoriality.SmallRank.AutomorphicForms.PoincareSeries.AbstractUnfolding
 import Functoriality.SmallRank.Adeles.AdelicGroups.Embeddings
 open MeasureTheory Filter
 open scoped ENNReal
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SymplecticTransfer.PoincareSeriesBound
 open AbstractUnfolding

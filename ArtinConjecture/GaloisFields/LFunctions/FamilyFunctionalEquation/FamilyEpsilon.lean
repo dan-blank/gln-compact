@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.LFunctions.FamilyFunctionalEquation.EpsilonMemberIndependence
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField Filter
 open scoped Classical
 noncomputable section

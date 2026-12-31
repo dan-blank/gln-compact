@@ -4,7 +4,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.Robustness.Ranks.RowFunctor
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 namespace FormsAsCovers.Summit.Robustness.Exact
 open CategoryTheory RamanujanBound RamanujanBound.Axes Transport Finset
 open Transport.Frame (rowsOf irreg)

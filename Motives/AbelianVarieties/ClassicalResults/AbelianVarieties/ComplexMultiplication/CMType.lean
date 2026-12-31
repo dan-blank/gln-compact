@@ -2,7 +2,6 @@ import Mathlib.LinearAlgebra.Eigenspace.Charpoly
 import Mathlib.LinearAlgebra.Eigenspace.Semisimple
 import Motives.AbelianVarieties.ClassicalResults.AbelianVarieties.ComplexMultiplication.DoubleCentraliser
 
-set_option autoImplicit false
 
 noncomputable section
 namespace AbelianMotives.ClassicalResults₂.ComplexMultiplication

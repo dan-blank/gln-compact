@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.RankInduction.Representability
 import ArtinConjecture.SolubleLayers.Algebra.CompleteLocalRings.Completeness
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 namespace ArtinAllFieldsProofs.GaloisDeformationChart
 open ArtinSoluble ArtinSoluble.CA IsLocalRing TrivSqZeroExt ArtinAllFields.EF

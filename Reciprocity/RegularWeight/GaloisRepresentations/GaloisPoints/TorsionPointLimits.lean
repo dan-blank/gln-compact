@@ -131,7 +131,6 @@ end BoxClosureContinuity
 end NormFunctor
 end
 end
-section
 
 noncomputable section
 namespace NormFunctor
@@ -146,14 +145,12 @@ theorem crystallineBoxClosure_holds : NormFunctor.C.CrystallineBoxClosure := fun
 end C
 end NormFunctor
 end
-end
 section
 
 open scoped Matrix Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing PolarisedDeformation IsLocalRing NumberField Filter
 open FramedDeformation (BlockMatrix₃ Trc HasRepresentativeNear GlobalLiftingData IsBlockInducedHom TaylorWilesPrimes TaylorWilesRelation dgp BlockLocalCondition)
 open NormFunctor.CoefficientInclusionUnipotent NormFunctor.ResidueSubringTruncation NormFunctor.LocalHomsToTruncation NormFunctor.LimitPointOfLocalHoms
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace NormFunctor.CharpolyCoefficientReduction

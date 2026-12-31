@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.LFunctions.FamilyEulerProduct.EulerFactorLog
 import ArtinConjecture.GaloisFields.LFunctions.EulerProductMatching.TermBound
 import ArtinConjecture.GaloisFields.LFunctions.RankinSelbergBounds.Continuation
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField IsDedekindDomain Filter Topology Matrix
 noncomputable section
 open scoped Classical

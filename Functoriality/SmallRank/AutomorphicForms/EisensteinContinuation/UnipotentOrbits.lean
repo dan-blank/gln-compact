@@ -5,7 +5,6 @@ import Functoriality.SmallRank.AutomorphicForms.GlobalIntertwiningOperator.Heigh
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
 open scoped ENNReal
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EisensteinContinuation.L
 open SymplecticTransfer AdelicSymplecticBasics AdelicThetaCover AbstractUnfolding EisensteinContinuation.C

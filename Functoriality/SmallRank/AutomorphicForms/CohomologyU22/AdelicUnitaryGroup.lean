@@ -7,8 +7,6 @@ open NumberField Matrix
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (EvenUnitaryIndex EvenFormMatrix)
 open UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham.AdelicUnitaryGroupFour
 def MatrixWithAdjointInvolution (A : Type) : Type := Matrix (EvenUnitaryIndex 2) (EvenUnitaryIndex 2) A
@@ -114,8 +112,6 @@ open NumberField Matrix IsDedekindDomain
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (EvenUnitaryIndex EvenFormMatrix cP orb chosenPlaceAbove₂ cL conjPlace_conjPlace₆)
 open UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham.AdelicUnitaryGroupFour
 variable {E : Type} [Field E] [NumberField E] [IsCMField E]
@@ -272,8 +268,6 @@ open NumberField Matrix
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (EvenUnitaryIndex EvenFormMatrix)
 open UnitaryBaseChange UnitaryBaseChange.MatrixAlgebraFrames
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham.AdelicUnitaryGroupFour
 variable {E : Type} [Field E] [NumberField E] [IsCMField E]
@@ -365,8 +359,6 @@ open NumberField Matrix
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (EvenUnitaryIndex EvenFormMatrix)
 open UnitaryBaseChange UnitaryBaseChange.MatrixAlgebraFrames
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham.AdelicUnitaryGroupFour
 variable {E : Type} [Field E] [NumberField E] [IsCMField E]

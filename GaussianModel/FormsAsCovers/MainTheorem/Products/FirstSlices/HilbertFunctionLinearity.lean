@@ -2,7 +2,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.Products.FirstSlices.RegularSubmo
 import GaussianModel.FormsAsCovers.MainTheorem.Products.FirstSlices.ImagesAndSpans
 import GaussianModel.FormsAsCovers.MainTheorem.Products.SubspaceLattice.ApproximateComplements
 
-set_option linter.unusedSectionVars false
 
 noncomputable section
 

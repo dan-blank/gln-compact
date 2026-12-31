@@ -2,8 +2,6 @@ import Functoriality.SmallRank.PadicGroups.WhittakerAsymptotics.SupportAndBounds
 import Mathlib.LinearAlgebra.PiTensorProduct.Finite
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
 open scoped TensorProduct
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace SymplecticTransfer.LB
 open AdelicSymplecticBasics

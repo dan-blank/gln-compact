@@ -311,8 +311,6 @@ end
 section
 open CategoryTheory Limits AlgebraicGeometry EtaleCohomologyTheory IsLocalRing
 noncomputable section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 namespace EichlerShimuraIwahori
 namespace FramePrecomposition
 open NearbyCycles NearbyCycles.IntegralModel₂ MiddleDegreeVanishing

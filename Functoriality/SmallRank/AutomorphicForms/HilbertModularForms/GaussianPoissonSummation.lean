@@ -3,7 +3,6 @@ import ForMathlib.Compatibility.Statements
 section
 open MeasureTheory Set Complex Matrix
 open scoped Real
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SolubleTowers.GaussianPoissonSummation
 variable {T : Type} [Fintype T] [DecidableEq T]
@@ -139,8 +138,6 @@ end
 end
 section
 open MeasureTheory Set Complex
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SolubleTowers.TorusFourierExpansion
 local instance instMeasureSpaceUnitAddCircle_functoriality : MeasureSpace UnitAddCircle := ⟨AddCircle.haarAddCircle⟩
@@ -342,8 +339,6 @@ end
 end
 section
 open MeasureTheory Set Complex
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SolubleTowers.TorusFourierExpansion
 local instance instMeasureSpaceUnitAddCircle_functoriality_1 : MeasureSpace UnitAddCircle := ⟨AddCircle.haarAddCircle⟩

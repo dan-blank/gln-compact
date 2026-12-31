@@ -25,9 +25,7 @@ end GeneralRegrouping
 
 end TateCurve
 
-set_option autoImplicit false
 
-set_option linter.unusedSectionVars false
 
 open scoped NNReal
 open IsUltrametricDist Filter Finset
@@ -37,7 +35,6 @@ p2m_open "TateCurve~tsum_succ_prod_eq_tsum_divisors"
 
 variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
 
-section Uniqueness
 
 private lemma coeff_sub_eq_zero_of_forall_lt {A Bc : ℕ → K} {ε : ℝ} {q₀ : K} (hq₀0 : q₀ ≠ 0)
     (hq₀1 : ‖q₀‖ < 1) (hq₀ε : ‖q₀‖ < ε)
@@ -176,13 +173,10 @@ theorem coeff_eq_of_hasSum_eq {A Bc : ℕ → K} {ε : ℝ} (hε : 0 < ε)
         exact coeff_sub_eq_zero_of_forall_lt hq₀0 hq₀1 hq₀ε hzero hB₀le (R + 1)
           (fun j hj => ihR j (by omega))
 
-end Uniqueness
 
 end TateCurve
 
-set_option autoImplicit false
 
-set_option linter.unusedSectionVars false
 
 open scoped NNReal
 open IsUltrametricDist Filter Finset
@@ -266,9 +260,7 @@ end Region
 
 end TateCurve
 
-set_option autoImplicit false
 
-set_option linter.unusedSectionVars false
 
 namespace TateCurve
 p2m_open "TateCurve~tsum_succ_prod_eq_tsum_divisors"
@@ -278,7 +270,6 @@ open scoped NNReal
 variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
 variable {q u v : K}
 
-section Helpers
 
 private lemma nnnorm_mul_lt_one_and_nnnorm_mul_inv_lt_one {w : K} (hq0 : q ≠ 0) (hlo : ‖q‖ < ‖w‖)
     (hhi : ‖q‖ * ‖w‖ < 1) : ‖q * w‖₊ < 1 ∧ ‖q * w⁻¹‖₊ < 1 := by
@@ -312,7 +303,6 @@ private lemma hasSum_congr_fun {f g : ℕ → K} {x : K} (h : HasSum f x)
   have hfg : g = f := funext heq
   rw [hfg]; exact h
 
-end Helpers
 
 section Coefficients
 
@@ -424,7 +414,6 @@ theorem addDefectSum_qExpansion (hreg : ExpansionRegion q u v) :
 
 end Expansion
 
-section Bridge
 
 theorem rowExpansion_of_coeff_eq {s : ℕ → ℕ → Finset ℤ} {a : ℕ → ℕ → ℤ → K}
     (hrow : ∀ q' u' v' : K, ExpansionRegion q' u' v' → ∀ M : ℕ,
@@ -439,15 +428,11 @@ theorem rowExpansion_of_coeff_eq {s : ℕ → ℕ → Finset ℤ} {a : ℕ → �
   refine hasSum_congr_fun (addDefectSum_qExpansion hreg') fun M => ?_
   rw [hrow q' u' v' hreg' M]
 
-end Bridge
 
 end TateCurve
 
-set_option autoImplicit false
 
-set_option linter.unusedSectionVars false
 
-set_option linter.unusedSimpArgs false
 
 namespace TateCurve
 p2m_open "TateCurve~tsum_succ_prod_eq_tsum_divisors"
@@ -455,16 +440,12 @@ p2m_open "TateCurve~tsum_succ_prod_eq_tsum_divisors"
 variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
 variable {q u v : K}
 
-section NeOne
 
 namespace AddParams p2m_export "TateCurve.AddParams" "inv_left inv_right v_ne_zero u_ne_zero offLattice_v q_ne_zero mk offLattice_div offLattice_u offLattice_mul" end AddParams
-end NeOne
 
 end TateCurve
 
-set_option autoImplicit false
 
-set_option linter.unusedSectionVars false
 
 open scoped NNReal
 open IsUltrametricDist Filter
@@ -561,9 +542,7 @@ end Nodal
 
 end TateCurve
 
-set_option autoImplicit false
 
-set_option linter.unusedSectionVars false
 
 namespace TateCurve
 p2m_open "TateCurve~tsum_succ_prod_eq_tsum_divisors"
@@ -633,7 +612,6 @@ theorem hasSum_psiSeries (hq0 : q ≠ 0) (hq : ‖q‖₊ < 1) (hu0 : u ≠ 0)
 
 end PsiCoeff
 
-section Coefficients
 
 theorem addDefectDiffCoeff_zero (hu0 : u ≠ 0) (hv0 : v ≠ 0) (hu1 : u ≠ 1) (hv1 : v ≠ 1)
     (huv : u * v ≠ 1) (huv' : u * v⁻¹ ≠ 1) :
@@ -642,7 +620,6 @@ theorem addDefectDiffCoeff_zero (hu0 : u ≠ 0) (hv0 : v ≠ 0) (hu1 : u ≠ 1) 
   simp only [addDefectDiffCoeff, cauchyMul_zero, xCoeffFull_zero, psiCoeffFull_zero]
   linear_combination hnodal
 
-end Coefficients
 
 section Expansion
 
@@ -729,7 +706,6 @@ theorem addDefectDiff_qExpansion (hreg : ExpansionRegion q u v) :
 
 end Expansion
 
-section Bridge
 
 theorem diffExpansion_of_coeff_eq {f : K → K → ℕ → K}
     (hcoeff : ∀ q' u' v' : K, ExpansionRegion q' u' v' → ∀ M : ℕ,
@@ -740,7 +716,6 @@ theorem diffExpansion_of_coeff_eq {f : K → K → ℕ → K}
   refine FermatProofs.TateCoefficientUniqueness.TateCurve.hasSum_congr_fun (addDefectDiff_qExpansion hreg') fun M => ?_
   rw [hcoeff q' u' v' hreg' M]
 
-end Bridge
 
 end TateCurve
 p2m_reactivate "FermatProofs.TateCoefficientUniqueness.TateCurve"

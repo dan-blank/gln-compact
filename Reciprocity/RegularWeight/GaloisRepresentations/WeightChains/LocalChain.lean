@@ -220,7 +220,6 @@ end NumberFieldChoiceExists
 end FramedDeformation
 end
 end
-section
 
 namespace FramedDeformation
 
@@ -228,7 +227,6 @@ theorem nfEx_holds : FrameDataStatements.NfEx := NumberFieldChoiceExists.nfEx
 
 end FramedDeformation
 
-end
 section
 
 open scoped Pointwise
@@ -984,7 +982,6 @@ theorem coefficientField_exists_of_frame : FrameDataStatements.EEx := by
 end FramedDeformation
 
 end
-section
 
 noncomputable section
 namespace FramedDeformation
@@ -1001,8 +998,6 @@ theorem frmEx_holds : TwWSt1.FrmEx :=
 end FrameExists₂
 end FramedDeformation
 end
-end
-section
 
 noncomputable section
 namespace FramedDeformation
@@ -1021,5 +1016,4 @@ theorem LiftChainLocalSteps.localDataOverEll_holds (hRdy : ∀ (l : ℕ) [Fact l
   TwWMain.localDataOverEll_of_frame hRdy FrameExists₂.frmEx_holds
 end FramedDeformation
 
-end
 end

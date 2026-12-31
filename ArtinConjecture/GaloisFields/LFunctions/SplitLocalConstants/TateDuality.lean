@@ -4,7 +4,6 @@ import Functoriality.SmallRank.PadicGroups.LocalLanglandsRankOne.GaloisSide
 
 open scoped NumberField Classical Topology WithZeroTopology
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory WeilDeligneTheory.F IsDedekindDomain NumberField Filter MeasureTheory WithZero
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 400000
 set_option autoImplicit false
 noncomputable section

@@ -1,6 +1,5 @@
 import Mathlib
 
-set_option autoImplicit false
 
 open scoped NNReal
 open IsUltrametricDist Filter
@@ -9,7 +8,6 @@ namespace TateCurve
 
 variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K]
 
-section Ultrametric
 
 theorem nnnorm_one_sub_of_lt_one {x : K} (hx : ‖x‖₊ < 1) : ‖1 - x‖₊ = 1 := by
   have h : ‖(1 : K)‖₊ ≠ ‖-x‖₊ := by
@@ -34,7 +32,6 @@ theorem nnnorm_add_le_of_le {a b : K} {C : ℝ≥0} (ha : ‖a‖₊ ≤ C) (hb 
     ‖a + b‖₊ ≤ C :=
   (nnnorm_add_le_max a b).trans (max_le ha hb)
 
-end Ultrametric
 
 section CoeffSum
 

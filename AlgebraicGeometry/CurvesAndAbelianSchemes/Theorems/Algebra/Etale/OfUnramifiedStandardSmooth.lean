@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_Algebra_Etale_of_formallyUnramified_of_isStandardSmoothOfRelativeDimension
 
-set_option autoImplicit false
 
 p2m_open "KaehlerDifferential Algebra TensorProduct Algebra.TensorProduct"
 
@@ -128,8 +126,6 @@ theorem solution
   R1NeronObjE2.etale_of_formallyUnramified_of_isStandardSmoothOfRelativeDimension (R := R) n
 end S_Algebra_Etale_of_formallyUnramified_of_isStandardSmoothOfRelativeDimension
 end FermatProofs
-end
-section
 
 theorem Algebra.Etale.of_formallyUnramified_of_isStandardSmoothOfRelativeDimension
     {R S T : Type*} [CommRing R] [CommRing S] [CommRing T]
@@ -138,4 +134,3 @@ theorem Algebra.Etale.of_formallyUnramified_of_isStandardSmoothOfRelativeDimensi
     [Algebra.IsStandardSmoothOfRelativeDimension n R T]
     [Algebra.FormallyUnramified S T] :
     Algebra.Etale S T := by p2m_exact_reverting @_root_.FermatProofs.S_Algebra_Etale_of_formallyUnramified_of_isStandardSmoothOfRelativeDimension.solution
-end

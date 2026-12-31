@@ -1,6 +1,5 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.PlaceEvaluation
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicCurve_Place_isRational_iff_deg_eq_one
 
 open AlgebraicCurve
@@ -22,7 +21,6 @@ theorem solution {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F)
     exact Algebra.mem_bot.mp hx
 end S_AlgebraicCurve_Place_isRational_iff_deg_eq_one
 end FermatProofs
-end
 section
 
 open AlgebraicCurve

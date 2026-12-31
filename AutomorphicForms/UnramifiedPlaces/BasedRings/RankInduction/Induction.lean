@@ -1,5 +1,4 @@
 import AutomorphicForms.UnramifiedPlaces.BasedRings.RankInduction.Variables
-set_option autoImplicit false
 open Filter Multiset
 open scoped Classical
 noncomputable section

@@ -5,7 +5,6 @@ open ChangeOfWeight Filter IsLocalRing
 open PolarisedDeformation (PS)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace FramedDeformation
 namespace ZeroModuleNilpotent
@@ -33,12 +32,9 @@ end FramedDeformation
 
 end
 end
-section
 
-set_option linter.unusedVariables false
 namespace Classicality
 theorem interiorCohomology_statement_of_baseRingChange (hB : T.TowerBaseRingChange) (hF : T.BrF) (hU : TwoVariableRingFacts.UFacts) : InteriorCohomologyKernel.Cls := by
   intro h1 h2
   exact FramedDeformation.InteriorCohomologyFromTowerBounds.cls_of FramedDeformation.TowerBoundStatements.powerSeriesEvalAtPrimePow_holds (FramedDeformation.TowerBoundStatements.familyTowerBounds_of_twLaw_baseRingChange_brF h2 hB hF) hU h1 h2
 end Classicality
-end

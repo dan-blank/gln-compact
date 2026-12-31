@@ -3,7 +3,6 @@ import ArtinConjecture.GaloisFields.Assembly.MainTheorems.WeilDeligneSatakeParam
 import ArtinConjecture.GaloisFields.LocalFields.Completions.LocalDegree
 
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField LocalCorrespondence LocalCorrespondence.LF
 open scoped Classical
 

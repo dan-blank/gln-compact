@@ -2,8 +2,6 @@ import ArtinConjecture.GaloisFields.ClassFieldTheory.PadicHomomorphism.JointEige
 import ArtinConjecture.GaloisFields.ClassFieldTheory.PadicHomomorphism.ReciprocityEquivariance
 set_option autoImplicit false
 set_option maxHeartbeats 800000
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open scoped NumberField Pointwise
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory WeilDeligneTheory.F WeilDeligneTheory.A WeilDeligneTheory.R IsDedekindDomain NumberField PhiModuleTheory.PadicCompletionRank
 open scoped Classical

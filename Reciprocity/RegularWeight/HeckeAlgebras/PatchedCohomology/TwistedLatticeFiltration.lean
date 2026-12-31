@@ -100,8 +100,6 @@ section
 open CategoryTheory IsDedekindDomain NumberField NormFunctor ChangeOfWeight Classicality
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality
 namespace CohomologyClassOccurrence

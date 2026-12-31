@@ -3,7 +3,6 @@ open ChangeOfWeight Filter NumberField IsLocalRing CharactersWithLocalConditions
 open UnitaryLift (cP)
 open AutomorphicRepresentationsGL (Cusp)
 open scoped Classical Matrix Pointwise
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.X
 open RegularReciprocity RegularReciprocity.St RegularReciprocity.World

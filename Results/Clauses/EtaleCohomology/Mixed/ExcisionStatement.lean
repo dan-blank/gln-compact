@@ -1,6 +1,5 @@
 import Results.Clauses.EtaleCohomology.Mixed.GeometricSteps
 
-set_option autoImplicit false
 
 open AlgebraicGeometry CategoryTheory
 

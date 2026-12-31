@@ -1239,7 +1239,6 @@ section
 set_option backward.isDefEq.respectTransparency.types false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 open scoped MonoidalCategory MonObj
-set_option linter.unusedVariables false
 open AlgebraicGeometry.Polarisation
 noncomputable section
 namespace UnitaryShimuraModels.RosatiCalculusLemmas

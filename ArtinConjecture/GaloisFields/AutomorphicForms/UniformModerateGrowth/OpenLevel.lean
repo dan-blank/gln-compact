@@ -1,8 +1,6 @@
 import ArtinConjecture.GaloisFields.AutomorphicForms.UniformModerateGrowth.SmoothOfDerivatives
 import ArtinConjecture.GaloisFields.Adeles.OpenLevel.Statement
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open Filter Topology Set Matrix NumberField
 noncomputable section
 open scoped Classical Pointwise

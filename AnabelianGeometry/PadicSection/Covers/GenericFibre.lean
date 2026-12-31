@@ -4,7 +4,6 @@ import AnabelianGeometry.PadicSection.Basic.Order
 import AnabelianGeometry.PadicSection.Covers.Statements
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.FunctionFields.RiemannHurwitz
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.PadicSection.Covers

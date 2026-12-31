@@ -6,10 +6,8 @@ import Mathlib.RingTheory.Localization.Integral
 import Mathlib.RingTheory.Valuation.LocalSubring
 import Mathlib.FieldTheory.IntermediateField.Adjoin.Algebra
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicCurve_Place_exists_toValuationSubring_eq_comap_ringHom_of_isSeparable
 
-set_option autoImplicit false
 
 p2m_open "AlgebraicCurve FermatProofs.S_AlgebraicCurve_Place_exists_toValuationSubring_eq_comap_ringHom_of_isSeparable.AlgebraicCurve IsDedekindDomain"
 open scoped IntermediateField.algebraAdjoinAdjoin
@@ -148,7 +146,6 @@ private theorem exists_place_of_mem :
 
 end Crux
 
-section Roots
 
 namespace AlgebraicCurve p2m_export "AlgebraicCurve" "Place Place.ofHeightOneSpectrum Place.ofHeightOneSpectrum_toValuationSubring" namespace Place p2m_export "AlgebraicCurve.Place" "ord toValuationSubring" end Place end AlgebraicCurve
 p2m_open_scoped "AlgebraicCurve AlgebraicCurve.Place" in
@@ -202,15 +199,12 @@ private theorem AlgebraicCurve.Place.exists_toValuationSubring_eq_comap_ringHom 
   obtain ⟨y, hy⟩ := hwx
   exact hy (h ▸ ValuationSubring.mem_top y : y ∈ w.comap φ)
 
-end Roots
 
 theorem solution {K F F' : Type*} [Field K] [Field F] [Field F'] [Algebra K F] (x : F) [FiniteDimensional (IntermediateField.adjoin K ({x} : Set F)) F] [Algebra.IsSeparable (IntermediateField.adjoin K ({x} : Set F)) F] (φ : F →+* F') (w : ValuationSubring F') (hwK : ∀ a : K, φ (algebraMap K F a) ∈ w) (hwx : ∃ y : F, φ y ∉ w) : ∃ v : AlgebraicCurve.Place K F, v.toValuationSubring = w.comap φ :=
   AlgebraicCurve.Place.exists_toValuationSubring_eq_comap_ringHom x φ w hwK hwx
 
 end S_AlgebraicCurve_Place_exists_toValuationSubring_eq_comap_ringHom_of_isSeparable
 end FermatProofs
-end
-section
 
 theorem AlgebraicCurve.Place.exists_toValuationSubring_eq_comap_ringHom_of_isSeparable {K F F' : Type*} [Field K] [Field F] [Field F']
     [Algebra K F] (x : F) [FiniteDimensional (IntermediateField.adjoin K ({x} : Set F)) F]
@@ -218,4 +212,3 @@ theorem AlgebraicCurve.Place.exists_toValuationSubring_eq_comap_ringHom_of_isSep
     (φ : F →+* F') (w : ValuationSubring F')
     (hwK : ∀ a : K, φ (algebraMap K F a) ∈ w) (hwx : ∃ y : F, φ y ∉ w) :
     ∃ v : AlgebraicCurve.Place K F, v.toValuationSubring = w.comap φ := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicCurve_Place_exists_toValuationSubring_eq_comap_ringHom_of_isSeparable.solution
-end

@@ -5,7 +5,6 @@ import Functoriality.SmallRank.PadicGroups.ZelevinskyClassification.GelfandKazhd
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
 open scoped TensorProduct Pointwise NNReal
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace LocalHarmonicAnalysis.LinkedSegments
@@ -76,11 +75,9 @@ theorem gu : GenericDeterminedBySupport := fun x ψ φ φ' G g g' e => by
 end LocalHarmonicAnalysis.LinkedSegments
 end
 end
-section
 namespace LocalHarmonicAnalysis.LinkedSegments
 open AutomorphicRepresentationsGL
 theorem gu' : GenericDeterminedBySupport := gu DescendingProductExponents.cuspIrr fun _ _ _ _ _ => DescendingProductExponents.gelfand_kazhdan_generic_dual
 theorem genericEqUnlinkedSegmentProduct_of_unlinkedIrreducible (Z : UnlinkedSegmentsIrreducible) : GenericEqUnlinkedSegmentProduct := genericEqUnlinkedSegmentProduct_of_support gu' Z
 theorem quasiSquareIntegrableIffSegment_of_unlinkedIrreducible (Z : UnlinkedSegmentsIrreducible) : QuasiSquareIntegrableIffSegment := quasiSquareIntegrableIffSegment_of_generic (genericEqUnlinkedSegmentProduct_of_unlinkedIrreducible Z)
 end LocalHarmonicAnalysis.LinkedSegments
-end

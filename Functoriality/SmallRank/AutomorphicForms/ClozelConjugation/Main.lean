@@ -19,8 +19,6 @@ import Functoriality.SmallRank.AutomorphicForms.ClozelConjugation.ConjugateSelfD
 section
 open scoped Matrix Classical
 open AutomorphicComparison (Rp)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.UClSd
 section pc
@@ -92,8 +90,6 @@ open NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (V Ov cP Split LocalOddUnitary chosenPlaceAbove₂ uEig)
 open AutomorphicComparison (Rp GLv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.UClSd
 open LocB (jG pG)
@@ -177,8 +173,6 @@ open UnitaryLift (V Ov cP Split LocalOddUnitary chosenPlaceAbove₂ uEig)
 open AutomorphicComparison (Rp GLv)
 open SimpleTraceFormula (fW)
 open SimpleTraceFormula.SupercuspidalOrbitalVanishing (vd vdMonoidHom)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.UClSd
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {n : ℕ}
@@ -287,8 +281,6 @@ open UnitaryLift (V Ov cP Split LocalOddUnitary chosenPlaceAbove₂ uEig)
 open AutomorphicComparison (Rp GLv)
 open SimpleTraceFormula (fW)
 open SimpleTraceFormula.SupercuspidalOrbitalVanishing (vd vdMonoidHom)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.UClSd
 theorem lift_lin {A B C : Type} [AddCommGroup A] [Module ℂ A] [AddCommGroup B] [Module ℂ B] [AddCommGroup C] [Module ℂ C]
@@ -376,8 +368,6 @@ open AutomorphicComparison (Rp GLv)
 open SimpleTraceFormula (fW)
 open SimpleTraceFormula.SupercuspidalOrbitalVanishing (vd vdMonoidHom)
 open SymplecticTransfer.LB (cv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.UClSd
 section tor
@@ -485,7 +475,6 @@ open scoped NumberField TensorProduct Matrix Topology Classical WithZeroTopology
 open NumberField Filter IsDedekindDomain
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (V SemilocalCompletion Ov OddUnitaryIndex OddFormMatrix evO ixE orb cP cL cO Split)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.DefiniteFrameBoxes
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {n : ℕ}
@@ -558,7 +547,6 @@ open NumberField Filter
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (V SemilocalCompletion Ov OddUnitaryIndex OddFormMatrix evO ixE orb cP cL cO Split)
 open UnitaryBaseChange.MatrixAlgebraFrames
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.DefiniteFrameBoxes
 
@@ -661,7 +649,6 @@ open NumberField Filter
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (V SemilocalCompletion Ov OddUnitaryIndex OddFormMatrix evO ixE orb cP cL cO Split)
 open UnitaryBaseChange.MatrixAlgebraFrames
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.DefiniteFrameBoxes
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {n : ℕ}
@@ -774,7 +761,6 @@ open NumberField Filter
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (V SemilocalCompletion Ov OddUnitaryIndex OddFormMatrix evO ixE orb cP cL cO Split)
 open UnitaryBaseChange.MatrixAlgebraFrames
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.DefiniteFrameBoxes
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {n : ℕ}
@@ -858,7 +844,6 @@ open NumberField Filter
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (V SemilocalCompletion Ov OddUnitaryIndex OddFormMatrix evO ixE orb cP cL cO Split)
 open UnitaryBaseChange.MatrixAlgebraFrames
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.DefiniteFrameBoxes
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {n : ℕ}
@@ -937,7 +922,6 @@ open UnitaryLift (V Ov cP Split LocalOddUnitary chosenPlaceAbove₂ uEig)
 open AutomorphicComparison (Rp GLv)
 open AutomorphicRepresentationsGL (Cusp)
 open DefiniteUnitaryGroup (IsConjugateRep cjR isConjugateRep_conjugate)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.ClozelConjugateForm
 structure Hy : Prop where

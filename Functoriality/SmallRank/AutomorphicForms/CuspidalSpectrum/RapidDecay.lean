@@ -12,8 +12,6 @@ import Functoriality.SmallRank.TraceFormula.GlobalCochains.HilbertSpace
 section
 open Matrix Set Filter Topology MeasureTheory
 open scoped Pointwise ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.S.CuspFormRapidDecay
 open SimpleTraceFormula.CuspFormSmoothing LocalHarmonicAnalysis LocalHarmonicAnalysis.FlathNumberField SymplecticTransfer WhittakerFunctionals EisensteinContinuation.K UnitaryWhittaker.R.FiniteOrderFactorisation
@@ -224,8 +222,6 @@ end
 end
 section
 open Matrix Set Filter Topology MeasureTheory
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.PolynomialHeightBounds₂
 open LocalHarmonicAnalysis.FlathNumberField SymplecticTransfer
@@ -270,8 +266,6 @@ end
 section
 open Matrix Set Filter Topology MeasureTheory Module
 open scoped Pointwise ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.PolynomialHeightBounds₂
 open SimpleTraceFormula SimpleTraceFormula.CuspFormSmoothing
@@ -374,8 +368,6 @@ end
 section
 open Matrix Set Filter Topology MeasureTheory Module
 open scoped Pointwise ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.S.CuspFormRapidDecay
 open SimpleTraceFormula SimpleTraceFormula.CuspFormSmoothing UnitaryWhittaker.R.FiniteOrderFactorisation
@@ -533,8 +525,6 @@ end
 end
 section
 open Matrix Set Filter Topology Module
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.PolynomialHeightBounds₂
 open TwistedTraceFormula TwistedTraceFormula.S.CuspFormRapidDecay
@@ -640,9 +630,6 @@ end
 section
 open scoped Topology InnerProductSpace ComplexConjugate ENNReal Pointwise
 open MeasureTheory Filter NumberField
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.deprecated false
 noncomputable section
 namespace TwistedTraceFormula.S.CuspFormRapidDecay
 section gen
@@ -767,9 +754,6 @@ end
 section
 open scoped Topology InnerProductSpace ComplexConjugate ENNReal Pointwise
 open MeasureTheory Filter NumberField
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.deprecated false
 noncomputable section
 namespace TwistedTraceFormula.S.CuspFormRapidDecay
 open UnitaryTraceFormula UnitaryBaseChange LocalHarmonicAnalysis SymplecticTransfer EisensteinContinuation.N TwistedTraceFormula.S

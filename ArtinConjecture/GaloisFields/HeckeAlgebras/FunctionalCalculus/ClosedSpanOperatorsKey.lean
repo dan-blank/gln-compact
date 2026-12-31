@@ -1,8 +1,6 @@
 import Mathlib.Analysis.InnerProductSpace.Adjoint
 import Mathlib.MeasureTheory.Function.L2Space
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open MeasureTheory
 noncomputable section
 namespace ArtinGaloisProofs.ClosedSpanOperatorsKey

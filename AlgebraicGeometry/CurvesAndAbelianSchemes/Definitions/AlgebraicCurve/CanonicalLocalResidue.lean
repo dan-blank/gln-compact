@@ -3,10 +3,8 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.Plac
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Algebra.AdicCompletionLocalRing
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.AlgebraicCurves.ResidueTheoremRationalFunctions
 
-set_option autoImplicit false
 set_option maxHeartbeats 1600000
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -28,10 +26,7 @@ end AlgebraicCurve
 
 end
 
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 400000
-set_option synthInstance.maxHeartbeats 400000
 set_option maxRecDepth 4000
 
 noncomputable section
@@ -46,7 +41,6 @@ end ModularCurve.PlaceOrderAuxFirst
 
 end
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -125,7 +119,6 @@ end AlgebraicCurve
 
 end
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -177,7 +170,6 @@ end AlgebraicCurve
 
 end
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -219,7 +211,6 @@ end AlgebraicCurve
 
 end
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -245,7 +236,6 @@ end AlgebraicCurve
 
 end
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -276,7 +266,6 @@ end AlgebraicCurve
 
 end
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -332,7 +321,6 @@ end AlgebraicCurve
 
 end
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -364,10 +352,7 @@ end AlgebraicCurve
 
 end
 
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 800000
-set_option synthInstance.maxHeartbeats 400000
 set_option maxRecDepth 8000
 
 noncomputable section
@@ -382,10 +367,7 @@ end ModularCurve.OrderAtPlace₂
 
 end
 
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 400000
-set_option maxRecDepth 8000
 
 noncomputable section
 
@@ -399,13 +381,8 @@ end ModularCurve.Ldgr35Cs
 
 end
 
-set_option autoImplicit false
 
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 800000
-set_option synthInstance.maxHeartbeats 400000
-set_option maxRecDepth 8000
 
 noncomputable section
 
@@ -419,10 +396,7 @@ end ModularCurve.Ldgr36Si
 
 end
 
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 400000
-set_option maxRecDepth 8000
 
 noncomputable section
 
@@ -438,12 +412,7 @@ end ModularCurve.Ldgr36Rc
 
 end
 
-set_option autoImplicit false
 
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option maxHeartbeats 400000
-set_option maxRecDepth 8000
 
 noncomputable section
 
@@ -473,10 +442,6 @@ end ModularCurve.PlaceCompletion₃
 
 end
 
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option maxHeartbeats 400000
-set_option synthInstance.maxHeartbeats 400000
 
 noncomputable section
 
@@ -495,10 +460,6 @@ end AlgebraicCurveBasic
 
 end
 
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option maxHeartbeats 400000
-set_option maxRecDepth 8000
 
 noncomputable section
 
@@ -590,10 +551,6 @@ end ModularCurve.CompletionEvaluation
 
 end
 
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option maxHeartbeats 400000
-set_option maxRecDepth 8000
 
 noncomputable section
 
@@ -610,7 +567,6 @@ end AlgebraicCurveNotions
 
 end
 
-set_option autoImplicit false
 set_option maxHeartbeats 800000
 
 open AlgebraicCurve ModularCurve.PlaceCompletion₃ Polynomial IntermediateField AlgebraicCurveBasic AlgebraicCurveNotions
@@ -656,10 +612,7 @@ end GenericSection
 
 end ModularCurve.ResidueFieldSection
 
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 400000
-set_option maxRecDepth 8000
 
 noncomputable section
 
@@ -761,7 +714,6 @@ end AlgebraicCurveConstructions
 
 end
 
-set_option autoImplicit false
 set_option maxHeartbeats 1600000
 
 open Polynomial IsLocalRing AlgebraicCurve
@@ -959,8 +911,6 @@ theorem aCoeff_section_indep (v : Place K F)
 
 end ModularCurve.CanonicalLocalResidue
 
-set_option autoImplicit false
-set_option maxHeartbeats 1600000
 
 open Polynomial IsLocalRing AlgebraicCurve
 open ModularCurve.PlaceCompletion₃ ModularCurve.CompletionEvaluation AlgebraicCurveConstructions AlgebraicCurveBasic
@@ -1343,8 +1293,6 @@ noncomputable def canonicalLocalResidueDataKStar (v : Place K F)
 
 end ModularCurve.CanonicalLocalResidue
 
-set_option autoImplicit false
-set_option maxHeartbeats 1600000
 
 open Polynomial IsLocalRing AlgebraicCurve
 open ModularCurve.PlaceCompletion₃ ModularCurve.ResidueFieldSection ModularCurve.CanonicalLocalResidue

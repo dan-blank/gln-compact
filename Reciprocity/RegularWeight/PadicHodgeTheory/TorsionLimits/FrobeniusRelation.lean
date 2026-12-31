@@ -2,7 +2,6 @@ import Reciprocity.RegularWeight.PadicHodgeTheory.TorsionLimits.AdmissibleLattic
 import Reciprocity.RegularWeight.PadicHodgeTheory.CrystallineBox.Statements
 open scoped Matrix
 open PadicHodge BreuilKisin BreuilKisin.LimitsOfData FramedDeformation.CrystallineBox.AdmissibleRankRepresentation EichlerShimuraIwahori.AdmissibleLatticeOperators EichlerShimuraIwahori.LatticeLevelStep EichlerShimuraIwahori.AdmissibleLatticeLimit
-set_option linter.unusedVariables false
 namespace EichlerShimuraIwahori
 
 theorem torsionLimitKeepsRelation_of_fixPhi_span_max (p : ℕ) [Fact p.Prime] (h1 : FixPhi p) (h2 : Span p) (h3 : Max p) : TorsionLimitKeepsRelation p := by

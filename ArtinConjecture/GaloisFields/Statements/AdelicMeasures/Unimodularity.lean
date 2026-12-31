@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.AutomorphicForms.PoincareSeries.WhittakerFunctional
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField MeasureTheory
 namespace ArtinGalois.AdelicMeasuresSpectralDensities
 def Unimod : Prop := ∀ (k : Type) [Field k] [NumberField k] (r : ℕ) (Z : Fix k r),

@@ -13,10 +13,8 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.TopFo
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.NeronModels.StalkIndexOneExtension
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.NeronModels.ComponentReadingExistence
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.RelativeGroupLaw.JacobianInvariantTopForm
-section
 namespace FermatProofs.TopFormSpanLocalizationAway
 
-set_option autoImplicit false
 
 universe u
 
@@ -71,11 +69,8 @@ theorem solution
     exact ⟨⟨c, g, by rw [mul_comm]; exact hgc, hgc⟩, hc⟩
 end TopFormSpanLocalizationAway
 end FermatProofs
-end
-section
 namespace FermatProofs.S_IsNoetherianRing_exists_unit_mul_zpow_eq_of_span_singleton_isPrime
 
-set_option autoImplicit false
 
 theorem _root_.IsNoetherianRing.exists_unit_mul_zpow_eq_of_span_singleton_isPrime
     {A : Type*} [CommRing A] [IsDomain A] [IsNoetherianRing A]
@@ -133,11 +128,8 @@ theorem _root_.IsNoetherianRing.exists_unit_mul_zpow_eq_of_span_singleton_isPrim
   ring
 end S_IsNoetherianRing_exists_unit_mul_zpow_eq_of_span_singleton_isPrime
 end FermatProofs
-end
-section
 namespace FermatProofs.TopFormUnitPowerOfSpan
 
-set_option autoImplicit false
 
 p2m_open "NeronModelInfra NeronModelInfra.TopFormOrder"
 
@@ -270,11 +262,8 @@ theorem solution
   rw [hρ, huF]
 end TopFormUnitPowerOfSpan
 end FermatProofs
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Hom_map_topToSections_eq_topToSections_topFormMap
 
-set_option autoImplicit false
 
 open CategoryTheory Opposite AlgebraicGeometry TopologicalSpace
 
@@ -365,11 +354,8 @@ theorem _root_.AlgebraicGeometry.Scheme.Hom.map_topToSections_eq_topToSections_t
   exact (FermatProofs.S_AlgebraicGeometry_Scheme_Hom_topToSections_bijective_of_isAffineOpen.TopDifferentialsSectionsAffine.resD_top f d hWU η).trans (congrArg (f.topToSections d W) (TopSectionsNaturality.exteriorRes_eq_topFormMap f d hWU η))
 end S_AlgebraicGeometry_Scheme_Hom_map_topToSections_eq_topToSections_topFormMap
 end FermatProofs
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Hom_topFormMap_eq_topFormMap_of_specMap_comp_fromSpec_eq
 
-set_option autoImplicit false
 
 open CategoryTheory Opposite AlgebraicGeometry TopologicalSpace
 
@@ -450,12 +436,9 @@ theorem _root_.AlgebraicGeometry.Scheme.Hom.topFormMap_eq_topFormMap_of_specMap_
   exact e
 end S_AlgebraicGeometry_Scheme_Hom_topFormMap_eq_topFormMap_of_specMap_comp_fromSpec_eq
 end FermatProofs
-end
-section
 namespace FermatProofs.S_NeronModelInfra_ComponentReading_exists_basis_units_int_forall_topFormMap_eq_mul_zpow_smul_of_specializes
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry NeronModelInfra GoodReductionJacobian
@@ -732,12 +715,10 @@ theorem solution
 end
 end S_NeronModelInfra_ComponentReading_exists_basis_units_int_forall_topFormMap_eq_mul_zpow_smul_of_specializes
 end FermatProofs
-end
 section
 attribute [-instance] NeronModelInfra.isOpenImmersion_specGenericFibreInclusion NeronModelInfra.isLocalizationAway_uniformizer_padicInt
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 
@@ -775,10 +756,8 @@ theorem NeronModelInfra.ComponentReading.exists_basis_units_int_forall_topFormMa
             TopFormOrder.topFormMap R K (T.Y.presheaf.stalk y₁) F d
               (exteriorPower.ιMulti (T.Y.presheaf.stalk y₁) d b') := by p2m_exact_reverting @_root_.FermatProofs.S_NeronModelInfra_ComponentReading_exists_basis_units_int_forall_topFormMap_eq_mul_zpow_smul_of_specializes.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_isLocalization_atPrime_stalk_of_specializes
 
-set_option autoImplicit false
 
 universe u
 
@@ -857,12 +836,9 @@ theorem _root_.AlgebraicGeometry.Scheme.isLocalization_atPrime_stalk_of_speciali
         _ = (X.presheaf.germ U x hxU).hom c₀ * (X.presheaf.germ U x hxU).hom ua * (X.presheaf.germ U x hxU).hom ub * b := by ring
 end S_AlgebraicGeometry_Scheme_isLocalization_atPrime_stalk_of_specializes
 end FermatProofs
-end
-section
 namespace FermatProofs.S_NeronModelInfra_ComponentReading_eq_n_of_forall_topFormMap_eq_mul_zpow_smul
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry NeronModelInfra GoodReductionJacobian
@@ -1030,11 +1006,9 @@ theorem solution
   exact hord.symm
 end S_NeronModelInfra_ComponentReading_eq_n_of_forall_topFormMap_eq_mul_zpow_smul
 end FermatProofs
-end
 section
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry open NeronModelInfra hiding isIndexOneExtension_stalk_of_smooth_of_forall_specializes open GoodReductionJacobian
 
@@ -1073,12 +1047,10 @@ theorem NeronModelInfra.ComponentReading.eq_n_of_forall_topFormMap_eq_mul_zpow_s
               (exteriorPower.ιMulti (T.Y.presheaf.stalk y₁) d b')) :
     m = T.n := by p2m_exact_reverting @_root_.FermatProofs.S_NeronModelInfra_ComponentReading_eq_n_of_forall_topFormMap_eq_mul_zpow_smul.solution
 end
-section
 namespace FermatProofs.S_NeronModelInfra_ComponentReading_exists_basis_units_topFormMap_eq_mul_zpow_smul_of_specializes
 attribute [-instance] NeronModelInfra.isOpenImmersion_specGenericFibreInclusion NeronModelInfra.isLocalizationAway_uniformizer_padicInt
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 
@@ -1123,4 +1095,3 @@ theorem _root_.NeronModelInfra.ComponentReading.exists_basis_units_topFormMap_eq
   exact ⟨b', w, hm ▸ h F U hU hKU hx ωU hωU⟩
 end S_NeronModelInfra_ComponentReading_exists_basis_units_topFormMap_eq_mul_zpow_smul_of_specializes
 end FermatProofs
-end

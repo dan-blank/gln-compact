@@ -1,7 +1,6 @@
 import AnabelianGeometry.PadicSection.Basic.Genus
 import AnabelianGeometry.PadicSection.Excision.TypeTwo
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.PadicSection.Excision.ResidueDegree

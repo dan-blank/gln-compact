@@ -12,7 +12,6 @@ import ZilberPink.SiegelEffective.ThetaEquations.CuttingOutMain
 import ZilberPink.SiegelEffective.ThetaEquations.Equations
 import ZilberPink.SiegelEffective.PointCount.Main
 
-set_option autoImplicit false
 namespace SiegelEffective
 open SiegelZilberPink SiegelZilberPinkAssembly
 

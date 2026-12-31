@@ -9,7 +9,6 @@ import Functoriality.Statements.Assembly.LocalGlobal.InductionUniqueness
 section
 open NumberField IsDedekindDomain Matrix Complex Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicRepComparison
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk Langlands
@@ -68,7 +67,6 @@ theorem tCu : TCu := by
 end AutomorphicRepComparison
 end
 end
-section
 namespace AutomorphicRepComparison
 open AutomorphicRepresentation
 theorem relUnique : RelUnique := tRu WeilDeligneDictionary.gExt WeilDeligneDictionary.indUnique WeilDeligneDictionary.imExists
@@ -82,4 +80,3 @@ theorem cuspidality (d : AdmissibleModelClauses) (s : TransferCuspidality.SymCri
   tCu checks.2.1 (unitarySumCuspidalIffFamily_and_famLink_and_poleCriterion k j).2.1 (unitarySumCuspidalIffFamily_and_famLink_and_poleCriterion k j).2.2 (cIff k j d) s t t2 c b
 end
 end AutomorphicRepComparison
-end

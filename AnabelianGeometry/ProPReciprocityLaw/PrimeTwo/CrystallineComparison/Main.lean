@@ -3,7 +3,6 @@ import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.PeriodBound.SmallDiscsOfSie
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.ThetaFormalGroup.Main
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.TateModule.PolarisationAndEndomorphisms
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Two.Comparison
 open Two.Model

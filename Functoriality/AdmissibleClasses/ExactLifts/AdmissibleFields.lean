@@ -2,7 +2,6 @@ import Functoriality.AdmissibleClasses.ExactLifts.Statement
 import Functoriality.AdmissibleClasses.Statements.AlternatingA5
 open NumberField Filter Complex
 open scoped Classical
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AdmissibleClasses.E

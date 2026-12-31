@@ -513,19 +513,16 @@ theorem nakayamaForOperators_holds : NormFunctor.C.NakayamaForOperators := by
 
 end NormFunctor.NakayamaNullHomotopy
 end
-section
 
 theorem NormFunctor.C.nakayama_ring_of_operators (hN : NormFunctor.C.OperatorsModHomotopyFiniteArtinRees) : NormFunctor.C.NakayamaForOperators := NormFunctor.NakayamaNullHomotopy.nakayamaForOperators_holds
 
 theorem NormFunctor.C.complete_noetherian_local_of_finite_domain : NormFunctor.C.FiniteDomainCompleteLocal := NormFunctor.CompleteLocalFiniteDomain.complete_noetherian_local_of_finite_domain_aux
-end
 section
 
 open scoped Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing PolarisedDeformation IsLocalRing Filter MvPolynomial
 open DerivedPatching (Cx cc)
 open TameTaylorWilesSystems (firstS)
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace NormFunctor.MaM
@@ -607,8 +604,6 @@ open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing P
 open TameTaylorWilesSystems (Fv Gv firstS)
 open DerivedPatching (Cx cc)
 
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace NormFunctor.PatchingLevelMaps
 

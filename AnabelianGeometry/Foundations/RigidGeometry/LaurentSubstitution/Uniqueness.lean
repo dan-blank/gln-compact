@@ -3,7 +3,6 @@ import AnabelianGeometry.Foundations.RigidGeometry.LaurentSubstitution.Defs
 import AnabelianGeometry.Foundations.RigidGeometry.LaurentSubstitution.Statement
 noncomputable section
 open Classical Filter Topology
-set_option linter.unusedSectionVars false
 namespace PadicSections.G.LocalCurveModels
 section O6SbF
 variable {r : ℕ} {S K : Type} [NormedField S] [IsUltrametricDist S] [CompleteSpace S] [NormedCommRing K] {L : Lr r S K}

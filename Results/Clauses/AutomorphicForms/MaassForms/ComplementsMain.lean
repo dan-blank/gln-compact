@@ -7,7 +7,6 @@ import Results.Clauses.AutomorphicForms.MaassForms.HolomorphicForms
 import Results.Clauses.AutomorphicForms.MaassForms.Corollaries
 import Results.Clauses.GaloisRepresentations.DeligneNewforms.Main
 
-set_option autoImplicit false
 
 namespace MainClauses.ArithmeticGeometry.MaassFormsAdelic
 

@@ -1,10 +1,8 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.MacaulayGrowth.MacaulayBound
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.MacaulayGrowth.MonomialIdealMaximalGrowth
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.MacaulayGrowth.EventualMaximalGrowth
-section
 namespace FermatProofs.S_MvPolynomial_exists_forall_finrank_piece_succ_le_eval_and_exists_eq_eval
 
-set_option autoImplicit false
 
 open MvPolynomial AlgebraicGeometry.HilbertFunctor
 open scoped TensorProduct
@@ -124,10 +122,8 @@ theorem solution
     · rw [hJe1, ← hgrow, hHe1]
 end S_MvPolynomial_exists_forall_finrank_piece_succ_le_eval_and_exists_eq_eval
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open MvPolynomial AlgebraicGeometry.HilbertFunctor
 open scoped TensorProduct

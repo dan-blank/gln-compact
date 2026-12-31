@@ -6,7 +6,6 @@ import ArtinConjecture.AllFields.BaseChange.Towers.UnitsKummerClasses
 import ArtinConjecture.AllFields.BaseChange.Main.Congruence
 import ArtinConjecture.AllFields.BaseChange.Main.InitialPointDefs
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.CharacterArcRegularity
 open ArtinAllFields ArtinAllFields.BaseChange₃ ArtinSoluble Iwasawa ArtinAllFields.Fld PowerSeries

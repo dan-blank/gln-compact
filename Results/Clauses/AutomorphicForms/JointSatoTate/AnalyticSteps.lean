@@ -2,7 +2,6 @@ import Results.Clauses.AutomorphicForms.JointSatoTate.Defs
 import Results.Clauses.AutomorphicForms.JointSatoTate.LawsStatement
 import Results.Clauses.GaloisRepresentations.SatoTateLaw.WeylCriterionMean
 
-set_option autoImplicit false
 
 noncomputable section
 

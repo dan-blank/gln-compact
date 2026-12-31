@@ -2,7 +2,6 @@ import Mathlib.Analysis.Calculus.ParametricIntegral
 import ForMathlib.Compatibility.MemLp
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open MeasureTheory Filter Topology
 noncomputable section
 namespace ArtinGaloisProofs.SmoothKernelIntegral

@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.RealGroups.ConvolutionFixedVector.UnitaryConjugation
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open Matrix MeasureTheory Filter
 open scoped ComplexConjugate Topology
 noncomputable section

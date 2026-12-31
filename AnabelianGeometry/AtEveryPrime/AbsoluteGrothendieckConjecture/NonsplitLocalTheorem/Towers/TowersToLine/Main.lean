@@ -3,7 +3,6 @@ import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.NonsplitLoc
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Towers.TowersToLine.PullbackConclusion
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Towers.TowersToLine.OpenStabiliserGenerators
 
-section
 
 namespace AbsoluteGrothendieck.CrossedProductExtension.TowerFormsPoints
 open AbsoluteGrothendieck.CrossedProductExtension.L0 AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers
@@ -21,4 +20,3 @@ theorem hyperplanePointGivesClass_holds₅_atEveryPrime (h : InAtEveryPrime p) :
 
 end AbsoluteGrothendieck.CrossedProductExtension.TowerFormsPoints
 
-end

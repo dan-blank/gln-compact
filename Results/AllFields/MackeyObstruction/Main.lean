@@ -10,7 +10,6 @@ import Results.AllFields.MackeyObstruction.CliffordCorrespondence
 import Results.AllFields.MackeyObstruction.Obstruction
 import Results.AllFields.MackeyObstruction.CuspidalityCriterion
 
-set_option autoImplicit false
 
 open MainClauses.ArithmeticGeometry in
 theorem SectionsAndComplements.Close.Gu.result : SectionsAndComplements.Close.Gu.Descents ∧ SectionsAndComplements.Close.Gu.Products :=

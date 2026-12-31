@@ -1,8 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.CrystallineLifting.ExteriorPowerPeriods.ResidueDegreesAndPeriods
 noncomputable section
 open scoped Matrix Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 attribute [-simp] Algebra.TensorProduct.algebraMap_apply
 namespace ArtinAllFieldsProofs.CrystallinePeriodCharacters
 open ArtinAllFields.EF ArtinAllFields.EF.EveryFieldAutomorphy ArtinSoluble ArtinSoluble.L ArtinAllFields.Gal ArtinAllFieldsProofs.CrystallinePath

@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.Statements.LocalConstants.Propositions
 import ArtinConjecture.GaloisFields.AutomorphicForms.VirtualSums.InductionTransitivity
 import ArtinConjecture.GaloisFields.Assembly.BaseChange.SolvableCase
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 open NumberField IsDedekindDomain Filter
 open scoped Classical
 noncomputable section

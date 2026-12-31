@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.BaseCases.Steps
 import AnabelianGeometry.ProPReciprocityLaw.BaseCases.Symmetry.Series
 
-set_option autoImplicit false
 
 open scoped MatrixGroups Topology
 open Filter PowerSeries

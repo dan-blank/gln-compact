@@ -20,8 +20,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open CharactersWithLocalConditions (Fld)
 open IwahoriModel.VH (UUq UUa rationalToAdelicUnitary₂ unitaryLocalComponent ix4)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace DeepLevelNeat
@@ -70,7 +68,6 @@ end DeepLevelNeat
 end WeightedShifting
 end
 end
-section
 namespace WeightedShifting
 
 theorem interiorAnnihilationCongruence_holds₂ : NeatInteriorStatements.InteriorAnnihilationCongruence := InteriorAnnihilationCongruenceProof.interiorAnnihilationCongruence_holds
@@ -80,7 +77,6 @@ theorem deepAtPLevelNeat_holds : NeatInteriorStatements.DeepAtPLevelNeat := Deep
 theorem padA_holds : SiegelDatumStatements.CoefficientPadicContinuity := FacePadding.pad_a
 
 end WeightedShifting
-end
 section
 open NumberField
 open AdelicSymplecticBasics (Pl Fv)
@@ -89,8 +85,6 @@ open CharactersWithLocalConditions (Fld)
 open AutomorphyLiftingStatement (Ol)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (unitaryLocalComponent rationalToAdelicUnitary₂)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical
 namespace WeightedShifting.NeatLevelShape
@@ -173,8 +167,6 @@ open CharactersWithLocalConditions (Fld)
 open AutomorphyLiftingStatement (Ol Ql)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (unitaryLocalComponent rationalToAdelicUnitary₂ UUa IsLocalUnitaryEmbedding unitaryProductLevel₂)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical
 namespace WeightedShifting.IsotypicFixedVectors
@@ -258,8 +250,6 @@ open CharactersWithLocalConditions (Fld)
 open AutomorphyLiftingStatement (Ol Ql)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (unitaryLocalComponent rationalToAdelicUnitary₂)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical
 namespace WeightedShifting

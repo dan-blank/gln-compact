@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.Statements.RamifiedPlaces.Krasner
 import ArtinConjecture.GaloisFields.NumberFields.GaloisTowers.CMCompositum
 set_option autoImplicit false
 set_option maxHeartbeats 800000
-set_option linter.style.haveILetI false
 open NumberField
 noncomputable section
 namespace ArtinGaloisProofs.fields

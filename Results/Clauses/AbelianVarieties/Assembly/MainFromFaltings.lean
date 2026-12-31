@@ -1,7 +1,6 @@
 import Results.Clauses.AbelianVarieties.Assembly.Main
 import Results.Clauses.AbelianVarieties.Assembly.HypothesesFromFaltings
 
-set_option autoImplicit false
 
 namespace MainClauses.AbelianCuspForms
 

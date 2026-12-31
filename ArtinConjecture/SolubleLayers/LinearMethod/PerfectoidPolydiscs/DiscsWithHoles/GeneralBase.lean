@@ -5,7 +5,6 @@ import ArtinConjecture.SolubleLayers.LinearMethod.PerfectoidPolydiscs.Descent
 noncomputable section
 open Polynomial
 namespace ArtinSoluble.L.BerkovichSpaces.Hole.Gal
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [Fact p.Prime] {R S ι Γ : Type} [CommRing R] [Algebra ℂ_[p] R] [CommRing S] [Algebra ℂ_[p] S] [Fintype ι]
   {f : R →ₐ[ℂ_[p]] S} {Z : Set (Pt p R)} {Z' : Set (Pt p S)} {ρ : ℝ} {a : ι → R} {r : ι → ℝ}
   [Group Γ] [TopologicalSpace Γ] [IsTopologicalGroup Γ] [CompactSpace Γ] [TotallyDisconnectedSpace Γ] {σ : Γ →* S →ₐ[ℂ_[p]] S}

@@ -3,7 +3,6 @@ import Results.Clauses.AbelianVarieties.WeilPairing.RiemannFormDeterminant
 import Results.Clauses.AbelianVarieties.GroupSchemes.TorsionPointsShort
 import Results.Clauses.AbelianVarieties.Endomorphisms.TorsionCoordinates
 
-set_option autoImplicit false
 
 noncomputable section
 namespace AbelianMotives.ClassicalResults₂.VersalFamily

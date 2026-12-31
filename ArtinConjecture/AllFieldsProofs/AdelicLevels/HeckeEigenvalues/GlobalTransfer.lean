@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.TraceFormula.UnitaryBaseChange.AscentDescent
 import ArtinConjecture.GaloisFields.HeckeAlgebras.UnitaryGroup.InverseEigenvalues
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 open scoped Classical
 open NumberField
 open AdelicSymplecticBasics (Pl Fv)

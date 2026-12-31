@@ -167,7 +167,6 @@ theorem isPrefix_concat (s : MarkedBlowupData p I m E)
 
 end MarkedBlowupData
 
-section Invariants
 
 def topNonMonomial (T : MarkedTriple.{u})
     (s : MarkedBlowupData T.structMap T.ideal T.mult T.boundary) :
@@ -214,9 +213,7 @@ theorem topTriple_dim (T : MarkedTriple.{u})
     (topTriple T s J μ).dim = schemeDim (s.obj s.length) :=
   rfl
 
-end Invariants
 
-section Call
 
 def callSeq (T : MarkedTriple.{u})
     (rc : ∀ S : MarkedTriple.{u}, S.dim ≤ T.dim → S.Seq)
@@ -256,7 +253,6 @@ theorem callStep_eq_concat (hinv : IsoInvariance.{u}) (T : MarkedTriple.{u})
   unfold appendCall
   rw [hr]
 
-end Call
 
 section Loops
 

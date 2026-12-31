@@ -190,8 +190,6 @@ theorem exists_axis (hS : S.Large) (le : S ≤ T) (hi : S.InfOrder S T) : ∃ γ
 
 end ArtinAllFields.CommonAxis
 
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFields.MovingPairCrossing
 open ArtinAllFields ArtinAllFields.EisensteinLadder ArtinSoluble Iwasawa Fld.Lev
@@ -301,7 +299,6 @@ theorem zeta_step (h : (fun g : F.G => γ g) ∈ S.homs ℤ_[p]) (onto : ∃ g �
 
 end ArtinAllFields.MovingPairCrossing
 
-set_option autoImplicit false
 noncomputable section
 namespace ArtinAllFields.MovingPairCrossing
 open Matrix Module
@@ -458,8 +455,6 @@ theorem exists_border (D : Matrix (Fin n) (Fin n) B) (x : B →+* k) (y : B →+
 
 end ArtinAllFields.MovingPairCrossing
 
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFields.MovingPairCrossing
 open ArtinSoluble Iwasawa ArtinAllFields ArtinAllFields.BaseChange₃
@@ -591,8 +586,6 @@ theorem exists_near {η γ : F.G → ℤ_[p]} (hη : η ∈ S.homs ℤ_[p]) (hγ
 
 end ArtinAllFields.MovingPairCrossing
 
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFields.MovingPairCrossing
 open ArtinSoluble Iwasawa ArtinAllFields ArtinAllFields.BaseChange₃ ArtinAllFields.Fld
@@ -645,8 +638,6 @@ theorem exists_moved {γ η : F.G → ℤ_[p]} (hγ : γ ∈ T.homs ℤ_[p]) (h�
 
 end ArtinAllFields.MovingPairCrossing
 
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFields.MovingPairCrossing
 open ArtinAllFields ArtinAllFields.BaseChange₃ ArtinAllFields.Gal ArtinAllFields.EisensteinLadder ArtinAllFields.BaseChange₃.Probe ArtinSoluble Iwasawa Function
@@ -856,8 +847,6 @@ theorem exists_move (hS : Surjective S.art) (h : Good S γ) (Q : AuxiliaryPrimeT
 
 end ArtinAllFields.MovingPairCrossing
 
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFields.MovingPairCrossing
 open ArtinAllFields ArtinAllFields.BaseChange₃ ArtinAllFields.Gal ArtinAllFields.EisensteinLadder ArtinSoluble Iwasawa Fld
@@ -953,8 +942,6 @@ theorem exists_start (hF : F.F1) (hd : S.IsDeep) (hS : S.Full)
 
 end ArtinAllFields.MovingPairCrossing
 
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFields.MovingPairCrossing
 open ArtinAllFields ArtinAllFields.BaseChange₃ ArtinAllFields.Gal ArtinAllFields.EisensteinLadder ArtinAllFields.BaseChange₃.Probe ArtinSoluble Iwasawa Function
@@ -996,8 +983,6 @@ theorem exists_axis (hZ : ∀ v, Wild v → (Z v).card ≤ v.place.locDeg F.G �
 
 end ArtinAllFields.MovingPairCrossing
 
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFields.MovingPairCrossing
 open ArtinAllFields ArtinAllFields.EisensteinLadder ArtinSoluble Iwasawa Fld.Lev BaseChange₃ ArtinAllFields.Gal

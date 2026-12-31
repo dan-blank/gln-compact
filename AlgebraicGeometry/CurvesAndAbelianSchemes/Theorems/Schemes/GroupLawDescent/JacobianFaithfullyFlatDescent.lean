@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Descent.FaithfullyFlatMorphismDescent
-section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_relativeGroupLaw_comp_eq_mul_of_isPullback_of_faithfullyFlat
 
-set_option autoImplicit false
 
 universe u
 
@@ -102,7 +100,6 @@ theorem eq_of_pT_comp_eq (S' : Type u) [CommRing S'] [Algebra S S'] [Module.Fait
 
 end Test
 
-section PointGroups
 
 theorem map_one_of_map_mul {R₁ R₂ : Type u} [CommRing R₁] [CommRing R₂] {A₁ A₂ T₁ T₂ : Scheme.{u}}
     {f₁ : A₁ ⟶ Spec (CommRingCat.of R₁)} {f₂ : A₂ ⟶ Spec (CommRingCat.of R₂)}
@@ -133,7 +130,6 @@ theorem inv_natural {R : Type u} [CommRing R] {A T T' : Scheme.{u}} {f : A ⟶ S
       G.inv t' (GoodReductionJacobian.schemeHomOverComp ψ hψ x) :=
   map_inv_of_map_mul G G (GoodReductionJacobian.schemeHomOverComp ψ hψ) (G.mul_natural t t' ψ hψ) x
 
-end PointGroups
 
 structure Datum (S : Type u) [CommRing S] (S' : Type u) [CommRing S'] [Algebra S S'] where
   X : Scheme.{u}
@@ -471,10 +467,8 @@ theorem solution
   exact D.mul_c t' x y
 end S_GoodReductionJacobian_RelativeGroupLaw_exists_relativeGroupLaw_comp_eq_mul_of_isPullback_of_faithfullyFlat
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

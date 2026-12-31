@@ -2,10 +2,8 @@ import Mathlib.AlgebraicGeometry.Morphisms.FlatRank
 import Mathlib.AlgebraicGeometry.ResidueField
 import Mathlib.RingTheory.Artinian.Module
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Hom_finrank_comp_of_finrank_eq_const
 
-set_option autoImplicit false
 
 universe u
 
@@ -134,10 +132,8 @@ theorem solution
   exact key
 end S_AlgebraicGeometry_Scheme_Hom_finrank_comp_of_finrank_eq_const
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

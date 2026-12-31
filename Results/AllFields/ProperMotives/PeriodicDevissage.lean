@@ -1,7 +1,6 @@
 import Results.AllFields.ProperMotives.Steps
 import Results.AllFields.ProperMotives.EndomorphismLifts
 
-set_option autoImplicit false
 
 noncomputable section
 

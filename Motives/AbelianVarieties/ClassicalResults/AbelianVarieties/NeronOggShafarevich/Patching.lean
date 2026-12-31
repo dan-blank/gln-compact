@@ -2,7 +2,6 @@ import Motives.AbelianVarieties.ClassicalResults.AbelianVarieties.NeronOggShafar
 import Mathlib.AlgebraicGeometry.Normalization
 import Mathlib.AlgebraicGeometry.ValuativeCriterion
 
-set_option autoImplicit false
 
 noncomputable section
 namespace AbelianMotives.ClassicalResults₂.NeronOggShafarevich₂

@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Prym.Polarisations
 import AnabelianGeometry.TeichmullerForms.Prym.Jacobians
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Prym

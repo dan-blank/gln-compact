@@ -1,7 +1,5 @@
 import Functoriality.SmallRank.TraceFormula.GL2BaseChangeMonomial.FreeActionOrbitIntegrals
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 open MeasureTheory
 open scoped Classical
 noncomputable section

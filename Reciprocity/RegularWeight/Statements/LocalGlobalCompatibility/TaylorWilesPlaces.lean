@@ -7,7 +7,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 def SpQ {F : Fld} [NumberField F] [IsCMField F] (E₀ : Fld) {n : ℕ} {S : Finset (Pl F)} {κ : Type} : IxG n S ⊕ κ → Prop :=

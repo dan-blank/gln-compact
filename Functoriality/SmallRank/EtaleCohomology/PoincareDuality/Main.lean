@@ -759,14 +759,12 @@ theorem fin_finite (hl : (l : κ) ≠ 0) (h : Good Λ d f) (n : ℤ) : Finite (E
 end EtaleCohomologyTheory
 end
 end
-section
 namespace EtaleCohomologyTheory
 alias pd_open := exists_perfOn_norm_of_smooth
 alias Norm.unique := norm_trace_unique
 alias Good.cd' := subsingleton_HH_of_two_mul_lt
 alias Good.finite' := fin_finite
 end EtaleCohomologyTheory
-end
 section
 open CategoryTheory Limits AlgebraicGeometry Opposite
 noncomputable section

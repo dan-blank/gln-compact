@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.EveryField.Automorphy.StageComplexes.Statements
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 open ArtinAllFields.EF ArtinAllFields.EF.EveryFieldAutomorphy ArtinAllFields.EF.An CategoryTheory ArtinAllFieldsProofs.EfAuto ArtinAllFieldsProofs.EfAuto.AlgebraicModule ThetaMeasures.EfAuto.CharacteristicZeroChains
 namespace ArtinAllFieldsProofs.EfAuto.StageDecomposition
 

@@ -5,8 +5,6 @@ import Functoriality.SmallRank.AutomorphicForms.WeakLifts.SatakeParameters
 import Functoriality.SmallRank.GaloisRepresentations.Automorphy.LocalGlobalCompatibility
 open NumberField Complex Filter Matrix
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWeilGroup.FormalSumsOnModel
 open AutomorphicRepresentationsGL hiding WBC

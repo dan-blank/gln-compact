@@ -1,7 +1,5 @@
 import ArtinConjecture.GaloisFields.TraceFormula.TestData.MeasurePreserving
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 open Matrix MeasureTheory Topology
 open scoped ComplexConjugate
 noncomputable section

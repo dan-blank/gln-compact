@@ -8,7 +8,6 @@ import Mathlib.Algebra.DualNumber
 import Mathlib.LinearAlgebra.Basis.Defs
 import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 import Mathlib.Algebra.Algebra.Hom
-section
 
 noncomputable section
 namespace PhiModuleTheory.UnitriangularExtension
@@ -93,8 +92,6 @@ theorem prodExt (ϖ : A) (s : ℕ) (X : Matrix (Fin (n + 1)) (Fin (n + 1)) (MvPo
 
 end PhiModuleTheory.UnitriangularExtension
 end
-end
-section
 
 namespace PhiModuleTheory.D.WeightBoundProducts
 open MvPolynomial
@@ -158,7 +155,6 @@ theorem WB_C_mul_X (a : R) (i : σ) : MonomialWeightsLe w (w i) (C a * X i : MvP
   simpa using monomialWeightsLe_mul (monomialWeightsLe_C (w := w) a) (monomialWeightsLe_X i)
 
 end PhiModuleTheory.D.WeightBoundProducts
-end
 section
 
 open Ideal
@@ -388,7 +384,6 @@ end TensorFunctional
 end
 end PhiModuleTheory.Y
 end
-section
 
 namespace PhiModuleTheory.T.DualNumberMap
 noncomputable section
@@ -437,4 +432,3 @@ end
 
 end
 end PhiModuleTheory.T.DualNumberMap
-end

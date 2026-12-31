@@ -192,7 +192,6 @@ theorem torusCountAtZeroAsPowerSum_of (hTX : TorusCountInCoordinates) (hCH : Roo
 end DeRhamReciprocity.MonodromyResidualImage.TorusCharacterSums
 end
 end
-section
 
 noncomputable section
 namespace DeRhamReciprocity.MonodromyResidualImage.TorusCharacterSums
@@ -203,7 +202,6 @@ theorem torusCountAtZeroAsPowerSum_holds (hTX : TorusCountInCoordinates) (hCH : 
 
 end DeRhamReciprocity.MonodromyResidualImage.TorusCharacterSums
 
-end
 end
 section
 
@@ -321,7 +319,6 @@ theorem move_of (N : ℕ) (g : G) (P : Ideal Zb) (hP : P.IsMaximal) : (g • P).
 end DeRhamReciprocity.MonodromyResidualImage.PrimeTransport
 end
 end
-section
 
 namespace DeRhamReciprocity.MonodromyResidualImage.TorusJacobiSums
 
@@ -335,8 +332,6 @@ theorem skMove_holds : SkMove := fun N g P hP => DeRhamReciprocity.MonodromyResi
 
 end DeRhamReciprocity.MonodromyResidualImage.TorusJacobiSums
 
-end
-section
 
 noncomputable section
 namespace DeRhamReciprocity.MonodromyResidualImage.TorusJacobiSums
@@ -351,5 +346,4 @@ theorem skFour_holds : SkFour :=
 
 end DeRhamReciprocity.MonodromyResidualImage.TorusJacobiSums
 
-end
 end

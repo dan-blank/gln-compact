@@ -2,7 +2,6 @@ import AnabelianGeometry.CoveringTowers.Exact.Chai.Square
 import AnabelianGeometry.CoveringTowers.Exact.Image.FiniteSubring
 import AnabelianGeometry.CoveringTowers.First.Conductor
 
-set_option autoImplicit false
 
 noncomputable section
 

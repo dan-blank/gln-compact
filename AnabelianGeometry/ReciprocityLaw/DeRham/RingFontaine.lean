@@ -1,7 +1,6 @@
 import AnabelianGeometry.ReciprocityLaw.DeRham.RingConstruction
 import Results.Clauses.PadicHodgeTheory.PeriodRingComparison.Main
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.DeRham.Fontaine

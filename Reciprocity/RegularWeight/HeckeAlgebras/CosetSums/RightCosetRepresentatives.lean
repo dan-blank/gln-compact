@@ -9,7 +9,6 @@ section
 
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 namespace RightCosetRepresentatives
@@ -96,7 +95,6 @@ end RightCosetRepresentatives
 end IntegralDuality
 end
 end
-section
 
 noncomputable section
 namespace IntegralDuality
@@ -191,13 +189,11 @@ theorem perm_ind (P : Equiv.Perm (Fin N) → Prop) (h1 : P 1)
 end PermutationInversionInduction
 end IntegralDuality
 end
-end
 section
 
 open scoped Classical NumberField Matrix
 open IsDedekindDomain Matrix
 open TameTaylorWilesSystems (Fv Gv IwahoriSubgroup₃ Kx)
-set_option linter.unusedSimpArgs false
 
 noncomputable section
 namespace IntegralDuality
@@ -316,9 +312,7 @@ end IwahoriAscentProduct
 end IntegralDuality
 end
 end
-section
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality
 namespace ElementarySymmetricMembership
@@ -567,10 +561,8 @@ end ElementarySymmetricMembership
 end IntegralDuality
 
 end
-end
 section
 open CategoryTheory groupCohomology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.CoinducedInclusionBijective
 variable {Λ G H : Type} [CommRing Λ] [Group G] [Group H]
@@ -683,7 +675,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality
 namespace BlockIntegralUnitaryMatrices

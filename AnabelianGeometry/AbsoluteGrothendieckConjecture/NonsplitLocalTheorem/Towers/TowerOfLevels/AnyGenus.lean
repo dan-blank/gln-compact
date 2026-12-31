@@ -3,7 +3,6 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Tow
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Towers.GaussFields.Main
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Towers.ClassChains.ClassFromTower
 
-section
 
 namespace AbsoluteGrothendieck.CrossedProductExtension.LevelTower
 variable (p : ℕ) [Fact p.Prime]
@@ -11,4 +10,3 @@ variable (p : ℕ) [Fact p.Prime]
 theorem visibleClassFromTower_holds₁₃ (hI : In p) : W82.VisibleClassFromTower p := ClassFromTower₇.visibleClassFromTower_of_In hI
 
 end AbsoluteGrothendieck.CrossedProductExtension.LevelTower
-end

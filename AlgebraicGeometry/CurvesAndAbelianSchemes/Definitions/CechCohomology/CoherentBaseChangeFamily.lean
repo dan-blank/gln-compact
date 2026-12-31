@@ -1,7 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.CoherentBaseChange
 import Mathlib.AlgebraicGeometry.AffineScheme
 
-set_option autoImplicit false
 
 noncomputable section
 

@@ -8,8 +8,6 @@ section
 open scoped Matrix Topology Classical ComplexConjugate
 open MeasureTheory Filter Matrix
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace FirstOrderOperators
@@ -187,8 +185,6 @@ open scoped Matrix Topology Classical ComplexConjugate
 open MeasureTheory Filter Matrix
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open scoped Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace DifferentialSquareZero
@@ -337,8 +333,6 @@ section
 open scoped Matrix Topology Classical ComplexConjugate
 open MeasureTheory Filter Matrix
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace RightDerivativeContinuity
@@ -461,8 +455,6 @@ section
 open scoped Matrix Topology Classical ComplexConjugate
 open MeasureTheory Filter Matrix
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace RightDerivativeIntegral
@@ -566,8 +558,6 @@ section
 open scoped Matrix Topology Classical ComplexConjugate
 open MeasureTheory Filter Matrix
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace FormIntegrationByParts
@@ -701,8 +691,6 @@ section
 open scoped Matrix Topology Classical ComplexConjugate
 open MeasureTheory Filter Matrix
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace FormLeibnizRule
@@ -753,8 +741,6 @@ section
 open scoped Matrix Topology Classical ComplexConjugate
 open MeasureTheory Filter Matrix
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace WedgeContractionCliffordRelations
@@ -828,8 +814,6 @@ section
 open scoped Matrix Topology Classical ComplexConjugate
 open MeasureTheory Filter Matrix
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace BasicFormProjection
@@ -952,8 +936,6 @@ section
 open scoped Matrix Topology Classical ComplexConjugate ContDiff
 open MeasureTheory Filter Matrix
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace CentralSliceExponential
@@ -1091,8 +1073,6 @@ section
 open scoped Matrix Topology Classical ComplexConjugate ContDiff
 open MeasureTheory Filter Matrix
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace BasicFormExactness
@@ -1242,8 +1222,6 @@ section
 open scoped Matrix Topology Classical ComplexConjugate
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 theorem BasicFormResolution.adC_holds : BasicFormResolution.AdC := by
@@ -1262,8 +1240,6 @@ section
 open scoped Matrix Topology Classical
 open MeasureTheory Filter Matrix
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace LocallyFiniteTranslateSum

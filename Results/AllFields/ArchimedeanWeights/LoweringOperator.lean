@@ -2,7 +2,6 @@ import Results.AllFields.ClassicalForms.Steps
 import Results.AllFields.ArchimedeanWeights.LieDerivatives
 import Results.AllFields.ArchimedeanComponents.Steps
 
-set_option autoImplicit false
 
 open Matrix Complex
 open scoped InnerProductSpace

@@ -13,7 +13,6 @@ import Functoriality.SmallRank.Assembly.UnitaryGroups.ConvergenceNonvanishing
 import Functoriality.SmallRank.LFunctions.SplitPlaceEntireness.Main
 section
 open NumberField IsDedekindDomain Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker.ShiftedNonvanishingConditional
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -77,7 +76,6 @@ end
 end
 section
 open NumberField IsDedekindDomain
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker
 open AdelicSymplecticBasics (Pl)
@@ -99,7 +97,6 @@ end
 section
 open NumberField Filter Topology Polynomial
 open scoped Classical
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace UnitaryWhittaker.ShiftedNonvanishingConditional
@@ -202,16 +199,13 @@ theorem nonVanS (I : AutomorphicTensorProduct.In) (F : AutomorphicTensorProduct.
 end UnitaryWhittaker
 end
 end
-section
 namespace UnitaryWhittaker
 theorem nonVan0S' (h58 : Lemma58S) (hE : TEnt) (hUL : UnitaryBaseChange.ULiftK) (hDS : ExistsGenericUnitaryRepLargeStepTwoConst) (hG : EndGlob) (hP : UnitaryLift.StandardAdditiveCharacterExists)
     (hUE : UnitaryLift.UnramifiedCMComparison) (hF : UnitaryLift.UnitaryCuspFamilyBoundExists) (hLF : UnitaryLift.RankinSelbergLocalFactorProperties) (hLi : UnitaryLift.LocalFactorsLiftProperties) (hS : RankinSelbergTheory.Sha) : NonVan0S :=
   nonVan0S h58 hE hUL hDS hG hP hUE hF hLF hLi hS fun k _ _ => infSplit k
 end UnitaryWhittaker
-end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker
 namespace ShiftedLocalZetaOrder
@@ -278,7 +272,6 @@ theorem tPackS (H : UnitaryLift.Pk.Hyps) : TPackS := by
 end UnitaryWhittaker
 end
 end
-section
 namespace UnitaryWhittaker
 open UnitaryLift
 theorem shifted_local_global_data_holds : TPackS := tPackS ⟨tOK, UnitaryLift.iwasawaPropertiesAll_holds, tFlat, casselmanShalikaFamiliesAll_holds, sec, rat, spherical_intertwining_factor, local_zeta_integral_rational, local_zeta_integral_spherical_section, unramified_zeta_integral_formula, g24, unr',
@@ -289,4 +282,3 @@ theorem nonVanS_all (h : UnitaryBaseChange.ULiftK) (I : AutomorphicTensorProduct
   (nonVan0S' shifted_nonvanishing_holds (tEnt RankinSelbergTheory.Main.sha (tFam' RankinSelbergTheory.Main.sha)) h existsGenericUnitaryRepLargeStep' endGlob_all tPsi tUnrE (tFam' RankinSelbergTheory.Main.sha) tLF
     (UnitaryLift.lift RankinSelbergTheory.Main.sha RankinSelbergTheory.Main.fe RankinSelbergTheory.Main.h2) RankinSelbergTheory.Main.sha)
 end UnitaryWhittaker
-end

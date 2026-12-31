@@ -24,7 +24,6 @@ end AdmissibleClasses.P.CuspidalityCriteria₃.CyclicPrimeTower
 namespace AdmissibleClasses.P
 section
 variable [AdmissibleFieldClass] [ClassCuspidalityHypotheses]
-set_option linter.unusedSectionVars false
 set_option synthInstance.maxHeartbeats 400000
 set_option maxHeartbeats 800000
 section
@@ -343,7 +342,6 @@ end AdmissibleClasses.P.CuspidalityCriteria₃.SymPowerCuspidalityCriterion
 namespace AdmissibleClasses.P
 section
 variable [AdmissibleFieldClass] [ClassCuspidalityHypotheses]
-set_option linter.unusedSectionVars false
 set_option synthInstance.maxHeartbeats 400000
 set_option maxHeartbeats 800000
 section

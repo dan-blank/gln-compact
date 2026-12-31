@@ -1,7 +1,6 @@
 import Motives.AbelianVarieties.Weights.Representation.Semisimple
 
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace Weights.Purity
 open Weights.Statement Weights.Rep Module TensorProduct
 open Motives.Galois (Coeff trace_eq_add)

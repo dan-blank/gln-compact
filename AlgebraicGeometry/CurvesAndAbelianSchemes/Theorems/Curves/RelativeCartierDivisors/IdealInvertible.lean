@@ -15,10 +15,8 @@ import Mathlib.RingTheory.IsTensorProduct
 import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 import Mathlib.AlgebraicGeometry.Morphisms.Separated
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RelativeCartierDivisors.ResidualDivisor
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_IdealSheafData_isInvertible_of_isInvertible_comap
 
-set_option autoImplicit false
 
 universe u
 
@@ -621,10 +619,8 @@ theorem solution
   InvertibleIdealDescent.isInvertible_of_isInvertible_comap π I h
 end S_AlgebraicGeometry_Scheme_IdealSheafData_isInvertible_of_isInvertible_comap
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 
@@ -634,10 +630,8 @@ theorem AlgebraicGeometry.Scheme.IdealSheafData.isInvertible_of_isInvertible_com
     {X Y : Scheme.{u}} (π : Y ⟶ X) [IsFinite π] [Flat π] [Surjective π]
     (I : X.IdealSheafData) (h : (I.comap π).IsInvertible) : I.IsInvertible := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_Scheme_IdealSheafData_isInvertible_of_isInvertible_comap.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_RelEffCartierDiv_isInvertible_I
 
-set_option autoImplicit false
 
 universe u
 
@@ -733,12 +727,10 @@ theorem solution {𝒞 S : Scheme.{u}} {f : 𝒞 ⟶ S} [IsSeparated f] [SmoothO
   AlgebraicGeometry.RelEffCartierDiv.CartierInduction.isInvertible r D
 end S_AlgebraicGeometry_RelEffCartierDiv_isInvertible_I
 end FermatProofs
-end
 section
 attribute [-instance] AlgebraicGeometry.RelEffCartierDiv.isIso_subschemeIota_snd_of_degree_one AlgebraicGeometry.isIso_ker_graphOver_subschemeIota_snd AlgebraicGeometry.isClosedImmersion_graphOver
 attribute [-simp] AlgebraicGeometry.graphOver_fst_assoc AlgebraicGeometry.graphOver_fst AlgebraicGeometry.RelEffCartierDiv.ofPoint_I AlgebraicGeometry.graphOver_snd AlgebraicGeometry.graphOver_snd_assoc
 
-set_option autoImplicit false
 
 universe u
 

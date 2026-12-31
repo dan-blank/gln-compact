@@ -11,7 +11,6 @@ section
 
 open ChangeOfWeight ArithmeticGroupCohomology Classicality
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.HeckeCompatibilityRename
 
@@ -79,8 +78,6 @@ open ArithmeticGroupCohomology (GLa GLq rationalToAdelicGL₅ localComponentGL p
 open NormFunctor (LvJ levelAwayFromPrime)
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality
 namespace InducedEvaluationEquiv
@@ -177,7 +174,6 @@ section
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing PolarisedDeformation Classicality NormFunctor NumberField IsLocalRing ChangeOfWeight
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅)
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality
 namespace TruncatedQuotientAction
@@ -261,7 +257,6 @@ end
 end
 section
 open CategoryTheory groupCohomology
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 
@@ -368,8 +363,6 @@ section
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing PolarisedDeformation Classicality NormFunctor NumberField IsLocalRing Filter ChangeOfWeight
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localComponentGL prodGL localToAdelicGL)
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality
 namespace InducedEquivOperators
@@ -427,9 +420,6 @@ open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localCompone
 
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.style.haveILetI false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality
 namespace LevelLemmaAtDepth
@@ -563,8 +553,6 @@ open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing P
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localComponentGL prodGL)
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace IntegralDuality
 namespace InducedLevelAssembly
@@ -633,7 +621,6 @@ end InducedLevelAssembly
 end IntegralDuality
 end
 end
-section
 
 namespace IntegralDuality
 
@@ -642,4 +629,3 @@ theorem ocS_of (hE : IntegralDuality.TwistedLatticeFiltration.OcE) : IntegralDua
 
 end IntegralDuality
 
-end

@@ -2,14 +2,11 @@ import Functoriality.SmallRank.TraceFormula.TwistedTruncation.Defs
 import Functoriality.SmallRank.Lattices.AdelicLatticeDegree.Defs
 open NumberField Matrix Module
 open AdelicSymplecticBasics (Pl Fv toV)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.C
 namespace AdaptedBasis₂
 open TwistedTraceFormula.C.MinorNorms
 variable {N k l : ℕ}
-section loc
 theorem gramDet_inv_mul_eq_dual {E : Type} [Field E] (φ : E →+* ℂ) (g : GL (Fin N) ℂ) (M : Matrix (Fin N) (Fin k ⊕ Fin l) E)
     (L : Matrix (Fin k ⊕ Fin l) (Fin N) E) (h : M * L = 1) (h' : L * M = 1) (e0 : Fin k ⊕ Fin l ≃ Fin N) :
     auxiliaryConstruction₅ ((g⁻¹).val * (cM M).map φ) =
@@ -34,7 +31,6 @@ theorem norm_inv_det {F : Type} [NormedField F] (g : GL (Fin N) F) : ‖(g⁻¹)
   have : (g⁻¹).val.det * g.val.det = 1 := by
     rw [← det_mul, ← Units.val_mul]; simp
   exact eq_inv_of_mul_eq_one_left (by rw [← norm_mul, this, norm_one])
-end loc
 variable {E : Type} [Field E] [NumberField E] [IsCMField E]
 theorem rvG_apply (R : Type) [CommRing R] (Z : GL (Fin N) R) (a c : Fin N) :
     (rvG N R Z).val a c = Z.val a.rev c.rev := rfl

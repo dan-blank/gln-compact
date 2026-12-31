@@ -1,9 +1,7 @@
 import Results.AllFields.SplitGroups.LocalStructure
 import Results.AllFields.SplitGroups.Unimodularity
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SectionsAndComplements.Close.SplitReductiveGroups
 open ArthurParameters NumberField IsDedekindDomain Matrix

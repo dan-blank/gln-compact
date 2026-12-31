@@ -1,8 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Flatness.KernelOfSurjection
-section
 namespace FermatProofs.S_Module_exists_projective_complex_quasiIso_of_flat_complex
 
-set_option autoImplicit false
 
 universe u
 
@@ -664,10 +662,8 @@ theorem solution
     S.h0inj, S.h0surj, S.hKinj, S.step_cohomology_surjective⟩
 end S_Module_exists_projective_complex_quasiIso_of_flat_complex
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

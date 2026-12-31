@@ -1,7 +1,6 @@
 import Results.Clauses.Motives.Chow.DiagonalIntersectionLemmas
 import Results.Clauses.Motives.CorrespondenceRing.CompositionSteps
 
-set_option autoImplicit false
 
 noncomputable section
 

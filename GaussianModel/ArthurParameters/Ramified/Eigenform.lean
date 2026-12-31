@@ -5,7 +5,6 @@ import GaussianModel.ArthurParameters.Ramified.ShortCycles
 import GaussianModel.ArthurParameters.Ramified.CouplingProduct
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArthurParameters.Ramified
 open Cartan Word Chevalley Ground RamanujanBound Chow Trace _root_.ArthurParameters.Carrier _root_.ArthurParameters.Bound

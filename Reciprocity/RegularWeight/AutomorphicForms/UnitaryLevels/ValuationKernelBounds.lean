@@ -5,7 +5,6 @@ import Reciprocity.RegularWeight.AutomorphicForms.UnitaryLevels.AnnihilatedModul
 import Reciprocity.RegularWeight.HomologicalAlgebra.EquivariantCochains.BijectivityViaCocycles
 import Reciprocity.RegularWeight.HomologicalAlgebra.Annihilators.TorsionCoefficients
 import Reciprocity.RegularWeight.HomologicalAlgebra.EquivariantCochains.PrismHomotopy
-section
 
 noncomputable section
 namespace IntegralDuality
@@ -15,7 +14,6 @@ theorem valuationKernelBounds_of_indBd_packG (hI : IndBd) (hPk : GLLevelSPartGeo
 
 end IntegralDuality
 
-end
 end
 section
 
@@ -97,7 +95,6 @@ open IwahoriModel (Rank)
 open IwahoriModel.VH (siegel)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 namespace UnipotentQuasiIso
@@ -141,10 +138,8 @@ end UnipotentQuasiIso
 end IntegralDuality
 end
 end
-section
 
 namespace IntegralDuality
 theorem unipotentQuasiIsoKilled_of (hK : KilledModuleQuasiIsoStatements.BijectiveOnAnnihilatedModules) : Classicality.UnipotentQuasiIsoStatements.UnipotentQuasiIsoKilled := UnipotentQuasiIso.unipotentQuasiIsoKilled_of hK
 end IntegralDuality
 
-end

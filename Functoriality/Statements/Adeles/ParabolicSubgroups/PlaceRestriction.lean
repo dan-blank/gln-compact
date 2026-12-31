@@ -3,8 +3,6 @@ import Functoriality.SmallRank.LFunctions.RankinSelberg.Seminorms
 section
 open NumberField IsDedekindDomain Matrix Topology
 open scoped Classical ContDiff Matrix.Norms.Operator
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace InducedModule.Grp
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk
@@ -70,8 +68,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Topology
 open scoped Classical ContDiff Matrix.Norms.Operator
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace InducedModule.Grp
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk
@@ -152,8 +148,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Topology
 open scoped Classical ContDiff Matrix.Norms.Operator
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace InducedModule.Grp
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk
@@ -234,8 +228,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Topology
 open scoped Classical ContDiff Matrix.Norms.Operator
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace InducedModule.Grp
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk
@@ -300,10 +292,8 @@ theorem placeInclusionData_finite : PlaceInclusionData (K := K) (fun _ => finite
 end InducedModule.Grp
 end
 end
-section
 noncomputable section
 namespace InducedModule
 theorem placeStructure_holds : PlaceStructureHolds := fun K _ _ => ⟨⟨fun w => Grp.placeInclusionData_real w, fun w => Grp.placeInclusionData_complex w⟩, fun v => Grp.placeInclusionData_finite v⟩
 end InducedModule
-end
 end

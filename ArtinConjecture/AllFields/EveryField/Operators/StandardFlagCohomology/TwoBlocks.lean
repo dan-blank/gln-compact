@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EveryField.Operators.StandardFlagCohomology.Lev
 noncomputable section
 open scoped Classical
 open Matrix Module
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.EF.Op.StandardFlagCohomology
 open Ch ArtinAllFields.Cx EndAndLeviPositions
 variable {a b : ℕ} {k K B B' : Type} [Field k] [NumberField k] [Field K] [NumberField K] [Algebra k K] [CommRing B] [CommRing B']

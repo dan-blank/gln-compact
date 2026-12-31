@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFields.IwahoriLevel.Defs
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.Loc.IwahoriGroup₂
 variable {ι : Type} [Fintype ι] [DecidableEq ι] {F : Type} [NormedField F] {U : Subgroup Fˣ}
 

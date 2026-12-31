@@ -5,7 +5,6 @@ import Reciprocity.RegularWeight.Families.DistributionModules.KernelDefs
 import Reciprocity.RegularWeight.Families.Distributions.ProductSums
 import Reciprocity.RegularWeight.Families.Distributions.WeightedDivisibility
 import Reciprocity.RegularWeight.Families.Classicality.ShortExactSequences
-section
 
 noncomputable section
 namespace PhiModuleTheory.D
@@ -50,7 +49,6 @@ theorem strict (M V : ProfiniteCoefficientModule A Δ) (g : ProfiniteCoefficient
 end StableRangeStrictLift
 
 end PhiModuleTheory.D
-end
 end
 section
 
@@ -182,7 +180,6 @@ theorem ptsId : Classicality.T.PtsId := by
 end PhiModuleTheory.RescaledSeriesIdentity
 end
 end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O
@@ -221,8 +218,6 @@ end RestrictionSubExactSequence
 
 end PhiModuleTheory.O
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O
@@ -263,8 +258,6 @@ theorem clAsmC : ClAsmC := by
 
 end PhiModuleTheory.O
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O
@@ -322,5 +315,4 @@ end
 
 end PointExtensionRestriction
 end PhiModuleTheory.O
-end
 end

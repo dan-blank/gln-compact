@@ -1,6 +1,5 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.AdelicIndex
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicCurve_ell_add_of_forall_eq_ord
 
 open AlgebraicCurve
@@ -62,7 +61,6 @@ theorem solution
   RiemannRochSpacePrincipalShift.ell_add_of_forall_eq_ord hf hP
 end S_AlgebraicCurve_ell_add_of_forall_eq_ord
 end FermatProofs
-end
 section
 
 universe u v

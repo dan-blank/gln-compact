@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.Automorphy.LocalPathDefs
 import Functoriality.SmallRank.GaloisRepresentations.LocalLiftingRings.Defs
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.LiftingRingQuotient.Quot
 open ArtinAllFields.EF ArtinAllFields.EF.EveryFieldAutomorphy ArtinSoluble ArtinSoluble.L

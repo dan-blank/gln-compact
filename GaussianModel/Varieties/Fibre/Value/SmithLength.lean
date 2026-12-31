@@ -1,6 +1,5 @@
 import GaussianModel.Varieties.Fibre.Value.SubmoduleProduct
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace GaussianVarieties.Fibre
 open Filter Topology Module RamanujanBound Function Finset

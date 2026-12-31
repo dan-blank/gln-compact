@@ -21,7 +21,6 @@ import Reciprocity.RegularWeight.PadicHodgeTheory.TateSen.BoundedBasis
 import Reciprocity.RegularWeight.PadicHodgeTheory.Polytope.UnitMoves
 section
 
-set_option linter.unusedSectionVars false
 open scoped Classical
 noncomputable section
 namespace PhiModuleTheory.X.SplittingModuleConstruction
@@ -565,7 +564,6 @@ theorem tateS (p : ℕ) [Fact p.Prime] : TateModuleOfLocalWeilGroup p := by
 end PhiModuleTheory.X
 end
 end
-section
 
 namespace PhiModuleTheory.X
 variable (p : ℕ) [Fact p.Prime]
@@ -573,8 +571,6 @@ theorem senFin : SenFinitenessTheorem p := sen_of p (ramAll p)
 theorem senE : SenTheoremWithCoefficients p := sen_coeff_of_senFinitenessTheorem p (senFin p)
 theorem eulerC : EulerCharacteristicInequality p := cocycle_finrank_bound_of_count_units_tate p (algZ_of p (countingLemmaPadicGroupRing_holds p)) (untAll p) (tateS p)
 end PhiModuleTheory.X
-end
-section
 
 namespace PhiModuleTheory.X
 variable (p : ℕ) [Fact p.Prime]
@@ -586,7 +582,6 @@ theorem mono_of (h1 : PhiModuleTheory.I.LatticeModificationClassification p) (h2
 theorem perEx : PerEx p := perEx_of p (PhiModuleTheory.I.fundamental_sequence_divisor_of_lubinTate p (PhiModuleTheory.C.curveLT p)) (unrB p)
 theorem mono : Mono p := mono_of p (PhiModuleTheory.C.classification_of_curve_modifications p) (PhiModuleTheory.C.curveLT p)
 end PhiModuleTheory.X
-end
 section
 
 open PadicHodge

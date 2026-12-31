@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.PadicGroups.FormalDegreeBounds.ProductAsympt
 import Functoriality.Statements.PadicGroups.LocalLanglands.Part02
 import Functoriality.SmallRank.PadicGroups.ZelevinskyClassification.DualQuotients
 set_option autoImplicit false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
 noncomputable section

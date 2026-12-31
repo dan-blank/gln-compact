@@ -4,9 +4,7 @@ import Reciprocity.RegularWeight.Families.PatchedFunctor.Defs
 import Reciprocity.RegularWeight.HomologicalAlgebra.Towers.AdditiveEquivalences
 import Functoriality.SmallRank.GaloisRepresentations.LocalLiftingRings.UniversalProperty
 import Functoriality.SmallRank.Algebra.PatchingAlgebra.Defs
-section
 
-set_option linter.unusedVariables false
 namespace Classicality
 namespace MatrixScalarDivisibility
 
@@ -57,10 +55,7 @@ theorem isScalarMultiple_sum {c : O} {s : Finset ℕ} {f : ℕ → A} (h : ∀ i
 end
 end MatrixScalarDivisibility
 end Classicality
-end
-section
 
-set_option linter.unusedVariables false
 namespace Classicality
 namespace MatrixAdicSeparation
 open Classicality.MatrixScalarDivisibility
@@ -132,10 +127,7 @@ theorem isUnit_natCast_of_coprime_of_isAdicComplete {O : Type} [CommRing O] (p u
 
 end MatrixAdicSeparation
 end Classicality
-end
-section
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace MatrixPolynomialDivisibility
@@ -206,10 +198,7 @@ end
 end MatrixPolynomialDivisibility
 end Classicality
 end
-end
-section
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace MatrixAdicFixedPoint
@@ -260,10 +249,7 @@ end
 end MatrixAdicFixedPoint
 end Classicality
 end
-end
-section
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace MatrixRootFiniteness
@@ -316,8 +302,6 @@ theorem smFin_holds₂ : T.SmFin := by
 end MatrixRootFiniteness
 end Classicality
 end
-end
-section
 
 namespace Classicality
 
@@ -327,7 +311,6 @@ theorem brF_holds : Classicality.T.BrF := FiniteModuleComparison.brF_holds₂
 
 end Classicality
 
-end
 section
 
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing PolarisedDeformation IsLocalRing MvPowerSeries

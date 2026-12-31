@@ -1,6 +1,5 @@
 import Results.Clauses.AutomorphicForms.IsobaricReciprocity.Steps
 
-set_option autoImplicit false
 
 open Matrix
 

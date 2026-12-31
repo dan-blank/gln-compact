@@ -1,6 +1,5 @@
 import Reciprocity.RegularWeight.GaloisRepresentations.DeformationPaths.FamiliesAwayFromEll
 open AutomorphyLiftingStatement (Ol Ql)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting

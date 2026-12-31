@@ -10,7 +10,6 @@ open ArithmeticGroupCohomology (GLa)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace BlockInvariantLaurentImage
@@ -129,7 +128,6 @@ open LocalLiftingRing (Cf OE)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace BlockProductUnitIdentity
@@ -305,7 +303,6 @@ open LocalLiftingRing (Cf OE)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace LaurentBlockDecomposition
@@ -380,7 +377,6 @@ open LocalLiftingRing (Cf OE)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace InvariantValueInjective
@@ -440,7 +436,6 @@ open PolarisedDeformation (PS)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace UniformPowersUnitLimitDefs
@@ -465,7 +460,6 @@ open PolarisedDeformation (PS)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace LocalRingOneAddUnit

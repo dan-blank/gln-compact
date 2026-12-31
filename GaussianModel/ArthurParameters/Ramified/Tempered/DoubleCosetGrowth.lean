@@ -2,7 +2,6 @@ import GaussianModel.ArthurParameters.Ramified.Tempered.WallsPanels
 import GaussianModel.ArthurParameters.Ramified.Tempered.CowlingHaagerupHowe
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArthurParameters.Ramified.Tempered
 open Change NumberField Matrix Filter Topology Cartan IsDedekindDomain.HeightOneSpectrum

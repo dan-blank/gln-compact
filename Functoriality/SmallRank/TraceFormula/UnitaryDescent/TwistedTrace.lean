@@ -5,8 +5,6 @@ section
 open scoped Classical
 open AutomorphicComparison (Rp)
 open UnitaryTraceComparison (dc)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.TwistedHeckeTrace
 open InertHeckeOperators UnitaryDescentAscent
@@ -140,8 +138,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (V SemilocalCompletion Ov OddUnitaryIndex ixE cP Split LocalOddUnitary chosenPlaceAbove₂ uEig orb)
 open AutomorphicComparison (Rp GLv)
 open UnitaryTraceComparison (dc)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.TwistedHeckeTrace
 open AdelicMatching InertHeckeOperators UnitaryDescentAscent FixedVectorTrace₂
@@ -245,8 +241,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (V SemilocalCompletion Ov OddUnitaryIndex ixE cP Split LocalOddUnitary chosenPlaceAbove₂ uEig orb)
 open AutomorphicComparison (Rp GLv)
 open UnitaryTraceComparison (dc)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.TwistedHeckeTrace
 open AdelicMatching InertHeckeOperators UnitaryDescentAscent FixedVectorTrace₂
@@ -373,8 +367,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (V SemilocalCompletion Ov OddUnitaryIndex ixE cP Split LocalOddUnitary chosenPlaceAbove₂ uEig orb)
 open AutomorphicComparison (Rp GLv)
 open UnitaryTraceComparison (dc)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.TwistedHeckeTrace
 open AdelicMatching InertHeckeOperators UnitaryDescentAscent FixedVectorTrace₂
@@ -447,8 +439,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (V SemilocalCompletion Ov OddUnitaryIndex ixE cP Split LocalOddUnitary chosenPlaceAbove₂ uEig orb)
 open AutomorphicComparison (Rp GLv)
 open UnitaryTraceComparison (dc)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.TwistedHeckeTrace
 open AdelicMatching InertHeckeOperators UnitaryDescentAscent FixedVectorTrace₂
@@ -593,8 +583,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (V SemilocalCompletion Ov OddUnitaryIndex ixE cP Split LocalOddUnitary chosenPlaceAbove₂ uEig orb)
 open AutomorphicComparison (Rp GLv)
 open UnitaryTraceComparison (dc)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryDescentAscent
 open AdelicMatching InertHeckeOperators TwistedHeckeTrace

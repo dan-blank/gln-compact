@@ -2,8 +2,6 @@ import Functoriality.SmallRank.TraceFormula.FundamentalLemma.Statement
 import Functoriality.SmallRank.PadicGroups.HyperspecialSubgroups.HermitianMatricesLocalRing
 section
 open Polynomial Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.TwistedOrbitalIntegral
 section grp
@@ -222,8 +220,6 @@ end
 end
 section
 open Polynomial Matrix Topology Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.TwistedOrbitalIntegral
 section nrm
@@ -301,8 +297,6 @@ end
 end
 section
 open Polynomial Matrix Topology Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.TwistedOrbitalIntegral
 section
@@ -399,8 +393,6 @@ end
 end
 section
 open Polynomial Matrix Topology Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.TwistedOrbitalIntegral
 section
@@ -484,8 +476,6 @@ end
 end
 section
 open Polynomial Matrix Topology Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.TwistedOrbitalIntegral
 section
@@ -616,9 +606,6 @@ end
 section
 open Polynomial Matrix
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.deprecated false
 noncomputable section
 namespace UnitaryTraceFormula.CayleyTransform
 variable {K : Type} [NormedField K] [IsUltrametricDist K]
@@ -724,9 +711,6 @@ end
 section
 open Polynomial
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.deprecated false
 noncomputable section
 namespace UnitaryTraceFormula.CayleyTransform
 variable {L : Type} [Field L] (ξ ω ω' : L)
@@ -868,9 +852,6 @@ end
 section
 open Polynomial Matrix
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.deprecated false
 noncomputable section
 namespace UnitaryTraceFormula.CayleyTransform
 section poly
@@ -987,9 +968,6 @@ end
 section
 open Polynomial Matrix
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.deprecated false
 noncomputable section
 namespace UnitaryTraceFormula.CayleyTransform
 variable {K : Type} [Field K] {n : Type} [Fintype n] [DecidableEq n] (ξ ω ω' : K)
@@ -1106,8 +1084,6 @@ end
 end
 section
 open Polynomial Matrix Topology Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.TwistedOrbitalIntegral
 section

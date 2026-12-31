@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.RankInduction.BlockRegularity.LiftCorrection
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.DecompositionCharacterLifts
 open ArtinSoluble ArtinSoluble.CA IsLocalRing Filter Function ArtinAllFields ArtinAllFields.Gal

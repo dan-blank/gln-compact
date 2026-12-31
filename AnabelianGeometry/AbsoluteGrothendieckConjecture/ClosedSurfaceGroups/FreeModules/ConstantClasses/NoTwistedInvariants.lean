@@ -1,7 +1,6 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedSurfaceGroups.FreeModules.ConstantClasses.Notation
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedSurfaceGroups.FreeModules.ConstantClasses.TateBoundGaussField
 
-section
 
 namespace AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.ConstantClassPlane.Tf
 
@@ -97,4 +96,3 @@ theorem tate_bound_and_no_twisted_invariants (p : ℕ) [Fact p.Prime] : TateBoun
   exact ⟨tate_bound_on_gaussField hp3 s H hH, fun y hy => eq_zero_of_twisted_invariant hp3 s H hH y hy⟩
 
 end AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.ConstantClassPlane.Tf
-end

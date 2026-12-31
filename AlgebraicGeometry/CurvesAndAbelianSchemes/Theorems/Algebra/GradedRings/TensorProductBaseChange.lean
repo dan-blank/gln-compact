@@ -1,9 +1,7 @@
 import ForMathlib.Compatibility.Statements
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_GradedAlgebra_bijective_tensorProduct_lift_of_forall_isBaseChange
 
-set_option autoImplicit false
 
 open TensorProduct DirectSum
 
@@ -121,10 +119,8 @@ theorem solution
   rwa [ψ_φ, ψ_φ] at this
 end S_GradedAlgebra_bijective_tensorProduct_lift_of_forall_isBaseChange
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

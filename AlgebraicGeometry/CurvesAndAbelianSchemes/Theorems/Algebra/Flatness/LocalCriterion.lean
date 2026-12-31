@@ -1,6 +1,5 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_Module_flat_of_comap_maximalIdeal_rTensor_injective
 
 open TensorProduct LinearMap
@@ -712,7 +711,6 @@ theorem solution
     (S := S) ((LinearMap.lTensor_inj_iff_rTensor_inj M _).mpr h)
 end S_Module_flat_of_comap_maximalIdeal_rTensor_injective
 end FermatProofs
-end
 section
 
 open TensorProduct

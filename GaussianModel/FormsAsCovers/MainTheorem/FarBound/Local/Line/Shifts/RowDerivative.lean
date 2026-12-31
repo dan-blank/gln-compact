@@ -3,7 +3,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.FarBound.Local.Line.Shifts.FreeMo
 import GaussianModel.FormsAsCovers.MainTheorem.FarBound.Local.Line.Shifts.TwistedDefects
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 set_option synthInstance.maxHeartbeats 100000
 set_option maxHeartbeats 400000
 
@@ -42,8 +41,6 @@ theorem excess {x : ℝ} (l : ∀ i, f.lines.breadth i L.pol ≤ 2 * 4 ^ n + x) 
   rw [add_assoc, ← sum_add_distrib, ends, smul_sum]
   exact add_le_add le_rfl (sum_le_sum fun (i, b) _ => (add_smul ..).ge.trans (smul_le_smul_of_nonneg_right (by cases b; exacts [l i, (add_comm ..).trans_le (l i)]) le_sup_right))
 
-set_option backward.isDefEq.respectTransparency false
-set_option synthInstance.maxHeartbeats 100000
 set_option maxHeartbeats 800000
 
 theorem mem_of_dom {a} (dom : Dom (X'.self.all.rich H') (((z.M : ℕ) : ℝ) • L.pol) a) : a ∈ L.rows z := Dom.of_le (x := (z.M : ℕ)) L.nef_wide

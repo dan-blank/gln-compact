@@ -3,7 +3,6 @@ import Functoriality.SmallRank.AutomorphicForms.CMBaseChange.WeakLiftUniqueness
 import Functoriality.SmallRank.AutomorphicForms.CMBaseChange.CyclicChains
 open NumberField IsDedekindDomain Filter
 open scoped Classical Pointwise
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CMBaseChange
 open AutomorphicRepresentationsGL hiding WBC

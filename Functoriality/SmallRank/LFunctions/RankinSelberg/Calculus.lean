@@ -2,8 +2,6 @@ import Mathlib
 section
 open MeasureTheory Filter Topology Set
 open scoped ContDiff FourierTransform
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.A1
 variable {A E W Y : Type} [NormedAddCommGroup A] [NormedSpace ℝ A] [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -213,8 +211,6 @@ end
 section
 open MeasureTheory Filter Topology Set
 open scoped ContDiff
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.S1
 variable {A : Type} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A] [FiniteDimensional ℝ A]

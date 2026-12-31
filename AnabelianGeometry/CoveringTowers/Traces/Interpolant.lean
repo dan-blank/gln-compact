@@ -4,7 +4,6 @@ import AnabelianGeometry.CoveringTowers.Traces.Centralizer
 import AnabelianGeometry.CoveringTowers.Traces.Pseudocharacter
 import AnabelianGeometry.CoveringTowers.Traces.Reidemeister
 
-set_option autoImplicit false
 
 noncomputable section
 

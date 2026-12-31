@@ -1,11 +1,9 @@
 import ArtinConjecture.AllFieldsProofs.CrystallineLifting.CrystallineFamily.PowerSeriesExpansion
 import ArtinConjecture.SolubleLayers.Algebra.CompleteLocalRings.CompletedLocalRing
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.FiniteAlgebraDilation
 open IsLocalRing MvPowerSeries
-set_option linter.unusedSectionVars false
 
 theorem exists_series {N : Type} [CommRing N] (q : PrimeSpectrum N) {n : ℕ} (h : (n : ℕ∞) ≤ q.asIdeal.height) :
     ∃ l : LTSeries (PrimeSpectrum N), RelSeries.last l = q ∧ l.length = n :=

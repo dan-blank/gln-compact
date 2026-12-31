@@ -7,8 +7,6 @@ import Functoriality.Statements.RealGroups.PrincipalSeries.FourierCoefficientsGL
 import Functoriality.SmallRank.RealGroups.LanglandsClassification.RealExistence
 section
 open Matrix
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace InducedModule.CasimirCommutes
 open SymplecticTransfer (rt)
@@ -92,8 +90,6 @@ section
 open Matrix hiding row
 open Complex
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace InducedModule.CasimirCommutes
 open SymplecticTransfer (rt)
@@ -249,8 +245,6 @@ section
 open Matrix hiding row
 open Complex
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace InducedModule.CasimirCommutes
 open SymplecticTransfer (rt)
@@ -364,8 +358,6 @@ section
 open Matrix hiding row
 open Complex
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace InducedModule.CasimirCommutes
 open SymplecticTransfer (rt)
@@ -491,8 +483,6 @@ section
 open Matrix hiding row
 open Complex
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace InducedModule.CasimirCommutes
 open SymplecticTransfer (rt)

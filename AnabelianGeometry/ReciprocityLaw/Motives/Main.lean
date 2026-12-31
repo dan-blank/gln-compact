@@ -1,7 +1,6 @@
 import AnabelianGeometry.ReciprocityLaw.Layers.FundamentalGroupComparison
 import AnabelianGeometry.ReciprocityLaw.Motives.Traces
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Motives
 

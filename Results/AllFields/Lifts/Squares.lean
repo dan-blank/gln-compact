@@ -4,7 +4,6 @@ import Results.Clauses.GaloisRepresentations.LGroup.Main
 import Results.Clauses.NumberFields.ReciprocityModels.Main
 import Results.Clauses.NumberFields.HasseWeilTransport.GaloisIsomorphismOfPairs
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Matrix Complex

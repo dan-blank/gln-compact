@@ -1,8 +1,6 @@
 import Functoriality.SmallRank.PadicGroups.CasselmanShalika.IwahoriSubgroup
 import Functoriality.SmallRank.LFunctions.UnitaryZetaIntegrals.Statements02
 open NumberField IsDedekindDomain Matrix Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift.UnitaryCasselmanShalika₂
 open SymplecticTransfer AdelicSymplecticBasics

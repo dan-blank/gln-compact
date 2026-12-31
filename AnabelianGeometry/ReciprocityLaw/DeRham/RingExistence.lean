@@ -2,7 +2,6 @@ import AnabelianGeometry.ReciprocityLaw.DeRham.RingFontaine
 import AnabelianGeometry.ReciprocityLaw.DeRham.RingHypotheses
 import AnabelianGeometry.ReciprocityLaw.DeRham.RingTransport
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.DeRham
 open AbelianMotives.ClassicalResults₂

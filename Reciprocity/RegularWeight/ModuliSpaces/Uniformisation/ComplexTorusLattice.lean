@@ -4,7 +4,6 @@ import Reciprocity.RegularWeight.ModuliSpaces.Uniformisation.AnalyticData
 import Functoriality.SmallRank.AbelianVarieties.ComplexUniformization.LatticeBasis
 import Functoriality.SmallRank.Lattices.ClassNumberFiniteness.AdelicLatticeFiniteness
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 set_option backward.isDefEq.respectTransparency.types false
@@ -61,7 +60,6 @@ end IwahoriModel.UnIff
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open NumberField Matrix Complex
@@ -118,7 +116,6 @@ end IwahoriModel.UnIff
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open NumberField Matrix Complex Module
@@ -190,7 +187,6 @@ end IwahoriModel.UnIff
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open NumberField Matrix Complex Module
@@ -277,7 +273,6 @@ end IwahoriModel.ModuliPoints.TorusRiemannForm
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open NumberField Matrix Complex Module
@@ -375,7 +370,6 @@ end IwahoriModel.ModuliPoints.TorusRiemannForm
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open NumberField Matrix Complex Module
@@ -500,7 +494,6 @@ end IwahoriModel.ModuliPoints.TorusRiemannForm
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open NumberField Matrix Complex Module
@@ -578,7 +571,6 @@ end IwahoriModel.ModuliPoints.TorusRiemannForm
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open NumberField Matrix Complex Module
@@ -623,7 +615,6 @@ end IwahoriModel.ComplexPointsUniformised
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 noncomputable section
@@ -634,7 +625,6 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open NumberField Matrix Topology

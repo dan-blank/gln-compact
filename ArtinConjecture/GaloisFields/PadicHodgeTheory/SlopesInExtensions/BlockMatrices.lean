@@ -3,7 +3,6 @@ import Reciprocity.RegularWeight.PadicHodgeTheory.SemistablePeriods.WeilDeligneS
 import Reciprocity.RegularWeight.PadicHodgeTheory.SemistablePeriods.WeilGroupDegrees
 set_option autoImplicit false
 set_option maxHeartbeats 800000
-set_option linter.unusedSectionVars false
 open scoped Matrix
 open PadicHodge PadicHodge.Z PadicHodge.W Polynomial Matrix
 

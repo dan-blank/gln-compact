@@ -8,8 +8,6 @@ section
 open NumberField MeasureTheory Filter Matrix
 open scoped ENNReal
 open SimpleTraceFormula
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.ArchimedeanDiagonalIntegration
 open TwistedTraceFormula.C TwistedTraceFormula.C.FundamentalDomainFolding TwistedTraceFormula.C.EmptyLevelBound LocalHarmonicAnalysis.FlathNumberField
@@ -102,8 +100,6 @@ open scoped InnerProductSpace NumberField Matrix Topology Classical Matrix.Norms
 open NumberField MeasureTheory Filter LocalHarmonicAnalysis
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (GLv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 open UnitaryBaseChange UnitaryTraceFormula S SymplecticTransfer EisensteinContinuation.N
@@ -188,8 +184,6 @@ open scoped InnerProductSpace NumberField Matrix Topology Classical Matrix.Norms
 open NumberField MeasureTheory Filter LocalHarmonicAnalysis
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (GLv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 open UnitaryBaseChange UnitaryTraceFormula S SymplecticTransfer EisensteinContinuation.N
@@ -262,8 +256,6 @@ end S
 end TwistedTraceFormula
 end
 end
-section
 namespace TwistedTraceFormula
 theorem S.regP : S.EigenfunctionPairing := S.ArchimedeanDiagonalIntegration.regP0
 end TwistedTraceFormula
-end

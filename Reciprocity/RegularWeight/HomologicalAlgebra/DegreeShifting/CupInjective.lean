@@ -11,7 +11,6 @@ import Reciprocity.RegularWeight.HomologicalAlgebra.WeightedShifting.CyclicQuoti
 import Reciprocity.RegularWeight.HomologicalAlgebra.IntegralDuality.LevelChangeMap
 section
 open ArithmeticGroupCohomology (IsCoc IsCob)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 
@@ -46,7 +45,6 @@ end
 end
 section
 open CategoryTheory groupCohomology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace StrictMonoSumBijection
@@ -112,7 +110,6 @@ end
 end
 section
 open CategoryTheory groupCohomology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace MonomialConjugationIdentification
@@ -159,14 +156,11 @@ end MonomialConjugationIdentification
 end WeightedShifting
 end
 end
-section
 namespace WeightedShifting
 theorem gKill_holds : ExtensionCohomologyNilpotence := GroupKillingAssembly.gKill_of ProductKillingPullback.finitePowerAlongGroupIso_holds MonomialConjugationIdentification.ident
 end WeightedShifting
-end
 section
 open CategoryTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace RestrictionInjectiveTrivialCharacter
@@ -247,7 +241,6 @@ end
 end
 section
 open Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace GeometricSumReduction
@@ -363,7 +356,6 @@ section
 open Polynomial CategoryTheory
 open scoped Classical
 open AutomorphicCohomology (coefficientModule)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace ReductionKernelSection
@@ -449,8 +441,6 @@ end
 section
 open CategoryTheory
 open AutomorphicCohomology (coefficientModule)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace MultiplicationReductionExact
@@ -524,7 +514,6 @@ end
 end
 section
 open ArithmeticGroupCohomology (IsCoc IsCob)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace CoboundaryRestrictionEndomorphism
@@ -599,7 +588,6 @@ end
 section
 open ArithmeticGroupCohomology (IsCoc IsCob headProd)
 open ArithmeticGroupCohomology.LerayHirschCup (dG cupHomCochain)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace LerayCupEquality
@@ -643,7 +631,6 @@ end
 section
 open ArithmeticGroupCohomology (IsCoc IsCob headProd)
 open ArithmeticGroupCohomology.LerayHirschCup (dG cupHomCochain)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace MonomialCupInjective
@@ -700,8 +687,6 @@ section
 open CategoryTheory groupCohomology
 open AutomorphicCohomology (coefficientModule coefficientCohomology)
 open ArithmeticGroupCohomology (IsCoc IsCob headProd)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace CupClassExistence
@@ -782,8 +767,6 @@ end
 section
 open CategoryTheory groupCohomology
 open AutomorphicCohomology (coefficientModule coefficientCohomology)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace ConstantSectionSign
@@ -883,8 +866,6 @@ end
 section
 open CategoryTheory groupCohomology
 open AutomorphicCohomology (coefficientModule coefficientCohomology)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace DegreeShiftConnectingMap
@@ -946,7 +927,6 @@ theorem bock_of_intN2 (hI : IntegralDuality.InteriorConnectingNaturality) : Bock
 end WeightedShifting
 end
 end
-section
 namespace WeightedShifting
 theorem cmp_proved : Cmp := cmp_holds altCoh_holds
 theorem bock_holds₂ : BocksteinConnectingMap := bock_of_intN2 IntegralDuality.intN2
@@ -954,4 +934,3 @@ theorem faceKill_proved : FaceKill := faceKill_holds resSec_holds cmp_proved gKi
 theorem interiorDegreeShifting_proved : InteriorDegreeShifting :=
   interiorDegreeShifting_holds bock_holds₂ cmp_proved resSec_holds cupInj_holds altCoh_holds IntegralDuality.intN1 IntegralDuality.intN3
 end WeightedShifting
-end

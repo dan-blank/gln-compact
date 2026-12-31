@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.Statements.MassFormula.GlobalUnfolding
 import ArtinConjecture.GaloisFields.Statements.AdelicMeasures.Unimodularity
 import ArtinConjecture.GaloisFields.Statements.ThetaSystems.StandardConjugation
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField MeasureTheory Topology
 open scoped Classical
 noncomputable section

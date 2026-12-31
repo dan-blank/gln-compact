@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPGrothendieckConjecture.Words.Words
 import Results.Clauses.AbelianVarieties.Statements.Defs
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Jacobians

@@ -1263,7 +1263,6 @@ section
 open WeierstrassCurve WeierstrassCurve.Affine WeierstrassCurve.Affine.Point CharactersWithLocalConditions AutomorphyLiftingStatement
 open EllipticTateModule EllipticTateModule.WeierstrassFormalGroup
 open scoped Classical Pointwise
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TotallyRealModularity.FormalGroupBadReduction
 section

@@ -1,7 +1,6 @@
 import Mathlib
 import ArtinConjecture.AllFieldsProofs.RigidSpaces.AuslanderBuchsbaum.FiniteFreeResolution
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 namespace ArtinAllFieldsProofs.RRegular2
 open Module

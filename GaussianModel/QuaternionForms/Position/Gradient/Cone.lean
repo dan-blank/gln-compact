@@ -9,7 +9,6 @@ noncomputable section
 namespace QuaternionForms.Position
 open Set Function Filter Topology MeasureTheory Walls
 open scoped ENNReal ContDiff Quaternion RightActions
-set_option linter.unusedSectionVars false
 
 variable {C X : Type} [TopologicalSpace C] [MeasurableSpace C] [Layered C] [TopologicalSpace X] [MeasurableSpace X] [BorelSpace X] [T2Space X]
   [SigmaCompactSpace X] {H : Set (X → ℝ≥0∞)} [Boxed H] {V : Set X} {Y : Cut H V} (G : Y.Gradient) (π : X → C)

@@ -1,7 +1,6 @@
 import Reciprocity.RegularWeight.LinearAlgebra.LUDecomposition.ExistenceUniqueness
 import Reciprocity.RegularWeight.LinearAlgebra.LUDecomposition.IwahoriLocalRing
 import Mathlib.LinearAlgebra.FreeModule.PID
-section
 
 noncomputable section
 open Matrix ChangeOfWeight.LowerUpperIntegrality
@@ -22,7 +21,6 @@ theorem uni_map (f : O →+* F) {U : Matrix (Fin m) (Fin m) O} (hU : IsUni U) :
 
 end ChangeOfWeight.LowerUpperIntegrality
 
-end
 end
 section
 
@@ -378,7 +376,6 @@ theorem eq_inv_up_inv_mul_inv_low_inv {g : Matrix (Fin m) (Fin m) F} (hg : IsUni
 
 end ChangeOfWeight.MinorMonomialLattice
 end
-section
 
 noncomputable section
 open Matrix ChangeOfWeight.UnipotentCoordinates ChangeOfWeight.MinorMonomialLattice ChangeOfWeight.LoFn ChangeOfWeight.GoodLowerTriangular ChangeOfWeight.LowerUpperIntegrality ChangeOfWeight.IwahoriLUDecomposition
@@ -421,8 +418,6 @@ theorem classicalSpace_fg (lam : L.Emb → Fin L.m → ℤ) (s : ℕ) (S : Finse
 
 end ChangeOfWeight.LoCm
 end
-end
-section
 
 noncomputable section
 open Matrix Finset ChangeOfWeight.MinorMonomialLattice
@@ -491,8 +486,6 @@ theorem exists_minorMonomial_eq_mul_of_diagonal_conj [IsDomain R] (a : Fin m →
 
 end ChangeOfWeight.LoCm
 end
-end
-section
 
 noncomputable section
 open Matrix ChangeOfWeight.UnipotentCoordinates ChangeOfWeight.MinorMonomialLattice ChangeOfWeight.LoFn ChangeOfWeight.GoodLowerTriangular ChangeOfWeight.LowerUpperIntegrality ChangeOfWeight.IwahoriLUDecomposition
@@ -572,8 +565,6 @@ theorem tor_mem (lam : L.Emb → Fin L.m → ℤ) {s : ℕ} {S : Finset L.Emb} {
 end
 end ChangeOfWeight.LoCm
 end
-end
-section
 
 noncomputable section
 open Matrix ChangeOfWeight.UnipotentCoordinates ChangeOfWeight.MinorMonomialLattice ChangeOfWeight.LoFn ChangeOfWeight.GoodLowerTriangular ChangeOfWeight.LowerUpperIntegrality ChangeOfWeight.IwahoriLUDecomposition
@@ -619,8 +610,6 @@ theorem lowB_diag_unit_of_mem_iwahori {s : ℕ} {S : Finset L.Emb} {γ : L.Integ
 end
 end ChangeOfWeight.LoCm
 end
-end
-section
 
 noncomputable section
 open Matrix ChangeOfWeight.UnipotentCoordinates ChangeOfWeight.MinorMonomialLattice ChangeOfWeight.LoFn ChangeOfWeight.GoodLowerTriangular ChangeOfWeight.LowerUpperIntegrality ChangeOfWeight.IwahoriLUDecomposition
@@ -696,8 +685,6 @@ theorem weight_mul_minorMonomial_ptAct_eq_sum (lam : L.Emb → Fin L.m → ℤ) 
 end
 end ChangeOfWeight.LoCm
 end
-end
-section
 
 noncomputable section
 open Matrix ChangeOfWeight.UnipotentCoordinates ChangeOfWeight.MinorMonomialLattice ChangeOfWeight.LoFn ChangeOfWeight.GoodLowerTriangular ChangeOfWeight.LowerUpperIntegrality ChangeOfWeight.IwahoriLUDecomposition
@@ -779,5 +766,4 @@ theorem clAct_mul (lam : L.Emb → Fin L.m → ℤ) (hlam : ∀ e, Antitone (lam
 
 end
 end ChangeOfWeight.LoCm
-end
 end

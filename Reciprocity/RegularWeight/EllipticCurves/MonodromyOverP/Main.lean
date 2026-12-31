@@ -275,7 +275,6 @@ end SemistableCompatibility.I
 
 end
 end
-section
 
 namespace SemistableCompatibility.I
 theorem ellipticBlockGeneral_of_tateCurveMonodromy (gal : RegularReciprocity.W0.GaloisRepOfForms False) (hM : T.TateCurveMonodromyLargeJ) (hA : StableLineCharacter.StableLineCharacterIsDeRham) (hG : StableLineCharacter.ExistsGoodPlaceElement) :
@@ -287,7 +286,6 @@ theorem ellipticBlockGeneral_of_tateCurveMonodromy (gal : RegularReciprocity.W0.
     (ellipticCrystallineGoodPlaces_of DeRhamReciprocity.N.CrystallinePotDiagonalizableInputs.goodReductionCrystalline_holds EllipticTateModule.L.tateDeterminantCyclotomic_holds EllipticTateModule.L.existenceProperty hB DeRhamReciprocity.jd0 DeRhamReciprocity.jointDensityByDimension_holds)
     (fun p _ => A.weilDeligneLaws_holds p) (fun p _ => A.lawN p) fun p _ => Main0.purityLaws_holds p
 end SemistableCompatibility.I
-end
 section
 
 open scoped Matrix Pointwise Classical
@@ -521,7 +519,6 @@ theorem tor_holds (p : ℕ) [Fact p.Prime] : Tor p := by
 end DeRhamReciprocity.N.IteratedPthRoots
 end
 end
-section
 
 namespace DeRhamReciprocity.N
 
@@ -532,7 +529,6 @@ theorem tateUOf_holds : TateUOf :=
 
 end DeRhamReciprocity.N
 
-end
 section
 
 open scoped Classical
@@ -699,7 +695,6 @@ end DeRhamReciprocity.TateCurveTheta
 
 end
 end
-section
 
 namespace DeRhamReciprocity.TateCurveTheta
 
@@ -710,8 +705,6 @@ theorem eqv_holds (p : ℕ) [Fact p.Prime] : Eqv p := by
 
 end DeRhamReciprocity.TateCurveTheta
 
-end
-section
 
 namespace DeRhamReciprocity.N
 
@@ -725,7 +718,6 @@ theorem tateUniformization_holds : TateModuleIsKummerExtension :=
 
 end DeRhamReciprocity.N
 
-end
 section
 
 open Ideal
@@ -985,7 +977,6 @@ end I
 end
 end SemistableCompatibility
 end
-section
 
 namespace SemistableCompatibility.I
 theorem tateCurveMonodromyLargeJ_of_kummerExtensionSemistable (hK : T.KummerExtensionSemistable) : T.TateCurveMonodromyLargeJ :=
@@ -993,11 +984,8 @@ theorem tateCurveMonodromyLargeJ_of_kummerExtensionSemistable (hK : T.KummerExte
 theorem ellipticBlockGeneral_of_kummerExtensionSemistable (gal : RegularReciprocity.W0.GaloisRepOfForms False) (hK : T.KummerExtensionSemistable) : T.EllipticBlockGeneral :=
   ellipticBlockGeneral_of_tateCurveMonodromy gal (tateCurveMonodromyLargeJ_of_kummerExtensionSemistable hK) (stableLineCharacterIsDeRham_of DeRhamReciprocity.N.tateUniformization_holds) existsGoodPlaceElement_holds
 end SemistableCompatibility.I
-end
-section
 
 namespace SemistableCompatibility.I
 theorem kummerExtensionSemistable_holds : T.KummerExtensionSemistable := kummerExtensionSemistable_of_kummerPeriodExists kummerPeriodExists_holds fun p _ => A.weilDeligneOfPeriodMatrix_holds p
 theorem ellipticBlockGeneral_of_galM (gal : RegularReciprocity.W0.GaloisRepOfForms False) : T.EllipticBlockGeneral := ellipticBlockGeneral_of_kummerExtensionSemistable gal kummerExtensionSemistable_holds
 end SemistableCompatibility.I
-end

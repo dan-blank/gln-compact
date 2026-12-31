@@ -102,7 +102,6 @@ end T
 end ClassFieldsTheory
 end
 end
-section
 noncomputable section
 namespace ClassFieldsTheory.I
 open LinearMap
@@ -271,7 +270,6 @@ lemma herbrandQuotient_permModule_eq_prod (τ : Equiv.Perm W) (h : τ ^ n = 1) (
     simp
   rw [hq, H0, H1]; simp
 end ClassFieldsTheory.I
-end
 end
 section
 open scoped NumberField

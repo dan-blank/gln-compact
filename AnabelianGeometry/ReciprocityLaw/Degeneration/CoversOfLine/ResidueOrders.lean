@@ -4,7 +4,6 @@ import AnabelianGeometry.Foundations.Curves.Curves.RiemannRoch.PrincipalDegreeZe
 import AnabelianGeometry.Foundations.Curves.Curves.RiemannHurwitz.Orders
 import AnabelianGeometry.Foundations.CurvesGoodReduction.Curves.BasicProperties
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Degeneration.Line.Residue

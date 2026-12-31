@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.Statements.SlopesAndWeights.SlopesAndUnitCriterion
 import Functoriality.SmallRank.PadicHodgeTheory.AdmissibleRepresentations.UnramifiedCrystalline
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open scoped TensorProduct
 noncomputable section
 namespace ArtinGaloisProofs.B3break

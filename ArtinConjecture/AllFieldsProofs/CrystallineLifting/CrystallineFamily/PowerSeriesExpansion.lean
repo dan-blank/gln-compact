@@ -2,10 +2,8 @@ import ArtinConjecture.AllFieldsProofs.DeformationComponents.Statements.Defs
 import ArtinConjecture.AllFields.EveryField.Automorphy.DomainFamilies.Disc
 import ArtinConjecture.SolubleLayers.Algebra.Normality.NormalDomains
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.FiniteAlgebraDilation
-set_option linter.unusedSectionVars false
 open IsLocalRing MvPowerSeries
 variable {σ R : Type} [CommRing R]
 

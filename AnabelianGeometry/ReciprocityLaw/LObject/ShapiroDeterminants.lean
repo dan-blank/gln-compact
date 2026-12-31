@@ -1,7 +1,6 @@
 import AnabelianGeometry.ReciprocityLaw.LObject.Determinant
 import AnabelianGeometry.ReciprocityLaw.LObject.ShapiroLemma
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.LObject

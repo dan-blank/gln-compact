@@ -4,8 +4,6 @@ open scoped NumberField Classical
 open NumberField IsDedekindDomain
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphyLiftingStatement (Ql Ol)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace DeepElementEmbedding
@@ -186,8 +184,6 @@ end
 section
 open scoped Classical
 open AutomorphyLiftingStatement (Ql Ol)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace NearIdentityValueClosure

@@ -5,7 +5,6 @@ import Functoriality.SmallRank.Algebra.PatchingAlgebra.IrreducibleProducts
 import Functoriality.SmallRank.Algebra.PatchingAlgebra.CompletedTensorFlatness
 
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing PolarisedDeformation PolarisedDeformation.th3
-set_option linter.unusedSectionVars false
 
 namespace RankTwoModularityLifting.DefiniteUnitaryCore
 variable {l : ℕ} [Fact l.Prime] {a : ℕ}

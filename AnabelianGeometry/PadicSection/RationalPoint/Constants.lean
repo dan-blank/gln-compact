@@ -1,7 +1,6 @@
 import AnabelianGeometry.PadicSection.RationalPoint.Defs
 import AnabelianGeometry.PadicSection.Basic.Galois
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.PadicSection.Point

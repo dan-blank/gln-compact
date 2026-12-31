@@ -1,7 +1,6 @@
 import Results.Clauses.NumberFields.HasseWeilTransport.Defs
 import Results.Clauses.NumberFields.HasseWeilTransport.GaloisIsomorphismOfPairs
 
-set_option autoImplicit false
 
 open NumberField IsDedekindDomain Filter Topology Polynomial
 open scoped Classical

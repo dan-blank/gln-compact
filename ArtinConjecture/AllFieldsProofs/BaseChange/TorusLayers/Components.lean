@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.BaseChange.Main.InitialPointDefs
 import ArtinConjecture.AllFields.Monodromy.Lemmas
 import ArtinConjecture.AllFields.Monodromy.FiniteGeneration
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.TorusHomComponents
 open ArtinAllFields ArtinAllFields.BaseChange₃ ArtinSoluble Fld

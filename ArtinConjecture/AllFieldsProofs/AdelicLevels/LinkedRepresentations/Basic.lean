@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.RankInduction.AutomorphicCount.Count.Towe
 import ArtinConjecture.SolubleLayers.Main.BoundaryData.InitialFormSlopes
 import ArtinConjecture.SolubleLayers.LinearMethod.LimitFieldLemmas
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.EmbeddingDecompositionMap
 open ArtinSoluble ArtinSoluble.L NumberField ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.EveryFieldAutomorphy

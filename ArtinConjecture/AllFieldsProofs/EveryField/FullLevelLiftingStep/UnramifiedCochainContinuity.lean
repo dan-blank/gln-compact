@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.EveryField.FullLevelLiftingStep.CochainCongruences
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 namespace ArtinAllFieldsProofs.OrderLiftingStep

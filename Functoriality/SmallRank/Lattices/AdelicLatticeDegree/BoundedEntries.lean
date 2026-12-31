@@ -1,8 +1,5 @@
 import Mathlib
 import ForMathlib.Compatibility.Declarations
-section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.C.Ch
 theorem abs_le_of_almost_antitone_of_partial_sums_le {N : ℕ} (t : Fin N → ℝ) (c U L : ℝ) (hc : ∀ i j, i ≤ j → t j ≤ t i + c)
@@ -34,11 +31,8 @@ theorem abs_le_of_almost_antitone_of_partial_sums_le {N : ℕ} (t : Fin N → �
   · nlinarith [up i, abs_nonneg L, (Nat.cast_nonneg N : (0 : ℝ) ≤ N)]
 end TwistedTraceFormula.C.Ch
 end
-end
 section
 open Matrix Finset
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.C.MinorNorms
 section ring
@@ -183,8 +177,6 @@ end
 end
 section
 open Matrix Finset
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.C.AdaptedBasis₂
 open TwistedTraceFormula.C.MinorNorms
@@ -339,8 +331,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.C.Cv
 variable {β : Type} [Fintype β] [DecidableEq β] {n : β → ℕ} {ι : Type} [Fintype ι] [DecidableEq ι]
@@ -432,7 +422,6 @@ end
 end
 section
 open Height
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TwistedTraceFormula.C.PluckerMaximum
 variable {K : Type} [Field K] {ι : Type}

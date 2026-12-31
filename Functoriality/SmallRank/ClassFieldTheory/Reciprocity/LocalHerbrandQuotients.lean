@@ -7,7 +7,6 @@ open scoped NumberField Pointwise Classical Topology
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory WeilDeligneTheory.F IsDedekindDomain NumberField WithZero Filter
 noncomputable section
 namespace ClassFieldsTheory.Loc
-set_option linter.unusedSectionVars false
 variable {M' M M'' : Type} [CommGroup M'] [CommGroup M] [CommGroup M'']
 def hq (f g : M →* M) : ℚ := (g.range.relIndex f.ker : ℚ) / f.range.relIndex g.ker
 lemma hq_ne {f g : M →* M} : hq f g ≠ 0 ↔ g.range.relIndex f.ker * f.range.relIndex g.ker ≠ 0 := by simp [hq]

@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.Statements.UnramifiedComputations.RieszHypot
 import ArtinConjecture.GaloisFields.Statements.UnramifiedComputations.SplitFunctionalHypotheses
 import ArtinConjecture.GaloisFields.Statements.Periods.LocalReplacement
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField MeasureTheory
 open scoped Classical ComplexConjugate
 noncomputable section

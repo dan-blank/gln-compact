@@ -2,7 +2,6 @@ import AnabelianGeometry.TeichmullerForms.Moduli.Ample.Volume
 import AnabelianGeometry.TeichmullerForms.Moduli.Statement
 import AnabelianGeometry.TeichmullerForms.Transfer.Analytic.KodairaGlobalGeneration
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Moduli

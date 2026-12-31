@@ -4,8 +4,6 @@ import Functoriality.SmallRank.AutomorphicForms.QuadraticInduction.NonSplitPlace
 import Functoriality.SmallRank.LFunctions.QuadraticBaseChangeGL2.GammaIntegrals
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ENNReal ComplexOrder
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CMBaseChange
 open AutomorphicRepresentationsGL hiding SC

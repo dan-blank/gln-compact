@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.HomologicalAlgebra.CharacteristicZeroChains.Statement
 import ArtinConjecture.AllFields.Complexes.OrdinaryChains.Basic.OrdinarySystems
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 open scoped Classical

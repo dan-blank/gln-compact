@@ -3,7 +3,6 @@ import Results.AllFields.WeilDeligneOperations.SubquotientsAboveEllStatement
 import Results.AllFields.WeilDeligneOperations.Fontaine
 import Results.AllFields.WeilDeligneOperations.SubquotientsAwayFromEll
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Matrix FontaineMazurTheory FontaineMazurTheory.Local.Parameters.AtEll FontaineMazurTheory.Automorphy.CMFields ReciprocityAllWeights.LocalGlobalCompatibility

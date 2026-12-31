@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.EveryField.Operators.Boundary.Defs
 import ArtinConjecture.AllFields.EveryField.Operators.KernelFaces.ContinuousTrace
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.OpenFace.Block
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped Classical
 open Matrix Function
 namespace ArtinAllFields.EF.Op.Bd.KernelReindex

@@ -45,7 +45,6 @@ theorem close_le : close p j a b ≤ j := by simpa [close] using card_filter_le 
 
 theorem Cong.symm (h : Cong p j a b) : Cong p j b a := by rwa [Cong, p.abv.map_sub]
 
-section
 
 @[simp] theorem Cong.rfl : Cong p j a a := by simpa [Cong] using pow_pos (Nat.cast_pos.2 p.2.pos) j
 
@@ -65,7 +64,6 @@ theorem cong_iff : Cong p j a b ↔ p.abv (a - b) ≤ ((p : ℝ) ^ (j + 1))⁻¹
 
 @[simp] theorem close_self : close p j a a = j := by simp [close]
 
-end
 
 namespace Family
 variable {a : P → Fld} {M : P → K.Mod Unit}

@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Descent.Main
 import AnabelianGeometry.ProPReciprocityLaw.ReciprocityAtEveryPrime.WeilLayerStatements
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.TranscendenceDegreeCount.TwistedHomologyOfLevels
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Dyadic
 

@@ -1053,10 +1053,8 @@ theorem pure_and_type_dual (hN : SemistableCompatibility.T.SemistableRepLaws p) 
 
 end PhiModuleTheory.G
 end
-section
 
 namespace PhiModuleTheory.G
 theorem purityLaws_of_weilDeligneLaws (p : ℕ) [Fact p.Prime] (hN : SemistableCompatibility.T.SemistableRepLaws p) (hW : SemistableCompatibility.T.WeilDeligneLaws p) : SemistableCompatibility.T.PurityLaws p :=
   ⟨genL_of_pureL_of_isOpen p hN hW, pure_and_type_restrict p hN hW, pureL_of_pure0 p hN hW, pure_tensor_weight_add p hN hW, pure_and_type_dual p hN hW, pureL_and_tyL_of_rank_two p hN hW⟩
 end PhiModuleTheory.G
-end

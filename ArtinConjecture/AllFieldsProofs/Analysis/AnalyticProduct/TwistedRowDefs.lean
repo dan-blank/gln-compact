@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.EveryField.Operators.MeasureConstantTerm
 import ArtinConjecture.AllFields.EveryField.Analysis.BoundaryVector.Fubini
 import ArtinConjecture.AllFields.EveryField.Analysis.Classical.ReferenceFunction
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.DistributionProduct.ReferenceLeadingMinors
 open _root_.ArtinAllFields _root_.ArtinAllFields.EF.An ArtinSoluble ArtinSoluble.L ArtinSoluble.L.Loc Filter Topology

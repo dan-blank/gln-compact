@@ -1,10 +1,8 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.LocallyFreeOfRank
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_isLocallyFreeOfRank_one_iff_isInvertible
 
-set_option autoImplicit false
 
 universe u
 
@@ -43,7 +41,6 @@ theorem solution {X : Scheme.{u}} (M : X.Modules) :
   AlgebraicGeometry.Scheme.Modules.RankOne.iff X M
 end S_AlgebraicGeometry_Scheme_Modules_isLocallyFreeOfRank_one_iff_isInvertible
 end FermatProofs
-end
 section
 
 universe u

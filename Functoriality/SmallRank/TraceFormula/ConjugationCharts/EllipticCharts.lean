@@ -7,7 +7,6 @@ import Functoriality.SmallRank.Adeles.AdelicGroups.IwasawaDecomposition
 section
 open scoped Topology ENNReal NNReal
 open MeasureTheory Filter Set
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.ConjugationCharts
 variable {G : Type} [Group G] [TopologicalSpace G] [MeasurableSpace G] [LG G] (μ : Measure G) [IsTwoSidedHaarMeasure μ]
@@ -169,7 +168,6 @@ end
 section
 open scoped Topology ENNReal
 open Polynomial MeasureTheory Set
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.ConjugationCharts
 section alg
@@ -279,7 +277,6 @@ end
 section
 open scoped Topology
 open Filter Set
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.ConjugationCharts
 variable {K : Type} [NontriviallyNormedField K] [CompleteSpace K] {L A : Type} [NormedCommRing L] [NormedAlgebra K L]
@@ -413,7 +410,6 @@ end
 section
 open scoped Topology
 open Filter Set MeasureTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.ConjugationCharts
 variable {K : Type} [NontriviallyNormedField K] [CompleteSpace K] {L A : Type} [NormedCommRing L] [NormedAlgebra K L]
@@ -552,7 +548,6 @@ end
 section
 open scoped Topology ENNReal
 open Filter Set MeasureTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.ConjugationCharts
 variable {K : Type} [NontriviallyNormedField K] [CompleteSpace K] [ProperSpace K] [IsUltrametricDist K]
@@ -672,7 +667,6 @@ end
 section
 open scoped Topology ENNReal
 open Filter Set MeasureTheory Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.ConjugationCharts
 variable {K : Type} [NontriviallyNormedField K] [CompleteSpace K] [ProperSpace K] [IsUltrametricDist K] [CharZero K]
@@ -737,7 +731,6 @@ end
 section
 open scoped Topology ENNReal
 open Filter Set MeasureTheory Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.ConjugationCharts
 theorem mod_top {K A : Type} [NontriviallyNormedField K] [CompleteSpace K] [NormedRing A] [NormedAlgebra K A]
@@ -860,7 +853,6 @@ open scoped Topology ENNReal
 open MeasureTheory Filter Polynomial
 open AutomorphicComparison (GLv)
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula
 def LocalAddHaarDetScaling : Prop := ∀ (F : Type) [Field F] [NumberField F] (v : Pl F), ConjugationCharts.AddHaarDetScaling (Fv F v)
@@ -875,7 +867,6 @@ section
 open scoped Topology ENNReal
 open Matrix Polynomial
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula
 namespace MonicCharpolyExistence
@@ -894,7 +885,6 @@ end
 section
 open scoped Topology ENNReal
 open MeasureTheory Filter Set
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula
 theorem orbitalIntegralLocallyConstant_holds : OrbitalIntegralLocallyConstant := by
@@ -933,7 +923,6 @@ section
 open scoped Topology ENNReal
 open MeasureTheory Filter Set Matrix
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula
 theorem localAddHaarDetScaling_holds : LocalAddHaarDetScaling := by
@@ -978,7 +967,6 @@ open scoped Topology ENNReal TensorProduct
 open MeasureTheory Filter Polynomial Set
 open AutomorphicComparison (GLv)
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.ConjugationCharts
 variable {F : Type} [Field F] [NumberField F] {v : Pl F} {n : ℕ}
@@ -1068,7 +1056,6 @@ open scoped Topology ENNReal TensorProduct
 open MeasureTheory Filter Polynomial Set
 open AutomorphicComparison (GLv)
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.ConjugationCharts
 theorem conj_poly' {K A : Type} [Field K] [Ring A] [Algebra K A] {a b : A} (hab : IsConj a b) (p : K[X])
@@ -1140,7 +1127,6 @@ open scoped Topology ENNReal TensorProduct
 open MeasureTheory Filter Polynomial Set
 open AutomorphicComparison (GLv)
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.ConjugationCharts
 variable {F : Type} [Field F] [NumberField F] {v : Pl F} {n : ℕ} {D : Type} [Ring D] [Algebra (Fv F v) D]
@@ -1237,7 +1223,6 @@ open scoped Topology ENNReal TensorProduct
 open MeasureTheory Filter Polynomial Set
 open AutomorphicComparison (GLv)
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.ConjugationCharts
 variable {K A L : Type} [Field K] [Ring A] [Algebra K A] [CommRing L] [Algebra K L]
@@ -1272,7 +1257,6 @@ open scoped Topology ENNReal TensorProduct
 open MeasureTheory Filter Polynomial Set
 open AutomorphicComparison (GLv)
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.ConjugationCharts
 variable {F : Type} [Field F] [NumberField F] {v : Pl F} {n : ℕ} {D : Type} [Ring D] [Algebra (Fv F v) D]
@@ -1448,7 +1432,6 @@ open scoped Topology ENNReal TensorProduct
 open MeasureTheory Filter Polynomial Set
 open AutomorphicComparison (GLv)
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.ConjugationCharts
 variable {F : Type} [Field F] [NumberField F] {v : Pl F} {n : ℕ} {D : Type} [Ring D] [Algebra (Fv F v) D]
@@ -1535,7 +1518,6 @@ open scoped Topology ENNReal
 open MeasureTheory Filter Polynomial
 open AutomorphicComparison (GLv)
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula
 def NonellipticIntegralVanishing : Prop := QuotientIntegralExistence → LocalAddHaarDetScaling → ∀ (F : Type) [Field F] [NumberField F] (v : Pl F) (n : ℕ), 0 < n →
@@ -1549,7 +1531,6 @@ open scoped Topology ENNReal
 open MeasureTheory Filter Polynomial
 open AutomorphicComparison (GLv)
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula
 def NonregularNull : Prop := ∀ (F : Type) [Field F] [NumberField F] (v : Pl F) (n : ℕ), 0 < n →
@@ -1565,7 +1546,6 @@ open scoped Topology ENNReal TensorProduct
 open MeasureTheory Filter Polynomial
 open AutomorphicComparison (GLv)
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula
 namespace NonregularNullSet

@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.LocalFields.WeilGroupEmbeddings.PlaceStateme
 import ArtinConjecture.GaloisFields.ClassFieldTheory.AxisArtinMap.EmbeddingRange
 set_option autoImplicit false
 set_option maxHeartbeats 800000
-set_option linter.style.haveILetI false
 open NumberField IsDedekindDomain
 noncomputable section
 namespace ArtinGaloisProofs.EmbeddingPlaces

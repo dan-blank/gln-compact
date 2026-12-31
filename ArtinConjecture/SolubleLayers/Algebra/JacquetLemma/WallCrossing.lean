@@ -1,7 +1,6 @@
 import ArtinConjecture.SolubleLayers.Algebra.JacquetLemma.ElementaryMatrices
 noncomputable section
 namespace ArtinSoluble.Jacquet
-set_option linter.unusedSectionVars false
 variable {n K C M : Type} [Fintype n] [DecidableEq n] [NormedField K] [Field C] [AddCommGroup M] [Module C M]
   (ρ : Representation C (GL n K) M) (ϑ : n → Kˣ →* C)
 

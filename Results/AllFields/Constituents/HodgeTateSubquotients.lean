@@ -3,7 +3,6 @@ import Results.AllFields.Constituents.HodgeTateRange
 import Results.AllFields.AbelianVarieties.SubquotientHodgeTateWeights
 import Results.Clauses.NumberFields.HasseWeilTransport.Main
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 namespace MainClauses.ArithmeticGeometry.FiniteType

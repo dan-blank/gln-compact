@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.RepresentationTheory.WeylIntegralMean.Symple
 import ForMathlib.Compatibility.MemLp
 import Functoriality.SmallRank.RepresentationTheory.SchurFunctions.HoweDuality
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open MeasureTheory Complex Filter Topology Matrix Finset
 open scoped Classical ComplexConjugate
 noncomputable section

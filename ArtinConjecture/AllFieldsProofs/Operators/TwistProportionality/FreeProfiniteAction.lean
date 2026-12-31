@@ -1,7 +1,6 @@
 import Mathlib
 import ArtinConjecture.SolubleLayers.LinearMethod.LocalModel.Defs
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Pointwise Topology
 namespace ArtinAllFieldsProofs.GroupRingCharacterSeparation

@@ -3,7 +3,6 @@ import AlgebraicGeometry.BlowUps.Main
 import AlgebraicGeometry.Flattening.Monomorphism
 import Results.Clauses.Schemes.Modifications.ProjectiveSpaceComparison
 
-set_option autoImplicit false
 
 noncomputable section
 

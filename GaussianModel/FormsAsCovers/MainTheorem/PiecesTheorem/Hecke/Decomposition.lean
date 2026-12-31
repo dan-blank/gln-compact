@@ -78,7 +78,6 @@ def guide : Option ℝ → Chain (Graph.base n) → ℝ
 variable (pr) in
 abbrev guideOn (x : Option ℝ) : sharp pr → ℝ := fun p => guide G x (pr p).det
 
-set_option linter.unusedSectionVars false
 
 theorem guide_none : guideOn pr G none = G.Z _ fun p => (pr p).chain := funext fun p => (pr p).first _
 

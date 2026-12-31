@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.EveryField.LocalAtP.GoodPosition.PositionSectio
 import ArtinConjecture.AllFields.EveryField.LocalAtP.GoodPosition.FarTwists
 open scoped Matrix TensorProduct
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.EF.LocalAtP.Kinds
 open ArtinSoluble ArtinSoluble.L ArtinSoluble.L.Blk ArtinSoluble.L.Blk.Sen
 open scoped Classical

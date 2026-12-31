@@ -2,7 +2,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AutomorphicForm.Sta
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AutomorphicForm.HeckeEigensystem
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.LocalHecke.HeckePair
 
-set_option autoImplicit false
 
 open IsDedekindDomain NumberField MeasureTheory Matrix
 open NumberField.AdelicHaar NumberField.AdelicLevel NumberField.AdelicBox

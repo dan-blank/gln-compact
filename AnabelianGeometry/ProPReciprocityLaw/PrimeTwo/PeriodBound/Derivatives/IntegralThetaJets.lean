@@ -1,7 +1,6 @@
 import AbelianVarieties.MumfordTate.TateForms.Families.TorsionTower.LevelRingDerivations
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.PeriodBound.Derivatives.Connection
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Two.SmallDisc.Derivatives
 

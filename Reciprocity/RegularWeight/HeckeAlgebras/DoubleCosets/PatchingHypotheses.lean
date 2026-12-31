@@ -1,6 +1,5 @@
 import Reciprocity.RegularWeight.Statements.WeightChange.LocalBase
 import Reciprocity.RegularWeight.Families.LocalDatum.MatrixGroupComparison
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -57,8 +56,6 @@ theorem dcOf_holds : T.DoubleCosetHypotheses := by
 end LocalMatrixDictionary
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -89,5 +86,4 @@ theorem doubleCoset_hypotheses_hold : T.DoubleCosetHypotheses := LocalMatrixDict
 
 end ChangeOfWeight
 
-end
 end

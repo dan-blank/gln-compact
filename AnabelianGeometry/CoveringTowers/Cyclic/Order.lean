@@ -2,7 +2,6 @@ import AnabelianGeometry.CoveringTowers.Algebra.Reflexive
 import AnabelianGeometry.CoveringTowers.Cyclic.Defs
 import AnabelianGeometry.CoveringTowers.Cyclic.Goldman
 
-set_option autoImplicit false
 
 noncomputable section
 

@@ -11,7 +11,6 @@ open Fix (Lev 𝔸 univ chi lower at')
 variable {p : ℕ} [Fact p.Prime] {D : Setting p} {Λ k ι : Type} [CommRing Λ] [CA.IsCNL Λ] [PComplete p Λ] [Field k] {S T : Lev D.K}
   {x : 𝔸 D.B Λ S →+* k} {γ : D.GK} [Fintype ι] [DecidableEq ι] {Q : ι → Marked p} {θ : Sys D Λ} {F : 𝔸 D.B Λ S ≃ₐ[Λ] 𝔸 D.B Λ S}
   {ρ : Det D.GK (ZMod p) Λ}
-set_option linter.unusedSectionVars false
 
 variable (D) in
 def cE : D.GK ≃* D.GK :=

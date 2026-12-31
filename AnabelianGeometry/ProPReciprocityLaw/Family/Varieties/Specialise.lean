@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Family.Varieties.Steps
 import AnabelianGeometry.ProPReciprocityLaw.Family.Varieties.Specialise.Taylor
 import AnabelianGeometry.ProPReciprocityLaw.Family.Varieties.Specialise.Torsion
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Family.Varieties

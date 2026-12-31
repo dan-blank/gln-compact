@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.LFunctions.IntegrandContinuation.EpsilonFactor
 import ArtinConjecture.GaloisFields.LFunctions.ExponentialSeries.Monomials
 set_option autoImplicit false
-set_option linter.unusedVariables false
 set_option maxHeartbeats 800000
 open NumberField Filter Topology Complex MeasureTheory
 open scoped Classical

@@ -10,7 +10,6 @@ open AbcFoundations HCone HeightLimitLattices HeightLimitLattices.Gr HeightLimit
 open MumfordTateTateForms.N (mx)
 open JetModuleSystems.S MumfordTateTateForms.LG MumfordTateTateForms.LG.Raw Rc Cx TN
 open JetTheory (NameSampleSpace Ren coord iv nm variableMap₂)
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 attribute [-instance] CStarMatrix.instHMulOfFintypeOfMulOfAddCommMonoid
 section

@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.RankInduction.SummandSmooth.Coordinates
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.DualNumberSmoothLocus
 open ArtinSoluble ArtinSoluble.CA IsLocalRing ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.RankInduction₂ ArtinAllFields.Gal Finset

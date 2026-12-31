@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.Reduction.GoodReductionCrit
 import AnabelianGeometry.ProPReciprocityLaw.Family.Varieties.Conjugates
 import AnabelianGeometry.ProPReciprocityLaw.Family.Varieties.Products
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Two
 open Matrix Family Family.Varieties Real

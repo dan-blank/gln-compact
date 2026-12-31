@@ -4,9 +4,7 @@ import Mathlib.LinearAlgebra.Matrix.Charpoly.LinearMap
 import Mathlib
 import Reciprocity.RegularWeight.HomologicalAlgebra.Towers.Defs
 import Reciprocity.RegularWeight.Families.Patching.FiniteSlopeFunctor
-section
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace SupportPrimesIncomparable
@@ -55,10 +53,7 @@ end
 end SupportPrimesIncomparable
 end Classicality
 end
-end
-section
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace UniformizerSaturationFinite
@@ -120,11 +115,7 @@ theorem sat_finite {ϖ : O} (ht : ∀ x : L, ϖ • x = 0 → x = 0) (S : Submod
 end UniformizerSaturationFinite
 end Classicality
 end
-end
-section
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace AdicSeparatedQuotient
@@ -189,11 +180,7 @@ theorem sep_quot [IsAdicComplete (maximalIdeal O) O] {ϖ : O} (hϖ : Irreducible
 end AdicSeparatedQuotient
 end Classicality
 end
-end
-section
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace SaturationBound₂
@@ -276,11 +263,7 @@ theorem sat_fin [IsAdicComplete (maximalIdeal O) O] {ϖ : O} (hϖ : Irreducible 
 end SaturationBound₂
 end Classicality
 end
-end
-section
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace DeterminantRowDivisibility
@@ -385,11 +368,7 @@ theorem det_dvd {P : Type} [AddCommGroup P] [Module O P] [Module.Free O P] [Modu
 end DeterminantRowDivisibility
 end Classicality
 end
-end
-section
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace EigenspaceDeterminantValuation
@@ -496,11 +475,7 @@ end chain
 end EigenspaceDeterminantValuation
 end Classicality
 end
-end
-section
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace JordanStatementProof
@@ -595,12 +570,10 @@ theorem noInfiniteJordanChain_holds : T.NoInfiniteJordanChain := by
 end JordanStatementProof
 end Classicality
 end
-end
 section
 
 open ChangeOfWeight Filter
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace LimitAdicSeparated

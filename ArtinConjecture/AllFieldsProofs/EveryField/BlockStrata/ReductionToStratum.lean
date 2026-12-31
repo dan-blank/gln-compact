@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.EveryField.BlockStrata.Basic
 import ArtinConjecture.AllFieldsProofs.EveryField.BlockStrata.Shapiro
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 namespace ArtinAllFieldsProofs.StrataBlockAnnihilation

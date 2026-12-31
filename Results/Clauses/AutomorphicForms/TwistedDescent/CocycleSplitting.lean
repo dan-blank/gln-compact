@@ -2,7 +2,6 @@ import Results.Clauses.AutomorphicForms.TwistedDescent.IntermediateStatements
 import Results.Clauses.AutomorphicForms.TwistedDescent.CentralExtension
 import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.LanglandsGroupIsogeny.Main
 
-set_option autoImplicit false
 
 namespace MainClauses.ArithmeticGeometry.Twist
 open GeneralLinearForms.Unique (Cpt t_tate)

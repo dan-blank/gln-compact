@@ -2,7 +2,6 @@ import AnabelianGeometry.ReciprocityLaw.UnrestrictedRamification.Defs
 import AnabelianGeometry.ReciprocityLaw.HodgeTateWeights.BothWeightsDescent
 import AnabelianGeometry.ReciprocityLaw.HodgeTateWeights.LocalDefs
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw

@@ -498,10 +498,8 @@ theorem _root_.LocalLiftingRing.indep (a : Alg) : T.Indep := by
 
 end LocalLiftingRing.A
 end
-section
 
 namespace LocalLiftingRing.A
 theorem alg : Alg := ⟨oEx, ptInt, extendedUniversalProperty_holds, univEx, defFld, dens, bC, formallySmoothLocallyDomain_holds⟩
 end LocalLiftingRing.A
 
-end

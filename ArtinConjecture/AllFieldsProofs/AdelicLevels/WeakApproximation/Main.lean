@@ -1,12 +1,10 @@
 import ArtinConjecture.AllFieldsProofs.AdelicLevels.WeakApproximation.Frame
 import ArtinConjecture.AllFieldsProofs.AdelicLevels.WeakApproximation.MatrixApproximation
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 open scoped NumberField TensorProduct Matrix Topology
 open NumberField Filter
 open scoped UnitaryBaseChange
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ThetaMeasures.WeakApproximationDensity
 attribute [local instance] UnitaryBaseChange.DefiniteFrameBoxes.dS UnitaryBaseChange.DefiniteFrameBoxes.starModule_matrixAlgebra

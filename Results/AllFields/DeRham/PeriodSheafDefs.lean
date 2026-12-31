@@ -1,7 +1,6 @@
 import Reciprocity.AllWeights.PadicHodgeTheory.HodgeTateWeights.PeriodSheafCohomology
 import Reciprocity.AllWeights.RigidGeometry.ClosedSubspaces.LeftAdjoint
 
-set_option autoImplicit false
 
 noncomputable section
 

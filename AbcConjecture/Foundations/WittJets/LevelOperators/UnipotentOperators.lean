@@ -109,10 +109,8 @@ theorem wittUnipotent_zero : mkU L D 0 = 1 := by
   refine List.prod_eq_one fun u hu => ?_
   obtain ⟨j, rfl⟩ := List.mem_ofFn.1 hu
   rw [WittVector.zero_coeff, zero_pow (pow_ne_zero _ (Fact.out : p.Prime).ne_zero), torusConjUnipotent_zero]
-set_option linter.unusedSectionVars false in
 theorem wittUnipotent_congr {ξ ξ' : WittVector p K} (h : ∀ j < n, ξ.coeff j = ξ'.coeff j) : mkU L D ξ = mkU L D ξ' :=
   congrArg (fun f => (List.ofFn f).prod) (funext fun j => by rw [h j j.2])
-set_option linter.unusedSectionVars false in
 theorem map_wittUnipotent {Φ : M.toPP.Hom M'.toPP} (h : FiniteLengthSystem.PreservesLength Φ) (ξ : WittVector p K) :
     Units.map (homEnd Φ).toMonoidHom (mkU L D ξ) = mkU (fun z => (L z).map h) D ξ := by
   rw [mkU, mkU, map_list_prod, List.map_ofFn]

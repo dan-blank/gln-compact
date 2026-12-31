@@ -6,7 +6,6 @@ import Functoriality.Statements.ArchimedeanExactness.UnitarySumLift
 section
 open NumberField IsDedekindDomain Matrix Complex
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace CompletedLFunctionTheory.GaloisFamilyUniqueness₂
 open AutomorphicRepresentation (Fam)
@@ -69,7 +68,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Complex
 open scoped Classical TensorProduct
-set_option linter.unusedVariables false
 noncomputable section
 namespace CompletedLFunctionTheory.GaloisFamilyUniqueness₂
 open AutomorphicRepresentation (Fam Rep)

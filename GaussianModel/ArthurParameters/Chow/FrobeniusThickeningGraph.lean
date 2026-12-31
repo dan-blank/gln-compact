@@ -3,7 +3,6 @@ import GaussianModel.ArthurParameters.Chow.FormalChart
 import GaussianModel.ArthurParameters.Degeneration.FormalChart.CompletionIsomorphism
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArthurParameters.Chow
 open RamanujanBound Variety Set

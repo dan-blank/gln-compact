@@ -1,7 +1,6 @@
 import ZilberPink.Siegel.HeightBound.EquationStatements
 import ZilberPink.Siegel.GaloisConjugation.Basic
 import ZilberPink.Siegel.GenusDoubling.QuarticRelation
-set_option autoImplicit false
 
 noncomputable section
 namespace SiegelZilberPink.SiegelGenusDoubling

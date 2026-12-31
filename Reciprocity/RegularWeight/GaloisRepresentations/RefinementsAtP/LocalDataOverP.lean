@@ -457,7 +457,6 @@ theorem twistWeilDeligne_holds : LowWeightSumCharacters.TwistWeilDeligne p := by
 end
 end SemistableCompatibility.TwistWeilDeligneFrobenius
 end
-section
 
 namespace SemistableCompatibility.WeilDeligneTwistLaws
 variable (p : ℕ) [Fact p.Prime]
@@ -468,8 +467,6 @@ theorem twSSt : LowWeightSumCharacters.CyclotomicTwistSemistable p := Semistable
 theorem wdFin : LowWeightSumCharacters.WdFin p := SemistableTwistWeilDeligne.wdFin
 
 end SemistableCompatibility.WeilDeligneTwistLaws
-end
-section
 
 namespace SemistableCompatibility.BlockE
 variable (p : ℕ) [Fact p.Prime]
@@ -485,12 +482,9 @@ theorem idFin : T.IdFin p :=
   SemistableCompatibility.idFin_of (limFm p) (identLm p) (PeriodModule.etaLim p (EichlerShimuraIwahori.laws_holds p) (EichlerShimuraIwahori.slope1T p)) (A.weilDeligneLaws_holds p) (A.lawN p)
     (PhiModuleTheory.T.deRhamBasis_laws p) (WeilDeligneTwistLaws.residueDegreeFixesTeichmuller_holds₂ p) (WeilDeligneTwistLaws.lowWeight_twistWeilDeligne_holds p) (WeilDeligneTwistLaws.twSSt p) (WeilDeligneTwistLaws.wdFin p)
 end SemistableCompatibility.BlockE
-end
-section
 
 namespace SemistableCompatibility.BlockE
 theorem localGlobalIwahoriDefinite_holds : T.LocalGlobalIwahoriDefinite := SemistableCompatibility.localGlobalIwahoriDefinite_of_limF_theta NonPolarizableAndCovers.weightInterpolation_holds NonPolarizableAndCovers.sphericalPointProperty_holds NonPolarizableAndCovers.geometricDefinite_holds NonPolarizableAndCovers.largeGapsForceSphericity_holds₂ NonPolarizableAndCovers.iwLoc NonPolarizableAndCovers.glue EichlerShimuraIwahori.rDw
   fun p _ => ⟨PhiModuleTheory.T.pLim p, EichlerShimuraIwahori.cpT p, EichlerShimuraIwahori.laws_holds p, EichlerShimuraIwahori.slope1T p, limF p, theta p⟩
 theorem autB : T.IwahoriCuspFormGaloisRep := SemistableCompatibility.autB_of_localGlobalIwahoriDefinite NonPolarizableAndCovers.cuspFormPointExists_holds localGlobalIwahoriDefinite_holds
 end SemistableCompatibility.BlockE
-end

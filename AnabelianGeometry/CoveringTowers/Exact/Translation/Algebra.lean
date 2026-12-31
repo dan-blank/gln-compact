@@ -3,7 +3,6 @@ import AnabelianGeometry.CoveringTowers.Exact.Image.Transvections
 import AnabelianGeometry.CoveringTowers.Exact.Pairing.Main
 import AnabelianGeometry.CoveringTowers.Exact.Translation.Fibre
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower.Exact.Translation
 

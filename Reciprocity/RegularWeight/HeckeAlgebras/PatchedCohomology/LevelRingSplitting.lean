@@ -7,8 +7,6 @@ section
 open MvPolynomial
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.CoefficientMapDecomposition
 open NormFunctor.DiamondLaurentRing
@@ -59,8 +57,6 @@ end IntegralDuality.CoefficientMapDecomposition
 open MvPolynomial
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 namespace IntegralDuality.CoefficientMapDecomposition
 open NormFunctor.DiamondLaurentRing Classicality IntegralDuality.CoefficientMapDecomposition
 section quo
@@ -108,8 +104,6 @@ section
 open MvPolynomial
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.EquivariantRingSplitting
 open NormFunctor.DiamondLaurentRing Classicality IntegralDuality.CoefficientMapDecomposition IntegralDuality.CoefficientMapDecomposition
@@ -204,8 +198,6 @@ end IntegralDuality.EquivariantRingSplitting
 open MvPolynomial
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 namespace IntegralDuality.EquivariantRingSplitting
 open NormFunctor.DiamondLaurentRing Classicality IntegralDuality.CoefficientMapDecomposition IntegralDuality.CoefficientMapDecomposition IntegralDuality.EquivariantRingSplitting
 variable {F : Type} [Field F] [NumberField F] {l q : ℕ} {U : Ultrafilter ℕ} {Λ : AuxiliaryLocalData F l q U} {m : ℕ}
@@ -252,8 +244,6 @@ section
 open CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.QuotientInducedMap
 open Classicality
@@ -345,8 +335,6 @@ section
 open CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.CommutingScalarAction
 open Classicality IntegralDuality.QuotientInducedMap IntegralDuality.EquivariantRingSplitting
@@ -470,8 +458,6 @@ section
 open CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.HeckeCompatibleInducedMap
 open Classicality IntegralDuality.QuotientInducedMap IntegralDuality.EquivariantRingSplitting IntegralDuality.CommutingScalarAction
@@ -526,8 +512,6 @@ end IntegralDuality.HeckeCompatibleInducedMap
 open CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 namespace IntegralDuality.HeckeCompatibleInducedMap
 open Classicality IntegralDuality.QuotientInducedMap IntegralDuality.EquivariantRingSplitting IntegralDuality.CommutingScalarAction IntegralDuality.HeckeCompatibleInducedMap
 open NormFunctor (diamondEliminationIdeal)
@@ -585,8 +569,6 @@ section
 open CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.PatchedInducedMapAdditivity
 open Classicality IntegralDuality.QuotientInducedMap IntegralDuality.EquivariantRingSplitting IntegralDuality.CommutingScalarAction IntegralDuality.HeckeCompatibleInducedMap IntegralDuality.HeckeCompatibleInducedMap
@@ -648,8 +630,6 @@ end IntegralDuality.PatchedInducedMapAdditivity
 open CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 namespace IntegralDuality.PatchedInducedMapAdditivity
 open Classicality IntegralDuality.QuotientInducedMap IntegralDuality.EquivariantRingSplitting IntegralDuality.CommutingScalarAction IntegralDuality.HeckeCompatibleInducedMap IntegralDuality.HeckeCompatibleInducedMap IntegralDuality.PatchedInducedMapAdditivity
 open NormFunctor (diamondEliminationIdeal)
@@ -712,8 +692,6 @@ section
 open CategoryTheory MvPolynomial
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.QuotientFunctorTransport
 open Classicality IntegralDuality.QuotientInducedMap IntegralDuality.EquivariantRingSplitting IntegralDuality.CommutingScalarAction IntegralDuality.HeckeCompatibleInducedMap IntegralDuality.HeckeCompatibleInducedMap IntegralDuality.PatchedInducedMapAdditivity IntegralDuality.PatchedInducedMapAdditivity
@@ -780,8 +758,6 @@ end IntegralDuality.QuotientFunctorTransport
 open CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 namespace IntegralDuality.QuotientFunctorTransport
 open Classicality IntegralDuality.EquivariantRingSplitting IntegralDuality.EquivariantRingSplitting IntegralDuality.QuotientFunctorTransport
 
@@ -804,7 +780,6 @@ theorem main : Classicality.T.NormsNatural := by
 end IntegralDuality.QuotientFunctorTransport
 end
 end
-section
 
 namespace IntegralDuality
 
@@ -812,4 +787,3 @@ theorem natQ : Classicality.T.NormsNatural := QuotientFunctorTransport.main
 
 end IntegralDuality
 
-end

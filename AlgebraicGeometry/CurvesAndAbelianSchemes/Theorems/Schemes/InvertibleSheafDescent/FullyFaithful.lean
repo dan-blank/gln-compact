@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ModuleDescent.OpenCoverFullyFaithful
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_toDescentData_map_bijective_unit_of_flat_of_surjective
 
-set_option autoImplicit false
 
 universe u
 
@@ -277,7 +275,6 @@ theorem solution
 end
 end S_AlgebraicGeometry_Scheme_Modules_toDescentData_map_bijective_unit_of_flat_of_surjective
 end FermatProofs
-end
 section
 
 universe u
@@ -291,10 +288,8 @@ theorem AlgebraicGeometry.Scheme.Modules.toDescentData_map_bijective_unit_of_fla
         (fun _ : Unit => q)).map :
           (SheafOfModules.unit Y.ringCatSheaf ⟶ SheafOfModules.unit Y.ringCatSheaf) → _) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_Scheme_Modules_toDescentData_map_bijective_unit_of_flat_of_surjective.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_toDescentData_map_bijective_of_isAffineHom_of_flat_of_surjective
 
-set_option autoImplicit false
 
 universe u
 
@@ -503,7 +498,6 @@ theorem solution
 end
 end S_AlgebraicGeometry_Scheme_Modules_IsInvertible_toDescentData_map_bijective_of_isAffineHom_of_flat_of_surjective
 end FermatProofs
-end
 section
 
 universe u

@@ -12,8 +12,6 @@ section
 open ChangeOfWeight CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace CentralElementTrivialAction
@@ -130,7 +128,6 @@ end CentralElementTrivialAction
 end Classicality
 end
 end
-section
 
 namespace Classicality
 theorem uGrp_holds (h1 : UnipotentCohomologyStatements.T.CoSpec) (h2 : UnipotentCohomologyStatements.T.CoBij) (h3 : UnipotentCohomologyStatements.T.CoEig) (h5 : UnipotentCohomologyStatements.T.UnipotentCohomologyInduced₂) : Classicality.T.UnipotentCohomologyGroups :=
@@ -141,12 +138,10 @@ theorem uTop_holds (h1 : UnipotentCohomologyStatements.T.CoSpec) (h2 : Unipotent
   UnipotentTopDegree.uTop_of h1 h2 h3 CentralElementTrivialAction.central_element_acts_trivially h5 KernelRepresentationCoboundary.trans ConstantCoefficientFiniteness.finiteModuleFiniteness_holds h8 h9 KernelRepresentationCoboundary.towerSurjectionKernel_holds hc hf
 end Classicality
 
-end
 section
 
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace LatticeCoordinateStatements
@@ -190,8 +185,6 @@ section
 
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace InvariantAlternatingCochains
@@ -320,7 +313,6 @@ theorem char_of (hZ : UnipotentCohomologyStatements.T.AntisymmetrizationKillsCob
 
 end main
 
-section altf
 
 theorem smul_toZModPow {p : ℕ} [Fact p.Prime] {T X : Type} [CommRing T] [AddCommGroup X] [Module T X] (k : ℕ)
     (a : ℤ_[p] →+* T) [Module (ZMod (p ^ (k + 1))) X] (hk : ∀ v : X, (p : T) ^ k • v = 0) (t : ℤ_[p]) (x : X) :
@@ -357,7 +349,6 @@ theorem alternatingFormFormula_holds : LatticeCoordinateStatements.T.Alternating
     rfl
   rw [hd, smul_toZModPow k a hk]
 
-end altf
 end InvariantAlternatingCochains
 end Classicality
 end
@@ -367,13 +358,10 @@ section
 open CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace HomogeneousCocycleExtension
 open UnipotentCohomologyStatements LatticeCoordinateStatements
-section chn
 
 theorem quot_hprd {G : Type} [Group G] {n : ℕ} (γ : Fin n → G) : IntegralDuality.quot (UnipotentCohomologyStatements.prefixProduct γ) = γ := by
   funext i
@@ -438,7 +426,6 @@ theorem chain {G Λ X : Type} [Group G] [CommRing Λ] [AddCommGroup X] [Module �
     · rw [Fin.succ_succAbove_zero, LatticeCoordinateStatements.hprd_zero_eq_one]
       exact H.one_mem
 
-end chn
 section retr
 variable {G : Type} [Group G] (H : Subgroup G)
 
@@ -941,8 +928,6 @@ section
 open CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace RetractionHomotopyAlternating
@@ -1112,7 +1097,6 @@ section
 open ChangeOfWeight Filter MvPolynomial CategoryTheory IsLocalRing
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace ScalarActionMatrixLimit
@@ -1328,7 +1312,6 @@ section
 
 open ChangeOfWeight Filter IsLocalRing
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace CentralKillingStatements

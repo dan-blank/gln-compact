@@ -3,7 +3,6 @@ import Reciprocity.RegularWeight.HeckeAlgebras.OrdinaryCount.Degrees
 import Reciprocity.RegularWeight.ModuliSpaces.AutomorphyFactor.ChartData
 import Functoriality.SmallRank.Statements.UnitaryShimura.ShimuraVariety
 section
-set_option linter.unusedSectionVars false
 open NumberField
 open scoped Classical
 noncomputable section
@@ -188,7 +187,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField
 open scoped Classical
 noncomputable section
@@ -330,7 +328,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField
 open scoped Matrix
 noncomputable section
@@ -388,8 +385,6 @@ theorem cntH (h : LevelDoubleCosetDecomposition) : IwahoriHeckeGenerationCounts 
 end UnitaryVanishing
 end
 end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryVanishing
 open IwahoriModel (Rank)
@@ -399,9 +394,7 @@ theorem uOperator_one_factorisation (h : LevelDoubleCosetDecomposition) (hr : Iw
 
 end UnitaryVanishing
 end
-end
 section
-set_option linter.unusedSectionVars false
 open scoped Classical
 noncomputable section
 namespace UnitaryVanishing
@@ -628,7 +621,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open scoped Classical
 noncomputable section
 namespace UnitaryVanishing

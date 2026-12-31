@@ -5,8 +5,6 @@ section
 open scoped Classical
 open AutomorphicComparison (Rp)
 open SimpleTraceFormula SimpleTraceFormula.SmoothConvolutionOperator UnitaryBaseChange UnitaryBaseChange.UnitaryDescentAscent
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.FiniteRankTraceDecomposition
 section lin
@@ -211,8 +209,6 @@ open MeasureTheory Filter
 open AutomorphicComparison (Rp)
 open SimpleTraceFormula SimpleTraceFormula.SmoothConvolutionOperator UnitaryBaseChange UnitaryBaseChange.UnitaryDescentAscent
 open LocalHarmonicAnalysis.GelfandKazhdan (dual_ext orb_lc)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.FiniteRankTraceDecomposition
 section conv
@@ -431,8 +427,6 @@ open MeasureTheory Filter
 open AutomorphicComparison (Rp)
 open SimpleTraceFormula SimpleTraceFormula.SmoothConvolutionOperator UnitaryBaseChange UnitaryBaseChange.UnitaryDescentAscent
 open LocalHarmonicAnalysis.GelfandKazhdan (dual_ext orb_lc)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.FiniteRankTraceDecomposition
 variable {G I : Type} [Group G] [TopologicalSpace G] [MeasurableSpace G] [LG G]

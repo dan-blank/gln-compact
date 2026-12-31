@@ -2,7 +2,6 @@ import GaussianModel.ArthurParameters.Satake.Defs
 import Mathlib.Algebra.Polynomial.Laurent
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArthurParameters.Soergel
 open Cartan Satake LaurentPolynomial

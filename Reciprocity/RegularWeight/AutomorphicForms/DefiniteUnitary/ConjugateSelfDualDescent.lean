@@ -14,8 +14,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.AuxiliarySplitPlace
 variable {k : Fld} [NumberField k] [IsCMField k] {p : ℕ} [Fact p.Prime] {n : ℕ}
@@ -63,8 +61,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.DescentConstituent
 
@@ -110,7 +106,6 @@ theorem cuspFormPointExists_of_descent (I : SpectralInputs) (hD : Down) (hC : Co
 end NonPolarizableAndCovers.DescentConstituent
 end
 end
-section
 namespace NonPolarizableAndCovers
 
 theorem conjugateSelfDualDescent_holds : NonPolarizableAndCovers.DWN := fun I hD hC hG hI => DescentConstituent.cuspFormPointExists_of_descent I hD hC hG hI
@@ -118,4 +113,3 @@ theorem conjugateSelfDualDescent_holds : NonPolarizableAndCovers.DWN := fun I hD
 theorem geoBox_holds : NonPolarizableAndCovers.GeometricBoxImplication := fun hL hGl hT hD hG => GeometricWeightBox.geo_box hL hGl hT hD hG
 
 end NonPolarizableAndCovers
-end

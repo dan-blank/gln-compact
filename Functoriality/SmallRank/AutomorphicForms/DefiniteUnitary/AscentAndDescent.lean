@@ -5,8 +5,6 @@ open NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (V cP Split)
 open DefiniteUnitaryGroup (Hyp)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange
 namespace DefiniteUnitaryForms₃

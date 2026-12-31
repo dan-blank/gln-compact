@@ -14,7 +14,6 @@ import Results.AllFields.Lifts.FinitePlaces
 import Results.AllFields.Lifts.Satake
 import Results.AllFields.Lifts.FromLGroup
 
-set_option autoImplicit false
 
 theorem SectionsAndComplements.Close.FunctorialLifts.result : SectionsAndComplements.Close.FunctorialLifts.Result :=
   have m := a_models st_lift

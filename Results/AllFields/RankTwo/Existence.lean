@@ -1,7 +1,6 @@
 import Results.AllFields.RankTwo.Main
 import Results.AllFields.RankTwo.DihedralRepresentation
 
-set_option autoImplicit false
 
 theorem SectionsAndComplements.Close.Two.existence : SectionsAndComplements.Close.Two.Existence := fun k _ => by
   have : Infinite (RamanujanSelberg.Pl k) := WeilDeligneTheory.A.infinite_heightOneSpectrum₂

@@ -8,7 +8,6 @@ import Reciprocity.RegularWeight.HeckeAlgebras.TaylorWilesLevel.TraceCharacteris
 import Reciprocity.RegularWeight.HeckeAlgebras.TraceRelations.IwahoriTrace
 import Reciprocity.RegularWeight.HeckeAlgebras.TraceRelations.Preservation
 import Reciprocity.RegularWeight.HeckeAlgebras.TaylorWilesLevel.IwahoriTraceDiamonds
-section
 
 namespace Classicality
 theorem DoubleCosetSystemLemmas.cnt_holds : DoubleCosetSystemLemmas.Cnt := fun F _ _ q m M w π u hT s Zs h =>
@@ -17,7 +16,6 @@ theorem TraceHeckeCompatibility.traceHeckeIdentity_holds : TraceHeckeCompatibili
   TraceHeckeAssembly.asm DoubleCosetSystemLemmas.ext_holds DoubleCosetSystemLemmas.prod_holds DoubleCosetSystemLemmas.traceAbsorbsTransversal_holds DoubleCosetSystemLemmas.trim_holds DoubleCosetSystemLemmas.cnt_holds
 end Classicality
 
-end
 section
 
 open ChangeOfWeight Filter NumberField MvPolynomial CategoryTheory
@@ -28,7 +26,6 @@ open AdelicSymplecticBasics (Pl)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel MaximalCompactAtQ IwahoriPowerSubgroupPi GQ)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace CentralTranslationTrace
@@ -63,8 +60,6 @@ open AdelicSymplecticBasics (Pl)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel MaximalCompactAtQ IwahoriPowerSubgroupPi GQ levelAwayFromPrime opS)
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace DoubledPlacesCentralElements
@@ -175,7 +170,6 @@ open AdelicSymplecticBasics (Pl)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel MaximalCompactAtQ IwahoriPowerSubgroupPi GQ levelAwayFromPrime opS)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace TraceIdentityFullDegree
@@ -238,7 +232,6 @@ open ChangeOfWeight Filter NumberField MvPolynomial CategoryTheory
 open NormFunctor (IwahoriPowerSubgroupPi GQ)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace TopSymmetricCentralTranslation
@@ -288,8 +281,6 @@ open AdelicSymplecticBasics (Pl)
 open NormFunctor (LvJ GQ levelAwayFromPrime)
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace ScalarElementComponents
@@ -365,8 +356,6 @@ open AdelicSymplecticBasics (Pl)
 open NormFunctor (LvJ GQ MaximalCompactAtQ IwahoriPowerSubgroupPi levelAwayFromPrime)
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace TraceInvariance
@@ -445,7 +434,6 @@ end TraceInvariance
 end Classicality
 end
 end
-section
 
 noncomputable section
 namespace Classicality
@@ -458,7 +446,6 @@ end TraceCorestrictionIdentities
 end Classicality
 
 end
-end
 section
 
 open ChangeOfWeight Filter NumberField MvPolynomial CategoryTheory
@@ -467,8 +454,6 @@ open ArithmeticGroupCohomology (GLa GLq)
 open NormFunctor (MaximalCompactAtQ IwahoriPowerSubgroupPi GQ)
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace TraceNaturalityComponents
@@ -576,8 +561,6 @@ open ArithmeticGroupCohomology (GLa GLq)
 open NormFunctor (MaximalCompactAtQ IwahoriPowerSubgroupPi GQ)
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace TraceNaturalTransformations
@@ -627,7 +610,6 @@ end TraceNaturalTransformations
 end Classicality
 end
 end
-section
 
 namespace Classicality
 namespace TraceMapCharacterisation
@@ -638,10 +620,7 @@ theorem invariantMapsConstruction_of (h₁ : TrEx) (h₃ : TrComp) (h₄ : TrCor
 end TraceMapCharacterisation
 end Classicality
 
-end
-section
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace TracePreservingOperators
@@ -662,7 +641,6 @@ theorem invariantMapsConstruction_of_keyT (hKT : TraceCorestrictionIdentities.Ke
 end TraceMapExistence
 end Classicality
 end
-end
 section
 
 open ChangeOfWeight Filter NumberField MvPolynomial CategoryTheory IsDedekindDomain
@@ -672,7 +650,6 @@ open ArithmeticGroupCohomology (GLa GLq localToAdelicGL localComponentGL)
 open NormFunctor (LvJ MaximalCompactAtQ IwahoriPowerSubgroupPi GQ HyperspecialFactorData piQ)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace ConjugatePlaceTraceIdentity
@@ -705,8 +682,6 @@ open ArithmeticGroupCohomology (GLa GLq)
 open NormFunctor (LvJ MaximalCompactAtQ IwahoriPowerSubgroupPi GQ HyperspecialFactorData piQ fixedVectors₂ hkG)
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace AuxiliaryPlaceLevelSubgroup
@@ -782,8 +757,6 @@ open ArithmeticGroupCohomology (GLa GLq)
 open NormFunctor (LvJ MaximalCompactAtQ IwahoriPowerSubgroupPi GQ HyperspecialFactorData piQ fixedVectors₂ hkG)
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace ConjugatePlaceDoubleCoset
@@ -857,7 +830,6 @@ open ArithmeticGroupCohomology (GLa GLq)
 open NormFunctor (LvJ MaximalCompactAtQ IwahoriPowerSubgroupPi GQ HyperspecialFactorData piQ fixedVectors₂ hkG)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace ConjugatePlaceHeckeSystem

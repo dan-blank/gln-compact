@@ -2,7 +2,6 @@ import GaussianModel.ArthurParameters.Chow.FrobeniusSpecialisation
 import GaussianModel.ArthurParameters.Trace.Limit.PureClasses
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArthurParameters.Limit.Pure
 open RamanujanBound Variety Cut Chow Set

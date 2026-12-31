@@ -9,7 +9,6 @@ import Results.Clauses.AbelianVarieties.GroupSchemes.TorsionPointsShort
 import Results.Clauses.AbelianVarieties.Endomorphisms.ComplexTorusLattice
 import Results.Clauses.AbelianVarieties.TateModules.Coordinates
 
-set_option autoImplicit false
 
 noncomputable section
 namespace AbelianMotives.ClassicalResults₂.FaltingsTheorems

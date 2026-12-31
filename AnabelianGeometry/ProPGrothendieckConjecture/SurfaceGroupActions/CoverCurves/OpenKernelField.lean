@@ -23,7 +23,6 @@ theorem exists_coordinate_eq_of_transcendental {k F : Type} [Field k] [CharZero 
   · exact (@same k _ _ _ F _ j1 j2 _ j3 F _ _ _ i1 i2 _ i3 _).1
   · exact (@same k _ _ _ F _ i1 i2 _ i3 F _ _ _ j1 j2 _ j3 _).1
 
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in

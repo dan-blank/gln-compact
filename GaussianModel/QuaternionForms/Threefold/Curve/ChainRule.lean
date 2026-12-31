@@ -4,7 +4,6 @@ noncomputable section
 namespace QuaternionForms.Walls
 open Set Filter Topology MeasureTheory
 open scoped ENNReal ContDiff Quaternion RightActions
-set_option linter.unusedSectionVars false
 open Grad
 
 variable {X κ : Type} [Fintype κ] [TopologicalSpace X] [MeasurableSpace X] [BorelSpace X] [T2Space X] [SigmaCompactSpace X]

@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.TraceFormula.OrbitalFactorisation.IntegralPoints
 set_option autoImplicit false
 set_option maxHeartbeats 800000
-set_option linter.unusedSectionVars false
 open NumberField MeasureTheory Matrix IsDedekindDomain
 open scoped Classical
 noncomputable section

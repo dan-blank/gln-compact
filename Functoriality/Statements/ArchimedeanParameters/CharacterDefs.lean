@@ -2,7 +2,6 @@ import Functoriality.Statements.ArchimedeanParameters.Statement
 import Functoriality.SmallRank.Statements.Functoriality.MainTheorems
 open NumberField Matrix Complex Filter Representation
 open scoped Quaternion Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArchimedeanWeilGroup
 open ArchimedeanLanglandsParameter (W W_le tw IsSym IsRealParameterOf IsComplexParameterOf IsOrderedWeightBasis)

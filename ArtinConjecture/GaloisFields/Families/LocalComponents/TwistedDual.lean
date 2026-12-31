@@ -2,8 +2,6 @@ import ArtinConjecture.GaloisFields.Families.LocalComponents.GenericComponent
 import ArtinConjecture.GaloisFields.LFunctions.Doubling.LocalFactorShift
 import ArtinConjecture.GaloisFields.Families.FamilyCount.UnramifiedCharacter
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open NumberField
 open scoped Classical
 noncomputable section

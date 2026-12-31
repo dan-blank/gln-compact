@@ -31,7 +31,6 @@ import ZilberPink.Siegel.ShortGeneratorsPunctures.Part05
 import ZilberPink.SiegelEffective.EffectiveHeightGeometry.Part01
 import ZilberPink.SiegelEffective.EffectiveHeightGeometry.Endomorphisms
 import ZilberPink.SiegelEffective.EffectiveHeightGeometry.Part03
-set_option autoImplicit false
 namespace SiegelZilberPink.SiegelHeightBound
 
 theorem geo_open_n (l1 : L1) (l2 : L2) (l3 : L3) (l4 : L4) (l5 : L5) (l9 : L9) (l10 : TightHullExists) (l11 : SpecialDomainsAdmissible) (l12 : LieTransportOfStructure)

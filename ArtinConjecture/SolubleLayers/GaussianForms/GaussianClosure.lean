@@ -1,7 +1,6 @@
 import ArtinConjecture.SolubleLayers.GaussianForms.IntegralGauge
 namespace ArtinSoluble.Lin
 open Matrix MvPolynomial
-set_option linter.unusedSectionVars false
 variable {K : Type} [Field K] {ι ι' m n m' n' : Type} [Fintype m] [Fintype n] [DecidableEq m] [DecidableEq n]
   [Fintype m'] [Fintype n'] [DecidableEq m'] [DecidableEq n'] {r : m → ι} {s : n → ι} {F : Matrix m n K → K}
 

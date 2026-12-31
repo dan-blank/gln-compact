@@ -189,7 +189,6 @@ end LaurentWeylShiftAction
 end Classicality
 end
 end
-section
 
 noncomputable section
 namespace Classicality
@@ -230,8 +229,6 @@ theorem norm_x (l m k : ℕ) [Fact l.Prime] (hm : 0 < m) :
 end BinomialCoeffNormBound
 end Classicality
 end
-end
-section
 
 noncomputable section
 namespace Classicality
@@ -284,8 +281,6 @@ theorem norm_rat (x : ℚ) : ‖((x : ℚ) : AutomorphyLiftingStatement.Ql l)‖
 end BinomialSeriesIntegrality
 end Classicality
 end
-end
-section
 
 noncomputable section
 namespace Classicality
@@ -368,8 +363,6 @@ theorem bin : FamilyConstructionStatements.Bin := by
 end TruncatedBinomialRoot
 end Classicality
 end
-end
-section
 
 namespace Classicality
 
@@ -378,11 +371,9 @@ theorem familyAtQExists_of_clB_of_clC (hCB : FamilyConstructionStatements.Family
 
 end Classicality
 
-end
 section
 
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace BlockShiftProductDifference

@@ -7,7 +7,6 @@ namespace TranscendenceDegreeOne.E.CF
 open MumfordTateTateForms.LG Classical MumfordTateTateForms.AW PeriodBoundConeSystems GW
 open MumfordTateTateForms.AS (hd)
 open WittVector (teichmuller)
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 variable {n : ℕ} {Ax A S : Type} [DecidableEq Ax] [CommRing A] [CommRing S]
 theorem cfc {V : Type} {P Q : MvPolynomial V S} {β} (h : P = Q) : P.coeff β = Q.coeff β := h ▸ rfl

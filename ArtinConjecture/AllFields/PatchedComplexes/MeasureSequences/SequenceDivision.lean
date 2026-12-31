@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFields.RigidSpaces.OperatorDefs
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.CyclicPatchedModules.MeasureSequences.SequenceDivision
 open IsLocalRing Function
 variable {A P R C ι : Type} [CommRing A] [CommRing P] [Algebra A P] [CommRing R] [CommRing C]

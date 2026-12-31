@@ -420,7 +420,6 @@ open CategoryTheory groupHomology
 noncomputable section
 namespace UniformisedCohomology
 namespace InhomogeneousChainModel
-set_option linter.unusedSectionVars false
 variable {Λ G : Type} [CommRing Λ] [Group G]
 
 structure Cx (A : Rep Λ G) where

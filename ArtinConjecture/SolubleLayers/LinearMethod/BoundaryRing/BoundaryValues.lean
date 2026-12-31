@@ -2,7 +2,6 @@ import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryRing.Maps
 import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryRing.Evaluation
 import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryRing.LocalHolomorphy
 open Filter Topology IsLocalRing
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinSoluble.L.Edge
 open Iwasawa Chars

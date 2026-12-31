@@ -1,7 +1,6 @@
 import AnabelianGeometry.PadicSection.Excision.GaussPoints
 import AnabelianGeometry.PadicSection.Excision.Patching
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.PadicSection.Excision

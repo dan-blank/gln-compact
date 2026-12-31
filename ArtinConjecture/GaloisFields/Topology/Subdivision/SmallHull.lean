@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.Topology.Subdivision.HullForms
 import ForMathlib.Compatibility.MemLp
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinGaloisProofs.SubdivisionArgument
 open ArtinGalois.Z Matrix

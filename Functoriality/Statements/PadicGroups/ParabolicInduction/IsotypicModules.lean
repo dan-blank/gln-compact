@@ -1,8 +1,5 @@
 import Functoriality.SmallRank.PadicGroups.JacquetModules.ParabolicSubgroups
 import Functoriality.Statements.AutomorphicForms.Parameters.LocalComponent
-section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule.IsotypicModuleQuotient
 open SymplecticTransfer SymplecticTransfer.LB LocalHarmonicAnalysis.Jac
@@ -138,10 +135,6 @@ theorem quo_of (hσ : Irred σ) (hX : sSup (Img π σ) = ⊤) {M : Submodule ℂ
   · exact h
 end InducedModule.IsotypicModuleQuotient
 end
-end
-section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule.IsotypicModuleQuotient
 open SymplecticTransfer SymplecticTransfer.LB LocalHarmonicAnalysis.Jac
@@ -217,10 +210,6 @@ theorem exists_irr {𝒟 : Set (X →ₗ[ℂ] X)}
     exact this ▸ hw
 end InducedModule.IsotypicModuleQuotient
 end
-end
-section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule.IsotypicModuleQuotient
 open SymplecticTransfer SymplecticTransfer.LB LocalHarmonicAnalysis.Jac
@@ -317,10 +306,6 @@ theorem Asum_succ_eq_sup_map {s} (α : Fin s → P →ₗ[ℂ] E) (I : Submodule
   · exact le_iSup₂_of_le (f := fun (l : Fin s) (_ : l.val < j + 1) => I.map (α l)) ⟨j, hj⟩ (Nat.lt_succ_self j) le_rfl
 end InducedModule.IsotypicModuleQuotient
 end
-end
-section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule.IsotypicModuleQuotient
 open SymplecticTransfer SymplecticTransfer.LB LocalHarmonicAnalysis.Jac
@@ -401,10 +386,6 @@ theorem exists_inv_equivariant_map_eq_top {s} (α : Fin s → P →ₗ[ℂ] E) {
   · exact h
 end InducedModule.IsotypicModuleQuotient
 end
-end
-section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule.IsotypicModuleQuotient
 open SymplecticTransfer SymplecticTransfer.LB LocalHarmonicAnalysis.Jac
@@ -463,10 +444,6 @@ theorem exists_equivariant_surjection_subquotient (h0 : Inv τ V₀) (h1 : Inv �
     exact Subtype.ext (hα g F hF)
 end InducedModule.IsotypicModuleQuotient
 end
-end
-section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule.IsotypicModuleQuotient
 open SymplecticTransfer SymplecticTransfer.LB LocalHarmonicAnalysis.Jac Filter Topology
@@ -508,10 +485,6 @@ theorem finiteDimensional_Asum_inf_fx {s} {α : Fin s → P →ₗ[ℂ] E} {I : 
   exact Submodule.finiteDimensional_of_le hle
 end InducedModule.IsotypicModuleQuotient
 end
-end
-section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule.IsotypicModuleQuotient
 open SymplecticTransfer SymplecticTransfer.LB LocalHarmonicAnalysis.Jac Filter Topology
@@ -562,12 +535,9 @@ theorem master (h0 : Inv τ V₀) (h1 : Inv τ V₁) (hlt : V₀ < V₁) (hV₁ 
   exact ⟨N', hN, hirr, smooth_sub hsX hN, exists_inv_equivariant_map_eq_top α hI hα h0 h1 hN hirr (hNle.trans hgen)⟩
 end InducedModule.IsotypicModuleQuotient
 end
-end
 section
 open NumberField IsDedekindDomain Matrix Complex Filter
 open scoped Classical ContDiff Matrix.Norms.Operator
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace InducedModule.IsotypicModuleQuotient
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk Langlands
@@ -616,8 +586,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Complex Filter
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace InducedModule.IsotypicModuleQuotient
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk Langlands

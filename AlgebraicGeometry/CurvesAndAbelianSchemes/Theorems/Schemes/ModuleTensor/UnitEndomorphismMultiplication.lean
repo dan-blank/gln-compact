@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.MonoidalLocalization
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_unitHom_app_eq_mul
 
-set_option autoImplicit false
 
 universe u
 
@@ -36,10 +34,8 @@ theorem solution
   rfl
 end S_AlgebraicGeometry_Scheme_Modules_unitHom_app_eq_mul
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

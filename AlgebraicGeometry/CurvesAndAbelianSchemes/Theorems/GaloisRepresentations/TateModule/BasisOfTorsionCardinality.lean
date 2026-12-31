@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.EllipticCurve.TateModule
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_TateModule_nonempty_basis_of_card_torsionBy
 
-set_option autoImplicit false
 set_option Elab.async false
 
 namespace TateModuleBasisOfTorsionCard
@@ -232,11 +230,7 @@ theorem solution (p : ℕ) [Fact p.Prime] {M : Type} [AddCommGroup M] (r : ℕ)
   ⟨TateModuleBasisOfTorsionCard.F1Sol.basisOfCardPow hcard⟩
 end S_TateModule_nonempty_basis_of_card_torsionBy
 end FermatProofs
-end
-section
-set_option autoImplicit false
 
 theorem TateModule.nonempty_basis_of_card_torsionBy (p : ℕ) [Fact p.Prime] {M : Type} [AddCommGroup M] (r : ℕ)
     (hcard : ∀ n : ℕ, Nat.card (Submodule.torsionBy ℤ M ((p ^ n : ℕ) : ℤ)) = (p ^ n) ^ r) :
     Nonempty (Module.Basis (Fin r) ℤ_[p] (TateModule p M)) := by p2m_exact_reverting @_root_.FermatProofs.S_TateModule_nonempty_basis_of_card_torsionBy.solution
-end

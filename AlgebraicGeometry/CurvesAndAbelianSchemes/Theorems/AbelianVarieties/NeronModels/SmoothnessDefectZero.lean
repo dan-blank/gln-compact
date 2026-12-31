@@ -1,10 +1,8 @@
 import ForMathlib.Compatibility.Statements
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Smooth.NormalLocalization
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModel.SmoothnessDefect
-section
 namespace FermatProofs.S_Algebra_isSmoothAt_of_le_of_finrank_tensorProduct_kaehlerDifferential_eq
 
-set_option autoImplicit false
 
 open TensorProduct KaehlerDifferential
 
@@ -589,10 +587,8 @@ theorem solution
   exact hcount
 end S_Algebra_isSmoothAt_of_le_of_finrank_tensorProduct_kaehlerDifferential_eq
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open TensorProduct
 
@@ -606,10 +602,8 @@ theorem Algebra.isSmoothAt_of_le_of_finrank_tensorProduct_kaehlerDifferential_eq
       Module.finrank q.ResidueField (q.ResidueField ⊗[A] Ω[A⁄R])) :
     Algebra.IsSmoothAt R p := by p2m_exact_reverting @_root_.FermatProofs.S_Algebra_isSmoothAt_of_le_of_finrank_tensorProduct_kaehlerDifferential_eq.solution
 end
-section
 namespace FermatProofs.SmoothnessDefectZero
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TensorProduct NeronModelInfra
 
@@ -705,7 +699,6 @@ theorem primeIdealOf_apply (P : PrimeSpectrum R') (hP : a P ∈ V) :
 
 end Chart
 
-section Ranks
 
 theorem finrank_tensor_eq_finrank_residueField_tensor
     {A : Type*} [CommRing A] (M : Type*) [AddCommGroup M] [Module A M]
@@ -748,7 +741,6 @@ theorem finrank_tensor_kaehler_eq_of_free
     TensorProduct.AlgebraTensorModule.cancelBaseChange A B F F Ω[A⁄R]
   rw [← (e1 ≪≫ₗ e2 ≪≫ₗ e3).finrank_eq, Module.finrank_baseChange]
 
-end Ranks
 
 end SmoothnessDefectVanishing
 
@@ -869,10 +861,8 @@ theorem solution
       ((IsLocalization.algEquiv p.primeCompl (Localization.AtPrime p) (X.presheaf.stalk x)).restrictScalars R)
 end SmoothnessDefectZero
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra
 

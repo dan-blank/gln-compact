@@ -2,7 +2,6 @@ import Results.AllFields.SatoTate.Statement
 import Results.AllFields.SatoTate.IntermediateFields
 import Results.Clauses.AutomorphicForms.JointSatoTate.Chebotarev
 
-set_option autoImplicit false
 
 noncomputable section
 

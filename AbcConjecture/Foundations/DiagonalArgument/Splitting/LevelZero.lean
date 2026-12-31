@@ -15,8 +15,6 @@ open SpectralPoints (Bits)
 open W (F)
 open Comp (Lit nv vn nv_vn_of_lt_two_pow nv_lt_two_pow binaryValue_injective binaryValue_eq_sum)
 open Fintype (card)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 
 def Pcs {l} (𝓜 : WordOperationMenu l) (P : SplittingParameters) (k σ₁ a I n : ℕ) {Lg : Type} [Fintype Lg] (f : (Lg → BitWord l) → WeightRing) : Prop :=

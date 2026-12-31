@@ -1,7 +1,6 @@
 import AnabelianGeometry.SectionConjecture.Jacobians.PicardDefs
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SmoothRelativeDimension.CurveStalkValuationRing
 
-set_option autoImplicit false
 
 noncomputable section
 namespace SectionsAndComplements.Jac.Picard

@@ -3,7 +3,6 @@ import ArtinConjecture.AllFieldsProofs.EveryField.ArcExistence.ArcCentrePoint
 import ArtinConjecture.AllFieldsProofs.EveryField.ArcExistence.ArcThroughCentre
 import ArtinConjecture.AllFieldsProofs.EveryField.ArcExistence.MatrixFamilyMap
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical Matrix PowerSeries
 namespace ArtinAllFieldsProofs.ArcExistence

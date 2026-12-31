@@ -3,7 +3,6 @@ import Functoriality.SmallRank.Topology.AlexanderSpanier.Statements
 section
 open Topology Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.QuotientChainShortExact
 open ArithmeticGroupCohomology.Top ArithmeticGroupCohomology.DiagonalVanishingSplitting
@@ -113,7 +112,6 @@ end
 section
 open Topology Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.QuotientChainShortExact
 open ArithmeticGroupCohomology.Top ArithmeticGroupCohomology.DiagonalVanishingSplitting
@@ -286,7 +284,6 @@ end
 section
 open Topology Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.QuotientChainShortExact
 open ArithmeticGroupCohomology.Top ArithmeticGroupCohomology.DiagonalVanishingSplitting
@@ -394,7 +391,6 @@ end
 section
 open Topology Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.QuotientChainShortExact
 open ArithmeticGroupCohomology.Top ArithmeticGroupCohomology.DiagonalVanishingSplitting
@@ -540,7 +536,6 @@ end
 section
 open Topology Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.QuotientChainShortExact
 open ArithmeticGroupCohomology.Top ArithmeticGroupCohomology.DiagonalVanishingSplitting
@@ -662,7 +657,6 @@ end
 section
 open CategoryTheory
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.QuotientChainShortExact
 section proj
@@ -774,7 +768,6 @@ end
 section
 open Topology Filter CategoryTheory
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.QuotientChainShortExact
 open ArithmeticGroupCohomology.Top ArithmeticGroupCohomology.DiagonalVanishingSplitting
@@ -833,7 +826,6 @@ end
 section
 open Topology Filter CategoryTheory
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.QuotientChainShortExact
 open ArithmeticGroupCohomology.Top ArithmeticGroupCohomology.DiagonalVanishingSplitting
@@ -930,7 +922,6 @@ end
 section
 open Topology Filter CategoryTheory
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.QuotientChainShortExact
 open ArithmeticGroupCohomology.Top ArithmeticGroupCohomology.DiagonalVanishingSplitting
@@ -1022,7 +1013,6 @@ end
 section
 open Topology Filter CategoryTheory
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.QuotientChainShortExact
 open ArithmeticGroupCohomology.Top ArithmeticGroupCohomology.DiagonalVanishingSplitting
@@ -1185,7 +1175,6 @@ end
 section
 open Topology Filter CategoryTheory
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.QuotientChainShortExact
 open ArithmeticGroupCohomology.Top ArithmeticGroupCohomology.DiagonalVanishingSplitting
@@ -1294,7 +1283,6 @@ end
 section
 open Topology Filter CategoryTheory
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.QuotientChainShortExact
 open ArithmeticGroupCohomology.Top ArithmeticGroupCohomology.DiagonalVanishingSplitting

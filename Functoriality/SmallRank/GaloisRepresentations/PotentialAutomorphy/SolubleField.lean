@@ -13,7 +13,6 @@ open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing I
 open EllipticTateModule (IsOpenKernelHom IsComplexConjugation₄ IsValuationRingOf SplC)
 open DworkFamily (K0 Jac ActsOnRootsOfUnityByPow)
 open DworkFamily.M (HasFrobeniusFixedEntries)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TotallyRealModularity.D.p
 

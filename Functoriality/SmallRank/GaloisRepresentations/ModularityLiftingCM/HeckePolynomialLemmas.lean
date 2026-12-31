@@ -5,7 +5,6 @@ section
 open scoped Matrix Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField Polynomial IsLocalRing
 open AutomorphicRepresentationsGL (Cusp)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields.ComplexParameterHeckeResidue
 
@@ -83,7 +82,6 @@ section
 open scoped Matrix Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField Polynomial IsLocalRing
 open AutomorphicRepresentationsGL (Cusp)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields.ComplexParameterHeckeResidue
 
@@ -122,7 +120,6 @@ section
 open scoped Matrix Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField Polynomial IsLocalRing Filter
 open AutomorphicRepresentationsGL (Cusp)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields.ComplexParameterHeckeResidue
 variable {K : Type} [Field K] [NumberField K] {k : Fld} [NumberField k] {σ : k ≃+* K}
@@ -185,7 +182,6 @@ section
 open scoped Matrix Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField Polynomial IsLocalRing Filter
 open AutomorphicRepresentationsGL (Cusp)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields.ComplexParameterHeckeResidue
 

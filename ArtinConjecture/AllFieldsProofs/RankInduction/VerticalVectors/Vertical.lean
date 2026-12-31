@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.RankInduction.VerticalVectors.Twist
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 namespace ArtinAllFieldsProofs.VerticalErrorTwist
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.RankInduction₂
 open ArtinSoluble ArtinSoluble.CA Gal Filter IsLocalRing

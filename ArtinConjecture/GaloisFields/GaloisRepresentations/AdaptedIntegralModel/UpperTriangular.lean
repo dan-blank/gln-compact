@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.GaloisRepresentations.AdaptedIntegralModel.R
 import ArtinConjecture.GaloisFields.GaloisRepresentations.AdaptedIntegralModel.Triangularization
 import ArtinConjecture.GaloisFields.GaloisRepresentations.AdaptedIntegralModel.DiagonalScaling
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open scoped Matrix
 open AutomorphyLiftingStatement LocalLiftingRing
 noncomputable section

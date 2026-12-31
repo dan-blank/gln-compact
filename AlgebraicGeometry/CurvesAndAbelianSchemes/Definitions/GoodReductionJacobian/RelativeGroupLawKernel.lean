@@ -1,7 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
 import Mathlib.AlgebraicGeometry.Pullbacks
 
-set_option autoImplicit false
 noncomputable section
 universe u
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra

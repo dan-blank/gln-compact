@@ -5,7 +5,6 @@ open NumberField
 open AdelicSymplecticBasics (Pl)
 open UnitaryLift (cP)
 open CharactersWithLocalConditions
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace PrimesUnderPlaces
@@ -58,7 +57,6 @@ section
 open NumberField
 open AdelicSymplecticBasics (Pl)
 open CharactersWithLocalConditions
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace LargePrimeOffSet
@@ -103,7 +101,6 @@ open NumberField
 open AdelicSymplecticBasics (Pl)
 open UnitaryLift (cP)
 open CharactersWithLocalConditions
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -138,7 +135,6 @@ end GoodPrimeComparisonPlaces
 end WeightedShifting
 end
 end
-section
 namespace WeightedShifting
 
 theorem comparisonPlacesOverGoodPrime_holds : ComparisonPlacesOverGoodPrime := GoodPrimeComparisonPlaces.comparison_places_over_good_prime
@@ -147,4 +143,3 @@ theorem bigEx_holds : BigEx := LargePrimeOffSet.bigEx_main
 
 end WeightedShifting
 
-end

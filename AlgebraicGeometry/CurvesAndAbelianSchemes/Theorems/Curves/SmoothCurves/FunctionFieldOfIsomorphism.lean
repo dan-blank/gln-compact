@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.CurveModel
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicCurve_nonempty_algEquiv_functionField_of_iso
 
-set_option autoImplicit false
 
 universe u
 
@@ -59,7 +57,6 @@ theorem solution
   exact (key a).symm
 end S_AlgebraicCurve_nonempty_algEquiv_functionField_of_iso
 end FermatProofs
-end
 section
 
 universe u

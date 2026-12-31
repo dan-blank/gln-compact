@@ -8,7 +8,6 @@ noncomputable section
 open Filter Topology IsLocalRing
 namespace ArtinSoluble.L.Rat
 open Iwasawa Chars
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [hp : Fact p.Prime] {G Λ C : Type} [CommGroup G] [TopologicalSpace G] [IsFiniteZpModule p G] [IsMulTorsionFree G]
   [CommRing Λ] [IsDomain Λ] [IsDiscreteValuationRing Λ] [PComplete p Λ]
   [NormedField C] [NormedAlgebra ℚ_[p] C] [IsUltrametricDist C] [CompleteSpace C] [IsAlgClosed C] {ι : Λ →+* C}

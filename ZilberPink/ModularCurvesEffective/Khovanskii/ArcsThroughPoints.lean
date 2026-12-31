@@ -1,8 +1,6 @@
 import Mathlib
 import ZilberPink.ModularCurvesEffective.Khovanskii.DirectionMajorant
 
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 namespace ModularCurvesEffective.K.KhovanskiiArcs
 

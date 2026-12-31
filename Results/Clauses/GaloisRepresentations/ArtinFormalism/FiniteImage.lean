@@ -2,7 +2,6 @@ import Results.Clauses.GaloisRepresentations.ArtinFormalism.ZetaStatement
 import Results.Clauses.NumberFields.ReciprocityModels.FiniteGroupUnitary
 import Functoriality.SmallRank.LFunctions.ArtinConjecture.OpenKernel
 
-set_option autoImplicit false
 
 namespace MainClauses.ArithmeticGeometry.Formal
 

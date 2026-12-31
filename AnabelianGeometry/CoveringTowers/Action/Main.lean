@@ -1,7 +1,6 @@
 import AnabelianGeometry.CoveringTowers.Action.ExistsGerbe
 import AnabelianGeometry.CoveringTowers.Action.System
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower
 

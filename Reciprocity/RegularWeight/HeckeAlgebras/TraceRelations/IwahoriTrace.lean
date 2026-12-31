@@ -14,7 +14,6 @@ open ArithmeticGroupCohomology (GLa GLq)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel MaximalCompactAtQ IwahoriPowerSubgroupPi GQ IwQ)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace IwahoriTrace
@@ -39,8 +38,6 @@ open CharactersWithLocalConditions (Fld)
 open ArithmeticGroupCohomology (GLa GLq)
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace IwahoriClassInjectivity
@@ -160,7 +157,6 @@ open ArithmeticGroupCohomology (GLa GLq localComponentGL)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel MaximalCompactAtQ IwahoriPowerSubgroupPi GQ IwQ)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace IwahoriTraceOnto
@@ -249,7 +245,6 @@ open ArithmeticGroupCohomology (GLa GLq localComponentGL)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel MaximalCompactAtQ IwahoriPowerSubgroupPi GQ IwQ diamondElementPi)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace IwahoriTraceKernel
@@ -414,7 +409,6 @@ end IwahoriTraceKernel
 end Classicality
 end
 end
-section
 
 namespace Classicality
 namespace TraceRepresentativeProperties
@@ -422,7 +416,6 @@ theorem trUp_holds (hW : IwahoriTrace.WeylIwahoriTraceOfNormLift) (hE : IwahoriT
   IwahoriTrace.asm hW (IwahoriClassInjectivity.iwahoriTraceClassInjective_of_relationsExist IwahoriTraceOnto.iwOnto IwahoriTraceKernel.iwKer hE)
 end TraceRepresentativeProperties
 end Classicality
-end
 section
 
 open ChangeOfWeight Filter NumberField MvPolynomial CategoryTheory
@@ -432,7 +425,6 @@ open ArithmeticGroupCohomology (GLa GLq)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel MaximalCompactAtQ IwahoriPowerSubgroupPi GQ)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace WeylTraceCommutation
@@ -504,11 +496,9 @@ end WeylTraceCommutation
 end Classicality
 end
 end
-section
 
 namespace Classicality
 namespace WeylTraceFromKernel
 theorem weylOperatorsCommuteTrace_of_ker (hK : TraceRepresentativeProperties.TrKer) : TraceRelations.WeylOperatorsCommuteTrace := WeylTraceCommutation.weylOperatorsCommuteTrace_of_ker hK
 end WeylTraceFromKernel
 end Classicality
-end

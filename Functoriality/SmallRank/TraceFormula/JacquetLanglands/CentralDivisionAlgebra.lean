@@ -8,7 +8,6 @@ open Polynomial Matrix
 open AdelicSymplecticBasics (Pl Fv)
 open DefiniteUnitaryGroup (LocalAlgebraAt)
 open scoped DefiniteUnitaryGroup
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.JacquetLanglandsGeometricSide
 section core
@@ -217,7 +216,6 @@ open DefiniteUnitaryGroup (LocalAlgebraAt Spl)
 open scoped DefiniteUnitaryGroup
 open AutomorphyLiftingStatement (Ad)
 open AutomorphicRepresentationsGL (GA RP CP FiniteAdeles₄ rationalToAdelicGL₄ scA aI finitePlaceEmbeddingGL jC Cusp)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.JacquetLanglandsGeometricSide
 theorem conj_cen {G : Type} [Group G] {r c s t : G} (hs : ∀ y, Commute y s) (ht : ∀ y, Commute y t) :
@@ -306,7 +304,6 @@ open DefiniteUnitaryGroup (LocalAlgebraAt Spl)
 open scoped DefiniteUnitaryGroup
 open AutomorphyLiftingStatement (Ad)
 open AutomorphicRepresentationsGL (GA RP CP FiniteAdeles₄ rationalToAdelicGL₄ scA aI finitePlaceEmbeddingGL jC Cusp)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.JacquetLanglandsGeometricSide
 theorem divisionAlgebraGeometricSide_holds (hs : DivisionIdeleGroupProperties) : DivisionAlgebraGeometricSide := by

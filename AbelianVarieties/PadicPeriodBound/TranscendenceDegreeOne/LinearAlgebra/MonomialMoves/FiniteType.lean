@@ -13,7 +13,6 @@ open AbcFoundations HCone HeightLimitLattices HeightLimitLattices.Gr HeightLimit
 open MumfordTateTateForms.N (mx Tri)
 open JetModuleSystems.S MumfordTateTateForms.LG MumfordTateTateForms.LG.Raw MvPolynomial
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 attribute [-instance] CStarMatrix.instHMulOfFintypeOfMulOfAddCommMonoid
 theorem finiteType_of_coordinates {R₀ S S₀ G : Type} [CommRing R₀] [CommRing S] [CommRing S₀] [IsNoetherianRing R₀] [IsDomain S] [Fintype G] (y : R₀ →+* S) (e : S₀ →+* S) (s : Finset S)
     {h : S₀} (b : G → S₀) (h0 : e h ≠ 0) (top : ∀ U : Subring S, (∀ f, e f ∈ U) → (∀ p, y p ∈ U) → ∀ x, x ∈ U)

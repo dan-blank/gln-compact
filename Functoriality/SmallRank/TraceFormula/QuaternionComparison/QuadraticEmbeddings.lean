@@ -6,7 +6,6 @@ import Functoriality.SmallRank.GaloisRepresentations.HilbertBaseChange.Ultrametr
 section
 open scoped NumberField Quaternion Classical TensorProduct
 open NumberField Polynomial AutomorphyLiftingStatement DefiniteUnitaryGroup WeilDeligneTheory.F WeilDeligneTheory.A UnitaryTraceComparison.CMClassFieldTheory QuadraticAlgebra
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation.QuadraticEmbeddings
 section fld
@@ -177,7 +176,6 @@ end
 section
 open scoped Quaternion Matrix ComplexOrder
 open Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation.QuaternionNorm
 open HilbertGaloisRepresentation.QuadraticEmbeddings (Ani unit_q central_q)
@@ -253,7 +251,6 @@ end
 section
 open scoped Quaternion Matrix ComplexOrder
 open Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation.QuaternionNorm
 open HilbertGaloisRepresentation.QuadraticEmbeddings (Ani unit_q central_q)
@@ -326,7 +323,6 @@ end
 section
 open scoped Quaternion Matrix ComplexOrder ComplexConjugate
 open Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation.QuaternionNorm
 variable {K : Type} [Field K] {a b : K}
@@ -382,7 +378,6 @@ end
 section
 open scoped Quaternion Matrix ComplexOrder ComplexConjugate
 open Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation.QuaternionNorm
 open HilbertGaloisRepresentation.QuadraticEmbeddings (Ani unit_q central_q)
@@ -446,7 +441,6 @@ end
 section
 open scoped Quaternion Matrix TensorProduct
 open Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation.QuaternionMatrixModel
 section ring
@@ -590,7 +584,6 @@ end
 section
 open scoped NumberField Quaternion Matrix ComplexOrder ComplexConjugate
 open NumberField Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation.QuaternionNorm
 open HilbertGaloisRepresentation.A (CMQuaternionData)
@@ -658,7 +651,6 @@ end
 section
 open scoped Quaternion Matrix
 open Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation.QuaternionNorm
 open HilbertGaloisRepresentation.QuadraticEmbeddings (Ani unit_q central_q)
@@ -727,7 +719,6 @@ end
 section
 open scoped NumberField Quaternion Matrix ComplexOrder ComplexConjugate
 open NumberField Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation.QuaternionNorm
 open HilbertGaloisRepresentation.A (CMQuaternionData)

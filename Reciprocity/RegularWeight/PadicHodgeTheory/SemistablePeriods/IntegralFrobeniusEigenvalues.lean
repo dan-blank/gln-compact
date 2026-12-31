@@ -676,7 +676,6 @@ section
 open scoped TensorProduct Matrix
 open PadicHodge PadicHodge.Z BreuilKisin BreuilKisin.LimitsOfData Polynomial
 
-set_option linter.unusedSectionVars false
 namespace SemistableCompatibility.PeriodPolynomialScalars
 noncomputable section
 variable {p : ℕ} [Fact p.Prime] {A : Type} [CommRing A] [Algebra ℤ_[p] A] {d n : ℕ}

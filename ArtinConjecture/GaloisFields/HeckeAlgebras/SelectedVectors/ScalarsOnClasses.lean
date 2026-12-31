@@ -5,7 +5,6 @@ import ArtinConjecture.GaloisFields.Families.EigenspaceCount.Main
 import ArtinConjecture.GaloisFields.Families.InvariantForms.GoodPointsCuspidal
 import ArtinConjecture.GaloisFields.Families.AuxiliaryFamilies.Recognition
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 800000
 open Matrix NumberField IsDedekindDomain Filter
 open scoped Classical TensorProduct

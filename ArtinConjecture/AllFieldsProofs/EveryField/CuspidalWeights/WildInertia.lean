@@ -3,7 +3,6 @@ import ArtinConjecture.AllFieldsProofs.EveryField.CuspidalWeights.EigenvalueProd
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.Charts.LocalCharacters
 import ArtinConjecture.SolubleLayers.ZetaCocycles.AlgebraicCharacterExistence
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 namespace ArtinAllFieldsProofs.ClassicalPointWeights.InertiaRootWeights

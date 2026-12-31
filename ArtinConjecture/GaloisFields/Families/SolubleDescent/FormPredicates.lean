@@ -123,7 +123,6 @@ theorem isOldFormLimitPoint_unique (hS : WeightRingProperties) {χ : Arith D} {�
 
 end evaluation
 
-section places
 
 theorem eq_of_over_same_field {K : Fld} {w' w : RamanujanSelberg.Pl K} (h : PlaceLiesAbove w' w) : w' = w := by
   obtain ⟨P, -, h1, h2⟩ := h
@@ -139,5 +138,4 @@ theorem ovDeg_same {K : Fld} [NumberField K] {w' w : RamanujanSelberg.Pl K} {f :
   subst e
   exact ⟨rfl, (Nat.pow_eq_self_iff (one_lt_norm w')).1 h.2.symm⟩
 
-end places
 end ArtinGaloisProofs.FamilyInductionBase

@@ -111,7 +111,6 @@ theorem IsTower.crossing_inertia (h : IsTower γ D μ) (w : IsWeil γ ι e) (U :
   obtain ⟨v, m, e⟩ := exists_inertia w m.1 k.2
   exact ⟨v, ⟨m, (ours v m).1 (e ▸ k.1)⟩, h.ext ((zero v m).trans k.2.symm) ((w.gal v).trans e)⟩
 
-set_option linter.unusedVariables false in
 theorem IsTower.exists_weil (h : IsTower γ D μ)
     (plain : ∀ z ∈ D p, Z.pos z = 0 → ∀ A ⊆ {z | 0 < Z.pos z}, MeasurableSet A → μ p ((z * ·) ⁻¹' A) = μ p A) :
     ∃ (ι : Qbar →ₐ[ℚ] PadicAlgCl p) (e : WeilGroup p ≃ₜ* D p), IsWeil γ ι e := h.exists_isWeil

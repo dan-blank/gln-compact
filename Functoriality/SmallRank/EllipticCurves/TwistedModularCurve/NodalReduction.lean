@@ -778,7 +778,6 @@ end
 end MoretBaillyTheory.FunctionFieldPlaceExtension
 end
 end
-section
 noncomputable section
 namespace MoretBaillyTheory
 
@@ -794,7 +793,6 @@ theorem sep : MoretBaillyTheory.T.EquivariantSeparatingFunctions := FunctionFiel
 
 end MoretBaillyTheory
 
-end
 end
 section
 open Polynomial EllipticTateModule

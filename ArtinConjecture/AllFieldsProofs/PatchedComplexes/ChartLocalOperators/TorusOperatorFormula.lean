@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.PatchedComplexes.ChartLocalOperators.Basic
 import ArtinConjecture.AllFieldsProofs.PatchedComplexes.ChartTorusWellDefined.SymmetricFunctions
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 namespace ArtinAllFieldsProofs.ChartLocalHeckeOperators

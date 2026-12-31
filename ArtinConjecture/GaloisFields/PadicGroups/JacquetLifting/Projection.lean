@@ -4,7 +4,6 @@ import ArtinConjecture.GaloisFields.PadicGroups.JacquetLifting.TwistedAverage
 import ArtinConjecture.GaloisFields.PadicGroups.JacquetLifting.ParahoricCongruenceSubgroup
 import ArtinConjecture.GaloisFields.PadicGroups.JacquetLifting.IwahoriFactorisation
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open Matrix SymplecticTransfer Filter
 open scoped Classical
 noncomputable section

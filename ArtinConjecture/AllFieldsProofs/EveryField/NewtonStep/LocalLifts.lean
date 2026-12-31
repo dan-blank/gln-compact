@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.GaloisPoints.FramedLifting.UnramifiedCochains
 import ArtinConjecture.AllFields.GaloisPoints.TriangularAlgebra
 import ArtinConjecture.AllFields.GaloisPoints.FramedLifting.Newton
 import ArtinConjecture.AllFieldsProofs.EveryField.NewtonStep.Division
-set_option maxSynthPendingDepth 3
 set_option autoImplicit false
 noncomputable section
 namespace ArtinAllFieldsProofs.NewtonStepAlgebra

@@ -350,7 +350,6 @@ theorem rk_sym [CharZero F] (k : ℕ) (u : Matrix (Fin 2) (Fin 2) F) (hn : IsNil
 end DeRhamReciprocity.F.JordanTypeRanks.SymPowerUnipotentRank
 end
 end
-section
 
 noncomputable section
 namespace DeRhamReciprocity.F.JordanTypeRanks
@@ -364,8 +363,6 @@ theorem rkBlk_holds : RkBlk := fun _ _ I _ _ N d e A => BlockKroneckerRank.rk_bl
 end DeRhamReciprocity.F.JordanTypeRanks
 
 end
-end
-section
 
 namespace DeRhamReciprocity.F.JordanTypeRanks
 
@@ -385,7 +382,6 @@ theorem jTa_holds : JTa :=
 
 end DeRhamReciprocity.F
 
-end
 section
 
 open scoped Matrix Pointwise Classical
@@ -966,7 +962,6 @@ theorem blockSumScalarIsRep_holds : BlockSumScalarIsRep := fun _ _ _ => ⟨fun �
 end DeRhamReciprocity.F.BlockSumRepresentation
 end
 end
-section
 
 namespace DeRhamReciprocity.F
 
@@ -975,4 +970,3 @@ theorem jointDensityConjugation_holds : JointDensityConjugation :=
 
 end DeRhamReciprocity.F
 
-end

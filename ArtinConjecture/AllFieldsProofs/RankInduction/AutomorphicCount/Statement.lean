@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EveryField.Automorphy.CountDefs
 import ArtinConjecture.GaloisFields.Statements.Automorphy.RamificationBreaks
 import ArtinConjecture.GaloisFields.Statements.Automorphy.MainTheoremsDescent
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.EligibleFormCount
 open ArtinSoluble ArtinSoluble.L NumberField ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.EveryFieldAutomorphy

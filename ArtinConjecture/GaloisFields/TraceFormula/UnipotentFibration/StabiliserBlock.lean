@@ -1,10 +1,6 @@
 import ArtinConjecture.GaloisFields.TraceFormula.UnipotentFibration.Shear
 import ArtinConjecture.GaloisFields.Statements.Orbits.RationalUnipotent
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.deprecated false
-set_option linter.style.haveILetI false
 open NumberField Matrix MeasureTheory
 open scoped Classical
 noncomputable section

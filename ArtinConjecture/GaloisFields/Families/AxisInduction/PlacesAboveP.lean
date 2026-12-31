@@ -5,7 +5,6 @@ import ArtinConjecture.GaloisFields.AutomorphicForms.DescentBaseChange.InducedRe
 import ArtinConjecture.GaloisFields.ClassFieldTheory.AxisArtinMap.AdditiveCharacter
 
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 set_option maxHeartbeats 800000
 open NumberField IsDedekindDomain
 open scoped Classical Pointwise

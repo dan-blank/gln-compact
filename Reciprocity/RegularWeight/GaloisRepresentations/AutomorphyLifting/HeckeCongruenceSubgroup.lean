@@ -792,14 +792,12 @@ theorem div_holds : T.Div := by
 end FramedDeformation.MembershipDivisibility
 end
 end
-section
 
 theorem FramedDeformation.NewtonHeckeAlgebra.newtonHecke_statement_holds : FramedDeformation.NewtonHeckeAlgebra.T.TaylorWilesNormCongruence := by
   intro p n q _ F L T Q hQ i hp
   have := hQ.max i
   exact FramedDeformation.PrimitiveRootResidueDvd.pow_dvd_card_residueField_sub_one (hQ.frob i) (fun g hg => (hQ.split i hg).2) hp
 
-end
 section
 
 open CharactersWithLocalConditions

@@ -6,7 +6,6 @@ import Functoriality.Statements.Assembly.LocalGlobal.Conductors
 import Functoriality.SmallRank.LFunctions.ArtinConjecture.ArtinDedekind
 import Functoriality.SmallRank.LFunctions.ArtinConjecture.TrivialityCriterion
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 open NumberField Matrix IsDedekindDomain
 open scoped Classical Pointwise

@@ -4,7 +4,6 @@ import Functoriality.Statements.AutomorphicForms.IsobaricSums.Admissibility
 import Functoriality.Statements.AutomorphicForms.IsobaricSums.SmoothKFinite
 section
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicRepComparison.V.CommutingFamilies
 variable {M : Type} [AddCommGroup M] [Module ℂ M]
@@ -90,7 +89,6 @@ end
 section
 open NumberField Matrix
 open scoped Classical
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AutomorphicRepComparison.V.CommutingFamilies
@@ -160,7 +158,6 @@ end
 section
 open NumberField Matrix
 open scoped Classical
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AutomorphicRepComparison.V

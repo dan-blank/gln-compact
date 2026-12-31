@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.SmoothModuleDefs
 import ArtinConjecture.AllFields.PatchedComplexes.BruhatCochains.StandardResolution
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.EF.RankInduction₂.UnipotentRadical₂
 open CategoryTheory Topology Filter Sh
 open _root_.ArtinAllFields.Cx.StandardResolution₂ (LC con con_mem)

@@ -1,7 +1,6 @@
 import Results.Clauses.GaloisRepresentations.CompatibleSystems.InductionStatement
 import Results.Clauses.GaloisRepresentations.CompatibleSystems.CliffordRestriction
 
-set_option autoImplicit false
 
 open NumberField Matrix Filter Topology
 open scoped Pointwise

@@ -1,7 +1,6 @@
 import Reciprocity.RegularWeight.Families.AnalyticFunctions.TranslatedCoordinates
 import Reciprocity.RegularWeight.Families.Patching.AdicCompletenessLocalBase
 import Reciprocity.RegularWeight.Families.LocalDatum.Uniformizer
-section
 
 noncomputable section
 open Matrix ChangeOfWeight.IwahoriLUDecomposition ChangeOfWeight.LowerUpperIntegrality ChangeOfWeight.GoodLowerTriangular ChangeOfWeight.UnipotentCoordinates ChangeOfWeight.TateRestrictedSeries
@@ -74,8 +73,6 @@ theorem exists_restrictedSeries_of_mem_iwahori (hCM : T.ClaimMat) (hEv : T.EvSub
 
 end ChangeOfWeight.LoFn
 end
-end
-section
 
 noncomputable section
 open Matrix ChangeOfWeight.IwahoriLUDecomposition ChangeOfWeight.LowerUpperIntegrality ChangeOfWeight.GoodLowerTriangular ChangeOfWeight.UnipotentCoordinates ChangeOfWeight.TateRestrictedSeries
@@ -100,8 +97,6 @@ variable [IsLocalRing O] {ϖ₀ : O}
 
 end ChangeOfWeight.LoFn
 end
-end
-section
 
 noncomputable section
 open Matrix ChangeOfWeight.IwahoriLUDecomposition ChangeOfWeight.LowerUpperIntegrality ChangeOfWeight.GoodLowerTriangular ChangeOfWeight.UnipotentCoordinates ChangeOfWeight.TateRestrictedSeries
@@ -158,8 +153,6 @@ theorem lowUp_of [IsAdicComplete (Ideal.span {ϖ₀}) O] (hCM : T.ClaimMat) (hH 
 
 end ChangeOfWeight.LoFn
 end
-end
-section
 
 noncomputable section
 open Matrix ChangeOfWeight.IwahoriLUDecomposition ChangeOfWeight.LowerUpperIntegrality ChangeOfWeight.GoodLowerTriangular ChangeOfWeight.UnipotentCoordinates ChangeOfWeight.TateRestrictedSeries
@@ -281,8 +274,6 @@ theorem lowerDiagonalUnitsMem_of [IsAdicComplete (Ideal.span {ϖ₀}) O] (hCM : 
 
 end ChangeOfWeight.LoFn
 end
-end
-section
 
 noncomputable section
 open IsLocalRing
@@ -290,7 +281,6 @@ open IsLocalRing
 namespace ChangeOfWeight.LoLb
 
 section
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [Fact p.Prime] {O E : Type} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O] [Field E]
   [Algebra O E] [Algebra ℚ_[p] E] (LC : Classicality.LocalDataAtPrime p O E) (m : ℕ) (hi : Function.Injective (algebraMap O E))
   {ϖ : O} (hϖ : Irreducible ϖ)
@@ -349,5 +339,4 @@ theorem locH_B [IsAdicComplete (maximalIdeal O) O] : ChangeOfWeight.LoFn.LocalBa
 end
 
 end ChangeOfWeight.LoLb
-end
 end

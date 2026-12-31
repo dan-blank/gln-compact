@@ -6,7 +6,6 @@ import Reciprocity.AllWeights.AutomorphicForms.GaloisConjugates.Main
 import Reciprocity.AllWeights.GaloisRepresentations.FrobeniusSemisimplicity.StrongCompatibility
 import Reciprocity.AllWeights.EtaleCohomology.DelignePurity.IntegerCoefficients
 
-set_option autoImplicit false
 
 noncomputable section
 

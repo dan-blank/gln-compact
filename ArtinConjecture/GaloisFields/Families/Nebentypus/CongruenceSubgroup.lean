@@ -3,8 +3,6 @@ import ArtinConjecture.GaloisFields.Families.Nebentypus.WeightPart
 import ArtinConjecture.GaloisFields.Families.Nebentypus.LevelPart
 import ArtinConjecture.GaloisFields.LocalFields.LocalNorm.Main
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 open NumberField IsDedekindDomain Topology
 open ArtinGalois.Fam
 open scoped Classical

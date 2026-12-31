@@ -1,7 +1,6 @@
 import AnabelianGeometry.CoveringTowers.Exact.Irreducible.Johnson
 import AnabelianGeometry.CoveringTowers.Exact.Irreducible.LatticeCocycle
 
-set_option autoImplicit false
 
 noncomputable section
 

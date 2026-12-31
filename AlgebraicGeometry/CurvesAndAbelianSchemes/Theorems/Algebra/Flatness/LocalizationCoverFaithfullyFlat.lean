@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_Module_faithfullyFlat_pi_localizationAway_of_span_eq_top
 
-set_option autoImplicit false
 
 universe u
 
@@ -36,10 +34,8 @@ theorem solution
   rw [this, hq]
 end S_Module_faithfullyFlat_pi_localizationAway_of_span_eq_top
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

@@ -232,7 +232,6 @@ end InductionPotentiallyCrystalline
 end DeRhamReciprocity.F
 end
 end
-section
 
 namespace DeRhamReciprocity.F
 namespace ProductCrystallineReduction
@@ -244,4 +243,3 @@ theorem inductionPotCrystalline_holds : InductionPotCrystalline := by
 end ProductCrystallineReduction
 end DeRhamReciprocity.F
 
-end

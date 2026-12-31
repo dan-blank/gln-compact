@@ -4,7 +4,6 @@ import ArtinConjecture.SolubleLayers.LinearMethod.Rigidity.LogarithmicDerivative
 namespace ArtinSoluble.L.GaugeRigidity
 open Matrix Charts G G.Can Finset
 
-set_option linter.unusedSectionVars false
 variable {K Q H H' σ : Type} [Field K] [IsAlgClosed K] [CharZero K] [Fintype Q] [DecidableEq Q] [Fintype H] [DecidableEq H]
   [Group H] [Fintype H'] [DecidableEq H'] [Group H'] [Fintype σ] {φ : H' →* H} {g : Matrix Q Q K} {G : Matrix (Q × H) (Q × H) K}
   {M : Matrix (Q × H') (Q × H') K} {b : σ → Finset (Q × H) → K}

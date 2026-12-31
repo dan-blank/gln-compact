@@ -5,8 +5,6 @@ import Functoriality.SmallRank.RealGroups.ArchimedeanWhittaker.RealComplexStatem
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped NNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.AJac0
 open AutomorphicRepresentationsGL RankinSelbergTheory ArchimedeanWhittakerTheory.Jac
@@ -127,8 +125,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped NNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker
 open AutomorphicRepresentationsGL RankinSelbergTheory ArchimedeanWhittakerTheory.Jac UnitaryWhittaker.AJac0

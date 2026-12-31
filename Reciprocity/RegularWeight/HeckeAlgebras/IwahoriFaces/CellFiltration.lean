@@ -19,7 +19,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open ArithmeticGroupCohomology (Level)
 open AutomorphicCohomology (coefficientCohomology)
 open WeightedShifting (Kills Via ParabolicLeviDatum)
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryCusps.Face
 section abs
@@ -159,8 +158,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryLift (cP)
 open ArithmeticGroupCohomology (IsLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryCusps
 namespace IwahoriOpenLevel
@@ -214,7 +211,6 @@ open AutomorphyLiftingStatement hiding Pl
 open UnitaryLift (cP)
 open ArithmeticGroupCohomology (Level GLa)
 open WeightedShifting (cong faceCongruenceSubgroup Kills Ok)
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryCusps
 namespace Face
@@ -272,8 +268,6 @@ end
 end
 section
 open ArithmeticGroupCohomology (Level transl)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryCusps.Face
 namespace IwahoriCellFiltration
@@ -477,8 +471,6 @@ end
 end
 section
 open ArithmeticGroupCohomology (Level transl)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryCusps.Face
 namespace IwahoriCellFiltration
@@ -588,8 +580,6 @@ open CategoryTheory
 open ArithmeticGroupCohomology (Level transl)
 open AutomorphicCohomology (coefficientModule)
 open WeightedShifting (Kills)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryCusps.Face
 namespace IwahoriCellFiltration
@@ -759,8 +749,6 @@ end
 end
 section
 open scoped Matrix Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryCusps
 namespace LeviBlockHecke
@@ -884,8 +872,6 @@ end
 section
 open scoped Matrix Classical
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryCusps
 namespace LeviBlockHecke
@@ -1039,8 +1025,6 @@ open scoped Matrix Classical
 open AdelicSymplecticBasics (Pl Fv)
 open ArithmeticGroupCohomology (Level)
 open UnitaryCusps.Face (After Upto iwahoriDoubleCosetOperator)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryCusps
 namespace LeviBlockHecke
@@ -1258,8 +1242,6 @@ end
 section
 open scoped Matrix Classical
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryCusps
 namespace LeviBlockHecke
@@ -1378,7 +1360,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (GLa GLq rationalToAdelicGL₅ localComponentGL prodGL IsLev)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace UnitaryCusps.Face

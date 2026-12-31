@@ -7,8 +7,6 @@ import Functoriality.SmallRank.RealGroups.GodementSections.LocalIntegrands
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ENNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.I.ArchimedeanProductHolomorphy
 open AutomorphicRepresentationsGL RankinSelbergTheory
@@ -172,8 +170,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.I.ArchimedeanProductHolomorphy
 open scoped Classical ComplexConjugate ComplexOrder ENNReal Matrix.Norms.Operator
@@ -310,8 +306,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.I
 open scoped Classical ComplexConjugate ComplexOrder ENNReal

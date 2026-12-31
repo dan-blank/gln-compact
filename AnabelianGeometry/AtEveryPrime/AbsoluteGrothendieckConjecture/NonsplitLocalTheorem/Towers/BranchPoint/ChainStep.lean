@@ -1,7 +1,6 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Towers.BranchPoint.ChainStep
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Towers.Levels.QuotientLatticePoint
 
-section
 
 namespace AbsoluteGrothendieck.CrossedProductExtension.W82.Mu
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.CrossedProductExtension.L0 AbsoluteGrothendieck.CrossedProductExtension.W72 AbsoluteGrothendieck.CrossedProductExtension.W72.Th
@@ -72,9 +71,7 @@ end
 
 end AbsoluteGrothendieck.CrossedProductExtension.W82.Mu
 
-end
 
-section
 
 namespace AbsoluteGrothendieck.CrossedProductExtension.W82.Mu
 open AbsoluteGrothendieck.CrossedProductExtension.L0 AbsoluteGrothendieck.CrossedProductExtension.W72
@@ -107,4 +104,3 @@ end
 
 end AbsoluteGrothendieck.CrossedProductExtension.W82.Mu
 
-end

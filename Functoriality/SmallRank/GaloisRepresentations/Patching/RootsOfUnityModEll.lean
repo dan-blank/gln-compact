@@ -8,7 +8,6 @@ import Functoriality.SmallRank.GaloisRepresentations.Patching.PowerSeriesQuotien
 
 open scoped Matrix Classical NumberField
 open IsDedekindDomain IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing TameTaylorWilesSystems Polynomial
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace RankTwoModularityLifting

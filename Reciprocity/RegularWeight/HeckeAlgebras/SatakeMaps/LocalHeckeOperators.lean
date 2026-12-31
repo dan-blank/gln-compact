@@ -15,8 +15,6 @@ open scoped Classical
 open NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open ArithmeticGroupCohomology (Level GLa localToAdelicGL localComponentGL prodGL dbl)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace LocalHeckeOperators
@@ -90,8 +88,6 @@ open NumberField MvPolynomial
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open ArithmeticGroupCohomology (Level GLa localToAdelicGL localComponentGL prodGL dbl)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace PlaceHeckeIdeal
@@ -167,8 +163,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (Level GLa localToAdelicGL localComponentGL prodGL dbl)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace GLHeckeAction
@@ -220,8 +214,6 @@ open NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open ArithmeticGroupCohomology (Level dbl)
 open IwahoriModel (Rank)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace DoubleCosetTransport
@@ -284,8 +276,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (Level dbl)
 open IwahoriModel (Rank)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace UnitaryDistantCommutation
@@ -384,8 +374,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (Level dbl)
 open IwahoriModel (Rank)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace UnitaryConjugatePair
@@ -441,8 +429,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (Level dbl)
 open IwahoriModel (Rank)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace UnitaryHeckeAction
@@ -515,7 +501,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdelicGL localComponentGL prodGL dbl)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -542,8 +527,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (Level GLa prodGL localComponentGL localToAdelicGL dbl)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace ParabolicSatakeGenerator
@@ -670,7 +653,6 @@ theorem satSum (hl : ∀ x : IxG a S, B.op (X (Sum.inl x)) - MonoidAlgebra.mapDo
     exact act_smul B _ (act_mul B (rA B hl w hwS hwc β i hi') (rB B hr w hwS hwc β j hj'))
   · rw [if_neg hij, if_neg hij, sub_zero]; exact act_zero B
 end gl
-section main
 theorem lgGen (hL : SatakeGeneratorStatements.LocSatB) : SatakeGeneratorStatements.SatakeParabolicGenerator := by
   intro F _ _ p _ a b S A B pj hS hpj hA hl hr x
   obtain ⟨⟨w, hwS, hwc⟩, ⟨k, hk⟩, β⟩ := x
@@ -730,15 +712,12 @@ theorem lgGen (hL : SatakeGeneratorStatements.LocSatB) : SatakeGeneratorStatemen
     have := sub_mem hs hm2
     convert this using 1
     abel
-end main
 end ParabolicSatakeGenerator
 end WeightedShifting
 end
 end
 section
 open ArithmeticGroupCohomology (Level dbl)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace LocalHeckeDoubleCosetCentral
@@ -816,8 +795,6 @@ open scoped Matrix
 open Matrix
 open AdelicSymplecticBasics (Pl Fv)
 open ArithmeticGroupCohomology (Level dbl)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace HeckeGeneratorInverse
@@ -887,8 +864,6 @@ open scoped Matrix
 open Matrix
 open AdelicSymplecticBasics (Pl Fv)
 open ArithmeticGroupCohomology (Level dbl)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace LocalSatakeInverseTerms
@@ -1021,7 +996,6 @@ end LocalSatakeInverseTerms
 end WeightedShifting
 end
 end
-section
 noncomputable section
 namespace WeightedShifting
 theorem siegelProjectionExists_holds : SiegelProjectionExists := SiegelProjection.siegelProjectionExists_proof
@@ -1029,5 +1003,4 @@ theorem satLg_holds (hN : LocSatN) (hIw : LocalIwasawaDecomposition₂) : Global
   GlobalSatakeAssembly.satLg_of hIw (ParabolicSatakeGenerator.lgGen (LocalSatakeBlock.locSatB_of hN (LocalSatakeInverseTerms.locSatInv_of hN)))
 theorem satUg_holds (hG : SatakeGeneratorStatements.SatakeSiegelGenerator) : GlobalSatakeSiegel := GlobalSatakeAssembly.satUg_of UnitaryLevelLeviImage.ugK hG
 end WeightedShifting
-end
 end

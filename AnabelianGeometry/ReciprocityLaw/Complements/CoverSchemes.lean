@@ -1,6 +1,5 @@
 import AnabelianGeometry.ReciprocityLaw.Schemes.Comparison
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Complements.Covers

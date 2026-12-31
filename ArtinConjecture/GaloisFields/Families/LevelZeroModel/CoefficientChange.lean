@@ -113,7 +113,6 @@ theorem operatorsOverQuotient_of_opHyp (hOps : OpsIn2) {B : Base} {D : Datum B} 
 
 end ArtinGaloisProofs.FiniteModelCoefficientChange.OperatorChainMatrices
 
-set_option autoImplicit false
 open CategoryTheory Matrix NumberField
 open scoped Classical
 noncomputable section
@@ -149,7 +148,6 @@ end ArtinGaloisProofs.FiniteModelCoefficientChange.OperatorCoefficientCommute
 
 
 
-set_option autoImplicit false
 open CategoryTheory Matrix NumberField
 open scoped Classical
 noncomputable section

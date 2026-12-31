@@ -12,12 +12,9 @@ end AdmissibleClasses.P.SO.CocycleCharacterValues
 namespace AdmissibleClasses.P
 section
 variable [AdmissibleFieldClass] [NumberFieldClassFrame]
-set_option linter.unusedSectionVars false
 open NumberField
 open Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SO.CocycleCharacterValues
 open _root_.AutomorphicRepresentationsGL hiding WBC
@@ -128,7 +125,6 @@ end AdmissibleClasses.P.SO
 namespace AdmissibleClasses.P
 section
 variable [AdmissibleFieldClass] [NumberFieldClassFrame]
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SO
 theorem m9 (hR : Ref) (hE : MtE) (hM : MonomialRepresentationOfCocycle) : M9 := M9.m9_aux hR hE hM
@@ -144,12 +140,9 @@ end AdmissibleClasses.P.SO
 namespace AdmissibleClasses.P
 section
 variable [AdmissibleFieldClass] [NumberFieldClassFrame]
-set_option linter.unusedSectionVars false
 open NumberField
 open Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SO
 open _root_.AutomorphicRepresentationsGL hiding WBC
@@ -224,13 +217,9 @@ end AdmissibleClasses.P.SO.ArtinCharacterKernel
 namespace AdmissibleClasses.P
 section
 variable [AdmissibleFieldClass] [NumberFieldClassFrame]
-set_option linter.unusedSectionVars false
 open NumberField
 open Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SO.ArtinCharacterKernel

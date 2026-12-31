@@ -3,7 +3,6 @@ import ZilberPink.SiegelEffective.ThetaDerivatives.Basic
 import ZilberPink.SiegelEffective.ScaleArithmetic
 import ZilberPink.Siegel.WeaklySpecial.ZariskiDenseImage
 
-set_option autoImplicit false
 noncomputable section
 namespace SiegelEffective.QuotientDegreeBound
 open SiegelZilberPink Matrix Complex MvPolynomial SiegelEffective.P Filter Topology

@@ -4,7 +4,6 @@ import Functoriality.SmallRank.PadicHodgeTheory.FontaineLaffailleRankTwo.LevelTw
 section
 open scoped TensorProduct Matrix
 open PadicHodge Polynomial EichlerShimuraIwahori.FrobeniusOnPeriodVectors EichlerShimuraIwahori.PeriodMatrixDeterminant EichlerShimuraIwahori.BcrisInvariantsFrobeniusDegree
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori.FrobeniusModuloOpenSubgroup
 variable {p : ℕ} [Fact p.Prime]
@@ -196,7 +195,6 @@ end
 section
 open scoped TensorProduct Matrix
 open PadicHodge Polynomial EichlerShimuraIwahori.FrobeniusOnPeriodVectors EichlerShimuraIwahori.PeriodMatrixDeterminant EichlerShimuraIwahori.BcrisInvariantsFrobeniusDegree EichlerShimuraIwahori.FrobeniusModuloOpenSubgroup
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori.FrobeniusIterateAction
 variable {p : ℕ} [Fact p.Prime] {n : ℕ}
@@ -289,7 +287,6 @@ end
 section
 open scoped TensorProduct Matrix
 open PadicHodge Polynomial EichlerShimuraIwahori.FrobeniusOnPeriodVectors EichlerShimuraIwahori.PeriodMatrixDeterminant EichlerShimuraIwahori.BcrisInvariantsFrobeniusDegree EichlerShimuraIwahori.FrobeniusIterateAction
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori.WeilDeligneOfCrystalline
 variable {p : ℕ} [Fact p.Prime] {n : ℕ} {H : Subgroup (Γ p)} {ρ : LRep p n}
@@ -374,7 +371,6 @@ end
 section
 open scoped TensorProduct Matrix
 open PadicHodge Polynomial EichlerShimuraIwahori.FrobeniusOnPeriodVectors EichlerShimuraIwahori.PeriodMatrixDeterminant EichlerShimuraIwahori.BcrisInvariantsFrobeniusDegree EichlerShimuraIwahori.FrobeniusIterateAction EichlerShimuraIwahori.WeilDeligneOfCrystalline
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori.UnramifiedFrobeniusMatrix
 variable {p : ℕ} [Fact p.Prime] {n : ℕ}
@@ -438,7 +434,6 @@ end EichlerShimuraIwahori.UnramifiedFrobeniusMatrix
 end
 end
 section
-set_option linter.unusedVariables false
 open PadicHodge
 namespace EichlerShimuraIwahori
 theorem laws (p : ℕ) [Fact p.Prime] (h1 : FixPhi p) (h2 : Span p) : Laws p where

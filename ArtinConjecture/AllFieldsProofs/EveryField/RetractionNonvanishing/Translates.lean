@@ -1,10 +1,8 @@
 import ArtinConjecture.AllFields.EveryField.Companions.GlobalTwistDefs
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.RetractionZeroLocus.DenseH
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.Companions₂ ArtinSoluble ArtinSoluble.L ArtinAllFields.EF.MC Filter Topology IsLocalRing
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [Fact p.Prime] {E : ImagQuad p} {B : Base p} {F : Fld E} [B.Over F.G] {u : B.PrimesAboveP F.K} {𝒯 : Torus u.K}
   {X S T : F.Lev}
 

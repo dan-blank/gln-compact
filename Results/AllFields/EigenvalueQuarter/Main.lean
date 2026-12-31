@@ -1,7 +1,6 @@
 import Results.AllFields.AdelicFamilies.HeckeDictionary
 import Results.Clauses.AutomorphicForms.MaassForms.EigenvaluesAndCoefficients
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField IsDedekindDomain Filter Matrix Complex

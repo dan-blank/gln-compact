@@ -3,7 +3,6 @@ import Results.Clauses.AutomorphicForms.IsobaricReciprocity.AlmostEverywhereMatc
 import Reciprocity.AllWeights.PadicHodgeTheory.LocalGlobalCompatibility.HodgeTateWeights
 import Reciprocity.AllWeights.GaloisRepresentations.FrobeniusSemisimplicity.StrongCompatibility
 
-set_option autoImplicit false
 
 open NumberField IsDedekindDomain Matrix Filter FontaineMazurTheory.Automorphy.CMFields
 

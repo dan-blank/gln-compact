@@ -1,7 +1,5 @@
 import ArtinConjecture.GaloisFields.NumberFields.DecompositionGroups.PrimeOfEmbedding
 set_option autoImplicit false
-set_option linter.style.haveILetI false
-set_option linter.unusedSectionVars false
 open NumberField DworkFamily.St
 open LocalCorrespondence (lf)
 open scoped Pointwise

@@ -1,7 +1,6 @@
 import AnabelianGeometry.CoveringTowers.Iwasawa.Basic
 import AnabelianGeometry.CoveringTowers.Profinite.Definitions
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower.Iwasawa
 

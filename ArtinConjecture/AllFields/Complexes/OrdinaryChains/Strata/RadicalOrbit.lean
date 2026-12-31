@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.Complexes.OrdinaryChains.Trace
 import ArtinConjecture.AllFields.Complexes.OrdinaryChains.Ends.Averages
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped Classical Pointwise
 open Function
 namespace ArtinAllFields.Cx.FlagStrata

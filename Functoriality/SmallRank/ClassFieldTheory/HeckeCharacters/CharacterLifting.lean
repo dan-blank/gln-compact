@@ -12,7 +12,6 @@ import Functoriality.SmallRank.ClassFieldTheory.AlgebraicCharacters.SplitPlaces
 section
 open scoped NumberField Classical Pointwise
 open CharactersWithLocalConditions AutomorphyLiftingStatement IsDedekindDomain NumberField Filter Topology WithZero WeilDeligneTheory WeilDeligneTheory.F WeilDeligneTheory.R WeilDeligneTheory.A
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalCoefficients.Lift
 variable {l : ℕ} [Fact l.Prime]
@@ -220,7 +219,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology
 open scoped Pointwise Classical
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace LocalCoefficients.Lift
@@ -245,7 +243,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology
 open scoped Pointwise Classical
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace LocalCoefficients.Lift
@@ -269,7 +266,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology
 open scoped Pointwise Classical
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace LocalCoefficients.Lift
@@ -288,7 +284,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology
 open scoped Pointwise Classical
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace LocalCoefficients.Lift
@@ -334,7 +329,6 @@ open scoped Classical Pointwise
 noncomputable section
 namespace AbelianSurfaceModularity
 namespace CMTypeCharacterWeights₂
-set_option linter.unusedSectionVars false
 variable {l : ℕ} [Fact l.Prime] {k : Fld}
 
 lemma r1v (χ : G → (Ql l)ˣ) (g : G) : (WeilDeligneTheory.r1 χ g).val 0 0 = (χ g : Ql l) := by simp [WeilDeligneTheory.r1, TensorProductLifting.dg]
@@ -497,7 +491,6 @@ open scoped Classical Pointwise
 noncomputable section
 namespace AbelianSurfaceModularity
 namespace CMTypeCharacterWeights₂
-set_option linter.unusedSectionVars false
 variable {l : ℕ} [Fact l.Prime] {F k : Fld} {m : Ideal Zb → ℤ}
 
 def IsCMTypeAtPlaces (l : ℕ) [Fact l.Prime] (k : Fld) (m : Ideal Zb → ℤ) : Prop := ∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P →
@@ -596,7 +589,6 @@ open scoped Classical Pointwise
 noncomputable section
 namespace AbelianSurfaceModularity
 namespace CMTypeCharacterWeights₂
-set_option linter.unusedSectionVars false
 variable {l : ℕ} [Fact l.Prime] {F k : Fld} {m : Ideal Zb → ℤ}
 
 lemma r1_one' {χ : G → (Ql l)ˣ} {g : G} (h : χ g = 1) : WeilDeligneTheory.r1 χ g = 1 :=
@@ -717,7 +709,6 @@ end CMTypeCharacterWeights₂
 end AbelianSurfaceModularity
 end
 end
-section
 noncomputable section
 namespace AbelianSurfaceModularity
 
@@ -729,5 +720,4 @@ theorem psi : T.CMTypeCharacterExists := CMTypeCharacterWeights₂.psi1
 
 end AbelianSurfaceModularity
 
-end
 end

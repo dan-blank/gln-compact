@@ -1,7 +1,5 @@
 import ArtinConjecture.GaloisFields.GaloisRepresentations.WeilDeligne.FrobeniusReciprocity
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 open scoped Classical
 namespace ArtinGaloisProofs.WeilDeligneFrobeniusReciprocity

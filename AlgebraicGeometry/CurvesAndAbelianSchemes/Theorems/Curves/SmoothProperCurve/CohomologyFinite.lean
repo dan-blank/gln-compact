@@ -4,10 +4,8 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.HomologicalAlgebra.Two
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.LineBundles.FiniteAffineSections
 import Mathlib.RingTheory.Noetherian.Basic
 import Mathlib.RingTheory.Adjoin.Polynomial.Basic
-section
 namespace FermatProofs.S_AlgebraicGeometry_SmoothProperCurve_FiniteMapData_finite_H0_H1_sectionsOf
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -147,7 +145,6 @@ theorem solution
 end
 end S_AlgebraicGeometry_SmoothProperCurve_FiniteMapData_finite_H0_H1_sectionsOf
 end FermatProofs
-end
 section
 
 universe u

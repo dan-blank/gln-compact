@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.Operators.GammaKernel.KrasnerField
 import ArtinConjecture.AllFields.EveryField.Operators.MatrixCocycle
 import ArtinConjecture.AllFields.EveryField.Operators.EisensteinDifferentials
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 

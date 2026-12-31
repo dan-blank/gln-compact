@@ -8,7 +8,6 @@ import ZilberPink.Siegel.WeaklySpecial.TangentSlice.SliceRealParts
 import ZilberPink.Siegel.WeaklySpecial.TangentSlice.Intertwining
 import ZilberPink.Siegel.WeaklySpecial.TangentSlice.PositiveForm
 import ZilberPink.Siegel.WeaklySpecial.TangentSlice.SliceRank
-set_option autoImplicit false
 
 namespace SiegelZilberPink
 

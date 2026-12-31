@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.Operators.PreKernelLift.PlacesAboveP
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 open Matrix Filter NumberField Function IsLocalRing Topology
@@ -9,7 +8,6 @@ open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.Op
 open Ch ArtinAllFields.Cx
 open ArtinSoluble.L.Loc (Curve Model Z2)
 open ArtinSoluble.L.Op (Quad Periods Idx Good)
-set_option linter.unusedSectionVars false
 
 variable {p : ℕ} [Fact p.Prime] {𝔈 : Curve p} {k : Type} [Field k] [NumberField k] {Q : Quad p k 𝔈} {K : IntermediateField ℚ ArtinSoluble.Qb} [NumberField K] [Algebra k K]
   {P : Type} [Fintype P] [DecidableEq P] {𝒦 : P → ArtinSoluble.L.PField p} {F : ∀ v, Model 𝔈 (𝒦 v)}

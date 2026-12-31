@@ -3,7 +3,6 @@ import ArtinConjecture.GaloisFields.AutomorphicForms.UnitaryGroupCount.Congruenc
 import ArtinConjecture.GaloisFields.HeckeAlgebras.SpectralMeasure.ElementarySymmetricInverse
 import ArtinConjecture.GaloisFields.HeckeAlgebras.UnitaryGroup.SphericalEigenvalues
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.EigenformLifting
 open NumberField

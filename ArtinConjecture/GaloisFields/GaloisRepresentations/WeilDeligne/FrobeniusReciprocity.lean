@@ -4,8 +4,6 @@ import Mathlib.GroupTheory.Index
 import Mathlib.LinearAlgebra.Dimension.Constructions
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 open scoped Classical
 namespace ArtinGaloisProofs.WeilDeligneFrobeniusReciprocity

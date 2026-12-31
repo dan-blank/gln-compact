@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EveryField.Operators.TameConstantTerm.ThetaInte
 import ArtinConjecture.AllFields.EveryField.Operators.TameConstantTerm.CosetSum
 import ArtinConjecture.AllFields.EveryField.Operators.GaussianIntegral
 import ArtinConjecture.SolubleLayers.LinearMethod.ZetaOperator.ThetaComparison.AbsoluteCoboundary
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical
 open Matrix Function MvPolynomial

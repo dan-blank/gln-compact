@@ -3,7 +3,6 @@ import Results.Clauses.GaloisRepresentations.CompatibleSystems.InducedRepresenta
 import Results.Clauses.GaloisRepresentations.CompatibleSystems.ArtinFormalism
 import Reciprocity.AllWeights.AutomorphicForms.GaloisConjugates.Main
 
-set_option autoImplicit false
 
 namespace MainClauses.ArithmeticGeometry.System
 

@@ -9,8 +9,6 @@ open AutomorphicRepresentationsGL (Cusp Hecke CycExt incl)
 open AutomorphicTensorProduct (Isob WBC IsWeakAutomorphicInduction isobaricSupport satI SphI und fd cf localComponentClass)
 open BaseChangeAndInduction (cjI)
 
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 
 noncomputable section

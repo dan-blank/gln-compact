@@ -3,7 +3,6 @@ import Reciprocity.AllWeights.GaloisRepresentations.AutomorphicToGalois.Uniquene
 import Reciprocity.LocalLanglands.Characters.HeckeTwists
 import Reciprocity.FontaineMazur.Traces.Galois.Cyclotomic
 
-set_option autoImplicit false
 
 open NumberField IsDedekindDomain Filter Matrix Polynomial
 open scoped Classical

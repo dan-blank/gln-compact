@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.TraceFormula.SplitOrbitalIntegral.LocalInvariance
 import ArtinConjecture.GaloisFields.TraceFormula.SplitOrbitalIntegral.SupportBounds
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open ArtinGalois.EllipticWhittakerLocal Matrix MeasureTheory Topology
 noncomputable section
 namespace ArtinGaloisProofs.SplitLocalKernelBlocks

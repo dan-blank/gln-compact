@@ -8,7 +8,6 @@ namespace QuaternionForms
 open GaussianFoundations.Laurent Set Function Filter Topology MeasureTheory MulOpposite
 open PowerSeries (X C coeff)
 open scoped ENNReal PowerSeries
-set_option linter.unusedSectionVars false
 
 variable {F D ι : Type} [VField F] {γ : Type*} [MulAction 𝔖 γ] {z : γ}
 

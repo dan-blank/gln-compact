@@ -1,7 +1,6 @@
 import AnabelianGeometry.PadicSection.Defs
 import AnabelianGeometry.PadicSection.Index.Defs
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.PadicSection.Index

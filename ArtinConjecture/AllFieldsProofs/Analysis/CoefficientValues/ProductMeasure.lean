@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.Analysis.Measure.PairOnMonomials
 import ArtinConjecture.AllFields.EveryField.Analysis.Measure.Rules
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Polynomial
 namespace ArtinAllFieldsProofs.AnalyticCoefficientValues

@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.ReciprocityAtEveryPrime.Weights.CupProductMultiplier
 import AnabelianGeometry.ProPReciprocityLaw.Eigenforms.Weights.Cyclotomic
 
-set_option autoImplicit false
 
 noncomputable section
 

@@ -144,7 +144,6 @@ end
 end
 section
 open Ideal PadicHodge PowerSeries
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalCoefficients.Gal
 variable {R : Type} [CommRing R] {I : Ideal R} {q : ℕ}

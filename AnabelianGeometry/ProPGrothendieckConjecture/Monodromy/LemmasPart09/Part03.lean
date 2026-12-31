@@ -3,7 +3,6 @@ import AnabelianGeometry.ProPGrothendieckConjecture.AbsoluteGenusZero.CoveringCo
 import AnabelianGeometry.ProPGrothendieckConjecture.AbsoluteGenusZero.CoveringCorrespondences.ConjugationExtension
 import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.SectionOne.Part10
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ProPGrothendieck.MonodromyTensorLemmas.V
 open Module Filter Topology ProPGrothendieck.AbsoluteGenusZero ProPGrothendieck.AbsoluteGenusZero.N

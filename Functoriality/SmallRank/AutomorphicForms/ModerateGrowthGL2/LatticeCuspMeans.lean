@@ -4,8 +4,6 @@ import Functoriality.SmallRank.Assembly.RamanujanSelbergGL2.Main
 section
 open NumberField MeasureTheory Set Filter Topology
 open scoped Matrix.Norms.Operator ContDiff
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace GT.ArchimedeanLatticeCuspMeans
 open AutomorphicRepresentationsGL hiding IsCusp
@@ -122,8 +120,6 @@ end
 section
 open NumberField MeasureTheory Set Filter Topology Matrix
 open scoped Matrix.Norms.Operator ContDiff
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace GT.ArchimedeanLatticeCuspMeans
 open AutomorphicRepresentationsGL hiding IsCusp

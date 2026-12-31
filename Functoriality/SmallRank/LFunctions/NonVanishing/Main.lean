@@ -5,7 +5,6 @@ import Functoriality.SmallRank.AutomorphicForms.QuadraticInduction.ProductRegrou
 import Functoriality.SmallRank.RealGroups.ArchimedeanTransfer.TrivialCharacter
 open NumberField IsDedekindDomain Filter Topology
 open scoped Classical
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace CyclicBaseChange.IrreducibleSupportProducts

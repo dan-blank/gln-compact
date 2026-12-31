@@ -12,7 +12,6 @@ import Results.AllFields.Rationality.ComponentsAndFinitePart
 import Results.AllFields.Rationality.ConverseArtinType
 import Results.AllFields.Rationality.ClozelConverseAdic
 
-set_option autoImplicit false
 
 namespace SectionsAndComplements.Close.RationalityOfParameters
 

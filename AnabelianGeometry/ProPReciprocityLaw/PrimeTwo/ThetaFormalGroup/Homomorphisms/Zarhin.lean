@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.ThetaFormalGroup.Basic
 import AnabelianGeometry.ProPReciprocityLaw.Comparison.Endomorphisms.Squares
 import AnabelianGeometry.ProPReciprocityLaw.Family.Varieties.Homomorphisms
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Two.Model.Homs

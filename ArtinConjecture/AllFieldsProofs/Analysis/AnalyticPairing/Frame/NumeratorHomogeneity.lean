@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.Analysis.AnalyticPairing.Frame.Defs
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.AnalyticPairing.Frame.HomogeneousBlockScaling
 open ArtinSoluble ArtinSoluble.L ArtinSoluble.L.Vec ArtinSoluble.L.Vec.Val ArtinSoluble.L.Loc

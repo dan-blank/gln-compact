@@ -8,7 +8,6 @@ open Jets (rlen kos kos_apply kos_kos kos_add kos_comp gap hom Axial loss)
 open Fintype (card)
 open RamanujanBound.Koszul (sign)
 export Fibre (FinLen realLength_nonneg realLength_mono relLength_eq rlen_eq_rlen_inf_ker_add_rlen_map realLength_map realLength_pi)
-set_option linter.unusedSectionVars false
 
 variable {Λ M M' Γ σ τ ι : Type} [Ring Λ] [BigLength Λ] [AddCommGroup M] [Module Λ M] [AddCommGroup M'] [Module Λ M']
 

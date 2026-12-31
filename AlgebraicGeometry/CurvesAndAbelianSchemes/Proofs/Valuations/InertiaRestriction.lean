@@ -8,7 +8,6 @@ import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 namespace FermatProofs.S_ValuationSubring_exists_inertiaSubgroup_restrictNormal_eq
 
-set_option autoImplicit false
 
 open IsLocalRing
 open scoped Pointwise

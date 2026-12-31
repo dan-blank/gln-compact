@@ -283,7 +283,6 @@ end T
 end LocalGlobalTorsion
 end
 end
-section
 
 namespace LocalGlobalTorsion.T
 theorem main_of_glue_of_piece (hg : Glue) (hp : Piece) : Main2 := by
@@ -295,12 +294,10 @@ theorem main_of_glue_of_piece (hg : Glue) (hp : Piece) : Main2 := by
   exact hg l F ι E D ρb 𝔞 δ (mono _ (le_max_left _ _)) hok hres hds
     (fun E' c w₀ X hP hY hX => hp l ι E E' F D ρb c w₀ X (mono _ (le_max_right _ _)) hP hY hX)
 end LocalGlobalTorsion.T
-end
 section
 
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing LocalLiftingRing.A IsLocalRing
 open scoped Classical
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 40000
 
 noncomputable section
@@ -588,7 +585,6 @@ open TameTaylorWilesSystems (Pl Fv)
 noncomputable section
 namespace LocalGlobalTorsion
 namespace AdmissibleCharacterExistence
-set_option linter.unusedSectionVars false
 variable {l : ℕ} [Fact l.Prime] {E E' : Cf l} {F : Fld} [NumberField F] [IsCMField F] {D : PGL2HeckeData F E}
 
 structure Base (c : Pc D E') (X : Finset (Pl F)) (θ : RC F (OE E')) (R : Finset (Pl F)) : Prop where
@@ -697,7 +693,6 @@ open TameTaylorWilesSystems (Pl Fv)
 noncomputable section
 namespace LocalGlobalTorsion
 namespace AdmissibleCharacterExistence
-set_option linter.unusedSectionVars false
 variable {F : Fld} [NumberField F]
 
 def homOf {K : Type} [Field K] {A : Type} [CommGroup A] (f : K → A)

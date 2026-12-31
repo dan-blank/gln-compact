@@ -1,9 +1,6 @@
 import ForMathlib.Compatibility.Declarations
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GroupScheme.HopfKernel
 
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option synthInstance.maxHeartbeats 400000
 set_option maxHeartbeats 800000
 
 open scoped TensorProduct

@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.Count.Germs
 import AnabelianGeometry.ProPReciprocityLaw.Count.Forest.Cycles
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Count.Forest
 open Filter Function

@@ -1,7 +1,6 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ThickLeaves.Defs
 import ForMathlib.Compatibility.MemLp
 
-set_option autoImplicit false
 
 namespace AbsoluteGrothendieck.OpenSubgroupModule.CoboundaryClassNorm
 open AbsoluteGrothendieck.T0 Filter Topology

@@ -1,7 +1,6 @@
 import Results.Clauses.Motives.Correspondences.AdicCoefficientSteps
 import Results.Clauses.Motives.TraceMap.SpecialisationWeights
 
-set_option autoImplicit false
 
 noncomputable section
 

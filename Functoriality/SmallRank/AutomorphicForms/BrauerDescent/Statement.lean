@@ -127,7 +127,6 @@ section
 open NumberField Filter
 open scoped Classical
 noncomputable section
-section
 namespace DworkFamily.BrauerDescentLocalParameters
 open AutomorphicRepresentationsGL CharactersWithLocalConditions
 def SameRefl : Prop := ∀ (K : Fld) [NumberField K] (n : ℕ) (π : Cusp K (Fin n)), RankinSelbergTheory.SameInf π π
@@ -136,7 +135,6 @@ theorem infinitesimalChar_eq_pPart (π : Cusp K (Fin n)) (φ : K →+* ℂ) : π
   unfold Cusp.inf Cusp.parameterAtEmbedding
   split_ifs <;> simp [pz, antiholomorphicExponents, Multiset.map_map, sub_eq_add_neg, neg_div]
 end DworkFamily.BrauerDescentLocalParameters
-end
 section
 open Complex
 open scoped Classical
@@ -506,7 +504,6 @@ section
 open NumberField Filter
 open scoped Classical
 noncomputable section
-section
 namespace DworkFamily.BrauerDescentLocalParameters
 open IsDedekindDomain
 open BaseChangeAndInduction AutomorphicRepresentationsGL WeilDeligneTheory CharactersWithLocalConditions AutomorphicTensorProduct
@@ -541,7 +538,6 @@ theorem one_lt_absNorm (v : AutomorphicTensorProduct.Pl k) : 1 < Ideal.absNorm v
   have h1 : Ideal.absNorm v.asIdeal ≠ 1 := by rw [Ne, Ideal.absNorm_eq_one_iff]; exact v.isPrime.ne_top
   omega
 end DworkFamily.BrauerDescentLocalParameters
-end
 section
 open NumberField Filter Polynomial
 open scoped Classical

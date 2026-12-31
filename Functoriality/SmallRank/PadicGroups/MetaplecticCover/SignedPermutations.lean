@@ -1,7 +1,5 @@
 import Functoriality.SmallRank.PadicGroups.MetaplecticCover.SiegelCharacter
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace SymplecticTransfer
 open AdelicSymplecticBasics

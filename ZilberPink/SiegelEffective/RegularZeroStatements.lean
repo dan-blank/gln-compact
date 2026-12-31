@@ -1,6 +1,5 @@
 import ZilberPink.Khovanskii.IndexedPointStatements
 
-set_option autoImplicit false
 noncomputable section
 namespace SiegelEffective
 open KhovanskiiBound

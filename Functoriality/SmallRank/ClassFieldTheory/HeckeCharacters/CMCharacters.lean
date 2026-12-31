@@ -3,7 +3,6 @@ import Functoriality.SmallRank.AutomorphicForms.CuspidalBasics.FieldIsomorphismT
 import Functoriality.SmallRank.GaloisRepresentations.Basics.SatakeClasses
 open NumberField IsDedekindDomain Filter Topology
 open scoped Pointwise Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicRepresentationsGL
 open AdelicSymplecticBasics (Pl Fv toV)

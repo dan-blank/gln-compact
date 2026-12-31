@@ -4,7 +4,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.Robustness.ExactRegularisation.Pr
 import GaussianModel.FormsAsCovers.MainTheorem.Robustness.QuotientComparison.Sums.StabilityInterval
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 

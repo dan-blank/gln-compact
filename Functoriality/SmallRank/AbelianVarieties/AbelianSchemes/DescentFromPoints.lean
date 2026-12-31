@@ -330,7 +330,6 @@ end Obj
 end UnitaryShimuraModels
 end
 end
-section
 namespace UnitaryShimuraModels
 theorem moduliObjectBaseChange_of_pullback (hS : SymmetricPullback) (hR : RosatiCompatiblePullback) (bc : AbelianSchemeBaseChangeExists) (bh : HomBaseChange) : ModuliObjectBaseChange := by
   intro k _ _ D T T' _ _ φ
@@ -338,8 +337,6 @@ theorem moduliObjectBaseChange_of_pullback (hS : SymmetricPullback) (hR : Rosati
     fun X X' gA ι ι' hb hι => ⟨fun s hs hK => Obj.kottwitzCondition_baseChange₂ D φ hb hι s hs hK,
       fun L L' t hL hL' hi hk => Obj.kEq_of_isBC_of_lIso hb hL hL' hi hk⟩⟩
 end UnitaryShimuraModels
-end
-section
 namespace UnitaryShimuraModels
 theorem symmetricPullback_holds : SymmetricPullback := by
   intro S S' _ _ φ A A' f f' g hg L L' hm 𝓛 h
@@ -350,7 +347,6 @@ theorem rosatiCompatiblePullback_holds : RosatiCompatiblePullback := by
     hgι star 𝓛 h𝓛 hros
 theorem moduliObjectBaseChange_of_homBaseChange (bc : AbelianSchemeBaseChangeExists) (bh : HomBaseChange) : ModuliObjectBaseChange := moduliObjectBaseChange_of_pullback symmetricPullback_holds rosatiCompatiblePullback_holds bc bh
 end UnitaryShimuraModels
-end
 section
 set_option backward.isDefEq.respectTransparency.types false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry GoodReductionJacobian
@@ -521,7 +517,6 @@ end Obj
 end UnitaryShimuraModels
 end
 end
-section
 namespace UnitaryShimuraModels
 def DescInjK : Prop := ∀ (k : Type) [Field k] [NumberField k] (D : Dat k) (i : Lev D) (T : Type) [CommRing T]
   [IsNoetherianRing T] (s : NumberField.RingOfIntegers k →+* T) (u : NaiveModuliObject₂ i T), i.Ok s →
@@ -531,4 +526,3 @@ def DescInjK : Prop := ∀ (k : Type) [Field k] [NumberField k] (D : Dat k) (i :
 theorem injectiveDescent_of_kernelDescent (hK : DescInjK) : DescInj := fun k _ _ D i T _ _ s u hok H =>
   ⟨Obj.kottwitz_descent D i T s u hok H, hK k D i T s u hok H⟩
 end UnitaryShimuraModels
-end

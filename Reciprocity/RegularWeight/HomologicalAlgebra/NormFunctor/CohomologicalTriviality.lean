@@ -13,7 +13,6 @@ import Reciprocity.RegularWeight.Statements.WeightChange.TorsionPoints
 import Reciprocity.RegularWeight.Algebra.Patching.UltrafilterPoints
 import Reciprocity.RegularWeight.GaloisRepresentations.GaloisPoints.TorsionPointLimits
 import Reciprocity.RegularWeight.HeckeAlgebras.TaylorWilesLevel.PatchedHeckeAlgebra
-section
 
 namespace NormFunctor.NormKernelConditions
 open ChangeOfWeight.CommutingOperatorCoinvariants
@@ -177,7 +176,6 @@ theorem normKernelLeRange_of_linearEquiv (f : V ≃ₗ[R] V') {M : ℕ} (h : nor
   rwa [map_sub, map_smul, LinearEquiv.apply_symm_apply]
 end
 end NormFunctor.NormKernelConditions
-end
 section
 
 open ChangeOfWeight.CommutingOperatorCoinvariants
@@ -975,7 +973,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (Cusp)
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdelicGL localComponentGL prodGL IsLev)
 open FramedDeformation (Trc HasRepresentativeNear TaylorWilesPrimes CyclotomicTowerGroup BlockMatrix₃ GlobalLiftingData BlockLocalCondition OPt)
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace NormFunctor
@@ -999,7 +996,6 @@ open AutomorphyLifting.E (IsAttachedHalfExponent hf)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (Cusp)
 open FramedDeformation (CyclotomicTowerGroup)
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace NormFunctor
@@ -1034,7 +1030,6 @@ open AutomorphyLifting.E (IsAttachedHalfExponent hf)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (Cusp)
 open FramedDeformation (CyclotomicTowerGroup)
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace NormFunctor

@@ -13,7 +13,6 @@ import Reciprocity.RegularWeight.ModuliSpaces.IwahoriModels.FieldExtensionPoints
 import Reciprocity.RegularWeight.AbelianVarieties.IsogenyKernels.PointFromIsogenyKernel
 section
 open CategoryTheory Limits AlgebraicGeometry NumberField IsLocalRing
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryVanishing
 open IwahoriModel (Rank)
@@ -61,7 +60,6 @@ end
 end
 section
 open CategoryTheory Limits AlgebraicGeometry NumberField IsLocalRing
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryVanishing
 open IwahoriModel (Rank)
@@ -119,8 +117,6 @@ end
 end
 section
 open CategoryTheory Limits AlgebraicGeometry NumberField IsLocalRing
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryVanishing
 open IwahoriModel (Rank)
@@ -180,8 +176,6 @@ end
 end
 section
 open CategoryTheory Limits AlgebraicGeometry NumberField IsLocalRing
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryVanishing
 open IwahoriModel (Rank)
@@ -216,8 +210,6 @@ end
 end
 section
 open CategoryTheory Limits AlgebraicGeometry NumberField IsLocalRing
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryVanishing
 open IwahoriModel (Rank)
@@ -300,8 +292,6 @@ end
 end
 section
 open CategoryTheory Limits AlgebraicGeometry NumberField IsLocalRing
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryVanishing
 open IwahoriModel (Rank)
@@ -432,7 +422,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank LocalGL₃ KLf VLf)
 open Matrix
 noncomputable section
@@ -579,7 +568,6 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank LocalGL₃ KLf VLf)
 open Matrix
 noncomputable section
@@ -694,7 +682,6 @@ end
 end
 section
 open CategoryTheory Limits AlgebraicGeometry NumberField
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryCusps.LevelSubgroupConjugation₂
 open IwahoriModel (Rank LocalGL₃ KLf)
@@ -802,7 +789,6 @@ theorem levelModelPoints_of (h : ModuliProblemHypotheses) (h3 : LocalGroupProper
 end UnitaryVanishing
 end
 end
-section
 noncomputable section
 namespace UnitaryVanishing
 open IwahoriModel (Rank)
@@ -811,8 +797,6 @@ theorem torsInv_of (h : ModuliProblemHypotheses) (h3 : LocalGroupProperties) : T
   TorsionInvarianceFromBijection.torsion_invariance_of_bijection_transport h (TorsionBijectionExistence.bij_of h (specialisation_bijective_on_torsion h)) (TransportByRealization.transp_rc (realise_holds₂ h h3) (compare_holds h h3))
 end UnitaryVanishing
 end
-end
-section
 noncomputable section
 namespace UnitaryVanishing
 open IwahoriModel (Rank)
@@ -822,5 +806,4 @@ theorem levelModelExists_all (h : ModuliProblemHypotheses) : LevelModelsExist :=
 theorem correspondenceModelExists_all (h : ModuliProblemHypotheses) : CorrespondenceModelsExist :=
   correspondenceModelExists_of h (torsInv_of h (grpM_of h)) (kerPt_of h) (grpM_of h) (levelModelPoints_of h (grpM_of h))
 end UnitaryVanishing
-end
 end

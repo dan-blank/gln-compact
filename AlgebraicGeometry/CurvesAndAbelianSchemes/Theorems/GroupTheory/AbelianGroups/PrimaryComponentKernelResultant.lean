@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AddCommGroup_natCard_primaryComponent_ker_aeval_of_forall_natCard_ker_aeval_eq_natAbs_resultant
 
-set_option autoImplicit false
 
 namespace PrimaryComponentKernelResultant
 
@@ -204,7 +202,6 @@ theorem le_factorization_of_dvd {a : ℤ} (ha : a ≠ 0) {m : ℕ} (h : (ℓ : �
 
 end Padic
 
-section Resultant
 
 theorem dvd_resultant_add_C_sub (G P : ℤ[X]) (N : ℕ) (c : ℤ) :
     (N : ℤ) ∣ (G + C ((N : ℤ) * c)).resultant P - G.resultant P := by
@@ -263,7 +260,6 @@ theorem finite_setOf_resultant_add_C_eq_zero (G P : ℤ[X]) (hP : P.Monic) (N : 
   refine Set.Finite.subset (Set.Finite.preimage ?_ bad.finite_toSet) hsub
   exact Int.cast_injective.injOn
 
-end Resultant
 
 section Choice
 
@@ -526,10 +522,7 @@ theorem solution
   ⟨PrimaryComponentKernelResultant.clause_one T ℓ P hP R hℓ h G hG, PrimaryComponentKernelResultant.clause_two T ℓ P hP R hℓ h G hG⟩
 end S_AddCommGroup_natCard_primaryComponent_ker_aeval_of_forall_natCard_ker_aeval_eq_natAbs_resultant
 end FermatProofs
-end
-section
 
-set_option autoImplicit false
 
 theorem AddCommGroup.natCard_primaryComponent_ker_aeval_of_forall_natCard_ker_aeval_eq_natAbs_resultant
     {M : Type*} [AddCommGroup M] (T : M →+ M) (P : Polynomial ℤ) (hP : P.Monic)
@@ -548,4 +541,3 @@ theorem AddCommGroup.natCard_primaryComponent_ker_aeval_of_forall_natCard_ker_ae
     (G.resultant P = 0 →
       ¬ Finite (AddCommGroup.primaryComponent
         (Polynomial.aeval (R := ℤ) T.toIntLinearMap G).toAddMonoidHom.ker ℓ)) := by p2m_exact_reverting @_root_.FermatProofs.S_AddCommGroup_natCard_primaryComponent_ker_aeval_of_forall_natCard_ker_aeval_eq_natAbs_resultant.solution
-end

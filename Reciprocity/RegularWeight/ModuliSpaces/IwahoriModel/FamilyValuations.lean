@@ -7,8 +7,6 @@ import Functoriality.SmallRank.ModuliSpaces.ShimuraIntegralModels.SplitPlaces
 import Reciprocity.RegularWeight.ModuliSpaces.IwahoriModel.FrobeniusCosetAdjustment
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup NumberField IsDedekindDomain Matrix
 open scoped Classical
 noncomputable section
@@ -142,8 +140,6 @@ end IwahoriModel.IwahoriLevelModel₂.FamilyZeroSectionValuation
 end
 end
 section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency.types false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup NumberField IsDedekindDomain Matrix
 open scoped Classical
@@ -171,8 +167,6 @@ end IwahoriModel.IwahoriLevelModel₂
 end
 end
 section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField IsDedekindDomain Matrix
 open scoped Classical
 noncomputable section
@@ -273,9 +267,6 @@ end TorsionValuationIsogeny
 end IwahoriModel.IwahoriLevelModel₂
 end
 end
-section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace IwahoriModel.IwahoriLevelModel₂.TorsionValuationIsogeny
 open UnitaryShimuraModels UnitaryShimuraModels.LocalAnnihilatorLattice UnitaryShimuraModels.HeckeRelationCalculus NumberField IsDedekindDomain
@@ -379,10 +370,7 @@ theorem arithZ_holds : ArithZ := by
   exact_mod_cast Finset.single_le_sum (fun j _ => Nat.zero_le (n j)) (Finset.mem_univ i)
 end IwahoriModel.IwahoriLevelModel₂.TorsionValuationIsogeny
 end
-end
 section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 noncomputable section
 namespace IwahoriModel.IwahoriLevelModel₂.TorsionValuationIsogeny
@@ -459,8 +447,6 @@ theorem torsionValuationModelIndep_of (dbc : ModelUniquenessDescent) (bcx : Abel
 end IwahoriModel.IwahoriLevelModel₂.TorsionValuationIsogeny
 end
 end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IwahoriModel.IwahoriLevelModel₂.TorsionValuationIsogeny
 open UnitaryShimuraModels
@@ -469,11 +455,8 @@ theorem famValA_of_isogOf_factor_bcEx (zp : ZeroSectionValuationPos) (dbc : Mode
   famValA_of (torsionValuationMonoOfRel_of zp (torsionValuationModelIndep_of dbc bcx) arithZ_holds dbc isog fac)
 end IwahoriModel.IwahoriLevelModel₂.TorsionValuationIsogeny
 end
-end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup NumberField IsDedekindDomain Matrix
 open scoped Classical
 noncomputable section
@@ -503,8 +486,6 @@ end IwahoriModel.IwahoriLevelModel₂.ModelExistenceWithDegree
 end
 end
 section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup NumberField IsDedekindDomain Matrix

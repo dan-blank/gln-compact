@@ -1,8 +1,6 @@
 import Functoriality.SmallRank.LFunctions.GammaStability.HessenbergKrylov
 section
 open NumberField IsDedekindDomain Matrix Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace BaseChangeAndInduction.S3
 open SymplecticTransfer AdelicSymplecticBasics SymplecticTransfer.LB AutomorphicRepresentationsGL LocalHarmonicAnalysis LocalHarmonicAnalysis.MirabolicRankinSelberg
@@ -110,8 +108,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace BaseChangeAndInduction.S3
 open SymplecticTransfer AdelicSymplecticBasics SymplecticTransfer.LB AutomorphicRepresentationsGL LocalHarmonicAnalysis LocalHarmonicAnalysis.MirabolicRankinSelberg

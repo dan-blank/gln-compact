@@ -8,8 +8,6 @@ import Functoriality.SmallRank.PadicGroups.MetaplecticCover.ParabolicSubgroups
 import Functoriality.SmallRank.LFunctions.LocalZetaIntegrals.UnramifiedComputation
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace SymplecticTransfer.PolynomialSectionFamilies
 open AdelicSymplecticBasics LocalFactorsTheory
@@ -110,9 +108,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace SymplecticTransfer.PolynomialSectionFamilies.K
 open AdelicSymplecticBasics G1
@@ -134,9 +129,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace SymplecticTransfer.PolynomialSectionFamilies.K
 open AdelicSymplecticBasics G1
@@ -171,9 +163,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace SymplecticTransfer.PolynomialSectionFamilies.K
 open AdelicSymplecticBasics G1
@@ -187,8 +176,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace SymplecticTransfer.PolynomialSectionFamilies
 open AdelicSymplecticBasics LocalFactorsTheory
@@ -208,8 +195,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace SymplecticTransfer.PolynomialSectionFamilies
 open AdelicSymplecticBasics LocalFactorsTheory

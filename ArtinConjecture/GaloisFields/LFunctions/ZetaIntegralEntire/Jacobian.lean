@@ -5,7 +5,6 @@ open scoped Classical ComplexOrder ENNReal
 noncomputable section
 namespace ArtinGaloisProofs.ThetaIntegralHolomorphy
 open ArtinGalois.Z ArtinGaloisProofs.StabilizerFiniteness
-set_option linter.unusedSectionVars false
 
 instance haar2 {N : ℕ} : (volume : Measure (Fin N → Fin N → ℝ)).IsAddHaarMeasure := by
   show (Measure.pi fun _ => (volume : Measure (Fin N → ℝ))).IsAddHaarMeasure

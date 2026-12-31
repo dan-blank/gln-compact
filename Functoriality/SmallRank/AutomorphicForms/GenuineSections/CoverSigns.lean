@@ -2,8 +2,6 @@ import Functoriality.SmallRank.AutomorphicForms.ThetaSeries.HeightFunction
 import Functoriality.SmallRank.AutomorphicForms.CuspFormSeparation.NormOneProjection
 import Functoriality.SmallRank.PadicGroups.LocalSections.WeilRepresentationSmoothness
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace SymplecticTransfer.E4
 open AdelicSymplecticBasics GlobalWeilRepresentation AdelicThetaCover

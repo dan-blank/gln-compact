@@ -2,7 +2,6 @@ import Functoriality.SmallRank.Statements.CuspForms.Statement
 import Functoriality.SmallRank.Statements.RamanujanSelbergGL2.Statement
 import Functoriality.SmallRank.AutomorphicForms.LocalComponents.AdelicTopology
 open Matrix Complex
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace TotallyRealModularity.Up
 open AutomorphicRepresentationsGL (SmoothG lieDerivativeAlong)

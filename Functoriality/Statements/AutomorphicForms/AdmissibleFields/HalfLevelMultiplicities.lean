@@ -5,8 +5,6 @@ import Functoriality.SmallRank.NumberFields.BiquadraticExtensions.Existence
 section
 open NumberField IsDedekindDomain Filter Topology Matrix
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AdmissibleField.HalfLevelMultiplicities
 open CyclicBaseChange CyclicBaseChange.ParameterPairCount
@@ -172,8 +170,6 @@ end
 section
 open NumberField IsDedekindDomain Filter Topology Matrix
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AdmissibleField.HalfLevelMultiplicities
 open CyclicBaseChange CyclicBaseChange.ParameterPairCount
@@ -264,7 +260,6 @@ end
 section
 open NumberField IsDedekindDomain Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace AdmissibleField.HalfLevelMultiplicities
 open AutomorphicRepresentationsGL hiding WBC
@@ -328,7 +323,6 @@ end
 section
 open NumberField IsDedekindDomain Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace AdmissibleField.HalfLevelMultiplicities
 open AutomorphicRepresentationsGL hiding WBC

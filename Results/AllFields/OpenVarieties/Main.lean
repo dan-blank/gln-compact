@@ -5,7 +5,6 @@ import Results.AllFields.OpenVarieties.Geometric
 import Results.AllFields.DeRham.Kisin
 import Results.AllFields.OpenVarieties.WeightsAndConstituents
 
-set_option autoImplicit false
 
 open MainClauses.ArithmeticGeometry.Mixed
 

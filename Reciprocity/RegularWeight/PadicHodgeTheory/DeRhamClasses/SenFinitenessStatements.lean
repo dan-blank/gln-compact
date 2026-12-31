@@ -386,9 +386,6 @@ end
 section
 
 open scoped Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
 
 namespace PhiModuleTheory.X.CongruenceKernelIndex
 open PadicHodge
@@ -667,9 +664,6 @@ end
 section
 
 open scoped Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
 
 namespace PhiModuleTheory.X.CongruenceQuotientCharacter
 open PadicHodge PhiModuleTheory.X.CongruenceKernelIndex
@@ -790,9 +784,6 @@ end
 section
 
 open scoped Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
 
 namespace PhiModuleTheory.X.DualCharacterExistence
 open PadicHodge PhiModuleTheory.X.CongruenceKernelIndex PhiModuleTheory.X.CongruenceQuotientCharacter
@@ -930,9 +921,6 @@ end
 section
 
 open scoped Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
 
 namespace PhiModuleTheory.X.HomArithmeticBounds
 open PadicHodge PhiModuleTheory.X.CongruenceKernelIndex PhiModuleTheory.X.CongruenceQuotientCharacter PhiModuleTheory.X.DualCharacterExistence
@@ -1040,9 +1028,6 @@ end
 section
 
 open scoped Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
 
 namespace PhiModuleTheory.X.ConductorGrowthStep
 open PadicHodge PhiModuleTheory.X.CongruenceKernelIndex PhiModuleTheory.X.CongruenceQuotientCharacter PhiModuleTheory.X.DualCharacterExistence PhiModuleTheory.X.HomArithmeticBounds
@@ -1189,9 +1174,6 @@ end
 section
 
 open scoped Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
 
 namespace PhiModuleTheory.X.KernelConductorSum
 open PadicHodge PhiModuleTheory.X.CongruenceKernelIndex PhiModuleTheory.X.CongruenceQuotientCharacter PhiModuleTheory.X.DualCharacterExistence PhiModuleTheory.X.HomArithmeticBounds PhiModuleTheory.X.ConductorGrowthStep

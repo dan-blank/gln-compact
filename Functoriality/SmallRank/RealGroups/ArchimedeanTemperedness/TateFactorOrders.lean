@@ -5,7 +5,6 @@ import Functoriality.SmallRank.NumberFields.PlacesInExtensions.Basic
 section
 open NumberField Filter Matrix
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.TemperednessPoleOrders
 open AutomorphicRepresentationsGL hiding WBC ev
@@ -152,7 +151,6 @@ end
 section
 open NumberField Filter Matrix
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.TemperednessPoleOrders
 open AutomorphicRepresentationsGL hiding WBC ev
@@ -189,7 +187,6 @@ end
 section
 open NumberField Filter Matrix
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.TemperednessPoleOrders
 open AutomorphicRepresentationsGL hiding WBC ev

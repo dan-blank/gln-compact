@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.Statements.CohomologyComparison.HeckeOperators
 import ArtinConjecture.GaloisFields.Families.ComparisonMap.DiagonalOperators
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 800000
 open NumberField IsDedekindDomain CategoryTheory
 open scoped Classical

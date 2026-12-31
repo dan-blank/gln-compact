@@ -2,7 +2,6 @@ import AnabelianGeometry.TeichmullerForms.Theta.Nilsequences.Components
 import AnabelianGeometry.TeichmullerForms.Theta.Nilsequences.ConvexHull
 import AnabelianGeometry.TeichmullerForms.Theta.Nilsequences.WienerLemma
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Theta.Nil

@@ -2,7 +2,6 @@ import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.LanglandsGro
 import Mathlib.Topology.Algebra.ClopenNhdofOne
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 
-set_option autoImplicit false
 
 noncomputable section
 

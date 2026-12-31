@@ -1,7 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.DeformationComponents.Statements.Families
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.style.haveILetI false
 noncomputable section
 namespace ArtinAllFieldsProofs.EfLpEfLpTbfactor
 open ArtinAllFields.EF ArtinAllFields.EF.EveryFieldAutomorphy ArtinSoluble ArtinSoluble.L

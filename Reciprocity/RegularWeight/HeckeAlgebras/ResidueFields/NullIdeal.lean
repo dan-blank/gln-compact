@@ -13,7 +13,6 @@ open PolarisedDeformation (PS)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace MonomialModuleNilpotent
@@ -53,7 +52,6 @@ open PolarisedDeformation (PS)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace FamilyValuesNeZero
@@ -151,7 +149,6 @@ open LocalLiftingRing (Cf OE)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 
@@ -176,7 +173,6 @@ open LocalLiftingRing (Cf OE)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace LogNormIntegerBound
@@ -351,7 +347,6 @@ open ArithmeticGroupCohomology (GLa GLq)
 open IwahoriModel.VH (UUa UUq siegel)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace MonomialModuleFiniteStep

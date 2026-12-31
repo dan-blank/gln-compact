@@ -4,7 +4,6 @@ import Results.Clauses.Motives.TraceMap.Product
 import Results.Clauses.Motives.HomologicalMotives.ChowGysinMap
 import Results.Clauses.Motives.ChowCorrespondences.GradedComposition
 
-set_option autoImplicit false
 
 noncomputable section
 

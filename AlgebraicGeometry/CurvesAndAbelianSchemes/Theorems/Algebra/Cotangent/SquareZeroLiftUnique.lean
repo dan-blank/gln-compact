@@ -1,7 +1,6 @@
 import Mathlib.RingTheory.Ideal.Cotangent
 import Mathlib.Algebra.TrivSqZeroExt.Basic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgHom_existsUnique_lift_trivSqZeroExt_of_cotangent_linearMap
 
 universe u v x
@@ -99,7 +98,6 @@ theorem solution
     · rw [hsnd ψ' h2' r, hψ_snd r]
 end S_AlgHom_existsUnique_lift_trivSqZeroExt_of_cotangent_linearMap
 end FermatProofs
-end
 section
 
 universe u v x

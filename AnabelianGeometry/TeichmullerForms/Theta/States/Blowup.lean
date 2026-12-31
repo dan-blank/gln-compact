@@ -1,6 +1,5 @@
 import AnabelianGeometry.TeichmullerForms.Theta.States.Basic
 
-set_option autoImplicit false
 
 open Filter Metric Set Topology
 open scoped Pointwise

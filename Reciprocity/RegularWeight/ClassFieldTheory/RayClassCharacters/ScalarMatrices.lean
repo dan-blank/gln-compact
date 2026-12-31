@@ -16,7 +16,6 @@ open NormFunctor (LvJ levelAwayFromPrime IsHyperspecialOutsideLevel IwahoriPower
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace ScalarMatrixIwahori
@@ -66,7 +65,6 @@ open PolarisedDeformation (PS)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace CentralOperatorExistence
@@ -143,14 +141,11 @@ end CentralOperatorExistence
 end Classicality
 end
 end
-section
 
-set_option linter.unusedVariables false
 namespace Classicality
 theorem principalDivisorValueOfInputs_holds (hD : PrincipalValueDefs.DeepOf) (hP : PrincipalValueDefs.ProdOneAddPowCongrOneOfIntegral) : SatakeSubmultiset.PrincipalDivisorValueOfInputs :=
   fun hC hG hI hO => PrincipalValueAssembly.principalDivisorValue_of (hD hG) (CentralOperatorExistence.opZ_holds hC hG) (hP hI) TopElementarySymmetric.esymmTopEqBlockProd_holds hI hO
 end Classicality
-end
 section
 
 open ChangeOfWeight Filter NumberField CategoryTheory
@@ -163,13 +158,11 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace SmallSumNormOne
 open T UnitTorsionStatements SatakeSubmultiset BlockSymmetricValues SmallDeterminantDefs
 section alg
-set_option linter.unusedSectionVars false
 variable {K : Type} [NormedField K] [IsUltrametricDist K]
 theorem add_lt {x y : K} (hx : ‖x‖ < 1) (hy : ‖y‖ < 1) : ‖x + y‖ < 1 :=
   lt_of_le_of_lt (IsUltrametricDist.norm_add_le_max _ _) (max_lt hx hy)
@@ -297,7 +290,6 @@ open PolarisedDeformation (PS)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 open SatakeSubmultiset SmallDeterminantDefs
@@ -314,7 +306,6 @@ open CharactersWithLocalConditions (Fld G Gal Qb)
 open AutomorphyLiftingStatement (Ql Ol)
 open AdelicSymplecticBasics (Pl)
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace CharacterValueNorm₂
@@ -432,7 +423,6 @@ open AutomorphyLiftingStatement (Ql Ol)
 open AdelicSymplecticBasics (Pl)
 open UnitaryLift (cP)
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace FrobeniusElementChoice
@@ -479,7 +469,6 @@ open AutomorphyLiftingStatement (Ql Ol)
 open AdelicSymplecticBasics (Pl)
 open UnitaryLift (cP)
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace FrobeniusPlacePairChoice

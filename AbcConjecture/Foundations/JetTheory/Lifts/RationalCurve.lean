@@ -50,7 +50,6 @@ theorem Most.choice' {C₀ : ℕ} {J ε ε' : ℝ} {Θ : Type} [Fintype Θ] [Non
 variable {A : Arith} {d : Degree A} {C : ℝ} {n C₀ : ℕ} (hA : HeightLaws d C) (h₀ : 10 ≤ C₀)
 include hA h₀
 omit hA h₀ in
-set_option linter.unusedVariables false in
 theorem potential {q q' : ℕ} [NeZero q] [NeZero q'] (B : Box q q') (hq : 2 ≤ q) (hq' : 2 ≤ q') {y G z₀ u : A.M.F}
     {ϱ : ℝ≥0} {κ ε m : ℝ} (hy : y.mean = 0) (hG : G.mean = 0) (hyX : dist y (prZ B.X y) ≤ κ)
     (hGY : dist G (prZ B.Y G) ≤ ε) (off : ∃ I, LivesOn I G ∧ nm q B.lX ∉ I) (hz : dist z₀ (y ⊞₂ ϱ • G) ≤ κ)

@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.BaseCases.Span.Tensors
 import AbelianVarieties.PadicPeriodBound.SiegelFamilies.Assembly.Main
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Seeds
 

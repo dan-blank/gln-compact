@@ -9,7 +9,6 @@ open Finset SortingNetworks Classical
 open W (F)
 open Comp (Lit)
 open Fintype (card)
-set_option linter.unusedSectionVars false
 noncomputable section
 variable [Val]
 

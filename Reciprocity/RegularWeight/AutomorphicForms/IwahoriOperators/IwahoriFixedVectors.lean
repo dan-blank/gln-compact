@@ -9,7 +9,6 @@ section
 
 open NumberField Matrix IsDedekindDomain
 open AutomorphicComparison (Rp GLv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace FramedDeformation.IwahoriFixedFiniteDimensional
 
@@ -134,9 +133,7 @@ theorem avg_of {l : ℕ} [Fact l.Prime] {K : Fld} [NumberField K] {m : ℕ} {w :
 end FramedDeformation.StabiliserAveraging
 end
 end
-section
 
-set_option linter.unusedSectionVars false
 noncomputable section
 
 theorem FramedDeformation.IwahoriOrbitPullback.pull_holds : FramedDeformation.IwahoriOrbitPullback.T.Pull := by
@@ -164,13 +161,11 @@ theorem FramedDeformation.IwahoriOrbitPullback.pull_holds : FramedDeformation.Iw
     fun j hj => congrArg Subtype.val (hz j (Finset.mem_range.2 (Nat.lt_succ_of_le hj)))⟩
 
 end
-end
 section
 
 open scoped Classical NumberField Pointwise
 open CharactersWithLocalConditions AutomorphyLiftingStatement IsDedekindDomain
 open AutomorphicRepresentationsGL (Cusp)
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace FramedDeformation.PlaceLevelConjugation
@@ -258,7 +253,6 @@ section
 open scoped Classical NumberField Pointwise
 open CharactersWithLocalConditions AutomorphyLiftingStatement IsDedekindDomain
 open AutomorphicRepresentationsGL (Cusp)
-set_option linter.unusedSectionVars false
 
 noncomputable section
 open FramedDeformation.AtBLoc FramedDeformation.AtBLc
@@ -378,7 +372,6 @@ section
 open scoped Classical NumberField Pointwise
 open CharactersWithLocalConditions AutomorphyLiftingStatement IsDedekindDomain
 open AutomorphicRepresentationsGL (Cusp)
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace FramedDeformation.IwahoriLevelSubgroup₂
@@ -439,7 +432,6 @@ section
 open scoped Classical NumberField Pointwise
 open CharactersWithLocalConditions AutomorphyLiftingStatement IsDedekindDomain
 open AutomorphicRepresentationsGL (Cusp)
-set_option linter.unusedSectionVars false
 
 noncomputable section
 open FramedDeformation.AtBLoc FramedDeformation.AtBLc

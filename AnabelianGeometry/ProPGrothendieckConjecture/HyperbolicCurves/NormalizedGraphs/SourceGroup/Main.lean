@@ -40,7 +40,6 @@ theorem ca_iff_carriesOnGeometricGroups {φ : (Ω ≃ₐ[L] Ω) →* E} {j : (Ω
     exact ⟨ψ'.symm ⟨v, m⟩, fun z => by rw [← e, ← e', v1, ψ'.apply_symm_apply], Subtype.ext (by rw [hh, hf, ψ'.apply_symm_apply, v2])⟩
 theorem continuous_conjNormal₃ [IsTopologicalGroup E] (Q : Subgroup E) [Q.Normal] (a : E) : Continuous (MulAut.conjNormal (H := Q) a) :=
   ((continuous_const.mul continuous_subtype_val).mul continuous_const).subtype_mk _
-set_option linter.unusedVariables false in
 theorem normalized_graph_source_group_of_lemmas (hQ : CharactersCocyclesFromValues ∧ FreeLineConnected ∧ RestrictionCompositionFormRules ∧ ExistsUnramifiedContinuousMap ∧ GaloisActionAndLayers) (ubp : UB') (nbg : NBg) : NUg := by
   classical
   intro p _ k K Ω E _ _ _ _ _ _ _ _ L L' C C' _ _ _ _ φ j p2 sp cv cv' jc js jk ⟨x, hx, y, hy, ab⟩ φc φn cmp hy' inf

@@ -1,6 +1,5 @@
 import AnabelianGeometry.TeichmullerForms.Siegel.Galois.Existence
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Siegel

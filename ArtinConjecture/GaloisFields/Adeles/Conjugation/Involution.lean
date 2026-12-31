@@ -3,7 +3,6 @@ import Functoriality.SmallRank.GaloisRepresentations.AutomorphyLifting.DoubleCos
 import ArtinConjecture.GaloisFields.LFunctions.SatakePowerSums.ConjugatePlaces
 import ArtinConjecture.GaloisFields.Statements.ThetaSystems.StandardConjugation
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open NumberField IsDedekindDomain Topology Filter
 noncomputable section
 namespace ArtinGaloisProofs.a12_conj

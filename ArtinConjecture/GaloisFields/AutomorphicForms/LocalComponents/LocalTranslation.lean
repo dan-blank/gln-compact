@@ -3,8 +3,6 @@ import ArtinConjecture.GaloisFields.Adeles.LocalPeriodLift.Main
 import ArtinConjecture.GaloisFields.AutomorphicForms.LocalPeriods.RightTranslates
 import ArtinConjecture.GaloisFields.GaloisRepresentations.LocalParameters.IrreducibleTensor
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open NumberField IsDedekindDomain DworkFamily.St
 open scoped Classical
 noncomputable section

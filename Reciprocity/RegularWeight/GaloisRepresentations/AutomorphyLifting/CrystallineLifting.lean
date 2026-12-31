@@ -12,7 +12,6 @@ section
 open scoped Matrix Classical NumberField
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing
 open AutomorphicRepresentationsGL (Cusp)
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace FramedDeformation.CrystallineLiftingExtension
@@ -51,7 +50,6 @@ section
 open scoped Matrix Classical NumberField
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing
 open AutomorphicRepresentationsGL (Cusp)
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace FramedDeformation.WeightSetMembership
@@ -106,7 +104,6 @@ section
 open scoped Matrix Classical NumberField
 open IsDedekindDomain IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
 open AutomorphicRepresentationsGL (Cusp)
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace FramedDeformation.IrreducibleOfSpan
@@ -174,7 +171,6 @@ open scoped Matrix Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing
 open PolarisedDeformation hiding IsAttachedIntegerExponent hp hf Rg Known Out Res
 open AutomorphicRepresentationsGL (Cusp)
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace FramedDeformation
@@ -209,7 +205,6 @@ end FramedDeformation
 
 end
 end
-section
 
 namespace FramedDeformation
 
@@ -219,4 +214,3 @@ theorem crystalline_lifting_of (h0 : T.PolarisedLiftingPotCrystalline) (hF : DeR
 
 end FramedDeformation
 
-end

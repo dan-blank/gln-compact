@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.EveryField.PatchedComplexes.FixedField.Basic
 import ArtinConjecture.AllFieldsProofs.BlockStep.ChainDecomposition.Main
 import ArtinConjecture.AllFields.EveryField.BlockStep.PatchedFunctors.StageFunctors
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.BasicTestFiniteness
 open CategoryTheory ArtinAllFields.EF.BlockStep₂ ArtinAllFields.EF.Sh ArtinAllFields.EF ArtinAllFields.CyclicPatchedModules Topology

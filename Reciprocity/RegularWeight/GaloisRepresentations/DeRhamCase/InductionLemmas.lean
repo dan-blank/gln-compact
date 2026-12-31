@@ -305,7 +305,6 @@ end DeRhamReciprocity.N
 
 end
 end
-section
 
 noncomputable section
 namespace DeRhamReciprocity.N.PairSideConditions
@@ -374,7 +373,6 @@ theorem weights_left_right_lt_cast (hL : T.HodgeTateDeRhamProperties p) (hC : Co
   exact weights_left_right_lt hL hC hS hR hPD H ρ ρ₁ ρ₂ M hH hM hc
 
 end DeRhamReciprocity.N.PairSideConditions
-end
 end
 section
 
@@ -833,7 +831,6 @@ theorem nonpolarisedFieldsAndLabels_of (h1 : ExistsDistinctPairPrimes) (h2 : Exi
 end DeRhamReciprocity.N.AuxiliaryFieldsPrimesLabels
 end
 end
-section
 
 noncomputable section
 namespace DeRhamReciprocity.N.NthPrimeIndexing
@@ -880,7 +877,6 @@ theorem existsDistinctPairPrimes_holds : ExistsDistinctPairPrimes := by
     exact NthPrimeIndexing.idx_inj (by omega)
 
 end DeRhamReciprocity.N.AuxiliaryFieldsPrimesLabels
-end
 end
 section
 
@@ -1471,7 +1467,6 @@ theorem comb_holds : Comb := by
 end DeRhamReciprocity.N
 
 end
-section
 
 noncomputable section
 namespace DeRhamReciprocity.N
@@ -1486,7 +1481,6 @@ theorem xLoopOf_of (h3 : AuxiliaryRepExists) : XLoopOf := h3
 
 end IrreducibleFrameExtension
 end DeRhamReciprocity.N
-end
 end
 section
 
@@ -2341,7 +2335,6 @@ end AuxiliaryRepFieldStep
 end DeRhamReciprocity.N
 end
 end
-section
 
 noncomputable section
 namespace DeRhamReciprocity.N
@@ -2352,7 +2345,6 @@ theorem xStepF_holds : XStepF := AuxiliaryRepFieldStep.xStepF
 end AuxiliaryRepStatements
 end DeRhamReciprocity.N
 
-end
 end
 section
 
@@ -2366,7 +2358,6 @@ open PolarisedDeformation hiding IsAttachedIntegerExponent hp hf Rg Known Out Re
 open DeRhamReciprocity.F
 open RegularReciprocity (W0)
 namespace InducedPairPreparation
-set_option linter.dupNamespace false
 
 structure InducedTensorData₂ (p n c : ℕ) [Fact p.Prime] where
   N : ℕ
@@ -2946,7 +2937,6 @@ end UninducedAlgebraicRegular
 end DeRhamReciprocity.N
 end
 end
-section
 
 namespace DeRhamReciprocity.N.FillerDataStatements
 
@@ -2955,7 +2945,6 @@ theorem auxiliaryFormFromTensorForm_of_uninducedWeightSum (h : UninductionStatem
 
 end DeRhamReciprocity.N.FillerDataStatements
 
-end
 section
 
 open scoped Matrix Pointwise Classical
@@ -3387,7 +3376,6 @@ end UninductionWeightSum
 end DeRhamReciprocity.N
 end
 end
-section
 
 namespace DeRhamReciprocity.N.UninductionStatements
 
@@ -3395,7 +3383,6 @@ theorem uninducedWeightSum_holds : UninducedWeightSum := UninductionWeightSum.un
 
 end DeRhamReciprocity.N.UninductionStatements
 
-end
 section
 
 open CharactersWithLocalConditions AutomorphyLiftingStatement

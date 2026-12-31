@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.Constructions
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_OModulePresheaf_isCoherent_isQuasicoherent_supportedIn_pushforwardUnit
 
-set_option autoImplicit false
 
 universe u
 
@@ -147,10 +145,8 @@ theorem solution
   PushforwardUnitCoherent.main π ι
 end S_AlgebraicGeometry_OModulePresheaf_isCoherent_isQuasicoherent_supportedIn_pushforwardUnit
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

@@ -2,7 +2,6 @@ module
 
 public import AbelianVarieties.ThetaHeight.MinkowskiMinimum
 
-set_option autoImplicit false
 
 @[expose] public section
 

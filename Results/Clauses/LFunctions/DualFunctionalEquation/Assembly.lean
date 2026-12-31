@@ -6,7 +6,6 @@ import Results.Clauses.GaloisRepresentations.PureRepresentations.TateTwists
 import Results.Clauses.GaloisRepresentations.PureRepresentations.WeightMonodromy
 import GaussianModel.RankTwo.CombinedTheorems
 
-set_option autoImplicit false
 
 namespace MainClauses.ArithmeticGeometry.DualFunctionalEquation
 

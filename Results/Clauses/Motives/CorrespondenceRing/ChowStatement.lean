@@ -1,6 +1,5 @@
 import Results.Clauses.Motives.Correspondences.ChowStatement
 
-set_option autoImplicit false
 
 noncomputable section
 

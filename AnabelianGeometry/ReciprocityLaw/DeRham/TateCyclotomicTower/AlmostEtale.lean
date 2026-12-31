@@ -1,7 +1,6 @@
 import AnabelianGeometry.ReciprocityLaw.DeRham.TateCyclotomicTower.Cyclotomic
 import AnabelianGeometry.ReciprocityLaw.DeRham.TateCyclotomicTower.Monogenic
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.DeRham.Tate

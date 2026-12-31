@@ -3,8 +3,6 @@ import ArtinConjecture.GaloisFields.Families.SplitWeightSpace.PlaceTorsor
 import ArtinConjecture.GaloisFields.Families.FormBaseChange.Ordinarity
 import ArtinConjecture.GaloisFields.Families.SplitWeightSpace.GlobalUnitsDense
 set_option autoImplicit false
-set_option linter.style.haveILetI false
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 800000
 open NumberField IsDedekindDomain
 open scoped Classical Pointwise

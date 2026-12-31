@@ -9,7 +9,6 @@ import ArtinConjecture.SolubleLayers.Complements.LinearMethod.Families.ThetaLimi
 import ArtinConjecture.SolubleLayers.Complements.LinearMethod.Assembly.FamilyProperties
 set_option maxHeartbeats 2000000
 set_option synthInstance.maxHeartbeats 200000
-set_option synthInstance.maxHeartbeats 200000
 noncomputable section
 namespace ArtinSoluble.L.Crys.CrystallineJets
 open Lines

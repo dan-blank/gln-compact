@@ -11,7 +11,6 @@ import Reciprocity.RegularWeight.PadicHodgeTheory.CrystallineClasses.AdicCohomol
 import Reciprocity.RegularWeight.GaloisRepresentations.CongruenceRelation.Main
 import Reciprocity.RegularWeight.EllipticCurves.MonodromyOverP.PolarisedBlocks
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.BreakFrobeniusDegree
 open ArtinSoluble ArtinSoluble.L NumberField ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.EveryFieldAutomorphy

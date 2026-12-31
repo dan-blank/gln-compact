@@ -3,7 +3,6 @@ import Functoriality.Statements.Statements.LanglandsQuotients.IrreducibilityStat
 import Functoriality.SmallRank.AutomorphicForms.RamanujanInfinitePlaces.CyclicSubspaces
 import AutomorphicForms.GeneralLinear.NumberFields.HarmonicAnalysis.KunzeStein.Steps
 
-set_option autoImplicit false
 
 open NumberField Matrix MeasureTheory
 open scoped InnerProductSpace

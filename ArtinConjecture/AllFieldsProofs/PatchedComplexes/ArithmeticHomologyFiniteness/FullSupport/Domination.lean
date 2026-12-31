@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.Chains.ToCochainComplex
 import ArtinConjecture.AllFields.Chains.Homotopy
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open CategoryTheory Limits
 

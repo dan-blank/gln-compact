@@ -2,8 +2,6 @@ import Functoriality.SmallRank.RealGroups.JacquetIntegrals.ArchimedeanHeight
 import Functoriality.SmallRank.LFunctions.RankinSelbergGL2.MaassMeanValue
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical Matrix.Norms.Operator ComplexConjugate ENNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.ArchimedeanHeightBounds
 open AutomorphicRepresentationsGL RankinSelbergTheory

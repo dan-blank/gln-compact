@@ -6,7 +6,6 @@ open scoped Topology ENNReal ComplexConjugate Classical
 open MeasureTheory Filter Matrix
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula
 variable {F : Type} [Field F] [NumberField F] {v : Pl F} {n : ℕ}

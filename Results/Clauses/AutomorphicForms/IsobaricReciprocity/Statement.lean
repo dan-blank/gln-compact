@@ -1,6 +1,5 @@
 import Results.Clauses.GaloisRepresentations.IsobaricSums.Defs
 
-set_option autoImplicit false
 
 open NumberField
 

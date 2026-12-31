@@ -51,7 +51,6 @@ theorem under_iff {φ : Fibre I S} (h : φ.State Y) (k : φ.State Z) :
 abbrev raise (Y : ∀ i, (S i).Flag (X i)) : ∀ i, (S i).Flag (X i) := fun i => (Y i + ((S i).whole (X i) (-1)))
 
 variable {ex : ∀ i, (S i).Exact} [∀ i, Finite (X i)] [∀ i, Finite (X' i)] [TameFlagLaws]
-set_option linter.unusedSectionVars false
 
 local notation "φ" => Fibre.self I S ex
 

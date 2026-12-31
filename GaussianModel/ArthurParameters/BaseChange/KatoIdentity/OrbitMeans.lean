@@ -2,7 +2,6 @@ import GaussianModel.ArthurParameters.BaseChange.HilbertUnitaryRepresentations
 import Mathlib.RepresentationTheory.Basic
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArthurParameters.Change.KatoIdentity
 open MulAction

@@ -15,7 +15,6 @@ open IwahoriModel (Rank)
 open NormFunctor (LvJ)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 theorem zMoreX_of_unit (hQ : T.AuxiliaryLevelDataExists) (hP : UnitPointStatements.PointOverMoreOperators) (hu : UnitPointStatements.HeckeValuesMutuallyInverse) : EsymmValueStatements.ZMoreX := by
@@ -31,7 +30,6 @@ end Classicality
 
 end
 end
-section
 
 noncomputable section
 namespace Classicality
@@ -40,7 +38,6 @@ theorem zMoreX_holds (hQ : T.AuxiliaryLevelDataExists) (hP : UnitPointStatements
 end Classicality
 
 end
-end
 section
 
 open Filter NumberField
@@ -48,7 +45,6 @@ open CharactersWithLocalConditions (Fld G Gal Qb)
 open AutomorphyLiftingStatement (Ql Ol)
 open AdelicSymplecticBasics (Pl)
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace FrobeniusValueNearOne
@@ -103,7 +99,6 @@ open IwahoriModel (Rank)
 
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 open SatakeSubmultiset UnitNormEstimates CharacterValueNorm₂ FrobeniusElementChoice FrobeniusValueNearOne

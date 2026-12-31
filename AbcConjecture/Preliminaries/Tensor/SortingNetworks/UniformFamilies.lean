@@ -5,8 +5,6 @@ public import AbcConjecture.Preliminaries.Tensor.SortingNetworks.WeightedNetwork
 
 namespace SortingNetworks
 open Finset SpectralPoints
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open Classical
 noncomputable section
 

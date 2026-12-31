@@ -93,10 +93,8 @@ theorem ExponentsOverExtension.upX0 (S : AutomorphicRepresentationsGL.Supercuspi
 end CyclicBaseChange
 end
 end
-section
 namespace CyclicBaseChange
 theorem exponentDictionary_of_supercuspidal (I : AutomorphicTensorProduct.In) (S : AutomorphicRepresentationsGL.SupercuspidalCorrespondenceExists) : ExponentDictionary := ExponentsOverExtension.exponentDictionary_of_inputs I S
 theorem upX (S : AutomorphicRepresentationsGL.SupercuspidalCorrespondenceExists) (T : LocalLanglandsCorrespondence.ReciprocityTransport) (hs : TotallyRealFunctoriality.SmallExponentRigidity) (hr : LocalLanglandsCorrespondence.RecS) (hx : TotallyRealFunctoriality.X2) : UpX := ExponentsOverExtension.upX0 S T hs hr hx
 theorem principalSeriesReduction_holds (C : AutomorphicTensorProduct.Core) (H : TotallyRealFunctoriality.TemperednessDescent.Hy) (h90 : CMBaseChange.PrincipalSeriesOverTower) : PrincipalSeriesReduction := ExponentsOverExtension.principalSeriesReduction_of_tower C H h90
 end CyclicBaseChange
-end

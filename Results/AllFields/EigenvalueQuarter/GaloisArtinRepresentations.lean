@@ -6,7 +6,6 @@ import Results.Clauses.EtaleCohomology.Automorphy.WeilConjectures
 import Functoriality.Statements.Assembly.AutomorphicRepresentations.CuspidalTheorems
 import Functoriality.SmallRank.GaloisRepresentations.WeilDeligne.CharacterDecomposition
 
-set_option autoImplicit false
 
 open NumberField Filter Matrix
 open scoped Classical

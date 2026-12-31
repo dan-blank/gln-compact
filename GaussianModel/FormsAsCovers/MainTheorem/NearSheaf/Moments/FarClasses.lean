@@ -16,7 +16,6 @@ open RamanujanBound.Change (detPos)
 variable {P Q : Type} [Divisors P] [Divisors Q] {n N : ℕ} [HasField n] [IsPrincipalIdealRing (𝓞 (Fld n))] [NeZero n] [NeZero N] [IsGauss (Fld n)] {pr : P → Pair n}
   {bad : Finset (Place (Fld n))} {φ : RamanujanBound.Cusp.GA (frank n) (Fld n) → ℂ} {ψ ρ : ℝ → ℝ} {η L : ℝ} {V W υ υ' : P → ℝ}
 
-set_option linter.unusedSectionVars false
 
 structure IsBandOffFiniteFibres (pr : P → Pair n) (V W : P → ℝ) : Prop extends IsInner pr V W where
   concave : IsConvex (-W)

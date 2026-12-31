@@ -1,6 +1,5 @@
 import Results.Clauses.LFunctions.SerreFactors.Statement
 
-set_option autoImplicit false
 
 open NumberField IsDedekindDomain Polynomial Matrix Filter Complex FontaineMazurTheory.Automorphy.CMFields
 

@@ -1,7 +1,5 @@
 import ArtinConjecture.GaloisFields.Adeles.LocalPeriodLift.PlaceEmbedding
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open NumberField IsDedekindDomain
 open scoped Classical
 noncomputable section

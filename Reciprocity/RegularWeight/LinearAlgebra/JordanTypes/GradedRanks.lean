@@ -107,7 +107,6 @@ end LefschetzRanks
 end DeRhamReciprocity.N
 end
 end
-section
 
 noncomputable section
 namespace DeRhamReciprocity.N
@@ -176,8 +175,6 @@ theorem LefschetzRanks.typeCharacterSymmetricRank_holds : LefschetzRanks.TypeCha
 
 end DeRhamReciprocity.N
 end
-end
-section
 
 noncomputable section
 namespace DeRhamReciprocity.N
@@ -249,7 +246,6 @@ end RankSymmetry
 theorem LefschetzRanks.rSym_holds : LefschetzRanks.SymmetricCharacterDeterminedByRanks := RankSymmetry.rSym_aux
 
 end DeRhamReciprocity.N
-end
 end
 section
 
@@ -326,7 +322,6 @@ theorem LefschetzRanks.gradingRaisingIsNilpotent_holds : LefschetzRanks.GradingR
 end DeRhamReciprocity.N
 end
 end
-section
 
 noncomputable section
 namespace DeRhamReciprocity.N
@@ -341,7 +336,6 @@ theorem gradedRank_of_lefschetz (h1 : LefschetzRanks.LefschetzRankFormula) (h2 :
 end PureGradingSl2Type
 end DeRhamReciprocity.N
 
-end
 end
 section
 

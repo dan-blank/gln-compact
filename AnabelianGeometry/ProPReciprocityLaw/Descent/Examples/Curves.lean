@@ -2,7 +2,6 @@ import AnabelianGeometry.TeichmullerForms.Rigidity.Hyperelliptic
 import AnabelianGeometry.ReciprocityLaw.Complements.GenusConstants
 import AnabelianGeometry.ReciprocityLaw.Schemes.Main
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Descent.Examples

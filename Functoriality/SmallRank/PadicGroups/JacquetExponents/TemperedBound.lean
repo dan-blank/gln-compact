@@ -9,7 +9,6 @@ import Functoriality.SmallRank.RealGroups.LanglandsClassification.Main
 section
 open NumberField IsDedekindDomain Matrix Polynomial
 open scoped Classical
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace RamanujanSelberg.TemperedCasselmanBound₂

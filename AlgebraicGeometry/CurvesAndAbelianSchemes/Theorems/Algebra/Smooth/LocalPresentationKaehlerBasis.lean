@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_Algebra_FinitePresentation_exists_surjective_aeval_det_pderiv_not_mem_of_basis_residueField
 
-set_option autoImplicit false
 
 open TensorProduct KaehlerDifferential MvPolynomial
 
@@ -203,10 +201,8 @@ theorem solution
   JacobiSelect.main u w b₀ hb₀
 end S_Algebra_FinitePresentation_exists_surjective_aeval_det_pderiv_not_mem_of_basis_residueField
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open TensorProduct KaehlerDifferential MvPolynomial
 
@@ -224,10 +220,8 @@ theorem Algebra.FinitePresentation.exists_surjective_aeval_det_pderiv_not_mem_of
       MvPolynomial.aeval (Sum.elim w x)
         (Matrix.det (Matrix.of fun a b : Fin m => MvPolynomial.pderiv (Sum.inr b) (h a))) ∉ u := by p2m_exact_reverting @_root_.FermatProofs.S_Algebra_FinitePresentation_exists_surjective_aeval_det_pderiv_not_mem_of_basis_residueField.solution
 end
-section
 namespace FermatProofs.S_MvPolynomial_exists_isStandardSmooth_algHom_isUnit_det_pderiv_basis_kaehlerDifferential
 
-set_option autoImplicit false
 
 open KaehlerDifferential MvPolynomial
 
@@ -448,10 +442,8 @@ theorem solution
   SubmersiveQuotient.main h
 end S_MvPolynomial_exists_isStandardSmooth_algHom_isUnit_det_pderiv_basis_kaehlerDifferential
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open KaehlerDifferential MvPolynomial
 
@@ -469,10 +461,8 @@ theorem MvPolynomial.exists_isStandardSmooth_algHom_isUnit_det_pderiv_basis_kaeh
           ∃ χ : C →ₐ[R] B, χ.comp φ = ψ) ∧
       ∃ b : Module.Basis ι C Ω[C⁄R], ∀ i, b i = D R C (φ (MvPolynomial.X (Sum.inl i))) := by p2m_exact_reverting @_root_.FermatProofs.S_MvPolynomial_exists_isStandardSmooth_algHom_isUnit_det_pderiv_basis_kaehlerDifferential.solution
 end
-section
 namespace FermatProofs.S_Algebra_exists_isStandardSmooth_surjective_localizationAway_basis_kaehlerDifferential_of_basis_residueField
 
-set_option autoImplicit false
 
 open TensorProduct KaehlerDifferential MvPolynomial
 
@@ -549,10 +539,8 @@ theorem solution
   MinimalAmbient.main u w b₀ hb₀
 end S_Algebra_exists_isStandardSmooth_surjective_localizationAway_basis_kaehlerDifferential_of_basis_residueField
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open TensorProduct KaehlerDifferential
 
@@ -571,10 +559,8 @@ theorem Algebra.exists_isStandardSmooth_surjective_localizationAway_basis_kaehle
         (∀ i, algebraMap C (Localization.Away g) (W i) = algebraMap S (Localization.Away g) (w i)) ∧
         (∀ i, b i = D R C (W i)) := by p2m_exact_reverting @_root_.FermatProofs.S_Algebra_exists_isStandardSmooth_surjective_localizationAway_basis_kaehlerDifferential_of_basis_residueField.solution
 end
-section
 namespace FermatProofs.S_Algebra_ker_algebraMap_eq_bot_of_formallySmooth_of_finrank_le
 
-set_option autoImplicit false
 
 open TensorProduct
 
@@ -687,10 +673,8 @@ theorem solution
     (by rw [IsLocalRing.jacobson_eq_maximalIdeal ⊥ bot_ne_top]; exact IsLocalRing.le_maximalIdeal hKtop)
 end S_Algebra_ker_algebraMap_eq_bot_of_formallySmooth_of_finrank_le
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open TensorProduct
 
@@ -705,10 +689,8 @@ theorem Algebra.ker_algebraMap_eq_bot_of_formallySmooth_of_finrank_le
       Module.finrank (IsLocalRing.ResidueField S) (IsLocalRing.ResidueField S ⊗[S] Ω[S⁄k])) :
     RingHom.ker (algebraMap P S) = ⊥ := by p2m_exact_reverting @_root_.FermatProofs.S_Algebra_ker_algebraMap_eq_bot_of_formallySmooth_of_finrank_le.solution
 end
-section
 namespace FermatProofs.S_Algebra_exists_notMem_map_ker_eq_bot_of_surjective_of_isSmoothAt_of_finrank_le
 
-set_option autoImplicit false
 
 open TensorProduct KaehlerDifferential
 
@@ -800,10 +782,8 @@ theorem solution
   linear_combination u * hm g hg
 end S_Algebra_exists_notMem_map_ker_eq_bot_of_surjective_of_isSmoothAt_of_finrank_le
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open TensorProduct KaehlerDifferential
 
@@ -818,10 +798,8 @@ theorem Algebra.exists_notMem_map_ker_eq_bot_of_surjective_of_isSmoothAt_of_finr
       Module.finrank v'.ResidueField (v'.ResidueField ⊗[B'] Ω[B'⁄k])) :
     ∃ t : B, t ∉ v ∧ (RingHom.ker ψ.toRingHom).map (algebraMap B (Localization.Away t)) = ⊥ := by p2m_exact_reverting @_root_.FermatProofs.S_Algebra_exists_notMem_map_ker_eq_bot_of_surjective_of_isSmoothAt_of_finrank_le.solution
 end
-section
 namespace FermatProofs.S_Module_FinitePresentation_exists_notMem_basis_localizedModule_of_basis_residueField_tensor
 
-set_option autoImplicit false
 
 open TensorProduct
 
@@ -894,10 +872,8 @@ theorem solution
     Finsupp.linearCombination_single, one_smul]
 end S_Module_FinitePresentation_exists_notMem_basis_localizedModule_of_basis_residueField_tensor
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open TensorProduct
 
@@ -912,10 +888,8 @@ theorem Module.FinitePresentation.exists_notMem_basis_localizedModule_of_basis_r
       (b' : Module.Basis ι (Localization.Away t) (LocalizedModule (Submonoid.powers t) M)),
       ∀ i, b' i = LocalizedModule.mkLinearMap (Submonoid.powers t) M (m i) := by p2m_exact_reverting @_root_.FermatProofs.S_Module_FinitePresentation_exists_notMem_basis_localizedModule_of_basis_residueField_tensor.solution
 end
-section
 namespace FermatProofs.S_Algebra_exists_smooth_surjective_localizationAway_basis_kaehlerDifferential_comap_eq_span
 
-set_option autoImplicit false
 
 open TensorProduct KaehlerDifferential
 
@@ -1917,10 +1891,8 @@ theorem solution
         exact hu.map (algebraMap S (S ⧸ J.map (algebraMap A S)))) |>.comp Sum.inr Sum.inr_injective)
 end S_Algebra_exists_smooth_surjective_localizationAway_basis_kaehlerDifferential_comap_eq_span
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open TensorProduct KaehlerDifferential
 

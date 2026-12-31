@@ -7,8 +7,6 @@ import Functoriality.SmallRank.RealGroups.GodementSections.JacquetIntegral
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ENNReal NNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.I.ArchimedeanLocalIntegrals
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr SymplecticTransfer ArchimedeanWhittakerTheory ArchimedeanWhittakerTheory.GodementSections ArchimedeanWhittakerTheory.Jac ArchimedeanWhittakerTheory.SchwartzFiniteDifferences₂
@@ -121,8 +119,6 @@ end
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ENNReal NNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.I.ArchimedeanLocalIntegrals
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr SymplecticTransfer ArchimedeanWhittakerTheory ArchimedeanWhittakerTheory.GodementSections ArchimedeanWhittakerTheory.Jac ArchimedeanWhittakerTheory.SchwartzFiniteDifferences₂
@@ -200,8 +196,6 @@ end
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ENNReal NNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.I.ArchimedeanLocalIntegrals
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr SymplecticTransfer ArchimedeanWhittakerTheory ArchimedeanWhittakerTheory.GodementSections ArchimedeanWhittakerTheory.Jac ArchimedeanWhittakerTheory.SchwartzFiniteDifferences₂
@@ -303,8 +297,6 @@ end
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ENNReal NNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.I.ArchimedeanLocalIntegrals
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr SymplecticTransfer ArchimedeanWhittakerTheory ArchimedeanWhittakerTheory.GodementSections ArchimedeanWhittakerTheory.Jac ArchimedeanWhittakerTheory.SchwartzFiniteDifferences₂
@@ -404,8 +396,6 @@ end
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ENNReal NNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.I.ArchimedeanLocalIntegrals
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr SymplecticTransfer ArchimedeanWhittakerTheory ArchimedeanWhittakerTheory.GodementSections ArchimedeanWhittakerTheory.Jac ArchimedeanWhittakerTheory.SchwartzFiniteDifferences₂
@@ -518,8 +508,6 @@ end
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ENNReal NNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.I.ArchimedeanLocalIntegrals
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr SymplecticTransfer ArchimedeanWhittakerTheory ArchimedeanWhittakerTheory.GodementSections ArchimedeanWhittakerTheory.Jac ArchimedeanWhittakerTheory.SchwartzFiniteDifferences₂
@@ -623,8 +611,6 @@ theorem allB (hI : IwasawaMeasureFormula) (hP : PGF) (hSB : SB) (h1 : GJ1) (h2 :
 end CyclicBaseChange.I.ArchimedeanLocalIntegrals
 end
 end
-section
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.I
 open CyclicBaseChange.I.ArchimedeanLocalIntegrals
@@ -635,12 +621,9 @@ theorem loc (hP : PGF) (hSB : SB) (h1 : GJ1) (h2 : GJ2) (hR : Rec) (hI : Archime
     allB hI hP hSB h1 h2 hR n (small_exponents_of_succ hS) (small_exponents_of_succ hS')⟩
 end CyclicBaseChange.I
 end
-end
 section
 open Matrix MeasureTheory MeasureTheory.Measure Filter Topology Set
 open scoped Classical ENNReal NNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.I.GaussianPairInduction
 open AutomorphicRepresentationsGL SymplecticTransfer LocalHarmonicAnalysis.Lr ArchimedeanWhittakerTheory.Jac ArchimedeanWhittakerTheory.GodementSections ArchimedeanWhittakerTheory.GodementSections.G4 ArchimedeanWhittakerTheory.GodementSections.G1
@@ -755,8 +738,6 @@ end
 section
 open Matrix MeasureTheory MeasureTheory.Measure Filter Topology Set
 open scoped Classical ENNReal NNReal ComplexConjugate
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.I.GaussianPairInduction
 open AutomorphicRepresentationsGL SymplecticTransfer LocalHarmonicAnalysis.Lr ArchimedeanWhittakerTheory.Jac ArchimedeanWhittakerTheory.GodementSections ArchimedeanWhittakerTheory.GodementSections.G4 ArchimedeanWhittakerTheory.GodementSections.G1 MvPolynomial

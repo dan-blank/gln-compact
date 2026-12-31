@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.AutomorphicForms.SystemExistence.Level
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField Matrix MeasureTheory Filter Topology IsDedekindDomain
 open scoped Classical
 noncomputable section

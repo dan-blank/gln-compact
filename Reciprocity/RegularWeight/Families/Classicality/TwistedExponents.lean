@@ -1,7 +1,6 @@
 import Reciprocity.RegularWeight.Families.Classicality.ClassicalQuotient
 import Reciprocity.RegularWeight.Families.Distributions.WeightedDivisibility
 import Reciprocity.RegularWeight.Families.DistributionModules.IwahoriCoordinates
-section
 
 noncomputable section
 namespace PhiModuleTheory.O.UniformizerExponentSign
@@ -118,8 +117,6 @@ end
 
 end PhiModuleTheory.O.UniformizerExponentSign
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.D.TorusConjugateCoset
@@ -204,8 +201,6 @@ theorem cosetReduction_succ_pointAction_torus (hϖ : L.ϖp ∈ nonZeroDivisors L
 end
 end PhiModuleTheory.D.TorusConjugateCoset
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.D.IwahoriMonoidCharacter
@@ -343,8 +338,6 @@ theorem diagonalCharacter_mul_self_ne_zero {d : Fin L.m → L.Op} (e : S) (hne :
 
 end PhiModuleTheory.D.IwahoriMonoidCharacter
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O.DiagonalExponent
@@ -422,8 +415,6 @@ theorem kDiag_anti (hh : Hyp L s) (hU : LowUp L s S) {γ : L.IntegralMatrix₂} 
 
 end PhiModuleTheory.O.DiagonalExponent
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O.TwistedExponentWeight
@@ -503,8 +494,6 @@ theorem twistedWeight_of_mem_iwahori (hh : Hyp L s) {γ : L.IntegralMatrix₂} (
 
 end PhiModuleTheory.O.TwistedExponentWeight
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.D
@@ -574,8 +563,6 @@ theorem kapAlg : KapAlg := by
 
 end PhiModuleTheory.D
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O.PositiveRootIwahoriAnalytic
@@ -665,8 +652,6 @@ theorem exists_weightDivisible_series_kapPow {B : Type} [CommRing B] [Algebra O 
 
 end PhiModuleTheory.O.PositiveRootIwahoriAnalytic
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.D.MonomialProductSpan
@@ -724,5 +709,4 @@ theorem assemble (R : L.IntegralMatrix₂ → Matrix β β B) (γ : L.IntegralMa
   exact Submodule.sum_mem _ fun b₁ _ => Submodule.smul_mem _ _ (span_mem μ r _ K b₁)
 
 end PhiModuleTheory.D.MonomialProductSpan
-end
 end

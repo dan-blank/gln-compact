@@ -3,8 +3,6 @@ import Reciprocity.RegularWeight.ModuliSpaces.PELModuli.HomomorphismBaseChange
 import Functoriality.SmallRank.ModuliSpaces.UnitaryShimuraModels.AdmissibleGeometricPoints
 section
 open CategoryTheory Limits AlgebraicGeometry
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryVanishing
 open IwahoriModel (Rank LocalGL₃ VLf)
@@ -106,8 +104,6 @@ end
 end
 section
 open CategoryTheory Limits AlgebraicGeometry IsLocalRing
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryVanishing
 open IwahoriModel (Rank LocalGL₃ VLf)

@@ -2,8 +2,6 @@ import Functoriality.Statements.AutomorphicForms.Level.Defs
 import Functoriality.SmallRank.AutomorphicForms.CuspFormVectors.CompactAveraging
 open NumberField Matrix Set
 open scoped InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeilDeligneDictionary
 namespace OpenSubgroupFixedVectors

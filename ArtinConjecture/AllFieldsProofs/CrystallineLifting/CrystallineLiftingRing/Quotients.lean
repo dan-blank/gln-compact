@@ -1,10 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.CrystallineLifting.CrystallineLiftingRing.Coefficients
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 set_option warn.classDefReducibility false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace ArtinAllFieldsProofs.CrystallineLiftingRing
 open ArtinAllFields.EF ArtinAllFields.EF.EveryFieldAutomorphy ArtinSoluble ArtinSoluble.L ArtinAllFields.Gal ArtinAllFieldsProofs.CrystallinePath

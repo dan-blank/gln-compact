@@ -3,7 +3,6 @@ import GaussianModel.FiniteCovers.Algebraicity.NeutralBundle.Basic
 open scoped FiniteCoverTheory.Flags
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace FiniteCoverTheory.DivisibilityMarkings.Inside
 open GaussianFoundations (Lin World Sheaves Places PrimeDivisors)

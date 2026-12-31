@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Bound.Weight.Box
 import AnabelianGeometry.ProPReciprocityLaw.Bound.Weight.Discriminant
 import AnabelianGeometry.ProPReciprocityLaw.Bound.Weight.Liouville
 
-set_option autoImplicit false
 
 open Filter MvPolynomial NumberField
 

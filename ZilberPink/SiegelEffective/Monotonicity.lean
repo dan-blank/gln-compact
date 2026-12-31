@@ -1,6 +1,5 @@
 import ZilberPink.SiegelEffective.EffectiveHeightBound.PowerBounds
 
-set_option autoImplicit false
 noncomputable section
 namespace SiegelEffective
 open SiegelZilberPink MvPolynomial

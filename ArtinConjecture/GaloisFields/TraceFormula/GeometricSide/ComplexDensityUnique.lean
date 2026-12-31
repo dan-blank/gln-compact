@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.TraceFormula.GeometricSide.RegionInBall
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open Filter Topology Complex MeasureTheory
 open scoped ENNReal NNReal BoundedContinuousFunction
 noncomputable section

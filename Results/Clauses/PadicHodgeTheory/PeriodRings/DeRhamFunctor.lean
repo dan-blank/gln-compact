@@ -2,7 +2,6 @@ import Results.Clauses.PadicHodgeTheory.PeriodRings.Steps
 import Results.Clauses.PadicHodgeTheory.PeriodRings.DeRhamLinearAlgebra
 import Reciprocity.AllWeights.PadicHodgeTheory.PeriodRingComparison.InvariantBasis
 
-set_option autoImplicit false
 
 noncomputable section
 

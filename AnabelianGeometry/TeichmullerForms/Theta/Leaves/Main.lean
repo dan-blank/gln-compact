@@ -4,7 +4,6 @@ import AnabelianGeometry.TeichmullerForms.Theta.HankelRank.Main
 import AnabelianGeometry.TeichmullerForms.Theta.Volume.Main
 import AnabelianGeometry.TeichmullerForms.Theta.Holomorphic.Main
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Forms.Theta
 open Filter Holomorphic Leaves MeasureTheory Nil

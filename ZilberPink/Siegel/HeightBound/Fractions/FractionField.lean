@@ -1,7 +1,6 @@
 import ZilberPink.Siegel.HeightBound.EquationStatements
 import ZilberPink.Siegel.AuxiliaryFunction.Steps.Part05
 
-set_option autoImplicit false
 noncomputable section
 namespace SiegelZilberPink.SiegelHeightBound.HeightFractionEquations
 open SiegelZilberPink.ScaleAuxiliaryFunction MvPolynomial Filter Topology

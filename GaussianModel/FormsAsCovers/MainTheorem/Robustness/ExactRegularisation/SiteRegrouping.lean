@@ -3,7 +3,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.Model.Free.EvenSites
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 namespace FormsAsCovers.Summit.Robustness.Exact
 open CategoryTheory Limits GaussianFoundations GaussianFoundations.Laurent QuaternionForms Grand Grand.Variety RamanujanBound MulOpposite
 open Transport.Frame (rowsOf irreg)

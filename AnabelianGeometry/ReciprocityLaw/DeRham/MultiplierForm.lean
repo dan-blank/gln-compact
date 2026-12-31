@@ -1,7 +1,6 @@
 import AnabelianGeometry.ReciprocityLaw.DeRham.GlobalStatements
 import AnabelianGeometry.ReciprocityLaw.DeRham.Restriction
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.DeRham.Multiplier

@@ -4,7 +4,6 @@ import Functoriality.Statements.Statements.LanglandsQuotients.ParameterUniquenes
 import Functoriality.Statements.AutomorphicForms.ModelComparison.Archimedean
 open NumberField Matrix Complex
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArchimedeanWeilGroup.ArchWeilRepUniqueness
 open RamanujanSelberg (cj)

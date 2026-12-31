@@ -5,8 +5,6 @@ import Functoriality.SmallRank.RealGroups.JacquetIntegrals.FourierInjectivity
 section
 open MeasureTheory Filter Topology Set
 open scoped ENNReal NNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.ArchimedeanLocalIntegrands.QuotientMeasureComparison
 section A
@@ -92,8 +90,6 @@ end
 section
 open MeasureTheory Filter Topology Set
 open scoped ENNReal NNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.ArchimedeanLocalIntegrands.QuotientMeasureComparison
 variable {H : Type} [Group H] [TopologicalSpace H] [IsTopologicalGroup H] [LocallyCompactSpace H] [T2Space H]
@@ -165,8 +161,6 @@ end
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped Classical ENNReal NNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.ArchimedeanLocalIntegrands.QuotientMeasureComparison
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr SymplecticTransfer ArchimedeanWhittakerTheory.GodementSections ArchimedeanWhittakerTheory.Jac
@@ -222,8 +216,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ENNReal NNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.ArchimedeanLocalIntegrands.QuotientMeasureComparison
 section A

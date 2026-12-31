@@ -5,13 +5,11 @@ import ArtinConjecture.AllFields.EveryField.Analysis.Measure.WeakLimits
 import ArtinConjecture.AllFields.EveryField.Analysis.Continuation.IdentityPrinciple
 import ArtinConjecture.AllFields.EveryField.Analysis.Dirac.DistributionRules
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Polynomial
 namespace ThetaMeasures.MeasureCoefficientBound.PoleMeasureCoefficients
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.An ArtinSoluble ArtinSoluble.L ArtinSoluble.L.Loc Filter Topology
 open ArtinSoluble.C.Rec (Pole)
-set_option linter.unusedSectionVars false
 variable {p N : ℕ} [Fact p.Prime] [Fact (7 ≤ p)] {𝔈 : Curve p} {K : PField p} [FiniteDimensional ℚ_[p] K] [NeZero N] {F : Model 𝔈 K}
   {G Λ C A : Type} [CommGroup G] [TopologicalSpace G] [IsFiniteZpModule p G] {E : Edge p G} {S : Vec.Site K E}
   [CommRing Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [IsAdicComplete (IsLocalRing.maximalIdeal Λ) Λ] [PComplete p Λ] [Algebra (Z2 p) Λ]

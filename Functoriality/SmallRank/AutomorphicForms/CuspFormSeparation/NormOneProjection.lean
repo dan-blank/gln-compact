@@ -3,7 +3,6 @@ import Functoriality.SmallRank.AutomorphicForms.ConstantTerms.SplitCentre02
 import Functoriality.SmallRank.Adeles.AdelicGroups.ProductMeasures
 import Functoriality.SmallRank.Adeles.AdelicGroups.StrongApproximation
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SymplecticTransfer.E2
 open AdelicSymplecticBasics HeckeIntegralRelation

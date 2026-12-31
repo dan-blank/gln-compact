@@ -4,7 +4,6 @@ section
 
 open ChangeOfWeight Filter
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace TowerLawClauses

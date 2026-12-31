@@ -5,7 +5,6 @@ import Functoriality.SmallRank.GaloisRepresentations.PotentialAutomorphy.CyclicT
 import Functoriality.SmallRank.AutomorphicForms.CuspidalBasics.IdeleClassCompactness
 import Functoriality.SmallRank.NumberFields.PlacesInExtensions.CyclicExtensionCharacter
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Matrix

@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_IsClosedImmersion_exists_ideal_forall_exists_comp_eq_specMap_iff_forall_map_eq_zero
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
@@ -52,10 +50,8 @@ theorem solution
     exact hχ x
 end S_AlgebraicGeometry_IsClosedImmersion_exists_ideal_forall_exists_comp_eq_specMap_iff_forall_map_eq_zero
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
@@ -66,10 +62,8 @@ theorem AlgebraicGeometry.IsClosedImmersion.exists_ideal_forall_exists_comp_eq_s
     ∃ J : Ideal S, ∀ (R : Type u) [CommRing R] (φ : S →+* R),
       (∃ y : Spec (CommRingCat.of R) ⟶ Z, y ≫ ι = Spec.map (CommRingCat.ofHom φ)) ↔ ∀ x ∈ J, φ x = 0 := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_IsClosedImmersion_exists_ideal_forall_exists_comp_eq_specMap_iff_forall_map_eq_zero.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_exists_ideal_forall_exists_comp_eq_specMap_comp_iff_le_ker_of_isClosedImmersion
 
-set_option autoImplicit false
 
 universe u
 
@@ -94,10 +88,8 @@ theorem solution
     exact ⟨t ≫ pullback.fst ι y, by rw [Category.assoc, pullback.condition, ← Category.assoc, ht]⟩
 end S_AlgebraicGeometry_exists_ideal_forall_exists_comp_eq_specMap_comp_iff_le_ker_of_isClosedImmersion
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

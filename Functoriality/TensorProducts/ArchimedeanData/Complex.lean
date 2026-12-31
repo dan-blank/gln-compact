@@ -5,7 +5,6 @@ import Functoriality.SmallRank.RealGroups.ArchimedeanWhittaker.Defs
 import Functoriality.SmallRank.RealGroups.GodementSections.ApproximateIdentity
 open Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ENNReal
-set_option linter.unusedVariables false
 noncomputable section
 namespace FontaineMazurTheory.Z
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr ArchimedeanWhittakerTheory.GodementSections

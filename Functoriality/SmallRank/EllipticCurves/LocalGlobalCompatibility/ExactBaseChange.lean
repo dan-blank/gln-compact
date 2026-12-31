@@ -5,7 +5,6 @@ import Functoriality.SmallRank.AutomorphicForms.LocalComponents.Basic
 import Functoriality.SmallRank.NumberFields.PlacesInExtensions.Basic
 open NumberField IsDedekindDomain Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace TotallyRealModularity.FrobeniusRootsBaseChange
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory

@@ -5,8 +5,6 @@ open scoped Classical
 noncomputable section
 namespace ArtinGaloisProofs.InertOutsideComparison
 open DworkFamily.St ArtinGalois.PW ArtinGalois.EllipticWhittakerLocal ArtinGalois.AutomorphicAnalyticInputs ArtinGalois.SliceCentralCharacter
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 variable {k : Fld} [NumberField k] [IsCMField k]
 
 theorem jFin_val {N : ℕ} (w : RamanujanSelberg.Pl k) (x : GL (Fin N) (w.adicCompletion k)) :

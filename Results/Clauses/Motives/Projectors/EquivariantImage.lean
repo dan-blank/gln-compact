@@ -3,7 +3,6 @@ import Results.Clauses.Motives.Projectors.NewtonIdentities
 import Functoriality.SmallRank.EtaleCohomology.WeilCohomology.ModuleBaseChange
 import Functoriality.SmallRank.EtaleCohomology.ShimuraTower.SmoothProjectiveBaseChange
 
-set_option autoImplicit false
 
 noncomputable section
 

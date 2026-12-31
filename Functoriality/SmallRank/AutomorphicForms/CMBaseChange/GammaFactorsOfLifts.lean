@@ -4,7 +4,6 @@ import Functoriality.SmallRank.AutomorphicForms.LocalBaseChange.GammaDivisor
 import Functoriality.SmallRank.LFunctions.RankinSelberg.DensityTheorem
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace CMBaseChange

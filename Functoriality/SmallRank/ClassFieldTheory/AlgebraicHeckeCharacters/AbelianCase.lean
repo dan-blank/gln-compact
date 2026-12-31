@@ -2,7 +2,6 @@ import Functoriality.SmallRank.ClassFieldTheory.AlgebraicHeckeCharacters.FromIde
 import Functoriality.SmallRank.EllipticCurves.TateModule.Main
 open WeierstrassCurve CharactersWithLocalConditions AutomorphyLiftingStatement NumberField IsDedekindDomain
 open scoped Classical
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace ModularityOverCMFields.AlgebraicHeckeCharacter

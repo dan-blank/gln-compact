@@ -14,7 +14,6 @@ section
 
 open ChangeOfWeight Filter CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing PolarisedDeformation IsLocalRing
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace TensorAugmentationScalars
@@ -217,7 +216,6 @@ end UnitarySideAssembly
 end Classicality
 end
 end
-section
 
 noncomputable section
 namespace Classicality
@@ -230,5 +228,4 @@ theorem uSide_holds (hI : T.InteriorPrimeAndFibrePoints) (hDi : T.DichotomyUnifo
 
 end Classicality
 
-end
 end

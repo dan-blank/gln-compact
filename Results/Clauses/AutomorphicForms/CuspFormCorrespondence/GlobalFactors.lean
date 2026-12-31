@@ -1,7 +1,6 @@
 import Results.Clauses.AutomorphicForms.CuspFormCorrespondence.CuspidalBijection
 import Results.Clauses.LFunctions.SerreFactors.Conductor
 
-set_option autoImplicit false
 
 open NumberField Filter Complex Asymptotics
 open scoped Classical ComplexConjugate

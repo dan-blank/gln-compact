@@ -9,7 +9,6 @@ import Functoriality.SmallRank.LFunctions.ArtinConjecture.TrivialityCriterion
 section
 open NumberField IsDedekindDomain Complex Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
 noncomputable section
 namespace CompletedLFunctionTheory.AbsoluteValueCharacter
 open CharactersWithLocalConditions (Fld Zb Gal Qb IsFrob Ine)
@@ -75,7 +74,6 @@ end
 section
 open NumberField IsDedekindDomain Complex Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
 noncomputable section
 namespace CompletedLFunctionTheory.AbsoluteValueCharacter
 open CharactersWithLocalConditions (Fld Zb Gal Qb IsFrob Ine)

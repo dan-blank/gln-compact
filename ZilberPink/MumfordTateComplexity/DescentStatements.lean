@@ -1,7 +1,6 @@
 import ZilberPink.MumfordTateComplexity.EstimateStatements
 import ZilberPink.Siegel.SizeStatements
 
-set_option autoImplicit false
 noncomputable section
 namespace SiegelZilberPink.MumfordTateComplexityBound
 open Matrix Complex

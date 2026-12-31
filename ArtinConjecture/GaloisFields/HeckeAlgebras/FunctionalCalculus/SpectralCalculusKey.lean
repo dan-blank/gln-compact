@@ -2,8 +2,6 @@ import ArtinConjecture.GaloisFields.HeckeAlgebras.FunctionalCalculus.SphericalIn
 import ArtinConjecture.GaloisFields.Statements.ConditionalForms.Part28
 import ArtinConjecture.GaloisFields.HeckeAlgebras.SpectralMeasure.TotalMassBound
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open NumberField Filter Complex MeasureTheory
 open scoped Classical ENNReal NNReal
 noncomputable section

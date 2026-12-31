@@ -4,7 +4,6 @@ import ArtinConjecture.GaloisFields.Statements.Hypotheses.DeligneLocalConstants
 import ArtinConjecture.GaloisFields.Statements.BaseChange.RanksAndTraces
 import ArtinConjecture.GaloisFields.LFunctions.FunctionalFamilies.GammaQuotient
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 set_option synthInstance.maxHeartbeats 200000
 set_option maxHeartbeats 800000

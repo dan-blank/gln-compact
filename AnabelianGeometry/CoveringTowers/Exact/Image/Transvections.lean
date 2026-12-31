@@ -1,6 +1,5 @@
 import AnabelianGeometry.CoveringTowers.Exact.Image.Main
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower.Exact.Image
 

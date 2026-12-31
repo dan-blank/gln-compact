@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_ext_of_forall_geometricPoint_comp_eq_of_flat
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Topology
 
@@ -95,10 +93,8 @@ theorem solution
   exact (cancel_epi (Spec.map (Scheme.descResidueField (Scheme.stalkClosedPointTo q)))).mp hqq
 end S_AlgebraicGeometry_ext_of_forall_geometricPoint_comp_eq_of_flat
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 

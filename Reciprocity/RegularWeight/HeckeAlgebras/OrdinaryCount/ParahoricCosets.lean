@@ -10,7 +10,6 @@ import Reciprocity.RegularWeight.EtaleCohomology.UnitaryVanishing.ComplexFibre
 import Reciprocity.RegularWeight.EtaleCohomology.UnitaryVanishing.OrdinaryCount
 import Reciprocity.RegularWeight.EtaleCohomology.UnitaryVanishing.RestrictionTheorem
 section
-set_option linter.unusedSectionVars false
 open NumberField
 open scoped Matrix
 noncomputable section
@@ -78,7 +77,6 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField
 open scoped Matrix
 noncomputable section
@@ -367,7 +365,6 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField
 open scoped Matrix
 noncomputable section
@@ -594,7 +591,6 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField
 open scoped Matrix
 noncomputable section
@@ -774,7 +770,6 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField
 open scoped Matrix
 noncomputable section
@@ -941,9 +936,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
-set_option linter.unusedSimpArgs false
 open NumberField IsDedekindDomain IsLocalRing
 open scoped Matrix
 noncomputable section
@@ -1073,8 +1065,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 open NumberField
 open scoped Matrix
 noncomputable section
@@ -1198,8 +1188,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 open NumberField
 open scoped Matrix
 noncomputable section
@@ -1271,8 +1259,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 open NumberField
 open scoped Matrix
 noncomputable section
@@ -1400,7 +1386,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField
 open scoped Matrix Classical
 noncomputable section
@@ -1555,7 +1540,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField
 open scoped Matrix Classical
 noncomputable section
@@ -1692,7 +1676,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField
 open scoped Matrix Classical
 noncomputable section
@@ -1799,7 +1782,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField
 open scoped Matrix Classical
 noncomputable section
@@ -1929,8 +1911,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open NumberField
 open scoped Matrix Classical
 noncomputable section
@@ -2120,7 +2100,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open scoped Classical
 noncomputable section
 namespace UnitaryVanishing
@@ -2287,7 +2266,6 @@ theorem wordF (hJ : JumpNormalFormRotation) : WordsAndTubes := by
 end UnitaryVanishing
 end
 end
-section
 namespace UnitaryVanishing.HDone
 open IwahoriModel (Rank)
 variable [Rank]
@@ -2301,4 +2279,3 @@ theorem restAll : RestAll := restAll_of wordF (reducedCountsExist_of_cosU cosU) 
   (countsOnZ_of_hk_wordF_rhoF hecke_coset_statements_hold wordF (reducedCountsExist_of_cosU cosU)) (ordG hecke_coset_statements_hold wordF (reducedCountsExist_of_cosU cosU)) algG
 theorem rotationChainOfWords_holds : RotationChainOfWords := rotationChainOfWords_of hecke_coset_statements_hold wordF
 end UnitaryVanishing.HDone
-end

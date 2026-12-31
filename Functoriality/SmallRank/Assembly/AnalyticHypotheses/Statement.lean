@@ -1,6 +1,5 @@
 import Functoriality.SmallRank.Statements.TensorProductLifting.Hypotheses
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalHarmonicAnalysis
 open SymplecticTransfer AdelicSymplecticBasics

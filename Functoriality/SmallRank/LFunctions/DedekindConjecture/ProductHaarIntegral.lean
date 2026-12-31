@@ -12,7 +12,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA RP CP FiniteAdeles₄ rationalToAdelicGL₄ finitePlaceEmbeddingGL jR Cusp scA aI PsiE UnitaryMaximalCompact)
 open SimpleTraceFormula (cp SimpleSupercuspidalType IsLocallyConstantCompactSupport₂ SmI Gam AdelicUnipotentRadicals Triv CuspFn AutomorphicKernel cv adj)
 open RankinSelbergTheory (G ArchimedeanGL₃ GF AdelicRowVector ArchimedeanRowVector IsSmoothBoundedCuspidal RightDerivativesBounded₂ Fix IsRationalFundamentalDomain PartialWhittakerCoefficient χb cb pW Adm AdmΦ IsSec EqualRankIntegral₂ IsLocalFactorData LfK pureTensor₃ lr ad adI)
-set_option linter.unusedVariables false
 noncomputable section
 namespace DedekindConjecture.van
 variable {K : Type} [Field K] [NumberField K] {n : ℕ}

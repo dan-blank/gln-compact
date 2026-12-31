@@ -4,8 +4,6 @@ import Functoriality.SmallRank.AutomorphicForms.EisensteinContinuation.Canonical
 import Functoriality.SmallRank.AutomorphicForms.EisensteinContinuation.MetaplecticBasic
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace EisensteinContinuation.K
 open SymplecticTransfer AdelicSymplecticBasics AdelicThetaCover E4 EisensteinContinuation.C EisensteinContinuation.D

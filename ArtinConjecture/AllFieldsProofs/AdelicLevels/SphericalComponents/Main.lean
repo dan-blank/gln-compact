@@ -3,7 +3,6 @@ import ArtinConjecture.AllFieldsProofs.AdelicLevels.SphericalComponents.Congruen
 import ArtinConjecture.GaloisFields.HeckeAlgebras.SpectralCount.FiniteSubsum
 import ArtinConjecture.GaloisFields.HeckeAlgebras.SpectralCount.EigenvalueProjection
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.SphericalFixedVector
 open NumberField

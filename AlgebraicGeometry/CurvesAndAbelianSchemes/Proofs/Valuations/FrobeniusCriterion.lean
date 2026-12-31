@@ -6,7 +6,6 @@ import Mathlib.Algebra.Algebra.Rat
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 namespace FermatProofs.S_ValuationSubring_isFrobeniusAt_of_forall_smul_sub_pow_mem
 
-set_option autoImplicit false
 
 open scoped NumberField Pointwise
 

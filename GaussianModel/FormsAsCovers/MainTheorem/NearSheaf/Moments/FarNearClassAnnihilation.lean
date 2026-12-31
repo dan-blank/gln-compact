@@ -21,7 +21,6 @@ variable {P : Type} [Divisors P] {n N : ℕ} (d : ℕ) [HasField n] [IsPrincipal
   {V : P → ℝ} {p : P} {f : Lattices n N → ℝ} {Y : GaussianFoundations.Flow} {Fr : DegOne (Fld n) → Y} (G : Summit.Cover.Graphs (n := base n) Fr fun p => (pr p).det) {θ : Y → ℝ}
   (R : NestedBandPair (n := base n) (fun p => (pr p).det) bad)
 
-set_option linter.unusedSectionVars false
 
 theorem IsBefore.graph_eq (h : IsBefore pr s (L - ℓ) V) (two : 2 ≤ ℓ) (m : 𝔭 ∈ s) (v : 0 < V p) (q : 0 < leg pr 𝔭 p) (near : |t - -L| ≤ 1 / 4)
     (ne : graph (pr p).det t ≠ 0) : graph (pr p).det t = leg pr 𝔭 p := by

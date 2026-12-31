@@ -1,10 +1,8 @@
 import Mathlib.AlgebraicGeometry.Modules.Sheaf
 import Mathlib.CategoryTheory.Sites.LocallyBijective
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_Hom_isIso_of_isIso_app_of_iSup_eq_top
 
-set_option autoImplicit false
 
 universe u v
 
@@ -51,10 +49,8 @@ theorem solution {X : Scheme.{u}} {M N : X.Modules} (φ : M ⟶ N) {ι : Type v}
   exact this
 end S_AlgebraicGeometry_Scheme_Modules_Hom_isIso_of_isIso_app_of_iSup_eq_top
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u v
 

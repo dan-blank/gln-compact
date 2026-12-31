@@ -5,7 +5,6 @@ import Functoriality.SmallRank.TraceFormula.SpectralComparison.Statement
 import Functoriality.SmallRank.ClassFieldTheory.CyclicExtensions.PrimeDegreePlaces
 open NumberField Filter
 open scoped Classical SimpleTraceFormula.SpectralComparison
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace BaseChangeAndInduction
 open AutomorphicRepresentationsGL hiding WBC

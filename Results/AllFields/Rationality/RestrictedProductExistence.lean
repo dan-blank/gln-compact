@@ -3,7 +3,6 @@ import Reciprocity.LocalLanglands.Conjugates.FixedLine
 import Functoriality.SmallRank.Assembly.AutomorphicComparison.IrreducibleSubquotients
 import Functoriality.SmallRank.AutomorphicForms.FlathNumberField.AdeleRing
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter

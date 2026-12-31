@@ -2,7 +2,6 @@ import Results.Clauses.AutomorphicForms.Functoriality.LocalParameterCharacters
 import Results.Clauses.AutomorphicForms.Functoriality.CompactForm
 import Reciprocity.LocalLanglands.Consequences.ShapiroParameter
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Matrix Complex

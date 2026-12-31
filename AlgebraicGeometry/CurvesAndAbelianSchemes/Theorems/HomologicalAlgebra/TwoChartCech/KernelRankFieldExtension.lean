@@ -7,10 +7,8 @@ import Mathlib.RingTheory.Flat.Basic
 import Mathlib.RingTheory.TensorProduct.Free
 import Mathlib.LinearAlgebra.TensorProduct.Tower
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_TwoChartCech_finrank_ker_baseChange_eq_of_field_extension
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -112,7 +110,6 @@ theorem solution
 end
 end S_TwoChartCech_finrank_ker_baseChange_eq_of_field_extension
 end FermatProofs
-end
 section
 
 universe u

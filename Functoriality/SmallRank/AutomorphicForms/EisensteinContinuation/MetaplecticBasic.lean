@@ -8,8 +8,6 @@ import Functoriality.SmallRank.AutomorphicForms.ConstantTerms.BlockAlgebra
 import Functoriality.SmallRank.Adeles.AdelicGroups.CompactQuotient
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace EisensteinContinuation.C
 open SymplecticTransfer AdelicSymplecticBasics AdelicThetaCover
@@ -131,8 +129,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace EisensteinContinuation.C
 open SymplecticTransfer AdelicSymplecticBasics AdelicThetaCover
@@ -161,8 +157,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace EisensteinContinuation.C
 open SymplecticTransfer AdelicSymplecticBasics AdelicThetaCover
@@ -282,8 +276,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace EisensteinContinuation.C
 open SymplecticTransfer AdelicSymplecticBasics AdelicThetaCover
@@ -300,8 +292,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace EisensteinContinuation.C
 open SymplecticTransfer AdelicSymplecticBasics AdelicThetaCover
@@ -319,8 +309,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace EisensteinContinuation.C
 open SymplecticTransfer AdelicSymplecticBasics AdelicThetaCover
@@ -453,8 +441,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace EisensteinContinuation.C
 open SymplecticTransfer AdelicSymplecticBasics AdelicThetaCover
@@ -606,8 +592,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace EisensteinContinuation.C
 open SymplecticTransfer AdelicSymplecticBasics AdelicThetaCover

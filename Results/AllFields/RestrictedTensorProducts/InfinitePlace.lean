@@ -1,7 +1,6 @@
 import Results.AllFields.RestrictedTensorProducts.SmoothFiniteModules
 import Functoriality.Statements.RealGroups.Casselman.Pairing
 
-set_option autoImplicit false
 
 open Module
 noncomputable section

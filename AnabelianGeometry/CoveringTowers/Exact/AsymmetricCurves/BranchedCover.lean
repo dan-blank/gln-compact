@@ -1,7 +1,6 @@
 import AnabelianGeometry.CoveringTowers.Exact.AsymmetricCurves.FieldOfModuli
 import AnabelianGeometry.CoveringTowers.Exact.AsymmetricCurves.TrigonalStatements
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower.Exact.Curve
 

@@ -144,7 +144,6 @@ theorem card_quot {p : O x} (hp : Valued.v (p : x.K) = WithZero.exp (-1)) (j : �
   rw [← key]
   rfl
 
-section emb
 abbrev ι (x : LocalCorrespondence.LF) (n : ℕ) : GL (Fin n) (O x) →* x.G n := GeneralLinearGroup.map (inc x)
 
 theorem scalarMatrix_val_smul_one (z : x.Kˣ) : (RamanujanSelberg.blockScalarDiagonal n z : x.G n).val = (z : x.K) • 1 := by
@@ -200,6 +199,5 @@ theorem levelCongruence_inclusion_iff (ϖ : x.Kˣ) (h : RamanujanSelberg.Unif x.
   rw [← e]
   exact ⟨fun h' => inj h', fun h' => congrArg (fun N => N.map (inc x)) h'⟩
 
-end emb
 
 end ArtinGaloisProofs.InducingDimensionUpperBound

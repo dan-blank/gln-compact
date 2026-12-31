@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.PatchedComplexes.BruhatCochains.Defs
 import ArtinConjecture.AllFields.Complexes.OrdinaryChains.Hecke.AdelicOperators
 import ArtinConjecture.AllFields.Complexes.OrdinaryChains.Basic
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped Topology Classical
 namespace ArtinAllFields.Cx.BruhatCochains
 open Matrix Filter Lc

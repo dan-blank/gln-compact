@@ -1,7 +1,5 @@
 import ArtinConjecture.GaloisFields.Families.FamilyCount.CongruenceEigenvector
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open NumberField
 open scoped Classical
 noncomputable section

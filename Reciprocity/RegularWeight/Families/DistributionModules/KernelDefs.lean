@@ -1,6 +1,5 @@
 import Reciprocity.RegularWeight.Statements.WeightChange.AbstractStep
 import Reciprocity.RegularWeight.RigidGeometry.TateSeries.IdentityTheorem
-section
 
 noncomputable section
 namespace PhiModuleTheory.D
@@ -161,8 +160,6 @@ def AnnihilatorProperties : Prop := ∀ (A : Type) [CommRing A] (Δ : Type) [Mon
 
 end PhiModuleTheory.D
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O
@@ -223,8 +220,6 @@ def ClAsm : Prop := ∀ (A Δ : Type) [CommRing A] [Monoid Δ] (Tp : Type) [One 
 
 end PhiModuleTheory.O
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O
@@ -253,5 +248,4 @@ def DistributionModuleReindexing : Prop := ∀ (A : Type) [CommRing A] (Δ : Typ
     ∀ x j, ε' (f.1 x) (e j) = ε x j
 
 end PhiModuleTheory.O
-end
 end

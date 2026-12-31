@@ -1,7 +1,6 @@
 import AnabelianGeometry.ReciprocityLaw.Layers.FundamentalGroupComparison
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedProfiniteNodal.SurfaceGroups.ProfiniteMaps
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Layers.DirectProduct

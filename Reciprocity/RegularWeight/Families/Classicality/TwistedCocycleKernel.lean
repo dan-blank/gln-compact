@@ -77,7 +77,6 @@ theorem ker_tw (hh : Hyp L s) (hU : LowUp L s Finset.univ) (hi : ∀ e, PhiModul
 end PhiModuleTheory.TwistedCocycleKernel
 end
 end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O
@@ -128,5 +127,4 @@ theorem badEx : BadEx := by
   exact ⟨M, K, ε, hK, hM, hRep⟩
 
 end PhiModuleTheory.O
-end
 end

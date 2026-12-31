@@ -2,7 +2,6 @@ import Functoriality.SmallRank.AutomorphicForms.UnitaryU22.HeckeSystem
 import Reciprocity.RegularWeight.HomologicalAlgebra.WeightedShifting.Statement
 section
 open CategoryTheory groupCohomology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace ConnectingMapOnCocycles
@@ -40,7 +39,6 @@ end
 end
 section
 open CategoryTheory groupCohomology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace ConnectingMapSemilinear

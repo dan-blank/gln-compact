@@ -1,7 +1,6 @@
 import AnabelianGeometry.CoveringTowers.Forms.Unimodular.Weil
 import AnabelianGeometry.CoveringTowers.Iwasawa.Cotangent
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower.Forms.Unimodular
 

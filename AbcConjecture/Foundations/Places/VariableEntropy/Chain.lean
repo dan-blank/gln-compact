@@ -13,7 +13,6 @@ namespace AbcFoundations
 set_option warn.classDefReducibility false
 universe u
 
-set_option linter.unusedSectionVars false
 variable {N : Type} [Alphabet N] [DecidableEq N]
 
 namespace LeveledPartitionParty
@@ -65,7 +64,6 @@ theorem entropyDist_sq (h : x.IsOn I) (h' : x'.IsOn I) :
   exact this
 theorem entropyInner_sq_le (h : x.IsOn I) (h' : x'.IsOn I) :
     entropyInner I x x' ^ 2 ≤ entropyInner I x x * entropyInner I x' x' := (profile h).integral_mul_sq_le (profile h')
-set_option linter.unusedVariables false in
 theorem entropyInner_lift (h : x.IsOn I) (h' : x'.IsOn I) {ϱ : ℝ} (hϱ : 0 ≤ ϱ) :
     entropyInner I (x.lift ϱ I) x' = ϱ * entropyInner I (F (fine I)) x' + entropyInner I x x' := by
   have top := ((profile (isOn_F (I := I) le_rfl)).intervalIntegrable_mul (profile h')).const_mul ϱ
@@ -74,7 +72,6 @@ theorem entropyInner_lift (h : x.IsOn I) (h' : x'.IsOn I) {ϱ : ℝ} (hϱ : 0 �
   rw [entropyInner, entropyInner, entropyInner, ← intervalIntegral.integral_const_mul, ← intervalIntegral.integral_add top pair]
   refine LeveledPartitionPartyLevels.integral_congr fun r hr => ?_
   rw [level_lift h ϱ hr, level_of_drop read_F_fine hr, one_mul, add_mul]
-set_option linter.unusedVariables false in
 theorem entropyInner_FT_top (h : x.IsOn I) : entropyInner I (FT ⊤ I) x = -entropyInner I (F (fine I)) x := by
   rw [entropyInner, entropyInner, ← intervalIntegral.integral_neg]
   refine LeveledPartitionPartyLevels.integral_congr fun r hr => ?_

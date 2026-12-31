@@ -10,10 +10,8 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GroupSchemeQuo
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GroupSchemeQuotients.JacobianQuotientGroupLaw
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.RelativeGroupLaw.JacobianQuotientRelativeDimension
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GroupSchemeQuotients.JacobianAbelianSchemeByFiniteFlatSubgroup
-section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_action_shear_and_equivalence_of_isClosedImmersion
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 
@@ -251,11 +249,8 @@ theorem _root_.GoodReductionJacobian.RelativeGroupLaw.action_shear_and_equivalen
 
 end S_GoodReductionJacobian_RelativeGroupLaw_action_shear_and_equivalence_of_isClosedImmersion
 end FermatProofs
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_exists_etale_opensInclusion_comp_of_formallyUnramified_stalkMap_of_smoothOfRelativeDimension
 
-set_option autoImplicit false
 
 universe u
 
@@ -393,11 +388,8 @@ theorem _root_.AlgebraicGeometry.exists_etale_opensInclusion_comp_of_formallyUnr
   infer_instance
 end S_AlgebraicGeometry_exists_etale_opensInclusion_comp_of_formallyUnramified_stalkMap_of_smoothOfRelativeDimension
 end FermatProofs
-end
-section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_opens_etale_preimage_snd_action_of_etale_nhds
 
-set_option autoImplicit false
 
 universe u
 
@@ -860,11 +852,8 @@ end
 p2m_reactivate "FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_opens_etale_preimage_snd_action_of_etale_nhds.GoodReductionJacobian FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_opens_etale_preimage_snd_action_of_etale_nhds.GoodReductionJacobian.RelativeGroupLaw FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_opens_etale_preimage_snd_action_of_etale_nhds.GoodReductionJacobian.RelativeGroupLaw.SpreadEtale"
 end S_GoodReductionJacobian_RelativeGroupLaw_exists_opens_etale_preimage_snd_action_of_etale_nhds
 end FermatProofs
-end
-section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_affine_etale_slice_of_isAlgClosed
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 
@@ -956,11 +945,8 @@ theorem _root_.GoodReductionJacobian.RelativeGroupLaw.exists_affine_etale_slice_
     infer_instance
 end S_GoodReductionJacobian_RelativeGroupLaw_exists_affine_etale_slice_of_isAlgClosed
 end FermatProofs
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_isLocallyNoetherian_of_flat_of_surjective_of_quasiCompact
 
-set_option autoImplicit false
 
 universe u
 
@@ -1050,11 +1036,8 @@ theorem _root_.AlgebraicGeometry.isLocallyNoetherian_of_flat_of_surjective_of_qu
   exact NoethDesc.isNoetherianRing_of_faithfullyFlat R (Π i : s, S i)
 end S_AlgebraicGeometry_isLocallyNoetherian_of_flat_of_surjective_of_quasiCompact
 end FermatProofs
-end
-section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_opens_saturated_fppf_quotient_of_sliceQuotient
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 
@@ -1387,7 +1370,6 @@ theorem kernel_pair [IsClosedImmersion i] [UniversallyOpen (amap L i j)]
 
 end KernelPair
 
-section Generic
 
 theorem quasiCompact_of_comp_surjective {X U Y : Scheme.{u}} (c : X ⟶ U) [Surjective c] (p : U ⟶ Y)
     [QuasiCompact (c ≫ p)] : QuasiCompact p := by
@@ -1411,7 +1393,6 @@ theorem surjective_morphismRestrict {X Y : Scheme.{u}} (f : X ⟶ Y) [Surjective
   show ((f ∣_ U) ≫ U.ι).base x' = _
   rw [morphismRestrict_ι]; exact hx
 
-end Generic
 
 section Quotient
 
@@ -1873,11 +1854,8 @@ theorem _root_.GoodReductionJacobian.RelativeGroupLaw.exists_opens_saturated_fpp
 end
 end S_GoodReductionJacobian_RelativeGroupLaw_exists_opens_saturated_fppf_quotient_of_sliceQuotient
 end FermatProofs
-end
-section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_opens_saturated_fppf_quotient_of_isClosedImmersion_of_isAlgClosed
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 
@@ -1917,11 +1895,8 @@ theorem _root_.GoodReductionJacobian.RelativeGroupLaw.exists_opens_saturated_fpp
     k f L g i LN h hi S j hEt V hV π w hRπ hcoeq
 end S_GoodReductionJacobian_RelativeGroupLaw_exists_opens_saturated_fppf_quotient_of_isClosedImmersion_of_isAlgClosed
 end FermatProofs
-end
-section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_fppf_quotient_isPullback_action_of_isClosedImmersion
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 
@@ -1969,11 +1944,8 @@ theorem _root_.GoodReductionJacobian.RelativeGroupLaw.exists_fppf_quotient_isPul
   exact ⟨Q, fQ, q, w, hq, hsep, hqc', hflat, hlfp, hsurj, hR, ⟨hcoeq⟩⟩
 end S_GoodReductionJacobian_RelativeGroupLaw_exists_fppf_quotient_isPullback_action_of_isClosedImmersion
 end FermatProofs
-end
-section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_quotient_smoothOfRelativeDimension_sub_of_isClosedImmersion_of_isAlgClosed
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 
@@ -2025,4 +1997,3 @@ theorem _root_.GoodReductionJacobian.RelativeGroupLaw.exists_quotient_smoothOfRe
 
 end S_GoodReductionJacobian_RelativeGroupLaw_exists_quotient_smoothOfRelativeDimension_sub_of_isClosedImmersion_of_isAlgClosed
 end FermatProofs
-end

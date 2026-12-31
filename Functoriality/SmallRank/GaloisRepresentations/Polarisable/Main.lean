@@ -21,8 +21,6 @@ open AdelicSymplecticBasics (Fv)
 open UnitaryLift (cP)
 open AutomorphicRepresentationsGL (Cusp CycExt Hecke incl)
 open AutomorphicTensorProduct (sat satI und fd)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.PolarisableRepresentation
 open AutomorphicRepresentationsGL hiding WBC
@@ -117,7 +115,6 @@ open UnitaryLift (cP)
 open AutomorphicRepresentationsGL (Cusp CycExt Hecke)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula
 namespace PolarisableRepresentation
@@ -228,8 +225,6 @@ end
 section
 open NumberField IsDedekindDomain Filter Polynomial
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace UnitaryTraceFormula
@@ -340,8 +335,6 @@ end
 section
 open NumberField IsDedekindDomain Filter Polynomial
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace UnitaryTraceFormula
@@ -523,9 +516,6 @@ open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
 open UnitaryTraceFormula UnitaryTraceFormula.MatrixAlgebraLatticeDatum OrbitalEulerProduct UnitaryTraceFormula.UnitaryOrbitalIntegral UnitaryBaseChange.CocompactLatticeForms UnitaryTraceFormula.SplitPlaceFrame UnitaryTraceFormula.SmallMatrixCongruences
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryTraceFormula.RationalDefiniteModel
 theorem coeff_mem {k : CharactersWithLocalConditions.Fld} [NumberField k] [IsCMField k] (w : Pl k) {N : ℕ} {s : Multiset ℂ} (hs : s.card = N) (K : Subfield ℂ)
@@ -590,19 +580,14 @@ theorem rationalityDefiniteReduction_holds : RationalityDefiniteReduction := by
 end UnitaryTraceFormula
 end
 end
-section
 namespace UnitaryTraceFormula
 theorem all_of (s : TwistedTraceFormula.TwistedTraceIdentityCMField) : GalWeak ∧ ConjSelfDualGaloisRep.GalWeak ∧ GaloisRepSelfDualTotallyReal ∧ GaloisRepPolarisableTotallyReal ∧ GaloisRepPolarisableCM :=
   have h := spec_of s
   ⟨SpectralExpansionConsequences.galWeak h, SpectralExpansionConsequences.galWeakB h, SpectralExpansionConsequences.galWeakTR h, galPolTR_of (SpectralExpansionConsequences.galW h), galPolCM_of (SpectralExpansionConsequences.galW h)⟩
 end UnitaryTraceFormula
-end
-section
 namespace UnitaryTraceFormula
 theorem SpectralExpansionConsequences.ratD (s : TwistedSpectralExpansion) : DefiniteFormHeckeRationality := rationalityDefiniteReduction_holds (SpectralExpansionConsequences.in1 s) locc'
 end UnitaryTraceFormula
-end
-section
 namespace UnitaryTraceFormula
 theorem spec : TwistedSpectralExpansion := spec_of TwistedTraceFormula.spec
 theorem galWeak : GalWeak := (all_of TwistedTraceFormula.spec).1
@@ -619,4 +604,3 @@ theorem galDall : GaloisDefiniteAllForms := SpectralExpansionConsequences.galDal
 theorem ratD : DefiniteFormHeckeRationality := SpectralExpansionConsequences.ratD spec
 end Top
 end UnitaryTraceFormula
-end

@@ -6,8 +6,6 @@ import Functoriality.SmallRank.LFunctions.Asai.TensorProductMain
 section
 open NumberField Filter Polynomial
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace CompletedLFunctionTheory.TotallyComplexBase₂
 open AutomorphicRepresentationsGL hiding WBC
@@ -102,8 +100,6 @@ end
 section
 open NumberField Filter Topology Polynomial
 open scoped Classical ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace CompletedLFunctionTheory.TotallyComplexBase₂
 open AutomorphicRepresentationsGL hiding WBC
@@ -189,8 +185,6 @@ end
 section
 open NumberField Filter Topology Polynomial
 open scoped Classical ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace CompletedLFunctionTheory.TotallyComplexBase₂
 open AutomorphicRepresentationsGL hiding WBC

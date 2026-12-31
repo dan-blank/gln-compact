@@ -4,7 +4,6 @@ import Results.Clauses.AbelianVarieties.AbstractNumberField.Main
 import Results.Clauses.EtaleCohomology.Automorphy.WeilConjectures
 import Results.Clauses.AbelianVarieties.GroupSchemes.GroupLaws
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Topology AlgebraicGeometry CategoryTheory ReciprocityAllWeights.EtaleCohomologyOfVarieties

@@ -1,6 +1,5 @@
 import Results.Clauses.AutomorphicForms.Eigenforms.ComparisonStatement
 
-set_option autoImplicit false
 
 namespace SectionsAndComplements.Close.Two
 open MainClauses.ArithmeticGeometry.Eigen (IsVector HasPolynomials)

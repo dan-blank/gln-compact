@@ -1,7 +1,6 @@
 import Mathlib.Analysis.Meromorphic.Order
 import Mathlib.Analysis.Complex.CauchyIntegral
 
-set_option autoImplicit false
 
 open Complex Filter Topology
 open scoped Classical

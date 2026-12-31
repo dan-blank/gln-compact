@@ -3,7 +3,6 @@ import ArtinConjecture.AllFieldsProofs.EveryField.FullLevels.Charts
 import ArtinConjecture.AllFields.Selmer.Statements
 import ArtinConjecture.AllFieldsProofs.EveryField.FullLevelLiftingStep.Lift
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 namespace ArtinAllFieldsProofs.EventuallyFullOrder

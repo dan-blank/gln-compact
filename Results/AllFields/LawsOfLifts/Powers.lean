@@ -5,7 +5,6 @@ import Results.Clauses.AutomorphicForms.Functoriality.PowerEigenvalues
 import Results.Clauses.GaloisRepresentations.LGroup.CliffordTheory
 import Functoriality.SmallRank.AutomorphicForms.WeakLifts.SatakeParameters
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Matrix Complex

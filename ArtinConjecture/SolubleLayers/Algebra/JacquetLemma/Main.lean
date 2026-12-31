@@ -3,7 +3,6 @@ import ArtinConjecture.SolubleLayers.Algebra.JacquetLemma.ApartmentLine
 noncomputable section
 open Filter Topology Relation
 namespace ArtinSoluble.Jacquet
-set_option linter.unusedSectionVars false
 variable {N : ℕ} {K C M M' : Type} [NormedField K] [Field C] [AddCommGroup M] [Module C M] [AddCommGroup M'] [Module C M']
   (ρ : Representation C (GL (Fin N) K) M) (ϑ : Fin N → Kˣ →* C)
 

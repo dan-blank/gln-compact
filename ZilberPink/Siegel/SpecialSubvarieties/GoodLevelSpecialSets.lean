@@ -1,7 +1,6 @@
 import Mathlib
 import ZilberPink.Siegel.ModularFormStatements
 import ZilberPink.Siegel.AuxiliaryStatements
-set_option autoImplicit false
 
 noncomputable section
 open Matrix Complex MvPolynomial

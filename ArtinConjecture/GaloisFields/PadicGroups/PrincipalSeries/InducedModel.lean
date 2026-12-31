@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.PadicGroups.PrincipalSeries.GenericFullInduc
 import ArtinConjecture.GaloisFields.PadicGroups.JacquetEigenspace.FiniteDimensional
 set_option autoImplicit false
 set_option maxHeartbeats 800000
-set_option linter.unusedSectionVars false
 open NumberField IsDedekindDomain Matrix
 open scoped TensorProduct
 noncomputable section

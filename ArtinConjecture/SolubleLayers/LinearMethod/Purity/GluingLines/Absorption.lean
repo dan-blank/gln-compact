@@ -1,7 +1,6 @@
 import ArtinConjecture.SolubleLayers.LinearMethod.Purity.GluingLines.KleinQuadric
 namespace ArtinSoluble.L.Purity₂.GluingLines
 open Matrix Lin Filter
-set_option linter.unusedSectionVars false
 variable {k ι m n : Type} [Field k] [CharZero k] [Fintype ι] [DecidableEq ι] [Fintype m] [DecidableEq m]
   [Fintype n] [DecidableEq n] {ζ ζ' : Matrix m n k → (ι → k) → k}
 

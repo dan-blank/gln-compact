@@ -8,7 +8,6 @@ section
 open NumberField IsDedekindDomain Matrix Filter
 open scoped Pointwise Classical
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace AutomorphicRepresentationsGL
 open CharactersWithLocalConditions AutomorphyLiftingStatement AutomorphyLiftingStatement.World WeilDeligneTheory SymmetricPowerDeduction.Loc
 variable {m n l : ℕ} [Fact l.Prime]
@@ -122,7 +121,6 @@ section
 open NumberField IsDedekindDomain Matrix Filter
 open scoped Pointwise Classical
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace AutomorphicRepresentationsGL
 open CharactersWithLocalConditions AutomorphyLiftingStatement AutomorphyLiftingStatement.World WeilDeligneTheory SymmetricPowerDeduction.Loc
 variable {m n l : ℕ} [Fact l.Prime] {F F' E₀ : Fld} {σ : Fin m → G}
@@ -315,7 +313,6 @@ section
 open NumberField IsDedekindDomain Matrix Filter
 open scoped Pointwise Classical
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace AutomorphicRepresentationsGL
 open CharactersWithLocalConditions AutomorphyLiftingStatement AutomorphyLiftingStatement.World WeilDeligneTheory SymmetricPowerDeduction.Loc
 variable {m n l : ℕ} [Fact l.Prime] {F F' E₀ : Fld} {σ : Fin m → G}
@@ -429,7 +426,6 @@ section
 open NumberField IsDedekindDomain Matrix Filter
 open scoped Pointwise Classical
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace AutomorphicRepresentationsGL
 open CharactersWithLocalConditions AutomorphyLiftingStatement AutomorphyLiftingStatement.World WeilDeligneTheory SymmetricPowerDeduction.Loc
 variable {m n l : ℕ} [Fact l.Prime] {F F' E₀ : Fld} {σ : Fin m → G}
@@ -570,7 +566,6 @@ section
 open NumberField IsDedekindDomain Matrix Filter
 open scoped Pointwise Classical
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace AutomorphicRepresentationsGL
 open CharactersWithLocalConditions AutomorphyLiftingStatement AutomorphyLiftingStatement.World WeilDeligneTheory SymmetricPowerDeduction.Loc
 variable {m l : ℕ} [Fact l.Prime] {F F' E₀ : Fld} {σ : Fin m → G}
@@ -695,7 +690,6 @@ section
 open NumberField IsDedekindDomain Matrix Filter
 open scoped Pointwise Classical
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace AutomorphicRepresentationsGL
 open CharactersWithLocalConditions AutomorphyLiftingStatement AutomorphyLiftingStatement.World WeilDeligneTheory SymmetricPowerDeduction.Loc
 variable {m l : ℕ} [Fact l.Prime] {F F' E₀ : Fld} {σ : Fin m → G}
@@ -812,7 +806,6 @@ section
 open NumberField IsDedekindDomain Matrix Filter
 open scoped Pointwise Classical
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace AutomorphicRepresentationsGL
 open CharactersWithLocalConditions AutomorphyLiftingStatement AutomorphyLiftingStatement.World WeilDeligneTheory SymmetricPowerDeduction.Loc
 variable {m l : ℕ} [Fact l.Prime] {F F' E₀ : Fld} {σ : Fin m → G}

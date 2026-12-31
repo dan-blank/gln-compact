@@ -10,7 +10,6 @@ import Results.AllFields.ProperMotives.TwistsAndSubquotients
 import Results.AllFields.ProperMotives.AlgebraicCorrespondences
 import Results.AllFields.ProperMotives.GoodReduction
 
-set_option autoImplicit false
 
 namespace MainClauses.ArithmeticGeometry.Complete
 

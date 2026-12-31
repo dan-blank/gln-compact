@@ -116,7 +116,6 @@ section
 open scoped Matrix
 open PadicHodge PadicHodge.Z BreuilKisin
 
-set_option linter.unusedSectionVars false
 namespace SemistableCompatibility.PeriodRingCoefficientMap
 noncomputable section
 variable {p : ℕ} [Fact p.Prime]
@@ -241,7 +240,6 @@ section
 open scoped Matrix
 open PadicHodge PadicHodge.Z BreuilKisin BreuilKisin.LimitsOfData Polynomial SemistableCompatibility.PeriodRingCoefficientMap
 
-set_option linter.unusedSectionVars false
 namespace SemistableCompatibility.MatrixPowerMinors
 noncomputable section
 variable {p : ℕ} [Fact p.Prime]
@@ -322,7 +320,6 @@ section
 open scoped Matrix
 open PadicHodge PadicHodge.Z BreuilKisin BreuilKisin.LimitsOfData Polynomial SemistableCompatibility.PeriodPolynomialScalars SemistableCompatibility.PeriodRingCoefficientMap SemistableCompatibility.MatrixPowerMinors
 
-set_option linter.unusedSectionVars false
 namespace SemistableCompatibility.IntegralPolynomialBaseChange
 noncomputable section
 variable {p : ℕ} [Fact p.Prime]
@@ -414,7 +411,6 @@ section
 open scoped Matrix
 open PadicHodge PadicHodge.Z BreuilKisin BreuilKisin.LimitsOfData Polynomial
 
-set_option linter.unusedSectionVars false
 namespace SemistableCompatibility.PeriodMatrixIntegrality
 noncomputable section
 variable {p : ℕ} [Fact p.Prime] {T : Type} [CommRing T] [Algebra ℤ_[p] T]

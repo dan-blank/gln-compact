@@ -484,7 +484,6 @@ end DeRhamUntensorConclusion
 end DeRhamReciprocity.DeRhamPotentialAutomorphy
 end
 end
-section
 
 namespace DeRhamReciprocity.DeRhamPotentialAutomorphy
 
@@ -493,7 +492,6 @@ theorem potentialAutomorphyOf_holds : PotentialAutomorphyOf :=
 
 end DeRhamReciprocity.DeRhamPotentialAutomorphy
 
-end
 section
 
 open scoped Matrix Pointwise Classical

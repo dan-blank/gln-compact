@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.RankInduction.ObstructionVanishing.TwistedRing
 import ArtinConjecture.AllFields.GaloisPoints.GeneratorsRelations.FirstOrderGroup
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.SquareZeroCorrection
 open ArtinAllFields ArtinAllFields.Gal ArtinAllFields.Gal.Pres ArtinAllFieldsProofs.BasePointObstruction IsLocalRing TrivSqZeroExt

@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.CurveModel
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SmoothRelativeDimension.ClosedPointStalkDiscreteValuation
-section
 namespace FermatProofs.S_AlgebraicCurve_exists_place_range_stalk_eq
 
-set_option autoImplicit false
 set_option maxHeartbeats 1600000
 
 p2m_open "CategoryTheory AlgebraicGeometry AlgebraicCurve FermatProofs.S_AlgebraicCurve_exists_place_range_stalk_eq.AlgebraicCurve"
@@ -76,7 +74,6 @@ theorem solution
     exact IsPrincipalIdealRing.of_surjective e.toRingHom e.surjective
 end S_AlgebraicCurve_exists_place_range_stalk_eq
 end FermatProofs
-end
 section
 
 open CategoryTheory AlgebraicGeometry

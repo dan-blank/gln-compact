@@ -10,8 +10,6 @@ import Functoriality.Statements.RealGroups.LanglandsLemma.AnalyticCore
 section
 open Matrix
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule.LanglandsLemmaReduction
 open SymplecticTransfer (rt)
@@ -133,8 +131,6 @@ end
 section
 open Matrix Filter Topology
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule.LanglandsLemmaReduction
 open SymplecticTransfer (rt)
@@ -228,8 +224,6 @@ end
 section
 open Matrix MeasureTheory Finset Topology Filter
 open scoped ComplexConjugate Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule.LanglandsLemma
 open SymplecticTransfer AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification AutomorphicRepresentationsGL.Loc AutomorphicRepresentationsGL.ShintaniLocalBaseChange LocalHarmonicAnalysis.NumberFieldFlath LocalHarmonicAnalysis.Lr LocalHarmonicAnalysis.Lr.L InducedModule.ArchimedeanSimplicity

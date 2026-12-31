@@ -12,8 +12,6 @@ open CharactersWithLocalConditions NumberField
 open AutomorphyLiftingStatement hiding Pl
 open AdelicSymplecticBasics (Pl Fv)
 open ArithmeticGroupCohomology (Level GLa localToAdelicGL localComponentGL prodGL IsLev)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace NormFunctor.ParahoricLevelChange
@@ -77,8 +75,6 @@ open CharactersWithLocalConditions NumberField
 open AutomorphyLiftingStatement hiding Pl
 open AdelicSymplecticBasics (Pl Fv)
 open ArithmeticGroupCohomology (Level GLa localToAdelicGL localComponentGL prodGL IsLev)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace NormFunctor.SmallLevelSystem
@@ -132,8 +128,6 @@ open CharactersWithLocalConditions NumberField
 open AutomorphyLiftingStatement hiding Pl
 open AdelicSymplecticBasics (Pl Fv)
 open ArithmeticGroupCohomology (Level GLa localToAdelicGL localComponentGL prodGL IsLev)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace NormFunctor.KillingDescentRelIndex
@@ -241,8 +235,6 @@ open CharactersWithLocalConditions NumberField
 open AutomorphyLiftingStatement hiding Pl
 open AdelicSymplecticBasics (Pl Fv)
 open ArithmeticGroupCohomology (Level GLa localToAdelicGL localComponentGL prodGL IsLev)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace NormFunctor.SphericalCommutation
@@ -340,8 +332,6 @@ open CharactersWithLocalConditions (Fld)
 open scoped Classical
 open LocalLiftingRing (OE)
 open NumberField
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace NormFunctor.KoneLevelVanishing
@@ -415,8 +405,6 @@ open CharactersWithLocalConditions NumberField
 open AutomorphyLiftingStatement hiding Pl
 open AdelicSymplecticBasics (Pl Fv)
 open ArithmeticGroupCohomology (Level GLa GLq localToAdelicGL localComponentGL prodGL IsLev)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace NormFunctor.KillingTransferStep

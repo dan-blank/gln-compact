@@ -1,6 +1,5 @@
 import ZilberPink.Siegel.AuxiliaryFunction.RootBounds
 
-set_option autoImplicit false
 noncomputable section
 namespace SiegelZilberPink.ScaleAuxiliaryFunction
 open Polynomial

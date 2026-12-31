@@ -2,8 +2,6 @@ import ArtinConjecture.GaloisFields.Statements.TensorProductTheorem.PeterssonPos
 import ArtinConjecture.GaloisFields.AutomorphicForms.PeterssonPositivity.Positivity
 import ArtinConjecture.GaloisFields.AutomorphicForms.Slices.LevelOne
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open NumberField MeasureTheory IsDedekindDomain
 open NumberField.InfinitePlace.Completion
 open scoped Classical

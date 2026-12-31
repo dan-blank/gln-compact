@@ -1,6 +1,5 @@
 import Motives.AbelianVarieties.ClassicalResults.Heights.CanonicalThetaHeight.FrobeniusFixedBasis
 
-set_option autoImplicit false
 
 noncomputable section
 namespace AbelianMotives.ClassicalResults₂.CanonicalThetaHeight

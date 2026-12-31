@@ -8,7 +8,6 @@ import AbcConjecture.Foundations.JetTheory.FrameCones.Fiber
 
 open Filter Topology MeasureTheory
 open scoped NNReal BigOperators
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AbcFoundations.JetTheory
 open HCone Hadamard FrameCones

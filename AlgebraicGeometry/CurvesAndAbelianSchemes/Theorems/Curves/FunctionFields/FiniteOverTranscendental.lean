@@ -7,7 +7,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import Mathlib.FieldTheory.IntermediateField.Adjoin.Defs
 import Mathlib.RingTheory.Algebraic.Defs
 import Mathlib.LinearAlgebra.FiniteDimensional.Defs
-section
 namespace FermatProofs.S_AlgebraicCurve_finiteDimensional_adjoin_of_transcendental
 
 open Set Cardinal
@@ -95,10 +94,7 @@ theorem solution {K F : Type*} [Field K] [Field F] [Algebra K F] (x : F)
   AlgebraicCurve.TranscendentalAdjoinFinite.finiteDimensional_adjoin_of_transcendental' x ht
 end S_AlgebraicCurve_finiteDimensional_adjoin_of_transcendental
 end FermatProofs
-end
-section
 
 theorem AlgebraicCurve.finiteDimensional_adjoin_of_transcendental {K F : Type*} [Field K] [Field F] [Algebra K F] (x : F)
     [FiniteDimensional (IntermediateField.adjoin K ({x} : Set F)) F] {t : F} (ht : Transcendental K t) :
     FiniteDimensional (IntermediateField.adjoin K ({t} : Set F)) F := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicCurve_finiteDimensional_adjoin_of_transcendental.solution
-end

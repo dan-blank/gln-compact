@@ -1,8 +1,6 @@
 import Functoriality.SmallRank.RepresentationTheory.UnitaryRepresentations.HilbertStatement
 open Set Filter Topology MeasureTheory NormedSpace
 open scoped Pointwise InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.IntertwinerWhittakerLemmas
 open SymplecticTransfer

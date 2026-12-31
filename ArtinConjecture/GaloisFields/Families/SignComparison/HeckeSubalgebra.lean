@@ -5,7 +5,6 @@ import ArtinConjecture.GaloisFields.Families.CohomologyComparison.TranslationAve
 import ArtinConjecture.GaloisFields.Statements.FamilyHypotheses.HypothesisReductions
 import ArtinConjecture.GaloisFields.Statements.CohomologyComparison.GaloisOperators
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 800000
 open CategoryTheory Matrix NumberField IsDedekindDomain
 open scoped Classical

@@ -1,6 +1,5 @@
 import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Part26.CurvesPositiveCharacteristic.Divisors.AdeleMultiplication
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.PadicSection.Covers.Lift
 open AbsoluteGrothendieck.ClassGroupPTorsion.C ProPGrothendieck.MotivicMarkedExtensions.T1

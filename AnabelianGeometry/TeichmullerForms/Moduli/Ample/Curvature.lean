@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Moduli.Ample.Levi
 import AnabelianGeometry.TeichmullerForms.Hecke.Branches
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Moduli.Ample

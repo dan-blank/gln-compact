@@ -1,7 +1,6 @@
 import AnabelianGeometry.CoveringTowers.Exact.Chai.Identity
 import AnabelianGeometry.CoveringTowers.Iwasawa.Transvection
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower.Exact.ChaiPart1
 

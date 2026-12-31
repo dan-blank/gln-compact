@@ -3,7 +3,6 @@ import AnabelianGeometry.CoveringTowers.Exact.Twist.General
 import AnabelianGeometry.CoveringTowers.Exact.Twist.Mass
 import AnabelianGeometry.CoveringTowers.Exact.Twist.Sign
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower.Exact.Twist
 

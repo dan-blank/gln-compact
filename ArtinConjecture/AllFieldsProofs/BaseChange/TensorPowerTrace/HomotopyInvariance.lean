@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.BaseChange.LefschetzCongruence.Lefschetz.FreeComplexes
 
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 namespace ArtinAllFieldsProofs.DoldKanSimplicialTraces
 open CategoryTheory Opposite

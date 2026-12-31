@@ -1,7 +1,6 @@
 import Reciprocity.RegularWeight.HomologicalAlgebra.DegreeShifting.HeckeActionStatements
 import Functoriality.SmallRank.HomologicalAlgebra.ArithmeticGroupCohomology.MultilinearCocycle
 open CategoryTheory groupCohomology
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace ResidueScalarsMonomialCocycle

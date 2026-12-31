@@ -6,7 +6,6 @@ namespace PadicSections.G.LocalCurveModels
 open PadicSections.B PadicSections.G.SectionDatumSenTheory
 open ArtinSchreierPicard (Val IsPrincipalDivisorOf Ac OnK PicardTorsionBasis)
 
-section Y0bG
 theorem placeVal_add {K L : Type} [Field K] [Field L] [Algebra K L] {V : HPlace K L} {x y : L} {c d : K}
     (hx : Val V x c) (hy : Val V y d) : Val V (x + y) (c + d) := by
   show V.1.valuation _ < 1
@@ -32,5 +31,4 @@ theorem summable_mul_pow_of_bounded {B : Type} [NormedField B] [CompleteSpace B]
   intro n
   rw [norm_mul, norm_pow]
   exact mul_le_mul_of_nonneg_right (hg n) (pow_nonneg (norm_nonneg _) _)
-end Y0bG
 end PadicSections.G.LocalCurveModels

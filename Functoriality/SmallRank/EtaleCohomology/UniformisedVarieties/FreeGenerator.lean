@@ -7,7 +7,6 @@ open CategoryTheory Limits AlgebraicGeometry Opposite EtaleCohomologyTheory
 noncomputable section
 namespace UniformisedCohomology
 namespace SingleSectionBijection
-set_option linter.unusedSectionVars false
 variable {T : Type} [TopologicalSpace T] [CHaus T] {Λ : Type} [CommRing Λ]
 
 theorem bij_single (q : LocalHomeoOver T) {t : T} {e : q.E} (he : q.q ⁻¹' {t} = {e}) (y : Fib (Λ := Λ) q t)
@@ -61,7 +60,6 @@ open CategoryTheory Limits AlgebraicGeometry Opposite EtaleCohomologyTheory
 noncomputable section
 namespace UniformisedCohomology
 namespace CartesianRestriction
-set_option linter.unusedSectionVars false
 variable {Λ : Type} [CommRing Λ] {T : Type} [TopologicalSpace T] [CHaus T]
 
 omit [TopologicalSpace T] [CHaus T] in

@@ -1,6 +1,5 @@
 import AnabelianGeometry.PadicSection.HodgeTateForms.PadicClosure
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.PadicSection.Forms.AxLemma₅

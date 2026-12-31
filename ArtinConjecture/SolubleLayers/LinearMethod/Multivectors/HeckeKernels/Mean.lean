@@ -8,7 +8,6 @@ open Op hiding Level
 open Op.AdelicRules
 open Z.K (cob)
 open ArtinGalois.Z (FiniteAdeles₈ FiniteAdelicGeneralLinear₂ iK finitePlaceInclusion₂ cpt)
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [Fact p.Prime] {K : IntermediateField ℚ Qb} [NumberField K] {N : ℕ} {S : Set (RamanujanSelberg.Pl K)} {f : Subgroup (FiniteAdelicGeneralLinear₂ K N) → Chain K N}
   {B : Base p} {𝔰 : Fam.Source B} [Algebra B.F₀ K] {P : Type} [Fintype P] [DecidableEq P] {𝒦 : P → PField p} [∀ v, FiniteDimensional ℚ_[p] (𝒦 v)]
   {X : Frame 𝔰.Q K 𝒦} {𝒱 : Loc.Weight N} {U U' : Subgroup (FiniteAdelicGeneralLinear₂ K N)} {hU : IsNeat U} {hU' : IsNeat U'} {ϰ : U →* ℂ_[p]ˣ} {ϰ' : U' →* ℂ_[p]ˣ}

@@ -1,7 +1,6 @@
 import AnabelianGeometry.SectionConjecture.Statement.FundamentalGroups
 import Mathlib.GroupTheory.RegularWreathProduct
 
-set_option autoImplicit false
 
 noncomputable section
 namespace SectionsAndComplements.FunctionField₂.HopfProperty

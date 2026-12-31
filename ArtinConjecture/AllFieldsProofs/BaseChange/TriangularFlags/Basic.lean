@@ -2,7 +2,6 @@ import Mathlib
 import ArtinConjecture.AllFields.EisensteinDivisor.Ladder.FlagDefs
 
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 namespace ArtinAllFieldsProofs.MatrixOrderBasic
 open ArtinAllFields.Gal ArtinAllFields.EisensteinLadder

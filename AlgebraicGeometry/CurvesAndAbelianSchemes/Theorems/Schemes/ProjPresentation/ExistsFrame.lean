@@ -1,10 +1,8 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.FramedPolarisedAbelianScheme
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.SectionsTensorBasic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackLocalSection
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_ProjPresentation_exists_mem_isFrameOn
 
-set_option autoImplicit false
 
 universe u
 
@@ -26,10 +24,8 @@ theorem solution
     fun W _ hWV => 𝔓.frame i W hWV⟩
 end S_AlgebraicGeometry_Scheme_Modules_ProjPresentation_exists_mem_isFrameOn
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

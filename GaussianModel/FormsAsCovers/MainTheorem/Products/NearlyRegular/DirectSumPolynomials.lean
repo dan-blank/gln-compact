@@ -3,7 +3,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.Products.NearlyRegular.ChangeOfOr
 import GaussianModel.FormsAsCovers.MainTheorem.Products.FirstSlices.RegularityPropagation
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 

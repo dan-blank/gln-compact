@@ -5,7 +5,6 @@ import AnabelianGeometry.TeichmullerForms.Siegel.Immersion
 import AnabelianGeometry.TeichmullerForms.Siegel.Theta.Analytic
 import AnabelianGeometry.TeichmullerForms.Siegel.Theta.Lefschetz
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Prym.ThetaBranches

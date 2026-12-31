@@ -6,7 +6,6 @@ noncomputable section
 open Filter Topology
 namespace ArtinSoluble.L.BerkovichSpaces
 open C.Rec Loc
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [Fact p.Prime] {𝔈 : Curve p} {K : PField p} [FiniteDimensional ℚ_[p] K]
 namespace SheetPushforward
 section

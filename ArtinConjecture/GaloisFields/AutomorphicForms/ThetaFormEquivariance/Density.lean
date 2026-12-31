@@ -6,7 +6,6 @@ open scoped Classical ContDiff ComplexOrder
 noncomputable section
 namespace ArtinGaloisProofs.AlternatingMapIntegrals
 open ArtinGaloisProofs.ThetaIntegralHolomorphy
-set_option linter.unusedSectionVars false
 variable {K : Type} [Field K] [NumberField K] {N : ℕ} (X : Setup K N)
 
 lemma Fl_act_right {x y : X.H} (hx : x ∈ X.cone) (hy : y ∈ X.cone) (g l : GL (Fin N) K)

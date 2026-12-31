@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.PadicGroups.GelfandKazhdan.SquareIntegrableGeneric
 import Functoriality.SmallRank.PadicGroups.JacquetModules.GenericSupport
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology Set
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalHarmonicAnalysis.BernsteinZelevinskyTheory
 open SymplecticTransfer AdelicSymplecticBasics WhittakerFunctionals Polynomial LocalHarmonicAnalysis.GelfandKazhdan

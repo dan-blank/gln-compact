@@ -8,7 +8,6 @@ namespace TowerPreservesConstants
 
 open B HR AffineCurveCorrespondences ConstantCompositumTower CompositumPlaceCompat CompositumOrbitFinite
 
-set_option linter.unusedSectionVars false
 
 variable {K : Type} [Field K] {p l : ℕ} [Fact p.Prime] [Fact l.Prime] [CharP K p] {X : Cv K}
 

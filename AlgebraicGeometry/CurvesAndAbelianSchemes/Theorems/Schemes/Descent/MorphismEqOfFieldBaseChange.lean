@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_eq_of_pullback_map_eq_pullback_map_of_isSeparated
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
@@ -72,10 +70,8 @@ theorem solution
   simpa only [pullback.lift_fst] using this
 end S_AlgebraicGeometry_eq_of_pullback_map_eq_pullback_map_of_isSeparated
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 

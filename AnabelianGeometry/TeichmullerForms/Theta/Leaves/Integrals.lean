@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Theta.Leaves.BesselInequality
 import AnabelianGeometry.TeichmullerForms.Theta.Leaves.Series
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Theta.Leaves

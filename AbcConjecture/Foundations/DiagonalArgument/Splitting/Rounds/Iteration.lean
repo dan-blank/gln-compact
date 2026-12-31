@@ -9,8 +9,6 @@ open Finset SortingNetworks Classical
 open SpectralPoints (Bits)
 open W (F)
 open Fintype (card)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 
 variable {D : Type} [Fintype D] {hyp : FilteredAlphabet → UseSizes → ℕ → Prop}

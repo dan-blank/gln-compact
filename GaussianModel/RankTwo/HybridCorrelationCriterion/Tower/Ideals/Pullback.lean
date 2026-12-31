@@ -1,7 +1,6 @@
 import GaussianModel.RankTwo.HybridCorrelationCriterion.Tower.Ideals.SchwarzLemma
 import GaussianModel.RankTwo.HybridCorrelationCriterion.Tower.NumericalClasses.Lemmas
 
-set_option linter.unusedSectionVars false
 namespace RankTwoForms.Hybrid
 open GaussianFoundations GaussianFoundations.Galois Maass Filter Topology SubsystemClass
 

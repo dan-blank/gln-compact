@@ -11,8 +11,6 @@ open SpectralPoints (Bits)
 open W (F)
 open Comp (Lit)
 open Fintype (card)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 attribute [local instance] Val.nil
 

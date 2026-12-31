@@ -2,7 +2,6 @@ import Functoriality.SmallRank.Adeles.AdelicGroups.HaarMeasures
 import ForMathlib.Compatibility.Lemmas
 import Functoriality.SmallRank.RealGroups.LanglandsClassification.KSections
 open MeasureTheory MeasureTheory.Measure
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace InducedModule.AveragingAwayFromPlace
 variable {H : Type} [Group H] [TopologicalSpace H] [IsTopologicalGroup H]

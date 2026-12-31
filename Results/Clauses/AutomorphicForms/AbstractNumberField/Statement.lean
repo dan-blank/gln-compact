@@ -5,7 +5,6 @@ import Functoriality.Statements.Statements.AutomorphicRepresentations.FormalSumS
 import Functoriality.Statements.Statements.CompletedLFunctions.PolesConductorsRootNumbers
 import Functoriality.Statements.ArchimedeanExactness.TransportStatement
 
-set_option autoImplicit false
 
 open NumberField Filter Matrix Complex
 open scoped Classical

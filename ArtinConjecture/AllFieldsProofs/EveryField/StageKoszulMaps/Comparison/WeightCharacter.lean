@@ -3,7 +3,6 @@ import ArtinConjecture.AllFieldsProofs.EveryField.StageFrame.FineRelationKey
 import ArtinConjecture.AllFieldsProofs.EveryField.StageKoszulMaps.Comparison.BasicModuleFree
 import ArtinConjecture.AllFields.Complexes.OrdinaryChains.Local.Components
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.StageKoszulMapReduction
 open CategoryTheory _root_.ArtinAllFields.Cx ArtinAllFields.EF.Sh ArtinAllFields.EF.BlockStep₂ ArtinAllFieldsProofs.StepFrameModP

@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.EveryField.NewtonStep.ExactDeterminant
 import ArtinConjecture.AllFieldsProofs.EveryField.NewtonStep.LocalLifts
-set_option maxSynthPendingDepth 3
 set_option autoImplicit false
 noncomputable section
 namespace ArtinAllFieldsProofs.NewtonStepAlgebra

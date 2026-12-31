@@ -7,7 +7,6 @@ namespace ArtinSoluble.L.BerkovichSpaces.PuncturedDisc₂
 open Blk
 variable {p : ℕ} [Fact p.Prime] {K : PField p} [FiniteDimensional ℚ_[p] K] {R : Type}
   [NormedCommRing R] [NormedAlgebra (PadicAlgCl p) R] [NormOneClass R] [IsUltrametricDist R] [CompleteSpace R]
-set_option linter.unusedSectionVars false
 variable (Fr : Frame K) (p2 : p ≠ 2) {δ η : Kˣ →ₜ* Rˣ} {σ : Emb p K} {k : Emb p K → ℕ} {N : ℕ} {x g : Per p R}
 
 variable (δ) in

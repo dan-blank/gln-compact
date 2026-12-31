@@ -1,7 +1,5 @@
 import ArtinConjecture.GaloisFields.AutomorphicForms.Slices.LevelStatements
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open NumberField Matrix MeasureTheory IsDedekindDomain
 open NumberField.InfinitePlace.Completion
 open scoped Classical

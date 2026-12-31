@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Hecke.HodgeNorm
 import AnabelianGeometry.TeichmullerForms.Hecke.AbelCharts
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Hecke

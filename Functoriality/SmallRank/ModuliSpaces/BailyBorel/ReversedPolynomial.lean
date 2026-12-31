@@ -264,7 +264,6 @@ end
 end
 section
 open MvPolynomial
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UniformisedCompactification.GenericEtaleMonic
 

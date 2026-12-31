@@ -10,8 +10,6 @@ open WeilDeligneTheory (Mat)
 open DefiniteUnitaryGroup (act HasNonzeroFixedVector Hyp)
 open UnitaryBaseChange.InertHeckeOperators UnitaryBaseChange.AdelicMatching UnitaryBaseChange.LocC
 open AutomorphyLiftingStatement (conjPlace cPl_cPl)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange
 namespace DefiniteUnitaryForms₃

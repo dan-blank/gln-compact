@@ -73,7 +73,6 @@ theorem fourConjugations_comm (I₀ I₁ w₂ w₃ : (Module.End ℚ_[l] W)ˣ) (
   abel
 end DaAlg
 
-set_option linter.unusedVariables false in
 theorem conjugation_on_maps_not_unipotent {l : ℕ} [Fact l.Prime] {V W A : Type} [AddCommGroup V] [AddCommGroup W] [Module ℚ_[l] V] [Module ℚ_[l] W]
     (G : A → Prop) (g0 : Option A → Module.End ℚ_[l] V) (L : AddSubgroup (V →ₗ[ℚ_[l]] W))
     (Q : (Module.End ℚ_[l] W)ˣ → Prop) (Rr : (Module.End ℚ_[l] W)ˣ → A → Prop) (p : Polynomial ℤ) (d : ℕ) (m n : ℤ)

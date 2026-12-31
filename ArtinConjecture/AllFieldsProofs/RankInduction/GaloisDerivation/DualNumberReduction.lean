@@ -1,6 +1,5 @@
 import ArtinConjecture.SolubleLayers.SelmerGroups.Cochains.ContinuousCocycles
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 namespace ArtinAllFieldsProofs.DualLiftContinuity
 

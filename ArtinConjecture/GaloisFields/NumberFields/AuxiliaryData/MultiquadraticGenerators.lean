@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.Statements.Families.DataSlopesBreaks
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 open NumberField IntermediateField DworkFamily.St
 noncomputable section
 namespace ArtinGaloisProofs.MultiquadraticCMField

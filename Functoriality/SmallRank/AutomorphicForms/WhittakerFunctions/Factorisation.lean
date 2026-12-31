@@ -3,8 +3,6 @@ import Functoriality.SmallRank.LFunctions.RankinSelberg.DecayStatements
 import Functoriality.SmallRank.LFunctions.LocalRankinSelberg.MirabolicEmbeddings
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped ComplexConjugate InnerProductSpace Classical Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.WhittakerModels
 open SymplecticTransfer LocalHarmonicAnalysis LocalHarmonicAnalysis.NumberFieldFlath AutomorphicRepresentationsGL LocalHarmonicAnalysis.StrongMultiplicityOne₂

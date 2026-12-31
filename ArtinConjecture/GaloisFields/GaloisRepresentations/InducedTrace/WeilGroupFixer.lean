@@ -4,7 +4,6 @@ import Functoriality.Statements.Assembly.LocalGlobal.Part01
 import Functoriality.Statements.AutomorphicForms.LocalGlobal.Part05
 import Functoriality.SmallRank.PadicGroups.LocalLanglands.ExactParameters
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open NumberField
 open scoped Classical
 noncomputable section

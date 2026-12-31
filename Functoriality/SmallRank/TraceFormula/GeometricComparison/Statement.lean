@@ -8,7 +8,6 @@ open MeasureTheory Filter Matrix Polynomial NumberField
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA rationalToAdelicGL₄ scA aI)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula
 def CyclicGlobalAlgebra : Prop := ∀ (F L : Type) [Field F] [NumberField F] [Field L] [NumberField L] [Algebra F L]
@@ -129,7 +128,6 @@ open scoped Topology
 open MeasureTheory
 open AutomorphicComparison (GLv)
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula
 def DescAsm : Prop := ForAllLocalCyclicExtensions fun _ _ _ _ _ _ u w d e n μ μ' => ∀ (J J0 K : Subgroup (GLv (Fin n) u))
@@ -150,8 +148,6 @@ end
 section
 open scoped Topology InnerProductSpace ComplexConjugate ENNReal
 open MeasureTheory Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace SimpleTraceFormula
 namespace Ker

@@ -9,8 +9,6 @@ import Functoriality.SmallRank.PadicGroups.ZelevinskyClassification.LanglandsEmb
 section
 open NumberField IsDedekindDomain Matrix Filter Topology MeasureTheory Polynomial
 open scoped Pointwise NNReal ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace LocalHarmonicAnalysis.GeometricLemma
@@ -222,8 +220,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology MeasureTheory Polynomial
 open scoped Pointwise NNReal ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace LocalHarmonicAnalysis.GeometricLemma
@@ -334,8 +330,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology MeasureTheory Polynomial
 open scoped Pointwise NNReal TensorProduct
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace LocalHarmonicAnalysis.GeometricLemma
@@ -476,8 +470,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology MeasureTheory Polynomial
 open scoped Pointwise NNReal TensorProduct
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace LocalHarmonicAnalysis.GeometricLemma
@@ -600,8 +592,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Filter
 open scoped TensorProduct
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace LocalHarmonicAnalysis.GeometricLemma
@@ -736,8 +726,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Filter
 open scoped TensorProduct
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace LocalHarmonicAnalysis.GeometricLemma
@@ -889,8 +877,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Filter
 open scoped TensorProduct
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace LocalHarmonicAnalysis.GeometricLemma
@@ -1056,8 +1042,6 @@ theorem langlandsQuotient_iso_iff_blockPerm (Q : QuasiSquareIntegrableIffSegment
 end LocalHarmonicAnalysis.GeometricLemma
 end
 end
-section
 namespace LocalHarmonicAnalysis.GeometricLemma
 theorem langlands_classification_of_zelevinsky (Z : AutomorphicRepresentationsGL.UnlinkedSegmentsIrreducible) (C : ClassTwistDual.Comm) (Q : AutomorphicRepresentationsGL.QuasiSquareIntegrableIffSegment) : AutomorphicRepresentationsGL.PadicLanglandsClassification := ⟨langlandsQuotient_iso_sub_reverse Z C Q, langlandsQuotient_iso_iff_blockPerm Z C Q, LocalHarmonicAnalysis.langlandsQuotient_surjective⟩
 end LocalHarmonicAnalysis.GeometricLemma
-end

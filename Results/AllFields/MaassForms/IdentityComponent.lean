@@ -1,7 +1,6 @@
 import Results.AllFields.ClassicalForms.Steps
 import Results.AllFields.MaassForms.LiftWeight
 
-set_option autoImplicit false
 
 open NumberField Filter Matrix Complex
 open NumberField.mixedEmbedding (normAtPlace mixedSpaceOfRealSpace)

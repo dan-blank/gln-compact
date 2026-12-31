@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_IsFinite_of_smoothOfRelativeDimension_zero_of_field
 
-set_option autoImplicit false
 
 p2m_open "CategoryTheory CategoryTheory.Limits AlgebraicGeometry FermatProofs.S_AlgebraicGeometry_IsFinite_of_smoothOfRelativeDimension_zero_of_field.AlgebraicGeometry"
 
@@ -45,10 +43,8 @@ theorem solution
   exact isFinite_of_etale f
 end S_AlgebraicGeometry_IsFinite_of_smoothOfRelativeDimension_zero_of_field
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 

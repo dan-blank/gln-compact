@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.Families.LinkSpecialisation.ResidueDegrees
 import ArtinConjecture.GaloisFields.Families.LinkSpecialisation.PowerPolynomial
 
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 
 open scoped Classical NumberField Polynomial
 open Polynomial CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing ArtinGalois.Loc ArtinGalois.Lift ArtinGalois.Newton ArtinGalois.Data ArtinGalois.B8 ArtinGalois.BImp ArtinGalois.BNodes

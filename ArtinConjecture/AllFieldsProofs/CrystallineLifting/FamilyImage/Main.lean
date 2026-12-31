@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.DeformationComponents.Statements.Families
 import ArtinConjecture.AllFieldsProofs.CrystallineLifting.FamilyImage.ClosedSubrings
 import ArtinConjecture.AllFieldsProofs.CrystallineLifting.FamilyImage.Generators
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.ClosedGeneratedSubring
 open IsLocalRing ArtinSoluble ArtinSoluble.L ArtinAllFields.EF ArtinAllFields.EF.EveryFieldAutomorphy ArtinAllFields.Gal ArtinAllFieldsProofs.CrystallinePath

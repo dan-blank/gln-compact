@@ -8,7 +8,6 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.NodalCurves.ProPTree.Loc
 namespace AbsoluteGrothendieck.LevelTreeComparison.Fd
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.ClassGroupPTorsion AbsoluteGrothendieck.ProfiniteSurfaceGroupLocal AbsoluteGrothendieck.ProfiniteSurfaceGroupLocal.CompactGroupGalois
 noncomputable section
-set_option linter.style.haveILetI false
 
 theorem faithful_tower_quotient_exists_places {k : Type} [Field k] [CharZero k] {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     [CompactSpace G] [T2Space G] [TotallyDisconnectedSpace G] {n : ℕ} {x : Fin n → G} {KK : Type} [Field KK]

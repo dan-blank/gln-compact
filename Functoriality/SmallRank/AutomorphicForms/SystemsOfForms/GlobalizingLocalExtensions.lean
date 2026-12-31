@@ -2,7 +2,6 @@ import Functoriality.SmallRank.AutomorphicForms.SystemsOfForms.MatrixAveraging
 import Functoriality.SmallRank.PadicGroups.LocalLanglands.PrescribedCompletion
 open NumberField IsDedekindDomain
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers.GlobalizingLocalExtensions
 open WeilDeligneTheory WeilDeligneTheory.B CharactersWithLocalConditions AutomorphyLiftingStatement

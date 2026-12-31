@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.AutomorphicForms.DeRhamCutoff.MatrixCutoff
 import ArtinConjecture.GaloisFields.AutomorphicForms.DeRhamCutoff.ArithmeticGroupFiniteness
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 noncomputable section
 open NumberField Matrix Filter Topology
 open scoped Classical

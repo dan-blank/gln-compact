@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.Operators.TestVectors.PartialKernel.TensorAction
 import ArtinConjecture.AllFields.EveryField.Operators.TestVectorDefs
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped Classical
 open Matrix Topology Function Filter
 namespace ArtinAllFields.EF.Op.TestVectors₂.PartialKernel

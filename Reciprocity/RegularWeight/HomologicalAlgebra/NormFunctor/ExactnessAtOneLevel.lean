@@ -1145,7 +1145,6 @@ theorem galStepE_holds₂ : NormFunctor.C.GalStepE := by
 end NormFunctor.GaloisPointStep
 end
 end
-section
 
 noncomputable section
 namespace NormFunctor.C
@@ -1154,5 +1153,4 @@ theorem galStepE_holds : NormFunctor.C.GalStepE := NormFunctor.GaloisPointStep.g
 
 end NormFunctor.C
 
-end
 end

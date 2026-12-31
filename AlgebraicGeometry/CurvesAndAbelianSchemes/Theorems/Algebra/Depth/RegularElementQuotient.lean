@@ -2,7 +2,6 @@ import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CommutativeAlgebra.PatchingSystem
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Depth.KrullAssociatedPrimeBound
-section
 namespace FermatProofs.S_Module_depth_quotSMulTop_succ_eq
 
 open IsLocalRing RingTheory
@@ -136,4 +135,3 @@ theorem _root_.Module.depth_quotSMulTop_succ_eq
   DepthRegularRingsAndInertia.Module.depth_quotSMulTop_succ_eq M hx hxreg
 end S_Module_depth_quotSMulTop_succ_eq
 end FermatProofs
-end

@@ -6,7 +6,6 @@ import Functoriality.SmallRank.ModuliSpaces.PELModuli.LocalData
 import Functoriality.SmallRank.ModuliSpaces.PELLocalTheory.BaseChangeDivisibility
 section
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
-set_option linter.style.haveILetI false
 noncomputable section
 namespace MiddleDegreeVanishing.PreimageOrderFiniteFlat
 open _root_.UnitaryShimuraModels _root_.UnitaryShimuraModels.AbS _root_.UnitaryShimuraModels.FiniteSubgroupOrder
@@ -151,8 +150,6 @@ end
 section
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 open scoped TensorProduct
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace MiddleDegreeVanishing.OrderAtPlaceMultiplicativity
 open _root_.UnitaryShimuraModels _root_.UnitaryShimuraModels.AbS _root_.UnitaryShimuraModels.FiniteSubgroupOrder MiddleDegreeVanishing.OrderActionQuasiInverse MiddleDegreeVanishing.PreimageOrderFiniteFlat MiddleDegreeVanishing.KernelSplittingProjector
@@ -356,8 +353,6 @@ end
 end
 section
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace MiddleDegreeVanishing.IsogenyDegreeAtPlace
 open _root_.UnitaryShimuraModels _root_.UnitaryShimuraModels.AbS _root_.UnitaryShimuraModels.FiniteSubgroupOrder MiddleDegreeVanishing.PlacesAboveResidueChar MiddleDegreeVanishing.OrderActionQuasiInverse MiddleDegreeVanishing.PreimageOrderFiniteFlat MiddleDegreeVanishing.KernelSplittingProjector MiddleDegreeVanishing.OrderAtPlaceMultiplicativity
@@ -472,8 +467,6 @@ end
 end
 section
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace MiddleDegreeVanishing.HeightAtPlaceOverField
 open _root_.UnitaryShimuraModels _root_.UnitaryShimuraModels.AbS _root_.UnitaryShimuraModels.FiniteSubgroupOrder MiddleDegreeVanishing.PlacesAboveResidueChar MiddleDegreeVanishing.OrderActionQuasiInverse MiddleDegreeVanishing.PreimageOrderFiniteFlat MiddleDegreeVanishing.KernelSplittingProjector MiddleDegreeVanishing.OrderAtPlaceMultiplicativity MiddleDegreeVanishing.IsogenyDegreeAtPlace
@@ -709,7 +702,6 @@ end
 end
 section
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing.EtaleTwistKernel
 open _root_.UnitaryShimuraModels _root_.UnitaryShimuraModels.AbS _root_.UnitaryShimuraModels.FiniteSubgroupOrder MiddleDegreeVanishing.PlacesAboveResidueChar MiddleDegreeVanishing.OrderActionQuasiInverse MiddleDegreeVanishing.IsogenyDegreeFrobenius
@@ -919,7 +911,6 @@ end
 end
 section
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing.KernelTangentVectors
 open _root_.UnitaryShimuraModels _root_.UnitaryShimuraModels.AbS _root_.UnitaryShimuraModels.FiniteSubgroupOrder MiddleDegreeVanishing.PlacesAboveResidueChar MiddleDegreeVanishing.OrderActionQuasiInverse MiddleDegreeVanishing.IsogenyDegreeFrobenius MiddleDegreeVanishing.EtaleTwistKernel MiddleDegreeVanishing.DifferentialTangentAction

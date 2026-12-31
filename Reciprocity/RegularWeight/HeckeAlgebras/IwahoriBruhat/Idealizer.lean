@@ -3,8 +3,6 @@ import Reciprocity.RegularWeight.HeckeAlgebras.IwahoriBruhat.MonomialMatrices
 section
 
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace DoubleCosetIndicator
@@ -122,8 +120,6 @@ end DoubleCosetIndicator
 end Classicality
 
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace DoubleCosetConvolution
@@ -204,8 +200,6 @@ end
 section
 
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace IwahoriHeckeGeneratorSums
@@ -305,8 +299,6 @@ end
 section
 
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace DiagonalDecomposition
@@ -444,8 +436,6 @@ end
 section
 
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace QuadraticRelationInverse

@@ -7,7 +7,6 @@ import GaussianModel.FiniteCovers.Assembly.Purity.WeilNumbers
 import GaussianModel.FiniteCovers.MainTheoremPart03
 import GaussianModel.FiniteCovers.Assembly.Purity.Companions
 
-set_option autoImplicit false
 
 namespace Collection.EigenvalueOneQuarter
 

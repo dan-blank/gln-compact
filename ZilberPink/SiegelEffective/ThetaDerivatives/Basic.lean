@@ -1,6 +1,5 @@
 import ZilberPink.SiegelEffective.ThetaStatements
 
-set_option autoImplicit false
 noncomputable section
 namespace SiegelEffective
 open SiegelZilberPink Matrix Complex

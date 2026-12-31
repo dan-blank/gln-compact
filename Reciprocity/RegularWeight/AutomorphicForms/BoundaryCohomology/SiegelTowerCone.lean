@@ -21,7 +21,6 @@ open PolarisedDeformation (PS)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace CentralCharacterCone
@@ -57,7 +56,6 @@ open PolarisedDeformation (PS)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace CentralCharacterTrivial
@@ -111,7 +109,6 @@ open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq siegel)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace CentralConeAnnihilation
@@ -199,7 +196,6 @@ open ArithmeticGroupCohomology (GLa GLq)
 open IwahoriModel.VH (UUa UUq siegel)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace InterpolationAtOne
@@ -232,7 +228,6 @@ open ArithmeticGroupCohomology (GLa GLq)
 open IwahoriModel.VH (UUa UUq siegel)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace ConeRelationAtOne
@@ -283,7 +278,6 @@ end Classicality
 
 end
 end
-section
 
 namespace Classicality
 namespace CentralCharacterTrivialProof
@@ -292,7 +286,6 @@ theorem cenOneOf_of_split (h1 : CentralCharacterCone.RelOneOf) (h2 : CentralChar
 theorem cenKillOf_holds : CentralCharacterCone.CenKillOf := fun hK hM => CentralConeAnnihilation.cenKill_of hK hM
 end CentralCharacterTrivialProof
 end Classicality
-end
 section
 
 open ChangeOfWeight Filter NumberField
@@ -304,7 +297,6 @@ open LocalLiftingRing (Cf OE)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace PointTraceAssembly
@@ -443,7 +435,6 @@ open CharactersWithLocalConditions (Fld)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace ComparisonPlaceInclusion

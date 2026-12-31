@@ -3,7 +3,6 @@ import Functoriality.SmallRank.RealGroups.GodementSections.GaugeCalculus
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ENNReal
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.I
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr ArchimedeanWhittakerTheory.GodementSections
@@ -180,7 +179,6 @@ end
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ENNReal
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.I
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr ArchimedeanWhittakerTheory.GodementSections
@@ -344,7 +342,6 @@ end
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ENNReal
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.I
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr ArchimedeanWhittakerTheory.GodementSections
@@ -463,7 +460,6 @@ end PairAlgebraIrreducibility
 end CyclicBaseChange.I
 end
 end
-section
 noncomputable section
 namespace CyclicBaseChange.I
 open PairAlgebraIrreducibility
@@ -477,12 +473,9 @@ theorem irr (hI : ArchimedeanWhittakerTheory.GodementSections.IwasawaMeasureForm
     fun r u v hl hu => c_last hI hK hB hG hP hV hS hs r u v hl hu⟩
 end CyclicBaseChange.I
 end
-end
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ENNReal FourierTransform
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.I
 namespace NRAIPg
@@ -683,8 +676,6 @@ end
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ENNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.I
 namespace NRAIPg
@@ -845,8 +836,6 @@ end
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ENNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.I
 namespace NRAIPg
@@ -901,9 +890,7 @@ end NRAIPg
 end CyclicBaseChange.I
 end
 end
-section
 namespace CyclicBaseChange.I
 theorem pGF (hI : ArchimedeanWhittakerTheory.GodementSections.IwasawaMeasureFormula) : PGF := NRAIPg.auxiliaryPairStatement_holds
 theorem tC (hI : ArchimedeanWhittakerTheory.GodementSections.IwasawaMeasureFormula) : TC := NRAIPg.tc
 end CyclicBaseChange.I
-end

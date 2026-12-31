@@ -2,8 +2,6 @@ import ArtinConjecture.GaloisFields.Statements.BrauerInduction.LocalCharacters
 import ArtinConjecture.GaloisFields.Assembly.MainTheorems.AlgebraicClosurePlaces
 import ArtinConjecture.GaloisFields.GaloisRepresentations.AbelianCharacters.GaloisCharacters
 set_option autoImplicit false
-set_option linter.style.haveILetI false
-set_option linter.unusedSectionVars false
 open NumberField DworkFamily.St
 open LocalCorrespondence (lf)
 noncomputable section

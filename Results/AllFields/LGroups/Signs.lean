@@ -2,7 +2,6 @@ import Results.AllFields.LGroups.Statement
 import Results.Clauses.AutomorphicForms.LanglandsParameters.ArchimedeanPlaces
 import Results.Clauses.AutomorphicForms.Transfer.UnitaryCyclicDescent
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Matrix Complex

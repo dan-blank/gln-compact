@@ -1,7 +1,6 @@
 import Results.Clauses.GaloisRepresentations.CompatibleSystems.OperationsStatement
 import Reciprocity.AllWeights.AutomorphicForms.GaloisConjugates.Main
 
-set_option autoImplicit false
 
 namespace MainClauses.ArithmeticGeometry.System
 

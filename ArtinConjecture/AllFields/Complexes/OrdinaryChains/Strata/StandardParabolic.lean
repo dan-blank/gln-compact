@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.Complexes.OrdinaryChains.Strata.AdaptedBasis
 import ArtinConjecture.AllFields.Complexes.OrdinaryChains.Strata.Cell
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped Classical
 open Matrix Function
 namespace ArtinAllFields.Cx.FlagStrata

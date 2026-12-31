@@ -4,7 +4,6 @@ import ArtinConjecture.GaloisFields.AutomorphicForms.CyclicDescent.CharacterTwis
 import ArtinConjecture.GaloisFields.Adeles.HeckeCharacters.FormOfCharacter
 set_option autoImplicit false
 set_option maxHeartbeats 800000
-set_option linter.all false
 open NumberField IsDedekindDomain Filter
 open scoped Classical Pointwise
 noncomputable section

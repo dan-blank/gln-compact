@@ -2,8 +2,6 @@ import Functoriality.SmallRank.LieTheory.WignerLemma.Capelli
 import Functoriality.SmallRank.Statements.CuspForms.Defs
 section
 open Matrix Equiv
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RamanujanSelberg.CapelliMultilinearExpansion
 open UnitaryBaseChange.ChevalleyEilenbergAlgebra
@@ -102,8 +100,6 @@ end
 end
 section
 open Matrix Equiv
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RamanujanSelberg.CapelliMultilinearExpansion
 open UnitaryBaseChange.ChevalleyEilenbergAlgebra
@@ -198,7 +194,6 @@ end
 end
 section
 open Matrix Equiv
-set_option linter.unusedVariables false
 noncomputable section
 namespace RamanujanSelberg
 open RamanujanSelberg.CapelliMultilinearExpansion in

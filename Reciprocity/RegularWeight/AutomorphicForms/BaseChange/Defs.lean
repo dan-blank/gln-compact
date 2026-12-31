@@ -27,7 +27,6 @@ import Reciprocity.RegularWeight.GaloisRepresentations.Polarisations.InducedIrre
 section
 open scoped NumberField Classical
 open NumberField
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity
 open DworkFamily.St (Fld Zb Qb)
@@ -54,8 +53,6 @@ end
 section
 open scoped NumberField Classical
 open NumberField Filter
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RegularReciprocity
 namespace TensorDualLaws
@@ -159,8 +156,6 @@ end
 section
 open scoped NumberField Classical Pointwise
 open NumberField Filter
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RegularReciprocity
 namespace TensorDualLaws
@@ -221,8 +216,6 @@ end
 section
 open scoped NumberField Classical
 open NumberField Filter
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RegularReciprocity
 namespace TensorDualLaws
@@ -252,8 +245,6 @@ end
 section
 open scoped NumberField Classical
 open NumberField Filter
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RegularReciprocity
 namespace TensorDualLaws
@@ -316,8 +307,6 @@ end
 section
 open scoped NumberField Classical Pointwise
 open NumberField Filter
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RegularReciprocity
 namespace TensorDualLaws
@@ -378,7 +367,6 @@ end
 section
 open scoped NumberField Classical
 open NumberField
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity
 namespace ExactBaseChange
@@ -433,8 +421,6 @@ end
 section
 open scoped NumberField Classical Pointwise
 open NumberField Filter
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RegularReciprocity
 namespace PrimeDegreeCyclicDescent
@@ -471,7 +457,6 @@ end
 section
 open scoped NumberField Polynomial Classical
 open NumberField Polynomial
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity
 namespace RegularAlgebraicWeight
@@ -498,7 +483,6 @@ end
 section
 open scoped NumberField Polynomial Classical Pointwise
 open NumberField Polynomial
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity
 namespace RegularAlgebraicWeight
@@ -742,8 +726,6 @@ end
 section
 open scoped NumberField Classical
 open NumberField
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RegularReciprocity
 namespace HeckeCharacterAttachment
@@ -796,8 +778,6 @@ end
 section
 open scoped NumberField Classical
 open NumberField
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RegularReciprocity
 namespace HeckeCharacterAttachment
@@ -834,8 +814,6 @@ end
 section
 open scoped NumberField Classical
 open NumberField Polynomial
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RegularReciprocity
 namespace HeckeCharacterAttachment
@@ -876,8 +854,6 @@ end
 section
 open scoped NumberField Classical
 open NumberField Polynomial
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RegularReciprocity
 namespace HeckeCharacterAttachment
@@ -943,8 +919,6 @@ end
 section
 open scoped NumberField Polynomial Classical
 open Polynomial NumberField Filter DworkFamily.St
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RegularReciprocity
 namespace AutomorphicUniqueness
@@ -990,8 +964,6 @@ end
 section
 open scoped NumberField Polynomial Classical
 open Polynomial NumberField Filter DworkFamily.St
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RegularReciprocity
 namespace AutomorphicUniqueness

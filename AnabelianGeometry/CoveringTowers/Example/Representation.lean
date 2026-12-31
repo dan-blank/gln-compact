@@ -1,7 +1,6 @@
 import AnabelianGeometry.CoveringTowers.Example.Definitions
 import AnabelianGeometry.CoveringTowers.Surface.Example
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower.Example
 

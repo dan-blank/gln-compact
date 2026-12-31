@@ -16,7 +16,6 @@ import ArtinConjecture.AllFieldsProofs.LFunctions.KatzArtinFormalism.GroupDeterm
 import ArtinConjecture.AllFieldsProofs.LFunctions.KatzMeasure.ExistenceStatement
 import ArtinConjecture.AllFieldsProofs.LFunctions.KatzMeasure.Lemmas
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 namespace ArtinAllFieldsProofs.Z.Final
 open ArtinAllFieldsProofs.Z
 theorem target_of (hEp : B.HeadEulerProdJoin) (hGp : B.HeadGammaProdJoin)

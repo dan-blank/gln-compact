@@ -2,7 +2,6 @@ import AnabelianGeometry.TeichmullerForms.Prym.Torus
 import AnabelianGeometry.TeichmullerForms.Prym.Semilinear
 import AnabelianGeometry.TeichmullerForms.Prym.RiemannSurface
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Prym.TorusMaps

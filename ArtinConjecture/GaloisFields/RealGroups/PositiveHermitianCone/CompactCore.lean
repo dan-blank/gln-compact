@@ -5,7 +5,6 @@ open scoped ComplexOrder
 open ArithmeticGroupCohomology (GLq GLa rationalToAdelicGL₅ prodGL atC finiteLatticeHeight)
 open UnitaryCusps.UnitarySymmetricSpace₂ (congruenceByInverse archimedeanHeight detF rationalToFiniteAdelic PosDefHermitianCell normalizedHeightGL actionNormalisingFactor)
 open LocalHarmonicAnalysis.FlathNumberField ArtinGaloisProofs.t6_core
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinGalois.RCt
 

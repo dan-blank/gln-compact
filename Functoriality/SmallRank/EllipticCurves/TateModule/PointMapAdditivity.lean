@@ -165,7 +165,6 @@ end
 section
 open scoped Classical
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace EllipticTateModule
 namespace PointMapAdditivity
 open PadicInt
@@ -312,9 +311,6 @@ end
 section
 open scoped Classical
 noncomputable section
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.style.haveILetI false
 namespace EllipticTateModule
 namespace PointMapAdditivity
 open PadicInt
@@ -462,8 +458,6 @@ end
 section
 open scoped Classical
 noncomputable section
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 namespace EllipticTateModule
 namespace PointMapAdditivity
 open PadicInt
@@ -607,8 +601,6 @@ end
 section
 open scoped Classical
 noncomputable section
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 namespace EllipticTateModule
 namespace PointMapAdditivity
 open PadicInt
@@ -679,12 +671,10 @@ end PointMapAdditivity
 end EllipticTateModule
 end
 end
-section
 namespace EllipticTateModule
 theorem pointMap_additivity_holds : T.PointMapAdditive := PointMapAdditivity.pm_holds₂
 theorem ta : T.TA := PointMapAdditivity.tateModuleTrace_thm
 end EllipticTateModule
-end
 section
 open WeierstrassCurve WeierstrassCurve.Affine WeierstrassCurve.Affine.Point
 open scoped Classical

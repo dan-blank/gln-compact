@@ -5,7 +5,6 @@ section
 open scoped Topology ENNReal Pointwise
 open MeasureTheory Filter
 open SimpleTraceFormula (ElementCentralizer IsTwistedConjProperMod qm Inv QuotientIntegralTransport QuotientIntegralExistence IsTwoSidedHaarMeasure LG TwistedOrbitalIntegral₂)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.EllipticClassComparison
 open Subgroup (mem_centralizer_singleton_iff)
@@ -175,7 +174,6 @@ section
 open scoped Topology ENNReal
 open MeasureTheory Filter Matrix
 open SimpleTraceFormula (ElementCentralizer LG IsTwoSidedHaarMeasure)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.EllipticClassComparison
 open Subgroup (mem_centralizer_singleton_iff)

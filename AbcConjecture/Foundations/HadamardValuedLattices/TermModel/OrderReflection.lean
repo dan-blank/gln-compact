@@ -9,7 +9,6 @@ noncomputable section
 namespace AbcFoundations.Strict
 open PP Function Set
 universe u
-set_option linter.unusedSectionVars false
 
 variable {R : Type} [CommRing R] {M : PP.{u} R} {c : M.Congr} {ι κ : Type} [Fintype ι] [Fintype κ]
 

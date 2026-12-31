@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.Algebra.PowerSeriesNormality.HeightOneKernel
 import ArtinConjecture.GaloisFields.Algebra.PowerSeriesNormality.ReducedOfFaithful
 import ArtinConjecture.GaloisFields.Algebra.PowerSeriesNormality.ElementPrimeToUniformizer
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 noncomputable section
 open scoped TensorProduct
 namespace ArtinGaloisProofs.TensorPowerSeriesReduced

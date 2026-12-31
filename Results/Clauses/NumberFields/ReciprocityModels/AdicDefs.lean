@@ -1,6 +1,5 @@
 import Reciprocity.FontaineMazur.DeRham.Statement
 
-set_option autoImplicit false
 
 open NumberField
 

@@ -26,7 +26,6 @@ open UnitaryLift (cP)
 open AutomorphicRepresentationsGL (Cusp)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity
 namespace GaloisRepExistenceCore
@@ -76,7 +75,6 @@ end
 section
 open scoped NumberField Classical
 open NumberField Filter
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity
 namespace GaloisRepExistenceCore
@@ -121,7 +119,6 @@ end
 section
 open scoped NumberField Classical
 open NumberField IsDedekindDomain
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity
 namespace GaloisRepExistenceCore
@@ -192,7 +189,6 @@ end
 section
 open scoped NumberField Classical
 open NumberField IsDedekindDomain
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity
 namespace GaloisRepExistenceCore
@@ -266,8 +262,6 @@ end GaloisRepExistenceCore
 end RegularReciprocity
 end
 end
-section
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity
 theorem galCore_of (h : WeightedShifting.GaloisOfCuspForm) : GalCore :=
@@ -287,8 +281,6 @@ theorem charBecomesSpherical (B : Basic) : W0.HeckeCharBecomesSpherical :=
     (fun R M _ _ _ hR => LocalLanglandsCorrespondence.fx.isCM_sup_real R M hR))
 end RegularReciprocity
 end
-end
-section
 namespace RegularReciprocity.ReciprocityAssembly₂
 open St
 theorem uniqG : GaloisRepresentationUnique := w0Skel.uniq.1
@@ -321,4 +313,3 @@ theorem top (l3 : GaloisRepExistsAlmostEverywhere) (pa : W0.PotentialAutomorphyA
   ⟨bij l3 pa g', bij l3 (potentialAutomorphy_deRham_of_pst pa) g, main_theorem_of_potential_automorphy l3 pa g', main_theorem_of_potential_automorphy l3 (potentialAutomorphy_deRham_of_pst pa) g, (galoisRep_irreducible_and_geometric l3 pa g').1, (galoisRep_irreducible_and_geometric l3 pa g').2,
     (galoisRep_irreducible_and_geometric l3 (potentialAutomorphy_deRham_of_pst pa) g).2, purity (automorphy_deRham l3 pa)⟩
 end RegularReciprocity.ReciprocityAssembly₂
-end

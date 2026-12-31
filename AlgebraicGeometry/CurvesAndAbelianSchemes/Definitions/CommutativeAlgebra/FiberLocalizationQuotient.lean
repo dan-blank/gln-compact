@@ -1,8 +1,6 @@
 import Mathlib
 
-set_option autoImplicit false
 set_option maxHeartbeats 800000
-set_option synthInstance.maxHeartbeats 400000
 
 noncomputable section
 
@@ -171,7 +169,6 @@ theorem kmfloorsGlue_fiberEval_algebraMap
   rw [Algebra.TensorProduct.algebraMap_apply, kmfloorsGlue_fiberEval_tmul,
     residueFieldToLocalizedFiber_algebraMap, map_one, map_one, mul_one]
 
-section Engine
 
 theorem isLocalization_fiberEval
     {A : Type u} {B : Type v} [CommRing A] [CommRing B] [Algebra A B]
@@ -269,7 +266,6 @@ theorem isLocalization_fiberEval
     rw [mul_sub] at hc
     exact sub_eq_zero.mp hc
 
-end Engine
 
 section Bridge
 

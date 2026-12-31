@@ -3,7 +3,6 @@ import Results.Clauses.AutomorphicForms.Transfer.Statement
 import Results.Clauses.GaloisRepresentations.CompatibleSystems.InductionStatement
 import Results.Clauses.LFunctions.DualFunctionalEquation.Statement
 
-set_option autoImplicit false
 
 open NumberField Filter Matrix Complex Kronecker
 open scoped Classical ComplexConjugate Pointwise

@@ -4,10 +4,8 @@ import Mathlib.RingTheory.Finiteness.Basic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.HomologicalAlgebra.TwoChartCech.FiniteH1
 import Mathlib.RingTheory.Adjoin.Basic
 import Mathlib.RingTheory.Finiteness.Defs
-section
 namespace FermatProofs.S_TwoChartCech_kerMap_injective_of_H0_eq_zero
 
-set_option autoImplicit false
 
 universe u
 
@@ -114,7 +112,6 @@ theorem solution
   exact Module.Finite.of_injective δ hδ
 end S_TwoChartCech_kerMap_injective_of_H0_eq_zero
 end FermatProofs
-end
 section
 
 universe u
@@ -134,10 +131,8 @@ theorem TwoChartCech.kerMap_injective_of_H0_eq_zero
     (hE : LinearMap.ker dE = ⊥) [Module.Finite R (K1 ⧸ LinearMap.range dK)] :
     Module.Finite R (LinearMap.ker dS) := by p2m_exact_reverting @_root_.FermatProofs.S_TwoChartCech_kerMap_injective_of_H0_eq_zero.solution
 end
-section
 namespace FermatProofs.S_TwoChartCech_Sections_finite_H0_of_chartFinite
 
-set_option autoImplicit false
 
 universe u
 
@@ -834,7 +829,6 @@ theorem solution
   exact D.finite_H0 hfg htors0 htors1
 end S_TwoChartCech_Sections_finite_H0_of_chartFinite
 end FermatProofs
-end
 section
 
 universe u

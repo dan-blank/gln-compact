@@ -1,7 +1,6 @@
 import Mathlib
 import ArtinConjecture.AllFieldsProofs.BlockStep.DiscreteValuationExtension.NoetherianOverring
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 namespace ArtinAllFieldsProofs.TraitExistence
 open IsLocalRing
 

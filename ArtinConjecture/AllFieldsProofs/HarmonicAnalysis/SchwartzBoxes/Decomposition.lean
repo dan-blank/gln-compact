@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.Statements.KatzCocycleTransfer.BoxDecompo
 import ArtinConjecture.AllFieldsProofs.Adeles.SubfieldCoordinates.FourierVariablePoint
 import ArtinConjecture.SolubleLayers.ZetaCocycles.KroneckerCocycle.Adele.StrongApproximation
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open Matrix NumberField IsDedekindDomain Filter Topology Set
 open ArtinSoluble.Z.K.Ad

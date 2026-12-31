@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.RankInduction.AutomorphicCount.Count.Desc
 import ArtinConjecture.AllFieldsProofs.RankInduction.AutomorphicCount.Count.MultiplicityBound
 import ArtinConjecture.GaloisFields.AutomorphicForms.GeneralLinearCount.ConstituentBound
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.EligibleFormCount.Count
 open NumberField

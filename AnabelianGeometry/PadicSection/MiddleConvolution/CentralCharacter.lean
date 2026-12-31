@@ -2,7 +2,6 @@ import AnabelianGeometry.PadicSection.MiddleConvolution.Birman
 import AnabelianGeometry.PadicSection.MiddleConvolution.ChernClass
 import AnabelianGeometry.PadicSection.MiddleConvolution.Gluing
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.PadicSection.Convolution

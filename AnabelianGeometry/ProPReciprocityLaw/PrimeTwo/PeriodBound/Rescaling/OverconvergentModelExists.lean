@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.PeriodBound.Rescaling.Model
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.PeriodBound.Rescaling.AlgebraicOrigin
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.PeriodBound.Rescaling.Overconvergence
 
-set_option autoImplicit false
 
 noncomputable section
 

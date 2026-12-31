@@ -4,7 +4,6 @@ import AnabelianGeometry.CoveringTowers.Profinite.Basic
 import AnabelianGeometry.CoveringTowers.Surface.Quadratic
 import AnabelianGeometry.CoveringTowers.Surface.Relator
 
-set_option autoImplicit false
 
 noncomputable section
 

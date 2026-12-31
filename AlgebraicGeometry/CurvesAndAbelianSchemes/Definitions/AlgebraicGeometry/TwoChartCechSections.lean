@@ -1,7 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.TwoAffineOpenCover
 import Mathlib.AlgebraicGeometry.Modules.Sheaf
 
-set_option autoImplicit false
 
 noncomputable section
 

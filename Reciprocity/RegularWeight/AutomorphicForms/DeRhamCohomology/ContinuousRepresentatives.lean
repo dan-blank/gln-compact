@@ -8,8 +8,6 @@ open scoped Matrix Topology Classical ComplexConjugate InnerProductSpace Kroneck
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange LocallySymmetricDeRham.ContinuousRepresentative
 open LocallySymmetricDeRham (complexify₂ contr ParabolicData Cusps latticeImage Repr OpenLev IsIsotypicVector)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.KernelReproducedVectors
 variable {G A ι κ Gf : Type} [Group G] [TopologicalSpace G] [MeasurableSpace G] [LG G]
@@ -122,8 +120,6 @@ open scoped Matrix Topology Classical ComplexConjugate InnerProductSpace Kroneck
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange LocallySymmetricDeRham.ContinuousRepresentative
 open LocallySymmetricDeRham (complexify₂ contr ParabolicData Cusps latticeImage Repr OpenLev IsIsotypicVector)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.CoefficientReproducingKernel
 open AutomorphicCohomology.KernelReproducedVectors
@@ -256,8 +252,6 @@ open scoped Matrix Topology Classical ComplexConjugate InnerProductSpace Kroneck
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange LocallySymmetricDeRham.ContinuousRepresentative
 open LocallySymmetricDeRham (complexify₂ contr ParabolicData Cusps latticeImage Repr OpenLev IsIsotypicVector)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.SmoothCochainCodifferential
 open AutomorphicCohomology.KernelReproducedVectors AutomorphicCohomology.CoefficientReproducingKernel UnitaryBaseChange.SmoothVectorEstimates
@@ -350,8 +344,6 @@ open scoped Matrix Topology Classical ComplexConjugate InnerProductSpace Kroneck
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange LocallySymmetricDeRham.ContinuousRepresentative
 open LocallySymmetricDeRham (complexify₂ contr ParabolicData Cusps latticeImage Repr OpenLev IsIsotypicVector)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.HarmonicFormReproduction
 open AutomorphicCohomology.KernelReproducedVectors AutomorphicCohomology.CoefficientReproducingKernel AutomorphicCohomology.SmoothCochainCodifferential UnitaryBaseChange.SmoothVectorEstimates
@@ -445,8 +437,6 @@ open scoped Matrix Topology Classical ComplexConjugate InnerProductSpace Kroneck
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange LocallySymmetricDeRham.ContinuousRepresentative
 open LocallySymmetricDeRham (complexify₂ contr ParabolicData Cusps latticeImage Repr OpenLev IsIsotypicVector)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.NiceHarmonicRepresentative
 open AutomorphicCohomology.KernelReproducedVectors AutomorphicCohomology.CoefficientReproducingKernel AutomorphicCohomology.SmoothCochainCodifferential AutomorphicCohomology.HarmonicFormReproduction UnitaryBaseChange.SmoothVectorEstimates
@@ -527,8 +517,6 @@ open scoped Matrix Topology Classical ComplexConjugate InnerProductSpace Kroneck
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange LocallySymmetricDeRham.ContinuousRepresentative
 open LocallySymmetricDeRham (complexify₂ contr ParabolicData Cusps latticeImage Repr OpenLev IsIsotypicVector)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.HarmonicRepresentativeHecke
 open AutomorphicCohomology.KernelReproducedVectors AutomorphicCohomology.CoefficientReproducingKernel AutomorphicCohomology.SmoothCochainCodifferential AutomorphicCohomology.HarmonicFormReproduction AutomorphicCohomology.NiceHarmonicRepresentative UnitaryBaseChange.SmoothVectorEstimates
@@ -651,8 +639,6 @@ open MeasureTheory Filter Function
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open LocallySymmetricDeRham (complexify₂ contr ParabolicData Cusps latticeImage Repr OpenLev IsIsotypicVector IsStarShapedChart Disc)
 open LocallySymmetricDeRham.BasicFormResolution (BasicForms dG tl pw const0 dGl)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace PointwiseExactness
@@ -736,8 +722,6 @@ open MeasureTheory Filter Function
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open LocallySymmetricDeRham (complexify₂ contr ParabolicData Cusps latticeImage Repr OpenLev IsIsotypicVector IsStarShapedChart Disc)
 open LocallySymmetricDeRham.BasicFormResolution (BasicForms dG tl pw const0 dGl)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace CoefficientDeRhamExactness
@@ -814,8 +798,6 @@ open MeasureTheory Filter Function
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open LocallySymmetricDeRham (complexify₂ contr ParabolicData Cusps latticeImage Repr OpenLev IsIsotypicVector IsStarShapedChart Disc)
 open LocallySymmetricDeRham.BasicFormResolution (BasicForms dG tl pw const0 dGl)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace CoefficientFormAcyclicity
@@ -906,8 +888,6 @@ open MeasureTheory Filter Function
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open LocallySymmetricDeRham (complexify₂ contr ParabolicData Cusps latticeImage Repr OpenLev IsIsotypicVector IsStarShapedChart Disc)
 open LocallySymmetricDeRham.BasicFormResolution (BasicForms dG tl pw const0 dGl)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace DeRhamHeckeComparison
@@ -1058,8 +1038,6 @@ open MeasureTheory Filter Function
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open LocallySymmetricDeRham (complexify₂ contr ParabolicData Cusps latticeImage Repr OpenLev IsIsotypicVector IsStarShapedChart Disc)
 open LocallySymmetricDeRham.BasicFormResolution (BasicForms dG tl pw const0 dGl)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 open PointwiseExactness CoefficientDeRhamExactness CoefficientFormAcyclicity DeRhamHeckeComparison

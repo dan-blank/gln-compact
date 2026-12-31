@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFields.EisensteinDivisor.Ladder.CyclicWords.RelationsAndForms
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.EisensteinLadder.Low
 variable {n : ℕ} {R S Γ Λ ι : Type} [CommRing R] [CommRing S] [Monoid Γ] [Fintype ι] [DecidableEq ι] [DecidableEq Λ]
 

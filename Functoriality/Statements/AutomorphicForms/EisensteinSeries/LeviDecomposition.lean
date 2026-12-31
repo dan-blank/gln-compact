@@ -2,7 +2,6 @@ import Functoriality.Statements.AutomorphicForms.EisensteinSeries.Defs
 import Functoriality.Statements.AutomorphicForms.EisensteinSeries.Statement
 section
 open Matrix Finset
-set_option linter.unusedVariables false
 noncomputable section
 namespace IsobaricSumTheory.ELev1
 open IsobaricSumTheory
@@ -103,8 +102,6 @@ end
 end
 section
 open Matrix Finset
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IsobaricSumTheory.ELev2
 open IsobaricSumTheory IsobaricSumTheory.ELev1
@@ -224,8 +221,6 @@ end
 end
 section
 open Matrix Finset LocalHarmonicAnalysis.FlathNumberField
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IsobaricSumTheory.ELev3
 open IsobaricSumTheory IsobaricSumTheory.ELev1 IsobaricSumTheory.ELev2
@@ -312,8 +307,6 @@ end
 end
 section
 open Matrix Finset LocalHarmonicAnalysis.FlathNumberField
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IsobaricSumTheory.ELev4
 open IsobaricSumTheory IsobaricSumTheory.ELev1 IsobaricSumTheory.ELev2 IsobaricSumTheory.ELev3
@@ -406,8 +399,6 @@ theorem jF_levi_eq (v : AdelicSymplecticBasics.Pl K) (l : ∀ i, GL (Fin (m i)) 
 end IsobaricSumTheory.ELev4
 end
 end
-section
-set_option linter.unusedVariables false
 noncomputable section
 namespace IsobaricSumTheory
 open IsobaricSumTheory.ELev1 IsobaricSumTheory.ELev2 IsobaricSumTheory.ELev3 IsobaricSumTheory.ELev4
@@ -419,5 +410,4 @@ theorem lev_main : Lev := by
     fun y => leviEmbedding_mem_maximalCompact hK, exists_levi_iwasawa_decomposition hK, fun γ => ⟨mem_parabolic_iff_exists_levi, mem_parabolic_iff_exists_levi.trans ⟨fun ⟨y, h⟩ => h.1, fun h => exists_levi h⟩,
     fun y => adelicLevi_rational⟩, aBl_eq, jF_levi_eq, rho_sum m, fun i j => rho_gap m hm⟩
 end IsobaricSumTheory
-end
 end

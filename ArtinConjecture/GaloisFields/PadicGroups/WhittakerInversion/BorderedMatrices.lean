@@ -1,7 +1,5 @@
 import ArtinConjecture.GaloisFields.PadicGroups.LocalIdentity.Hypotheses
 set_option autoImplicit false
-set_option linter.all false
-set_option linter.unusedSimpArgs false
 open MeasureTheory Matrix Filter
 open scoped Topology ComplexConjugate
 noncomputable section

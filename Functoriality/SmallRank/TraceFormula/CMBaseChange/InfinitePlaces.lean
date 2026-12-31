@@ -4,7 +4,6 @@ import Functoriality.SmallRank.Adeles.GeneralLinearGroup.Basic
 section
 open scoped NumberField Topology Classical
 open NumberField NumberField.InfinitePlace
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker.R.CMCompatibleDecompositions
 open SimpleTraceFormula.CompletionExtension₄
@@ -84,7 +83,6 @@ open IsDedekindDomain NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (GLv)
 open SimpleTraceFormula
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker.R.CMCompatibleDecompositions
 open SimpleTraceFormula.CompletionExtension₄
@@ -211,7 +209,6 @@ open IsDedekindDomain NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (GLv)
 open SimpleTraceFormula
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker.R.CMCompatibleDecompositions
 open SimpleTraceFormula.CompletionExtension₄

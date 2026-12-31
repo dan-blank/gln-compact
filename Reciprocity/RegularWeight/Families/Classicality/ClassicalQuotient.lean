@@ -3,7 +3,6 @@ import Reciprocity.RegularWeight.LinearAlgebra.LUDecomposition.Integrality
 import Reciprocity.RegularWeight.LinearAlgebra.LUDecomposition.IwahoriLocalRing
 import Reciprocity.RegularWeight.Families.AnalyticFunctions.AnalyticWeight
 import Reciprocity.RegularWeight.Families.DistributionModules.KernelDefs
-section
 
 noncomputable section
 namespace PhiModuleTheory.D
@@ -54,8 +53,6 @@ def ClLow : Prop := ∀ (F : Type) [Field F] (O : Subring F) [IsLocalRing O] (L 
 
 end PhiModuleTheory.D
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.D
@@ -82,8 +79,6 @@ def ClassicalQuotientSmallSlope : Prop := ∀ (F : Type) [Field F] (O : Subring 
 
 end PhiModuleTheory.D
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O
@@ -154,5 +149,4 @@ def ClEnd : Prop := ∀ (F : Type) [Field F] (O : Subring F) [IsLocalRing O] (L 
     ProfiniteCoefficientModule.ShortExactExists (stableSubmoduleFiltered M N hN) M (stableQuotientFiltered M N hN)
 
 end PhiModuleTheory.O
-end
 end

@@ -1,6 +1,5 @@
 import AnabelianGeometry.ProPReciprocityLaw.Family.Chart.Presentation
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Two.SmallDisc.Chart
 

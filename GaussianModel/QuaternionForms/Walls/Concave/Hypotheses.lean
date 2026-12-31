@@ -6,7 +6,6 @@ namespace QuaternionForms.Walls.Concave
 open Set Function Filter Topology MeasureTheory
 open scoped ENNReal NNReal
 
-set_option linter.unusedSectionVars false
 
 variable {X ι : Type} [TopologicalSpace X] [MeasurableSpace X] {H : Set (X → ℝ≥0∞)}
 

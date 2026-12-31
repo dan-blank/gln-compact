@@ -5,7 +5,6 @@ open Filter Matrix Function
 open ModelCorollaries.Statement (Rep)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace GeneralLinearForms.Unique.Image
 

@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFields.Complexes.OrdinaryChains.Strata.StandardParabolic
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped Classical
 open Matrix Function Module
 namespace ArtinAllFields.Cx.FlagStrata

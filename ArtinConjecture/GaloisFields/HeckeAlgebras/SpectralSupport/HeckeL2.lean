@@ -4,8 +4,6 @@ import Functoriality.SmallRank.LFunctions.Asai.FlickerIntegral
 import Functoriality.SmallRank.Adeles.AdelicGroups.Topology
 import Functoriality.SmallRank.AutomorphicForms.CuspFormVectors.LocalHeckeOperators
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open NumberField MeasureTheory
 open scoped Classical
 noncomputable section

@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.EveryField.AnnulusArgument.CoefficientLift
 import ArtinConjecture.AllFields.EveryField.Automorphy.SolutionDefs
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 namespace ArtinAllFieldsProofs.CoefficientLiftEvaluation

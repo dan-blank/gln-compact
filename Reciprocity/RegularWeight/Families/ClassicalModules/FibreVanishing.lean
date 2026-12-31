@@ -12,7 +12,6 @@ import Mathlib.LinearAlgebra.Matrix.Permutation
 import Functoriality.SmallRank.AutomorphicForms.DefiniteUnitaryGroups.AlgebraicFormsDefs
 import Reciprocity.RegularWeight.Families.Patching.KonigLemma
 import Reciprocity.RegularWeight.Algebra.CompleteLocalRings.LocalizationQuotient
-section
 
 noncomputable section
 open Matrix ChangeOfWeight.UnipotentCoordinates ChangeOfWeight.MinorMonomialLattice ChangeOfWeight.LoFn ChangeOfWeight.LoCm ChangeOfWeight.LowerUpperIntegrality
@@ -79,8 +78,6 @@ theorem eval_fibrePolynomial {s : ℕ} {T : Finset L.Emb} (lam : L.Emb → Fin L
 end
 end ChangeOfWeight.ClassicalSpaceComparison
 end
-end
-section
 
 noncomputable section
 open Matrix ChangeOfWeight.UnipotentCoordinates ChangeOfWeight.MinorMonomialLattice ChangeOfWeight.LoFn ChangeOfWeight.LoCm ChangeOfWeight.LowerUpperIntegrality ChangeOfWeight.IwahoriLUDecomposition ChangeOfWeight.GoodLowerTriangular
@@ -140,7 +137,6 @@ theorem fib_zero [CharZero F] {s : ℕ} {T : Finset L.Emb} (lam : L.Emb → Fin 
   exact (key e).symm
 
 end ChangeOfWeight.ClassicalSpaceComparison
-end
 end
 section
 
@@ -1254,7 +1250,6 @@ theorem monomial_mem_vlam_of_le_multiplicity {m : ℕ} {F : Type*} [Field F] {O 
 end ChangeOfWeight
 
 end
-section
 
 noncomputable section
 open ChangeOfWeight.UnipotentCoordinates ChangeOfWeight.MinorMonomialLattice ChangeOfWeight.LoFn ChangeOfWeight.LoCm
@@ -1308,8 +1303,6 @@ end
 
 end ChangeOfWeight.ClassicalEvaluationDivisibility
 end
-end
-section
 
 noncomputable section
 open Matrix Finset ChangeOfWeight.MinorMonomialLattice
@@ -1418,8 +1411,6 @@ theorem monomialTupleCombination_zero_of_uni [Infinite F] (a : E → Fin m → �
 
 end ChangeOfWeight.PolynomialRepresentationEntries
 end
-end
-section
 
 noncomputable section
 open Matrix Finset ChangeOfWeight.MinorMonomialLattice ChangeOfWeight.IwahoriLUDecomposition ChangeOfWeight.LowerUpperIntegrality ChangeOfWeight.UnipotentCoordinates ChangeOfWeight.LoCm
@@ -1464,8 +1455,6 @@ theorem monomialTupleCombination_zero_of_disc [Infinite F] (a : E → Fin m → 
 
 end ChangeOfWeight.PolynomialRepresentationEntries
 end
-end
-section
 
 noncomputable section
 open Matrix Finset ChangeOfWeight.MinorMonomialLattice ChangeOfWeight.IwahoriLUDecomposition ChangeOfWeight.LowerUpperIntegrality ChangeOfWeight.UnipotentCoordinates ChangeOfWeight.GoodLowerTriangular ChangeOfWeight.LoCm
@@ -1557,8 +1546,6 @@ theorem classicalExtension_pointMatrixIntegral (f : classicalSpace lam s S) (q :
 
 end ChangeOfWeight.PolynomialRepresentationEntries
 end
-end
-section
 
 noncomputable section
 open Matrix Finset ChangeOfWeight.MinorMonomialLattice ChangeOfWeight.IwahoriLUDecomposition ChangeOfWeight.LowerUpperIntegrality ChangeOfWeight.UnipotentCoordinates ChangeOfWeight.GoodLowerTriangular ChangeOfWeight.LoCm ChangeOfWeight.LoFn
@@ -1648,8 +1635,6 @@ theorem classicalTranslate_clFn (g : L.IntegralMatrix₂) (c : ∀ e : S, Mono (
 
 end ChangeOfWeight.PolynomialRepresentationEntries
 end
-end
-section
 
 noncomputable section
 open Matrix Finset ChangeOfWeight.MinorMonomialLattice ChangeOfWeight.IwahoriLUDecomposition ChangeOfWeight.LowerUpperIntegrality ChangeOfWeight.UnipotentCoordinates ChangeOfWeight.GoodLowerTriangular ChangeOfWeight.LoCm ChangeOfWeight.LoFn
@@ -1734,8 +1719,6 @@ theorem classicalTranslate_scalar (z : L.Op) (f : classicalSpace lam s S) :
 
 end ChangeOfWeight.PolynomialRepresentationEntries
 end
-end
-section
 
 noncomputable section
 open Matrix Finset ChangeOfWeight.MinorMonomialLattice ChangeOfWeight.IwahoriLUDecomposition ChangeOfWeight.LowerUpperIntegrality ChangeOfWeight.UnipotentCoordinates ChangeOfWeight.GoodLowerTriangular ChangeOfWeight.LoCm ChangeOfWeight.LoFn
@@ -1808,8 +1791,6 @@ theorem exists_hasLowerDiagonalExponents (htd : ∀ (e : L.Emb) (x : L.Op) (k : 
 
 end ChangeOfWeight.PolynomialRepresentationEntries
 end
-end
-section
 
 noncomputable section
 open Matrix Finset ChangeOfWeight.MinorMonomialLattice ChangeOfWeight.IwahoriLUDecomposition ChangeOfWeight.LowerUpperIntegrality ChangeOfWeight.UnipotentCoordinates ChangeOfWeight.GoodLowerTriangular ChangeOfWeight.LoCm ChangeOfWeight.LoFn
@@ -1894,8 +1875,6 @@ theorem uniformizerNormalizationFactor_dvd_pow (lam : L.Emb → Fin L.m → ℤ)
 
 end ChangeOfWeight.PolynomialRepresentationEntries
 end
-end
-section
 
 noncomputable section
 open Matrix Finset ChangeOfWeight.MinorMonomialLattice
@@ -1934,8 +1913,6 @@ theorem key_field {m : ℕ} (lam : Fin m → ℤ) (hlam : Antitone lam) (b : Mat
 
 end ChangeOfWeight.PolynomialRepresentationEntries
 end
-end
-section
 
 noncomputable section
 open Matrix Finset ChangeOfWeight.MinorMonomialLattice ChangeOfWeight.IwahoriLUDecomposition ChangeOfWeight.LowerUpperIntegrality ChangeOfWeight.UnipotentCoordinates ChangeOfWeight.GoodLowerTriangular ChangeOfWeight.LoCm ChangeOfWeight.LoFn
@@ -2005,8 +1982,6 @@ theorem classicalTranslate_eq_smul_clAct (lam : L.Emb → Fin L.m → ℤ) (hlam
 
 end ChangeOfWeight.PolynomialRepresentationEntries
 end
-end
-section
 
 noncomputable section
 open Matrix ChangeOfWeight.UnipotentCoordinates ChangeOfWeight.GoodLowerTriangular ChangeOfWeight.MinorMonomialLattice ChangeOfWeight.LoCm ChangeOfWeight.LoFn
@@ -2051,8 +2026,6 @@ def ClRelC : Prop := ∀ (F : Type) [Field F] [CharZero F] (O : Subring F) [IsLo
 
 end ChangeOfWeight.T
 end
-end
-section
 
 noncomputable section
 open Matrix Finset ChangeOfWeight.MinorMonomialLattice ChangeOfWeight.IwahoriLUDecomposition ChangeOfWeight.LowerUpperIntegrality ChangeOfWeight.UnipotentCoordinates ChangeOfWeight.GoodLowerTriangular ChangeOfWeight.LoCm ChangeOfWeight.LoFn
@@ -2175,8 +2148,6 @@ theorem extC_act (hCl : T.ClRelC) (hτ : ∀ e, L.τ e L.ϖp ≠ 0) (j : F →+*
   refine sum_congr rfl fun _ _ => sum_congr rfl fun _ _ => by ring
 end ChangeOfWeight.LoSl
 end
-end
-section
 
 noncomputable section
 open Matrix Finset ChangeOfWeight.MinorMonomialLattice ChangeOfWeight.PolynomialMatrixFunction
@@ -2230,8 +2201,6 @@ theorem theta_act (h : Ix → GL (Fin m) ℂ) (p : ∀ e, Fin (minorSpaceFinrank
 
 end ChangeOfWeight.LoSl
 end
-end
-section
 
 noncomputable section
 open Matrix Finset ChangeOfWeight.MinorMonomialLattice ChangeOfWeight.PolynomialMatrixFunction
@@ -2299,8 +2268,6 @@ theorem chg_basis {Y P : Type} [Fintype P] [DecidableEq P] {d : ℕ} (θ : P →
 
 end ChangeOfWeight.LoSl
 end
-end
-section
 
 noncomputable section
 open Matrix Finset ChangeOfWeight.MinorMonomialLattice ChangeOfWeight.PolynomialMatrixFunction ChangeOfWeight.IwahoriLUDecomposition ChangeOfWeight.LowerUpperIntegrality ChangeOfWeight.UnipotentCoordinates ChangeOfWeight.GoodLowerTriangular ChangeOfWeight.LoCm ChangeOfWeight.LoFn
@@ -2368,8 +2335,6 @@ theorem extC_sum (hCl : T.ClRelC) (hτ : ∀ e, L.τ e L.ϖp ≠ 0) (j : F →+*
 end
 end ChangeOfWeight.LoSl
 end
-end
-section
 
 noncomputable section
 open Matrix Finset ChangeOfWeight.MinorMonomialLattice ChangeOfWeight.UnipotentCoordinates ChangeOfWeight.GoodLowerTriangular ChangeOfWeight.LoCm
@@ -2397,8 +2362,6 @@ theorem eval_minorCombinationPolynomial {R' : Type} [CommRing R'] (a : E → Fin
 
 end ChangeOfWeight.LoSr
 end
-end
-section
 
 noncomputable section
 open Matrix Finset ChangeOfWeight.MinorMonomialLattice ChangeOfWeight.UnipotentCoordinates ChangeOfWeight.GoodLowerTriangular ChangeOfWeight.LoCm
@@ -2424,8 +2387,6 @@ theorem clRelCHolds : ChangeOfWeight.T.ClRelC := by
 
 end ChangeOfWeight
 end
-end
-section
 
 namespace ChangeOfWeight
 
@@ -2434,7 +2395,6 @@ theorem productIndependence_holds : ChangeOfWeight.T.ProductIndependence := fun 
 theorem independenceBaseChange_holds : ChangeOfWeight.T.IndependenceBaseChange := fun F _ O K _ j X d v hv => ChangeOfWeight.PointSpanDualIndependence.linearIndependent_field_extension F O K j X d v hv
 
 end ChangeOfWeight
-end
 section
 
 open Matrix

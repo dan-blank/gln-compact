@@ -1,6 +1,5 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_Algebra_trdeg_quotient_lt
 
 universe u v
@@ -85,7 +84,6 @@ theorem solution {K : Type u} {R : Type v} [Field K] [CommRing R] [IsDomain R] [
   omega
 end S_Algebra_trdeg_quotient_lt
 end FermatProofs
-end
 section
 
 universe u v

@@ -7,7 +7,6 @@ open NumberField
 open scoped Classical
 noncomputable section
 namespace ArtinGaloisProofs.ClassFieldTheoryCharacters
-set_option linter.unusedSectionVars false
 variable {F : DworkFamily.St.Fld} [NumberField F] {ρ : DworkFamily.St.AbsGaloisRat → GL (Fin 1) ℂ}
 
 def chi (ρ : DworkFamily.St.AbsGaloisRat → GL (Fin 1) ℂ) (hρ : ArtinGalois.Aut.ArtinRep F ρ) : ↥(CharactersWithLocalConditions.Gal F) →* ℂˣ where

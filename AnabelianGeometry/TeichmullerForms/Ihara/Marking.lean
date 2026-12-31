@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.LGroup.Ihara
 import AnabelianGeometry.TeichmullerForms.Ihara.Corollaries
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.HyperbolicCurveLGroup.Ihara

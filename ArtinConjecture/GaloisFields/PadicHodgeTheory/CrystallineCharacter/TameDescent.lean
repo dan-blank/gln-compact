@@ -2,7 +2,6 @@ import Reciprocity.RegularWeight.PadicHodgeTheory.Polytope.CrystallineCharacters
 import Reciprocity.RegularWeight.GaloisRepresentations.TensorInduction.TypesByRanks
 import Reciprocity.RegularWeight.GaloisRepresentations.LocalData.CrystallineCharacters
 set_option autoImplicit false
-set_option linter.unusedVariables false
 
 open PadicHodge
 open scoped Matrix

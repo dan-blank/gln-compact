@@ -5,7 +5,6 @@ import ArtinConjecture.GaloisFields.LFunctions.LocalConstants.ArtinRestriction
 set_option autoImplicit false
 set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 400000
-set_option linter.style.haveILetI false
 open NumberField IsDedekindDomain Polynomial DworkFamily.St
 open scoped Classical Pointwise
 noncomputable section

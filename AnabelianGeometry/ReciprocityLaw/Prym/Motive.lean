@@ -4,7 +4,6 @@ import AnabelianGeometry.ReciprocityLaw.Prym.MotiveSummand
 import AnabelianGeometry.ReciprocityLaw.Motives.CohomologyTrace
 import AnabelianGeometry.ReciprocityLaw.Motives.Kummer
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Prym

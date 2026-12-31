@@ -23,7 +23,6 @@ import Mathlib.Algebra.Module.LocalizedModule.Basic
 import Reciprocity.RegularWeight.Families.Patching.FiniteSlopeFunctor
 import Mathlib.Data.Set.Card
 import Mathlib.RingTheory.Noetherian.Basic
-section
 
 namespace ChangeOfWeight.KonigSequenceLemma
 open CategoryTheory
@@ -40,8 +39,6 @@ theorem konigSeq (X : ℕ → Type) [∀ n, Finite (X n)] [∀ n, Nonempty (X n)
   exact this
 
 end ChangeOfWeight.KonigSequenceLemma
-end
-section
 
 namespace ChangeOfWeight.CompatibleFamilyCombination
 variable {A : Type} [CommRing A] {B : Type} [CommRing B] (σ : A →+* B) (m : Ideal A)
@@ -122,7 +119,6 @@ theorem closeC [IsAdicComplete m A] (hfin : ∀ l, Finite (A ⧸ m ^ l))
     rw [comb_eq σ m hkill g l L c h3, h4]
 
 end ChangeOfWeight.CompatibleFamilyCombination
-end
 section
 
 open scoped Matrix
@@ -305,7 +301,6 @@ theorem index_localSubgroup_eq_deg (k : Fld) {j : Qb →+* Ql l} {P : Ideal Zb} 
 end
 end ChangeOfWeight.OrbitIndexDimension
 end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -330,8 +325,6 @@ def IntertwinerTransfer : Prop := ∀ (T : Type) [CommRing T] (M : ℕ → Type)
 end T
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -392,8 +385,6 @@ end
 end AdjacentRelabelling
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -490,8 +481,6 @@ theorem dimInt {T : Type} [CommRing T] (S : Subring T) (P : Ideal T) [P.IsPrime]
 end LengthDimensionTransfer
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -564,8 +553,6 @@ end
 end LengthDimensionTransfer
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -617,8 +604,6 @@ end
 end LengthDimensionTransfer
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -680,8 +665,6 @@ end
 end LengthDimensionTransfer
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -737,8 +720,6 @@ end
 end LengthDimensionTransfer
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -796,8 +777,6 @@ end
 end LengthDimensionTransfer
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -864,8 +843,6 @@ end
 end LengthDimensionTransfer
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -946,8 +923,6 @@ end
 end LengthDimensionTransfer
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -1057,8 +1032,6 @@ end
 end LengthDimensionTransfer
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -1102,8 +1075,6 @@ theorem locTrans {T : Type} [CommRing T] (M : Type) [AddCommGroup M] [Module T M
 end LengthDimensionTransfer
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -1213,13 +1184,10 @@ theorem intertwinerTransfer_holds : ChangeOfWeight.T.IntertwinerTransfer := by
 end LengthDimensionTransfer
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
 namespace IndicatorCocharacter
-set_option linter.unusedSectionVars false
 open EichlerShimuraIwahori.BernsteinThetaCommutation EichlerShimuraIwahori.IwahoriHeckeStatements
 
 section
@@ -1328,13 +1296,10 @@ end
 end IndicatorCocharacter
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
 namespace IndicatorCocharacter
-set_option linter.unusedSectionVars false
 open EichlerShimuraIwahori.BernsteinThetaCommutation EichlerShimuraIwahori.IwahoriHeckeStatements
 
 theorem commute_of_forall_mul_comm {R : Type} [Ring R] {U : ℕ → R} (hUc : ∀ j k, U j * U k = U k * U j) (j k : ℕ) :
@@ -1406,13 +1371,10 @@ end
 end IndicatorCocharacter
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
 namespace IndicatorCocharacter
-set_option linter.unusedSectionVars false
 
 section
 variable {T : Type} [CommRing T] {M : ℕ → Type} [∀ j, AddCommGroup (M j)] [∀ j, Module T (M j)]
@@ -1468,13 +1430,10 @@ end
 end IndicatorCocharacter
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
 namespace IndicatorCocharacter
-set_option linter.unusedSectionVars false
 open Polynomial
 
 section
@@ -1580,13 +1539,10 @@ end
 end IndicatorCocharacter
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
 namespace IndicatorCocharacter
-set_option linter.unusedSectionVars false
 open EichlerShimuraIwahori.BernsteinThetaCommutation EichlerShimuraIwahori.IwahoriHeckeStatements
 
 section
@@ -1625,13 +1581,10 @@ end
 end IndicatorCocharacter
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
 namespace IndicatorCocharacter
-set_option linter.unusedSectionVars false
 open EichlerShimuraIwahori.BernsteinThetaCommutation EichlerShimuraIwahori.IwahoriHeckeStatements
 
 section
@@ -1720,8 +1673,6 @@ end
 end IndicatorCocharacter
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 open MvPolynomial
@@ -1800,7 +1751,6 @@ theorem IsPolynomialFunction.eq_zero_mul [Infinite F] {f q : (ι → F) → F} (
   rw [hP, hP0, map_zero]
 
 end ChangeOfWeight.PolynomialRepresentationEntries
-end
 end
 section
 
@@ -2255,7 +2205,6 @@ theorem liftPt {P B : Type} [CommRing P] [CommRing B] [IsDomain B] [Algebra (OE 
 
 end ChangeOfWeight.PowerSeriesActions
 end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -2296,8 +2245,6 @@ theorem fin_quot_ann (R S M : Type) [CommRing R] [CommRing S] [Algebra R S] [IsN
 end GaloisRingLocalization
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight.PrimeTransferLocalization
@@ -2330,8 +2277,6 @@ theorem withBot_add_one_le_of_le (a : ℕ) (x : WithBot ℕ∞) (h : (a : WithBo
 
 end ChangeOfWeight.PrimeTransferLocalization
 end
-end
-section
 
 namespace ChangeOfWeight.SemilinearLengthEquality
 
@@ -2387,8 +2332,6 @@ theorem lenEqOfSemi {R R' N N' : Type*} [CommRing R] [CommRing R'] [AddCommGroup
   rw [Module.length, Module.length, WithBot.unbot_inj, Order.krullDim_eq_of_orderIso φ]
 
 end ChangeOfWeight.SemilinearLengthEquality
-end
-section
 
 namespace ChangeOfWeight.SemilinearLengthEquality
 open LocalizedModule
@@ -2430,8 +2373,6 @@ theorem localizedModuleMap_add (x y : LocalizedModule (P.comap f).primeCompl M) 
 
 end
 end ChangeOfWeight.SemilinearLengthEquality
-end
-section
 
 namespace ChangeOfWeight.SemilinearLengthEquality
 open LocalizedModule
@@ -2494,8 +2435,6 @@ theorem emap_surjective : Function.Surjective (emap f P hfm) := by
 
 end
 end ChangeOfWeight.SemilinearLengthEquality
-end
-section
 
 namespace ChangeOfWeight.SemilinearLengthEquality
 open LocalizedModule
@@ -2550,8 +2489,6 @@ theorem dResLenHolds : ChangeOfWeight.T.DResLen := by
 
 end ChangeOfWeight
 
-end
-section
 
 namespace ChangeOfWeight.AnnihilatorRelations
 open CompatibleFamilyCombination
@@ -2598,8 +2535,6 @@ def actionCoeffSubmodule (r : J → ℕ) (g : ∀ j, Fin (r j) → ∀ l, V j l)
     simp only [comb, Pi.smul_apply, smul_eq_mul, map_mul, mul_smul, Finset.smul_sum]
 
 end ChangeOfWeight.AnnihilatorRelations
-end
-section
 
 namespace ChangeOfWeight.FamilyNakayama
 open CompatibleFamilyCombination AnnihilatorRelations
@@ -2673,8 +2608,6 @@ theorem nakayama (m : Ideal A) [IsAdicComplete m A] (hfinA : ∀ l, Finite (A �
   exact ⟨c, hc⟩
 
 end ChangeOfWeight.FamilyNakayama
-end
-section
 
 namespace ChangeOfWeight.FiniteGenerationSubExt
 open CompatibleFamilyCombination AnnihilatorRelations FamilyNakayama
@@ -2751,8 +2684,6 @@ theorem fg_ext [IsNoetherianRing A] {V1 V2 : ℕ → Type} [∀ l, AddCommGroup 
       LinearMap.map_smul]
 
 end ChangeOfWeight.FiniteGenerationSubExt
-end
-section
 
 namespace ChangeOfWeight.AnnihilatorFinitenessBase
 open CompatibleFamilyCombination AnnihilatorRelations
@@ -2789,8 +2720,6 @@ theorem annFin1 [IsNoetherianRing A] (r : J → ℕ) (g : ∀ j, Fin (r j) → �
   rw [this, comb_sum, sub_self]
 
 end ChangeOfWeight.AnnihilatorFinitenessBase
-end
-section
 
 namespace ChangeOfWeight.AnnihilatorFinitenessDescent
 open CompatibleFamilyCombination AnnihilatorRelations
@@ -2864,4 +2793,3 @@ theorem annFin2 (m : Ideal A) [IsAdicComplete m A] (hfinA : ∀ l, Finite (A ⧸
     exact absurd (down (tW t r) _ (comb_cmp σ (tW t r) ψ hψ a0) (L ξ) d (hd ▸ hN0)) hs
 
 end ChangeOfWeight.AnnihilatorFinitenessDescent
-end

@@ -7,9 +7,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open ArtinGalois.ArchimedeanStandardDatum
 open AutomorphicCohomology (GfN cohomologyBottomDegree lz)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace ArtinGaloisProofs.HarmonicModuleWeight
 open UnitaryBaseChange.FlathDecompositionLemmas UnitaryBaseChange.SP

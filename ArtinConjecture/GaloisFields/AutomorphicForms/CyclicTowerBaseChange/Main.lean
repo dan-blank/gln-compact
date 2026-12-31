@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.Statements.FamilyAssembly.Implications
 import ArtinConjecture.GaloisFields.AutomorphicForms.CyclicTowerBaseChange.ExistenceCriterion
 set_option autoImplicit false
-set_option linter.all false
 set_option maxHeartbeats 800000
 open NumberField IsDedekindDomain Filter
 open scoped Classical

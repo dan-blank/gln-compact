@@ -4,7 +4,6 @@ import Functoriality.SmallRank.Assembly.CuspForms.FunctionsAndRepresentations
 section
 open NumberField IsDedekindDomain Matrix Complex Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers.H.HilbertWeightRaising
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk
@@ -164,7 +163,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Complex Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers.H.HilbertWeightRaising
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk
@@ -354,7 +352,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Complex Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers.H.HilbertWeightRaising
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk
@@ -448,7 +445,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Complex Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers.H.HilbertWeightRaising
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk
@@ -554,7 +550,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Complex Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers.H
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk

@@ -7,7 +7,6 @@ import Functoriality.SmallRank.LFunctions.RankinSelbergLocal.UnramifiedFactors
 section
 open NumberField Matrix MeasureTheory Filter Topology
 open scoped Classical ContDiff
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.E
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk WBC

@@ -5,7 +5,6 @@ namespace AlgebraicNumberTheory
 open NumberField IsDedekindDomain
 open scoped Classical Pointwise
 
-set_option linter.unusedSectionVars false
 
 variable {K L : Type} [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L]
 

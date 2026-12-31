@@ -3,7 +3,6 @@ import Results.AllFields.ProperMotives.ProjectorStatement
 import Results.Clauses.EtaleCohomology.SmoothProper.GoodReductionStatement
 import Results.Clauses.Motives.Correspondences.ChowStatement
 
-set_option autoImplicit false
 
 noncomputable section
 

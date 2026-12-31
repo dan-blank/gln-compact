@@ -1,7 +1,6 @@
 import AnabelianGeometry.ReciprocityLaw.Curves
 import AnabelianGeometry.TeichmullerForms.LGroup.Defs
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Forms.HyperbolicCurveLGroup
 open Function

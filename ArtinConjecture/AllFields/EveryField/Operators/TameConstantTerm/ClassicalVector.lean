@@ -1,6 +1,5 @@
 import ArtinConjecture.SolubleLayers.LinearMethod.ZetaOperator.Kernel
 import ArtinConjecture.SolubleLayers.LinearMethod.ZetaOperator.KroneckerSeries.QuadraticLattices
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical
 open Matrix Function MvPolynomial

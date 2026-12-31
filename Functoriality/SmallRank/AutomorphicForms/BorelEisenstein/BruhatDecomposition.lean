@@ -9,9 +9,6 @@ import Functoriality.SmallRank.AutomorphicForms.BorelEisenstein.LocalSections
 import Functoriality.SmallRank.AutomorphicForms.BorelEisenstein.AdelicHaarMeasure
 section
 open Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace UnitaryWhittaker.B1.BruhatDecompositionGL
 variable {F : Type} [Field F] {n : ℕ}
@@ -111,8 +108,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.B1
 open AutomorphicRepresentationsGL SymplecticTransfer
@@ -241,8 +236,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.B1
 open AutomorphicRepresentationsGL SymplecticTransfer
@@ -412,8 +405,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.B1
 open AutomorphicRepresentationsGL SymplecticTransfer
@@ -570,8 +561,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.B1
 open AutomorphicRepresentationsGL SymplecticTransfer
@@ -753,8 +742,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.B1
 open AutomorphicRepresentationsGL SymplecticTransfer RankinSelbergTheory ArchimedeanWhittakerTheory UnitaryWhittaker.B
@@ -847,8 +834,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.B1
 open AutomorphicRepresentationsGL SymplecticTransfer RankinSelbergTheory ArchimedeanWhittakerTheory UnitaryWhittaker.B
@@ -943,8 +928,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.B1
 open AutomorphicRepresentationsGL SymplecticTransfer RankinSelbergTheory ArchimedeanWhittakerTheory UnitaryWhittaker.B
@@ -1061,8 +1044,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.B1
 open AutomorphicRepresentationsGL SymplecticTransfer RankinSelbergTheory ArchimedeanWhittakerTheory UnitaryWhittaker.B
@@ -1157,8 +1138,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.B1
 open AutomorphicRepresentationsGL SymplecticTransfer RankinSelbergTheory ArchimedeanWhittakerTheory UnitaryWhittaker.B SymplecticTransfer.AbstractUnfolding
@@ -1254,8 +1233,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.B1
 open AutomorphicRepresentationsGL SymplecticTransfer RankinSelbergTheory ArchimedeanWhittakerTheory UnitaryWhittaker.B SymplecticTransfer.AbstractUnfolding
@@ -1376,8 +1353,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.B1
 open AutomorphicRepresentationsGL SymplecticTransfer RankinSelbergTheory ArchimedeanWhittakerTheory UnitaryWhittaker.B SymplecticTransfer.AbstractUnfolding
@@ -1522,8 +1497,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.B1
 open AutomorphicRepresentationsGL SymplecticTransfer RankinSelbergTheory ArchimedeanWhittakerTheory UnitaryWhittaker.B SymplecticTransfer.AbstractUnfolding
@@ -1614,8 +1587,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.B1
 open AutomorphicRepresentationsGL SymplecticTransfer RankinSelbergTheory ArchimedeanWhittakerTheory UnitaryWhittaker.B
@@ -1761,8 +1732,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.B1
 open AutomorphicRepresentationsGL SymplecticTransfer RankinSelbergTheory ArchimedeanWhittakerTheory UnitaryWhittaker.B SymplecticTransfer.AbstractUnfolding
@@ -1841,6 +1810,4 @@ theorem e1 : E1 := fun K _ _ m hm => by
 end UnitaryWhittaker.B
 end
 end
-section
 theorem UnitaryWhittaker.borelEisenstein_holds : ArchimedeanWhittakerTheory.BorelEisensteinAbsoluteConvergence := UnitaryWhittaker.B.e3 UnitaryWhittaker.B.e1 UnitaryWhittaker.B.e2
-end

@@ -2,7 +2,6 @@ import AutomorphicForms.GeneralLinear.NumberFields.Statements.Complements.FieldC
 
 open NumberField Filter Topology RamanujanSelberg Matrix
 
-set_option linter.dupNamespace false
 noncomputable section
 namespace GeneralLinearForms.MainStatements₂.Shape
 variable (L : Langlands)

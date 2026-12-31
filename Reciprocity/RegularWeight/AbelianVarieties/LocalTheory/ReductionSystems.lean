@@ -8,7 +8,6 @@ import Functoriality.SmallRank.Algebra.CentralSimpleAlgebras.LocalDivisionRamifi
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.DedekindDomains.CompletionFiniteResidueField
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.DedekindDomains.CompletionIntegersAdicComplete
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField IsLocalRing
@@ -115,7 +114,6 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField IsLocalRing
 open scoped Matrix
 noncomputable section
@@ -205,7 +203,6 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open NumberField Matrix CategoryTheory AlgebraicGeometry
@@ -267,13 +264,11 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open NumberField IsDedekindDomain IsLocalRing
 open scoped Matrix
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace IwahoriModel
 namespace DegreeOnePlaceValuation
@@ -442,13 +437,11 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open NumberField IsDedekindDomain IsLocalRing
 open scoped Matrix
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace IwahoriModel
 namespace AdaptedIntegralMatrices
@@ -670,13 +663,11 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open NumberField IsDedekindDomain IsLocalRing
 open scoped Matrix
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace IwahoriModel
 namespace DiagonalLatticeDivisibility
@@ -800,13 +791,11 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open NumberField IsDedekindDomain IsLocalRing
 open scoped Matrix
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace IwahoriModel
 namespace TorsionPointCardinality

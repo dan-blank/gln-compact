@@ -2,7 +2,6 @@ import Functoriality.SmallRank.PadicGroups.LocalLanglands.Twists
 import Functoriality.SmallRank.PadicGroups.GenericRepresentations.GelfandKazhdan
 import Functoriality.SmallRank.PadicGroups.GelfandKazhdan.Main
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AutomorphicRepresentationsGL.Ld

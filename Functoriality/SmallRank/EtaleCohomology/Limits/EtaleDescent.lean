@@ -2,7 +2,6 @@ import Functoriality.SmallRank.EtaleCohomology.Foundations.EtaleSheaves
 section
 open CategoryTheory Limits AlgebraicGeometry Opposite TensorProduct
 noncomputable section
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency.types false
 namespace EtaleCohomologyTheory
 
@@ -48,7 +47,6 @@ end
 section
 open CategoryTheory Limits AlgebraicGeometry Opposite
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace EtaleCohomologyTheory
 variable {I : Type} [SmallCategory I] [IsCofiltered I] (F : I ⥤ SmallScheme₂) (c : Cone F)
 variable (hc : IsLimit c) [∀ i, IsQuasiCompactSeparated (F.obj i)] [∀ {i j} (a : i ⟶ j), IsAffineHom (F.map a)]

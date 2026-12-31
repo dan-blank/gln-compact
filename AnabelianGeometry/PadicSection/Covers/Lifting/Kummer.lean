@@ -2,7 +2,6 @@ import AnabelianGeometry.PadicSection.Covers.Lifting.Newton
 import AnabelianGeometry.PadicSection.Covers.Lifting.Approximation
 import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Part26.CurvesPositiveCharacteristic.FirstLemmas.Part11
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.PadicSection.Covers.Lift
 open AbsoluteGrothendieck.ClassGroupPTorsion.C ProPGrothendieck.MotivicMarkedExtensions.T1 Finsupp

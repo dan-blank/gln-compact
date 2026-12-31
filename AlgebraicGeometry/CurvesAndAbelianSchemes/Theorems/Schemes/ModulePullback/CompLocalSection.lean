@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackLocalSection
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_pullbackComp_hom_app_pullbackLocalSection
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 universe u
@@ -60,10 +58,8 @@ theorem solution
   exact AlgebraicGeometry.Scheme.Modules.PullbackCompSection.pullbackComp_hom_app_pullbackLocalSection f g M U s
 end S_AlgebraicGeometry_Scheme_Modules_pullbackComp_hom_app_pullbackLocalSection
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

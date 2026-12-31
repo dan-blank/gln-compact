@@ -3,8 +3,6 @@ import Functoriality.SmallRank.GaloisRepresentations.UnitaryGroups.SchurDensity
 section
 open scoped Classical NumberField TensorProduct Matrix
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Polynomial Filter
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitarySimilitudeShimura.D
 open UnitarySimilitudeShimura.Hk
@@ -89,8 +87,6 @@ end
 section
 open scoped Classical NumberField TensorProduct Matrix
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Polynomial Filter
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitarySimilitudeShimura.D
 open UnitarySimilitudeShimura.Hk
@@ -165,8 +161,6 @@ end
 section
 open scoped Classical NumberField TensorProduct Matrix
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Polynomial Filter
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitarySimilitudeShimura.D
 open UnitarySimilitudeShimura.Hk

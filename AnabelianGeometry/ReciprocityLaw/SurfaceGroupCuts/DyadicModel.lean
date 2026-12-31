@@ -6,7 +6,6 @@ import AnabelianGeometry.ReciprocityLaw.HodgeTateWeights.CurvePlaceCompletion
 import AnabelianGeometry.ReciprocityLaw.HodgeTateWeights.Embeddings
 import AnabelianGeometry.ReciprocityLaw.HodgeTateWeights.FillingDefs
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Cuts.Dyadic

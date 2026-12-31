@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.Statements.Periods.LocalFactorization
 import ArtinConjecture.GaloisFields.Statements.ThetaSystems.FiniteCentralCharacter
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField MeasureTheory
 open scoped Classical ComplexConjugate
 noncomputable section

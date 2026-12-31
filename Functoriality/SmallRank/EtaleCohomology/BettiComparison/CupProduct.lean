@@ -7,7 +7,6 @@ open CategoryTheory Limits AlgebraicGeometry Opposite EtaleCohomologyTheory
 noncomputable section
 namespace UniformisedCohomology
 namespace CupProductUniqueness
-set_option linter.unusedSectionVars false
 open BarComplexFibres OpenPartExtension EtaleSectionMultiplication EtaleSectionRestriction
 variable {Λ : Type} [CommRing Λ]
 
@@ -142,7 +141,6 @@ open CategoryTheory Limits AlgebraicGeometry Opposite EtaleCohomologyTheory
 noncomputable section
 namespace UniformisedCohomology
 namespace CupProductChainMultiplication
-set_option linter.unusedSectionVars false
 open BarComplexFibres OpenPartExtension BarChainComplex EtaleSectionMultiplication CupProductUniqueness
 variable {Λ : Type} [CommRing Λ]
 
@@ -261,7 +259,6 @@ open CategoryTheory Limits AlgebraicGeometry Opposite EtaleCohomologyTheory
 noncomputable section
 namespace UniformisedCohomology
 namespace CupProductAction
-set_option linter.unusedSectionVars false
 open BarComplexFibres OpenPartExtension BarChainComplex BarCohomologyComparison EtaleSectionMultiplication CupProductUniqueness CupProductChainMultiplication
 variable {Λ : Type} [CommRing Λ] {G D : Type} [Group G] [TopologicalSpace D] [MulAction G D] {n : ℕ}
   (h : Hy Λ G D n) {U : UniformisationData₃ Λ G D}

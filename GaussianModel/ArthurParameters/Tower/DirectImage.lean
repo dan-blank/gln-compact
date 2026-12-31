@@ -6,7 +6,6 @@ open CategoryTheory Limits RamanujanBound Axes Pairing Descent Serre Functor
 
 noncomputable section
 
-set_option linter.unusedSectionVars false
 
 attribute [local instance] HasDerivedCategory.standard
 

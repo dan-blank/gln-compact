@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFields.EveryField.Operators.KappaSymmetry.IdentityTheorem
 import ArtinConjecture.AllFields.EveryField.Operators.KappaSymmetry.ReferenceFunction
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical
 open Filter Topology Function IsLocalRing

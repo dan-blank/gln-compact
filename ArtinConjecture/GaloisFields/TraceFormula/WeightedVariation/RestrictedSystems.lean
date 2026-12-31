@@ -2,8 +2,6 @@ import ArtinConjecture.GaloisFields.TraceFormula.WeightedVariation.RestrictedFin
 import ArtinConjecture.GaloisFields.TraceFormula.WeightedVariation.SumOverSlices
 import ArtinConjecture.GaloisFields.TraceFormula.WeightedVariation.TruncatedTestFunction
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open NumberField IsDedekindDomain Filter Topology Complex MeasureTheory Matrix
 open scoped Classical ENNReal
 noncomputable section

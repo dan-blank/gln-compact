@@ -5,7 +5,6 @@ import AnabelianGeometry.CoveringTowers.Cyclic.Order
 import AnabelianGeometry.CoveringTowers.Cyclic.SelfDual
 import AnabelianGeometry.CoveringTowers.Iwasawa.Logarithm
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower.Cyclic
 

@@ -1,7 +1,6 @@
 import Results.Clauses.AbelianVarieties.GroupSchemes.BaseChange
 import AnabelianGeometry.SectionConjecture.Jacobians.Defs
 
-set_option autoImplicit false
 
 noncomputable section
 namespace SectionsAndComplements.Jac

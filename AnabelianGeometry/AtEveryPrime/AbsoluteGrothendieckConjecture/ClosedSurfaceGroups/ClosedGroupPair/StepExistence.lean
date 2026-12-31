@@ -2,7 +2,6 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedSurfaceGroups.Clos
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.ClosedSurfaceGroups.ClosedGroupPair.PullbackForms
 
 
-section
 
 namespace AbsoluteGrothendieck.ClosedSurfaceGroupGalois.W72
 open AbsoluteGrothendieck.ClosedSurfaceGroupGalois.L0
@@ -13,4 +12,3 @@ theorem stepsExist_of_existence_atEveryPrime (hE : ClosedGroupDataExistAtEveryPr
 
 end AbsoluteGrothendieck.ClosedSurfaceGroupGalois.W72
 
-end

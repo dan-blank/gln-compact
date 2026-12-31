@@ -1,6 +1,5 @@
 import ZilberPink.SiegelEffective.IntermediateStatements
 
-set_option autoImplicit false
 noncomputable section
 namespace SiegelEffective
 open SiegelZilberPink MvPolynomial

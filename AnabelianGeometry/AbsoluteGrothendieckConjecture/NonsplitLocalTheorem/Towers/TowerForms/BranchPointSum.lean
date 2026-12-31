@@ -1,7 +1,6 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Notation
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Towers.TowerForms.CuspRepresentatives
 
-section
 namespace AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers.LA
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.CrossedProductExtension.L0 AbsoluteGrothendieck.FunctionFieldAdelesRiemannRoch AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers.GA
 noncomputable section
@@ -142,9 +141,7 @@ theorem sum_cuspExponent_eq_index_mul_lambda (hC : Cus_Cut p) (hD : Homomorphism
 
 end
 end AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers.LA
-end
 
-section
 namespace AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers.LA
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.CrossedProductExtension.L0 AbsoluteGrothendieck.FunctionFieldAdelesRiemannRoch AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers.GA
 noncomputable section
@@ -319,4 +316,3 @@ theorem lam_main (hG : GaloisTheoryStatement p) (hD : HomomorphismFormsExist₂ 
 
 end
 end AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers.LA
-end

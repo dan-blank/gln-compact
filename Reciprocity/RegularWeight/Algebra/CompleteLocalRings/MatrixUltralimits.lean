@@ -383,7 +383,6 @@ theorem taylor_wiles_places_good : FramedDeformation.FormsPushforward.T.TaylorWi
 end FramedDeformation.TaylorWilesPlaces₂
 end
 end
-section
 
 namespace FramedDeformation.UltralimitStatements
 
@@ -400,7 +399,6 @@ theorem taylorWilesPlacesGood_holds : FramedDeformation.FormsPushforward.T.Taylo
 
 end FramedDeformation.UltralimitStatements
 
-end
 section
 
 open scoped Matrix Classical NumberField
@@ -534,7 +532,6 @@ section
 open scoped Matrix Classical NumberField
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace FramedDeformation.FixedFormsProduct
 open FramedDeformation.DefiniteUnitaryForms FramedDeformation.AuxiliaryLevelStatements FramedDeformation.LevelCoinductionStatements FramedDeformation.LevelFunctionStatements FramedDeformation.LevelProjectionHom
@@ -618,7 +615,6 @@ section
 open scoped Matrix Classical NumberField
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace FramedDeformation.LocalLevelAction
 open FramedDeformation.DefiniteUnitaryForms FramedDeformation.AuxiliaryLevelStatements FramedDeformation.LevelCoinductionStatements FramedDeformation.LevelFunctionStatements FramedDeformation.LevelProjectionHom FramedDeformation.FixedFormsProduct FramedDeformation.LocalFactorTranslation
@@ -702,7 +698,6 @@ section
 open scoped Matrix Classical NumberField
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace FramedDeformation.HeckeUniformizerOperators
 open FramedDeformation.DefiniteUnitaryForms FramedDeformation.AuxiliaryLevelStatements FramedDeformation.LevelCoinductionStatements FramedDeformation.LevelFunctionStatements FramedDeformation.LevelProjectionHom FramedDeformation.FixedFormsProduct FramedDeformation.LocalLevelAction FramedDeformation.LocalFactorTranslation
@@ -874,17 +869,14 @@ theorem FramedDeformation.LevelFunctionStatements.lvl_holds : FramedDeformation.
 
 end
 end
-section
 
 theorem FramedDeformation.FormComparisonStatements.formComparison_holds : FramedDeformation.FormComparisonStatements.T.BaseLevelFormsComparison :=
   FramedDeformation.FormComparisonAssembly.formComparison_of FramedDeformation.bas_holds FramedDeformation.LevelFunctionStatements.lvl_holds FramedDeformation.LevelCoinductionStatements.trivCoh_holds
 
-end
 section
 
 open scoped Matrix Classical NumberField
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace FramedDeformation.LocalLevelFiniteness
 open FramedDeformation.DefiniteUnitaryForms FramedDeformation.AuxiliaryLevelStatements FramedDeformation.LevelCoinductionStatements FramedDeformation.LevelFunctionStatements FramedDeformation.LevelProjectionHom FramedDeformation.FixedFormsProduct FramedDeformation.LocalFactorTranslation
@@ -1022,7 +1014,6 @@ section
 
 open scoped Matrix Classical NumberField
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace FramedDeformation.FormReductionSpan
 open FramedDeformation.DefiniteUnitaryForms FramedDeformation.AuxiliaryLevelStatements FramedDeformation.LevelCoinductionStatements FramedDeformation.LevelFunctionStatements FramedDeformation.LevelProjectionHom FramedDeformation.FixedFormsProduct FramedDeformation.LocalLevelFiniteness
@@ -1111,7 +1102,6 @@ section
 
 open scoped Matrix Classical NumberField
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace FramedDeformation.ReductionDiamondCompatibility
 open FramedDeformation.DefiniteUnitaryForms FramedDeformation.AuxiliaryLevelStatements FramedDeformation.LevelCoinductionStatements FramedDeformation.LevelFunctionStatements FramedDeformation.LevelProjectionHom FramedDeformation.FixedFormsProduct FramedDeformation.LocalLevelFiniteness FramedDeformation.FormReductionSpan FramedDeformation.LocalFactorTranslation
@@ -1159,7 +1149,6 @@ section
 
 open scoped Matrix Classical NumberField
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace FramedDeformation.ReductionHeckeCompatibility
 open FramedDeformation.DefiniteUnitaryForms FramedDeformation.AuxiliaryLevelStatements FramedDeformation.LevelCoinductionStatements FramedDeformation.LevelFunctionStatements FramedDeformation.LevelProjectionHom FramedDeformation.FixedFormsProduct FramedDeformation.LocalLevelFiniteness FramedDeformation.FormReductionSpan FramedDeformation.LocalFactorTranslation
@@ -1289,7 +1278,6 @@ section
 open scoped Matrix Classical NumberField
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace FramedDeformation.HeckeScalarAction
 open FramedDeformation.DefiniteUnitaryForms FramedDeformation.HeckeCommutationStatements

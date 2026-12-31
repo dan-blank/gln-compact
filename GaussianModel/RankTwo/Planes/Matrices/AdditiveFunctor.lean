@@ -6,7 +6,6 @@ open GaussianFoundations Maass Filter Matrix Topology
 open GaussianFoundations.Motives (Qbar)
 open Fintype (card)
 open scoped Kronecker
-set_option linter.unusedSectionVars false
 variable {τ : Scale} {Q : Width τ} {ι ι' ι'' ι''' : τ → Type} {κ κ' κ'' κ''' μ α β : Type} [Finite κ] [Finite κ'] [Finite κ''] [Finite κ'''] [Finite μ]
   [∀ i, Fintype (ι i)] [∀ i, Fintype (ι' i)] [∀ i, Fintype (ι'' i)] [∀ i, Fintype (ι''' i)]
 

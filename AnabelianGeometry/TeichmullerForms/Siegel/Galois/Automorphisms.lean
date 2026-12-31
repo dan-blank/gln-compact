@@ -1,7 +1,6 @@
 import ZilberPink.Siegel.ProjectiveModels.ComplexAutomorphisms
 import ZilberPink.Siegel.ProjectiveModels.Conjugates
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Siegel.Galois

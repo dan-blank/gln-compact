@@ -8,8 +8,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open ArithmeticGroupCohomology (GLa GLq rationalToAdelicGL₅ localToAdelicGL localComponentGL prodGL)
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 namespace TaylorWilesLevelProjection
@@ -146,8 +144,6 @@ open UnitaryLift (cP)
 open ArithmeticGroupCohomology (GLa GLq rationalToAdelicGL₅ localToAdelicGL localComponentGL prodGL Level)
 open AutomorphyLiftingStatement (Ol)
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 namespace KillingAtTaylorWilesLevel
@@ -314,7 +310,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open ArithmeticGroupCohomology (GLa localToAdelicGL)
 open AutomorphyLiftingStatement (Ol)
 open IsDedekindDomain
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 namespace HeckeSplittingStatements
@@ -340,8 +335,6 @@ section
 open scoped Classical
 open AdelicSymplecticBasics (Pl Fv)
 open ArithmeticGroupCohomology (GLa localToAdelicGL)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality
 namespace DoubleCosetInverseOrbits
@@ -477,7 +470,6 @@ end
 section
 open NumberField IsDedekindDomain
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 namespace TaylorWilesLevelSplitting
@@ -581,14 +573,12 @@ end TaylorWilesLevelSplitting
 end IntegralDuality
 end
 end
-section
 noncomputable section
 namespace IntegralDuality
 theorem dcDbl : IntegralDuality.HeckeSplittingStatements.UOperatorEqDoubleCoset := by
   intro F _ _ q m M w 𝒢 _ K D S N _ _ _ i δ X f hD hf
   exact TaylorWilesLevelSplitting.main D S N i δ X f hD hf
 end IntegralDuality
-end
 end
 section
 open AutomorphyLiftingStatement (Ol Ql)

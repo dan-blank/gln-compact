@@ -3,8 +3,6 @@ import Functoriality.Statements.AutomorphicForms.CentralCharacter.Schur
 import Functoriality.Statements.AutomorphicForms.CentralCharacter.DeterminantTwist
 section
 open Polynomial
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicRepComparison.CapelliCasimir₂
 open AutomorphicRepComparison.Cen (fac capelliPolynomial cdet_eq_eval_cpol coef_mem fac_deg lin_prod)
@@ -129,8 +127,6 @@ end
 end
 section
 open Polynomial
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicRepComparison.CapelliCasimir₂
 open AutomorphicRepComparison.Cen (fac capelliPolynomial fac_deg)
@@ -301,7 +297,6 @@ end
 section
 open NumberField Matrix
 open scoped Classical
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AutomorphicRepComparison.CapelliCasimir₂
@@ -397,7 +392,6 @@ end
 section
 open NumberField Matrix
 open scoped Classical Matrix.Norms.Operator
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AutomorphicRepComparison.CapelliCasimir₂

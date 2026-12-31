@@ -5,7 +5,6 @@ import ArtinConjecture.GaloisFields.Families.Bases.OccurringPointsFinite
 import ArtinConjecture.GaloisFields.Families.EtaleNeighbourhood.OccurringPoints
 import ArtinConjecture.GaloisFields.Families.HidaLimit.LimitFormula
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 open Filter Topology Polynomial
 open scoped Classical
 noncomputable section

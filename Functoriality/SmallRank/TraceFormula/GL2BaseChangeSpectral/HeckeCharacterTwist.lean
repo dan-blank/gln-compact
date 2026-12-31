@@ -35,8 +35,6 @@ open AutomorphicRepresentationsGL.Loc (cp)
 open AutomorphicComparison (GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open RankinSelbergTheory (G ArchimedeanGL₃ GF PartialWhittakerCoefficient χb IsSmoothBoundedCuspidal pW Adm AeS ψb lc rI uI)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.E.S.ArchimedeanIntegralMajorant
 variable {K : Type} [Field K] [NumberField K] {n : ℕ}

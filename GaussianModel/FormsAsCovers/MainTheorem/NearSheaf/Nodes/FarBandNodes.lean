@@ -60,7 +60,6 @@ theorem res_profile (h : IsFamily pr) (three : 3 ≤ frank n) (good : ↑N ∉ �
   · exact (I.inside.liesOn mem (le_inf le_sup_right sp.1.nonneg)).2 (inf _ (c a b ▸ (thick_liesOn _).cone (pads.eff a b) m) (I.inside.mem _))
   rw [Weight.mul_apply, Atlas.weight_eq sψ q, Atlas.weight_eq (K.net.part_smooth l x.1) q, Atlas.weight_eq (K.net.part_smooth l y.1) q]; exact mul_left_comm ..
 
-set_option linter.unusedSectionVars false
 
 theorem graph_mass (𝔭) (ne : graph (pr p).det t ≠ 0) :
     graph (pr p).det t = min (leg pr 𝔭 p) (Real.exp (-t) * leg' pr 𝔭 p) ∨ Real.exp (-t) * leg' pr 𝔭 p = leg pr 𝔭 p :=

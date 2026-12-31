@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EveryField.RankInduction.PurePointDefs
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.InducedModules
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.FixedField
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.ThinOperatorCompressionProduct.ThinHeckeCommutation
 open ArtinAllFields.EF ArtinAllFields.EF.RankInduction₂

@@ -9,7 +9,6 @@ import Results.AllFields.NonSemisimple.WeilDeligneExactness
 import Results.AllFields.NonSemisimple.WeilDeligneModels
 import Results.AllFields.NonSemisimple.FieldOfRationality
 
-set_option autoImplicit false
 
 namespace SectionsAndComplements.Close.Gs
 

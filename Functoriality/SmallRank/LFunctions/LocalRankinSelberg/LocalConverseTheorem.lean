@@ -1,8 +1,6 @@
 import Functoriality.SmallRank.LFunctions.LocalRankinSelberg.WhittakerCompleteness
 import Functoriality.SmallRank.PadicGroups.BernsteinZelevinsky.MultiplicityOne
 open NumberField IsDedekindDomain Matrix Filter Topology MeasureTheory
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace LocalHarmonicAnalysis.Ja

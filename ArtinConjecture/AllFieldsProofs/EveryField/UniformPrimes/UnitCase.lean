@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.EveryField.UniformPrimes.NoetherianSupremum
 import ArtinConjecture.AllFieldsProofs.EveryField.UniformPrimes.FoxCalculus
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.UniformLevel
 open ArtinSoluble ArtinSoluble.L ArtinAllFields ArtinAllFields.Gal ArtinAllFields.EF ArtinAllFields.EF.EveryFieldAutomorphy ArtinAllFieldsProofs.NewtonLifting

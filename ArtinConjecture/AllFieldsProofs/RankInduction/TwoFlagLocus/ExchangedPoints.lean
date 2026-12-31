@@ -2,8 +2,6 @@ import ArtinConjecture.AllFieldsProofs.RankInduction.TwoFlagLocus.ExchangeBlocks
 import ArtinConjecture.AllFieldsProofs.RankInduction.TwoFlagLocus.GenericSmoothness
 import ArtinConjecture.AllFieldsProofs.RankInduction.TwoFlagLocus.RepresentabilityStatement
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace ArtinAllFieldsProofs.TwoFlagLocus.DivisorGermSmooth

@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.RankInduction.PotentialDiagonalizability.
 import ArtinConjecture.AllFieldsProofs.PotentialDiagonalizability.FrobeniusConjugateLift.BreuilKisinRing
 import Functoriality.SmallRank.PadicHodgeTheory.PotentialDiagonalisability.Main02
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.FrobeniusConjugateBasisChange
 open PadicHodge ArtinAllFieldsProofs.PotentialDiagonalisability

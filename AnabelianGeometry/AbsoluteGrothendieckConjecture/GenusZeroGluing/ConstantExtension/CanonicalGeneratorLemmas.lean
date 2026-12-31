@@ -6,7 +6,6 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClassGroupTorsion.Unrami
 namespace AbsoluteGrothendieck.GenusZeroProLGluing
 open AbsoluteGrothendieck.LocalLinesDensityOne AbsoluteGrothendieck.LocalLinesDensityOne.LineInertia
 noncomputable section
-set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 200000
 
 section

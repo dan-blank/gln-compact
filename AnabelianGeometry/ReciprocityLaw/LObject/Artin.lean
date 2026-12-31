@@ -4,7 +4,6 @@ import AnabelianGeometry.ReciprocityLaw.LObject.Resolution
 import AnabelianGeometry.ReciprocityLaw.LObject.ZetaProduct
 import AnabelianGeometry.ReciprocityLaw.LObject.Transfer
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.LObject

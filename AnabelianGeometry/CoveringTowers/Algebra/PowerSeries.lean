@@ -1,6 +1,5 @@
 import AnabelianGeometry.CoveringTowers.Algebra.RegularLocal
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower.RegularLocal
 

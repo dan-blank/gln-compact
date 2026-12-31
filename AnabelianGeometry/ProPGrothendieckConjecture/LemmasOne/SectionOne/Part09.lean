@@ -53,7 +53,6 @@ theorem exists_norm_le_notMem_finiteDimensional (W : Submodule ℚ_[l] ℂ_[l]) 
       _ ≤ _ := mul_le_mul_of_nonneg_left h3 (by positivity)
   exact absurd h1 (not_lt.2 h4)
 end
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in

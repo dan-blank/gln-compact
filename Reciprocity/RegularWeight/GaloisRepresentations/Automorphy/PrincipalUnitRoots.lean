@@ -51,7 +51,6 @@ theorem root_unique {z w : ℤ_[p]} (hz : PadicInt.toZMod z = 1) (hw : PadicInt.
 end RegularReciprocity.PrincipalUnitRoots₂
 end
 end
-section
 noncomputable section
 namespace RegularReciprocity.PrincipalUnitRoots₂
 open PadicHodge
@@ -114,8 +113,6 @@ theorem rho_rep : IsRepL ⊤ (rho (p := p)) := by
 
 end RegularReciprocity.PrincipalUnitRoots₂
 end
-end
-section
 noncomputable section
 namespace RegularReciprocity.PrincipalUnitRoots₂
 open PadicHodge
@@ -174,7 +171,6 @@ theorem not_deRham_rho (hL : T.HodgeTateDeRhamProperties p) : ¬ DeR ⊤ (rho (p
   rcases le_or_gt 0 a with h | h <;> nlinarith
 
 end RegularReciprocity.PrincipalUnitRoots₂
-end
 end
 section
 open DworkFamily.St

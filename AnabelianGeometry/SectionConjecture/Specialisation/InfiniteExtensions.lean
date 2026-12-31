@@ -1,6 +1,5 @@
 import AnabelianGeometry.SectionConjecture.Specialisation.ValuationRingsInTowers
 
-set_option autoImplicit false
 
 noncomputable section
 namespace SectionsAndComplements.FunctionField₂.ValuationRingExtensionInTowers

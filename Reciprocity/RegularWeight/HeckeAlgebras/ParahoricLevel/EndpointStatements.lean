@@ -14,7 +14,6 @@ open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing P
 open ArithmeticGroupCohomology (GLa GLq rationalToAdelicGL₅)
 open IwahoriModel (Rank)
 open ReciprocityAssembly.A (hyperspecialSubgroup hyperspecialAtResidueCharLevel)
-set_option linter.unusedVariables false
 
 open ChangeOfWeight ChangeOfWeight.CharpolyCoefficientIndex ReciprocityAssembly.A
 noncomputable section
@@ -95,7 +94,6 @@ open ArithmeticGroupCohomology (GLa GLq localComponentGL localToAdelicGL prodGL)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SemistableCompatibility.ParahoricGoodLevel
 section
@@ -344,7 +342,6 @@ open scoped Classical Matrix
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing PolarisedDeformation Classicality NormFunctor NumberField IsLocalRing Filter MvPolynomial
 open ArithmeticGroupCohomology (GLa GLq rationalToAdelicGL₅)
 open IwahoriModel (Rank)
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace SemistableCompatibility.ParahoricGenericRelation

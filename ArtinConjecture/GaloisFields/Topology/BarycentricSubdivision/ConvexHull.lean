@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.Statements.FundamentalClass.AlexanderSpanierSubdivision
 import Mathlib.Analysis.Convex.Combination
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 noncomputable section
 open Classical
 namespace ArtinGaloisProofs.SubdivisionConvexHull

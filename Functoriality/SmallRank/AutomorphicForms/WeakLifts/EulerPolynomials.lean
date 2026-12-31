@@ -2,7 +2,6 @@ import Functoriality.SmallRank.AutomorphicForms.WeakLifts.FormalProperties
 import Functoriality.SmallRank.LFunctions.EulerProductComparison.LocalFactorsOfPairs
 open NumberField IsDedekindDomain Filter Polynomial
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace BaseChangeAndInduction
 open AutomorphicRepresentationsGL WeilDeligneTheory CharactersWithLocalConditions AutomorphicTensorProduct

@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFields.EveryField.Analysis.Series.HighestVector
 noncomputable section
-set_option linter.unusedSectionVars false
 open Matrix
 namespace ArtinAllFields.EF.An.SmallSlope
 open ArtinSoluble ArtinSoluble.L ArtinSoluble.L.Loc RatioSeries

@@ -7,7 +7,6 @@ open GaussianFoundations GaussianFoundations.Galois Maass Filter Topology Mirror
 open RankTwoForms.Planes hiding Frame
 open scoped Pointwise
 noncomputable section
-set_option linter.unusedSectionVars false
 
 variable {τ : Scale} {L Ω k : Lin} [World L] {W : AllFields τ L} {n : ℕ} [HasField n] [NeZero n] (m : Mirror W n) [Tensor Ω] [Complete Ω] [IsRich Ω] [Tensor k] {P : Type}
   [MulAction (Addr n) P] [Points (Addr n) P] {C : Maass.Curve Ω (Addr n) P} [C.IsAdditive] {v : C.Var} {r δ ε : ℝ}

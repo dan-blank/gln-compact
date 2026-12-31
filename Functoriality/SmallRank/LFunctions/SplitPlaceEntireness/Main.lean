@@ -3,8 +3,6 @@ import Functoriality.SmallRank.LFunctions.ShiftedNonvanishing.Statements
 import Functoriality.SmallRank.AutomorphicForms.UnitaryLift.LevelChoice
 import Functoriality.SmallRank.AutomorphicForms.UnitaryLift.LiftStatements
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.SplitPlaceEntireness
 open AdelicSymplecticBasics (Pl Fv toV)

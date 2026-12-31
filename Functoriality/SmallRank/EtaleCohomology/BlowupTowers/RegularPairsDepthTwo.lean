@@ -1,6 +1,5 @@
 import Functoriality.SmallRank.EtaleCohomology.BlowupTowers.CountingDivisibility
 import Functoriality.SmallRank.EtaleCohomology.StrictHenselization.ProetalePresentation
-section
 noncomputable section
 namespace EtaleDuality
 namespace RegularPairsFlatBaseChange
@@ -170,7 +169,6 @@ theorem flat_of_system {B O ι : Type} [CommRing B] [CommRing O] (ψ : B →+* O
 
 end RegularPairsFlatBaseChange
 end EtaleDuality
-end
 end
 section
 open CategoryTheory Limits AlgebraicGeometry Opposite TopologicalSpace

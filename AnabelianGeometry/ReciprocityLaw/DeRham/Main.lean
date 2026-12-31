@@ -13,7 +13,6 @@ import AnabelianGeometry.ReciprocityLaw.DeRham.Approximation
 import AnabelianGeometry.ReciprocityLaw.HodgeTateWeights.FillingExists
 import AnabelianGeometry.ReciprocityLaw.Layers.Main
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.DeRham
 

@@ -1,7 +1,6 @@
 import Results.AllFields.Lifts.Charts
 import Results.Clauses.NumberFields.ReciprocityModels.Main
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Matrix Topology

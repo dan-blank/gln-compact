@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.Topology.RelativeChains.LoewnerBalls
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open NumberField Matrix Topology
 open scoped Classical ComplexOrder
 noncomputable section

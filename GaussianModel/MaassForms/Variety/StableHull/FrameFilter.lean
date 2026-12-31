@@ -7,7 +7,6 @@ noncomputable section
 variable {I : Type} {Ω : I → Lin} [∀ n, Tensor (Ω n)] [∀ n, Complete (Ω n)] {ι : Type} [Fintype ι] {𝓕 : Varieties Ω ι}
   {X Y K V Z : ∀ n, Sys (Ω n)} {N A A' B C : ∀ n, (Ω n).Sub Unit} {a b : ι → ℝ} {κ : I → ℝ} {c ε σ θ u Λ Λ' D : ℝ} {i : ι}
 
-set_option linter.unusedSectionVars false
 
 theorem Even.bounded (x : 𝓕.Even X a) : 𝓕.Bounded X := ⟨x.over, X, a, x, .refl x.over⟩
 theorem Box.bounded (x : 𝓕.Box X a) : 𝓕.Bounded X := x.even.bounded

@@ -3,7 +3,6 @@ import Functoriality.SmallRank.PadicGroups.QuasiSplitUnitaryGroups.Topology
 import Functoriality.SmallRank.Statements.SymplecticTransfer.Defs
 open NumberField Matrix
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 noncomputable section

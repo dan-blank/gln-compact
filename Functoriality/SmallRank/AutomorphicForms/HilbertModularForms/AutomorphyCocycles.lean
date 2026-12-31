@@ -2,8 +2,6 @@ import Functoriality.SmallRank.AutomorphicForms.HilbertModularForms.FourierCoeff
 section
 open NumberField IsDedekindDomain Matrix Complex Filter
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SolubleTowers.AutomorphyCocycles
 open SolubleTowers.H
@@ -150,9 +148,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Complex Filter
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace SolubleTowers.AutomorphyCocycles
 open SolubleTowers.H
@@ -319,9 +314,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Complex Filter
 open scoped Classical Topology
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace SolubleTowers.AutomorphyCocycles
 open SolubleTowers.H
@@ -492,10 +484,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Complex Filter MeasureTheory
 open scoped Classical Topology Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace SolubleTowers.AutomorphyCocycles
 open SolubleTowers.H
@@ -656,10 +644,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Complex Filter MeasureTheory
 open scoped Topology
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace SolubleTowers.AutomorphyCocycles
 open SolubleTowers.H
@@ -833,7 +817,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix Complex Filter MeasureTheory
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers.H
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk

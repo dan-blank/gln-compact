@@ -2,8 +2,6 @@ import Functoriality.SmallRank.RealGroups.EulerPoincareKernels.SmoothFunctions
 open MeasureTheory Matrix Filter Topology Set
 open LocalHarmonicAnalysis LocalHarmonicAnalysis.IntertwinerWhittakerLemmas
 open scoped ContDiff
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange
 section flat

@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EveryField.PatchedComplexes.Kunneth.RowPresenta
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.TotalComplex
 noncomputable section
 open scoped Classical TensorProduct
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.EF.Sh.PatchedKunneth.Row
 open CategoryTheory MonoidalCategory Ch Function
 variable {R L N : Type} [CommRing R] [AddCommGroup L] [Module R L] [AddCommGroup N] [Module R N] {Y Q : ArtinAllFields.OperatorCalculus.Cx R} {s : Set ℤ} {a i j n n' : ℤ}

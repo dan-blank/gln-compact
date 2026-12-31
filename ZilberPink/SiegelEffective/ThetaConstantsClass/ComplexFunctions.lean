@@ -1,8 +1,6 @@
 import ZilberPink.SiegelEffective.RegularZeroStatements
 import ZilberPink.SiegelEffective.ThetaConstantsClass.SeparableRelations
 
-set_option autoImplicit false
-set_option linter.deprecated false
 noncomputable section
 namespace SiegelEffective.PfaffianBoxChart
 open Finset Matrix KhovanskiiBound KhovanskiiBound.A

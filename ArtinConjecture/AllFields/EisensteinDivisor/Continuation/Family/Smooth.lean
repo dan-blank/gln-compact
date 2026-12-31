@@ -10,7 +10,6 @@ import ArtinConjecture.AllFields.BaseChange.Main.InitialPoints
 import ArtinConjecture.AllFields.CharacterSpaces.Basic
 import ArtinConjecture.AllFields.RigidSpaces.Stalk
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.EisensteinContinuation₃.FamilyConstruction
 open ArtinSoluble CA Gal IsLocalRing Function Module
 variable {p : ℕ} [Fact p.Prime] {E : ImagQuad p} {F : Fld E} {n : ℕ} {b : Frame F} {S : F.Lev} {O A A' R R' : Type} [CommRing O] [IsCoef p O]

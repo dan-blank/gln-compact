@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.RealGroups.PositiveHermitianCone.Concavity
 open Matrix
 open scoped ComplexOrder
-set_option linter.unusedSectionVars false
 set_option autoImplicit false
 noncomputable section
 namespace ArtinGaloisProofs.t6_conv

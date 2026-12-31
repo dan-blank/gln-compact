@@ -6,8 +6,6 @@ open AutomorphyLiftingStatement hiding Pl
 open scoped Classical Pointwise
 open UnitaryLift (cP)
 open TameTaylorWilesSystems (Pl Fv)
-set_option linter.unusedSectionVars false
-set_option linter.deprecated false
 noncomputable section
 namespace ArithmeticGroupCohomology.LargeDecompositionPlaces
 variable {l : ℕ} {F : Fld} [NumberField F]
@@ -207,11 +205,9 @@ theorem large_decomposition_condition_all (l : ℕ) (F : Fld) [NumberField F] [I
 end ArithmeticGroupCohomology.LargeDecompositionPlaces
 end
 end
-section
 noncomputable section
 namespace ArithmeticGroupCohomology
 theorem lrgSplit : ArithmeticGroupCohomology.LargePrimeSplits := fun C l F _ _ hl hL w hw => LargeDecompositionPlaces.split_all C l F hl hL w hw
 theorem stablePlaceSetExists_holds : ArithmeticGroupCohomology.StablePlaceSetExists := fun l F _ _ w₀ n hl H h₀ hn => LargeDecompositionPlaces.large_decomposition_condition_all l F w₀ n hl H h₀ hn
 end ArithmeticGroupCohomology
-end
 end

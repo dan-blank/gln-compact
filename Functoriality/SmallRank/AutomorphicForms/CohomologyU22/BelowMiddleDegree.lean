@@ -12,8 +12,6 @@ open AutomorphicComparison (Rp GLv)
 open AutomorphicRepresentationsGL (Cusp)
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open ArithmeticGroupCohomology (UUa UUq unitaryRationalToAdelic unitaryComponent IsUnitaryLocalEmbedding unitaryProductLevel₃ IsLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace IsotypicHarmonicDegree
@@ -180,8 +178,6 @@ open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open ArithmeticGroupCohomology (UUa UUq unitaryRationalToAdelic unitaryComponent IsUnitaryLocalEmbedding unitaryProductLevel₃ IsLev)
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange UnitaryBaseChange.UnitaryDescentAscent UnitaryBaseChange.FixedVectorTrace₂ UnitaryTraceFormula UnitaryTraceFormula.FiniteRankTraceDecomposition OrbitalEulerProduct UnitaryTraceFormula.UnitaryOrbitalIntegral
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace LevelAddPlace
@@ -361,11 +357,9 @@ end LevelAddPlace
 end LocallySymmetricDeRham
 end
 end
-section
 noncomputable section
 namespace LocallySymmetricDeRham
 theorem degP_holds : IsotypicHarmonicDegree.EigensystemMiddleDegree₂ := IsotypicHarmonicDegree.BelowMiddleDegree.degP_holds
 theorem noN_holds : LevelAddPlace.NoOtherDegreeBelowMiddle := LevelAddPlace.noOtherDegreeBelowMiddle_holds
 end LocallySymmetricDeRham
-end
 end

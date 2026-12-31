@@ -1,7 +1,6 @@
 import Results.AllFields.WeightFiltration.Defs
 import Results.AllFields.ExtGroups.Comparison
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 noncomputable section

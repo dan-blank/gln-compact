@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.CurveModel
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicCurve_eq_of_range_stalk_eq
 
-set_option autoImplicit false
 set_option maxHeartbeats 1600000
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicCurve
@@ -99,7 +97,6 @@ theorem solution
   rw [← h1, ← h2, hαβ]
 end S_AlgebraicCurve_eq_of_range_stalk_eq
 end FermatProofs
-end
 section
 
 open CategoryTheory AlgebraicGeometry

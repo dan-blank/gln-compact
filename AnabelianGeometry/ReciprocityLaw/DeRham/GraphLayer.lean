@@ -3,7 +3,6 @@ import AnabelianGeometry.ReciprocityLaw.DeRham.Restriction
 import AnabelianGeometry.ReciprocityLaw.HodgeTateWeights.LocalBasic
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.Main
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.DeRham.Graph

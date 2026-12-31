@@ -1,6 +1,5 @@
 import AnabelianGeometry.TeichmullerForms.Siegel.Defs
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Forms.Prym
 open Siegel Matrix Module

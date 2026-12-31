@@ -4,7 +4,6 @@ import ArtinConjecture.AllFieldsProofs.EveryField.TwistDerivativesAtP.Homomorphi
 import ArtinConjecture.AllFieldsProofs.EveryField.TwistDerivativesAtP.FiniteLocalAlgebras
 import ArtinConjecture.AllFieldsProofs.EveryField.TwistDerivativesAtP.PadicTwist
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.KuranishiAtP
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.LocalAtP ArtinSoluble ArtinSoluble.CA Gal RankInduction₂ Filter IsLocalRing
@@ -25,7 +24,6 @@ theorem c3_nil (Dm : Subalgebra E.Λ R) (d : Dm) (h : R.r (d : R) = 0) : IsNilpo
   rw [ht, Ideal.mem_bot] at this
   simpa using this
 
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in

@@ -1,7 +1,6 @@
 import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.Comparison.Twist.Defs
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace FormsAsCovers.Summit.Generic
 open CategoryTheory Limits RamanujanBound RamanujanBound.Axes FormsAsCovers.Language Transport Filter Topology Finset GenericFibreTheory.Rational Robustness.Ranks

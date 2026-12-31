@@ -73,15 +73,12 @@ theorem crystallineSemisimpleLimit_of_algebraBox (A : AlgBox) (T : TQs) : Crysta
 end FramedDeformation.CrystallineBox.SemisimpleLimitInBox
 end
 end
-section
 
 theorem FramedDeformation.CrystallineBox.tracesToMatrices_holds : FramedDeformation.CrystallineBox.TracesToMatrices := FramedDeformation.CrystallineBox.TraceLatticeStep.tq
 theorem FramedDeformation.CrystallineBox.pointBoxOfAlgebraBox_holds : FramedDeformation.CrystallineBox.PointBoxOfAlgebraBox := FramedDeformation.CrystallineBox.PointInBox.pointBox_of_algebraBox
 theorem FramedDeformation.CrystallineBox.tQs_holds : FramedDeformation.CrystallineBox.TQs := FramedDeformation.CrystallineBox.TraceFormBound.traceForm_auxiliary_statement
 theorem FramedDeformation.CrystallineBox.semisimpleLimitOfAlgebraBox_holds : FramedDeformation.CrystallineBox.SemisimpleLimitOfAlgebraBox := FramedDeformation.CrystallineBox.SemisimpleLimitInBox.crystallineSemisimpleLimit_of_algebraBox
 
-end
-section
 namespace FramedDeformation.CrystallineBox
 theorem tLz (p : ℕ) [Fact p.Prime] : TLz p := integralTorsionLiuOfLattices_holds p (subLat_holds p) (admissibleLatticeSum_holds p)
 theorem tLq (p : ℕ) [Fact p.Prime] : TLq p := rationalTorsionLiuOfLattices_holds p (subLat_holds p) (admissibleLatticeSum_holds p)
@@ -90,4 +87,3 @@ theorem algBox : AlgBox := (moduleBoxOfTorsionLiu_holds (fun p _ => torsionCryst
 theorem ptBox : PtBox := pointBoxOfAlgebraBox_holds algBox tracesToMatrices_holds
 theorem crLimS : CrystallineSemisimpleLimit := semisimpleLimitOfAlgebraBox_holds algBox tQs_holds
 end FramedDeformation.CrystallineBox
-end

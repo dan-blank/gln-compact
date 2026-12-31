@@ -1,6 +1,5 @@
 import Results.Clauses.LFunctions.GrandRiemannHypothesis.Statement
 
-set_option autoImplicit false
 
 open NumberField Filter Matrix Complex
 open scoped Classical

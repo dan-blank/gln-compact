@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EveryField.Analysis.Runge.AdicTopology
 import ArtinConjecture.AllFields.EveryField.Analysis.Runge.Cauchy
 import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryRing.Kaplansky
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped Classical
 local notation:10000 n "!" => Nat.factorial n
 namespace ArtinAllFields.EF.An.Runge

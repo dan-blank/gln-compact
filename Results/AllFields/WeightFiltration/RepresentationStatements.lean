@@ -3,7 +3,6 @@ import Results.Clauses.LFunctions.DualFunctionalEquation.Statement
 import Results.Clauses.GaloisRepresentations.WeightMonodromy.Statement
 import Results.Clauses.Statements.Definitions.ChosenObjects
 
-set_option autoImplicit false
 
 noncomputable section
 

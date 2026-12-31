@@ -4,7 +4,6 @@ import ArtinConjecture.SolubleLayers.LinearMethod.GaloisRepresentations.Freeness
 import ArtinConjecture.SolubleLayers.LinearMethod.Bundles.CoordinateSigns
 import ArtinConjecture.SolubleLayers.FittingIdeals.Comparison.LatticeAtGaussPoint
 import ArtinConjecture.SolubleLayers.FittingIdeals.Reduction.KidaCongruence
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinSoluble.L.Rep.Free
 open ArtinSoluble.R.Red LagrangianBundles.BundleAsymmetry Matrix Lines Function Module ArtinSoluble.R.Setting

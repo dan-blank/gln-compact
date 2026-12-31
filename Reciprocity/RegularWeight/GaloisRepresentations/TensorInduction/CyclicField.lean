@@ -96,7 +96,6 @@ end CyclicExtensionOfDegree
 end SemistableCompatibility
 end
 end
-section
 
 noncomputable section
 namespace SemistableCompatibility
@@ -113,5 +112,4 @@ theorem fldX (hs : DeRhamReciprocity.F.CyclicStepExtension.TotallyRealTowerCyclo
       hr hirr hZv
 
 end SemistableCompatibility
-end
 end

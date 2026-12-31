@@ -4,7 +4,6 @@ noncomputable section
 open Filter Topology Pointwise
 namespace ArtinSoluble.ClassicalResults.PS
 open Jacquet
-set_option linter.unusedSectionVars false
 variable {G C V : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [Field C] [CharZero C] [AddCommGroup V] [Module C V]
   (ρ : Representation C G V) (ev : G → V →ₗ[C] C) (B : Subgroup G)
 

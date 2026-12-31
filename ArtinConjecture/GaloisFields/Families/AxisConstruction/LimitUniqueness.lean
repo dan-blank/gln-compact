@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.Families.AxisConstruction.UnramifiedOffP
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinGaloisProofs.F10_one
 open ArtinGalois.Fam ArtinGalois.Fam.F10_one Filter Topology Polynomial NumberField

@@ -4,7 +4,6 @@ import Reciprocity.RegularWeight.AutomorphicForms.DeRhamCohomology.FrameCalculus
 set_option autoImplicit false
 set_option maxHeartbeats 800000
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 open NumberField IsDedekindDomain Filter
 open scoped Classical TensorProduct Matrix Kronecker Matrix.Norms.Operator
 noncomputable section

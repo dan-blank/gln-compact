@@ -5,7 +5,6 @@ import Reciprocity.RegularWeight.GaloisRepresentations.LocalGlobal.WeilGroupEmbe
 import Functoriality.SmallRank.NumberFields.CharactersWithLocalConditions.InertiaLifting
 import Functoriality.SmallRank.GaloisRepresentations.DworkMonodromy.SpectralNorm
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 open NumberField IsDedekindDomain
 open scoped Pointwise
 noncomputable section

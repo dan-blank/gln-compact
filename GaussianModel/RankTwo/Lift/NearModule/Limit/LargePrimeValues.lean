@@ -15,7 +15,6 @@ theorem tendsto_inMean_of_ultra {P : ℕ → Type} {w : ∀ c, Weight (P c)} [�
 variable {τ : Scale} {L Ω E : Lin} [World L] [Sheaves L] [Places L] [HasCopies L] {W : AllFields τ L} {Θ : Integers.Theta L} {Q : Square Θ} [Q.Crossings]
   [Tensor Ω] [Complete Ω] [Tensor E] [Complete E] [IsRich E] {S : GenericSurface Ω} {Y : Coordinate W} {R : S.Realises Y} {j : SitedFieldEmbedding S.const.lin E}
   {𝒢 : Heights.Ground Q R j} {F : Far W} (ℬ : 𝒢.AtPrime F) {𝒩 : Net} {s 𝒜} (h : 𝒩.Serves S Y s 𝒜) (k : F ∈ s)
-set_option linter.unusedSectionVars false
 
 theorem emb_value (x m) : ℬ.emb 0 (𝒩.value S j x m) = F.limit.lim fun i => 𝒩.member Y (F.p i).leg x m := ℬ.good.embeds.value ..
 

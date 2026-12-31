@@ -7,8 +7,6 @@ import Functoriality.SmallRank.Lattices.AdelicLatticeDegree.PluckerVector
 section
 open NumberField Matrix Module MeasureTheory
 open AdelicSymplecticBasics (Pl Fv toV)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C
@@ -58,8 +56,6 @@ end
 end
 section
 open NumberField Matrix Module
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C
@@ -79,8 +75,6 @@ end
 end
 section
 open NumberField Matrix Module MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C
@@ -112,8 +106,6 @@ end
 end
 section
 open MeasureTheory Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C
@@ -135,8 +127,6 @@ end
 end
 section
 open NumberField Matrix Module MeasureTheory
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C
@@ -153,8 +143,6 @@ end
 section
 open MeasureTheory Topology Set
 open scoped ENNReal Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C
@@ -366,8 +354,6 @@ end
 end
 section
 open Matrix Set
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.C.Cv
 open LocalHarmonicAnalysis.FlathNumberField Ch
@@ -440,8 +426,6 @@ end
 section
 open NumberField Matrix Module
 open AdelicSymplecticBasics (Pl Fv toV)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.C.AntidiagonalForm
 open TwistedTraceFormula.C TwistedTraceFormula.C.MinorNorms
@@ -523,8 +507,6 @@ end
 end
 section
 open NumberField Matrix Module
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.C.AdaptedBasis₂
 open TwistedTraceFormula.C TwistedTraceFormula.C.MinorNorms
@@ -602,8 +584,6 @@ end
 end
 section
 open NumberField Matrix Module
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.C
 namespace AntidiagonalForm
@@ -748,8 +728,6 @@ section
 open NumberField Matrix Module Set
 open scoped Pointwise
 open AdelicSymplecticBasics (Pl Fv toV)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.C.Cl
 open LocalHarmonicAnalysis.FlathNumberField Ch

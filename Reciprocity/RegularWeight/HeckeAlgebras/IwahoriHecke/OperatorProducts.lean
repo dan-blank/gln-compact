@@ -14,7 +14,6 @@ open NormFunctor.PowerSubgroupFixedVectors NormFunctor.IwahoriNormalityHecke Nor
 
 variable {F : Type} [Field F] [NumberField F] {v : HeightOneSpectrum (𝓞 F)} {m M : ℕ}
 
-section orbits
 
 def iwahoriOrbit (β : IwahoriCoset v m) : Set (IwahoriCoset v m) := {β' | ∃ u ∈ IwahoriSubgroup₃ v m, u • β = β'}
 
@@ -64,7 +63,6 @@ theorem k_orb {h u : Gv v m} (hh : Mon h) (hu : u ∈ IwahoriSubgroup₃ v m) :
     have e : (u * h)⁻¹ * (u * (TameTaylorWilesSystems.ParahoricHeckeTheory.dg t)⁻¹ * h) = (h⁻¹ * TameTaylorWilesSystems.ParahoricHeckeTheory.dg t * h)⁻¹ := by group
     rw [e]; exact inv_mem hc
 
-end orbits
 
 section sums
 variable {T N : Type} [CommRing T] [AddCommGroup N] [Module T N] (ρ : Representation T (Gv v m) N)
@@ -965,8 +963,6 @@ section
 
 open scoped Classical
 
-set_option linter.unusedSimpArgs false
-set_option linter.unnecessarySimpa false
 noncomputable section
 namespace NormFunctor.CharacterTraceInvariance
 open NormFunctor.FixedSubmoduleDiagonalResidue NormFunctor.CoinducedFixedVectors
@@ -1140,8 +1136,6 @@ end
 section
 
 open scoped Classical
-set_option linter.unusedSimpArgs false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace NormFunctor.TraceSurjectivity
@@ -1204,8 +1198,6 @@ end
 section
 
 open scoped Classical
-set_option linter.unusedSimpArgs false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace NormFunctor.TraceKernelCriterion

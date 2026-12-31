@@ -9,8 +9,6 @@ open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open LocallySymmetricDeRham (complexify₂ contr ParabolicData Cusps latticeImage Repr OpenLev IsIsotypicVector)
 open LocallySymmetricDeRham.ConjugateHodgeStar (StD complexify_mul₅ eps_complex_eq_complexify eps_transpose_eq_cpx dl dualLevel_dualLevel openLev_dl)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace ConjugateStarOnVectors
@@ -102,8 +100,6 @@ open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open LocallySymmetricDeRham (complexify₂ contr ParabolicData Cusps latticeImage Repr OpenLev IsIsotypicVector)
 open LocallySymmetricDeRham.ConjugateHodgeStar (StD complexify_mul₅ eps_complex_eq_complexify eps_transpose_eq_cpx dl dualLevel_dualLevel openLev_dl)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace ConjugateStarInnerProduct
@@ -209,8 +205,6 @@ open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open LocallySymmetricDeRham (complexify₂ contr ParabolicData Cusps latticeImage Repr OpenLev IsIsotypicVector)
 open LocallySymmetricDeRham.ConjugateHodgeStar (StD complexify_mul₅ eps_complex_eq_complexify eps_transpose_eq_cpx dl dualLevel_dualLevel openLev_dl)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace CompactSupportRepresentative
@@ -348,8 +342,6 @@ open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open LocallySymmetricDeRham (complexify₂ contr ParabolicData Cusps latticeImage Repr OpenLev IsIsotypicVector)
 open LocallySymmetricDeRham.ConjugateHodgeStar (ContinuousL2Space continuousL2ToHilbert rC rho_j e_j1 tendsto_jC_zero_of_bounded)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace WeakDerivativeLipschitz
@@ -479,8 +471,6 @@ open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open LocallySymmetricDeRham (complexify₂ contr ParabolicData Cusps latticeImage Repr OpenLev IsIsotypicVector)
 open LocallySymmetricDeRham.ConjugateHodgeStar (continuousL2ToHilbert rC rho_j e_j1 e_j2 repr_uniq)
 open LocallySymmetricDeRham.ContinuousRepresentative
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace WeakSolutionFixedForm
@@ -616,8 +606,6 @@ open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open LocallySymmetricDeRham (complexify₂ contr ParabolicData Cusps latticeImage Repr OpenLev IsIsotypicVector IsStarShapedChart Disc CuspLev)
 open LocallySymmetricDeRham.ConjugateHodgeStar (StD complexify_mul₅ eps_complex_eq_complexify eps_transpose_eq_cpx dl dualLevel_dualLevel openLev_dl)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 open ConjugateStarOnVectors ConjugateStarInnerProduct CompactSupportRepresentative WeakSolutionFixedForm in
@@ -668,8 +656,6 @@ open scoped Matrix Topology Classical ComplexConjugate Kronecker
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open LocallySymmetricDeRham (complexify₂ contr ParabolicData Cusps latticeImage Repr OpenLev IsIsotypicVector IsStarShapedChart Disc CuspLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace ExactFormsFiniteness
@@ -701,8 +687,6 @@ open scoped Matrix Topology Classical ComplexConjugate Kronecker
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open LocallySymmetricDeRham (complexify₂ contr ParabolicData Cusps latticeImage Repr OpenLev IsIsotypicVector IsStarShapedChart Disc CuspLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace CompactSupportFiniteness
@@ -726,8 +710,6 @@ open scoped Matrix Topology Classical ComplexConjugate Kronecker
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open LocallySymmetricDeRham (complexify₂ contr ParabolicData Cusps latticeImage Repr OpenLev IsIsotypicVector IsStarShapedChart Disc CuspLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace FormSpaceFunctionals
@@ -831,8 +813,6 @@ open scoped Matrix Topology Classical ComplexConjugate Kronecker
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open LocallySymmetricDeRham (complexify₂ contr ParabolicData Cusps latticeImage Repr OpenLev IsIsotypicVector IsStarShapedChart Disc CuspLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace FormEquicontinuity
@@ -908,8 +888,6 @@ open scoped Matrix Topology Classical ComplexConjugate Kronecker
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open LocallySymmetricDeRham (complexify₂ contr ParabolicData Cusps latticeImage Repr OpenLev IsIsotypicVector IsStarShapedChart Disc CuspLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace CompactKernelOperator
@@ -1030,8 +1008,6 @@ open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open LocallySymmetricDeRham (complexify₂ contr ParabolicData Cusps latticeImage Repr OpenLev IsIsotypicVector CuspLev)
 open LocallySymmetricDeRham.ConjugateHodgeStar (ContinuousL2Space continuousL2ToHilbert rC rho_j e_j1 e_j2 repr_uniq StD cjC dl dualLevel_dualLevel openLev_dl)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace FormInnerProductVanishing
@@ -1245,8 +1221,6 @@ open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open LocallySymmetricDeRham (complexify₂ contr ParabolicData Cusps latticeImage Repr OpenLev IsIsotypicVector)
 open LocallySymmetricDeRham.ConjugateHodgeStar (ContinuousL2Space continuousL2ToHilbert rC rho_j e_j1 e_j2 repr_uniq)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace HarmonicFormExistence

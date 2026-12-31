@@ -72,7 +72,6 @@ theorem lift_mul {d d' a b} (h : S.Moved a d U θ) (l : S.Moved b d' U' θ') : P
 variable [Serves k F] (steady : M.Steady α J ε) (den : M.HasSmall δ (2 * ε + ε)) (n0 : 0 < n)
 include steady den n0
 
-set_option linter.unusedSectionVars false
 
 theorem rk_slack {a} (h : S.Moved a 4 U θ) (few : excess k n (Prod.fst '' U) ∅ < δ - a) : rk ((P.stage n z Γ).slack (P.lift M 4 '' U)) ≤ 2 * ε + ε := by
   have := h.finite.fintype

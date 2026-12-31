@@ -9,7 +9,6 @@ import ArtinConjecture.AllFieldsProofs.EveryField.FullLevelLiftingStep.ChartsAll
 import ArtinConjecture.AllFieldsProofs.EveryField.FullLevelLiftingStep.DualSelmerVanishing
 import ArtinConjecture.AllFieldsProofs.EveryField.FullLevelLiftingStep.LiftedSolution
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 namespace ArtinAllFieldsProofs.OrderLiftingStep

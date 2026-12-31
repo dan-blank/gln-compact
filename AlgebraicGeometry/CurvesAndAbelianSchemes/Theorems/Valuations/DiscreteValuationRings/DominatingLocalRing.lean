@@ -1,8 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.DimensionTheory.KrullAkizuki
-section
 namespace FermatProofs.S_IsLocalRing_exists_valuationSubring_isDiscreteValuationRing_dominates
 
-set_option autoImplicit false
 
 universe u v
 
@@ -285,10 +283,8 @@ theorem solution
   DvrDomination.main hR K
 end S_IsLocalRing_exists_valuationSubring_isDiscreteValuationRing_dominates
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u v
 

@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_HomogeneousLocalization_Away_flat_fromZeroRingHom_comp_algebraMap_of_forall_flat
 
-set_option autoImplicit false
 
 universe u v
 
@@ -173,10 +171,8 @@ theorem solution
   rw [val_F', HomogeneousLocalization.Away.val_mk, decompose_of_mem_same 𝒜 ha]
 end S_HomogeneousLocalization_Away_flat_fromZeroRingHom_comp_algebraMap_of_forall_flat
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u v
 

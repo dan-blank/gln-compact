@@ -1,7 +1,6 @@
 import ZilberPink.SiegelEffective.Statement
 import AbelianVarieties.UniformBounds.Markings.BlockSum
 
-set_option autoImplicit false
 noncomputable section
 namespace AndrePinkZannierTheory.P.BlockSumThetaConstants
 open SiegelZilberPink SiegelEffective MvPolynomial

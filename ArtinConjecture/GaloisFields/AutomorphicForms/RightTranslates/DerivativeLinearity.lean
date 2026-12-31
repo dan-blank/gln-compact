@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.AutomorphicForms.RightTranslates.Differentiability
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open Filter Topology Asymptotics
 noncomputable section
 namespace ArtinGaloisProofs.RightTranslatePreservesGood

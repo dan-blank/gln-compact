@@ -1,6 +1,5 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ThetaGroups.Action
 
-set_option autoImplicit false
 
 noncomputable section
 

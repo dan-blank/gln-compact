@@ -1,6 +1,5 @@
 import Results.AllFields.WeightFiltration.GeometricStatements
 
-set_option autoImplicit false
 
 noncomputable section
 

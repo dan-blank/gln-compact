@@ -2,7 +2,6 @@ import Results.Clauses.AbelianVarieties.Statements.AlgebraicSteps
 import Results.Clauses.AbelianVarieties.TateModules.Coordinates
 import Results.Clauses.AbelianVarieties.TateModules.InducedMatrix
 
-set_option autoImplicit false
 
 noncomputable section
 

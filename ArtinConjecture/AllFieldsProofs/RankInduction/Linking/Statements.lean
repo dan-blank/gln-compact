@@ -7,7 +7,6 @@ import ArtinConjecture.AllFieldsProofs.RankInduction.LinkingSourceSmooth.Main
 import ArtinConjecture.AllFieldsProofs.RankInduction.RankOneTangentVector.Basic
 import ArtinConjecture.AllFieldsProofs.RankInduction.TwistedSolutions.Main
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.TwoBlockLinking
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.RankInduction₂ ArtinAllFields.Gal ArtinSoluble ArtinSoluble.CA Filter IsLocalRing Ideal.Quotient

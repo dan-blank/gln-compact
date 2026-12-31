@@ -1,7 +1,6 @@
 import Results.AllFields.DeRham.PeriodSheafDefs
 import Reciprocity.AllWeights.Schemes.IntegralModels.ProjectiveSpaceSmooth
 
-set_option autoImplicit false
 
 noncomputable section
 

@@ -8,7 +8,6 @@ open UnitaryLift (cP)
 open AutomorphicRepresentationsGL (Cusp CycExt)
 open CharactersWithLocalConditions WeilDeligneTheory UnitaryTraceFormula
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity
 namespace RegularAlgebraicPatching
@@ -157,7 +156,6 @@ open UnitaryLift (cP)
 open AutomorphicRepresentationsGL (Cusp CycExt)
 open CharactersWithLocalConditions WeilDeligneTheory UnitaryTraceFormula
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity
 namespace RegularAlgebraicPatching
@@ -307,7 +305,6 @@ open UnitaryLift (cP)
 open AutomorphicRepresentationsGL (Cusp CycExt)
 open CharactersWithLocalConditions WeilDeligneTheory UnitaryTraceFormula
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity
 namespace RegularAlgebraicPatching
@@ -415,7 +412,6 @@ end
 section
 open scoped NumberField Polynomial Classical Pointwise
 open NumberField Polynomial
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity
 namespace RegularAlgebraicPatching

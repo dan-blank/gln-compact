@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.RealGroups.UnitaryDiscreteSeries.Defs
 section
 open Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker.Hs
 attribute [local instance 100] LieRing.ofAssociativeRing
@@ -224,7 +223,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker.Hs
 attribute [local instance 100] LieRing.ofAssociativeRing
@@ -366,8 +364,6 @@ end
 section
 open MeasureTheory Matrix
 open scoped ComplexOrder ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace UnitaryWhittaker.O
@@ -544,8 +540,6 @@ end
 section
 open MeasureTheory Matrix
 open scoped ComplexOrder ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace UnitaryWhittaker.O
@@ -749,8 +743,6 @@ end
 section
 open MeasureTheory Matrix
 open scoped ComplexOrder ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace UnitaryWhittaker

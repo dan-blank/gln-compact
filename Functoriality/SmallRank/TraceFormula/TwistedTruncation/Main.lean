@@ -26,8 +26,6 @@ import Functoriality.SmallRank.RealGroups.TwistedConstantTerm.Bounds
 import Functoriality.SmallRank.TraceFormula.TwistedUnfolding.BlockIwasawa
 section
 open Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C
@@ -135,8 +133,6 @@ end
 section
 open NumberField Matrix Module Filter Topology MeasureTheory
 open scoped Matrix.Norms.Operator Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C
@@ -324,8 +320,6 @@ end
 section
 open Matrix Filter Topology
 open scoped Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C
@@ -407,8 +401,6 @@ end
 section
 open Matrix Filter Topology
 open scoped Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C
@@ -587,8 +579,6 @@ end
 end
 section
 open NumberField Matrix Module MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C
@@ -600,8 +590,6 @@ end
 end
 section
 open NumberField Matrix Module
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C
@@ -759,19 +747,15 @@ end C
 end TwistedTraceFormula
 end
 end
-section
 namespace TwistedTraceFormula
 namespace C
 theorem iwasawaIntegrationFormula_holds : IwasawaIntegrationFormula := Ct.iwasawaIntegrationFormula_holds
 theorem unipotentUnimodularModulus_holds : UnipotentUnimodularModulus := Ct.unipotentUnimodularModulus_of_degree Ct.modulusEqInvIdeleNormDet_holds Ct.dbound
 end C
 end TwistedTraceFormula
-end
 section
 open NumberField Matrix Module
 open AdelicSymplecticBasics (Pl Fv toV)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.C.FlagDegreeComparison
 open TwistedTraceFormula.C TwistedTraceFormula.C.MinorNorms TwistedTraceFormula.C.AntidiagonalForm TwistedTraceFormula.C.WeightedUnfolding
@@ -911,8 +895,6 @@ end
 section
 open NumberField Matrix Module
 open AdelicSymplecticBasics (Pl Fv toV)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.C.FlagDegreeComparison
 open TwistedTraceFormula.C TwistedTraceFormula.C.MinorNorms TwistedTraceFormula.C.AntidiagonalForm TwistedTraceFormula.C.WeightedUnfolding TwistedTraceFormula.C.FundamentalDomainFolding
@@ -1155,8 +1137,6 @@ end
 section
 open NumberField Matrix Module Set
 open AdelicSymplecticBasics (Pl Fv toV)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.C.Cv
 open LocalHarmonicAnalysis.FlathNumberField Ch Cl
@@ -1260,8 +1240,6 @@ end
 section
 open NumberField Matrix Module Set
 open AdelicSymplecticBasics (Pl Fv toV)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.C.Cv
 open LocalHarmonicAnalysis.FlathNumberField Ch Cl
@@ -1376,8 +1354,6 @@ end
 end
 section
 open NumberField Matrix Module Set
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.C.Cv
 open LocalHarmonicAnalysis.FlathNumberField Ch Cl
@@ -1497,8 +1473,6 @@ end
 section
 open NumberField Matrix Module MeasureTheory Set
 open scoped ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.C
 namespace Cv
@@ -1626,8 +1600,6 @@ end
 section
 open NumberField Matrix Module MeasureTheory Filter Topology
 open scoped ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C
@@ -1696,8 +1668,6 @@ end
 section
 open NumberField Matrix Module MeasureTheory Filter Topology
 open scoped ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C
@@ -1878,9 +1848,6 @@ end C
 end TwistedTraceFormula
 end
 end
-section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C
@@ -1888,5 +1855,4 @@ theorem truncatedIntegralHomotopyEstimate' : TruncatedIntegralHomotopyEstimateCo
 theorem truncatedIntegralAsymptConstant' : TruncatedIntegralAsymptConstOneRate := truncatedIntegralAsymptConst_of_unfolding leviIntegrationByPartsTsupport_holds leviUnfolding_holds cts iwm
 end C
 end TwistedTraceFormula
-end
 end

@@ -1,7 +1,6 @@
 import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryRing.Normality
 import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryRing.EdgeFilters
 open Filter IsLocalRing Function
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinSoluble.L.Edge
 open Iwasawa

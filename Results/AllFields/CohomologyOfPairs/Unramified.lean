@@ -2,7 +2,6 @@ import Results.AllFields.CohomologyOfPairs.Statement
 import Functoriality.SmallRank.EtaleCohomology.WeilCohomology.FiniteLevel
 import Functoriality.SmallRank.EtaleCohomology.Lefschetz.TraceExtension
 
-set_option autoImplicit false
 
 noncomputable section
 

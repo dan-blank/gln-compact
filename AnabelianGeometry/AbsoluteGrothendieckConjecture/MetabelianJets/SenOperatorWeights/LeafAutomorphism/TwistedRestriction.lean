@@ -5,7 +5,6 @@ namespace AbsoluteGrothendieck.TM.OpenSubgroupModule.LeafAutomorphism
 open AbsoluteGrothendieck.OpenSubgroupModule
 open AbsoluteGrothendieck.T0 AbsoluteGrothendieck.L0 AbsoluteGrothendieck.GaussPointSenTheory.Stmt AbsoluteGrothendieck.MultivariableSenOperator.Stmt AbsoluteGrothendieck.IwasawaAlgebraModules AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal MvPowerSeries AbsoluteGrothendieck.OpenSubgroupModule.GaussPointLeaf
 noncomputable section
-set_option autoImplicit false
 variable {p : ℕ} [Fact p.Prime] {CC : Type} [NontriviallyNormedField CC] {m h : ℕ}
 
 theorem seriesTwist_eq_subst_map (γ : CC →+* CC) (u : Fin (m + 1) → CC) (F : PS m CC) :

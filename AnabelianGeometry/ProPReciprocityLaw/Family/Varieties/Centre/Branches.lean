@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.Family.Varieties.Centre.Hensel
 import AbelianVarieties.PadicPeriodBound.SiegelFamilies.Isogenies.SmallDiscValues
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Family.Varieties.Centre

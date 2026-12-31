@@ -75,8 +75,6 @@ import Functoriality.SmallRank.Assembly.SolubleTransfers.BaseChangeInduction
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace CyclicBaseChange
@@ -161,7 +159,6 @@ end
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace CyclicBaseChange
@@ -195,8 +192,6 @@ end
 section
 open MeasureTheory Filter Topology
 open scoped InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.V.CuspidalRepresentationMembership
 open SymplecticTransfer LocalHarmonicAnalysis EisensteinContinuation.N
@@ -285,11 +280,9 @@ theorem key (hD : IsFundamentalDomain Γ D μ) (hΓ : ∀ K : Set H, IsCompact K
 end CyclicBaseChange.V.CuspidalRepresentationMembership
 end
 end
-section
 namespace TotallyRealModularity
 theorem seedOf : SeedOf := Se.seed_of RamanujanSelberg.parU
 end TotallyRealModularity
-end
 section
 open Filter Topology
 noncomputable section
@@ -567,7 +560,6 @@ section
 open scoped NumberField Classical Matrix
 open NumberField IsDedekindDomain Filter Polynomial CharactersWithLocalConditions AutomorphyLiftingStatement
 open UnitarySimilitudeShimura (SplitE Far qw KOs)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation.A
 variable {l : ℕ} [Fact l.Prime]
@@ -695,7 +687,6 @@ open IsDedekindDomain NumberField Polynomial CharactersWithLocalConditions Autom
 open AutomorphicComparison (Rp GLv)
 open QuaternionJacquetLanglands (U2 FormsOfLevel₃ FormsOfOpenLevel Has IsIsotypic₂ IsSplitPlaceEmbedding pw IntegralUnitaryLevel LocalUnitarySubgroup Const Pair FactorsThroughDet Res IsSplitPlaceComponent)
 open UnitarySimilitudeShimura (GLw KOs HeckeIndicator₂ EigV hk qw hpoly SplitE subgroupFixedVectors Over)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation.SplitPlaceHeckeParameters
 open HilbertGaloisRepresentation.A
@@ -952,8 +943,6 @@ end
 section
 open NumberField IsDedekindDomain MeasureTheory Matrix Topology Filter
 open scoped Classical ComplexConjugate
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace RamanujanSelberg
@@ -1016,7 +1005,6 @@ end CuspidalRepresentationMembership
 end RamanujanSelberg
 end
 end
-section
 namespace CyclicBaseChange
 namespace T
 theorem op : TotallyRealFunctoriality.Open := LocalLanglandsCorrespondence.LocalLanglandsMain.op LocalLanglandsCorrespondence.Top.coh
@@ -1029,11 +1017,9 @@ theorem tb0 : ExactCuspidalBaseChange := tB0 op.op4.op3.supercuspidalCorresponde
   (bcF op.core.gl) one
 theorem cuspBC : BaseChangeCuspidalPrimeRank := cuspidalBaseChangeConclusion_holds RamanujanSelberg.tr RamanujanSelberg.mod RamanujanSelberg.dnF RamanujanSelberg.up (brC RamanujanSelberg.parU RamanujanSelberg.parS RamanujanSelberg.unramifiedParameterRestriction_holds tb0)
 end CyclicBaseChange
-end
 section
 open NumberField MeasureTheory Matrix Filter
 open scoped ComplexConjugate
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace CyclicBaseChange
@@ -1080,7 +1066,6 @@ end
 section
 open NumberField IsDedekindDomain Filter Polynomial
 open scoped Classical Pointwise
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.InertEulerFactor
 open RamanujanSelberg
@@ -1102,7 +1087,6 @@ end gal
 end CyclicBaseChange.InertEulerFactor
 end
 end
-section
 namespace TotallyRealModularity
 theorem seed : Seed := seedOf LocalLanglandsCorrespondence.Top.theoremC cc ch2
 theorem chain (L : Lift2) : Chain := chainOf2 L seed
@@ -1117,14 +1101,10 @@ theorem eg : ModularOfPotentiallyModular := fun F _ _ good s h l _ ι R i p =>
   singleMember_aux_statement F good s h (potentialModularityCMOfInputs_holds chebotarevDegreeOne_holds CyclicBaseChange.totallyRealGaloisClosure_holds bcX (cuspCMOf chebotarevDegreeOne_holds) F good s h l ι R i p)
 theorem modF (S : Setup) (L : Lift2) : ModularityTotallyRealSubfields := modFOf gm S (chain L) eg
 end TotallyRealModularity
-end
-section
 namespace QuaternionJacquetLanglands
 theorem totallyRealBaseChangeCuspidal_weight_two : WeightTwoTotallyRealBaseChangeCuspidal :=
   baseChange_totallyReal_of_inputs BaseChangeAndInduction.Main.glob ⟨LocalLanglandsCorrespondence.Top.localLanglands_supercuspidal, AutomorphicTensorProduct.TensorProductFromCohomology.tensorProduct_hypotheses_of LocalLanglandsCorrespondence.Top.coh, LocalLanglandsCorrespondence.galA, LocalLanglandsCorrespondence.galB LocalLanglandsCorrespondence.galA⟩ CyclicBaseChange.T.op.op4.op3.recT CyclicBaseChange.tb0
 end QuaternionJacquetLanglands
-end
-section
 namespace QuaternionJacquetLanglands.U
 theorem uRes : RestrictionToUnitaryGroup := QuaternionJacquetLanglands.uRes hil uSoft quaternion_fixed_vector_globalization
 theorem uExt : UnitaryCharacterExtension := QuaternionJacquetLanglands.uExt ss hil
@@ -1134,8 +1114,6 @@ theorem quadraticCharacterUnramified_holds : QuadraticCharacterUnramified := Qua
 theorem uNm : UNm := QuaternionJacquetLanglands.uNm hil
 theorem totallyRealBaseChangeCuspidal_holds : WeightTwoTotallyRealBaseChangeCuspidal := QuaternionJacquetLanglands.totallyRealBaseChangeCuspidal_weight_two
 end QuaternionJacquetLanglands.U
-end
-section
 namespace HilbertGaloisRepresentation.A.M
 theorem auxiliaryStatements_hold : AllAdelicUnitaryGroupFacts := HilbertGaloisRepresentation.A.adelicUnitaryGroupFacts_of_strongApproximation QuaternionJacquetLanglands.U.hil QuaternionJacquetLanglands.U.uSoft QuaternionJacquetLanglands.U.uRes QuaternionJacquetLanglands.U.uSpan QuaternionJacquetLanglands.U.sa
 theorem notDet : NotDet := HilbertGaloisRepresentation.A.notDet QuaternionJacquetLanglands.U.uSoft QuaternionJacquetLanglands.U.uRes QuaternionJacquetLanglands.U.one
@@ -1153,4 +1131,3 @@ theorem upT (ji : QuaternionJacquetLanglands.GL2ToQuaternionTransfer) : UpT := H
 theorem key (ji : QuaternionJacquetLanglands.GL2ToQuaternionTransfer) (h : GaloisRepSupercuspidalPlace) : Key := HilbertGaloisRepresentation.A.key QuaternionJacquetLanglands.U.uRes (g0 h) locT aeS fld (upT ji)
 theorem galU (gj : QuaternionJacquetLanglands.QuaternionToGL2Transfer) (ji : QuaternionJacquetLanglands.GL2ToQuaternionTransfer) (h : GaloisRepSupercuspidalPlace) : UnitaryGaloisCompatibilityAwayFromL := HilbertGaloisRepresentation.A.galoisRep_unitary_of_split_inert_dictionaries gj (g0 h) locT inT (key ji h)
 end HilbertGaloisRepresentation.A.M
-end

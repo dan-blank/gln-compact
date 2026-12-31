@@ -3,13 +3,11 @@ import Reciprocity.RegularWeight.PadicHodgeTheory.SemistableBase.Main
 import Reciprocity.RegularWeight.PadicHodgeTheory.RefinedPoints.TorsionLimits
 import Reciprocity.RegularWeight.Families.WeightChange.FramedBlocks
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.DerivationQuotient
 open ArtinAllFields.EF ArtinAllFields.EF.EveryFieldAutomorphy ArtinSoluble ArtinSoluble.L ArtinAllFields.Gal IsLocalRing
 
 section Lift
-set_option linter.unusedSectionVars false
 variable {n : ℕ} {G R S : Type} [CommRing R] [IsLocalRing R] [CommRing S] [IsLocalRing S]
 
 theorem eq_one_of_idem {A : Mat n R} (h : IsResiduallyTrivial A) (hA : A * A = A) : A = 1 := by

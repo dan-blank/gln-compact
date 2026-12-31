@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.FramesGradedModule
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.FrameCompatibleExtensionExists
 
-set_option autoImplicit false
 
 open CategoryTheory AlgebraicGeometry Opposite TopologicalSpace
 
@@ -340,10 +338,8 @@ theorem solution
   rw [E.res_t' j, ← map_prod]
 end FrameCompatibleExtensionExists
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory AlgebraicGeometry
 

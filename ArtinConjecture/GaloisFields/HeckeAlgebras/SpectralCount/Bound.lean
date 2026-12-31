@@ -1,8 +1,6 @@
 import ArtinConjecture.GaloisFields.HeckeAlgebras.SpectralCount.CongruenceWitness
 import ArtinConjecture.GaloisFields.HeckeAlgebras.SpectralCount.EigenvalueProjection
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open scoped Matrix Classical
 open NumberField
 open AdelicSymplecticBasics (Pl Fv)

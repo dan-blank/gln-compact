@@ -4,7 +4,6 @@ import Mathlib.Algebra.Module.Torsion.Basic
 import Mathlib.LinearAlgebra.Determinant
 import Mathlib.LinearAlgebra.Dimension.Finrank
 
-set_option autoImplicit false
 
 noncomputable section
 

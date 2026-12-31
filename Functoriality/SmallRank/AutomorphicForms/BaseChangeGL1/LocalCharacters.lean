@@ -8,7 +8,6 @@ import Functoriality.SmallRank.ClassFieldTheory.HeckeCharacters.IdeleNorm
 import Functoriality.SmallRank.ClassFieldTheory.HeckeCharacters.CMCharacters
 open NumberField Matrix Filter Topology
 open scoped TensorProduct
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace LocalCoefficients.BaseChangeRankOne

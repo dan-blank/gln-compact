@@ -3,9 +3,6 @@ import ArtinConjecture.AllFieldsProofs.BaseChange.LefschetzCongruence.Trace
 import ArtinConjecture.AllFieldsProofs.BaseChange.LefschetzCongruence.Reduction
 import ArtinConjecture.AllFields.BaseChange.LefschetzCongruence.Lefschetz.FreeComplexes
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace ArtinAllFieldsProofs.LefschetzTraceCongruence
 open CategoryTheory Opposite IsLocalRing ArtinAllFields.Tr
@@ -124,7 +121,6 @@ theorem model_of (hπ : Irreducible π) (j : ℕ) (h : FiniteCoh C) (f : C ⟶ C
 
 end DVR
 
-section Powers
 
 theorem pow_mem_cyclesModulo (f : C ⟶ C) {c : W} {i : ℕ} {x : C.X i} (hx : x ∈ CyclesModulo C c i) (n : ℕ) :
     ((f.f i).hom ^ n) x ∈ CyclesModulo C c i := by
@@ -151,7 +147,6 @@ theorem pow_mem_boundariesModulo (f : C ⟶ C) {c : W} {i : ℕ} {x : C.X i} (hx
   | zero => simpa using hx
   | succ n ih => rw [pow_succ', Module.End.mul_apply]; exact map_mem_boundariesModulo f ih
 
-end Powers
 
 section Hopf
 variable [IsDomain W] [IsPrincipalIdealRing W]

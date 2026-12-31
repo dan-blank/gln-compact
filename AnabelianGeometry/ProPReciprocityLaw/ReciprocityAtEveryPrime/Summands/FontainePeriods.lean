@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.Eigenforms.AbelianSummands.CrystallineComparison
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.CrystallineComparison.Main
 
-set_option autoImplicit false
 
 noncomputable section
 

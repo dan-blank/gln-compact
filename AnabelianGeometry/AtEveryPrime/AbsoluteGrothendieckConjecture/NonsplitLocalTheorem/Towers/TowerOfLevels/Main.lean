@@ -10,7 +10,6 @@ import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.NonsplitLoc
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Towers.TowerOfLevels.PointsOfTheCurve
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Towers.TowerOfLevels.ApproximantHyperplanes
 
-section
 
 namespace AbsoluteGrothendieck.CrossedProductExtension.LevelTower
 variable {p : ℕ} [Fact p.Prime]
@@ -66,4 +65,3 @@ theorem towerFieldIsUnionOfCurveFields_holds₉_atEveryPrime (hI : InAtEveryPrim
 
 end AbsoluteGrothendieck.CrossedProductExtension.LevelTower
 
-end

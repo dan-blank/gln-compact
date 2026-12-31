@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.EveryField.TwistedOrder.ProductTorus.SaturatedSubgroup
 import ArtinConjecture.AllFieldsProofs.EveryField.TwistedOrder.ProductTorus.KernelLine
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical Matrix PowerSeries
 namespace ArtinAllFieldsProofs.RetractionTameTwist

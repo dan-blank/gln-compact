@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Count.Germs
 import AnabelianGeometry.ProPReciprocityLaw.Count.Relations.Main
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.TranscendenceDegreeCount.ColumnsAndPeriodBound
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Two.Count.Forest
 open Function ProP.Count ProP.Count.Relations

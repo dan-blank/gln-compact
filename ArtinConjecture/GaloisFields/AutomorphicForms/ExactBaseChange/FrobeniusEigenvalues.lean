@@ -3,8 +3,6 @@ import ArtinConjecture.GaloisFields.Statements.BrauerInduction.Families
 import ArtinConjecture.GaloisFields.AutomorphicForms.QuadraticDescent.UnramifiedParameters
 import ArtinConjecture.GaloisFields.AutomorphicForms.CyclicBaseChange.FrobeniusEigenvalues
 set_option autoImplicit false
-set_option linter.style.haveILetI false
-set_option linter.unusedSectionVars false
 open NumberField IsDedekindDomain Filter
 open scoped Classical Matrix
 noncomputable section

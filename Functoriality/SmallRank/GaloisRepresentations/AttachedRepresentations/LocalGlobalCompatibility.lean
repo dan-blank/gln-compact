@@ -7,7 +7,6 @@ open AutomorphicRepresentationsGL (Cusp)
 
 noncomputable section
 namespace PolarisedDeformation.ka
-set_option linter.unusedSectionVars false
 variable {l : ℕ} [Fact l.Prime] {K : Fld} [NumberField K] {n : ℕ}
 
 lemma conj_mem {F L : Fld} (c : CM F L) {s g : G} (hs : s ∈ Gal F) (hs' : s ∉ Gal L) (hg : g ∈ Gal L) :

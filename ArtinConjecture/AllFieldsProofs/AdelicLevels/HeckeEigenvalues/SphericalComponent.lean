@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.AdelicLevels.HeckeEigenvalues.SatakeEigenvalues
 import ArtinConjecture.AllFieldsProofs.AdelicLevels.HeckeEigenvalues.GlobalTransfer
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 open scoped Classical
 open NumberField
 open AdelicSymplecticBasics (Pl)

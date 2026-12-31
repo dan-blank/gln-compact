@@ -2,7 +2,6 @@ import Reciprocity.LocalLanglands.Conjugates.Propositions
 import Functoriality.SmallRank.LFunctions.LocalRankinSelberg.LocalConverseTheorem
 import Functoriality.SmallRank.PadicGroups.LocalLanglands.Twists
 
-set_option autoImplicit false
 
 open NumberField Matrix Filter MeasureTheory Polynomial
 

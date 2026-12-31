@@ -34,8 +34,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdelicGL localComponentGL prodGL IsLev)
 open DerivedPatching (cc)
 open FramedDeformation (Trc HasRepresentativeNear TaylorWilesPrimes CyclotomicTowerGroup BlockMatrix₃ GlobalLiftingData BlockLocalCondition OPt)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace NormFunctor.CoE
@@ -213,8 +211,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdelicGL localComponentGL prodGL IsLev)
 open DerivedPatching (cc)
 open FramedDeformation (Trc HasRepresentativeNear TaylorWilesPrimes CyclotomicTowerGroup BlockMatrix₃ GlobalLiftingData BlockLocalCondition OPt)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace NormFunctor.ComparisonPlaceLimit
@@ -355,8 +351,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdelicGL localComponentGL prodGL IsLev)
 open DerivedPatching (cc)
 open FramedDeformation (Trc HasRepresentativeNear TaylorWilesPrimes CyclotomicTowerGroup BlockMatrix₃ GlobalLiftingData BlockLocalCondition OPt)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace NormFunctor.AutomorphyLiftingConclusion
@@ -505,7 +499,6 @@ theorem NormFunctor.C.automorphy_over_final_field (hF : NormFunctor.TopFin) (hC 
     hTrT hExistsGaloisClosureFrobenius hVJ hPsi hwt hlat hδ hQ hRel ha₀ haC hsph hθ' hYtw hYnm (fun n => hg n (b n) (hbn n)) hU hb hε' hFK
     hfin hocc (fun z hz h𝔓z hz0 => htor z hz h𝔓z hz0) ht' haug hxp hxdim h𝔓x hπs hπk hπC hz₀ hB₀fin
 end
-section
 
 namespace NormFunctor
 open C
@@ -524,8 +517,6 @@ theorem liftX_of (T : Prop) (hT : FramedDeformation.T.StrongGlobalData) (hF : To
     DeRhamReciprocity.AutomorphyLiftingStatement₂ DeRhamReciprocity.potCrystallineLocalTheory False T :=
   automorphy_lifting_crystalline T (pOneC_of hT hF hC hA hO hM hD) hS preFldM fldUpM grExM levExM autWtM crystallineBoxClosure_holds a1 a2 a3 b1 b2 b3 b4 b5 g
 end NormFunctor
-end
-section
 
 namespace NormFunctor
 theorem pOneC (hF : TopFin) (hC : TorsionSystemsToEigenclasses) (hM : RegularReciprocity.W0.GaloisRepOfForms False) : C.POneC :=
@@ -534,12 +525,9 @@ theorem liftX (T : Prop) (hF : TopFin) (hC : TorsionSystemsToEigenclasses) (hM :
   liftX_of T FramedDeformation.gTop2_holds hF hC AutomorphicCohomology.a2i_holds AutomorphicCohomology.a2o_holds hM WeightedShifting.traceEqOfEqOffCharacterKernel_holds hS FramedDeformation.CrystallineBox.algBox FramedDeformation.boxLaw_holds FramedDeformation.crystallineLinks_holds
     DeRhamReciprocity.sharedTransferHypotheses_holds.bc DeRhamReciprocity.sharedTransferHypotheses_holds.frattiniAvoidField₂ DeRhamReciprocity.sharedTransferHypotheses_holds.avoidFieldsTransfer DeRhamReciprocity.crBox DeRhamReciprocity.sharedTransferHypotheses_holds.relT UnitaryTraceFormula.Top.galW
 end NormFunctor
-end
-section
 
 namespace NormFunctor
 theorem pOne (hM : RegularReciprocity.W0.GaloisRepOfForms False) : C.POneC := pOneC IntegralDuality.topFin_holds IntegralDuality.topC_holds hM
 theorem liftOne (T : Prop) (hM : RegularReciprocity.W0.GaloisRepOfForms False) (hS : DegreeShiftingLocalGlobal) : DeRhamReciprocity.AutomorphyLiftingStatement₂ DeRhamReciprocity.potCrystallineLocalTheory False T :=
   liftX T IntegralDuality.topFin_holds IntegralDuality.topC_holds hM hS
 end NormFunctor
-end

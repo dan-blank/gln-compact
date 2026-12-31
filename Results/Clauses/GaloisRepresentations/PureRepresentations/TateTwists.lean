@@ -3,7 +3,6 @@ import Reciprocity.FontaineMazur.Comparison.DeRham.Examples
 import Reciprocity.AllWeights.PadicHodgeTheory.LocalGlobalCompatibility.TateTwist
 import Reciprocity.AllWeights.GaloisRepresentations.WeightMonodromy.PurePairs
 
-set_option autoImplicit false
 
 open NumberField IsDedekindDomain Matrix FontaineMazurTheory.Checks.DeRhamExamples ReciprocityAllWeights.LocalGlobalCompatibility
 

@@ -1,8 +1,6 @@
 import Mathlib
 import AbelianVarieties.IsogenyEstimate.Statement
 
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 namespace ZilberPinkModularCurves
 

@@ -3,7 +3,6 @@ import AnabelianGeometry.TeichmullerForms.Siegel.Theta.SymplecticForm
 import AnabelianGeometry.TeichmullerForms.Prym.Torus
 import AbelianVarieties.ThetaFunctions.ThetaSeries.ProjectiveMap
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Siegel.ConjugateTorus

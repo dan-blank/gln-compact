@@ -7,7 +7,6 @@ import Functoriality.SmallRank.GaloisRepresentations.RankOne.LocalGlobalCompatib
 section
 open WeierstrassCurve CharactersWithLocalConditions AutomorphyLiftingStatement NumberField IsDedekindDomain Topology
 open scoped Classical
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace ModularityOverCMFields.AlgebraicHeckeCharacter
@@ -84,7 +83,6 @@ end
 section
 open WeierstrassCurve CharactersWithLocalConditions AutomorphyLiftingStatement NumberField IsDedekindDomain Topology
 open scoped Classical
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace ModularityOverCMFields.AlgebraicHeckeCharacter
@@ -131,7 +129,6 @@ end
 section
 open WeierstrassCurve CharactersWithLocalConditions AutomorphyLiftingStatement NumberField IsDedekindDomain Topology
 open scoped Classical
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace ModularityOverCMFields.AlgebraicHeckeCharacter

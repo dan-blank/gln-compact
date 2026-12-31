@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.MappingProperty
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.GenericFibreRestrictionInjective
 
-set_option autoImplicit false
 
 universe u
 
@@ -68,10 +66,8 @@ theorem solution
   exact Subtype.ext (ext_of_isSchemeTheoreticallyDominant_of_isSeparated f t φ.2 ψ.2 _ h1)
 end GenericFibreRestrictionInjective
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

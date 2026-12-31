@@ -1,7 +1,6 @@
 import Results.AllFields.LHomomorphisms.TransferDefs
 import Results.AllFields.WeilFormLifts.GlobalParameterDefs
 
-set_option autoImplicit false
 
 open NumberField Matrix
 

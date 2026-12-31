@@ -1,7 +1,6 @@
 import AnabelianGeometry.CoveringTowers.Metabelian.Gluing
 import AnabelianGeometry.CoveringTowers.Metabelian.Shape
 
-set_option autoImplicit false
 
 noncomputable section
 

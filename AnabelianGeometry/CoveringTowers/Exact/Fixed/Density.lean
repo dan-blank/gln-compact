@@ -3,7 +3,6 @@ import AnabelianGeometry.CoveringTowers.Exact.Fixed.Preliminaries
 import AnabelianGeometry.CoveringTowers.Iwasawa.Integral
 import AnabelianGeometry.CoveringTowers.Profinite.Basic
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower.Exact.Fixed
 

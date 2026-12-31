@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.Statements.Selmer.CountingLemmas
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open scoped Matrix Classical
 noncomputable section
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing ArtinGalois.Loc ArtinGalois.Lift ArtinGalois.Newton ArtinGalois.BImp ArtinGalois.Sel
@@ -87,7 +86,6 @@ lemma aO_entry_mem_ideal (I : Ideal (OE E)) (g : G) (x : Matrix (Fin p) (Fin p) 
   · exact I.neg_mem (hx l k)
 end ad
 
-section crys
 def sc (c : E) : DualNumber E →ₐ[E] DualNumber E := TrivSqZeroExt.map (c • LinearMap.id)
 
 lemma sc_fst (c : E) (x : DualNumber E) : (sc E c x).fst = x.fst := TrivSqZeroExt.fst_map _ _
@@ -117,5 +115,4 @@ lemma dn_ext {n : ℕ} {X Y : Matrix (Fin n) (Fin n) (DualNumber E)}
     X = Y := by
   refine Matrix.ext fun i j => ?_
   exact TrivSqZeroExt.ext (congrFun (congrFun h1 i) j) (congrFun (congrFun h2 i) j)
-end crys
 end ArtinGaloisProofs.DualNumberCocycleExtraction

@@ -3,7 +3,6 @@ import ForMathlib.Compatibility.ShortNames
 
 open Filter Topology
 open scoped Matrix
-set_option linter.unusedSectionVars false
 
 namespace ArtinSoluble.P.Phase.LT
 noncomputable section

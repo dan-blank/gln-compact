@@ -2,7 +2,6 @@ import Results.Clauses.LFunctions.LanglandsLifts.Statement
 import Results.Clauses.LFunctions.LanglandsLifts.ContinuousParameters
 import Reciprocity.LocalLanglands.Archimedean.Temperedness
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Matrix Complex

@@ -3,8 +3,6 @@ import Functoriality.SmallRank.LFunctions.ConverseTheorem.LocalRepresentations
 section
 open NumberField Filter MeasureTheory Complex Matrix
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers.UnitaryConverse
 open UnitaryConverseTheorem UnitaryConverseTheorem.Cp
@@ -65,8 +63,6 @@ end
 section
 open NumberField Filter Matrix
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers.UnitaryConverse
 open UnitaryConverseTheorem UnitaryConverseTheorem.Cp

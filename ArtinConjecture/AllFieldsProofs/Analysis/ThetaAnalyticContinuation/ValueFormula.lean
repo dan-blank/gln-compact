@@ -9,7 +9,6 @@ import ArtinConjecture.AllFieldsProofs.Analysis.ThetaAnalyticContinuation.Critic
 import ArtinConjecture.AllFieldsProofs.Analysis.ThetaAnalyticContinuation.WeakSums
 import ArtinConjecture.AllFieldsProofs.Analysis.ThetaAnalyticContinuation.TwistCentralValue
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Polynomial
 namespace ThetaMeasures.MeasureCoefficientBound.cval
@@ -25,7 +24,6 @@ variable {p N : ℕ} [Fact p.Prime] [Fact (7 ≤ p)] {𝔈 : Curve p} {K : PFiel
   {B : Type} [Ring B] [Algebra (NormalClosureIntegers K)[X] B] {P : Par N} {ρ : GL (Fin N) K → B} {Z : (G → Pole p (F.Idx N) → B) →ₗ[(NormalClosureIntegers K)[X]] Λ}
   {θ : E.𝔸 Λ} {z : Kˣ} {ω : Λ}
 
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 800000 in
 theorem cont_value_aux (hρ : P.IsSub ρ) (hι : IsPointWithWeightVariable K ι) (hz : (z : K) = p) (hω : Eig F P ρ S Z (P.ctr ρ z) 1 ω)
     (hw : HasAdicSumModPowers (fun α => mu F P.s S Λ (fun x => algebraMap _ _ (poleMeasure Z α (P.hk ρ 1 x))) α) θ)

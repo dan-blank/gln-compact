@@ -16,7 +16,6 @@ import Reciprocity.RegularWeight.HomologicalAlgebra.IntegralDuality.CupProductLe
 section
 open Topology Filter
 open ArithmeticGroupCohomology.Top (AlexanderSpanierCochain₂ IsFibrewiseOpen Cpc StarHull)
-set_option linter.unusedSectionVars false
 set_option warn.classDefReducibility false
 noncomputable section
 namespace IntegralDuality.SquareZeroAcyclicity
@@ -141,7 +140,6 @@ section
 open Topology Filter IntegralDuality.Top
 open ArithmeticGroupCohomology.Top (AlexanderSpanierCochain₂ IsFibrewiseOpen Cpc StarHull)
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.FibreIntegration
 variable {S D Λ N : Type} [CommRing Λ] [AddCommGroup N] [Module Λ N] [TopologicalSpace D] {q : ℕ}
@@ -340,7 +338,6 @@ theorem fib_of (hA : Acyc) : Fib := by
 end IntegralDuality.FibreIntegration
 end
 end
-section
 namespace IntegralDuality.Top
 
 theorem acyc : Acyc := IntegralDuality.SquareZeroAcyclicity.acyc'
@@ -350,10 +347,8 @@ theorem hcTop : HcTop := IntegralDuality.SquareZeroAcyclicity.hcTop'
 theorem fib : Fib := IntegralDuality.FibreIntegration.fib_of acyc
 
 end IntegralDuality.Top
-end
 section
 open Topology Filter CategoryTheory groupHomology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.CompactSupportCoinvariants
 open ArithmeticGroupCohomology.Top (AlexanderSpanierCochain₂ IsFibrewiseOpen Cpc sat Nice IsSec Small IsBox StarHull)
@@ -602,7 +597,6 @@ theorem poincareDualityHomology_of_hypotheses (hAl : Alg) (hB : Box) (hF : Fib) 
 end IntegralDuality.CompactSupportCoinvariants
 end
 end
-section
 namespace IntegralDuality.Top
 
 theorem poincareDualityHomology_of_acyclic (hAl : Alg) (hB : Box) (hF : Fib) (hI : CompactCochainAveraging) (hJ : CompactCochainAcyclicity) (hA : Acyc) (hE : Eqv) : PoincareDualityHomology :=
@@ -610,8 +604,6 @@ theorem poincareDualityHomology_of_acyclic (hAl : Alg) (hB : Box) (hF : Fib) (hI
 
 end IntegralDuality.Top
 
-end
-section
 noncomputable section
 namespace IntegralDuality.Top
 theorem indB : CompactCochainAcyclicity := compactCochainAcyclicity_of_top_cohomology hcTop
@@ -628,13 +620,10 @@ theorem uctDual : UniversalCoefficientDuality := uctDual_of
 theorem uctKill : UniversalCoefficientKilling := uctKill_of
 end IntegralDuality
 end
-end
 section
 open CategoryTheory
 open ArithmeticGroupCohomology (funRep funRho)
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 namespace ProductRepNaturality

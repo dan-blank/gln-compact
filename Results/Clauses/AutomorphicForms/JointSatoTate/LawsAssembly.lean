@@ -4,7 +4,6 @@ import Results.Clauses.AutomorphicForms.NewformSatoTate.TwoLaws
 import Results.Clauses.EllipticCurves.SatoTate.FrobeniusClasses
 import Results.Clauses.EllipticCurves.SatoTate.CompactSubgroupsSL2
 
-set_option autoImplicit false
 
 noncomputable section
 

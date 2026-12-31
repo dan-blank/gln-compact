@@ -6,7 +6,6 @@ import Functoriality.SmallRank.PadicGroups.ParahoricTypes.LocalFieldParahorics
 section
 open scoped Matrix Classical
 open Matrix
-set_option linter.unusedSimpArgs false
 namespace ArithmeticGroupCohomology.FintzenShinCharacter
 noncomputable section
 open TameTaylorWilesSystems.ParahoricHeckeTheory
@@ -153,7 +152,6 @@ section
 open NumberField IsDedekindDomain Matrix
 open scoped Classical
 open TameTaylorWilesSystems (Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.FintzenShinCharacter
 variable {F : Type} [Field F] [NumberField F] {w : HeightOneSpectrum (𝓞 F)} {l m : ℕ}
@@ -271,7 +269,6 @@ section
 open NumberField IsDedekindDomain Matrix
 open scoped Classical
 open TameTaylorWilesSystems (Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.FintzenShinCharacter
 variable {F : Type} [Field F] [NumberField F] {w : HeightOneSpectrum (𝓞 F)} {l m : ℕ}
@@ -333,7 +330,6 @@ section
 open NumberField IsDedekindDomain Matrix
 open scoped Classical
 open TameTaylorWilesSystems (Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.FintzenShinCharacter
 variable {F : Type} [Field F] [NumberField F] {w : HeightOneSpectrum (𝓞 F)} {l m : ℕ}
@@ -435,7 +431,6 @@ section
 open NumberField IsDedekindDomain Matrix
 open scoped Classical
 open TameTaylorWilesSystems (Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.FintzenShinCharacter
 variable {F : Type} [Field F] [NumberField F] {w : HeightOneSpectrum (𝓞 F)} {l m : ℕ}
@@ -574,7 +569,6 @@ section
 open NumberField IsDedekindDomain Matrix
 open scoped Classical
 open TameTaylorWilesSystems (Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.FintzenShinCharacter
 variable {F : Type} [Field F] [NumberField F] {w : HeightOneSpectrum (𝓞 F)} {s : ℕ}
@@ -724,7 +718,6 @@ end
 section
 open NumberField
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 theorem fsEx : FintzenShinPairExists₂ := by

@@ -3,7 +3,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.FarBound.Lift.Sylvester
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 universe u v
 namespace FormsAsCovers.Summit.Far.Lift.Class
 open CategoryTheory Limits RamanujanBound RamanujanBound.Slicing Real Robustness.Ranks ZeroObject

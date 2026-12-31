@@ -1,7 +1,6 @@
 import AnabelianGeometry.ReciprocityLaw.UnrestrictedRamification.WeilPairingMultiplier
 import AnabelianGeometry.ReciprocityLaw.UnrestrictedRamification.HodgeTateDeterminant
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Strong

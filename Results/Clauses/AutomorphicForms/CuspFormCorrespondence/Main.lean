@@ -11,7 +11,6 @@ import AutomorphicForms.GeneralLinear.NumberFields.Statements.Representations.Th
 import Reciprocity.LocalLanglands.GodementJacquet.RankinSelbergFactors
 import GaussianModel.RankTwo.CombinedTheorems
 
-set_option autoImplicit false
 
 open MainClauses.ArithmeticGeometry.Dict in
 theorem MainClauses.ArithmeticGeometry.cusp_form_definitions_comparison_holds : MainClauses.ArithmeticGeometry.AutomorphicFormDictionary :=

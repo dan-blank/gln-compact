@@ -20,7 +20,6 @@ import Motives.AbelianVarieties.ClassicalResults.Heights.CanonicalLifts.QuasiPer
 import Motives.AbelianVarieties.ClassicalResults.Heights.CanonicalLifts.TranslatesSpan
 import Motives.AbelianVarieties.ClassicalResults.Heights.CanonicalLifts.ConjugateFrame
 
-set_option autoImplicit false
 
 namespace AbelianMotives.ClassicalResults₂.CanonicalLiftHeight
 open ShtukaTheory.Abelian

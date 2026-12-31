@@ -5,8 +5,6 @@ import Functoriality.SmallRank.PadicGroups.ZelevinskyClassification.GeometricLem
 section
 open NumberField Set Filter Topology Function MeasureTheory Matrix
 open scoped ComplexConjugate InnerProductSpace Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.ExteriorWeightCohomology
 open UnitaryTraceComparison UnitaryTraceComparison.Arc SymplecticTransfer LocalHarmonicAnalysis LocalHarmonicAnalysis.NumberFieldFlath LocalHarmonicAnalysis.GlobalFlathSymplectic AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr AutomorphicRepresentationsGL.Loc
@@ -77,8 +75,6 @@ end
 section
 open Matrix Complex Module
 open scoped Kronecker Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.ExteriorWeightCohomology
 open SymplecticTransfer

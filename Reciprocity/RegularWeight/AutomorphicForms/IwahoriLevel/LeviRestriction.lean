@@ -13,7 +13,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryCusps.Face (iwahoriPairLevel TIw IsIwahoriOperatorAction HIw uVar sPlus satI IxI)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -50,7 +49,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryCusps.Face (iwahoriPairLevel TIw IsIwahoriOperatorAction HIw uVar sPlus satI IxI)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -170,7 +168,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryCusps.Face (iwahoriPairLevel TIw IsIwahoriOperatorAction HIw uVar sPlus satI IxI)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -268,12 +265,10 @@ end IwahoriHeckeProduct
 end WeightedShifting
 end
 end
-section
 namespace WeightedShifting
 theorem famProdI_holds (hP : PtSumI) : FamProdI :=
   IwahoriLeviAssembly.asm IwahoriHeckeProduct.heckeProdI hP GenericElementDivisibility.genDiv BezoutPairVanishingKernel.pairVanishingIdealSum_holds
 end WeightedShifting
-end
 section
 open NumberField Polynomial
 open AdelicSymplecticBasics (Pl Fv)
@@ -390,11 +385,9 @@ theorem main : DivGalI := by
 end WeightedShifting.IwahoriHeckePolynomialCharpoly
 end
 end
-section
 namespace WeightedShifting
 theorem divGalI_holds : DivGalI := IwahoriHeckePolynomialCharpoly.main
 end WeightedShifting
-end
 section
 open scoped NumberField Matrix Classical
 open NumberField
@@ -403,8 +396,6 @@ open AutomorphyLiftingStatement hiding Pl
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open UnitaryCusps.Face (sPlus)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting.IwahoriEigenvalueEvaluation
 variable {F : Fld} [NumberField F] [IsCMField F] {p : ℕ} [Fact p.Prime]
@@ -476,7 +467,6 @@ open NumberField
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting.HeckePolynomialProductDivisibility
 variable {F : Fld} [NumberField F] [IsCMField F]
@@ -551,8 +541,6 @@ open NumberField Polynomial
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting.FrobeniusLimitEigenvalues
 variable {F : Fld} [NumberField F] [IsCMField F] {p : ℕ} [Fact p.Prime]
@@ -629,8 +617,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryCusps.Face (sPlus)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting.FamilyLimitRenaming
 variable {F : Fld} [NumberField F] [IsCMField F] {p : ℕ} [Fact p.Prime]
@@ -676,8 +662,6 @@ open AutomorphyLiftingStatement hiding Pl
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open UnitaryCusps.Face (sPlus)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting.IwahoriLimitRankZero
 variable {F : Fld} [NumberField F] [IsCMField F] {p : ℕ} [Fact p.Prime]
@@ -746,10 +730,8 @@ theorem iwahoriRefinementLimits_of (hNil : WeightedShifting.UnipotentInertiaStat
 end WeightedShifting.IwahoriLimitRankZero
 end
 end
-section
 namespace WeightedShifting
 
 theorem iwahoriRefinementLimits_holds : IwahoriRefinementLimits := IwahoriLimitRankZero.iwahoriRefinementLimits_of InertiaUnipotentCharpoly.unipotenceTracePolynomials_holds CharpolyDivisibility.charpolyFactorTracePolynomials_holds
 
 end WeightedShifting
-end

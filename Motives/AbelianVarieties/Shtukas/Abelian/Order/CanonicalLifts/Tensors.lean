@@ -4,7 +4,6 @@ import Motives.AbelianVarieties.Shtukas.Abelian.Basic
 import Motives.AbelianVarieties.Shtukas.Gluing.Pairs
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ShtukaTheory.Abelian.Order.Lifts
 open Matrix Gluing TensorProduct Theta

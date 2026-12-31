@@ -20,8 +20,6 @@ open scoped Classical Pointwise
 open UnitaryLift (cP)
 open AdelicSymplecticBasics (Pl)
 open TameTaylorWilesSystems (Fv)
-set_option linter.unusedSectionVars false
-set_option linter.deprecated false
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace VH
@@ -182,7 +180,6 @@ end VH
 end MiddleDegreeVanishing
 end
 end
-section
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace VH
@@ -191,14 +188,12 @@ theorem stablePlaceSetExists_of_global_norm (hN : NrmGl) : MiddleDegreeVanishing
 end VH
 end MiddleDegreeVanishing
 end
-end
 section
 open NumberField Matrix
 open scoped Classical
 open UnitaryLift (cP)
 open AdelicSymplecticBasics (Pl)
 open TameTaylorWilesSystems (Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace VH
@@ -359,7 +354,6 @@ open UnitaryLift (cP)
 open AdelicSymplecticBasics (Pl)
 open TameTaylorWilesSystems (Fv)
 open WeilDeligneTheory.F (FinitePlaceCompletion PlacesOverHom exT isContinuousExtension_placesOverHom mem_placesOverHom)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace VH
@@ -525,7 +519,6 @@ open scoped Classical
 open UnitaryLift (cP)
 open AdelicSymplecticBasics (Pl)
 open TameTaylorWilesSystems (Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace VH
@@ -599,7 +592,6 @@ open scoped Classical
 open UnitaryLift (cP)
 open AdelicSymplecticBasics (Pl)
 open TameTaylorWilesSystems (Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace VH
@@ -710,7 +702,6 @@ open scoped Classical
 open UnitaryLift (cP)
 open AdelicSymplecticBasics (Pl)
 open TameTaylorWilesSystems (Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace VH
@@ -841,7 +832,6 @@ open scoped Classical
 open UnitaryLift (cP)
 open AdelicSymplecticBasics (Pl)
 open TameTaylorWilesSystems (Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace VH
@@ -1057,7 +1047,6 @@ open scoped Classical
 open UnitaryLift (cP)
 open AdelicSymplecticBasics (Pl)
 open TameTaylorWilesSystems (Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace VH
@@ -1108,7 +1097,6 @@ open NumberField IsDedekindDomain Matrix
 open scoped Classical
 open AdelicSymplecticBasics (Pl)
 open TameTaylorWilesSystems (Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace VH
@@ -1253,7 +1241,6 @@ open AdelicSymplecticBasics (Pl)
 open WeilDeligneTheory.F (FinitePlaceCompletion PlaceLiesOverAlong₂ PlacesOverHom exT mem_placesOverHom od CompletionUnits PrincipalUnits₅ mem_completionUnits_iff_valued completion_ord_mul completion_ord_eq_iff)
 open QuaternionJacquetLanglands.HeckeCharacterExtension₃ (evJ coe_ideleComponent UnitIdeles₂ mem_unitIdeles_iff₃ isOpen_unitIdeles io continuous_ideleComponent)
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace VH
@@ -1393,7 +1380,6 @@ open AdelicSymplecticBasics (Pl)
 open WeilDeligneTheory.F (FinitePlaceCompletion PlaceLiesOverAlong₂ PlacesOverHom exT mem_placesOverHom od CompletionUnits PrincipalUnits₅ mem_completionUnits_iff_valued completion_ord_mul completion_ord_eq_iff)
 open QuaternionJacquetLanglands.HeckeCharacterExtension₃ (evJ coe_ideleComponent UnitIdeles₂ mem_unitIdeles_iff₃ isOpen_unitIdeles io continuous_ideleComponent)
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace VH
@@ -1571,7 +1557,6 @@ open AdelicSymplecticBasics (Pl)
 open WeilDeligneTheory.F (FinitePlaceCompletion PlaceLiesOverAlong₂ PlacesOverHom exT mem_placesOverHom od CompletionUnits PrincipalUnits₅ mem_completionUnits_iff_valued completion_ord_mul completion_ord_eq_iff)
 open QuaternionJacquetLanglands.HeckeCharacterExtension₃ (evJ coe_ideleComponent UnitIdeles₂ mem_unitIdeles_iff₃ isOpen_unitIdeles io continuous_ideleComponent)
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace VH
@@ -1707,7 +1692,6 @@ open AdelicSymplecticBasics (Pl)
 open WeilDeligneTheory.F (FinitePlaceCompletion PlaceLiesOverAlong₂ PlacesOverHom exT mem_placesOverHom od CompletionUnits PrincipalUnits₅ mem_completionUnits_iff_valued completion_ord_mul completion_ord_eq_iff)
 open QuaternionJacquetLanglands.HeckeCharacterExtension₃ (evJ coe_ideleComponent UnitIdeles₂ mem_unitIdeles_iff₃ isOpen_unitIdeles io continuous_ideleComponent)
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace VH
@@ -1819,7 +1803,6 @@ end VH
 end MiddleDegreeVanishing
 end
 end
-section
 namespace MiddleDegreeVanishing
 namespace VH
 open _root_.ArithmeticGroupCohomology hiding SiegelStratumEmbedding₂ RunEx2 PGLCohomologyFinite PGLLevelDescent siegelStratumEmbedding_of_embedding parabolicLocalCoordinates_of_residueMap blocksU psiEx2 fsEx stablePlaceSetExists_holds lrgSplit runEx2_of shapeEx_of opsEx'_of subEx_of
@@ -1838,4 +1821,3 @@ theorem degreeShifting_unramified_of_vanishing (hV : Van) : LocalGlobalTorsion.D
     (stablePlaceSetExists_of_global_norm (nrmGl resMap))
 end VH
 end MiddleDegreeVanishing
-end

@@ -29,7 +29,6 @@ def LatticeTransferStatement : Prop := ∀ (l f r : ℕ) [Fact l.Prime] (k : Fin
     (∀ j ∈ InducedHomLattice X' E, ∃ j' ∈ InducedHomLattice X' E, ∃ N' ≠ (0 : ℤ), ∀ y z z', X'.PicardSequenceMapsTo y z → X'.PicardSequenceMapsTo (φ' ∘ y) z' → j' z = N' • j z') →
     ∃ (ι' : Vp T' φ' (N * θ) →ₗ[ℚ_[l]] S'.Z) (c : Fin n → Polynomial ℚ_[l]), CoverInclusionCondition X' T' ι' ∧ (∀ v, S'.V.π (ι' v) = ((ε : ℤ) * l) ^ f • ι' v) ∧
       ∑ q, ψ q ∘ₗ Polynomial.aeval (g none) (c q) ≠ 0 ∧ ∀ j ∈ InducedHomLattice X' E, IsInSaturation (MapSubgroupAlongEmbedding X E ι) (j ∘ₗ ι' ∘ₗ ∑ q, ψ q ∘ₗ Polynomial.aeval (g none) (c q))
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in

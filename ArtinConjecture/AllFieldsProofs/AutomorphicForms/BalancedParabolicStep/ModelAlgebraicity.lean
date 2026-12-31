@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.LieTheory.KoszulComplexModel.LeviDataDefs
 import ArtinConjecture.AllFieldsProofs.AutomorphicForms.BalancedParabolicStep.MatrixModel
 import Reciprocity.RegularWeight.HeckeAlgebras.Satake.IwasawaCosets
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 noncomputable section
 open Matrix
 open AutomorphicCohomology AutomorphicCohomology.UnipotentRadicalStructureProof AutomorphicCohomology.BlockMatrixDecomposition AutomorphicCohomology.UnipotentCoordinateConjugation ArtinAllFieldsProofs.P3_11

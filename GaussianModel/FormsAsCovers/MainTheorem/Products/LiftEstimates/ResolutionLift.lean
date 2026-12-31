@@ -2,7 +2,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.Products.LiftEstimates.LiftTransf
 import GaussianModel.FormsAsCovers.MainTheorem.Products.LiftEstimates.ResolvedImage
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 

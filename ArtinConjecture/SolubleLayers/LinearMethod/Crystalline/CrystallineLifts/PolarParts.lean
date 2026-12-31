@@ -1,6 +1,5 @@
 import ArtinConjecture.SolubleLayers.LinearMethod.Characters.PeriodRings.PolarPart
 import ArtinConjecture.SolubleLayers.LinearMethod.Blocks.Rank.Characters
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinSoluble.L.Crys.CrystallineLifts
 open PadicHodge (Γ Qp σD epsL)

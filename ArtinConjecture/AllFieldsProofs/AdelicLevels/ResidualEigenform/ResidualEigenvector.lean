@@ -1,8 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.AdelicLevels.ResidualEigenform.ResidualOperators
 import ArtinConjecture.AllFieldsProofs.AdelicLevels.ResidualEigenform.LinearAlgebra
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinAllFieldsProofs.ResidualEigenfunction
 open NumberField

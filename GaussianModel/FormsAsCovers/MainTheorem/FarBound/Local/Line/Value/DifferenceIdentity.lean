@@ -3,7 +3,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.FarBound.Local.Line.Value.Offset
 import GaussianModel.FormsAsCovers.MainTheorem.FarBound.Local.Line.Value.Chord
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 set_option synthInstance.maxHeartbeats 100000
 set_option maxHeartbeats 400000
 

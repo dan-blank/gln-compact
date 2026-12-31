@@ -239,7 +239,6 @@ end
 end
 section
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry UnitarySimilitudeShimura CharactersWithLocalConditions NumberField IsDedekindDomain PerfectRingCohomology CC PerfectRingCohomology.EtaleSheafToFunctor
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori.PointLiftGroupAction
 open EichlerShimuraIwahori.LocalisationInjectivity EichlerShimuraIwahori
@@ -361,7 +360,6 @@ end
 end
 section
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry UnitarySimilitudeShimura CharactersWithLocalConditions NumberField IsDedekindDomain PerfectRingCohomology CC PerfectRingCohomology.EtaleSheafToFunctor
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori.FiniteTypeOpenCover
 open EichlerShimuraIwahori.LocalisationInjectivity EichlerShimuraIwahori.PointLiftGroupAction EichlerShimuraIwahori
@@ -434,7 +432,6 @@ end
 end
 section
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry UnitarySimilitudeShimura CharactersWithLocalConditions NumberField IsDedekindDomain PerfectRingCohomology CC PerfectRingCohomology.EtaleSheafToFunctor
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori.IdempotentLiftingFibres
 open EichlerShimuraIwahori.LocalisationInjectivity EichlerShimuraIwahori.PointLiftGroupAction EichlerShimuraIwahori.FiniteTypeOpenCover EichlerShimuraIwahori
@@ -500,7 +497,6 @@ end
 end
 section
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry UnitarySimilitudeShimura CharactersWithLocalConditions NumberField IsDedekindDomain PerfectRingCohomology CC PerfectRingCohomology.EtaleSheafToFunctor
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori.PointNaturalMaps
 open EichlerShimuraIwahori.LocalisationInjectivity EichlerShimuraIwahori.PointLiftGroupAction EichlerShimuraIwahori.FiniteTypeOpenCover EichlerShimuraIwahori.IdempotentLiftingFibres EichlerShimuraIwahori
@@ -576,8 +572,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix Classical
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup UnitarySimilitudeShimura UnitarySimilitudeShimura.ShimuraTowerCohomology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori.SubrepresentationTransfer
 variable {l : ℕ} [Fact l.Prime] {V H : Type} [AddCommGroup V] [Module ℚ_[l] V] [AddCommGroup H] [Module ℚ_[l] H]
@@ -630,8 +624,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix Classical
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup UnitarySimilitudeShimura UnitarySimilitudeShimura.ShimuraTowerCohomology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori.SubrepresentationModel
 open EichlerShimuraIwahori.SubrepresentationTransfer EichlerShimuraIwahori.DeepLevelPointSurjective EichlerShimuraIwahori.CorrespondencePointPermutation EichlerShimuraIwahori.HeckeOperatorGenericFibre
@@ -655,7 +647,6 @@ end
 section
 open scoped Classical NumberField TensorProduct Matrix
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup UnitarySimilitudeShimura UnitarySimilitudeShimura.Hk UnitarySimilitudeShimura.D
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori
 namespace ConjugatedEndomorphismMatrix
@@ -710,7 +701,6 @@ end
 section
 open scoped Classical NumberField TensorProduct Matrix
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup UnitarySimilitudeShimura UnitarySimilitudeShimura.Hk UnitarySimilitudeShimura.D
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori
 namespace SubrepresentationCriterion
@@ -797,7 +787,6 @@ end
 section
 open scoped Classical NumberField TensorProduct Matrix
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup UnitarySimilitudeShimura UnitarySimilitudeShimura.Hk UnitarySimilitudeShimura.D
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori
 namespace RestrictionCommutation

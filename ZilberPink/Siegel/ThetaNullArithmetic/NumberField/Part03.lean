@@ -1,6 +1,5 @@
 import ZilberPink.Siegel.ThetaNullArithmetic.NumberField.LevelFourNulls
 
-set_option autoImplicit false
 
 noncomputable section
 namespace SiegelZilberPink.ThetaNullArithmetic

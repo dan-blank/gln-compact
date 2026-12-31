@@ -7,7 +7,6 @@ import ArtinConjecture.AllFieldsProofs.Finiteness.FineGroupModule.Deformation.Ba
 import ArtinConjecture.AllFieldsProofs.Finiteness.FineGroupModule.Deformation.CharacterTwist
 import ArtinConjecture.AllFieldsProofs.Finiteness.FineGroupModule.Deformation.ParabolicInduction
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 namespace ArtinAllFieldsProofs.StepFrameModP

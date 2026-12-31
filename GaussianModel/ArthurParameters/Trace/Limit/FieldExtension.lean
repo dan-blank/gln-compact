@@ -2,7 +2,6 @@ import GaussianModel.ArthurParameters.Trace.Limit.CocharacterFlow
 import GaussianModel.ArthurParameters.Trace.Defs
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArthurParameters.Limit
 open Cartan Chevalley Word Function RamanujanBound Variety

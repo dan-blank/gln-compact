@@ -3,7 +3,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Family.Varieties.Profinite
 import AnabelianGeometry.ProPReciprocityLaw.Family.Varieties.Inertia
 import AnabelianGeometry.ProPReciprocityLaw.Reduction.Theta
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Two.Hecke

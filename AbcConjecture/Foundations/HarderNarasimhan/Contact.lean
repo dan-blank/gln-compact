@@ -62,7 +62,6 @@ theorem Subbundle₂.con_width {z : M.F} {a : ℝ} (h₀ : z.step a = ⊤) (h₁
     (fun b hb => top_le_iff.1 (h₀ ▸ z.anti (by linarith))) fun b hb => h₁ _ (by linarith)
   rw [𝔟.con_addConst hg, Fil.inner_addConst_right, Fil.mean_ind, FiniteLengthSystem.val_eq_length, rk] at shifted
   exact add_right_cancel shifted
-set_option linter.unusedSectionVars false in
 theorem Subbundle₂.con_mobius (γ : GL (Fin 2) K) (z : M.F) : (𝔟.subbundleMobius γ).con (g * γ) z = 𝔟.con g z := by
   simp only [Subbundle₂.con, Subbundle₂.mobius_jet]
 theorem Subbundle₂.con_hom {N : FiniteLengthSystem.{0} K} (φ : M.toPP.Hom N.toPP)

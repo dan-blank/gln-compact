@@ -1,6 +1,5 @@
 import Results.AllFields.AbelianVarieties.Statement
 
-set_option autoImplicit false
 
 open NumberField Filter Topology AlgebraicGeometry CategoryTheory ReciprocityAllWeights.EtaleCohomologyOfVarieties
 

@@ -15,7 +15,6 @@ theorem eq_top_of_finrank_eq_one {k M : Type} [Field k] [Field M] [Algebra k M] 
   rw [← hc, Algebra.smul_def, mul_one]
   exact c.2
 
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in

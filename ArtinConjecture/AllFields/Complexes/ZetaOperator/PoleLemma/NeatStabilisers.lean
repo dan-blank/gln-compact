@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.Complexes.ZetaOperator.PoleLemma.ContinuousComplement
 import ArtinConjecture.AllFields.Complexes.OrdinaryChains.Epsilon
 import ArtinConjecture.AllFields.Chains.PoincareDuality.ArithmeticLattices
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 800000
 noncomputable section
 open scoped Classical Pointwise

@@ -4,7 +4,6 @@ import Results.Clauses.AutomorphicForms.IsobaricReciprocity.GeometricDirectSum
 import Reciprocity.FontaineMazur.Comparison.DeRham.Fontaine
 import PadicHodgeTheory.DeRham.PeriodRings.GaloisDescentLattices
 
-set_option autoImplicit false
 
 open NumberField Matrix TensorProduct FontaineMazurTheory FontaineMazurTheory.Checks.DeRhamExamples
 

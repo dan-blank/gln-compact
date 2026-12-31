@@ -1,7 +1,6 @@
 import Results.AllFields.WeilFormGalois.WeilFactorTwist
 import Results.Clauses.AutomorphicForms.Functoriality.RegularFunctions
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Matrix

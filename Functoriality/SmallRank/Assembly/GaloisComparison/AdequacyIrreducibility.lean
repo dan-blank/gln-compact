@@ -2,7 +2,6 @@ import Functoriality.SmallRank.GroupTheory.ResidualImage.AdjointStatement
 import Functoriality.SmallRank.GroupTheory.ResidualImage.HeightFiltration
 import Functoriality.SmallRank.GaloisRepresentations.LiftingRings.SteinbergLocus
 import Functoriality.SmallRank.Assembly.GaloisComparison.ReducedHypotheses
-section
 namespace ResidualImage
 open Finset
 
@@ -142,8 +141,6 @@ theorem star : RootCongruenceForcesZero := by
   split_ifs at e1 e2 e3 <;> omega
 
 end ResidualImage
-end
-section
 namespace ResidualImage
 open Matrix
 variable {k : Type} [Field k] {m : ℕ}
@@ -319,8 +316,6 @@ theorem Setting.weights (S : Setting ℓ f m k) (su : Bool) {i : ℕ} (hi : i < 
   exact ⟨by rcases Nat.pow_eq_one.1 h1 with h | h <;> omega, h2⟩
 
 end ResidualImage
-end
-section
 namespace ResidualImage
 open Matrix Polynomial
 variable {k : Type} [Field k] {m : ℕ}
@@ -410,8 +405,6 @@ theorem expand {n : ℕ} (hn : 3 ≤ ℓ ^ n) {g : kˣ} (hg : orderOf g = ℓ ^ 
   exact sub_eq_zero.1 ((mul_eq_zero.1 this).resolve_left hi)
 
 end ResidualImage
-end
-section
 namespace ResidualImage
 open Matrix
 variable {k : Type} [Field k] {m : ℕ}
@@ -527,8 +520,6 @@ theorem rootSubgroup_data_specialLinear (S : Setting ℓ f m k) :
     simp only [hl' x hx, this, if_neg e, zero_mul]
 
 end ResidualImage
-end
-section
 namespace ResidualImage
 open Matrix
 variable {k : Type} [Field k] {m : ℕ}
@@ -666,8 +657,6 @@ theorem Setting.exists_eps (S : Setting ℓ f m k) :
   rw [map_div₀, map_add, mem_F2.1 hw, add_comm _ w, ← add_div, div_self hw']
 
 end ResidualImage
-end
-section
 namespace ResidualImage
 open Matrix
 variable {k : Type} [Field k] {m : ℕ} {ℓ f : ℕ} [Fact ℓ.Prime] [CharP k ℓ]
@@ -847,8 +836,6 @@ theorem rootSubgroup_data_specialUnitary (S : Setting ℓ f m k) : R5 (H0 true m
     simp only [hl' x hx, h1, h2, if_neg e, zero_mul, add_zero]
 
 end ResidualImage
-end
-section
 namespace ResidualImage
 open Matrix
 variable {k : Type} [Field k] {m : ℕ} {ℓ f : ℕ} [Fact ℓ.Prime] [CharP k ℓ]
@@ -954,8 +941,6 @@ theorem Setting.twistedSpecialUnitaryGroup_one_eq_map_conj (S : Setting ℓ f m 
     simpa [mul_assoc] using hg
 
 end ResidualImage
-end
-section
 namespace ResidualImage
 open Matrix
 variable {k : Type} [Field k] {m : ℕ}
@@ -1112,8 +1097,6 @@ theorem Setting.goodSpan (S : Setting ℓ f m k) (su : Bool) :
       exact ⟨u, h1, h3, hU u h2 _⟩
 
 end ResidualImage
-end
-section
 namespace ResidualImage
 open Matrix
 
@@ -1174,7 +1157,6 @@ theorem lemma82 : AdequacyOfSpecialLinearOrUnitary := by
   · exact S.core true P H hle hind
 
 end ResidualImage
-end
 section
 
 open scoped Matrix

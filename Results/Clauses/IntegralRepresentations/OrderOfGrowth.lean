@@ -1,7 +1,6 @@
 import Results.Clauses.IntegralRepresentations.AdmissibleSystems
 import Results.Clauses.IntegralRepresentations.OrderOfGrowthLemmas
 
-set_option autoImplicit false
 
 namespace MainClauses.IntegralRep
 namespace OrderOfGrowthLemmas

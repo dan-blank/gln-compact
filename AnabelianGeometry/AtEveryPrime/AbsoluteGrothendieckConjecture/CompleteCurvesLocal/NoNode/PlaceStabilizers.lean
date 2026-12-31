@@ -6,7 +6,6 @@ export _root_.AbsoluteGrothendieck.CrossedProductTowers.OM (om_openSubgroupNhds_
 
 end AbsoluteGrothendieck.ClosedSurfaceTowers.N.OM
 
-section
 
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.N.NoNodePlaceStabilizers
 open AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers hiding DifferentialOfPadicHom₂AtEveryPrime DifferentialOfCharacterAtEveryPrime ConjugationStatementAtEveryPrime closedSurfaceTowers_De_atEveryPrime closedSurfaceTowers_Om_atEveryPrime closedSurfaceTowers_Conj_atEveryPrime
@@ -64,9 +63,7 @@ end
 
 end AbsoluteGrothendieck.ClosedSurfaceTowers.N.NoNodePlaceStabilizers
 
-end
 
-section
 
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.N.NoNodePlaceStabilizers
 open AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers hiding DifferentialOfPadicHom₂AtEveryPrime DifferentialOfCharacterAtEveryPrime ConjugationStatementAtEveryPrime closedSurfaceTowers_De_atEveryPrime closedSurfaceTowers_Om_atEveryPrime closedSurfaceTowers_Conj_atEveryPrime
@@ -137,9 +134,7 @@ end
 
 end AbsoluteGrothendieck.ClosedSurfaceTowers.N.NoNodePlaceStabilizers
 
-end
 
-section
 
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.N.NoNodePlaceStabilizers
 open AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers hiding DifferentialOfPadicHom₂AtEveryPrime DifferentialOfCharacterAtEveryPrime ConjugationStatementAtEveryPrime closedSurfaceTowers_De_atEveryPrime closedSurfaceTowers_Om_atEveryPrime closedSurfaceTowers_Conj_atEveryPrime
@@ -219,9 +214,7 @@ end
 
 end AbsoluteGrothendieck.ClosedSurfaceTowers.N.NoNodePlaceStabilizers
 
-end
 
-section
 
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.N.NoNodePlaceStabilizers
 open AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers hiding DifferentialOfPadicHom₂AtEveryPrime DifferentialOfCharacterAtEveryPrime ConjugationStatementAtEveryPrime closedSurfaceTowers_De_atEveryPrime closedSurfaceTowers_Om_atEveryPrime closedSurfaceTowers_Conj_atEveryPrime
@@ -273,7 +266,6 @@ theorem logPole_iff_mem_negBranchDivisor_space_atEveryPrime (hGal : GaloisTheory
     · rw [if_neg hb] at h1
       exact ⟨by omega, fun _ => h1⟩
 
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in
@@ -301,9 +293,7 @@ end
 
 end AbsoluteGrothendieck.ClosedSurfaceTowers.N.NoNodePlaceStabilizers
 
-end
 
-section
 
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.N.NoNodePlaceStabilizers
 open AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers hiding DifferentialOfPadicHom₂AtEveryPrime DifferentialOfCharacterAtEveryPrime ConjugationStatementAtEveryPrime closedSurfaceTowers_De_atEveryPrime closedSurfaceTowers_Om_atEveryPrime closedSurfaceTowers_Conj_atEveryPrime
@@ -414,9 +404,7 @@ end
 
 end AbsoluteGrothendieck.ClosedSurfaceTowers.N.NoNodePlaceStabilizers
 
-end
 
-section
 
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.N.NoNodePlaceStabilizers
 open AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers hiding DifferentialOfPadicHom₂AtEveryPrime DifferentialOfCharacterAtEveryPrime ConjugationStatementAtEveryPrime closedSurfaceTowers_De_atEveryPrime closedSurfaceTowers_Om_atEveryPrime closedSurfaceTowers_Conj_atEveryPrime
@@ -442,9 +430,7 @@ end
 
 end AbsoluteGrothendieck.ClosedSurfaceTowers.N.NoNodePlaceStabilizers
 
-end
 
-section
 
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.N.NoNodePlaceStabilizers
 open AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers hiding DifferentialOfPadicHom₂AtEveryPrime DifferentialOfCharacterAtEveryPrime ConjugationStatementAtEveryPrime closedSurfaceTowers_De_atEveryPrime closedSurfaceTowers_Om_atEveryPrime closedSurfaceTowers_Conj_atEveryPrime
@@ -543,9 +529,7 @@ end
 
 end AbsoluteGrothendieck.ClosedSurfaceTowers.N.NoNodePlaceStabilizers
 
-end
 
-section
 
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.N.NoNodeKummerOrder
 open AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers hiding DifferentialOfPadicHom₂AtEveryPrime DifferentialOfCharacterAtEveryPrime ConjugationStatementAtEveryPrime closedSurfaceTowers_De_atEveryPrime closedSurfaceTowers_Om_atEveryPrime closedSurfaceTowers_Conj_atEveryPrime
@@ -661,9 +645,7 @@ end
 
 end AbsoluteGrothendieck.ClosedSurfaceTowers.N.NoNodeKummerOrder
 
-end
 
-section
 
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.N.NoNodePlaceStabilizers
 open AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers hiding DifferentialOfPadicHom₂AtEveryPrime DifferentialOfCharacterAtEveryPrime ConjugationStatementAtEveryPrime closedSurfaceTowers_De_atEveryPrime closedSurfaceTowers_Om_atEveryPrime closedSurfaceTowers_Conj_atEveryPrime
@@ -689,4 +671,3 @@ end
 
 end AbsoluteGrothendieck.ClosedSurfaceTowers.N.NoNodePlaceStabilizers
 
-end

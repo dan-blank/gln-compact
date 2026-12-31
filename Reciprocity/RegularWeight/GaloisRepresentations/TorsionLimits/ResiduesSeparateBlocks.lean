@@ -17,7 +17,6 @@ import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.Algebra.MvPolynomial.Basic
 import Mathlib.FieldTheory.IsAlgClosed.Basic
-section
 
 namespace Classicality
 namespace ResiduesSeparateBlocks
@@ -176,7 +175,6 @@ theorem norm_prime_padicAlgCl (l q : ℕ) [Fact l.Prime] (hq : q.Prime) (hne : q
 
 end ResiduesSeparateBlocks
 end Classicality
-end
 section
 
 open Filter
@@ -224,7 +222,6 @@ theorem sidon (N : ℕ) (κ σ : Fin N → ℤ)
 end SidonWeights
 end Classicality
 end
-section
 
 namespace Classicality
 
@@ -242,12 +239,10 @@ theorem sidonMultisetUnique_holds : Classicality.T.SidonMultisetUnique :=
 
 end Classicality
 
-end
 section
 
 open ChangeOfWeight Filter
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace KernelQuotientExactness
@@ -389,7 +384,6 @@ theorem prime_quot {Δ : Type} [Group Δ] [Finite Δ] [Nontrivial Δ] (n : ℕ) 
 
 end Classicality.PrimeQuotient
 end
-section
 
 noncomputable section
 open scoped Classical
@@ -486,7 +480,6 @@ theorem lin_approx {Y J : Type} [Fintype J] (f : Y → J → K) (x : Y → K) {�
 end UltrametricLinearApproximation
 end Classicality
 end
-end
 section
 
 open CharactersWithLocalConditions AutomorphyLiftingStatement
@@ -566,7 +559,6 @@ end TraceDifferenceLinearRelation
 end Classicality
 end
 end
-section
 
 namespace Classicality
 namespace NewtonDeterminantTraceDefs
@@ -574,4 +566,3 @@ def DetTr : Prop := ∀ N : ℕ, ∃ P : MvPolynomial ℕ ℤ, ∀ (K : Type) [F
   (A : Matrix (Fin N) (Fin N) K), MvPolynomial.aeval (fun k => (A ^ k).trace) P = (N.factorial : K) * A.det
 end NewtonDeterminantTraceDefs
 end Classicality
-end

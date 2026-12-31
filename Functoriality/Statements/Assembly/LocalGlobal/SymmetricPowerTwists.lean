@@ -139,7 +139,6 @@ theorem gDim : ParameterDimensionFormulas := by
 end WeilDeligneDictionary
 end
 end
-section
 namespace WeilDeligneDictionary
 theorem dict (S : AutomorphicRepresentationsGL.SupercuspidalCorrespondenceExists) (d : LocalCorrespondence.ModelExistsAtPoint) (m : LocalCorrespondence.MOD) : WeilDeligneDictionary₂ :=
   have g := gMod d
@@ -149,13 +148,10 @@ theorem dict (S : AutomorphicRepresentationsGL.SupercuspidalCorrespondenceExists
     gInd g indep Fin1.ovFact Fin1.pInd gExt, gDim, galEx, gGal flat pIso g indep, gExt⟩
 theorem more (d : LocalCorrespondence.ModelExistsAtPoint) (m : LocalCorrespondence.MOD) : AutomorphicRepComparison.CompletionExtensionClauses := gMore (gMod d) m Fin1.pSp
 end WeilDeligneDictionary
-end
-section
 namespace WeilDeligneDictionary
 theorem dictionary_of_supercuspidal_correspondence (S : AutomorphicRepresentationsGL.SupercuspidalCorrespondenceExists) : WeilDeligneDictionary₂ := dict S LocalCorrespondence.Fin0.modelExistsAtPoint_holds (LocalCorrespondence.MOD_of_supercuspidalCorrespondenceExists S)
 theorem moreS (S : AutomorphicRepresentationsGL.SupercuspidalCorrespondenceExists) : AutomorphicRepComparison.CompletionExtensionClauses := more LocalCorrespondence.Fin0.modelExistsAtPoint_holds (LocalCorrespondence.MOD_of_supercuspidalCorrespondenceExists S)
 end WeilDeligneDictionary
-end
 section
 open LocalCorrespondence SymmetricPowerDeduction.Loc
 namespace WeilDeligneDictionary

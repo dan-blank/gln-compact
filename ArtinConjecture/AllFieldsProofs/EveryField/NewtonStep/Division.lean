@@ -1,6 +1,5 @@
 import Mathlib
 import ArtinConjecture.SolubleLayers.Algebra.CompleteLocalRings.Completeness
-set_option maxSynthPendingDepth 3
 set_option autoImplicit false
 noncomputable section
 namespace ArtinAllFieldsProofs.NewtonStepAlgebra

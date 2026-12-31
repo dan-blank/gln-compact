@@ -6,7 +6,6 @@ import Mathlib
 import Mathlib.NumberTheory.Padics.PadicIntegers
 import Mathlib.RingTheory.Idempotents
 import Mathlib.Algebra.BigOperators.Fin
-section
 namespace EichlerShimuraIwahori.FontaineMinimalRelation
 variable {G B W ι : Type} [CommRing B] [IsDomain B] [AddCommGroup W] [Module B W]
 section
@@ -114,7 +113,6 @@ theorem desc (hτ : ∀ g b w, τ g (b • w) = σ g b • τ g w) (tf : ∀ (b 
       exact Finset.sum_congr rfl fun i _ => by rw [neg_smul]
 end
 end EichlerShimuraIwahori.FontaineMinimalRelation
-end
 section
 open scoped Matrix
 open Matrix
@@ -348,7 +346,6 @@ theorem final (σ : G → R →+* R) (hσ : ∀ g z, σ g (algebraMap ℤ_[p] R 
 end EichlerShimuraIwahori.RelationRegrouping
 end
 end
-section
 namespace EichlerShimuraIwahori.IdempotentPieceDecomposition
 variable {A : Type} [CommRing A]
 inductive Piece (Q : A → Prop) : A → Prop
@@ -414,4 +411,3 @@ theorem Piece.exists_completeOrthogonalIdempotents_of_piece (h : Piece Q 1) : �
       rw [mul_comm]; exact pg _ _ c
   · rw [← s]; simp [Fin.sum_univ_getElem]
 end EichlerShimuraIwahori.IdempotentPieceDecomposition
-end

@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.AutomorphicForms.CapelliSpectralMeasure.EmbeddingContinuity
 import ArtinConjecture.GaloisFields.Adeles.Unimodularity.Main
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField Filter Topology Complex MeasureTheory Matrix Metric
 open scoped Classical
 noncomputable section

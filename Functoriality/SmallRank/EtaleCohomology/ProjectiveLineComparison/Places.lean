@@ -1,7 +1,6 @@
 import Mathlib
 import Mathlib.Analysis.Calculus.ImplicitContDiff
 import Mathlib.Analysis.Calculus.ContDiff.Polynomial
-section
 noncomputable section
 namespace UniformisedCohomology
 def sphereInv (x : OnePoint ℂ) : OnePoint ℂ := x.elim ((0 : ℂ) : OnePoint ℂ) fun c => if c = 0 then OnePoint.infty else ((c⁻¹ : ℂ) : OnePoint ℂ)
@@ -33,7 +32,6 @@ def ModOn (W : Set ℂ) (F : Pl K → ℂ) : Prop := ∃ Q : Polynomial ℂ, Q �
   ∃ M : ℝ, ∀ (t : Pl K) (c : ℂ), c ∈ C → t.z = (c : OnePoint ℂ) → ‖Q.eval c * F t‖ ≤ M
 end ff
 end UniformisedCohomology
-end
 end
 section
 open Filter Topology OnePoint
@@ -152,7 +150,6 @@ end PlaceTopology
 end UniformisedCohomology
 end
 end
-section
 noncomputable section
 open Polynomial
 namespace UniformisedCohomology
@@ -226,8 +223,6 @@ lemma factor (c : ℂ) {q : RatFunc ℂ} (hq : q ≠ 0) : ∃ (n : ℤ) (u : loc
 end RationalLocalFactorization
 end UniformisedCohomology
 end
-end
-section
 noncomputable section
 open Polynomial
 namespace UniformisedCohomology
@@ -322,8 +317,6 @@ end rat
 end RationalPlaceValues
 end UniformisedCohomology
 end
-end
-section
 noncomputable section
 open Polynomial
 namespace UniformisedCohomology
@@ -407,8 +400,6 @@ end pl
 end RegularAtMinpoly
 end UniformisedCohomology
 end
-end
-section
 noncomputable section
 open Polynomial
 namespace UniformisedCohomology
@@ -511,8 +502,6 @@ end pl
 end SpecializedMinpoly
 end UniformisedCohomology
 end
-end
-section
 noncomputable section
 open Polynomial Filter Topology
 namespace UniformisedCohomology
@@ -542,8 +531,6 @@ def StFibreCard : Prop := ∀ (K : Type) [Field K] [Algebra (RatFunc ℂ) K] [Al
 end AlgebraicFunctionAnalysis
 end UniformisedCohomology
 end
-end
-section
 noncomputable section
 open Polynomial Filter Topology
 namespace UniformisedCohomology
@@ -615,8 +602,6 @@ theorem stRootAn : AlgebraicFunctionAnalysis.SimpleRootAnalytic := by
 end TwoVariablePolynomial
 end UniformisedCohomology
 end
-end
-section
 noncomputable section
 open Polynomial Filter Topology
 namespace UniformisedCohomology
@@ -684,8 +669,6 @@ end ff
 end ClearedDenominatorRoots
 end UniformisedCohomology
 end
-end
-section
 noncomputable section
 open Filter Topology
 namespace UniformisedCohomology
@@ -709,8 +692,6 @@ def RatFuncMeromorphic : Prop :=
 end MeromorphicValue
 end UniformisedCohomology
 end
-end
-section
 noncomputable section
 open Filter Topology
 namespace UniformisedCohomology
@@ -802,8 +783,6 @@ theorem stMval : MeromorphicValueSpec :=
 end PuncturedLimitValue₂
 end UniformisedCohomology
 end
-end
-section
 noncomputable section
 namespace UniformisedCohomology
 namespace RationalFunctionAnalytic
@@ -826,8 +805,6 @@ theorem stRatAn : MeromorphicValue.RatFuncMeromorphic := by
 end RationalFunctionAnalytic
 end UniformisedCohomology
 end
-end
-section
 noncomputable section
 open Polynomial Filter Topology
 namespace UniformisedCohomology
@@ -924,8 +901,6 @@ end ff
 end SheetFunctionAlgebra
 end UniformisedCohomology
 end
-end
-section
 noncomputable section
 open Polynomial Filter Topology
 namespace UniformisedCohomology
@@ -981,8 +956,6 @@ end ff
 end SheetPlaceContinuity
 end UniformisedCohomology
 end
-end
-section
 noncomputable section
 open Polynomial
 namespace UniformisedCohomology
@@ -1115,8 +1088,6 @@ theorem stFibreCard : AlgebraicFunctionAnalysis.StFibreCard := by
 end PlaceFibreCardinality
 end UniformisedCohomology
 end
-end
-section
 noncomputable section
 open Polynomial Filter Topology
 namespace UniformisedCohomology
@@ -1184,8 +1155,6 @@ end ff
 end SheetExhaustion
 end UniformisedCohomology
 end
-end
-section
 noncomputable section
 open Polynomial Filter Topology
 namespace UniformisedCohomology
@@ -1256,8 +1225,6 @@ end ff
 end SheetHolomorphy
 end UniformisedCohomology
 end
-end
-section
 noncomputable section
 open Polynomial Filter Topology
 namespace UniformisedCohomology
@@ -1419,5 +1386,4 @@ theorem stRatGrowth : AlgebraicFunctionAnalysis.StRatGrowth := by
 
 end MeromorphicGrowthLiouville
 end UniformisedCohomology
-end
 end

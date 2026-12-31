@@ -5,7 +5,6 @@ import ArtinConjecture.GaloisFields.AutomorphicForms.SpanOfForm.CuspidalRepresen
 set_option autoImplicit false
 open NumberField Filter
 open scoped Classical
-set_option linter.all false
 noncomputable section
 namespace ArtinGaloisProofs.F8B_inf
 

@@ -1,10 +1,8 @@
 import ForMathlib.Compatibility.Statements
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.FreyCurve.Ramification
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_ValuationSubring_exists_ideal_ringOfIntegers_inertia_eq_map_restrictNormalHom_of_isGalois
 
-set_option autoImplicit false
 
 set_option maxHeartbeats 0
 set_option synthInstance.maxHeartbeats 1600000
@@ -779,10 +777,7 @@ theorem solution
 end
 end S_ValuationSubring_exists_ideal_ringOfIntegers_inertia_eq_map_restrictNormalHom_of_isGalois
 end FermatProofs
-end
-section
 
-set_option autoImplicit false
 
 theorem ValuationSubring.exists_ideal_ringOfIntegers_inertia_eq_map_restrictNormalHom_of_isGalois
     (F : Type) [Field F] [NumberField F] [Algebra F (AlgebraicClosure ℚ)]
@@ -792,11 +787,8 @@ theorem ValuationSubring.exists_ideal_ringOfIntegers_inertia_eq_map_restrictNorm
       (∀ x : NumberField.RingOfIntegers ↥M, P.valuation (algebraMap ↥M (AlgebraicClosure ℚ) x) ≤ 1) ∧
       (∀ x : NumberField.RingOfIntegers ↥M, x ∈ Q ↔ P.valuation (algebraMap ↥M (AlgebraicClosure ℚ) x) < 1) ∧
       (P.inertiaSubgroupIn F).map (AlgEquiv.restrictNormalHom ↥M) = Q.inertia (↥M ≃ₐ[F] ↥M) := by p2m_exact_reverting @_root_.FermatProofs.S_ValuationSubring_exists_ideal_ringOfIntegers_inertia_eq_map_restrictNormalHom_of_isGalois.solution
-end
-section
 namespace FermatProofs.S_NumberField_ramificationIdx_under_fixedField_inertia_eq_one
 
-set_option autoImplicit false
 
 open NumberField
 
@@ -888,10 +880,8 @@ theorem solution
   InertiaFieldRamificationIndex.main F M Q E hE
 end S_NumberField_ramificationIdx_under_fixedField_inertia_eq_one
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open NumberField
 
@@ -903,10 +893,8 @@ theorem NumberField.ramificationIdx_under_fixedField_inertia_eq_one
     (Q.under (𝓞 F)).ramificationIdx' (Q.under (𝓞 ↥E)) = 1 ∧
       (Q.under (𝓞 ↥E)).ramificationIdx' Q = (Q.under (𝓞 F)).ramificationIdx' Q := by p2m_exact_reverting @_root_.FermatProofs.S_NumberField_ramificationIdx_under_fixedField_inertia_eq_one.solution
 end
-section
 namespace FermatProofs.S_ValuationSubring_valuation_eq_valuation_pow_of_mem_pow_of_not_mem_pow_succ
 
-set_option autoImplicit false
 
 open NumberField
 
@@ -1002,10 +990,8 @@ theorem solution
   IdealPowerValuation.main P M Q hQle hQlt π hπ hπ2 n x hx hx'
 end S_ValuationSubring_valuation_eq_valuation_pow_of_mem_pow_of_not_mem_pow_succ
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open NumberField
 
@@ -1019,10 +1005,8 @@ theorem ValuationSubring.valuation_eq_valuation_pow_of_mem_pow_of_not_mem_pow_su
     (n : ℕ) (x : 𝓞 M) (hx : x ∈ Q ^ n) (hx' : x ∉ Q ^ (n + 1)) :
     P.valuation (algebraMap M (AlgebraicClosure ℚ) x) = P.valuation (algebraMap M (AlgebraicClosure ℚ) π) ^ n := by p2m_exact_reverting @_root_.FermatProofs.S_ValuationSubring_valuation_eq_valuation_pow_of_mem_pow_of_not_mem_pow_succ.solution
 end
-section
 namespace FermatProofs.S_ValuationSubring_exists_valuation_mul_zpow_eq_one_of_forall_inertia_apply_eq
 
-set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 1600000
 
 open NumberField
@@ -1099,7 +1083,6 @@ theorem algebraMap_mem_pow_ramificationIdx_mul (Q : Ideal B) (hQ : Q.IsPrime) (h
 
 end transport
 
-section InertiaFieldValuation
 
 set_option maxHeartbeats 6400000 in
 theorem main
@@ -1315,7 +1298,6 @@ theorem main
   rw [map_mul, map_zpow₀, hvϖW, show ((y : AlgebraicClosure ℚ)) = algebraMap ↥M (AlgebraicClosure ℚ) y from rfl,
     show (y : ↥M) = ((⟨y, hyE⟩ : ↥E) : ↥M) from rfl, hj, ← zpow_add₀ hW0, add_neg_cancel, zpow_zero]
 
-end InertiaFieldValuation
 
 end InertiaFixedValuation
 
@@ -1334,10 +1316,7 @@ theorem solution
   InertiaFixedValuation.main F P q hP ϖ hϖP hirr M Q hQle hQlt y hy hfix
 end S_ValuationSubring_exists_valuation_mul_zpow_eq_one_of_forall_inertia_apply_eq
 end FermatProofs
-end
-section
 
-set_option autoImplicit false
 
 theorem ValuationSubring.exists_valuation_mul_zpow_eq_one_of_forall_inertia_apply_eq
     (F : Type) [Field F] [NumberField F] [Algebra F (AlgebraicClosure ℚ)]
@@ -1351,11 +1330,8 @@ theorem ValuationSubring.exists_valuation_mul_zpow_eq_one_of_forall_inertia_appl
     (y : ↥M) (hy : y ≠ 0)
     (hfix : ∀ τ : ↥M ≃ₐ[F] ↥M, τ ∈ Q.inertia (↥M ≃ₐ[F] ↥M) → τ y = y) :
     ∃ n : ℤ, P.valuation (((y : AlgebraicClosure ℚ)) * (algebraMap F (AlgebraicClosure ℚ) ϖ) ^ n) = 1 := by p2m_exact_reverting @_root_.FermatProofs.S_ValuationSubring_exists_valuation_mul_zpow_eq_one_of_forall_inertia_apply_eq.solution
-end
-section
 namespace FermatProofs.S_ValuationSubring_isDiscreteValuationRing_comap_fixedField_inertiaSubgroupIn_of_irreducible
 
-set_option autoImplicit false
 
 namespace InertiaFieldDiscreteValuation
 
@@ -1561,10 +1537,7 @@ theorem solution
   InertiaFieldDiscreteValuation.main F P q hP ϖ hϖP hirr
 end S_ValuationSubring_isDiscreteValuationRing_comap_fixedField_inertiaSubgroupIn_of_irreducible
 end FermatProofs
-end
-section
 
-set_option autoImplicit false
 
 theorem ValuationSubring.isDiscreteValuationRing_comap_fixedField_inertiaSubgroupIn_of_irreducible
     (F : Type) [Field F] [NumberField F] [Algebra F (AlgebraicClosure ℚ)]
@@ -1580,4 +1553,3 @@ theorem ValuationSubring.isDiscreteValuationRing_comap_fixedField_inertiaSubgrou
       ∀ y : AlgebraicClosure ℚ, y ∈ P → (∀ σ ∈ P.inertiaSubgroupIn F, σ y = y) →
         ∃ x : ↥(P.comap (algebraMap ↥(IntermediateField.fixedField (P.inertiaSubgroupIn F)) (AlgebraicClosure ℚ))),
           ((x : ↥(IntermediateField.fixedField (P.inertiaSubgroupIn F))) : AlgebraicClosure ℚ) = y := by p2m_exact_reverting @_root_.FermatProofs.S_ValuationSubring_isDiscreteValuationRing_comap_fixedField_inertiaSubgroupIn_of_irreducible.solution
-end

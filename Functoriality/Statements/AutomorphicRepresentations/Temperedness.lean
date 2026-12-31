@@ -1,7 +1,6 @@
 import Functoriality.Statements.AutomorphicRepresentations.ParameterExponents
 open NumberField IsDedekindDomain Matrix Complex Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicRepComparison
 namespace ParameterExponents

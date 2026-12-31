@@ -1422,7 +1422,6 @@ section
 
 open scoped Matrix TensorProduct
 open Module PadicHodge
-set_option linter.unusedSectionVars false
 namespace PeriodModulesAndTowers.FontainePeriodRegularity
 variable {p : ℕ} [Fact p.Prime] {n f : ℕ} {B : Type} [CommRing B] [Algebra ℤ_[p] B]
   {σ : Γ p → B →ₐ[ℤ_[p]] B} {H : Subgroup (Γ p)}

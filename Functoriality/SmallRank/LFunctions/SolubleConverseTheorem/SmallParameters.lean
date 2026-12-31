@@ -10,7 +10,6 @@ import Functoriality.SmallRank.TraceFormula.SpectralComparison.Statement
 section
 open NumberField Filter Complex
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SolubleTowers.SmallParameters
@@ -90,7 +89,6 @@ end
 section
 open NumberField Filter Complex
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SolubleTowers.SmallParameters
@@ -202,7 +200,6 @@ end
 section
 open NumberField Filter Complex
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SolubleTowers.SmallParameters
@@ -274,7 +271,6 @@ end
 section
 open NumberField Filter Complex
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SolubleTowers.SmallParameters
@@ -354,7 +350,6 @@ end
 section
 open NumberField Filter Complex
 open scoped Classical Pointwise SimpleTraceFormula.SpectralComparison
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SolubleTowers.SmallParameters

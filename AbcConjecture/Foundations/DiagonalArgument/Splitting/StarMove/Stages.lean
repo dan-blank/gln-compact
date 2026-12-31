@@ -12,8 +12,6 @@ open SpectralPoints (Bits)
 open W (F)
 open Comp (Lit nv vn nv_vn_of_lt_two_pow nv_lt_two_pow binaryValue_injective binaryValue_eq_sum)
 open Fintype (card)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 variable {𝒜 : SplittingSetting} {D Sy X Λ R : Type} [Fintype D] [Fintype Sy] [Fintype X] [Fintype Λ] [Fintype R]
   {π : D → Equiv.Perm X} {cl : StarMoveEdgeKind D Sy → Bool → Fin 𝒜.z → Λ} {c c₁ N K B : ℕ}

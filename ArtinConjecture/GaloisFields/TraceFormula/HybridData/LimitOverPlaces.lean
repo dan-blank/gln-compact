@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.TraceFormula.HybridData.FiniteChain
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField MeasureTheory Filter Topology
 open scoped Classical
 noncomputable section

@@ -2,7 +2,6 @@ import AnabelianGeometry.SectionConjecture.ConstantExtensions.RegularDifferentia
 import AnabelianGeometry.SectionConjecture.UnramifiedOutsideS.Places
 import AnabelianGeometry.SectionConjecture.Statement.FundamentalGroups
 
-set_option autoImplicit false
 
 noncomputable section
 namespace SectionsAndComplements.FunctionField₂

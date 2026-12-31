@@ -1,10 +1,8 @@
 import Mathlib.AlgebraicGeometry.IdealSheaf.Functorial
 import Mathlib.AlgebraicGeometry.Cover.Open
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_IdealSheafData_exists_comap_eq_of_openCover
 
-set_option autoImplicit false
 
 universe u
 
@@ -242,7 +240,6 @@ lemma gluedIdeal_imageAffineOpen (i : 𝒰.I₀) (W : (𝒰.X i).affineOpens)
     rw [hcomp, mem_map_iff_of_bijective _ (ConcreteCategory.bijective_of_isIso _)] at hs1
     exact hs1
 
-section L3
 
 omit 𝒰 in
 
@@ -449,7 +446,6 @@ lemma J_basicOpen_le'
   rw [pow_add, map_mul, map_mul, ← hst]
   ring
 
-end L3
 
 lemma J_basicOpen_le (V : X.affineOpens) (h : Γ(X, V))
     (hI : ∀ ⦃i j : 𝒰.I₀⦄ ⦃V : Scheme.{u}⦄ (a : V ⟶ 𝒰.X i) (b : V ⟶ 𝒰.X j),
@@ -495,10 +491,8 @@ theorem solution
     AlgebraicGeometry.Scheme.IdealSheafData.Glue.comap_glued 𝒰 I hI⟩
 end S_AlgebraicGeometry_Scheme_IdealSheafData_exists_comap_eq_of_openCover
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

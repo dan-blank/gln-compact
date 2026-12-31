@@ -5,7 +5,6 @@ open scoped Classical
 open NumberField
 open ArithmeticGroupCohomology (Level GLa localToAdelicGL localComponentGL prodGL dbl)
 open AutomorphicCohomology.DoubleCosetOrbitIsotypic (cmp_loc cmp_loc_ne)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinGaloisProofs.c1
 open ArtinGalois.Fam ArtinGalois.CohomologicalHeckeSystems

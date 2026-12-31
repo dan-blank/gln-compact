@@ -1,7 +1,6 @@
 import Results.Clauses.LFunctions.Growth.AnalyticSteps
 import Results.Clauses.LFunctions.Growth.DivisorBound
 
-set_option autoImplicit false
 
 open Complex Filter Asymptotics ArithmeticFunction
 open scoped LSeries.notation

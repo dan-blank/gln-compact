@@ -5,7 +5,6 @@ namespace Grand.Twisted
 open GaussianFoundations GaussianFoundations.Galois Maass RankTwoForms.Planes Filter Topology Polynomial Matrix Mirror Lin.Sub Function
 open GaussianFoundations.Motives (Qbar)
 noncomputable section
-set_option linter.unusedSectionVars false
 
 variable {τ : Scale} {L : Lin} [World L] {W : AllFields τ L} {p : Nat.Primes} {Q Q' : Width (deepScale τ p)} [Q.Linear] [Q'.Linear] {𝕜 : Residue W p}
   {γ ψ : ZMod p → ℝ} {t u θ : ℝ} {ω : deepScale τ p → ℤ[X]} {n : deepScale τ p → ℕ}

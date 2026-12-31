@@ -1,8 +1,6 @@
 import Reciprocity.RegularWeight.PadicHodgeTheory.NewtonHodge.LangTheorem
 open scoped TensorProduct Classical
 open PadicHodge PadicHodge.Z PadicHodge.W PadicHodge.G
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.FrobeniusEigenvectorOrder
 variable {p : ℕ} [Fact p.Prime]

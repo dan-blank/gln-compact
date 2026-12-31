@@ -5,7 +5,6 @@ import ArtinConjecture.GaloisFields.LFunctions.FlickerIntegrals.WhittakerTranspo
 import ArtinConjecture.GaloisFields.Families.Nebentypus.ResidueClass
 import ArtinConjecture.GaloisFields.AutomorphicForms.InductionSupport.ArtinMapTransfer
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 open NumberField IsDedekindDomain Filter
 open scoped Classical Pointwise
 noncomputable section

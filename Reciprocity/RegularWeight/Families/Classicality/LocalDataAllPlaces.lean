@@ -30,7 +30,6 @@ end LocalDatumAllPlaces
 end Classicality
 end
 end
-section
 
 noncomputable section
 namespace Classicality
@@ -38,10 +37,7 @@ theorem locExAOf_holds : T.LocExAOf := LocalDatumAllPlaces.locExA_of
 end Classicality
 
 end
-end
-section
 
 namespace Classicality
 theorem locExA_thm : T.LocExA := locExAOf_holds locEx_holds
 end Classicality
-end

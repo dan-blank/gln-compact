@@ -1,7 +1,6 @@
 import Results.Clauses.LFunctions.Growth.ExponentsAndPoles
 import Results.Clauses.AutomorphicForms.Transfer.FinitePlaces
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Complex

@@ -3,7 +3,6 @@ import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.LanglandsGro
 open Filter Matrix
 open ModelCorollaries.Statement (Rep)
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace GeneralLinearForms.Unique.Image
 

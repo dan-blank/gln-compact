@@ -4,8 +4,6 @@ import ArtinConjecture.AllFieldsProofs.Operators.FiniteOrderSeparation.Specialis
 import ArtinConjecture.AllFieldsProofs.Operators.FiniteOrderSeparation.FlatIntersection
 import ArtinConjecture.AllFieldsProofs.Operators.FiniteOrderSeparation.FiniteOrderPoint
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical TensorProduct
 open Filter Topology Function IsLocalRing

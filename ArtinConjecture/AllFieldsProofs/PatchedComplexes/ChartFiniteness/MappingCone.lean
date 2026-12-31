@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.SmoothModuleDefs
 import ArtinConjecture.AllFieldsProofs.Finiteness.MappingConeRank.Main
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 

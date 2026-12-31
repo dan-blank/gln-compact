@@ -2,7 +2,6 @@ import Results.AllFields.ProperMotives.SubquotientCharpoly
 import Results.Clauses.PadicHodgeTheory.HodgeNumbers.Main
 import Results.Clauses.Motives.Projectors.PureFrobeniusSystem
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField AlgebraicGeometry Filter Polynomial ReciprocityAllWeights.EtaleCohomologyOfVarieties

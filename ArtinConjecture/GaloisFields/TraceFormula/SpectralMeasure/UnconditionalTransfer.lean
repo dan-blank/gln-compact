@@ -3,8 +3,6 @@ import ArtinConjecture.GaloisFields.TraceFormula.SpectralMeasure.Transfer
 import ArtinConjecture.GaloisFields.TraceFormula.SpectralMeasure.ConfigurationCover
 import ArtinConjecture.GaloisFields.TraceFormula.SpectralMeasure.SumOverSlices
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open NumberField MeasureTheory Complex
 noncomputable section
 open scoped Classical

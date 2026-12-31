@@ -1,7 +1,6 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.NodalCurves.Defs
 import AnabelianGeometry.ProPGrothendieckConjecture.CuspidalExtensions.Assembly.FiniteOrderExponent
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.PadicSection.Point.NoNode
 open AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal Multiplicative

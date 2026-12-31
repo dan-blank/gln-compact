@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_exists_unique_eq_pullback_map_of_forall_galois_twist_comp_eq_of_finiteDimensional
 
-set_option autoImplicit false
 
 universe u v
 
@@ -349,10 +347,8 @@ theorem solution
     simpa only [pullback.lift_fst] using this)
 end S_AlgebraicGeometry_exists_unique_eq_pullback_map_of_forall_galois_twist_comp_eq_of_finiteDimensional
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 

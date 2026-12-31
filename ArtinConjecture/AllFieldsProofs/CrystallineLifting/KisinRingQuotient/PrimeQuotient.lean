@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.DeformationComponents.Statements.Componen
 import ForMathlib.Compatibility.MemLp
 import ArtinConjecture.AllFields.EveryField.Automorphy.DomainFamilies
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 set_option synthInstance.maxHeartbeats 100000
 noncomputable section
 namespace ArtinAllFieldsProofs.KisinRingPrimeQuotient

@@ -49,7 +49,6 @@ theorem character_apply_inv_mul_apply (ψ : CharacterSpace₂ p (⊤ : Subgroup 
 def characterProduct (ζ ψ : CharacterSpace₂ p (⊤ : Subgroup Q)) : CharacterSpace₂ p (⊤ : Subgroup Q) := discCharacterOfContinuousMul (ζ.1 * ψ.1) ((t8_c ζ).mul (t8_c ψ)) (by simp [t8_o]) fun _ _ => by simp only [Pi.mul_apply, t8_m]; ring
 def characterInverse (ψ : CharacterSpace₂ p (⊤ : Subgroup Q)) : CharacterSpace₂ p (⊤ : Subgroup Q) := discCharacterOfContinuousMul ψ.1⁻¹ ((t8_c ψ).inv₀ fun u => right_ne_zero_of_mul_eq_one (character_apply_inv_mul_apply ψ u)) (by simp [t8_o]) fun _ _ => by simp only [Pi.inv_apply, t8_m, mul_inv]
 end
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in

@@ -27,8 +27,6 @@ open ArithmeticGroupCohomology (GLa GLq)
 open NormFunctor (LvJ MaximalCompactAtQ IwahoriPowerSubgroupPi GQ HyperspecialFactorData piQ fixedVectors₂ hkG)
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace DoubleCosetFirstProducts
@@ -130,7 +128,6 @@ end DoubleCosetFirstProducts
 end Classicality
 end
 end
-section
 
 namespace Classicality
 namespace LocalTraceIdentities
@@ -142,8 +139,6 @@ theorem conjugatePlaceDoubleCosetSystem_holds₂ : ConjugatePlaceDoubleCosetSyst
 theorem uOperatorIsDoubleCoset_holds : UOperatorIsDoubleCoset := DoubleCosetFirstProducts.prod_first_acts_as_double_coset
 end ConjugatePlaceHeckeData
 end Classicality
-end
-section
 
 namespace Classicality
 namespace LocalTraceIdentities
@@ -155,17 +150,13 @@ theorem keyT_holds : KeyT := LocalTraceIdentities.keyT_of LocalTraceIdentities.k
 end TraceCorestrictionIdentities
 end Classicality
 
-end
-section
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace InvariantMapsStatements
 theorem invariantMapsConstruction_holds : InvariantMapsConstruction := TraceMapExistence.invariantMapsConstruction_of_keyT TraceCorestrictionIdentities.keyT_holds
 end InvariantMapsStatements
 end Classicality
-end
 end
 section
 
@@ -175,7 +166,6 @@ open CharactersWithLocalConditions (Fld)
 open ArithmeticGroupCohomology (GLa GLq localToAdelicGL Level dbl)
 open NormFunctor (LvJ levelAwayFromPrime IwahoriPowerSubgroupPi MaximalCompactAtQ piQ)
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 namespace CharacterOnDoubleCosets
@@ -277,7 +267,6 @@ theorem chiOp : IntegralDuality.CharacterOnCosets.ChiOp := by
 end IntegralDuality
 end
 end
-section
 
 noncomputable section
 namespace IntegralDuality
@@ -285,11 +274,9 @@ theorem twist : Classicality.T.Twist := CharacterTwistAssembly.twist_of chiOp ch
 end IntegralDuality
 end
 
-end
 section
 
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace LaurentWeylSmul
@@ -380,7 +367,6 @@ end
 section
 
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace WeylActionBlockInvariance
@@ -480,7 +466,6 @@ end
 section
 
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace LaurentSingleAlgebra
@@ -539,7 +524,6 @@ open CharactersWithLocalConditions (Fld)
 open ArithmeticGroupCohomology (GLa GLq)
 open IwahoriModel (Rank)
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace RiD
@@ -578,7 +562,6 @@ end
 section
 
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace LaurentEquivalence
@@ -737,7 +720,6 @@ end Classicality
 
 end
 end
-section
 
 namespace Classicality
 namespace SiegelCochainTowers
@@ -749,4 +731,3 @@ theorem kEend_of (hc : FrameSplitStatements.HeckeCharacterCongruence) (ha : Fram
     extPt_holds fibreTowerFinite_holds IntegralDuality.generalLinearCohomologyBounds_holds modEx_holds monoA_holds locIw_holds ptsId_holds datum_of_iwahoriFactorization
 end SiegelCochainTowers
 end Classicality
-end

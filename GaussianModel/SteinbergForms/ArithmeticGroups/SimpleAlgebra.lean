@@ -6,7 +6,6 @@ namespace SteinbergForms
 open Function Module Matrix
 open scoped MatrixGroups
 
-set_option linter.unusedSectionVars false
 
 variable [Base] {B : Type} [DivisionRing B] [Algebra F B] [Cyclic B] {R K : Type} [CommRing R] [Algebra F R] [Field K] [Algebra F K]
 

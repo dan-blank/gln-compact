@@ -185,8 +185,6 @@ open TameTaylorWilesSystems.ParahoricHeckeTheory (ParahoricUnitGroup pw dg)
 open IntegralDuality.UnitaryBlockComponents (blk Nup LowerBlockUnipotentMaximalIdeal eB blk_val)
 open IntegralDuality.LeviWeylRepresentatives (pmU)
 open scoped Classical
-set_option linter.unusedSimpArgs false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace IntegralDuality
@@ -334,8 +332,6 @@ open IntegralDuality.UnitaryBlockComponents (blk Nup LowerBlockUnipotentMaximalI
 open IntegralDuality.LeviWeylRepresentatives (pmU PreservesTwoBlocks IsMinimalLeviCosetReps)
 open IntegralDuality.IwahoriDiagonalSplitting
 open scoped Classical
-set_option linter.unusedSimpArgs false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace IntegralDuality
@@ -455,8 +451,6 @@ open IntegralDuality.UnitaryBlockComponents (blk Nup LowerBlockUnipotentMaximalI
 open IntegralDuality.LeviWeylRepresentatives (pmU PreservesTwoBlocks IsMinimalLeviCosetReps)
 open IntegralDuality.IwahoriDiagonalSplitting
 open scoped Classical
-set_option linter.unusedSimpArgs false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace IntegralDuality

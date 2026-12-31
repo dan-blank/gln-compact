@@ -9,7 +9,6 @@ open scoped Classical
 theorem dp_cl {Ω : Type} [Field Ω] [IsAlgClosed Ω] (k : Subfield Ω) (h : ∀ z, IsAlgebraic k z → z ∈ k) : IsAlgClosed k := .of_exists_root _ fun q m i => by
   obtain ⟨z, e⟩ := IsAlgClosed.exists_aeval_eq_zero Ω q (degree_pos_of_irreducible i).ne'
   exact ⟨⟨z, h z ⟨q, m.ne_zero, e⟩⟩, (algebraMap k Ω).injective ((aeval_algebraMap_apply_eq_algebraMap_eval _ q).symm.trans (e.trans (map_zero _).symm))⟩
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in

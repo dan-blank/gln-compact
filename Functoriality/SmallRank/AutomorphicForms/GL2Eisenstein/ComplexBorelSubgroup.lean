@@ -4,9 +4,6 @@ section
 open scoped Matrix Topology Classical Matrix.Norms.Operator
 open Matrix MeasureTheory Filter NormedSpace
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace LocallySymmetricDeRham.UpperTriangularParabolicGL2
 variable {I : Type} [Fintype I]
@@ -177,8 +174,6 @@ end
 section
 open Matrix UnitaryBaseChange UnitaryBaseChange.Sy
 open scoped Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham.DiscreteBruhatBound
 variable {n : ℕ}
@@ -277,8 +272,6 @@ end
 section
 open Matrix UnitaryBaseChange UnitaryBaseChange.Sy LocalHarmonicAnalysis SimpleTraceFormula Filter Topology
 open scoped Matrix.Norms.Operator ComplexOrder
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham.DiscreteBruhatBound
 variable {N : ℕ} {I : Type} [Fintype I] [LinearOrder I] [MeasurableSpace (I → GL (Fin N) ℂ)] [LG (I → GL (Fin N) ℂ)]
@@ -357,8 +350,6 @@ end
 section
 open Matrix UnitaryBaseChange UnitaryBaseChange.Sy LocalHarmonicAnalysis SimpleTraceFormula Filter Topology
 open scoped Matrix.Norms.Operator ContDiff
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham.DiscreteBruhatBound
 variable {N : ℕ} {I : Type} [Fintype I] [LinearOrder I] [MeasurableSpace (I → GL (Fin N) ℂ)] [LG (I → GL (Fin N) ℂ)]

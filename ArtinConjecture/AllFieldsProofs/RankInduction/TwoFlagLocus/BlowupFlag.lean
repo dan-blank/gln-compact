@@ -1,12 +1,10 @@
 import ArtinConjecture.AllFieldsProofs.RankInduction.TwoFlagLocus.BlowupSplitClauses
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 namespace ArtinAllFieldsProofs.TwoFlagLocus.B
 open ArtinAllFields ArtinAllFields.Gal ArtinAllFields.EF ArtinAllFields.EF.RankInduction₂ ArtinSoluble ArtinSoluble.CA IsLocalRing
 
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [Fact p.Prime] {O : Type} [CommRing O] [IsScal p O] {D : Setting p} {k : ℕ}
 
 theorem sat_cancel {R : Type} [CommRing R] {J 𝔭 : Ideal R} (h𝔭 : 𝔭.IsPrime) {s x : R} (hs : s ∉ 𝔭)

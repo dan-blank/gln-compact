@@ -9,7 +9,6 @@ open scoped Classical SimpleTraceFormula
 open MeasureTheory Filter
 open SimpleTraceFormula (IsTwoSidedHaarMeasure LG IsLocallyConstantCompactSupport₂ opR trR finiteRankTrace₃)
 open AutomorphicComparison (Rp)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.TensorProductTraces
 open SimpleTraceFormula.SmoothConvolutionOperator
@@ -70,7 +69,6 @@ open scoped Classical SimpleTraceFormula
 open MeasureTheory Filter
 open SimpleTraceFormula (IsTwoSidedHaarMeasure LG IsLocallyConstantCompactSupport₂ opR trR finiteRankTrace₃)
 open AutomorphicComparison (Rp)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.TensorProductTraces
 open SimpleTraceFormula.SmoothConvolutionOperator
@@ -146,7 +144,6 @@ open MeasureTheory Filter
 open SimpleTraceFormula (IsTwoSidedHaarMeasure LG IsLocallyConstantCompactSupport₂ cp BiInv opR trR finiteRankTrace₃ IsSpl FiniteAdelicGLAwayFrom₂ one)
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.TensorProductTraces
 open SimpleTraceFormula.SmoothConvolutionOperator
@@ -245,7 +242,6 @@ open MeasureTheory Filter
 open SimpleTraceFormula (IsTwoSidedHaarMeasure LG IsLocallyConstantCompactSupport₂ cp BiInv opR trR finiteRankTrace₃ IsSpl FiniteAdelicGLAwayFrom₂ one)
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.TensorProductTraces
 open SimpleTraceFormula.SmoothConvolutionOperator

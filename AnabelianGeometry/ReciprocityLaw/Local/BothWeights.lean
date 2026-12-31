@@ -3,7 +3,6 @@ import AnabelianGeometry.ReciprocityLaw.DeRham.Duality
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ProfiniteSurfaceGroupLocalTheorem.Main
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedProfiniteNodal.ConverseAndClassification
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Local

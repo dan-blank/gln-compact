@@ -3,7 +3,6 @@ import Functoriality.SmallRank.AutomorphicForms.NonSolubleDescent.FiniteFieldGen
 import Functoriality.SmallRank.AutomorphicForms.PrimeRankBaseChange.SingleMember
 set_option autoImplicit false
 set_option maxHeartbeats 800000
-set_option linter.all false
 open NumberField IsDedekindDomain Filter
 open scoped Classical Pointwise
 noncomputable section

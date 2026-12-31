@@ -3,7 +3,6 @@ import Functoriality.SmallRank.PadicGroups.LocalLanglands.HarrisTaylorStatement
 section
 open NumberField Matrix MeasureTheory Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicRepresentationsGL.Sp
 open AdelicSymplecticBasics SymplecticTransfer

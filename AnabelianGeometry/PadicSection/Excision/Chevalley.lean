@@ -1,7 +1,6 @@
 import AnabelianGeometry.PadicSection.Excision.ClassNumber
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClassGroupTorsion.FrobeniusSemilinear.EffectiveDivisorCount
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.PadicSection.Excision.KatzLang

@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Cusps.Assembly
 import AnabelianGeometry.ProPReciprocityLaw.Cusps.Profinite
 import AnabelianGeometry.ProPReciprocityLaw.Cusps.Specialization
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Cusps

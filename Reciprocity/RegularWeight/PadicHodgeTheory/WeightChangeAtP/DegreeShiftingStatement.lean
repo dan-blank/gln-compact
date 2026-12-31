@@ -7,7 +7,6 @@ open AutomorphyLiftingStatement hiding Pl
 open PolarisedDeformation hiding IsAttachedIntegerExponent hp hf Rg Known Out Res
 open AdelicSymplecticBasics (Pl Fv)
 open NormFunctor ChangeOfWeight
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace SemistableCompatibility.T

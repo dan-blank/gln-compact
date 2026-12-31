@@ -5,7 +5,6 @@ import Functoriality.SmallRank.LFunctions.RankinSelberg.Statements
 section
 open NumberField IsDedekindDomain Filter Topology
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.N
 open AutomorphicRepresentationsGL hiding WBC

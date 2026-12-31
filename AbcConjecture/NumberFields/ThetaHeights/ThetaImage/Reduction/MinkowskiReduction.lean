@@ -4,7 +4,6 @@ public import AbcConjecture.NumberFields.ThetaHeights.ThetaImage.Statements.Stat
 public import AbelianVarieties.ThetaHeight.JacobiReduction
 public import AbelianVarieties.ThetaHeight.MinkowskiReduction
 
-set_option autoImplicit false
 
 @[expose] public section
 

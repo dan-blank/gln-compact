@@ -7,7 +7,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.Terms.TermStructure
 import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.StrongRank.Lifts.BracketTestApproximation
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 
 namespace FormsAsCovers.Summit.Prime.Yoneda
 

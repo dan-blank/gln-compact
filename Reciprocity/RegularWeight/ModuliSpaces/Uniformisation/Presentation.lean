@@ -1,7 +1,6 @@
 import Reciprocity.RegularWeight.ModuliSpaces.Uniformisation.AnalyticData
 import Functoriality.SmallRank.Statements.UnitaryShimuraVariety.ComplexAnalysis
 import Reciprocity.RegularWeight.ModuliSpaces.Correspondences.Statement
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open NumberField Matrix Complex CategoryTheory AlgebraicGeometry

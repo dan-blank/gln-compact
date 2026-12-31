@@ -52,7 +52,6 @@ import AnabelianGeometry.ProPReciprocityLaw.ReciprocityAtEveryPrime.UniqueIsomor
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.Statement
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.Cusps.Statement
 
-set_option autoImplicit false
 
 namespace Results
 

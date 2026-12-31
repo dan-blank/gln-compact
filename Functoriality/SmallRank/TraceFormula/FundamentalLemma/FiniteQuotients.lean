@@ -7,8 +7,6 @@ import Functoriality.SmallRank.TraceFormula.FundamentalLemma.FractionalIdeals
 import Functoriality.SmallRank.TraceFormula.FundamentalLemma.LatticeQuotientRepresentatives
 section
 open UnitaryTraceFormula.Fl
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceFormula.SchwartzProductAlgebras
 variable {F : Type} [NormedField F]
@@ -172,9 +170,6 @@ end
 section
 open UnitaryTraceFormula.Fl Module
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryTraceFormula.SchwartzProductAlgebras
 variable {F : Type} [NormedField F] [Gd F]
@@ -436,10 +431,6 @@ end
 end
 section
 open IsLocalRing
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
-set_option linter.deprecated false
 noncomputable section
 namespace UnitaryTraceFormula.QuadraticRootFiniteField
 open UnitaryTraceFormula.Fl UnitaryTraceFormula.Fl.FourierQuadraticAlgebra UnitaryTraceFormula.OrbitalIntegralFormula
@@ -546,9 +537,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryTraceFormula.Fl.FourierQuadraticAlgebra.FourierIndexRatio
 open UnitaryTraceFormula.Fl UnitaryTraceFormula.IntegralClosureIndex
@@ -678,9 +666,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryTraceFormula.Fl.FourierQuadraticAlgebra.NormFormValuation
 open UnitaryTraceFormula.Fl UnitaryTraceFormula.IntegralClosureIndex FourierIndexRatio
@@ -812,9 +797,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryTraceFormula.Fl.FourierQuadraticAlgebra.FourierIndexRatio
 open UnitaryTraceFormula.Fl UnitaryTraceFormula.IntegralClosureIndex
@@ -977,9 +959,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryTraceFormula.Fl.FourierQuadraticAlgebra
 open UnitaryTraceFormula.Fl UnitaryTraceFormula.IntegralClosureIndex FourierIndexRatio

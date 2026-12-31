@@ -15,7 +15,6 @@ variable {F : Type} [Group F] [TopologicalSpace F] [IsTopologicalGroup F] [Compa
   [TotallyDisconnectedSpace F] {W N : Subgroup F} {g h : ℕ} {s : ProPSurfaceGroupDuality.Gen g 0 → W} {ab : F → Fin h → ℤ_[p]}
   {ψ : W →* (padicIntMvPowerSeries p h)ˣ} {M : Subgroup F} {k : ℕ} {Ξ : Set (Fin h → ℂ_[p])}
 open AbsoluteGrothendieck.WeightTowerSplitting.ChainComplexLemmas AbsoluteGrothendieck.ProcyclicUniformWeights.UniformWeights₂
-set_option linter.unusedSectionVars false
 
 def sh_res (hMW : M ≤ W) (χ : W →* ℂ_[p]ˣ) (h1 : ∀ m : W, (m : F) ∈ M → χ m = 1) : crossedHomSubmodule p W χ →ₗ[ℂ_[p]] ContinuousPadicComplexHoms p M where
   toFun φ := ⟨fun m => (φ : W → ℂ_[p]) ⟨m, hMW m.2⟩, φ.2.1.comp (continuous_subtype_val.subtype_mk _), fun x y => by

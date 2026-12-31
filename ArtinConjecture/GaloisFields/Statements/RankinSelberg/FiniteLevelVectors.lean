@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.Statements.RankinSelberg.LocalIntegrand
 import ArtinConjecture.GaloisFields.AutomorphicForms.TwistConjugateDual.FieldAutomorphism
 import Functoriality.SmallRank.RealGroups.UnitaryExponents.Main
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField Filter
 open scoped Classical ComplexConjugate
 noncomputable section

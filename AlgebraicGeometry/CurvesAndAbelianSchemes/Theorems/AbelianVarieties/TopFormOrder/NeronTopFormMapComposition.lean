@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModel.TopFormOrder
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.NeronTopFormMapComposition₂
 
-set_option autoImplicit false
 
 open NeronModelInfra.TopFormOrder
 
@@ -84,10 +82,8 @@ theorem solution
       rw [← IsScalarTower.algebraMap_apply]
 end NeronTopFormMapComposition₂
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open NeronModelInfra.TopFormOrder
 

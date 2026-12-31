@@ -7,8 +7,6 @@ import Functoriality.SmallRank.AutomorphicForms.LocalComponents.IsotypicModules
 section
 open NumberField IsDedekindDomain MeasureTheory Matrix Topology Filter
 open scoped Classical ENNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace RamanujanSelberg.GlobalConverseIntegrability
@@ -166,8 +164,6 @@ end
 section
 open NumberField IsDedekindDomain MeasureTheory Matrix Topology Filter
 open scoped Classical ComplexConjugate
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RamanujanSelberg.GlobalConverseIntegrability
 open SymplecticTransfer (rt)
@@ -362,8 +358,6 @@ end
 section
 open NumberField IsDedekindDomain MeasureTheory Matrix Topology Filter
 open scoped Classical ComplexConjugate
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace RamanujanSelberg

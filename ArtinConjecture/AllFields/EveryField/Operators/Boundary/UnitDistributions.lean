@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.MainConjecture.Theta.Measure
 import ArtinConjecture.AllFields.EveryField.Operators.Boundary.CentralCharacter
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped Classical
 namespace ArtinAllFields.EF.Op.BoundaryOperators
 open MC IsLocalRing Filter

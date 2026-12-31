@@ -4,7 +4,6 @@ import ArtinConjecture.SolubleLayers.LinearMethod.LocalModel.ModelCoordinates
 noncomputable section
 open Matrix
 namespace ArtinSoluble.L.Op.ThetaComparison
-set_option linter.unusedSectionVars false
 open Loc
 open Z.K (herm Frac push)
 open ArtinGalois.Z (FiniteAdeles₈ FiniteAdelicGeneralLinear₂ iK)

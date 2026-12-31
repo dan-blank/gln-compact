@@ -4,7 +4,6 @@ import Functoriality.SmallRank.PadicGroups.IwahoriSegments.SegmentLFactors
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace BaseChangeAndInduction.QuadraticRadicalTower
 open AutomorphicRepresentationsGL hiding WBC
@@ -54,7 +53,6 @@ theorem heckeT (hG : Glob) : QuadraticBaseChangeDatum.HeckeT := by
 end BaseChangeAndInduction.QuadraticRadicalTower
 end
 end
-section
 namespace BaseChangeAndInduction
 
 theorem splitImaginaryQuadraticTowerExists_holds : QuadraticBaseChangeDatum.SplitImaginaryQuadraticTowerExists := QuadraticRadicalTower.splitImaginaryQuadraticTower_exists
@@ -62,4 +60,3 @@ theorem splitImaginaryQuadraticTowerExists_holds : QuadraticBaseChangeDatum.Spli
 theorem heckeT (hG : Glob) : QuadraticBaseChangeDatum.HeckeT := QuadraticRadicalTower.heckeT hG
 
 end BaseChangeAndInduction
-end

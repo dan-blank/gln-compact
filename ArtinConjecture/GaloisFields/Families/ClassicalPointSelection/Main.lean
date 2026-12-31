@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.Families.ClassicalPointSelection.Selection
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 open NumberField IsDedekindDomain Filter Polynomial Topology
 open scoped Classical Pointwise
 noncomputable section

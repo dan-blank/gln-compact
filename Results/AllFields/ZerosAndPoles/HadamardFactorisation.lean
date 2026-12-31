@@ -1,6 +1,5 @@
 import Mathlib
 
-set_option autoImplicit false
 
 open Complex Filter Metric Topology
 

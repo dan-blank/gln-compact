@@ -150,7 +150,6 @@ open ChangeOfWeight Filter NumberField IsLocalRing CharactersWithLocalConditions
 open UnitaryLift (cP)
 open AutomorphicRepresentationsGL (Cusp)
 open scoped Classical Matrix Pointwise
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.LocalLevelStep
 
@@ -195,7 +194,6 @@ open ChangeOfWeight Filter NumberField IsLocalRing CharactersWithLocalConditions
 open UnitaryLift (cP)
 open AutomorphicRepresentationsGL (Cusp)
 open scoped Classical Matrix Pointwise
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.CompatibilityRankGeTwo
 open RegularReciprocity RegularReciprocity.St RegularReciprocity.World NonPolarizableAndCovers.X
@@ -322,7 +320,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.RankOneInfinityType
 open RegularReciprocity RegularReciprocity.St RegularReciprocity.World
@@ -403,7 +400,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.CompatibilityRankOne
 open RegularReciprocity RegularReciprocity.St RegularReciprocity.World NonPolarizableAndCovers.X
@@ -459,7 +455,6 @@ open ChangeOfWeight Filter NumberField IsLocalRing CharactersWithLocalConditions
 open UnitaryLift (cP)
 open AutomorphicRepresentationsGL (Cusp)
 open scoped Classical Matrix Pointwise
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.X
 open RegularReciprocity RegularReciprocity.St RegularReciprocity.World
@@ -484,7 +479,6 @@ open NumberField Polynomial Filter
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open AutomorphicRepresentationsGL (Cusp)
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers
 namespace IwahoriBaseChangeTower
@@ -630,8 +624,6 @@ end IwahoriBaseChangeTower
 end NonPolarizableAndCovers
 end
 end
-section
 namespace NonPolarizableAndCovers.X
 theorem iwahoriTower_true_of_laws (h : NonPolarizableAndCovers.WorldLaws RegularReciprocity.W0) : SplitPlaceBaseChangeExists True := NonPolarizableAndCovers.IwahoriBaseChangeTower.iwahoriTower_true_of_laws_of_refinements h EichlerShimuraIwahori.iwahori_local_statement_holds
 end NonPolarizableAndCovers.X
-end

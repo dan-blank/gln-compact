@@ -2,7 +2,6 @@ import Functoriality.SmallRank.LFunctions.ArchimedeanRankinSelberg.ThreeCircles
 import Functoriality.SmallRank.AutomorphicForms.UnitaryLift.SplitExponents
 open NumberField Filter Matrix
 open scoped Classical Topology
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace CyclicBaseChange

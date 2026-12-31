@@ -4,7 +4,6 @@ import ArtinConjecture.SolubleLayers.LinearMethod.LocalModel.Properties
 noncomputable section
 open Matrix
 namespace ArtinSoluble.L.Op.ThetaComparison
-set_option linter.unusedSectionVars false
 open Loc
 open C.Rec ArtinSoluble.L.Op.Ker
 variable {p : ℕ} [Fact p.Prime] {k J : Type} [Field k] [NumberField k] [Fintype J] [DecidableEq J] {𝔈 : Curve p} (Q : Quad p k 𝔈) (s : Bool)

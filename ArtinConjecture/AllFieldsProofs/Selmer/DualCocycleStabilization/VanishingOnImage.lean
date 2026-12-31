@@ -1,8 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.Selmer.DualCocycleStabilization.FiniteSocle
 import ArtinConjecture.AllFieldsProofs.Selmer.DualCocycleStabilization.Span
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinAllFieldsProofs.TorsionSubmoduleDescendingChain
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.EveryFieldAutomorphy ArtinSoluble ArtinSoluble.L ArtinAllFields.Gal ArtinAllFieldsProofs.EventuallyVersal ArtinAllFields.Gal.Framed

@@ -1,9 +1,5 @@
 import ArtinConjecture.GaloisFields.TraceFormula.OrbitBoundedness.SecondBlockRows
 set_option autoImplicit false
-set_option linter.unusedTactic false
-set_option linter.unreachableTactic false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
 set_option maxHeartbeats 800000
 open NumberField IsDedekindDomain MeasureTheory Matrix Filter
 open scoped Classical ComplexConjugate Topology

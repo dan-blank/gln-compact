@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.PeriodBound.Derivatives.IntegralThetaJets
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.PeriodBound.ChartStatements
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Two.SmallDisc
 

@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.Families.SemilinearTransport.HeckeOperators
 import ArtinConjecture.GaloisFields.Families.ComparisonMap.OnCohomology
 import ArtinConjecture.GaloisFields.Statements.CohomologyComparison.GaloisOperators
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 800000
 open CategoryTheory Matrix NumberField
 open scoped Classical

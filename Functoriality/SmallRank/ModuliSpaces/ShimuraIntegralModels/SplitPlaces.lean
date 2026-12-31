@@ -2,9 +2,6 @@ import Functoriality.SmallRank.ModuliSpaces.ShimuraIntegralModels.ModuliDatum
 import Functoriality.SmallRank.ModuliSpaces.ShimuraIntegralModels.IntegralModel
 import Functoriality.SmallRank.Assembly.UnitaryShimuraVariety.Main
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.style.haveILetI false
 open scoped NumberField TensorProduct Matrix Classical
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup
 noncomputable section

@@ -10,7 +10,6 @@ noncomputable section
 namespace AbcFoundations.Tiling.TileContexts
 variable {V M : Type} {X : V → Type} [Fintype V] [DecidableEq V] [∀ v, Fintype (X v)] [Fintype M] [DecidableEq M]
 
-set_option linter.unusedSectionVars false
 
 theorem ite_iff {α : Type} {p q : Prop} {_ : Decidable p} {_ : Decidable q} (h : p ↔ q) {a b : α} :
     ite p a b = ite q a b := if_congr h rfl rfl

@@ -5,7 +5,6 @@ namespace AlgebraicNumberTheory
 open IsDedekindDomain NumberField
 open scoped Classical nonZeroDivisors
 
-set_option linter.unusedSectionVars false
 
 variable {K : Type} [Field K] [NumberField K]
 

@@ -250,7 +250,6 @@ end DeRhamReciprocity.F.TateModuleStatements
 
 end
 end
-section
 
 namespace DeRhamReciprocity.F.CayleyHamiltonRationalContra
 
@@ -293,7 +292,6 @@ theorem rat_contra (q : ℕ) (hq : 2 ≤ q) (k a : ℤ) (h : ((q : ℚ) ^ k) ^ 2
   omega
 
 end DeRhamReciprocity.F.CayleyHamiltonRationalContra
-end
 section
 
 open scoped Matrix Pointwise Classical
@@ -386,7 +384,6 @@ theorem cyclotomicPowerNotLineCharacter_holds : CyclotomicPowerNotLineCharacter 
 end DeRhamReciprocity.F.CyclotomicLineCharacter
 end
 end
-section
 
 noncomputable section
 namespace DeRhamReciprocity.F.TateModuleStatements
@@ -397,8 +394,6 @@ theorem tateModuleStronglyIrreducible_of_chr (hC : DeRhamReciprocity.F.TateLineC
 end DeRhamReciprocity.F.TateModuleStatements
 
 end
-end
-section
 
 namespace DeRhamReciprocity.F.ElementaryNilpotentMembership
 
@@ -466,8 +461,6 @@ theorem eLy (h2 : (2 : F) ≠ 0) (hb : b ≠ 0) {X : Matrix (Fin 2) (Fin 2) F} (
 
 end
 end DeRhamReciprocity.F.ElementaryNilpotentMembership
-end
-section
 
 namespace DeRhamReciprocity.F.UnipotentGenerationTransport
 open DeRhamReciprocity.F.ElementaryNilpotentMembership
@@ -562,8 +555,6 @@ theorem transport (h2 : (2 : F) ≠ 0) {a b : F} (ha : a ≠ 0) (hb : b ≠ 0)
     rw [mem, back] at this; exact this
 
 end DeRhamReciprocity.F.UnipotentGenerationTransport
-end
-section
 
 namespace DeRhamReciprocity.F.UnipotentSpanDeterminant
 open Matrix
@@ -642,8 +633,6 @@ theorem spanDet {v w : Fin 2 → F} (h : w ∈ Submodule.span F {v}) : v 0 * w 1
   simp; ring
 
 end DeRhamReciprocity.F.UnipotentSpanDeterminant
-end
-section
 
 namespace DeRhamReciprocity.F.SpecialLinearFromUnipotents
 open Matrix
@@ -665,7 +654,6 @@ theorem eq_bot_or_sl2_le (h2 : (2 : F) ≠ 0) (W : Submodule F (Matrix (Fin 2) (
   exact DeRhamReciprocity.F.UnipotentGenerationTransport.transport h2 ha hb W htr P n m hP hn hm hna hmb
 
 end DeRhamReciprocity.F.SpecialLinearFromUnipotents
-end
 section
 
 open CharactersWithLocalConditions AutomorphyLiftingStatement Matrix
@@ -866,7 +854,6 @@ end EllipticModularityAssembly
 end DeRhamReciprocity.F.CurveModularityPolarisation
 end
 end
-section
 
 namespace DeRhamReciprocity.F.CurveModularityPolarisation
 
@@ -874,7 +861,6 @@ theorem ellipticCurveModularWeightTwo_holds : EllipticCurveModularWeightTwo := E
 
 end DeRhamReciprocity.F.CurveModularityPolarisation
 
-end
 section
 
 open scoped Matrix Pointwise Classical
@@ -954,7 +940,6 @@ end DeRhamReciprocity.F.TateModuleStatements
 end
 
 end
-section
 
 namespace DeRhamReciprocity.F
 open TateModuleStatements
@@ -971,4 +956,3 @@ theorem yStepZ_holds : BlockInductionStep.YStepZ := yStepZ_closed towerForCurveS
 theorem fil_holds (hR : BigAutomorphicHodgeTateRegular) : FIL := fil_of_leaves hR towerForCurveSplit_closed IwahoriLevelConclusion.iwahoriUnipotentBigImage_holds ClusteredWeightChoice.weightChoiceWithClusters_at
 theorem fil_of_pZero (h0 : FramedDeformation.T.PolarisedLiftingPotCrystalline) : FIL := fil_holds (bigAutomorphicHodgeTateRegular_of h0)
 end DeRhamReciprocity.F
-end

@@ -231,7 +231,6 @@ theorem topClassNotTorsion_of_CH_of_LZ (hch : ChartTopCohomology p) (hz : ChartL
 end
 end PerfectRingCohomology.K
 end
-section
 
 namespace PerfectRingCohomology
 variable {p : ℕ} [Fact p.Prime]
@@ -239,8 +238,6 @@ theorem K.hyp : K.Hyp p := ⟨L.ac, L.cmp', L.nat', L.torAll, L.chgAll, (good_co
   (L.fntAll (p := p)).an, kosCont, kosEnds⟩
 theorem topClassNotTorsion_holds : T.TopClassNotTorsion p := K.topClassNotTorsion_of_CH_of_LZ (K.ch K.hyp) (K.lz p (K.hypothesis_imp_localization_statement p K.hyp))
 end PerfectRingCohomology
-end
-section
 
 namespace PerfectRingCohomology.Z
 theorem compatible_comparison_of_topClassNotTorsion (p : ℕ) [Fact p.Prime] (h : T.TopClassNotTorsion p) : T.ExistsCompatibleComparison p :=
@@ -251,4 +248,3 @@ theorem al (p : ℕ) [Fact p.Prime] : T.ExistsCompatibleComparison p := compatib
 theorem cr (p : ℕ) [Fact p.Prime] : T.SmoothProperCrystallineComparison p := CrystallinePoincareLemma.crystallinePoincareLemma_of (coef p).2.2.2.1 CrystallinePoincareLemma.glob
 theorem cris_of_pc3 (h : ∀ p [Fact p.Prime], T.ComparisonDataExists p) : T.Cris := cris_of h cr asm1 al
 end PerfectRingCohomology.Z
-end

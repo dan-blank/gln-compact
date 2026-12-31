@@ -3,10 +3,8 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpac
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpaceCech.CohomologyOfSaturatedMap
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.HomologicalAlgebra.ModuleComplexes.CohomologyOfIsomorphicComplexes
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechFiniteness.StructureSheafProjective
-section
 namespace FermatProofs.S_AlgebraicGeometry_ProjSpace_exists_sec_shift_twistGradedModule_equiv
 
-set_option autoImplicit false
 
 universe u
 
@@ -15,9 +13,6 @@ p2m_open "CategoryTheory AlgebraicGeometry FermatProofs.S_AlgebraicGeometry_Proj
 attribute [local instance] MvPolynomial.gradedAlgebra
 
 set_option maxHeartbeats 6400000
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
 
 noncomputable section
 
@@ -472,13 +467,9 @@ theorem _root_.AlgebraicGeometry.ProjSpace.exists_sec_shift_twistGradedModule_eq
 end
 end S_AlgebraicGeometry_ProjSpace_exists_sec_shift_twistGradedModule_equiv
 end FermatProofs
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_ProjSpace_exists_forall_subsingleton_HSucc_twist
 
-set_option autoImplicit false
 set_option maxHeartbeats 6400000
-set_option linter.unusedSectionVars false
 
 universe u
 
@@ -669,4 +660,3 @@ theorem _root_.AlgebraicGeometry.ProjSpace.exists_forall_subsingleton_HSucc_twis
 end
 end S_AlgebraicGeometry_ProjSpace_exists_forall_subsingleton_HSucc_twist
 end FermatProofs
-end

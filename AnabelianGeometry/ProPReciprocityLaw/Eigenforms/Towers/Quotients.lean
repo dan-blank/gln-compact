@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Descent.Schemes
 import AnabelianGeometry.ProPReciprocityLaw.Eigenforms.Statement
 import AnabelianGeometry.CoveringTowers.Profinite.Basic
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Eigenforms.Towers
 open CategoryTheory AlgebraicGeometry Function AnabelianReciprocityLaw AnabelianReciprocityLaw.Schemes AnabelianReciprocityLaw.Schemes.Join Descent

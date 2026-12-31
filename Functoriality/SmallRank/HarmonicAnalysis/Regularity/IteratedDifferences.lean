@@ -1,7 +1,5 @@
 import Functoriality.SmallRank.AutomorphicForms.EisensteinContinuation.IteratedDifferences
 import Mathlib.Algebra.BigOperators.Intervals
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.S.BlockUnipotentRadical
 open EisensteinContinuation.K (IteratedDifference₅)

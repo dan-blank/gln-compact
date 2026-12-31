@@ -2,7 +2,6 @@ import AnabelianGeometry.CoveringTowers.Exact.Basic.Coordinates
 import AnabelianGeometry.CoveringTowers.Exact.Chai.Square
 import AnabelianGeometry.CoveringTowers.Exact.Span.Defs
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower.Exact.Span
 

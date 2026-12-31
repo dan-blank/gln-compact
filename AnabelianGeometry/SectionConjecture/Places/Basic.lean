@@ -2,7 +2,6 @@ import AnabelianGeometry.SectionConjecture.Places.GaloisRamificationIndex
 import AnabelianGeometry.SectionConjecture.Places.Bertini
 import AnabelianGeometry.SectionConjecture.UnramifiedOutsideS.ConjugateValuationRings
 
-set_option autoImplicit false
 
 noncomputable section
 namespace SectionsAndComplements.FunctionField₂

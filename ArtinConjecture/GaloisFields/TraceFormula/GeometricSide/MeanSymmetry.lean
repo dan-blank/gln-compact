@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.Statements.ConverseTheorem.FamilyCount
 import ArtinConjecture.GaloisFields.Assembly.PrimeRankTowers.SatakeShape
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField Filter Topology Complex
 noncomputable section
 namespace ArtinGaloisProofs.GeometricSideMeanSymmetry

@@ -2,7 +2,6 @@ import AnabelianGeometry.TeichmullerForms.LGroup.Cusps
 import AnabelianGeometry.TeichmullerForms.LGroup.PointPushing.Loops
 import AnabelianGeometry.TeichmullerForms.LGroup.PointPushing.Handle
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.HyperbolicCurveLGroup.Push

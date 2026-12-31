@@ -5,7 +5,6 @@ import ArtinConjecture.AllFieldsProofs.PatchedComplexes.CoefficientExtension.Dua
 import ArtinConjecture.AllFieldsProofs.PatchedComplexes.CoefficientExtension.Extension
 import ArtinConjecture.AllFieldsProofs.PatchedComplexes.CoefficientExtension.Coefficients
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.ClassCombinationCoefficients
 open ArtinSoluble ArtinSoluble.CA ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.RankInduction₂ ArtinAllFields.EF.Sh.RegularPoints Filter IsLocalRing Module Topology Function

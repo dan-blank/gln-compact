@@ -2,7 +2,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.Products.FirstSlices.Minimisers
 import GaussianModel.FormsAsCovers.MainTheorem.Products.FirstSlices.DefinableModules
 import GaussianModel.FormsAsCovers.MainTheorem.Products.FirstSlices.TwistPowerGrowth
 
-set_option linter.unusedSectionVars false
 
 noncomputable section
 

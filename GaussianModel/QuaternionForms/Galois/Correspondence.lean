@@ -5,7 +5,6 @@ noncomputable section
 namespace GaussianFoundations.Laurent.OpAction
 open Set Function MeasureTheory Filter Topology
 open Galois (NoSmallSubgroups)
-set_option linter.unusedSectionVars false
 
 variable {F L E N Ω : Type} [OpField F] [OpField L] [OpField E] [OpField N] [OpField Ω]
   {Δ Δ' : Type} [Group Δ] [TopologicalSpace Δ] [IsTopologicalGroup Δ] [CompactSpace Δ]

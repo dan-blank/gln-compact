@@ -2,7 +2,6 @@ import AnabelianGeometry.ReciprocityLaw.GoodPlaces.Action
 import AnabelianGeometry.ReciprocityLaw.GoodPlaces.Generic
 import AnabelianGeometry.ReciprocityLaw.Layers.Existence
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Cuts.Average
 open Matrix Module GoodPlaces Layers.Classes

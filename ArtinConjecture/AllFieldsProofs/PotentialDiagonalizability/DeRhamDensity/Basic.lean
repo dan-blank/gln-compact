@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.RankInduction.AuxiliaryFieldConstruction.
 import Functoriality.SmallRank.PadicHodgeTheory.PeriodRings.DeRhamCoefficients
 import Functoriality.SmallRank.PadicHodgeTheory.PeriodRings.MaxToDeRham
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.BdRPlusDensity
 open Ideal PadicHodge PadicHodge.G ArtinAllFieldsProofs.AuxiliaryFieldChoice

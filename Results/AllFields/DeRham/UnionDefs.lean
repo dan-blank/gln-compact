@@ -3,7 +3,6 @@ import Results.AllFields.DeRham.PeriodSheafDefs
 import Reciprocity.FontaineMazur.Automorphy.CMFields.PlacesOverEll.Statement
 import Reciprocity.FontaineMazur.Automorphy.CMFields.InfinitePlaces.Statement
 
-set_option autoImplicit false
 
 noncomputable section
 

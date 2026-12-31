@@ -4,7 +4,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.NearSheaf.SecondLift.DeformedHear
 import GaussianModel.FormsAsCovers.MainTheorem.NearSheaf.FieldExtension.RowFolding
 import GaussianModel.FormsAsCovers.MainTheorem.NearSheaf.Lift.ConstantExtension.RegularSubspaces
 
-set_option linter.unusedSectionVars false
 
 noncomputable section
 

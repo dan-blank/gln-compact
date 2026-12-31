@@ -15,7 +15,6 @@ import Results.Clauses.GaloisRepresentations.CompatibleSystems.InductionMain
 import Results.Clauses.AutomorphicForms.CuspFormCorrespondence.AdicRepresentations
 import Results.Clauses.Statements.Definitions.ChosenObjects
 
-set_option autoImplicit false
 
 namespace MainClauses.ArithmeticGeometry
 open FunctorialOperations

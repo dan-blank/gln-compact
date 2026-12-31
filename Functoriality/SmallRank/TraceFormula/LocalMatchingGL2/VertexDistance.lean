@@ -3,7 +3,6 @@ import Functoriality.SmallRank.Statements.SimpleTraceFormula.SmoothRepresentatio
 import Functoriality.SmallRank.PadicGroups.DivisionAlgebraUnits.Topology
 import Functoriality.SmallRank.ClassFieldTheory.BrauerGroup.PrescribedNormClasses
 section
-section
 open scoped Classical
 open Matrix
 open AutomorphicComparison (GLv)
@@ -293,8 +292,6 @@ theorem vertexDistance_one : dl (1 : GLv (Fin 2) v) = 0 := by
 end HilbertGaloisRepresentation
 end
 end
-end
-section
 section
 open scoped Classical
 open Matrix
@@ -578,8 +575,6 @@ theorem exists_conj_mem_integralGL_of_elliptic {g : GLv (Fin 2) v} (hg : SimpleT
 end HilbertGaloisRepresentation
 end
 end
-end
-section
 section
 open scoped Classical
 open MeasureTheory
@@ -771,8 +766,6 @@ end
 end HilbertGaloisRepresentation
 end
 end
-end
-section
 section
 open scoped Classical
 open Polynomial
@@ -780,7 +773,6 @@ open AutomorphicComparison (GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open DefiniteUnitaryGroup (Match reducedNorm₂)
 open SymplecticTransfer
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 variable {F : Type} [Field F] [NumberField F] {v : Pl F}
@@ -881,7 +873,6 @@ open scoped Classical
 open AutomorphicComparison (GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open SymplecticTransfer
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 variable {F : Type} [Field F] [NumberField F] {v : Pl F}
@@ -947,8 +938,6 @@ theorem kerTop [TopologicalSpace D] (tg : IsTopologicalGroup Dˣ) (wc : IsCompac
 end HilbertGaloisRepresentation
 end
 end
-end
-section
 section
 open scoped Classical
 open MulAction
@@ -956,7 +945,6 @@ open AutomorphicComparison (GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open DefiniteUnitaryGroup (Match reducedNorm₂)
 open SymplecticTransfer
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 section
@@ -1013,7 +1001,6 @@ open AutomorphicComparison (GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open DefiniteUnitaryGroup (Match reducedNorm₂)
 open SymplecticTransfer
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 variable {F : Type} [Field F] [NumberField F] {v : Pl F}
@@ -1109,7 +1096,6 @@ open AutomorphicComparison (GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open DefiniteUnitaryGroup (Match reducedNorm₂)
 open SymplecticTransfer
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 theorem exists_normOne_pair_eulerPoincare (hC : OrbitalVanishingOfConstantTerm) {F : Type} [Field F] [NumberField F] {v : Pl F}
@@ -1150,6 +1136,5 @@ theorem pairSt : OwF → OrbitalVanishingOfConstantTerm → PairSt := fun _ hC F
   subst hn
   exact exists_normOne_pair_eulerPoincare hC hdiv cen fin
 end HilbertGaloisRepresentation
-end
 end
 end

@@ -10,10 +10,8 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ModuleDescent.
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ModulePullback.CompLocalSection
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ModulePullback.TensorUnitIsoUnitSection
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ZeroScheme.IdealTensorProduct
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_pullback_map_projectionMorphism_comp_counit
 
-set_option autoImplicit false
 
 universe u
 
@@ -21,15 +19,12 @@ p2m_open "CategoryTheory CategoryTheory.MonoidalCategory AlgebraicGeometry"
 
 end S_AlgebraicGeometry_Scheme_Modules_pullback_map_projectionMorphism_comp_counit
 end FermatProofs
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_whiskerRight_app_tensorSections
 
 universe u
 
 p2m_open "CategoryTheory CategoryTheory.MonoidalCategory AlgebraicGeometry"
 
-set_option autoImplicit false
 
 open AlgebraicGeometry AlgebraicGeometry.Scheme.Modules in
 
@@ -42,11 +37,8 @@ theorem _root_.AlgebraicGeometry.Scheme.Modules.whiskerRight_app_tensorSections
   all_goals rfl
 end S_AlgebraicGeometry_Scheme_Modules_whiskerRight_app_tensorSections
 end FermatProofs
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_isIso_pullback_map_projectionMorphism_iff
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 universe u
@@ -379,4 +371,3 @@ theorem _root_.AlgebraicGeometry.Scheme.Modules.isIso_pullback_map_projectionMor
 end
 end S_AlgebraicGeometry_Scheme_Modules_isIso_pullback_map_projectionMorphism_iff
 end FermatProofs
-end

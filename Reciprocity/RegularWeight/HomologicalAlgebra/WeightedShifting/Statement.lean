@@ -17,7 +17,6 @@ section
 open CategoryTheory
 open ArithmeticGroupCohomology (Level IsCoc IsCob IsLatticeSubgroup headProd Induces Fn)
 open AutomorphicCohomology (coefficientCohomology coefficientModule)
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 def IsSemi {T Γ : Type} [CommRing T] [Group Γ] (M : Rep T Γ) (φ : Γ →* Γ) (u : M.V →ₗ[T] M.V) : Prop :=
@@ -157,7 +156,6 @@ open CategoryTheory
 open ArithmeticGroupCohomology (Level IsCoc IsCob headProd Induces Fn)
 open AutomorphicCohomology (coefficientCohomology coefficientModule)
 open scoped Classical Matrix
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 def CupInjT : Prop := ∀ (T Λ Γ Q : Type) [CommRing T] [CommRing Λ] [Group Γ] [Group Q] (π : Γ →* Q) (R c b q : ℕ)
@@ -236,7 +234,6 @@ section
 open CategoryTheory
 open ArithmeticGroupCohomology (IsCoc IsCob headProd)
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace TopCupProduct
@@ -282,8 +279,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions (Fld)
 open AutomorphyLiftingStatement (Ol)
 open IwahoriModel (Rank)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting.LocalOperatorGenerators
 theorem mapDomain_dbl {Λ 𝒢 H : Type} [CommRing Λ] [Group 𝒢] [Group H] (j : H →* 𝒢) (K : Subgroup H) (δ : H) :
@@ -350,7 +345,6 @@ open CategoryTheory
 open ArithmeticGroupCohomology (Level IsCoc IsCob headProd Induces Fn)
 open AutomorphicCohomology (coefficientCohomology coefficientModule)
 open scoped Classical Matrix
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace WeightedDegreeShifting
@@ -455,8 +449,6 @@ end WeightedDegreeShifting
 end WeightedShifting
 end
 end
-section
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace SupportWeightFiltration
@@ -514,10 +506,8 @@ theorem weightFiltration_of_triangular (π : ΓP →* ΓM) (V : ΓP →* Matrix 
 end SupportWeightFiltration
 end WeightedShifting
 end
-end
 section
 open CategoryTheory
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace MatrixAnnihilation
@@ -592,7 +582,6 @@ end
 end
 section
 open CategoryTheory
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace CoordinateSurjection
@@ -699,7 +688,6 @@ end
 section
 open CategoryTheory
 open scoped Matrix
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace ColumnFiltration
@@ -806,7 +794,6 @@ section
 open CategoryTheory
 open ArithmeticGroupCohomology (headProd)
 open scoped Matrix
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace DeterminantCochainScaling
@@ -868,7 +855,6 @@ section
 open CategoryTheory groupCohomology
 open ArithmeticGroupCohomology (headProd IsCoc)
 open scoped Matrix
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace TopDegreeCocycle
@@ -954,7 +940,6 @@ section
 open CategoryTheory groupCohomology
 open ArithmeticGroupCohomology (headProd IsCoc)
 open scoped Matrix
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace TopCocyclePullback
@@ -997,8 +982,6 @@ end TopCocyclePullback
 end WeightedShifting
 end
 end
-section
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace FactorDivisibility
@@ -1080,11 +1063,9 @@ theorem prod_div (p k : ℕ) {ι : Type} (t : Finset ι) (f : ι → S) (L : S)
 end FactorDivisibility
 end WeightedShifting
 end
-end
 section
 open CategoryTheory groupCohomology
 open ArithmeticGroupCohomology (IsCoc IsCob)
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace ProductDivisibilityCorrection
@@ -1136,8 +1117,6 @@ open ArithmeticGroupCohomology (headProd IsCoc IsCob)
 open ArithmeticGroupCohomology.LerayHirschCup (dG)
 open AutomorphicCohomology (coefficientModule coefficientRepresentation)
 open scoped Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace CoordinateCupCocycleModPow
@@ -1274,8 +1253,6 @@ section
 open ArithmeticGroupCohomology (headProd IsCoc IsCob)
 open ArithmeticGroupCohomology.LerayHirschCup (dG)
 open scoped Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace MonomialCochainCocycle

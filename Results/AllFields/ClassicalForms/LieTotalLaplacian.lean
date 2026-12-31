@@ -2,7 +2,6 @@ import Results.AllFields.ClassicalForms.Steps
 import Results.AllFields.RestrictedTensorProducts.LocalGroups
 import AutomorphicForms.GeneralLinear.NumberFields.Statements.Spectrum.CuspidalSpectrum
 
-set_option autoImplicit false
 
 open NumberField Matrix
 open scoped Matrix.Norms.Operator Classical

@@ -12,7 +12,6 @@ open LocalLiftingRing (Cf OE)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace FramedDeformation
 namespace FaceSetSelection
@@ -81,7 +80,6 @@ open LocalLiftingRing (Cf OE)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace FramedDeformation
 namespace ProductDeepAnnihilator
@@ -134,7 +132,6 @@ open LocalLiftingRing (Cf OE)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace FramedDeformation
 namespace FaceAnnihilationCore
@@ -374,7 +371,6 @@ end PrimePowerNonDivisibility
 end FramedDeformation
 end
 end
-section
 
 namespace FramedDeformation
 namespace BoundaryPointStatements₂
@@ -388,7 +384,6 @@ theorem depthConstantLarge_holds : FramedDeformation.BoundaryPointStatements₂.
 end BoundaryPointStatements₂
 end FramedDeformation
 
-end
 section
 
 open ChangeOfWeight Filter NumberField
@@ -399,7 +394,6 @@ open LocalLiftingRing (Cf OE)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace FramedDeformation
 namespace PointApproximationStatements

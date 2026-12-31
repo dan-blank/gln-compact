@@ -3,7 +3,6 @@ import Functoriality.SmallRank.ModuliSpaces.HeckeAction.PolarisationRoot
 import Functoriality.SmallRank.ModuliSpaces.UnitaryShimuraModels.AdmissibleGeometricPoints
 import Reciprocity.RegularWeight.AbelianVarieties.LocalTheory.Defs
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 noncomputable section
@@ -282,7 +281,6 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 noncomputable section
@@ -476,7 +474,6 @@ end SG
 
 end
 end
-section
 noncomputable section
 namespace SG
 open _root_.UnitaryShimuraModels
@@ -488,12 +485,10 @@ theorem ShEx_pf3 (hME : ModEx) (hOB : ObjectBaseChange₂) (hDI : DescInj) (hLv 
 end SG
 
 end
-end
 end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 noncomputable section
@@ -663,7 +658,6 @@ end SG
 
 end
 end
-section
 noncomputable section
 namespace SG
 open _root_.UnitaryShimuraModels
@@ -674,7 +668,6 @@ theorem shimura_model_exists (hME : ModEx) (hOB : ObjectBaseChange₂) (hDI : De
 
 end SG
 
-end
 end
 end IwahoriModel
 end

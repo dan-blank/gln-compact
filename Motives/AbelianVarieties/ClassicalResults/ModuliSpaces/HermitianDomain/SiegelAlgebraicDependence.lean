@@ -4,7 +4,6 @@ import Mathlib.Analysis.Calculus.FDeriv.Analytic
 import Mathlib.Algebra.MvPolynomial.Funext
 import Mathlib.RingTheory.MvPolynomial.Homogeneous
 
-set_option autoImplicit false
 
 noncomputable section
 namespace AbelianMotives.ClassicalResults₂.HalfTwist₂

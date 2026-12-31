@@ -29,7 +29,6 @@ end CompletelySplitPrime
 end WeightedShifting
 end
 end
-section
 namespace WeightedShifting
 namespace SplitPrimeSatakeParameter
 
@@ -39,14 +38,12 @@ theorem satPar_holds : GaloisOfStatements.SatPar := SatakeParabolicCompatibility
 
 end SplitPrimeSatakeParameter
 end WeightedShifting
-end
 section
 open NumberField Filter
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace GenericElementNonzero₂

@@ -4,7 +4,6 @@ import ZilberPink.Siegel.WeaklySpecial.ComplexStructure
 import ZilberPink.Siegel.WeaklySpecial.SymplecticAction
 import ZilberPink.Siegel.WeaklySpecial.RationalSubspaces
 import ZilberPink.Siegel.WeaklySpecial.RealSpan
-set_option autoImplicit false
 
 noncomputable section
 namespace SiegelZilberPink

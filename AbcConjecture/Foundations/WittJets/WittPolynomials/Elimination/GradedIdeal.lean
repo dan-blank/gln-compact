@@ -67,7 +67,6 @@ theorem monomial_mem_dEq (ω : ι → ℝ) (a : Mon dep) (c : K) : monomial a c 
   rw [Finset.mem_singleton.1 (support_monomial_subset hb)]
   rfl
 
-section graded
 open Classical in
 variable (p dep K) in
 def comp (δ : ℝ) : O K dep →ₗ[K] O K dep :=
@@ -110,6 +109,5 @@ theorem comp_mem_span {c γ δ : ℝ} {Q R : O K dep} (hQ : Q ∈ dEq p dep K 1 
   | smul A x _ hx =>
     rw [smul_eq_mul, mul_comm A, mul_assoc]
     exact hx _
-end graded
 
 end AbcFoundations.WittJets.WittPolynomials.Elimination

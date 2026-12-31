@@ -7,7 +7,6 @@ noncomputable section
 namespace ArtinGaloisProofs.A6Flat
 open ArtinGalois.AW ArtinGalois.AW.Places ArtinGalois.AW.TowerWithFamilies ArtinGalois.A6 ArtinGalois.LabelledConfigurationBounds ArtinGalois.A9 ArtinGalois.HankelTransformContinuation
 
-set_option linter.unusedSectionVars false
 
 def IsContinuousBounded₃ {U : Type} [TopologicalSpace U] (f : U → ℂ) : Prop := Continuous f ∧ ∃ C, ∀ t, ‖f t‖ ≤ C
 

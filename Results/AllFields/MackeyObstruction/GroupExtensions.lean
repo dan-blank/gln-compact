@@ -4,7 +4,6 @@ import Mathlib.Analysis.Complex.Polynomial.Basic
 import Mathlib.Topology.Algebra.Group.Matrix
 import Mathlib.GroupTheory.NoncommCoprod
 
-set_option autoImplicit false
 
 open Matrix Filter Topology Function
 open Matrix.GeneralLinearGroup (det)

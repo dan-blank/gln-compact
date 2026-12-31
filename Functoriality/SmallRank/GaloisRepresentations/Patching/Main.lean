@@ -12,7 +12,6 @@ import Functoriality.SmallRank.GaloisRepresentations.Patching.UnipotentMatrices
 import Functoriality.SmallRank.GaloisRepresentations.Patching.RootsOfUnityModEll
 import Functoriality.SmallRank.GaloisRepresentations.Patching.PairOfSystems
 import Functoriality.SmallRank.GaloisRepresentations.Patching.TypeAndCoefficientField
-section
 
 namespace RankTwoModularityLifting
 theorem LI.patchMain : LI.GaloisPatchingTheorem₂ :=
@@ -22,11 +21,8 @@ theorem LR.A.taylorWiles_systems_exist : LR.T.TaylorWilesSystemsExist₃ :=
   LR.taylorWilesSystems_exist _root_.TameTaylorWilesSystems.T.formsFreeBaseChange_holds _root_.TameTaylorWilesSystems.T.localisationIdempotentBaseChange₂ _root_.TameTaylorWilesSystems.h1 _root_.TameTaylorWilesSystems.h2 _root_.TameTaylorWilesSystems.tW _root_.TameTaylorWilesSystems.T.rc
     _root_.PolarisedDeformation.D.hMext
 end RankTwoModularityLifting
-end
-section
 
 namespace RankTwoModularityLifting
 theorem liftMain : IwahoriLevelLifting₂ :=
   lift_of (core LI.patchMain iA2) automorphicForms_complex_to_adic (pair_of_taylorWiles_systems LR.A.taylorWiles_systems_exist up ty0 (g4 up root nil) nil) root nil
 end RankTwoModularityLifting
-end

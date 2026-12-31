@@ -1,7 +1,6 @@
 import ArtinConjecture.SolubleLayers.Algebra.IwasawaAlgebra.Main
 import ArtinConjecture.AllFields.Monodromy.LocalFiniteGeneration
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.CharacterLiftTorsionFree
 open ArtinSoluble

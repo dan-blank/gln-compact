@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EveryField.RankInduction.InductionDefs
 import ArtinConjecture.AllFields.EisensteinDivisor.Ladder.ProPGroup
 import ArtinConjecture.SolubleLayers.SelmerGroups.LimitFields.Basic
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.TameLevelExistence
 open ArtinAllFields ArtinAllFields.EF.RankInduction₂ ArtinSoluble

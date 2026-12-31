@@ -182,7 +182,6 @@ theorem p5_one (arp : AR') [Algebra SeriesGrowthTranscendence.Ab ℂ_[p]] {A : C
   have mn : ∀ Φ : (Ix h → ℂ_[p]) → A.P → ℂ_[p], (∀ β V, Φ β V = ∑ i, (M *ᵥ β) i * Φ (α i) V) → ∀ β : Fin 3 → _, (LinearIndependent ℂ_[p] fun j => Φ (β j)) →
       ∃ i j V W, Φ (α i) V * Φ (α j) W - Φ (α i) W * Φ (α j) V ≠ 0 := fun Φ a β l => exists_minor_ne_zero_of_linearIndependent₂ (fun i => Φ (α i)) (fun j => M *ᵥ β j) (by simp only [← a]; exact l)
   exact pow_eq_scalar_of_minors_ne_zero A.mp w2 hm (fun _ => a2 _) (fun _ => b2 _) hn a5 b6 (mn Φ a4 _ l3) (mn Ψ b5 _ l4) o
-set_option linter.unusedVariables false in
 theorem p5_of (hB : CharacterDiscOfFreeGroup ∧ ProperRingLawsAndGerms ∧ ProperSmallGrowthVanishing ∧ AnalyticAlgebraDomainProperties ∧ TT ∧ SL ∧ GaloisActionAndLayers ∧ WeightsZeroAndOne₂) (cq : KernelValuesFinrank) (arp : AR') : P5 := by
   intro p _ X Y A tg nc N
   have : Algebra.IsAlgebraic ℚ SeriesGrowthTranscendence.Ab := AlgebraicClosure.isAlgebraic ℚ

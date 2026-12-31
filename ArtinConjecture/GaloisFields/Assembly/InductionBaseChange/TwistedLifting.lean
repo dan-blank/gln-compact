@@ -1,8 +1,6 @@
 import ArtinConjecture.GaloisFields.Assembly.InductionBaseChange.TwistsAndSums
 import ArtinConjecture.GaloisFields.Statements.BaseChange.LocalLanglandsHypotheses
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open NumberField IsDedekindDomain Matrix Complex Filter
 open scoped Classical
 noncomputable section

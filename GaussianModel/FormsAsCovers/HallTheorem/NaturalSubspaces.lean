@@ -123,7 +123,6 @@ def natural (j : Emb L N) (φ : Site → A → Op N) : Class L where
 
 variable {e} {ρ : Op L →+* Op N} {t : Site → A → Op L} {φ : Site → A → Op N} {j : Emb L N} {x : Op L} {I : Finset Site}
 
-set_option linter.unusedSectionVars false
 
 theorem dom_subset : dom e I ⊆ {x | kind e x ≠ .home} := fun _ m => by grind [dom]
 

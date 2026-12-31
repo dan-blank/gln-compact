@@ -2,19 +2,16 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModularCurve.QAdicP
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.ModularCurve.JExpansionLeadingCoefficient
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.ModularCurve.JExpansionPowerOrder
 
-set_option autoImplicit false
 
 noncomputable section
 
 open HahnSeries AlgebraicCurve
 
-set_option synthInstance.maxHeartbeats 400000
 
 namespace ModularCurve
 
 variable (K : Type*) [Field K]
 
-section JExpansionOrder
 
 theorem jExpansionOverField_ne_zero_def : jExpansionOverField K ≠ 0 := by
   intro h
@@ -33,7 +30,6 @@ theorem order_jExpansionOverField_def : (jExpansionOverField K).order = -1 := by
       (by simpa using hlt)
     simpa using h
 
-end JExpansionOrder
 
 section QAdicPlaceMod
 

@@ -2,7 +2,6 @@ import Results.Clauses.EtaleCohomology.SmoothProper.PuritySteps
 import Results.Clauses.PadicHodgeTheory.PeriodRings.Main
 import Reciprocity.AllWeights.GaloisRepresentations.WeightMonodromy.PurePairs
 
-set_option autoImplicit false
 
 noncomputable section
 

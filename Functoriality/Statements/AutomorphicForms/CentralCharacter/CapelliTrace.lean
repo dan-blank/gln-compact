@@ -1,6 +1,5 @@
 import Functoriality.SmallRank.Statements.CuspForms.Defs
 open Polynomial
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicRepComparison.Cen
 section alg

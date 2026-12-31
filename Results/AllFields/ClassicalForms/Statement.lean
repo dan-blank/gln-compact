@@ -2,7 +2,6 @@ import Results.AllFields.RestrictedTensorProducts.Statement
 import Results.Clauses.AutomorphicForms.Eigenforms.ComparisonStatement
 import Results.Clauses.AutomorphicForms.MaassForms.Statement
 
-set_option autoImplicit false
 
 open NumberField IsDedekindDomain Filter Matrix Complex MeasureTheory
 open NumberField.mixedEmbedding (normAtPlace latticeBasis mixedSpaceOfRealSpace)

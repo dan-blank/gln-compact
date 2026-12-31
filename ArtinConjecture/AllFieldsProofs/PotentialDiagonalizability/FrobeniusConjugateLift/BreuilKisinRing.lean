@@ -8,7 +8,6 @@ import Functoriality.SmallRank.PadicHodgeTheory.PeriodRings.AinfCompleteness
 import Functoriality.SmallRank.PadicHodgeTheory.PeriodRings.AinfWithCoefficients
 import Functoriality.SmallRank.PadicHodgeTheory.PotentialDiagonalisability.SpecialFibre
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.FrobeniusConjugateBasisChange
 open PadicHodge

@@ -1,10 +1,8 @@
 import Functoriality.SmallRank.GaloisRepresentations.FontaineMazurGL2.RankOneForms
 import Functoriality.SmallRank.EllipticCurves.TotallyRealModularity.ExactBaseChange
 import Functoriality.SmallRank.GaloisRepresentations.FontaineMazurGL2.InfinitesimalCharacters
-section
 noncomputable section
 namespace TotallyRealModularity.G
 theorem infinitesimalCharWeakBaseChange_of_weakInduction (ai : TotallyRealFunctoriality.WeakInductionRealOrCM) (rr : TotallyRealFunctoriality.ReRes) (it : ArchimedeanWhittakerTheory.WeakTensorInfinitesimalCharacter) : InfinitesimalCharWeakBaseChange := BaseChangeInfinitesimalCharacter.infinitesimalCharWeakBaseChange_aux ai rr it
 end TotallyRealModularity.G
-end
 end

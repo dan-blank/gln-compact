@@ -5,7 +5,6 @@ import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.ClosedSurfa
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.OpenGroupSplitting.Assembly.DeterminantOperator
 
 
-section
 
 namespace AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.W72
 open AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.L0
@@ -19,9 +18,7 @@ theorem kernelClassesInvariant_of_classes_atEveryPrime (hE : MarkedGroupDataExis
 
 end AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.W72
 
-end
 
-section
 
 namespace AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.W72
 open AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.L0
@@ -34,4 +31,3 @@ theorem stepProperties_of_eta_atEveryPrime (hE : MarkedGroupDataExistAtEveryPrim
 
 end AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.W72
 
-end

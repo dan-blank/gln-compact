@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.LFunctions.MeanValues.MeanHolomorphy
 import ForMathlib.Compatibility.MemLp
 import ArtinConjecture.GaloisFields.HarmonicAnalysis.CauchySchwarzBound.TracePowerBound
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open MeasureTheory Complex Filter
 open scoped Classical Topology
 noncomputable section

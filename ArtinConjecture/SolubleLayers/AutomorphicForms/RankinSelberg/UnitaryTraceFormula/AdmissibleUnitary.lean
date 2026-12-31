@@ -2,7 +2,6 @@ import Mathlib
 noncomputable section
 open Filter Topology MeasureTheory Submodule
 open scoped Pointwise
-set_option linter.unusedSectionVars false
 namespace ArtinSoluble.X.A12.DefiniteUnitaryTraceFormula
 variable {G A : Type} [Group G] [AddCommGroup A] [Module ℂ A] (ρ : Representation ℂ G A) (K : Subgroup G)
 

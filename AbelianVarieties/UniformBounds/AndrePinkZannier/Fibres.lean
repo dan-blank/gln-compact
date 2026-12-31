@@ -1,6 +1,5 @@
 import AbelianVarieties.UniformBounds.RelativeStatements
 import ZilberPink.SiegelEffective.UniformBounds.BlockDiagonal
-set_option autoImplicit false
 
 noncomputable section
 namespace AndrePinkZannierTheory.P.LieAlgebraFibres

@@ -5,8 +5,6 @@ import Functoriality.SmallRank.AutomorphicForms.TotallyRealFunctoriality.BaseCha
 import Functoriality.SmallRank.EllipticCurves.HasseWeilCM.ParameterBaseChange
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
-set_option linter.style.haveILetI false
-set_option linter.unusedSectionVars false
 open NumberField
 noncomputable section
 namespace ArtinGaloisProofs.ComponentParameter

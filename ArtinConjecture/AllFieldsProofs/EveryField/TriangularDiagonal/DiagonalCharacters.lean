@@ -4,7 +4,6 @@ import ArtinConjecture.AllFields.Monodromy.LocalFiniteGeneration
 import ArtinConjecture.SolubleLayers.Algebra.IwasawaAlgebra.Main
 import ArtinConjecture.SolubleLayers.Algebra.CompleteLocalRings.Completeness
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.TriangularDiagonalCharacters
 open ArtinSoluble ArtinSoluble.L ArtinAllFields ArtinAllFields.Gal ArtinAllFields.EF.EveryFieldAutomorphy IsLocalRing

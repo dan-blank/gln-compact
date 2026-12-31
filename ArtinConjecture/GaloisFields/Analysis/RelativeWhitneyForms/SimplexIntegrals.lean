@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.Analysis.RelativeWhitneyForms.FormOfCochain
 import ArtinConjecture.GaloisFields.Analysis.WhitneyForms.KernelChainMap
 import ArtinConjecture.GaloisFields.Topology.CapProduct.CycleGeometry
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open NumberField Matrix MeasureTheory Topology
 open scoped Classical ContDiff ComplexOrder
 noncomputable section

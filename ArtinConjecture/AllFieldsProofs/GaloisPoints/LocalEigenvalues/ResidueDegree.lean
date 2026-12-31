@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.GaloisPoints.Representability
 import ArtinConjecture.AllFields.GaloisPoints.GroupIdentities
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 namespace ArtinAllFieldsProofs.YRes1
 open ArtinSoluble ArtinSoluble.CA IsLocalRing ArtinAllFields ArtinAllFields.Gal
 variable {p : ℕ} [Fact p.Prime] {E : ImagQuad p} {F : Fld E} {F' : Fld E}

@@ -9,7 +9,6 @@ section
 open scoped Matrix
 open PadicHodge Matrix
 
-set_option linter.unusedSectionVars false
 
 namespace PhiModuleTheory.Y
 noncomputable section
@@ -155,7 +154,6 @@ end CommonDenominator₂
 end
 end PhiModuleTheory.Y
 end
-section
 
 namespace PhiModuleTheory.Y
 noncomputable section
@@ -188,7 +186,6 @@ theorem deRham_separated (p : ℕ) [Fact p.Prime] : XiDivisibilityByLinearForms 
 
 end
 end PhiModuleTheory.Y
-end
 section
 
 open scoped Matrix

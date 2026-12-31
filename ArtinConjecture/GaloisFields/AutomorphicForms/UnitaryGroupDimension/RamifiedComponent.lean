@@ -1,8 +1,6 @@
 import ArtinConjecture.GaloisFields.AutomorphicForms.UnitaryGroupDimension.ProductFormula
 import ArtinConjecture.GaloisFields.AutomorphicForms.UnitaryGroups.IntegralForms
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option maxHeartbeats 800000
 open scoped Classical Matrix
 open NumberField

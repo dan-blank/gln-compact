@@ -10,7 +10,6 @@ open AbsoluteGrothendieck.ProcyclicUniformWeights (Cyc MaxCyc ConjCyc)
 open AbsoluteGrothendieck.CuspedSurfaceGroupWeights (Cusp)
 variable {p : ℕ} [Fact p.Prime] {Q Q' G G' E : Type} [Group Q] [TopologicalSpace Q] [IsTopologicalGroup Q] [Group Q'] [TopologicalSpace Q'] [IsTopologicalGroup Q']
   [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [Group G'] [TopologicalSpace G'] [IsTopologicalGroup G'] {N : Subgroup Q} {N' : Subgroup Q'}
-set_option linter.unusedSectionVars false
 theorem lp_ind (f : Q →* Q') (h : IsInducing f) (z : Q) : (Cyc z : Set Q) = f ⁻¹' Cyc (f z) := by
   rw [Cyc, Cyc, Subgroup.topologicalClosure_coe, Subgroup.topologicalClosure_coe, h.closure_eq_preimage_closure_image, ← MonoidHom.map_zpowers, Subgroup.coe_map]
 theorem lp_cyc (φ : Q ≃* Q') (c1 : Continuous φ) (c2 : Continuous φ.symm) (z : Q) : (Cyc z).map φ.toMonoidHom = Cyc (φ z) :=

@@ -1,7 +1,6 @@
 import AnabelianGeometry.CoveringTowers.Action.DeckCohomology
 import AnabelianGeometry.CoveringTowers.Action.Inflation
 
-set_option autoImplicit false
 
 noncomputable section
 

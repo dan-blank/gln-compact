@@ -1,7 +1,6 @@
 import Results.AllFields.ClassicalForms.Steps
 import Results.AllFields.ClassicalForms.TopologicalInstances
 
-set_option autoImplicit false
 
 open NumberField MeasureTheory Module
 open NumberField.mixedEmbedding (latticeBasis)

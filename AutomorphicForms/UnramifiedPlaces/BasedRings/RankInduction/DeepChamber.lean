@@ -1,5 +1,4 @@
 import AutomorphicForms.UnramifiedPlaces.BasedRings.Defs
-set_option autoImplicit false
 open Filter
 open scoped Classical
 namespace UnramifiedPlaces.BasedRingRigidity

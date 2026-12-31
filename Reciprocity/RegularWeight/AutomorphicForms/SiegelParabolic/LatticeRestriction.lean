@@ -160,7 +160,6 @@ theorem latRes0 : LatticeRestrictionStatements.LatRes0 := by
 end LatticeRestrictionTrivial
 end Classicality
 end
-section
 
 namespace Classicality
 namespace LatticeRestrictionAssembly
@@ -170,7 +169,6 @@ theorem latRes_of (hD : LatticeRestrictionStatements.RestrictionDevissage) : Lat
     (fun M' hM' => LatticeRestrictionTrivial.latRes0 Γ Λ l k R Λ₀ Λ₁ h y M' hl hk hy ht hL hc hM') b
 end LatticeRestrictionAssembly
 end Classicality
-end
 section
 
 open CategoryTheory groupCohomology
@@ -268,7 +266,6 @@ theorem ladder (X : ShortComplex (Rep k G)) (hX : X.ShortExact)
 end ExactLadder
 end Classicality
 end
-section
 
 namespace Classicality
 namespace NonzeroFixedVector
@@ -297,7 +294,6 @@ theorem fix_ne (l k : ℕ) (hl : l.Prime) {Λ : Type} [CommRing Λ] (hk : (l : �
   · exact ⟨a, ha0, ha⟩
 end NonzeroFixedVector
 end Classicality
-end
 section
 
 open CategoryTheory groupCohomology
@@ -380,13 +376,11 @@ end RestrictionDevissageProof
 theorem latRes_holds : LatticeRestrictionStatements.LatRes := LatticeRestrictionAssembly.latRes_of RestrictionDevissageProof.resDev
 end Classicality
 end
-section
 
 namespace Classicality
 theorem unipotentAwayQuasiIso_holds (hJ : UnipotentQuasiIsoStatements.UnipotentQuasiIsoKilled) : T.UnipotentAwayQuasiIso := UnipotentQuasiIsoAssembly.unipotentAwayQuasiIso_of IntegralDuality.filtrationDevissage_holds KernelOperatorLinearity.linearOverHeckeRing_holds hJ
 end Classicality
 
-end
 section
 
 open ChangeOfWeight CategoryTheory
@@ -394,7 +388,6 @@ open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq siegel)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace FunctionDecompositionStatements
@@ -446,7 +439,6 @@ open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq siegel unitaryProductLevel₂)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace OrbitFunctionStatements
@@ -515,7 +507,6 @@ section
 open CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace OrbitStabilizerRep
@@ -618,7 +609,6 @@ section
 open CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace EvaluationGluing
@@ -721,7 +711,6 @@ end
 section
 
 open CategoryTheory NormFunctor ChangeOfWeight
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace Classicality

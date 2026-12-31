@@ -19,8 +19,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryTraceFormula
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori.IwahoriRelationOfFrobenius
 variable {p : ℕ} [Fact p.Prime] {ι : Ql p ≃+* ℂ} {N : ℕ}
@@ -74,8 +72,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryTraceFormula
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori.IwahoriTowerStepData
 open _root_.Crystallinity _root_.Crystallinity.CrystallineTowerWeights _root_.Crystallinity.ResidualFieldFrobenius
@@ -158,8 +154,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryTraceFormula
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori.IwahoriRelationRankOne
 open EichlerShimuraIwahori.IwahoriRelationOfFrobenius
@@ -215,8 +209,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryTraceFormula
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori.IwahoriTowerDescent
 open _root_.Crystallinity _root_.Crystallinity.CrystallineTowerWeights _root_.Crystallinity.ResidualFieldFrobenius EichlerShimuraIwahori.IwahoriTowerStepData EichlerShimuraIwahori.IwahoriRelationOfFrobenius
@@ -303,8 +295,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryTraceFormula
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori.IwahoriTowerAssembly
 open _root_.Crystallinity _root_.Crystallinity.CrystallineTowerWeights _root_.Crystallinity.ResidualFieldFrobenius EichlerShimuraIwahori.IwahoriTowerStepData EichlerShimuraIwahori.IwahoriTowerDescent
@@ -375,10 +365,8 @@ theorem iwahoriTowerImplication_holds : EichlerShimuraIwahori.IwahoriTowerImplic
 end EichlerShimuraIwahori.IwahoriTowerAssembly
 end
 end
-section
 namespace EichlerShimuraIwahori
 theorem iwS : RefinementsAsMultisets := fun E _ w N ρ α hN g h =>
   ⟨fun _ h' => RefinementMultisetUniqueness.uniq g h h', fun u => RefinementConjugateUnitarity.unit hN g h u⟩
 theorem towi_holds₂ : IwahoriTowerImplication := IwahoriTowerAssembly.iwahoriTowerImplication_holds
 end EichlerShimuraIwahori
-end

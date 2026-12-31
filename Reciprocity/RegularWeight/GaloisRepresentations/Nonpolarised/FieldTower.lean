@@ -138,7 +138,6 @@ end DeRhamReciprocity.N.AuxiliaryFieldsPrimesLabels
 
 end
 end
-section
 
 namespace DeRhamReciprocity.N
 
@@ -149,4 +148,3 @@ theorem frattini_preN_of_avoidFieldKeepsJointImage (hx : FrattiniAvoidFieldKeeps
 
 end DeRhamReciprocity.N
 
-end

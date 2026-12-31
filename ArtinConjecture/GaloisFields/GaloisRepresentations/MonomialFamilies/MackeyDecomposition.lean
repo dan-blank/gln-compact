@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.Statements.LocalConstants.Propositions
 import ArtinConjecture.GaloisFields.GaloisRepresentations.MackeyFormula.Unramified
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 open NumberField IsDedekindDomain
 open scoped Classical
 noncomputable section

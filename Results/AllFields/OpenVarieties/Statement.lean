@@ -2,7 +2,6 @@ import Results.Clauses.EtaleCohomology.Mixed.Defs
 import Results.AllFields.Purity.Statement
 import Results.AllFields.ProperMotives.Statement
 
-set_option autoImplicit false
 
 noncomputable section
 

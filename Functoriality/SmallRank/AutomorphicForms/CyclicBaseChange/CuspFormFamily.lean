@@ -9,8 +9,6 @@ import Functoriality.SmallRank.RealGroups.JacquetIntegrals.HeightIntegrability
 import Functoriality.SmallRank.LFunctions.RankinSelberg.SeparatingWeights
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical Matrix.Norms.Operator ComplexConjugate ENNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.C
 open UnitaryWhittaker UnitaryWhittaker.BlockParameterCone AutomorphicRepresentationsGL RankinSelbergTheory ArchimedeanWhittakerTheory ArchimedeanWhittakerTheory.R ArchimedeanWhittakerTheory.ArchimedeanHeightBounds UnitaryWhittaker.SectionKernelFamily

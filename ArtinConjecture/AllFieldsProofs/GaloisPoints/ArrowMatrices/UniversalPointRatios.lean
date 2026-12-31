@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.GaloisPoints.LargeLevels
 import ArtinConjecture.AllFieldsProofs.GaloisPoints.ArrowMatrices.MatrixModel
 
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 

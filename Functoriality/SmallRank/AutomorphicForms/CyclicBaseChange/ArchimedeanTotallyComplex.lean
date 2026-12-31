@@ -2,7 +2,6 @@ import Functoriality.SmallRank.AutomorphicForms.CyclicBaseChange.CentralCharacte
 import Functoriality.SmallRank.AutomorphicForms.BaseChangeGL1.NormLift
 open NumberField Filter Complex
 open scoped Classical Topology
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace UnitaryConverseTheorem.SolubleBaseChangeInduction.ComplexPlaceBaseChange

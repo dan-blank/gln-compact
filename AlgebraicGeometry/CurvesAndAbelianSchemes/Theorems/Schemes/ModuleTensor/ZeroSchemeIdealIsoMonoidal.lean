@@ -1,8 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.SectionZeroSchemeBasic
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_zeroSchemeIdeal_comp_le_monoidalV2
 
-set_option autoImplicit false
 
 universe u
 
@@ -35,10 +33,8 @@ theorem solution
   exact Scheme.Modules.zeroSchemeIdeal_le fun U => (ZSCompSol.coeffIdeal_comp_le s f U.1).trans (hJ U)
 end S_AlgebraicGeometry_Scheme_Modules_zeroSchemeIdeal_comp_le_monoidalV2
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 
@@ -48,14 +44,12 @@ theorem AlgebraicGeometry.Scheme.Modules.zeroSchemeIdeal_comp_le_monoidalV2
     {X : Scheme.{u}} {M M' : X.Modules} (s : 𝟙_ X.Modules ⟶ M) (f : M ⟶ M') :
     Scheme.Modules.zeroSchemeIdeal (s ≫ f) ≤ Scheme.Modules.zeroSchemeIdeal s := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_Scheme_Modules_zeroSchemeIdeal_comp_le_monoidalV2.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_zeroSchemeIdeal_comp_eq_of_isIso_monoidalV2
 
 namespace AlgebraicGeometry p2m_export "AlgebraicGeometry" "Scheme Scheme.Modules Scheme.Modules.zeroSchemeIdeal Scheme.Modules.zeroSchemeIdeal_comp_le_monoidalV2" namespace Scheme p2m_export "AlgebraicGeometry.Scheme" "Modules" namespace Modules end Modules end Scheme end AlgebraicGeometry
 p2m_open_scoped "AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.Scheme.Modules" in
 alias AlgebraicGeometry.Scheme.Modules.zeroSchemeIdeal_comp_le := AlgebraicGeometry.Scheme.Modules.zeroSchemeIdeal_comp_le_monoidalV2
 
-set_option autoImplicit false
 
 universe u
 
@@ -69,10 +63,8 @@ theorem solution
   rwa [Category.assoc, IsIso.hom_inv_id, Category.comp_id] at h
 end S_AlgebraicGeometry_Scheme_Modules_zeroSchemeIdeal_comp_eq_of_isIso_monoidalV2
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

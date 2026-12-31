@@ -6,9 +6,7 @@ import Mathlib.Algebra.BigOperators.Pi
 import Mathlib.RingTheory.Ideal.Maps
 import Mathlib.Algebra.Algebra.Operations
 import Mathlib.Algebra.BigOperators.Fin
-section
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality
 namespace CentralFiniteIndex
@@ -125,8 +123,6 @@ end mk
 end CentralFiniteIndex
 end IntegralDuality
 end
-end
-section
 
 namespace IntegralDuality
 namespace IdealPowerAnnihilation
@@ -156,4 +152,3 @@ theorem map_pow_kill {R S M : Type*} [CommRing R] [CommRing S] [AddCommGroup M] 
 
 end IdealPowerAnnihilation
 end IntegralDuality
-end

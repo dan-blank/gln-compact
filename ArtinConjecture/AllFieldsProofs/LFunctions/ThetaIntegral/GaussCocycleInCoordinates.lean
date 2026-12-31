@@ -3,7 +3,6 @@ import ArtinConjecture.AllFieldsProofs.LFunctions.ThetaIntegral.GaussPushforward
 import ArtinConjecture.AllFieldsProofs.LFunctions.ThetaIntegral.GaussReindexing
 import ArtinConjecture.AllFieldsProofs.LFunctions.ThetaIntegral.GaussPermutationSign
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open Matrix NumberField
 open ArtinSoluble.X.Katz

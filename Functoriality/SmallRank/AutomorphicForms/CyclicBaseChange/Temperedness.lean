@@ -4,7 +4,6 @@ import Functoriality.SmallRank.LFunctions.RankinSelbergData.NonvanishingRightOfH
 import Functoriality.SmallRank.LFunctions.RankinSelberg.SeparatingWeights
 open NumberField Filter Complex
 open scoped Classical
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace UnitaryConverseTheorem.SolubleBaseChangeInduction

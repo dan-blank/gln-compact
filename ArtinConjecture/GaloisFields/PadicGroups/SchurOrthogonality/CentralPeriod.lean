@@ -5,7 +5,6 @@ open NumberField IsDedekindDomain Matrix Filter MeasureTheory
 noncomputable section
 namespace ArtinGaloisProofs.SplitSchurOrthogonality
 open LocalCorrespondence LocalCorrespondence.LF ArtinGaloisProofs.a5y_x3cont2
-set_option linter.unusedSectionVars false
 variable {x : LocalCorrespondence.LF} {n : ℕ}
 
 theorem prod_zpow_eq_zpow_sum {ι : Type} {q : ℂ} (hq : q ≠ 0) (s : Finset ι) (f : ι → ℤ) :

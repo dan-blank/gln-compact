@@ -8,7 +8,6 @@ import ZilberPink.Siegel.HeightBound.Endomorphisms.TensorTrace
 import ZilberPink.Siegel.HeightBound.Endomorphisms.Conjugation
 import ZilberPink.Siegel.HeightBound.Endomorphisms.Orbits
 import ZilberPink.Siegel.HeightBound.Endomorphisms.EndomorphismAlgebra
-set_option autoImplicit false
 noncomputable section
 section
 open Matrix
@@ -91,7 +90,6 @@ theorem gram_n : EffectiveGramBound := by
 end SiegelZilberPink.SiegelHeightBound
 end
 
-section
 namespace SiegelZilberPink.SiegelHeightBound
 open Matrix Complex Filter Topology Metric
 open SiegelZilberPink.AxSchanuelOnArc (NN SymmetricCoordinateSpace sym upperTriangleCoords HS actV SiegelComplexStructureOfCoords spR AdR Fib Tot actF IsCov UpperHalfPlaneSet₃ kap Normal)
@@ -181,10 +179,7 @@ theorem gp_n : OrbitGeneralPosition → EffectiveGramBound → GPn := by
   exact (Int.natCast_dvd_natCast.1 h).trans
     (Finset.dvd_prod_of_mem _ (Finset.mem_powersetCard.2 ⟨Finset.subset_univ _, hcard⟩))
 end SiegelZilberPink.SiegelHeightBound
-end
 
-section
-set_option linter.deprecated false
 namespace SiegelZilberPink.SiegelHeightBound
 open Matrix Complex Filter Topology Metric
 open SiegelZilberPink.AxSchanuelOnArc (NN SymmetricCoordinateSpace sym upperTriangleCoords HS actV SiegelComplexStructureOfCoords spR AdR Fib Tot actF IsCov UpperHalfPlaneSet₃ kap Normal)
@@ -282,9 +277,7 @@ theorem effectiveSpanBound_of : AdjointTensorIdentities → EffectiveSpanBound :
   obtain ⟨i, rfl⟩ := e.surjective i
   exact ⟨_, ⟨i, rfl⟩, rfl⟩
 end SiegelZilberPink.SiegelHeightBound
-end
 
-section
 namespace SiegelZilberPink.SiegelHeightBound.G
 open Matrix Complex Filter Topology Metric
 open SiegelZilberPink.AxSchanuelOnArc (NN SymmetricCoordinateSpace sym upperTriangleCoords HS actV SiegelComplexStructureOfCoords spR AdR Fib Tot actF IsCov UpperHalfPlaneSet₃ kap Normal)
@@ -372,9 +365,7 @@ theorem effectiveTensorProjectorBound_of : L1 → L3 → L4 → L5 → AdjointTe
     conv_lhs => rw [← adjointAction_adjointAction_inv α (toQ A)]
     simp only [AdR, mul_smul_comm, smul_mul_assoc]
 end SiegelZilberPink.SiegelHeightBound.G
-end
 
-section
 namespace SiegelZilberPink.SiegelHeightBound.G
 open Matrix Complex Filter Topology Metric
 open SiegelZilberPink.AxSchanuelOnArc (NN SymmetricCoordinateSpace sym upperTriangleCoords HS actV SiegelComplexStructureOfCoords spR AdR Fib Tot actF IsCov UpperHalfPlaneSet₃ kap Normal)
@@ -464,9 +455,7 @@ theorem effectiveTensorCongruenceBound_of : CongruentFormsTraceBound → TensorP
   · refine Int.natCast_dvd.1 (Finset.dvd_sum fun i _ => dvdEntries_mul_left _ (fun i j => ?_) i i)
     exact Finset.dvd_sum fun p _ => dvdEntries_mul_right (dvdEntries_mul_right (dvdEntries_mul_right (hl i) _) _) _ p p
 end SiegelZilberPink.SiegelHeightBound.G
-end
 
-section
 namespace SiegelZilberPink.SiegelHeightBound.G
 open Matrix Complex Filter Topology Metric
 open SiegelZilberPink.AxSchanuelOnArc (NN SymmetricCoordinateSpace sym upperTriangleCoords HS actV SiegelComplexStructureOfCoords spR AdR Fib Tot actF IsCov UpperHalfPlaneSet₃ kap Normal)
@@ -589,9 +578,7 @@ theorem r1_n : L1 → AdjointTensorIdentities → EffectiveSpanBound → TensorP
     rwa [tR_one, adTensorDifference_apply, mul_one, one_mul, ← adTensor_sub, sub_sub_sub_cancel_right] at this
   · linear_combination (norm := noncomm_ring) e
 end SiegelZilberPink.SiegelHeightBound.G
-end
 
-section
 namespace SiegelZilberPink.SiegelHeightBound.G
 open Matrix Complex Filter Topology Metric
 open SiegelZilberPink.AxSchanuelOnArc (NN SymmetricCoordinateSpace sym upperTriangleCoords HS actV SiegelComplexStructureOfCoords spR AdR Fib Tot actF IsCov UpperHalfPlaneSet₃ kap Normal)
@@ -635,4 +622,3 @@ theorem end_n (l1 : L1) (l2 : L2) (l3 : L3) (l4 : L4) (l9 : L9) (l10 : TightHull
     rw [hA, Submodule.mem_bot]; ext; simp [toR]) _ this
   exact (sub_eq_zero.1 z).symm
 end SiegelZilberPink.SiegelHeightBound.G
-end

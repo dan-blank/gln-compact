@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.BaseChange.Units.LocalReciprocity
 import ArtinConjecture.AllFields.BaseChange.Main.Defs
 import ArtinConjecture.AllFields.Selmer.AuxiliaryPrime
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.BaseChange₃.UnitsAndCharacters
 open ArtinSoluble Function DiscreteCohomology Dual
 variable {p : ℕ} [hp : Fact p.Prime] {E : ImagQuad p} {F : Fld E} {N M : ℕ} [hN : PP p N] [PP p M] {S T : F.Lev}

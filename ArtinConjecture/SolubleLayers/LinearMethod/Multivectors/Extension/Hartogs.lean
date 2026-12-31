@@ -14,7 +14,6 @@ variable {p : ℕ} [Fact p.Prime] {N : ℕ} {C A G : Type} [CommGroup G] [Topolo
 set_option maxHeartbeats 600000
 namespace HartogsExtension₂
 open Function
-set_option linter.unusedSectionVars false
 
 section
 variable {X : Type} {F : PField p} [FiniteDimensional ℚ_[p] F] [HasQuad F] (M : Submonoid (X → C)) (U : Set X) {δ : X → Fˣ →ₜ* Aˣ} (S : Set (∀ x, H (δ x)))

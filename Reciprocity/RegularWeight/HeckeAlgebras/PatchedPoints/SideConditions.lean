@@ -16,7 +16,6 @@ open PolarisedDeformation (PS)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace WeylGroupOrderLemmas
@@ -65,7 +64,6 @@ open PolarisedDeformation (PS)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace CuspidalLimitEstimate
@@ -182,7 +180,6 @@ open PolarisedDeformation (PS)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace CuspidalLimitFromSatake
@@ -208,7 +205,6 @@ end CuspidalLimitFromSatake
 end Classicality
 end
 end
-section
 
 namespace Classicality
 namespace SatakeCuspidalLimit
@@ -219,7 +215,6 @@ theorem cuspLimitOfLevelBound_holds : CuspLimitOfLevelBound := CuspidalLimitFrom
 end CuspidalLimitParts
 end Classicality
 
-end
 section
 
 open ChangeOfWeight Filter NumberField IsLocalRing CategoryTheory
@@ -231,7 +226,6 @@ open PolarisedDeformation (PS)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace VanishingElementValue
@@ -298,7 +292,6 @@ open IwahoriModel (Rank)
 open scoped Classical
 open IwahoriModel.VH (UUq)
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace TensorNilpotenceKilling
@@ -346,7 +339,6 @@ open PolarisedDeformation (PS)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace TowerKillingConditions
@@ -393,7 +385,6 @@ open PolarisedDeformation (PS)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace NilpotentSideConditions

@@ -2,8 +2,6 @@ import ArtinConjecture.AllFieldsProofs.AdelicLevels.ResidualEigenform.IntegralGr
 import ArtinConjecture.AllFieldsProofs.AdelicLevels.ResidualEigenform.TriangularCosets
 import ArtinConjecture.AllFieldsProofs.AdelicLevels.ResidualEigenform.Reduction
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinAllFieldsProofs.ResidualEigenfunction
 open NumberField

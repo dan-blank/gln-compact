@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Theta.Nilsequences.Kernels
 import AnabelianGeometry.TeichmullerForms.Theta.Nilsequences.Splitting
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Theta.Nil

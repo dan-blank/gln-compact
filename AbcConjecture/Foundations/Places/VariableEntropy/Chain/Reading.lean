@@ -8,7 +8,6 @@ public import AbcConjecture.Foundations.Preliminaries.ProbabilityLemmas.Support
 noncomputable section
 namespace AbcFoundations.LeveledPartitionPartyLevels
 open Supp LeveledPartitionParty
-set_option linter.unusedSectionVars false
 variable {N : Type} [Alphabet N] [DecidableEq N] {I I' D : Finset N} {x x' : LeveledPartitionParty N} {Y Y' Z : Var N}
 
 private def mix (I : Finset N) (a b : Omega N) : Omega N := fun n => if n ∈ I then b n else a n

@@ -3,7 +3,6 @@ import ArtinConjecture.AllFieldsProofs.AdelicLevels.UnitaryWeakApproximation.Nei
 import ArtinConjecture.AllFieldsProofs.AdelicLevels.UnitaryWeakApproximation.SplitPlaces
 import ArtinConjecture.AllFieldsProofs.AdelicLevels.UnitaryWeakApproximation.Density
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 namespace ThetaMeasures.UnitaryWeakApproximationAtP
 theorem unitary_weakApproximation : WaP := weakApproximation_of_nbhd_splitting_dense nbhdContainsPadicBall_holds adelicSplittingAtP_holds rationalPointsDenseAtP_holds
 end ThetaMeasures.UnitaryWeakApproximationAtP

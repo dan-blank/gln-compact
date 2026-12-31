@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.LocalAtP.AnticyclotomicBase.InitialPoints
 import ArtinConjecture.AllFieldsProofs.EveryField.GrowthAtP.ClassesHomomorphism
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.GrowthAtP.ClsAnti
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.LocalAtP ArtinSoluble ArtinAllFieldsProofs.GrowthAtP.ClsHom

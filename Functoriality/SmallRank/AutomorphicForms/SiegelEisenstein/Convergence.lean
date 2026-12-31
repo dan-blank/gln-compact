@@ -5,8 +5,6 @@ import Functoriality.SmallRank.Adeles.UnitaryGroups.Basic
 import Functoriality.SmallRank.Adeles.AdelicGroups.LocalField
 section
 open NumberField Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.UnitaryUnfolding
 open SymplecticTransfer UnitaryLift
@@ -60,8 +58,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.UnitaryUnfolding
 open SymplecticTransfer UnitaryLift
@@ -166,8 +162,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.UnitaryUnfolding
 open SymplecticTransfer UnitaryLift

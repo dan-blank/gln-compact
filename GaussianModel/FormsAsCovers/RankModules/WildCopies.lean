@@ -16,7 +16,6 @@ structure Copies (S : Set Site) (P : Laurent.Sym → V.Sub Unit) : Prop where
     ∃ θ : (Op k)ˣ, Lies Rᶜ θ.1 ∧ ∀ p ∈ t, θ * p.1 = g • p.1 * θ ∧ img (θ.1.map j.toHom) (P p.2) = P (g * p.2)
 
 namespace Copies
-set_option linter.unusedSectionVars false
 
 def late (P : Laurent.Sym → V.Sub Unit) (g : Laurent.Sym) : Filter (Op k)ˣ :=
   ⨅ p : Op k × Laurent.Sym, 𝓟 {θ | θ * p.1 = g • p.1 * θ ∧ img (θ.1.map j.toHom) (P p.2) = P (g * p.2)}

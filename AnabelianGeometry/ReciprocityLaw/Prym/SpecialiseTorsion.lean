@@ -7,7 +7,6 @@ import AnabelianGeometry.Foundations.OrdinaryCovers.KummerCover.RootsAndDivisors
 import AnabelianGeometry.Foundations.OrdinaryCovers.LiftingForms.ReductionOfPlacesSurjective
 import AnabelianGeometry.Foundations.OrdinaryCovers.TorsionReduction.LoweringAtManyPlaces
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Prym.Specialise.Torsion

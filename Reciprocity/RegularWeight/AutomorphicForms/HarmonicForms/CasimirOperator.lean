@@ -9,8 +9,6 @@ import Functoriality.SmallRank.RealGroups.LocallySymmetricDeRham.Defs
 section
 open Matrix Complex Module
 open scoped ComplexConjugate InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.CasimirEigenKFinite
 open UnitaryBaseChange UnitaryBaseChange.Wt UnitaryBaseChange.Sy
@@ -85,8 +83,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.PermutedWeightBasis
 open UnitaryBaseChange.ExteriorWeightCohomology UnitaryTraceFormula.WeylCharacterFormula₂
@@ -231,8 +227,6 @@ end
 section
 open Matrix Complex Module
 open scoped ComplexConjugate InnerProductSpace Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.CasimirScalarDensity
 open UnitaryBaseChange UnitaryBaseChange.Wt UnitaryBaseChange.Sy UnitaryBaseChange.SmoothVectorEstimates AutomorphicCohomology.CasimirEigenKFinite
@@ -268,8 +262,6 @@ end
 section
 open Matrix Complex Module
 open scoped ComplexConjugate InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.GelfandTranspose
 open UnitaryBaseChange UnitaryBaseChange.Wt
@@ -375,9 +367,6 @@ theorem trace_et_pow_apply (m) (v : PP k u) : (Et k u ^ m).trace v = UnitaryWhit
 end AutomorphicCohomology.GelfandTranspose
 end
 end
-section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace LatticeHeightWordBound
@@ -419,5 +408,4 @@ theorem word {H : Type} [Group H] {h : H → ℝ} {Q : Set H} {c : ℝ} (hc : �
     linarith [this.2]
 end LatticeHeightWordBound
 end AutomorphicCohomology
-end
 end

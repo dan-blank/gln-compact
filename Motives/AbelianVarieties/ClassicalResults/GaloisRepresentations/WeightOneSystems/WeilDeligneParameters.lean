@@ -2,7 +2,6 @@ import Motives.AbelianVarieties.ClassicalResults.GaloisRepresentations.WeightOne
 import Reciprocity.AllWeights.GaloisRepresentations.FrobeniusSemisimplicity.SemisimpleMatrices
 import Functoriality.SmallRank.PadicGroups.LocalLanglands.MainTheorems
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 namespace AbelianMotives.ClassicalResults₂.WeightOneSystems

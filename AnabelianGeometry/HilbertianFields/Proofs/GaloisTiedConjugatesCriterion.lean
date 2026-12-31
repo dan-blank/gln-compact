@@ -1,6 +1,5 @@
 import AnabelianGeometry.HilbertianFields.SpecializationStatements
 import AnabelianGeometry.HilbertianFields.Proofs.SimpleRootsAndDegrees
-set_option autoImplicit false
 namespace HilbertianFields.HilbertianProofs
 open Polynomial IntermediateField SimpleRoots₂
 

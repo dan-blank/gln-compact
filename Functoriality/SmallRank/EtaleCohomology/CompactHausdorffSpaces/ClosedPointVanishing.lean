@@ -322,7 +322,6 @@ noncomputable section
 namespace UniformisedCohomology
 namespace CoboundaryClassVanishing
 open PullbackLongExactSequence CocycleLiftOnBasicOpens ConstantClassLocalData CocycleOfClass CoverFunctionFamily
-set_option linter.unusedSectionVars false
 variable {Λ : Type} [CommRing Λ] {T T' : Type} [TopologicalSpace T] [CHaus T] [TopologicalSpace T'] [CHaus T']
   {M : ModuleCat.{0} Λ} {I Q : Sh Λ (SpecContinuousFunctions T)}
   {R : Tri (ConstantSheafComplex₂ M (SpecContinuousFunctions T)) ((singleTerm₂ Λ _).obj I) ((singleTerm₂ Λ _).obj Q)} {q : HypercohomologySynonym ((singleTerm₂ Λ _).obj Q) 0} (d : Dat R q) (φ : C(T', T))

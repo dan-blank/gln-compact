@@ -4,7 +4,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.TestFunctionals.Amb
 import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.TestFunctionals.AlmostRegularSubquotient
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 

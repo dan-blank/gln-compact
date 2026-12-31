@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.EveryField.Automorphy.Devissage.Statement
 import ArtinConjecture.AllFieldsProofs.EveryField.Automorphy.Assembly.Statements
 import ArtinConjecture.AllFields.Chains.BarComparison
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 namespace ArtinAllFieldsProofs.EfAuto.CohomologyComparison

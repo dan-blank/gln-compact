@@ -7,7 +7,6 @@ import Functoriality.SmallRank.TraceFormula.OrdinaryFixedPoints.ParabolicSubgrou
 import Functoriality.SmallRank.Statements.UnitaryShimuraVariety.ShimuraDatum
 import Reciprocity.RegularWeight.ModuliSpaces.IwahoriModel.Main
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open scoped NumberField TensorProduct Matrix Classical
@@ -113,7 +112,6 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open scoped NumberField TensorProduct Matrix Classical
@@ -180,7 +178,6 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 noncomputable section

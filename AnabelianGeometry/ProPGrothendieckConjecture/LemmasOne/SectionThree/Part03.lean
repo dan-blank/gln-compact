@@ -133,7 +133,6 @@ theorem exists_lt_norm_levelParameter_of_ne_zero {x : E.toSv.Z} (hx : x ≠ 0) :
 variable {B : Type} [NormedField B] [Algebra κ B] (Y : TiltedEllipticCover E B)
 include Y
 
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in
@@ -150,7 +149,6 @@ theorem norm_levelParameter_le_iff_succ_pow_le (x : E.toSv.Z) (n : ℕ) {δ : �
     exact map_zsmul (levelAddHom E (n + 1)) _ x
   rw [← at_mem_iff_norm_levelParameter_le E x n h0, ← intUnit_smul_mem_iff _ ε, ← h2, at_mem_iff_norm_levelParameter_le E _ _ h0, ultrametric_norm_le_iff_of_norm_sub_le (h1.trans hδ), norm_pow]
 
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 theorem norm_levelParameter_succ_pow (x : E.toSv.Z) (n : ℕ) (h : ρ < ‖levelParameter E x n‖) : ‖levelParameter E x (n + 1)‖ ^ l ^ 2 = ‖levelParameter E x n‖ := by
   refine le_antisymm ((norm_levelParameter_le_iff_succ_pow_le E Y x n h.le).1 le_rfl) ?_

@@ -5,7 +5,6 @@ import AnabelianGeometry.ReciprocityLaw.Prym.SpecialiseTrivial
 import AnabelianGeometry.ReciprocityLaw.GaloisRepresentations.InductionPlaces
 import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Part26.Part05.Lemmas.Part02
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Prym.Specialise
 open Filter Topology IntermediateField

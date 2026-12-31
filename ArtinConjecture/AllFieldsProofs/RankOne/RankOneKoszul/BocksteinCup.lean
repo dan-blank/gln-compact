@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.Complexes.ZetaOperator.FrameConstruction.CapCommutation
 import ArtinConjecture.AllFieldsProofs.RankOne.RankOneKoszul.TwistedKoszulCochains
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 open scoped Classical

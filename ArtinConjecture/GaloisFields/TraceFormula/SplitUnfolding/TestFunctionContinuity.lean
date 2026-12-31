@@ -9,7 +9,6 @@ namespace ArtinGaloisProofs.SplitUnfoldingIwasawa
 open LocalCorrespondence LocalCorrespondence.LF ArtinGalois.EllipticWhittakerLocal ArtinGalois.EllipticWhittakerLocal.QS
 attribute [local instance 2000] LocalCorrespondence.LF.instMeasurableSpaceSubtypeGeneralLinearGroupFinAdicCompletionRingOfIntegersFVMemSubgroupKO
 
-set_option linter.unusedSectionVars false
 variable {F k : Type} [Field F] [NumberField F] [Field k] [NumberField k] [Algebra F k] {G : Glob F k}
 
 theorem continuous_test_inv_mul_mul {x : LocalCorrespondence.LF} {n : ℕ} (Φ : Matrix (Fin n) (Fin n) x.K → ℂ)

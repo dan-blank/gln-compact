@@ -4,7 +4,6 @@ import Mathlib.NumberTheory.Divisors
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 namespace FermatProofs.S_TateCurve_tsum_succ_prod_eq_tsum_divisors
 
-set_option autoImplicit false
 
 namespace TateCurve
 

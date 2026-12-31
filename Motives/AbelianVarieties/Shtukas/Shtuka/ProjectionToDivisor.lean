@@ -4,7 +4,6 @@ import Motives.AbelianVarieties.Shtukas.Chart.BetaFlags
 import Motives.AbelianVarieties.Shtukas.Chart.Entropy
 open scoped FiniteCoverTheory.Flags
 
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace ShtukaTheory.Shtuka

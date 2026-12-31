@@ -24,8 +24,6 @@ section
 
 open MonoidAlgebra
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace NonPolarizableAndCovers.X
@@ -113,8 +111,6 @@ open MonoidAlgebra
 open AdelicSymplecticBasics (Pl Fv)
 open ArithmeticGroupCohomology (Level GLa localToAdelicGL localComponentGL prodGL dbl)
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace NonPolarizableAndCovers.X
@@ -257,8 +253,6 @@ open IwahoriModel (Rank)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel)
 open scoped Classical
 
-set_option linter.style.haveILetI false
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers
 namespace ResidueCharacteristicUnits
@@ -362,7 +356,6 @@ open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localCompone
 open IwahoriModel (Rank)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel IxS sphericalHeckeMultiset IsSys)
 open scoped Classical Matrix
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.X
 structure UltrafilterLevelFrame [Rank] (l : ℕ) [Fact l.Prime] (E : Cf l) [IsDiscreteValuationRing (OE E)] [IsLocalRing (PS E 0)] (L : Fld) [NumberField L] [IsCMField L] (J : LvJ L Rank.r)
@@ -489,7 +482,6 @@ open ChangeOfWeight Filter NumberField IsLocalRing CharactersWithLocalConditions
 open UnitaryLift (cP)
 open AutomorphicRepresentationsGL (Cusp)
 open scoped Classical Matrix Pointwise
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.X
 def IdS (p : ℕ) [Fact p.Prime] : Prop := ∀ (m : ℕ) (H : Subgroup (PadicHodge.Γ p)) (f : ℕ) (T : Finset (PadicHodge.Γ p))
@@ -532,8 +524,6 @@ open NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open ArithmeticGroupCohomology (GLa localToAdelicGL localComponentGL prodGL)
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace NonPolarizableAndCovers.X
@@ -698,8 +688,6 @@ open MonoidAlgebra NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open ArithmeticGroupCohomology (Level GLa localToAdelicGL localComponentGL prodGL dbl)
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace NonPolarizableAndCovers.X
@@ -885,8 +873,6 @@ open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localCompone
 open IwahoriModel (Rank)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel IxS sphericalHeckeMultiset IsSys)
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace NonPolarizableAndCovers.X
@@ -1006,8 +992,6 @@ open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localCompone
 open IwahoriModel (Rank)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel IxS sphericalHeckeMultiset IsSys)
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace NonPolarizableAndCovers.X
@@ -1101,8 +1085,6 @@ open AdelicSymplecticBasics (Fv)
 open IwahoriModel (Rank)
 open NormFunctor (LvJ)
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace NonPolarizableAndCovers.X

@@ -5,7 +5,6 @@ import Results.Clauses.PadicHodgeTheory.PeriodRingComparison.Main
 import Results.Clauses.PadicHodgeTheory.PeriodRingComparison.WeightMonodromy
 import Functoriality.Statements.ArchimedeanWeilGroups.Structure
 
-set_option autoImplicit false
 
 open NumberField IsDedekindDomain ComplexEmbedding
 

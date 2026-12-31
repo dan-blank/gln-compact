@@ -14,8 +14,6 @@ open scoped Matrix Topology Classical ComplexConjugate ContDiff Matrix.Norms.Ope
 open MeasureTheory Filter Set
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open LocallySymmetricDeRham (complexify₂ latticeImage OpenLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace SmoothingOperatorProof
@@ -57,15 +55,10 @@ theorem smoothingProperties_holds : SmoothingProperties := SmoothingOperatorProo
 end AutomorphicCohomology
 end
 end
-section
 namespace AutomorphicCohomology
 theorem deRhamInputs_holds : DeRhamInputs := ⟨LocallySymmetricDeRham.eulerPoincareProperties_holds, flat_holds, calc_holds, flowC_holds, smoothingProperties_holds, cut_holds, decayingFormReduction_holds, dual_holds,
   harmonicCochainsSmoothDecaying_holds, hodge_holds⟩
 end AutomorphicCohomology
-end
-section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace DegreePartKroneckerTwist
@@ -183,11 +176,8 @@ theorem ext_tw (L : Matrix (Finset κ) (Finset κ) ℂ) (hL : ∀ P Q, P.card �
 end DegreePartKroneckerTwist
 end AutomorphicCohomology
 end
-end
 section
 open ArithmeticGroupCohomology (Level)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace TwistedActionValues
@@ -303,8 +293,6 @@ section
 open CategoryTheory
 open ArithmeticGroupCohomology (Level)
 open ArithmeticGroupCohomology.HochschildSerrePairMaps
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AutomorphicCohomology
@@ -488,8 +476,6 @@ section
 open CategoryTheory
 open ArithmeticGroupCohomology (Level)
 open ArithmeticGroupCohomology.HochschildSerrePairMaps
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AutomorphicCohomology
@@ -516,8 +502,6 @@ end InvariantsProof
 end AutomorphicCohomology
 end
 end
-section
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace PolynomialResolution
@@ -531,15 +515,12 @@ theorem polRes_holds : PolRes :=
     PolynomialTranslationRep.latticeVariableRenaming_holds LatticeIsomorphism.latIso_holds InvariantsProof.invK_holds
 end AutomorphicCohomology
 end
-end
 section
 open scoped Matrix Topology Classical ComplexConjugate Kronecker
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open LocallySymmetricDeRham (complexify₂ contr ParabolicData Cusps latticeImage Repr OpenLev IsIsotypicVector CuspLev)
 open LocallySymmetricDeRham.ConjugateHodgeStar (StD dl dualLevel_dualLevel openLev_dl)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace ConjugateStarHarmonic
@@ -654,8 +635,6 @@ open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open LocallySymmetricDeRham (complexify₂ contr ParabolicData Cusps latticeImage Repr OpenLev IsIsotypicVector CuspLev IsStarShapedChart)
 open LocallySymmetricDeRham.ConjugateHodgeStar (StD dl dualLevel_dualLevel openLev_dl)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace HarmonicSurjectivity

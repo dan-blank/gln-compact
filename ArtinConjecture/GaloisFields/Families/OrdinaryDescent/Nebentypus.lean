@@ -2,8 +2,6 @@ import ArtinConjecture.GaloisFields.Families.OrdinaryDescent.PlacesOverP
 import ArtinConjecture.GaloisFields.Families.BlockPolynomials.DegreeOnePlaces
 import ArtinConjecture.GaloisFields.LFunctions.FlickerIntegrals.WhittakerTransport
 set_option autoImplicit false
-set_option linter.style.haveILetI false
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 800000
 open NumberField IsDedekindDomain
 open scoped Classical Pointwise

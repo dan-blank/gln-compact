@@ -2,10 +2,8 @@ import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.OrderedAffineCover
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import Mathlib.RingTheory.Finiteness.Basic
-section
 namespace FermatProofs.S_AlgebraicGeometry_OModulePresheaf_cechFinite_toOrderedAffineCover_iff
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -437,7 +435,6 @@ theorem solution {R : Type u} [CommRing R] {X : Scheme.{u}} {c : X ⟶ Spec (.of
   AlgebraicGeometry.OModulePresheaf.cechFinite_toOrderedAffineCover_iff' 𝒱 F
 end S_AlgebraicGeometry_OModulePresheaf_cechFinite_toOrderedAffineCover_iff
 end FermatProofs
-end
 section
 
 universe u

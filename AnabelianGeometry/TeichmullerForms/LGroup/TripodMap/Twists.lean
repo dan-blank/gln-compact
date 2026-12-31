@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.LGroup.Heisenberg
 import AnabelianGeometry.TeichmullerForms.LGroup.CuspLifting
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.HyperbolicCurveLGroup.TripodMap

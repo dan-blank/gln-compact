@@ -3,7 +3,6 @@ import Results.Clauses.GaloisRepresentations.SatoTateLaw.UnitaryPart
 import Results.Clauses.LieTheory.MaximalCompactSubgroups.JordanDecomposition
 import Results.Clauses.GaloisRepresentations.SatoTateLaw.BlockMatrixClosure
 
-set_option autoImplicit false
 
 noncomputable section
 

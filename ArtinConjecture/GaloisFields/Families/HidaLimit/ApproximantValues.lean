@@ -5,7 +5,6 @@ import ArtinConjecture.GaloisFields.Families.Bases.WeightGroup
 import ArtinConjecture.GaloisFields.Families.FamilyBaseChange.LevelIndependence
 import ArtinConjecture.SolubleLayers.Algebra.IwasawaAlgebra.Main
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 open Filter Topology Polynomial
 open scoped Classical
 noncomputable section

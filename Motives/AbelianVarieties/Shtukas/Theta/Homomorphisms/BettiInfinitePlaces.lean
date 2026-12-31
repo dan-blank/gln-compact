@@ -3,7 +3,6 @@ import Motives.AbelianVarieties.Shtukas.Chart.BetaFlags
 import Motives.AbelianVarieties.Shtukas.Theta.Homomorphisms.VirtualLatticeIntegralMaps
 
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ShtukaTheory.Theta
 open Filter Topology MeasureTheory Fibre TensorProduct
 

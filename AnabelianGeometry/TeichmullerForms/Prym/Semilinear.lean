@@ -1,6 +1,5 @@
 import AnabelianGeometry.TeichmullerForms.Rigidity.Expansions
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Prym

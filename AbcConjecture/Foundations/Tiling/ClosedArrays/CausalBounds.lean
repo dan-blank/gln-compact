@@ -24,7 +24,6 @@ def orientedPower₂ (n : ℕ) (T : (∀ v, Zi v × Wo v) → ℚ) (x : ∀ v, (
   ∏ i, T fun v => ((x v).1 i, (x v).2 i)
 
 namespace ClosedArrays
-set_option linter.unusedSectionVars false
 
 private theorem map_update {X Y : V → Type} (g : ∀ v, X v → Y v) (x : ∀ v, X v) (v : V) (a : X v) :
     (fun w => g w (Function.update x v a w)) = Function.update (fun w => g w (x w)) v (g v a) :=

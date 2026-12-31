@@ -5,7 +5,6 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.ProfiniteSurfaceGroup.Co
 namespace AbsoluteGrothendieck.ProfiniteSurfaceGroupLocal.CompactGroupGalois
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.ProfiniteSurfaceGroupLocal AbsoluteGrothendieck.ClassGroupPTorsion AbsoluteGrothendieck.ProcyclicUniformWeights
 noncomputable section
-set_option linter.style.haveILetI false
 
 theorem valuationSubring_mem_iff_conj_action_mem {G KK : Type} [Group G] [Field KK] {af : G →* RingAut KK} {A B : ValuationSubring KK}
     {f z : G} (hf : ∀ u, u ∈ A ↔ af f u ∈ B) (hz : ∀ u, u ∈ A ↔ af z u ∈ A) (w : KK) :

@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.AutomorphicForms.UnitaryGroupCount.Main
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.CongruenceLevelIndex
 open NumberField

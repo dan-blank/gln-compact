@@ -799,12 +799,10 @@ theorem ordI' : OrdI := by
 end CyclicBaseChange.RamanujanGL6
 end
 end
-section
 namespace CyclicBaseChange.RamanujanGL6
 theorem ordC : OrdC := ordC'
 theorem ordI (_h : OrdC) : OrdI := ordI'
 end CyclicBaseChange.RamanujanGL6
-end
 section
 open Filter Topology
 open scoped Classical

@@ -220,7 +220,6 @@ open IsLocalRing IsDedekindDomain
 open DerivedPatching (Cx)
 open TameTaylorWilesSystems (Fv Gv IwahoriSubgroup₃ Kx Mon diagonalPowerOnSet uniformiserDiagonal₂ firstS)
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace NormFunctor
 def inhomogeneousCochainComplex {T Γ N : Type} [CommRing T] [Group Γ] [AddCommGroup N] [Module T N] (ρ : Representation T Γ N) : Cx T where
@@ -1047,15 +1046,12 @@ theorem kil_map_aN_pow_smul (fd : FiniteDimensional ℚ_[l] E) {N : ℕ} {dg : F
     rwa [s, em, em] at k
 end NormFunctor.IntegralVersusTorsionCohomology
 end
-section
 
 theorem NormFunctor.C.operatorsModHomotopyFiniteArtinRees_holds : NormFunctor.C.OperatorsModHomotopyFiniteArtinRees := fun _ _ _ _ _ _ _ _ _ _ hA =>
   ⟨NormFunctor.NullHomotopyArtinRees.nullHomotopicActionIdeal hA, rfl, NormFunctor.NullHomotopyArtinRees.fin_quot hA, NormFunctor.NullHomotopyArtinRees.artinRees_nullHomotopic hA⟩
 
 theorem NormFunctor.C.integralTorsionOccurrence_holds : NormFunctor.C.IntegralTorsionOccurrence := fun _ _ _ _ _ _ _ _ fd hd =>
   (NormFunctor.IntegralVersusTorsionCohomology.kil_map_aN_pow_smul fd hd).imp fun _ H X j _ => H X j
-end
-section
 
 noncomputable section
 namespace NormFunctor.BinomialDivisibilityUnipotence
@@ -1134,12 +1130,10 @@ theorem unip : C.Unip := by
 
 end NormFunctor.BinomialDivisibilityUnipotence
 end
-end
 section
 
 open MvPowerSeries NormFunctor.FiB
 
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace NormFunctor.GradedEnumeration

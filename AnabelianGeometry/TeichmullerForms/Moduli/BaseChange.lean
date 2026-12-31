@@ -4,7 +4,6 @@ import AnabelianGeometry.TeichmullerForms.Moduli.NodalFibre
 import AnabelianGeometry.TeichmullerForms.Moduli.Reduction
 import AnabelianGeometry.TeichmullerForms.Moduli.Traits
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Moduli

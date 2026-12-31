@@ -2,7 +2,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.Divi
 import Mathlib.RingTheory.Kaehler.Basic
 import Mathlib.FieldTheory.IsAlgClosed.Basic
 
-set_option autoImplicit false
 
 noncomputable section
 

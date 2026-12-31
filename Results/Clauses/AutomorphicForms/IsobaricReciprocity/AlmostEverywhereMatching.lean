@@ -1,7 +1,6 @@
 import Results.Clauses.AutomorphicForms.IsobaricReciprocity.Steps
 import Reciprocity.AllWeights.GaloisRepresentations.AutomorphicToGalois.Uniqueness
 
-set_option autoImplicit false
 
 open NumberField IsDedekindDomain Matrix Filter Polynomial
 

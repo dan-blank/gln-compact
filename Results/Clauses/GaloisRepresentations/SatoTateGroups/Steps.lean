@@ -5,7 +5,6 @@ import Results.Clauses.GaloisRepresentations.SatoTateLaw.Steps
 import Results.Clauses.AutomorphicForms.IsobaricReciprocity.Statement
 import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.LanglandsGroupUniqueness.Steps
 
-set_option autoImplicit false
 
 noncomputable section
 

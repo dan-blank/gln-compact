@@ -224,7 +224,6 @@ end
 section
 open scoped NumberField Polynomial Matrix Pointwise Classical
 open Polynomial NumberField IsDedekindDomain DworkFamily.St
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity
 open St
@@ -344,7 +343,6 @@ end
 section
 open scoped NumberField Polynomial Matrix Pointwise Classical
 open Polynomial NumberField IsDedekindDomain DworkFamily.St
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity
 open St
@@ -422,7 +420,6 @@ end
 section
 open scoped NumberField Polynomial Matrix Pointwise Classical
 open Polynomial NumberField IsDedekindDomain DworkFamily.St
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity
 open St
@@ -506,7 +503,6 @@ end
 section
 open scoped NumberField Matrix
 open NumberField DworkFamily.St
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity
 open St
@@ -588,7 +584,6 @@ end
 section
 open scoped NumberField Polynomial Matrix Pointwise Classical
 open Polynomial NumberField IsDedekindDomain DworkFamily.St
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.AlmostEverywhereDual
 open St
@@ -631,7 +626,6 @@ end
 section
 open scoped NumberField Polynomial Matrix Pointwise Classical
 open Polynomial NumberField IsDedekindDomain DworkFamily.St
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.AlmostEverywhereDual
 open St
@@ -697,7 +691,6 @@ theorem eq_singleton_of_multiplicityInner_eq_one {A : W.I k} (h0 : A ≠ 0) (h :
   have : a = s := hall a (by simp) (by simp)
   rw [this]
 end ip
-section mul
 theorem card_mulM (s t : Multiset ℂ) : Multiset.card (mulM s t) = Multiset.card s * Multiset.card t := by
   simp [mulM, Multiset.card_bind, Function.comp_def]
 theorem mulM_cons (a : ℂ) (s t : Multiset ℂ) : mulM (a ::ₘ s) t = t.map (a * ·) + mulM s t := by
@@ -730,14 +723,12 @@ theorem multiset_map_inv_map_inv (s : Multiset ℂ) : (s.map (·⁻¹)).map (·�
 theorem tensor_swap (a b a' : Multiset ℂ) :
     mulM (mulM a b) (a'.map (·⁻¹)) = mulM a ((mulM a' (b.map (·⁻¹))).map (·⁻¹)) := by
   rw [mulM_inv, multiset_map_inv_map_inv, mulM_assoc, mulM_comm b]
-end mul
 end RegularReciprocity.AlmostEverywhereDual
 end
 end
 section
 open scoped NumberField Polynomial Matrix Pointwise Classical
 open Polynomial NumberField IsDedekindDomain DworkFamily.St
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.AlmostEverywhereDual
 open St
@@ -850,7 +841,6 @@ end
 section
 open scoped NumberField Polynomial Matrix Pointwise Classical
 open Polynomial NumberField IsDedekindDomain DworkFamily.St
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.AlmostEverywhereDual
 open St
@@ -951,7 +941,6 @@ end
 section
 open scoped NumberField Polynomial Matrix Pointwise Classical
 open Polynomial NumberField IsDedekindDomain DworkFamily.St
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.AlmostEverywhereDual
 open St
@@ -1037,7 +1026,6 @@ end
 section
 open scoped NumberField Polynomial Matrix Pointwise Classical
 open Polynomial NumberField IsDedekindDomain DworkFamily.St
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.AlmostEverywhereDual
 open St
@@ -1130,7 +1118,6 @@ end
 section
 open scoped NumberField Polynomial Matrix Pointwise Classical
 open Polynomial NumberField IsDedekindDomain DworkFamily.St
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity
 open St AlmostEverywhereDual
@@ -1152,7 +1139,6 @@ end
 section
 open scoped NumberField Polynomial Matrix Pointwise Classical
 open Polynomial NumberField IsDedekindDomain DworkFamily.St
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity
 open St World
@@ -1345,7 +1331,6 @@ end
 section
 open scoped NumberField Matrix
 open NumberField DworkFamily.St
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity
 open St
@@ -1366,7 +1351,6 @@ end
 section
 open scoped NumberField
 open DworkFamily.St
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.World
 variable (W : World)

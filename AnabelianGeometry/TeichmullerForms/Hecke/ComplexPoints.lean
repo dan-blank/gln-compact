@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Hecke.GaloisPoints
 import AnabelianGeometry.TeichmullerForms.Transfer.Charts
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Hecke

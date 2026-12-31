@@ -1,7 +1,6 @@
 import AbelianVarieties.UniformBounds.LatticeMarkingStatements
 import AbelianVarieties.EffectiveTheta.Siegel.HermiteReduction
 
-set_option autoImplicit false
 noncomputable section
 namespace AbelianUniformBounds.P.HermiteReduction₂
 open Matrix

@@ -4,7 +4,6 @@ import Results.AllFields.LanglandsGroupUniqueness.IdeleClassCriterion
 import Results.AllFields.SatoTateIndependence.PairOfSystems
 import Results.AllFields.WeilForm.Main
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 noncomputable section

@@ -6,7 +6,6 @@ open LocalLiftingRing (Cf OE)
 open AutomorphyLiftingStatement (Ql Ol)
 open Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace FramedDeformation
 namespace EigenvalueSpread

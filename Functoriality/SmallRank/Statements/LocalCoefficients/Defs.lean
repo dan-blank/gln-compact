@@ -4,8 +4,6 @@ import Functoriality.SmallRank.Adeles.AdelicGroups.MatrixGroups
 section
 open MeasureTheory Topology Set
 open scoped Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalCoefficientsStatement
 open SymplecticTransfer SymplecticTransfer.GeometricLemmaDoubleCoset LocalFactorsTheory
@@ -44,7 +42,6 @@ end
 end
 section
 open Topology Set Filter Polynomial
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalCoefficientsStatement.LocalCoefficientFormulas
 open LocalFactorsTheory

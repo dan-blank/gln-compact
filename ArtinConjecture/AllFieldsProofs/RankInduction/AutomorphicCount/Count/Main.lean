@@ -3,7 +3,6 @@ import ArtinConjecture.AllFieldsProofs.RankInduction.AutomorphicCount.Count.Dime
 import ArtinConjecture.AllFieldsProofs.RankInduction.AutomorphicCount.Count.TowerCount
 import ArtinConjecture.AllFieldsProofs.RankInduction.AutomorphicCount.Count.GaloisRepresentationProperties
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.EligibleFormCount
 open ArtinSoluble ArtinSoluble.L NumberField ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.EveryFieldAutomorphy

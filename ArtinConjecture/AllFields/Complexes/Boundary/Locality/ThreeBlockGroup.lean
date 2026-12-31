@@ -8,7 +8,6 @@ open Kron.AffineCocycles (sumRat)
 open Ch (vanish)
 open Cx (Af Pl idem)
 attribute [-simp] coe_units_inv
-set_option linter.unusedSectionVars false
 variable {K B J J₂ J' : Type} [Field K] [NumberField K] [CommRing B] [Fintype J] [DecidableEq J] [Fintype J₂] [DecidableEq J₂] [Fintype J']
   [DecidableEq J'] (P : Set (Pl K)) {e : J₂ ⊕ J' ≃ J} {lo : Set J'} {M N : Matrix J J K}
 

@@ -1,7 +1,6 @@
 import ArtinConjecture.SolubleLayers.LinearMethod.Crystalline.Blocks.Density
 open Filter Topology
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinSoluble.L.Crys.CrystallineBlocks
 open Blk Chars
 

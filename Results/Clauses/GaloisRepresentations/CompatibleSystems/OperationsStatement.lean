@@ -1,6 +1,5 @@
 import Results.Clauses.AutomorphicForms.IsobaricReciprocity.Statement
 
-set_option autoImplicit false
 
 open NumberField Matrix Kronecker
 

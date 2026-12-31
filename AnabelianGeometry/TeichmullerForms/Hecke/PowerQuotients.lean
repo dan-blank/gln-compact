@@ -5,7 +5,6 @@ import AnabelianGeometry.TeichmullerForms.Prym.Isogenies
 import AnabelianGeometry.TeichmullerForms.Siegel.Reindex
 import AnabelianGeometry.TeichmullerForms.Siegel.Uniqueness
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Hecke

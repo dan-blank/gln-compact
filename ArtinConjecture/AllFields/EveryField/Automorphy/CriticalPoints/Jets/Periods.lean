@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.EveryField.Automorphy.DomainFamilies
 import ArtinConjecture.AllFields.EveryField.Analysis.WeightCharacter.ExpLog
 import ArtinConjecture.AllFields.EveryField.LocalAtP.GoodPosition.Eigenperiods.ScalarChange
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.EF.LocalAtP.CriticalPoints₂.CriticalJets
 open ArtinSoluble ArtinSoluble.CA Gal RankInduction₂ Filter IsLocalRing Function
 open ArtinSoluble.L (PField)

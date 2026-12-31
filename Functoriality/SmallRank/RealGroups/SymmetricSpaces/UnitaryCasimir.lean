@@ -2,8 +2,6 @@ import Functoriality.SmallRank.RealGroups.SymmetricSpaces.UnitaryCartanBases
 import Functoriality.SmallRank.LieTheory.UnitaryCohomology.Statement
 section
 open Matrix UnitaryWhittaker
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace UnitaryBaseChange.IndefiniteUnitarySymmetricSpace
 variable {N : ℕ} (sg : Fin N → ℤˣ)
@@ -84,8 +82,6 @@ end
 end
 section
 open Matrix UnitaryWhittaker
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace UnitaryBaseChange.IndefiniteUnitarySymmetricSpace
 variable {N : ℕ} (sg : Fin N → ℤˣ)

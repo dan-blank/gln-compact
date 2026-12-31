@@ -8,7 +8,6 @@ open Complex Submodule Spin InnerProductSpace Quaternion
 open GaussianFoundations.Lie.S3 (J)
 variable {G A V : Type} [Group G] [TopologicalSpace G] [NormedAddCommGroup V] [InnerProductSpace ℂ V] [FiniteDimensional ℂ V]
   {π : Representation ℂ G V} {U W : Submodule ℂ V} {x y : V}
-set_option linter.unusedSectionVars false
 
 variable (π) in
 def Stable (U : Submodule ℂ V) : Prop := ∀ g, ∀ x ∈ U, π g x ∈ U

@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.Companions.ParallelLocusDefs
 import ArtinConjecture.AllFieldsProofs.EveryField.ArcExistence.RepresentationHomomorphism
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical Matrix PowerSeries
 namespace ArtinAllFieldsProofs.ArcExistence

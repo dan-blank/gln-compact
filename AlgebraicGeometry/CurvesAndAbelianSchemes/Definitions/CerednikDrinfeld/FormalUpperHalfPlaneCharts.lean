@@ -1,7 +1,6 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CerednikDrinfeld.BruhatTitsTree
 
-set_option autoImplicit false
 
 namespace CerednikDrinfeld
 namespace FormalOmega

@@ -4,8 +4,6 @@ import Mathlib.Algebra.Ring.Subring.Basic
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Tactic
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open Matrix
 noncomputable section
 namespace ArtinGaloisProofs.MajorantFiniteBound

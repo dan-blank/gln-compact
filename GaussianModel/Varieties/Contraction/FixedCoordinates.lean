@@ -2,7 +2,6 @@ import GaussianModel.Varieties.Contraction.CompositeProblem
 import GaussianModel.Varieties.Contraction.IntegralKernel
 import GaussianModel.Varieties.Transfer.SolutionKernel
 
-set_option linter.unusedSectionVars false
 set_option maxSynthPendingDepth 5
 noncomputable section
 namespace GaussianVarieties.Contract

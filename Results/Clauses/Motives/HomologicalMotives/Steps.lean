@@ -1,7 +1,6 @@
 import Results.Clauses.Motives.CorrespondenceRing.CompositionSteps
 import Results.Clauses.Motives.HomologicalMotives.Defs
 
-set_option autoImplicit false
 
 noncomputable section
 

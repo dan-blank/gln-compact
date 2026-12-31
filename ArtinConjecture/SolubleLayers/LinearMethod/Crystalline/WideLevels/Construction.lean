@@ -4,7 +4,6 @@ import ArtinConjecture.SolubleLayers.LinearMethod.Crystalline.WideLevels.Auxilia
 noncomputable section
 namespace ArtinSoluble.L.Crys.WideLevels
 open Filter Topology
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [hp : Fact p.Prime] {C A : Type} [NormedField C] [NormedAlgebra ℚ_[p] C] [NormedAlgebra (PadicAlgCl p) C]
   [IsUltrametricDist C] [CompleteSpace C] [IsAlgClosed C] [NormedCommRing A] [NormedAlgebra C A] [IsJet C A]
   [NormedAlgebra (PadicAlgCl p) A] [IsScalarTower (PadicAlgCl p) C A] [NormOneClass A] [IsUltrametricDist A] [CompleteSpace A]

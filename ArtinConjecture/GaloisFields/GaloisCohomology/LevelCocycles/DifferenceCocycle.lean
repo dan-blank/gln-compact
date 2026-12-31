@@ -4,7 +4,6 @@ import ArtinConjecture.GaloisFields.GaloisRepresentations.Rigidity.CrystallineCo
 import ArtinConjecture.GaloisFields.GaloisRepresentations.PolarisedLifts.LimitExtension
 import ArtinConjecture.GaloisFields.Statements.Rigidity.LevelCocycles
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 set_option synthInstance.maxHeartbeats 200000
 open scoped Matrix Classical
 open IsLocalRing LocalLiftingRing CharactersWithLocalConditions AutomorphyLiftingStatement ArtinGalois.Loc ArtinGalois.Lift ArtinGalois.Newton ArtinGalois.BNodes33 Filter

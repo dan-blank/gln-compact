@@ -4,7 +4,6 @@ namespace AbsoluteGrothendieck.GenusZeroProLGluing
 open AbsoluteGrothendieck.LocalLinesDensityOne (Kb AbsGaloisGroup₂)
 open scoped Topology
 noncomputable section
-set_option autoImplicit false
 
 section
 variable {k : Type} [Field k] {K : Type} [Field K] [Algebra k K]

@@ -2,7 +2,6 @@ import Functoriality.SmallRank.AbelianVarieties.PotentialGoodReduction.EtaleIsog
 import Functoriality.SmallRank.ModuliSpaces.PELDatum.Existence
 open scoped NumberField TensorProduct Matrix Classical Topology
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Crystallinity.ShimuraVarietyDatum
 open UnitaryShimuraModels UnitaryShimuraModels.PELDatumExistence

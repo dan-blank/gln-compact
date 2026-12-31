@@ -5,7 +5,6 @@ import Reciprocity.RegularWeight.ModuliSpaces.Uniformisation.PELDatum
 import Reciprocity.RegularWeight.ModuliSpaces.PELModuli.HodgeBundleHasseInvariant
 import Reciprocity.RegularWeight.ModuliSpaces.Uniformisation.MajorantPositivity
 section
-set_option linter.unusedSectionVars false
 open NumberField
 open scoped Classical
 noncomputable section
@@ -80,7 +79,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField CategoryTheory
 open scoped Classical
 noncomputable section
@@ -128,7 +126,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open NumberField Matrix
@@ -199,7 +196,6 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 section
@@ -383,7 +379,6 @@ end
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 noncomputable section
@@ -396,7 +391,6 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open NumberField Matrix Complex
@@ -614,7 +608,6 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open NumberField Matrix Complex Topology

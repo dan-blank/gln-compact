@@ -2,7 +2,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.Se
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.ProjPresentation
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Frames.LocalGenerator
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ZeroScheme.CoefficientIdealMonoidal
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_isFrameOn_app_of_disjoint_support_zeroSchemeIdeal_monoidalV2
 
 namespace AlgebraicGeometry p2m_export "AlgebraicGeometry" "Scheme.Modules.Hom.app_smul Scheme.Hom Scheme.Modules.Hom.comp_app Scheme.Opens.ι_appIso Scheme.Modules.Hom Scheme.Hom.image_preimage_eq_opensRange_inf RingedSpace.isUnit_res_basicOpen Scheme.Modules.mapPresheaf_app Scheme Scheme.Modules.Hom.id_app Scheme.Modules.restrict_map Scheme.Opens.topIso_hom Scheme.zeroLocus_span Scheme.mem_zeroLocus_iff Scheme.Modules Scheme.Opens Scheme.IdealSheafData.mem_support_iff_of_mem Scheme.Modules.map_smul Scheme.Opens.opensRange_ι RingedSpace Scheme.IdealSheafData Scheme.Modules.IsInvertible Scheme.Modules.IsFrameOn Scheme.Modules.toUnitSection Scheme.Modules.zeroSchemeIdeal Scheme.Modules.IsInvertible.coeffIdeal_le_and_ideal_zeroSchemeIdeal_eq_monoidalV2" namespace Scheme p2m_export "AlgebraicGeometry.Scheme" "Modules.Hom.app_smul Hom.id_app Hom Γ Modules.Hom.comp_app Opens.ι_appIso topIso_hom Modules.Hom Hom.image_preimage_eq_opensRange_inf topIso Modules.mapPresheaf_app Modules.Hom.id_app Modules.restrict_map toLocallyRingedSpace Opens.topIso_hom zeroLocus zeroLocus_span mem_zeroLocus_iff Hom.comp_app basicOpen Modules Opens IdealSheafData.mem_support_iff_of_mem Modules.map_smul Opens.opensRange_ι basicOpen_le restrict IdealSheafData" namespace Modules p2m_export "AlgebraicGeometry.Scheme.Modules" "Hom.app_smul presheaf Hom.comp_app Hom mapPresheaf_app Hom.id_app restrict_map restrict map_smul unitSection smul_unitSection isFrameOn_unitSection ofUnitSection restrictSection coeff bijective_smul_of_forall_exists_bijective_smul" namespace IsInvertible p2m_export "AlgebraicGeometry.Scheme.Modules.IsInvertible" "exists_restrict_iso" end IsInvertible end Modules end Scheme end AlgebraicGeometry
@@ -12,7 +11,6 @@ private alias _root_.AlgebraicGeometry.Scheme.Modules.IsInvertible.coeffIdeal_le
 
 end AlgebraicGeometry.Scheme.Modules.IsInvertible
 p2m_export "" "AlgebraicGeometry.Scheme.Modules.IsInvertible.coeffIdeal_le_and_ideal_zeroSchemeIdeal_eq"
-set_option autoImplicit false
 
 universe u
 
@@ -193,10 +191,8 @@ theorem solution {X : Scheme.{u}} {M : X.Modules} (hM : Scheme.Modules.IsInverti
   AlgebraicGeometry.Scheme.Modules.FrameOffZero.main hM s V hV
 end S_AlgebraicGeometry_Scheme_Modules_IsInvertible_isFrameOn_app_of_disjoint_support_zeroSchemeIdeal_monoidalV2
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

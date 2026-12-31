@@ -9,7 +9,6 @@ import AbcConjecture.NumberFields.Torelli.Theta.SeriesTransformation
 import AbcConjecture.NumberFields.Torelli.Theta.LatticeSymplecticBasis
 import AbcConjecture.NumberFields.Torelli.Theta.FamilyThetaFunctions
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Prym.Jacobian

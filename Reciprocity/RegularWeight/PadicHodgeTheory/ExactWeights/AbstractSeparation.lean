@@ -10,7 +10,6 @@ import Mathlib.Analysis.SpecificLimits.Basic
 section
 open scoped Topology Classical
 open Polynomial Filter
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers
 def weightPolynomial (p : ℕ) [Fact p.Prime] {N : ℕ} (w : Fin N → ℤ) : (PadicAlgCl p)[X] := ∏ i, (X - C (w i : PadicAlgCl p))
@@ -46,7 +45,6 @@ end
 end
 section
 open scoped Matrix
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers
 namespace DeterminantBound
@@ -94,8 +92,6 @@ end
 end
 section
 open scoped Matrix
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers
 namespace GoodBasis
@@ -279,8 +275,6 @@ end
 end
 section
 open scoped Matrix
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers
 namespace CommonEigenvectorCharpolyRoot
@@ -386,8 +380,6 @@ end
 end
 section
 open scoped Matrix
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers
 namespace LowEigenvalueCount
@@ -467,8 +459,6 @@ end
 end
 section
 open scoped Matrix
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers
 namespace ApproximateFactors
@@ -625,8 +615,6 @@ end
 end
 section
 open scoped Matrix
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers
 namespace ScaledProductEstimate
@@ -722,8 +710,6 @@ end
 end
 section
 open scoped Matrix
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers
 namespace LargeEigenvalueFactors
@@ -797,8 +783,6 @@ end
 end
 section
 open scoped Matrix
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers
 namespace DeterminantConclusion

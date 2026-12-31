@@ -2,7 +2,6 @@ import Mathlib
 import AnabelianGeometry.Foundations.GaloisRepresentations.Commutant.StableSubspaceDimension
 noncomputable section
 open Classical Matrix
-set_option linter.style.haveILetI false
 namespace PadicSections.G.RankBoundBaseChange
 
 theorem bc {K L ι κ : Type} [Field K] [Field L] [Algebra K L] [Fintype ι] [Fintype κ]

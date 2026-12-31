@@ -3,7 +3,6 @@ import ZilberPink.SiegelEffective.RegularZeroStatements
 import ZilberPink.Siegel.ThetaHeightExplicit.Defs
 import ZilberPink.MumfordTateComplexity.DescentStatements
 
-set_option autoImplicit false
 noncomputable section
 namespace SiegelEffective
 open SiegelZilberPink Matrix Complex MvPolynomial

@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.IwahoriLevel.IwahoriSubgroup
 import ForMathlib.Compatibility.Lemmas
 import ArtinConjecture.AllFields.IwahoriLevel.PermutationModules
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical Pointwise
 namespace ArtinAllFields.Loc

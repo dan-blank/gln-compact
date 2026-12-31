@@ -11,7 +11,6 @@ open Matrix PadicSections.G.HomMatrixIndependence
 
 variable {l : ℕ} [Fact l.Prime] {A : Type} [AddCommGroup A] {n n' : Type} [Fintype n] [Fintype n']
 
-set_option linter.unusedSectionVars false
 
 theorem cl2 {p : ℕ} (hp : p.Prime) {Hm H : Set A} (hHHm : H ⊆ Hm)
     (hpe : ∀ u ∈ Hm, ∃ e : ℕ, p ^ e • u ∈ H) (Q : A → ℚ) (hQ0 : ∀ u ∈ Hm, 0 ≤ Q u)

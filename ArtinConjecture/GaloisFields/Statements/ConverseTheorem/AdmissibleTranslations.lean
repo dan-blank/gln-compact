@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.Statements.Slices.UniformOrderCentralCharacter
 import ArtinConjecture.GaloisFields.Statements.ConverseTheorem.FamilyCount
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField
 open scoped Classical
 noncomputable section

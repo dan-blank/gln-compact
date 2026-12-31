@@ -444,7 +444,6 @@ theorem artin_reciprocity_aux_of_aux (h : ARc) : ARu := by
 end LocalCorrespondence
 end
 end
-section
 namespace LocalCorrespondence.Fin0
 theorem dw1 : GaloisDecompositionGroupIso := LocalCorrespondence.dw1 cof emb resInj
 theorem dw2 : FrobeniusComparison := LocalCorrespondence.dw2 emb
@@ -465,7 +464,6 @@ theorem arc : ARc := LocalCorrespondence.arc up kr dw1 dw3 (exc o)
 theorem are : ARe := LocalCorrespondence.are (arc o)
 theorem artin_reciprocity_aux_holds : ARu := LocalCorrespondence.artin_reciprocity_aux_of_aux (arc o)
 end LocalCorrespondence.Fin0
-end
 section
 open NumberField Matrix MeasureTheory LocalCorrespondence LocalCorrespondence.LF CharactersWithLocalConditions SymmetricPowerDeduction.Loc
 open scoped Pointwise TensorProduct
@@ -712,8 +710,6 @@ end
 section
 open NumberField MeasureTheory LocalCorrespondence LocalCorrespondence.LF
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalCorrespondence
 namespace SelfDualMeasureBoxes

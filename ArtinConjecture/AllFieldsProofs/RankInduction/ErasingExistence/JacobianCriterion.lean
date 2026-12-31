@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EveryField.RankInduction.Smoothness.JacobianCri
 import ForMathlib.Compatibility.Lemmas
 
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 namespace ArtinAllFieldsProofs.ErasingExistenceDerivation

@@ -36,8 +36,6 @@ import Functoriality.SmallRank.RealGroups.RelativeLieCohomology.TorusDerivative
 section
 open Matrix UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula Filter Topology NumberField
 open scoped Matrix.Norms.Operator NumberField
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham.DiscreteBruhatBound
 theorem hwT {N : ℕ} : DefiniteUnitaryGroup.IsHighestWeightRep (0 : Fin N → ℤ) (1 : GL (Fin N) ℂ →* WeilDeligneTheory.Mat 1 ℂ) := by
@@ -152,8 +150,6 @@ end
 section
 open scoped Matrix Topology ComplexConjugate Pointwise
 open MeasureTheory Filter Matrix LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham.DiscreteBruhatBound
 open FirstOrderOperators
@@ -298,8 +294,6 @@ end
 section
 open scoped Matrix Topology ComplexConjugate Pointwise
 open MeasureTheory Filter Matrix LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham.DiscreteBruhatBound
 open FirstOrderOperators
@@ -454,8 +448,6 @@ end
 section
 open scoped Matrix Topology ComplexConjugate Pointwise
 open MeasureTheory Filter Matrix LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham.DiscreteBruhatBound
 open FirstOrderOperators WedgeContractionCliffordRelations BasicFormProjection BasicFormExactness
@@ -523,8 +515,6 @@ end
 section
 open scoped Matrix Topology ComplexConjugate Pointwise
 open MeasureTheory Filter Matrix LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham.DiscreteBruhatBound
 open FirstOrderOperators WedgeContractionCliffordRelations BasicFormProjection BasicFormExactness
@@ -674,8 +664,6 @@ end
 section
 open scoped Matrix Topology ComplexConjugate Pointwise
 open MeasureTheory Filter Matrix LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham.DiscreteBruhatBound
 open FirstOrderOperators WedgeContractionCliffordRelations BasicFormProjection BasicFormExactness
@@ -779,8 +767,6 @@ open MeasureTheory Filter Matrix LocalHarmonicAnalysis SimpleTraceFormula Unitar
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (GLv)
 open ArithmeticGroupCohomology (prodSubgroupPGL prodGL IsLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham.DiscreteBruhatBound
 variable {E : CharactersWithLocalConditions.Fld} [NumberField E] [IsCMField E]
@@ -888,8 +874,6 @@ open MeasureTheory Filter Matrix LocalHarmonicAnalysis SimpleTraceFormula Unitar
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (GLv)
 open ArithmeticGroupCohomology (prodSubgroupPGL prodGL IsLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham.DiscreteBruhatBound
 variable {E : CharactersWithLocalConditions.Fld} [NumberField E] [IsCMField E] [LG (GiTwo E)] [LG (GLTwoFiniteAdelic E)]
@@ -1014,8 +998,6 @@ open MeasureTheory Filter Matrix LocalHarmonicAnalysis SimpleTraceFormula Unitar
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (GLv)
 open ArithmeticGroupCohomology (prodSubgroupPGL prodGL IsLev PGq PGa rationalToAdelicPGL)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham.DiscreteBruhatBound
 variable {E : CharactersWithLocalConditions.Fld} [NumberField E] [IsCMField E] [LG (GiTwo E)] [LG (GLTwoFiniteAdelic E)]
@@ -1183,12 +1165,10 @@ theorem DiscreteBruhatBound.avg2_aux : LevelAveragingGLTwo := fun hC E _ _ _ _ u
 end LocallySymmetricDeRham
 end
 end
-section
 namespace LocallySymmetricDeRham
 theorem gTwoEx_holds : GTwoEx := DiscreteBruhatBound.gTwoEx_aux
 theorem avg2_holds : LevelAveragingGLTwo := DiscreteBruhatBound.avg2_aux
 end LocallySymmetricDeRham
-end
 section
 open scoped NumberField Matrix Topology Classical
 open NumberField MeasureTheory Filter
@@ -1198,8 +1178,6 @@ open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open UnitaryTraceFormula (A0 StandardMatrixAlgebra e0)
 open ArithmeticGroupCohomology (PGa PGq rationalToAdelicPGL localToAdelicPGL prodSubgroupPGL prodGL IsLev)
 open LocallySymmetricDeRham.ConstantTermHeckeRecurrence
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace GLTwoLocalTorus
@@ -1388,8 +1366,6 @@ open AutomorphicComparison (GLv)
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open UnitaryTraceFormula (A0 StandardMatrixAlgebra e0)
 open ArithmeticGroupCohomology (IsLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace GLTwoArchimedeanDatum
@@ -1502,13 +1478,11 @@ end GLTwoDatum
 end LocallySymmetricDeRham
 end
 end
-section
 namespace LocallySymmetricDeRham
 open GLTwoDatum in
 theorem eis2_holds : EisensteinAnnihilatorExactNearCusps :=
   eisenstein_gl2_of_reduction leftFlowCartanFormula_holds periodAverageHomotopy_holds redQ_holds cut_holds htB_holds nEx_holds partN_holds arch_holds torusHeckeOnInvariantForms_holds algH_holds
 end LocallySymmetricDeRham
-end
 section
 open scoped NumberField Matrix Topology Classical Matrix.Norms.Operator
 open NumberField MeasureTheory Filter Matrix
@@ -1517,8 +1491,6 @@ open AutomorphicComparison (GLv)
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open UnitaryTraceFormula (A0 StandardMatrixAlgebra e0)
 open ArithmeticGroupCohomology (IsLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace ConstantTermBasicForms
@@ -1605,8 +1577,6 @@ open AutomorphicComparison (GLv)
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open UnitaryTraceFormula (A0 StandardMatrixAlgebra e0)
 open ArithmeticGroupCohomology (IsLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace ConstantTermBasicForms
@@ -1657,13 +1627,10 @@ end ConstantTermBasicForms
 end LocallySymmetricDeRham
 end
 end
-section
 namespace LocallySymmetricDeRham
 theorem ctF_holds : CtF := ConstantTermBasicForms.ctF_proof
 theorem eis3Of_holds : Eis3Of := ConstantTermBasicForms.eis3Of_holds₂
 end LocallySymmetricDeRham
-end
-section
 namespace LocallySymmetricDeRham
 theorem exTwo_holds : ExTwo :=
   gTwoEx_holds UnitaryBaseChange.aut eulerPoincareProperties_holds SimpleTraceFormula.cuspidalModelComparison_holds UnitaryBaseChange.arc CyclicBaseChange.Top.inn.smo CyclicBaseChange.Top.inn.glob RankinSelbergTheory.Main.ms RankinSelbergTheory.Main.h2
@@ -1675,16 +1642,11 @@ theorem inTwo_of (h : ArchimedeanCentralAction.ArchCoch) : InTwo :=
 theorem a2o_of (h : ArchimedeanCentralAction.ArchCoch) : DerivedPatching.A2o := classToCuspFormTransfer_holds (a2outOf_holds (inTwo_of h)) UnitaryTraceFormula.galoisAlgebraicCharacter_holds UnitaryTraceFormula.os0 UnitaryTraceFormula.hL0 UnitaryTraceFormula.localTraceProperties_holds
 theorem a2i_of (h : ArchimedeanCentralAction.ArchCoch) : DerivedPatching.A2i := parabolicStepImplication_holds₃ (cuspFormToClassOfInputs_holds₂ (inTwo_of h)) UnitaryTraceFormula.os0 UnitaryTraceFormula.hL0 UnitaryTraceFormula.localTraceProperties_holds
 end LocallySymmetricDeRham
-end
-section
 namespace LocallySymmetricDeRham
 theorem a2outP_of (h : ArchimedeanTorusAlgebraicCharacters) : A2outP := a2outPOf_holds (inTwo_of archCoch_holds)
   (eis3Of_holds calc_holds h ctF_holds GLTwoDatum.torusHeckeOnInvariantForms_holds GLTwoDatum.algH_holds cusp2_holds TwistedTraceFormula.C.deg1 TwistedTraceFormula.C.deg2) harmonicStatementGL2_holds
 theorem classToCuspFormWithoutTemperedness_of (h : ArchimedeanTorusAlgebraicCharacters) : ClassToCuspFormWithoutTemperedness := classToCuspFormWithoutTemperedOfInputs_holds (a2outP_of h) UnitaryTraceFormula.galoisAlgebraicCharacter_holds UnitaryTraceFormula.os0 UnitaryTraceFormula.hL0 UnitaryTraceFormula.localTraceProperties_holds
 end LocallySymmetricDeRham
-end
-section
 namespace LocallySymmetricDeRham
 theorem classToCuspFormWithoutTemperedness_holds : ClassToCuspFormWithoutTemperedness := classToCuspFormWithoutTemperedness_of archH_holds
 end LocallySymmetricDeRham
-end

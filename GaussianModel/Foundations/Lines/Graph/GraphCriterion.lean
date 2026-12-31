@@ -1,6 +1,5 @@
 import GaussianModel.Foundations.Lines.Graph.Tripods
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace GaussianFoundations.Lines
 open Filter Topology ENNReal MeasureTheory Set

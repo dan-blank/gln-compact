@@ -3,8 +3,6 @@ import Mathlib
 import Functoriality.SmallRank.ModuliSpaces.PELModuli.NoetherianSpectrum
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 open scoped TensorProduct
 noncomputable section
@@ -164,7 +162,6 @@ theorem lift_tan {κ : Type} [Field κ] {G A : SmallScheme₄} (q : G ⟶ A) [Lo
 end Crystallinity.TangentVectorsAtUnit
 end
 end
-section
 noncomputable section
 namespace Crystallinity.KolchinFixedTorsion
 
@@ -301,8 +298,6 @@ theorem exists_poly {ι κ : Type} [Fintype ι] [Fintype κ] [DecidableEq κ] (A
 
 end Crystallinity.KolchinFixedTorsion
 end
-end
-section
 noncomputable section
 namespace Crystallinity.KolchinFixedTorsion
 
@@ -465,8 +460,6 @@ theorem dvd_card [IsDomain O] [Module.Free ℤ O] [Module.Finite ℤ O] (c : O) 
 
 end Crystallinity.KolchinFixedTorsion
 end
-end
-section
 noncomputable section
 namespace Crystallinity.KolchinFixedTorsion
 open Polynomial Module
@@ -567,8 +560,6 @@ theorem kolchin [Nontrivial V] (S : Submonoid (Module.End F V)) (h : ∀ s ∈ S
 
 end Crystallinity.KolchinFixedTorsion
 end
-end
-section
 noncomputable section
 namespace Crystallinity.KolchinFixedTorsion
 open Matrix
@@ -658,5 +649,4 @@ theorem kolchin_infinite_fixed_torsion_of_unipotent (M Γ : Type) [AddCommGroup 
   exact h1.symm
 
 end Crystallinity.KolchinFixedTorsion
-end
 end

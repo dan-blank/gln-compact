@@ -3,7 +3,6 @@ import Motives.AbelianVarieties.ClassicalResults.AbelianVarieties.Rosati.Riemann
 import Results.Clauses.AbelianVarieties.Endomorphisms.InfinitesimalPoints
 import Results.Clauses.AbelianVarieties.GroupSchemes.QuotientIsogenyRank
 
-set_option autoImplicit false
 
 noncomputable section
 namespace AbelianMotives.ClassicalResults₂.VersalFamily

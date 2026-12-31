@@ -13,7 +13,6 @@ namespace AbcFoundations
 set_option warn.classDefReducibility false
 universe u
 
-set_option linter.unusedSectionVars false
 
 section General
 variable {N : Type} [Alphabet N] [DecidableEq N]

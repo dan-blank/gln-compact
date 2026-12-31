@@ -4,7 +4,6 @@ section
 open ChangeOfWeight Filter CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 section tw
@@ -130,7 +129,6 @@ section
 open ChangeOfWeight Filter CategoryTheory MvPolynomial
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 section
@@ -295,7 +293,6 @@ section
 open ChangeOfWeight Filter MvPolynomial IsLocalRing
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 structure MonoidActionMatrices (B₀ Δ Mo : Type) [CommRing B₀] [Monoid Δ] (ϖ : B₀) (deg : Mo → ℕ) (C : ℕ) : Type where
@@ -396,7 +393,6 @@ section
 open ChangeOfWeight Filter MvPolynomial IsLocalRing
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 structure CentralAdjointLimitData {A Γ 𝒢 σ : Type} [CommRing A] [Group Γ] [Group 𝒢] {U : Ultrafilter ℕ} {R : ℕ → Type} [∀ n, CommRing (R n)]
@@ -486,7 +482,6 @@ section
 open ChangeOfWeight Filter MvPolynomial IsLocalRing
 open scoped Classical Matrix
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 structure LocalDataAtPrime (p : ℕ) [Fact p.Prime] (O E : Type) [CommRing O] [Field E] [Algebra O E] [Algebra ℚ_[p] E] : Type 1 where
@@ -657,7 +652,6 @@ section
 open ChangeOfWeight IsLocalRing
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 section
@@ -682,7 +676,6 @@ section
 open ChangeOfWeight IsLocalRing Filter
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 structure LocalDataIso {p : ℕ} [Fact p.Prime] {O E : Type} [CommRing O] [Field E] [Algebra O E] [Algebra ℚ_[p] E] (L L' : LocalDataAtPrime p O E) : Type where
@@ -725,7 +718,6 @@ section
 open ChangeOfWeight IsLocalRing Filter MvPolynomial
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace T

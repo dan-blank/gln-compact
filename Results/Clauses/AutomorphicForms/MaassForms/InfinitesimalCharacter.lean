@@ -3,7 +3,6 @@ import Results.Clauses.AutomorphicForms.MaassForms.ComplementsStatement
 import Results.Clauses.AutomorphicForms.MaassForms.Spaces
 import Results.Clauses.AutomorphicForms.MaassForms.Laplacian
 
-set_option autoImplicit false
 
 open Complex
 open UpperHalfPlane hiding I

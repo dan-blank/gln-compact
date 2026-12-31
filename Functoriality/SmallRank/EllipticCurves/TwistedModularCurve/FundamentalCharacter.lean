@@ -238,7 +238,6 @@ theorem om2 : LevelTwoFundamentalCharacter := by
 end TotallyRealModularity.P.X
 end
 end
-section
 namespace TotallyRealModularity.P
 
 theorem alg : Alg := X.alg
@@ -246,4 +245,3 @@ theorem alg : Alg := X.alg
 theorem om2 : LevelTwoFundamentalCharacter := X.om2
 
 end TotallyRealModularity.P
-end

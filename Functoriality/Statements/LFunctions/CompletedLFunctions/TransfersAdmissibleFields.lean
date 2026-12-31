@@ -3,7 +3,6 @@ import Functoriality.Statements.Assembly.AutomorphicRepresentations.CuspidalityC
 import Functoriality.Statements.AutomorphicRepresentations.Temperedness
 open NumberField IsDedekindDomain Complex Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace CompletedLFunctionTheory.TransfersAdmissibleFields
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk Langlands GaloisRepresentationFacts

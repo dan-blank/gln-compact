@@ -1,7 +1,6 @@
 import Mathlib.Analysis.Calculus.SmoothSeries
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open Complex
 noncomputable section
 namespace ArtinGaloisProofs.ResidueExpansionBound

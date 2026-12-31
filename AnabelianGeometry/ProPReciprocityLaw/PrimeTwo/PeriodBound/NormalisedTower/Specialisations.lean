@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.Index.Taylor.Main
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.PeriodBound.NormalisedTower.NormalisedCover
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Two
 

@@ -4,7 +4,6 @@ import Functoriality.SmallRank.LFunctions.EpsilonFactors.LocalValuations
 import Functoriality.SmallRank.GaloisRepresentations.WeilDeligne.Statement
 open scoped Classical Matrix WithZeroTopology
 open Finset CharactersWithLocalConditions AutomorphyLiftingStatement MeasureTheory WithZero
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeilDeligneTheory.E
 variable {x y : Pt}

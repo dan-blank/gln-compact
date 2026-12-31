@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.LFunctions.GodementJacquetLocal.LaurentPolyn
 import Functoriality.SmallRank.LFunctions.LocalRankinSelberg.EpsilonMonomial
 import Functoriality.SmallRank.AutomorphicForms.CuspFormVectors.LocalHeckeOperators
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 attribute [-instance] AutomorphicRepresentationsGL.matrixMeasurableSpace
 open MeasureTheory Matrix Complex LocalCorrespondence ArtinGalois.AutZ ArtinGalois.SchwartzMatrixEquivariantMap ArtinGalois.Z
 open scoped Classical Topology

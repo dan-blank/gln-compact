@@ -1,6 +1,5 @@
 import Functoriality.Statements.AutomorphicForms.IrreducibleQuotient.FinitelyGenerated
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule.TypeSpaceFiniteDim
 variable {H ι : Type} [Group H] (Kc : Subgroup H) (Kl Rk : ι → Subgroup H) (S : Finset ι)

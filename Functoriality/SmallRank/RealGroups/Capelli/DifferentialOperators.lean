@@ -2,8 +2,6 @@ import Functoriality.SmallRank.Statements.CuspForms.Defs
 import Functoriality.SmallRank.RealGroups.LanglandsClassification.Statement
 section
 open Matrix
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace RamanujanSelberg.CapelliOperatorCalculus
@@ -171,11 +169,9 @@ theorem rt_dE_eq_sum (g : GL (Fin n) 𝕜) (a b : Fin n) (f : GL (Fin n) 𝕜 �
 end RamanujanSelberg.CapelliOperatorCalculus
 end
 end
-section
 noncomputable section
 theorem RamanujanSelberg.capCalc : RamanujanSelberg.CapCalc := fun 𝕜 _ n =>
   ⟨AutomorphicRepresentationsGL.Loc.SmS 𝕜 (Fin n), RamanujanSelberg.CapelliOperatorCalculus.ElementaryMatrixOperator, RamanujanSelberg.CapelliOperatorCalculus.th, fun _ => Iff.rfl, fun a b f => RamanujanSelberg.CapelliOperatorCalculus.coe_Ee_eq_dE a b f,
     RamanujanSelberg.CapelliOperatorCalculus.elementaryMatrixOperator_gl_relations, fun u f => RamanujanSelberg.CapelliOperatorCalculus.capelliColumnDet_elementaryMatrixOperator_val u f, fun g f hf => AutomorphicRepresentationsGL.Loc.smoothG_rightTranslate hf g,
     fun g a b f hf => RamanujanSelberg.CapelliOperatorCalculus.rt_dE_eq_sum g a b f hf⟩
-end
 end

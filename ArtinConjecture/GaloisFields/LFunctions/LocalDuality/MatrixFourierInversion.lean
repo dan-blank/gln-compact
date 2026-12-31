@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.Statements.ZetaTower.LocalDuality
 import ForMathlib.Compatibility.MemLp
 import ArtinConjecture.GaloisFields.LFunctions.LocalConvergence.FourierTransformSchwartz
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open MeasureTheory Matrix Complex LocalCorrespondence ArtinGalois.AutZ ArtinGalois.SchwartzMatrixEquivariantMap ArtinGalois.Z
 open scoped Classical Topology
 noncomputable section

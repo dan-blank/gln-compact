@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.Bound.Window.Steps
 import AbelianVarieties.PadicPeriodBound.TranscendenceDegreeOne.Heights.EqualityCaseToChain.TwoModulesDistance
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open Filter Fintype Matrix

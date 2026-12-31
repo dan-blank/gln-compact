@@ -7,7 +7,6 @@ noncomputable section
 namespace ArtinGaloisProofs.A6Flat
 open ArtinGalois.AW ArtinGalois.AW.Places
 
-set_option linter.unusedSectionVars false
 variable {P : Places}
 
 def separatedWeight {ι : Type} (Fs : Finset ι) (d : ι → ℂ) (s₁ s₂ : ι → Shape P) (A Aφ Aψ A' Aφ' Aψ' : P.P → ℂ) : ℂ :=

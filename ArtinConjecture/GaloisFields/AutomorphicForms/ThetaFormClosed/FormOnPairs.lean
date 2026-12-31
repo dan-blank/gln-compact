@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.AutomorphicForms.ThetaFormClosed.ExteriorDerivative
 import ArtinConjecture.GaloisFields.AutomorphicForms.ConeQuotientIntegration.ConeGeometry
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open NumberField Matrix MeasureTheory Complex ArtinSoluble.Z.K Filter Topology Set
 open scoped Classical ContDiff ComplexOrder Matrix.Norms.Operator
 noncomputable section

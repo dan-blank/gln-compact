@@ -2,8 +2,6 @@ import ArtinConjecture.AllFieldsProofs.EveryField.BlockStrata.Fibres.Defs
 import ArtinConjecture.AllFieldsProofs.EveryField.BlockStrata.Degree.Devissage
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.ParabolicInduction.CompactSection
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 1600000
 noncomputable section
 open scoped Classical

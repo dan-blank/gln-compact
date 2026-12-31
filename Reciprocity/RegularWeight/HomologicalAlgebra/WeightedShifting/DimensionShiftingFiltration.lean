@@ -5,7 +5,6 @@ import Functoriality.SmallRank.HomologicalAlgebra.ArithmeticGroupCohomology.Defs
 import Reciprocity.RegularWeight.HomologicalAlgebra.GroupCohomology.CochainMaps
 section
 open CategoryTheory groupCohomology
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace WeightedShifting.CoefficientAnnihilationFiltration
@@ -64,7 +63,6 @@ end
 end
 section
 open groupCohomology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace CocycleDescent
@@ -129,8 +127,6 @@ section
 open CategoryTheory groupCohomology
 open ArithmeticGroupCohomology (Level Fn transl)
 open AutomorphicCohomology (coefficientCohomology coefficientModule)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace WeightedShifting.AnnihilationTranslation
@@ -190,8 +186,6 @@ section
 open CategoryTheory groupCohomology
 open ArithmeticGroupCohomology (Level Fn transl)
 open AutomorphicCohomology (coefficientCohomology coefficientModule)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace WeightedShifting.CutoffAnnihilation
@@ -251,8 +245,6 @@ section
 open CategoryTheory groupCohomology
 open ArithmeticGroupCohomology (Level Fn transl)
 open AutomorphicCohomology (coefficientCohomology coefficientModule)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace WeightedShifting.ProductFactorNormal
@@ -349,7 +341,6 @@ end
 end
 section
 open groupCohomology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace CocycleImageDescent
@@ -412,7 +403,6 @@ end
 end
 section
 open groupCohomology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace CochainMapDescent

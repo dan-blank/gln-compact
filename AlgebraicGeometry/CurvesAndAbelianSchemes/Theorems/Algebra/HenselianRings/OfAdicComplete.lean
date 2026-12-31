@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_HenselianLocalRing_of_isAdicComplete_maximalIdeal
 
-set_option autoImplicit false
 
 universe u
 
@@ -13,10 +11,8 @@ theorem solution (R : Type u) [CommRing R] [IsLocalRing R]
   exact HenselianRing.is_henselian f hf a₀ h₁ (h₂.map (Ideal.Quotient.mk (IsLocalRing.maximalIdeal R)))
 end S_HenselianLocalRing_of_isAdicComplete_maximalIdeal
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 theorem HenselianLocalRing.of_isAdicComplete_maximalIdeal (R : Type u) [CommRing R] [IsLocalRing R]

@@ -1,7 +1,6 @@
 import Results.AllFields.MultiplicativeGroup.KummerInjectivity
 import Results.Clauses.EtaleCohomology.Mixed.Excision
 
-set_option autoImplicit false
 
 noncomputable section
 

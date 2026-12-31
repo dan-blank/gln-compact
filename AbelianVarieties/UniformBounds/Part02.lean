@@ -1,7 +1,6 @@
 import AbelianVarieties.UniformBounds.RelativeStatements
 import AbelianVarieties.UniformBounds.LatticeMarkingStatements
 
-set_option autoImplicit false
 namespace AndrePinkZannierTheory
 open SiegelZilberPink SiegelEffective
 

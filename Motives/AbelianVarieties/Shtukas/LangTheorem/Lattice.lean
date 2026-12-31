@@ -2,7 +2,6 @@ import Motives.AbelianVarieties.Shtukas.LangTheorem.Vectors
 open scoped FiniteCoverTheory.Flags
 
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ShtukaTheory.Lang
 open Filter Function Fibre Finset Module Topology
 

@@ -7,7 +7,6 @@ import Functoriality.SmallRank.Statements.SymplecticTransfer.PrimitiveLocalState
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
 open scoped ENNReal NNReal
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SymplecticTransfer.GodementMeasure
 open AdelicSymplecticBasics AdelicThetaCover E2
@@ -138,7 +137,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
 open scoped ENNReal NNReal
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SymplecticTransfer.GodementMeasure
 open AdelicSymplecticBasics AdelicThetaCover E2
@@ -254,7 +252,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
 open scoped ENNReal NNReal
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SymplecticTransfer.GodementMeasure
 open AdelicSymplecticBasics AdelicThetaCover E2

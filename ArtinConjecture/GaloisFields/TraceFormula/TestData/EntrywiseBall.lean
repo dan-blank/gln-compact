@@ -1,8 +1,6 @@
 import ArtinConjecture.GaloisFields.Statements.LocalKernels.LocalAveraging
 import ForMathlib.Compatibility.MemLp
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 open Matrix MeasureTheory Topology
 noncomputable section
 namespace ArtinGaloisProofs.TestFunctionNeighbourhoods

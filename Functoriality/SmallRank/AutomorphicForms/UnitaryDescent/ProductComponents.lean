@@ -6,8 +6,6 @@ import Functoriality.SmallRank.TraceFormula.UnitaryTori.RegularElements
 section
 open scoped InnerProductSpace
 open Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicTensorProduct.UnitaryProductComponents
 open LocalHarmonicAnalysis SymplecticTransfer
@@ -121,8 +119,6 @@ end
 section
 open scoped InnerProductSpace
 open Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicTensorProduct.UnitaryProductComponents
 open LocalHarmonicAnalysis SymplecticTransfer

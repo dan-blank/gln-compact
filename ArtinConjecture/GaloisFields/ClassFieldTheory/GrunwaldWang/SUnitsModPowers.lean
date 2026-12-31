@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.ClassFieldTheory.Reciprocity.Statement
 import ArtinConjecture.GaloisFields.ClassFieldTheory.GrunwaldWang.PrincipalIdeles
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 open NumberField IsDedekindDomain ClassFieldsTheory.I
 open scoped Classical
 noncomputable section

@@ -5,8 +5,6 @@ import Reciprocity.RegularWeight.AutomorphicForms.SiegelParabolic.GlobalData
 open NumberField Matrix
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUq siegel)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality.UnitarySiegelStratum
 variable [Rank] {E : Type} [Field E] [NumberField E] [IsCMField E]

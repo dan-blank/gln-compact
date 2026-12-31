@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.BaseChange.SmithTheory.LevelDecomposition
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.SmithTheoryCounting
 open CategoryTheory Limits Opposite Simplicial

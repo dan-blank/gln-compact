@@ -8,7 +8,6 @@ import Functoriality.SmallRank.AutomorphicForms.TensorProduct.SeparatingCharacte
 section
 open NumberField IsDedekindDomain Filter Matrix
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicTensorProduct
 open AutomorphicRepresentationsGL hiding WBC
@@ -310,7 +309,6 @@ end
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicTensorProduct.TensorLocalData
 open AutomorphicRepresentationsGL hiding WBC

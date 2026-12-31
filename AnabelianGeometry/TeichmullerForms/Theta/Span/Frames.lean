@@ -2,7 +2,6 @@ import AnabelianGeometry.TeichmullerForms.Theta.Span.Cover
 import AnabelianGeometry.TeichmullerForms.Hecke.Periods
 import AnabelianGeometry.TeichmullerForms.Transfer.Levels
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Theta.Span

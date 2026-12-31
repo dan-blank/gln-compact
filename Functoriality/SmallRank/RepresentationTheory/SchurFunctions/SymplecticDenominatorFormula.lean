@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.RepresentationTheory.SchurFunctions.DualityAndBounds
 import Mathlib.LinearAlgebra.Vandermonde
 open Matrix Finset Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WhittakerFunctionals
 open SymplecticTransfer

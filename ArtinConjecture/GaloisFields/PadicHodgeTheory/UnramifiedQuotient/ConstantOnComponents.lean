@@ -4,7 +4,6 @@ import ArtinConjecture.GaloisFields.PadicHodgeTheory.UnramifiedQuotient.PointsFi
 import ArtinConjecture.GaloisFields.PadicHodgeTheory.UnramifiedQuotient.KrullIntersection
 import ArtinConjecture.GaloisFields.PadicHodgeTheory.UnramifiedQuotient.HodgeTateWeights
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 set_option maxHeartbeats 800000
 open scoped Matrix TensorProduct
 noncomputable section

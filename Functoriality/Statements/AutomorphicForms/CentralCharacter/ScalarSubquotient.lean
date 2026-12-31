@@ -16,8 +16,6 @@ import Functoriality.Statements.AutomorphicForms.Parameters.Exponents
 import Functoriality.Statements.AutomorphicForms.Parameters.StrongMultiplicityOne
 import Functoriality.Statements.AutomorphicForms.Parameters.Uniqueness
 import Functoriality.Statements.ArchimedeanParameters.Uniqueness
-section
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicRepComparison.ScalarSubquotient
 open Submodule
@@ -232,11 +230,9 @@ theorem family (C : Comm O Z) (I : IsIrreducibleSubquotient O W V) (L : Line O V
   rw [← hc ψ h]; exact sub_eq_zero.1 this
 end AutomorphicRepComparison.ScalarSubquotient
 end
-end
 section
 open NumberField Matrix
 open scoped Classical
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AutomorphicRepComparison.ScalarSubquotient
@@ -395,7 +391,6 @@ end
 section
 open NumberField Matrix Set Topology
 open scoped Classical
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AutomorphicRepComparison
@@ -529,7 +524,6 @@ end
 section
 open NumberField Matrix
 open scoped Classical
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AutomorphicRepComparison
@@ -600,7 +594,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Complex Filter
 open scoped Classical
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AutomorphicRepComparison

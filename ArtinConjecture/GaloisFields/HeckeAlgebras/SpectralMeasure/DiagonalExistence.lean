@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.HeckeAlgebras.SpectralMeasure.PushforwardMoments
 import ArtinConjecture.GaloisFields.Adeles.Unimodularity.Main
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open NumberField Filter MeasureTheory Topology
 open scoped Classical ENNReal InnerProductSpace
 noncomputable section

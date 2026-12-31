@@ -1,8 +1,5 @@
 import ArtinConjecture.GaloisFields.HeckeAlgebras.AbstractCount.PadicRankBound
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.style.haveILetI false
 open AutomorphyLiftingStatement LocalLiftingRing
 noncomputable section
 namespace ArtinGaloisProofs.B3abs

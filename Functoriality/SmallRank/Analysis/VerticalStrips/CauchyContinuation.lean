@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.Analysis.VerticalStrips.CauchyKernel
 import Functoriality.SmallRank.RealGroups.ArchimedeanWhittaker.RealComplexStatement
 open Complex MeasureTheory Filter Topology Set
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker
 

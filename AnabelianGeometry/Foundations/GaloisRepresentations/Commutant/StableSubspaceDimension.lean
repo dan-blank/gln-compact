@@ -3,7 +3,6 @@ import AnabelianGeometry.Foundations.Statements.CurveModels.Covers
 import AnabelianGeometry.Foundations.GaloisRepresentations.Commutant.AdjoinRootAction
 noncomputable section
 open Classical
-set_option linter.style.haveILetI false
 namespace PadicSections.G.StableSpanCommutant
 
 theorem sa_span {K H : Type} [Field K] [CharZero K] [AddCommGroup H] [Module K H] (L : AddSubgroup H) (x : H)

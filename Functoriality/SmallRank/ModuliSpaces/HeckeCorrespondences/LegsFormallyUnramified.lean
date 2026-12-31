@@ -2,7 +2,6 @@ import Functoriality.SmallRank.ModuliSpaces.HeckeCorrespondences.IsogenyKernelSq
 import Functoriality.SmallRank.Schemes.ProjectiveSpace.ProjectiveLineGluing
 import Functoriality.SmallRank.ModuliSpaces.PELModuli.KottwitzConditionDescent
 open CategoryTheory Limits AlgebraicGeometry
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing.HeckeCorrespondence.HeckeCorrLegLiftUnique
 open _root_.UnitaryShimuraModels (SmallScheme₄ Sp spm AbS IsOrderLinearHom HasQuasiInverse)

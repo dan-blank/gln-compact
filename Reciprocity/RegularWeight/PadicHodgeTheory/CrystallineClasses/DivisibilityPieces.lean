@@ -1,7 +1,6 @@
 import Reciprocity.RegularWeight.PadicHodgeTheory.CrystallineFrobenius.FontaineMinimalRelation
 import Functoriality.SmallRank.PadicHodgeTheory.PerfectRings.Defs
 import Reciprocity.RegularWeight.PadicHodgeTheory.CrystallineClasses.LinearFormProducts
-section
 namespace EichlerShimuraIwahori.DivisibilityComparisonPieces
 open EichlerShimuraIwahori.IdempotentPieceDecomposition
 variable {A : Type} [CommRing A] {w : A}
@@ -65,7 +64,6 @@ theorem eq_zero_of_pow_mul_eq_zero₂ (h : PerfectRingCohomology.IsTotallyDiscon
   | zero => simpa using e
   | succ k ih => exact ih (h.1 _ (by rw [← e]; ring))
 end EichlerShimuraIwahori.DivisibilityComparisonPieces
-end
 section
 open Polynomial
 namespace EichlerShimuraIwahori.GoodPiecePowerLift
@@ -185,7 +183,6 @@ theorem lift_good {u v z : A} {d M : ℕ} (s : S) (s' : S') [Fintype {x // x ≠
       simpa [Equiv.optionSubtypeNe_symm_of_ne hx] using this
 end EichlerShimuraIwahori.GoodPiecePowerLift
 end
-section
 namespace EichlerShimuraIwahori.MatchingCardinality
 open EichlerShimuraIwahori.IdempotentPieceDecomposition EichlerShimuraIwahori.DivisibilityComparisonPieces EichlerShimuraIwahori.GoodPiecePowerLift
 variable {A : Type} [CommRing A] {w : A} {b : ℕ}
@@ -251,4 +248,3 @@ theorem main (h : PerfectRingCohomology.IsTotallyDisconnectedPair w) (ha : Perfe
       exact piece2 h hvw hv hS' hz c (fun s' => g s' (Finset.mem_univ s')) fun B _ f fu fz t =>
         zero_form s ze H B f fu fz t
 end EichlerShimuraIwahori.MatchingCardinality
-end

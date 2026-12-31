@@ -1061,7 +1061,6 @@ theorem asm (htex : EllipticTateModule.T.TateModuleExistence) (hta : EllipticTat
 end DeRhamReciprocity.N.TateUniformizationConjugation
 end
 end
-section
 
 namespace DeRhamReciprocity.N.TateUniformizationAssembly
 
@@ -1074,7 +1073,6 @@ theorem tateUOf_of_all (hA : ∀ (p : ℕ) [Fact p.Prime], IteratedPthRoots.Tate
 
 end DeRhamReciprocity.N.TateUniformizationAssembly
 
-end
 section
 
 open scoped Classical
@@ -1514,7 +1512,6 @@ end DeRhamReciprocity.TateCurveTheta
 
 end
 end
-section
 
 noncomputable section
 namespace DeRhamReciprocity.TateCurveTheta.ThetaMomentBound
@@ -1530,7 +1527,6 @@ def ThetaSeriesFirstOrder : Prop := ∀ k : ℕ, GdE (1 / 2) (ssk k : ℂ_[p] �
   ssk k (0 : ℂ_[p]) = (-1 / 2) ^ k - (1 / 2) ^ k
 
 end DeRhamReciprocity.TateCurveTheta.ThetaMomentBound
-end
 end
 section
 
@@ -1633,7 +1629,6 @@ theorem summable_shifted_pow_mul_thetaCoeff (k : ℕ) (q : ℂ_[p]) (hq : ‖q�
 end DeRhamReciprocity.TateCurveTheta.PadicThetaSummability
 end
 end
-section
 
 noncomputable section
 namespace DeRhamReciprocity.TateCurveTheta.PadicThetaEquivariance
@@ -1670,7 +1665,6 @@ theorem map_tateYCoordinate (s : ℂ_[p] →+* ℂ_[p]) (hs : Continuous s) (q :
 
 end DeRhamReciprocity.TateCurveTheta.PadicThetaEquivariance
 
-end
 end
 section
 
@@ -1753,7 +1747,6 @@ theorem solve {r0 BD BE r1 : ℝ} (hr01 : r0 ≤ 1) (D E : ℂ_[p] → ℂ_[p]) 
 end DeRhamReciprocity.TateCurveTheta.PadicLipschitzInversion
 end
 end
-section
 
 noncomputable section
 namespace DeRhamReciprocity.TateCurveTheta.FirstOrderExpansionAlgebra
@@ -1843,7 +1836,6 @@ theorem hasQuadraticApprox_mul {r0 : ℝ} (hr : r0 ≤ 1) (hr0 : 0 ≤ r0) {F G 
 end DeRhamReciprocity.TateCurveTheta.FirstOrderExpansionAlgebra
 
 end
-end
 section
 
 open Filter Topology
@@ -1899,7 +1891,6 @@ theorem jt_dpol_and_exists_jt_epol (h : ThetaSeriesFirstOrder p) : HasFirstOrder
 end DeRhamReciprocity.TateCurveTheta.ThetaSeriesFirstJets
 end
 end
-section
 
 noncomputable section
 namespace DeRhamReciprocity.TateCurveTheta.TateCurveRationality
@@ -1951,8 +1942,6 @@ theorem ne_of_close {u a : ℂ_[p]} (h : ‖u - a‖ < ‖a‖) : u ≠ 0 := by
 
 end DeRhamReciprocity.TateCurveTheta.TateCurveRationality
 end
-end
-section
 
 noncomputable section
 namespace DeRhamReciprocity.TateCurveTheta.TateParameterOfJ
@@ -2031,5 +2020,4 @@ theorem jsl_of_thetaSeriesFirstOrder (h : ThetaSeriesFirstOrder p) : Jsl p := by
     field_simp
 
 end DeRhamReciprocity.TateCurveTheta.TateParameterOfJ
-end
 end

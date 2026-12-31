@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.EveryField.Automorphy.DomainFamilies
 import ArtinConjecture.AllFields.GaloisPoints.LargeLevels
 import ArtinConjecture.AllFieldsProofs.EveryField.AnnulusArgument.GaloisChartTransport
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 namespace ArtinAllFieldsProofs.CoefficientLiftEvaluation

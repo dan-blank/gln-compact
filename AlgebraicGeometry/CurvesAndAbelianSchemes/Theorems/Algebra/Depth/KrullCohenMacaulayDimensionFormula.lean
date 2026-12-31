@@ -3,10 +3,8 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Depth.KrullAss
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Depth.RegularElementQuotient
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Depth.QuotientRing
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.DimensionTheory.HeightQuotientPrincipal
-section
 namespace FermatProofs.S_IsLocalRing_IsCohenMacaulayOfDim_ringKrullDim_quotient_add_height
 
-set_option autoImplicit false
 
 universe u
 
@@ -177,10 +175,8 @@ theorem solution
     exact_mod_cast this
 end S_IsLocalRing_IsCohenMacaulayOfDim_ringKrullDim_quotient_add_height
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

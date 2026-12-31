@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Transfer.Analytic.BasicEstimate
 import AnabelianGeometry.TeichmullerForms.Transfer.Analytic.Weyl
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Transfer.Analytic

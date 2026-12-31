@@ -1,6 +1,5 @@
 import Mathlib
 import Functoriality.SmallRank.AutomorphicForms.HermitianDomainU22.Defs
-section
 noncomputable section
 namespace UniformisedCompactification
 def realBasis (g : ℕ) : Module.Basis (Fin g × Fin 2) ℝ (Fin g → ℂ) :=
@@ -9,8 +8,6 @@ def MinkowskiCovolumeBound : Prop := ∀ g : ℕ, ∃ κ : ℝ, 0 < κ ∧ ∀ (
   0 < ρ → (∀ c : Fin g × Fin 2 → ℤ, c ≠ 0 → ρ ≤ ‖∑ k, (c k : ℂ) • w k‖) → κ * ρ ^ (2 * g) ≤ |(realBasis g).det w|
 end UniformisedCompactification
 end
-end
-section
 noncomputable section
 namespace UniformisedCompactification
 namespace MinkowskiCovolume
@@ -82,11 +79,9 @@ theorem minkCov : MinkowskiCovolumeBound := by
 
 end UniformisedCompactification
 end
-end
 section
 open NumberField NumberField.InfinitePlace NumberField.mixedEmbedding Matrix
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UniformisedCompactification
 namespace PeterssonGrowthMinkowski
 variable {F : Type} [Field F] [NumberField F] [IsTotallyComplex F]
@@ -316,7 +311,6 @@ section
 open NumberField Matrix
 open scoped ComplexOrder
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UniformisedCompactification
 namespace BlockDeterminant₂
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]
@@ -368,7 +362,6 @@ section
 open NumberField Matrix
 open scoped ComplexOrder
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UniformisedCompactification
 namespace BlockDeterminant₂
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]
@@ -425,7 +418,6 @@ section
 open NumberField Matrix
 open scoped ComplexOrder
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UniformisedCompactification
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]
 open BlockDeterminant₂ in
@@ -613,7 +605,6 @@ open NumberField Matrix Filter Topology
 open scoped ComplexOrder
 noncomputable section
 namespace UniformisedCompactification.EisensteinNonvanishing
-set_option linter.unusedSectionVars false
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]
 
 def termA (Γ : Subgroup (GL RankFourIndex F)) (L : Matrix RankFourIndex (Fin 2) F) (Z : Frame₃ F)

@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.Adeles.UnipotentDecomposition.ConjugationMeasure
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField Matrix MeasureTheory
 open scoped Classical
 noncomputable section

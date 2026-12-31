@@ -15,7 +15,6 @@ open IsDedekindDomain NumberField AutomorphyLiftingStatement CharactersWithLocal
 open AutomorphicComparison (Rp)
 open WeilDeligneTheory (Mat Pt)
 
-set_option linter.unusedSectionVars false
 namespace DefiniteUnitaryGroup
 
 theorem trace_semi {V V' : Type} [AddCommGroup V] [Module ℂ V] [AddCommGroup V'] [Module ℂ V']
@@ -226,7 +225,6 @@ open IsDedekindDomain NumberField AutomorphyLiftingStatement CharactersWithLocal
 open AutomorphicComparison (Rp)
 open WeilDeligneTheory (Mat Pt)
 
-set_option linter.unusedSectionVars false
 namespace DefiniteUnitaryGroup
 open MeasureTheory
 section
@@ -270,7 +268,6 @@ open IsDedekindDomain NumberField AutomorphyLiftingStatement CharactersWithLocal
 open AutomorphicComparison (Rp)
 open WeilDeligneTheory (Mat Pt)
 
-set_option linter.unusedSectionVars false
 namespace DefiniteUnitaryGroup
 open WeilDeligneTheory SymmetricPowerDeduction.Loc AutomorphicRepresentationsGL
 theorem ex_cpow {q : ℝ} (hq : 1 < q) {c : ℂ} (hc : c ≠ 0) : ∃ z : ℂ, ∀ k : ℤ, (q : ℂ) ^ ((k : ℂ) * z) = c ^ k := by

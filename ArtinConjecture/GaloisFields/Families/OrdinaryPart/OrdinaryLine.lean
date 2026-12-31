@@ -2,8 +2,6 @@ import ArtinConjecture.GaloisFields.Families.OrdinaryPart.TwistedLevel
 import ArtinConjecture.GaloisFields.Families.OrdinaryPart.OrdinaryParameter
 set_option autoImplicit false
 set_option maxHeartbeats 800000
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 open NumberField IsDedekindDomain
 open scoped Classical
 noncomputable section

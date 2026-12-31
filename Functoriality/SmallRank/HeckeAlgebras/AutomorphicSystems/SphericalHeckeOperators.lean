@@ -184,7 +184,6 @@ section
 open scoped Matrix Classical NumberField
 open IsDedekindDomain IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
 
-set_option linter.unusedSectionVars false
 namespace TameTaylorWilesSystems.SphericalHeckeEigenvalues₂
 noncomputable section
 variable {l : ℕ} [Fact l.Prime] {a : ℕ} {K : Fld} [NumberField K] {T : Finset (Ideal Zb)}
@@ -326,7 +325,6 @@ section
 open scoped Matrix Classical NumberField
 open IsDedekindDomain IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
 
-set_option linter.unusedSectionVars false
 namespace TameTaylorWilesSystems.SphericalHeckeEigenvalues₂
 noncomputable section
 variable {l : ℕ} [Fact l.Prime] {Γ : Type} [Group Γ] {ι : Type} [Fintype ι] [DecidableEq ι]
@@ -429,7 +427,6 @@ section
 open scoped Matrix Classical NumberField
 open IsDedekindDomain IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
 
-set_option linter.unusedSectionVars false
 namespace TameTaylorWilesSystems.SphericalHeckeEigenvalues₂
 noncomputable section
 variable {l : ℕ} [Fact l.Prime] {Γ : Type} [Group Γ] {ι : Type} [Fintype ι] [DecidableEq ι]
@@ -504,7 +501,6 @@ section
 open scoped Matrix Classical NumberField
 open IsDedekindDomain IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
 
-set_option linter.unusedSectionVars false
 namespace TameTaylorWilesSystems.SphericalHeckeEigenvalues₂
 noncomputable section
 variable {l : ℕ} [Fact l.Prime] {F L : Fld} [NumberField L] {T : Finset (Ideal Zb)} {a : ℕ} {Γ : Type}
@@ -583,7 +579,6 @@ section
 open scoped Matrix Classical NumberField
 open IsDedekindDomain IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
 
-set_option linter.unusedSectionVars false
 namespace TameTaylorWilesSystems.SphericalHeckeEigenvalues₂
 noncomputable section
 variable {l : ℕ} [Fact l.Prime] {a : ℕ} {K : Fld} [NumberField K] {T : Finset (Ideal Zb)}

@@ -1,8 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.RankInduction.SummandSmooth.Smooth
 import ArtinConjecture.AllFields.EveryField.RankInduction.FlaggedLoci.ConditionIdeals
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.style.haveILetI false
 noncomputable section
 namespace ArtinAllFieldsProofs.DualNumberSmoothLocus
 open ArtinSoluble ArtinSoluble.CA IsLocalRing ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.RankInduction₂ ArtinAllFields.Gal Ideal.Quotient Filter

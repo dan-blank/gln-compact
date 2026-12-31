@@ -2,7 +2,6 @@ import AnabelianGeometry.TeichmullerForms.Transfer.DivisionStatement
 import AnabelianGeometry.TeichmullerForms.Transfer.Norms
 import AnabelianGeometry.TeichmullerForms.Transfer.FibreSeparation.Jets
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Transfer.Inequivalent

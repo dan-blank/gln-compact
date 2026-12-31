@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Eigenforms.Nodes.Steps
 import AnabelianGeometry.ProPReciprocityLaw.Density.Iwasawa
 import AnabelianGeometry.ProPReciprocityLaw.Descent.Members
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Eigenforms.Nodes

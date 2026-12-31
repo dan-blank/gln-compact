@@ -5,7 +5,6 @@ section
 open scoped Matrix Classical NumberField
 open IsDedekindDomain IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
 
-set_option linter.unusedSectionVars false
 namespace AutomorphyLifting
 namespace IntegralAutomorphicCongruence
 open _root_.TameTaylorWilesSystems hiding Aut
@@ -27,7 +26,6 @@ section
 open scoped Matrix Classical NumberField
 open IsDedekindDomain IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
 
-set_option linter.unusedSectionVars false
 namespace AutomorphyLifting
 namespace IntegralAutomorphicCongruence
 open _root_.TameTaylorWilesSystems hiding Aut

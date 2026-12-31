@@ -1,7 +1,6 @@
 import AnabelianGeometry.ReciprocityLaw.Prym.Cyclotomic
 import AnabelianGeometry.ReciprocityLaw.HodgeTateWeights.Embeddings
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Prym

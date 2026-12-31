@@ -4,7 +4,6 @@ import AnabelianGeometry.ReciprocityLaw.HodgeTateWeights.CurvePlace
 import AnabelianGeometry.ReciprocityLaw.HodgeTateWeights.LocalWeights
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.Main
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Cuts.CuspExponent

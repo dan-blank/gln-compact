@@ -10,7 +10,6 @@ namespace ArtinAllFieldsProofs.BasePointCharacterPeriods
 noncomputable section
 variable {p : ℕ} [Fact p.Prime]
 
-section zp
 theorem coeffRingCondition_padicInt : BreuilKisin.FF p ℤ_[p] := ⟨inferInstance, inferInstance⟩
 
 theorem coef_padicInt : Coef p ℤ_[p] := (BreuilKisin.fn p ℤ_[p] coeffRingCondition_padicInt).1
@@ -21,7 +20,6 @@ theorem exists_eq_jD_padicInt (y : BdRPlusWithCoefficients p ℤ_[p]) : ∃ b : 
   rw [← hc]
   simp
 
-end zp
 
 section lamD
 variable {A A' : Type} [CommRing A] [Algebra ℤ_[p] A] [CommRing A'] [Algebra ℤ_[p] A']

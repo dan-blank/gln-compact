@@ -8,8 +8,6 @@ import Reciprocity.RegularWeight.HomologicalAlgebra.IntegralDuality.LevelChangeM
 section
 open CategoryTheory
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 namespace CochainKillingCriterion
@@ -199,8 +197,6 @@ end
 section
 open CategoryTheory
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 namespace CoefficientEquivalenceCochains
@@ -325,8 +321,6 @@ section
 open CategoryTheory
 open ArithmeticGroupCohomology (funRep funRho)
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 namespace KernelMapFinsum
@@ -476,8 +470,6 @@ open CategoryTheory
 open ArithmeticGroupCohomology (funRep funRho)
 open ArithmeticGroupCohomology.Top (Cos)
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 namespace DualTorsionRepresentation
@@ -615,8 +607,6 @@ open CategoryTheory
 open ArithmeticGroupCohomology (funRep funRho)
 open ArithmeticGroupCohomology.Top (Cos)
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 namespace MultiplicativelyClosedKillers
@@ -727,8 +717,6 @@ section
 open CategoryTheory
 open ArithmeticGroupCohomology.Top (Cos)
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 theorem vanC_of_duality_of_universalCoefficientKilling (hD : Top.Dual) (hU : UniversalCoefficientDuality) (hK : UniversalCoefficientKilling) (hV : TorsionCoefficientVanishing₂) : CompactSupportVanishingAboveMiddle := by

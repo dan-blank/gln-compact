@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.Families.DihedralFamily.Statement
 import ArtinConjecture.GaloisFields.Families.DihedralFamily.QuadraticDatum
 import ArtinConjecture.GaloisFields.Families.DihedralFamily.IntegralExtension
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 open ArtinGalois.Fam
 open DworkFamily.St (Fld Qb Zb Ql AbsGaloisRat Gal IsFrob)
 noncomputable section

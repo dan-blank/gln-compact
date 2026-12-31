@@ -1,10 +1,8 @@
 import ForMathlib.Compatibility.Statements
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.FormalGroup.Points
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_MvFormalGroup_existsUnique_isComm_and_apply_eq_adicEval_of_natural_of_isNilpotent
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -779,10 +777,8 @@ theorem solution
 end
 end S_MvFormalGroup_existsUnique_isComm_and_apply_eq_adicEval_of_natural_of_isNilpotent
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

@@ -5,8 +5,6 @@ import Functoriality.SmallRank.LFunctions.LandauSiegelZeros.GammaFactorShape
 section
 open NumberField Filter Topology Complex Matrix Polynomial
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace CyclicBaseChange.C.CogdellPiatetskiShapiroConverse.Eu
@@ -177,8 +175,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Complex
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.C.CogdellPiatetskiShapiroConverse.Eu
 open UnitaryConverseTheorem UnitaryConverseTheorem.Cp UnitaryConverseTheorem.Cp.Eu
@@ -203,8 +199,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Complex
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.C.CogdellPiatetskiShapiroConverse.Eu
 open UnitaryConverseTheorem UnitaryConverseTheorem.Cp UnitaryConverseTheorem.Cp.Eu
@@ -262,8 +256,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Complex
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.C.CogdellPiatetskiShapiroConverse.Eu
 open UnitaryConverseTheorem UnitaryConverseTheorem.Cp UnitaryConverseTheorem.Cp.Eu
@@ -349,8 +341,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Complex
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.C.CogdellPiatetskiShapiroConverse.Eu
 open UnitaryConverseTheorem UnitaryConverseTheorem.Cp UnitaryConverseTheorem.Cp.Eu
@@ -399,8 +389,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Complex
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.C.CogdellPiatetskiShapiroConverse.Eu
 open UnitaryConverseTheorem UnitaryConverseTheorem.Cp UnitaryConverseTheorem.Cp.Eu

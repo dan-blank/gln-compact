@@ -3,11 +3,9 @@ import ForMathlib.Compatibility.MemLp
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Towers.GaussFields.GaussPointClasses
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Towers.TowersToLine.FormPullback
 
-section
 
 namespace AbsoluteGrothendieck.CrossedProductExtension.W82.Ls
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.CrossedProductExtension.L0 AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers AbsoluteGrothendieck.CrossedProductExtension.TowerFormsPoints AbsoluteGrothendieck.CrossedProductExtension.TowerFormsPoints.KY Filter Topology
-set_option autoImplicit false
 noncomputable section
 variable {p : ℕ} [Fact p.Prime]
 
@@ -52,19 +50,15 @@ theorem eventually_mem_open_of_same_limit_place₂ (T : Pre0 A) (O : Place (Qb p
 
 end
 end AbsoluteGrothendieck.CrossedProductExtension.W82.Ls
-end
 
-section
 
 namespace AbsoluteGrothendieck.CrossedProductExtension.W82.Ls
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.CrossedProductExtension.L0 AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers AbsoluteGrothendieck.CrossedProductExtension.TowerFormsPoints AbsoluteGrothendieck.CrossedProductExtension.TowerFormsPoints.KY Filter Topology
-set_option autoImplicit false
 noncomputable section
 variable {p : ℕ} [Fact p.Prime]
 
 variable {X : Ctx p} {A : Arith X}
 
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in
@@ -160,13 +154,10 @@ theorem zeroSequence_stabilizer_relIndex_ne_zero (h : In p) (T : Pre A) {M : Mod
 
 end
 end AbsoluteGrothendieck.CrossedProductExtension.W82.Ls
-end
 
-section
 
 namespace AbsoluteGrothendieck.CrossedProductExtension.W82.Ls
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.CrossedProductExtension.L0 AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers AbsoluteGrothendieck.CrossedProductExtension.TowerFormsPoints AbsoluteGrothendieck.CrossedProductExtension.TowerFormsPoints.KY Filter Topology
-set_option autoImplicit false
 noncomputable section
 variable {p : ℕ} [Fact p.Prime]
 
@@ -227,4 +218,3 @@ theorem limitClassHasPlaceCocycle_of_in₂ (h : In p) : LimitClassHasPlaceCocycl
 
 end
 end AbsoluteGrothendieck.CrossedProductExtension.W82.Ls
-end

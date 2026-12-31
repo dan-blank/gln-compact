@@ -11,7 +11,6 @@ def RelAtEveryPrime (σ : padicAbsGaloisGroup p) (φ : X.F ≃* X'.F) (e : Arith
 
 end AbsoluteGrothendieck.ClosedSurfaceTowers.Tr
 
-section
 
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.Tr
 open AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.OM
@@ -95,9 +94,7 @@ end
 
 end AbsoluteGrothendieck.ClosedSurfaceTowers.Tr
 
-end
 
-section
 
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.Tr
 open AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.OM
@@ -176,9 +173,7 @@ end
 
 end AbsoluteGrothendieck.ClosedSurfaceTowers.Tr
 
-end
 
-section
 
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.Tr
 open AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.OM
@@ -277,9 +272,7 @@ end
 
 end AbsoluteGrothendieck.ClosedSurfaceTowers.Tr
 
-end
 
-section
 
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.Tr
 open AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.OM
@@ -375,9 +368,7 @@ end
 
 end AbsoluteGrothendieck.ClosedSurfaceTowers.Tr
 
-end
 
-section
 
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.Tr
 open AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.OM
@@ -461,9 +452,7 @@ end
 
 end AbsoluteGrothendieck.ClosedSurfaceTowers.Tr
 
-end
 
-section
 
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.Tr
 open AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.OM
@@ -520,4 +509,3 @@ end
 
 end AbsoluteGrothendieck.ClosedSurfaceTowers.Tr
 
-end

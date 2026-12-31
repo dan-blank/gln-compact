@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.Monodromy.CharacterPoints
 import ArtinConjecture.AllFieldsProofs.BaseChange.IwasawaProductPrimes.PrimeBaseChange
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.CompleteLocalDomainArc
 open ArtinSoluble ArtinSoluble.CA Iwasawa IsLocalRing ArtinAllFields

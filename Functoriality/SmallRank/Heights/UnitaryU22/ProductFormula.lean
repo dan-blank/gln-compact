@@ -6,7 +6,6 @@ import Functoriality.SmallRank.RealGroups.SymmetricSpaces.GroupActions
 section
 open NumberField Matrix
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 
@@ -46,7 +45,6 @@ end
 section
 open NumberField Matrix
 open scoped ComplexOrder
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.HeightQuadraticForm
 variable {κ : Type} [Fintype κ] [DecidableEq κ]
@@ -110,7 +108,6 @@ end
 section
 open NumberField Matrix Function
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.HeightQuadraticForm
 variable {E : Type} [Field E] [NumberField E] {κ : Type} [Fintype κ] [DecidableEq κ]
@@ -202,7 +199,6 @@ end
 section
 open NumberField Matrix Function
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.HeightQuadraticForm
 
@@ -283,7 +279,6 @@ end
 section
 open NumberField Matrix
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 def L4 : Prop := ∀ (E : Type) [Field E] [NumberField E] [IsCMField E] (k T : Type) [Field k] [Finite k] [CommRing T]
@@ -304,7 +299,6 @@ end
 end
 section
 open CategoryTheory NumberField
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 def LevInj : Prop := ∀ (S T Γ 𝒢 : Type) [CommRing S] [CommRing T] [Algebra S T] [Group Γ] [Group 𝒢] (ι : Γ →* 𝒢)
@@ -317,7 +311,6 @@ end
 end
 section
 open CategoryTheory groupCohomology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 namespace LevelTraceInjectivity
@@ -382,7 +375,6 @@ end
 section
 open NumberField Matrix
 open scoped ComplexOrder
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.HeightProductBounds
 open ArithmeticGroupCohomology.HeightQuadraticForm
@@ -427,7 +419,6 @@ end
 section
 open NumberField Matrix
 open scoped ComplexOrder
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.HeightProductBounds
 open ArithmeticGroupCohomology.HeightQuadraticForm
@@ -495,7 +486,6 @@ end
 section
 open NumberField Matrix IsDedekindDomain
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.HeightProductBounds
 variable {E : Type} [Field E] [NumberField E] [IsCMField E]
@@ -607,7 +597,6 @@ end
 section
 open NumberField Matrix IsDedekindDomain
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 open ArithmeticGroupCohomology.HeightProductBounds

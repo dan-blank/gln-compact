@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EveryField.RankInduction.BlockSpace
 import ArtinConjecture.AllFields.EveryField.RankInduction.TwoFlags
 import ArtinConjecture.AllFields.EveryField.RankInduction.SummandsAndTwists
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.SmoothAdjoinEquations
 open ArtinAllFields.EF ArtinAllFields.EF.RankInduction₂ ArtinSoluble ArtinSoluble.CA ArtinAllFields.Gal IsLocalRing Ideal.Quotient

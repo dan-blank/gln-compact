@@ -13,9 +13,6 @@ import Functoriality.SmallRank.GaloisRepresentations.SolubleArtin.PrescribedChar
 import Functoriality.SmallRank.PadicGroups.LocalLanglands.MainTheorems
 section
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace NonSolubleDescent
 namespace SylowEquivariantSections
@@ -239,7 +236,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonSolubleDescent
 namespace AbstractDescent
@@ -462,7 +458,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonSolubleDescent
 namespace AbstractDescent
@@ -653,7 +648,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonSolubleDescent
 namespace CyclicDescentStep
@@ -814,7 +808,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonSolubleDescent
 namespace CyclicDescentStep
@@ -1001,8 +994,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonSolubleDescent
 namespace ClassFunctionFreeness
@@ -1187,8 +1178,6 @@ end
 section
 open scoped Classical
 open Module
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonSolubleDescent
 namespace RepresentationTraceTensor
@@ -1302,8 +1291,6 @@ end
 section
 open scoped Classical
 open Module
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonSolubleDescent
 namespace RepresentationTraceTensor
@@ -1400,8 +1387,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonSolubleDescent
 namespace RepresentationTraceTensor
@@ -1465,7 +1450,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonSolubleDescent
 namespace TwistTransitivity
@@ -1596,7 +1580,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonSolubleDescent
 namespace TwistTransitivity
@@ -1749,8 +1732,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonSolubleDescent
 namespace BrauerInducedCharacters
@@ -1895,7 +1876,6 @@ theorem brN : BrN := fun Γ _ _ N G hN hNG χ n θ hn hsc => by
 end NonSolubleDescent
 end
 end
-section
 namespace NonSolubleDescent.A
 theorem fr : Free := free bas gp
 theorem cy : Cyc := cyc bas gp
@@ -1906,12 +1886,9 @@ theorem desc : FormalDescent := formalDescent_holds (st2 bas gp fr cy gs tr) (st
 theorem fib : FormalFibres := formalFibres_holds bas fr brN rp
 theorem crc : CRc := cRc bas
 end NonSolubleDescent.A
-end
-section
 namespace NonSolubleDescent.B
 theorem O : TotallyRealFunctoriality.Open := LocalLanglandsCorrespondence.LocalLanglandsMain.op LocalLanglandsCorrespondence.Top.coh
 theorem I : AutomorphicTensorProduct.In := O.core.gl
 theorem fi : FsI := fsI fsA
 theorem ag : AuG := auG SolubleTowers.art fsA
 end NonSolubleDescent.B
-end

@@ -1,7 +1,6 @@
 import Reciprocity.RegularWeight.Families.ChangeOfWeight.CoefficientFunctor
 import Reciprocity.RegularWeight.Families.Patching.FiniteSlopeFunctor
 import Reciprocity.RegularWeight.Statements.WeightChange.PatchedFunctors
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -78,8 +77,6 @@ end
 end AnchoredKilling
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -118,5 +115,4 @@ theorem anchored_killing_holds : ChangeOfWeight.T.AnchoredAnnihilation := by
     rw [e, pow_two, mul_smul, AnchoredKilling.anchored_hecke_sub_smul_eq_zero 𝔇 t u p 𝒦 hA' M j v, smul_zero]
 
 end ChangeOfWeight
-end
 end

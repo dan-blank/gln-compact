@@ -9,7 +9,6 @@ open scoped Topology ENNReal ComplexConjugate Classical
 open MeasureTheory Filter Matrix
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula
 section gen
@@ -115,7 +114,6 @@ open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open DefiniteUnitaryGroup (HasChar Match IsPrd reducedNorm₂ IsUnramifiedTwist LocalAlgebraAt Spl)
 open WeilDeligneTheory (Mat)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula
 section loc
@@ -205,7 +203,6 @@ def LocalJacquetLanglandsTransfer : Prop := ForAllLocalDivisionAlgebras fun _ _ 
 end SimpleTraceFormula
 end
 end
-section
 noncomputable section
 namespace SimpleTraceFormula
 theorem cone : WeylConeCharacterIndependence := fun T _ n s c h0 h => by
@@ -242,7 +239,6 @@ theorem cone : WeylConeCharacterIndependence := fun T _ n s c h0 h => by
       exact this)
   exact fun α hα => (mul_eq_zero.1 (li ⟨α, hα⟩)).resolve_right (nz _ _)
 end SimpleTraceFormula
-end
 end
 section
 open scoped Topology Classical Pointwise
@@ -454,7 +450,6 @@ end
 section
 open scoped Topology Classical Pointwise
 open Filter Matrix Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.ProperConjugation
 open SimpleTraceFormula.SupercuspidalOrbitalVanishing

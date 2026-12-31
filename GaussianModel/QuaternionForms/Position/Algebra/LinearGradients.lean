@@ -4,7 +4,6 @@ noncomputable section
 namespace QuaternionForms.Position
 open Set Function Filter Topology MeasureTheory Walls Quaternion
 open scoped ENNReal
-set_option linter.unusedSectionVars false
 
 theorem mem_of_functionals {M : Submodule ℝ ℍ} {q : ℍ} (h : ∀ Λ : ℍ →L[ℝ] ℝ, (∀ c ∈ M, Λ c = 0) → Λ q = 0) : q ∈ M :=
   M.orthogonal_orthogonal ▸ fun w m => h (innerSL ℝ w) ((M.mem_orthogonal' w).1 m)

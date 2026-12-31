@@ -8,7 +8,6 @@ import Functoriality.SmallRank.GaloisRepresentations.RankOne.ParameterOperations
 import Functoriality.SmallRank.AutomorphicForms.RankOne.Lemmas
 set_option autoImplicit false
 set_option maxHeartbeats 800000
-set_option linter.unusedSectionVars false
 open NumberField IsDedekindDomain Matrix
 noncomputable section
 namespace ArtinGaloisProofs.FullInducedIsomorphism

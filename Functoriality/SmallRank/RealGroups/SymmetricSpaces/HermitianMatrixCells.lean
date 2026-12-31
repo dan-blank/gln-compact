@@ -488,7 +488,6 @@ end
 section
 open Matrix Topology NumberField
 open scoped ComplexOrder
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.PositiveDefiniteTwoByTwo
 
@@ -763,7 +762,6 @@ end
 section
 open Matrix Topology NumberField
 open scoped ComplexOrder
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.PositiveDefiniteTwoByTwo
 
@@ -964,7 +962,6 @@ section
 open NumberField Matrix
 open scoped ComplexOrder
 open LocalHarmonicAnalysis.FlathNumberField (AdeleRingProduct ArchimedeanCompletionProduct φK eC eR)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 namespace UnitaryAdelicTopology
@@ -1107,7 +1104,6 @@ section
 open NumberField Matrix
 open scoped ComplexOrder
 open LocalHarmonicAnalysis.FlathNumberField (AdeleRingProduct ArchimedeanCompletionProduct φK eC eR)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 namespace UnitaryAdelicTopology
@@ -1143,7 +1139,6 @@ section
 open NumberField Matrix
 open scoped ComplexOrder
 open LocalHarmonicAnalysis.FlathNumberField (AdeleRingProduct ArchimedeanCompletionProduct φK eC eR)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 namespace UnitaryAdelicTopology
@@ -1272,7 +1267,6 @@ section
 open NumberField Matrix
 open scoped ComplexOrder
 open LocalHarmonicAnalysis.FlathNumberField (AdeleRingProduct ArchimedeanCompletionProduct φK eC eR)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 namespace UnitaryAdelicTopology
@@ -1348,7 +1342,6 @@ section
 open NumberField Matrix
 open scoped ComplexOrder
 open LocalHarmonicAnalysis.FlathNumberField (AdeleRingProduct ArchimedeanCompletionProduct φK eC eR)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 open UnitaryAdelicTopology
@@ -1404,7 +1397,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 namespace PowerSubgroupHom
@@ -1473,7 +1465,6 @@ end
 section
 open Matrix UnitaryLift
 open scoped ComplexOrder
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 namespace PowerSubgroupHom
@@ -1593,7 +1584,6 @@ end
 section
 open NumberField Matrix UnitaryLift
 open scoped ComplexOrder
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 namespace PowerSubgroupHom
@@ -1682,7 +1672,6 @@ end
 end
 section
 open NumberField Matrix UnitaryLift
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 open PowerSubgroupHom CMEmbeddingDeterminant
@@ -1706,7 +1695,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace DerivedPatching.KlingenSiegelGeneration
 open UnitaryLift ArithmeticGroupCohomology
@@ -1850,11 +1838,7 @@ theorem gen_top (g : EvenUnitaryGroup 2 F) : g ∈ klingen F ⊔ siegel F := by
 end DerivedPatching.KlingenSiegelGeneration
 end
 end
-section
 theorem ArithmeticGroupCohomology.genU : ArithmeticGroupCohomology.KlingenSiegelGenerate := fun _ _ _ _ => top_unique fun g _ => DerivedPatching.KlingenSiegelGeneration.gen_top g
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 theorem incidence_lines_planes : LinePlaneIncidenceUnitary := linePlaneIncidenceUnitary_of htU_holds wittIsotropicPairUnitary₂ htP_holds
@@ -1868,5 +1852,4 @@ theorem geoP : GeometryPGL :=
   geometryPGL_of euclideanCellPGL₂ continuousActionPGL₂ orientationPGL_holds htP_holds (htInvP htP_holds prodF) (northcottPGL_of_productFormula prodF htP_holds) horoballConvexPGL₂ propP clsP
     (coreP htP_holds) incidence_lines_planes
 end ArithmeticGroupCohomology
-end
 end

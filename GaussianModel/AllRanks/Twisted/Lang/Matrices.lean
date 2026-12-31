@@ -5,7 +5,6 @@ namespace Grand.Twisted
 open Polynomial Finset Mirror Matrix
 open Fintype (card equivFin)
 noncomputable section
-set_option linter.unusedSectionVars false
 
 variable {A R β ι κ I : Type} [CommRing A] [CommRing R] {p D N n m : ℕ}
 

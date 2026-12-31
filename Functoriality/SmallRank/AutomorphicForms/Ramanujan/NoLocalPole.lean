@@ -24,7 +24,6 @@ import Functoriality.SmallRank.AutomorphicForms.SolubleTransfers.GroupRingCancel
 section
 open NumberField Filter Matrix
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.TemperedSphericalNoPole
 open AutomorphicRepresentationsGL hiding WBC ev
@@ -134,7 +133,6 @@ end
 section
 open NumberField Filter Topology Polynomial
 open scoped Classical ComplexConjugate
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.TemperedSphericalNoPole
 open AutomorphicRepresentationsGL hiding WBC ev
@@ -257,8 +255,6 @@ end
 section
 open NumberField Filter Topology Set
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.TemperedSphericalNoPole
 open AutomorphicRepresentationsGL RankinSelbergTheory CMBaseChange
@@ -401,8 +397,6 @@ end
 section
 open NumberField Filter Topology Set
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.TemperedSphericalNoPole
 open AutomorphicRepresentationsGL RankinSelbergTheory CMBaseChange BaseChangeAndInduction.QuadraticCharacterInduction
@@ -525,8 +519,6 @@ end
 section
 open NumberField Filter Topology Polynomial
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.TemperedSphericalNoPole
 open AutomorphicRepresentationsGL hiding WBC ev
@@ -625,8 +617,6 @@ end
 section
 open NumberField IsDedekindDomain Filter
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.TemperedSphericalNoPole
 open AutomorphicRepresentationsGL hiding WBC
@@ -770,8 +760,6 @@ end
 section
 open NumberField Filter Topology Polynomial
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange
 open AutomorphicRepresentationsGL hiding WBC ev

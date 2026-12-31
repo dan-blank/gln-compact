@@ -1,7 +1,6 @@
 import AnabelianGeometry.SectionConjecture.Jacobians.SemilinearAction
 import AnabelianGeometry.SectionConjecture.Jacobians.GaloisDescent
 
-set_option autoImplicit false
 
 noncomputable section
 namespace SectionsAndComplements.Jac

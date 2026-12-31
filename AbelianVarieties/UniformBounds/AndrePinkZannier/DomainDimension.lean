@@ -1,7 +1,6 @@
 import AbelianVarieties.UniformBounds.Markings.BlockSum
 import ZilberPink.SiegelEffective.UniformBounds.FibrePowerStatements
 
-set_option autoImplicit false
 noncomputable section
 namespace AndrePinkZannierTheory.P.PairDomainDimension
 open SiegelZilberPink Matrix Module AbelianUniformBounds.P.MarkedBlockSum

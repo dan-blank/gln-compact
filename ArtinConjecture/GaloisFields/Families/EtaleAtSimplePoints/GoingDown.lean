@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.Families.EtaleAtSimplePoints.OccurringPoints
 import ArtinConjecture.GaloisFields.Families.EtaleAtSimplePoints.GenericFibre
 set_option autoImplicit false
 set_option maxHeartbeats 800000
-set_option linter.style.haveILetI false
 open scoped TensorProduct
 noncomputable section
 namespace ArtinGaloisProofs.f6_63v

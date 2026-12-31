@@ -1,7 +1,6 @@
 import Reciprocity.RegularWeight.HeckeAlgebras.OrdinaryCount.Degrees
 import Reciprocity.RegularWeight.EtaleCohomology.NearbyCycleOperators.ModelsAndPoints
 import Reciprocity.RegularWeight.ModuliSpaces.Correspondences.LocalTheorem
-section
 noncomputable section
 namespace UnitaryVanishing
 open IwahoriModel (Rank)
@@ -32,7 +31,6 @@ structure PointHypotheses₃ : Prop where
   simP : SimP
   limP : OpenSetOfCell
 end UnitaryVanishing
-end
 end
 section
 open CategoryTheory Limits AlgebraicGeometry NumberField IsLocalRing
@@ -120,7 +118,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open scoped Classical
 noncomputable section
 namespace UnitaryVanishing
@@ -426,7 +423,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField
 open scoped Classical
 noncomputable section
@@ -550,7 +546,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory AlgebraicGeometry NumberField
 open scoped Classical
 noncomputable section
@@ -661,7 +656,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory AlgebraicGeometry NumberField
 open scoped Classical
 noncomputable section
@@ -755,7 +749,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory AlgebraicGeometry NumberField
 open scoped Classical
 noncomputable section
@@ -826,7 +819,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory AlgebraicGeometry NumberField
 open scoped Classical
 noncomputable section

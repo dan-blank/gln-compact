@@ -7,7 +7,6 @@ import Mathlib.RingTheory.DedekindDomain.IntegralClosure
 import Mathlib.NumberTheory.RamificationInertia.Galois
 import Mathlib.NumberTheory.RamificationInertia.Unramified
 
-set_option autoImplicit false
 
 noncomputable section
 namespace AbelianMotives.ClassicalResults₂.NeronOggShafarevich₂.Etale

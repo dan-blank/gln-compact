@@ -1,6 +1,5 @@
 import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.SatoTateUniqueness.OpenSubgroups
 
-set_option autoImplicit false
 
 noncomputable section
 

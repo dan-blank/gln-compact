@@ -1,6 +1,5 @@
 import Motives.AbelianVarieties.ClassicalResults.GaloisRepresentations.WeightOneSystems.LocalStatements
 
-set_option autoImplicit false
 
 namespace AbelianMotives.ClassicalResults₂.WeightOneSystems
 

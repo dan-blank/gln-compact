@@ -4,7 +4,6 @@ import AbcConjecture.NumberFields.ThetaHeights.ThetaRelations.Main
 import AbcConjecture.NumberFields.ThetaHeights.ThetaRing.Vanishing.Main
 import AbcConjecture.NumberFields.ThetaHeights.Level.ThetaCone
 
-set_option autoImplicit false
 
 noncomputable section
 namespace SiegelZilberPink.N

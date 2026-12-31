@@ -2,10 +2,8 @@ import Mathlib.RingTheory.Finiteness.Basic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.Constructions
 import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
-section
 namespace FermatProofs.S_AlgebraicGeometry_OModulePresheaf_cechFinite_iff_of_cochain_equiv
 
-set_option autoImplicit false
 
 universe u
 
@@ -81,7 +79,6 @@ theorem solution
   AlgebraicGeometry.OModulePresheaf.cechFinite_iff_of_cochainEquiv F G K K' e he
 end S_AlgebraicGeometry_OModulePresheaf_cechFinite_iff_of_cochain_equiv
 end FermatProofs
-end
 section
 
 universe u
@@ -94,10 +91,8 @@ theorem AlgebraicGeometry.OModulePresheaf.cechFinite_iff_of_cochain_equiv
     (e : ∀ q, F.cochain K q ≃ₗ[R] G.cochain K' q) (he : ∀ q x, e (q + 1) (F.d K q x) = G.d K' q (e q x)) :
     F.CechFinite K ↔ G.CechFinite K' := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_OModulePresheaf_cechFinite_iff_of_cochain_equiv.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_OModulePresheaf_cechFinite_pushforward_iff
 
-set_option autoImplicit false
 
 universe u
 
@@ -191,7 +186,6 @@ theorem solution
     (AlgebraicGeometry.OModulePresheaf.pushforwardCochainEquiv_d i H K)).symm
 end S_AlgebraicGeometry_OModulePresheaf_cechFinite_pushforward_iff
 end FermatProofs
-end
 section
 
 universe u

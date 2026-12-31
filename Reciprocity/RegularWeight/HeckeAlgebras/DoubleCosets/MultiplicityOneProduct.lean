@@ -2,7 +2,6 @@ import Reciprocity.RegularWeight.Families.Patching.FiniteSlopeFunctor
 import Mathlib.Algebra.MvPolynomial.Basic
 import Reciprocity.RegularWeight.Families.Patching.AdicCompletenessLocalBase
 import Reciprocity.RegularWeight.Families.Patching.ChainMapCohomology
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -57,8 +56,6 @@ end
 end DoubleCosetKernelConvolution
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -121,7 +118,6 @@ theorem heckeOperator_mul_holds : ChangeOfWeight.T.HeckeOperatorMul := by
   rw [mul_smul, ← act t'' b3 f3, conv, act t' b2 f2, act t b1 f1]
 end ChangeOfWeight
 
-end
 end
 section
 
@@ -216,7 +212,6 @@ end NullIdealFibreSum
 end ChangeOfWeight
 end
 end
-section
 
 namespace ChangeOfWeight.SpanAnnihilation
 
@@ -253,8 +248,6 @@ theorem kill_all (𝔇 : PatchedFunctor A Δ Tp U) (t : Tp) (u : A) {ι : Type} 
     exact Subsingleton.elim _ _
 
 end ChangeOfWeight.SpanAnnihilation
-end
-section
 
 namespace ChangeOfWeight.ScalarAnnihilationEvaluation
 
@@ -299,8 +292,6 @@ theorem ev_comp {A V : Type} [CommRing A] {H : ℕ → Type} [∀ n, CommRing (H
   | mul_X p v hp => simp only [map_mul, Pi.mul_apply, hp, MvPolynomial.eval₂Hom_X']
 
 end ChangeOfWeight.ScalarAnnihilationEvaluation
-end
-section
 
 namespace ChangeOfWeight.AnnihilationInductionStep
 open StableSubringClosure QuotientRepresentativeCover InversePowerLevel ScalarAnnihilationEvaluation
@@ -367,8 +358,6 @@ theorem exists_mvPolynomial_sub_smul_eq_zero (𝔇 : PatchedFunctor A Δ Tp U) (
   exact hyτ n hn q v
 
 end ChangeOfWeight.AnnihilationInductionStep
-end
-section
 
 namespace ChangeOfWeight.FiltrationAnnihilation
 
@@ -418,8 +407,6 @@ theorem kl_ext (𝔇 : PatchedFunctor A Δ Tp U) (t : Tp) (u : A) (M : Profinite
   rw [← x.2 _ _ hl, ← x'.2 _ _ hl, h l]
 
 end ChangeOfWeight.FiltrationAnnihilation
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -468,5 +455,4 @@ def longExactRestrictScalars (L : LongExactSequence₂ T) : LongExactSequence₂
 end
 end DeltaFunctorRestrictScalars
 end ChangeOfWeight
-end
 end

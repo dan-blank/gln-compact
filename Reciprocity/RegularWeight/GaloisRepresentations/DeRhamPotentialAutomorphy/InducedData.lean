@@ -1,6 +1,5 @@
 import Reciprocity.RegularWeight.GaloisRepresentations.DeRhamPotentialAutomorphy.FieldExtensionStep
 import Reciprocity.RegularWeight.GaloisRepresentations.DeRhamCase.Substatements
-section
 
 noncomputable section
 namespace DeRhamReciprocity.DeRhamPotentialAutomorphy
@@ -11,7 +10,6 @@ theorem xStepF_holds : XStepF := FieldExtensionStep₂.xStepF
 end DeRhamExtensionStep
 end DeRhamReciprocity.DeRhamPotentialAutomorphy
 
-end
 end
 section
 
@@ -27,7 +25,6 @@ open SemistableCompatibility (DrW IsWeilDelignePure IsWeilDelignePureZeroMonodro
 open SemistableCompatibility.I (HasWp HasMonodromyCharacter NZp IsStableFinitePlaceSet RankTwoBlockWithMonodromy)
 open RegularReciprocity (W0)
 namespace DeRhamInducedPairSetup
-set_option linter.dupNamespace false
 
 variable {p n : ℕ} [Fact p.Prime]
 

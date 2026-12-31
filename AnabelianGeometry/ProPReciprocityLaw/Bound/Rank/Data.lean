@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.Bound.Rank.Turn
 import AbelianVarieties.PadicPeriodBound.TranscendenceDegreeOne.Heights.EqualityCaseToChain.Chain
 
-set_option autoImplicit false
 
 open Filter Topology Matrix Fintype NumberField
 

@@ -1,7 +1,6 @@
 import GaussianModel.ArthurParameters.Trace.Limit.SubvarietyMorphism
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 800000
 noncomputable section
 namespace ArthurParameters.Limit

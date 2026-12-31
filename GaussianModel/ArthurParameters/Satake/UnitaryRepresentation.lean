@@ -6,7 +6,6 @@ import Mathlib.LinearAlgebra.Trace
 import Mathlib.Analysis.Complex.Polynomial.Basic
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArthurParameters.Satake
 open Matrix Cartan

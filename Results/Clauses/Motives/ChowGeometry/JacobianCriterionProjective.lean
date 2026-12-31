@@ -1,7 +1,6 @@
 import Results.Clauses.Motives.Correspondences.GeometricSteps
 import Results.Clauses.Motives.ChowGeometry.JacobianCriterion
 
-set_option autoImplicit false
 
 open AlgebraicGeometry CategoryTheory ReciprocityAllWeights.EtaleCohomologyOfVarieties
 

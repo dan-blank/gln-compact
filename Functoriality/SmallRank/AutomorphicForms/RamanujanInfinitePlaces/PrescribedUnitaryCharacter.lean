@@ -4,8 +4,6 @@ import Functoriality.SmallRank.AutomorphicForms.Ramanujan.TensorPowers
 section
 open NumberField Filter Matrix Topology
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.ExponentSumReal
 open AutomorphicRepresentationsGL hiding WBC ev
@@ -58,8 +56,6 @@ end
 section
 open NumberField Filter Matrix Topology
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.ExponentSumReal
 open AutomorphicRepresentationsGL hiding WBC ev
@@ -158,8 +154,6 @@ end
 section
 open NumberField Filter Matrix Topology
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange
 open AutomorphicRepresentationsGL hiding WBC ev

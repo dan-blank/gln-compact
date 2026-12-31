@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.GaloisRepresentations.ParameterFamilies.ClassFromParameter
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField
 open NumberField.ComplexEmbedding (conjugate)
 open scoped Classical Quaternion

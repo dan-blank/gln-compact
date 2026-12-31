@@ -4,7 +4,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.Transport.Modules.SpannedComplex
 noncomputable section
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 
 namespace FormsAsCovers.Summit.Diagonal.PartialClassEmbedding
 

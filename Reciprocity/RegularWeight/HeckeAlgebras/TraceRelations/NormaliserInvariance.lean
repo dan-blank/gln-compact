@@ -5,9 +5,7 @@ import Reciprocity.RegularWeight.HeckeAlgebras.TraceRelations.TraceSurjective
 import Reciprocity.RegularWeight.HeckeAlgebras.TaylorWilesLevel.TraceCharacterisation
 import Reciprocity.RegularWeight.HeckeAlgebras.TaylorWilesLevel.UProductsTraceRelation
 import Reciprocity.RegularWeight.HomologicalAlgebra.LevelCochains.FunctionSpaces
-section
 
-set_option linter.unusedVariables false
 namespace Classicality
 namespace CosetSumRightInvariance
 
@@ -39,7 +37,6 @@ theorem sum_right {G V : Type} [Group G] [AddCommMonoid V] (H : Subgroup G) (Y :
 
 end CosetSumRightInvariance
 end Classicality
-end
 section
 
 open ChangeOfWeight Filter NumberField MvPolynomial CategoryTheory
@@ -49,8 +46,6 @@ open ArithmeticGroupCohomology (GLa GLq)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel MaximalCompactAtQ IwahoriPowerSubgroupPi GQ IwQ)
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace TraceRelationsConjugate
@@ -110,7 +105,6 @@ open ArithmeticGroupCohomology (GLa GLq)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel MaximalCompactAtQ IwahoriPowerSubgroupPi GQ IwQ)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace IwahoriTorusOperators
@@ -144,8 +138,6 @@ open ArithmeticGroupCohomology (GLa GLq)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel MaximalCompactAtQ IwahoriPowerSubgroupPi GQ piQ)
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace UOperatorTracePreservation

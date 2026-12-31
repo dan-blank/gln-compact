@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.Index.Main
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.TateModule.GeometricMonodromy
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Two.Tate

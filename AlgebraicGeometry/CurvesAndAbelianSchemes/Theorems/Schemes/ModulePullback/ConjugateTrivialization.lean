@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_pullback_map_conj_eq_trivialization_of_pullback_map_eq_trivialization
 
-set_option autoImplicit false
 
 universe u
 
@@ -277,10 +275,8 @@ theorem solution
   exact congrArg Iso.hom key
 end S_AlgebraicGeometry_Scheme_Modules_pullback_map_conj_eq_trivialization_of_pullback_map_eq_trivialization
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

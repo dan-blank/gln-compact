@@ -1,7 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.AdelicLevels.ResidualEigenform.Model.CoefficientSystem.UniformiserNorms
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinAllFieldsProofs.ResidualEigenfunction.ModelCoefficientSystem
 open NumberField IsDedekindDomain

@@ -3,7 +3,6 @@ import Functoriality.SmallRank.AutomorphicForms.CuspidalBasics.FiniteAdeles
 section
 open NumberField Matrix
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace UnitaryAsFixedPoints
@@ -144,7 +143,6 @@ end
 section
 open NumberField Matrix
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields.LocallySupportedAdeles
 variable {E : Type} [Field E] [NumberField E] [IsCMField E]
@@ -273,7 +271,6 @@ end
 section
 open NumberField Matrix
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields.LocallySupportedAdeles
 variable {E : Type} [Field E] [NumberField E] [IsCMField E]
@@ -410,7 +407,6 @@ end
 section
 open NumberField Matrix
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields.LocallySupportedAdeles
 variable {E : Type} [Field E] [NumberField E] [IsCMField E]

@@ -1,6 +1,5 @@
 import Results.Clauses.AbelianVarieties.Statements.AlgebraicSteps
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AbelianCuspForms.WeilPairingPoints

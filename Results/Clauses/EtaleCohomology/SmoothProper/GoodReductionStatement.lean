@@ -1,6 +1,5 @@
 import Results.Clauses.EtaleCohomology.SmoothProper.LFunctionStatement
 
-set_option autoImplicit false
 
 noncomputable section
 

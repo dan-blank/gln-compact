@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.Families.SliceRings.Statements
 import ArtinConjecture.GaloisFields.Families.HidaLimit.DualBasisFormula
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 noncomputable section
 open Polynomial
 open scoped TensorProduct

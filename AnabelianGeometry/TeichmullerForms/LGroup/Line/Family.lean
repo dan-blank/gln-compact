@@ -1,6 +1,5 @@
 import AnabelianGeometry.TeichmullerForms.LGroup.Line.TopologicalMarkings
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.HyperbolicCurveLGroup.Line
@@ -10,7 +9,6 @@ open scoped unitInterval
 variable {k Ω : Type} [Field k] [Field Ω] [Algebra k[X] Ω] [Algebra (RatFunc k) Ω]
   [IsScalarTower k[X] (RatFunc k) Ω] [IsAlgClosure (RatFunc k) Ω] [IsAlgClosed k] [CharZero k]
 
-set_option linter.unusedSectionVars false
 
 namespace Family
 

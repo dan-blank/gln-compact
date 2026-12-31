@@ -19,7 +19,6 @@ theorem mass_biproduct_le (X : J → D) : σ.mass (⨁ X) ≤ ∑ a, σ.mass (X 
   simpa [σ.integral_rk, ← Finset.mul_sum] using h
 
 namespace Twists
-set_option linter.unusedSectionVars false
 
 theorem rows_act (f : A ⟶ M) (s : W.T a ⟶ W.T b) : W.rows f ≫ W.act M s = W.act A s ≫ W.rows f := by simp [rows, act]
 

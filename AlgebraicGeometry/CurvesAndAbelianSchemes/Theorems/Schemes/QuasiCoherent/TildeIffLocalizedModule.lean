@@ -1,6 +1,5 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_TopCat_Sheaf_isIso_of_isIso_app_of_isBasis
 
 universe u v w u'
@@ -18,7 +17,6 @@ theorem solution {C : Type u} [Category.{v} C] {X : TopCat.{w}}
   exact Functor.IsCoverDense.iso_of_restrict_iso φ this
 end S_TopCat_Sheaf_isIso_of_isIso_app_of_isBasis
 end FermatProofs
-end
 section
 
 universe u v w u'
@@ -29,7 +27,6 @@ theorem TopCat.Sheaf.isIso_of_isIso_app_of_isBasis {C : Type u} [Category.{v} C]
     {ι : Type u'} {B : ι → Opens X} (hB : Opens.IsBasis (Set.range B)) {F G : TopCat.Sheaf C X} (φ : F ⟶ G)
     (h : ∀ i, IsIso (φ.1.app (op (B i)))) : IsIso φ := by p2m_exact_reverting @_root_.FermatProofs.S_TopCat_Sheaf_isIso_of_isIso_app_of_isBasis.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_isIso_fromTildeGamma_iff_isLocalizedModule
 
 universe u
@@ -86,7 +83,6 @@ theorem solution {R : CommRingCat.{u}}
     exact (ConcreteCategory.isIso_iff_bijective _).mpr hb
 end S_AlgebraicGeometry_Scheme_Modules_isIso_fromTildeGamma_iff_isLocalizedModule
 end FermatProofs
-end
 section
 
 universe u

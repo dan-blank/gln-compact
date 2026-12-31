@@ -8,7 +8,6 @@ import AnabelianGeometry.PadicSection.Covers.Canonical
 import AnabelianGeometry.PadicSection.Excision.Hurwitz
 import AnabelianGeometry.PadicSection.Excision.KummerClasses
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.PadicSection.Excision

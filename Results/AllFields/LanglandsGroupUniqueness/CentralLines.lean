@@ -2,7 +2,6 @@ import Results.AllFields.SatoTateIndependence.ClassFieldTheory
 import Results.AllFields.SatoTateIndependence.ImagesOverGalois
 import Results.AllFields.WeilForm.Main
 
-set_option autoImplicit false
 
 noncomputable section
 

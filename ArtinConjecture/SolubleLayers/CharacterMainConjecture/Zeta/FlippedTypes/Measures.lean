@@ -7,7 +7,6 @@ open Filter Topology Iwasawa
 open PadicHodge (Qp)
 open Mix (𝕌)
 open scoped Iwasawa.Integral
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [Fact p.Prime]
 
 section

@@ -4,7 +4,6 @@ import ArtinConjecture.AllFields.EveryField.MainConjecture.Pole.Banach
 import ArtinConjecture.SolubleLayers.LinearMethod.Blocks.Rank.TateGaloisCohomology
 import ArtinConjecture.AllFieldsProofs.RankOne.ElementaryDivisors.CohomologyAtTwist
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical Matrix PowerSeries
 namespace ArtinAllFieldsProofs.MinorOrders
@@ -18,9 +17,6 @@ open ArtinAllFields.EF.LocalAtP (OfType IsOrd V2)
 open scoped ArtinAllFields.EF.An
 variable {p N : ℕ} [Fact p.Prime] [Fact (7 ≤ p)] [NeZero N] {𝔈 : Curve p} {E : ImagQuad p} {B : Base p} {F : Fld E} [B.Over F.G] {u : B.PrimesAboveP F.K} {𝒯 : Torus u.K}
   {t : Bool} {C : CompleteFieldOverPadicComplex p} {R : Type} [CommRing R] [IsCNL R] [PComplete p R] {X S T : F.Lev} {j : CompletedUnramifiedIntegers p u.K →+* R}
-set_option linter.unusedSimpArgs false
-set_option linter.style.haveILetI false
-set_option linter.unusedSectionVars false
 
 set_option maxHeartbeats 1000000 in
 theorem dec {χ : F.G →* Rˣ} {ι : 𝕆 R →+* C.C} (pt : IsPoint ι) {k : ℤ} {m : Emb p u.K → ℤ} (hi : High t m ![k]) (γ : Path 𝒯 t C m)

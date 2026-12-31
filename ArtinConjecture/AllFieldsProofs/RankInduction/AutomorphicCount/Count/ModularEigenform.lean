@@ -8,7 +8,6 @@ import ArtinConjecture.AllFieldsProofs.AdelicLevels.ResidualEigenform.Model.Exis
 import ArtinConjecture.AllFieldsProofs.AdelicLevels.UnitaryWeakApproximation.Main
 import ArtinConjecture.AllFieldsProofs.AdelicLevels.HighestWeightCharacter.Main
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.EligibleFormCount.Count
 

@@ -1,7 +1,6 @@
 import Functoriality.Statements.Statements.AutomorphicRepresentations.BorelJacquetModules
 import ForMathlib.Compatibility.MemLp
 open NumberField
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule.TypeSpaceFiniteDim
 open AutomorphicRepComparison (Fa IsAdelicLieCompactSubmodule IsIrreducibleAdelicSubquotient)

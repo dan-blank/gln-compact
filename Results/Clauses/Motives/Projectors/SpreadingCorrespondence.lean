@@ -2,7 +2,6 @@ import Results.Clauses.Motives.Projectors.Steps
 import Results.Clauses.EtaleCohomology.Automorphy.WeilConjectures
 import Functoriality.SmallRank.EtaleCohomology.ShimuraTower.SmoothProjectiveBaseChange
 
-set_option autoImplicit false
 
 noncomputable section
 

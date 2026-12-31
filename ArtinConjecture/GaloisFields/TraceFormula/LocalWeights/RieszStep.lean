@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.PadicGroups.KirillovPairing.ScalarMultiplication
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open MeasureTheory
 open scoped Classical ComplexConjugate
 noncomputable section

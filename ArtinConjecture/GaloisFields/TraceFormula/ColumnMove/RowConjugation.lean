@@ -1,10 +1,5 @@
 import ArtinConjecture.GaloisFields.TraceFormula.ColumnMove.ColumnUnipotent
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedTactic false
-set_option linter.unreachableTactic false
-set_option linter.unusedSimpArgs false
 open MeasureTheory Matrix
 open scoped Classical ComplexConjugate
 noncomputable section

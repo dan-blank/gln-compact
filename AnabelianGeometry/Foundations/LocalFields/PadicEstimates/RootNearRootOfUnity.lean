@@ -4,7 +4,6 @@ noncomputable section
 open Classical IntermediateField
 namespace PadicSections.G.RootNearRootOfUnity
 open PadicSections.G.SectionDatumSenTheory PadicSections.G.HR
-set_option linter.unusedSectionVars false
 
 variable {l n : ℕ} [hl : Fact l.Prime] {F : Type} [Field F] {a : Fin n → Option F}
 

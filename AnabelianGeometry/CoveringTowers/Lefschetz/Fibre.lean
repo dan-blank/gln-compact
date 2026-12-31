@@ -4,7 +4,6 @@ import AnabelianGeometry.CoveringTowers.Lefschetz.Equivariant
 import AnabelianGeometry.CoveringTowers.Surface.AlexanderMap
 import AnabelianGeometry.CoveringTowers.Traces.Stabilizer
 
-set_option autoImplicit false
 
 noncomputable section
 

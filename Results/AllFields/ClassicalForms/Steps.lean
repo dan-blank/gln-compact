@@ -1,6 +1,5 @@
 import Results.AllFields.ClassicalForms.Statement
 
-set_option autoImplicit false
 
 open NumberField IsDedekindDomain Filter Matrix Complex
 open NumberField.mixedEmbedding (mixedSpaceOfRealSpace)

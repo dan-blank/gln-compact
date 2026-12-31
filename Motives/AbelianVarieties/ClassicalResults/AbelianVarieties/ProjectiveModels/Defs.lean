@@ -2,7 +2,6 @@ import Motives.AbelianVarieties.ClassicalResults.Curves.InAbelianSchemes.Stateme
 import Motives.AbelianVarieties.ClassicalResults.AbelianVarieties.AppellHumbert.ComplexFibresDefs
 import Motives.AbelianVarieties.ClassicalResults.Families.VersalFamily.Statements
 
-set_option autoImplicit false
 
 noncomputable section
 namespace AbelianMotives.ClassicalResults₂.Cv

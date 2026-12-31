@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.HeckeAlgebras.SpectralMeasure.SphericalCharacter
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open NumberField Filter MeasureTheory Topology
 open scoped Classical ENNReal InnerProductSpace
 noncomputable section

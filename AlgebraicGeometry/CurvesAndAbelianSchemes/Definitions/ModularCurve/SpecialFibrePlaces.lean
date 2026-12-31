@@ -3,8 +3,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModularCurve.Moduli
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.PlaceEvaluation.NonzeroOfOrderZero
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.PlaceEvaluation.Constants
 
-set_option autoImplicit false
-set_option synthInstance.maxHeartbeats 400000
 set_option maxHeartbeats 800000
 
 noncomputable section

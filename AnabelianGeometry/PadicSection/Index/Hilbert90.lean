@@ -1,6 +1,5 @@
 import AnabelianGeometry.PadicSection.Index.Defs
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.PadicSection.Index
 open AbsoluteGrothendieck.CurvePicardCorrespondences

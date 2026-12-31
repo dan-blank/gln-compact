@@ -1,6 +1,5 @@
 import Mathlib.AlgebraicGeometry.Modules.Sheaf
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_unit_app_comp_pullbackComp_inv
 
 universe u
@@ -24,7 +23,6 @@ theorem solution
   exact h'.symm
 end S_AlgebraicGeometry_Scheme_Modules_unit_app_comp_pullbackComp_inv
 end FermatProofs
-end
 section
 
 universe u

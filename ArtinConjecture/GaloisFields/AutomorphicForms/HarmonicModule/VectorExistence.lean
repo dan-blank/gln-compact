@@ -13,8 +13,6 @@ open LocallySymmetricDeRham.LevelFixedVectors (fin_vec eqv_alg inv_alg inherit i
 open ArtinGalois.ArchimedeanStandardDatum (LatticeDatumChoices₃ GeneralLinearDatum₂ GiN ForallGeneralLinearData VectorStatementTotallyComplex loI)
 open scoped ArtinGalois.ArchimedeanStandardDatum
 open AutomorphicCohomology (GfN eN KfN pulledBackGeneralLinearLevel)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArtinGalois.ArchimedeanStandardDatum
 open ArtinGaloisProofs.HarmonicModuleConstituents

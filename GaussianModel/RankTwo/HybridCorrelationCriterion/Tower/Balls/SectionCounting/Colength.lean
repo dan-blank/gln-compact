@@ -81,7 +81,6 @@ theorem Counted.relations (h : Counted 𝓕 (fun n => sys (N n) (A n)) κ) : Non
 
 namespace Relations
 variable (R : Relations 𝓕 N A κ)
-set_option linter.unusedSectionVars false
 
 def co (Z : ∀ n, (Ω n).Sub Unit) : ℝ := 𝓕.lim fun n => exc (N n) (Z n ⊔ R.J n) / (κ n * exc (N n) (A n))
 

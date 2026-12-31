@@ -3,7 +3,6 @@ import Mathlib.FieldTheory.Finite.Basic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModularCurve.ModularFunctionField
 import Mathlib.RingTheory.Algebraic.Basic
-section
 namespace FermatProofs.S_ModularCurve_map_intCast_pow_char_eq_qExpand
 
 noncomputable section
@@ -167,7 +166,6 @@ theorem solution {K : Type*} [CommRing K] (ℓ : ℕ) [Fact ℓ.Prime] [CharP K 
   ModularCurve.CharL.pow_char_laurentMap_intCast_eq_qExpand ℓ s
 end S_ModularCurve_map_intCast_pow_char_eq_qExpand
 end FermatProofs
-end
 section
 
 open ModularCurve
@@ -175,7 +173,6 @@ theorem ModularCurve.map_intCast_pow_char_eq_qExpand {K : Type*} [CommRing K] (�
     (s : LaurentSeries ℤ) :
     (s.map (Int.castRingHom K)) ^ ℓ = qExpand K ℓ (s.map (Int.castRingHom K)) := by p2m_exact_reverting @_root_.FermatProofs.S_ModularCurve_map_intCast_pow_char_eq_qExpand.solution
 end
-section
 namespace FermatProofs.S_ModularCurve_frobenius_identity_geom_unconditional
 
 noncomputable section
@@ -207,7 +204,6 @@ theorem solution (K : Type*) [CommRing K] {ℓ : ℕ} [Fact ℓ.Prime] [CharP K 
   CharLRows.frobenius_identity_geom K ℓ
 end S_ModularCurve_frobenius_identity_geom_unconditional
 end FermatProofs
-end
 section
 
 open ModularCurve

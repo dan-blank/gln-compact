@@ -1,5 +1,4 @@
 import ZilberPink.Siegel.HeightBound.Branches.Basic
-set_option autoImplicit false
 
 noncomputable section
 namespace SiegelZilberPink.SiegelHeightBound.R

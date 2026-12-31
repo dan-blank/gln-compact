@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.HarmonicAnalysis.ThetaPoisson.MonomialSumman
 import ForMathlib.Compatibility.MemLp
 import ArtinConjecture.GaloisFields.HarmonicAnalysis.ThetaPoisson.HermitianLowerBound
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open Matrix Complex
 open scoped Nat
 noncomputable section

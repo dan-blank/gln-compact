@@ -6,7 +6,6 @@ import Mathlib.GroupTheory.OrderOfElement
 import Mathlib.Algebra.Module.Torsion.Basic
 import Mathlib.LinearAlgebra.BilinearMap
 
-set_option autoImplicit false
 noncomputable section
 namespace CerednikDrinfeld
 namespace Mumford
@@ -45,7 +44,6 @@ namespace PeriodDatum
 variable {E V : Type} [Fintype E] [DecidableEq V] {D : DegeneracyData E V}
   {K L : Type} [Field K] [Field L] [Algebra K L] {ord : Additive Kˣ →+ ℤ} (P : PeriodDatum D K L ord)
 
-set_option linter.unusedVariables false in
 
 abbrev TorusPoints (P : PeriodDatum D K L ord) : Type := ↥(ribbonKernel D) →ₗ[ℤ] Additive Lˣ
 

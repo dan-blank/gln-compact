@@ -4,8 +4,6 @@ import Mathlib
 import Functoriality.SmallRank.TraceFormula.FundamentalLemma.KappaLatticeIdentity
 section
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryTraceFormula.IntegralClosureIndex
 open UnitaryTraceFormula.Fl
@@ -199,8 +197,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryTraceFormula.IntegralClosureIndex
 open UnitaryTraceFormula.Fl
@@ -441,7 +437,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.Fl
 
@@ -456,8 +451,6 @@ theorem w5 : W5 := by
 end UnitaryTraceFormula.Fl
 end
 end
-section
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.Fl.NormOneIntegral
 open Function
@@ -656,11 +649,8 @@ theorem comb (s : Finset ι) : ∀ (Q : (ι → ℤ) → (ι → ℤ) → Prop),
     push_cast; ring
 end UnitaryTraceFormula.Fl.NormOneIntegral
 end
-end
 section
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryTraceFormula.Fl.NormOneIntegral
 open UnitaryTraceFormula.IntegralClosureIndex
@@ -835,8 +825,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryTraceFormula.Fl.NormOneIntegral
 open UnitaryTraceFormula.IntegralClosureIndex Function

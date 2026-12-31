@@ -4,7 +4,6 @@ import Results.Clauses.PadicHodgeTheory.HodgeNumbers.SatakeFromPointCounts
 import Results.Clauses.AutomorphicForms.IsobaricReciprocity.AlmostEverywhereMatching
 import Results.Clauses.LFunctions.Poles.NormCharacters
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Complex

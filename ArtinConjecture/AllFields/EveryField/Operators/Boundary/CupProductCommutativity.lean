@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EveryField.Operators.KernelFaces.DistributionFa
 import ArtinConjecture.AllFields.Complexes.Boundary.Locality.CupProduct
 import ArtinConjecture.AllFields.Chains.CapCommutation
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped Classical
 open Function Set
 namespace ArtinAllFields.EF.Op.KernelFaceBaseChange

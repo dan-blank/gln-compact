@@ -60,7 +60,6 @@ def PureTensorProduct : Prop := ∀ ι w w' n n' (H : Subgroup (Γ p)) (ρ : LRe
   IsWeilDelignePure ι w H ρ → IsWeilDelignePure ι w' H ρ' → IsWeilDelignePure ι (w + w') H τ
 end SemistableCompatibility.T
 end
-section
 
 namespace SemistableCompatibility.D
 variable (p : ℕ) [Fact p.Prime]
@@ -69,4 +68,3 @@ theorem triangularCommonPoint_holds : T.ExistsCommonModuleCurves p := _root_.Sem
 theorem exists_crystalline_tensor_link : T.BaseL3 p := baseL3_of_existsCommonModuleCurves p (triangularCommonPoint_holds p)
 end SemistableCompatibility.D
 
-end

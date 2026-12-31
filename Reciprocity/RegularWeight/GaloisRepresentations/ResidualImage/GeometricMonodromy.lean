@@ -289,7 +289,6 @@ theorem polarised_of_geometrically_irreducible {N n u q : ℕ} [Fact q.Prime] {j
 end DeRhamReciprocity.MonodromyResidualImage.GeometricMonodromyImage.GeometricMonodromyPolarisation
 end
 end
-section
 
 noncomputable section
 namespace DeRhamReciprocity.MonodromyResidualImage.GeometricMonodromyImage
@@ -298,5 +297,4 @@ theorem scPolM_holds : ScPolM := fun _ _ _ _ _ _ _ F hP _ O hI => GeometricMonod
 
 end DeRhamReciprocity.MonodromyResidualImage.GeometricMonodromyImage
 
-end
 end

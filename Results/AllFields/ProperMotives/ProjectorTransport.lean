@@ -3,7 +3,6 @@ import Results.Clauses.Motives.Projectors.LefschetzTraceFormula
 import Results.Clauses.Motives.Projectors.EquivariantImage
 import Results.Clauses.NumberFields.HasseWeilTransport.Schemes
 
-set_option autoImplicit false
 
 noncomputable section
 

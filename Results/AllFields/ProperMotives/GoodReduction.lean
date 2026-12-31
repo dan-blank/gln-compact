@@ -1,7 +1,6 @@
 import Results.AllFields.ProperMotives.Statement
 import Results.Clauses.EtaleCohomology.SmoothProper.LFunctionMain
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField IsDedekindDomain AlgebraicGeometry CategoryTheory ReciprocityAllWeights.EtaleCohomologyOfVarieties

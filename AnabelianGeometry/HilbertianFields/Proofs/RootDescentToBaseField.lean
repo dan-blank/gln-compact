@@ -1,5 +1,4 @@
 import Mathlib
-set_option autoImplicit false
 open Polynomial
 namespace HilbertianFields.HilbertianProofs.RootDescent
 variable {K E : Type} [Field K] [Field E] [Algebra K E]

@@ -12,7 +12,6 @@ import Functoriality.SmallRank.ModuliSpaces.UnitaryCorrespondences.CMAlongIsogen
 import Functoriality.SmallRank.ModuliSpaces.UnitaryCorrespondences.EndomorphismDescent
 import Functoriality.SmallRank.ModuliSpaces.UnitaryCorrespondences.ClopenGenericFibres
 import Functoriality.SmallRank.EtaleCohomology.Duality.QuasiFiniteGenericSplitting
-section
 namespace MiddleDegreeVanishing.HeckeCorrespondence.Done
 open MiddleDegreeVanishing.LocDone MiddleDegreeVanishing.SG.Done
 theorem cjPts' : HeckeCorrGeometricPoints := cjPts_of dict
@@ -26,10 +25,7 @@ theorem corLoc_of_kernelConditionOpenAtOrdinary (fo : KernelConditionOpenAtOrdin
 theorem ordAll' (h₁ : ExistsCMPoint) (h₂ : Orb) (h₃ : LocEnd) (h₄ : UniformisedCompactification.Cmp) (h₅ : AlgebraicValuationRingsAbovePrime) : OrdAll :=
   ordAll_of h₁ h₂ h₃ cmOrb cmDown cmSpread (cmOrd ordCM_holds polOf) (EtaleDuality.clopen 2 Nat.prime_two) h₄ h₅
 end MiddleDegreeVanishing.HeckeCorrespondence.Done
-end
-section
 namespace MiddleDegreeVanishing.HeckeCorrespondence.Done
 open MiddleDegreeVanishing.LocDone
 theorem corLoc : CorLoc := corLoc_of_kernelConditionOpenAtOrdinary (fOpen localIsogenyCalculus_holds nilCalc rkCalc)
 end MiddleDegreeVanishing.HeckeCorrespondence.Done
-end

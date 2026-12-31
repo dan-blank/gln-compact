@@ -5,8 +5,6 @@ import Functoriality.SmallRank.AutomorphicForms.WhittakerFunctions.Factorisation
 section
 open NumberField Matrix MeasureTheory
 open scoped ENNReal Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.H
 open AutomorphicRepresentationsGL SymplecticTransfer
@@ -61,8 +59,6 @@ end
 section
 open NumberField Matrix MeasureTheory
 open scoped ENNReal Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.H
 open AutomorphicRepresentationsGL SymplecticTransfer
@@ -101,8 +97,6 @@ end
 section
 open NumberField Matrix MeasureTheory
 open scoped ENNReal Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.H
 open AutomorphicRepresentationsGL SymplecticTransfer
@@ -145,8 +139,6 @@ end
 section
 open NumberField Matrix MeasureTheory
 open scoped ENNReal Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.H
 open AutomorphicRepresentationsGL SymplecticTransfer
@@ -200,8 +192,6 @@ end
 section
 open NumberField Matrix MeasureTheory
 open scoped ENNReal Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.H
 open AutomorphicRepresentationsGL SymplecticTransfer
@@ -229,8 +219,6 @@ end
 section
 open NumberField Matrix MeasureTheory
 open scoped ENNReal Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.H
 open AutomorphicRepresentationsGL SymplecticTransfer
@@ -265,8 +253,6 @@ end
 section
 open NumberField Matrix MeasureTheory
 open scoped ENNReal Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.H
 open AutomorphicRepresentationsGL SymplecticTransfer
@@ -404,8 +390,6 @@ end
 section
 open NumberField Matrix MeasureTheory
 open scoped ENNReal Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.H
 open AutomorphicRepresentationsGL SymplecticTransfer
@@ -469,8 +453,6 @@ end
 section
 open NumberField Matrix MeasureTheory
 open scoped ENNReal Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.H
 open AutomorphicRepresentationsGL SymplecticTransfer
@@ -557,8 +539,6 @@ end
 section
 open NumberField Matrix MeasureTheory
 open scoped ENNReal Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.H
 open AutomorphicRepresentationsGL SymplecticTransfer

@@ -5,7 +5,6 @@ import ArtinConjecture.GaloisFields.AutomorphicForms.Slices.MinimalSlice
 import ArtinConjecture.GaloisFields.AutomorphicForms.ThetaConvergence.ArchimedeanCoordinate
 import ArtinConjecture.GaloisFields.AutomorphicForms.Slices.DecayReduction
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField MeasureTheory
 open scoped Classical
 noncomputable section
@@ -146,7 +145,6 @@ theorem chi_cont (g : GlobalChoices k) {N r : ℕ} (hu : Continuous (uu g N r)) 
   exact hc.inv₀ fun b => Circle.coe_ne_zero _
 end
 
-section
 theorem pointwise_kernel_bound_of_smooth (hS : Smooth) (hF : FinitePartLocallyConstant) (hB : CoordinatesContinuous) : ArtinGalois.AutomorphicHeckeAnalysis.SD.IntegrandPointwiseDifferentiable := by
   intro hAR hUni hcs k _ _ g n hBF
   refine ⟨0, fun κ _ l Φa hA M j => ?_⟩
@@ -235,5 +233,4 @@ theorem slice_pointwise_continuity_of_smooth (hS : Smooth) (hF : FinitePartLocal
 
 theorem slice_pointwise_of_smooth_of_locallyConstant (hS : Smooth) (hF : FinitePartLocallyConstant) (hB : CoordinatesContinuous) : ArtinGalois.AutomorphicHeckeAnalysis.SD.IntegrandDifferentiableContinuous :=
   ⟨pointwise_kernel_bound_of_smooth hS hF hB, slice_pointwise_continuity_of_smooth hS hF hB⟩
-end
 end ArtinGaloisProofs.BlockRightDerivatives

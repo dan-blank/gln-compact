@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.Families.UnramifiedDescent.UnramifiedBaseFor
 import ArtinConjecture.GaloisFields.AutomorphicForms.CyclicDescent.SatakeParameters
 set_option autoImplicit false
 set_option maxHeartbeats 800000
-set_option linter.all false
 open NumberField IsDedekindDomain Filter Polynomial
 open scoped Classical Pointwise
 noncomputable section

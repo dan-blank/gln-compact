@@ -33,7 +33,6 @@ def δ (b : S.β) : (S.K b.1)ˣ →ₜ* Aˣ := onUnits (S.ψ b) * ∏ σ, emb A 
 
 abbrev Block (b : S.β) (χ : S.X) : Type := Blk.H (Blk.twist (S.δ b) (onUnits (S.π b.1)) χ)
 
-set_option linter.unusedSectionVars false in
 theorem shift (b : S.β) (χ : S.X) : Shift (S.gap b) (Blk.twist (S.δ b) (onUnits (S.π b.1)) χ) (S.gal b χ) := fun u => by
   let e : ((S.K b.1)ˣ →ₜ* Aˣ) →* A := ⟨⟨fun f => f u, rfl⟩, fun _ _ => rfl⟩
   show e (_ * _ * _) = e (_ * _) * _

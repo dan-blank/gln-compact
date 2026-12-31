@@ -6,7 +6,6 @@ import AnabelianGeometry.TeichmullerForms.Moduli.Kobayashi.Padic
 import AnabelianGeometry.TeichmullerForms.Rigidity.BoundedFunctionals
 import AnabelianGeometry.TeichmullerForms.Rigidity.Frames
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Moduli

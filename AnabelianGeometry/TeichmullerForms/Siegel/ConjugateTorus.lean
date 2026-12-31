@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Siegel.ConjugateTorus.E8TensorConjugate
 import AnabelianGeometry.TeichmullerForms.Siegel.ConjugateTorus.Torsion
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Siegel

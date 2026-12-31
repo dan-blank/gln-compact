@@ -3,7 +3,6 @@ import ArtinConjecture.GaloisFields.AutomorphicForms.BasicWeight.CentralActionTr
 import ArtinConjecture.GaloisFields.HeckeAlgebras.SphericalCommutativity.GlobalRepresentatives
 import ArtinConjecture.GaloisFields.Families.LevelSubgroups.ClosedSubmonoid
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 400000
 open CategoryTheory NumberField IsDedekindDomain
 open scoped Classical

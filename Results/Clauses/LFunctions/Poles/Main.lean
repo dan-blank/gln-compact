@@ -3,7 +3,6 @@ import Results.Clauses.LFunctions.Poles.CharacterMultiplicity
 import Results.Clauses.LFunctions.Poles.TateCharacter
 import GaussianModel.RankTwo.CombinedTheorems
 
-set_option autoImplicit false
 
 namespace MainClauses.ArithmeticGeometry
 

@@ -4,7 +4,6 @@ import Functoriality.SmallRank.LFunctions.GodementJacquet.PrimalIntegral
 import Functoriality.SmallRank.LFunctions.GodementJacquet.FiniteTestData
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.GodementJacquetArchimedean
 open AutomorphicRepresentationsGL SymplecticTransfer RankinSelbergTheory.GodementJacquetGlobal RankinSelbergTheory.E5

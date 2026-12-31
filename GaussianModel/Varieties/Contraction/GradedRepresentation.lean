@@ -3,7 +3,6 @@ import GaussianModel.Varieties.Contraction.ConvolutionTest
 import GaussianModel.Varieties.Transfer.NeumannRanks
 import GaussianModel.Varieties.Fibre.ReductionModPrime
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace GaussianVarieties.Contract
 open Module RamanujanBound Function Finset TensorProduct Local Local.Value

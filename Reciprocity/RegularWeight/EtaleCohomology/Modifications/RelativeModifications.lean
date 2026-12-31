@@ -14,8 +14,6 @@ noncomputable section
 namespace NearbyCycles
 namespace ModificationOverBasic
 open IntegralModel₂ MiddleDegreeVanishing
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 variable {Λ : Type} [CommRing Λ] {O K : Type} [CommRing O] [Field K] [Algebra O K] [Trait O K]
 
 theorem isOpenImmersion_genericIncl (A : IntegralModel₂ O K) : IsOpenImmersion A.g := by
@@ -117,7 +115,6 @@ noncomputable section
 namespace NearbyCycles
 namespace ValuationEvaluation
 open IntegralModel₂ MiddleDegreeVanishing ModificationOverBasic
-set_option linter.unusedSectionVars false
 variable {Λ : Type} [CommRing Λ] {O K : Type} [CommRing O] [Field K] [Algebra O K] [Trait O K]
 
 def evR {A : IntegralModel₂ O K} (y : A.Pt) {W : A.M.Opens} (h : ⊤ ≤ y.1 ⁻¹ᵁ W) : Γ(A.M, W) →+* O :=
@@ -485,7 +482,6 @@ noncomputable section
 namespace NearbyCycles
 namespace DegreeLocusRepresentatives
 open IntegralModel₂ MiddleDegreeVanishing ModificationOverBasic ValuationEvaluation
-set_option linter.unusedSectionVars false
 variable {Λ : Type} [CommRing Λ] {O K : Type} [CommRing O] [Field K] [Algebra O K] [Trait O K]
 
 theorem mem_unit {B : IntegralModel₂ O K} (hU : ∀ (U : B.M.Opens) (y : B.Pt), y.red.pt ∈ U ↔ ⊤ ≤ y.1 ⁻¹ᵁ U)
@@ -617,7 +613,6 @@ noncomputable section
 namespace NearbyCycles
 namespace IdentityModificationPullback
 open IntegralModel₂ MiddleDegreeVanishing ModificationOverBasic
-set_option linter.unusedSectionVars false
 variable {Λ : Type} [CommRing Λ] {O K : Type} [CommRing O] [Field K] [Algebra O K] [Trait O K]
 
 theorem act_bij {X Y : SmallScheme₂} {f : X ⟶ Y} {A : D Λ X} {B : D Λ Y} {φ : DerivedArrowOver f 0 A B} (hφ : φ.IsPush) (n : ℤ) :
@@ -710,7 +705,6 @@ open CategoryTheory Limits AlgebraicGeometry EtaleCohomologyTheory IsLocalRing
 noncomputable section
 namespace NearbyCycles
 namespace IdentityTraceMap
-set_option linter.unusedSectionVars false
 variable {Λ : Type} [CommRing Λ]
 
 theorem comp_id_u {X : SmallScheme₂} {P : D Λ X} (φ : DerivedArrowOver (𝟙 X) 0 (done Λ X) P) (fg : X ⟶ X)
@@ -767,7 +761,6 @@ noncomputable section
 namespace NearbyCycles
 namespace GraphCorrespondence₂
 open IntegralModel₂ MiddleDegreeVanishing ModificationOverBasic IdentityModificationPullback IdentityTraceMap
-set_option linter.unusedSectionVars false
 variable {Λ : Type} [CommRing Λ] {O K : Type} [CommRing O] [Field K] [Algebra O K] [Trait O K]
 
 theorem graph_cl {A : IntegralModel₂ O K} {μ' μ : ModelModification Λ A} (o : μ'.Over μ) :
@@ -853,7 +846,6 @@ noncomputable section
 namespace NearbyCycles
 namespace TraceOperatorComparison
 open IntegralModel₂ MiddleDegreeVanishing ModificationOverBasic IdentityModificationPullback IdentityTraceMap GraphCorrespondence₂
-set_option linter.unusedSectionVars false
 variable {Λ : Type} [CommRing Λ] {O K : Type} [CommRing O] [Field K] [Algebra O K] [Trait O K]
 
 theorem grph_wcl_eq_id {A : IntegralModel₂ O K} {μ' μ : ModelModification Λ A} (o : μ'.Over μ) : (graphCorrespondence₃ o).weightClass Λ = DerivedArrowOver.id _ := by

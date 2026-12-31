@@ -3,9 +3,7 @@ import ArtinConjecture.AllFieldsProofs.EveryField.PrincipalSeriesRelations.Local
 import ArtinConjecture.AllFieldsProofs.EveryField.PrincipalSeriesRelations.CosetProducts
 import ArtinConjecture.AllFields.Complexes.OrdinaryChains.Epsilon
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped Classical
 namespace ArtinAllFieldsProofs.PrincipalSeriesBaseFunction
 open CategoryTheory _root_.ArtinAllFields.EF.Sh _root_.ArtinAllFields.Cx ArtinAllFieldsProofs.ChartPrincipalSeriesMap

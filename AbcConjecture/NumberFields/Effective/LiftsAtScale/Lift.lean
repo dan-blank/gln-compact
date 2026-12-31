@@ -52,7 +52,6 @@ private theorem _root_.AbcNumberFields.LiftsT.ev_log_card (n C₀ : ℕ)
   calc n * Real.log (p.1 : ℕ) ≤ n * (((C₀ + 1 : ℕ) : ℝ) * (AbcNumberFields.LiftsT.tt s)) := by gcongr; exact this.trans (mul_le_mul_of_nonneg_left hlogJ (by positivity))
     _ = n * (C₀ + 1) * (AbcNumberFields.LiftsT.tt s) ^ 1 := by push_cast; ring
     _ ≤ s.J := hl.trans hJ
-set_option linter.unusedVariables false in
 theorem _root_.AbcNumberFields.LiftsT.lift_near (h₀ : 10 ≤ C₀) (c : ℕ)
     [AbcNumberFields.LiftsT.Bd (n : ℝ)] [AbcNumberFields.LiftsT.Bd (C₀ : ℝ)] (hbe0 : 4 * c + 5 ≤ AbcNumberFields.LiftsT.LiftLevelAtScale.be) : ∀ᶠ s : Sc in AbcNumberFields.LiftsT.adm, ∀ (𝒮 : AbcNumberFields.LiftsT.Fam A n C₀ s) (ς e : ℝ) (y : A.M.F) x
     (V V' : NameSampleSpace → ℤ), (∀ p, Eqv (x p) ∧ ShiftLe (x p) (FZ (𝒮 p).W)) → Fit s n C₀ V' →

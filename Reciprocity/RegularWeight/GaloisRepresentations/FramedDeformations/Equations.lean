@@ -1153,7 +1153,6 @@ theorem cnt_holds : Cnt := fun l _ E m D hD => by
 end FramedDeformation.GeneratorBoundStatements
 end
 end
-section
 
 namespace FramedDeformation.GeneratorBoundStatements
 
@@ -1166,13 +1165,10 @@ end FramedDeformation.GeneratorBoundStatements
 theorem FramedDeformation.UniversalLiftStatements.framedTangentLiftBound_holds : FramedDeformation.UniversalLiftStatements.FramedTangentLiftBound :=
   FramedDeformation.GeneratorBoundProof.framedTangentLiftBound_of_liftsAgreeOnInertia FramedDeformation.GeneratorBoundStatements.tau_holds FramedDeformation.GeneratorBoundStatements.liftsAgreeOnInertia_holds FramedDeformation.GeneratorBoundStatements.conj_holds FramedDeformation.GeneratorBoundStatements.cnt_holds
 
-end
-section
 
 theorem FramedDeformation.GlobalPatchedRing.existsUniversalFramedLift_holds (h : FramedDeformation.T.Repr) : FramedDeformation.GlobalPatchedRing.ExistsUniversalFramedLift :=
   FramedDeformation.UniversalLiftExistence.existsUniversalFramedLift_of h FramedDeformation.FramedLiftClassifyingMap.cls_holds FramedDeformation.FramedLiftCoordGeneration.gen_holds FramedDeformation.FramedLiftBasePoint.seed_holds FramedDeformation.UniversalLiftStatements.framedTangentLiftBound_holds
 
-end
 section
 
 open scoped Matrix Classical

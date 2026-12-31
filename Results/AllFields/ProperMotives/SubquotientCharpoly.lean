@@ -2,7 +2,6 @@ import Results.Clauses.GaloisRepresentations.PureRepresentations.Defs
 import Mathlib.RepresentationTheory.Basic
 import Mathlib.LinearAlgebra.Charpoly.ToMatrix
 
-set_option autoImplicit false
 
 open Matrix Function LinearMap
 

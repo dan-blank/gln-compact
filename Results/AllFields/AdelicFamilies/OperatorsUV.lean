@@ -2,7 +2,6 @@ import Results.AllFields.ClassicalForms.Steps
 import Results.AllFields.AdelicFamilies.Values
 import Results.AllFields.MaassForms.HyperbolicAction
 
-set_option autoImplicit false
 
 open NumberField IsDedekindDomain Filter Matrix
 open Matrix.GeneralLinearGroup (upperRightHom)

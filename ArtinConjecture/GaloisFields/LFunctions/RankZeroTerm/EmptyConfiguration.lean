@@ -3,7 +3,6 @@ import ForMathlib.Compatibility.MemLp
 import ArtinConjecture.GaloisFields.LFunctions.BracketIntegral.MovingLines
 import ArtinConjecture.GaloisFields.LFunctions.Moments.DirichletPolynomialTerms
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField Filter Topology Complex MeasureTheory Set
 open scoped Classical
 noncomputable section

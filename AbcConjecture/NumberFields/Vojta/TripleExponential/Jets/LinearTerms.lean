@@ -223,7 +223,6 @@ private theorem above_iff_dvd (e : ℕ) (P : O S fun _ : ι => m + 1) :
 
 end Weights
 
-section Taylor
 private theorem taylor_sub_mem {A B ι : Type} [CommRing A] [CommRing B] [Fintype ι] (f : A →+* B)
     (x δ : ι → B) (I : Ideal B) (hδ : ∀ l, δ l ∈ I) (F : MvPolynomial ι A) :
     eval₂ f (x + δ) F - eval₂ f x F - ∑ l, eval₂ f x (pderiv l F) * δ l ∈ I * I := by
@@ -262,7 +261,6 @@ private theorem taylor_sub_mem {A B ι : Type} [CommRing A] [CommRing B] [Fintyp
       rw [hT]; ring
     rw [this]; exact Ideal.add_mem _ (Ideal.mul_le_right hP) hs
 
-end Taylor
 
 section Main
 

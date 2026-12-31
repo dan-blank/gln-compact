@@ -44,7 +44,6 @@ end
 section
 open scoped NumberField TensorProduct Topology
 open IsDedekindDomain NumberField AutomorphyLiftingStatement Filter DefiniteUnitaryGroup
-set_option linter.unusedSectionVars false
 namespace SimpleTraceFormula.DivisionAlgebraAdeles
 section
 variable {E : Type} [Field E] [NumberField E]
@@ -221,7 +220,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix Topology Classical
 open IsDedekindDomain NumberField AutomorphyLiftingStatement MeasureTheory DefiniteUnitaryGroup Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.DivisionAlgebraAdeles
 section
@@ -372,7 +370,6 @@ open IsDedekindDomain NumberField AutomorphyLiftingStatement MeasureTheory Filte
 open DefiniteUnitaryGroup (finiteIntegralAdeles algebraMap_mem_finiteIntegralAdeles_iff tr_dual)
 open scoped DefiniteUnitaryGroup
 open UnitaryTraceComparison.AdelicTopologyLemmas (minkowski_lattice_and_dual dualB)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.DivisionAlgebraAdeles
 variable {n : ℕ} {E : Type} [Field E] [NumberField E] [IsTotallyComplex E]
@@ -520,7 +517,6 @@ open scoped NumberField TensorProduct Topology
 open IsDedekindDomain NumberField AutomorphyLiftingStatement Matrix Filter
 open DefiniteUnitaryGroup (LocalAlgebraAt Ew ordOf localBasisLattice lat IsIntegralMatrix₆ int_open int_cpt lat_le lat_ge exists_dual dual_loc)
 open scoped DefiniteUnitaryGroup
-set_option linter.unusedSectionVars false
 namespace SimpleTraceFormula.DivisionAlgebraAdeles
 variable {E : Type} [Field E] [NumberField E]
   {B : Type} [DivisionRing B] [Algebra E B] [FiniteDimensional E B] {w : Pl E} {n : ℕ} {κ : Type} [Fintype κ]
@@ -547,7 +543,6 @@ open scoped NumberField TensorProduct Topology
 open IsDedekindDomain NumberField AutomorphyLiftingStatement Matrix Filter
 open DefiniteUnitaryGroup (LocalAlgebraAt Ew ordOf localBasisLattice pr ev mkAd singleTerm₂ singleAdele_apply_of_ne continuous_singleAdele cont_eval)
 open scoped DefiniteUnitaryGroup Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.DivisionAlgebraAdeles
 variable {E : Type} [Field E] [NumberField E]
@@ -631,7 +626,6 @@ open scoped NumberField TensorProduct Topology
 open IsDedekindDomain NumberField AutomorphyLiftingStatement Matrix Filter
 open DefiniteUnitaryGroup (LocalAlgebraAt Ew ordOf localBasisLattice pr ev mkAd)
 open scoped DefiniteUnitaryGroup Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.DivisionAlgebraAdeles
 variable {E : Type} [Field E] [NumberField E]
@@ -741,7 +735,6 @@ open IsDedekindDomain NumberField AutomorphyLiftingStatement Matrix Filter
 open DefiniteUnitaryGroup (LocalAlgebraAt Ew ordOf localBasisLattice)
 open AutomorphicRepresentationsGL (RP CP)
 open scoped DefiniteUnitaryGroup Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.DivisionAlgebraAdeles
 variable {n : ℕ} {E : Type} [Field E] [NumberField E] [IsTotallyComplex E]

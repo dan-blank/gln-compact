@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.Automorphy.RealTowers
 import ArtinConjecture.SolubleLayers.BoundaryPoints.Local.GrunwaldWangLayers
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFields.EF.EveryFieldAutomorphy.GaloisApproximation.GrunwaldWangTorsion
 open ArtinSoluble ArtinSoluble.L Gal ArtinAllFields.EF.EveryFieldAutomorphy

@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.Statements.GaloisFamilies.FamilySystemTheore
 import ArtinConjecture.GaloisFields.Families.CyclicExtension.EtalePoint
 import ArtinConjecture.SolubleLayers.Algebra.CommutativeAlgebra.AdicCompleteness
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 open ArtinSoluble ArtinSoluble.R IsLocalRing Polynomial Filter
 open scoped Classical
 noncomputable section

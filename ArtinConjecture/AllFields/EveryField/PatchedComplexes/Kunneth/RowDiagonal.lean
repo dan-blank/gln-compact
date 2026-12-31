@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.EveryField.PatchedComplexes.OperatorPushforward
 import ArtinConjecture.AllFields.Chains.Homotopy
 noncomputable section
 open scoped Classical TensorProduct
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.EF.Sh.PatchedKunneth.Row
 open Ch Function _root_.ArtinAllFields.Cx
 variable {R A : Type} [CommRing R] [CommRing A] {φ : R →+* A} {t : A}

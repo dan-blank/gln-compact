@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.EveryField.TwistedOrder.ProductTorus.Existence
 import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryRing.Taylor
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical Matrix PowerSeries
 namespace ArtinAllFieldsProofs.RetractionTameTwist

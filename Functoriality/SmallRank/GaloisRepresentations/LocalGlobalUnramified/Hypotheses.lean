@@ -172,7 +172,6 @@ open AutomorphyLiftingStatement hiding Pl
 open scoped Matrix Classical
 open UnitaryLift (cP)
 open TameTaylorWilesSystems (Pl Fv)
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace LocalGlobalTorsion.T.UnramifiedGluing

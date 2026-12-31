@@ -4,7 +4,6 @@ import Functoriality.SmallRank.GaloisRepresentations.Patching.Main
 
 section core
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing PolarisedDeformation PolarisedDeformation.th3
-set_option linter.unusedSectionVars false
 
 namespace TotallyRealModularity.FontaineLaffaille.c
 variable {l : ℕ} [Fact l.Prime]
@@ -136,7 +135,6 @@ end core
 
 open scoped Matrix Classical NumberField
 open IsDedekindDomain CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing TameTaylorWilesSystems IsLocalRing RankTwoModularityLifting RankTwoModularityLifting.PrimeTypeCoefficientField
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace TotallyRealModularity.FontaineLaffaille

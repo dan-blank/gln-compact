@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_eq_of_forall_map_homOfLE_eq_and_exists_of_compatible
 
-set_option autoImplicit false
 
 universe u
 
@@ -28,10 +26,8 @@ theorem solution
     exact ⟨s, hs⟩
 end S_AlgebraicGeometry_Scheme_Modules_eq_of_forall_map_homOfLE_eq_and_exists_of_compatible
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

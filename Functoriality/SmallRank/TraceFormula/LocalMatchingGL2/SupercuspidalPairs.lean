@@ -5,7 +5,6 @@ open MulAction Matrix Polynomial
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open DefiniteUnitaryGroup (Match reducedNorm₂)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 section
@@ -142,7 +141,6 @@ open MulAction Matrix
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open DefiniteUnitaryGroup (Match reducedNorm₂)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 theorem cen_b {Γ : Type} [Group Γ] {p u b : Γ} {m : ℕ} (hp : ∀ g, p * g = g * p) (hu : ∀ g, u * g = g * u)

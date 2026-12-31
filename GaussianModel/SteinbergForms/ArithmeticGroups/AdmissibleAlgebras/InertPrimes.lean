@@ -6,7 +6,6 @@ namespace SteinbergForms.Hasse
 open NumberField IsDedekindDomain Ideal
 open GaussianFoundations.Ideles hiding ord
 open scoped Pointwise
-set_option linter.unusedSectionVars false
 
 variable {F K : Type} [Field F] [NumberField F] [Field K] [NumberField K] [Algebra F K] {p n : ℕ} [prime : Fact p.Prime] {σ : Gal(K/F)} {v : Place F}
 

@@ -6,7 +6,6 @@ import Functoriality.SmallRank.RealGroups.LanglandsClassification.StandardModule
 section
 open MeasureTheory Set Filter Topology Matrix
 open scoped ComplexConjugate
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.RankinSelbergArchimedeanGL2
 open LocalHarmonicAnalysis.Lr AutomorphicRepresentationsGL
@@ -58,7 +57,6 @@ end
 section
 open MeasureTheory Set Filter Topology Matrix
 open scoped ComplexConjugate
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.RankinSelbergArchimedeanGL2
 open LocalHarmonicAnalysis.Lr AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification
@@ -160,7 +158,6 @@ end
 section
 open MeasureTheory Set Filter Topology Matrix
 open scoped ComplexConjugate
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.RankinSelbergArchimedeanGL2
 open LocalHarmonicAnalysis.Lr AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification
@@ -273,7 +270,6 @@ end
 section
 open MeasureTheory Set Filter Topology Matrix
 open scoped ComplexConjugate
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.RankinSelbergArchimedeanGL2
 open LocalHarmonicAnalysis.Lr AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification
@@ -344,7 +340,6 @@ end
 end
 section
 open MeasureTheory Set Filter Topology Matrix
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.SignTwist₂
 open LocalHarmonicAnalysis.Lr AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification
@@ -471,7 +466,6 @@ end
 end
 section
 open MeasureTheory Set Filter Topology Matrix
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.SignTwist₂
 open LocalHarmonicAnalysis.Lr AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification
@@ -585,7 +579,6 @@ end
 section
 open MeasureTheory Set Filter Topology Matrix
 open scoped ComplexConjugate InnerProductSpace
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.RankinSelbergArchimedeanGL2
 open LocalHarmonicAnalysis.Lr AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification LocalHarmonicAnalysis.NumberFieldFlath
@@ -629,7 +622,6 @@ end
 section
 open MeasureTheory Set Filter Topology Matrix
 open scoped ComplexConjugate InnerProductSpace
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.RankinSelbergArchimedeanGL2
 open LocalHarmonicAnalysis.Lr AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification LocalHarmonicAnalysis.NumberFieldFlath SymplecticTransfer
@@ -691,7 +683,6 @@ end
 section
 open MeasureTheory Set Filter Topology Matrix
 open scoped ComplexConjugate InnerProductSpace
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.RankinSelbergArchimedeanGL2
 open LocalHarmonicAnalysis.Lr AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification LocalHarmonicAnalysis.NumberFieldFlath SymplecticTransfer
@@ -819,7 +810,6 @@ end
 section
 open MeasureTheory Set Filter Topology Matrix
 open scoped ComplexConjugate InnerProductSpace
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.RankinSelbergArchimedeanGL2
 open LocalHarmonicAnalysis.Lr AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification LocalHarmonicAnalysis.NumberFieldFlath SymplecticTransfer LocalHarmonicAnalysis
@@ -906,7 +896,6 @@ end
 section
 open MeasureTheory Set Filter Topology Matrix
 open scoped ComplexConjugate
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.RankinSelbergArchimedeanGL2
 open LocalHarmonicAnalysis.Lr AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification
@@ -1020,7 +1009,6 @@ end
 end
 section
 open MeasureTheory Set Filter Topology Matrix
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.RankinSelbergArchimedeanGL2
 open LocalHarmonicAnalysis.Lr AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification
@@ -1066,7 +1054,6 @@ end
 section
 open MeasureTheory Set Filter Topology Matrix
 open scoped ComplexConjugate
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.RankinSelbergArchimedeanGL2
 open LocalHarmonicAnalysis.Lr AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification
@@ -1131,7 +1118,6 @@ end
 section
 open MeasureTheory Set Filter Topology Matrix
 open scoped ComplexConjugate
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.RankinSelbergArchimedeanGL2
 open LocalHarmonicAnalysis.Lr AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification
@@ -1207,7 +1193,6 @@ end
 end
 section
 open MeasureTheory Set Filter Topology Matrix
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.RankinSelbergArchimedeanGL2
 def Γf (σ : ℂ) (ρ s₀ : ℝ) (G : ℝ → ℂ) (p : ℝ × ℝ) : ℂ :=
@@ -1291,7 +1276,6 @@ end
 section
 open MeasureTheory Set Filter Topology Matrix
 open scoped ComplexConjugate InnerProductSpace
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.SignTwist₂
 open LocalHarmonicAnalysis.Lr AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification LocalHarmonicAnalysis.NumberFieldFlath SymplecticTransfer
@@ -1387,7 +1371,6 @@ end
 section
 open MeasureTheory Set Filter Topology Matrix
 open scoped ComplexConjugate InnerProductSpace
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.SignTwist₂
 open LocalHarmonicAnalysis.Lr AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification LocalHarmonicAnalysis.NumberFieldFlath SymplecticTransfer
@@ -1505,7 +1488,6 @@ end
 section
 open MeasureTheory Set Filter Topology Matrix
 open scoped ComplexConjugate InnerProductSpace
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.SignTwist₂
 open LocalHarmonicAnalysis.Lr AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification LocalHarmonicAnalysis.NumberFieldFlath SymplecticTransfer LocalHarmonicAnalysis

@@ -1,6 +1,5 @@
 import AnabelianGeometry.CoveringTowers.Surface.Outer
 
-set_option autoImplicit false
 
 noncomputable section
 

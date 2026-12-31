@@ -1,5 +1,4 @@
 import Reciprocity.RegularWeight.LinearAlgebra.LUDecomposition.IwahoriLocalRing
-section
 
 noncomputable section
 open Matrix ChangeOfWeight.IwahoriLUDecomposition ChangeOfWeight.LowerUpperIntegrality ChangeOfWeight.GoodLowerTriangular ChangeOfWeight.UnipotentCoordinates
@@ -66,8 +65,6 @@ theorem coord_of_mul {ϖ : R} (hϖ : ϖ ∈ nonZeroDivisors R) {s : ℕ} {b y x 
 
 end ChangeOfWeight.LoFn
 end
-end
-section
 
 noncomputable section
 open Matrix ChangeOfWeight.IwahoriLUDecomposition ChangeOfWeight.LowerUpperIntegrality ChangeOfWeight.GoodLowerTriangular ChangeOfWeight.UnipotentCoordinates
@@ -128,5 +125,4 @@ theorem cos_fin (L : LocalDataAtP O) (s M : ℕ) (hM : ∀ i, scaledReverseExpon
     hr _ _ (congrFun (congrFun h i) j).symm
 
 end ChangeOfWeight.LoLb
-end
 end

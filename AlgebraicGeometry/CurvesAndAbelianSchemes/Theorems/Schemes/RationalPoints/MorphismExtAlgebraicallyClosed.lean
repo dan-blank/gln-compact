@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_ext_of_forall_comp_eq_of_isAlgClosed
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
@@ -64,10 +62,8 @@ theorem solution
     exact (cancel_epi (Spec.map ψ)).1 hx₀'
 end S_AlgebraicGeometry_ext_of_forall_comp_eq_of_isAlgClosed
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 

@@ -4,7 +4,6 @@ import ArtinConjecture.GaloisFields.AutomorphicForms.LocalParameters.CentralChar
 import ArtinConjecture.GaloisFields.Adeles.HeckeCharacterApproximation.FinitePlaces
 import ArtinConjecture.GaloisFields.AutomorphicForms.CuspFormSpan.IdeleDensity
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 open NumberField IsDedekindDomain Complex Filter Topology
 open scoped Classical

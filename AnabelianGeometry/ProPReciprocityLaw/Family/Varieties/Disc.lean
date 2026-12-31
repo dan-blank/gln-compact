@@ -4,7 +4,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Family.Varieties.Inertia
 import AbelianVarieties.PadicPeriodBound.SiegelFamilies.Isogenies.AlgebraicPoints
 import AbelianVarieties.PadicPeriodBound.SiegelFamilies.ThetaSeries.ClassicalPropertiesProofs
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Family.Varieties

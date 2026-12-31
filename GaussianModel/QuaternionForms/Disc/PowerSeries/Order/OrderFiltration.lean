@@ -53,7 +53,6 @@ theorem rk_order (h : 0 ≤ s) : SRk (T.order s) (T.order s') = .ofReal (s' - s)
   · rw [Gauge.eq_zero _ (T.order_anti l), ENNReal.ofReal_of_nonpos (sub_nonpos.2 l)]
   · rw [ENNReal.ofReal_sub _ h, ← rk_top T (h.trans l), ← SRk.add_of_le le_top (T.order_anti l), rk_top T h]; simp
 
-set_option linter.unusedVariables false in
 theorem act_mul_mem_order (h : a ⫫ T.frame) (l : s ≤ v (a : F)) {f} (m : f ∈ T.order s') : T.act a * f ∈ T.order (s + s') := by
   obtain p | p := le_total s' 0
   · exact RIdeal.mul_mem (act_mem T (le_v_of_le l (by linarith))) f

@@ -2,8 +2,6 @@ import Functoriality.SmallRank.HeckeAlgebras.TaylorWilesSystems.CharactersSepara
 import Functoriality.SmallRank.GaloisRepresentations.TaylorWilesSystems.CongruenceGradedPieces
 import Functoriality.SmallRank.GaloisRepresentations.TaylorWilesSystems.IwahoriLevelTypes
 import Functoriality.SmallRank.GaloisRepresentations.TaylorWilesSystems.Uniformisers
-section
-set_option linter.unusedSectionVars false
 namespace AutomorphyLifting
 section
 open scoped Matrix Classical NumberField Pointwise
@@ -250,9 +248,6 @@ end
 end LR.HeckeModuleSystems
 end
 end AutomorphyLifting
-end
-section
-set_option linter.unusedSectionVars false
 namespace AutomorphyLifting
 section
 open scoped Matrix Classical NumberField Pointwise
@@ -466,9 +461,6 @@ end
 end LR.HeckeModuleSystems
 end
 end AutomorphyLifting
-end
-section
-set_option linter.unusedSectionVars false
 namespace AutomorphyLifting
 section
 open scoped Matrix Classical NumberField Pointwise
@@ -687,9 +679,6 @@ end
 end LR.HeckeModuleSystems
 end
 end AutomorphyLifting
-end
-section
-set_option linter.unusedSectionVars false
 namespace AutomorphyLifting
 section
 open scoped Matrix Classical NumberField Pointwise
@@ -919,4 +908,3 @@ end
 end LR.HeckeModuleSystems
 end
 end AutomorphyLifting
-end

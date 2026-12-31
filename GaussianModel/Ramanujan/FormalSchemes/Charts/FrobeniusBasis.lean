@@ -1,6 +1,5 @@
 import GaussianModel.Ramanujan.FormalSchemes.Defs
 
-set_option linter.unusedSectionVars false
 
 namespace RamanujanBound.Formal
 

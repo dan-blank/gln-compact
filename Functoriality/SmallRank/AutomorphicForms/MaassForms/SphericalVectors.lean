@@ -4,7 +4,6 @@ import Functoriality.SmallRank.AutomorphicForms.TemperedForms.IntermediateStatem
 section
 open NumberField IsDedekindDomain UpperHalfPlane Matrix MeasureTheory Topology CongruenceSubgroup
 open scoped MatrixGroups TensorProduct
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MaassForm
 open SymplecticTransfer AdelicSymplecticBasics SymplecticTransfer.HeckeIntegralRelation

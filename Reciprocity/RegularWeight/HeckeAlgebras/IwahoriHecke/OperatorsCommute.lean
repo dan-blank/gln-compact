@@ -21,7 +21,6 @@ open scoped Classical
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (Rp GLv)
 open UnitaryBaseChange
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori.LocalIwahoriHeckeOperator
 variable {E : Type} [Field E] [NumberField E] {w : Pl E} {N : ℕ} (ρ : Rp (GLv (Fin N) w))
@@ -58,8 +57,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open UnitaryBaseChange UnitaryTraceFormula UnitaryTraceFormula.SplitPlaceFrame UnitaryTraceFormula.UnitaryOrbitalIntegral UnitaryTraceFormula.SmallMatrixCongruences EichlerShimuraIwahori.StableCommutingOperators EichlerShimuraIwahori.LocalIwahoriHeckeOperator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori.GlobalHeckeUOperator
 variable {E : CharactersWithLocalConditions.Fld} [NumberField E] [IsCMField E] {n : ℕ} (q : HermitianMatrixFrame (A0 E n))
@@ -100,8 +97,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open UnitaryBaseChange UnitaryTraceFormula UnitaryTraceFormula.SplitPlaceFrame UnitaryTraceFormula.UnitaryOrbitalIntegral UnitaryTraceFormula.SmallMatrixCongruences EichlerShimuraIwahori.StableCommutingOperators EichlerShimuraIwahori.LocalIwahoriHeckeOperator EichlerShimuraIwahori.GlobalHeckeUOperator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori.HeckePolynomialNilpotency
 variable {E : CharactersWithLocalConditions.Fld} [NumberField E] [IsCMField E] {n : ℕ} (q : HermitianMatrixFrame (A0 E n))
@@ -174,8 +169,6 @@ open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
 open UnitaryTraceFormula UnitaryTraceFormula.MatrixAlgebraLatticeDatum OrbitalEulerProduct UnitaryTraceFormula.UnitaryOrbitalIntegral UnitaryBaseChange.CocompactLatticeForms UnitaryTraceFormula.SplitPlaceFrame UnitaryTraceFormula.SmallMatrixCongruences NonPolarizableAndCovers.IwahoriTestVector NonPolarizableAndCovers.LevelFixedVector
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori
 def IwahoriFixedDimensionBound₂ : Prop := ∀ (E : CharactersWithLocalConditions.Fld) [NumberField E] (w : Pl E) (N : ℕ) (ρ : Rp (GLv (Fin N) w)), ρ.Good →
@@ -257,8 +250,6 @@ open AutomorphicComparison (Rp GLv)
 open AutomorphyLiftingStatement (Ql Ol)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
 open UnitaryTraceFormula UnitaryTraceFormula.MatrixAlgebraLatticeDatum OrbitalEulerProduct UnitaryTraceFormula.UnitaryOrbitalIntegral UnitaryBaseChange.CocompactLatticeForms UnitaryTraceFormula.SplitPlaceFrame UnitaryTraceFormula.SmallMatrixCongruences EichlerShimuraIwahori.StableCommutingOperators EichlerShimuraIwahori.LocalIwahoriHeckeOperator EichlerShimuraIwahori.GlobalHeckeUOperator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori.HeckeEigensystemMembers
 variable {E : CharactersWithLocalConditions.Fld} [NumberField E] [IsCMField E] {n : ℕ} (q : HermitianMatrixFrame (A0 E n))
@@ -366,8 +357,6 @@ open AutomorphicComparison (Rp GLv)
 open AutomorphyLiftingStatement (Ql Ol)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
 open UnitaryTraceFormula UnitaryTraceFormula.MatrixAlgebraLatticeDatum OrbitalEulerProduct UnitaryTraceFormula.UnitaryOrbitalIntegral UnitaryBaseChange.CocompactLatticeForms UnitaryTraceFormula.SplitPlaceFrame UnitaryTraceFormula.SmallMatrixCongruences EichlerShimuraIwahori.HeckeEigensystemMembers
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori.IwahoriEigensystemDecomposition
 variable {E : CharactersWithLocalConditions.Fld} [NumberField E] [IsCMField E] {n : ℕ} (q : HermitianMatrixFrame (A0 E n))
@@ -413,8 +402,6 @@ open AutomorphicComparison (Rp GLv)
 open AutomorphyLiftingStatement (Ql Ol)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
 open UnitaryTraceFormula UnitaryTraceFormula.MatrixAlgebraLatticeDatum OrbitalEulerProduct UnitaryTraceFormula.UnitaryOrbitalIntegral UnitaryBaseChange.CocompactLatticeForms UnitaryTraceFormula.SplitPlaceFrame UnitaryTraceFormula.SmallMatrixCongruences EichlerShimuraIwahori.HeckeEigensystemMembers
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori.IwahoriLevelCharacterExistence
 variable {E : CharactersWithLocalConditions.Fld} [NumberField E] [IsCMField E] {n : ℕ} (q : HermitianMatrixFrame (A0 E n))
@@ -490,8 +477,6 @@ open AutomorphicComparison (Rp GLv)
 open AutomorphyLiftingStatement (Ql Ol)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
 open UnitaryTraceFormula UnitaryTraceFormula.MatrixAlgebraLatticeDatum OrbitalEulerProduct UnitaryTraceFormula.UnitaryOrbitalIntegral UnitaryBaseChange.CocompactLatticeForms UnitaryTraceFormula.SplitPlaceFrame UnitaryTraceFormula.SmallMatrixCongruences EichlerShimuraIwahori.HeckeEigensystemMembers
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori.RefinedLevelExistence
 variable {E : CharactersWithLocalConditions.Fld} [NumberField E] [IsCMField E] {n : ℕ} (q : HermitianMatrixFrame (A0 E n))
@@ -609,7 +594,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
 open NonPolarizableAndCovers (HasIwahoriEigenvector refinementEigenvalue fundamentalCoweight)
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori
 def FsI2 : Prop := AllL fun k _ _ p _ ι => ∀ n (l l' : AlgebraicWeight₂ (A0 k n)) (D : DefiniteUnitaryForms₂ l) (D' : DefiniteUnitaryForms₂ l') Y (S : Finset (Pl k)) lam w₀ w ρ α,
@@ -637,8 +621,6 @@ open AutomorphicComparison (Rp GLv)
 open AutomorphyLiftingStatement (Ql Ol)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
 open UnitaryTraceFormula UnitaryTraceFormula.MatrixAlgebraLatticeDatum OrbitalEulerProduct UnitaryTraceFormula.UnitaryOrbitalIntegral UnitaryBaseChange.CocompactLatticeForms UnitaryTraceFormula.SplitPlaceFrame UnitaryTraceFormula.SmallMatrixCongruences EichlerShimuraIwahori.HeckeEigensystemMembers
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori.FiniteSlopeIwahoriFamily
 set_option maxHeartbeats 1600000 in
@@ -731,8 +713,6 @@ open AutomorphicComparison (Rp GLv)
 open AutomorphyLiftingStatement (Ql Ol)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
 open UnitaryTraceFormula UnitaryTraceFormula.MatrixAlgebraLatticeDatum OrbitalEulerProduct UnitaryTraceFormula.UnitaryOrbitalIntegral UnitaryBaseChange.CocompactLatticeForms UnitaryTraceFormula.SplitPlaceFrame UnitaryTraceFormula.SmallMatrixCongruences EichlerShimuraIwahori.HeckeEigensystemMembers
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori
 set_option maxHeartbeats 1600000 in
@@ -806,7 +786,6 @@ end
 section
 open scoped Matrix Classical NumberField
 open AutomorphicComparison (Rp GLv)
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori.RefinementMultisetUniqueness
 open EichlerShimuraIwahori.IwahoriOperatorsJacquetModule EichlerShimuraIwahori.CuspidalSupportIwahoriEigenvector
@@ -842,7 +821,6 @@ end
 section
 open scoped Matrix Classical NumberField
 open AutomorphicComparison (Rp GLv)
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori.RefinementConjugateUnitarity
 open EichlerShimuraIwahori.IwahoriOperatorsJacquetModule EichlerShimuraIwahori.CuspidalSupportIwahoriEigenvector EichlerShimuraIwahori.RefinementMultisetUniqueness

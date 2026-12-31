@@ -24,8 +24,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula TR
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.AttachedGaloisRepresentation
 
@@ -107,8 +105,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula TR
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.AttachedGaloisRepresentation
 
@@ -228,8 +224,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula TR
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.AttachedGaloisRepresentation
 
@@ -373,8 +367,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula TR
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.AttachedGaloisRepresentation
 
@@ -453,8 +445,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula TR
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.AttachedGaloisRepresentation
 
@@ -590,8 +580,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula TR
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.AttachedGaloisRepresentation
 
@@ -723,8 +711,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula TR
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.AttachedGaloisRepresentation
 
@@ -854,8 +840,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula TR
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.AttachedGaloisRepresentation
 
@@ -968,8 +952,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula TR
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.AttachedGaloisRepresentation
 
@@ -1066,7 +1048,6 @@ theorem upIrr (hL : ConjugatePlaceComponent) (I : SpectralInputs) (hU : Up) (hMe
 end UnitaryTraceFormula.AttachedGaloisRepresentation
 end
 end
-section
 noncomputable section
 namespace UnitaryTraceFormula
 theorem galoisDefiniteReduction_of_conjugatePlaceComponent (h : ConjugatePlaceComponent) : GaloisDefiniteReduction := fun I hU hD hE hF hM hA h1 m2 ex =>
@@ -1074,5 +1055,4 @@ theorem galoisDefiniteReduction_of_conjugatePlaceComponent (h : ConjugatePlaceCo
   ⟨g, AttachedGaloisRepresentation.galC I hD g⟩
 theorem ascentIrreducibleReduction_of_conjugatePlaceComponent (h : ConjugatePlaceComponent) : AscentIrreducibleReduction := fun I hU hMem hW h1 _ => AttachedGaloisRepresentation.upIrr h I hU hMem hW h1
 end UnitaryTraceFormula
-end
 end

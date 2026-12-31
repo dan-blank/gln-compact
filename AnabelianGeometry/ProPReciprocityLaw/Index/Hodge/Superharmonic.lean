@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.Index.Hodge.Curvature
 import AnabelianGeometry.ProPReciprocityLaw.Index.Hodge.Siegel
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Index

@@ -4,8 +4,6 @@ section
 open scoped Topology Classical InnerProductSpace
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula SymplecticTransfer
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 open scoped Kronecker
 open Matrix
@@ -92,8 +90,6 @@ section
 open scoped Topology Classical InnerProductSpace
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula SymplecticTransfer
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 open scoped Kronecker
 open Matrix
@@ -199,8 +195,6 @@ open NumberField Filter
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (V cP Split LocalOddUnitary chosenPlaceAbove₂)
 open AutomorphicComparison (Rp GLv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange
 namespace RepIsoPigeonhole

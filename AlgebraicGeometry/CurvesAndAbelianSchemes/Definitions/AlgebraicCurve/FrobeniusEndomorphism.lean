@@ -1,7 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.Correspondence
 import Mathlib.Algebra.CharP.Reduced
 
-set_option autoImplicit false
 
 noncomputable section
 

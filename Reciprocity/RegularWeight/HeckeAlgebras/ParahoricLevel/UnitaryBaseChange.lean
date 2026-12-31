@@ -23,7 +23,6 @@ open PolarisedDeformation hiding IsAttachedIntegerExponent hp hf Rg Known Out Re
 open AutomorphyLifting.E (IsAttachedHalfExponent hf)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (Cusp)
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace SemistableCompatibility
@@ -119,13 +118,11 @@ open NumberField IsDedekindDomain
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (Cusp)
 open ArithmeticGroupCohomology (GLa GLq rationalToAdelicGL₅ localComponentGL prodGL IsLev)
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace NormFunctor.ModifiedLevelStructure
 open NormFunctor.SphericalLevelExistence
 variable {L : CharactersWithLocalConditions.Fld} [NumberField L]
-set_option linter.unusedSectionVars false
 
 theorem exists_prime_over_place (w : Pl L) : ∃ P : Ideal CharactersWithLocalConditions.Zb, TameTaylorWilesSystems.Ov w P := by
   obtain ⟨P, hPm, hPw⟩ := WeilDeligneTheory.exists_over L w
@@ -161,14 +158,12 @@ theorem neat_of_le_small_level {m b : ℕ} (π : Cusp L (Fin m)) (hb : b.Prime) 
   rw [h3, Units.val_one, Matrix.one_apply, Matrix.one_apply]
   split_ifs <;> simp
 
-section lev
 open Classical in
 def principalLevelOnSet {m : ℕ} (l : ℕ) (S : Finset (Pl L)) (K : ℕ) : NormFunctor.LvJ L m := fun w =>
   if w ∈ UnitaryTraceFormula.ovP L l then SymplecticTransfer.IntegralGLSubgroup w (Fin m) else if w ∈ S then UnitaryTraceFormula.PrincipalCongruenceSubgroup₆ w m K else SymplecticTransfer.IntegralGLSubgroup w (Fin m)
 open Classical in
 def principalLevelOnSetUpdate {m : ℕ} (l : ℕ) (S : Finset (Pl L)) (K : ℕ) (w₀ : Pl L) (K₀ : Subgroup (GL (Fin m) (Fv L w₀))) : NormFunctor.LvJ L m := fun w => if h : w = w₀ then h ▸ K₀ else principalLevelOnSet l S K w
 
-end lev
 
 end NormFunctor.ModifiedLevelStructure
 end
@@ -180,13 +175,11 @@ open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (Cusp)
 open ArithmeticGroupCohomology (GLa GLq rationalToAdelicGL₅ localComponentGL prodGL IsLev)
 open NormFunctor.SphericalLevelExistence SemistableCompatibility.IwahoriLevelExistence
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace SemistableCompatibility
 namespace NeatIwahoriLevel
 variable {L : CharactersWithLocalConditions.Fld} [NumberField L]
-set_option linter.unusedSectionVars false
 
 theorem isLev_levH {m l : ℕ} {J : NormFunctor.LvJ L m} (h : IsLev J) : IsLev (ReciprocityAssembly.A.hyperspecialAtResidueCharLevel l J) := by
   refine ⟨fun w => ?_, h.2.subset fun w hw => ?_⟩
@@ -265,15 +258,12 @@ open NumberField IsDedekindDomain
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (Cusp)
 open ArithmeticGroupCohomology (GLa GLq rationalToAdelicGL₅ localComponentGL prodGL IsLev)
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace SemistableCompatibility.IwahoriPrincipalLevel
 open NormFunctor.SphericalLevelExistence NormFunctor.ModifiedLevelStructure
 variable {L : CharactersWithLocalConditions.Fld} [NumberField L]
-set_option linter.unusedSectionVars false
 
-section lev
 open Classical in
 def iwahoriOverPrincipalOnSetLevel {m : ℕ} (l : ℕ) (S : Finset (Pl L)) (K : ℕ) : NormFunctor.LvJ L m := fun w =>
   if w ∈ UnitaryTraceFormula.ovP L l then AutomorphicRepresentationsGL.Iw w m else if w ∈ S then UnitaryTraceFormula.PrincipalCongruenceSubgroup₆ w m K else SymplecticTransfer.IntegralGLSubgroup w (Fin m)
@@ -285,7 +275,6 @@ theorem iwahoriOverPrincipalOnSetLevel'_self {m : ℕ} (l : ℕ) (S : Finset (Pl
     iwahoriPrincipalLevelUpdate l S K w₀ K₀ w₀ = K₀ := by simp [iwahoriPrincipalLevelUpdate]
 theorem iwahoriOverPrincipalOnSetLevel'_ne {m : ℕ} (l : ℕ) (S : Finset (Pl L)) (K : ℕ) {w₀ : Pl L} (K₀ : Subgroup (GL (Fin m) (Fv L w₀)))
     {w : Pl L} (h : w ≠ w₀) : iwahoriPrincipalLevelUpdate l S K w₀ K₀ w = iwahoriOverPrincipalOnSetLevel l S K w := by simp [iwahoriPrincipalLevelUpdate, h]
-end lev
 
 theorem exists_good_level_iwahori {m l : ℕ} [Fact l.Prime] [IsCMField L] (π : Cusp L (Fin m)) (B : Finset ℕ) (S : Finset (Pl L))
     (w₀ : Pl L) (K₀ : Subgroup (GL (Fin m) (Fv L w₀))) (hlB : l ∈ B)
@@ -397,7 +386,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (Cusp)
 open FramedDeformation (CyclotomicTowerGroup)
 open NormFunctor
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace SemistableCompatibility
@@ -488,7 +476,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (Cusp)
 open FramedDeformation (CyclotomicTowerGroup)
 open NormFunctor
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace SemistableCompatibility
@@ -639,7 +626,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (Cusp)
 open FramedDeformation (CyclotomicTowerGroup)
 open NormFunctor
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace SemistableCompatibility
@@ -739,7 +725,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (Cusp)
 open FramedDeformation (CyclotomicTowerGroup)
 open NormFunctor
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace SemistableCompatibility

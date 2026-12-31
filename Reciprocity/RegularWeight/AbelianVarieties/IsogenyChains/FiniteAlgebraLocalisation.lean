@@ -4,7 +4,6 @@ import Reciprocity.RegularWeight.AbelianVarieties.IsogenyChains.Defs
 import Reciprocity.RegularWeight.ModuliSpaces.PELModuli.HodgeBundleFrames
 import Functoriality.SmallRank.AbelianVarieties.AbelianSchemes.Rigidity
 import Functoriality.SmallRank.Statements.UnitaryShimuraVariety.AbelianSchemes
-section
 noncomputable section
 namespace UnitaryVanishing.FiniteAlgebraLocalPoints
 open IsLocalRing
@@ -17,7 +16,6 @@ theorem desc {L V : Type} [AddCommGroup L] [Module κ L] [AddCommGroup V] [Modul
   have : (π.quotKerEquivOfSurjective hπ).symm (π b) = Submodule.Quotient.mk b := by
     rw [LinearEquiv.symm_apply_eq, LinearMap.quotKerEquivOfSurjective_apply_mk]
   simp [this]
-set_option linter.unusedSectionVars false
 variable [Module.Finite κ B]
 abbrev LocalizationAtPrimeIdeal (P : Ideal B) [P.IsPrime] := Localization.AtPrime P
 abbrev locMap (P : Ideal B) [P.IsPrime] : B →ₗ[κ] LocalizationAtPrimeIdeal P := (IsScalarTower.toAlgHom κ B (LocalizationAtPrimeIdeal P)).toLinearMap
@@ -240,9 +238,7 @@ theorem pts_finite : Finite (B →ₐ[κ] κ) := by
   exact (sub_eq_zero.1 hm).symm
 end UnitaryVanishing.FiniteAlgebraLocalPoints
 end
-end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 noncomputable section
 namespace UnitaryVanishing
@@ -356,8 +352,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 noncomputable section
 namespace UnitaryVanishing
@@ -440,8 +434,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 noncomputable section
 namespace UnitaryVanishing
@@ -501,8 +493,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 noncomputable section
 namespace UnitaryVanishing
@@ -540,8 +530,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 noncomputable section
 namespace UnitaryVanishing
@@ -638,7 +626,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 open scoped TensorProduct
 noncomputable section
@@ -755,8 +742,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 open scoped TensorProduct
 noncomputable section
@@ -1052,8 +1037,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 noncomputable section
 namespace UnitaryVanishing
@@ -1082,7 +1065,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 open scoped TensorProduct
 noncomputable section
@@ -1132,7 +1114,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing
 open scoped TensorProduct
 noncomputable section

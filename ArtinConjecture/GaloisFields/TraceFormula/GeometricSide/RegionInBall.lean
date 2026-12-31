@@ -3,7 +3,6 @@ import ArtinConjecture.GaloisFields.LFunctions.MeanValues.MeanHolomorphy
 import ArtinConjecture.GaloisFields.LFunctions.ExponentialSeries.Monomials
 import ArtinConjecture.GaloisFields.LFunctions.ExponentialSeries.Polynomials
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField Filter Topology Complex MeasureTheory
 noncomputable section
 namespace ArtinGaloisProofs.GeometricSideMeanSymmetry

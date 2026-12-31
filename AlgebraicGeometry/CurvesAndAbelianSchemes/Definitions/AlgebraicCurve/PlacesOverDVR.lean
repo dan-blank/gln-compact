@@ -4,7 +4,6 @@ import Mathlib.NumberTheory.RamificationInertia.Basic
 import Mathlib.RingTheory.DedekindDomain.Factorization
 import Mathlib.Algebra.Polynomial.Lifts
 
-set_option autoImplicit false
 
 noncomputable section
 

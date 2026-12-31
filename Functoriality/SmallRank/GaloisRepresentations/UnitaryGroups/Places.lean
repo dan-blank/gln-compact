@@ -6,7 +6,6 @@ import Functoriality.SmallRank.GaloisRepresentations.UnitaryGroups.TransposeSemi
 section
 open scoped NumberField Classical
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura.E
 variable {k : Fld} [NumberField k] [IsCMField k]
@@ -80,7 +79,6 @@ end
 section
 open scoped NumberField Matrix Classical
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura
 open E
@@ -151,8 +149,6 @@ end
 section
 open scoped NumberField Classical Pointwise
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement Polynomial
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitarySimilitudeShimura.E
 
@@ -266,8 +262,6 @@ end
 section
 open scoped NumberField Classical Pointwise
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement Polynomial
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitarySimilitudeShimura.E
 
@@ -328,7 +322,6 @@ theorem eIso : IsoOfChebotarevBrauerNesbitt := by
 end UnitarySimilitudeShimura.E
 end
 end
-section
 namespace UnitarySimilitudeShimura
 
 theorem galoisRepWeightZeroUnitary_of_conjSelfDual (hSoft : StSoft) (hCr : CrystallineSemisimplificationTwist) (hA : StA) (hD : StD) (hCoh : HasCoh) (hSh : ShVar)
@@ -336,8 +329,6 @@ theorem galoisRepWeightZeroUnitary_of_conjSelfDual (hSoft : StSoft) (hCr : Cryst
   ga1 hSoft hCr hA hD hCoh hSh hExt hHk hEig hSph hDual hGal E.eSplit E.eIso hCsd
 
 end UnitarySimilitudeShimura
-end
-section
 namespace UnitarySimilitudeShimura
 
 theorem galoisRepWeightZeroUnitary_of_shimuraVariety (hSoft : StSoft) (hCr : CrystallineSemisimplificationTwist) (hA : StA) (hD : StD) (hCoh : HasCoh) (hSh : ShVar)
@@ -345,4 +336,3 @@ theorem galoisRepWeightZeroUnitary_of_shimuraVariety (hSoft : StSoft) (hCr : Cry
   galoisRepWeightZeroUnitary_of_conjSelfDual hSoft hCr hA hD hCoh hSh hExt hHk hEig hSph hDual eGal (conjSelfDualOfFrobeniusPoly_of_EIso E.eIso)
 
 end UnitarySimilitudeShimura
-end

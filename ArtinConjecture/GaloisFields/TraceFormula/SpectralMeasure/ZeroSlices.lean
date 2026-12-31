@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.TraceFormula.SpectralMeasure.Statement
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField MeasureTheory Filter Topology
 noncomputable section
 open scoped Classical

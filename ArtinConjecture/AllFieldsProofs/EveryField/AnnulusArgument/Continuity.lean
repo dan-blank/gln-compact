@@ -2,7 +2,6 @@ import Mathlib
 import ArtinConjecture.SolubleLayers.SelmerGroups.Cochains.ContinuousCocycles
 import ArtinConjecture.AllFieldsProofs.EveryField.AnnulusArgument.CoefficientLift
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 namespace ArtinAllFieldsProofs.CoefficientLiftEvaluation

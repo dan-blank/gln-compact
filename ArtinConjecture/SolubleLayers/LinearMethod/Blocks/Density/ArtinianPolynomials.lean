@@ -4,7 +4,6 @@ import ArtinConjecture.SolubleLayers.LinearMethod.Blocks.UniversalCharacter
 import ArtinConjecture.SolubleLayers.LinearMethod.Blocks.VectorBundleRank
 open Filter Topology Function
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinSoluble.L.Blk.Red
 open Chars
 variable {p : ℕ} [Fact p.Prime] {C A G V X : Type} [Fintype V]

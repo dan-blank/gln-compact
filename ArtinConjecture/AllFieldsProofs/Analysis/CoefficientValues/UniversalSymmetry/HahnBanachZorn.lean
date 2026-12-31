@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.Analysis.CoefficientValues.UniversalSymmetry.IngletonNestedBalls
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.AnalyticCoefficientValues.SymU_Core
 open ArtinAllFields.EF.An ArtinSoluble ArtinSoluble.L ArtinSoluble.L.Loc Filter Topology

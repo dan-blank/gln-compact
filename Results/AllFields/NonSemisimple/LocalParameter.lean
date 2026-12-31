@@ -1,6 +1,5 @@
 import Results.AllFields.NonSemisimple.IwahoriFixedVectors
 
-set_option autoImplicit false
 
 open NumberField Matrix
 

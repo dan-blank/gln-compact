@@ -6,8 +6,6 @@ import Reciprocity.RegularWeight.AutomorphicForms.QuasiSplitUnitary.SphericalOpe
 section
 open NumberField
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace SatakeIntegralityIsobaric
@@ -210,13 +208,9 @@ end SatakeIntegralityIsobaric
 end AutomorphicCohomology
 end
 end
-section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 theorem sphEx_holds : SphEx := fun E _ _ N L S h => ⟨SphericalOperatorsAllLevels.sph_act L S h, SphericalOperatorsAllLevels.sph_lev L S h⟩
 theorem satakeIntegralityIsobaric_holds : SatakeIntegralityIsobaric₂ := fun E _ _ S a b φ h _ _ => ⟨SatakeIntegralityIsobaric.sat_integral φ h, fun θ' h1 h2 => SatakeIntegralityIsobaric.sat_iso φ h θ' h1 h2⟩
 end AutomorphicCohomology
-end
 end

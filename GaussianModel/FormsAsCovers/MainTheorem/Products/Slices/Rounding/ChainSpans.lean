@@ -1,7 +1,6 @@
 import GaussianModel.FormsAsCovers.MainTheorem.Products.Slices.Rounding.RoundedMinimisers
 
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace FormsAsCovers.Summit.Products.Second
 open Grand.Limit RamanujanBound Finset Products.Lat Products.Lat.Stage First
 open Order.Ideal (principal)

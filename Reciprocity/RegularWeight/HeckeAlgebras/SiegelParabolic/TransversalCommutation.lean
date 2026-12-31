@@ -281,7 +281,6 @@ end
 end
 section
 open scoped Classical Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryCusps
 namespace TransversalOperatorCommutation
@@ -433,7 +432,6 @@ end
 end
 section
 open scoped Classical Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryCusps
 namespace TransversalOperatorCommutation
@@ -724,8 +722,6 @@ end
 section
 open scoped Classical Matrix
 open IsDedekindDomain IsLocalRing
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryCusps
 namespace TransversalOperatorCommutation
@@ -1097,7 +1093,6 @@ end
 end
 section
 open scoped Classical Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryCusps
 namespace TransversalOperatorCommutation

@@ -15,7 +15,6 @@ import Functoriality.SmallRank.NumberFields.QuadraticCMExtensions.SplitAndUnrami
 section
 open Polynomial
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.InducedSatakePowerSums
 def pwS (d : ℕ) (s : Multiset ℂ) (N : ℕ) : ℂ := if d ∣ N then (s.map (· ^ (N / d))).sum else 0
@@ -80,8 +79,6 @@ end
 section
 open scoped NumberField Classical Pointwise
 open NumberField Filter Polynomial
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RegularReciprocity
 namespace InducedSatakePowerSums
@@ -128,8 +125,6 @@ end
 section
 open scoped NumberField Classical Pointwise
 open NumberField Filter Polynomial
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RegularReciprocity
 namespace InducedSatakePowerSums
@@ -171,8 +166,6 @@ end
 section
 open scoped NumberField Classical Pointwise
 open NumberField Filter Polynomial
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RegularReciprocity
 namespace InducedSatakePowerSums
@@ -222,8 +215,6 @@ end
 section
 open scoped NumberField Classical Pointwise
 open NumberField
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RegularReciprocity
 namespace InducedSatakePowerSums
@@ -403,9 +394,6 @@ end
 section
 open scoped NumberField Classical
 open NumberField
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace RegularReciprocity
 namespace InductionInfinityType

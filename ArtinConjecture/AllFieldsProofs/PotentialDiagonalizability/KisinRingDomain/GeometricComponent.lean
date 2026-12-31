@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.Statements.GaloisDeformations.CrystallineLiftingRings
 import ArtinConjecture.AllFields.EveryField.Automorphy.DomainFamilies
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.KisinRingComponentDomain
 open ArtinSoluble ArtinSoluble.L ArtinAllFields.EF ArtinAllFields.EF.EveryFieldAutomorphy IsLocalRing

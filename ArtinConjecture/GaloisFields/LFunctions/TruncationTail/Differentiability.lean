@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.LFunctions.TruncationTail.Path
 import ArtinConjecture.GaloisFields.LFunctions.IntegrandExpansion.HolomorphicOperators
 set_option autoImplicit false
-set_option linter.unusedVariables false
 set_option maxHeartbeats 1600000
 open MeasureTheory Complex Filter Topology
 open scoped Classical

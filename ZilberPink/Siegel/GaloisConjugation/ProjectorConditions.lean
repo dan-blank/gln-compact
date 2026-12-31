@@ -1,7 +1,6 @@
 import ZilberPink.Siegel.GaloisConjugation.CongruenceNearness
 import ZilberPink.Siegel.GaloisConjugation.Conjugation
 
-set_option autoImplicit false
 noncomputable section
 namespace SiegelZilberPink
 open Matrix Complex MvPolynomial

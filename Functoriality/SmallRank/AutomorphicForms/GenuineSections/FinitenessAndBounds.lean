@@ -1,8 +1,6 @@
 import Functoriality.SmallRank.AutomorphicForms.GenuineSections.Levels
 import Functoriality.SmallRank.LFunctions.Unfolding.ContragredientInvolution
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace SymplecticTransfer.E4
 open AdelicSymplecticBasics GlobalWeilRepresentation AdelicThetaCover

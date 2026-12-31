@@ -1,8 +1,6 @@
 import Mathlib
 import ZilberPink.ModularCurves.GeneralField.Statements
 
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 namespace ZilberPinkModularCurves.C.ComplexFieldTransport
 

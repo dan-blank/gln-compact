@@ -6,7 +6,6 @@ import Functoriality.SmallRank.LFunctions.EpsilonFactors.MackeyDecomposition
 section
 open NumberField IsDedekindDomain Filter Matrix
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace TotallyRealModularity.IwahoriLevelLocal
@@ -102,8 +101,6 @@ end
 section
 open NumberField IsDedekindDomain Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.style.haveILetI false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace TotallyRealModularity

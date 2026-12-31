@@ -2,7 +2,6 @@ import GaussianModel.Foundations.MotivesFromCodes
 import GaussianModel.Foundations.SlidingFunctions.Systems.Calculus
 import Results.Clauses.IntegralRepresentations.AdmissibleSystemsLemmas
 
-set_option autoImplicit false
 
 namespace MainClauses.IntegralRep
 namespace AdmissibleSystemComparison

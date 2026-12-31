@@ -1,6 +1,5 @@
 import ZilberPink.SiegelEffective.IntermediateStatements
 
-set_option autoImplicit false
 namespace SiegelEffective
 
 theorem tw_eq (k x : ℕ) : powerTower k x = KhovanskiiBound.tw k x := by

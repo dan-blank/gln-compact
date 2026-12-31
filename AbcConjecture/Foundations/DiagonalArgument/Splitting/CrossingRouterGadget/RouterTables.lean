@@ -10,8 +10,6 @@ open SpectralPoints (Bits)
 open W (F)
 open Comp (Lit nv vn nv_vn_of_lt_two_pow nv_lt_two_pow binaryValue_injective binaryValue_eq_sum)
 open Fintype (card)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 
 variable {H G Bl Nm L Y X : Type} [Fintype H] [Fintype G] [Fintype Bl] [Fintype Nm] [Fintype L] [Fintype Y]

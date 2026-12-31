@@ -4,10 +4,6 @@ import ArtinConjecture.GaloisFields.AutomorphicForms.InducedCharacter.ArtinIsoba
 set_option autoImplicit false
 open NumberField IsDedekindDomain Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArtinGaloisProofs.CyclicStepCharacters
 open ArtinGalois.Aut ArtinGalois.Pair ArtinGalois.Par ArtinGalois.LocalGlobalCompatibilityInputs ArtinGalois.E ArtinGalois.BaseChangeIntermediate

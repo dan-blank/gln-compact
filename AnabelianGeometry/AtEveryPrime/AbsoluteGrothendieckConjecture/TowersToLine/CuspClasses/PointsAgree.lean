@@ -58,7 +58,6 @@ theorem embeddings_agree_of_form_eq_atEveryPrime (h : InAtEveryPrime p) (hsp : A
     rw [map_div₀, map_div₀, ← mul_div_mul_right _ _ hk, h4 a ha, h4 b hb, mul_div_mul_right _ _ h7]
   exact fun a ha => h5 ha
 
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in

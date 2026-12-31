@@ -139,11 +139,8 @@ theorem varFiltration_le_self : ShiftLe (FZ W : (NameSampleSpace → Γ) → W.M
   exact varFiltration_congr (funOf_comp (fun p : Γ × Γ => (p.1 + p.2, p.2)) (pair E E')) fun ω ω' e => by
     obtain ⟨e₁, e₂⟩ := Prod.ext_iff.1 e
     exact Prod.ext (add_right_cancel (e₁.trans (congrArg _ e₂.symm))) e₂
-set_option linter.unusedSectionVars false in
 omit [W.IsDense] in
 theorem isNormalPoint_FZ : IsNormalPoint (FZ W : (NameSampleSpace → Γ) → W.M.F) := ⟨equivariant_varFiltration, fun _ hE => inInvariantPolarCone_variableFiltration hE.1⟩
-set_option linter.unusedVariables false in
-set_option linter.unusedSectionVars false in
 theorem ShiftLe.nsmul {x y : (NameSampleSpace → Γ) → W.M.F} (hx : Eqv x) (hy : Eqv y) (h : ShiftLe x y) (m : ℕ) {E E' : NameSampleSpace → Γ}
     (hE : Unif (pair E E')) : x (fun ω => E ω + m • E' ω) ⊞₂ y E' = x E ⊞₂ y E' := by
   obtain ⟨u, u', ind⟩ := unif_pair_iff.1 hE
@@ -160,8 +157,6 @@ theorem LeShift.box {δ : ℝ} {x : (NameSampleSpace → Γ) → W.M.F} (hx : Is
   rw [(N_cancel_var hi (hx.inN E hE) (hx.eqv.fix hE) hy hy').2,
     (N_cancel_var ind (hx.inN _ v) (hx.eqv.fix v) hy hy').2]
   exact (dist_box _ _ _ _).trans (by rw [dist_self, add_zero]; exact h E hE hi)
-set_option linter.unusedVariables false in
-set_option linter.unusedSectionVars false in
 theorem ShiftLe.mono_F {x : (NameSampleSpace → Γ) → W.M.F} (hx : Eqv x) {ϱ ϱ' : ℝ≥0} (h : ShiftLe x fun E => ϱ • FZ W E) (hϱ : ϱ ≤ ϱ') :
     ShiftLe x fun E => ϱ' • FZ W E := fun E E' hE => by
   obtain ⟨c, rfl⟩ := exists_add_of_le hϱ
@@ -235,7 +230,6 @@ private theorem boxplus_assoc_of_free {x y : (NameSampleSpace → Γ) → W.M.F}
   have fy := hy.eqv.fix t.unifD
   exact ⟨by rw [(N_cancel_var t.indep_pair_shear n fy fx fz).2, box_comm (y D)],
     by rw [box_comm (x A), (N_cancel_var t.indep_pair_shear n fy fz fx).2]⟩
-set_option linter.unusedVariables false in
 theorem Tr {x y : (NameSampleSpace → Γ) → W.M.F} (hx : Eqv x) (hy : IsNormalPoint y) (h : ShiftLe x y) {Z : NameSampleSpace → Δ} (hZ : Loc Z) {f : Δ → Γ}
     {z : W.M.F} (hz : Fix Z z) (h' : LeShift 0 y Z f z) : LeShift 0 x Z f z := by
   have move₁ : ∀ {A D : NameSampleSpace → Γ}, Free A D Z →

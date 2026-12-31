@@ -139,7 +139,6 @@ noncomputable section
 namespace TwistedTraceFormula
 namespace S
 namespace AbstractOperatorStep
-set_option linter.unusedSectionVars false
 variable {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [CompleteSpace V] {m : ℕ}
 
 theorem abs_step (hg : GenEig) (𝒞 : Submodule ℂ V) (h𝒞 : IsClosed (𝒞 : Set V)) (K : Fin m → V →L[ℂ] V)
@@ -299,7 +298,6 @@ noncomputable section
 namespace TwistedTraceFormula
 namespace S
 namespace KernelRowNorms
-set_option linter.unusedSectionVars false
 variable {Y : Type} [MeasurableSpace Y] {μ : Measure Y} {r : ℕ}
 
 theorem l2norm_sq (f : L2 Y μ r) : ‖f‖ ^ 2 = ∫ y, ‖(f : Y → EuclideanSpace ℂ (Fin r)) y‖ ^ 2 ∂μ := by
@@ -398,7 +396,6 @@ noncomputable section
 namespace TwistedTraceFormula
 namespace S
 namespace WeightedKernelExistence
-set_option linter.unusedSectionVars false
 
 theorem swap {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [CompleteSpace V]
     (S : V →L[ℂ] V) (C : ℝ)
@@ -546,8 +543,6 @@ end
 section
 open scoped InnerProductSpace
 open MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace S
@@ -623,8 +618,6 @@ end
 section
 open MeasureTheory Filter Topology Set
 open scoped ENNReal NNReal Pointwise InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace S
@@ -723,8 +716,6 @@ end
 section
 open MeasureTheory Filter Topology Set
 open scoped ENNReal NNReal Pointwise InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace S
@@ -834,8 +825,6 @@ end
 section
 open MeasureTheory Filter Topology Set
 open scoped ENNReal NNReal Pointwise InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace S
@@ -909,8 +898,6 @@ end
 section
 open MeasureTheory Filter Topology Set
 open scoped ENNReal NNReal Pointwise InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace S
@@ -1005,8 +992,6 @@ end
 section
 open MeasureTheory Filter Topology Set
 open scoped ENNReal NNReal Pointwise InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace S
@@ -1118,8 +1103,6 @@ end
 section
 open MeasureTheory Filter Topology Set
 open scoped ENNReal NNReal Pointwise InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace S
@@ -1206,8 +1189,6 @@ end
 section
 open MeasureTheory Filter Topology Set
 open scoped ENNReal NNReal Pointwise InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace S
@@ -1327,8 +1308,6 @@ end
 section
 open MeasureTheory Filter Topology Set
 open scoped ENNReal NNReal Pointwise InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace S
@@ -1470,8 +1449,6 @@ end
 section
 open MeasureTheory Filter Topology Set
 open scoped ENNReal NNReal Pointwise InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace S
@@ -1658,8 +1635,6 @@ end
 section
 open MeasureTheory Filter Topology Set
 open scoped ENNReal NNReal Pointwise InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace S

@@ -3,7 +3,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.StrongRank.Defect.K
 import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.StrongRank.Defect.NestedRounding
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 

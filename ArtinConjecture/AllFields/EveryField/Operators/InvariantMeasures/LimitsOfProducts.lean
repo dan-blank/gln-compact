@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.Operators.WildBoundarySums.AllWildPlaces
 import ForMathlib.Compatibility.MemLp
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical
 open Filter Topology Function IsLocalRing

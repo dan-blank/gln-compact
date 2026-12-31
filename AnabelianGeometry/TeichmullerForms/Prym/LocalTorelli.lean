@@ -3,7 +3,6 @@ import AnabelianGeometry.TeichmullerForms.Prym.Projector
 import AnabelianGeometry.TeichmullerForms.Moduli.NodalTangent
 import AnabelianGeometry.TeichmullerForms.Moduli.Nodal.Global
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Prym.LocalTorelli

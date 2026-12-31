@@ -14,7 +14,6 @@ open CharactersWithLocalConditions (Fld)
 open IwahoriModel (Rank)
 open Classicality (KillsCohomologyAtLevel KillsAllFiniteCohomology bdU UnitaryLines)
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 def VanCl2 : Prop := ∀ r₀ d q : ℕ, ∃ e : ℕ, Classicality.T.ForallUnitaryData fun {_} L _ _ l q' h _ U Λ S S₀ Jt 𝒬 ix O A 𝒢 σ _ _ _ _ J η c Pk P jp =>
@@ -195,8 +194,6 @@ section
 open ChangeOfWeight MvPolynomial
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality
 namespace VariableScaling
@@ -289,8 +286,6 @@ open ChangeOfWeight MvPolynomial Classicality
 open NormFunctor (diamondEliminationIdeal)
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality
 namespace TwistOnInvariants
@@ -381,10 +376,7 @@ end TwistOnInvariants
 end IntegralDuality
 end
 end
-section
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 open ChangeOfWeight MvPolynomial Classicality CategoryTheory
 open NormFunctor (IwahoriPowerSubgroupPi diamondElementPi piQ)
@@ -560,11 +552,7 @@ end all
 end TwistSemilinearity
 end IntegralDuality
 end
-end
-section
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 open ChangeOfWeight MvPolynomial Classicality CategoryTheory
 open NormFunctor (IwahoriPowerSubgroupPi diamondElementPi piQ permElementPi diamondEliminationIdeal)
@@ -747,5 +735,4 @@ theorem tD_left_inverse (n : ℕ) (X : ModuleCat.{0} A) (v) : tD Pk' Pk H' hP' n
 end inv
 end TwistMapsInverse
 end IntegralDuality
-end
 end

@@ -8,8 +8,6 @@ section
 open scoped NumberField Matrix Topology Classical Matrix.Norms.Operator
 open NumberField MeasureTheory
 open UnitaryLift (V OddUnitaryIndex)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange
 abbrev sgM {N : ℕ} (s : Fin N → ℤˣ) : Matrix (Fin N) (Fin N) ℂ := Matrix.diagonal fun a => ((s a : ℤ) : ℂ)
@@ -34,8 +32,6 @@ end
 section
 open scoped NumberField Matrix Topology Classical
 open NumberField
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange
 namespace UnitaryCoefficientWeight

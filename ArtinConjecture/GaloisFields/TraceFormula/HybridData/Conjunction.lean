@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.Statements.LocalKernels.BoundedLocalFactor
 import ArtinConjecture.GaloisFields.TraceFormula.HybridData.LimitOverPlaces
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField MeasureTheory Filter Topology
 open scoped Classical
 noncomputable section

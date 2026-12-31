@@ -4,7 +4,6 @@ import Functoriality.SmallRank.Parts.Part01
 import Functoriality.SmallRank.AutomorphicForms.AutomorphicInduction.GenericClasses
 open NumberField Polynomial
 open scoped Classical Pointwise
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace CMBaseChange

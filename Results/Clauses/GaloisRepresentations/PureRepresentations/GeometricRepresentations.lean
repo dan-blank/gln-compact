@@ -2,7 +2,6 @@ import Results.Clauses.GaloisRepresentations.PureRepresentations.Steps
 import Reciprocity.AllWeights.EtaleCohomology.WeightMonodromy.BrauerNesbitt
 import Reciprocity.FontaineMazur.Automorphy.Weights.SignedWeights
 
-set_option autoImplicit false
 
 open NumberField IsDedekindDomain Matrix Filter
 

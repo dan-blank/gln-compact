@@ -9,7 +9,6 @@ import AnabelianGeometry.Foundations.CurvesGoodReduction.FunctionFields.DegreeOv
 import AnabelianGeometry.Foundations.CurvesGoodReduction.FunctionFields.KummerValuation
 import AnabelianGeometry.Foundations.OrdinaryCovers.KummerCover.GaussRing
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Prym.Specialise.Kummer

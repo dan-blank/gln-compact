@@ -1,6 +1,5 @@
 import Results.AllFields.ExtGroups.AcyclicComplexes
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 noncomputable section

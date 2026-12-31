@@ -4,8 +4,6 @@ import Functoriality.SmallRank.AutomorphicForms.StrongMultiplicityOne.AdelicData
 import Functoriality.SmallRank.Adeles.AdelicGroups.CompactQuotient
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.L2
 open AutomorphicRepresentationsGL

@@ -138,7 +138,6 @@ theorem compositeEnd_mem_and_apply_base_change {l : ℕ} {κ F K L : Type} [Fiel
 section
 variable {l : ℕ} [Fact l.Prime] {k : FinitePadicSubfield l} {ρ : ℝ} {f : ℕ} {R Ω κ B : Type} [NormedCommRing R] [Field Ω] [Field κ] [NormedField B] [Algebra κ B] {P : PadicSections.G.LocalCurveModels.HeightTwoPeriodRing k ρ f R} {b : ConstantFieldWithResidueMap l Ω κ} {a : κ} {ε : ℤˣ}
   {E : El P b a ε} (Y : TiltedEllipticCover E B)
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in
@@ -177,7 +176,6 @@ theorem end_eq_zero_of_vanish_on_formal_points {δ : AddMonoid.End (Pt (algebraM
   show l ^ r • δ Q = l ^ r • (0 : Pt (algebraMap κ B a))
   rw [smul_zero]
   exact this
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in

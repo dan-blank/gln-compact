@@ -15,7 +15,6 @@ import Functoriality.Statements.ArchimedeanParameters.ContinuousCharacters
 import Functoriality.TensorProducts.Statements.TensorProducts
 open NumberField Filter Complex
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace FontaineMazurTheory
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk Langlands WBC

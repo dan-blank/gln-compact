@@ -3,7 +3,6 @@ import ZilberPink.Siegel.GaloisConjugation.Basic
 import ZilberPink.Siegel.ThetaNullArithmetic.Valuation.LargestNull
 import ZilberPink.Siegel.AuxiliaryFunction.Basic
 import ZilberPink.Siegel.GaloisAction.Basic
-set_option autoImplicit false
 
 noncomputable section
 namespace SiegelZilberPink.SiegelGenusDoubling

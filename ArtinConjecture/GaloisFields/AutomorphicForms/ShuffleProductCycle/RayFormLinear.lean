@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.Statements.ZetaCocycle.Pullback
 import ForMathlib.Compatibility.MemLp
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open NumberField Matrix MeasureTheory Complex ArtinSoluble.Z.K ArtinGalois.Z
 open scoped Classical ContDiff ComplexOrder
 noncomputable section

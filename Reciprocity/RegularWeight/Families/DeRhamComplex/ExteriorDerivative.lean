@@ -1,6 +1,5 @@
 import Reciprocity.RegularWeight.RigidGeometry.TateSeries.Derivatives
 import Reciprocity.RegularWeight.RigidGeometry.TateSeries.PoincareLemma
-section
 
 namespace PhiModuleTheory.O.BasisFormCoefficients
 open ChangeOfWeight ChangeOfWeight.TateRestrictedSeries ChangeOfWeight.NullFamilyForms ChangeOfWeight.RestrictedSeriesDerivative
@@ -57,8 +56,6 @@ theorem coeff_sum_form {X : Type} (s : Finset X) (c : X → B) (ω : X → Finse
 end
 
 end PhiModuleTheory.O.BasisFormCoefficients
-end
-section
 
 namespace PhiModuleTheory.O.PartialDeRhamMatrix
 open ChangeOfWeight ChangeOfWeight.TateRestrictedSeries ChangeOfWeight.NullFamilyForms ChangeOfWeight.RestrictedSeriesDerivative
@@ -111,8 +108,6 @@ theorem formPullback_single (y : ι → RestrictedSeriesSubalgebra I ι) (ω : F
 end
 
 end PhiModuleTheory.O.PartialDeRhamMatrix
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O.DominanceOrderJacobianMinor
@@ -280,5 +275,4 @@ theorem cauchyBinet_subtype [Fintype (Subtype P)] (a a' : ι → ι → R) (K L 
 end
 
 end PhiModuleTheory.O.DominanceOrderJacobianMinor
-end
 end

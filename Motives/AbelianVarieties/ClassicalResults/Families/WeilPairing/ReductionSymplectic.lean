@@ -2,7 +2,6 @@ import Motives.AbelianVarieties.ClassicalResults.Families.VersalFamily.Statement
 import Mathlib.RingTheory.Polynomial.Cyclotomic.Roots
 import Mathlib.FieldTheory.Finite.GaloisField
 
-set_option autoImplicit false
 
 noncomputable section
 namespace AbelianMotives.ClassicalResults₂.VersalFamily

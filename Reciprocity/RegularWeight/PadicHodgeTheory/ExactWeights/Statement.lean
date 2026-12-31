@@ -17,7 +17,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers
 def AllG (Q : ∀ (k : Fld) [NumberField k] [IsCMField k] (p : ℕ) [Fact p.Prime] (ι : Ql p ≃+* ℂ) (n : ℕ) (l : AlgebraicWeight₂ (A0 k n)) (D : DefiniteUnitaryForms₂ l)
@@ -81,7 +80,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.FrobeniusMatrixRankOne
 variable {p : ℕ} [Fact p.Prime] {n : ℕ}
@@ -190,7 +188,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.SphericalPointMembership
 variable {p : ℕ} [Fact p.Prime] {n : ℕ}
@@ -242,11 +239,9 @@ theorem sphericalPointImplication_proof : SphericalPointImplication := by
 end NonPolarizableAndCovers.SphericalPointMembership
 end
 end
-section
 namespace NonPolarizableAndCovers
 theorem sphericalPointImplication_holds : SphericalPointImplication := SphericalPointMembership.sphericalPointImplication_proof
 end NonPolarizableAndCovers
-end
 section
 open scoped NumberField Matrix Classical Topology
 open NumberField Polynomial Filter
@@ -257,7 +252,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers
 def CentralCharacterForm₂ : Prop := ForallDefiniteUnitaryForms fun k _ _ n l D => ∀ Y, IsIrreducibleSubrepresentation D.M Y → IsSphericalAtInertPlaces D.q D.M Y → ∃ P₁ : Cusp k (Fin (0 + 1)),
@@ -278,8 +272,6 @@ open AdelicSymplecticBasics (Pl)
 open UnitaryLift (cP)
 open CharactersWithLocalConditions
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.ConjugateEmbeddingsAndPlaces
 variable {p : ℕ} [Fact p.Prime]
@@ -330,8 +322,6 @@ open scoped Matrix
 open CharactersWithLocalConditions
 open AutomorphyLiftingStatement hiding Pl
 open PadicHodge
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.DeRhamConjugateWeights
 variable {p : ℕ} [Fact p.Prime]
@@ -402,7 +392,6 @@ open scoped Matrix
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open RegularReciprocity RegularReciprocity.St RegularReciprocity.World
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers
 def DeRhamCharacterPure : Prop := RegularReciprocity.ForAllPrimes fun p _ => ∀ (K : Fld) (a : (Qb →+* Ql p) → ℤ) (θ : G → (Ql p)ˣ), IsFiniteOverRat K →
@@ -429,8 +418,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.PolarisedGeometricWeights
 
@@ -473,7 +460,6 @@ section
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open RegularReciprocity RegularReciprocity.St RegularReciprocity.World
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers
 def PolarisedFormDeRham (ex : Prop) : Prop := RegularReciprocity.ForAllPrimes fun p _ => ∀ (F : Fld) (ι : Ql p ≃+* ℂ) (π : W0.C F) (w : ℤ) (n : ℕ) (ρ : DworkFamily.St.Rep p n), Nice F →

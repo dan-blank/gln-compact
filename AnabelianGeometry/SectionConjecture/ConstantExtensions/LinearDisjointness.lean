@@ -1,7 +1,5 @@
 import AnabelianGeometry.SectionConjecture.Statement.ConstantReduction
 
-set_option autoImplicit false
-set_option linter.style.haveILetI false
 
 noncomputable section
 namespace SectionsAndComplements.FunctionField₂.ConstantExtensionPlaces

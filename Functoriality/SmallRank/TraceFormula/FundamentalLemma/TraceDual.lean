@@ -4,8 +4,6 @@ import Functoriality.SmallRank.TraceFormula.FundamentalLemma.FractionalIdeals
 import Functoriality.SmallRank.TraceFormula.FundamentalLemma.FiniteFourierExpansion
 section
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryTraceFormula.Fl
 
@@ -32,8 +30,6 @@ end
 section
 open UnitaryTraceFormula.Fl UnitaryTraceFormula.IntegralClosureIndex
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceFormula.DualLatticeEta
 variable {F : Type} [NormedField F] {q : ℕ} {ϖ : F}
@@ -135,9 +131,6 @@ end
 section
 open UnitaryTraceFormula.Fl UnitaryTraceFormula.IntegralClosureIndex
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryTraceFormula.DualLatticeEta
 variable {F : Type} [NormedField F] {q : ℕ} {ϖ : F}
@@ -227,7 +220,6 @@ theorem ws : SignedCountScaling := by
 end UnitaryTraceFormula.DualLatticeEta
 end
 end
-section
 noncomputable section
 namespace UnitaryTraceFormula.Fl
 
@@ -237,12 +229,8 @@ theorem fs0 : StableLatticeFiniteness := UnitaryTraceFormula.DualLatticeEta.fs0
 
 end UnitaryTraceFormula.Fl
 end
-end
 section
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryTraceFormula.Fl.FourierQuadraticAlgebra
 open UnitaryTraceFormula.Fl UnitaryTraceFormula.IntegralClosureIndex UnitaryTraceFormula.LatticeSignEpsilon

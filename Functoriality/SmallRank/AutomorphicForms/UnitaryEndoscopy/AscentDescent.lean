@@ -8,8 +8,6 @@ open AutomorphicComparison (Rp GLv)
 open AutomorphicRepresentationsGL (Cusp)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.CharacterIndependence
 variable {E : CharactersWithLocalConditions.Fld} [NumberField E] [IsCMField E] {n : ℕ}
@@ -146,8 +144,6 @@ open AutomorphicComparison (Rp GLv)
 open AutomorphicRepresentationsGL (Cusp)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.CharacterIndependence
 section tc
@@ -289,8 +285,6 @@ open AutomorphicComparison (Rp GLv)
 open AutomorphicRepresentationsGL (Cusp)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.CharacterIndependence
 variable {E : CharactersWithLocalConditions.Fld} [NumberField E] [IsCMField E] {n : ℕ} {l : AlgebraicWeight₂ (A0 E n)} {D : DefiniteUnitaryForms₂ l} {W : UnitaryTraceComparison.Half E}
@@ -395,8 +389,6 @@ open AutomorphicComparison (Rp GLv)
 open AutomorphicRepresentationsGL (Cusp)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.CharacterIndependence
 variable {E : CharactersWithLocalConditions.Fld} [NumberField E] [IsCMField E] {n : ℕ} {l : AlgebraicWeight₂ (A0 E n)} {D : DefiniteUnitaryForms₂ l} {W : UnitaryTraceComparison.Half E}

@@ -91,7 +91,6 @@ theorem countable_of_le {Γ} (h : Γ ≤ RationalGeneralLinear k N) : Countable 
 theorem sat_slab_of_le {Γ : Subgroup (RamanujanSelberg.G k N)} (h : Γ ≤ RationalGeneralLinear k N) : Weil.Sat (Γ : Set (RamanujanSelberg.G k N)) determinantSlab₂ := fun γ hγ x => by
   simp only [determinantSlab₂, mem_setOf_eq, absDet_rational_mul k N γ (h hγ)]
 
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in
@@ -142,7 +141,6 @@ theorem exists_stages (U : Unimod) (W : ArtinGalois.AutomorphicHeckeAnalysis.Wl.
     exact rInv_restrict_slab fF (fun _ h => Subgroup.mem_sup_left h) (fun γ hγ => (h4 γ hγ.2).1) ArtinGaloisProofs.PeterssonAdjoint.measurableSet_slab₄ (sat_slab_of_le inf_le_left)
       (Subgroup.mem_sup_right hz) (fun x => (Subgroup.mem_center_iff.1 hz x).symm) (by rw [q]; exact (h4 _ (mul_mem ha zF)).2) (by rwa [q])
 
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in

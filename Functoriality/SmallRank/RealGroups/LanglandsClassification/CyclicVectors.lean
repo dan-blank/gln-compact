@@ -4,7 +4,6 @@ import Functoriality.SmallRank.RealGroups.LanglandsClassification.ComplexStandar
 import Functoriality.SmallRank.RealGroups.LanglandsClassification.MeasureLemmas
 import Functoriality.SmallRank.RealGroups.LanglandsClassification.GindikinKarpelevich
 open Matrix MeasureTheory Finset Topology Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalHarmonicAnalysis.Lr.L
 open SymplecticTransfer AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification AutomorphicRepresentationsGL.Loc LocalHarmonicAnalysis.NumberFieldFlath

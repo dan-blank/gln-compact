@@ -367,7 +367,6 @@ theorem existsJInvariantWithPoles_holds : ExistsJInvariantWithPoles := fun p _ M
 end DeRhamReciprocity.N.CurveWithPrescribedPoles.JInvariantSelection
 end
 end
-section
 
 namespace DeRhamReciprocity.N.CurveWithPrescribedPoles
 
@@ -375,7 +374,6 @@ theorem existsCurveWithJPoles_holds : ExistsCurveWithJPoles := existsCurveWithJP
 
 end DeRhamReciprocity.N.CurveWithPrescribedPoles
 
-end
 section
 
 open scoped Matrix Pointwise Classical

@@ -1,8 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.SectionZeroScheme
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_zeroSchemeIdeal_comp_le
 
-set_option autoImplicit false
 
 universe u
 
@@ -35,10 +33,8 @@ theorem solution
   exact Scheme.Modules.zeroSchemeIdeal_le fun U => (ZSCompSol.coeffIdeal_comp_le s f U.1).trans (hJ U)
 end S_AlgebraicGeometry_Scheme_Modules_zeroSchemeIdeal_comp_le
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 
@@ -48,10 +44,8 @@ theorem AlgebraicGeometry.Scheme.Modules.zeroSchemeIdeal_comp_le
     {X : Scheme.{u}} {M M' : X.Modules} (s : 𝟙_ X.Modules ⟶ M) (f : M ⟶ M') :
     Scheme.Modules.zeroSchemeIdeal (s ≫ f) ≤ Scheme.Modules.zeroSchemeIdeal s := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_Scheme_Modules_zeroSchemeIdeal_comp_le.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_zeroSchemeIdeal_comp_eq_of_isIso
 
-set_option autoImplicit false
 
 universe u
 
@@ -65,10 +59,8 @@ theorem solution
   rwa [Category.assoc, IsIso.hom_inv_id, Category.comp_id] at h
 end S_AlgebraicGeometry_Scheme_Modules_zeroSchemeIdeal_comp_eq_of_isIso
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

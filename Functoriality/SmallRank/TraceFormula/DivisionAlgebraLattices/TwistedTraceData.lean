@@ -10,8 +10,6 @@ open scoped NumberField Matrix Topology Classical
 open NumberField MeasureTheory
 open AdelicSymplecticBasics (Pl)
 open AutomorphicRepresentationsGL (Cusp)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange
 open SimpleTraceFormula
@@ -55,8 +53,6 @@ open AdelicSymplecticBasics (Pl)
 open AutomorphicRepresentationsGL (Cusp)
 open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.ConjSelfDualComponents
 open SimpleTraceFormula
@@ -151,8 +147,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (Cusp)
 open UnitaryLift (cP V Ov SemilocalCompletion OddUnitaryIndex OddFormMatrix evO ixE cO cL orb)
 open AutomorphicComparison (Rp GLv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.ConjDualLocalComponent
 open UnitaryBaseChange.ConjSelfDualComponents

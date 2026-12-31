@@ -1,9 +1,7 @@
 import ForMathlib.Compatibility.Declarations
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_Ideal_finite_quotient_of_isMaximal_of_finiteType_of_finite_quotient
 
-set_option autoImplicit false
 
 theorem solution
     (A : Type) [CommRing A] (𝔪 : Ideal A) [𝔪.IsMaximal] [Finite (A ⧸ 𝔪)]
@@ -24,21 +22,15 @@ theorem solution
   exact Module.finite_of_finite (A ⧸ 𝔪)
 end S_Ideal_finite_quotient_of_isMaximal_of_finiteType_of_finite_quotient
 end FermatProofs
-end
-section
 
-set_option autoImplicit false
 
 theorem Ideal.finite_quotient_of_isMaximal_of_finiteType_of_finite_quotient
     (A : Type) [CommRing A] (𝔪 : Ideal A) [𝔪.IsMaximal] [Finite (A ⧸ 𝔪)]
     (B : Type) [CommRing B] [Algebra A B] [Algebra.FiniteType A B]
     (𝔭 : Ideal B) [𝔭.IsMaximal] (h𝔪 : Ideal.map (algebraMap A B) 𝔪 ≤ 𝔭) :
     Finite (B ⧸ 𝔭) := by p2m_exact_reverting @_root_.FermatProofs.S_Ideal_finite_quotient_of_isMaximal_of_finiteType_of_finite_quotient.solution
-end
-section
 namespace FermatProofs.S_Algebra_FiniteType_exists_isMaximal_and_finite_quotient_of_int
 
-set_option autoImplicit false
 
 namespace FinResBody
 
@@ -107,12 +99,8 @@ theorem solution
   exact Ideal.finite_quotient_of_isMaximal_of_finiteType_of_finite_quotient ℤ P R 𝔪 Ideal.map_comap_le
 end S_Algebra_FiniteType_exists_isMaximal_and_finite_quotient_of_int
 end FermatProofs
-end
-section
 
-set_option autoImplicit false
 
 theorem Algebra.FiniteType.exists_isMaximal_and_finite_quotient_of_int
     (R : Type) [CommRing R] [Algebra ℤ R] [Nontrivial R] [Algebra.FiniteType ℤ R] :
     ∃ 𝔪 : Ideal R, 𝔪.IsMaximal ∧ Finite (R ⧸ 𝔪) := by p2m_exact_reverting @_root_.FermatProofs.S_Algebra_FiniteType_exists_isMaximal_and_finite_quotient_of_int.solution
-end

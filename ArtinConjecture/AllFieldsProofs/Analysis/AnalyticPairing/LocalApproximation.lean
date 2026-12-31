@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.Analysis.AnalyticPairing.LocalIndicatorMe
 import ArtinConjecture.AllFieldsProofs.Analysis.AnalyticPairing.LocalApproximationCongruence
 import ArtinConjecture.AllFields.EveryField.Analysis.SplitVector.Main
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Polynomial
 namespace ArtinAllFieldsProofs.AnalyticPairing

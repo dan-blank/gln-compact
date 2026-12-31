@@ -11,7 +11,6 @@ open TranscendenceDegreeOne.E.Cx hiding X
 open MumfordTateTateForms.N (mx Tri)
 attribute [-instance] CStarMatrix.instHMulOfFintypeOfMulOfAddCommMonoid
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 open UltrafilterModuleSystem
 variable {b : Base} {R G : ℕ → Type} [∀ j, CommRing (R j)] [∀ j, Group (G j)] {S : UltrafilterModuleSystem b R G} {ι κ : ExponentialSizeIndexSets b}
 abbrev cI (b : Base) (T : Type) [Fintype T] [DecidableEq T] [Nonempty T] : ExponentialSizeIndexSets b := { ι := fun _ => T, small := ⟨Real.log (card T), .of_forall fun j =>

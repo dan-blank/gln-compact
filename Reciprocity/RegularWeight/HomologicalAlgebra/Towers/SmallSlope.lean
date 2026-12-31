@@ -122,7 +122,6 @@ end TowerLimitFiniteness
 end Classicality
 end
 end
-section
 
 noncomputable section
 namespace Classicality
@@ -132,5 +131,4 @@ theorem twFin_holds (hL : T.TowerLongExactSequence) (hW : T.TwLaw) (hD : T.TwDep
 
 end Classicality
 
-end
 end

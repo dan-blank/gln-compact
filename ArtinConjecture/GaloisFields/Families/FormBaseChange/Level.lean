@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.Families.FormBaseChange.PlacesBelow
 import ArtinConjecture.GaloisFields.Families.FormBaseChange.NormsOfDeepUnits
 import ArtinConjecture.GaloisFields.GaloisRepresentations.OperationsExistence.Uniqueness
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField IsDedekindDomain Filter
 open scoped Classical
 noncomputable section

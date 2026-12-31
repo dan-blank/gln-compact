@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.CharacterSpaces.Level.Main
 import ArtinConjecture.AllFields.BaseChange.Main.InitialPoints
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.Sheet.LevelChange₄
 open ArtinSoluble Iwasawa IsLocalRing Fld.Lev
 variable {p : ℕ} [Fact p.Prime] {E : ImagQuad p} {F : Fld E} {S T : F.Lev} {N n : ℕ} {O R R' : Type}

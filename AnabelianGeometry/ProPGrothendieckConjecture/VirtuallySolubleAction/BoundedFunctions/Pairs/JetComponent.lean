@@ -25,7 +25,6 @@ def prPairSubmodule : Submodule ℂ_[p] ((V → ℂ_[p]) × (V → ℂ_[p])) whe
 theorem p1_u (Ψ : ContinuousCharacterPoint p V) (y) : vl Ψ (uc p V y) = Ψ.1 y := rfl
 theorem p1_u1 (Ψ : ContinuousCharacterPoint p V) : vl Ψ ∘ (⇑(uc p V) - 1) = ⇑Ψ.1 - 1 := funext fun y => by simp [p1_u]
 variable [IsTopologicalGroup V]
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in
@@ -48,7 +47,6 @@ theorem p1_W (fv : HasFreeFiniteRankHomology p V) {M : Fa p V} (s : sat M = M) (
   obtain ⟨δ, d0, d1⟩ := finrank_valueSpan_eq_off_hypersurface (C := ℂ_[p]) (f := 0) (by simpa using Ideal.isPrime_bot) W (.inl rfl)
   obtain ⟨ω, -, -, o1, o2⟩ := exists_point_of_holdsOffThinSubset (Th_and_of_isDomain th ((Th_iff_exists_ne_zero_function (R := fun ψ => finrank ℂ_[p] (M ψ) = finrank (Br p V) W)).2 ⟨δ, fun o => d0 (zero_dvd_iff.2 o), fun Ψ o => by rw [← ev]; exact d1 _ o⟩))
   exact ⟨W, hW, this, w1, ev, o2.symm.trans o1⟩
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 theorem p1_R (ld : ExpansionsAndFreeLinesDense) (fv : HasFreeFiniteRankHomology p V) {M : Fa p V} (s : sat M = M) (mz : ∀ ψ : Pt p V, Continuous ψ → M ψ ≤ ContinuousTwistedCocycles ψ) {n} (th : HoldsOffThinSet fun ψ => finrank ℂ_[p] (M ψ) = n) (ch : χ ∈ FiniteOrderCharacters₂ p V) (r : n ≤ finrank ℂ_[p] (M χ))
     (l : v ∈ ContinuousTwistedCocycles (1 : Pt p V)) : ∃ R ≤ prPairSubmodule 1 χ v, (∀ c ∈ M χ, ∃ b, (c, b) ∈ R) ∧ (∀ z ∈ R, z.1 = 0 → z.2 ∈ M χ) ∧ (⇑χ - 1, v * χ) ∈ R ∧

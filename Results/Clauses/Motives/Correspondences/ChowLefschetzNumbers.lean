@@ -1,7 +1,6 @@
 import Results.Clauses.Motives.TraceMap.Specialisation
 import Results.Clauses.Motives.ChowCorrespondences.ModelOverTrait
 
-set_option autoImplicit false
 
 noncomputable section
 

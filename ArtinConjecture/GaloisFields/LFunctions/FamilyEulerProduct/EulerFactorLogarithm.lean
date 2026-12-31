@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.LFunctions.FamilyEulerProduct.LocalFactors
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField Filter Topology
 noncomputable section
 open scoped Classical

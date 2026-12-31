@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.AutomorphicForms.SliceApproximation.Convolution
 import ArtinConjecture.GaloisFields.Adeles.Unimodularity.Unitriangular
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open ArtinGalois.AutomorphicAnalyticInputs ArtinGalois.AdelicMeasuresSpectralDensities MeasureTheory
 open scoped ENNReal
 noncomputable section

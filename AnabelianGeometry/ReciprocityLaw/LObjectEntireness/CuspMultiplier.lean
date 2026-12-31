@@ -2,7 +2,6 @@ import AnabelianGeometry.ReciprocityLaw.LObjectEntireness.Heisenberg
 import AnabelianGeometry.ReciprocityLaw.LObject.CuspSequence
 import AnabelianGeometry.ReciprocityLaw.HodgeTateWeights.FillingLayers
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.LObjectEntireness

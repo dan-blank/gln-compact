@@ -8,7 +8,6 @@ import Functoriality.SmallRank.AutomorphicForms.LocalComponents.IsobaricSums
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace BaseChangeAndInduction.SplitPlaceTransport
@@ -49,7 +48,6 @@ end
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace BaseChangeAndInduction.SplitPlaceTransport
@@ -123,7 +121,6 @@ end
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace BaseChangeAndInduction.SplitPlaceTransport
@@ -218,7 +215,6 @@ end
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace BaseChangeAndInduction.SplitPlaceTransport
@@ -304,10 +300,8 @@ theorem bcc (hAI : AIc) (hB0 : BC0) (hF : CyclicLiftsFromCuspidalCase) (hP : Pat
 end BaseChangeAndInduction.SplitPlaceTransport
 end
 end
-section
 namespace BaseChangeAndInduction
 theorem bcc (hAI : AIc) (hB0 : BC0) (hF : CyclicLiftsFromCuspidalCase) (hP : PatchI) (hQ : QEx) (hL : WeakLiftNonSplitProperties) (hW : WeakLiftFormalProperties) (hG : Glob) (hE : LocalExponentBounds)
     (hPl : AutomorphicTensorProduct.Places) (hSF : AutomorphicTensorProduct.SplitF) : BCc :=
   SplitPlaceTransport.bcc hAI hB0 hF hP hQ hL hW hG hE hPl hSF
 end BaseChangeAndInduction
-end

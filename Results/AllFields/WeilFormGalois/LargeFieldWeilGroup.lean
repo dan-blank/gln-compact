@@ -2,7 +2,6 @@ import Results.AllFields.WeilFormLifts.TateMapsInfinite
 import Results.AllFields.WeilForm.ConjugateCharacters
 import Results.AllFields.Lifts.ChartsReindexing
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Matrix Topology

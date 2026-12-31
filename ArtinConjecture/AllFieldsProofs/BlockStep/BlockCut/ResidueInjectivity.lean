@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.BlockStep.BlockCut.PolynomialIdentities
 import ArtinConjecture.AllFieldsProofs.BlockStep.BlockCut.BandDescent
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.PolynomialRealisedMatrices
 open CategoryTheory ArtinAllFields.CyclicPatchedModules ArtinAllFields.EF.BlockStep₂

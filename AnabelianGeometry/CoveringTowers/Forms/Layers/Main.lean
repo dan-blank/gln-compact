@@ -1,6 +1,5 @@
 import AnabelianGeometry.CoveringTowers.Forms.Layers.Frobenius
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower.Forms
 

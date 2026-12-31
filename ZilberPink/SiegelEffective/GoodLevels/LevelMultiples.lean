@@ -4,7 +4,6 @@ import ZilberPink.SiegelEffective.EffectiveSizes.HalfLines
 import ZilberPink.Siegel.AuxiliaryFunction.Basic
 import ZilberPink.Siegel.AuxiliaryFunction.Statement
 
-set_option autoImplicit false
 
 noncomputable section
 namespace SiegelEffective.G

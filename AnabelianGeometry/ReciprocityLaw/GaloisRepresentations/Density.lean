@@ -1,7 +1,6 @@
 import AnabelianGeometry.ReciprocityLaw.IntermediateStatements
 import AnabelianGeometry.ReciprocityLaw.GaloisRepresentations.DensityPrimes
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Galois

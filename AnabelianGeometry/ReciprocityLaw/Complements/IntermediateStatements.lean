@@ -3,7 +3,6 @@ import AnabelianGeometry.ReciprocityLaw.Layers.Defs
 import AnabelianGeometry.ReciprocityLaw.GoodReduction.Statements
 import AnabelianGeometry.ReciprocityLaw.Schemes.Defs
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw

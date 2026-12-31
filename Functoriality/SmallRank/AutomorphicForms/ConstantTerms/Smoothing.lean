@@ -3,8 +3,6 @@ import Functoriality.SmallRank.AutomorphicForms.ConstantTerms.BlockAlgebra
 section
 open Matrix Set Filter Topology MeasureTheory
 open scoped Pointwise ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.A
 open SymplecticTransfer LocalHarmonicAnalysis LocalHarmonicAnalysis.FlathNumberField LocalHarmonicAnalysis.Red WhittakerFunctionals EisensteinContinuation.K
@@ -158,8 +156,6 @@ end
 section
 open Matrix Set Filter Topology MeasureTheory
 open scoped Pointwise ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.A
 open SymplecticTransfer LocalHarmonicAnalysis LocalHarmonicAnalysis.FlathNumberField WhittakerFunctionals EisensteinContinuation.K

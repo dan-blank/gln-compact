@@ -1,6 +1,5 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.TateCurve.QSeries
 
-set_option autoImplicit false
 
 open scoped NNReal
 open IsUltrametricDist Filter
@@ -9,7 +8,6 @@ namespace TateCurve
 
 variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K]
 
-section Ultrametric
 
 theorem nnnorm_one_sub_of_one_lt {x : K} (hx : 1 < ‖x‖₊) : ‖1 - x‖₊ = ‖x‖₊ := by
   have h : ‖(1 : K)‖₊ ≠ ‖-x‖₊ := by
@@ -18,9 +16,7 @@ theorem nnnorm_one_sub_of_one_lt {x : K} (hx : 1 < ‖x‖₊) : ‖1 - x‖₊ 
   rw [sub_eq_add_neg, nnnorm_add_eq_max_of_nnnorm_ne_nnnorm h, nnnorm_neg, nnnorm_one]
   exact max_eq_right hx.le
 
-end Ultrametric
 
-section RationalFunctions
 
 def tateXTerm (w : K) : K := w / (1 - w) ^ 2
 
@@ -75,7 +71,6 @@ theorem nnnorm_tateYTerm_of_one_lt {w : K} (hw : 1 < ‖w‖₊) : ‖yfun w‖�
   have h3 : ‖w‖₊ ^ 3 = ‖w‖₊ ^ 2 * ‖w‖₊ := by ring
   rw [h3, div_mul_eq_div_div, div_self (pow_ne_zero 2 hw0), one_div]
 
-end RationalFunctions
 
 section Terms
 

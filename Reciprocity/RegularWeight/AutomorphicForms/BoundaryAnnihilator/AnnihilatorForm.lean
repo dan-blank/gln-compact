@@ -14,8 +14,6 @@ open AutomorphyLiftingStatement (Ol Ql)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂)
 open ArithmeticGroupCohomology (IsLev Level IsTorsionFreeLevel)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace AnnihilatorToDeterminant
@@ -90,7 +88,6 @@ theorem galoisDeterminant_of_annihilatorForm [Rank] (h : MaximalLevelAnnihilator
 end AutomorphicCohomology
 end
 end
-section
 namespace AutomorphicCohomology
 variable [IwahoriModel.Rank]
 theorem of_van (hV : UnitaryVanishing.Van) : MaximalLevelAnnihilatorForm :=
@@ -98,4 +95,3 @@ theorem of_van (hV : UnitaryVanishing.Van) : MaximalLevelAnnihilatorForm :=
     IntegralDuality.unitarySPartExists_holds IntegralDuality.unitary_geometricData IntegralDuality.pullS IntegralDuality.relativeLongExactSequence_holds IntegralDuality.coefficientLongExactSequence_holds IntegralDuality.mapLaw IntegralDuality.intN1 IntegralDuality.semi IntegralDuality.elem IntegralDuality.cmp IwahoriModel.VC.localUnitaryEmbedding_exists cohIso_holds
 theorem galoisDeterminant_of_vanishing (hV : UnitaryVanishing.Van) : MaximalLevelStatement := galoisDeterminant_of_annihilatorForm (of_van hV)
 end AutomorphicCohomology
-end

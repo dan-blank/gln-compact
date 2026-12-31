@@ -213,14 +213,12 @@ theorem bas (hU : G.Univ) (hD : G.Dens) (hB : DerivedPatching.B.BCh) (hSy : PGLT
 end DerivedPatching.PowerSeriesFramings
 end
 end
-section
 
 theorem DerivedPatching.A.liftGivesLevelQuotient_of_hypotheses (hDi : DerivedPatching.G.DiamondCharactersExist) (hC : DerivedPatching.G.DiscreteLogarithmsExist) : DerivedPatching.A.TypedLiftGivesQuotient := DerivedPatching.PowerSeriesFramings.lg2 hDi hC
 
 theorem DerivedPatching.A.base_level_lifting_holds (hU : DerivedPatching.G.Univ) (hD : DerivedPatching.G.Dens) (hB : DerivedPatching.B.BCh) (hS : DerivedPatching.PGLTwoSystemExists) : DerivedPatching.A.Bas :=
   DerivedPatching.PowerSeriesFramings.bas hU hD hB hS
 
-end
 section
 
 open scoped Pointwise Classical

@@ -1,7 +1,6 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.SmoothCurveNoNode.TowerForms.Part01
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ProPIsomorphisms.TowerUniqueness.Uniqueness
 
-section
 namespace AbsoluteGrothendieck.CrossedProductTowers.E3
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.L0
 noncomputable section
@@ -38,9 +37,7 @@ theorem _root_.AbsoluteGrothendieck.SmoothCurveNoNode.R.ratio_field_eq_adjoin (h
 
 end
 end AbsoluteGrothendieck.CrossedProductTowers.E3
-end
 
-section
 namespace AbsoluteGrothendieck.CrossedProductTowers.E3
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.L0
 noncomputable section
@@ -57,9 +54,7 @@ theorem _root_.AbsoluteGrothendieck.SmoothCurveNoNode.R.chosen_form_act (hGal : 
 
 end
 end AbsoluteGrothendieck.CrossedProductTowers.E3
-end
 
-section
 namespace AbsoluteGrothendieck.CrossedProductTowers.E3
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.L0 MvPolynomial
 noncomputable section
@@ -136,9 +131,7 @@ theorem _root_.AbsoluteGrothendieck.SmoothCurveNoNode.R.e3_rel (hGal : GaloisThe
 
 end
 end AbsoluteGrothendieck.CrossedProductTowers.E3
-end
 
-section
 namespace AbsoluteGrothendieck.CrossedProductTowers.E3
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.L0
 noncomputable section
@@ -187,9 +180,7 @@ theorem _root_.AbsoluteGrothendieck.SmoothCurveNoNode.R.isOpen_conj_and_conj_for
 
 end
 end AbsoluteGrothendieck.CrossedProductTowers.E3
-end
 
-section
 namespace AbsoluteGrothendieck.ProPCurveIsomorphisms.TowerUniqueness
 open AbsoluteGrothendieck.CrossedProductTowers.E3
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.L0 AbsoluteGrothendieck.L1 AbsoluteGrothendieck.CrossedProductTowers
@@ -219,4 +210,3 @@ theorem _root_.AbsoluteGrothendieck.SmoothCurveNoNode.R.act_form_ratio (hGal : C
 
 end
 end AbsoluteGrothendieck.ProPCurveIsomorphisms.TowerUniqueness
-end

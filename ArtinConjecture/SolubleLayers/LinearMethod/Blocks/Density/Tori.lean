@@ -5,7 +5,6 @@ import ArtinConjecture.SolubleLayers.LinearMethod.WeightLemmas
 import ArtinConjecture.SolubleLayers.CharacterMainConjecture.ExplicitReciprocity.LocalFields.UniformisersDigits
 open Filter Topology Function
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinSoluble.L.Blk.Red
 open Chars
 variable {p : ℕ} [Fact p.Prime] {C A G V X : Type} [Fintype V]

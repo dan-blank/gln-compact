@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.Chains.PullbackCoefficients
 noncomputable section
 open scoped Classical
 open Function
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.Ch.Pl.NonClosedFamilyPullback
 open ArtinSoluble.Z.K
 variable {R G Γ I J 𝒜 B M N W Y : Type} [CommRing R] [Group G] [Group Γ] [AddCommGroup B] [Module R B] [AddCommGroup M] [AddCommGroup N]

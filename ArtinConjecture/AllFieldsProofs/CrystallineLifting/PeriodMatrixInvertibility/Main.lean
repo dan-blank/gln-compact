@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.CrystallineLifting.PeriodMatrixInvertibil
 import ArtinConjecture.AllFieldsProofs.CrystallineLifting.PeriodMatrixInvertibility.Norm
 import ArtinConjecture.AllFieldsProofs.CrystallineLifting.PeriodMatrixInvertibility.NormOfDeterminant
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 set_option warn.classDefReducibility false
 open PadicHodge PadicHodge.W PadicHodge.G BreuilKisin
 open scoped TensorProduct

@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.AutomorphicForms.BaseChangeGL1.NormLift
 open NumberField IsDedekindDomain Matrix Filter Topology Finset
 open scoped Classical
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace LocalCoefficients.Lift

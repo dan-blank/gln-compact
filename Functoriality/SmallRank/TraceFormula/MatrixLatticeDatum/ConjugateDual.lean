@@ -5,8 +5,6 @@ open scoped NumberField Matrix Topology Classical
 open NumberField MeasureTheory
 open AutomorphicRepresentationsGL (GA Cusp rationalToAdelicGL₄ adelicOuterInvolution cjG)
 open SimpleTraceFormula LocalHarmonicAnalysis SymplecticTransfer EisensteinContinuation.N
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.LatticeDatumTwistedDual
 section irr

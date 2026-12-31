@@ -1,7 +1,6 @@
 import ArtinConjecture.SolubleLayers.AutomorphicForms.AutomorphicFamilies.ConvolutionCalculus
 import ArtinConjecture.SolubleLayers.AutomorphicForms.AutomorphicFamilies.SphericalSpectralMeasures.Defs
 open NumberField MeasureTheory ArtinGalois.AdelicMeasuresSpectralDensities ArtinGalois.Aut ArtinGalois.Pair ArtinGalois.Par ArtinGalois.AutomorphicAnalyticInputs ArtinGalois.AutomorphicHeckeAnalysis.HeckeFunctionalCalculus ArtinSoluble.X.A12 MulAction
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinSoluble.X.Fr.CalcR
 theorem mem_orb {G : Type} [Group G] {U : Subgroup G} {x y : G} :

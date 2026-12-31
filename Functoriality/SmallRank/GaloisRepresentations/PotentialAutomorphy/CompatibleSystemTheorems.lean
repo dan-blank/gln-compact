@@ -3,7 +3,6 @@ import Functoriality.SmallRank.PadicHodgeTheory.HodgeTate.Subcharacters
 import Functoriality.SmallRank.PadicHodgeTheory.AdmissibleRepresentations.UnramifiedCrystalline
 open NumberField IsDedekindDomain Matrix Filter Polynomial
 open scoped Pointwise Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicRepresentationsGL.LB
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory

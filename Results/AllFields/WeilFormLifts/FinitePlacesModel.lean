@@ -1,6 +1,5 @@
 import Results.AllFields.Lifts.FinitePlaces
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Matrix Complex

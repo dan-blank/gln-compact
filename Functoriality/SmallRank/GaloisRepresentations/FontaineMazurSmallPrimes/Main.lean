@@ -397,7 +397,6 @@ theorem dwork_goursat_class_smallPrime {N n u p l f : ℕ} [Fact p.Prime] [Fact 
 end DworkFamily.FontaineMazurCoprimeCase.MonodromyPolarisationSmallPrime
 end
 end
-section
 
 namespace DworkFamily.DworkTraceIdentitySmallPrimes
 
@@ -405,4 +404,3 @@ theorem case_one_exclusion_smallPrime : DworkMonodromyCaseOneTrivialInertia := d
 
 end DworkFamily.DworkTraceIdentitySmallPrimes
 
-end

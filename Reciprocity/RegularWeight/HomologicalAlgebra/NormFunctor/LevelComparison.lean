@@ -8,7 +8,6 @@ open Classicality CategoryTheory
 open NormFunctor (GQ MaximalCompactAtQ IwahoriPowerSubgroupPi HyperspecialFactorData)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace NormFunctor.LevelTransitionMaps
 
@@ -128,7 +127,6 @@ open Classicality CategoryTheory
 open NormFunctor (GQ MaximalCompactAtQ IwahoriPowerSubgroupPi HyperspecialFactorData permElementPi)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace NormFunctor.TransitionClassCompatibility
 open NormFunctor.LevelTransitionMaps NormFunctor.InjectiveEmbeddingTransfer
@@ -220,7 +218,6 @@ open Classicality CategoryTheory
 open NormFunctor (GQ MaximalCompactAtQ IwahoriPowerSubgroupPi HyperspecialFactorData permElementPi)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace NormFunctor.TransitionInverseMaps
 open NormFunctor.LevelTransitionMaps NormFunctor.InjectiveEmbeddingTransfer NormFunctor.TransitionClassCompatibility
@@ -331,10 +328,8 @@ theorem levelDatumComparison_holds : NormFunctor.LevelDatumComparisonStatements.
 end NormFunctor.C
 end
 end
-section
 
 namespace NormFunctor
 theorem concEx_of (hPat : Classicality.T.PatchedFunctorExists) (braidFactB : Classicality.T.BrF) (hBnd : Classicality.T.GeneralLinearCohomologyBounds) (hTop : Classicality.T.VanishingAboveDimension₂) (hLoc : ChangeOfWeight.T.LocPEx) :
     ReciprocityAssembly.A.ConcretePatchedFunctorExists := C.concreteFunctor_exists hPat braidFactB hBnd hTop hLoc C.levelDatumComparison_holds C.hypP_holds
 end NormFunctor
-end

@@ -7,8 +7,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open ArithmeticGroupCohomology (GLq GLa rationalToAdelicGL₅ localComponentGL prodGL IsLev IsTorsionFreeLevel)
 open ArithmeticGroupCohomology.Top (Cos)
 open IwahoriModel (Rank)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 section abs

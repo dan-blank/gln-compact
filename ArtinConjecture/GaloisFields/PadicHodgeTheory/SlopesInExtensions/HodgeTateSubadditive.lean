@@ -1,8 +1,6 @@
 import ArtinConjecture.GaloisFields.PadicHodgeTheory.SlopesInExtensions.HodgeTateFiniteness
 set_option autoImplicit false
 set_option maxHeartbeats 800000
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 open scoped Matrix TensorProduct
 open PadicHodge
 

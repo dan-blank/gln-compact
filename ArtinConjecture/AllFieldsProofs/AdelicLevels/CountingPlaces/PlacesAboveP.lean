@@ -7,12 +7,10 @@ import ArtinConjecture.SolubleLayers.LinearMethod.LimitFieldLemmas
 import ArtinConjecture.AllFields.EveryField.Automorphy.Descent.RealSubfield
 import Mathlib
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.CyclotomicLocalResidues
 open ArtinSoluble ArtinSoluble.L NumberField ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.EveryFieldAutomorphy ArtinAllFieldsProofs.EligibleFormCount.Count
 open scoped Classical
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 1000000
 variable {p : ℕ} [Fact p.Prime] {C : Const p} {k : DworkFamily.St.Fld} [NumberField k] [IsCMField k]
 

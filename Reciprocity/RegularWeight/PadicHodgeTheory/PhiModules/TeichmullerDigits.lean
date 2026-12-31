@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.PadicHodgeTheory.PeriodRings.TiltNorm
 import ForMathlib.Compatibility.ShortNames
 import Reciprocity.RegularWeight.PadicHodgeTheory.PhiModules.AbstractAnnuli
-section
 
 namespace PhiModuleTheory.C.AinfTeichmullerDigits
 open PadicHodge
@@ -180,8 +179,6 @@ theorem digit_phi (a : Ainf p) (n : ℕ) : dg (φA a) n = dg a n ^ p := by
   rfl
 
 end PhiModuleTheory.C.AinfTeichmullerDigits
-end
-section
 
 namespace PhiModuleTheory.C.AinfGaussNorm
 open PadicHodge PhiModuleTheory.C.AinfTeichmullerDigits
@@ -354,7 +351,6 @@ theorem tNorm (p : ℕ) [Fact p.Prime] : T.AinfGaussNormTheorem p := ⟨gN, {
     rw [map_mul, map_intCast, coeffZero_teichmuller] }⟩
 
 end PhiModuleTheory.C
-end
 section
 
 open Polynomial

@@ -1,7 +1,5 @@
 import ArtinConjecture.AllFields.Lifts.PrincipalSeries.IwahoriGrading
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical Pointwise
 namespace ArtinAllFieldsProofs.KoszulCohomologyAnnihilator

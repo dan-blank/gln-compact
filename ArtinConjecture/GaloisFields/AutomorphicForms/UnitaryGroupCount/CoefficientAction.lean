@@ -1,7 +1,5 @@
 import ArtinConjecture.GaloisFields.AutomorphicForms.UnitaryGroupCount.ComplexTwist
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open scoped Matrix Classical Kronecker
 open AutomorphyLiftingStatement (Ql)
 noncomputable section

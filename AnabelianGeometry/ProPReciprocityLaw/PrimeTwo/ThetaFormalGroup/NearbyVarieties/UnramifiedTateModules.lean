@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.ThetaFormalGroup.Statements
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.PeriodBound.Statement
 import AnabelianGeometry.ProPReciprocityLaw.Family.Varieties.Basic
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Two.Model.Nearby
 open ProP.Family IntermediateField

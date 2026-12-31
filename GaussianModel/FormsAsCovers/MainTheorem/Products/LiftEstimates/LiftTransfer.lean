@@ -2,7 +2,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.Products.LiftEstimates.LinearTran
 import GaussianModel.FormsAsCovers.MainTheorem.Products.LiftEstimates.LargestSubmodule
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 

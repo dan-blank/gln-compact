@@ -89,8 +89,6 @@ theorem Member.S_eq (X : Member a) : X.S = sR X.leg := by simp only [S, star, _r
 theorem Member.unstable_iff (X : Member a) : X.Unstable ↔ X.S = (p - 1) * nrm (X.leg OnePoint.infty) := Iff.rfl
 
 variable [IsAlgClosed K]
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 theorem sR_le_degen (hM : M.mass = 1) (d : FiniteLengthSystem.Degen M N) (z : OnePoint (ZMod p) → M.F) :
     sR z ≤ sR fun s => d.fil (z s) := hInf_degen p _ _ _ d _
 theorem sR_le_add (hM : M.mass = 1) (z z' : OnePoint (ZMod p) → M.F) :

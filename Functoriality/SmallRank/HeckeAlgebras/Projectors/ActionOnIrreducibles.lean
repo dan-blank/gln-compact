@@ -9,8 +9,6 @@ section
 open scoped Topology Classical
 open AutomorphicComparison (Rp)
 open UnitaryBaseChange.LocA
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.CosetSumOperator
 variable {H G1 : Type} [Group H] [TopologicalSpace H] [IsTopologicalGroup H] [T2Space H]
@@ -131,8 +129,6 @@ end
 section
 open scoped Topology Classical
 open AutomorphicComparison (Rp)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.CosetSumOperator
 variable {Γ ι : Type} [Group Γ] {Gw : ι → Type} [∀ w, Group (Gw w)] {Jw : ∀ w, Subgroup (Gw w)}
@@ -222,8 +218,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (V SemilocalCompletion Ov OddUnitaryIndex OddFormMatrix cP Split LocalOddUnitary chosenPlaceAbove₂ ixE)
 open AutomorphicComparison (Rp)
 open UnitaryTraceComparison (dc)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.CosetSumOperator
 open AdelicMatching InertHeckeOperators
@@ -348,8 +342,6 @@ open UnitaryLift (V SemilocalCompletion Ov OddUnitaryIndex OddFormMatrix cP Spli
 open AutomorphicComparison (Rp GLv)
 open UnitaryTraceComparison (dc)
 open UnitaryBaseChange.LocA
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.CosetSumOperator
 open AdelicMatching InertHeckeOperators
@@ -487,8 +479,6 @@ end
 section
 open Matrix Polynomial
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.CosetSumOperator
 open SymplecticTransfer SymplecticTransfer.LB LocalHarmonicAnalysis.Jac AdelicSymplecticBasics UnitaryBaseChange.LocalDoubleCosetMatching
@@ -611,8 +601,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (V SemilocalCompletion Ov OddUnitaryIndex OddFormMatrix cP Split LocalOddUnitary chosenPlaceAbove₂ ixE)
 open AutomorphicComparison (Rp GLv)
 open UnitaryTraceComparison (dc)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.CosetSumOperator
 open AdelicMatching InertHeckeOperators
@@ -723,8 +711,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (V SemilocalCompletion Ov OddUnitaryIndex OddFormMatrix cP Split LocalOddUnitary chosenPlaceAbove₂ ixE)
 open AutomorphicComparison (Rp GLv)
 open UnitaryTraceComparison (dc)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange
 open CosetSumOperator AdelicMatching InertHeckeOperators

@@ -1,9 +1,6 @@
 import ArtinConjecture.GaloisFields.LFunctions.TwistComparison.SatakeUniqueness
 import ArtinConjecture.GaloisFields.Statements.LocalConstants.NodesWithLocalConstants
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
 open scoped Classical Kronecker
 noncomputable section
 namespace ArtinGaloisProofs.e_swap0

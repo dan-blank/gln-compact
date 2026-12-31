@@ -2,7 +2,6 @@ import Functoriality.SmallRank.LFunctions.ZetaIntegralNonvanishing.GenuineFuncti
 import Functoriality.SmallRank.LFunctions.ZetaIntegralNonvanishing.ComplexMeasures
 import Functoriality.SmallRank.AutomorphicForms.PoincareSeries.MinkowskiPairingBruhat
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SymplecticTransfer.E5
 open AdelicSymplecticBasics AdelicThetaCover

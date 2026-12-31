@@ -1,6 +1,5 @@
 import AnabelianGeometry.ReciprocityLaw.SurfaceGroupCuts.Basic
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Cuts
 open Topology

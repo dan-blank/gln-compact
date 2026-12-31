@@ -2,7 +2,6 @@ import Functoriality.Statements.CentreFiniteness.AnalyticDefs
 import Functoriality.Statements.AutomorphicForms.CentralCharacter.CapelliTrace
 open NumberField Matrix MvPolynomial
 open scoped ContDiff Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicRepComparison.Z
 open AutomorphicRepresentation

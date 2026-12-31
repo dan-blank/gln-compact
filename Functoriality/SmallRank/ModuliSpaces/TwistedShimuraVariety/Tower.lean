@@ -4,8 +4,6 @@ import Functoriality.SmallRank.AbelianVarieties.ComplexUniformization.RiemannFor
 import Functoriality.SmallRank.ModuliSpaces.UnitaryShimuraHecke.HeckeMaps
 import Functoriality.SmallRank.Statements.UnitaryShimuraVariety.ShimuraDatum
 import Functoriality.SmallRank.ModuliSpaces.UnitaryShimuraHecke.InfiniteLevelPoints
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 section
@@ -188,9 +186,6 @@ end
 end
 end HilbertGaloisRepresentation
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 section
@@ -436,9 +431,6 @@ end
 end
 end HilbertGaloisRepresentation
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 section
@@ -689,9 +681,6 @@ end
 end
 end HilbertGaloisRepresentation
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 section
@@ -816,5 +805,4 @@ end TwistedShimuraGeometry
 end
 end
 end HilbertGaloisRepresentation
-end
 end

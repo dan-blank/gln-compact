@@ -4,7 +4,6 @@ import ArtinConjecture.SolubleLayers.LinearMethod.Crystalline.Blocks
 open Filter Topology
 open scoped Matrix
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinSoluble.L.Crys.CrystallineNaturality
 open Blk
 open Chars

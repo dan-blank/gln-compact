@@ -3,7 +3,6 @@ import Functoriality.SmallRank.PadicGroups.IwahoriSegments.Segments
 section
 open NumberField Filter Matrix
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicTensorProduct.Sl
 open AutomorphicRepresentationsGL hiding WBC ev
@@ -142,7 +141,6 @@ end
 section
 open NumberField Filter Matrix
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicTensorProduct
 open AutomorphicRepresentationsGL hiding WBC ev

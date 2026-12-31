@@ -1,7 +1,6 @@
 import Results.Clauses.EtaleCohomology.SmoothProper.DirectSummandSteps
 import Mathlib.Order.KonigLemma
 
-set_option autoImplicit false
 
 noncomputable section
 

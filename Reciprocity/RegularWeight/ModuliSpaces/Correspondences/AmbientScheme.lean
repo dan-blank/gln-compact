@@ -13,7 +13,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.LinearAlgebra.Endomorp
 import Functoriality.SmallRank.AbelianVarieties.AbelianSchemes.Rigidity
 import Reciprocity.RegularWeight.ModuliSpaces.PELModuli.RelationCalculus
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory Limits AlgebraicGeometry IsLocalRing
@@ -66,7 +65,6 @@ end IwahoriModel.IsogenyCorrespondence
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
@@ -304,7 +302,6 @@ end
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 set_option backward.isDefEq.respectTransparency.types false
@@ -377,7 +374,6 @@ end IwahoriModel.AdelicLattices.AlgebraicValuationSubring
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open IsDedekindDomain NumberField
@@ -490,7 +486,6 @@ end IwahoriModel.ValuationRingMatrices
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField
 open scoped Matrix
-set_option backward.isDefEq.respectTransparency.types false
 noncomputable section
 namespace IwahoriModel.ValuationRingMatrices
 open _root_.UnitaryShimuraModels (AbS orderActionOnPoints)
@@ -618,7 +613,6 @@ end
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField
@@ -715,7 +709,6 @@ end IwahoriModel.SG
 noncomputable section
 namespace IwahoriModel
 section
-set_option backward.isDefEq.respectTransparency.types false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField
 namespace SG.ReductionTwistIsomorphism
 open _root_.UnitaryShimuraModels
@@ -769,7 +762,6 @@ end
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 
@@ -943,7 +935,6 @@ end IwahoriModel.IntegralLatticeExistence
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField
 open scoped Matrix
-set_option backward.isDefEq.respectTransparency.types false
 noncomputable section
 namespace IwahoriModel.SG
 open _root_.UnitaryShimuraModels (AbS orderActionOnPoints IsOrderLinearHom HasQuasiInverse)

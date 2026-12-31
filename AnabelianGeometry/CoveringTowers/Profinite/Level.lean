@@ -2,7 +2,6 @@ import AnabelianGeometry.CoveringTowers.Profinite.Completion
 import AnabelianGeometry.CoveringTowers.Profinite.Frattini
 import AnabelianGeometry.CoveringTowers.Profinite.Layer
 
-set_option autoImplicit false
 
 noncomputable section
 

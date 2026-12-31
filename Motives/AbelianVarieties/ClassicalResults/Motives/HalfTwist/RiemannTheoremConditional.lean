@@ -5,7 +5,6 @@ import Motives.AbelianVarieties.ClassicalResults.AbelianVarieties.Algebraisation
 import Motives.AbelianVarieties.ClassicalResults.AbelianVarieties.Algebraisation.KoizumiNormalGeneration
 import Motives.AbelianVarieties.ClassicalResults.AbelianVarieties.Algebraisation.Main
 
-set_option autoImplicit false
 
 noncomputable section
 namespace AbelianMotives.ClassicalResults₂.HalfTwist₂

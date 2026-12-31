@@ -13,7 +13,6 @@ open PadicSections.G.ArtinSchreierPicard (Ac OnK PicardTorsionBasis Cor)
 section
 variable {l : ℕ} [Fact l.Prime] {Ω κ F : Type} [Field Ω] [Field κ] [Field F] [Algebra Ω F] {b : ConstantFieldWithResidueMap l Ω κ} {a : κ} {ε : ℤˣ} {τ : Au l → ConstantPreservingAut₃ Ω F} {T : PicardTorsionBasis l Ω F}
   {k₀ k : FinitePadicSubfield l} {Λ : Lw b a ε k} {C : Cy l (Au l) Λ.E.toSv.Z} {M : GaussModel b F} (c : Lc τ T Λ M)
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in
@@ -44,7 +43,6 @@ theorem q4_inj (v : c.U) (h : c.ι v = 0) : v.1 = 0 := eq_zero_of_torsion_points
   obtain ⟨m, e⟩ := c.ok.2.1 v n
   rw [h] at e
   exact congrArg Subtype.val (c.X.cls.1 (e.symm.trans (map_zero c.X.io).symm))
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in
@@ -74,7 +72,6 @@ theorem q4_mem (h : Λ.IsCompatibleCyclotomicDatum k₀ C) {W : Type} [AddCommGr
     rw [tb σ i.1, tb σ' (dn σ' s')]
     exact (m9 σ σ' _ s').2 ⟨s, i.2⟩ (m9 σ σ' _ s').1
 end
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in

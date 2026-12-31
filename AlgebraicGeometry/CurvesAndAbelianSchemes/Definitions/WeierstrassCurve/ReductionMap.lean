@@ -2,7 +2,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.FreyCurve.GaloisRep
 import Mathlib.RingTheory.Valuation.RamificationGroup
 import Mathlib.RingTheory.Valuation.LocalSubring
 
-set_option autoImplicit false
 
 open IsLocalRing
 

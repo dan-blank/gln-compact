@@ -1,7 +1,6 @@
 import Results.AllFields.NonSemisimple.IwahoriFixedVectors
 import Results.AllFields.Rationality.Main
 
-set_option autoImplicit false
 
 open NumberField IsDedekindDomain Matrix Filter
 

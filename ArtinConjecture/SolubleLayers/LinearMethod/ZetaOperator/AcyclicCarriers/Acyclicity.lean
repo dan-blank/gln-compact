@@ -4,7 +4,6 @@ noncomputable section
 open Finsupp
 namespace ArtinSoluble.L.Op.AcyclicCarriers
 open Z.K (cob cob_cons map_cob cob_mem)
-set_option linter.unusedSectionVars false
 section
 variable {I M N : Type} [AddCommGroup M] [AddCommGroup N] {H : List I → AddSubgroup M} {P : List I → Prop} {z : List I →₀ M} {t : List I} {φ : M}
 

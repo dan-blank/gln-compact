@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.GaloisCohomology.SelmerCount.InertiaAwayFromP
 set_option autoImplicit false
 set_option maxHeartbeats 800000
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Pointwise
 open CharactersWithLocalConditions AutomorphyLiftingStatement ArtinSoluble ArtinSoluble.PoitouTate₃ ArtinSoluble.PoitouTate₃.GreenbergWiles₃ ArtinGaloisProofs.TamePoitouTateOrthogonality

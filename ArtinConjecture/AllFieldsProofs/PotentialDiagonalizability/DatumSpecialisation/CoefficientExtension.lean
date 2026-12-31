@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.PadicHodgeTheory.PotentialDiagonalisability.Main02
 import Functoriality.SmallRank.PadicHodgeTheory.PotentialDiagonalisability.DworkArgument
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.DatumSpecialisation
 open PadicHodge

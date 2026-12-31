@@ -5,8 +5,6 @@ open scoped NumberField Matrix Topology Classical Kronecker Matrix.Norms.Operato
 open NumberField MeasureTheory
 open SimpleTraceFormula LocalHarmonicAnalysis UnitaryBaseChange
 open ArtinGalois.ArchimedeanStandardDatum
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArtinGaloisProofs.TotallyComplexLatticeDatum
 attribute [local instance] loI

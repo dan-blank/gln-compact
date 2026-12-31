@@ -2,7 +2,6 @@ import Motives.AbelianVarieties.ClassicalResults.Heights.CanonicalLifts.Defs
 import Motives.AbelianVarieties.ClassicalResults.Families.Properties.Rigidity
 import Motives.AbelianVarieties.ClassicalResults.AbelianVarieties.Algebraisation.Main
 
-set_option autoImplicit false
 
 noncomputable section
 namespace AbelianMotives.ClassicalResults₂.CanonicalLiftHeight

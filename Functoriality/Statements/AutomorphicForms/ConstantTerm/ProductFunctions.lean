@@ -9,7 +9,6 @@ import Functoriality.Statements.AutomorphicForms.FiniteVectors.StandardModules
 import Functoriality.Statements.AutomorphicForms.InducedModules.SmoothFiniteFunctions
 section
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicRepComparison.V.ProductFunctions
 section gen
@@ -127,7 +126,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicRepComparison.V.ProductFunctions
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk
@@ -262,7 +260,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicRepComparison.V
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk

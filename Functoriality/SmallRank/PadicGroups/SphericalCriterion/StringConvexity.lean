@@ -25,7 +25,6 @@ import Functoriality.SmallRank.PadicGroups.Iwahori.UnlinkedPrincipalSeries
 import Mathlib.LinearAlgebra.Dual.Lemmas
 import Mathlib.Algebra.Algebra.Basic
 import Functoriality.SmallRank.PadicGroups.SphericalCriterion.GeneralLinearTransfer
-section
 noncomputable section
 namespace UnitaryBaseChange.PartialSumConvexity
 def pp (θ y : ℝ) : ℝ := max (θ - y) 0
@@ -124,12 +123,9 @@ theorem cvx {N r : ℕ} (p : Fin N → ℝ) (hp : Monotone p) (blk : Fin N → F
   linarith
 end UnitaryBaseChange.PartialSumConvexity
 end
-end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology MeasureTheory Polynomial
 open scoped TensorProduct
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace UnitaryBaseChange.PartialSumConvexity
@@ -164,8 +160,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology MeasureTheory Polynomial
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace UnitaryBaseChange.PartialSumConvexity
@@ -854,7 +848,6 @@ open NumberField Matrix Filter
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open SymplecticTransfer SymplecticTransfer.LB LocalHarmonicAnalysis.Jac AutomorphicRepresentationsGL SimpleTraceFormula.Iw
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace UnitaryBaseChange.IwahoriSphericalGeneralLinear
@@ -937,7 +930,6 @@ open NumberField Matrix Filter Module
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open SymplecticTransfer SymplecticTransfer.LB LocalHarmonicAnalysis.Jac AutomorphicRepresentationsGL SimpleTraceFormula.Iw
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace UnitaryBaseChange.IwahoriSphericalGeneralLinear
@@ -1037,7 +1029,6 @@ open NumberField Matrix Filter Module
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open SymplecticTransfer SymplecticTransfer.LB LocalHarmonicAnalysis.Jac AutomorphicRepresentationsGL SimpleTraceFormula.Iw
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.IwahoriSphericalGeneralLinear
 variable {n : ℕ} {V : Type} [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
@@ -1149,7 +1140,6 @@ open NumberField Matrix Filter Module Topology
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open SymplecticTransfer SymplecticTransfer.LB LocalHarmonicAnalysis.Jac AutomorphicRepresentationsGL SimpleTraceFormula.Iw LocalHarmonicAnalysis.Sph AutomorphicComparison
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace UnitaryBaseChange.IwahoriSphericalGeneralLinear
@@ -1291,7 +1281,6 @@ end
 end
 section
 open MvPolynomial Module
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.IwahoriSphericalGeneralLinear
 variable {N : ℕ} {V : Type} [AddCommGroup V] [Module ℂ V]
@@ -1475,7 +1464,6 @@ open NumberField Matrix Filter Module
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open SymplecticTransfer SymplecticTransfer.LB LocalHarmonicAnalysis.Jac AutomorphicRepresentationsGL SimpleTraceFormula.Iw
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace UnitaryBaseChange.IwahoriSphericalGeneralLinear
@@ -1578,7 +1566,6 @@ open NumberField Matrix Filter Module
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open SymplecticTransfer SymplecticTransfer.LB LocalHarmonicAnalysis.Jac AutomorphicRepresentationsGL SimpleTraceFormula.Iw LocalHarmonicAnalysis.Sph
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace UnitaryBaseChange.IwahoriSphericalGeneralLinear
@@ -1788,9 +1775,7 @@ theorem gl2 : UnitaryBaseChange.SphericalGeneralLinearTransfer.GL2 := by
 end UnitaryBaseChange.IwahoriSphericalGeneralLinear
 end
 end
-section
 namespace UnitaryBaseChange
 theorem iwahoriSpherical_generalLinear : KHs := SphericalGeneralLinearTransfer.iwahoriSpherical_of_core PartialSumConvexity.core IwahoriSphericalGeneralLinear.gl2
 theorem unl : GenericUnramifiedUnlinked := SphericalGeneralLinearTransfer.unl
 end UnitaryBaseChange
-end

@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.LFunctions.WeightBound.ConjugateSymmetry
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField Complex Matrix
 open scoped ComplexConjugate
 noncomputable section

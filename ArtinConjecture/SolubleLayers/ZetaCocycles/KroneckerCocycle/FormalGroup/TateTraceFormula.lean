@@ -3,7 +3,6 @@ noncomputable section
 open Matrix Filter Topology Set
 open scoped ComplexOrder
 namespace ArtinSoluble.Z.K.ResidueDiscFormalGroup
-set_option linter.unusedSectionVars false
 variable {J J' : Type} [Fintype J] [Fintype J'] [DecidableEq J] [DecidableEq J'] {p : ℕ} [Fact p.Prime] {ι : ℂ →+* ℂ_[p]}
   {L L' : Submodule ℤ (J → ℂ)} {L₁ : Submodule ℤ (J' → ℂ)} {H : Matrix J J ℂ} {θ F G : (J → ℂ) → ℂ} {x y : J → ℂ} {δ : ℂ}
   {α β : Type} [Fintype α] [Fintype β] {r : α → J → ℂ} {r' : β → J → ℂ} {L'' : Submodule ℤ (J → ℂ)}

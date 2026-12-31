@@ -12,7 +12,6 @@ open UnitaryLift (cP)
 open AutomorphicRepresentationsGL (Cusp)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori.MonomialRepresentationLines
 variable {p : ℕ} [Fact p.Prime] {N : ℕ}
@@ -84,7 +83,6 @@ section
 open scoped NumberField Matrix Classical
 open CharactersWithLocalConditions
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori.CliffordScalarOrMonomial
 open MonomialRepresentationLines
@@ -146,7 +144,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
 open NonPolarizableAndCovers (HasIwahoriEigenvector refinementEigenvalue fundamentalCoweight)
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori.InducedCharpolyCompatibility
 open MonomialRepresentationLines IwahoriCharpolyStatements
@@ -158,7 +155,6 @@ end
 section
 open scoped Matrix Classical NumberField
 open AutomorphicComparison (Rp GLv)
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori.RefinementOfIwahoriEigenvector
 

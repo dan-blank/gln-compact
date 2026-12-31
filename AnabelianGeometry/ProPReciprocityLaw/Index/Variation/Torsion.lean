@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Index.Variation.Algebraic
 import AnabelianGeometry.ProPReciprocityLaw.Index.Variation.Periods
 import AnabelianGeometry.ProPReciprocityLaw.Family.Varieties.Tate
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Index.Continuation

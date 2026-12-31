@@ -1,8 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.ProjectionMorphism
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_projectionMorphism_naturality
 
-set_option autoImplicit false
 
 universe u
 
@@ -36,10 +34,8 @@ theorem solution
   exact e1.symm.trans ((congrArg _ hmate).trans e2)
 end S_AlgebraicGeometry_Scheme_Modules_projectionMorphism_naturality
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 
@@ -51,10 +47,8 @@ theorem AlgebraicGeometry.Scheme.Modules.projectionMorphism_naturality
         (Scheme.Modules.pushforward i).map ((Scheme.Modules.pullback i).map φ) =
       ((Scheme.Modules.pushforward i).obj (𝟙_ Z.Modules) ◁ φ) ≫ Scheme.Modules.projectionMorphism i F' := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_Scheme_Modules_projectionMorphism_naturality.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_isIso_projectionMorphism_of_iso_free
 
-set_option autoImplicit false
 
 universe u
 
@@ -242,10 +236,8 @@ theorem solution
   AlgebraicGeometry.Scheme.Modules.ProjectionFormulaFree.main i F e
 end S_AlgebraicGeometry_Scheme_Modules_isIso_projectionMorphism_of_iso_free
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

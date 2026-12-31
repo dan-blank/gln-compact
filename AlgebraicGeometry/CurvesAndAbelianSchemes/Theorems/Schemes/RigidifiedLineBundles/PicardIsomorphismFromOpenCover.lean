@@ -2,10 +2,8 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.RigidifiedLine
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.RigidifiedLineBundles.PicardCompatibleIsomorphismUnique
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ModuleDescent.OpenCoverFullyFaithful
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ModulePullback.PasteSquares
-section
 namespace FermatProofs.S_AlgebraicGeometry_RelPicard_RigidifiedLineBundle_nonempty_iso_of_pullbackAlong_openCover_of_bijective_sections
 
-set_option autoImplicit false
 set_option maxHeartbeats 1600000
 
 universe u v
@@ -696,7 +694,6 @@ theorem solution
   AlgebraicGeometry.RelPicard.DescentAux.auxiliary_of_globalSections_baseChange c ε u t f hH0 hf M₁ M₂ h
 end S_AlgebraicGeometry_RelPicard_RigidifiedLineBundle_nonempty_iso_of_pullbackAlong_openCover_of_bijective_sections
 end FermatProofs
-end
 section
 
 universe u

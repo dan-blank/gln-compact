@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.PadicGroups.FormalDegreeBounds.LocalConstants
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField
 open scoped Classical
 noncomputable section

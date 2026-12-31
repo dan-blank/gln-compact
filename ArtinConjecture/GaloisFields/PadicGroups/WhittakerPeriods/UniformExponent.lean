@@ -5,7 +5,6 @@ import ArtinConjecture.GaloisFields.PadicGroups.WhittakerPeriods.PeriodBound
 import ArtinConjecture.GaloisFields.PadicGroups.WhittakerPeriods.Main
 import ArtinConjecture.GaloisFields.PadicGroups.CompactInduction.UniformSizeExponent
 set_option autoImplicit false
-set_option linter.all false
 open NumberField IsDedekindDomain MeasureTheory Matrix Filter
 open scoped Classical
 noncomputable section

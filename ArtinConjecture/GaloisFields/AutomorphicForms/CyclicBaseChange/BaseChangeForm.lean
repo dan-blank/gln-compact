@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.Statements.HidaSlices.ApproximantHypotheses
 import ArtinConjecture.GaloisFields.AutomorphicForms.CyclicBaseChange.ChainBaseChange
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 open Filter NumberField
 
 theorem ArtinGalois.ApproximantBaseChange.baseChangeFormAll_holds : ArtinGalois.ApproximantBaseChange.BaseChangeFormAll := by

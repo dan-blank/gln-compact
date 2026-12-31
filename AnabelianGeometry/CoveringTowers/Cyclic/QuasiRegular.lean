@@ -1,6 +1,5 @@
 import AnabelianGeometry.CoveringTowers.Algebra.RegularFamily
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower.Cyclic
 

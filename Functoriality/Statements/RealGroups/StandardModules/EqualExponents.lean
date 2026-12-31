@@ -5,9 +5,6 @@ import Functoriality.SmallRank.RealGroups.LanglandsClassification.KSections
 section
 open Matrix
 open scoped ComplexConjugate
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace InducedModule.SimpleHermitianDual
 open SymplecticTransfer (rt)
@@ -90,8 +87,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace InducedModule.SimpleHermitianDual
 open SymplecticTransfer (rt)
@@ -167,9 +162,6 @@ end
 end
 section
 open Matrix MeasureTheory Complex
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace InducedModule.SimpleHermitianDual
 open SymplecticTransfer (rt)
@@ -255,9 +247,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace InducedModule.SimpleHermitianDual
 open SymplecticTransfer (rt)

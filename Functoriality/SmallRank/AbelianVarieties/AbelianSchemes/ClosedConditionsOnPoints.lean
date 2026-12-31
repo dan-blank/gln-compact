@@ -54,7 +54,6 @@ section
 open CategoryTheory Limits AlgebraicGeometry
 open scoped TensorProduct
 noncomputable section
-set_option linter.style.haveILetI false
 namespace MiddleDegreeVanishing.ZeroSectionKernelAffine
 open _root_.UnitaryShimuraModels _root_.UnitaryShimuraModels.AbS
 abbrev zeroSec {T : Type} [CommRing T] {g : ℕ} (Y : AbS T g) : Sp T ⟶ Y.A := (0 : Y.Pt (𝟙 (Sp T))).1
@@ -137,7 +136,6 @@ end
 section
 open CategoryTheory Limits AlgebraicGeometry
 noncomputable section
-set_option linter.style.haveILetI false
 namespace MiddleDegreeVanishing.KillsKernelCriterion
 open _root_.UnitaryShimuraModels _root_.UnitaryShimuraModels.AbS MiddleDegreeVanishing.ZeroSectionKernelAffine
 theorem kills_iff {T A : Type} [CommRing T] [CommRing A] {g : ℕ} {σ : T →+* A} {X Y Z : AbS T g}

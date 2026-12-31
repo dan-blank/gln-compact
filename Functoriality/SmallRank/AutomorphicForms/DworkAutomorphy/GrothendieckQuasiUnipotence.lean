@@ -623,7 +623,6 @@ theorem main {K : Type} [Field K] {a : ℕ} (σ : Matrix (Fin a) (Fin a) K)
 
 end DworkFamily.UnipotentCharpoly
 end
-section
 
 namespace DworkFamily.T
 
@@ -634,7 +633,6 @@ theorem ju : DworkFamily.T.UnipotentJordanForm := by
 
 end DworkFamily.T
 
-end
 section
 
 open scoped Matrix

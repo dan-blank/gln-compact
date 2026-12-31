@@ -15,8 +15,6 @@ open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent siegel)
 open Classicality (LocalDataAtPrime posB)
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryCusps
 namespace SiegelParabolicBlockCalculus
@@ -163,8 +161,6 @@ open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent siegel)
 open Classicality (LocalDataAtPrime posB)
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryCusps
 namespace SiegelParabolicBlockCalculus
@@ -252,8 +248,6 @@ open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent siegel)
 open Classicality (LocalDataAtPrime posB)
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryCusps
 namespace SiegelParabolicBlockCalculus
@@ -405,8 +399,6 @@ open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent siegel)
 open Classicality (LocalDataAtPrime posB)
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryCusps
 namespace SiegelParabolicBlockCalculus
@@ -678,8 +670,6 @@ open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent siegel)
 open Classicality (LocalDataAtPrime posB)
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryCusps
 namespace SiegelParabolicBlockCalculus

@@ -1,7 +1,6 @@
 import Results.AllFields.NormalCrossings.Krull
 import Functoriality.SmallRank.Schemes.TopForms.Statement
 
-set_option autoImplicit false
 
 noncomputable section
 

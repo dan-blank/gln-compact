@@ -12,8 +12,6 @@ section
 open ChangeOfWeight Classicality Filter CategoryTheory NumberField IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing PolarisedDeformation
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NormFunctor.ConcreteFunctorBaseChange
 
@@ -145,7 +143,6 @@ theorem trMap_algebraMap_polynomial (p : ℕ) (b : ∀ n, MvPolynomial Tp (R n))
       algebraMap (∀ n, 𝔇'.H n) (𝔇'.Tr p) fun n => φ' n (MvPolynomial.rename c (MvPolynomial.map (ρ n) (b n))) := by
   rw [trMap_algebraMap, piMap_apply_polynomial]
 end tr
-section pkex
 theorem eqv_std (O : Type) [CommRing O] (q m : ℕ) : Eqv (cStd O q m) := by
   intro n w z a
   unfold cStd
@@ -173,7 +170,6 @@ theorem nonempty_cochainPackage_of_hasPackages {L : Fld} [NumberField L] {l q m 
     Nonempty (CochainPackage 𝒬 J (ArithmeticGroupCohomology.GLq L m) (AdelicGLBiSet L m) η (Classicality.cStd O q m)) := by
   have := comm_G L m
   exact hP.2 m (ArithmeticGroupCohomology.GLa L m) (ArithmeticGroupCohomology.GLq L m) (AdelicGLBiSet L m) 𝒬 _ hm (tame_G 𝒬) (eqv_std O q m)
-end pkex
 end NormFunctor.ConcreteFunctorBaseChange
 end
 end
@@ -182,8 +178,6 @@ section
 open ChangeOfWeight Classicality Filter CategoryTheory NumberField IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing PolarisedDeformation
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NormFunctor.LocalDatumCoefficientChange
 
@@ -389,7 +383,6 @@ open IwahoriModel (Rank)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace NormFunctor.C
 
@@ -496,7 +489,6 @@ open IwahoriModel (Rank)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace NormFunctor.LevelDatumComparisonStatements
 def LevelDatumComparison : Prop := ∀ (F : Type) [Field F] [NumberField F] (l q m : ℕ) (U : Ultrafilter ℕ) (Λ : AuxiliaryLocalData F l q U)
@@ -531,7 +523,6 @@ open ArithmeticGroupCohomology (GLa GLq localComponentGL localToAdelicGL prodGL)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NormFunctor.IwahoriLevelProjection
 section
@@ -711,8 +702,6 @@ open IwahoriModel (Rank)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel)
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NormFunctor.PatchedFunctorAtDatum
 
@@ -824,7 +813,6 @@ open NormFunctor (LvJ IsHyperspecialOutsideLevel)
 open NormFunctor.IwahoriLevelProjection NormFunctor.PatchedFunctorAtDatum
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace NormFunctor.C
 

@@ -3,7 +3,6 @@ import ArtinConjecture.AllFieldsProofs.Operators.TwistIdentityTheorem.LinearComb
 import ArtinConjecture.AllFieldsProofs.Operators.TwistIdentityTheorem.FrequentTwists
 import ArtinConjecture.AllFieldsProofs.Operators.TwistIdentityTheorem.EmbeddingSeparation
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical TensorProduct
 open Matrix Filter Topology Function IsLocalRing

@@ -22,7 +22,6 @@ variable {F : PFun P} {ℓ : ℕ} {G : ℝ} {y : V → P} (hℓ : ℓ.Prime) (hG
   {S : (∀ v, X v) → ℚ} {T : (∀ v, Y v) → ℚ} {U : (∀ v, Z v) → ℚ}
 include hℓ hG hG0
 
-set_option linter.unusedSectionVars false
 
 theorem cl_le (hT : Integral T) (h0 : T ≠ 0) : cl F ℓ G T y ≤ F.val (at' T y) := by
   have := Fact.mk hℓ

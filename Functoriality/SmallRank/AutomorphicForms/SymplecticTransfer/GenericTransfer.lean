@@ -5,7 +5,6 @@ import Functoriality.SmallRank.PadicGroups.LocalLanglands.Twists
 import Functoriality.SmallRank.AutomorphicForms.SymplecticTransfer.WhittakerHeredity
 open NumberField Matrix Function
 open scoped Classical
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AutomorphicRepresentationsGL.Sp

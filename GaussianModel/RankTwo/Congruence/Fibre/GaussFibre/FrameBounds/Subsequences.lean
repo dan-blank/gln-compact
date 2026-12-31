@@ -77,7 +77,6 @@ theorem eventually_of_frequently {α β : Type*} {l : Filter α} {m : Filter β}
 variable {τ : Scale} {L Ω : Lin} [World L] [Sheaves L] [Places L] [IsRich L] {W : AllFields τ L} {F : Far W} [Tensor Ω] [Complete Ω]
   {S : GenericSurface Ω} {Y : Coordinate W} {R : S.Realises Y} {f : SitedFieldEmbedding S.const.lin F.K} {φ : F.K.Map Unit Unit} {ψ : F.I → L.Map Unit Unit}
   {B : Ω.Sub Unit} {A : F.Pt → F.K.Sub Unit} {d η : ℝ}
-set_option linter.unusedSectionVars false
 
 theorem IsBasis.subseq (h : IsBasis φ) [HasLim fun i => (ψ i).graph] (e : (F.limit.lim fun i => (ψ i).graph) = φ.graph.relSymm) :
     ∀ᶠ s in F.subsequenceFilter, ∃ φ', IsBasis φ' ∧ (s.limit.lim fun n => (ψ (s.idx n)).graph) = φ'.graph.relSymm := by

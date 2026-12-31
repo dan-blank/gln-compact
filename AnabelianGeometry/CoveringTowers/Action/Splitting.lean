@@ -2,7 +2,6 @@ import AnabelianGeometry.CoveringTowers.Action.Gerbe
 import AnabelianGeometry.CoveringTowers.Action.Scalars
 import AnabelianGeometry.CoveringTowers.Action.UnitCohomology
 
-set_option autoImplicit false
 
 noncomputable section
 

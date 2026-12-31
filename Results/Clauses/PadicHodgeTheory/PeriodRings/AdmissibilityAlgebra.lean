@@ -1,6 +1,5 @@
 import Reciprocity.AllWeights.PadicHodgeTheory.PeriodRingComparison.InvariantBasis
 
-set_option autoImplicit false
 
 open Matrix
 

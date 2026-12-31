@@ -8,8 +8,6 @@ import Functoriality.SmallRank.AutomorphicForms.PoincareSeries.EulerProducts
 import Functoriality.SmallRank.LFunctions.RankinSelberg.Defs
 section
 open NumberField Matrix MeasureTheory Set
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.HeckeEigenvalueBound
 open AutomorphicRepresentationsGL SymplecticTransfer
@@ -109,8 +107,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.HeckeEigenvalueBound
 open AutomorphicRepresentationsGL SymplecticTransfer
@@ -191,8 +187,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.HeckeEigenvalueBound
 open AutomorphicRepresentationsGL SymplecticTransfer
@@ -262,8 +256,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.HeckeEigenvalueBound
 open AutomorphicRepresentationsGL SymplecticTransfer
@@ -382,7 +374,6 @@ end
 section
 open NumberField Matrix Filter Topology Finset
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RankinSelbergTheory.SphericalWhittaker
 open SymplecticTransfer LocalHarmonicAnalysis LocalHarmonicAnalysis.Sph LocalHarmonicAnalysis.GelfandKazhdan AutomorphicRepresentationsGL WhittakerFunctionals
@@ -514,7 +505,6 @@ end
 section
 open NumberField Matrix Filter Topology Finset
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RankinSelbergTheory.SphericalWhittaker
 open SymplecticTransfer LocalHarmonicAnalysis LocalHarmonicAnalysis.Sph AutomorphicRepresentationsGL
@@ -554,7 +544,6 @@ end
 section
 open NumberField Matrix Filter Topology Finset
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RankinSelbergTheory.E5
 open SymplecticTransfer LocalHarmonicAnalysis LocalHarmonicAnalysis.Sph AutomorphicRepresentationsGL RankinSelbergTheory.SphericalWhittaker
@@ -593,7 +582,6 @@ end
 section
 open NumberField Matrix Filter Topology Finset
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RankinSelbergTheory.E5
 open SymplecticTransfer LocalHarmonicAnalysis LocalHarmonicAnalysis.Sph AutomorphicRepresentationsGL RankinSelbergTheory.SphericalWhittaker
@@ -620,7 +608,6 @@ section
 
 open NumberField Matrix Filter Topology Finset
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RankinSelbergTheory.E5
 open SymplecticTransfer LocalHarmonicAnalysis LocalHarmonicAnalysis.Sph AutomorphicRepresentationsGL RankinSelbergTheory.SphericalWhittaker RankinSelbergTheory.GodementJacquetGlobal

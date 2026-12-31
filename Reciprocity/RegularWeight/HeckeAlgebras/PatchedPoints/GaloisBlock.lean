@@ -12,7 +12,6 @@ open IwahoriModel (Rank)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace ReciprocityAssembly.A.PatchedPointBlock
 variable [Rank] {l : ℕ} [Fact l.Prime] {E : Cf l} {m q k : ℕ} {D : GlobalLiftingData l E m}
@@ -215,7 +214,6 @@ open ChangeOfWeight Classicality Filter NumberField IsLocalRing CharactersWithLo
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace ReciprocityAssembly.A.BlockRestrictionDetPerturbation
 def ResOf : Prop := ∀ [Rank] (l : ℕ) [Fact l.Prime] (E : Cf l) (m q : ℕ) (D : GlobalLiftingData l E m) [NumberField D.L] [IsCMField D.L] (R' : AutomorphyLiftingStatement.Rep Rank.r (Ol l))
@@ -238,7 +236,6 @@ open IwahoriModel (Rank)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 
 namespace ReciprocityAssembly.A.BlockRestrictionDetPerturbation
@@ -300,7 +297,6 @@ open ChangeOfWeight Classicality Filter NumberField IsLocalRing CharactersWithLo
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace ReciprocityAssembly.A.PatchedBlockIrreducible
 open ReciprocityAssembly.A.PatchedPointBlock
@@ -402,7 +398,6 @@ open ChangeOfWeight Classicality Filter NumberField IsLocalRing CharactersWithLo
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace ReciprocityAssembly.A.PatchedBlockUnramified
 open ReciprocityAssembly.A.PatchedPointBlock

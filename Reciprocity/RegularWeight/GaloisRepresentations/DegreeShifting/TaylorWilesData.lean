@@ -6,8 +6,6 @@ import Functoriality.SmallRank.AutomorphicForms.DefiniteUnitaryGroups.PlaceRepre
 
 open scoped Classical NumberField
 open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace NormFunctor

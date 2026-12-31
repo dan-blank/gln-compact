@@ -1,6 +1,5 @@
 import ArtinConjecture.SolubleLayers.LinearMethod.GaloisRepresentations.Freeness.Nakayama
 import ArtinConjecture.SolubleLayers.FittingIdeals.Comparison.LatticeAtGaussPoint
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinSoluble.L.Rep.Free
 open ArtinSoluble.R ArtinSoluble.R.Divides ArtinSoluble.R.Bundle ArtinSoluble.R.Layers ArtinSoluble.R.Setting.Layer Function Module Charts Matrix

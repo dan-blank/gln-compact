@@ -1,7 +1,6 @@
 import Results.Clauses.LFunctions.SerreFactors.Statement
 import Functoriality.SmallRank.EllipticCurves.Conductor.SatakeTransport
 
-set_option autoImplicit false
 
 open NumberField IsDedekindDomain
 

@@ -233,11 +233,9 @@ theorem firstOrderSpecialization₃ (p : ℕ) [Fact p.Prime] : FirstOrderSpecial
 end
 end PhiModuleTheory.T
 end
-section
 
 namespace PhiModuleTheory.T
 variable (p : ℕ) [Fact p.Prime]
 theorem clAeMain : PeriodModule.ClAe p :=
   clAe p (normalisedTracesExist_holds p) (tateSenCoordinatewise_holds p) (decBMain p) (evP p) (critPMain p) (firstOrderSpecialization₃ p) (dualNumberBlockProperties₂ p) (deRhamBasis_laws p)
 end PhiModuleTheory.T
-end

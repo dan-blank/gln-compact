@@ -1,6 +1,5 @@
 import AnabelianGeometry.TeichmullerForms.Theta.Holomorphic.DenseOpenFilter
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Forms.Theta.Holomorphic
 open Filter Topology Asymptotics Metric MeasureTheory

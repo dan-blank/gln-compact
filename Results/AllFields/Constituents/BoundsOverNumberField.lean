@@ -1,7 +1,6 @@
 import Results.AllFields.OpenVarieties.Models
 import Results.Clauses.EtaleCohomology.SmoothProper.Dimension
 
-set_option autoImplicit false
 
 noncomputable section
 

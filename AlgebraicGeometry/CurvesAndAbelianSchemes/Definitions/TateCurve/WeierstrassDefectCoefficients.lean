@@ -2,7 +2,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.TateCurve.DivisorCo
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.TateCurve.WeierstrassDefect
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 
-set_option autoImplicit false
 
 open scoped NNReal
 
@@ -771,7 +770,6 @@ theorem tent_eq_sq_add_sum_Ico [CharZero K] (hu0 : u ≠ 0) (hu1 : u ≠ 1) (m :
 
 end TentClosedForm
 
-section SupportBound
 
 theorem add_le_of_mem_Sols {N : ℕ} {x : ℕ × ℕ × ℕ × ℕ} (hx : x ∈ Sols N) :
     x.1 + x.2.2.1 ≤ N := by
@@ -780,7 +778,6 @@ theorem add_le_of_mem_Sols {N : ℕ} {x : ℕ × ℕ × ℕ × ℕ} (hx : x ∈ 
   have h2 : x.2.2.1 ≤ x.2.2.1 * x.2.2.2 := Nat.le_mul_of_pos_right x.2.2.1 he
   omega
 
-end SupportBound
 
 end TateCurve
 
@@ -790,7 +787,6 @@ namespace TateCurve
 
 open FLT.DivisorConvolution
 
-section TripleProductSumSolutions
 
 def TripleProductSumSolutions (N : ℕ) : Finset ((ℕ × ℕ) × ℕ × ℕ × ℕ × ℕ) :=
   ((Finset.Icc 1 N ×ˢ Finset.Icc 1 N) ×ˢ
@@ -883,7 +879,6 @@ theorem sum_Ico_divisorSum_mul_sum_Sols {R : Type*} [CommSemiring R]
       (Nat.sum_divisorsAntidiagonal (fun a _ => F a)).symm, Finset.sum_mul]
   exact Finset.sum_congr rfl fun p _ => Finset.mul_sum _ _ _
 
-end TripleProductSumSolutions
 
 section TateTriple
 
@@ -925,7 +920,6 @@ namespace TateCurve
 
 open FLT.DivisorConvolution
 
-section LineDefs
 
 def boundaryLine (N k : ℕ) : ℤ :=
   ∑ d ∈ N.divisors.filter (fun d => k < d), (boundaryWeight d k : ℤ)
@@ -990,7 +984,6 @@ def lineCoeff (N k : ℕ) : ℤ :=
   -4 * boundaryLine N k + mixedLine N k - 12 * tentLine N k + 4 * sFiveLine N k
     - 4 * tripleLine N k
 
-end LineDefs
 
 section Collapse
 

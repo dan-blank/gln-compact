@@ -2,7 +2,6 @@ import ArtinConjecture.SolubleLayers.LinearMethod.Purity.GluingLines.Absorption
 import ArtinConjecture.SolubleLayers.LinearMethod.Purity.GluingLines.MovingFactor
 namespace ArtinSoluble.L.Purity₂.GluingLines
 open Matrix Lin Filter
-set_option linter.unusedSectionVars false
 variable {k ι m n A B : Type} [Field k] [CharZero k] [Fintype ι] [DecidableEq ι] [Fintype m] [DecidableEq m]
   [Fintype n] [DecidableEq n] {ζ : Matrix m n k → (ι → k) → k} {F G H : (ι → k) → A → B → k} {q q' q'' : ι}
   {P : Matrix m m k} {Q : Matrix n n k} {τ : Equiv.Perm ι}

@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.LFunctions.UnramifiedFactors.ConjugateCoefficients
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open Complex Filter Topology NumberField
 open scoped Classical ComplexConjugate
 noncomputable section

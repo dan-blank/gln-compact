@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.Statements.TotallyComplexFields.GeneralLinearGeometry
 import Functoriality.SmallRank.Heights.UnitaryU22.ProductFormula
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open NumberField Matrix Function
 open scoped ComplexOrder
 open AdelicSymplecticBasics (Pl Fv)

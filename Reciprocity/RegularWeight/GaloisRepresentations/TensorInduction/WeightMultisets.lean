@@ -287,7 +287,6 @@ theorem cosetRepresentatives_prod {a b : ℕ} {L M M'' : Fld} {σM : Fin a → G
     have ey : y' = y := (h2.2 _ hi).unique h' hy
     rw [ey]
 
-section side
 def orbitRepIdeal (k : Fld) (P : Ideal Zb) : Ideal Zb := Classical.epsilon fun Q => Same k Q P
 
 theorem orbitRepIdeal_same (k : Fld) (P : Ideal Zb) : Same k (orbitRepIdeal k P) P :=
@@ -331,9 +330,7 @@ theorem liesOverChosenPlace_smul_iff_not {L : Fld} (hcm : CM (kp L) L) {P : Idea
   constructor
   · intro hst htL; exact h2 (by simpa using mul_mem hst (inv_mem htL))
   · intro htL; exact hcm.two s h1 t ht h2 htL
-end side
 
-section ind
 def idealOfEmbedding (j : Qb →+* Ql p) : Ideal Zb := Classical.epsilon fun P => PadicHodge.Ind j P
 
 theorem idealOfEmbedding_spec (j : Qb →+* Ql p) : PadicHodge.Ind j (idealOfEmbedding j) := Classical.epsilon_spec (PadicHodge.exists_P j)
@@ -348,7 +345,6 @@ theorem idealOfEmbedding_comp (j : Qb →+* Ql p) (g : G) : idealOfEmbedding (j.
 
 theorem idealOfEmbedding_isMaximal_and_mem (j : Qb →+* Ql p) : (idealOfEmbedding j).IsMaximal ∧ (p : Zb) ∈ idealOfEmbedding j :=
   ⟨PadicHodge.Ind.max (idealOfEmbedding_spec j), LarsenPink.Ind.mem (idealOfEmbedding_spec j)⟩
-end ind
 
 section plc
 variable {N : ℕ} [Nonempty (Fin N)]
@@ -417,7 +413,6 @@ open PolarisedDeformation DeRhamReciprocity DeRhamReciprocity.F EmbeddingIndexIn
 
 variable {p : ℕ} [Fact p.Prime]
 
-section bound
 theorem fin_range {X : Type} (F : Fld) [FiniteDimensional ℚ F] (f : (Qb →+* Ql p) → X)
     (hf : ∀ j, ∀ g ∈ Gal F, f (j.comp (g : Qb →+* Qb)) = f j) : (Set.range f).Finite := by
   classical
@@ -446,7 +441,6 @@ theorem bound_of (F : Fld) [FiniteDimensional ℚ F] (f : (Qb →+* Ql p) → Mu
     Multiset.single_le_sum (fun x hx => by
       obtain ⟨y, -, rfl⟩ := Multiset.mem_map.1 hx; exact abs_nonneg y) _ (Multiset.mem_map_of_mem _ hv)
   exact h1.trans (hB ⟨f j, ⟨j, rfl⟩, rfl⟩)
-end bound
 
 section perm
 variable {I : Type} [Fintype I] [Nonempty I] {L M : Fld} {σ : I → G}
@@ -644,7 +638,6 @@ section
 
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
 open scoped Pointwise Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SemistableCompatibility
 namespace TowerRepresentativeIndex
@@ -803,7 +796,6 @@ section
 
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
 open scoped Pointwise Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SemistableCompatibility
 namespace CharacterWeightAdmissible
@@ -903,7 +895,6 @@ section
 
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
 open scoped Pointwise Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SemistableCompatibility
 namespace PositiveEmbeddingWeights
@@ -1065,7 +1056,6 @@ section
 
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
 open scoped Pointwise Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SemistableCompatibility
 namespace NegativeEmbeddingWeights
@@ -1260,7 +1250,6 @@ section
 
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
 open scoped Pointwise Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SemistableCompatibility
 namespace MultisetSumWeights
@@ -1328,7 +1317,6 @@ section
 
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
 open scoped Pointwise Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SemistableCompatibility
 namespace GridWeightNodup

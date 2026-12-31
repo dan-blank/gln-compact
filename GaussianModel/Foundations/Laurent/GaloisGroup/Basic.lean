@@ -8,7 +8,6 @@ variable {R R' L : Type} [OpField R] [OpField R'] [OpField L] {G H : Type} [Grou
   [Group H] [TopologicalSpace H] [MeasurableSpace H] [CGroup H] {Δ : Type} [Group Δ] [TopologicalSpace Δ]
   {T : Type*} [MeasurableSpace T] [MulAction G T] [MeasurableSMul₂ G T] [StandardBorelSpace T]
   {Y Y' : Cover R G} {Z : Cover R H} {f f' : AbsGal R →ₜ* G} {Γ Γ' N : Subgroup G} {φ : R →ₒ R'}
-set_option linter.unusedSectionVars false
 
 theorem range_hom_comp (π : G →ₜ* H) (f : Δ →ₜ* G) : (π.comp f : Δ →* H).range = (f : Δ →* G).range.map π := (MonoidHom.map_range ..).symm
 

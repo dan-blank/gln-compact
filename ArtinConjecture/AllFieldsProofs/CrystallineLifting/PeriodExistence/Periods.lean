@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.CrystallineLifting.PeriodExistence.TiltSolution
 import ArtinConjecture.AllFieldsProofs.DeformationComponents.Statements.AdmissibilityOpen
 set_option autoImplicit false
-set_option linter.unusedSimpArgs false
 open Polynomial Matrix
 open scoped TensorProduct
 noncomputable section

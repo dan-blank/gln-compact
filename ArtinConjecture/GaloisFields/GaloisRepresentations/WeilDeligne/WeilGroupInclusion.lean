@@ -4,8 +4,6 @@ import Functoriality.Statements.Assembly.LocalLanglands.Part02
 import Functoriality.Statements.Assembly.LocalGlobal.WeilDeligneOperations
 import Functoriality.SmallRank.AutomorphicForms.SystemsOfForms.CosetProjectors
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 open scoped Classical
 namespace ArtinGaloisProofs.WeilDeligneFrobeniusReciprocity

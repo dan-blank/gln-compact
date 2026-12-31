@@ -12,7 +12,6 @@ open PadicSections.B PadicSections.G.ThetaVarieties PadicSections.G.ZarhinThetaJ
 variable {K Ω : Type} [Field K] [Field Ω] [Algebra K Ω]
 variable {l : ℕ} [Fact l.Prime] {T T' : ThetaVarietyData K Ω} {n n' : Type} [Fintype n]
 
-set_option linter.unusedSectionVars false
 
 theorem norm_sum_le_one {α : Type} (s : Finset α) (f : α → ℚ_[l]) (h : ∀ i ∈ s, ‖f i‖ ≤ 1) :
     ‖∑ i ∈ s, f i‖ ≤ 1 := by

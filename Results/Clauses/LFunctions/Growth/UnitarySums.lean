@@ -2,7 +2,6 @@ import Results.Clauses.LFunctions.Growth.Statement
 import Results.Clauses.LFunctions.Growth.FunctionalEquationSteps
 import Results.Clauses.LFunctions.GrandRiemannHypothesis.Main
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Complex

@@ -3,8 +3,6 @@ import Functoriality.SmallRank.AutomorphicForms.PoincareSeries.MinkowskiPairingB
 import Functoriality.SmallRank.LFunctions.LocalFactors.IdealEigenvectors
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace SymplecticTransfer.E8
 open AdelicSymplecticBasics LocalZetaIntegrals LocalFactorsTheory
@@ -85,8 +83,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace SymplecticTransfer.E8
 open AdelicSymplecticBasics LocalZetaIntegrals LocalFactorsTheory

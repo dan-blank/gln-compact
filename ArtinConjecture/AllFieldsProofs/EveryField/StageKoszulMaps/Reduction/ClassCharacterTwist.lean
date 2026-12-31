@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EveryField.BlockStep.BasicTestDefs
 import ArtinConjecture.AllFields.Complexes.ZetaOperator.FrameConstruction.Main
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.ZetaOperator
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 namespace ArtinAllFieldsProofs.StageKoszulMapReduction.RedX

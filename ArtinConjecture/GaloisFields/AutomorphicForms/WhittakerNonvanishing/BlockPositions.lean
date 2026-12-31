@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.AutomorphicForms.WhittakerNonvanishing.Invariance
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open NumberField IsDedekindDomain MeasureTheory Matrix
 noncomputable section
 namespace ArtinGaloisProofs.WhittakerNonvanishing

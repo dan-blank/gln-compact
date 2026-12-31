@@ -5,7 +5,6 @@ namespace AbsoluteGrothendieck.GenusZeroProLGluing
 open AbsoluteGrothendieck.LocalLinesDensityOne (Kb AbsGaloisGroup₂)
 open Polynomial
 noncomputable section
-set_option autoImplicit false
 variable {k : Type} [Field k] {K : Type} [Field K] [Algebra k K]
   {Ω : Type} [Field Ω] [Algebra K Ω] [Algebra (RatFunc K) Ω] [IsScalarTower K (RatFunc K) Ω]
   {ι : Kb k →+* Ω}

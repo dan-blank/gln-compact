@@ -12,7 +12,6 @@ open DefiniteUnitaryGroup (LocalAlgebraAt Ew)
 open AdelicSymplecticBasics (Fv)
 open AutomorphicComparison (GLv)
 open scoped DefiniteUnitaryGroup
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.DivisionAlgebraAdeles
 theorem of_fd {H : Type} [Group H] [TopologicalSpace H] [IsTopologicalGroup H] [LocallyCompactSpace H]
@@ -76,7 +75,6 @@ open IsDedekindDomain NumberField AutomorphyLiftingStatement MeasureTheory Filte
 open DefiniteUnitaryGroup (LocalAlgebraAt Ew pr)
 open AdelicSymplecticBasics (Fv)
 open scoped DefiniteUnitaryGroup
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.DivisionAlgebraAdeles
 variable {E : Type} [Field E] [NumberField E] {B : Type} [DivisionRing B] [Algebra E B] [FiniteDimensional E B]
@@ -144,7 +142,6 @@ open IsDedekindDomain NumberField AutomorphyLiftingStatement MeasureTheory Filte
 open DefiniteUnitaryGroup (LocalAlgebraAt Ew pr)
 open AdelicSymplecticBasics (Fv)
 open scoped DefiniteUnitaryGroup
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.DivisionAlgebraAdeles
 variable {n : ℕ} {E : Type} [Field E] [NumberField E]

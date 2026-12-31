@@ -10,7 +10,6 @@ import AbcConjecture.Foundations.HadamardValuedLattices.LevelFunctions.LevelSets
 
 open Filter Topology MeasureTheory ProbabilityTheory
 open scoped NNReal BigOperators
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AbcFoundations.WittJets.AutomorphicFormDictionary
 open FiniteLengthSystem PP

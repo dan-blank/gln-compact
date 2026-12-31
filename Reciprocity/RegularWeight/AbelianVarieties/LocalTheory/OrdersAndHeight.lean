@@ -4,12 +4,10 @@ import Functoriality.SmallRank.AbelianVarieties.AbelianSchemes.KernelOrderDegree
 import Reciprocity.RegularWeight.ModuliSpaces.PELModuli.HomomorphismBaseChange
 import Functoriality.SmallRank.ModuliSpaces.PELModuli.LocalData
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 open scoped TensorProduct
-set_option linter.style.haveILetI false
 noncomputable section
 namespace IwahoriModel.OrderAtPlaceMultiplicativity
 open _root_.MiddleDegreeVanishing.PreimageOrderFiniteFlat (ord_pre_field)
@@ -213,11 +211,9 @@ end IwahoriModel.OrderAtPlaceMultiplicativity
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-set_option linter.style.haveILetI false
 noncomputable section
 namespace IwahoriModel.IsogenyDegreeAtPlace
 open _root_.MiddleDegreeVanishing.PreimageOrderFiniteFlat (ord_zero)
@@ -332,7 +328,6 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
@@ -544,7 +539,6 @@ end IwahoriModel.EtaleTwistKernel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
@@ -738,11 +732,9 @@ end IwahoriModel.KernelTangentVectors
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-set_option linter.style.haveILetI false
 noncomputable section
 namespace IwahoriModel.HeightAtPlaceOverField
 open _root_.UnitaryShimuraModels _root_.UnitaryShimuraModels.AbS _root_.UnitaryShimuraModels.FiniteSubgroupOrder _root_.IwahoriModel.PlacesAboveResidueChar _root_.IwahoriModel.OrderActionQuasiInverse _root_.IwahoriModel.KernelSplittingProjector _root_.IwahoriModel.OrderAtPlaceMultiplicativity _root_.IwahoriModel.IsogenyDegreeAtPlace

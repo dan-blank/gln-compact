@@ -1,6 +1,5 @@
 import AnabelianGeometry.PadicSection.HodgeTateForms.Gauss
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.PadicSection.Forms

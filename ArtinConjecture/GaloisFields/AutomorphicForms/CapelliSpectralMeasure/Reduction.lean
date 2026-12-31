@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.AutomorphicForms.CapelliSpectralMeasure.ConvolutionSmooth
 import ArtinConjecture.GaloisFields.Statements.SpectralDecomposition.ApproximateIdentities
 set_option autoImplicit false
-set_option linter.unusedVariables false
 
 theorem ArtinGalois.AutomorphicHeckeAnalysis.CapelliSmoothingStatements.approximateIdentity_of_central : ArtinGalois.AutomorphicHeckeAnalysis.GoodApproximateIdentity.ApproximateIdentityGoodVectors → ArtinGalois.AutomorphicHeckeAnalysis.CapelliSmoothingStatements.ApproximateIdentityWithVectors := fun h => h

@@ -1,6 +1,5 @@
 import AnabelianGeometry.ProPReciprocityLaw.Reduction.Fock
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Two

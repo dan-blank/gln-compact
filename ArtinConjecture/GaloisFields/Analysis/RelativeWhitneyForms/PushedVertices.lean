@@ -6,7 +6,6 @@ import ArtinConjecture.GaloisFields.Lattices.MahlerCriterion.LatticeLengthInvari
 import ArtinConjecture.GaloisFields.Lattices.ShortVectors.ShortLatticeVectorsNearPoint
 import ArtinConjecture.GaloisFields.Lattices.ShortVectors.LatticeVectorAnnihilator
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open NumberField Matrix
 open scoped Classical ComplexOrder
 noncomputable section

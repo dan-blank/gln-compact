@@ -5,7 +5,6 @@ import Results.Clauses.GaloisRepresentations.SatoTateLaw.GeometricRepresentation
 import Results.Clauses.AutomorphicForms.CuspFormCorrespondence.GaloisStatement
 import AutomorphicForms.GeneralLinear.NumberFields.Statements.Complements.Statement
 
-set_option autoImplicit false
 
 noncomputable section
 

@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.TraceFormula.SpectralMeasure.Lemmas
 import ForMathlib.Compatibility.MemLp
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open MeasureTheory Filter Topology
 noncomputable section
 namespace ArtinGaloisProofs.SliceSpectralMeasureAssembly

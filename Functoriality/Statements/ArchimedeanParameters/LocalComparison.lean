@@ -2,8 +2,6 @@ import Functoriality.Statements.ArchimedeanParameters.CharacterDefs
 import Functoriality.SmallRank.AutomorphicForms.LocalComponents.RealStandardModules
 import Functoriality.SmallRank.AutomorphicForms.LocalComponents.AdelicTopology
 open Matrix
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWeilGroup.PrincipalSeriesLocalDictionary
 open AutomorphicRepresentationsGL (SmoothG IsRightTranslationFinite UnitaryMaximalCompact IsRot realStandardModule realInducingCharacter)

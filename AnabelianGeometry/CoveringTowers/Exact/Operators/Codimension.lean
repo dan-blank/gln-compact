@@ -5,7 +5,6 @@ import AnabelianGeometry.CoveringTowers.Exact.Operators.LevelIdeal
 import AnabelianGeometry.CoveringTowers.Exact.Operators.Syzygies
 import AnabelianGeometry.CoveringTowers.Exact.Operators.Transpose
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower.Exact.Operators
 

@@ -2,7 +2,6 @@ import Results.AllFields.MackeyObstruction.MultisetPairs
 import Results.AllFields.ZerosAndPoles.CompletedOrders
 import Results.Clauses.AutomorphicForms.Functoriality.IsobaricOperations
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open scoped Classical Pointwise

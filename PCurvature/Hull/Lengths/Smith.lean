@@ -6,7 +6,6 @@ namespace PCurvatureTheory.Hull.Lengths
 open NumberField Module Real Matrix IsDedekindDomain
 open Fintype (card)
 variable {F R S κ κ' Λ Λ' : Type} [Field F] [NumberField F] [CommRing R] [CommRing S] [Fintype κ] [Fintype κ'] [Fintype Λ] [Fintype Λ']
-set_option linter.unusedSectionVars false
 
 section
 variable {a : Matrix Λ κ R} {b : Matrix Λ' κ' R}

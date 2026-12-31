@@ -10,7 +10,6 @@ import Functoriality.SmallRank.AutomorphicForms.CuspidalBasics.CentralCharacter
 section
 open NumberField IsDedekindDomain MeasureTheory Matrix Complex Filter
 open scoped Classical ComplexConjugate ContDiff Matrix.Norms.Operator
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicRepComparison
 namespace IsFiniteVectorModuleOf
@@ -213,7 +212,6 @@ end
 section
 open NumberField IsDedekindDomain MeasureTheory Matrix Complex Filter
 open scoped Classical ComplexConjugate ContDiff Matrix.Norms.Operator
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicRepComparison
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk

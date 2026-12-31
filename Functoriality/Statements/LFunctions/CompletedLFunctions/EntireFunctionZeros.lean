@@ -2,7 +2,6 @@ import Functoriality.Statements.Statements.CompletedLFunctions.ModelDefs
 section
 open Complex Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace CompletedLFunctionTheory.EntireFunctionGluing
 open CompletedLFunctionResults (pol)
@@ -93,7 +92,6 @@ end
 section
 open Complex Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace CompletedLFunctionTheory.EntireFunctionGluing
 open CompletedLFunctionResults (pol Growth)
@@ -219,7 +217,6 @@ end
 section
 open Complex Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace CompletedLFunctionTheory.EntireFunctionGluing
 open CompletedLFunctionResults (pol Growth)

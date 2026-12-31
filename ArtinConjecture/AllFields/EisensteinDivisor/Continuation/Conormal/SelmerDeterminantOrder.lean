@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.GaloisPoints.LargeLevels
 import ArtinConjecture.AllFields.Monodromy.InitialPointLemmas
 import ArtinConjecture.SolubleLayers.SelmerGroups.Representations.SelmerIdeal
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.EisensteinContinuation₃.SelmerDeterminantOrder
 open ArtinSoluble ArtinSoluble.CA Gal Iwasawa IsLocalRing Filter
 variable {p : ℕ} [Fact p.Prime] {E : ImagQuad p} {F F' : Fld E} {S : F.Lev} {ψ : F.G → ZMod p} {T : F.Lev} {ξ : F.G → ZMod p}

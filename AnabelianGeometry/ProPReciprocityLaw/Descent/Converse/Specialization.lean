@@ -4,7 +4,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Descent.Converse.BertiniNoether
 import AnabelianGeometry.ProPReciprocityLaw.Descent.Genus
 import AnabelianGeometry.ProPReciprocityLaw.Descent.ModelCover
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Descent.Converse

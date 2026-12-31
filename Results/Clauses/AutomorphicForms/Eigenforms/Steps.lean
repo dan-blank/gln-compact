@@ -1,6 +1,5 @@
 import Results.Clauses.AutomorphicForms.Eigenforms.Statement
 
-set_option autoImplicit false
 
 namespace MainClauses.ArithmeticGeometry.Eigen
 open CharactersWithLocalConditions (Fld)

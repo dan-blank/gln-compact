@@ -4,9 +4,6 @@ open scoped Matrix Topology Classical ComplexConjugate Kronecker
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open LocallySymmetricDeRham (ParabolicData Cusps latticeImage OpenLev IsStarShapedChart Disc)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.style.haveILetI false
 set_option autoImplicit false
 noncomputable section
 namespace ArtinAllFieldsLemmas.GradedAnnihilationEigenclass

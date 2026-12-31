@@ -3,7 +3,6 @@ import ArtinConjecture.AllFieldsProofs.CrystallineLifting.UniformPeriodApproxima
 open scoped TensorProduct
 
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinAllFieldsProofs.BoundedSuccessiveApproximation
 open PadicHodge PadicHodge.Z PadicHodge.G
 variable {p : ℕ} [Fact p.Prime]

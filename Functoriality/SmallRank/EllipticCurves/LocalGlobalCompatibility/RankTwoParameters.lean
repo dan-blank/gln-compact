@@ -8,7 +8,6 @@ import Functoriality.SmallRank.GaloisRepresentations.RankOne.DeterminantNormalis
 section
 open NumberField IsDedekindDomain Matrix Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TotallyRealModularity.FrobeniusRootsBaseChange
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory AutomorphicRepresentationsGL AutomorphicRepresentationsGL.SteinbergAndConvergenceLemmas SymmetricPowerDeduction.Loc
@@ -124,7 +123,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Filter
 open scoped Classical Pointwise
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TotallyRealModularity.FrobeniusRootsBaseChange
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory AutomorphicRepresentationsGL SymmetricPowerDeduction.Loc
@@ -227,7 +225,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Filter
 open scoped Classical Pointwise
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TotallyRealModularity.FrobeniusRootsBaseChange
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory AutomorphicRepresentationsGL SymmetricPowerDeduction.Loc
@@ -277,7 +274,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Filter
 open scoped Classical Pointwise
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TotallyRealModularity.FrobeniusRootsBaseChange
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory AutomorphicRepresentationsGL SymmetricPowerDeduction.Loc

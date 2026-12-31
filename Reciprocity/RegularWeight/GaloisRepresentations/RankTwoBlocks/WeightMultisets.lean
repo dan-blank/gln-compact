@@ -5,7 +5,6 @@ import Reciprocity.RegularWeight.AutomorphicForms.Transfer.SymmetricPowerStateme
 import Functoriality.SmallRank.NumberFields.CharactersWithLocalConditions.InertiaLifting
 import Reciprocity.RegularWeight.GaloisRepresentations.RankTwoBlocks.SplittingTower
 import Functoriality.SmallRank.NumberFields.Towers.CMFields
-section
 
 noncomputable section
 namespace DeRhamReciprocity.F.SymmetricPowerProduct
@@ -63,8 +62,6 @@ theorem tensorSymPowerWeights_holds : TensorSymPowerWeights := by
 
 end DeRhamReciprocity.F.SymmetricPowerProduct
 end
-end
-section
 
 noncomputable section
 namespace DeRhamReciprocity.F.SymmetricPowerProduct
@@ -116,7 +113,6 @@ theorem symPowerProductWeights_holds : SymPowerProductWeights := by
     rfl
 
 end DeRhamReciprocity.F.SymmetricPowerProduct
-end
 end
 section
 

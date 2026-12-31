@@ -6,7 +6,6 @@ import Functoriality.SmallRank.AutomorphicForms.AdelicDefinitionsGL2.ClassicalMa
 section
 open NumberField IsDedekindDomain MeasureTheory Matrix Complex
 open scoped Classical ComplexConjugate ContDiff Matrix.Norms.Operator
-set_option linter.unusedVariables false
 noncomputable section
 namespace GT
 open AutomorphicRepresentationsGL hiding IsCusp
@@ -25,7 +24,6 @@ section
 open NumberField IsDedekindDomain MeasureTheory Matrix Complex
 open NumberField.InfinitePlace NumberField.InfinitePlace.Completion
 open scoped Classical Matrix.Norms.Operator
-set_option linter.unusedVariables false
 noncomputable section
 namespace GT
 open AutomorphicRepresentationsGL hiding IsCusp

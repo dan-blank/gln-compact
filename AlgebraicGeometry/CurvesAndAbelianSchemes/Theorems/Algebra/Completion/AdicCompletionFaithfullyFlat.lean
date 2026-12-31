@@ -1,8 +1,6 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_IsLocalRing_faithfullyFlat_adicCompletion_maximalIdeal
-set_option autoImplicit false
 
 open IsLocalRing
 
@@ -25,11 +23,7 @@ theorem solution (R : Type*) [CommRing R] [IsNoetherianRing R] [IsLocalRing R] :
   exact hq (LinearMap.mem_ker.mp hx)
 end S_IsLocalRing_faithfullyFlat_adicCompletion_maximalIdeal
 end FermatProofs
-end
-section
-set_option autoImplicit false
 
 theorem IsLocalRing.faithfullyFlat_adicCompletion_maximalIdeal
     (R : Type*) [CommRing R] [IsNoetherianRing R] [IsLocalRing R] :
     Module.FaithfullyFlat R (AdicCompletion (IsLocalRing.maximalIdeal R) R) := by p2m_exact_reverting @_root_.FermatProofs.S_IsLocalRing_faithfullyFlat_adicCompletion_maximalIdeal.solution
-end

@@ -4,7 +4,6 @@ import Functoriality.SmallRank.EtaleCohomology.WeilCohomology.ModuleBaseChange
 import Reciprocity.AllWeights.Schemes.Bertini.ProjectiveSpace
 import Reciprocity.AllWeights.EtaleCohomology.KisinLocalConstancy.IntegralCohomologyFunctor
 
-set_option autoImplicit false
 
 noncomputable section
 

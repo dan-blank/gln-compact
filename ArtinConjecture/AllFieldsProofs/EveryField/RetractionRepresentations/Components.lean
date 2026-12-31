@@ -5,7 +5,6 @@ import ArtinConjecture.AllFields.EveryField.MainConjecture.Annihilation
 import ArtinConjecture.AllFields.EveryField.MainConjecture.Annihilation.WildBalancedCondition
 import ArtinConjecture.AllFields.EveryField.MainConjecture.Position
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 open scoped Classical Matrix PowerSeries

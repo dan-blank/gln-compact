@@ -9,7 +9,6 @@ import Reciprocity.RegularWeight.GaloisCohomology.PoitouTate.CohomologyModPrimeP
 import Reciprocity.RegularWeight.GaloisRepresentations.FramedDeformations.TangentSpaces
 section
 open CategoryTheory ArithmeticGroupCohomology ArithmeticGroupCohomology.HochschildSerrePairMaps MiddleDegreeVanishing.FunctionModuleTranslation MiddleDegreeVanishing.CosetTrivialization
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AutomorphicCohomology
@@ -53,8 +52,6 @@ end
 end
 section
 open CategoryTheory
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace InvariantQuotientAction
@@ -290,7 +287,6 @@ section
 
 open Classicality
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace ChangeOfWeight
 namespace T

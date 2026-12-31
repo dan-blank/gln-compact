@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.Selmer.ObstructionCocycle.SetTheoreticLift
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.SquareZeroMatrixContinuity
 open ArtinSoluble IsLocalRing

@@ -1,7 +1,6 @@
 import Reciprocity.LocalLanglands.Conjugates.Propositions
 import Functoriality.SmallRank.GaloisRepresentations.WeilDeligne.Main
 
-set_option autoImplicit false
 
 open Matrix
 

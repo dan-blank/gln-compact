@@ -8,7 +8,6 @@ import Results.Clauses.AutomorphicForms.Functoriality.GaloisWeightsAtInfinity
 import Results.Clauses.GaloisRepresentations.CompatibleSystems.InducedRepresentation
 import Functoriality.SmallRank.LFunctions.ArtinConjecture.OpenKernel
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Matrix Topology

@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.LocalBigMonodromy.RamisExponentialTorus.EvaluationMatrix
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.LocalBigMonodromy.SemiInvariants
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Two.Torus

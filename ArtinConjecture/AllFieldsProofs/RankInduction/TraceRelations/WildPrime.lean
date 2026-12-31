@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.RankInduction.Defs
 import ArtinConjecture.SolubleLayers.LinearMethod.LimitFieldLemmas
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 namespace ArtinAllFieldsProofs.FrobeniusSumTorsion
 open ArtinSoluble ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.RankInduction₂ ArtinAllFields.Gal

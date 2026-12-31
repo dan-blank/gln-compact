@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Theta.CuspForms.Expansion
 import AnabelianGeometry.TeichmullerForms.Theta.CuspForms.GaussianLatticeShortVector
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Theta.Cusp

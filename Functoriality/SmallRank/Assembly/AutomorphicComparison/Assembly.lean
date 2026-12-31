@@ -70,10 +70,8 @@ theorem sum_card (β : SymplecticTransfer.Blocks n) : ∑ i, Fintype.card (β.B 
   rw [← Fintype.card_sigma, Fintype.card_congr (Equiv.sigmaFiberEquiv β.blk), Fintype.card_fin]
 end AutomorphicComparison
 end
-section
 namespace AutomorphicComparison
 open SymmetricPowerDeduction SymmetricPowerDeduction.Loc SymmetricPowerDeduction.AutomorphicData
 def SquareIntegrableParameterBounded {W : AutomorphicData} (R : LLC W) : Prop := ∀ (K : TotallyRealSubfield) (v : TotallyRealFieldFinitePlace K) (ι : Type) [Fintype ι] [DecidableEq ι]
   (δ : SymplecticTransfer.SqInt v ι) (t : ℝ), Nonempty ι → ∃ a, R.rec' ((squareIntegrableRep δ).tw (t * Complex.I)) = {(a, 0)}
 end AutomorphicComparison
-end

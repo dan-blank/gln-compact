@@ -9,7 +9,6 @@ import Reciprocity.RegularWeight.GaloisRepresentations.IwahoriCongruence.Stateme
 section
 
 open Matrix Filter Topology
-set_option linter.unusedSectionVars false
 
 namespace EichlerShimuraIwahori.GelfandPowerBound
 noncomputable section
@@ -64,7 +63,6 @@ end
 section
 
 open Matrix
-set_option linter.unusedSectionVars false
 
 namespace EichlerShimuraIwahori.MatrixPowerGrowth
 open EichlerShimuraIwahori.TupleKroneckerPowers EichlerShimuraIwahori.GelfandPowerBound
@@ -159,7 +157,6 @@ end
 section
 
 open Matrix
-set_option linter.unusedSectionVars false
 
 namespace EichlerShimuraIwahori.EigenvalueNormOne
 open EichlerShimuraIwahori.TupleKroneckerPowers EichlerShimuraIwahori.GelfandPowerBound EichlerShimuraIwahori.MatrixPowerGrowth
@@ -279,7 +276,6 @@ end
 section
 
 open Matrix CharactersWithLocalConditions AutomorphyLiftingStatement PadicHodge
-set_option linter.unusedSectionVars false
 
 namespace EichlerShimuraIwahori.GrowthRateReindex
 open EichlerShimuraIwahori.TupleKroneckerPowers EichlerShimuraIwahori.VectorizedLeftMultiplication EichlerShimuraIwahori.StableSpanScalarAction EichlerShimuraIwahori.KroneckerScalarCriterion EichlerShimuraIwahori.MatrixPowerGrowth EichlerShimuraIwahori.EigenvalueNormOne EichlerShimuraIwahori.NonSeparableElementsSpan EichlerShimuraIwahori.MatrixFunctionToGL EichlerShimuraIwahori.LocalOpenSubgroupContinuity
@@ -338,7 +334,6 @@ end
 section
 
 open Matrix CharactersWithLocalConditions AutomorphyLiftingStatement PadicHodge PadicHodge.W PadicHodge.G
-set_option linter.unusedSectionVars false
 
 namespace EichlerShimuraIwahori.CyclotomicWeightsZero
 open EichlerShimuraIwahori.MatrixPowerGrowth EichlerShimuraIwahori.EigenvalueNormOne EichlerShimuraIwahori.CyclotomicCharacterOpen EichlerShimuraIwahori.FrobeniusElementExistence EichlerShimuraIwahori.NonSeparableElementsSpan EichlerShimuraIwahori.LocalOpenSubgroupContinuity
@@ -460,7 +455,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori.RegularElementStatements
 open PadicHodge PadicHodge.W
@@ -485,7 +479,6 @@ end
 section
 
 open Matrix CharactersWithLocalConditions AutomorphyLiftingStatement PadicHodge PadicHodge.W
-set_option linter.unusedSectionVars false
 
 namespace EichlerShimuraIwahori.LocalPullbackEigenbasis
 open EichlerShimuraIwahori.TupleKroneckerPowers EichlerShimuraIwahori.VectorizedLeftMultiplication EichlerShimuraIwahori.StableSpanScalarAction EichlerShimuraIwahori.KroneckerScalarCriterion EichlerShimuraIwahori.WeightEigenbasisDual EichlerShimuraIwahori.NonSeparableElementsSpan EichlerShimuraIwahori.MatrixFunctionToGL EichlerShimuraIwahori.LocalOpenSubgroupContinuity
@@ -539,7 +532,6 @@ end
 section
 
 open Matrix CharactersWithLocalConditions AutomorphyLiftingStatement PadicHodge PadicHodge.W PadicHodge.G
-set_option linter.unusedSectionVars false
 
 namespace EichlerShimuraIwahori.LocalCyclotomicFactorization
 open EichlerShimuraIwahori.TupleKroneckerPowers EichlerShimuraIwahori.VectorizedLeftMultiplication EichlerShimuraIwahori.StableSpanScalarAction EichlerShimuraIwahori.KroneckerScalarCriterion EichlerShimuraIwahori.WeightEigenbasisDual EichlerShimuraIwahori.NonSeparableElementsSpan EichlerShimuraIwahori.MatrixFunctionToGL EichlerShimuraIwahori.LocalOpenSubgroupContinuity EichlerShimuraIwahori.LocalPullbackEigenbasis

@@ -5,7 +5,6 @@ import ArtinConjecture.SolubleLayers.ZetaCocycles.KroneckerCocycle.GoodReduction
 noncomputable section
 open Matrix NumberField IsDedekindDomain Set
 namespace ArtinSoluble.Z.K.ResidueDiscFormalGroup
-set_option linter.unusedSectionVars false
 variable {k : Type} [Field k] [NumberField k] {p : ℕ} [Fact p.Prime] (X : CMTypeData k p) {n : Type} [Fintype n] [DecidableEq n]
   {L : Submodule ℤ (n × X.Φ → ℂ)}
 

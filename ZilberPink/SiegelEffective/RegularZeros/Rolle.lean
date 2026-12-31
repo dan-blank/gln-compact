@@ -1,7 +1,6 @@
 import Mathlib
 import ZilberPink.SiegelEffective.RegularZeros.RowElimination
 
-set_option autoImplicit false
 
 namespace SiegelEffective.AV
 

@@ -12,8 +12,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open ArithmeticGroupCohomology (GLq GLa rationalToAdelicGL₅ localComponentGL prodGL localToAdelicGL IsLev)
 open LocalLiftingRing (Cf OE)
 open FramedDeformation (TaylorWilesPrimes)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality.SphericalCentralCoset
 open scoped Classical

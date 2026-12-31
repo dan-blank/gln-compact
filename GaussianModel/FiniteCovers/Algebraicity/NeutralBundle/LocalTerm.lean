@@ -3,7 +3,6 @@ import GaussianModel.FiniteCovers.Algebraicity.NeutralBundle.LocalResponse
 import GaussianModel.RankTwo.TameSystems.GaussianFlags.SemistableChains
 open scoped FiniteCoverTheory.Flags
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace FiniteCoverTheory.DivisibilityMarkings.Av.Build
 open GaussianFoundations GaussianFoundations.Motives Host NeutralBundleDegrees FiniteCoverTheory.Flags MeasureTheory ProbabilityTheory

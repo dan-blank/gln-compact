@@ -1,7 +1,6 @@
 import AnabelianGeometry.CoveringTowers.Algebra.Burnside
 import AnabelianGeometry.CoveringTowers.First.Symplectic
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower.Metabelian.Dichotomy
 

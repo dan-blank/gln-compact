@@ -5,7 +5,6 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProd
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.TowersToLine.QuotientLatticePoint
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.BranchPoint.KernelChains
 
-section
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.W82.Mu
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.WeakMarkings.U.W72 AbsoluteGrothendieck.WeakMarkings.U.W72.Th
@@ -73,9 +72,7 @@ theorem mu_one (h : In p) {A : Arith X} {M MA : Mod X} (z : Pt M) {k : ℕ} {W :
 
 end
 end AbsoluteGrothendieck.WeakMarkings.U.W82.Mu
-end
 
-section
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.W82.Mu
 open AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.WeakMarkings.U.W72
@@ -105,4 +102,3 @@ theorem mu_main (p : ℕ) [Fact p.Prime] (h : In p) : TotalMultiplicityOverClass
 
 end
 end AbsoluteGrothendieck.WeakMarkings.U.W82.Mu
-end

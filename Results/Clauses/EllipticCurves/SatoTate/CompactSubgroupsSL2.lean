@@ -1,7 +1,6 @@
 import Results.Clauses.EllipticCurves.SatoTate.MeasureSteps
 import Results.Clauses.LieTheory.MaximalCompactSubgroups.HaarMean
 
-set_option autoImplicit false
 
 noncomputable section
 

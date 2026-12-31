@@ -14,7 +14,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing.LandherrRankFour
 def signatureSigns₂ : UnitaryLift.EvenUnitaryIndex 2 → ℂ := Sum.elim (fun _ => 1) fun _ => -1

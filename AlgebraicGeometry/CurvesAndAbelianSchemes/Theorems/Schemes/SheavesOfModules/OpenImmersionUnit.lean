@@ -1,6 +1,5 @@
 import Mathlib.AlgebraicGeometry.Modules.Sheaf
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_bijective_unit_app_of_le_opensRange
 
 universe u
@@ -31,7 +30,6 @@ theorem solution
   exact hiso
 end S_AlgebraicGeometry_Scheme_Modules_bijective_unit_app_of_le_opensRange
 end FermatProofs
-end
 section
 
 universe u

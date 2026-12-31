@@ -3,7 +3,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.FarBound.Wild.Base.SubquotientCel
 import GaussianModel.FormsAsCovers.MainTheorem.FarBound.Wild.Base.Poles
 
 noncomputable section
-set_option linter.unusedSectionVars false
 
 namespace FormsAsCovers.Summit.Far.Wild
 

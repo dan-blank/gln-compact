@@ -6,7 +6,6 @@ import GaussianModel.MaassForms.RichFields.Mixture
 namespace Grand
 open GaussianFoundations GaussianFoundations.Galois Lin.Sub Maass MeasureTheory Theta Finset
 open scoped Pointwise
-set_option linter.unusedSectionVars false
 
 variable {Ω : Lin} [Tensor Ω] [Complete Ω] [IsRich Ω] {G : HaarGroup} {P : Type} [MulAction G P] [Points G P] {C : Curve Ω G P} {v : C.Var} {x₀ : P}
   {ι κ I : Type} [Finite ι] [Finite κ] {ψ ψ' : Profile G} {σ σ' b m : G → ℝ} {s t δ ε : ℝ} {l : ℕ}

@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.RepresentationTheory.LocalPolynomials.InertM
 import ForMathlib.Compatibility.MemLp
 import ArtinConjecture.GaloisFields.RepresentationTheory.LocalPolynomials.SplitMeanSquare
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField MeasureTheory Complex Filter Topology Matrix Finset
 open scoped Classical ComplexConjugate
 noncomputable section

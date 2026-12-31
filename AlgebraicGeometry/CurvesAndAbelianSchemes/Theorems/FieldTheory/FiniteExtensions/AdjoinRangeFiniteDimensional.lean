@@ -1,6 +1,5 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_RingHom_finiteDimensional_adjoin_range_of_finite_of_forall_mem_range
 
 namespace SolChiFinField
@@ -59,12 +58,9 @@ theorem solution
   exact IntermediateField.finiteDimensional_adjoin hint
 end S_RingHom_finiteDimensional_adjoin_range_of_finite_of_forall_mem_range
 end FermatProofs
-end
-section
 
 theorem RingHom.finiteDimensional_adjoin_range_of_finite_of_forall_mem_range
     {R S E K : Type*} [CommRing R] [CommRing S] [Algebra R S] [Module.Finite R S]
     [Field E] [Field K] [Algebra E K]
     (χ' : S →+* K) (h : ∀ r : R, χ' (algebraMap R S r) ∈ (algebraMap E K).range) :
     FiniteDimensional E (IntermediateField.adjoin E (Set.range χ')) := by p2m_exact_reverting @_root_.FermatProofs.S_RingHom_finiteDimensional_adjoin_range_of_finite_of_forall_mem_range.solution
-end

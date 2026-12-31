@@ -1,7 +1,5 @@
 import ArtinConjecture.GaloisFields.Analysis.GaussianCocycle.DerivativeBound
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.deprecated false
 open Matrix MeasureTheory ArtinSoluble.Z.K ArtinGalois.Z Filter Topology
 open scoped ComplexOrder
 noncomputable section

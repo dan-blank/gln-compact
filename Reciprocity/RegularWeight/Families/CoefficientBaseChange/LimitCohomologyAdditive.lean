@@ -3,7 +3,6 @@ import Reciprocity.RegularWeight.HomologicalAlgebra.Towers.TorsionAndRegularity
 open ChangeOfWeight Classicality Filter CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers
 namespace LimitCohomologyAdditive

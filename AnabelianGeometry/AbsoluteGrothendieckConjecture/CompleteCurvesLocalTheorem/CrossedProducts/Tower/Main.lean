@@ -21,7 +21,6 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheor
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheorem.CrossedProducts.LimitForm.ApproximantHyperplanes
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.NonsplitCompleteCurves.CrossedProductTowers.CompleteCurveTowers.Defs
 
-section
 
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.X.CompleteCurveLocalTheorem.LevelTower
 variable {p : ℕ} [Fact p.Prime]
@@ -59,4 +58,3 @@ theorem towerFieldIsUnionOfCurveFields_holds₅ (hI : In p) : TowerFieldIsUnionO
   T2.t2_T2 hI (limitPointProperties_holds₄ hI) (towerStabiliserGroup_holds₅ hI)
 
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.X.CompleteCurveLocalTheorem.LevelTower
-end

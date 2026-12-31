@@ -1,8 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.HenselianRings.EtaleSectionLift
-section
 namespace FermatProofs.S_AlgebraicGeometry_exists_section_comp_eq_of_etale_of_henselianLocalRing
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
@@ -86,7 +84,6 @@ theorem solution {R : Type u} [CommRing R] [HenselianLocalRing R] {X : Scheme.{u
   F2Proof.general f e he
 end S_AlgebraicGeometry_exists_section_comp_eq_of_etale_of_henselianLocalRing
 end FermatProofs
-end
 section
 
 open CategoryTheory

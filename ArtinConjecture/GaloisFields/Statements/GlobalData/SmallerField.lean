@@ -54,7 +54,6 @@ theorem e_choice (e0 : ℕ) (Q : ℕ → Prop) (h : ∀ e ≥ e0, Q e) :
     exact_mod_cast le_trans this (Nat.le_ceil x)
 end ArtinGaloisProofs.DataTransportSubfield
 
-set_option autoImplicit false
 open NumberField
 open ArtinGalois.Data ArtinGalois.BNodes3 ArtinGalois.BNodes10 DworkFamily.St
 noncomputable section
@@ -92,7 +91,6 @@ def tr4 {p : ℕ} [Fact p.Prime] {d1 d1' : I1} (h : d1'.L ≤ d1.L) {d2 : I2 d1}
 
 end ArtinGaloisProofs.DataTransportSubfield
 
-set_option autoImplicit false
 open NumberField Polynomial
 open ArtinGalois.Data DworkFamily.St
 noncomputable section
@@ -156,11 +154,9 @@ theorem nf_sup (K0 L0 : Fld) (hL0 : FinGal L0) (hK : K0 ≤ L0) (F : Fld) [Finit
 
 end ArtinGaloisProofs.DataTransportSubfield
 
-set_option autoImplicit false
 open NumberField
 open ArtinGalois.Data ArtinGalois.BNodes3 ArtinGalois.BNodes10 DworkFamily.St
 noncomputable section
-set_option linter.style.haveILetI false
 namespace ArtinGaloisProofs.DataTransportSubfield
 
 def LayersL : Prop := ∀ (d1 : I1) (d2 : I2 d1) (L0 : Fld) (l3 : ℕ), FinGal L0 →

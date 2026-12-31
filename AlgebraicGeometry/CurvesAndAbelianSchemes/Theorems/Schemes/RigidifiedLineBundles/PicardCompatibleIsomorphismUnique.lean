@@ -1,10 +1,8 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.TwoAffineOpenCover
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_existsUnique_app_eq_smul
 
-set_option autoImplicit false
 
 universe u
 
@@ -227,7 +225,6 @@ theorem solution
   AlgebraicGeometry.Scheme.Modules.IsInvertible.existsUnique_represents hM g
 end S_AlgebraicGeometry_Scheme_Modules_IsInvertible_existsUnique_app_eq_smul
 end FermatProofs
-end
 section
 
 universe u
@@ -239,10 +236,8 @@ theorem AlgebraicGeometry.Scheme.Modules.IsInvertible.existsUnique_app_eq_smul
     ∃! s : Γ(X, ⊤), ∀ (U : X.Opens) (x : Γ(M, U)),
       g.app U x = X.presheaf.map (homOfLE (le_top : U ≤ ⊤)).op s • x := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_existsUnique_app_eq_smul.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_RelPicard_RigidifiedLineBundle_iso_eq_of_map_pullback_rigSection_comp_eq_of_surjective
 
-set_option autoImplicit false
 
 universe u
 
@@ -395,7 +390,6 @@ theorem solution
   simpa using hγs =≫ ψ.hom
 end S_AlgebraicGeometry_RelPicard_RigidifiedLineBundle_iso_eq_of_map_pullback_rigSection_comp_eq_of_surjective
 end FermatProofs
-end
 section
 
 universe u
@@ -415,10 +409,8 @@ theorem AlgebraicGeometry.RelPicard.RigidifiedLineBundle.iso_eq_of_map_pullback_
     (hψ : (Scheme.Modules.pullback (rigSection c t ε)).mapIso ψ ≪≫ α' = α) :
     φ = ψ := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_RelPicard_RigidifiedLineBundle_iso_eq_of_map_pullback_rigSection_comp_eq_of_surjective.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_bijective_appTop_pullback_snd_of_forall_bijective_algebraMap_sections
 
-set_option autoImplicit false
 
 universe u
 
@@ -562,7 +554,6 @@ theorem solution
   exact ConcreteCategory.bijective_of_isIso (p.c.app (op ⊤))
 end S_AlgebraicGeometry_bijective_appTop_pullback_snd_of_forall_bijective_algebraMap_sections
 end FermatProofs
-end
 section
 
 universe u
@@ -578,10 +569,8 @@ theorem AlgebraicGeometry.bijective_appTop_pullback_snd_of_forall_bijective_alge
     {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) :
     Function.Bijective (pullback.snd c t).appTop := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_bijective_appTop_pullback_snd_of_forall_bijective_algebraMap_sections.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_RelPicard_RigidifiedLineBundle_iso_eq_of_map_pullback_rigSection_comp_eq
 
-set_option autoImplicit false
 
 universe u
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.RelPicard NeronModelInfra
@@ -604,7 +593,6 @@ theorem solution
     (AlgebraicGeometry.bijective_appTop_pullback_snd_of_forall_bijective_algebraMap_sections R c hH0 t).2 M M' α α' φ ψ hφ hψ
 end S_AlgebraicGeometry_RelPicard_RigidifiedLineBundle_iso_eq_of_map_pullback_rigSection_comp_eq
 end FermatProofs
-end
 section
 
 universe u

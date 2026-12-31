@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Theta.LagrangianHalf.Defs
 import AnabelianGeometry.TeichmullerForms.Siegel.Series
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Theta.Half

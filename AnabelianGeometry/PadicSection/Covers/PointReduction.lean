@@ -1,6 +1,5 @@
 import AnabelianGeometry.PadicSection.Covers.SmoothModel
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.PadicSection.Covers.PointReduction

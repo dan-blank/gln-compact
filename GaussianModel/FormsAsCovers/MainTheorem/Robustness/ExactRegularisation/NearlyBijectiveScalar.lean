@@ -4,7 +4,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.Model.Free.Flanders
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 namespace FormsAsCovers.Summit.Robustness.Exact
 open CategoryTheory Limits GaussianFoundations.Laurent QuaternionForms RamanujanBound Tests.Filtration Finset Transport
 open Grand.Limit (Divisors IsConvex)

@@ -4,7 +4,6 @@ import AnabelianGeometry.TeichmullerForms.Theta.ZhangInequality.Density
 import AnabelianGeometry.TeichmullerForms.Theta.ZhangInequality.InterpolationDeterminant
 import AnabelianGeometry.TeichmullerForms.Theta.ZhangInequality.HilbertFunctions
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Theta.Zhang

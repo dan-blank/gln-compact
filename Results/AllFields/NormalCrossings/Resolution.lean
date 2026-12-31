@@ -2,7 +2,6 @@ import Results.AllFields.NormalCrossings.Crossings
 import Results.AllFields.NormalCone.Statement
 import AlgebraicGeometry.Resolution.Coordinates.SmoothBaseChangeSNC
 
-set_option autoImplicit false
 
 noncomputable section
 

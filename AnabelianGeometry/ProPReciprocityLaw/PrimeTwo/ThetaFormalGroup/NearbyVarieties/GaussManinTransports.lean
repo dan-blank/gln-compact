@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.ThetaFormalGroup.NearbyVarieties.ThetaForms
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.Reduction.GoodReductionCriterion
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Two.Model.Nearby

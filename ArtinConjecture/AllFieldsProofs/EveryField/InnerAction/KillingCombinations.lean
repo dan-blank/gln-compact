@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.EveryField.InnerAction.HomologySplitting
 import ArtinConjecture.AllFieldsProofs.EveryField.InnerAction.TwoMapDecomposition
 import ArtinConjecture.AllFieldsProofs.EveryField.InnerAction.Trace
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.ComplexesToMatrices
 open CategoryTheory ArtinAllFields.EF.BlockStep₂

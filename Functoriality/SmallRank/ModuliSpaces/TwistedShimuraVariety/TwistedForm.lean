@@ -13,7 +13,6 @@ import Functoriality.SmallRank.Algebra.CentralSimpleAlgebras.ReducedNormAbsolute
 section
 open scoped NumberField TensorProduct Matrix Classical ComplexOrder
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 structure AdelicConjHermitianUnit (E : Type) [Field E] [NumberField E] [IsCMField E] (B : Type) [DivisionRing B] [StarRing B]
@@ -152,7 +151,6 @@ section
 open scoped NumberField TensorProduct Matrix Classical ComplexOrder
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 namespace TwistedShimuraCohomology
@@ -282,7 +280,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix Classical
 open CategoryTheory AlgebraicGeometry IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Polynomial Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 namespace TwistedShimuraCohomology
@@ -427,7 +424,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix Classical
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation.TwistedShimuraCohomology
 variable {k : Fld} [NumberField k] [IsCMField k] {B : Type} [DivisionRing B] [Algebra k B] [StarRing B]
@@ -447,8 +443,6 @@ theorem isTwistedLocalAtPlace_iff₂ {w : Pl k} {δ : TwistedUnitarySimilitudeGr
 end HilbertGaloisRepresentation.TwistedShimuraCohomology
 end
 end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 section
@@ -732,9 +726,6 @@ end
 end
 end HilbertGaloisRepresentation
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 section
@@ -910,9 +901,6 @@ end
 end
 end HilbertGaloisRepresentation
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 section
@@ -932,9 +920,6 @@ end
 end
 end HilbertGaloisRepresentation
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 section
@@ -1116,9 +1101,6 @@ end
 end
 end HilbertGaloisRepresentation
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 section
@@ -1294,9 +1276,6 @@ end
 end
 end HilbertGaloisRepresentation
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 section
@@ -1570,9 +1549,6 @@ end
 end
 end HilbertGaloisRepresentation
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 section
@@ -1815,5 +1791,4 @@ end TwistedShimuraGeometry
 end
 end
 end HilbertGaloisRepresentation
-end
 end

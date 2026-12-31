@@ -2,7 +2,6 @@ import GaussianModel.RationalPoints.Main
 import GaussianModel.RationalPoints.Duality.Uniqueness
 import GaussianModel.RationalPoints.Elliptic.Sites.Independence
 
-set_option autoImplicit false
 
 namespace MainClauses.ArithmeticGeometry.Zeros
 open GaussianFoundations GaussianFoundations.Points GaussianFoundations.Integers

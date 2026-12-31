@@ -2,9 +2,7 @@ import ArtinConjecture.AllFields.EveryField.Analysis.Continuation.Defs
 import ArtinConjecture.AllFields.EveryField.Analysis.IwahoriHecke.Action
 import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryVectors.TameCharactersFactor
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinAllFieldsProofs.DistributionProduct.ReferenceFunctionExponents
 open _root_.ArtinAllFields _root_.ArtinAllFields.EF.An ArtinSoluble ArtinSoluble.L ArtinSoluble.L.Loc Filter Topology Matrix
 variable {p N M a b n : ℕ} [Fact p.Prime] {K : PField p}

@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.Analysis.LinearForm.Zeros
 import ArtinConjecture.AllFieldsProofs.Analysis.ThetaAnalyticContinuation.ValueFormula
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Polynomial
 namespace ThetaMeasures.MeasureCoefficientBound

@@ -1,7 +1,6 @@
 import AnabelianGeometry.PadicSection.MiddleConvolution.Characters
 import AnabelianGeometry.PadicSection.Defs
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.PadicSection.Convolution

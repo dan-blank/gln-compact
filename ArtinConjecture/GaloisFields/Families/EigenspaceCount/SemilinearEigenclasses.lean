@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.Families.EigenspaceCount.StandardCoefficients
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open CategoryTheory NumberField IsDedekindDomain Matrix
 open scoped Classical
 noncomputable section

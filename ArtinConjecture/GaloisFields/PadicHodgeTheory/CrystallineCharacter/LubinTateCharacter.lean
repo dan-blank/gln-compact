@@ -3,7 +3,6 @@ import Reciprocity.RegularWeight.ClassFieldTheory.AlgebraicCharacters.LocalChara
 import Functoriality.SmallRank.EllipticCurves.Conductor.SatakeTransport
 import Reciprocity.RegularWeight.PadicHodgeTheory.DeRhamClasses.OpenSubgroupCharacters
 set_option autoImplicit false
-set_option linter.unusedVariables false
 set_option maxHeartbeats 800000
 
 open scoped NumberField Classical

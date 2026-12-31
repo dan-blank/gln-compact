@@ -6,7 +6,6 @@ import Functoriality.SmallRank.EllipticCurves.ModularityOverCMFields.LiftingWith
 open scoped Matrix Pointwise Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField Polynomial
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace DerivedPatching.U
 namespace UnramifiedLiftingTheorem

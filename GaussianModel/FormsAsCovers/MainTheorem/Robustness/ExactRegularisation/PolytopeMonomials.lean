@@ -5,7 +5,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.Transport.FreeAction.TwistedBaseC
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 namespace FormsAsCovers.Summit.Robustness.Exact
 open GaussianFoundations.Laurent Grand Grand.Variety RamanujanBound Tests.Filtration Finset Filter Topology Transport
 open Grand.Limit (Divisors IsConvex majorant)

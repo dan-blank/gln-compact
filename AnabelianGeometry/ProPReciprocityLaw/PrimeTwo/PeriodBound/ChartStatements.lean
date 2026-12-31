@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.PeriodBound.DyadicFamilies
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.PeriodBound.Statement
 
-set_option autoImplicit false
 
 noncomputable section
 

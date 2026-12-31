@@ -6,15 +6,10 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpac
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.StandardCover
 import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
 import Mathlib.RingTheory.Noetherian.Basic
-section
 namespace FermatProofs.CechFiniteOfShortExact
 
-set_option autoImplicit false
 set_option maxHeartbeats 6400000
 set_option synthInstance.maxHeartbeats 1600000
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
 
 universe u
 
@@ -261,10 +256,8 @@ theorem solution {R : Type u} [CommRing R] [IsNoetherianRing R] {n : ℕ} {D : P
 end
 end CechFiniteOfShortExact
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 
@@ -273,15 +266,10 @@ theorem ProjSpaceCech.GradedModule.Presentation.finite_H_of_shortExact {R : Type
     (hF : Module.Finite R (ProjSpaceCech.GradedModule.H σ.F i)) (hK : Module.Finite R (ProjSpaceCech.GradedModule.H σ.ker (i + 1))) :
     Module.Finite R (ProjSpaceCech.GradedModule.H D i) := by p2m_exact_reverting @_root_.FermatProofs.CechFiniteOfShortExact.solution
 end
-section
 namespace FermatProofs.S_ProjSpaceCech_GradedModule_finite_cohomology_FD
 
-set_option autoImplicit false
 set_option maxHeartbeats 6400000
 set_option synthInstance.maxHeartbeats 1600000
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
 
 universe u
 
@@ -299,25 +287,18 @@ theorem solution (R : Type u) [CommRing R] (n : ℕ) (d₀ : ℤ) (i : ℕ) :
 end
 end S_ProjSpaceCech_GradedModule_finite_cohomology_FD
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 
 theorem ProjSpaceCech.GradedModule.finite_cohomology_FD (R : Type u) [CommRing R] (n : ℕ) (d₀ : ℤ) (i : ℕ) :
     Module.Finite R (ProjSpaceCech.GradedModule.H (ProjSpaceCech.GradedModule.FD R n d₀) i) := by p2m_exact_reverting @_root_.FermatProofs.S_ProjSpaceCech_GradedModule_finite_cohomology_FD.solution
 end
-section
 namespace FermatProofs.S_ProjSpaceCech_GradedModule_finite_cohomology_pi_FD
 
-set_option autoImplicit false
 set_option maxHeartbeats 6400000
 set_option synthInstance.maxHeartbeats 1600000
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
 
 universe u
 
@@ -336,25 +317,18 @@ theorem solution (R : Type u) [CommRing R] (n : ℕ) {ι : Type} [Fintype ι] (d
 end
 end S_ProjSpaceCech_GradedModule_finite_cohomology_pi_FD
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 
 theorem ProjSpaceCech.GradedModule.finite_cohomology_pi_FD (R : Type u) [CommRing R] (n : ℕ) {ι : Type} [Fintype ι] (d₀ : ι → ℤ) (i : ℕ) :
     Module.Finite R (ProjSpaceCech.GradedModule.H (ProjSpaceCech.GradedModule.pi (fun k => ProjSpaceCech.GradedModule.FD R n (d₀ k))) i) := by p2m_exact_reverting @_root_.FermatProofs.S_ProjSpaceCech_GradedModule_finite_cohomology_pi_FD.solution
 end
-section
 namespace FermatProofs.S_ProjSpaceCech_GradedModule_finite_cohomology_of_isFG
 
-set_option autoImplicit false
 set_option maxHeartbeats 6400000
 set_option synthInstance.maxHeartbeats 1600000
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
 
 universe u
 
@@ -402,25 +376,18 @@ theorem solution {R : Type u} [CommRing R] [IsNoetherianRing R] {n : ℕ} (D : P
 end
 end S_ProjSpaceCech_GradedModule_finite_cohomology_of_isFG
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 
 theorem ProjSpaceCech.GradedModule.finite_cohomology_of_isFG {R : Type u} [CommRing R] [IsNoetherianRing R] {n : ℕ} (D : ProjSpaceCech.GradedModule R n)
     (hD : ProjSpaceCech.GradedModule.IsFinitelyGeneratedGradedModule D) (i : ℕ) : Module.Finite R (ProjSpaceCech.GradedModule.H D i) := by p2m_exact_reverting @_root_.FermatProofs.S_ProjSpaceCech_GradedModule_finite_cohomology_of_isFG.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_OModulePresheaf_cechFinite_unit_of_isClosedImmersion_proj
 
-set_option autoImplicit false
 set_option maxHeartbeats 6400000
 set_option synthInstance.maxHeartbeats 1600000
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
 
 noncomputable section
 
@@ -1690,7 +1657,6 @@ theorem solution {A : Type u} [CommRing A] [IsNoetherianRing A] {n : ℕ} {W : A
 end
 end S_AlgebraicGeometry_OModulePresheaf_cechFinite_unit_of_isClosedImmersion_proj
 end FermatProofs
-end
 section
 attribute [-instance] ProjSpaceCech.GradedModule.H.module ProjSpaceCech.GradedModule.H.addCommGroup ProjSpaceCech.GradedModule.sec.instAdd ProjSpaceCech.GradedModule.sec.instNeg ProjSpaceCech.GradedModule.addCommGroup₂ ProjSpaceCech.GradedModule.Frac.setoid ProjSpaceCech.GradedModule.modR ProjSpaceCech.GradedModule.sec.instModule ProjSpaceCech.GradedModule.sec.instAddCommGroup ProjSpaceCech.GradedModule.sec.instZero ProjSpaceCech.GradedModule.Presentation.fJ ProjSpaceCech.GradedModule.sec.instSMul ProjSpaceCech.Twist.H.module ProjSpaceCech.Idx.instFintype ProjSpaceCech.Twist.H.addCommGroup ProjSpaceCech.Idx.instDecidableEq ProjSpaceCech.Twist.Mon.instDecidableEq ProjSpaceCech.Twist.cochain.instAddCommGroup ProjSpaceCech.Twist.cochain.instModule
 attribute [-simp] ProjSpaceCech.GradedModule.mk.injEq ProjSpaceCech.GradedModule.mk.sizeOf_spec ProjSpaceCech.GradedModule.Frac.mk.sizeOf_spec ProjSpaceCech.GradedModule.Presentation.mk.injEq ProjSpaceCech.GradedModule.Frac.mk.injEq ProjSpaceCech.GradedModule.Presentation.mk.sizeOf_spec ProjSpaceCech.GradedModule.Hom.shift_toLinearMap ProjSpaceCech.GradedModule.Hom.mk.sizeOf_spec ProjSpaceCech.GradedModule.Hom.mk.injEq

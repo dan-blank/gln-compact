@@ -4,7 +4,6 @@ import ArtinConjecture.GaloisFields.Statements.FamilySystems.Defs
 import ArtinConjecture.GaloisFields.PadicGroups.EllipticRepresentations.Statement
 import ArtinConjecture.GaloisFields.Statements.InducedDatum.FamilyMoments
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField
 noncomputable section
 namespace ArtinGalois.BaseChangeLemmaOfInputs

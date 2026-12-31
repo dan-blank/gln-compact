@@ -37,7 +37,6 @@ theorem mu_inv {M M' : IntermediateField (Qb p) X.Ω} {P Q : Type} [Group P] [Gr
   obtain rfl : Γ v = w := Subtype.ext (AlgEquiv.ext (s.surjective.forall.2 fun z => by rw [← e, a1, b1, e]))
   show l.1 _ = l'.1 _
   rw [o, Function.comp_apply, ← a2, f, f, b2]
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in

@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.Operators.HidaResolution.Defs
 import ArtinConjecture.AllFieldsProofs.Operators.CompactSubgroupConjugation.Global
 import ArtinConjecture.AllFieldsProofs.Operators.CompactSubgroupConjugation.CompactInduction
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 

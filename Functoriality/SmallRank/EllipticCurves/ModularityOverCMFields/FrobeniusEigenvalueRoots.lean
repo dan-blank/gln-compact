@@ -167,7 +167,6 @@ theorem p3 (F : Fld) (h : IsCMNumberField₃ F) : TR (kp F) ∧ IsQuadraticExten
 end ModularityOverCMFields.FrobeniusEigenvalueRoots
 end
 end
-section
 noncomputable section
 namespace ModularityOverCMFields.M
 
@@ -175,5 +174,4 @@ theorem frobenius_eigenvalue_roots : FrobeniusRootsAndCMFields :=
   ⟨FrobeniusEigenvalueRoots.p1, FrobeniusEigenvalueRoots.p2, FrobeniusEigenvalueRoots.p3, FrobeniusEigenvalueRoots.p4, FrobeniusEigenvalueRoots.p5⟩
 
 end ModularityOverCMFields.M
-end
 end

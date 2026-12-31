@@ -1,7 +1,6 @@
 import Mathlib
 open Filter Topology Set
 namespace ArtinSoluble.L.BerkovichSpaces.SoftComplexes
-set_option linter.unusedSectionVars false
 variable {Y A B I : Type} [TopologicalSpace Y] [AddCommGroup A] [AddCommGroup B] [Finite I]
 
 theorem meq {S : AddSubgroup A} {a b : A} (h : a ∈ S) (e : a = b := by (try simp only [map_add, map_sub, map_neg, map_zero]) <;> abel) : b ∈ S := e ▸ h

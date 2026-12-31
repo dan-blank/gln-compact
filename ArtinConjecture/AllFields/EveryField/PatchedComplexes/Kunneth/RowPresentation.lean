@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EveryField.PatchedComplexes.Operators
 import ArtinConjecture.AllFields.Chains.TensorProduct
 noncomputable section
 open scoped Classical
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.EF.Sh.PatchedKunneth.Row
 open CategoryTheory Ch Function
 variable {R A : Type} [CommRing R] [CommRing A]

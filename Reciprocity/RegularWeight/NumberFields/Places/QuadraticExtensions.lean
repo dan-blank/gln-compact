@@ -66,7 +66,6 @@ end QuadraticExtensionGalois
 end RegularReciprocity
 end
 end
-section
 noncomputable section
 namespace RegularReciprocity
 theorem fCm : FCm := QuadraticExtensionGalois.fCm
@@ -74,5 +73,4 @@ theorem fGal : GaloisCorrespondenceLaws := QuadraticExtensionGalois.fGal
 theorem fAb : FAb := QuadraticExtensionGalois.fAb
 theorem fQuad : SplitImaginaryQuadraticExists := QuadraticExtensionGalois.fQuadOf UnitaryTraceFormula.qFT
 end RegularReciprocity
-end
 end

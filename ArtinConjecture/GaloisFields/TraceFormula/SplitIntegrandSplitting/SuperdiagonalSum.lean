@@ -2,8 +2,6 @@ import ArtinConjecture.GaloisFields.TraceFormula.SplitIntegrandSplitting.LocalCo
 import ArtinConjecture.GaloisFields.AutomorphicForms.EigensystemFiniteness.FixedVectors
 import ArtinConjecture.GaloisFields.LFunctions.SatakePowerSums.ConjugatePlaces
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open NumberField MeasureTheory Topology Matrix IsDedekindDomain
 open scoped Classical ComplexConjugate
 noncomputable section

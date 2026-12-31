@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.LinearMap
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_ProjSpace_linMap_comp_pi
 
-set_option autoImplicit false
 
 universe u
 
@@ -49,10 +47,8 @@ theorem solution {R : Type u} [CommRing R] (n : ℕ)
     (congrArg (fun φ : R →+* _ => φ r) (LinMapStructureMorphism.awayMap_comp_fromZero_comp_gradeZeroEquiv n M (s := s.2.1)))
 end S_AlgebraicGeometry_ProjSpace_linMap_comp_pi
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

@@ -7,7 +7,6 @@ import ZilberPink.Siegel.HeightBound.GenericPoint.ScalePreliminaries
 import ZilberPink.Siegel.GaloisAction.Part01
 import ZilberPink.Siegel.ThetaNullArithmetic.DiscriminantSize
 
-set_option autoImplicit false
 namespace SiegelZilberPink.ScaleAuxiliaryFunction.AuxiliaryFunctionMain
 
 theorem h3 : H3 := h3_holds ScalePreliminaries.h0

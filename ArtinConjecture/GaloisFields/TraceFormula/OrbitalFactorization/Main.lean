@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.TraceFormula.OrbitalFactorization.Assembly
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField MeasureTheory
 open scoped Classical
 noncomputable section

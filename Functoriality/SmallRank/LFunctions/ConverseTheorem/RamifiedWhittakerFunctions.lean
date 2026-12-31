@@ -7,8 +7,6 @@ import Functoriality.SmallRank.LFunctions.RankinSelbergLocal.ConductorOfProduct
 import Functoriality.SmallRank.LFunctions.GodementJacquet.StabilityStatements
 section
 open NumberField Filter MeasureTheory Complex Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.Cp.RamifiedWhittakerFunctions
 open SymplecticTransfer AutomorphicRepresentationsGL LocalHarmonicAnalysis.MirabolicRankinSelberg
@@ -80,8 +78,6 @@ end
 end
 section
 open NumberField Filter MeasureTheory Complex Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.Cp.RamifiedWhittakerFunctions
 open SymplecticTransfer AutomorphicRepresentationsGL LocalHarmonicAnalysis.MirabolicRankinSelberg
@@ -174,8 +170,6 @@ end
 end
 section
 open NumberField Filter MeasureTheory Complex Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.Cp.RamifiedWhittakerFunctions
 open SymplecticTransfer AutomorphicRepresentationsGL LocalHarmonicAnalysis.MirabolicRankinSelberg
@@ -337,8 +331,6 @@ end
 section
 open NumberField Filter MeasureTheory Complex Matrix
 open scoped ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.Cp.RamifiedWhittakerFunctions
 open SymplecticTransfer AutomorphicRepresentationsGL LocalHarmonicAnalysis.MirabolicRankinSelberg
@@ -442,8 +434,6 @@ end
 end
 section
 open NumberField Filter MeasureTheory Complex Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.Cp.RamifiedWhittakerFunctions
 open SymplecticTransfer AutomorphicRepresentationsGL LocalHarmonicAnalysis.MirabolicRankinSelberg
@@ -504,8 +494,6 @@ end
 end
 section
 open NumberField Filter MeasureTheory Complex Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.Cp
 open SymplecticTransfer AutomorphicRepresentationsGL LocalHarmonicAnalysis.MirabolicRankinSelberg RamifiedWhittakerFunctions

@@ -370,10 +370,8 @@ theorem FramedDeformation.AtNAut.autExN (hU : AutomorphyLifting.E.UnitaryFormsEx
     exact hyp454 x g hgU' (hJ₁ (hgQ w₀ hw₀Q)) hgx
 end
 end
-section
 
 theorem FramedDeformation.DefiniteUnitaryForms.autEx_final (hU : AutomorphyLifting.E.UnitaryFormsExistEveryRank) (hA : AutomorphyLifting.X.AutOfW) (_hGal : AutomorphyLifting.E.GaloisRepresentationExistsEveryRank)
     (hSys : FramedDeformation.AtNSt.SysFOf) : FramedDeformation.DefiniteUnitaryForms.T.AutEx :=
   FramedDeformation.AtNAut.autExN hU hA FramedDeformation.DefiniteSystemInputs.autLvl_holds hSys
 
-end

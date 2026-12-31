@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.BaseChange.Towers.UnitsKummerClasses
 import ArtinConjecture.AllFields.BaseChange.VanishingOrder.LocalLines
 import ArtinConjecture.AllFields.Monodromy.InitialPoint
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.CharacterLiftTorsionFree
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.RankInduction₂ ArtinAllFields.Gal ArtinSoluble Filter

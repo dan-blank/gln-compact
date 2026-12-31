@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.GaloisPoints.DerivationsCharP.PDegree
 import ArtinConjecture.SolubleLayers.Algebra.CohenMacaulay.Dimension
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.CharPDerivations
 open ArtinAllFields.Gal ArtinSoluble.CA IsLocalRing
@@ -162,7 +161,6 @@ theorem finrank_der_ker [IsCNL R] [ResFin p R] (z : Point R) (h : (p : R) ∈ z.
   rw [← finrank_der_prime z.f g fun r => IsFractionRing.lift_algebraMap hj _]
   exact finrank_der_field g (deg_frobenius_domain B hd)
 
-section dim
 
 theorem exists_dim [IsCNL R] (I : Ideal R) (h : I ≠ ⊤) : ∃ n : ℕ, ringKrullDim (R ⧸ I) = n :=
   let ⟨n, _, hn, _⟩ := exists_system_of_parameters (le_maximalIdeal h)
@@ -195,6 +193,5 @@ theorem dim_quot_le_add [IsCNL R] (P : Ideal R) (hP : P ≠ ⊤) (s : Finset R) 
       Set.range fun i : s => Ideal.Quotient.mk P i by ext; simp]
     exact this
 
-end dim
 
 end ArtinAllFieldsProofs.CharPDerivations

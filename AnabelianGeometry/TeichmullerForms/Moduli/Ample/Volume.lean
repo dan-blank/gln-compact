@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Moduli.Ample.Centres
 import AnabelianGeometry.TeichmullerForms.Moduli.Ample.Wronskians
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Moduli.Ample

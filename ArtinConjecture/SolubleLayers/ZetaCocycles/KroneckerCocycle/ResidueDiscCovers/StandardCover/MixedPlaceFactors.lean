@@ -5,7 +5,6 @@ import ArtinConjecture.SolubleLayers.CharacterMainConjecture.ExplicitReciprocity
 import ArtinConjecture.SolubleLayers.CharacterMainConjecture.ExplicitReciprocity.Covers.TateModules
 noncomputable section
 open Filter Topology Function
-set_option linter.unusedSectionVars false
 namespace ArtinSoluble.C.Rec.Mx
 variable {p : ℕ} [Fact p.Prime] {K : IntermediateField ℚ_[p] (PadicAlgCl p)} [FiniteDimensional ℚ_[p] K]
   {ι κ ν : Type} [Fintype ι] [Nonempty ι] [Fintype κ] [Nonempty κ] [Fintype ν] [Nonempty ν]

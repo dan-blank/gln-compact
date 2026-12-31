@@ -5,8 +5,6 @@ import Functoriality.SmallRank.AutomorphicForms.CuspidalBasics.FiniteAdeles
 section
 open NumberField Matrix Module
 open AdelicSymplecticBasics (Pl Fv toV)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C
@@ -48,8 +46,6 @@ end
 section
 open NumberField Matrix Module
 open AdelicSymplecticBasics (Pl Fv toV)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.C.PluckerMaximum
 variable {K : Type} [Field K] [NumberField K] {N k : ℕ}
@@ -110,8 +106,6 @@ end
 section
 open NumberField Matrix Module
 open AdelicSymplecticBasics (Pl Fv toV)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.C.PluckerMaximum
 variable {K : Type} [Field K] [NumberField K] {N k : ℕ}
@@ -180,8 +174,6 @@ end
 section
 open NumberField Matrix Module Height
 open TwistedTraceFormula.C.PluckerMaximum
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C
@@ -251,8 +243,6 @@ end
 section
 open NumberField Matrix Module Finset Filter
 open AdelicSymplecticBasics (Pl Fv toV)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.C.MinorNorms
 open TwistedTraceFormula.C
@@ -409,8 +399,6 @@ end
 section
 open NumberField Matrix Module Finset Filter
 open AdelicSymplecticBasics (Pl Fv toV)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.C.MinorNorms
 open TwistedTraceFormula.C
@@ -481,8 +469,6 @@ end
 section
 open NumberField Matrix Module Finset Filter
 open AdelicSymplecticBasics (Pl Fv toV)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.C.MinorNorms
 open TwistedTraceFormula.C
@@ -592,8 +578,6 @@ end
 section
 open NumberField Matrix Module Finset
 open AdelicSymplecticBasics (Pl Fv toV)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.C
 namespace MinorNorms

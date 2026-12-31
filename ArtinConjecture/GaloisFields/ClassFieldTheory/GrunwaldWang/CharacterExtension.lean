@@ -4,7 +4,6 @@ import Mathlib.Algebra.Field.ZMod
 import Mathlib.Analysis.Complex.Circle
 import Mathlib.Topology.Algebra.Group.Basic
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 namespace ArtinGaloisProofs.GrunwaldWangTheorem
 
 theorem ext_lin (p : ℕ) [Fact p.Prime] {Q T : Type*} [AddCommGroup Q] [AddCommGroup T] [Module (ZMod p) Q]

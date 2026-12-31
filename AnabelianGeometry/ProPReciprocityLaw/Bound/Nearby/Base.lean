@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.Bound.Nearby.Point
 import AbelianVarieties.MumfordTate.TateForms.GaloisRepresentations.TorsionTower.ValueHomomorphism
 
-set_option autoImplicit false
 
 open MvPolynomial NumberField MumfordTateTateForms.LG MumfordTateTateForms.LG.Raw
 

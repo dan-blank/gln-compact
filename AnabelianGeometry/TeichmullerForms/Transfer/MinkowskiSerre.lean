@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Siegel.Basic
 import AnabelianGeometry.TeichmullerForms.Siegel.Theta.Metric
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Forms.Transfer.Minkowski
 open Matrix Siegel Siegel.Theta

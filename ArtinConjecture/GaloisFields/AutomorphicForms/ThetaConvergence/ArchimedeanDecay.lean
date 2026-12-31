@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.AutomorphicForms.ThetaConvergence.ArchimedeanCoordinate
 import ForMathlib.Compatibility.MemLp
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open NumberField Matrix
 open scoped Classical ContDiff
 noncomputable section

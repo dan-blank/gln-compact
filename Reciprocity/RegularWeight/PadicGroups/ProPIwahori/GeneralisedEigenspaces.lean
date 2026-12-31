@@ -905,7 +905,6 @@ theorem phi_op (i : Fin q) (ρ : AutomorphicComparison.Rp (AutomorphicComparison
 end FramedDeformation.TorusOperatorCompatibility
 end
 end
-section
 
 noncomputable section
 namespace FramedDeformation.GeRSt
@@ -930,7 +929,6 @@ def CommutingGeneralisedEigenspaces : Prop := ∀ (k : Type) [Field k] (e : ℂ 
 
 end T
 end FramedDeformation.GeRSt
-end
 end
 section
 
@@ -1048,7 +1046,6 @@ theorem red_of (hP : FramedDeformation.GeRSt.T.Proj) (hE : FramedDeformation.GeR
 end FramedDeformation.IwahoriReductionProof
 end
 end
-section
 
 noncomputable section
 namespace FramedDeformation.StabiliserProjection
@@ -1133,8 +1130,6 @@ theorem greedy (ρ : Representation ℂ H Y) (σ : Representation k H M)
 
 end FramedDeformation.StabiliserProjection
 end
-end
-section
 
 noncomputable section
 namespace FramedDeformation.PrjMain
@@ -1171,7 +1166,6 @@ theorem FramedDeformation.GeRSt.proj_holds : FramedDeformation.GeRSt.T.Proj := b
   have hmem : ∀ j y, φ j y ∈ V ⊔ C := fun j y => hs j (Finset.mem_univ j) ⟨y, rfl⟩
   exact ⟨p, hpV, fun j y => hpin _, fun j h y => hpc h _ (hmem j y)⟩
 
-end
 end
 section
 
@@ -1315,10 +1309,8 @@ theorem FramedDeformation.uComm_holds : FramedDeformation.GeLSt.T.UOperatorsComm
 
 end
 end
-section
 
 theorem FramedDeformation.triB_holds : FramedDeformation.JacquetTriangularityStatements.T.UnipotentPermMatrixLemma := by
   intro F _ _ v m s s' ϖ N b j hϖ hN1 hN2 hN0 hb hj hE
   exact FramedDeformation.IwahoriLexTriangularity.tri_core hϖ hN1 hN2 hN0 hb hj hE
 
-end

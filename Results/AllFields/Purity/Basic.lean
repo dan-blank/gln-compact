@@ -7,7 +7,6 @@ import Results.Clauses.IntegralRepresentations.Burnside
 import Results.Clauses.IntegralRepresentations.PowerSums
 import Results.Clauses.IntegralRepresentations.JordanHolder
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField IsDedekindDomain Matrix Filter

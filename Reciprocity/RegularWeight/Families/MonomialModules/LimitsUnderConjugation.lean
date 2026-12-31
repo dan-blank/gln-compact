@@ -6,7 +6,6 @@ section
 open scoped Matrix
 open PadicHodge Matrix Filter
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace ConjugationLimitPoints
@@ -83,7 +82,6 @@ end ConjugationLimitPoints
 end Classicality
 end
 end
-section
 
 namespace Classicality
 namespace ConjugationLimitDoubleCoset
@@ -100,4 +98,3 @@ theorem limitPointsConjugation_holds : LimitPointsConjugation := fun _ _ H f T Ï
 end ConjugationLimitDoubleCoset
 end Classicality
 
-end

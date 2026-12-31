@@ -1,7 +1,6 @@
 import Motives.AbelianVarieties.ClassicalResults.GaloisRepresentations.WeightOneSystems.LocalStatements
 import Functoriality.SmallRank.EllipticCurves.Conductor.LevelEqualsConductor
 
-set_option autoImplicit false
 
 namespace AbelianMotives.ClassicalResults₂.WeightOneSystems
 

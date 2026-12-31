@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_isAffine_of_isClosedImmersion_of_ker_mul_ker_eq_bot
 
-set_option autoImplicit false
 
 universe u
 
@@ -544,10 +542,8 @@ theorem solution
   AlgebraicGeometry.SquareZeroThickeningAffine.isAffine_of_ker_mul_ker_eq_bot i h
 end S_AlgebraicGeometry_isAffine_of_isClosedImmersion_of_ker_mul_ker_eq_bot
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 
@@ -557,10 +553,8 @@ theorem AlgebraicGeometry.isAffine_of_isClosedImmersion_of_ker_mul_ker_eq_bot
     {X₀ X : Scheme.{u}} (i : X₀ ⟶ X) [IsClosedImmersion i] [IsAffine X₀]
     (h : i.ker * i.ker = ⊥) : IsAffine X := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_isAffine_of_isClosedImmersion_of_ker_mul_ker_eq_bot.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_isAffine_of_isClosedImmersion_of_isNilpotent_ker
 
-set_option autoImplicit false
 
 universe u
 
@@ -680,10 +674,8 @@ theorem solution
   AlgebraicGeometry.NilpotentThickeningAffine.isAffine_of_isNilpotent_ker i h
 end S_AlgebraicGeometry_isAffine_of_isClosedImmersion_of_isNilpotent_ker
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

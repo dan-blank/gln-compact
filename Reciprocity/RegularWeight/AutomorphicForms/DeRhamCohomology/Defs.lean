@@ -7,8 +7,6 @@ open scoped Matrix Topology Classical ComplexConjugate Kronecker
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open LocallySymmetricDeRham (complexify₂ contr ParabolicData Cusps latticeImage Repr OpenLev IsIsotypicVector)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 abbrev Frm (G Gf ι δ : Type) : Type := G × Gf → Finset ι × δ → ℂ
@@ -140,8 +138,6 @@ end
 section
 open CategoryTheory
 open ArithmeticGroupCohomology (Level LocalisationVanishes)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 def CohIso : Prop := (∀ (T Γ Γ' : Type) [CommRing T] [Group Γ] [Group Γ'] (e : Γ ≃* Γ') (M : Rep T Γ) (M' : Rep T Γ')
@@ -201,8 +197,6 @@ end
 section
 open CategoryTheory groupCohomology
 open ArithmeticGroupCohomology (Level LocalisationVanishes Fn transl)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AutomorphicCohomology.CharacterTwistCohomology
@@ -356,8 +350,6 @@ end
 section
 open CategoryTheory groupCohomology
 open ArithmeticGroupCohomology (Level LocalisationVanishes)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AutomorphicCohomology.LyingOverRestrictedAction
@@ -446,8 +438,6 @@ end
 section
 open CategoryTheory groupCohomology
 open ArithmeticGroupCohomology.HochschildSerrePairMaps
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AutomorphicCohomology.ProductCohomologyBijection
@@ -609,8 +599,6 @@ end
 section
 open CategoryTheory groupCohomology
 open ArithmeticGroupCohomology.HochschildSerrePairMaps
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AutomorphicCohomology.NilpotentExtensionBound
@@ -651,8 +639,6 @@ end
 section
 open CategoryTheory groupCohomology
 open ArithmeticGroupCohomology ArithmeticGroupCohomology.HochschildSerrePairMaps
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AutomorphicCohomology.GroupCohomologySplitting
@@ -850,8 +836,6 @@ end
 section
 open CategoryTheory groupCohomology
 open ArithmeticGroupCohomology.HochschildSerrePairMaps
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AutomorphicCohomology
@@ -891,8 +875,6 @@ end
 section
 open CategoryTheory groupCohomology
 open ArithmeticGroupCohomology (Level LocalisationVanishes Fn transl)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AutomorphicCohomology.ProductGroupAnnihilation
@@ -1038,21 +1020,17 @@ theorem prodKill : ProdKill := by
 end AutomorphicCohomology.ProductGroupAnnihilation
 end
 end
-section
 namespace AutomorphicCohomology
 theorem twChar_holds : TwChar := CharacterTwistCohomology.twChar
 theorem resAct_holds : ResAct := LyingOverRestrictedAction.resAct
 theorem moduleLyingOver_holds : ModuleLyingOver₂ := LyingOverRestrictedAction.moduleLyingOver
 theorem prodKill_holds : ProdKill := ProductGroupAnnihilation.prodKill
 end AutomorphicCohomology
-end
 section
 open scoped Matrix Topology Classical ComplexConjugate Kronecker
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open LocallySymmetricDeRham (complexify₂ contr ParabolicData Cusps latticeImage Repr OpenLev IsIsotypicVector IsStarShapedChart Disc CuspLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 def ForAllCoefficientSystems (P : ∀ (G A ι κ Gf δ : Type) [Group G] [TopologicalSpace G] [MeasurableSpace G] [LG G] [NormedRing A]
@@ -1188,8 +1166,6 @@ open scoped Matrix Topology Classical ComplexConjugate Kronecker
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open LocallySymmetricDeRham (complexify₂ contr ParabolicData Cusps latticeImage Repr OpenLev IsIsotypicVector)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace DualCoefficientSmoothness
@@ -1252,8 +1228,6 @@ open scoped Matrix Topology Classical ComplexConjugate Kronecker
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open LocallySymmetricDeRham (complexify₂ contr ParabolicData Cusps latticeImage Repr OpenLev IsIsotypicVector)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace TwistedDerivativePairing
@@ -1332,8 +1306,6 @@ open scoped Matrix Topology Classical ComplexConjugate Kronecker
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open LocallySymmetricDeRham (complexify₂ contr ParabolicData Cusps latticeImage Repr OpenLev IsIsotypicVector)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace DecayReductionStatements
@@ -1362,8 +1334,6 @@ open scoped Matrix Topology Classical ComplexConjugate Kronecker
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open LocallySymmetricDeRham (complexify₂ contr ParabolicData Cusps latticeImage Repr OpenLev IsIsotypicVector IsStarShapedChart Disc CuspLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace FinitenessReductionStatements

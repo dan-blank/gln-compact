@@ -3,7 +3,6 @@ import Reciprocity.RegularWeight.GaloisRepresentations.LocalGlobal.WeilDeligneTw
 import Functoriality.SmallRank.PadicGroups.LocalLanglands.ExactParameters
 import Functoriality.SmallRank.GaloisRepresentations.WeilDeligne.PrimitiveTraces
 open scoped NumberField Classical Pointwise
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.WeilGroupConjugation
 

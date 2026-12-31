@@ -4,8 +4,6 @@ import Functoriality.SmallRank.AutomorphicForms.CuspFormVectors.FiniteVectors
 open NumberField IsDedekindDomain Filter Matrix
 open NumberField.InfinitePlace.Completion
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RamanujanSelberg
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk

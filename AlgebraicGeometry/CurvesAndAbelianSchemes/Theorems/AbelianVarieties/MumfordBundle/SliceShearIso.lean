@@ -1,8 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisationRosati
-section
 namespace FermatProofs.S_AlgebraicGeometry_Polarisation_exists_iso_hom_fst_eq_sliceAt_addMor
 
-set_option autoImplicit false
 
 p2m_open "CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory AlgebraicGeometry NeronModelInfra GoodReductionJacobian AlgebraicGeometry.Polarisation"
 
@@ -109,10 +107,8 @@ theorem solution
   · exact pullback.lift_snd _ _ _
 end S_AlgebraicGeometry_Polarisation_exists_iso_hom_fst_eq_sliceAt_addMor
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits MonoidalCategory AlgebraicGeometry NeronModelInfra GoodReductionJacobian
   AlgebraicGeometry.Polarisation

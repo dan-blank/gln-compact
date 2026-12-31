@@ -6,7 +6,6 @@ import Results.Clauses.AutomorphicForms.IsobaricReciprocity.WeilDeligneDirectSum
 import Results.Clauses.AutomorphicForms.IsobaricReciprocity.FontaineDirectSum
 import GaussianModel.RankTwo.CombinedTheorems
 
-set_option autoImplicit false
 
 namespace MainClauses.ArithmeticGeometry
 

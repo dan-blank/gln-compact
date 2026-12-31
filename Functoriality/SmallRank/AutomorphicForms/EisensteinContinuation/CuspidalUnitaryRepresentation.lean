@@ -4,8 +4,6 @@ import Functoriality.SmallRank.AutomorphicForms.EisensteinContinuation.CasimirOp
 section
 open MeasureTheory Filter Topology Pointwise
 open scoped ENNReal InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace EisensteinContinuation.N
 open SymplecticTransfer WhittakerL2Bounds
@@ -182,8 +180,6 @@ end
 section
 open MeasureTheory Filter Topology Pointwise
 open scoped ENNReal InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace EisensteinContinuation.N
 open SymplecticTransfer WhittakerL2Bounds

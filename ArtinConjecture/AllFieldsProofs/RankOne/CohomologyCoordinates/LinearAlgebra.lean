@@ -2,7 +2,6 @@ import Mathlib
 import ArtinConjecture.AllFields.EveryField.MainConjecture.Pole.Generators
 import ArtinConjecture.AllFields.EveryField.MainConjecture.Determinant.Local
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Matrix
 namespace ArtinAllFieldsProofs.CohomologyCoordinates

@@ -1,7 +1,6 @@
 import Results.AllFields.WeightFiltration.GeometricStatements
 import Reciprocity.AllWeights.EtaleCohomology.WeightMonodromy.ContinuousMatrices
 
-set_option autoImplicit false
 
 noncomputable section
 

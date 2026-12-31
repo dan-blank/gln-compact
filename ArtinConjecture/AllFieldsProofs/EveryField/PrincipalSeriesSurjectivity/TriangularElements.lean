@@ -5,8 +5,6 @@ import ArtinConjecture.AllFields.EveryField.PatchedComplexes.FixedField.Basic
 import ArtinConjecture.AllFields.Assembly.PrincipalSeries.AdelicMatrices
 import ArtinConjecture.AllFields.Complexes.OrdinaryChains.Stages.LocalSymbol
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical
 namespace ArtinAllFieldsProofs.PrincipalSeriesSurjectivity

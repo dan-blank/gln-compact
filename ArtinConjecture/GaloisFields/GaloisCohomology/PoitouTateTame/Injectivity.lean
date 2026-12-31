@@ -1,7 +1,5 @@
 import ArtinConjecture.GaloisFields.GaloisCohomology.PoitouTateTame.DualModulePairing
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 800000
 open CharactersWithLocalConditions AutomorphyLiftingStatement ArtinGalois.Newton ArtinGaloisProofs.TamePoitouTateDuality
 open scoped Pointwise NumberField

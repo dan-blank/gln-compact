@@ -2,7 +2,6 @@ import AnabelianGeometry.CoveringTowers.Crowell.Transport
 import AnabelianGeometry.CoveringTowers.Cyclic.Cone
 import AnabelianGeometry.CoveringTowers.Cyclic.Horrocks
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower.Cyclic
 

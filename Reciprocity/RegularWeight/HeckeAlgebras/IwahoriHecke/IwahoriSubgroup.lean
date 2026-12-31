@@ -10,7 +10,6 @@ import Reciprocity.RegularWeight.GaloisRepresentations.LocalData.Transport
 section
 open scoped Matrix NumberField
 open NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori
 namespace IwahoriSubgroupComparison
@@ -78,7 +77,6 @@ end
 section
 open scoped Classical NumberField Matrix
 open NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori
 namespace IwahoriOpenCompact
@@ -167,7 +165,6 @@ section
 open scoped NumberField Classical
 open NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup
 open AutomorphicComparison (Rp GLv)
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori.J
 def SupercuspidalNoIwahoriEigenvector : Prop := ∀ (E : Fld) [NumberField E] (w : Pl E) (N : ℕ) (ρ : Rp (GLv (Fin N) w)) (α : Fin N → ℂ),
@@ -190,7 +187,6 @@ end
 section
 open scoped NumberField Classical
 open NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori
 namespace IwahoriLocalDataComparison
@@ -241,7 +237,6 @@ end
 section
 open scoped NumberField Classical
 open NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori
 namespace IwahoriEigenvalueIntegralityBound
@@ -399,8 +394,6 @@ end
 section
 open scoped Classical NumberField
 open NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori
 namespace LocalComponentUnitarity

@@ -2,7 +2,6 @@ import ZilberPink.SiegelEffective.UniformBounds.FibrePowerStatements
 import ZilberPink.SiegelEffective.OptimalSubvarieties.SpecialDimensionCount
 import ZilberPink.SiegelEffective.OptimalSubvarieties.AlgebraicElements
 
-set_option autoImplicit false
 noncomputable section
 namespace SiegelEffective.U.KEY
 open SiegelZilberPink Matrix MvPolynomial SpecialDimensionCount

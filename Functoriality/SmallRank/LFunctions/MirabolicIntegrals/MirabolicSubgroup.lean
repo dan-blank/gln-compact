@@ -6,8 +6,6 @@ import Functoriality.SmallRank.AutomorphicForms.WhittakerFunctions.ArchimedeanSu
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ENNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RankinSelbergTheory.MirabolicNormOneGroup
 open AutomorphicRepresentationsGL RankinSelbergTheory CMBaseChange
@@ -153,8 +151,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ENNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RankinSelbergTheory.MirabolicNormOneGroup
 open AutomorphicRepresentationsGL RankinSelbergTheory CMBaseChange
@@ -231,9 +227,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ENNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace RankinSelbergTheory.MirabolicNormOneGroup
 open AutomorphicRepresentationsGL RankinSelbergTheory CMBaseChange
@@ -355,9 +348,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ENNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace RankinSelbergTheory.MirabolicNormOneGroup
 open AutomorphicRepresentationsGL RankinSelbergTheory CMBaseChange
@@ -403,8 +393,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexOrder ENNReal Matrix.Norms.Operator
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RankinSelbergTheory.ArchimedeanIwasawa
 open AutomorphicRepresentationsGL CMBaseChange
@@ -518,8 +506,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexOrder ENNReal Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RankinSelbergTheory.ArchimedeanIwasawa
 open AutomorphicRepresentationsGL CMBaseChange
@@ -664,8 +650,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexOrder ENNReal Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RankinSelbergTheory.ArchimedeanIwasawa
 open AutomorphicRepresentationsGL CMBaseChange

@@ -5,7 +5,6 @@ import ArtinConjecture.AllFieldsProofs.RankInduction.CocycleAnnihilation.Cycloto
 import ArtinConjecture.AllFieldsProofs.RankInduction.CocycleAnnihilation.Telescoping
 import ArtinConjecture.AllFieldsProofs.RankInduction.AuxiliaryPrimes.UniformChoice
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.BasePointObstruction
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.RankInduction₂ ArtinAllFields.Gal ArtinAllFields.Gal.Det ArtinSoluble ArtinSoluble.CA Filter IsLocalRing

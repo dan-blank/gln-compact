@@ -3,10 +3,8 @@ import Mathlib.RingTheory.Valuation.LocalSubring
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import Mathlib
 import Mathlib.Algebra.Polynomial.Lifts
-section
 namespace FermatProofs.S_ValuationSubring_exists_root_mem_of_monic
 
-set_option autoImplicit false
 
 theorem solution {K : Type*} [Field K] [IsAlgClosed K]
     (A : ValuationSubring K) (f : Polynomial A) (hf : f.Monic) (hd : f.natDegree ≠ 0) :
@@ -26,17 +24,12 @@ theorem solution {K : Type*} [Field K] [IsAlgClosed K]
   rwa [Polynomial.IsRoot, Polynomial.eval_map] at hx
 end S_ValuationSubring_exists_root_mem_of_monic
 end FermatProofs
-end
-section
 
 theorem ValuationSubring.exists_root_mem_of_monic {K : Type*} [Field K] [IsAlgClosed K]
     (A : ValuationSubring K) (f : Polynomial A) (hf : f.Monic) (hd : f.natDegree ≠ 0) :
     ∃ x : A, Polynomial.aeval (x : K) f = 0 := by p2m_exact_reverting @_root_.FermatProofs.S_ValuationSubring_exists_root_mem_of_monic.solution
-end
-section
 namespace FermatProofs.S_ValuationSubring_isAlgClosed_residueField
 
-set_option autoImplicit false
 
 open IsLocalRing
 
@@ -61,9 +54,6 @@ theorem solution {K : Type*} [Field K] [IsAlgClosed K] (A : ValuationSubring K) 
   rw [← hmap, Polynomial.eval_map, Polynomial.eval₂_at_apply, hx0, map_zero]
 end S_ValuationSubring_isAlgClosed_residueField
 end FermatProofs
-end
-section
 
 theorem ValuationSubring.isAlgClosed_residueField {K : Type*} [Field K] [IsAlgClosed K]
     (A : ValuationSubring K) : IsAlgClosed (IsLocalRing.ResidueField A) := by p2m_exact_reverting @_root_.FermatProofs.S_ValuationSubring_isAlgClosed_residueField.solution
-end

@@ -9,7 +9,6 @@ open ArithmeticGroupCohomology (GLa GLq rationalToAdelicGL₅ localToAdelicGL lo
 open CharactersWithLocalConditions
 open AutomorphyLiftingStatement hiding Pl
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace UnitNormTrivial
@@ -60,7 +59,6 @@ open ArithmeticGroupCohomology (GLa GLq rationalToAdelicGL₅ localToAdelicGL lo
 open CharactersWithLocalConditions
 open AutomorphyLiftingStatement hiding Pl
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace NormCharacterExistence
@@ -150,7 +148,6 @@ open AdelicSymplecticBasics (Pl)
 open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace UnitPowerTwist

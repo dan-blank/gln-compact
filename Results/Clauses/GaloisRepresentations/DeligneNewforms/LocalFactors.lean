@@ -5,7 +5,6 @@ import Results.Clauses.LFunctions.Varieties.EulerFactors
 import Results.Clauses.GaloisRepresentations.PureRepresentations.SatakeParametersWeights
 import Results.Clauses.GaloisRepresentations.CompatibleSystems.IsobaricSum
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Complex Polynomial FontaineMazurTheory.Automorphy.CMFields

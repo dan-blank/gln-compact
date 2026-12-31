@@ -4,7 +4,6 @@ import AnabelianGeometry.CoveringTowers.Exact.Basic.Module
 import AnabelianGeometry.CoveringTowers.Exact.Deep.Growth
 import AnabelianGeometry.CoveringTowers.Exact.Deep.Reduction
 
-set_option autoImplicit false
 
 noncomputable section
 

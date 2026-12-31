@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.EveryField.SmoothnessAtP.Unobstructed
 import ArtinConjecture.AllFieldsProofs.EveryField.SmoothnessAtP.LocalH2TrivialCoefficients
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.LiftingAtP
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.LocalAtP ArtinAllFields.EF.RankInduction₂ ArtinSoluble ArtinSoluble.CA Filter IsLocalRing Function

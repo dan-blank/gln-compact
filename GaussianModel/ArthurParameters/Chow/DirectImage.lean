@@ -3,7 +3,6 @@ import GaussianModel.Ramanujan.Variety.CechCohomology.HigherDirectImages
 import GaussianModel.Ramanujan.Variety.Dimension.FibreDimension
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArthurParameters.Chow
 open RamanujanBound Variety Set

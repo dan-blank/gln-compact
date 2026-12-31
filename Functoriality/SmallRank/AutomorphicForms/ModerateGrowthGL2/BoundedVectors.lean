@@ -1,8 +1,6 @@
 import Functoriality.SmallRank.AutomorphicForms.FlathNumberField.KFiniteVectors
 open Set Filter Topology Function MeasureTheory Matrix
 open scoped ComplexConjugate InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace GT.Bd
 open SymplecticTransfer WhittakerFunctionals LocalHarmonicAnalysis LocalHarmonicAnalysis.HarishChandraAdmissibility AutomorphicRepresentationsGL LocalHarmonicAnalysis.NumberFieldFlath ContinuousLinearMap

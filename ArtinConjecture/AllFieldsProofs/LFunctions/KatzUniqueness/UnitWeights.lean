@@ -1,8 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.LFunctions.KatzUniqueness.Statement
 import ForMathlib.Compatibility.MemLp
 set_option autoImplicit false
-set_option linter.style.haveILetI false
-set_option linter.unusedSectionVars false
 noncomputable section
 open NumberField IsDedekindDomain
 open NumberField.ComplexEmbedding (conjugate)

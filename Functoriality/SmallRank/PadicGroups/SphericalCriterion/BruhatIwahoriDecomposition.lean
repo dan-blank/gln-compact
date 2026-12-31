@@ -2,8 +2,6 @@ import Functoriality.SmallRank.PadicGroups.QuasiSplitUnitaryGroups.CartanBruhatD
 import Functoriality.SmallRank.PadicGroups.SphericalCriterion.RankOneIntertwiner
 section
 open NumberField IsDedekindDomain Matrix Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.SphericalIntertwinerFunctionals
 open SymplecticTransfer UnitaryLift UnitaryLift.Wh
@@ -167,8 +165,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.SphericalIntertwinerFunctionals
 open UnitaryLift UnitaryLift.Wh
@@ -320,8 +316,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.SphericalIntertwinerFunctionals
 open SymplecticTransfer UnitaryLift UnitaryLift.Wh
@@ -467,8 +461,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.SphericalIntertwinerFunctionals
 open SymplecticTransfer UnitaryLift UnitaryLift.Wh

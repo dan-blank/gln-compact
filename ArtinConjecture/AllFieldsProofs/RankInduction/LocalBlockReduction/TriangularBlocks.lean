@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.RankInduction.LocalBlockReduction.Reduction
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.LocalBlockTriangular
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.RankInduction₂ ArtinSoluble ArtinSoluble.CA Gal IsLocalRing Ideal.Quotient

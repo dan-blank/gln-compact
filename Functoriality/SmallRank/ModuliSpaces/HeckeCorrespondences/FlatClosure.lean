@@ -11,7 +11,6 @@ import Functoriality.SmallRank.ModuliSpaces.UnitaryShimuraModels.EndomorphismBas
 import Functoriality.SmallRank.Assembly.UnitaryShimuraVariety.DiscreteValuationCompletion
 section
 open CategoryTheory Limits AlgebraicGeometry IsLocalRing TopologicalSpace
-set_option linter.style.haveILetI false
 noncomputable section
 namespace MiddleDegreeVanishing.HeckeCorrespondence
 open _root_.UnitaryShimuraModels (SmallScheme₄ Sp spm)
@@ -110,7 +109,6 @@ end
 end
 section
 open CategoryTheory Limits AlgebraicGeometry
-set_option linter.style.haveILetI false
 set_option backward.isDefEq.respectTransparency.types false
 noncomputable section
 namespace MiddleDegreeVanishing.HeckeCorrespondence
@@ -291,7 +289,6 @@ end
 end
 section
 open CategoryTheory Limits AlgebraicGeometry NumberField IsLocalRing
-set_option linter.style.haveILetI false
 set_option backward.isDefEq.respectTransparency.types false
 noncomputable section
 namespace MiddleDegreeVanishing.HeckeCorrespondence
@@ -403,7 +400,6 @@ end
 end
 section
 open CategoryTheory Limits AlgebraicGeometry NumberField IsLocalRing
-set_option linter.style.haveILetI false
 set_option backward.isDefEq.respectTransparency.types false
 noncomputable section
 namespace MiddleDegreeVanishing.HeckeCorrespondence
@@ -639,7 +635,6 @@ end
 end
 section
 open CategoryTheory Limits AlgebraicGeometry NumberField IsLocalRing
-set_option linter.style.haveILetI false
 set_option backward.isDefEq.respectTransparency.types false
 noncomputable section
 namespace MiddleDegreeVanishing.HeckeCorrespondence
@@ -763,7 +758,6 @@ end
 end
 section
 open CategoryTheory Limits AlgebraicGeometry NumberField IsLocalRing
-set_option linter.style.haveILetI false
 set_option backward.isDefEq.respectTransparency.types false
 noncomputable section
 namespace MiddleDegreeVanishing.HeckeCorrespondence

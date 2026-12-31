@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EveryField.Analysis.Classical.LocallyAlgebraic
 import ArtinConjecture.AllFields.EveryField.Analysis.Classical.Denominators
 import ArtinConjecture.AllFields.EveryField.Analysis.Measure.PairOnMonomials
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.EF.An.ClassicalWeights
 open ArtinSoluble ArtinSoluble.L ArtinSoluble.L.Loc ArtinSoluble.L.Vec Filter Topology Function IsLocalRing
 open ArtinSoluble.C.Rec (Pole)

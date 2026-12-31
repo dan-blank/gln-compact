@@ -2,7 +2,6 @@ import Results.Clauses.NumberFields.ReciprocityModels.Steps
 import Results.Clauses.LFunctions.Poles.PoleOrder
 import Results.Clauses.NumberFields.ReciprocityModels.ProductsOverSums
 
-set_option autoImplicit false
 
 open NumberField Filter Complex
 

@@ -3,7 +3,6 @@ import Results.Clauses.AutomorphicForms.Transfer.GlobalParameter
 import Results.Clauses.AutomorphicForms.LanglandsParameters.HeckeCentralCharacters
 import Results.Clauses.AutomorphicForms.Functoriality.Statement
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Matrix

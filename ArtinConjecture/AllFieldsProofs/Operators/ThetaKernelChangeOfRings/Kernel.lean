@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EveryField.Operators.KernelFaces.KernelCochain
 import ArtinConjecture.AllFields.EveryField.Analysis.Block.LocalValuation
 import ArtinConjecture.AllFieldsProofs.Operators.ThetaKernelChangeOfRings.Vector
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 open Matrix Function IsLocalRing Filter
@@ -27,7 +26,6 @@ theorem ringHom_padicInt_unique_of_isNilpotent (nil : IsNilpotent (p : R)) (f g 
 end Zp
 
 section Sites
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [Fact p.Prime] {K : Type} [Field K] [NumberField K] {A A' : Type} [CommRing A] [CommRing A']
   [Algebra ℤ_[p] A] [Algebra ℤ_[p] A'] (φ : A →+* A')
 
@@ -84,7 +82,6 @@ theorem toKer_map (hZ : φ.comp (algebraMap ℤ_[p] A) = algebraMap ℤ_[p] A') 
 end ToKer
 
 section Twist
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [Fact p.Prime] {𝔈 : Curve p} {k : Type} [Field k] [NumberField k] {Q : Quad p k 𝔈} {K : IntermediateField ℚ ArtinSoluble.Qb} [NumberField K] [Algebra k K]
   {P : Type} [Fintype P] [DecidableEq P] {𝒦 : P → ArtinSoluble.L.PField p} [∀ v, FiniteDimensional ℚ_[p] (𝒦 v)] {F : ∀ v, Model 𝔈 (𝒦 v)} {N : ℕ}
   [NeZero N] [Fact (7 ≤ p)] {Λ A : Type} [CommRing Λ] [IsLocalRing Λ] [Algebra (Witt p) Λ] [CommRing A] [Algebra Λ A]

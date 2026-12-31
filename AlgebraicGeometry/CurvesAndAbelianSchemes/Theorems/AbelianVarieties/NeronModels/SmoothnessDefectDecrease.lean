@@ -2,10 +2,8 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.Neron
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.NeronModels.IndexOneStratification
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.NeronModels.SmoothnessDefectZero
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Morphisms.SmoothLocusFlatBaseChange
-section
 namespace FermatProofs.S_AffineDilatation_finiteType_of_fg
 
-set_option autoImplicit false
 
 universe u v
 
@@ -58,10 +56,8 @@ theorem solution
     (AffineDilatation.FiniteTypeProof.finiteType I a hI)
 end S_AffineDilatation_finiteType_of_fg
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u v
 
@@ -70,10 +66,8 @@ theorem AffineDilatation.finiteType_of_fg
     [Algebra.FiniteType R A] (I : Ideal A) (a : A) (hI : I.FG) :
     Algebra.FiniteType R (AffineDilatation.Ring I a) := by p2m_exact_reverting @_root_.FermatProofs.S_AffineDilatation_finiteType_of_fg.solution
 end
-section
 namespace FermatProofs.AffineDilatationOfClosed
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
 
@@ -663,10 +657,8 @@ theorem solution
     AffineDilatationGluing.apply_mem f Y hY hπ hYs, AffineDilatationGluing.exists_chartIso f Y hY hπ hYs⟩
 end AffineDilatationOfClosed
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
@@ -693,10 +685,8 @@ theorem NeronModelInfra.exists_isAffineHom_isIso_morphismRestrict_iso_affineDila
               ((X.presheaf.map (homOfLE le_top).op).hom
                 (f.appTop.hom ((Scheme.ΓSpecIso (CommRingCat.of R)).inv.hom π)))))) ≫ hU.fromSpec) := by p2m_exact_reverting @_root_.FermatProofs.AffineDilatationOfClosed.solution
 end
-section
 namespace FermatProofs.StratifiedAffineDilatation
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite NeronModelInfra
@@ -1456,10 +1446,8 @@ theorem solution
   exact Subtype.ext (StrataDilatationGluing.lift_unique hY hYs' 𝔓.w 𝔓.isoC R' hR' x₂ x₁ (hx₂.trans hx₁.symm) hx₂')
 end StratifiedAffineDilatation
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 p2m_open "CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra~exists_isAffineHom_isIso_morphismRestrict_iso_affineDilatation_of_isClosed"
 
@@ -1500,10 +1488,8 @@ theorem NeronModelInfra.exists_hom_isIso_morphismRestrict_compl_iso_affineDilata
               (x₁.1 ≫ v) (IsLocalRing.closedPoint R') ∈ U →
               x₁.1 (IsLocalRing.closedPoint R') ∈ W) := by p2m_exact_reverting @_root_.FermatProofs.StratifiedAffineDilatation.solution
 end
-section
 namespace FermatProofs.SmoothnessDefectDecrease
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra
 
@@ -1920,11 +1906,9 @@ theorem solution
       exact key
 end SmoothnessDefectDecrease
 end FermatProofs
-end
 section
 attribute [-simp] AffineDilatation.coe_divElem
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra
 

@@ -6,7 +6,6 @@ import ArtinConjecture.GaloisFields.Algebra.PowerSeriesNormality.FlatnessAndCond
 import ArtinConjecture.SolubleLayers.Algebra.IwasawaAlgebra.Main
 import ArtinConjecture.SolubleLayers.Algebra.IwasawaAlgebra.PowerSeries
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 set_option maxHeartbeats 800000
 noncomputable section
 open Polynomial IsLocalRing

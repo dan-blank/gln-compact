@@ -389,7 +389,6 @@ end UntensorStep
 end DeRhamReciprocity.N
 end
 end
-section
 
 namespace DeRhamReciprocity.N.UntensorStages
 
@@ -397,4 +396,3 @@ theorem untensoringStep_holds : UntensoringStep := DeRhamReciprocity.N.UntensorS
 
 end DeRhamReciprocity.N.UntensorStages
 
-end

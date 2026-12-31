@@ -3,7 +3,6 @@ import Results.Clauses.GaloisRepresentations.WeightMonodromy.SegreEmbedding
 import Reciprocity.AllWeights.Schemes.IntegralModels.ProjectiveSpaceSmooth
 import Functoriality.SmallRank.EtaleCohomology.ProperBaseChange.AffineSpace
 
-set_option autoImplicit false
 
 noncomputable section
 

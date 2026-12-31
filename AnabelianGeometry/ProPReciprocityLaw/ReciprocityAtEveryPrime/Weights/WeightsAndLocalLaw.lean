@@ -15,7 +15,6 @@ import AnabelianGeometry.AtEveryPrime.ProPGrothendieckConjecture.Monodromy.Lemma
 import AnabelianGeometry.ProPGrothendieckConjecture.Monodromy.LemmasPart03.Main
 import AnabelianGeometry.ProPReciprocityLaw.ReciprocityAtEveryPrime.Weights.WeightsAndLocalLawStatements
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Dyadic.Weights
 

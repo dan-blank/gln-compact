@@ -2,8 +2,6 @@ import ArtinConjecture.GaloisFields.TraceFormula.WeightedVariation.FiniteWeight
 import ArtinConjecture.GaloisFields.TraceFormula.WeightedVariation.ArchimedeanInequalities
 import ArtinConjecture.GaloisFields.TraceFormula.WeightedVariation.RepeatedCapelliWords
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open NumberField IsDedekindDomain Filter Topology Complex MeasureTheory Matrix
 open scoped Classical ENNReal
 noncomputable section

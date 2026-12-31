@@ -313,21 +313,17 @@ theorem stL : FramedDeformation.LpCsSt.StL := by
 end FramedDeformation.CocycleRealNorm
 end
 end
-section
 
 theorem FramedDeformation.LpCsSt.stL_holds : FramedDeformation.LpCsSt.StL := FramedDeformation.CocycleRealNorm.stL
 
 theorem FramedDeformation.LpCsSt.powerQuotientMemBase_holds : FramedDeformation.LpCsSt.PowerQuotientMemBase := FramedDeformation.CocyclePowerGaloisFixed.stB
 
-end
-section
 
 theorem FramedDeformation.LinearPaths.cSplit_holds (h1 : FramedDeformation.LinearPaths.HasseNormTheorem) (h2 : FramedDeformation.LinearPaths.SmoothHilbert90) : FramedDeformation.LinearPaths.CSplit :=
   FramedDeformation.LpCsAs.centralExtensionSplit_of_parts FramedDeformation.CentralCochainGluing.obstructionCocycleExists_holds FramedDeformation.RootsOfUnityCochainGluing.liftOfRootOfUnitySplitting_holds FramedDeformation.LpCsFin.kummerRootOfUnitySplitting_holds
     FramedDeformation.LpCsInd.normalSeriesInduction_holds FramedDeformation.LpCsA.stA_holds FramedDeformation.LpCsSt.powerQuotientMemBase_holds FramedDeformation.LpCsSt.stL_holds
     FramedDeformation.LpCsC3.stC_holds h1 h2
 
-end
 section
 
 open scoped NumberField Classical

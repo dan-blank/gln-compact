@@ -2,9 +2,6 @@ import Mathlib
 import ForMathlib.Compatibility.Declarations
 section
 open Polynomial
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryTraceFormula.QuadraticRootFiniteField
 
@@ -146,8 +143,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryTraceFormula.IntegralClosureIndex
 open Polynomial
@@ -305,10 +300,6 @@ end
 end
 section
 open Polynomial IsLocalRing
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
-set_option linter.deprecated false
 noncomputable section
 namespace UnitaryTraceFormula.QuadraticRootFiniteField
 

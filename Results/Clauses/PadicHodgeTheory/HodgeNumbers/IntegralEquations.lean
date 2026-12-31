@@ -1,7 +1,6 @@
 import Results.Clauses.PadicHodgeTheory.HodgeNumbers.Steps
 import Reciprocity.AllWeights.Schemes.Bertini.GoodModels
 
-set_option autoImplicit false
 
 noncomputable section
 

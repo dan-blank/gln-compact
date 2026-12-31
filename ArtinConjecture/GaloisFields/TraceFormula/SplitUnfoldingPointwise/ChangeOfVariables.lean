@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.TraceFormula.SplitUnfoldingPointwise.SideMeasure
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 400000
 open Matrix MeasureTheory

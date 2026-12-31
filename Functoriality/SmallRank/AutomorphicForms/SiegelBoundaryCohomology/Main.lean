@@ -9,7 +9,6 @@ import Functoriality.SmallRank.HomologicalAlgebra.ArithmeticGroupCohomology.Rest
 import Functoriality.SmallRank.HomologicalAlgebra.ArithmeticGroupCohomology.Defs
 section
 open Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 open BlockSegmentData in
@@ -60,17 +59,13 @@ theorem blocksU : BlocksU := by
 end ArithmeticGroupCohomology
 end
 end
-section
-set_option linter.unusedVariables false
 namespace ArithmeticGroupCohomology
 theorem siegelStratumEmbedding_of_embedding (h1 : Emb) (h2 : LocStr) (h3 : SiegEx) : SiegelStratumEmbedding₂ :=
   SiegelIntegralityBlocks.siegelStratumEmbedding_of_components h1 h3 residueMap_holds bocksteinDataExists_holds latticeBasisLift_holds (parabolicLocalCoordinates_of_residueMap residueMap_holds) blocksU UniformisedCompactification.AdelicMatrixBounds.lattSkew
 end ArithmeticGroupCohomology
-end
 section
 open Matrix NumberField CategoryTheory groupCohomology
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.SiegelCocycleIndex
 
@@ -239,7 +234,6 @@ end
 section
 open Matrix NumberField CategoryTheory groupCohomology
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 

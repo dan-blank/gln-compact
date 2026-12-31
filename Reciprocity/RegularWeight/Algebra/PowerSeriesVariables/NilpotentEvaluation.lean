@@ -5,7 +5,6 @@ import Mathlib.RingTheory.Ideal.Quotient.Operations
 import Mathlib
 import Mathlib.RingTheory.Noetherian.Basic
 import Mathlib.Algebra.MvPolynomial.Basic
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -50,8 +49,6 @@ theorem ker_evalVariablesAt (V : Finset σ) (b : σ → O) (hb : ∀ s, IsTopolo
 end ShiftedPointRestriction
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -159,8 +156,6 @@ theorem rho_surj (V : Finset σ) (b : σ → O) (e : τ ≃ {s // s ∉ V}) (hb 
 end ShiftedPointRestriction
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -189,8 +184,6 @@ theorem quoCore (V : Finset σ) (b : σ → O) (e : τ ≃ {s // s ∉ V})
 end ShiftedPointRestriction
 end ChangeOfWeight
 end
-end
-section
 
 namespace ChangeOfWeight.AdicLimitSumFiniteness
 open IsLocalRing
@@ -289,8 +282,6 @@ theorem isAdicComplete_quotient_span_singleton (I : Ideal A) (x : A) (hx : x ∈
 
 end
 end ChangeOfWeight.AdicLimitSumFiniteness
-end
-section
 
 namespace ChangeOfWeight.PolynomialEvaluationFiniteness
 
@@ -344,4 +335,3 @@ theorem fin_ev {A B V : Type} [CommRing A] [IsNoetherianRing A] [CommRing B] (σ
   rw [map_mul, hev, mul_left_comm, mul_smul, mul_smul]
 
 end ChangeOfWeight.PolynomialEvaluationFiniteness
-end

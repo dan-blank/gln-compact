@@ -4,7 +4,6 @@ import Functoriality.SmallRank.PadicGroups.LocalLanglands.ExactParameters
 import Functoriality.SmallRank.AutomorphicForms.SystemsOfForms.Basic
 open NumberField IsDedekindDomain Filter
 open scoped Classical
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AdmissibleField

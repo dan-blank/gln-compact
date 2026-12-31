@@ -1,6 +1,5 @@
 import AbelianVarieties.UniformBounds.LatticeMarkingStatements
 
-set_option autoImplicit false
 noncomputable section
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 namespace AbelianUniformBounds.P.RationalCoordMatrix

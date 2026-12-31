@@ -1,8 +1,6 @@
 import ArtinConjecture.GaloisFields.Statements.LocalKernels.LocalMultiplicityOne
 import ArtinConjecture.GaloisFields.PadicGroups.WhittakerAverage.Uniqueness
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open MeasureTheory Topology Filter
 open scoped Classical
 noncomputable section

@@ -1,8 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothCurves.OpenComplementFinite
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Opens_finite_preimage_singleton_toSpecPolynomial
 
-set_option autoImplicit false
 set_option maxHeartbeats 3200000
 
 universe u
@@ -169,7 +167,6 @@ theorem solution
     exact (mem_fibre_iff c U s x q).mp (hx' ▸ hqp)
 end S_AlgebraicGeometry_Scheme_Opens_finite_preimage_singleton_toSpecPolynomial
 end FermatProofs
-end
 section
 
 universe u

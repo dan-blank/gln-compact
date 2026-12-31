@@ -4,7 +4,6 @@ public import AbcConjecture.Preliminaries.WittJets.Truncation
 
 @[expose] public section
 
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace WittJetsTheory

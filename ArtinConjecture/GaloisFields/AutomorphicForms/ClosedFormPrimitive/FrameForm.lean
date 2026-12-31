@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.AutomorphicForms.ClosedFormPrimitive.MaximalCompact
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open NumberField IsDedekindDomain Filter
 open scoped Classical TensorProduct Matrix Matrix.Norms.Operator
 noncomputable section

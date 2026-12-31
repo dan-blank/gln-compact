@@ -21,7 +21,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (Cusp)
 open FramedDeformation (Trc HasRepresentativeNear TaylorWilesPrimes CyclotomicTowerGroup)
 open NormFunctor
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace SemistableCompatibility
@@ -426,7 +425,6 @@ theorem fixedMonodromyFamilyPoints_of_expLaws (hE : T.NilpotentExpLaws p) (hI : 
 end
 end SemistableCompatibility.SemistableActionPoint
 end
-section
 
 namespace SemistableCompatibility
 variable {p : ℕ} [Fact p.Prime]
@@ -438,7 +436,6 @@ theorem fixedMonodromyFamilyPoints_of_laws (hE : T.NilpotentExpLaws p) (hI : T.P
     T.FixedMonodromyFamilyPoints p :=
   SemistableActionPoint.fixedMonodromyFamilyPoints_of_expLaws hE hI hS hW hR
 end SemistableCompatibility
-end
 section
 
 open scoped Matrix

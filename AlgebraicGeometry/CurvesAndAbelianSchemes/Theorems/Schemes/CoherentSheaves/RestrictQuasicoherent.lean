@@ -1,10 +1,8 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.OfModules
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_OModulePresheaf_isQuasicoherent_ofModules_restrict
 
-set_option autoImplicit false
 
 universe u
 
@@ -77,10 +75,8 @@ theorem solution
   QuasicoherentRestriction.main π N hN W
 end S_AlgebraicGeometry_OModulePresheaf_isQuasicoherent_ofModules_restrict
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

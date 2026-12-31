@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EveryField.Analysis.CriticalModule.Basic
 import ArtinConjecture.AllFields.EveryField.Analysis.Series.HighestVector
 import ArtinConjecture.AllFields.EveryField.Analysis.Series.CauchyEstimates
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped Classical Polynomial Matrix
 namespace ArtinAllFields.EF.An.RatioSeries
 open ArtinSoluble ArtinSoluble.L ArtinSoluble.L.Loc Filter Topology CritCl

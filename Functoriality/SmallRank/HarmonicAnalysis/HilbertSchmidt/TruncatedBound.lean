@@ -7,8 +7,6 @@ import Functoriality.SmallRank.Lattices.AdelicLatticeDegree.Compactness
 section
 open scoped InnerProductSpace NumberField Matrix Topology Classical Matrix.Norms.Operator Pointwise
 open NumberField MeasureTheory Filter LocalHarmonicAnalysis
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 open UnitaryBaseChange UnitaryTraceFormula S SimpleTraceFormula SimpleTraceFormula.SimpleTraceFormulaKernel TwistedTraceFormula.ProductIntegratedOperator TwistedTraceFormula.HilbertSchmidtConvolution TwistedTraceFormula.C TwistedTraceFormula.C.EmptyLevelBound
@@ -100,8 +98,6 @@ end
 section
 open scoped InnerProductSpace NumberField Matrix Topology Classical Matrix.Norms.Operator Pointwise
 open NumberField MeasureTheory Filter LocalHarmonicAnalysis
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 open UnitaryBaseChange UnitaryTraceFormula S SimpleTraceFormula SimpleTraceFormula.SimpleTraceFormulaKernel TwistedTraceFormula.ProductIntegratedOperator TwistedTraceFormula.HilbertSchmidtConvolution TwistedTraceFormula.C TwistedTraceFormula.C.EmptyLevelBound

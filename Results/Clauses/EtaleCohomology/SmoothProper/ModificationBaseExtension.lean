@@ -1,7 +1,6 @@
 import Results.Clauses.EtaleCohomology.SmoothProper.DirectSummandSteps
 import Results.Clauses.EtaleCohomology.Mixed.BaseChange
 
-set_option autoImplicit false
 
 open AlgebraicGeometry CategoryTheory Limits MainClauses.ArithmeticGeometry.Mixed MainClauses.ArithmeticGeometry.Mixed.MixedBaseChange
 

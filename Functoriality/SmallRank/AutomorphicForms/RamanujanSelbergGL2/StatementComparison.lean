@@ -8,7 +8,6 @@ import Functoriality.SmallRank.AutomorphicForms.RamanujanSelbergGL2.CuspFormTran
 section
 open NumberField IsDedekindDomain MeasureTheory Matrix Complex
 open scoped Classical ComplexConjugate ContDiff
-set_option linter.unusedVariables false
 noncomputable section
 namespace GT
 open AutomorphicRepresentationsGL hiding IsCusp
@@ -33,7 +32,6 @@ end
 section
 open NumberField IsDedekindDomain MeasureTheory Matrix Complex
 open scoped Pointwise
-set_option linter.unusedVariables false
 noncomputable section
 namespace GT
 namespace AdeleQuotientUnipotent
@@ -50,7 +48,6 @@ end
 section
 open NumberField IsDedekindDomain MeasureTheory Matrix Complex
 open NumberField.InfinitePlace.Completion
-set_option linter.unusedVariables false
 noncomputable section
 namespace GT
 open AutomorphicRepresentationsGL hiding IsCusp
@@ -101,7 +98,6 @@ section
 open NumberField IsDedekindDomain MeasureTheory Matrix Complex
 open NumberField.InfinitePlace.Completion
 open scoped Classical ComplexConjugate ContDiff
-set_option linter.unusedVariables false
 noncomputable section
 namespace GT
 open AutomorphicRepresentationsGL hiding IsCusp

@@ -1,7 +1,6 @@
 import AnabelianGeometry.PadicSection.Basic.Galois
 import AnabelianGeometry.PadicSection.Index.LocalDefs
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.PadicSection.Index.ModelField

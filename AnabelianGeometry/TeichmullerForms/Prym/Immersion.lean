@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Prym.Henselization
 import AnabelianGeometry.TeichmullerForms.Transfer.TopForms
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Prym.Immersion

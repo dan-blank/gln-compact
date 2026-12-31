@@ -1,7 +1,6 @@
 import Results.AllFields.WeightFiltration.GeometricStatements
 import Results.Clauses.EtaleCohomology.Mixed.ExcisionStatement
 
-set_option autoImplicit false
 
 open AlgebraicGeometry CategoryTheory EtaleCohomologyTheory
 

@@ -4,12 +4,10 @@ import Functoriality.SmallRank.AutomorphicForms.UnitaryDefinitions.AnisotropicGr
 import Functoriality.SmallRank.PadicGroups.ParahoricTypes.LocalFieldParahorics
 import Functoriality.SmallRank.Algebra.FiniteAlgebras.IdealsProductZero
 import Functoriality.SmallRank.AutomorphicForms.GL2Eisenstein.ClosedFormGerms
-section
 namespace LocallySymmetricDeRham
 def ClassToCuspFormTransfer : Prop := CuspFormOfCohomologyClass → UnitaryTraceFormula.GaloisAlgebraicCharacter → UnitaryTraceFormula.LocalOrbitalIntegralBasics → UnitaryTraceFormula.HeckePreservesSpherical → UnitaryTraceFormula.LocalTraceProperties → DerivedPatching.A2o
 def CohomologyStatementOfInputs : Prop := CuspFormToClass → UnitaryTraceFormula.LocalOrbitalIntegralBasics → UnitaryTraceFormula.HeckePreservesSpherical → UnitaryTraceFormula.LocalTraceProperties → DerivedPatching.A2i
 end LocallySymmetricDeRham
-end
 section
 open scoped Classical
 open TameTaylorWilesSystems
@@ -119,8 +117,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open UnitaryTraceFormula (A0 StandardMatrixAlgebra e0)
 open ArithmeticGroupCohomology (PGa PGq rationalToAdelicPGL localToAdelicPGL prodSubgroupPGL prodGL IsLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 section
@@ -180,8 +176,6 @@ open AutomorphicComparison (GLv)
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open UnitaryTraceFormula (A0 StandardMatrixAlgebra e0)
 open ArithmeticGroupCohomology (IsLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace ConstantTermBasicForms

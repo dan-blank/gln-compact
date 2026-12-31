@@ -573,7 +573,6 @@ end WeightConstruction
 end DeRhamReciprocity.W
 end
 end
-section
 
 namespace DeRhamReciprocity.W
 
@@ -583,7 +582,6 @@ theorem wtC_holds : WtC := WeightConstruction.wt
 
 end DeRhamReciprocity.W
 
-end
 section
 
 open scoped Classical
@@ -830,7 +828,6 @@ end AbstractNearness
 end DeRhamReciprocity.W
 end
 end
-section
 
 namespace DeRhamReciprocity.W
 
@@ -840,7 +837,6 @@ theorem four_holds : Four := FourierOrthogonality.four_aux
 
 end DeRhamReciprocity.W
 
-end
 section
 
 open scoped Classical NumberField
@@ -1342,7 +1338,6 @@ end LocalPairingExistence
 end DeRhamReciprocity.W
 end
 end
-section
 
 namespace DeRhamReciprocity.W
 
@@ -1352,4 +1347,3 @@ theorem locp_holds : LocalAtPImplication := fun hF => LocalPairingExistence.locP
 
 end DeRhamReciprocity.W
 
-end

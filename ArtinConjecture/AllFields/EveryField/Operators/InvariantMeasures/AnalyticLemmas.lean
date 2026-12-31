@@ -1,7 +1,6 @@
 import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryRingTheorems
 import ForMathlib.Compatibility.MemLp
 import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryRing.BoundedVanishing
-set_option linter.unusedSectionVars false
 noncomputable section
 open Filter Topology Function IsLocalRing
 namespace ArtinAllFields.EF.Op.InvariantMeasures₂

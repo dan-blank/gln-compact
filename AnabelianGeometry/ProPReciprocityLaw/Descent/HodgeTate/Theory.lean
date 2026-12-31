@@ -1,7 +1,5 @@
 import AnabelianGeometry.TeichmullerForms.Rigidity.Mochizuki.HodgeTateExistence
 
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Descent

@@ -3,7 +3,6 @@ import Functoriality.SmallRank.PadicHodgeTheory.PotentialDiagonalisability.Swiss
 import ArtinConjecture.AllFieldsProofs.RankInduction.PotentialDiagonalizability.AuxiliaryFields.Frame
 import ArtinConjecture.AllFieldsProofs.PotentialDiagonalizability.FrobeniusCycleProduct.ValueAtZeroDefs
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 100000
 noncomputable section

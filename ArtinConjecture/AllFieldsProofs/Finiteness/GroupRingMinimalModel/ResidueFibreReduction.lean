@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.Finiteness.GroupRingMinimalModel.Nakayama
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 open scoped Classical
@@ -8,7 +7,6 @@ open scoped Classical
 namespace ArtinAllFieldsProofs.GroupRingMinimalModel
 open IsLocalRing
 
-set_option linter.unusedSectionVars false
 variable {A : Type} [CommRing A] [IsLocalRing A] {M : Type} [AddCommGroup M] [Module A M] {P : Type} [Group P]
 
 def red {ι : Type} (bas : Module.Basis (ι × P) A M) : M →ₗ[A] (ι →₀ ResidueField A) :=

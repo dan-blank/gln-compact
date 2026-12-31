@@ -5,7 +5,6 @@ import ArtinConjecture.AllFieldsProofs.RankInduction.PotentialDiagonalizability.
 import ArtinConjecture.AllFieldsProofs.RankInduction.PotentialDiagonalizability.Connection.Symmetry
 import ArtinConjecture.AllFieldsProofs.RankInduction.PotentialDiagonalizability.Connection.FamilyStep
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.RationalDatumFibres
 open PadicHodge ArtinAllFieldsProofs.PotentialDiagonalisability

@@ -6,7 +6,6 @@ import AnabelianGeometry.ReciprocityLaw.GaloisRepresentations.InductionTraces
 import AnabelianGeometry.ReciprocityLaw.GaloisRepresentations.Pure
 import AnabelianGeometry.ReciprocityLaw.GoodReduction.HomologyCyclotomic
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.LFunctions
 open NumberField Filter Matrix

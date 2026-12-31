@@ -5,7 +5,6 @@ import ArtinConjecture.SolubleLayers.FittingIdeals.SliceData.EulerPolynomials
 import ArtinConjecture.SolubleLayers.SelmerGroups.Kurihara.Congruences
 namespace ArtinSoluble.G
 open R Iwasawa
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [hp : Fact p.Prime] {D : Setting p} {C : Ctx D} {L L' : LimitField p} {ι : Type} {χ χ' η : C.UnitValuedFunctions} {w : ι → Place p}
   {c : ι → ι} {v : Place p}
 namespace Calc

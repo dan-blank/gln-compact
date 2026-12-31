@@ -3,7 +3,6 @@ import Results.AllFields.Lifts.LocalFields
 import Results.AllFields.WeilDeligne.ReadingsGaloisTransport
 import Reciprocity.AllWeights.GaloisRepresentations.AutomorphicToGalois.Uniqueness
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Topology

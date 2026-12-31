@@ -184,7 +184,6 @@ theorem map_le_exp {y : w.adicCompletion K} {c : ℕ} (h : Valued.v y ≤ WithZe
 
 end iso
 
-section adele
 def es (w : HeightOneSpectrum (𝓞 K)) (x : w.adicCompletion K) : FiniteAdeleRing (𝓞 K) K :=
   ⟨Pi.single w x, Filter.eventually_cofinite.2 ((Set.finite_singleton w).subset fun v hv => by
     by_contra h
@@ -270,5 +269,4 @@ theorem places (a : FiniteAdeleRing (𝓞 K) K ≃+* FiniteAdeleRing (𝓞 K) K)
     show a (es w (x + y)) w' = a (es w x) w' + a (es w y) w'
     rw [h, map_add]; rfl
 
-end adele
 end ArtinGaloisProofs.LevelGaloisStability

@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.LGroup.Covers.AddingACusp
 import AnabelianGeometry.TeichmullerForms.LGroup.Tower
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.HyperbolicCurveLGroup.Covers

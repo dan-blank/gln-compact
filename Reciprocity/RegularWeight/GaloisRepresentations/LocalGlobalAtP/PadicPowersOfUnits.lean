@@ -9,7 +9,6 @@ namespace PadicUnitPowers
 noncomputable section
 variable {p : ℕ} [Fact p.Prime]
 open PeriodModule.PrincipalUnitRoots PeriodModule.PadicExponentPower
-set_option linter.unusedSectionVars false
 
 def padicRemainder (K : ℕ) (z : ℤ_[p]) : ℕ := z.appr K
 

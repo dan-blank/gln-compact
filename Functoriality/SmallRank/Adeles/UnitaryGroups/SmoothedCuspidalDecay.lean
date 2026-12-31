@@ -4,8 +4,6 @@ import Functoriality.SmallRank.AutomorphicForms.SiegelEisenstein.Defs
 import Functoriality.SmallRank.AutomorphicForms.EisensteinContinuation.Convolution
 section
 open NumberField Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.UnitaryCuspidalDecay
 open SymplecticTransfer UnitaryLift LocalHarmonicAnalysis.CuspFormDecay EisensteinContinuation.K
@@ -111,8 +109,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology
 open scoped ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.UnitaryCuspidalDecay
 open SymplecticTransfer UnitaryLift LocalHarmonicAnalysis.CuspFormDecay EisensteinContinuation.K
@@ -175,8 +171,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology
 open scoped ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.UnitaryCuspidalDecay
 open SymplecticTransfer UnitaryLift LocalHarmonicAnalysis.CuspFormDecay EisensteinContinuation.K
@@ -251,8 +245,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.UnitaryCuspidalDecay
 open SymplecticTransfer UnitaryLift LocalHarmonicAnalysis.CuspFormDecay EisensteinContinuation.K
@@ -300,8 +292,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter Topology Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.UnitaryHeckeSmoothing
 open SymplecticTransfer UnitaryLift
@@ -444,8 +434,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter Topology Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.UnitaryHeckeSmoothing
 open SymplecticTransfer UnitaryLift
@@ -585,8 +573,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter Topology Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.UnitaryHeckeSmoothing
 open SymplecticTransfer UnitaryLift
@@ -631,8 +617,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter Topology Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.UnitaryHeckeSmoothing
 open SymplecticTransfer UnitaryLift
@@ -740,8 +724,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter Topology Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.UnitaryHeckeSmoothing
 open SymplecticTransfer UnitaryLift

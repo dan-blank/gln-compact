@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Moduli.Hurwitz.Universal
 import AnabelianGeometry.TeichmullerForms.Moduli.NodalTangent
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Moduli.Hurwitz

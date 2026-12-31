@@ -8,8 +8,6 @@ import Functoriality.SmallRank.GaloisRepresentations.WeilDeligne.Defs
 import Functoriality.SmallRank.AutomorphicForms.NonSolubleDescent.FiniteFieldGeneratorConjugates
 open NumberField Filter IsDedekindDomain
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TransferCuspidality.ArtinReciprocityCharacter
 open CharactersWithLocalConditions AutomorphyLiftingStatement

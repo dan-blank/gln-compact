@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.Statements.SpectralDecomposition.HeckeConvol
 import ArtinConjecture.GaloisFields.Parts.Part01Key07
 import ArtinConjecture.GaloisFields.AutomorphicForms.EigenfunctionModule.ConvolutionEigenfunction
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField Filter Topology Complex MeasureTheory
 open scoped Classical
 noncomputable section

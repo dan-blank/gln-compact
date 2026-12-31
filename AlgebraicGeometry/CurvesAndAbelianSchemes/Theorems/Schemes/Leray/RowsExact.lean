@@ -3,10 +3,8 @@ import Mathlib.AlgebraicGeometry.Morphisms.Separated
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.OrderedAffineCover.CechExactOnAffine
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.OrderedAffineCover.CechExactDegreeZero
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.OrderedAffineCover.AugmentationInjective
-section
 namespace FermatProofs.S_AlgebraicGeometry_OModulePresheaf_Leray_rows_exact
 
-set_option autoImplicit false
 
 universe u
 
@@ -165,7 +163,6 @@ theorem solution
   ⟨leray_ker_horizontalDiff_succ_le_range p πZ K K', leray_ker_horizontalDiff_zero_eq_range_augmentation p πZ K K', biAug_injective p πZ K K'⟩
 end S_AlgebraicGeometry_OModulePresheaf_Leray_rows_exact
 end FermatProofs
-end
 section
 
 universe u

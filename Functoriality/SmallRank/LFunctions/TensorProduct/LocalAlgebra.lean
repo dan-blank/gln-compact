@@ -4,7 +4,6 @@ import Functoriality.SmallRank.LFunctions.TensorProduct.EulerProduct
 import Functoriality.SmallRank.LFunctions.EulerProductComparison.FactorsFromGamma
 open NumberField Filter Polynomial
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicTensorProduct.TensorLocalData
 open AutomorphicRepresentationsGL hiding WBC

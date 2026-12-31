@@ -3,7 +3,6 @@ import AnabelianGeometry.TeichmullerForms.Theta.Span.LaplaceMethod
 import AnabelianGeometry.TeichmullerForms.Siegel.Theta.Product
 import AnabelianGeometry.TeichmullerForms.Siegel.Theta.Analytic
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Theta.Span

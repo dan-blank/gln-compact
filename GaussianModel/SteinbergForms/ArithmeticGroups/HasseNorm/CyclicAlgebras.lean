@@ -10,7 +10,6 @@ namespace SteinbergForms
 open NumberField TensorProduct Function Module Hasse
 open GaussianFoundations.Ideles hiding ord
 open Cyclic (param param_ne_zero)
-set_option linter.unusedSectionVars false
 
 variable [Base] {B B' R K : Type} [DivisionRing B] [Algebra F B] [Cyclic B] [DivisionRing B'] [Algebra F B'] [Cyclic B'] [CommRing R] [Algebra F R] [Field K] [Algebra F K]
 

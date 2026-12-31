@@ -2,7 +2,6 @@ import Results.AllFields.WeilFormLifts.TateMapsInfinite
 import Results.AllFields.WeilForm.Main
 import Results.AllFields.Lifts.LocalFields
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Complex

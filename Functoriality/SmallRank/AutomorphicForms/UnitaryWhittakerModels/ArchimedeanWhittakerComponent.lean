@@ -2,8 +2,6 @@ import Functoriality.SmallRank.AutomorphicForms.UnitaryWhittaker.FlathHypotheses
 section
 open NumberField Matrix MeasureTheory Filter Topology
 open scoped ComplexConjugate Matrix.Norms.Operator InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker
 namespace RealWhittakerModels
@@ -150,8 +148,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology
 open scoped InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker
 namespace FlathDecomposition
@@ -209,8 +205,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology
 open scoped InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker
 namespace FlathDecomposition
@@ -244,8 +238,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology
 open scoped InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker
 namespace FlathDecomposition
@@ -287,8 +279,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology
 open scoped InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker
 namespace FlathDecomposition
@@ -320,8 +310,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology
 open scoped InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker
 namespace FlathDecomposition
@@ -365,8 +353,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology
 open scoped InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker
 namespace IsLocalFunctionFamily
@@ -468,8 +454,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology
 open scoped InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker
 namespace IsLocalFunctionFamily
@@ -522,8 +506,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology
 open scoped InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker
 namespace IsLocalFunctionFamily
@@ -601,8 +583,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker
 namespace IsLocalFunctionFamily

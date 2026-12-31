@@ -1,6 +1,5 @@
 import Results.AllFields.Duality.PairingVerdierFiniteLevel
 
-set_option autoImplicit false
 
 noncomputable section
 

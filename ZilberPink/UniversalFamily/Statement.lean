@@ -1,7 +1,6 @@
 import Mathlib
 import ZilberPink.Siegel.Statement
 
-set_option autoImplicit false
 noncomputable section
 namespace HypothesesPart1
 open Matrix Complex SiegelZilberPink

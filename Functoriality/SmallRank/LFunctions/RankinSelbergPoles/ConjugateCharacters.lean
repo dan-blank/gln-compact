@@ -2,8 +2,6 @@ import Functoriality.SmallRank.LFunctions.RankinSelbergPoles.SeparationOfVariabl
 import Functoriality.SmallRank.LFunctions.RankinSelberg.Main
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.PoleAnalysis.ConjugateAdditiveCharacters
 open scoped Classical ComplexOrder ComplexConjugate Matrix.Norms.Operator
@@ -111,8 +109,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.PoleAnalysis.ConjugateAdditiveCharacters
 open scoped Classical ComplexOrder Matrix.Norms.Operator
@@ -185,10 +181,8 @@ theorem dec : Dec := fun K _ _ _ n h π w W0 v F B hF C hC N => by
 end RankinSelbergTheory.PoleAnalysis.ConjugateAdditiveCharacters
 end
 end
-section
 noncomputable section
 namespace RankinSelbergTheory.PoleAnalysis.ConjugateAdditiveCharacters
 theorem t6 : T6 := ⟨cuspidalTorusAveraging₂, cuspidalMeasureAveraging₂, dec, epsP, flip⟩
 end RankinSelbergTheory.PoleAnalysis.ConjugateAdditiveCharacters
-end
 end

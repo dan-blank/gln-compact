@@ -1,6 +1,5 @@
 import ArtinConjecture.SolubleLayers.LinearMethod.Purity.Defs
 namespace ArtinSoluble.L.Purity₂
-set_option linter.unusedSectionVars false
 variable {k Γ ι : Type} [Field k] [Group Γ] {L N : Subgroup Γ} {χ χ' : Γ → kˣ} {l g : Γ}
 
 theorem IsChar.one : IsChar L (1 : Γ → kˣ) := by simp [IsChar]

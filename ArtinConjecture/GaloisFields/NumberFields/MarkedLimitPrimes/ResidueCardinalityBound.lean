@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.NumberFields.MarkedLimitPrimes.InertiaSequences
 import ArtinConjecture.GaloisFields.NumberFields.DecompositionGroups.FrobeniusWeilElement
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace ArtinGaloisProofs.MarkedLimitPrimes
 open ArtinSoluble Filter Topology NumberField

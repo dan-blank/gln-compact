@@ -1,6 +1,5 @@
 import Mathlib
 import ZilberPink.Siegel.CommutativeAlgebraStatements
-set_option autoImplicit false
 
 private theorem mk_transcendenceBasis_eq_mk_complex {K : Subfield ℂ} [Countable K] {s : Set ℂ}
     (hs : IsTranscendenceBasis K ((↑) : s → ℂ)) : Cardinal.mk s = Cardinal.mk ℂ :=

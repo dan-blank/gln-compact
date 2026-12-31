@@ -5,7 +5,6 @@ open scoped Matrix Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing
 open PolarisedDeformation hiding IsAttachedIntegerExponent hp hf Rg Known Out Res
 open AutomorphyLifting.E (IsAttachedHalfExponent hf)
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace FramedDeformation.BoxChoice

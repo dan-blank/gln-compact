@@ -1,5 +1,4 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ZeroScheme.IdealPullbackMonoidal
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_pullbackSection_eq_zero_iff_mem_support_monoidalV2
 
 namespace AlgebraicGeometry p2m_export "AlgebraicGeometry" "Scheme.Modules.hom_ext Spec_zeroLocus Scheme.IdealSheafData.support_comap Spec Scheme Scheme.zeroLocus_span isAffineOpen_top Scheme.Modules Scheme.Opens Scheme.Opens.ι_image_top Scheme.IdealSheafData.mem_support_iff_of_mem Scheme.IdealSheafData Scheme.ΓSpecIso Scheme.Modules.zeroSchemeIdeal Scheme.Modules.pullbackSection Scheme.Modules.IsInvertible Scheme.Modules.IsInvertible.coeffIdeal_le_and_ideal_zeroSchemeIdeal_eq_monoidalV2 Scheme.Modules.IsInvertible.comap_zeroSchemeIdeal_monoidalV2" namespace Scheme p2m_export "AlgebraicGeometry.Scheme" "Modules.hom_ext IdealSheafData.support_comap Hom.id_app Hom Γ topIso zeroLocus zeroLocus_span Modules Opens Opens.ι_image_top IdealSheafData.mem_support_iff_of_mem restrict IdealSheafData ΓSpecIso" namespace Modules p2m_export "AlgebraicGeometry.Scheme.Modules" "hom_ext Hom.app_smul Hom.zero_app pullback presheaf Hom Hom.id_app restrict toUnitSection ofUnitSection restrictSection coeff" namespace IsInvertible p2m_export "AlgebraicGeometry.Scheme.Modules.IsInvertible" "exists_restrict_iso pullback" end IsInvertible end Modules end Scheme end AlgebraicGeometry
@@ -15,7 +14,6 @@ private alias _root_.AlgebraicGeometry.Scheme.Modules.IsInvertible.comap_zeroSch
 end AlgebraicGeometry.Scheme.Modules.IsInvertible
 p2m_export "" "AlgebraicGeometry.Scheme.Modules.IsInvertible.comap_zeroSchemeIdeal"
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 universe u
@@ -150,10 +148,8 @@ theorem solution
   AlgebraicGeometry.Scheme.Modules.PointVanishing.pullbackSection_eq_zero_iff_mem_support hM s z
 end S_AlgebraicGeometry_Scheme_Modules_IsInvertible_pullbackSection_eq_zero_iff_mem_support_monoidalV2
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

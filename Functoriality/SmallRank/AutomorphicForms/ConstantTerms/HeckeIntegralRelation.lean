@@ -3,7 +3,6 @@ import Functoriality.SmallRank.Adeles.AdelicGroups.ProductMeasures
 import Functoriality.SmallRank.Adeles.AdelicGroups.StrongApproximation
 open MeasureTheory Filter
 open scoped NNReal
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SymplecticTransfer.HeckeIntegralRelation
 variable {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [LocallyCompactSpace G]

@@ -2,7 +2,6 @@ import ArtinConjecture.SolubleLayers.LinearMethod.LocalModel.WeightRepresentatio
 noncomputable section
 open Matrix
 namespace ArtinSoluble.L.Op.ThetaComparison
-set_option linter.unusedSectionVars false
 open Loc
 open Highest
 variable {N : ℕ} (𝒱 : Weight N)

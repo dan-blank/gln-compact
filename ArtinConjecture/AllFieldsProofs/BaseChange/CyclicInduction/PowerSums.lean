@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EisensteinDivisor.Ladder.SymbolDefs
 import ArtinConjecture.AllFieldsProofs.BaseChange.CyclicInduction.NewtonIdentities
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 namespace ArtinAllFieldsProofs.CyclicColumnMatrices
 open ArtinAllFields.EisensteinLadder
 

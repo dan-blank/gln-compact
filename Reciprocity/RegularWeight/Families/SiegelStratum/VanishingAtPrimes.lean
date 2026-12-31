@@ -16,9 +16,7 @@ import Reciprocity.RegularWeight.Families.PatchedFunctor.RegularSequences
 import Reciprocity.RegularWeight.Families.SiegelStratum.Augmentation
 import Reciprocity.RegularWeight.Families.PatchedFunctor.VariableIdeals
 import Reciprocity.RegularWeight.HomologicalAlgebra.CochainTowers.TripleExactSequence
-section
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace SupportVanishingNakayama
@@ -189,10 +187,7 @@ end
 end SupportVanishingNakayama
 end Classicality
 end
-end
-section
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace WangSequenceFiniteness
@@ -332,10 +327,7 @@ end
 end WangSequenceFiniteness
 end Classicality
 end
-end
-section
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace WangIntervalHeightInduction
@@ -454,8 +446,6 @@ end
 end WangIntervalHeightInduction
 end Classicality
 end
-end
-section
 
 noncomputable section
 namespace Classicality
@@ -477,12 +467,10 @@ theorem intervalPropertyUniform₂ : T.IntervalPropertyUniform := by
 end WangIntervalUniform
 end Classicality
 end
-end
 section
 
 open ChangeOfWeight Filter CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing PolarisedDeformation IsLocalRing
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 
@@ -642,7 +630,6 @@ end Classicality
 
 end
 end
-section
 
 namespace Classicality.ShMain
 theorem twOf : T.TwOf := twOf_holds towerLongExactSequence_holds twLaw_holds
@@ -653,4 +640,3 @@ theorem gSide : T.GeneralLinearDegreeWindow := gSide_holds extExB_holds towerBas
 theorem uSide : T.UnitaryGroupPart := uSide_holds intP_holds dichotomyUniform₂ fibreSupportUniform₂ towerBaseRingChange_holds powOfE_holds brF_holds uFacts_holds
 end Classicality.ShMain
 
-end

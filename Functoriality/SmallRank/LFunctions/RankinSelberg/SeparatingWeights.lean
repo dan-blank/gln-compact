@@ -11,8 +11,6 @@ import Functoriality.SmallRank.LFunctions.RankinSelbergUnfolding.EqualRankDualit
 section
 open NumberField Complex
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RankinSelbergTheory.HeckeCharacterWeights₂
 open AutomorphicRepresentationsGL
@@ -149,7 +147,6 @@ theorem HeckeCharacterWeights₂.h3 (hG : GodementJacquetGammaFactor) (hF : Glob
 end RankinSelbergTheory
 end
 end
-section
 namespace RankinSelbergTheory.Main
 theorem ms : ArchimedeanComponentProperty := H.MS_holds
 theorem h0 : H0 := UnitaryExponents.h0'
@@ -161,4 +158,3 @@ theorem pole_of (b : MaassFixedVectorBesselFactorisation) : Pole' := Core1.pole 
 theorem archMultiplicativityGLnGL2_of_maassFactorisation (b : MaassFixedVectorBesselFactorisation) : ArchMultiplicativityGLnGL2 := Core1.archMultiplicativityGLnGL2_of_eisenstein sc A1.kirillovKernelEqualRank_holds b EisensteinWhittakerGL2.eisenstein_property_holds
 theorem multiplicativityGL2GL2_of_maassFactorisation (b : MaassWhittakerBesselFactorisation) : BaseChangeAndInduction.Mul22 := Core1.multiplicativityGL2GL2_of_eisenstein sc A1.kirillovKernelEqualRank_holds genDualE b EisensteinWhittakerGL2.eisenstein_property_holds
 end RankinSelbergTheory.Main
-end

@@ -4,8 +4,6 @@ import Functoriality.SmallRank.Adeles.UnitaryGroups.SmoothedCuspidalDecay
 import Functoriality.SmallRank.AutomorphicForms.FlathNumberField.AdeleRing
 import Functoriality.SmallRank.HarmonicAnalysis.UnitaryRepresentations.PeterWeyl
 open NumberField Matrix MeasureTheory Filter Topology Set
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.ZetaIntegralNonvanishing₂
 open SymplecticTransfer

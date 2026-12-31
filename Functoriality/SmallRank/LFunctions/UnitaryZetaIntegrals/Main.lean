@@ -1,8 +1,6 @@
 import Functoriality.SmallRank.LFunctions.UnitaryZetaIntegrals.UnipotentDecomposition
 import Functoriality.SmallRank.PadicGroups.QuasiSplitUnitaryGroups.FixedUniformiser
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter LocalFactorsTheory
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift.LocalZetaIntegralConvergence
 open AdelicSymplecticBasics (Pl Fv toV)

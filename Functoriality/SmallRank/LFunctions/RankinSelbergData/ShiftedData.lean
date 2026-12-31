@@ -9,7 +9,6 @@ import Functoriality.SmallRank.LFunctions.EulerProductComparison.FunctionalEquat
 section
 open NumberField Filter Topology
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace BaseChangeAndInduction
 open AutomorphicRepresentationsGL hiding WBC
@@ -63,7 +62,6 @@ end
 section
 open NumberField Filter Topology
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace BaseChangeAndInduction
 open AutomorphicRepresentationsGL hiding WBC
@@ -121,7 +119,6 @@ end
 section
 open NumberField Filter Topology
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace BaseChangeAndInduction
 open AutomorphicRepresentationsGL hiding WBC
@@ -213,10 +210,8 @@ end Pn
 end BaseChangeAndInduction
 end
 end
-section
 namespace BaseChangeAndInduction
 theorem padNice (glob : Glob) (hS : RankinSelbergTheory.Sha) (hP : RankinSelbergTheory.Part) (hE : RankinSelbergTheory.Ent) (hN : RankinSelbergTheory.LocalFactorsHaveNoPoles₂) (hF : RankinSelbergTheory.GlobalFunctionalEquation₂) (hT : TwistComponentsAgree) :
     PadNice := Pn.padNice glob hS hP hE hN hF hT
 theorem epsFin (glob : Glob) (hS : RankinSelbergTheory.Sha) : EpsFin := Pn.epsFin glob hS
 end BaseChangeAndInduction
-end

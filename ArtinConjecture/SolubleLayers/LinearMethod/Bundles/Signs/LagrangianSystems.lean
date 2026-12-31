@@ -3,7 +3,6 @@ import ArtinConjecture.SolubleLayers.Algebra.PluckerCharts.AlternatingRigidity
 noncomputable section
 namespace ArtinSoluble.L.LagrangianBundles.LagrangianSigns
 open Charts Function Matrix Module Filter AltRigid
-set_option linter.unusedSectionVars false
 variable {P R κ : Type} [DecidableEq P] [CommRing R] [Field κ] {Q Q' Q₀ : Finset P} {good : Finset P → Prop} {𝓕 : Ultrafilter P}
 
 abbrev inc (h : Q ⊆ Q') (q : Q) : Q' := ⟨q, h q.2⟩

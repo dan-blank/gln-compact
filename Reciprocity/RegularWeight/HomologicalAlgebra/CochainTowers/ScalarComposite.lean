@@ -76,7 +76,6 @@ section
 
 open ChangeOfWeight ChangeOfWeight.CochainCone CategoryTheory MvPolynomial
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace AlmostQuasiIsoKoszul
@@ -237,8 +236,6 @@ section
 open CategoryTheory
 open NormFunctor (ratioNormIdeal diamondEliminationIdeal)
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace LevelReductionModuloInvariant
@@ -390,8 +387,6 @@ section
 open CategoryTheory Polynomial
 open NormFunctor (ratioNormIdeal diamondEliminationIdeal)
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace SwapReduction
@@ -553,8 +548,6 @@ section
 open CategoryTheory Polynomial
 open NormFunctor (ratioNormIdeal diamondEliminationIdeal)
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace KoszulSwapChain
@@ -636,8 +629,6 @@ end
 section
 
 open CategoryTheory IsDedekindDomain NumberField NormFunctor ChangeOfWeight Filter
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace Classicality

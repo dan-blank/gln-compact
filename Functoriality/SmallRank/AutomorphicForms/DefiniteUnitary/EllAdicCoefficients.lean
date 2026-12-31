@@ -19,7 +19,6 @@ open UnitaryTraceFormula.SplitPlaceFrame (pG jG)
 open UnitaryTraceFormula.UnitaryOrbitalIntegral (U1)
 open UnitaryBaseChange (rationalUnitaryInclusion)
 open TameTaylorWilesSystems.UnitaryDatumConstruction₂ (trM cjH)
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace AutomorphyLifting.U
@@ -129,7 +128,6 @@ open UnitaryTraceFormula.SplitPlaceFrame (pG jG FixesSphericalVector)
 open UnitaryTraceFormula.UnitaryOrbitalIntegral (U1)
 open UnitaryBaseChange (IsIrreducibleSubrepresentation rationalUnitaryInclusion)
 open scoped UnitaryBaseChange SimpleTraceFormula TR LocalHarmonicAnalysis
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace AutomorphyLifting.U
@@ -304,7 +302,6 @@ open UnitaryTraceFormula.SplitPlaceFrame (pG jG FixesSphericalVector)
 open UnitaryTraceFormula.UnitaryOrbitalIntegral (U1)
 open UnitaryBaseChange (IsIrreducibleSubrepresentation rationalUnitaryInclusion)
 open scoped UnitaryBaseChange SimpleTraceFormula TR LocalHarmonicAnalysis
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace AutomorphyLifting.U.OpenTorsionFreeLevel
@@ -441,8 +438,6 @@ open UnitaryTraceFormula.SplitPlaceFrame (pG jG FixesSphericalVector)
 open UnitaryTraceFormula.UnitaryOrbitalIntegral (U1)
 open UnitaryBaseChange (IsIrreducibleSubrepresentation rationalUnitaryInclusion)
 open scoped UnitaryBaseChange SimpleTraceFormula TR LocalHarmonicAnalysis
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace AutomorphyLifting.U

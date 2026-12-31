@@ -16,7 +16,6 @@ variable {G B S K R α β γ : Type} [AddCommGroup G] [DecidableEq G] [Ring B] [
 
 def mat : Matrix γ α K →+ (α → V) →ₗ[R] γ → V := .mk' (fun A => .pi fun k => ∑ i, φ (A k i) ∘ₗ .proj i) fun _ _ => LinearMap.ext fun _ => by ext; simp [sum_add_distrib]
 
-set_option linter.unusedSectionVars false
 
 theorem mat_apply (A : Matrix γ α K) (v k) : mat φ A v k = ∑ i, φ (A k i) (v i) := by simp [mat]
 

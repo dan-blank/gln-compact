@@ -7,7 +7,6 @@ import Reciprocity.FontaineMazur.EllipticCurves.Purity
 import Reciprocity.FontaineMazur.EllipticCurves.TateModule
 import Functoriality.SmallRank.EllipticCurves.LocalGlobalCompatibility.FrobeniusRoots
 
-set_option autoImplicit false
 
 noncomputable section
 

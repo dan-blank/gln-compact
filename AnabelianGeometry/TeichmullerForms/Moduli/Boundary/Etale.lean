@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Moduli.Boundary.Stalks
 import AnabelianGeometry.TeichmullerForms.Transfer.TopForms
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Moduli.Zariski

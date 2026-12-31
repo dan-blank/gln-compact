@@ -1,8 +1,6 @@
 import ArtinConjecture.GaloisFields.ClassFieldTheory.PadicHomomorphism.PadicCharacter
 set_option autoImplicit false
 set_option maxHeartbeats 800000
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open scoped NumberField Pointwise
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory WeilDeligneTheory.F WeilDeligneTheory.A IsDedekindDomain NumberField
 open scoped Classical

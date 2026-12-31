@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Deformations.CechPicardObstruction
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_unitAutSection_trans_and_unitAutSection_refl
 
-set_option autoImplicit false
 
 p2m_open "CategoryTheory CategoryTheory.Limits AlgebraicGeometry FermatProofs.S_AlgebraicGeometry_Scheme_Modules_unitAutSection_trans_and_unitAutSection_refl.AlgebraicGeometry Opposite TopologicalSpace"
 
@@ -64,10 +62,8 @@ theorem solution
     AlgebraicGeometry.Scheme.Modules.unitAutSection_refl W⟩
 end S_AlgebraicGeometry_Scheme_Modules_unitAutSection_trans_and_unitAutSection_refl
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite TopologicalSpace
 

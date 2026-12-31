@@ -1,8 +1,6 @@
 import Functoriality.SmallRank.PadicGroups.CasselmanShalika.WeylCharacterFormula
 import Mathlib.RingTheory.Jacobson.Ring
 open NumberField IsDedekindDomain Matrix Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.CasselmanShalikaSymplectic
 open SymplecticTransfer SymplecticTransfer.G1 SymplecticTransfer.G2 SymplecticTransfer.G4 AdelicSymplecticBasics WhittakerFunctionals SymplecticTransfer.LB LocalHarmonicAnalysis.Jac LocalHarmonicAnalysis.GelfandKazhdan

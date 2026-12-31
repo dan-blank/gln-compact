@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.RankInduction.PseudocharacterLifting.Matr
 import ArtinConjecture.AllFieldsProofs.RankInduction.PseudocharacterLifting.IdempotentLifting
 import ArtinConjecture.AllFieldsProofs.RankInduction.PseudocharacterLifting.TraceFormQuotient
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 namespace ArtinAllFieldsProofs.NyssenRouquierDualNumbers
 open ArtinAllFields.EF.RankInduction₂ Matrix Polynomial

@@ -9,7 +9,6 @@ import AlgebraicGeometry.Flattening.Comap
 import AlgebraicGeometry.Flattening.CartierDivisor
 import AlgebraicGeometry.Flattening.Chart
 
-set_option autoImplicit false
 
 noncomputable section
 

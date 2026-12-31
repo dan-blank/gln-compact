@@ -1,9 +1,6 @@
 import Functoriality.SmallRank.RealGroups.ComplexGLnCohomology.CasimirTensors
 open Matrix Complex Module
 open scoped Kronecker
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace UnitaryBaseChange.Wt
 open AutomorphicRepresentationsGL hiding ev

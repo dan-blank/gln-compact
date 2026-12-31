@@ -1,7 +1,6 @@
 import Results.Clauses.LFunctions.LanglandsLifts.Defs
 import Results.Clauses.LFunctions.Poles.Statement
 
-set_option autoImplicit false
 
 open NumberField Filter Matrix Complex
 open scoped Classical

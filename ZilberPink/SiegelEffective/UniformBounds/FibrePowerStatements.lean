@@ -2,7 +2,6 @@ import ZilberPink.SiegelEffective.UniformBounds.Statement
 import ZilberPink.SiegelEffective.ScaleArithmetic
 import ZilberPink.SiegelEffective.OptimalSubvarieties.Defs
 
-set_option autoImplicit false
 noncomputable section
 namespace SiegelEffective.U
 open SiegelZilberPink Matrix MvPolynomial

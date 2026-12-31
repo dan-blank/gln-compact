@@ -6,7 +6,6 @@ noncomputable section
 namespace ArtinSoluble.L.Purity₂.Tr
 open Function SliceTheory Filter
 open G (rk deg)
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [Fact p.Prime] {D : Setting p} {X : R.Slice D.toR} {O Ω ι κ σ : Type} [CommRing O] [Field Ω]
   [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ] [Fintype σ] [DecidableEq σ] {M : Meas X} {Q : Finset D.Probe}
 

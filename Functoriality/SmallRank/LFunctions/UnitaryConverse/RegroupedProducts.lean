@@ -2,8 +2,6 @@ import Functoriality.SmallRank.AutomorphicForms.UnitaryLift.LiftStatements
 import Functoriality.SmallRank.PadicGroups.QuasiSplitUnitaryGroups.Topology
 section
 open NumberField IsDedekindDomain Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.V
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -79,8 +77,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.V
 open AdelicSymplecticBasics (Pl Fv toV)

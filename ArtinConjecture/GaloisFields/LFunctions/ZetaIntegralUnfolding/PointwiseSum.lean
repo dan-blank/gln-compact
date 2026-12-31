@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.LFunctions.ZetaIntegralUnfolding.KernelBound
 set_option autoImplicit false
 set_option maxHeartbeats 800000
-set_option linter.unusedSectionVars false
 open NumberField Matrix MeasureTheory Complex ArtinSoluble.Z.K Filter Topology
 open scoped Classical ContDiff ComplexOrder
 noncomputable section

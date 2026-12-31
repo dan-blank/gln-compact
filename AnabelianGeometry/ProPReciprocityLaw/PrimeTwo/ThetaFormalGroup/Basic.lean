@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.ThetaFormalGroup.Coordinate
 import AnabelianGeometry.ProPReciprocityLaw.Comparison.Model.Taylor
 import AnabelianGeometry.ProPReciprocityLaw.Reduction.Isotypic
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Two.Model

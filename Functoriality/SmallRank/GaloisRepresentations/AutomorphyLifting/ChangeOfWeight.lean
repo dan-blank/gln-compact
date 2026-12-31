@@ -11,8 +11,6 @@ open IsDedekindDomain CharactersWithLocalConditions AutomorphyLiftingStatement L
 open AutomorphicRepresentationsGL (Cusp)
 open _root_.TameTaylorWilesSystems hiding Aut
 open _root_.TameTaylorWilesSystems.UnitaryFormTowers
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 
 namespace AutomorphyLifting
 namespace UnitaryLevelSystem

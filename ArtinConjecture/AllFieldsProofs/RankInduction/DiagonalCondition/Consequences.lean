@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.RankInduction.DiagonalCondition.Polydisc
 import ArtinConjecture.AllFields.EveryField.RankInduction.SmoothMaps
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.DecompositionCharFormalGroup
 open ArtinSoluble ArtinSoluble.CA ArtinAllFields ArtinAllFields.Gal ArtinAllFields.EF ArtinAllFields.EF.RankInduction₂ IsLocalRing

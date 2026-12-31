@@ -9,7 +9,6 @@ section
 open Matrix Module
 noncomputable section
 open scoped Classical
-set_option linter.unusedSectionVars false
 namespace WeightedShifting
 namespace SkewHermitianDimension
 variable {K : Type} [Field K] [NumberField K] [StarRing K] {ι : Type} [Fintype ι] [DecidableEq ι]
@@ -120,7 +119,6 @@ section
 open Matrix Module
 noncomputable section
 open scoped Classical
-set_option linter.unusedSectionVars false
 namespace WeightedShifting
 namespace SkewHermitianLattice
 open SkewHermitianDimension
@@ -174,8 +172,6 @@ end SkewHermitianLattice
 end WeightedShifting
 end
 end
-section
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace BaseChangeEquivalence
@@ -233,9 +229,6 @@ theorem eqv_calc {R A Ti V : Type} [CommRing R] [CommRing A] [Algebra R A] [Fint
 end BaseChangeEquivalence
 end WeightedShifting
 end
-end
-section
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace NontrivialRootsOfUnity
@@ -341,10 +334,8 @@ theorem lin_ind {R : Type} [CommRing R] [Nontrivial R] (f : R →+* ℂ) {n : �
 end NontrivialRootsOfUnity
 end WeightedShifting
 end
-end
 section
 open CategoryTheory groupCohomology
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace WeightedShifting.AnnihilatingPolynomialProduct
@@ -380,7 +371,6 @@ end
 end
 section
 open CategoryTheory groupCohomology
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace WeightedShifting.PolynomialActionCohomology
@@ -510,7 +500,6 @@ end GroupCohomologyFiveLemma
 end WeightedShifting
 end
 end
-section
 noncomputable section
 namespace WeightedShifting
 namespace SubrepresentationDescent
@@ -566,7 +555,6 @@ theorem descendedSubquotientRep_map (hπ : Function.Surjective π) (γ : Γ) :
   subquotientRep_eq_of_map_eq ρ P R hP hR π htr (Function.surjInv_eq hπ _)
 end SubrepresentationDescent
 end WeightedShifting
-end
 end
 section
 open scoped Classical
@@ -649,7 +637,6 @@ end
 section
 open scoped Classical
 open Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting.InertiaUnipotentCharpoly
 variable {K : Type} [Field K] [CharZero K] [IsAlgClosed K] {N : ℕ}
@@ -730,7 +717,6 @@ end
 section
 open scoped Classical
 open Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting.CharpolyDivisibility
 variable {K : Type} [Field K] [CharZero K] [IsAlgClosed K]

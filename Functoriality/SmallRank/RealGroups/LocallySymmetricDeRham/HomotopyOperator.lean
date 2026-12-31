@@ -7,8 +7,6 @@ section
 open Matrix Filter Topology MeasureTheory
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open scoped ContDiff Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace FlowPullbackHomotopy
@@ -210,8 +208,6 @@ section
 open Matrix Filter Topology MeasureTheory
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open scoped ContDiff Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace FlowPullbackHomotopy
@@ -307,8 +303,6 @@ section
 open Matrix Filter Topology MeasureTheory
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open scoped ContDiff Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace FlowPullbackHomotopy
@@ -463,8 +457,6 @@ section
 open Matrix Filter Topology MeasureTheory
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open scoped ContDiff Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace FlowPullbackHomotopy
@@ -611,8 +603,6 @@ section
 open Matrix Filter Topology MeasureTheory
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open scoped ContDiff Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace LineAverageCartanFormula

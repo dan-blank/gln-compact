@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.BlockStep.BasicTestDefs
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.OpenFace.InductionInStages
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 namespace ArtinAllFieldsProofs.StageKoszulMapReduction

@@ -8,7 +8,6 @@ import ArtinConjecture.GaloisFields.Families.FamilyThroughPoint.LimitPoint
 import ArtinConjecture.GaloisFields.Families.LevelSubgroups.OpenCompact
 
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 800000
 open NumberField IsDedekindDomain Filter Polynomial
 open scoped Classical

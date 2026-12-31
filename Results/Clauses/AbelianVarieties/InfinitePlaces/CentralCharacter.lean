@@ -1,7 +1,6 @@
 import Results.Clauses.AbelianVarieties.Statements.InfinitePlaces
 import Results.Clauses.AbelianVarieties.InfinitePlaces.LieColumnDeterminantTrace
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AbelianCuspForms.Central

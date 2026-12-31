@@ -2,7 +2,6 @@ import Results.Clauses.NumberFields.HasseWeilTransport.Statement
 import Results.Clauses.IntegralRepresentations.Statement
 import AutomorphicForms.GeneralLinear.NumberFields.Statements.Representations.Statement
 
-set_option autoImplicit false
 
 open NumberField IsDedekindDomain Filter Polynomial
 

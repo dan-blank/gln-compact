@@ -4,7 +4,6 @@ import AnabelianGeometry.ReciprocityLaw.Layers.Examples
 import AnabelianGeometry.ProPReciprocityLaw.Cusps.Converse
 import AnabelianGeometry.ProPReciprocityLaw.Cusps.Unique
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP
 

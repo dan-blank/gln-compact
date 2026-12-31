@@ -10,8 +10,6 @@ import Functoriality.SmallRank.RealGroups.UnitaryExponents.CuspidalMatrixCoeffic
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ComplexOrder Matrix.Norms.Operator ENNReal NNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.ZetaIntegralConvergence₂
 open AutomorphicRepresentationsGL
@@ -183,7 +181,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ContDiff
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.WhittakerEstimates
 open AutomorphicRepresentationsGL
@@ -319,7 +316,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate InnerProductSpace ENNReal
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.WhittakerEstimates
 open AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification SymplecticTransfer LocalHarmonicAnalysis.NumberFieldFlath
@@ -394,8 +390,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.ZetaIntegralBound
 
@@ -410,8 +404,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ContDiff ComplexConjugate InnerProductSpace Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RankinSelbergTheory.H.R
 variable {K : Type} [Field K] [NumberField K] {n : ℕ}

@@ -1,8 +1,6 @@
 import ArtinConjecture.GaloisFields.Adeles.UnipotentDecomposition.ProductMeasure
 import ForMathlib.Compatibility.MemLp
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 open NumberField Matrix MeasureTheory
 open scoped Classical Pointwise
 noncomputable section

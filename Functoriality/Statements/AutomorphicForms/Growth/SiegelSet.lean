@@ -4,8 +4,6 @@ import Functoriality.SmallRank.AutomorphicForms.ModerateGrowthGL2.LatticeCuspMea
 import Functoriality.SmallRank.RealGroups.JacquetIntegrals.WeightedSeminorms
 open NumberField MeasureTheory Set Filter Topology Matrix
 open scoped Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicRepComparison.SiegelSetGrowth
 open AutomorphicRepresentationsGL RankinSelbergTheory RankinSelbergTheory.A2

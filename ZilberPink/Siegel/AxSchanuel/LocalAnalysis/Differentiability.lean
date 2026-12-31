@@ -1,7 +1,5 @@
 import Mathlib
 import ZilberPink.Siegel.AxSchanuel.Statements.Part01
-set_option autoImplicit false
-set_option linter.deprecated false
 namespace SiegelZilberPink.AxSchanuelOnArc
 open Filter Topology
 open scoped ContDiff

@@ -5,7 +5,6 @@ import AnabelianGeometry.TeichmullerForms.Prym.Monodromy
 import AnabelianGeometry.TeichmullerForms.Prym.Statement
 import AnabelianGeometry.TeichmullerForms.Moduli.Statement
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Prym

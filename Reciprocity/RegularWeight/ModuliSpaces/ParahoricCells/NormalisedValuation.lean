@@ -1,7 +1,6 @@
 import Reciprocity.RegularWeight.ModuliSpaces.Correspondences.ClosedSubschemeCriterion
 import Reciprocity.RegularWeight.EtaleCohomology.NearbyCycleOperators.ModelsAndPoints
 section
-set_option linter.unusedSectionVars false
 open IsLocalRing
 noncomputable section
 namespace UnitaryVanishing.GenericFibreDensity
@@ -84,7 +83,6 @@ end UnitaryVanishing.GenericFibreDensity
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory Limits AlgebraicGeometry
 noncomputable section
 namespace UnitaryVanishing.GenericFibreDensity

@@ -6,7 +6,6 @@ import Reciprocity.RegularWeight.ModuliSpaces.AutomorphyFactor.ChartData
 import Reciprocity.RegularWeight.ModuliSpaces.AutomorphyFactor.CoframeAction
 import Reciprocity.RegularWeight.ModuliSpaces.AutomorphyFactor.CocycleData
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open NumberField Matrix CategoryTheory AlgebraicGeometry
@@ -52,7 +51,6 @@ end IwahoriModel.UnitaryUniformisation.UniformizationStabilizerGroups
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open NumberField Matrix CategoryTheory AlgebraicGeometry NeronModelInfra
@@ -105,7 +103,6 @@ end IwahoriModel.UnitaryUniformisation.UniformizationStabilizerGroups
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open NumberField Matrix CategoryTheory AlgebraicGeometry NeronModelInfra
@@ -196,7 +193,6 @@ end IwahoriModel.UnitaryUniformisation
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 noncomputable section

@@ -4,7 +4,6 @@ import AnabelianGeometry.TeichmullerForms.Theta.Span.Main
 import AnabelianGeometry.TeichmullerForms.Theta.Tower.Coefficients
 import AnabelianGeometry.TeichmullerForms.Theta.Tower.Vanishing
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Theta

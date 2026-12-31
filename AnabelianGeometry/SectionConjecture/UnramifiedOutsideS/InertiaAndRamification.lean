@@ -1,7 +1,6 @@
 import AnabelianGeometry.SectionConjecture.UnramifiedOutsideS.Places
 import AnabelianGeometry.SectionConjecture.UnramifiedOutsideS.DedekindModels
 
-set_option autoImplicit false
 
 noncomputable section
 namespace SectionsAndComplements.FunctionField₂

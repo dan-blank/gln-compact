@@ -13,13 +13,11 @@ open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (Cusp)
 open ArithmeticGroupCohomology (GLa GLq rationalToAdelicGL₅ localComponentGL prodGL IsLev)
 open NormFunctor.SphericalLevelExistence
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace NonPolarizableAndCovers.X
 namespace IwahoriCongruenceLevel
 variable {L : CharactersWithLocalConditions.Fld} [NumberField L]
-set_option linter.unusedSectionVars false
 
 section lev
 variable {m : ℕ} (l p : ℕ) (S : Finset (Pl L)) (π : Cusp L (Fin m)) (hp : p.Prime)
@@ -115,7 +113,6 @@ section
 
 open ChangeOfWeight Filter NumberField IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing PolarisedDeformation MvPolynomial
 open IwahoriModel (Rank)
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace NonPolarizableAndCovers.X

@@ -12,8 +12,6 @@ open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open ArithmeticGroupCohomology (UUa UUq unitaryRationalToAdelic unitaryComponent IsUnitaryLocalEmbedding unitaryProductLevel₃ IsLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham.ReindexWeightContinuity
 section cent
@@ -115,8 +113,6 @@ open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open ArithmeticGroupCohomology (UUa UUq unitaryRationalToAdelic unitaryComponent IsUnitaryLocalEmbedding unitaryProductLevel₃ IsLev ix4)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham.ReindexWeightContinuity
 def wq0 (j : ℕ) (i : Fin 2 ⊕ Fin 2) : ℤ :=
@@ -186,7 +182,6 @@ open AutomorphicComparison (Rp GLv)
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open ArithmeticGroupCohomology (UUa UUq unitaryRationalToAdelic unitaryComponent IsUnitaryLocalEmbedding unitaryProductLevel₃ IsLev ix4)
 set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham.ReindexWeightContinuity
 variable {E : CharactersWithLocalConditions.Fld} [NumberField E] [IsCMField E]
@@ -278,8 +273,6 @@ open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open ArithmeticGroupCohomology (UUa UUq unitaryRationalToAdelic unitaryComponent IsUnitaryLocalEmbedding unitaryProductLevel₃ IsLev ix4)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham.ReindexWeightContinuity
 section cont
@@ -368,7 +361,6 @@ open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham.ReindexWeightContinuity
 theorem unitaryTwoTwoSupertrace_holds₂ : UnitaryTwoTwoSupertrace := by
@@ -415,8 +407,6 @@ open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open ArithmeticGroupCohomology (UUa UUq unitaryRationalToAdelic unitaryComponent IsUnitaryLocalEmbedding unitaryProductLevel₃ IsLev ix4)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham.ReindexWeightContinuity
 theorem unipotent_mul_comm_four {E : Type} [Field E] [NumberField E] {w : Pl E} (c : Fin 4) (a b : MaximalUnipotentRadical w c) : a * b = b * a := by
@@ -557,8 +547,6 @@ open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open ArithmeticGroupCohomology (UUa UUq unitaryRationalToAdelic unitaryComponent IsUnitaryLocalEmbedding unitaryProductLevel₃ IsLev ix4)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 theorem unitaryTwoTwoSupertrace_holds : UnitaryTwoTwoSupertrace := ReindexWeightContinuity.unitaryTwoTwoSupertrace_holds₂

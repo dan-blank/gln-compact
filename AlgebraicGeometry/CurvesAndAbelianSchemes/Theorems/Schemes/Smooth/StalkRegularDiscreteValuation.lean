@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.RegularRings.EtaleExtension
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CommutativeAlgebra.PolynomialRegularAscent
-section
 namespace FermatProofs.S_AlgebraicGeometry_Smooth_isRegularLocalRing_stalk_of_isDiscreteValuationRing
 
-set_option autoImplicit false
 set_option maxHeartbeats 800000
 
 universe u
@@ -117,7 +115,6 @@ theorem solution
     (hV.primeIdealOf ⟨x, hxV⟩).asIdeal (T.presheaf.stalk x)
 end S_AlgebraicGeometry_Smooth_isRegularLocalRing_stalk_of_isDiscreteValuationRing
 end FermatProofs
-end
 section
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 

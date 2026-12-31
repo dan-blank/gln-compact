@@ -83,7 +83,6 @@ theorem det_eq_mul_det_restrict_of_codim_one [FiniteDimensional K E] (U : E →�
 
 end Hyp
 
-section Flag
 
 theorem det_restrict_of_eq_top {K E : Type u} [Field K] [AddCommGroup E] [Module K E]
     (U : E →ₗ[K] E) (p : Submodule K E) (hp : p = ⊤) (h : ∀ x ∈ p, U x ∈ p) :
@@ -204,7 +203,6 @@ theorem det_along_codim_one_flag : FlagPreservingDeterminant.{u} := by
   rw [det_restrict_of_eq_top U (Vs 0) hV0, ← Finset.range_eq_Ico] at h0
   exact h0
 
-end Flag
 
 end K
 end PadicSections

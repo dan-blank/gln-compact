@@ -7,7 +7,6 @@ noncomputable section
 namespace ArtinGaloisProofs.A6Flat
 open ArtinGalois.AW ArtinGalois.AW.Places ArtinGalois.AW.TowerWithFamilies ArtinGalois.A6 ArtinGalois.LabelledConfigurationBounds ArtinGalois.A9 ArtinGalois.HankelTransformContinuation
 
-set_option linter.unusedSectionVars false
 
 theorem intS_eq_sum_monomialMoment_smul {P : Places} {X U : Type} [MeasurableSpace U] (Φ : MvPowerSeries P.P (X → ℂ)) (m : Measure U)
     (G : U → ℂ) (a : U → P.P → ℂ) (S : Finset (P.P →₀ ℕ)) (hS : ∀ μ ∉ S, monomialMoment m G a μ = 0) :

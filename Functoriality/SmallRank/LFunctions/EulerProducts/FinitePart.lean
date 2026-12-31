@@ -6,8 +6,6 @@ import Mathlib.RingTheory.MvPolynomial.Symmetric.NewtonIdentities
 import Functoriality.SmallRank.LFunctions.RankinSelberg.FunctionalEquation
 section
 open NumberField Matrix MeasureTheory ComplexConjugate Complex Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.HeckeEigenvalueBound
 open AutomorphicRepresentationsGL SymplecticTransfer Polynomial
@@ -51,8 +49,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory ComplexConjugate Complex Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.HeckeEigenvalueBound
 open AutomorphicRepresentationsGL SymplecticTransfer Polynomial
@@ -107,8 +103,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory ComplexConjugate Complex Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.HeckeEigenvalueBound
 open AutomorphicRepresentationsGL SymplecticTransfer Polynomial
@@ -123,8 +117,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory ComplexConjugate Complex Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.HeckeEigenvalueBound
 open AutomorphicRepresentationsGL SymplecticTransfer
@@ -226,8 +218,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory ComplexConjugate Complex Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.HeckeEigenvalueBound
 open AutomorphicRepresentationsGL SymplecticTransfer Polynomial
@@ -325,8 +315,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory ComplexConjugate Complex Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.HeckeEigenvalueBound
 open AutomorphicRepresentationsGL SymplecticTransfer Polynomial
@@ -409,8 +397,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory ComplexConjugate Complex Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.HeckeEigenvalueBound
 open AutomorphicRepresentationsGL SymplecticTransfer Polynomial
@@ -461,8 +447,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.HeckeEigenvalueBound
 open AutomorphicRepresentationsGL SymplecticTransfer
@@ -541,8 +525,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option synthInstance.maxHeartbeats 400000
 noncomputable section
 namespace RankinSelbergTheory.HeckeEigenvalueBound
@@ -639,8 +621,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option synthInstance.maxHeartbeats 400000
 noncomputable section
 namespace RankinSelbergTheory.HeckeEigenvalueBound
@@ -712,8 +692,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option synthInstance.maxHeartbeats 400000
 noncomputable section
 namespace RankinSelbergTheory.HeckeEigenvalueBound
@@ -752,8 +730,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory ComplexConjugate Complex Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option synthInstance.maxHeartbeats 400000
 noncomputable section
 namespace RankinSelbergTheory.HeckeEigenvalueBound
@@ -879,8 +855,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory ComplexConjugate Complex Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.HeckeEigenvalueBound
 open AutomorphicRepresentationsGL SymplecticTransfer Polynomial
@@ -936,8 +910,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory ComplexConjugate Complex Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.HeckeEigenvalueBound
 open AutomorphicRepresentationsGL SymplecticTransfer Polynomial
@@ -978,8 +950,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory ComplexConjugate Complex Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.HeckeEigenvalueBound
 open AutomorphicRepresentationsGL SymplecticTransfer Polynomial
@@ -1017,8 +987,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory ComplexConjugate Complex Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.WhittakerEstimates
 open AutomorphicRepresentationsGL SymplecticTransfer
@@ -1096,8 +1064,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory ComplexConjugate Complex Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.PrimeSeriesDivergence
 open AutomorphicRepresentationsGL SymplecticTransfer Polynomial HeckeEigenvalueBound

@@ -1,6 +1,5 @@
 import Functoriality.SmallRank.Heights.SymplecticFrames.Defs
 open NumberField IsDedekindDomain Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AdelicSymplecticBasics
 namespace Fr

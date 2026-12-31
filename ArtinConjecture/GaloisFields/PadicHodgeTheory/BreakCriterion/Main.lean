@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.PadicHodgeTheory.BreakCriterion.UnramifiedQuotient
 set_option autoImplicit false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArtinGalois.AutomorphyLiftingGlobalData
 open DworkFamily.St ArtinGalois.Data ArtinGalois.Loc ArtinGalois.BMid

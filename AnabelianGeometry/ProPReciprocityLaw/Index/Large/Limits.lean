@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.Index.Large.Goursat
 import AnabelianGeometry.ProPReciprocityLaw.Index.Large.Logarithm
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Index.Large

@@ -7,7 +7,6 @@ import Functoriality.SmallRank.NumberFields.QuadraticCMExtensions.GaloisGroups
 section
 open NumberField IsDedekindDomain
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
 noncomputable section
 namespace AdmissibleField
 namespace SolubleSplittingExtension
@@ -41,7 +40,6 @@ end
 section
 open NumberField IsDedekindDomain
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
 noncomputable section
 namespace AdmissibleField
 open CharactersWithLocalConditions AutomorphyLiftingStatement

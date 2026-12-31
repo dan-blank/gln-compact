@@ -6,7 +6,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Family.Projection.Main
 import AnabelianGeometry.ProPReciprocityLaw.Family.Tangent.Main
 import AnabelianGeometry.ProPReciprocityLaw.Family.Universal.Main
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Family
 

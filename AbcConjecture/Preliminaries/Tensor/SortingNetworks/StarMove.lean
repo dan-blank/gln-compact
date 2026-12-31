@@ -6,8 +6,6 @@ public import Mathlib.Algebra.BigOperators.Field
 
 namespace SortingNetworks
 open Finset SpectralPoints
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open Classical
 noncomputable section
 variable {D Sy X : Type} [Fintype D] [Fintype Sy]

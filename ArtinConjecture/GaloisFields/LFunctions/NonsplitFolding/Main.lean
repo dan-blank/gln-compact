@@ -8,7 +8,6 @@ open scoped ENNReal NNReal
 noncomputable section
 namespace ArtinGaloisProofs.a5y_fold
 open LocalCorrespondence LocalCorrespondence.LF ArtinGalois.EllipticWhittakerLocal ArtinGalois.EllipticWhittakerLocal.QL ArtinGaloisProofs.SupercuspidalFixedPlace
-set_option linter.unusedSectionVars false
 variable {F k : Type} [Field F] [NumberField F] [Field k] [NumberField k] [Algebra F k]
 
 theorem unipotentMatrix_isUnipotentOverBase {G : Glob F k} (Q : QL G) {n : ℕ} (u : Tri n → Q.y.K) : ArtinGalois.EllipticWhittakerLocal.IsUpperUnitriangularBase Q (uM u) :=

@@ -2,7 +2,6 @@ import Mathlib
 import ForMathlib.Compatibility.ShortNames
 import Reciprocity.RegularWeight.Families.Classicality.Statements
 import Functoriality.SmallRank.GaloisRepresentations.LocalLiftingRings.Statement
-section
 
 namespace FramedDeformation.PrincipalUnitNorm
 variable {l : ℕ} [Fact l.Prime]
@@ -62,8 +61,6 @@ theorem root_far {p : ℕ} (hp : p.Prime) (hpl : p ≠ l) {z : PadicAlgCl l} (hz
   exact norm_prime_cast hp hpl this
 
 end FramedDeformation.PrincipalUnitNorm
-end
-section
 
 namespace FramedDeformation.RootOfUnityCongruence
 open FramedDeformation.PrincipalUnitNorm
@@ -93,8 +90,6 @@ theorem cross_core (l₂ N₀ : ℕ) (z a b u : PadicAlgCl l) (k : ℤ) (h2 : l�
   exact root_far h2 h2l hr hne hn
 
 end FramedDeformation.RootOfUnityCongruence
-end
-section
 
 namespace FramedDeformation.UnitBallResidue
 open Polynomial
@@ -135,8 +130,6 @@ theorem res_zero (r : ClosedUnitBallSubring₁₂ l) : IsLocalRing.residue (Clos
   exact ⟨fun h => lt_of_le_of_ne hr h, fun h => h.ne⟩
 
 end FramedDeformation.UnitBallResidue
-end
-section
 
 namespace FramedDeformation.IntegralRootCloseness
 open Polynomial FramedDeformation.UnitBallResidue
@@ -165,8 +158,6 @@ theorem exists_close (a : PadicAlgCl l) (s : Multiset (PadicAlgCl l))
       exact ⟨c, Multiset.mem_cons_of_mem hc, hc'⟩
 
 end FramedDeformation.IntegralRootCloseness
-end
-section
 
 namespace FramedDeformation.PolynomialEvalCloseness
 open Polynomial FramedDeformation.UnitBallResidue FramedDeformation.IntegralRootCloseness
@@ -215,8 +206,6 @@ theorem eval_close (m : ℕ) (A B : Matrix (Fin m) (Fin m) (PadicAlgCl l)) (hA :
   rw [cB, hev]; exact h1
 
 end FramedDeformation.PolynomialEvalCloseness
-end
-section
 
 namespace FramedDeformation.PowerNearOne
 open Polynomial FramedDeformation.UnitBallResidue FramedDeformation.IntegralRootCloseness FramedDeformation.PolynomialEvalCloseness
@@ -246,13 +235,11 @@ theorem pow_near_core (m N₀ : ℕ) (A B : Matrix (Fin m) (Fin m) (PadicAlgCl l
   exact han
 
 end FramedDeformation.PowerNearOne
-end
 section
 
 open ChangeOfWeight IsLocalRing
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace FramedDeformation
 namespace ModuleScalarRestriction

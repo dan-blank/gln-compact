@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFields.IwahoriLevel.Defs
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.Loc
 section general
 variable {F : Type} [NormedField F] {Λ : Type} [CommRing Λ] {e n : ℕ}

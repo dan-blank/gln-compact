@@ -3,10 +3,8 @@ import Mathlib.AlgebraicGeometry.Modules.Sheaf
 import Mathlib.AlgebraicGeometry.AffineScheme
 import Mathlib.RingTheory.Finiteness.Defs
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.LineBundles.FiniteAffineSections
-section
 namespace FermatProofs.S_AlgebraicGeometry_OModulePresheaf_isCoherent_ofModules_of_locallyTrivial
 
-set_option autoImplicit false
 
 universe u
 
@@ -20,7 +18,6 @@ theorem solution
   fun U => Scheme.Modules.finite_sections_of_locallyTrivial M htriv U
 end S_AlgebraicGeometry_OModulePresheaf_isCoherent_ofModules_of_locallyTrivial
 end FermatProofs
-end
 section
 
 universe u

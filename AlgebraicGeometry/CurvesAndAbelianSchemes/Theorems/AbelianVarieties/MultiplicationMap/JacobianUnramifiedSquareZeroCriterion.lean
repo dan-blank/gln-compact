@@ -1,6 +1,5 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawKernel
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_formallyUnramified_schemeNsmul_of_forall_sqZero
 
 open CategoryTheory AlgebraicGeometry NeronModelInfra GoodReductionJacobian
@@ -76,7 +75,6 @@ theorem solution
   exact congrArg Subtype.val hx
 end S_GoodReductionJacobian_RelativeGroupLaw_formallyUnramified_schemeNsmul_of_forall_sqZero
 end FermatProofs
-end
 section
 
 open CategoryTheory AlgebraicGeometry NeronModelInfra GoodReductionJacobian

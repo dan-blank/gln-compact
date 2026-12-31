@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.ComplexComparison
 noncomputable section
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 open scoped Classical
 namespace ArtinAllFieldsProofs.MeasureFamilyLimit
 open CategoryTheory

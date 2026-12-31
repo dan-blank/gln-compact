@@ -5,7 +5,6 @@ import AnabelianGeometry.ReciprocityLaw.Prym.Top
 import AnabelianGeometry.ReciprocityLaw.UnrestrictedRamification.CurveBasic
 import AnabelianGeometry.ReciprocityLaw.UnrestrictedRamification.Composition
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw
 

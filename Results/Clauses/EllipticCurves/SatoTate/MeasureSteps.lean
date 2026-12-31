@@ -5,7 +5,6 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
 import Mathlib.Topology.Instances.Matrix
 
-set_option autoImplicit false
 
 noncomputable section
 

@@ -12,7 +12,6 @@ open RamanujanBound Variety RamanujanBound.Lift Average Spectator Filter Functio
 open Finsupp (linearCombination)
 open scoped RealInnerProductSpace
 
-set_option linter.unusedSectionVars false
 
 variable {k : Type} [Field k] [IsAlgClosed k] [Countable k] {p : ℕ} [Fact p.Prime] [CharP k p] {P : Variety k} [P.Projective]
   [P.Integral] {Γ Ω : Type} [Group Γ] [MeasurableSpace Ω] [MulAction Γ Ω] {π : P.Covering Γ} [π.Smooth] {𝒞 : Colours Ω} [𝒞.Invariant Γ]

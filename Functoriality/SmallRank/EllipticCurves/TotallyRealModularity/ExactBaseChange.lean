@@ -19,8 +19,6 @@ import Functoriality.SmallRank.EllipticCurves.TotallyRealModularity.SphericalVec
 section
 open NumberField IsDedekindDomain Filter
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace TotallyRealModularity.Bx
 open CharactersWithLocalConditions AutomorphyLiftingStatement
@@ -111,8 +109,6 @@ end
 section
 open NumberField IsDedekindDomain Filter Polynomial
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace TotallyRealModularity.Bx
 open CharactersWithLocalConditions AutomorphyLiftingStatement
@@ -269,13 +265,11 @@ theorem exa (G : BaseChangeAndInduction.Glob) (C : TotallyRealAndCMFunctoriality
 end TotallyRealModularity.Bx
 end
 end
-section
 noncomputable section
 namespace TotallyRealModularity
 theorem exactBaseChangeOfInputs_holds : ExactBaseChangeOfInputs := Bx.bcX ⟨AutomorphicTensorProduct.TensorProductFromCohomology.tensorProduct_hypotheses_of LocalLanglandsCorrespondence.Top.coh, LocalLanglandsCorrespondence.Top.localLanglands_supercuspidal⟩
 theorem exaOf : ExaOfMultiplicityOne := fun C M f => Bx.exa (AutomorphicTensorProduct.TensorProductFromCohomology.tensorProduct_hypotheses_of LocalLanglandsCorrespondence.Top.coh).glob C M f
 end TotallyRealModularity
-end
 end
 section
 open NumberField Filter

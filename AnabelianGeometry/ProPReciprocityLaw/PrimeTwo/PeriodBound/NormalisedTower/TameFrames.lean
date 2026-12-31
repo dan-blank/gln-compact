@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.PeriodBound.NormalisedTower.Sizes
 import AbelianVarieties.MumfordTate.TateForms.Families.TowerSizes.Main
 
-set_option autoImplicit false
 
 noncomputable section
 

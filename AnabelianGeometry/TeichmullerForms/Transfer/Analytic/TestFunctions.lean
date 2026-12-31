@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Transfer.Analytic.Levi
 import AnabelianGeometry.TeichmullerForms.Transfer.Analytic.Volume
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Transfer.Analytic

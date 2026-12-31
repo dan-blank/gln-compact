@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFields.EveryField.Analysis.Series.AffinoidPoints
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped Classical Polynomial Matrix
 namespace ArtinAllFields.EF.An.RatioSeries
 open ArtinSoluble ArtinSoluble.L ArtinSoluble.L.Loc Filter Topology CritCl

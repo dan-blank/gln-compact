@@ -17,8 +17,6 @@ open AutomorphicCohomology.GroupAlgebraIdealTwist (twist_map twist_dbl map_finsu
 open ArtinGalois.ArchimedeanStandardDatum (GeneralLinearDatum₂ GiN SymmetricSpaceGL₂ ιN δN A0 LatticeDatumChoices₃ loI IsStandardCuspSystem₂)
 open scoped ArtinGalois.ArchimedeanStandardDatum
 open ArtinGaloisProofs.t5_a2i (nu_loc nu_lev nu_prod groupIso_apply_inverse inverse_apply_groupIso eN_injective₂ eN_surjective₂ map_op tw_iso)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArtinGaloisProofs.t5_top
 attribute [local instance] loI

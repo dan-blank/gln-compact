@@ -14,7 +14,6 @@ variable {τ : Scale} {L Ω k k₀ : Lin} [World L] [Sheaves L] [Places L] [HasC
   [Tensor Ω] [Complete Ω] [Tensor k] [Complete k] [IsRich k] [Tensor k₀] {S : GenericSurface Ω} {F : Far W} {f : SitedFieldEmbedding S.const.lin (FieldUltrapower F.𝒰 L)} {P : F.I → Type}
   {w : ∀ i, Weight (P i)} [∀ i, (w i).IsMean] (𝒯 : Table F f w) (Z : ∀ i, Stage L Ω (P i)) {f' : SitedFieldEmbedding S.const.lin k} {f₀ : SitedFieldEmbedding S.const.lin k₀}
   {u : ∀ i, Weight (P i)} {Γ : F.I → L.Sub Unit} {A : Ω.Sub Unit} {Λ m δ : ℝ} {T : Set Site}
-set_option linter.unusedSectionVars false
 
 @[simps] def target : Target (fields F) P own where
   N _ := ⊤

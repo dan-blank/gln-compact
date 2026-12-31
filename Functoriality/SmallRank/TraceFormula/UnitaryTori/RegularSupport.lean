@@ -5,8 +5,6 @@ open scoped TensorProduct Topology
 open NumberField Polynomial
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (V SemilocalCompletion Ov cP Split LocalOddUnitary chosenPlaceAbove₂ ixE evO)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.RegularElementLinearAlgebra
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {n : ℕ}
@@ -66,8 +64,6 @@ open scoped TensorProduct Topology
 open NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (V SemilocalCompletion Ov cP Split LocalOddUnitary chosenPlaceAbove₂ ixE evO)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.RegularElementLinearAlgebra
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {n : ℕ}
@@ -143,8 +139,6 @@ open scoped TensorProduct Topology
 open NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (V SemilocalCompletion Ov cP Split LocalOddUnitary chosenPlaceAbove₂ ixE evO)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.RegularElementLinearAlgebra
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {n : ℕ}

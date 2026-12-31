@@ -1,7 +1,5 @@
 import ZilberPink.Siegel.HeightBound.ArithmeticStatements
 
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 namespace SiegelZilberPink.ThetaNullArithmetic.DiscriminantBound₂
 

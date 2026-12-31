@@ -7,7 +7,6 @@ import ArtinConjecture.GaloisFields.GaloisRepresentations.WeilDeligne.Unramified
 set_option autoImplicit false
 set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 400000
-set_option linter.all false
 open NumberField IsDedekindDomain Matrix
 open scoped Classical
 noncomputable section

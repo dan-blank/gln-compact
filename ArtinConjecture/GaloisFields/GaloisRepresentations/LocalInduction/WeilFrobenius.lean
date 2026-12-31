@@ -5,7 +5,6 @@ import ArtinConjecture.GaloisFields.GaloisRepresentations.OpenImage.EmbeddingsAn
 import ArtinConjecture.GaloisFields.ClassFieldTheory.AxisArtinMap.EmbeddingRange
 import Functoriality.SmallRank.EllipticCurves.GaloisImage.TeichmullerSection
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 set_option maxHeartbeats 400000
 open NumberField IsDedekindDomain Filter Polynomial
 open scoped Classical Pointwise

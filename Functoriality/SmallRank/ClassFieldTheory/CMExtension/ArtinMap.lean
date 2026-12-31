@@ -7,7 +7,6 @@ section
 open scoped NumberField Classical Pointwise ComplexConjugate
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup WeilDeligneTheory WeilDeligneTheory.F WeilDeligneTheory.A Filter WithZero
 open ClassFieldsTheory hiding Pl
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceComparison.CMClassFieldTheory
 variable {K : Type} [Field K] [NumberField K] [IsCMField K]
@@ -203,7 +202,6 @@ section
 open scoped NumberField Classical Pointwise ComplexConjugate
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup WeilDeligneTheory WeilDeligneTheory.F WeilDeligneTheory.A Filter WithZero
 open ClassFieldsTheory hiding Pl
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceComparison.CMClassFieldTheory
 variable {K : Type} [Field K] [NumberField K] [IsCMField K]
@@ -322,7 +320,6 @@ end
 section
 open scoped NumberField Classical TensorProduct ComplexConjugate
 open IsDedekindDomain NumberField AutomorphyLiftingStatement DefiniteUnitaryGroup WeilDeligneTheory.F WeilDeligneTheory.A Filter WithZero
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceComparison.CMClassFieldTheory
 section

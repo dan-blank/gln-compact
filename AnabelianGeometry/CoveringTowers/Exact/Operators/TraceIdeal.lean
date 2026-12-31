@@ -1,7 +1,6 @@
 import AnabelianGeometry.CoveringTowers.Exact.Basic.Model
 import AnabelianGeometry.CoveringTowers.Exact.Operators.Transpose
 
-set_option autoImplicit false
 
 noncomputable section
 

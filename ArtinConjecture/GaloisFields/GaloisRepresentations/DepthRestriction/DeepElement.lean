@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.GaloisRepresentations.DepthRestriction.ConjugationIsometry
 import ArtinConjecture.GaloisFields.GaloisRepresentations.DepthRestriction.LocalReduction
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace ArtinGaloisProofs.depthResZ
 

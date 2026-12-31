@@ -1,7 +1,5 @@
 import ArtinConjecture.GaloisFields.TraceFormula.LocalCancellation.LocalSeriesSum
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open NumberField MeasureTheory Topology
 open scoped Classical
 noncomputable section

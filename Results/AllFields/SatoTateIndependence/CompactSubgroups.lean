@@ -3,7 +3,6 @@ import Results.Clauses.GaloisRepresentations.SatoTateGroups.ConjugacyClassBiject
 import Results.Clauses.GaloisRepresentations.SatoTateGroups.ComponentConjugations
 import Results.Clauses.GaloisRepresentations.SatoTateGroups.ImageClosureProjections
 
-set_option autoImplicit false
 
 noncomputable section
 

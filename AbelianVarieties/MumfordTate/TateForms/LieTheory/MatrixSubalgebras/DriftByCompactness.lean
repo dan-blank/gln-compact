@@ -66,7 +66,6 @@ theorem abs_det_trace_eq {e : Fin d → Mat ℝ n} (h : Orth e) (ht : ∀ X ∈ 
   · have := abs_nonneg (of fun i j => (e i * e j).trace : Matrix (Fin d) (Fin d) ℝ).det
     linarith
 
-section lmC26b
 
 noncomputable def minimisedFrameFunction (g d : ℕ) (e : Fin d → Mat ℝ (g + g)) : ℝ :=
   ∑ i, (AdjointOffFrameNormSq e (sym (e i)) + AdjointOffFrameNormSq e (StandardAlternatingMatrix₂ ℝ g * sym (e i)))
@@ -173,7 +172,6 @@ theorem minimisedFrameFunction_pos {a : ℝ} (ha : a < 1) {e : Fin d → Mat ℝ
   have := abs_det_trace_eq ho ht
   linarith
 
-end lmC26b
 
 theorem exists_drift (g d : ℕ) {a : ℝ} (ha : a < 1) : ∃ c > (0 : ℝ), ∀ e : Fin d → Mat ℝ (g + g),
     Orth e → SubAlg (lin e) → |(of fun i j => (e i * e j).trace).det| ≤ a →

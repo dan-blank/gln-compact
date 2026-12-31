@@ -2,7 +2,6 @@ import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryVectors.Defs
 import ArtinConjecture.SolubleLayers.LinearMethod.WeightLemmas
 import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryRing.EdgeFilters
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open Filter Topology Function
 namespace ArtinAllFieldsProofs.LocallyConstantFarShift

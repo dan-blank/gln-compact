@@ -190,7 +190,6 @@ import ZilberPink.Siegel.AuxiliaryFunction.Main
 import ZilberPink.MumfordTateComplexity.PeriodTheorem.Assembly
 import ZilberPink.MumfordTateComplexity.PeriodTheorem.Fields.Part02
 
-set_option autoImplicit false
 namespace SiegelZilberPinkAssembly
 
 structure Open : Prop where

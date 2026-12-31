@@ -541,13 +541,11 @@ theorem main (hR : RamificationGroupProperties) (x z : Pt) (hle : x.IsLocalExten
 end TotallyRealModularity.EllipticConductor.ConductorStatementComparison.InertiaDifferentExponentSum
 end
 end
-section
 namespace TotallyRealModularity.EllipticConductor
 
 theorem hilbOf : HilbOf := fun hR x z hle hg => ConductorStatementComparison.InertiaDifferentExponentSum.main hR x z hle hg
 
 end TotallyRealModularity.EllipticConductor
-end
 section
 open scoped Classical Pointwise
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory
@@ -862,7 +860,6 @@ open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField
 open WeilDeligneTheory (Pt LocalInertiaGroup ptV)
 open WeierstrassCurve
 open TotallyRealModularity.EllipticConductor.NumberFieldRamificationGroups.RamificationGroupTransport
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TotallyRealModularity.EllipticConductor.NumberFieldRamificationGroups.SwanConductorComparison
 
@@ -1024,8 +1021,6 @@ theorem swanConductorTransport_holds : SwanConductorTransport := NumberFieldRami
 end TotallyRealModularity.EllipticConductor
 end
 end
-section
 namespace TotallyRealModularity.EllipticConductor
 theorem hilb : Hilb := hilbOf ramF
 end TotallyRealModularity.EllipticConductor
-end

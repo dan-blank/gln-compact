@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.BaseChange.Towers.ZetaChangeOfLevel
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.RegularPoints.RegularPoint
 noncomputable section
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 namespace ArtinAllFieldsProofs.NearDiagonalBlock
 open ArtinAllFields
 open ArtinSoluble Iwasawa Fld BaseChange₃ BaseChange₃.AuxiliaryPrimeTowers Module

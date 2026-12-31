@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.HeckeAlgebras.MonomialRestriction.Reindexing
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 800000
 open NumberField IsDedekindDomain
 open scoped Classical

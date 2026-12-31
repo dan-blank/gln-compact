@@ -1,5 +1,4 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Morphisms.GlobalSectionsFlatBaseChange
-section
 namespace FermatProofs.S_AlgebraicGeometry_bijective_appTop_of_forall_isMaximal
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
@@ -111,7 +110,6 @@ theorem solution
     ((Scheme.ΓSpecIso (CommRingCat.of (P2LocAux.A P))).inv ≫ (pullback.snd q (P2LocAux.ι P)).appTop)).mp inferInstance
 end S_AlgebraicGeometry_bijective_appTop_of_forall_isMaximal
 end FermatProofs
-end
 section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

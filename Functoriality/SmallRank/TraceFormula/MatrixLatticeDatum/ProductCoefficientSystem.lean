@@ -3,7 +3,6 @@ import Functoriality.SmallRank.RealGroups.SymmetricSpaces.CayleyTransform
 import Functoriality.SmallRank.RealGroups.SymmetricSpaces.Products
 open Matrix
 open scoped Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange
 variable {N : ℕ} {I : Type} [Fintype I] [LinearOrder I] {d : I → ℕ} (ξ : ∀ i, GL (Fin N) ℂ →* WeilDeligneTheory.Mat (d i) ℂ)

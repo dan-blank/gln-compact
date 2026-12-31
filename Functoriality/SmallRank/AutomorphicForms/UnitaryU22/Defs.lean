@@ -4,7 +4,6 @@ import Functoriality.SmallRank.PadicGroups.QuasiSplitUnitaryGroups.StarRingDefs
 section
 open NumberField Matrix
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 variable (E : Type) [Field E] [NumberField E]
@@ -77,7 +76,6 @@ section
 open NumberField Matrix
 open scoped ComplexOrder
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 section par
@@ -179,7 +177,6 @@ section
 open NumberField Matrix
 open scoped ComplexOrder
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 def EuclideanCellUnitary : Prop := ∀ (E : Type) [Field E] [NumberField E] [IsCMField E],
@@ -231,7 +228,6 @@ end
 section
 open NumberField Matrix
 open scoped ComplexOrder
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 namespace CMEmbeddingDeterminant
@@ -351,7 +347,6 @@ end
 section
 open NumberField Matrix IsDedekindDomain
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.LatticeHeightProductFormula
 section fin
@@ -485,7 +480,6 @@ end
 section
 open NumberField Matrix IsDedekindDomain
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.LatticeHeightProductFormula
 variable {E : Type} [Field E] [NumberField E] {ι : Type} [Fintype ι] [DecidableEq ι]
@@ -603,7 +597,6 @@ section
 open NumberField Matrix
 open scoped ComplexOrder
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.LatticeHeightProductFormula
 section mat
@@ -741,7 +734,6 @@ end
 section
 open NumberField Matrix
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.LatticeHeightProductFormula
 
@@ -848,7 +840,6 @@ end
 section
 open NumberField Matrix
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.LatticeHeightProductFormula
 variable {E : Type} [Field E] [NumberField E]
@@ -989,7 +980,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.HermitianWittTheorem
 variable {K : Type} [Field K] [StarRing K]
@@ -1047,7 +1037,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.HermitianWittTheorem
 variable {K : Type} [Field K] [StarRing K]
@@ -1073,8 +1062,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace ArithmeticGroupCohomology.HermitianWittTheorem
 variable {K : Type} [Field K] [StarRing K]
@@ -1099,7 +1086,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.HermitianWittTheorem
 variable {K : Type} [Field K] [StarRing K]
@@ -1140,7 +1126,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.HermitianWittTheorem
 variable {K : Type} [Field K] [StarRing K]
@@ -1177,7 +1162,6 @@ end
 section
 open NumberField Matrix IsDedekindDomain
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.HeightQuadraticForm
 variable {E : Type} [Field E] [NumberField E]
@@ -1284,7 +1268,6 @@ end
 section
 open NumberField Matrix IsDedekindDomain Function
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.HeightQuadraticForm
 variable {E : Type} [Field E] [NumberField E]
@@ -1338,7 +1321,6 @@ end
 section
 open NumberField Matrix
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.HeightQuadraticForm
 

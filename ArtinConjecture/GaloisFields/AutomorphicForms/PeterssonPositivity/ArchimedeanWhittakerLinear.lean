@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.Statements.MassFormula.MassChain
 import ArtinConjecture.GaloisFields.AutomorphicForms.PoincareSeries.WhittakerFunctional
 import Functoriality.SmallRank.GaloisRepresentations.AutomorphyLifting.StatementComparison
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField MeasureTheory
 open scoped Classical ComplexConjugate
 noncomputable section

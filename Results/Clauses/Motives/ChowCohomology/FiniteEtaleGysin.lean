@@ -1,6 +1,5 @@
 import Results.Clauses.Motives.ChowCohomology.PoincareDuality
 
-set_option autoImplicit false
 
 noncomputable section
 

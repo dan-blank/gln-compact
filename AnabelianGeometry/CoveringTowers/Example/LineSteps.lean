@@ -2,7 +2,6 @@ import AnabelianGeometry.CoveringTowers.Example.Definitions
 import AnabelianGeometry.TeichmullerForms.LGroup.Line.Action
 import AnabelianGeometry.ReciprocityLaw.FunctionField
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower.Example
 

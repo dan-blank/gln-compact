@@ -3,8 +3,6 @@ import ZilberPink.ModularEffective.Relations.GenericPoint
 import ZilberPink.Tori.Lemmas
 import ZilberPink.ModularTori.RanksUltrapowersLatticesArcs
 
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 namespace ModularEffective
 

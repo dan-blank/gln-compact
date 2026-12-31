@@ -4,7 +4,6 @@ import Mathlib.RepresentationTheory.Basic
 import Mathlib.LinearAlgebra.Basis.VectorSpace
 import Mathlib.Algebra.BigOperators.Fin
 import Functoriality.SmallRank.HeckeAlgebras.TaylorWilesSystems.IdempotentFactorisation
-section
 
 noncomputable section
 namespace FramedDeformation.SemilinearIntertwinerPolynomial
@@ -141,8 +140,6 @@ theorem pull_alg {A B : Type*} [Field A] [Field B] (τ : A →+* B) {V Z : Type*
 
 end FramedDeformation.SemilinearIntertwinerPolynomial
 end
-end
-section
 
 noncomputable section
 namespace FramedDeformation.CommutingFamilyCommonEigenvector
@@ -187,7 +184,6 @@ theorem exists_common_eigenvector_of_commute [IsAlgClosed K] (U : ℕ → Module
     · subst h; exact ⟨c, ((mem' v).1 hv).2⟩
 
 end FramedDeformation.CommutingFamilyCommonEigenvector
-end
 end
 section
 
@@ -334,7 +330,6 @@ theorem nil_lin [IsAlgClosed K] (m e s : ℕ) (U : ℕ → Module.End K M) (W : 
 end FramedDeformation.NilpotentOnPieces
 end
 end
-section
 
 noncomputable section
 open Classical
@@ -436,8 +431,6 @@ end rep
 end FramedDeformation.StableSpanRepresentation
 
 end
-end
-section
 
 noncomputable section
 open Classical
@@ -570,7 +563,6 @@ theorem isRep_inv (hirr : ∀ W : Submodule K' Y, (∀ g, ∀ y ∈ W, ρ g y �
 
 end FramedDeformation.EquivariantImageSumRefinement
 
-end
 end
 section
 

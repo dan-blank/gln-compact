@@ -1,7 +1,6 @@
 import Results.AllFields.ArchimedeanComponents.LocalTheory
 import Functoriality.Statements.AutomorphicForms.Parameters.TemperedInfinitePlace
 
-set_option autoImplicit false
 
 open NumberField Matrix MeasureTheory NumberField.InfinitePlace.Completion
 open scoped InnerProductSpace ComplexConjugate

@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.LFunctions.TestPolynomial.ExponentInequality
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField Filter MeasureTheory Complex Topology
 open scoped Classical
 noncomputable section

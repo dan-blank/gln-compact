@@ -3,7 +3,6 @@ import AnabelianGeometry.CoveringTowers.Iwasawa.Characters
 import AnabelianGeometry.CoveringTowers.Metabelian.Block
 import AnabelianGeometry.CoveringTowers.Traces.Pseudocharacter
 
-set_option autoImplicit false
 
 noncomputable section
 

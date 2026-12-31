@@ -3,7 +3,6 @@ import ArtinConjecture.SolubleLayers.PadicPeriods.Hodge
 import Reciprocity.RegularWeight.PadicHodgeTheory.CrystallineCharacters.UnramifiedPowers
 
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 
 namespace ArtinGaloisProofs.p82
 noncomputable section

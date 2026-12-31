@@ -2,7 +2,6 @@ import Results.AllFields.ArchimedeanComponents.Steps
 import Functoriality.SmallRank.RealGroups.LanglandsClassification.Statement
 import Functoriality.SmallRank.AutomorphicForms.FlathSymplectic.Lemmas
 
-set_option autoImplicit false
 
 open Set Filter Topology Function Matrix
 open scoped ComplexConjugate InnerProductSpace Nat

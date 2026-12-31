@@ -2,8 +2,6 @@ import Functoriality.SmallRank.TraceFormula.MatrixLatticeDatum.InfiniteComponent
 import Functoriality.SmallRank.TraceFormula.UnitaryAscent.Statements
 open NumberField Set Filter Topology Function MeasureTheory Matrix
 open scoped ComplexConjugate InnerProductSpace Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.CuspidalSubspaceClosure
 open SymplecticTransfer LocalHarmonicAnalysis LocalHarmonicAnalysis.GlobalFlathSymplectic AutomorphicRepresentationsGL ContinuousLinearMap SimpleTraceFormula UnitaryBaseChange.MatrixLatticeDatum

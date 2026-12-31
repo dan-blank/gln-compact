@@ -4,7 +4,6 @@ import ArtinConjecture.GaloisFields.Families.SimplePoints.FiniteOverBase
 import ArtinConjecture.GaloisFields.Families.EtaleNeighbourhood.NormalBases
 import ArtinConjecture.GaloisFields.Families.FamilyThroughPoint.PointOverBase
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 set_option maxHeartbeats 800000
 open NumberField Filter Polynomial
 noncomputable section

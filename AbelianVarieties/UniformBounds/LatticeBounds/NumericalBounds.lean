@@ -1,7 +1,6 @@
 import AbelianVarieties.UniformBounds.LatticeMarkingStatements
 import ZilberPink.SiegelEffective.Monotonicity
 
-set_option autoImplicit false
 namespace AbelianUniformBounds.P.LatticeNumericalBounds
 open SiegelEffective
 

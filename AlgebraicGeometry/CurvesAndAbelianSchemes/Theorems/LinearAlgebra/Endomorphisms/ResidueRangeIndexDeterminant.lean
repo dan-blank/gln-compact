@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_LinearMap_exists_basis_apply_eq_smul_and_isUnit_and_card_le_of_finrank_ker_baseChange_le
 
-set_option autoImplicit false
 
 open scoped TensorProduct
 
@@ -75,10 +73,8 @@ theorem solution
     exact hcard.trans hker
 end S_LinearMap_exists_basis_apply_eq_smul_and_isUnit_and_card_le_of_finrank_ker_baseChange_le
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open scoped TensorProduct
 
@@ -91,12 +87,8 @@ theorem LinearMap.exists_basis_apply_eq_smul_and_isUnit_and_card_le_of_finrank_k
     ∃ (n : ℕ) (b b' : Module.Basis (Fin n) R M) (a : Fin n → R) (s : Finset (Fin n)),
       (∀ i, f (b i) = a i • b' i) ∧ (∀ i ∉ s, IsUnit (a i)) ∧ s.card ≤ r := by p2m_exact_reverting @_root_.FermatProofs.S_LinearMap_exists_basis_apply_eq_smul_and_isUnit_and_card_le_of_finrank_ker_baseChange_le.solution
 end
-section
 namespace FermatProofs.S_LinearMap_index_range_eq_card_residueField_pow_of_associated_det_pow
 
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 namespace R4IdxRange
 
@@ -275,10 +267,7 @@ theorem solution
   R4IdxRange.main R M f hf ϖ hϖ m hdet
 end S_LinearMap_index_range_eq_card_residueField_pow_of_associated_det_pow
 end FermatProofs
-end
-section
 
-set_option autoImplicit false
 
 theorem LinearMap.index_range_eq_card_residueField_pow_of_associated_det_pow
     (R : Type) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] [Finite (IsLocalRing.ResidueField R)]
@@ -286,4 +275,3 @@ theorem LinearMap.index_range_eq_card_residueField_pow_of_associated_det_pow
     (f : M →ₗ[R] M) (hf : Function.Injective f)
     (ϖ : R) (hϖ : Irreducible ϖ) (m : ℕ) (hdet : Associated (LinearMap.det f) (ϖ ^ m)) :
     (LinearMap.range f).toAddSubgroup.index = Nat.card (IsLocalRing.ResidueField R) ^ m := by p2m_exact_reverting @_root_.FermatProofs.S_LinearMap_index_range_eq_card_residueField_pow_of_associated_det_pow.solution
-end

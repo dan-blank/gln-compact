@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EveryField.BlockStep.BasicTestDefs
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.ParabolicInduction.CompactSection
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.ChainsExact
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 namespace ArtinAllFieldsProofs.CoefficientDirectSum

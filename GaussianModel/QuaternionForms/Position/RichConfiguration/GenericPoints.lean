@@ -4,7 +4,6 @@ noncomputable section
 namespace QuaternionForms.Position
 open Set Function Filter Topology MeasureTheory
 open ConfigurationRing (var)
-set_option linter.unusedSectionVars false
 
 theorem support_map_of_on {X Y : Type*} [TopologicalSpace X] [CompactSpace X] [T2Space X] [MeasurableSpace X] [BorelSpace X] [TopologicalSpace Y] [T2Space Y]
     [MeasurableSpace Y] [BorelSpace Y] {μ : Measure X} [μ.Regular] {f : X → Y} (m : Measurable f) (c : ContinuousOn f μ.support) :

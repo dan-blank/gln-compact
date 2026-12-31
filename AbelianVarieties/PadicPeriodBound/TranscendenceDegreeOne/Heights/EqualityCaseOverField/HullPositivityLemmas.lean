@@ -17,7 +17,6 @@ open JetModuleSystems.S MumfordTateTateForms.LG MumfordTateTateForms.LG.Raw Rc C
 open JetTheory (NameSampleSpace Ren coord iv nm)
 variable {K₀ : IntermediateField ℚ ℂ} {n g : ℕ} {Φ : Raw K₀ n g} {K : IntermediateField ℚ ℂ} [NumberField K]
   {A : Arith} {l k δ : ℕ} [Fact l.Prime] {Ax : Type} [Fintype Ax] [DecidableEq Ax] {c : Cx A Φ K l k δ Ax}
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 attribute [-instance] CStarMatrix.instHMulOfFintypeOfMulOfAddCommMonoid
 open JetTheory.FiniteVariables X HadamardCones

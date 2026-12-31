@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.Statements.KatzCocycleTransfer.Transfer
 import ArtinConjecture.AllFieldsProofs.LFunctions.KatzCocycleTransfer.LinearFormMonomials
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open Matrix NumberField IsDedekindDomain
 open ArtinSoluble.X.Katz

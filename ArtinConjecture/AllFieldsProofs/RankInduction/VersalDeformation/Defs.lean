@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.Automorphy.SolutionDefs
 import ArtinConjecture.AllFields.EveryField.RankInduction.SeriesRings
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.EventuallyVersal
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.EveryFieldAutomorphy ArtinSoluble ArtinSoluble.L ArtinAllFields.Gal IsLocalRing

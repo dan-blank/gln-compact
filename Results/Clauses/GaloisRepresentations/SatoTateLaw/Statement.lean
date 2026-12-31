@@ -2,7 +2,6 @@ import Reciprocity.FontaineMazur.SatoTate.Statement
 import Results.Clauses.GaloisRepresentations.IsobaricSums.Defs
 import Reciprocity.AllWeights.EtaleCohomology.WeightMonodromy.CohomologyStatements
 
-set_option autoImplicit false
 
 open NumberField IsDedekindDomain AlgebraicGeometry CategoryTheory Filter
 

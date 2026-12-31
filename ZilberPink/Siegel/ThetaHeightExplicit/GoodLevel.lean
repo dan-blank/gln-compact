@@ -10,7 +10,6 @@ import AbcConjecture.NumberFields.ThetaHeights.EffectiveFaltingsHeight.FrameJaco
 import AbcConjecture.NumberFields.ThetaHeights.EffectiveFaltingsHeight.ThetaConstantBoundsReduced
 import AbcConjecture.NumberFields.ThetaHeights.EffectiveFaltingsHeight.ThetaCongruenceTransformation
 
-set_option autoImplicit false
 
 noncomputable section
 namespace SiegelZilberPink.N

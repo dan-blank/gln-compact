@@ -7,8 +7,6 @@ open scoped Topology Classical InnerProductSpace
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula SymplecticTransfer
 open ContinuousLinearMap (adjoint)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.LatticeDatumSpectrum
 open UnitaryBaseChange.FlathDecompositionLemmas
@@ -64,8 +62,6 @@ open scoped NumberField Matrix Topology Classical
 open NumberField MeasureTheory Matrix
 open UnitaryLift (V OddUnitaryIndex OddFormMatrix ixE)
 open LocalHarmonicAnalysis.FlathNumberField (AdeleRingProduct)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.LatticeDatumSpectrum
 def res {ι ι' : Type} [Fintype ι] [DecidableEq ι] [Fintype ι'] [DecidableEq ι'] {S : Matrix ι ι ℂ} {S' : Matrix ι' ι' ℂ}
@@ -151,8 +147,6 @@ section
 open Matrix MeasureTheory
 open scoped InnerProductSpace
 open SymplecticTransfer LocalHarmonicAnalysis UnitaryWhittaker
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.LatticeDatumSpectrum
 section tr
@@ -257,8 +251,6 @@ section
 open Matrix MeasureTheory
 open scoped InnerProductSpace
 open SymplecticTransfer LocalHarmonicAnalysis UnitaryWhittaker
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.LatticeDatumSpectrum
 section inf

@@ -2,7 +2,6 @@ import Mathlib
 import Functoriality.SmallRank.AutomorphicForms.UnitaryU22.Defs
 section
 open Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields.CongruenceSubgroupTorsion
 variable {F : Type*} [Field F] {Γ : Type*} [LinearOrderedCommGroupWithZero Γ] (v : Valuation F Γ)
@@ -233,7 +232,6 @@ section
 open NumberField Matrix
 open AdelicSymplecticBasics (Pl Fv)
 open IsDedekindDomain
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields.CongruenceSubgroupTorsion
 

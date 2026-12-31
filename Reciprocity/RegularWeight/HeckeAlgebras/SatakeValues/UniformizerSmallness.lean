@@ -7,7 +7,6 @@ open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq)
 open scoped Classical TensorProduct
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace UniformizerNormLtOne
@@ -83,7 +82,6 @@ end SmallnessFromGenerators
 end Classicality
 end
 end
-section
 
 namespace Classicality
 namespace SmallnessFromLeviGenerators
@@ -92,7 +90,6 @@ theorem generatorsSmallOfInputs_of_leviGeneratorsSmall (h : LeviGeneratorsSmallO
 end SmallnessFromLeviGenerators
 end Classicality
 
-end
 section
 
 open ChangeOfWeight Filter NumberField CategoryTheory
@@ -104,7 +101,6 @@ open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace LeviGeneratorSmallness
@@ -180,7 +176,6 @@ open ChangeOfWeight Filter
 open NormFunctor.DiamondLaurentRing (DiamondLaurentAlgebra tUnit rAct)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace LaurentEsymmInvariance
@@ -250,8 +245,6 @@ open PolarisedDeformation (PS)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace BlockIndexPositions
@@ -294,8 +287,6 @@ open PolarisedDeformation (PS)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace WeylInvariantRepresentative
@@ -363,8 +354,6 @@ open PolarisedDeformation (PS)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace PointAgreement

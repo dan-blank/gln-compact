@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.EveryField.TowerCompletions.AbsoluteGaloisGroup
 
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 open scoped Pointwise
 noncomputable section

@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.GaloisPoints.ArrowsWithCharts
 import ArtinConjecture.AllFieldsProofs.GaloisPoints.SelmerRankBound.Truncation
 noncomputable section
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 namespace ArtinAllFieldsProofs.YCone
 open ArtinAllFields ArtinAllFields.Gal ArtinSoluble ArtinSoluble.CA IsLocalRing Module Matrix Polynomial
 variable {p : ℕ} [Fact p.Prime] {E : ImagQuad p} {F : Fld E} {n : ℕ} {b : Frame F} {S : F.Lev}

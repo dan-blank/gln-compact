@@ -71,7 +71,6 @@ theorem top_of_all {m : ℕ∞} (h : ∀ k : ℕ, (k : ℕ∞) < m) : m = ⊤ :=
   obtain ⟨n, rfl⟩ := ENat.ne_top_iff_exists.1 hm
   exact lt_irrefl _ (h n)
 
-set_option linter.unusedSimpArgs false in
 theorem clause {A B C E : Prop} {m : ℕ∞} (hc : m = 2 ∨ m = 3 ∨ m = 4 ∨ m = 6 ∨ m = ⊤)
     (hA : A ↔ m = 2) (hB : B ↔ m = 3) (hC : C ↔ m = 4) (hE : E ↔ m = 6) (k : ℕ) :
     (k : ℕ∞) < m ↔ (A → k < 2) ∧ (B → k < 3) ∧ (C → k < 4) ∧ (E → k < 6) := by

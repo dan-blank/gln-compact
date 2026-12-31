@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.Family.Tangent.Doubling
 import AnabelianGeometry.ProPReciprocityLaw.Family.Tangent.Smooth
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Family

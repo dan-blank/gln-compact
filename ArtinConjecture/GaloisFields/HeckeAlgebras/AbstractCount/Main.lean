@@ -2,9 +2,6 @@ import ArtinConjecture.GaloisFields.HeckeAlgebras.AbstractCount.LatticeFreeModul
 import ForMathlib.Compatibility.MemLp
 import ArtinConjecture.GaloisFields.HeckeAlgebras.AbstractCount.LatticeRank
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 set_option maxHeartbeats 800000
 open scoped Classical Matrix Topology
 open AutomorphyLiftingStatement LocalLiftingRing ArtinGalois.UnitaryFormCount Filter ArtinGaloisProofs.B3abs

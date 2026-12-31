@@ -1,7 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.BaseChange.IwasawaProductPrimes.TwoFactors
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace ArtinAllFieldsProofs.CompleteLocalDomainArc
 open ArtinSoluble ArtinSoluble.CA Iwasawa IsLocalRing ArtinAllFields

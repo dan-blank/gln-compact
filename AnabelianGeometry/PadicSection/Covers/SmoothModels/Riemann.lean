@@ -2,7 +2,6 @@ import AnabelianGeometry.PadicSection.Covers.GenericFibre
 import AnabelianGeometry.PadicSection.Covers.SmoothModels.Defs
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.GoodReduction.ReductionBases.SimpleExtensionIndependence
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.PadicSection.Covers.Model

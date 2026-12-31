@@ -9,7 +9,6 @@ noncomputable section
 namespace ArtinSoluble.L.Blk.GalAux
 open Tilt
 open PadicHodge (Cfl)
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [hp : Fact p.Prime] {K : PField p} [FiniteDimensional ℚ_[p] K] {R n : Type} [NormedCommRing R] [Algebra (Unr p) R]
   [hR : Coef p R] [Fintype n] [DecidableEq n] {r : K.fixingSubgroup →ₜ* Matrix n n R} {ρ : ContinuousWeilRep K R n} {J : Ivl} {C M : ℝ} {Φ : weil K}
   {A : Type} [NormedAddCommGroup A] [IsUltrametricDist A]

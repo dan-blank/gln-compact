@@ -5,10 +5,8 @@ import Mathlib.AlgebraicGeometry.Morphisms.Flat
 import Mathlib.AlgebraicGeometry.Morphisms.Affine
 import Mathlib.AlgebraicGeometry.Morphisms.UnderlyingMap
 import Mathlib
-section
 namespace FermatProofs.S_Module_Flat_of_flat_of_faithfullyFlat_right
 
-set_option autoImplicit false
 
 open TensorProduct
 
@@ -49,10 +47,8 @@ theorem solution (R S T : Type*) [CommRing R] [CommRing S]
   Module.Flat.of_flat_of_faithfullyFlat_right_aux R S T
 end S_Module_Flat_of_flat_of_faithfullyFlat_right
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open TensorProduct
 
@@ -60,10 +56,8 @@ theorem Module.Flat.of_flat_of_faithfullyFlat_right (R S T : Type*) [CommRing R]
     [CommRing T] [Algebra R S] [Algebra S T] [Algebra R T] [IsScalarTower R S T]
     [Module.FaithfullyFlat S T] [Module.Flat R T] : Module.Flat R S := by p2m_exact_reverting @_root_.FermatProofs.S_Module_Flat_of_flat_of_faithfullyFlat_right.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_Flat_of_comp_of_isAffineHom_of_flat_of_surjective
 
-set_option autoImplicit false
 
 universe u
 
@@ -117,10 +111,8 @@ theorem solution {X Y S : Scheme.{u}}
   AlgebraicGeometry.Flat.of_comp_aux σ y
 end S_AlgebraicGeometry_Flat_of_comp_of_isAffineHom_of_flat_of_surjective
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 
@@ -129,10 +121,8 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TensorProduct
 theorem AlgebraicGeometry.Flat.of_comp_of_isAffineHom_of_flat_of_surjective {X Y S : Scheme.{u}}
     (σ : X ⟶ Y) (y : Y ⟶ S) [Flat (σ ≫ y)] [IsAffineHom σ] [Flat σ] [Surjective σ] : Flat y := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_Flat_of_comp_of_isAffineHom_of_flat_of_surjective.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_Flat_of_comp_of_flat_of_surjective
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
@@ -171,10 +161,8 @@ theorem solution {X U Y : Scheme.{u}} (c : X ⟶ U) [Flat c]
   EAlpha.main c p
 end S_AlgebraicGeometry_Flat_of_comp_of_flat_of_surjective
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 

@@ -1,5 +1,4 @@
 import AutomorphicForms.UnramifiedPlaces.BasedRings.Density.SquareIntegrability
-set_option autoImplicit false
 open Filter Topology MeasureTheory
 open scoped Classical ComplexConjugate
 noncomputable section

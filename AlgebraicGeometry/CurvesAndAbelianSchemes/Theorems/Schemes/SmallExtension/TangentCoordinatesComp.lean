@@ -3,10 +3,8 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Deformations.Tangen
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Algebra.PointDerivations
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SmallExtension.TangentOfPairComp
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.RelativeTangentPoints.TranslationNaturality
-section
 namespace FermatProofs.S_AlgebraicGeometry_SmallExtension_tangentCoords_map_comp
 
-set_option autoImplicit false
 
 open TensorProduct IsLocalRing AlgebraicGeometry.SmallExtension
 
@@ -48,10 +46,8 @@ theorem solution
   exact key (φ a)
 end S_AlgebraicGeometry_SmallExtension_tangentCoords_map_comp
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open TensorProduct IsLocalRing AlgebraicGeometry.SmallExtension
 
@@ -69,13 +65,10 @@ theorem AlgebraicGeometry.SmallExtension.tangentCoords_map_comp
           thickening T' V C →ₐ[ResidueField T'] thickening T' V C').toRingHom.comp φ) a =
       (Algebra.TensorProduct.map (AlgHom.id (ResidueField T') (ResidueField T')) h).toLinearMap ∘ₗ tangentCoords T' V C φ a := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_SmallExtension_tangentCoords_map_comp.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_SmallExtension_isTangentCoordsOfPairAt_comp_of_flat
 
-set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 1600000
 set_option maxHeartbeats 3200000
-set_option linter.unusedSectionVars false
 
 p2m_open "CategoryTheory CategoryTheory.Limits AlgebraicGeometry TensorProduct IsLocalRing AlgebraicGeometry.SmallExtension AlgebraicGeometry.Scheme.TwoAffineOpenCover GoodReductionJacobian NeronModelInfra"
 
@@ -180,10 +173,8 @@ theorem solution
     rw [chartRingHom_g_comp, tangentCoords_map_comp, ← hc3]
 end S_AlgebraicGeometry_SmallExtension_isTangentCoordsOfPairAt_comp_of_flat
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TensorProduct IsLocalRing AlgebraicGeometry.SmallExtension
   Scheme.TwoAffineOpenCover GoodReductionJacobian NeronModelInfra

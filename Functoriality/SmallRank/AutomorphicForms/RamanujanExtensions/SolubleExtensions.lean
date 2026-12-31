@@ -2,9 +2,6 @@ import Functoriality.SmallRank.AutomorphicForms.CyclicBaseChange.IsobaricSums
 import Functoriality.SmallRank.AutomorphicForms.Ramanujan.Statement
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace CyclicBaseChange.SolvableCase
 open UnitaryConverseTheorem.SolubleBaseChangeInduction UnitaryConverseTheorem.SolubleBaseChangeInduction.IsobaricSumExponents

@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Eigenforms.BigImage.Commutators
 import AnabelianGeometry.ProPReciprocityLaw.Eigenforms.BigImage.Torelli
 import AnabelianGeometry.ProPReciprocityLaw.Density.Gram
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Eigenforms.Big

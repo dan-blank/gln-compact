@@ -3,8 +3,6 @@ import Functoriality.SmallRank.ClassFieldTheory.CyclicExtensions.PrimeDegreePlac
 import Functoriality.SmallRank.ClassFieldTheory.CyclicExtensions.GrunwaldPrimeDegree
 open NumberField IsDedekindDomain
 open scoped Classical Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace TotallyRealFunctoriality

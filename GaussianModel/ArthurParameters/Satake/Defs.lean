@@ -3,7 +3,6 @@ import GaussianModel.ArthurParameters.ChevalleyGroup.Product
 import GaussianModel.ArthurParameters.Satake.WordLattice
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArthurParameters.Satake
 open Matrix Cartan

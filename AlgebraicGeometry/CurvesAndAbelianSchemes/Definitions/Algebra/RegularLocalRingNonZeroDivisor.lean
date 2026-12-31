@@ -1,6 +1,5 @@
 import Mathlib
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -63,7 +62,6 @@ theorem spanFinrank_maximalIdeal_le_of_surjective [IsLocalRing A] [IsLocalRing B
 
 end GeneratorCounting
 
-section Teeth
 
 def dualNumberFst (K : Type*) [CommRing K] : DualNumber K →+* K where
   toFun := TrivSqZeroExt.fst
@@ -75,7 +73,6 @@ def dualNumberFst (K : Type*) [CommRing K] : DualNumber K →+* K where
 @[simp] theorem dualNumberFst_apply (K : Type*) [CommRing K] (x : DualNumber K) :
     dualNumberFst K x = TrivSqZeroExt.fst x := rfl
 
-end Teeth
 
 end RegularLocalRingQuotientAscent
 

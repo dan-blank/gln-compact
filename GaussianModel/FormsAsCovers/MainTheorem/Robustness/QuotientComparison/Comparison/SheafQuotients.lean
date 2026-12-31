@@ -5,7 +5,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.Robustness.RankComparison.Subspac
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 namespace FormsAsCovers.Summit.Robustness.Link
 open CategoryTheory GaussianFoundations GaussianFoundations.Laurent QuaternionForms RamanujanBound Ram Tests.Filtration Finset Filter Topology Transport
 open Grand.Limit (Divisors IsConvex)

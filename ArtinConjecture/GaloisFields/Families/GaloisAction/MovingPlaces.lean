@@ -9,7 +9,6 @@ import ArtinConjecture.GaloisFields.Families.GaloisNebentypus.Invariance
 import ArtinConjecture.GaloisFields.Families.LevelSubgroups.LocalElements
 import ArtinConjecture.GaloisFields.Families.LevelSubgroups.OpenCompact
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 open NumberField IsDedekindDomain Matrix
 open scoped Classical
 noncomputable section

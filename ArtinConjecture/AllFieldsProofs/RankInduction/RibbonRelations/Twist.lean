@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.EveryField.RankInduction.Pseudocharacters
 import ArtinConjecture.AllFields.EveryField.RankInduction.Levels
 import ArtinConjecture.AllFieldsProofs.RankInduction.RibbonRelations.Algebra
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.RibbonRelationsTwist
 open ArtinSoluble ArtinSoluble.CA ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.RankInduction₂ Gal IsLocalRing Ideal.Quotient Polynomial

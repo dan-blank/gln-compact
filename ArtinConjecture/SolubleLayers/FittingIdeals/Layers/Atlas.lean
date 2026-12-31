@@ -1,7 +1,6 @@
 import ArtinConjecture.SolubleLayers.FittingIdeals.Layers.ChartsAndRanks
 import ArtinConjecture.SolubleLayers.Algebra.Normality.LocalCompletion
 
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace ArtinSoluble.R.Layers

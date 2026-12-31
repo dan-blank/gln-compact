@@ -11,7 +11,6 @@ noncomputable section
 namespace AutomorphyLifting.E
 open PolarisedDeformation hiding IsAttachedIntegerExponent hp hf Rg Known Out Res
 namespace HalfExponentBaseChange
-set_option linter.unusedSectionVars false
 variable {l : ℕ} [Fact l.Prime] {K : Fld} [NumberField K] {n : ℕ}
 
 lemma c1_mul {H : Subgroup G} {θ : G → (Ol l)ˣ} (c : IsRep H (c1 θ)) {x y : G} (hx : x ∈ H) (hy : y ∈ H) :

@@ -3,8 +3,6 @@ import Functoriality.SmallRank.PadicGroups.QuasiSplitUnitaryGroups.EvenMatrixIde
 import Functoriality.SmallRank.LFunctions.EulerProducts.ProductHaarMeasure
 open NumberField Matrix MeasureTheory Filter Topology
 open scoped ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.ParabolicIntegrationFormulas
 open UnitaryLift Hh

@@ -3,7 +3,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.Model.WeakModule.RowExtension
 import GaussianModel.FormsAsCovers.MainTheorem.Transport.StabilityConditions.EvenSites
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace FormsAsCovers.Summit.Prime.Strong
 open CategoryTheory GaussianFoundations GaussianFoundations.Laurent RamanujanBound Filter Finset Tests.Filtration

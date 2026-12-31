@@ -5,7 +5,6 @@ section
 open ChangeOfWeight Filter CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace LadderCommutativeSquares
@@ -45,7 +44,6 @@ section
 open ChangeOfWeight Filter CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace LadderDataConstruction
@@ -95,9 +93,7 @@ end LadderDataConstruction
 end Classicality
 end
 end
-section
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace LadderShapiroAcyclicity
@@ -106,11 +102,8 @@ theorem shapiroAcyclicity_holds : LadderDataConstruction.ShapiroAcyclicity := fu
 end LadderShapiroAcyclicity
 end Classicality
 end
-end
-section
 
 namespace Classicality
 theorem ladderExists_holds : DegreewiseTowerProperties.T.LadderExists :=
   LadderDataStatements.ladderExists_of FormalLadderSecondSequence.formalLadder_holds (LadderDataConstruction.lDat_of LadderShapiroAcyclicity.shapiroAcyclicity_holds)
 end Classicality
-end

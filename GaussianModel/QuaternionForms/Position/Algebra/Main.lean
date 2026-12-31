@@ -4,7 +4,6 @@ import GaussianModel.QuaternionForms.Position.QuotientsAndSubgroups.Quotient
 noncomputable section
 namespace QuaternionForms
 open Set Function Filter Topology MeasureTheory Quaternion
-set_option linter.unusedSectionVars false
 
 variable {F F' D D' B R R' : Type} [VField F] [VComplete F] [VField F'] [Group D] [TopologicalSpace D] [MeasurableSpace D] [Scaled D]
   [Group D'] [TopologicalSpace D'] [MeasurableSpace D'] [Scaled D'] [NRing B] [NRing R] [NRing R'] {d : Const F →ᵣ R} {S : Scaling F D} {Δ : Disc S} {Z : Shape D}

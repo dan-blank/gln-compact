@@ -1,7 +1,6 @@
 import AnabelianGeometry.ReciprocityLaw.GoodPlaces.RootOfUnityPart
 import AnabelianGeometry.ReciprocityLaw.GoodPlaces.Zariski
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.GoodPlaces

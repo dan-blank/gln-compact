@@ -5,7 +5,6 @@ import Functoriality.SmallRank.EllipticCurves.LocalGlobalCompatibility.Eigenvalu
 section
 open scoped Matrix Pointwise Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields.TraceInvarianceTemperedness
 open WeilDeligneTheory AutomorphicRepresentationsGL SymmetricPowerDeduction.Loc
@@ -32,7 +31,6 @@ end
 section
 open scoped Matrix Pointwise Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields.TraceInvarianceTemperedness
 open WeilDeligneTheory AutomorphicRepresentationsGL SymmetricPowerDeduction.Loc
@@ -163,7 +161,6 @@ end
 section
 open scoped Matrix Pointwise Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields.TraceInvarianceTemperedness
 open WeilDeligneTheory AutomorphicRepresentationsGL SymmetricPowerDeduction.Loc
@@ -265,7 +262,6 @@ end
 section
 open scoped Matrix Pointwise Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField IsDedekindDomain
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields.TraceInvarianceTemperedness
 open WeilDeligneTheory AutomorphicRepresentationsGL AutomorphicRepresentationsGL.SteinbergAndConvergenceLemmas SymmetricPowerDeduction.Loc
@@ -336,7 +332,6 @@ end
 section
 open scoped Matrix Pointwise Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField IsDedekindDomain
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields.TraceInvarianceTemperedness
 open WeilDeligneTheory AutomorphicRepresentationsGL SymmetricPowerDeduction.Loc
@@ -431,7 +426,6 @@ end
 section
 open scoped Matrix Pointwise Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField IsDedekindDomain
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields.TraceInvarianceTemperedness
 open WeilDeligneTheory AutomorphicRepresentationsGL SymmetricPowerDeduction.Loc
@@ -488,7 +482,6 @@ end
 section
 open scoped Matrix Pointwise Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField IsDedekindDomain
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields.Z
 open WeilDeligneTheory AutomorphicRepresentationsGL SymmetricPowerDeduction.Loc ModularityOverCMFields.TraceInvarianceTemperedness

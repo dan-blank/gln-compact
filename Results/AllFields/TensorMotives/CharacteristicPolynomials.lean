@@ -1,7 +1,6 @@
 import Results.AllFields.TensorMotives.MorphismLemmas
 import Results.AllFields.TensorMotives.PowerSums
 
-set_option autoImplicit false
 
 noncomputable section
 

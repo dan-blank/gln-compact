@@ -6,7 +6,6 @@ open CharactersWithLocalConditions LocalLiftingRing IsLocalRing NumberField
 open AutomorphyLiftingStatement hiding Pl
 open PolarisedDeformation hiding IsAttachedIntegerExponent hp hf Rg Known Out Res
 open AutomorphicRepresentationsGL (Cusp)
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace SemistableCompatibility.Z

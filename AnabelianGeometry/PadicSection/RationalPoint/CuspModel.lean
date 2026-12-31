@@ -4,7 +4,6 @@ import AnabelianGeometry.ProPGrothendieckConjecture.CuspidalExtensions.Extension
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ProPIsomorphisms.PlaceStabilisers.DecompositionImage
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ProPCurveGroup.Main
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.PadicSection.Point.Cusp

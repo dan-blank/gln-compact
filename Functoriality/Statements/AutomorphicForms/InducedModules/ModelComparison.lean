@@ -6,7 +6,6 @@ import Functoriality.Statements.AutomorphicForms.InducedModules.OrthogonalProjec
 section
 open NumberField
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule.ModelComparison₃
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk Langlands

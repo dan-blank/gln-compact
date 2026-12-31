@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.PotentialDiagonalizability.FrobeniusCycle
 import ArtinConjecture.AllFieldsProofs.PotentialDiagonalizability.CycleProductMinors.CompoundMatrices
 import Functoriality.SmallRank.PadicHodgeTheory.PeriodRings.AinfWithCoefficients
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.CycleProductMinors
 open PadicHodge ArtinAllFieldsProofs.PotentialDiagonalisability

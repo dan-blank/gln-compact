@@ -7,7 +7,6 @@ section
 open NumberField
 open scoped Classical
 open TameTaylorWilesSystems (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.DegreeShiftingLevels
 variable {F : CharactersWithLocalConditions.Fld} [NumberField F]
@@ -80,7 +79,6 @@ section
 open NumberField
 open scoped Classical
 open TameTaylorWilesSystems (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.DegreeShiftingLevels
 variable {F : CharactersWithLocalConditions.Fld} [NumberField F]
@@ -170,7 +168,6 @@ open AutomorphyLiftingStatement hiding Pl
 open scoped Classical
 open UnitaryLift (cP)
 open TameTaylorWilesSystems (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.DegreeShiftingLevels
 variable {l : ℕ} [Fact l.Prime] {F : Fld} [NumberField F] [IsCMField F] {E E' : Cf l} {q N m : ℕ}
@@ -220,7 +217,6 @@ open AutomorphyLiftingStatement hiding Pl
 open scoped Classical
 open UnitaryLift (cP)
 open TameTaylorWilesSystems (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 open DegreeShiftingLevels in

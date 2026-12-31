@@ -4,7 +4,6 @@ import AnabelianGeometry.ProPGrothendieckConjecture.HyperbolicCurves.HomTheorem.
 noncomputable section
 namespace ProPGrothendieck.HyperbolicCurves
 open Filter ProPGrothendieck.SenTheoryCharts ProPGrothendieck.SeriesGrowthTranscendence ProPGrothendieck.PadicSimpsonCocycles ProPGrothendieck.SurfaceActionLimitTower
-set_option linter.unusedVariables false in
 theorem mapOfPreservedKernels_of_layer_properties (hB : CharacterDiscOfFreeGroup ∧ ProperRingLawsAndGerms ∧ ProperSmallGrowthVanishing ∧ AnalyticAlgebraDomainProperties ∧ TT ∧ SL ∧ GaloisActionAndLayers ∧ WeightsZeroAndOne₂) : MapOfPreservedKernels := by
   have th : NonabelianMapGeometricIff := th_head.1
   have fz : FZ := fz_of co_holds f1_holds (f3_of f1_holds f2_holds)

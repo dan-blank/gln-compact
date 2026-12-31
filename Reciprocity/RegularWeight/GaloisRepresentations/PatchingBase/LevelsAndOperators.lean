@@ -69,8 +69,6 @@ open ArithmeticGroupCohomology (GLa GLq rationalToAdelicGL₅)
 open IwahoriModel (Rank)
 open ChangeOfWeight.PatchingLocalRings
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ChangeOfWeight
 namespace PatchingBaseLevels
@@ -145,7 +143,6 @@ section
 open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField IsDedekindDomain
 open scoped Pointwise
 
-set_option linter.style.haveILetI false
 noncomputable section
 namespace NormFunctor
 namespace DecompositionDegreeBound
@@ -223,8 +220,6 @@ section
 open scoped Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField
 
-set_option linter.unusedVariables false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace ChangeOfWeight
 namespace PatchingBaseLevels
@@ -255,7 +250,6 @@ open IwahoriModel (Rank)
 open ReciprocityAssembly.A (hyperspecialSubgroup hyperspecialAtResidueCharLevel)
 open ChangeOfWeight.PatchingLocalRings
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace ChangeOfWeight
 namespace PatchingBaseLevels
@@ -277,7 +271,6 @@ open scoped Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing PolarisedDeformation Classicality NormFunctor NumberField
 open ChangeOfWeight.PatchingLocalRings
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace ChangeOfWeight
 namespace PatchingBaseLevels
@@ -303,7 +296,6 @@ end PatchingBaseLevels
 end ChangeOfWeight
 end
 end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -312,7 +304,6 @@ theorem localDegreesSmall_holds : LocalDegreesSmall :=
   GaloisManyPlaces.many_of fun _ _ _ _ _ _ _ h hs hk hD => NormFunctor.DecompositionDegreeBound.deg_bound hk hD h hs
 end PatchingBaseLevels
 end ChangeOfWeight
-end
 end
 section
 
@@ -325,8 +316,6 @@ open FramedDeformation (TaylorWilesPrimes GlobalLiftingData OPt BlockMatrix₃)
 open FramedDeformation.GlobalPatchedRing (PatchedRingCoordinates Raw IsUltrafilterLimit IsSequenceInSubgroup)
 open ChangeOfWeight ChangeOfWeight.PatchingLocalRings ChangeOfWeight.PatchingBaseLevels
 
-set_option linter.unusedVariables false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace NearbyCycles
 namespace AutomorphicDataHypotheses
@@ -489,8 +478,6 @@ open FramedDeformation (TaylorWilesPrimes GlobalLiftingData OPt BlockMatrix₃)
 open FramedDeformation.GlobalPatchedRing (PatchedRingCoordinates Raw IsUltrafilterLimit IsSequenceInSubgroup)
 open ChangeOfWeight ChangeOfWeight.PatchingLocalRings ChangeOfWeight.PatchingBaseLevels
 
-set_option linter.unusedVariables false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace NearbyCycles
 namespace PatchingRecordConstruction
@@ -626,8 +613,6 @@ open FramedDeformation (TaylorWilesPrimes GlobalLiftingData OPt BlockMatrix₃)
 open FramedDeformation.GlobalPatchedRing (PatchedRingCoordinates Raw IsUltrafilterLimit IsSequenceInSubgroup)
 open ChangeOfWeight ChangeOfWeight.PatchingLocalRings ChangeOfWeight.PatchingBaseLevels
 
-set_option linter.unusedVariables false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace NearbyCycles
 namespace BaseLevelsAuxiliary
@@ -670,8 +655,6 @@ open FramedDeformation (TaylorWilesPrimes GlobalLiftingData OPt BlockMatrix₃)
 open FramedDeformation.GlobalPatchedRing (PatchedRingCoordinates Raw IsUltrafilterLimit IsSequenceInSubgroup)
 open ChangeOfWeight ChangeOfWeight.PatchingLocalRings ChangeOfWeight.PatchingBaseLevels
 
-set_option linter.unusedVariables false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace ChangeOfWeight
 namespace PatchingBaseLevels
@@ -736,7 +719,6 @@ end PatchingBaseLevels
 end ChangeOfWeight
 end
 end
-section
 namespace ChangeOfWeight.PatchingBaseLevels
 theorem baseEx_from (h1 : NormFunctor.C.TLevEx) (h2 : Classicality.T.AuxiliaryLevelDataExists) (h3 : Classicality.T.PackageOfSlowGrowth) (h4 : Classicality.T.CEx) (h5 : Classicality.T.PackageExists)
     (h6 : ReciprocityAssembly.A.ConcretePatchedFunctorExists) (h7 : Classicality.T.LocExA) (h8 : T.LocBEx) (h9 : T.LocPEx) (h10 : AllPowerSeriesCompleteLocal) (h11 : T.StdEx)
@@ -746,7 +728,6 @@ theorem baseEx_from (h1 : NormFunctor.C.TLevEx) (h2 : Classicality.T.AuxiliaryLe
   baseEx_of (exLev_of h1 h2 h3 h4 h5) (exCon_of' h6 h7 h8 h9 h10 localDegreesSmall_holds) (exMod_of h11) exBox_of
     (exGal_of g1 g2 g3 g4 g5) (existsPlaces_of p1 p2) existsDegreeShift_holds (exEll_of e1 e2 e3) (exUnif_of p3 p2) a1 a2 a3 a4
 end ChangeOfWeight.PatchingBaseLevels
-end
 section
 
 open scoped Classical Pointwise
@@ -1042,7 +1023,6 @@ end T
 end ChangeOfWeight
 end
 end
-section
 
 namespace ChangeOfWeight
 namespace T
@@ -1054,8 +1034,6 @@ theorem transOf_holds : TransOf := ConjugateDecompositionGroup.main
 end T
 end ChangeOfWeight
 
-end
-section
 
 namespace ChangeOfWeight
 theorem CharpolyCoefficientIndex.asmThreeB (sW : CharpolyCoefficientIndex.WtLat) (sH : CharpolyCoefficientIndex.KillingIwahoriToHyperspecial) (sI : CharpolyCoefficientIndex.KillingIwahoriToIwahori) (sT : CharpolyCoefficientIndex.TorsionPointAllOperators) : T.AutDatEx2 :=
@@ -1063,7 +1041,6 @@ theorem CharpolyCoefficientIndex.asmThreeB (sW : CharpolyCoefficientIndex.WtLat)
     (T.torHs_of IntegralDuality.dsLink (NormFunctor.C.torsionPoint_of_shift_of_norm (Classicality.vShiftM_holds Classicality.InducedCochainExactness.inducedCochainExact_holds) Classicality.normK_holds)) NormFunctor.C.galStepE_holds
     stdExtHolds stdLatHolds IntegralDuality.topFin_holds
 end ChangeOfWeight
-end
 section
 
 open scoped Classical
@@ -1291,13 +1268,10 @@ end CharpolyCoefficientIndex
 end ChangeOfWeight
 end
 end
-section
 
 namespace ChangeOfWeight
 theorem autDatEx2Holds : T.AutDatEx2 := CharpolyCoefficientIndex.asmThreeB CharpolyCoefficientIndex.wtLatHolds CharpolyCoefficientIndex.killingIwahoriToHyperspecial_holds ReciprocityAssembly.cohomologyAnnihilator_holds CharpolyCoefficientIndex.torZHolds
 end ChangeOfWeight
-end
-section
 namespace ChangeOfWeight.PatchingBaseLevels
 theorem baseEx_of_concretePatchedFunctorExists (h : ReciprocityAssembly.A.ConcretePatchedFunctorExists) : T.BaseEx :=
   baseEx_from NormFunctor.C.tLevExM UnitaryCusps.qglEx Classicality.T.packageOfSlowGrowth_holds Classicality.SiegelCochainTowers.cEx Classicality.SiegelCochainTowers.packageExists_holds h Classicality.locExA_thm locBExHolds locPExHolds
@@ -1305,4 +1279,3 @@ theorem baseEx_of_concretePatchedFunctorExists (h : ReciprocityAssembly.A.Concre
     (FramedDeformation.GlobalPatchedRing.patchedRingTangent_of_derivationsEqSelmer_qTr (FramedDeformation.GlobalPatchedRing.derivationsEqSelmer_holds FramedDeformation.GreenbergWiles₄.qTr_holds) FramedDeformation.GreenbergWiles₄.qTr_holds) FramedDeformation.poitouTateModPrimePow_holds rawLvHolds RefinedLimit.closed.2.1 RefinedLimit.closed.1
     RefinedLimit.closed.2.2.1 T.ellEx_holds T.transOf_holds ClassFieldsTheory.chebotarev_holds₂ autDatEx2Holds anchoredFiniteSlopeDeltaFunctor_holds anchoredPlainDeltaFunctor_holds GaloisSetting.wDenOfHolds
 end ChangeOfWeight.PatchingBaseLevels
-end

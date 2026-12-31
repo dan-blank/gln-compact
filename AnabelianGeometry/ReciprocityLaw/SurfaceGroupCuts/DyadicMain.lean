@@ -2,7 +2,6 @@ import AnabelianGeometry.ReciprocityLaw.SurfaceGroupCuts.Dyadic
 import AnabelianGeometry.ReciprocityLaw.SurfaceGroupCuts.DyadicCocycle
 import AnabelianGeometry.ReciprocityLaw.SurfaceGroupCuts.Rigidity
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Cuts
 variable (riemann : Forms.Rigidity.RiemannExistence) (fillings : Weights.FillingsExist)

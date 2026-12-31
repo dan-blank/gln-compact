@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.AutomorphicForms.ConductorOnSupport.CongruenceSubgroups
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField IsDedekindDomain Matrix
 open scoped Classical
 noncomputable section

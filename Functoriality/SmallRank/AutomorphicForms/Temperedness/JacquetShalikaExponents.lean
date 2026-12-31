@@ -3,7 +3,6 @@ import Functoriality.SmallRank.LFunctions.RankinSelberg.SeparatingWeights
 import Functoriality.SmallRank.RealGroups.LanglandsClassification.Main
 open NumberField Complex
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace RamanujanSelberg
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk

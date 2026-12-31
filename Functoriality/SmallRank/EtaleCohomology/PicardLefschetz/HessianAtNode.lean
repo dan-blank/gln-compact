@@ -1001,7 +1001,6 @@ theorem dworkForm_in_node_coordinates (d : Dat ρ θ tA t0 η V W K c) : eval₂
   simp only [C_mul, C_sub]
   ring
 
-section em
 variable (V K) in
 abbrev DworkMorseModelRing : Type := MorseModelRing V K (ProdOneAddX A M) (qp A M)
 
@@ -1092,7 +1091,6 @@ theorem prime_eq_ker_constantCoeff (d : Dat ρ θ tA t0 η V W K c) (Q : Ideal (
   have hm := RingHom.ker_isMaximal_of_surjective _ hs
   exact (hm.eq_of_le (Ideal.IsPrime.ne_top ‹_›) hle).symm
 
-end em
 
 end DworkFamily.DworkPicardLefschetz.MorseModel
 end
@@ -1257,7 +1255,6 @@ theorem pow_sub_one_mem_of_dworkLogPartialDeriv {S : Type} [CommRing S] (φ : R 
   exact (Ideal.unit_mul_mem_iff_mem _ (hN.map φ)).1 e
 end P
 
-section roots
 open Polynomial in
 theorem root_factor {k S : Type} [Field k] [IsAlgClosed k] [CommRing S] (τ : k →+* S) (I : Ideal S) (hI : I.IsPrime)
     (p : k[X]) (hp : p.Monic) (b : S) (h : p.eval₂ τ b ∈ I) : ∃ r, p.IsRoot r ∧ b - τ r ∈ I := by
@@ -1268,7 +1265,6 @@ theorem root_factor {k S : Type} [Field k] [IsAlgClosed k] [CommRing S] (τ : k 
   obtain ⟨r, hr, rfl⟩ := Multiset.mem_map.1 hy
   refine ⟨r, (Polynomial.mem_roots'.1 hr).2, ?_⟩
   simpa using hxI
-end roots
 
 section pts
 variable {R : Type} [CommRing R] {M : ℕ}

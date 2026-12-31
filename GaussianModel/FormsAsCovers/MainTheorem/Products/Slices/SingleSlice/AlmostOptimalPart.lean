@@ -5,7 +5,6 @@ noncomputable section
 namespace FormsAsCovers.Summit.Products.Lat.SingleSlice
 open Grand.Limit Filter Topology Finset Stage Flight
 open Order.Ideal (principal)
-set_option linter.unusedSectionVars false
 
 variable {P ι : Type} [Divisors P] {d : ℕ} [NeZero d] {X : Summit.Model P d} {H : (convex P).Convex} {F : Frame ι X H} {W W' : Stage F} {𝒟 : Family W} {𝒟' : Family W'}
   {K : Rounding F.first} {K' : Rounding F.second} {E E' E'' : Stage F} {Δ : Deform F} {g o : Point}

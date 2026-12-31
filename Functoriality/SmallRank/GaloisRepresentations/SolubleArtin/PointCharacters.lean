@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.GaloisRepresentations.SolubleArtin.MonomialObjects
 section
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers
 
@@ -20,7 +19,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers.DescentFrobeniusTraces
 variable {Γ : Type} [Group Γ] {X : Type} [MulAction Γ X]
@@ -108,7 +106,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers.PointCocycles
 variable {Γ : Type} [Group Γ] {X : Type} [MulAction Γ X]
@@ -181,7 +178,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers.MarkedCocycles
 open SolubleTowers

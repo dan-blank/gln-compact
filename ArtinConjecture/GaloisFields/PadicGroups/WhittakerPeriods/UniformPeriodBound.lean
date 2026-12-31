@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.PadicGroups.WhittakerPeriods.PeriodBound
 import ForMathlib.Compatibility.MemLp
 import ArtinConjecture.GaloisFields.LFunctions.FlickerIntegrals.SplitFunctionalEquation
 set_option autoImplicit false
-set_option linter.all false
 open NumberField IsDedekindDomain MeasureTheory Matrix Filter
 open scoped Classical
 noncomputable section

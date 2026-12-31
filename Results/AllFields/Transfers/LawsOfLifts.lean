@@ -17,7 +17,6 @@ import Results.AllFields.WeilDeligne.GrothendieckDeligne
 import Results.AllFields.Transfers.Sums
 import Results.AllFields.LGroups.AttachedRepresentations
 
-set_option autoImplicit false
 
 theorem SectionsAndComplements.Close.Gq.laws : Result :=
   have core := core_of st_coreFin st_coreInf

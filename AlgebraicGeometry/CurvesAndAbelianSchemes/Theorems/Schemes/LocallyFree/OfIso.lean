@@ -1,6 +1,5 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.LocallyFreeOfRank
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsLocallyFreeOfRank_of_iso
 
 universe u
@@ -13,7 +12,6 @@ theorem solution {X : Scheme.{u}} {n : ℕ} {M N : X.Modules} (e : M ≅ N) (h :
   exact ⟨U, hx, ⟨((Scheme.Modules.pullback U.ι).mapIso e).symm ≪≫ i⟩⟩
 end S_AlgebraicGeometry_Scheme_Modules_IsLocallyFreeOfRank_of_iso
 end FermatProofs
-end
 section
 
 universe u

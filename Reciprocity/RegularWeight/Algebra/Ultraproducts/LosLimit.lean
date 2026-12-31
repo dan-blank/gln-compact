@@ -150,11 +150,9 @@ theorem gramDim : WeightedShifting.GramDim := by
 end IntegralDuality
 end
 end
-section
 namespace IntegralDuality
 
 theorem losUniformVanishing_holds : WeightedShifting.LosUniformVanishing := losUniformVanishing_of_ultraO WeightedShifting.ultraO_holds
 
 end IntegralDuality
 
-end

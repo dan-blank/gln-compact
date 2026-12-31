@@ -1,7 +1,6 @@
 import ZilberPink.ShimuraEffective.SizeBounds.Defs
 import ZilberPink.ShimuraEffective.SizeBounds.SmallAlgebraicNumbers
 
-set_option autoImplicit false
 noncomputable section
 namespace ShimuraEffective.SizeClosure
 open MvPolynomial

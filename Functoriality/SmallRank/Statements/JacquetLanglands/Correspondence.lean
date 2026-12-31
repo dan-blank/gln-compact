@@ -19,7 +19,6 @@ open NumberField Matrix Filter MeasureTheory
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA RP FiniteAdeles₄ finitePlaceEmbeddingGL Cusp Hecke reE ev)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands
 section defs
@@ -118,7 +117,6 @@ open NumberField Matrix Filter MeasureTheory
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA RP FiniteAdeles₄ finitePlaceEmbeddingGL Cusp Hecke reE ev)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.UAlg
 variable {F : Type} [Field F] [NumberField F] (Q : Quat F)
@@ -272,7 +270,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
 open scoped Nat
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.QuaternionWeakApproximation
 open AutomorphicRepresentationsGL (RP FiniteAdeles₄ ev reE ext_ev ev_cont IntegralFiniteAdeles₃ mem_integralFiniteAdeles isOpen_integralFiniteAdeles₄ isCompact_integralFiniteAdeles₄ ev_alg strongApproximation_finiteAdeles upd ev_update_self ev_update_ne)
@@ -373,7 +370,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
 open scoped Nat nonZeroDivisors ENNReal
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.QuaternionWeakApproximation
 open AutomorphicRepresentationsGL (RP FiniteAdeles₄ ev reE ev_alg upd ev_update_self ev_update_ne)
@@ -489,7 +485,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.QuaternionWeakApproximation
 open AutomorphicRepresentationsGL (FiniteAdeles₄ ev ev_cont)
@@ -565,9 +560,6 @@ end
 end
 section
 open scoped ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace QuaternionJacquetLanglands.QuaternionInnerProduct
 open QuaternionJacquetLanglands.UnitarySmoothSemisimple
@@ -705,9 +697,6 @@ end
 section
 open scoped ComplexConjugate
 open AutomorphicComparison (Rp)
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace QuaternionJacquetLanglands.FixedVectorFiniteness
 open QuaternionJacquetLanglands.UnitarySmoothSemisimple QuaternionJacquetLanglands.QuaternionInnerProduct
@@ -858,7 +847,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.QuaternionFormEigenspaces
 open QuaternionJacquetLanglands.QuaternionInnerProduct
@@ -964,7 +952,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.QuaternionFormEigenspaces
 open QuaternionJacquetLanglands.QuaternionInnerProduct

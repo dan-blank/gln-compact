@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.PeriodBound.OneDisc.Special
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.PeriodBound.ThetaGerms.DeRhamFrames
 import AnabelianGeometry.ProPReciprocityLaw.Count.Periods.Power
 
-set_option autoImplicit false
 
 noncomputable section
 

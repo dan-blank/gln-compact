@@ -4,7 +4,6 @@ import Mathlib
 import Functoriality.SmallRank.HomologicalAlgebra.ArithmeticGroupCohomology.PairMorphismsTransfer
 section
 open CategoryTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 def DiesExtension : Prop := ∀ (T A B C : Type) [CommRing T] [AddCommGroup A] [Module T A] [AddCommGroup B] [Module T B]
@@ -48,8 +47,6 @@ def FinLocI : Prop := ∀ (Γ : Type) [Group Γ] (Γ' : Subgroup Γ) (n l r : �
 end ArithmeticGroupCohomology
 end
 end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 
@@ -76,10 +73,8 @@ theorem localisationVanishes_of_subsingleton {T A : Type} [CommRing T] [AddCommG
 end ArithmeticGroupCohomology
 
 end
-end
 section
 open CategoryTheory groupCohomology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 namespace FiniteLengthDevissage
@@ -218,7 +213,6 @@ end
 end
 section
 open CategoryTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 namespace ShrunkenLevelCoefficientChange
@@ -252,8 +246,6 @@ end ShrunkenLevelCoefficientChange
 end ArithmeticGroupCohomology
 end
 end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 
@@ -265,10 +257,8 @@ theorem devChi : CharacterDevissage := by
 end ArithmeticGroupCohomology
 
 end
-end
 section
 open CategoryTheory groupCohomology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 namespace LevelTraceInjectivity
@@ -377,7 +367,6 @@ end ArithmeticGroupCohomology
 end
 end
 section
-set_option linter.unusedSectionVars false
 open scoped TensorProduct
 noncomputable section
 namespace ArithmeticGroupCohomology
@@ -404,7 +393,6 @@ end
 end
 section
 open CategoryTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields.HomologyAddEquivTwoRings
 
@@ -458,8 +446,6 @@ end ArithmeticGroupCohomology
 
 end
 end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields.FiniteStabilizerRestriction
 open ArithmeticGroupCohomology
@@ -547,7 +533,6 @@ namespace ArithmeticGroupCohomology
 theorem geomRestr : ArithmeticGroupCohomology.GeomRestr := fun _ _ _ _ _ _ _ X g₀ H hH hf => ⟨ModularityOverCMFields.FiniteStabilizerRestriction.restr X g₀ H hH hf⟩
 end ArithmeticGroupCohomology
 end
-end
 section
 open CategoryTheory
 noncomputable section
@@ -602,7 +587,6 @@ end
 end
 section
 open CategoryTheory groupCohomology
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace ModularityOverCMFields.TorsionCohomologyFiniteness
@@ -744,7 +728,6 @@ end
 end
 section
 open CategoryTheory groupCohomology
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace ModularityOverCMFields.TorsionCohomologyFiniteness

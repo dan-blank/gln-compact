@@ -4,7 +4,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Motives.JacobiansChevalleyWeil
 import AnabelianGeometry.ProPReciprocityLaw.Motives.JacobiansClasses
 import AnabelianGeometry.ProPReciprocityLaw.Motives.JacobiansTorus
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Motives

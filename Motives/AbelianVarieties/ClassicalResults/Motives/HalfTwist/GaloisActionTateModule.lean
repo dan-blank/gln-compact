@@ -3,7 +3,6 @@ import Motives.AbelianVarieties.ClassicalResults.Families.VersalFamily.TateModul
 import Motives.AbelianVarieties.ClassicalResults.Families.WeilPairing.BettiCoordinates
 import Results.Clauses.AbelianVarieties.GroupSchemes.BaseChange
 
-set_option autoImplicit false
 
 noncomputable section
 namespace AbelianMotives.ClassicalResults₂.HalfTwist₂

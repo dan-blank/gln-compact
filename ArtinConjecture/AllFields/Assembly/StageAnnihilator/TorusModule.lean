@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.Assembly.Induction.CoefficientModules
 import ArtinConjecture.AllFields.Assembly.StageAnnihilator.PureTensors
 noncomputable section
-set_option linter.unusedSectionVars false
 open NumberField Topology Function
 open scoped Classical
 open AdelicSymplecticBasics (Pl Fv)

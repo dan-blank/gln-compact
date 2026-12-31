@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.Statements.AutomorphyLifting.PadicComplexCount
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open scoped Matrix Classical
 open NumberField
 open AdelicSymplecticBasics (Pl Fv)

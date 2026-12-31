@@ -3,10 +3,8 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.Rela
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 import Mathlib.AlgebraicGeometry.Morphisms.Separated
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Hom_isInvertible_ker_of_comp_eq_id
 
-set_option autoImplicit false
 
 universe u
 
@@ -362,10 +360,8 @@ theorem solution {X T : Scheme.{u}} {p : X ⟶ T} [IsSeparated p] [SmoothOfRelat
 end
 end S_AlgebraicGeometry_Scheme_Hom_isInvertible_ker_of_comp_eq_id
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

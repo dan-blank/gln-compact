@@ -9,7 +9,6 @@ open AutomorphicRepresentationsGL (incl CP RP)
 open PolarisedDeformation (pt)
 open GaloisComparison (qq)
 open TotallyRealModularity (pl)
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace ModularityOverCMFields.UnramifiedQuadraticCMExtension
@@ -108,7 +107,6 @@ open PolarisedDeformation (pt Sph UnramifiedWithFrobeniusCharpoly c1)
 open GaloisComparison (qq)
 open TotallyRealModularity (pl hs hp2)
 open TotallyRealModularity.Se (chi_val l_smul nthRoots_one_eq_singleton exists_nthRoots_two_eq_pair charpoly_two_eq_of_trace_det place_eq_iff_same)
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace ModularityOverCMFields.UnramifiedQuadraticCMExtension
@@ -278,7 +276,6 @@ open GaloisComparison (qq)
 open TotallyRealModularity (pl hs)
 open AutomorphicTensorProduct (Isob cf satI)
 open TotallyRealModularity.Se (sat_card)
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace ModularityOverCMFields.UnramifiedQuadraticCMExtension
@@ -356,9 +353,7 @@ theorem seed_of (U : RamanujanSelberg.UnramifiedParameterSatakeMatch) (S : Autom
 end ModularityOverCMFields.UnramifiedQuadraticCMExtension
 end
 end
-section
 namespace ModularityOverCMFields
 theorem seedOf (U : RamanujanSelberg.UnramifiedParameterSatakeMatch) (S : AutomorphicRepresentationsGL.SupercuspidalCorrespondenceExists) (hs : TotallyRealFunctoriality.SmallExponentRigidity) (hr : LocalLanglandsCorrespondence.RecS) (ha : TotallyRealFunctoriality.WeakInductionRealOrCM) (hx : TotallyRealFunctoriality.X2) : SeedOf :=
   UnramifiedQuadraticCMExtension.seed_of U S hs hr ha hx
 end ModularityOverCMFields
-end

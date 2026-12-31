@@ -23,7 +23,6 @@ open Complex Matrix
 variable {n : Type} [Fintype n] [DecidableEq n] {Ω Ω' : Matrix n n ℂ} {m : ℕ}
 
 section
-section
 omit [Fintype n] [DecidableEq n]
 
 def integralLift (b : LevelIndex n m) : (n → ℤ) × (n → ℤ) :=
@@ -31,6 +30,5 @@ def integralLift (b : LevelIndex n m) : (n → ℤ) × (n → ℤ) :=
 
 end
 
-end
 
 end Abc.ThetaFunction

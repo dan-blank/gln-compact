@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.PeriodBound.ChartStatements
 import AnabelianGeometry.ProPReciprocityLaw.Family.Varieties.Disc
 import AbelianVarieties.PadicPeriodBound.SiegelFamilies.Rescaling.GaussSmallDiscPolynomials
 
-set_option autoImplicit false
 
 noncomputable section
 

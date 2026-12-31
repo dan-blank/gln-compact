@@ -4,7 +4,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.NearSheaf.Lift.ConstantExtension.
 import GaussianModel.FormsAsCovers.MainTheorem.Model.SectionMaps
 import GaussianModel.FormsAsCovers.MainTheorem.Model.Quotient
 
-set_option linter.unusedSectionVars false
 
 noncomputable section
 

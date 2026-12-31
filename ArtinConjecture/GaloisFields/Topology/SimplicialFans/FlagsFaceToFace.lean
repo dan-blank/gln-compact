@@ -1,8 +1,6 @@
 import ArtinConjecture.GaloisFields.Topology.SimplicialFans.ConeCoefficients
 
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.deprecated false
 
 noncomputable section
 namespace ArtinGaloisProofs.v6_ord

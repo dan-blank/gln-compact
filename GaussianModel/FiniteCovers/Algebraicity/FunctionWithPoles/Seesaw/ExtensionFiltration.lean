@@ -3,7 +3,6 @@ import GaussianModel.FiniteCovers.Algebraicity.FunctionWithPoles.Seesaw.ShearGat
 open scoped FiniteCoverTheory.Flags
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace FiniteCoverTheory.DivisibilityMarkings.Seesaw

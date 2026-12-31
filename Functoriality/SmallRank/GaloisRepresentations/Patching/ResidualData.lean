@@ -101,7 +101,6 @@ lemma rk_ge {k : Type} [Field k] {a : ℕ} (h2 : (2 : k) ≠ 0) (A : GL (Fin a) 
 
 end RankTwoModularityLifting
 end
-section
 
 namespace RankTwoModularityLifting
 section
@@ -223,9 +222,6 @@ end T
 end LR
 end
 end RankTwoModularityLifting
-end
-section
-set_option linter.unusedSectionVars false
 namespace RankTwoModularityLifting
 section
 open scoped TensorProduct Matrix
@@ -381,9 +377,6 @@ theorem lev_ex (hW : D.TWb) (hU : D.Univ) (hP : D.Pts) (hG : D.Gen) {F L : Fld} 
 end LI.th1
 end
 end RankTwoModularityLifting
-end
-section
-set_option linter.unusedSectionVars false
 namespace RankTwoModularityLifting
 section
 open scoped TensorProduct Matrix
@@ -654,9 +647,6 @@ theorem patch (hGW : GreenbergWilesCohomology.GreenbergWilesInequality) (hU : D.
 end LI
 end
 end RankTwoModularityLifting
-end
-section
-set_option linter.unusedSectionVars false
 namespace RankTwoModularityLifting
 section
 open scoped Matrix
@@ -895,9 +885,6 @@ theorem tw_clause : ∀ (q N : ℕ) (Q : TaylorWilesData₂ E q) e, Q.Ok F L T �
 end LI.df3
 end
 end RankTwoModularityLifting
-end
-section
-set_option linter.unusedSectionVars false
 namespace RankTwoModularityLifting
 section
 open scoped Matrix
@@ -1056,9 +1043,6 @@ theorem adEx : AdEx := fun _ _ _ _ _ _ _ _ hR =>
 end LI.D
 end
 end RankTwoModularityLifting
-end
-section
-set_option linter.unusedSectionVars false
 namespace RankTwoModularityLifting
 section
 open Module CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
@@ -1303,7 +1287,6 @@ theorem exists_trace_projector_cocycle_ne_zero_of_adequate {h₀ : Gal F} (hh₀
 end LI.df3
 end
 end RankTwoModularityLifting
-end
 section
 
 open scoped Matrix

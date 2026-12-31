@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFields.EveryField.RankInduction.Exchange.UnipotentRadical.CapProducts
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.EF.RankInduction₂.UnipotentRadical₂
 open CategoryTheory Sh CochainComplex HomComplex Finset
 variable {R G : Type} [CommRing R] [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {Φ : RepCochainComplex R G ⥤ ArtinAllFields.OperatorCalculus.Cx R} {U V W : RepCochainComplex R G}

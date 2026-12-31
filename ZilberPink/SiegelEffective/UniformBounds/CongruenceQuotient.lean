@@ -3,7 +3,6 @@ import ZilberPink.SiegelEffective.UniformBounds.FibrePowerStatements
 import ZilberPink.SiegelEffective.UniformBounds.ModularZeroSets
 import ZilberPink.SiegelEffective.UniformBounds.NoetherianQuotients
 import ZilberPink.Siegel.AuxiliaryStatements
-set_option autoImplicit false
 
 open Matrix
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra

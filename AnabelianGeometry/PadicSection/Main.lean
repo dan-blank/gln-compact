@@ -8,7 +8,6 @@ import AnabelianGeometry.PadicSection.HodgeTateForms.Main
 import AnabelianGeometry.PadicSection.Index.Main
 import AnabelianGeometry.PadicSection.RationalPoint.Main
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.PadicSection
 

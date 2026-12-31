@@ -4,7 +4,6 @@ import ArtinConjecture.AllFields.EveryField.Operators.Cycle
 import ArtinConjecture.AllFieldsProofs.Operators.WildBoundarySums.ConstantTermRowLemmas
 import ArtinConjecture.AllFieldsProofs.Operators.PreKernelLift.BoxDecomposition
 import ArtinConjecture.SolubleLayers.LinearMethod.ZetaOperator.Eigenvalues.Trace
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical
 open Matrix Filter Topology Function IsLocalRing

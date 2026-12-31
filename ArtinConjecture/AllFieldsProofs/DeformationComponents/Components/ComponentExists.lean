@@ -8,7 +8,6 @@ import ArtinConjecture.AllFieldsProofs.DeformationComponents.ComponentExistence.
 import ArtinConjecture.AllFieldsProofs.DeformationComponents.ComponentExistence.Domain
 import ArtinConjecture.AllFieldsProofs.DeformationComponents.ComponentExistence.Conjugation
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.CrystallinePath
 open ArtinAllFields.EF ArtinAllFields.EF.EveryFieldAutomorphy ArtinSoluble ArtinSoluble.L ArtinAllFields.Gal

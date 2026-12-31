@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafDescent.EffectiveFlatAffineHom
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Descent.CocycleDescentData
-section
 namespace FermatProofs.S_CommRingCat_isPushout_tensorProduct_tensorProduct
 
-set_option autoImplicit false
 
 universe u
 
@@ -68,10 +66,8 @@ theorem solution
         map_add (Algebra.TensorProduct.includeRight (R := R) (A := A) (B := B ⊗[R] C)) x y]
 end S_CommRingCat_isPushout_tensorProduct_tensorProduct
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 
@@ -88,11 +84,9 @@ theorem CommRingCat.isPushout_tensorProduct_tensorProduct
         (Algebra.TensorProduct.includeLeft : B →ₐ[R] B ⊗[R] C)).toRingHom)
       (CommRingCat.ofHom (Algebra.TensorProduct.includeRight : B ⊗[R] C →ₐ[R] A ⊗[R] (B ⊗[R] C)).toRingHom) := by p2m_exact_reverting @_root_.FermatProofs.S_CommRingCat_isPushout_tensorProduct_tensorProduct.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_isInvertible_pullback_iso_of_cocycle_of_isPullback
 attribute [-simp] AlgebraicGeometry.tilde.functorCompPullbackSpecIso_app Algebra.DescentCofaces.i₁_apply Algebra.DescentCofaces.i₂_apply Algebra.DescentCofaces.c₁₂_tmul Algebra.DescentCofaces.c₂₃_tmul Algebra.DescentCofaces.c₁₃_tmul
 
-set_option autoImplicit false
 
 universe u
 
@@ -205,11 +199,9 @@ theorem solution
   InvertibleCocycleDescent.main S' X' f' L' hL' X'' f'' a₁ a₂ ha₁ ha₂ X''' f''' b₁₂ b₁₃ b₂₃ hb₁₂ hb₁₃ hb₂₃ h₁ h₂ h₃ ψ hψ X f c hc hca
 end S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_isInvertible_pullback_iso_of_cocycle_of_isPullback
 end FermatProofs
-end
 section
 attribute [-simp] AlgebraicGeometry.tilde.functorCompPullbackSpecIso_app Algebra.DescentCofaces.i₁_apply Algebra.DescentCofaces.i₂_apply Algebra.DescentCofaces.c₁₂_tmul Algebra.DescentCofaces.c₂₃_tmul Algebra.DescentCofaces.c₁₃_tmul
 
-set_option autoImplicit false
 
 universe u
 

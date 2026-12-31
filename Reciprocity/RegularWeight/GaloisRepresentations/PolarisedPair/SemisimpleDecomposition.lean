@@ -1076,7 +1076,6 @@ end BlockTriangularFiltration
 end DeRhamReciprocity
 end
 end
-section
 
 namespace DeRhamReciprocity
 namespace FlagRescalingStatements
@@ -1103,4 +1102,3 @@ end FiltrationRefinement
 end BlockTriangularFiltration
 end DeRhamReciprocity
 
-end

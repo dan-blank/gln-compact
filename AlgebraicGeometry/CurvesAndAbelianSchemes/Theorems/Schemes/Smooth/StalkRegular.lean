@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CommutativeAlgebra.PolynomialRegularAscent
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.RegularRings.EtaleExtension
-section
 namespace FermatProofs.S_Algebra_IsStandardSmooth_exists_isStandardSmoothOfRelativeDimension_of_field
 
-set_option autoImplicit false
 
 theorem solution
     {k : Type*} [Field k] {B : Type*} [CommRing B] [Algebra k B]
@@ -13,20 +11,14 @@ theorem solution
   exact ⟨P.dimension, ⟨ι, σ, hσ, hι, P, rfl⟩⟩
 end S_Algebra_IsStandardSmooth_exists_isStandardSmoothOfRelativeDimension_of_field
 end FermatProofs
-end
-section
 
-set_option autoImplicit false
 
 theorem Algebra.IsStandardSmooth.exists_isStandardSmoothOfRelativeDimension_of_field
     {k : Type*} [Field k] {B : Type*} [CommRing B] [Algebra k B]
     [Algebra.IsStandardSmooth k B] :
     ∃ n, Algebra.IsStandardSmoothOfRelativeDimension n k B := by p2m_exact_reverting @_root_.FermatProofs.S_Algebra_IsStandardSmooth_exists_isStandardSmoothOfRelativeDimension_of_field.solution
-end
-section
 namespace FermatProofs.S_isRegularLocalRing_localization_atPrime_mvPolynomial
 
-set_option autoImplicit false
 
 theorem solution (k : Type*) [Field k] (n : ℕ) (q : Ideal (MvPolynomial (Fin n) k)) [q.IsPrime] :
     IsRegularLocalRing (Localization.AtPrime q) := by
@@ -34,21 +26,17 @@ theorem solution (k : Type*) [Field k] (n : ℕ) (q : Ideal (MvPolynomial (Fin n
   exact IsRegularRing.isRegularLocalRing_localization q
 end S_isRegularLocalRing_localization_atPrime_mvPolynomial
 end FermatProofs
-end
 section
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
-set_option autoImplicit false
 
 theorem isRegularLocalRing_localization_atPrime_mvPolynomial
     (k : Type*) [Field k] (n : ℕ) (q : Ideal (MvPolynomial (Fin n) k)) [q.IsPrime] :
     IsRegularLocalRing (Localization.AtPrime q) := by p2m_exact_reverting @_root_.FermatProofs.S_isRegularLocalRing_localization_atPrime_mvPolynomial.solution
 end
-section
 namespace FermatProofs.S_isRegularLocalRing_localization_atPrime_of_isStandardSmooth
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
-set_option autoImplicit false
 
 theorem solution
     (k B : Type*) [Field k] [CommRing B] [Algebra k B]
@@ -69,22 +57,18 @@ theorem solution
     (MvPolynomial (Fin m) k) B q hbase
 end S_isRegularLocalRing_localization_atPrime_of_isStandardSmooth
 end FermatProofs
-end
 section
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
-set_option autoImplicit false
 
 theorem isRegularLocalRing_localization_atPrime_of_isStandardSmooth
     (k B : Type*) [Field k] [CommRing B] [Algebra k B]
     [Algebra.IsStandardSmooth k B] (q : Ideal B) [q.IsPrime] :
     IsRegularLocalRing (Localization.AtPrime q) := by p2m_exact_reverting @_root_.FermatProofs.S_isRegularLocalRing_localization_atPrime_of_isStandardSmooth.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_Smooth_isRegularLocalRing_stalk
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
-set_option autoImplicit false
 universe u
 open CategoryTheory AlgebraicGeometry IsLocalRing
 
@@ -116,11 +100,9 @@ theorem solution
       (Localization.AtPrime (hV.primeIdealOf ⟨x, hxV⟩).asIdeal) (X.presheaf.stalk x)).toRingEquiv
 end S_AlgebraicGeometry_Smooth_isRegularLocalRing_stalk
 end FermatProofs
-end
 section
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
-set_option autoImplicit false
 
 universe u
 

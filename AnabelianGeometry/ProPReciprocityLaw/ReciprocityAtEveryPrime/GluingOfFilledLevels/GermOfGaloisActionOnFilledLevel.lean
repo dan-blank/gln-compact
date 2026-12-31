@@ -3,7 +3,6 @@ import AnabelianGeometry.ReciprocityLaw.HodgeTateWeights.FillingDefs
 import AnabelianGeometry.ProPReciprocityLaw.Descent.Curves
 import AnabelianGeometry.ProPReciprocityLaw.ReciprocityAtEveryPrime.GluingOfFilledLevels.RamifiedCoverDefs
 
-set_option autoImplicit false
 
 noncomputable section
 

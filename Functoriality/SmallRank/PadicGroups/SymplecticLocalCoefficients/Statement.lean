@@ -6,7 +6,6 @@ import Functoriality.SmallRank.AutomorphicForms.GenericTransfer.ShahidiLocalCoef
 section
 open NumberField Matrix MeasureTheory MeasureTheory.Measure Filter Topology
 open scoped ENNReal NNReal Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalCoefficients.SymplecticLocalCoefficients₂
 open AutomorphicRepresentationsGL AutomorphicRepresentationsGL.Sp AdelicSymplecticBasics SymplecticTransfer
@@ -20,7 +19,6 @@ end
 section
 open NumberField Matrix MeasureTheory MeasureTheory.Measure Filter Topology
 open scoped ENNReal NNReal Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalCoefficients.SymplecticLocalCoefficients₂
 open AutomorphicRepresentationsGL AutomorphicRepresentationsGL.Sp AdelicSymplecticBasics SymplecticTransfer
@@ -75,7 +73,6 @@ end
 section
 open NumberField Matrix MeasureTheory MeasureTheory.Measure Filter Topology
 open scoped ENNReal NNReal Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalCoefficients.SymplecticLocalCoefficients₂
 open AutomorphicRepresentationsGL AutomorphicRepresentationsGL.Sp AdelicSymplecticBasics SymplecticTransfer
@@ -160,7 +157,6 @@ end
 section
 open NumberField Matrix MeasureTheory MeasureTheory.Measure Filter Topology
 open scoped ENNReal NNReal Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalCoefficients.SymplecticLocalCoefficients₂
 open AutomorphicRepresentationsGL AutomorphicRepresentationsGL.Sp AdelicSymplecticBasics SymplecticTransfer
@@ -177,7 +173,6 @@ end
 section
 open NumberField Matrix MeasureTheory MeasureTheory.Measure Filter Topology
 open scoped ENNReal NNReal Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalCoefficients.SymplecticLocalCoefficients₂
 open AutomorphicRepresentationsGL AutomorphicRepresentationsGL.Sp AdelicSymplecticBasics SymplecticTransfer

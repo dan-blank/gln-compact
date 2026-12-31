@@ -2,9 +2,6 @@ import Functoriality.SmallRank.LFunctions.UnitaryConverse.Minors
 import ForMathlib.Compatibility.Lemmas
 section
 open Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryConverseTheorem.Cp.C4
 section prod
@@ -163,8 +160,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.Cp.C4
 variable {ι : Type} [Fintype ι] {n : ℕ}

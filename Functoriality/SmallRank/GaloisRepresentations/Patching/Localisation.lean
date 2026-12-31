@@ -1,6 +1,5 @@
 import Functoriality.SmallRank.HeckeAlgebras.TaylorWilesSystems.CharactersSeparatePoints
 import Functoriality.SmallRank.GaloisRepresentations.Patching.LocalisedConstituents
-set_option linter.unusedSectionVars false
 namespace RankTwoModularityLifting
 section
 open scoped Matrix Classical NumberField Pointwise

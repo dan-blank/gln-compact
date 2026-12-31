@@ -4,7 +4,6 @@ import Results.AllFields.WeilFormGalois.WeilGroupKernel
 import Results.AllFields.WeilFormGalois.AdicRealisation
 import Results.AllFields.WeilFormGalois.ReciprocityFunctoriality
 
-set_option autoImplicit false
 
 namespace SectionsAndComplements.Close.Gr
 

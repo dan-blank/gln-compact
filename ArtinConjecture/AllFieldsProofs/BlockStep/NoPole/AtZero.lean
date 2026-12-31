@@ -7,7 +7,6 @@ import ArtinConjecture.AllFieldsProofs.BlockStep.NoPole.PrimeDenominator
 import ArtinConjecture.AllFieldsProofs.BlockStep.NoPole.EulerMeasure
 import ArtinConjecture.AllFieldsProofs.BlockStep.NoPole.DerivativeMeasure
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.NoPoleAtZeros
 open ArtinSoluble Iwasawa ArtinAllFields ArtinAllFields.EF.BlockStep₂

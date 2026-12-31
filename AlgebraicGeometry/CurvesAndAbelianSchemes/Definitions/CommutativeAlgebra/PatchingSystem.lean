@@ -8,7 +8,6 @@ import Mathlib.LinearAlgebra.Dimension.Finrank
 import Mathlib.Order.Filter.Ultrafilter.Defs
 import Mathlib.Data.ENat.Lattice
 
-set_option autoImplicit false
 
 open IsLocalRing
 

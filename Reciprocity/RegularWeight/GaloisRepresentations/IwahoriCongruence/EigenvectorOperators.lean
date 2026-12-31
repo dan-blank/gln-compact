@@ -9,7 +9,6 @@ import Functoriality.SmallRank.GaloisRepresentations.UnitaryGroups.GaloisCharact
 section
 open scoped Classical NumberField TensorProduct Matrix Topology ComplexConjugate
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Polynomial Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori
 namespace HeckeUOnIwahoriEigenvector
@@ -105,7 +104,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix Classical Topology ComplexConjugate
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Filter WeilDeligneTheory WeilDeligneTheory.F WeilDeligneTheory.A WithZero Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori
 namespace CentralUnitsIwahoriExtension
@@ -183,7 +181,6 @@ end
 section
 open scoped NumberField Classical ComplexConjugate
 open NumberField Polynomial CharactersWithLocalConditions AutomorphyLiftingStatement
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori
 namespace RefinementHeckePolynomial
@@ -291,7 +288,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix Classical
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori
 namespace IwahoriConstituentComparison
@@ -362,7 +358,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix Classical
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori
 namespace IwahoriGoodRepresentation
@@ -438,7 +433,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix Classical Topology ComplexConjugate
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Filter WeilDeligneTheory WeilDeligneTheory.F WeilDeligneTheory.A WithZero Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori
 namespace CentralCharacterExtension
@@ -506,7 +500,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix Classical ComplexConjugate
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori
 namespace HeckeUEigenvalueIntegrality
@@ -551,7 +544,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix Classical ComplexConjugate
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori.J
 def UnitaryRefinementIwahoriRelation : Prop := ∀ (k E₀ : Fld) [NumberField k] [IsCMField k] (B : Type) [DivisionRing B] [Algebra k B]

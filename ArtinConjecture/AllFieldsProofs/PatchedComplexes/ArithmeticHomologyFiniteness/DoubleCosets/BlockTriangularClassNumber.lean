@@ -1,9 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.PatchedComplexes.ArithmeticHomologyFiniteness.DoubleCosets.BlockTriangularGroup
 import ArtinConjecture.AllFields.Lifts.Classicality.Control.CongruenceSubgroupHomology
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 open scoped Classical
 

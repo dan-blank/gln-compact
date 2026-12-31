@@ -4,7 +4,6 @@ import ArtinConjecture.AllFieldsProofs.Analysis.KoszulPermutation.KoszulRescalin
 import ArtinConjecture.AllFieldsProofs.Analysis.KoszulPermutation.KoszulEndomorphisms
 import ArtinConjecture.AllFieldsProofs.Analysis.KoszulPermutation.HeckePermutation
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 namespace ArtinAllFieldsProofs.KoszulPermutation.PermJoinTri

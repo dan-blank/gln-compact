@@ -2,7 +2,6 @@ import Functoriality.Statements.ArchimedeanParameters.LocalStatements
 import Functoriality.Statements.ArchimedeanWeilGroups.MapToGaloisGroup
 open NumberField Matrix Complex
 open scoped Quaternion
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArchimedeanWeilGroup
 open ArchimedeanLanglandsParameter (W)

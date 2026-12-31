@@ -7,7 +7,6 @@ open AutomorphicRepresentationsGL (Cusp Hecke CycExt incl)
 open AutomorphicTensorProduct (Isob WBC IsWeakAutomorphicInduction isobaricSupport satI SphI und fd cf localComponentClass)
 open BaseChangeAndInduction (cjI orb isobaricInfinitesimalCharacter ipI)
 open WeilDeligneTheory (ptV chQ)
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AutomorphyLifting.E.IsobaricFrobeniusEigenvalues

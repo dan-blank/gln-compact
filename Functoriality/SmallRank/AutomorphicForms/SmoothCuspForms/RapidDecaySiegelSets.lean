@@ -2,8 +2,6 @@ import Functoriality.SmallRank.LFunctions.RankinSelberg.UnipotentDerivativeBound
 import Functoriality.SmallRank.LFunctions.RankinSelbergUnfolding.MinimalVectorTransference
 section
 open NumberField MeasureTheory Set Filter Topology Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.A2
 open AutomorphicRepresentationsGL
@@ -77,8 +75,6 @@ end
 section
 open NumberField MeasureTheory Set Filter Topology Matrix
 open scoped Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.A2
 open AutomorphicRepresentationsGL

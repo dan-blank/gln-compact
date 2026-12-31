@@ -1,7 +1,6 @@
 import Results.Clauses.Motives.HomologicalMotives.Defs
 import Results.Clauses.Motives.CorrespondenceRing.ChowStatement
 
-set_option autoImplicit false
 
 noncomputable section
 

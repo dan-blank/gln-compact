@@ -7,7 +7,6 @@ import Results.Clauses.Motives.Projectors.EquivariantImage
 import Results.Clauses.LFunctions.DualFunctionalEquation.Main
 import Results.Clauses.LFunctions.Poles.Main
 
-set_option autoImplicit false
 
 namespace MainClauses.ArithmeticGeometry.Projector
 

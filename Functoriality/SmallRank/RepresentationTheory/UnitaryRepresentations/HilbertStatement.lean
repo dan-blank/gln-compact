@@ -10,8 +10,6 @@ import Functoriality.SmallRank.AutomorphicForms.PoincareSeries.MinkowskiPairingB
 section
 open MeasureTheory Filter Topology
 open scoped InnerProductSpace TensorProduct
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis
 open SymplecticTransfer
@@ -260,8 +258,6 @@ end
 section
 open MeasureTheory Filter Topology
 open scoped InnerProductSpace TensorProduct
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis
 open SymplecticTransfer
@@ -469,8 +465,6 @@ end
 section
 open MeasureTheory Filter Topology
 open scoped InnerProductSpace TensorProduct
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis
 open SymplecticTransfer
@@ -655,8 +649,6 @@ end
 section
 open MeasureTheory Filter Topology
 open scoped InnerProductSpace TensorProduct
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis
 open SymplecticTransfer
@@ -794,8 +786,6 @@ end
 section
 open MeasureTheory Filter Topology
 open scoped InnerProductSpace TensorProduct
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis
 open SymplecticTransfer
@@ -961,8 +951,6 @@ end
 section
 open Set Filter Topology MeasureTheory NormedSpace
 open scoped Pointwise InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.IntertwinerWhittakerLemmas
 open SymplecticTransfer
@@ -1167,8 +1155,6 @@ end
 section
 open Set Filter Topology MeasureTheory
 open scoped Pointwise NNReal ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.StrongMultiplicityOne₂
 open SymplecticTransfer EisensteinContinuation.N

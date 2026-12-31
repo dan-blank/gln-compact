@@ -6,8 +6,6 @@ open scoped NumberField Classical ComplexConjugate
 open NumberField IsDedekindDomain Filter Topology WithZero
 open AdelicSymplecticBasics (Pl Fv toV)
 open AutomorphicRepresentationsGL (IdeleGroup₃ FiniteAdeles₄ CP RP ev principalIdele₂ coE localIdeleEmbedding₂ IntegralFiniteAdeleUnits Uf uC)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.UnramifiedReciprocity
 variable {E : Type} [Field E] [NumberField E] [IsCMField E]

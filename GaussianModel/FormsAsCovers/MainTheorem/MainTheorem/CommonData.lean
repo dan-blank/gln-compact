@@ -108,7 +108,6 @@ structure Placing (δ : Dials) (m : ℝ) where
 variable {𝔅} {δ : Dials} {m : ℝ} (P : 𝔅.Placing δ m) (S : C.Shared 𝔸) (s : ℚ) (r : ℝ) (w : Prime.Weight C.Λ)
 
 variable {w} in
-set_option linter.unusedVariables false in
 def Placing.Aimed {rows shared : Set Site} {count : (rows ∪ shared).Countable} {apart} [Algebra ℚ (Op (𝔅.home.tame w.zone count apart).L)]
     [∀ (c : (𝔅.home.ground w.zone count apart).Cell tripleUltrafilter) m, Algebra ℚ (Op (c.Λ m).L)] {x : Query.Task P.place} {R} (t : 𝔅.stand.TestedTerm w count apart x R) : Prop := ∃
   (flows : S.B.Flows (Y := (𝔅.𝕊.Z t.n).base) (fun r => (.log (r 0), .log (r 1))) t.Φ)

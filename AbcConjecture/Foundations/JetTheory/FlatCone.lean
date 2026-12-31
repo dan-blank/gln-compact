@@ -99,7 +99,6 @@ private theorem jets_curveNorms [NeZero p] (h : Wins p η Λ) (hp : 3 ≤ p) : (
   simp only [phi_eq T h hp l j hE]
   exact ⟨J6.1.trans (by ring), J6.2.1⟩
 
-set_option linter.unusedVariables false in
 open Classical in
 theorem exists_jets_dense [NeZero p] (hp : 7 ≤ p) (hη : 0 < η ∧ η < 1 / 4) : ∃ 𝒥 : Jets W n η Λ, 𝒥.CurveNorms ∧
     ∀ (l : Λ) (j : Fin n) E, Unif E →

@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.SphereSpectrum.PerfectRings.Primitives.IteratedPrisms
 import ArtinConjecture.AllFields.SphereSpectrum.PerfectRings.Primitives.Uniqueness
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.SphereSpectrum.PerfectRings.PerfectRingPrimitives
 open ArtinSoluble.Z.K (Af Pl idem cob prism cob_cons cob_map map_cob cob_congr cob_apply cob_add cob_sub cob_smul cob_comm cob_cob cob_zero cob_mem)
 open Kron hiding IsRes

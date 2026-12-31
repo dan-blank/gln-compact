@@ -9,7 +9,6 @@ open AbcFoundations AbcFoundations.WittJets.WittPolynomials MvPolynomial
 
 variable [Size]
 
-section arith
 
 theorem two_le_size₂ (k : ℕ) : 2 ≤ Size.sz k := by have := Size.big k; omega
 
@@ -38,7 +37,6 @@ theorem thC_pos {k : ℕ} (s : ℕ) (hk : 0 < k) : 0 < thC k s := by
   unfold thC
   positivity
 
-end arith
 
 section
 variable {ι κ φ : Type} [Fintype ι] [Fintype κ] [Fintype φ] {n s k : ℕ} {p : ℕ} [Fact p.Prime]

@@ -1,6 +1,5 @@
 import Reciprocity.RegularWeight.Families.Patching.AutomorphicDataStatements
 import Reciprocity.RegularWeight.Families.ChangeOfWeight.UltraproductPowers
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -87,7 +86,6 @@ theorem stdPhiHolds : ChangeOfWeight.T.StdPhi := by
 end KillingAfterLocalization
 end ChangeOfWeight
 
-end
 end
 section
 

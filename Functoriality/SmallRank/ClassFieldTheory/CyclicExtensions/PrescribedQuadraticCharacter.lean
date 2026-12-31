@@ -5,7 +5,6 @@ import Functoriality.SmallRank.ClassFieldTheory.CyclicExtensions.GrunwaldPrimeDe
 section
 open NumberField IsDedekindDomain Filter Topology
 open scoped Classical Pointwise
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 1000000
 noncomputable section
 namespace AutomorphicTensorProduct
@@ -203,10 +202,8 @@ end AutomorphicTensorProduct
 
 end
 end
-section
 namespace AutomorphicTensorProduct
 theorem fl : Fl := ⟨places, grunwaldWangPrimeDegreeSplit_of_places places, quad places splitF, comp, towerF, splitF⟩
 theorem grunwaldWangPrimeDegreeSplit_holds : GrunwaldWangPrimeDegreeSplit := fl.a21
 theorem quad' : Quad := fl.quad
 end AutomorphicTensorProduct
-end

@@ -2,7 +2,6 @@ import GaussianModel.ArthurParameters.BaseChange.Convolution
 
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArthurParameters.Change
 open MeasureTheory Filter Topology DoubleCoset
 open scoped InnerProductSpace CompactlySupported Pointwise ENNReal NNReal

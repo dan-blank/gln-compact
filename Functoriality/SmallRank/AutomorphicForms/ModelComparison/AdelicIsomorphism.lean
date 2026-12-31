@@ -2,10 +2,7 @@ import Functoriality.SmallRank.Statements.AutomorphicRepresentations.CuspForms
 import Functoriality.SmallRank.Adeles.AdelicGroups.StrongApproximation
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter
 open scoped RestrictedProduct
-set_option linter.unusedSectionVars false
 noncomputable section
-set_option linter.unusedVariables false
-set_option linter.deprecated false
 namespace AutomorphicRepresentationsGL.CM
 open AdelicSymplecticBasics (Pl Fv)
 section gl

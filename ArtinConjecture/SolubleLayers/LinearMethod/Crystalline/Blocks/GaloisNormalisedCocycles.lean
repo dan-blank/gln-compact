@@ -4,7 +4,6 @@ import ArtinConjecture.SolubleLayers.LinearMethod.Blocks.Galois
 import ArtinConjecture.SolubleLayers.LinearMethod.Blocks.UniversalCharacter
 open Filter Topology
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinSoluble.L.Crys.CrystallineBlocks
 open Blk Chars
 

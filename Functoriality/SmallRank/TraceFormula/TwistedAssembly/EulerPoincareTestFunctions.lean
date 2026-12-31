@@ -6,7 +6,6 @@ import Functoriality.SmallRank.HeckeAlgebras.SphericalOperators.Multiplicativity
 import Functoriality.SmallRank.Lattices.AdelicLatticeDegree.Defs
 section
 open MeasureTheory Matrix Topology Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TwistedTraceFormula.E
 open UnitaryBaseChange
@@ -47,7 +46,6 @@ end
 end
 section
 open MeasureTheory Matrix Topology Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TwistedTraceFormula.E
 open UnitaryBaseChange
@@ -153,7 +151,6 @@ end
 section
 open scoped NumberField Matrix Topology Classical Matrix.Norms.Operator
 open NumberField MeasureTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TwistedTraceFormula
 open UnitaryBaseChange UnitaryTraceFormula
@@ -169,7 +166,6 @@ end
 section
 open scoped NumberField Matrix Topology Classical Matrix.Norms.Operator
 open NumberField MeasureTheory Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TwistedTraceFormula
 open UnitaryBaseChange UnitaryTraceFormula
@@ -199,7 +195,6 @@ end
 section
 open scoped NumberField Matrix Topology Classical Matrix.Norms.Operator
 open NumberField MeasureTheory Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TwistedTraceFormula
 open UnitaryBaseChange UnitaryTraceFormula
@@ -229,7 +224,6 @@ open scoped NumberField Matrix Topology Classical Matrix.Norms.Operator
 open NumberField MeasureTheory Filter
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (GLv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TwistedTraceFormula
 open UnitaryBaseChange UnitaryTraceFormula
@@ -252,7 +246,6 @@ end
 section
 open scoped NumberField Matrix Topology Classical Matrix.Norms.Operator
 open NumberField MeasureTheory Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TwistedTraceFormula
 namespace EulerPoincareTestFunction
@@ -327,7 +320,6 @@ end
 section
 open scoped NumberField Matrix Topology Classical Matrix.Norms.Operator
 open NumberField MeasureTheory Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TwistedTraceFormula
 open UnitaryBaseChange UnitaryTraceFormula

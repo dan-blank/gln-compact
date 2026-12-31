@@ -2,8 +2,6 @@ import ArtinConjecture.GaloisFields.ClassFieldTheory.PadicAvatar.FiniteIdeleChar
 import ForMathlib.Compatibility.MemLp
 import Functoriality.SmallRank.EllipticCurves.TateModule.Main
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 open NumberField IsDedekindDomain Filter Topology
 open scoped Classical

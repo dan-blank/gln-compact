@@ -12,7 +12,6 @@ import Functoriality.SmallRank.EtaleCohomology.Kummer.MultiplicativeGroup
 section
 open CategoryTheory Limits AlgebraicGeometry EtaleCohomologyTheory IsLocalRing
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace NearbyCycles
 namespace IntegralPointsAffineSections
 open IntegralModel₂

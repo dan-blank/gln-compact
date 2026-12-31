@@ -3,7 +3,6 @@ import Mathlib.Topology.Algebra.Ring.Basic
 import Mathlib.MeasureTheory.Group.FundamentalDomain
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open MeasureTheory Matrix
 open scoped Classical Pointwise
 noncomputable section

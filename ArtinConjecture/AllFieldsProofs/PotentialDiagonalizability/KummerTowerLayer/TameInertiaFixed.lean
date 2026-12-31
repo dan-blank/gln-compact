@@ -4,7 +4,6 @@ import ArtinConjecture.AllFieldsProofs.PotentialDiagonalizability.KummerTowerLay
 import ArtinConjecture.AllFieldsProofs.PotentialDiagonalizability.KummerTowerLayer.TiltRoots
 import ArtinConjecture.AllFieldsProofs.PotentialDiagonalizability.KummerTowerLayer.PowerRootsFixed
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.CyclotomicCharacterModPSquared
 open ArtinSoluble ArtinSoluble.L ArtinAllFields.EF.EveryFieldAutomorphy

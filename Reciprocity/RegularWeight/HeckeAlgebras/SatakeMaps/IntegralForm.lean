@@ -10,7 +10,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace IntegralSatakeForm
@@ -61,7 +60,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace IntegralSatakeValue
@@ -119,7 +117,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace SatakePartPowers
@@ -181,10 +178,8 @@ end SatakePartPowers
 end WeightedShifting
 end
 end
-section
 namespace WeightedShifting
 
 theorem frobeniusPowerNormPolynomial_holds : HeckePowerPolynomialStatement.FrobeniusPowerNormPolynomial := SatakePartPowers.frobeniusPowerNormPolynomial₂
 
 end WeightedShifting
-end

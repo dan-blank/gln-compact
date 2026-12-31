@@ -1,7 +1,6 @@
 import AnabelianGeometry.ReciprocityLaw.HodgeTateWeights.FillingDefs
 import AnabelianGeometry.ReciprocityLaw.Layers.Defs
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Weights

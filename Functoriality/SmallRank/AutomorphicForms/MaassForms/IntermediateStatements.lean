@@ -3,7 +3,6 @@ import Functoriality.SmallRank.Adeles.AdelicGroups.StrongApproximation
 import Functoriality.SmallRank.Adeles.AdelicGroups.ProductMeasures
 open NumberField IsDedekindDomain UpperHalfPlane Matrix MeasureTheory
 open scoped MatrixGroups ContDiff
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MaassForm
 open SymplecticTransfer AdelicSymplecticBasics

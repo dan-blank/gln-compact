@@ -5,7 +5,6 @@ import Reciprocity.RegularWeight.GaloisRepresentations.CongruenceRelation.LocalH
 section
 open scoped NumberField Matrix Classical
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori
 namespace IwahoriRelationTwist
@@ -91,7 +90,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori.FrobeniusTraceCongruence₂
 open EichlerShimuraIwahori.FrobeniusTraceCongruence (SplitInverseFrobeniusElements split_ne)

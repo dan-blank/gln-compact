@@ -2,7 +2,6 @@ import AnabelianGeometry.TeichmullerForms.Prym.Defs
 import AnabelianGeometry.TeichmullerForms.Moduli.Generic
 import AnabelianGeometry.TeichmullerForms.Transfer.Statement
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Forms.Prym
 open Moduli

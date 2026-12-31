@@ -3,7 +3,6 @@ import Functoriality.SmallRank.AutomorphicForms.TowerBaseChange.SplitPlaceIsomet
 import Functoriality.SmallRank.ClassFieldTheory.CyclicExtensions.GrunwaldPrimeDegree
 open NumberField IsDedekindDomain Filter Matrix
 open scoped Classical
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AutomorphicTensorProduct

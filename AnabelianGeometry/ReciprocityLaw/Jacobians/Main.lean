@@ -8,7 +8,6 @@ import AnabelianGeometry.ReciprocityLaw.Jacobians.PushForward
 import AnabelianGeometry.ReciprocityLaw.Jacobians.Quotient
 import AnabelianGeometry.ReciprocityLaw.Jacobians.Torsion
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Jacobians
 

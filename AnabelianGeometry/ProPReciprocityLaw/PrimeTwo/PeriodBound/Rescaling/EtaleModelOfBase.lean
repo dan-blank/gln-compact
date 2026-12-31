@@ -3,7 +3,6 @@ import AbelianVarieties.PadicPeriodBound.SiegelFamilies.Rescaling.IntegralModel
 import AbelianVarieties.PadicPeriodBound.SiegelFamilies.CompletedBase.Sheets
 import AbelianVarieties.PadicPeriodBound.SiegelFamilies.Assembly.Fields
 
-set_option autoImplicit false
 
 noncomputable section
 

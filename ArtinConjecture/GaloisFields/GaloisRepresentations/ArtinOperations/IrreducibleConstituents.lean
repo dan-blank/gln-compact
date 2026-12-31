@@ -1,7 +1,5 @@
 import ArtinConjecture.GaloisFields.GaloisRepresentations.ArtinOperations.TensorSumDual
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 open Polynomial
 noncomputable section
 namespace ArtinGaloisProofs.ArtinFamilyOperations

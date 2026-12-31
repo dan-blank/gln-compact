@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.EveryField.BlockStrata.Parabolic.Defs
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.ParabolicInduction.CompactSection
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical Pointwise
 namespace ArtinAllFieldsProofs.StrataBlockAnnihilation
@@ -259,7 +258,6 @@ variable (X : Side p K) (B : Blk N M K) (fin : B.V.Finite)
 section statements
 variable {R : Type} [CommRing R] [IsSt p R] [Algebra ℤ_[p] R] {S : Set (Pl K)} {δ : Fin N → (Af K)ˣ →* Rˣ}
 
-set_option linter.unusedSectionVars false in
 
 theorem ev_one (hδ : IsChar p S δ) (le : B.V ⊆ wild p K) {J : Subgroup (GA K M)} (hJ : IsCompactOpenSubgroupAt B.V J)
     (W₀ : Type) [AddCommGroup W₀] [Module R W₀] :

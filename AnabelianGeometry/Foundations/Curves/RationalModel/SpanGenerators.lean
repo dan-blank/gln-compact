@@ -8,7 +8,6 @@ noncomputable section
 
 namespace PadicSections.G.SpanGeneration
 
-set_option linter.unusedSectionVars false
 
 variable {Ω F : Type} [Field Ω] [IsAlgClosed Ω] [Field F] [Algebra Ω F] (hF : B.IsFunField Ω F)
 

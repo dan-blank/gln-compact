@@ -20,7 +20,6 @@ import Results.Clauses.AbelianVarieties.Assembly.MainFromFaltings
 import Results.Clauses.AbelianVarieties.Assembly.GeometricTheorems
 import AutomorphicForms.GeneralLinear.NumberFields.GaloisRepresentations.LanglandsGroupLocalParameters.FromTransfers
 
-set_option autoImplicit false
 
 namespace Collection.Top
 

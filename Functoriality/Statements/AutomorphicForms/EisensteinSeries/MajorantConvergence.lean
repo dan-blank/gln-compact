@@ -1,7 +1,6 @@
 import Functoriality.Statements.AutomorphicForms.EisensteinSeries.Statement
 open NumberField IsDedekindDomain MeasureTheory Matrix Filter Topology
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace IsobaricSumTheory.EisensteinMajorantConvergence
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk

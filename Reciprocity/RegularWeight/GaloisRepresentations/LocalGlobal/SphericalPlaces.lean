@@ -6,7 +6,6 @@ section
 open scoped NumberField Classical
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.SphericalLocalCompatibility
 def UnramifiedOfUnramifiedTrace : Prop := ∀ (l m : ℕ) [Fact l.Prime] (x : Pt) (ι : Ql l ≃+* ℂ) (r : Rep m (Ol l)) (φ : Par x),
@@ -79,7 +78,6 @@ end
 section
 open scoped NumberField Polynomial Classical Pointwise
 open NumberField Polynomial
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.SphericalLocalCompatibility
 open DworkFamily.St
@@ -184,7 +182,6 @@ section
 open scoped NumberField Classical
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.SphericalLocalCompatibility
 

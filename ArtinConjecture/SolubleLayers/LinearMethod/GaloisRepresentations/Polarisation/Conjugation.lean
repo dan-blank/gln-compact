@@ -6,7 +6,6 @@ open Matrix Lines
 variable {p : ℕ} [Fact p.Prime] {K : LimitField p} {A R ν ι κ : Type} [CommRing A] [CommRing R] [Algebra A R]
   [Fintype ν] [DecidableEq ν] [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
   {S T T' Z : Set (Place p)} {Q : ι → Marked p} {W W' : MatRep K.toSubgroup ν R} {ℓ : ι → ν → R}
-set_option linter.unusedSectionVars false
 
 theorem half_pos [Nonempty ν] (h : TotallyComplex K.toSubgroup) : 0 < half K ν := by
   have h0 : K.toSubgroup.index ≠ 0 := Subgroup.FiniteIndex.index_ne_zero

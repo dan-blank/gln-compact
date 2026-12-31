@@ -6,8 +6,6 @@ import Functoriality.SmallRank.PadicGroups.ZelevinskyClassification.LinkedSegmen
 import Functoriality.SmallRank.LFunctions.LocalRankinSelberg.EpsilonMonomial
 open NumberField MeasureTheory Matrix LocalCorrespondence LocalCorrespondence.LF
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalCorrespondence
 namespace GelfandKazhdanDual

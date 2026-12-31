@@ -1,8 +1,6 @@
 import Functoriality.AdmissibleClasses.ExactLifts.Statement
 open NumberField Filter Polynomial
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AdmissibleClasses.E.MonomialExactness
 open AutomorphicRepresentationsGL hiding WBC

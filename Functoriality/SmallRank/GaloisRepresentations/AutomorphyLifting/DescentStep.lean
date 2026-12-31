@@ -12,7 +12,6 @@ open AutomorphicRepresentationsGL (Cusp)
 noncomputable section
 namespace AutomorphyLifting.DescentStepTower
 open PolarisedDeformation
-set_option linter.unusedSectionVars false
 variable {n : ℕ}
 
 theorem regularAlgebraic_of_baseChange₃ (hUp : PolarisedDeformation.K.Up) {K K' : Fld} [NumberField K] [NumberField K'] (fa : Fd K) (tw : FieldTower₃ K K')

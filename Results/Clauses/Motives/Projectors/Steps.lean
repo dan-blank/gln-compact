@@ -2,7 +2,6 @@ import Results.Clauses.Motives.Projectors.Defs
 import Results.Clauses.EtaleCohomology.Automorphy.Statement
 import Results.Clauses.GaloisRepresentations.PureRepresentations.Defs
 
-set_option autoImplicit false
 
 noncomputable section
 

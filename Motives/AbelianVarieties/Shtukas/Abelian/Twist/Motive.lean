@@ -5,7 +5,6 @@ namespace ShtukaTheory.Abelian.Twist
 open Matrix Polynomial Filter Topology
 open scoped Kronecker
 
-set_option linter.unusedSectionVars false
 
 variable {ι ι' κ δ : Type} [Fintype ι] [Fintype ι'] [Fintype κ] [Fintype δ] [DecidableEq ι] [DecidableEq ι']
   [DecidableEq κ] [DecidableEq δ] {ℓ : ℕ} [Fact ℓ.Prime]

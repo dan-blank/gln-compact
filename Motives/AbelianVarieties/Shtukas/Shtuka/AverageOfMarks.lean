@@ -3,7 +3,6 @@ import Motives.AbelianVarieties.Shtukas.Shtuka.Frames
 import Motives.AbelianVarieties.Shtukas.Basic.AlmostAllPlaces
 open scoped FiniteCoverTheory.Flags
 
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace ShtukaTheory

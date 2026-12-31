@@ -2,7 +2,6 @@ import AnabelianGeometry.PadicSection.Excision.KatzLang
 import AnabelianGeometry.PadicSection.Excision.Ramification
 import AnabelianGeometry.PadicSection.Excision.Residue
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.PadicSection.Excision

@@ -1,10 +1,8 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.IntegralReduced.IntegralOfDomainStalks
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Smooth.StalkRegular
-section
 namespace FermatProofs.S_AlgebraicGeometry_geometricallyIntegral_of_smooth_of_geometricallyConnected
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
-set_option autoImplicit false
 
 universe u
 
@@ -36,11 +34,9 @@ theorem solution
 
 end S_AlgebraicGeometry_geometricallyIntegral_of_smooth_of_geometricallyConnected
 end FermatProofs
-end
 section
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
-set_option autoImplicit false
 
 universe u
 

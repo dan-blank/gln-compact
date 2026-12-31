@@ -3,7 +3,6 @@ import ForMathlib.Compatibility.MemLp
 import ArtinConjecture.AllFields.EveryField.Analysis.Series.IdentityPrinciple
 import ArtinConjecture.AllFields.EveryField.Analysis.Series.WeightExpansion
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped Classical Polynomial
 namespace ArtinAllFields.EF.An.RatioSeries
 open ArtinSoluble ArtinSoluble.L ArtinSoluble.L.Loc

@@ -7,7 +7,6 @@ import Functoriality.SmallRank.LFunctions.EpsilonFactors.Statement
 section
 open scoped Matrix Pointwise Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields.U.NonsplitElementEigenvalues
 
@@ -88,7 +87,6 @@ end
 section
 open scoped Matrix Pointwise Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields.U.NonsplitElementEigenvalues
 
@@ -157,7 +155,6 @@ end
 section
 open scoped Matrix Pointwise Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields.U
 namespace NonsplitElementEigenvalues

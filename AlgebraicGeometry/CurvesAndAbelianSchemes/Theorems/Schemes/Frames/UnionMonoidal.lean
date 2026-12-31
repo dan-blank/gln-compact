@@ -1,8 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.SectionsTensorBasic
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsFrameOn_of_iSup_monoidalV2
 
-set_option autoImplicit false
 
 universe u v
 
@@ -90,10 +88,8 @@ theorem solution
     rw [this, hg i]
 end S_AlgebraicGeometry_Scheme_Modules_IsFrameOn_of_iSup_monoidalV2
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u v
 

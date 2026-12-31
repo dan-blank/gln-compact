@@ -1,5 +1,4 @@
 import Reciprocity.RegularWeight.RigidGeometry.TateSeries.AdicSum
-section
 
 namespace PhiModuleTheory.D.ProductIndexAdicSums
 open ChangeOfWeight.TateRestrictedSeries
@@ -88,8 +87,6 @@ theorem null_of_deg2 (dx : X → ℕ) (dy : Y → ℕ) (hx : ∀ n, {i | dx i �
     · exact hp (Ideal.pow_le_pow_right (by omega) (h2 x y))
 
 end PhiModuleTheory.D.ProductIndexAdicSums
-end
-section
 
 namespace PhiModuleTheory.O.RestrictionSubExactSequence
 open ChangeOfWeight.TateRestrictedSeries
@@ -143,8 +140,6 @@ theorem nsum_eq_zero_of_forall_eq_zero [IsAdicComplete I B] {g : J → B} (hg : 
 
 end
 end PhiModuleTheory.O.RestrictionSubExactSequence
-end
-section
 
 namespace PhiModuleTheory.O.CoordinateReindexEquiv
 open ChangeOfWeight.TateRestrictedSeries
@@ -182,4 +177,3 @@ theorem adicSum_equiv₂ [IsHausdorff I B] (e : J ≃ J') (g : J' → B) :
 
 end
 end PhiModuleTheory.O.CoordinateReindexEquiv
-end

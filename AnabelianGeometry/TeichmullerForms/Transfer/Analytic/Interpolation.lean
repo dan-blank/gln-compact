@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Transfer.Analytic.AffineExtension
 import AnabelianGeometry.TeichmullerForms.Transfer.Levels
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Transfer.Analytic

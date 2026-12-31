@@ -3,7 +3,6 @@ import Reciprocity.AllWeights.AutomorphicForms.GaloisConjugates.Main
 import Reciprocity.AllWeights.PadicHodgeTheory.LocalGlobalCompatibility.FormParameters
 import GaussianModel.RankTwo.CombinedTheorems
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField

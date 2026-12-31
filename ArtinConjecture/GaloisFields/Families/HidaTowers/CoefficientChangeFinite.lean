@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.Families.TowerCompactness.EndomorphismReduction
 import ArtinConjecture.SolubleLayers.Algebra.IwasawaAlgebra.Kernel
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace ArtinGaloisProofs.TowerImageFiniteness
 open ArtinSoluble

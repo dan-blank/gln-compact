@@ -1,9 +1,7 @@
 import ForMathlib.Compatibility.Declarations
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_pullback_map_app_eq_smul_of_forall_app_eq_smul
 
-set_option autoImplicit false
 
 universe u
 
@@ -96,10 +94,8 @@ theorem solution
   exact hnat.symm.trans h1.symm
 end S_AlgebraicGeometry_Scheme_Modules_pullback_map_app_eq_smul_of_forall_app_eq_smul
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

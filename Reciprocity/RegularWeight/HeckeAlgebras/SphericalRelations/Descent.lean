@@ -15,8 +15,6 @@ open CharactersWithLocalConditions (Fld)
 open AdelicSymplecticBasics (Pl Fv)
 open ArithmeticGroupCohomology (Level dbl localToAdelicGL localComponentGL GLa)
 open NormFunctor (opS LvJ)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers
 namespace SphericalOperatorLevel
@@ -138,8 +136,6 @@ section
 open ChangeOfWeight CategoryTheory NumberField
 open CharactersWithLocalConditions (Fld)
 open LocalLiftingRing (Cf OE)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers
 namespace ConeAnnihilation
@@ -204,8 +200,6 @@ open LocalLiftingRing (Cf OE)
 open ArithmeticGroupCohomology (GLa)
 open IwahoriModel (Rank)
 open NormFunctor (LvJ)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers
 namespace SphericalOperatorRelation

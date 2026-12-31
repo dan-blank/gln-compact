@@ -9,7 +9,6 @@ import Reciprocity.RegularWeight.GaloisRepresentations.TorsionLimits.IntegralLim
 import Reciprocity.RegularWeight.NumberFields.Places.CongruenceUnits
 import Reciprocity.RegularWeight.HeckeAlgebras.KernelOperators.ApproximatePoints
 import Reciprocity.RegularWeight.AutomorphicForms.UnitaryCuspForms.KernelIntertwining
-section
 
 noncomputable section
 namespace NearbyCycles
@@ -53,7 +52,6 @@ theorem unif_holds : Classicality.UniformPowersUnitLimitDefs.Unif := by
   exact Ideal.sum_mem _ fun σ _ => Ideal.mul_mem_left _ _ (IdealPowerPointwise.prodMem g K σ)
 
 end NearbyCycles
-end
 end
 section
 
@@ -122,7 +120,6 @@ theorem constantsLiftToInvariants_holds : Classicality.UniformPowersUnitLimitDef
 end NearbyCycles
 end
 end
-section
 
 namespace Classicality
 namespace UnitTorsionInputs
@@ -130,8 +127,6 @@ theorem pointFactorsThroughUltrafilter₂ : BoundaryPointStatements.PointFactors
 theorem genVal : GenericElementValue.GenVal := GenericElementValue.genVal_holds pointFactorsThroughUltrafilter₂ (CentralScalarLimit.zetaLim pointFactorsThroughUltrafilter₂)
 end UnitTorsionInputs
 end Classicality
-end
-section
 
 namespace Classicality
 namespace UnitTorsionInputs
@@ -139,4 +134,3 @@ theorem tpCen (h : T.CentralElementsAction) : UnitTorsionStatements.RealUnitCent
   realUnitCentralScalarOfInputs_holds (existsDeepRealUnitOfUnitEx_holds realLevelUnitIsDeep_holds NearbyCycles.localNormInfiniteOrder_holds) (invariantProdCongrScalar_holds NearbyCycles.unif_holds NearbyCycles.zLim_holds NearbyCycles.constantsLiftToInvariants_holds) h unitEx_holds
 end UnitTorsionInputs
 end Classicality
-end

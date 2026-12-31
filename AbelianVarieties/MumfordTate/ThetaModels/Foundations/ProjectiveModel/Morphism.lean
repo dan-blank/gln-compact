@@ -198,7 +198,6 @@ open CategoryTheory AlgebraicGeometry Limits MvPolynomial
 variable {K Ω : Type} [Field K] [Field Ω] {X T : Over (Spec (.of K))} {e : K →+* Ω}
     {S : Set (specOverBase e ⟶ T)}
 section
-section
 variable {R R' : Type} [CommRing R] [CommRing R'] {Y : Scheme.{0}} {U V : Y.Opens}
     {P : Spec (.of R) ⟶ Y}
 
@@ -367,7 +366,6 @@ theorem exists_local_hom_of_sections [IsReduced T.left] {ι : Type} (c : Project
     rw [(cancel_mono hW.fromSpec).1 (e'.trans (specMap_evaluation_fromSpec hW h).symm),
       ← Spec.map_comp_assoc, key', specMap_evaluation_fromSpec]
 
-end
 
 theorem hom_ext_of_dense [IsReduced T.left] [IsSeparated X.hom] (hS : IsVeryDense ((·.left) '' S))
     {f g : T ⟶ X}

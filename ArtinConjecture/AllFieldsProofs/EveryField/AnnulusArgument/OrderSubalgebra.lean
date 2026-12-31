@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.EveryField.AnnulusArgument.OrderSpan
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 namespace ArtinAllFieldsProofs.CoefficientLiftEvaluation

@@ -2,7 +2,6 @@ import AnabelianGeometry.ReciprocityLaw.UnrestrictedRamification.LocalCurveModel
 import AnabelianGeometry.ReciprocityLaw.UnrestrictedRamification.MultiplierStatements
 import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.SectionOne.Part39
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Strong

@@ -1,6 +1,5 @@
 import AnabelianGeometry.ProPReciprocityLaw.Bound.Presentation
 
-set_option autoImplicit false
 
 open MvPolynomial
 

@@ -9,8 +9,6 @@ import Functoriality.SmallRank.ModuliSpaces.PELModuli.Statements
 import Functoriality.SmallRank.ModuliSpaces.PELModuli.ShimuraVarietyExistence
 import Functoriality.SmallRank.ModuliSpaces.PELModuli.LieAlgebraStatements
 import Functoriality.SmallRank.AbelianVarieties.AbelianSchemes.HomomorphismDescent
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 section
@@ -89,16 +87,10 @@ end
 end
 end MiddleDegreeVanishing
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 end MiddleDegreeVanishing
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 section
@@ -115,5 +107,4 @@ end SG
 end
 end
 end MiddleDegreeVanishing
-end
 end

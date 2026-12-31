@@ -2,7 +2,6 @@ import Functoriality.SmallRank.Statements.CMFields.TensorSymmetricPowers
 import Functoriality.SmallRank.AutomorphicForms.QuadraticInduction.BiquadraticEulerPolynomials
 open NumberField Filter Polynomial
 open scoped Classical
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace TotallyRealFunctoriality.TemperednessDescent

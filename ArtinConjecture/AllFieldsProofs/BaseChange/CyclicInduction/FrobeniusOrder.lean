@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.EisensteinDivisor.Ladder.Level
 import ArtinConjecture.AllFields.Monodromy.InitialPointLemmas
 import ArtinConjecture.SolubleLayers.SelmerGroups.LimitFields.Main
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.CyclicColumnMatrices
 open ArtinAllFields ArtinAllFields.EisensteinLadder ArtinSoluble

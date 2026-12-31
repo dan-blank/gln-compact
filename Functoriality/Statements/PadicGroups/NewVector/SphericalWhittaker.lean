@@ -12,8 +12,6 @@ import Functoriality.Statements.PadicGroups.NewVector.FixedVectors
 import Functoriality.Statements.PadicGroups.NewVector.JacquetPiatetskiShapiroShalika
 section
 open NumberField IsDedekindDomain Matrix Filter Topology MeasureTheory Polynomial
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace WeilDeligneDictionary.SphericalWhittakerDual
@@ -158,8 +156,6 @@ end
 section
 open NumberField Filter Matrix Polynomial
 open scoped Classical Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace WeilDeligneDictionary.SphericalLanglandsType
@@ -238,8 +234,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology MeasureTheory Polynomial
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace WeilDeligneDictionary.NewVectorPolynomialUniqueness
@@ -346,8 +340,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology MeasureTheory Polynomial
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace WeilDeligneDictionary.NewVectorPolynomialUniqueness
@@ -466,8 +458,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix Filter Polynomial
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeilDeligneDictionary.WhittakerSchurSeries
 open SymplecticTransfer AdelicSymplecticBasics LocalHarmonicAnalysis AutomorphicRepresentationsGL
@@ -562,8 +552,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology MeasureTheory Polynomial
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace WeilDeligneDictionary.WhittakerSchurSeries
@@ -658,11 +646,9 @@ theorem ser : Ser := by
 end WeilDeligneDictionary.GenericNewVector
 end
 end
-section
 namespace WeilDeligneDictionary.GenericNewVector
 theorem newVector_of_supercuspidal_correspondence (S : AutomorphicRepresentationsGL.SupercuspidalCorrespondenceExists) : NewVectorTheorem :=
   have f := feC S sphericalVectorExists_holds lOrd (lUni lOrd) ser csD laurentMultipleCoefficients_holds
   have x := finX ser vanish f
   newV ser f (essential ser x (hecke sphericalVectorExists_holds ser vanish) (noZero sphericalVectorExists_holds lOrd ser laurentMultipleCoefficients_holds x) null) (supp ser) grp
 end WeilDeligneDictionary.GenericNewVector
-end

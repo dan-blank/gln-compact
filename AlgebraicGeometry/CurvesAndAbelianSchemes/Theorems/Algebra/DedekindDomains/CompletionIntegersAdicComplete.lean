@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_IsDedekindDomain_HeightOneSpectrum_isAdicComplete_adicCompletionIntegers
 
-set_option autoImplicit false
 universe u v
 open IsDedekindDomain
 set_option maxHeartbeats 6400000
@@ -112,10 +110,8 @@ theorem solution
     exact hLmem n
 end S_IsDedekindDomain_HeightOneSpectrum_isAdicComplete_adicCompletionIntegers
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 universe u v
 open IsDedekindDomain
 theorem IsDedekindDomain.HeightOneSpectrum.isAdicComplete_adicCompletionIntegers

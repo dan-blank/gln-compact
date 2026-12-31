@@ -2,7 +2,6 @@ import ZilberPink.SiegelEffective.UniformBounds.CuttingOut
 import ZilberPink.SiegelEffective.OptimalSubvarieties.SpecialDimensionCount
 import ZilberPink.SiegelEffective.OptimalSubvarieties.NoetherianQuotients
 
-set_option autoImplicit false
 noncomputable section
 namespace SiegelEffective.X
 open SiegelZilberPink MvPolynomial SpecialDimensionCount

@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.Statements.UnramifiedComputations.SplitSurje
 import ArtinConjecture.GaloisFields.Statements.UnramifiedComputations.SplitFunctionalHypotheses
 import ArtinConjecture.GaloisFields.Statements.UnramifiedComputations.KirillovWitnesses
 set_option autoImplicit false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArtinGalois.AutomorphicHeckeAnalysis.SplitWeightUnramifiedDensity
 

@@ -1,6 +1,5 @@
 import Reciprocity.LocalLanglands.FunctionalEquations.DeligneSerre
 
-set_option autoImplicit false
 
 open Complex
 

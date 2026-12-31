@@ -315,7 +315,6 @@ open CategoryTheory Limits AlgebraicGeometry Opposite EtaleCohomologyTheory
 noncomputable section
 namespace UniformisedCohomology
 namespace FibreMapContinuity
-set_option linter.unusedSectionVars false
 open BarComplexFibres OpenPartExtension
 variable {Λ : Type} [CommRing Λ] {G D : Type} [Group G] [TopologicalSpace D] [MulAction G D]
   (hH : StHomeo) (hP : StPtsMap) (hO : Orient G D) {U' U : UniformisationData₃ Λ G D} (m : U'.Mor U) (A' : CompactAnalyticModel U') (A : CompactAnalyticModel U)
@@ -371,7 +370,6 @@ open CategoryTheory Limits AlgebraicGeometry Opposite EtaleCohomologyTheory
 noncomputable section
 namespace UniformisedCohomology
 namespace FibreSectionCover
-set_option linter.unusedSectionVars false
 open BarComplexFibres OpenPartExtension FibreMapContinuity
 variable {Λ : Type} [CommRing Λ] {G D : Type} [Group G] [TopologicalSpace D] [MulAction G D]
   (hH : StHomeo) (hP : StPtsMap) (hO : Orient G D) {U' U : UniformisationData₃ Λ G D} (m : U'.Mor U) (A' : CompactAnalyticModel U') (A : CompactAnalyticModel U)
@@ -449,7 +447,6 @@ open CategoryTheory Limits AlgebraicGeometry Opposite EtaleCohomologyTheory
 noncomputable section
 namespace UniformisedCohomology
 namespace FibrePointLifting
-set_option linter.unusedSectionVars false
 open BarComplexFibres OpenPartExtension FibreMapContinuity FibreSectionCover
 variable {Λ : Type} [CommRing Λ] {G D : Type} [Group G] [TopologicalSpace D] [MulAction G D]
   (hH : StHomeo) (hP : StPtsMap) (hO : Orient G D) {U' U : UniformisationData₃ Λ G D} {m : U'.Mor U} {A' : CompactAnalyticModel U'} {A : CompactAnalyticModel U}
@@ -537,7 +534,6 @@ open CategoryTheory Limits AlgebraicGeometry Opposite EtaleCohomologyTheory
 noncomputable section
 namespace UniformisedCohomology
 namespace TautologicalSectionClass
-set_option linter.unusedSectionVars false
 open BarComplexFibres OpenPartExtension FibreMapContinuity FibreSectionCover FibrePointLifting
 
 section gen
@@ -608,7 +604,6 @@ open CategoryTheory Limits AlgebraicGeometry Opposite EtaleCohomologyTheory
 noncomputable section
 namespace UniformisedCohomology
 namespace OffGraphOpen
-set_option linter.unusedSectionVars false
 open BarComplexFibres OpenPartExtension FibreMapContinuity FibreSectionCover FibrePointLifting TautologicalSectionClass
 
 theorem ex_off {W X₁ Y : SmallScheme₂} {c : X₁ ⟶ Y} [Etale c] [IsSeparated c] (b₁ b₂ : W ⟶ X₁) (hb : b₁ ≫ c = b₂ ≫ c) :
@@ -681,7 +676,6 @@ open CategoryTheory Limits AlgebraicGeometry Opposite EtaleCohomologyTheory
 noncomputable section
 namespace UniformisedCohomology
 namespace GraphRestriction
-set_option linter.unusedSectionVars false
 open BarComplexFibres OpenPartExtension FibreMapContinuity FibreSectionCover FibrePointLifting TautologicalSectionClass OffGraphOpen
 
 section gen
@@ -751,7 +745,6 @@ open CategoryTheory Limits AlgebraicGeometry Opposite EtaleCohomologyTheory
 noncomputable section
 namespace UniformisedCohomology
 namespace TraceValueComparison
-set_option linter.unusedSectionVars false
 open BarComplexFibres OpenPartExtension FibreMapContinuity FibreSectionCover FibrePointLifting TautologicalSectionClass OffGraphOpen GraphRestriction
 variable {Λ : Type} [CommRing Λ] {G D : Type} [Group G] [TopologicalSpace D] [MulAction G D]
   (hH : StHomeo) (hP : StPtsMap) (hO : Orient G D) {U' U : UniformisationData₃ Λ G D} {m : U'.Mor U} {A' : CompactAnalyticModel U'} {A : CompactAnalyticModel U}

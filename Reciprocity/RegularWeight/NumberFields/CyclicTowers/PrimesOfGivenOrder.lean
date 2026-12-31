@@ -102,7 +102,6 @@ theorem tseq (n W : ℕ) (hn : n ≠ 0) :
 
 end DeRhamReciprocity.MonodromyResidualImage.CyclotomicPrimeOrder
 end
-section
 
 namespace DeRhamReciprocity.MonodromyResidualImage.SquarefreePrimeProduct
 
@@ -173,8 +172,6 @@ theorem orderOf_dvd_two_mul_of_pow_eq_neg_one {q : ℕ} [Fact q.Prime] (hq : q �
   exact ZMod.neg_one_ne_one this
 
 end DeRhamReciprocity.MonodromyResidualImage.SquarefreePrimeProduct
-end
-section
 
 namespace DeRhamReciprocity.MonodromyResidualImage.PrimeOrderIndexing
 
@@ -258,8 +255,6 @@ theorem e_gt {p e K : ℕ} [Fact e.Prime] (hK : 0 < K) (h : orderOf (p : ZMod e)
   omega
 
 end DeRhamReciprocity.MonodromyResidualImage.PrimeOrderIndexing
-end
-section
 
 namespace DeRhamReciprocity.MonodromyResidualImage.JordanLemma
 
@@ -324,7 +319,6 @@ theorem jordan {Γ : Type} [Group Γ] [Finite Γ] (H : Subgroup Γ) (h : ∀ g :
   omega
 
 end DeRhamReciprocity.MonodromyResidualImage.JordanLemma
-end
 section
 
 open Matrix

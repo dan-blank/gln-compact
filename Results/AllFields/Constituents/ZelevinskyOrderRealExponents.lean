@@ -1,6 +1,5 @@
 import Results.AllFields.Constituents.MultisegmentRanks
 
-set_option autoImplicit false
 
 open Multiset
 open scoped Classical

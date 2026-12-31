@@ -6,9 +6,7 @@ import ArtinConjecture.GaloisFields.AutomorphicForms.SpanOfForm.CuspidalRepresen
 import ArtinConjecture.GaloisFields.Assembly.MainTheorems.LocalUniquenessLemmas
 import ArtinConjecture.GaloisFields.AutomorphicForms.EigensystemFiniteness.FixedVectors
 set_option autoImplicit false
-set_option linter.unusedVariables false
 set_option maxHeartbeats 800000
-set_option linter.unusedSectionVars false
 open NumberField IsDedekindDomain Filter
 noncomputable section
 namespace ArtinGaloisProofs.LocalComponentTransfer

@@ -2,7 +2,6 @@ import AbelianVarieties.UniformBounds.Hecke
 import AbelianVarieties.UniformBounds.Markings.BlockSum
 import ZilberPink.SiegelEffective.UniformBounds.FibrePowerStatements
 
-set_option autoImplicit false
 noncomputable section
 namespace AndrePinkZannierTheory
 open SiegelZilberPink SiegelEffective SiegelEffective.U Matrix

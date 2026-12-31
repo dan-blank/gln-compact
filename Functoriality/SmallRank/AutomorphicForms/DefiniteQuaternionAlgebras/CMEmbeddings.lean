@@ -6,7 +6,6 @@ open scoped NumberField Quaternion Classical TensorProduct
 open NumberField Matrix QuadraticAlgebra
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (RP FiniteAdeles₄ reE ev)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.CMFieldEmbedding₂
 theorem sq_case {k : Type} [Field k] [CharZero k] {a b r : k} (ha : a ≠ 0) (h : r ^ 2 = a) :
@@ -163,7 +162,6 @@ section
 open scoped NumberField Quaternion Classical TensorProduct
 open NumberField Matrix AutomorphyLiftingStatement DefiniteUnitaryGroup WeilDeligneTheory.F WeilDeligneTheory.A UnitaryTraceComparison.CMClassFieldTheory
 open AutomorphicRepresentationsGL (RP FiniteAdeles₄ reE)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.AdelicConjugation₂
 variable {F : Type} [Field F] [NumberField F] [IsTotallyReal F]

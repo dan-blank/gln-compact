@@ -3,9 +3,6 @@ import ForMathlib.Compatibility.MemLp
 import Functoriality.SmallRank.GaloisRepresentations.LocalLiftingRings.UniversalProperty
 set_option autoImplicit false
 set_option maxHeartbeats 800000
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.style.haveILetI false
 open scoped TensorProduct
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing
 noncomputable section

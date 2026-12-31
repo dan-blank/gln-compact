@@ -1,7 +1,6 @@
 import Functoriality.Statements.Statements.LanglandsQuotients.GlobalBlocks
 open NumberField Matrix
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk

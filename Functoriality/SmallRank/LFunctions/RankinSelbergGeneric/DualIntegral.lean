@@ -4,8 +4,6 @@ import Functoriality.SmallRank.LFunctions.RankinSelberg.DensityTheorem
 section
 open NumberField Matrix MeasureTheory Filter Topology
 open scoped Matrix.Norms.Operator Classical ComplexConjugate ComplexOrder ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.GenericDualIntegral
 open LocalIntegrandEulerProduct hiding tI
@@ -236,8 +234,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ComplexOrder Matrix.Norms.Operator ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.GenericDualIntegral
 open EqualRankIntegral
@@ -305,8 +301,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ComplexOrder Matrix.Norms.Operator ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.GenericDualIntegral
 open EqualRankIntegral

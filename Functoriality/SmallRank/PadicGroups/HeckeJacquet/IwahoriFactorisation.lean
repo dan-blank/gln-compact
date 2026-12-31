@@ -4,7 +4,6 @@ import Functoriality.SmallRank.PadicGroups.Iwahori.Decomposition
 import Functoriality.SmallRank.TraceFormula.UnitaryComparison.Defs
 open Matrix
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.ContractingHeckeOperators
 open SymplecticTransfer SymplecticTransfer.LB LocalHarmonicAnalysis.Jac AdelicSymplecticBasics UnitaryBaseChange.LocalDoubleCosetMatching

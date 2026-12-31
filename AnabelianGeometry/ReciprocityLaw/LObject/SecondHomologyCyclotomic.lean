@@ -1,7 +1,6 @@
 import AnabelianGeometry.ReciprocityLaw.LObject.SecondHomologyCharacter
 import AnabelianGeometry.ReciprocityLaw.LObject.PuncturedCurve
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.LObject

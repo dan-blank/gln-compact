@@ -2,7 +2,6 @@ import AnabelianGeometry.TeichmullerForms.Moduli.Reduction.Deuring
 import AnabelianGeometry.TeichmullerForms.Moduli.Reduction.Lattice
 import AnabelianGeometry.TeichmullerForms.Moduli.Reduction.NormalCover
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Moduli

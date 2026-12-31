@@ -266,8 +266,6 @@ end
 section
 open scoped Topology ENNReal Classical
 open MeasureTheory Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.BlockIntegralVolume
 open SimpleTraceFormula UnitaryBaseChange UnitaryBaseChange.Ct
@@ -592,8 +590,6 @@ open NumberField Polynomial Matrix
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.BlockIntegralVolume
 theorem cyc_poly {k R : Type} [Field k] [CommRing R] (f : k →+* R) {n : ℕ} (A : Matrix (Fin n) (Fin n) k) {w : Fin n → k}
@@ -757,8 +753,6 @@ open NumberField Polynomial Matrix
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.BlockIntegralVolume
 theorem conj_k {k : Type} [Field k] {n : ℕ} (g g' : GL (Fin n) k) (h : g.val.charpoly.Separable)
@@ -1030,8 +1024,6 @@ open NumberField Polynomial Matrix
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.BlockIntegralVolume
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {N : ℕ}
@@ -1135,8 +1127,6 @@ open NumberField Polynomial Matrix
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.BlockIntegralVolume
 theorem map_aeval' {R S : Type} [CommRing R] [CommRing S] {n : ℕ} (f : R →+* S) (M : Matrix (Fin n) (Fin n) R) (p : R[X]) :
@@ -1283,8 +1273,6 @@ section
 open scoped NumberField Matrix Classical
 open NumberField Polynomial Matrix
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula
 open BlockIntegralVolume

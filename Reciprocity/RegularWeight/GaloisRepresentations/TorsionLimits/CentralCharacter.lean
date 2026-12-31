@@ -15,7 +15,6 @@ open PolarisedDeformation (PS)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace SatakeSubmultiset
@@ -71,7 +70,6 @@ open PolarisedDeformation (PS)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace InteriorCohomologyKernel
@@ -174,7 +172,6 @@ open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent unitaryProductLevel₂)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 def ResX {O B Δ : Type} [CommRing O] [CommRing B] [Monoid Δ] (_f : O →+* B) (a : FiniteCoefficientModule B Δ) : Type := a.X
@@ -258,7 +255,6 @@ open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent unitaryProductLevel₂)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace InteriorCohomologyKernel
@@ -311,13 +307,11 @@ end PrimeInIdeal
 end Classicality
 end
 end
-section
 
 namespace Classicality
 theorem genVOf_holds (hV : GenericElementValue.GenVal) : T.GenVOf :=
   BoundaryPointStatements.genVOf_of_primeMemFrameIdeal PrimeInIdeal.primeMemFrameIdeal_holds (GenericElementNonvanishing₂.genNz (GenericElementValue.genNzA hV))
 end Classicality
-end
 section
 
 open ChangeOfWeight Filter NumberField
@@ -329,7 +323,6 @@ open LocalLiftingRing (Cf OE)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace LimitRepCharacterStatements

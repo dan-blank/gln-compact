@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.Analysis.Runge.Cauchy
 import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryVectors.PrincipalUnitsSite
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped Classical
 namespace ArtinAllFields.EF.An.Runge
 open ArtinSoluble ArtinSoluble.L ArtinSoluble.L.Loc Filter Topology

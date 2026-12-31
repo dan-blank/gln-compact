@@ -1,6 +1,5 @@
 import Results.AllFields.SatoTate.Reduction
 
-set_option autoImplicit false
 
 open NumberField Filter Complex RingOfIntegers
 

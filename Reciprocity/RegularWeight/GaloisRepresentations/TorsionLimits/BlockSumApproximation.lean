@@ -30,8 +30,6 @@ open LocalLiftingRing (Cf OE)
 open IwahoriModel (Rank)
 open scoped Classical Pointwise Matrix
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace SmoothUnramifiedCharacter
@@ -380,8 +378,6 @@ open LocalLiftingRing (Cf OE)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace LimitRepSemisimplicity
@@ -651,7 +647,6 @@ theorem limitRep_semisimple_holds : LimitRepCharacterStatements.SemisimpleOnSequ
 end Classicality
 end
 end
-section
 
 namespace Classicality
 namespace UnitTorsionInputs
@@ -664,4 +659,3 @@ theorem a2Lim (hM : T.CuspFormRepAtSphericalPlace) (hD : EichlerShimuraIwahori.R
   a2LimOf hM hD curve hU galU hL sidonMultisetUnique_holds seqLim_holds refinedPointConjStable_holds prinEx_holds rayF
 end UnitTorsionInputs
 end Classicality
-end

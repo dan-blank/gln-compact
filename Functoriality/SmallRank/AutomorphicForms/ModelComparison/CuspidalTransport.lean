@@ -3,7 +3,6 @@ import Functoriality.SmallRank.AutomorphicForms.ModelComparison.AdelicIsomorphis
 import Functoriality.SmallRank.AutomorphicForms.LocalComponents.AdelicTopology
 section
 open MeasureTheory Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicRepresentationsGL.CM
 open SymplecticTransfer
@@ -109,11 +108,7 @@ end AutomorphicRepresentationsGL.CM
 end
 end
 section
-set_option linter.unusedVariables false
-set_option linter.deprecated false
-set_option linter.unusedSimpArgs false
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicRepresentationsGL.CM
 open AdelicSymplecticBasics (Pl Fv)
@@ -267,11 +262,7 @@ end AutomorphicRepresentationsGL.CM
 end
 end
 section
-set_option linter.unusedVariables false
-set_option linter.deprecated false
-set_option linter.unusedSimpArgs false
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicRepresentationsGL.CM
 open AdelicSymplecticBasics (Pl Fv)
@@ -469,11 +460,7 @@ end AutomorphicRepresentationsGL
 end
 end
 section
-set_option linter.unusedVariables false
-set_option linter.deprecated false
-set_option linter.unusedSimpArgs false
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicRepresentationsGL.CM
 open AdelicSymplecticBasics (Pl Fv)

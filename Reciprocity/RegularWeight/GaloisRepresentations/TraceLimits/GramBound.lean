@@ -5,7 +5,6 @@ section
 open NumberField
 open CharactersWithLocalConditions
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -94,7 +93,6 @@ open LocalLiftingRing (Cf OE)
 open ArithmeticGroupCohomology (GLa GLq rationalToAdelicGL₅)
 open FramedDeformation (Trc HasRepresentativeNear TaylorWilesPrimes CyclotomicTowerGroup)
 open NormFunctor (TaylorWilesLevelData LvJ levelAwayFromPrime levelArithmeticSubgroup arithmeticSubgroupEmbedding sphericalHeckeMultiset IxS TwOf placesOverSplitPrimes heckeComparisonPlaces₂ AnnihilatesLatticeCohomology IntegersModPrimePow LatOf IsHyperspecialOutsideLevel AdmissibleFieldData IsPrincipalCongruenceLevel IsHeckeEigenvalueOfRep TorsionRepOfLevel TorsionLocalCondition mkT incO elementarySymmetricValue Cmn)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -249,8 +247,6 @@ end DegreeShiftingAssembly
 end WeightedShifting
 end
 end
-section
 namespace WeightedShifting
 theorem degreeShiftingOfInputs_holds₂ : DegreeShiftingOfInputs := DegreeShiftingAssembly.degreeShiftingOfInputs_holds
 end WeightedShifting
-end

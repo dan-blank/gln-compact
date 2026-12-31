@@ -8,7 +8,6 @@ import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.HeckeTranslates.HeckeTransl
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.Statement
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.TateModule.Motives
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Two
 open AnabelianReciprocityLaw.DeRham (AxSenTate)

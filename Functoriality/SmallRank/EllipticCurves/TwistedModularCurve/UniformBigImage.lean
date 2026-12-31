@@ -113,7 +113,6 @@ theorem bigImageUniform_aux (hCh : CharactersWithLocalConditions.Chebotarev) (hH
 end MoretBaillyTheory.BigImageEllipticCurve
 end
 end
-section
 namespace MoretBaillyTheory
 theorem bigImageUniform_of (hCh : CharactersWithLocalConditions.Chebotarev) (hH : AutomorphyLiftingStatement.Hermite) (hX : EllipticTateModule.T.TateModuleExistence) (hB : EllipticTateModule.T.GoodReductionBasics) (hT : EllipticTateModule.T.TateModuleGoodReduction)
     (hD : EllipticTateModule.T.TateDeterminantCyclotomic) (hO : EllipticTateModule.T.OrdinaryUnramifiedQuotient) (h5 : EllipticTateModule.T.FiveTorsionSplitOrdinary) (hR : EllipticTateModule.T.CyclotomicPowerReciprocity) (hI : EllipticTateModule.T.AbelianInertiaImages) (hS : EllipticTateModule.T.SplitPrimesBoundedPPart)
@@ -122,15 +121,12 @@ theorem bigImageUniform_of (hCh : CharactersWithLocalConditions.Chebotarev) (hH 
 theorem bigImageChebotarev_of_bigImageUniform (hCh : CharactersWithLocalConditions.Chebotarev) (hI : EllipticTateModule.T.AbelianInertiaImages) (hu : MoretBaillyTheory.T.BigImageUniform) : MoretBaillyTheory.T.BigImageChebotarev :=
   BigImageEllipticCurve.bigImageChebotarev_aux hCh hI hu
 end MoretBaillyTheory
-end
-section
 namespace MoretBaillyTheory
 open EllipticTateModule EllipticTateModule.L
 theorem bigImageUniform_holds : T.BigImageUniform :=
   bigImageUniform_of cheb WeilDeligneTheory.hermite L.existenceProperty L.goodReductionBasics₂ L.tateModuleGoodReduction₂ L.tateDeterminantCyclotomic_holds L.ordinaryUnramifiedQuotient_holds L.fiveTorsionSplitOrdinary_holds EllipticTateModule.rec EllipticTateModule.ine (EllipticTateModule.sel cheb) EllipticTateModule.dck
 theorem bigImageChebotarev_holds : T.BigImageChebotarev := bigImageChebotarev_of_bigImageUniform cheb EllipticTateModule.ine bigImageUniform_holds
 end MoretBaillyTheory
-end
 section
 open WeierstrassCurve
 open EllipticTateModule (Pt xc E1 IsIntegralUnitDiscriminant Gd IsResidueEmbedding red pm)

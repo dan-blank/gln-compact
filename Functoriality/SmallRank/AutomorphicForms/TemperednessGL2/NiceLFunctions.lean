@@ -2,7 +2,6 @@ import Functoriality.SmallRank.AutomorphicForms.TemperednessGL2.Defs
 import Functoriality.SmallRank.AutomorphicForms.QuadraticBaseChange.Niceness
 open NumberField Filter Complex Polynomial
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace GT.H
 open AutomorphicRepresentationsGL hiding WBC

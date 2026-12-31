@@ -2,7 +2,6 @@ import AnabelianGeometry.PadicSection.Basic.Ultrametric
 import AnabelianGeometry.PadicSection.EigenvalueCount.DiscDefs
 import AnabelianGeometry.PadicSection.EigenvalueCount.DiscRing
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.PadicSection.Count
 open Polynomial IsLocalRing

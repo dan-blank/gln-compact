@@ -792,7 +792,6 @@ theorem core_hyp (H : Hyp) : Core := by
 end LocalGlobalTorsion.T.TwistedTraceFamily
 end
 end
-section
 
 namespace LocalGlobalTorsion.T
 theorem core_of (hext : Ext) (hsep : Sep) (hspl : Spl) (hsrj : SurjectiveOfResidualTraceNe) (hgf : GaloisFamilyExists) (hadm : AdmEx) (hcft : RayClassGaloisCharacters) : Core :=
@@ -800,4 +799,3 @@ theorem core_of (hext : Ext) (hsep : Sep) (hspl : Spl) (hsrj : SurjectiveOfResid
     TwistedTraceFamily.frobeniusCharacterValues_holds TwistedTraceFamily.conjF_holds₂, TwistedTraceFamily.inertiaCharacterValues_holds TwistedTraceFamily.conjF_holds₂, TwistedTraceFamily.ramEx_holds, TwistedTraceFamily.traceInertiaInvariance_holds, TwistedTraceFamily.tOne_holds,
     TwistedTraceFamily.exS_holds⟩
 end LocalGlobalTorsion.T
-end

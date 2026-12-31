@@ -6,7 +6,6 @@ import ZilberPink.Siegel.WeaklySpecial.RationalTransport
 import ZilberPink.Siegel.WeaklySpecial.TranslationsAndCompacts
 import ZilberPink.Siegel.WeaklySpecial.LocalFiniteness
 
-set_option autoImplicit false
 namespace SiegelZilberPink
 
 variable {g : ℕ}

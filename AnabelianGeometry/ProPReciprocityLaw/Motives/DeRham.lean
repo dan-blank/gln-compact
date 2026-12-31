@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.Motives.DeRhamCurves
 import AnabelianGeometry.ProPReciprocityLaw.Motives.LevelCurves
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Motives
 open AnabelianReciprocityLaw.DeRham

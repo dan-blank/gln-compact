@@ -2,8 +2,6 @@ import Functoriality.SmallRank.LFunctions.RankinSelbergUnfolding.MirabolicUnfold
 import Functoriality.SmallRank.LFunctions.RankinSelberg.EqualRankStatements
 open NumberField Matrix MeasureTheory Filter Topology
 open scoped ComplexConjugate ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.GlobalIntegralRelations
 open SymplecticTransfer AutomorphicRepresentationsGL RankinSelbergTheory.C2

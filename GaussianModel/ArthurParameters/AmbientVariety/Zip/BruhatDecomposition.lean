@@ -6,7 +6,6 @@ namespace ArthurParameters.Ambient.Zip
 
 open Matrix Finset
 
-set_option linter.unusedSectionVars false
 
 variable {I R S : Type} [Fintype I] [DecidableEq I] [CommRing R] [CommRing S] {A A' B B' C : Finset I} {M X Y : Matrix I I R} {v : I → R}
   {g : GL I R}

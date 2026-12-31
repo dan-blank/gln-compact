@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.HarmonicAnalysis.ClassFunctions.ConjugationAverage
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open MeasureTheory Complex Filter
 open scoped Classical ComplexConjugate
 noncomputable section

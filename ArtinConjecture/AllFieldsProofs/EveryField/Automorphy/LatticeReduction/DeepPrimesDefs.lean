@@ -6,7 +6,6 @@ import ArtinConjecture.AllFields.EveryField.PatchedComplexes.TotalComplex
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.Patching
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.Chart
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 open scoped Classical

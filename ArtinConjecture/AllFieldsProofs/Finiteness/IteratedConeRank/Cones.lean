@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.EveryField.PatchedComplexes.TotalComplexCone
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.TotalComplexRank
 import ArtinConjecture.AllFieldsProofs.PatchedComplexes.ChartFiniteness.MappingCone
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.IteratedConeRank
 open CategoryTheory Limits ArtinAllFields.EF.Sh

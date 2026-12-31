@@ -4,7 +4,6 @@ import ArtinConjecture.AllFieldsProofs.Analysis.CoefficientValues.Overconvergent
 import ArtinConjecture.AllFieldsProofs.Analysis.CoefficientValues.HighestCoefficientDominance
 import ArtinConjecture.AllFields.EveryField.Analysis.BoundaryVector.Main
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Polynomial
 namespace ArtinAllFieldsProofs.AnalyticCoefficientValues

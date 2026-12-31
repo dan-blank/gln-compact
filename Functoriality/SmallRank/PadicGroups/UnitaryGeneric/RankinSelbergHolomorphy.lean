@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.LFunctions.LocalRankinSelberg.QuotientIntegral
 import Functoriality.SmallRank.LFunctions.LandauLemma.ExponentBound
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology Set
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalHarmonicAnalysis.Ms
 open SymplecticTransfer AdelicSymplecticBasics WhittakerFunctionals LocalHarmonicAnalysis.GelfandKazhdan LocalHarmonicAnalysis.MirabolicRankinSelberg SymplecticTransfer.E2

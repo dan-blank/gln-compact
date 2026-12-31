@@ -99,10 +99,8 @@ theorem locVer' (hc : CFT) (hA : T.WeakApproximation₃) (hO : T.OpenSub) : T.Lo
 end ClassFieldsTheory
 end
 end
-section
 namespace ClassFieldsTheory
 theorem deligne41 : WeilDeligneTheory.DeligneEpsilonExistsUnique₂ :=
   deligneEpsilonExistence_of_finite_level classFieldTheory_of_reciprocity (delFin classFieldTheory_of_reciprocity chebotarev_holds₂ heckeFunctionalEquation_holds₃ sumL stab tateNe wa openSub) (locVer' classFieldTheory_of_reciprocity wa openSub) brauer0
 theorem deligne511 : WeilDeligneTheory.Del511 := del511 classFieldTheory_of_reciprocity deligne41 heckeFunctionalEquation_holds₃ sumL brauer0
 end ClassFieldsTheory
-end

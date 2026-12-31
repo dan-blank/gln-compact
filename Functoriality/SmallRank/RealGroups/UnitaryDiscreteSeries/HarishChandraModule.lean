@@ -5,7 +5,6 @@ import Functoriality.SmallRank.AutomorphicForms.FlathNumberField.CasimirOperator
 section
 open Matrix Set Filter
 open scoped InnerProductSpace
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker.Adm
 open SymplecticTransfer LocalHarmonicAnalysis LocalHarmonicAnalysis.HarishChandraAdmissibility
@@ -146,7 +145,6 @@ end
 section
 open Matrix Set
 open scoped InnerProductSpace Nat Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker.Adm
 open SymplecticTransfer LocalHarmonicAnalysis LocalHarmonicAnalysis.NumberFieldFlath
@@ -385,6 +383,4 @@ theorem UnitaryWhittaker.stAdm : UnitaryWhittaker.StAdm := fun ι _ _ S hS π d 
     obtain ⟨z, -, rfl⟩ := back d QK (w2 (GW hy)) h'
     exact z.2
 end
-end
-section
 end

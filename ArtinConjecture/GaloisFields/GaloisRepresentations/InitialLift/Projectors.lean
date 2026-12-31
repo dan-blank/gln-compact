@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.Statements.Automorphy.IntermediateStatements
 import Functoriality.SmallRank.GaloisRepresentations.LocalLiftingRings.Statement
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open scoped Matrix Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing ArtinGalois.Loc ArtinGalois.Lift
 open IsLocalRing

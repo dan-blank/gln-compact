@@ -3,7 +3,6 @@ import ArtinConjecture.GaloisFields.Statements.ThetaSystems.FiniteCentralCharact
 import ArtinConjecture.GaloisFields.Statements.SpectralDecomposition.MeasurableDensities
 import ArtinConjecture.GaloisFields.Statements.ConverseTheorem.MeanLocalContinuation
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField
 open scoped Classical
 noncomputable section

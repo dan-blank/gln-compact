@@ -4,9 +4,7 @@ import ArtinConjecture.GaloisFields.HeckeAlgebras.ParahoricEigenline.BlockMatric
 import ArtinConjecture.GaloisFields.LFunctions.GodementJacquet.ZetaIntegralGL1
 import ArtinConjecture.GaloisFields.LFunctions.Doubling.UnramifiedTestFunction
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
-set_option linter.style.haveILetI false
 set_option maxHeartbeats 800000
 attribute [-instance] AutomorphicRepresentationsGL.matrixMeasurableSpace SymplecticTransfer.fvMeas
 open MeasureTheory Matrix Filter ArtinGalois.EllipticWhittakerLocal

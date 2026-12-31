@@ -1,6 +1,5 @@
 import AnabelianGeometry.SectionConjecture.Statement.Schemes
 
-set_option autoImplicit false
 
 noncomputable section
 namespace SectionsAndComplements

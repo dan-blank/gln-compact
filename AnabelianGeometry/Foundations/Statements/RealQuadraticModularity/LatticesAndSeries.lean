@@ -4,7 +4,6 @@ import AnabelianGeometry.Foundations.AutomorphicForms.HilbertModularity.NarrowCl
 import AnabelianGeometry.Foundations.NumberFields.UnramifiedCharacters.PrimesAndOrbits
 import AnabelianGeometry.Foundations.Statements.RealQuadraticModularity.GroupAction
 
-set_option linter.unusedVariables false
 
 noncomputable section
 

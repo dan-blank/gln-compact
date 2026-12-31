@@ -4,7 +4,6 @@ import Mathlib.Analysis.Complex.Cardinality
 import Functoriality.SmallRank.PadicGroups.GeometricLemma.SubgroupHaarMeasures
 section
 open Set Filter Topology MeasureTheory Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WhittakerFunctionals
 open SymplecticTransfer SymplecticTransfer.GeometricLemmaDoubleCoset
@@ -110,7 +109,6 @@ end
 end
 section
 open Set Filter Topology MeasureTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WhittakerFunctionals
 open SymplecticTransfer SymplecticTransfer.GeometricLemmaDoubleCoset

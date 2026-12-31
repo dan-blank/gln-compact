@@ -7,7 +7,6 @@ import Functoriality.SmallRank.ModuliSpaces.UnitaryShimuraModels.PointsWithModel
 import Functoriality.SmallRank.ModuliSpaces.UnitaryShimuraModels.FiniteAlgebras
 import Functoriality.SmallRank.AbelianVarieties.AbelianSchemes.SubgroupBaseChange
 section
-set_option linter.style.haveILetI false
 set_option backward.isDefEq.respectTransparency.types false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite IsLocalRing NumberField
 noncomputable section
@@ -71,7 +70,6 @@ end UnitaryShimuraModels
 end
 end
 section
-set_option linter.style.haveILetI false
 set_option backward.isDefEq.respectTransparency.types false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite IsLocalRing NumberField
 noncomputable section
@@ -228,7 +226,6 @@ end UnitaryShimuraModels
 end
 end
 section
-set_option linter.style.haveILetI false
 set_option backward.isDefEq.respectTransparency.types false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite IsLocalRing NumberField
 noncomputable section
@@ -504,7 +501,6 @@ end UnitaryShimuraModels
 end
 end
 section
-set_option linter.style.haveILetI false
 set_option backward.isDefEq.respectTransparency.types false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite IsLocalRing NumberField
 noncomputable section
@@ -600,7 +596,6 @@ end UnitaryShimuraModels
 end
 end
 section
-set_option linter.style.haveILetI false
 set_option backward.isDefEq.respectTransparency.types false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite IsLocalRing NumberField
 noncomputable section
@@ -823,7 +818,6 @@ end UnitaryShimuraModels
 end
 end
 section
-set_option linter.style.haveILetI false
 set_option backward.isDefEq.respectTransparency.types false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite IsLocalRing NumberField
 noncomputable section

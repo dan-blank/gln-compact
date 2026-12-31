@@ -686,8 +686,6 @@ theorem localNormFromTensor_holds : LocalNormFromTensor := by
   rw [localNorm_eq₂ hxy.1 ((isExt_iff hxy.1).1 hf)]
 end SimpleTraceFormula.Aux
 end
-section
 namespace SimpleTraceFormula
 theorem aux : GlobalDivisionAlgebraExists := aux_of Aux.galoisOver Aux.localNormFromTensor_holds
 end SimpleTraceFormula
-end

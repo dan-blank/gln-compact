@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.RankInduction.PotentialDiagonalizability.
 import Functoriality.SmallRank.PadicHodgeTheory.PeriodRings.TiltNorm
 import Reciprocity.RegularWeight.PadicHodgeTheory.Polytope.UnitMoves
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.ColumnSumUnitMoves
 open PadicHodge ArtinAllFieldsProofs.PotentialDiagonalisability

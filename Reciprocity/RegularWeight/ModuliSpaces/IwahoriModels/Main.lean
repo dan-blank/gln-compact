@@ -43,7 +43,6 @@ import Reciprocity.RegularWeight.HeckeAlgebras.OrdinaryCount.HeckeRelations
 import Reciprocity.RegularWeight.HeckeAlgebras.OrdinaryCount.CorrespondenceCounts
 import Reciprocity.RegularWeight.ModuliSpaces.Correspondences.LevelMapOnCharts
 import Reciprocity.RegularWeight.ModuliSpaces.ExtremeCell.CentralHeckeElement
-section
 noncomputable section
 namespace UnitaryVanishing
 open IwahoriModel (Rank)
@@ -64,8 +63,6 @@ theorem modelSystemExists_of_dk_pk (hd : DK) (hp : PointHypotheses₃) : ModelSy
 theorem genericFibrePointsExist_of_dk_pk (hd : DK) (hp : PointHypotheses₃) : GenericFibrePointsExist := iwahori_generic_points rkAll (mk_all hd) hp HDone.hecke_coset_statements_hold
 end UnitaryVanishing
 end
-end
-section
 noncomputable section
 namespace UnitaryVanishing
 open IwahoriModel (Rank)
@@ -84,9 +81,7 @@ theorem van_ofC (L : LocalIsogenyTheory) (hE : EndAbs) (hA : IwahoriModel.HeckeC
     (fun p _ => NearbyCycles.extRotM p) NearbyCycles.extFin_all
 end UnitaryVanishing
 end
-end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 noncomputable section
 namespace UnitaryVanishing
@@ -268,7 +263,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 noncomputable section
 namespace UnitaryVanishing
@@ -359,7 +353,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 noncomputable section
 namespace UnitaryVanishing
@@ -443,7 +436,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 noncomputable section
 namespace UnitaryVanishing
@@ -643,7 +635,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 noncomputable section
 namespace UnitaryVanishing
@@ -737,7 +728,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 noncomputable section
 namespace UnitaryVanishing
@@ -755,8 +745,6 @@ theorem tanQRn_of_tangentBoundAtTwists (K : IwahoriModel.LocalIsogenyCalculus) (
 end UnitaryVanishing
 end
 end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryVanishing
 open IwahoriModel (Rank)
@@ -778,9 +766,7 @@ theorem tangentBoundAtTwists_of (h₁ : NonordinaryChainExists) (h₂ : ChainBou
   exact h₂ O W L g κ hl w t _ _ _ _ _ C ht (S.rk p) hC
 end UnitaryVanishing
 end
-end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 noncomputable section
 namespace UnitaryVanishing
@@ -914,7 +900,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField IsLocalRing
 open scoped Matrix
 noncomputable section
@@ -951,7 +936,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField
 open scoped Matrix
 noncomputable section
@@ -1109,7 +1093,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 noncomputable section
 namespace UnitaryVanishing
@@ -1156,7 +1139,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField IsLocalRing
 open scoped Matrix
 noncomputable section
@@ -1301,7 +1283,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField IsLocalRing
 open scoped Matrix
 noncomputable section
@@ -1499,7 +1480,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField IsLocalRing
 open scoped Matrix
 noncomputable section
@@ -1693,7 +1673,6 @@ theorem nonordinaryChainExists_of_dvdReversal (K : IwahoriModel.LocalIsogenyCalc
 end UnitaryVanishing
 end
 end
-section
 noncomputable section
 namespace UnitaryVanishing
 open IwahoriModel (Rank)
@@ -1725,8 +1704,6 @@ theorem locD_of (K : IwahoriModel.LocalIsogenyCalculus) (rk : IwahoriModel.RkCal
     etCrit := etCrit_of, assOf := assOf_of }
 end UnitaryVanishing
 end
-end
-section
 namespace UnitaryVanishing.HDone
 open IwahoriModel (Rank)
 variable [Rank]
@@ -1737,9 +1714,7 @@ theorem sphericalAlgebraCommutative_holds : SphericalAlgebraCommutative := Unita
 theorem hFin : HFin := UnitaryVanishing.hFin cosU uOperatorsCommute_holds iwahoriHeckeGenerationCounts_holds satakeActionOnSphericalVectors_holds sphericalAlgebraCommutative_holds
 theorem endAbs : EndAbs := endAbs_of cosU sphericalAlgebraCommutative_holds hFin
 end UnitaryVanishing.HDone
-end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 namespace IwahoriModel
@@ -1751,7 +1726,6 @@ theorem stepType_preserved_by_primeTo_hecke (hD : UnitaryVanishing.DK) (hM : Uni
   step_types_preserved UnitaryVanishing.rkAll hD hM.kerPt hM.grpM hM.chainExists hM.dvrPoint hM.levelModelExists hM.levelModelPoints heckeCorrCompatPrimeToL_holds hkIsogU
 end IwahoriModel
 end
-section
 noncomputable section
 namespace UnitaryVanishing
 open IwahoriModel (Rank)
@@ -1760,5 +1734,4 @@ theorem locD : LocalIsogenyTheory := locD_of rkAll.basicHypotheses rkAll.rkCalc 
 theorem van_ofD (hC : ∀ p k : ℕ, p.Prime → 0 < k → NearbyCycles.UniformAbstractVanishing (ZMod (p ^ k)) p) : Van :=
   van_ofC locD HDone.endAbs IwahoriModel.heckeCorrMapExists_holds (IwahoriModel.stepType_preserved_by_primeTo_hecke (statement_of_hypotheses locD) (mk_all (statement_of_hypotheses locD))) hC
 end UnitaryVanishing
-end
 end

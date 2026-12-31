@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.HeckeTranslates.MobiusTransform
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.CrystallineComparison.ThetaCoordinates
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Two.Hecke

@@ -2,7 +2,6 @@ import Reciprocity.RegularWeight.Algebra.LiftingAlgebra.UltralimitOfQuotients
 import Reciprocity.RegularWeight.Algebra.CompleteLocalRings.PowerSeriesPresentation
 import Reciprocity.RegularWeight.GaloisRepresentations.DeformationPaths.UnramifiedCharacters
 import Reciprocity.RegularWeight.Algebra.CompleteLocalRings.JacobianDerivation
-section
 
 namespace FramedDeformation
 
@@ -19,7 +18,6 @@ theorem primeDimensionBound_holds : FramedDeformation.T.PrimeDimensionBound :=
 
 end FramedDeformation
 
-end
 section
 
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing PolarisedDeformation IsLocalRing MvPolynomial

@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.RankInduction.LocalBlockLemma.Main
 import ArtinConjecture.AllFieldsProofs.RankInduction.BlockTangentBound.Main
 
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 namespace ArtinAllFieldsProofs.BlockCountTangentBound

@@ -3,8 +3,6 @@ import Functoriality.SmallRank.RealGroups.ArchimedeanWhittaker.RealComplexStatem
 section
 open MeasureTheory Filter Topology Set
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker.ArchimedeanZetaAssembly
 open ArchimedeanWhittakerTheory.ArchimedeanWhittakerEstimates BaseChangeAndInduction
@@ -229,8 +227,6 @@ end
 section
 open MeasureTheory Filter Topology Set
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker.ArchimedeanZetaAssembly
 open ArchimedeanWhittakerTheory.ArchimedeanWhittakerEstimates BaseChangeAndInduction
@@ -431,8 +427,6 @@ end
 section
 open MeasureTheory Filter Topology Set
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker.ArchimedeanZetaAssembly
 open ArchimedeanWhittakerTheory.ArchimedeanWhittakerEstimates BaseChangeAndInduction

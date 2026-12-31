@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.Reduction.Flat
 import AnabelianGeometry.ProPReciprocityLaw.Reduction.Addition
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Reduction

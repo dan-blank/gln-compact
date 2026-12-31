@@ -103,7 +103,6 @@ end
 end
 section
 open Finset Equiv Equiv.Perm Matrix
-set_option linter.unusedVariables false
 noncomputable section
 namespace AlternantLaplaceExpansion
 variable {a b : ℕ}
@@ -238,7 +237,6 @@ end
 end
 section
 open Finset Equiv Equiv.Perm Matrix
-set_option linter.unusedVariables false
 noncomputable section
 namespace AlternantLaplaceExpansion
 variable {a b : ℕ} {R : Type*} [CommRing R]
@@ -344,8 +342,6 @@ end
 end
 section
 open scoped Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.UnitaryOrbitalIntegral
 section abs
@@ -452,8 +448,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula
 section loc
@@ -558,8 +552,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula
 def WeylCharacterFormulaGeneralLinear : Prop := ∀ (N d : ℕ) (l : Fin N → ℤ) (ξ : GL (Fin N) ℂ →* WeilDeligneTheory.Mat d ℂ), DefiniteUnitaryGroup.IsHighestWeightRep l ξ → ∀ (g : GL (Fin N) ℂ)
@@ -691,8 +683,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.UnitaryOrbitalIntegral
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {𝔅 : Type} [Ring 𝔅] [Algebra E 𝔅] [StarRing 𝔅]
@@ -895,8 +885,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.UnitaryOrbitalIntegral
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {N : ℕ}
@@ -1018,7 +1006,6 @@ end
 end
 section
 open Finset Matrix Polynomial
-set_option linter.unusedVariables false
 noncomputable section
 namespace AlternantLaplaceExpansion
 variable {a b N : ℕ}
@@ -1145,7 +1132,6 @@ end
 end
 section
 open Finset Matrix Polynomial
-set_option linter.unusedVariables false
 noncomputable section
 namespace AlternantLaplaceExpansion
 variable {a b : ℕ}
@@ -1180,7 +1166,6 @@ end
 end
 section
 open Finset Matrix Polynomial
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula
 
@@ -1562,7 +1547,6 @@ open scoped NumberField Matrix WithZeroTopology Classical
 open NumberField Polynomial Matrix WithZero IsDedekindDomain AutomorphyLiftingStatement
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceFormula.IdempotentGramDeterminant
 section abs
@@ -1815,8 +1799,6 @@ theorem comb {I J : Type} [Fintype I] [DecidableEq I] [Fintype J] [DecidableEq J
 end UnitaryTraceFormula.IdempotentGramDeterminant
 end
 end
-section
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula
 theorem weylCharacterFormulaGeneralLinear_holds : WeylCharacterFormulaGeneralLinear := by
@@ -1837,5 +1819,4 @@ theorem weylCharacterFormulaGeneralLinear_holds : WeylCharacterFormulaGeneralLin
   rw [e0, e1]
   exact a
 end UnitaryTraceFormula
-end
 end

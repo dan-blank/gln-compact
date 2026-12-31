@@ -12,7 +12,6 @@ open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFie
 noncomputable section
 variable {p : ℕ} [Fact p.Prime]
 
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 theorem r1_cusp_atEveryPrime (hEx : MarkedGroupDataExist₂AtEveryPrime p) (hE : SenEigenvalueOfTwistedVectorAtEveryPrime p) {X : CtxAtEveryPrime p} {M M' : ModAtEveryPrime X} (z : PtAtEveryPrime M)
     (π : M'.B →ₗ[ℤ_[p]] M.B) (hle : M'.V ≤ M.V) (hπ : ∀ w ∈ M'.V, M.ab w = π (M'.ab w)) (ψ : AddChar M'.B ℂ_[p])

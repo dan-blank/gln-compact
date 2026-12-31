@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.Statements.ThetaSystems.EllipticParameterShape
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField
 noncomputable section
 open scoped Classical

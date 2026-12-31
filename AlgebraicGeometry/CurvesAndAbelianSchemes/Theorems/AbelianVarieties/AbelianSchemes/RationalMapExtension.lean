@@ -12,13 +12,11 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.Neron
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.IntegralReduced.ReducedOfSmooth
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.PartialActions.JacobianFaithfulnessOnJets
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.PartialActions.JacobianFixedPointOfAction
-section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_isGreatest_opens_difference_extension_of_dense
 
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 1600000
 
-set_option autoImplicit false
 
 universe u
 
@@ -203,15 +201,12 @@ theorem _root_.GoodReductionJacobian.RelativeGroupLaw.exists_isGreatest_opens_di
   GoodReductionJacobian.RelativeGroupLaw.WeilExtField.DOM.main G t V hV v
 end S_GoodReductionJacobian_RelativeGroupLaw_exists_isGreatest_opens_difference_extension_of_dense
 end FermatProofs
-end
-section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_opens_diagonal_difference_extension_of_forall_ringKrullDim_le_one
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 1600000
 
-set_option autoImplicit false
 
 universe u
 
@@ -718,11 +713,8 @@ theorem _root_.GoodReductionJacobian.RelativeGroupLaw.exists_opens_diagonal_diff
   GoodReductionJacobian.RelativeGroupLaw.WeilExtField.DiagonalKrullDimension.exists_open_containing_diagonal k G t V hV v
 end S_GoodReductionJacobian_RelativeGroupLaw_exists_opens_diagonal_difference_extension_of_forall_ringKrullDim_le_one
 end FermatProofs
-end
-section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_extension_of_diagonal_difference_extension_of_dense
 
-set_option autoImplicit false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 1600000
 
@@ -983,13 +975,10 @@ p2m_reactivate "FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_ext
 
 end S_GoodReductionJacobian_RelativeGroupLaw_exists_extension_of_diagonal_difference_extension_of_dense
 end FermatProofs
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_exists_comp_eq_of_isOpenImmersion_of_abelianSchemePropertyBundle
 attribute [-instance] instTopologicallyFGOfFiniteType
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
-set_option autoImplicit false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 1600000
 
@@ -1099,4 +1088,3 @@ p2m_reactivate "FermatProofs.S_AlgebraicGeometry_exists_comp_eq_of_isOpenImmersi
 
 end S_AlgebraicGeometry_exists_comp_eq_of_isOpenImmersion_of_abelianSchemePropertyBundle
 end FermatProofs
-end

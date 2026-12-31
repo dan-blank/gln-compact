@@ -1,7 +1,6 @@
 import Results.Clauses.AutomorphicForms.TwistedDescent.IntermediateStatements
 import Results.Clauses.LFunctions.LanglandsLifts.BrauerNesbittUnitary
 
-set_option autoImplicit false
 
 open Function
 

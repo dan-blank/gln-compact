@@ -1,6 +1,5 @@
 import Results.Clauses.AutomorphicForms.NewformSatoTate.HeckeLaw
 
-set_option autoImplicit false
 
 noncomputable section
 

@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.Count.Edges.Tensors
 import AnabelianGeometry.ProPReciprocityLaw.Count.Periods.Lefschetz
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Two.Count.Columns

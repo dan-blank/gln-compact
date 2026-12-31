@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_toDescentData_map_bijective_of_openCover
 
-set_option autoImplicit false
 
 universe v u
 
@@ -664,7 +662,6 @@ theorem solution
   AlgebraicGeometry.Scheme.Modules.HomZar.main g L₁ L₂ hg
 end S_AlgebraicGeometry_Scheme_Modules_toDescentData_map_bijective_of_openCover
 end FermatProofs
-end
 section
 
 universe v u

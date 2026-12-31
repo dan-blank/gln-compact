@@ -11,7 +11,6 @@ open AbcFoundations HCone HeightLimitLattices PeriodBoundConeSystems JetModuleSy
 open JetModuleSystems.S MumfordTateTateForms.LG Rc JetModuleSystems.Vl MvPolynomial
 open MumfordTateTateForms.AW (Fil FD)
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 attribute [-instance] CStarMatrix.instHMulOfFintypeOfMulOfAddCommMonoid
 theorem exists_fun_eventually_of_eventually_exists₃ {l : Filter ℕ} {P : ℕ → Type} [∀ j, Nonempty (P j)] {r : ∀ j, P j → Prop} (h : ∀ᶠ j in l, ∃ y, r j y) : ∃ f : ∀ j, P j, ∀ᶠ j in l, r j (f j) :=
   ⟨fun j => epsilon (r j), h.mono fun _ => epsilon_spec⟩

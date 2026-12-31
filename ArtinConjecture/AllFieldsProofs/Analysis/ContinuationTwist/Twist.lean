@@ -3,7 +3,6 @@ import ArtinConjecture.AllFieldsProofs.Analysis.ContinuationTwist.TwistContinuat
 import ArtinConjecture.AllFieldsProofs.Analysis.ContinuationTwist.TwistFarCharacters
 import ArtinConjecture.AllFieldsProofs.Analysis.ContinuationTwist.TwistTrivialCharacter
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.ContinuationTwist
 open _root_.ArtinAllFields _root_.ArtinAllFields.EF _root_.ArtinAllFields.EF.An ArtinSoluble ArtinSoluble.L ArtinSoluble.CA IsLocalRing Iwasawa Filter

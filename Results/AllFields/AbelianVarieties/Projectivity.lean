@@ -7,7 +7,6 @@ import Motives.AbelianVarieties.ClassicalResults.AbelianVarieties.NeronOggShafar
 import Motives.AbelianVarieties.ClassicalResults.AbelianVarieties.NeronOggShafarevich.GlobalGeneration
 import Motives.AbelianVarieties.ClassicalResults.AbelianVarieties.NeronOggShafarevich.FiniteMapOfSections
 
-set_option autoImplicit false
 
 open NumberField AlgebraicGeometry CategoryTheory Limits ReciprocityAllWeights.EtaleCohomologyOfVarieties IsDedekindDomain
 

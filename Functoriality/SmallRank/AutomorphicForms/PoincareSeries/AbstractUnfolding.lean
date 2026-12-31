@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.Adeles.AdelicGroups.HaarMeasures
 open MeasureTheory Filter
 open scoped ENNReal
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SymplecticTransfer.AbstractUnfolding
 variable {H : Type} [Group H] [TopologicalSpace H] [IsTopologicalGroup H] [SecondCountableTopology H]

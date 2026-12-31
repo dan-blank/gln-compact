@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.GaloisRepresentations.BalancedRepresentat
 import ArtinConjecture.AllFieldsProofs.GaloisRepresentations.BalancedRepresentations.RelativeChebotarevEigenvalues
 import ArtinConjecture.AllFieldsProofs.EveryField.CuspidalWeights.CharacterWeight
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.ClassicalPointWeights.Zero
 open ArtinAllFieldsProofs.Top DworkFamily.St ArtinAllFieldsProofs.P3_11 Filter ArtinAllFieldsLemmas.HeckeAvatarWeights NumberField

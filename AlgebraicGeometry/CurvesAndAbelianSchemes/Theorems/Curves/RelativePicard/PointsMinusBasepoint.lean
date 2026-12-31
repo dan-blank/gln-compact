@@ -2,10 +2,8 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Abel
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RelativeCartierDivisors.PointDivisorPullback
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleIdealSheaves.InverseModulePullback
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.AlgebraicallyTrivialSubgroup
-section
 namespace FermatProofs.S_AlgebraicGeometry_RelPicard_nonempty_ajFamily_fibre_iso
 
-set_option autoImplicit false
 
 universe u
 
@@ -48,7 +46,6 @@ theorem solution
   · exact iE ≪≫ eqToIso (congrArg Scheme.IdealSheafData.module hE')
 end S_AlgebraicGeometry_RelPicard_nonempty_ajFamily_fibre_iso
 end FermatProofs
-end
 section
 
 universe u
@@ -63,10 +60,8 @@ theorem AlgebraicGeometry.RelPicard.nonempty_abelJacobiFamily_fibre_iso
     Nonempty ((Scheme.Modules.pullback (baseChangeSnd a t)).obj (abelJacobiFamily (a := a) ε) ≅
       pointSubBasepointModule (a := a) t ε) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_RelPicard_nonempty_ajFamily_fibre_iso.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_RelPicard_isAlgEquivZero_pointSubBasepoint
 
-set_option autoImplicit false
 
 universe u
 
@@ -87,7 +82,6 @@ theorem solution
     exact ⟨i ≪≫ (fstPullbackToProdSpecPullbackIso a _).symm⟩
 end S_AlgebraicGeometry_RelPicard_isAlgEquivZero_pointSubBasepoint
 end FermatProofs
-end
 section
 
 universe u
@@ -101,10 +95,8 @@ theorem AlgebraicGeometry.RelPicard.isAlgEquivZero_pointSubBasepoint
     (P ε : SchemeHomOver (𝟙 (Spec (CommRingCat.of k))) a) :
     IsAlgEquivZero a ((Scheme.Modules.pullback (toProdSpec a)).obj (pointSubBasepointModule (a := a) P ε)) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_RelPicard_isAlgEquivZero_pointSubBasepoint.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_RelPicard_IsAlgEquivZero_of_iso_pointsSubBasepoint
 
-set_option autoImplicit false
 
 universe u
 
@@ -130,7 +122,6 @@ theorem solution
   exact IsAlgEquivZero.of_fst_pullback_iso e (key Ps)
 end S_AlgebraicGeometry_RelPicard_IsAlgEquivZero_of_iso_pointsSubBasepoint
 end FermatProofs
-end
 section
 
 universe u

@@ -2,7 +2,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobi
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawFibre
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Schemes.FibreEndomorphism
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_GoodReductionJacobian_abelianSchemePropertyBundle_fibreStr
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
@@ -32,7 +31,6 @@ theorem solution
   exact h1
 end S_GoodReductionJacobian_abelianSchemePropertyBundle_fibreStr
 end FermatProofs
-end
 section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian

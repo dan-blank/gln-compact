@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.TraceFormula.NonsplitSectionIntegrabilityPositive.Corner
 set_option autoImplicit false
-set_option linter.all false
 set_option maxHeartbeats 800000
 open NumberField IsDedekindDomain MeasureTheory Matrix Filter
 open scoped Classical ComplexConjugate Topology

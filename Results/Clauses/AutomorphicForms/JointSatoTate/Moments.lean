@@ -3,7 +3,6 @@ import Results.Clauses.AutomorphicForms.NewformSatoTate.EquidistributedClasses
 import Results.Clauses.AutomorphicForms.CuspFormCorrespondence.BoundedVectors
 import Results.Clauses.AutomorphicForms.IsobaricReciprocity.AlmostEverywhereMatching
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 noncomputable section

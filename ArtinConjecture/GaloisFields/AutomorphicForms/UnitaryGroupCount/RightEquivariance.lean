@@ -3,8 +3,6 @@ import ArtinConjecture.GaloisFields.AutomorphicForms.UnitaryGroupCount.IntegralE
 import ArtinConjecture.GaloisFields.AutomorphicForms.UnitaryGroupCount.CongruenceSubgroupIndex
 import ArtinConjecture.GaloisFields.Statements.AutomorphyLifting.PadicComplexCount
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open scoped Matrix Classical Kronecker
 open NumberField
 open AdelicSymplecticBasics (Pl Fv)

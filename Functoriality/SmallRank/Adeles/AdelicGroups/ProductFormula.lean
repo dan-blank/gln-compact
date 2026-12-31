@@ -2,7 +2,6 @@ import Functoriality.SmallRank.Adeles.AdelicGroups.Topology
 import Functoriality.SmallRank.Adeles.AdelicGroups.Embeddings
 import Functoriality.SmallRank.AutomorphicForms.PoincareSeries.SymplecticBasic
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SymplecticTransfer
 open AdelicSymplecticBasics

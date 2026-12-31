@@ -5,10 +5,8 @@ import Mathlib.AlgebraicGeometry.Morphisms.Separated
 import Mathlib.AlgebraicGeometry.Noetherian
 import Mathlib.RingTheory.Localization.Away.Basic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.Constructions
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_isIntegral_subscheme_vanishingIdeal
 
-set_option autoImplicit false
 p2m_open "AlgebraicGeometry FermatProofs.S_AlgebraicGeometry_Scheme_isIntegral_subscheme_vanishingIdeal.AlgebraicGeometry CategoryTheory TopologicalSpace AlgebraicGeometry.Scheme FermatProofs.S_AlgebraicGeometry_Scheme_isIntegral_subscheme_vanishingIdeal.AlgebraicGeometry.Scheme"
 
 namespace AlgebraicGeometry
@@ -70,7 +68,6 @@ theorem solution {V : Scheme.{u}} (Z : Closeds V) (hZ : IsIrreducible (Z : Set V
   AlgebraicGeometry.Scheme.IntegralSubscheme.isIntegral_vanishingIdeal Z hZ
 end S_AlgebraicGeometry_Scheme_isIntegral_subscheme_vanishingIdeal
 end FermatProofs
-end
 section
 
 open AlgebraicGeometry TopologicalSpace
@@ -78,15 +75,10 @@ open AlgebraicGeometry TopologicalSpace
 universe u
 theorem AlgebraicGeometry.Scheme.isIntegral_subscheme_vanishingIdeal {V : Scheme.{u}} (Z : Closeds V) (hZ : IsIrreducible (Z : Set V)) : IsIntegral (Scheme.IdealSheafData.vanishingIdeal Z).subscheme := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_Scheme_isIntegral_subscheme_vanishingIdeal.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_OModulePresheaf_hasDevissageStep
 
 set_option maxHeartbeats 6400000
 set_option synthInstance.maxHeartbeats 1600000
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
-set_option autoImplicit false
 
 p2m_open "AlgebraicGeometry FermatProofs.S_AlgebraicGeometry_OModulePresheaf_hasDevissageStep.AlgebraicGeometry CategoryTheory TopologicalSpace Opposite"
 
@@ -899,7 +891,6 @@ theorem solution : AlgebraicGeometry.OModulePresheaf.HasDevissageStep.{u} :=
   AlgebraicGeometry.OModulePresheaf.AnnihilatorDevissage.hasDevissageStep
 end S_AlgebraicGeometry_OModulePresheaf_hasDevissageStep
 end FermatProofs
-end
 section
 
 open AlgebraicGeometry

@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EveryField.Operators.RankOneMainConjecture.Expl
 import ArtinConjecture.AllFields.EveryField.Operators.RankOneMainConjecture.Main
 import ArtinConjecture.AllFields.EveryField.Operators.RankOneMainConjecture.XiValues.ExplicitLocalUnit
 import ArtinConjecture.AllFields.EveryField.Operators.RankOneMainConjecture.TateIntegral.LocalUnit
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinAllFields.EF.MC.ExplicitLocalUnit
 open scoped Classical Matrix PowerSeries

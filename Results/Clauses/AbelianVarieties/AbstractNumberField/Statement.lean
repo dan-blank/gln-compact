@@ -1,7 +1,6 @@
 import Results.Clauses.NumberFields.HasseWeilTransport.Statement
 import Results.Clauses.AbelianVarieties.Modularity.Statement
 
-set_option autoImplicit false
 
 open NumberField Complex
 

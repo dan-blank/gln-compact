@@ -10,7 +10,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
-set_option linter.unusedVariables false
 noncomputable section
 namespace SemistableCompatibility
 theorem automorphy_semistable_of_tower (hT : NonPolarizableAndCovers.SplitBaseChangeRefinement) (hD : NonPolarizableAndCovers.CuspFormPointExists) (hL : T.LocalGlobalIwahoriDefinite) (hI : NonPolarizableAndCovers.IwahoriRefinements) : T.AutS := by

@@ -5,7 +5,6 @@ import Functoriality.SmallRank.PadicGroups.SmoothRepresentations.SchurLemmaHeise
 section
 open Set Filter Topology MeasureTheory MeasureTheory.Measure
 open scoped Pointwise ENNReal NNReal
-set_option linter.unusedSectionVars false
 namespace WhittakerFunctionals
 open SymplecticTransfer
 theorem inProdHaar : InProdHaar := by
@@ -124,7 +123,6 @@ end
 section
 open Set Filter Topology MeasureTheory MeasureTheory.Measure
 open scoped Pointwise ENNReal NNReal
-set_option linter.unusedSectionVars false
 namespace WhittakerFunctionals
 open SymplecticTransfer
 variable {H : Type} [Group H] [TopologicalSpace H] [IsTopologicalGroup H] [LocallyCompactSpace H]

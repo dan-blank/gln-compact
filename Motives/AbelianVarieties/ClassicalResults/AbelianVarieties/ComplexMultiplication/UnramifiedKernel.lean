@@ -4,7 +4,6 @@ import Motives.AbelianVarieties.ClassicalResults.Families.VersalFamily.SameReduc
 import Motives.AbelianVarieties.ClassicalResults.Families.VersalFamily.TorsionSpecialisation
 import Results.Clauses.AbelianVarieties.Endomorphisms.LieAlgebra
 
-set_option autoImplicit false
 
 noncomputable section
 namespace AbelianMotives.ClassicalResults₂.ComplexMultiplication.HEtaleAux

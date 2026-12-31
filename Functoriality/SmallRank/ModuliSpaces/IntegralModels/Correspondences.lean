@@ -2,8 +2,6 @@ import Mathlib
 import Functoriality.SmallRank.AbelianVarieties.AbelianSchemes.Defs
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Smooth.StalkNormalDiscreteValuation
 import Functoriality.SmallRank.ModuliSpaces.PELModuli.LocalData
-section
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryShimuraModels
 namespace IntegralClosureCorrespondence
@@ -100,9 +98,7 @@ theorem finite_integralClosure_of_pow_smul_mem_span (A B : Type) [CommRing A] [I
 end IntegralClosureCorrespondence
 end UnitaryShimuraModels
 end
-end
 section
-set_option linter.style.haveILetI false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite
 noncomputable section
 namespace UnitaryShimuraModels
@@ -195,7 +191,6 @@ end UnitaryShimuraModels
 end
 end
 section
-set_option linter.style.haveILetI false
 set_option backward.isDefEq.respectTransparency.types false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite
 noncomputable section
@@ -330,7 +325,6 @@ end UnitaryShimuraModels
 end
 end
 section
-set_option linter.style.haveILetI false
 set_option backward.isDefEq.respectTransparency.types false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite IsLocalRing
 noncomputable section
@@ -443,7 +437,6 @@ end UnitaryShimuraModels
 end
 end
 section
-set_option linter.style.haveILetI false
 set_option backward.isDefEq.respectTransparency.types false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite IsLocalRing
 noncomputable section
@@ -514,7 +507,6 @@ end UnitaryShimuraModels
 end
 end
 section
-set_option linter.style.haveILetI false
 set_option backward.isDefEq.respectTransparency.types false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite IsLocalRing NumberField
 noncomputable section
@@ -595,7 +587,6 @@ end UnitaryShimuraModels
 end
 end
 section
-set_option linter.style.haveILetI false
 set_option backward.isDefEq.respectTransparency.types false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite IsLocalRing NumberField
 noncomputable section

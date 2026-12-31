@@ -7,7 +7,6 @@ open CharactersWithLocalConditions (Fld)
 open ArithmeticGroupCohomology (GLa GLq)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace QuotientAnnihilation
@@ -39,19 +38,16 @@ end QuotientAnnihilation
 end Classicality
 end
 end
-section
 
 namespace Classicality
 theorem conjugatePlacesExtension_of (h₁ : InvariantMapsStatements.InvariantMapsConstruction) (h₂ : InvariantMapsStatements.InvariantsGenerated) : T.ConjugatePlacesExtension := InvariantMapsStatements.asm h₁ h₂ QuotientAnnihilation.ann_holds
 end Classicality
 
-end
 section
 
 open ChangeOfWeight MvPolynomial
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace ExponentKillingStatements
@@ -92,7 +88,6 @@ section
 open ChangeOfWeight MvPolynomial
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace GenerationAssembly
@@ -154,7 +149,6 @@ section
 open ChangeOfWeight MvPolynomial
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace SingleMonomialInvariance
@@ -205,7 +199,6 @@ section
 open ChangeOfWeight MvPolynomial
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace DeltaIdealMembership
@@ -282,7 +275,6 @@ section
 open ChangeOfWeight MvPolynomial
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace BlockProductMonomial
@@ -344,7 +336,6 @@ section
 open ChangeOfWeight MvPolynomial
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace ThetaExponentKilling

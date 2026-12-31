@@ -14,8 +14,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open AutomorphicRepresentationsGL (Cusp pz antiholomorphicExponents chC rhoB coE CP Hecke)
 open AutomorphicTensorProduct (Isob satI sat)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.TwistInfinitesimalCharacter
 variable {E : CharactersWithLocalConditions.Fld} [NumberField E] [IsCMField E] {N : ℕ}
@@ -94,8 +92,6 @@ end
 section
 open scoped Classical
 open AutomorphicRepresentationsGL (rhoB)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.TwistInfinitesimalCharacter
 theorem strict_gap {r : ℕ} (f : Fin r → ℤ) (hf : StrictMono f) (k : ℕ) : ∀ i j : Fin r, (j : ℕ) = i + k → f i + k ≤ f j := by

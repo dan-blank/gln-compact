@@ -11,7 +11,6 @@ import Functoriality.SmallRank.RealGroups.JacquetIntegrals.ArchimedeanHeight
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ENNReal Matrix.Norms.Operator
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.I.OnePlacePolynomialBounds
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr ArchimedeanWhittakerTheory.GodementSections
@@ -119,7 +118,6 @@ end
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ENNReal
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.I.OnePlacePolynomialBounds
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr ArchimedeanWhittakerTheory.GodementSections
@@ -285,8 +283,6 @@ end
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ENNReal Matrix.Norms.Operator
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.I.GodementJacquetPairing
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr ArchimedeanWhittakerTheory.GodementSections
@@ -473,8 +469,6 @@ end
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ENNReal Matrix.Norms.Operator
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.I.GodementJacquetPairing
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr ArchimedeanWhittakerTheory.GodementSections
@@ -659,8 +653,6 @@ end
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ENNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.I.GodementJacquetPairing
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr ArchimedeanWhittakerTheory.GodementSections
@@ -769,8 +761,6 @@ end
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ENNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.I.GodementJacquetPairing
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr ArchimedeanWhittakerTheory.GodementSections
@@ -898,8 +888,6 @@ end
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ENNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.I.GodementJacquetPairing
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr ArchimedeanWhittakerTheory.GodementSections
@@ -1026,7 +1014,6 @@ theorem gJ2 (hw : IwasawaMeasureFormula) (hP : PGF) (hK : KP) (hS : SB) (hG : GT
 end CyclicBaseChange.I.GodementJacquetPairing
 end
 end
-section
 noncomputable section
 namespace CyclicBaseChange.I
 theorem gJ1 (hI : ArchimedeanWhittakerTheory.GodementSections.IwasawaMeasureFormula) (hP : PGF) (hK : KP) (hS : SB) (hG : GT2) (hPI : PI) (hSp : Span) (hR : Irr) (hT : Tate) : GJ1 :=
@@ -1035,11 +1022,9 @@ theorem gJ2 (hI : ArchimedeanWhittakerTheory.GodementSections.IwasawaMeasureForm
   GodementJacquetPairing.gJ2 hI hP hK hS hG hPI hSp hR hT h1 hA
 end CyclicBaseChange.I
 end
-end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ENNReal Matrix.Norms.Operator
-set_option linter.unusedVariables false
 set_option synthInstance.maxHeartbeats 200000
 noncomputable section
 namespace CyclicBaseChange.I.OnePlacePolynomialBounds
@@ -1120,7 +1105,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ENNReal Matrix.Norms.Operator
-set_option linter.unusedVariables false
 set_option synthInstance.maxHeartbeats 200000
 noncomputable section
 namespace CyclicBaseChange.I.OnePlacePolynomialBounds
@@ -1233,7 +1217,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ENNReal Matrix.Norms.Operator
-set_option linter.unusedVariables false
 set_option synthInstance.maxHeartbeats 200000
 noncomputable section
 namespace CyclicBaseChange.I.OnePlacePolynomialBounds
@@ -1330,7 +1313,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ENNReal Matrix.Norms.Operator
-set_option linter.unusedVariables false
 set_option synthInstance.maxHeartbeats 200000
 noncomputable section
 namespace CyclicBaseChange.I.OnePlacePolynomialBounds
@@ -1520,8 +1502,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ENNReal Matrix.Norms.Operator
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 set_option synthInstance.maxHeartbeats 200000
 noncomputable section
 namespace CyclicBaseChange.I.OnePlacePolynomialBounds
@@ -1623,8 +1603,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ENNReal Matrix.Norms.Operator
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 set_option synthInstance.maxHeartbeats 200000
 noncomputable section
 namespace CyclicBaseChange.I

@@ -3,7 +3,6 @@ import Mathlib.Topology.Algebra.Group.OpenMapping
 section
 open Set Filter Topology MeasureTheory
 open scoped Pointwise
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WhittakerFunctionals
 open SymplecticTransfer SymplecticTransfer.GeometricLemmaDoubleCoset
@@ -196,7 +195,6 @@ end
 section
 open Set Filter Topology MeasureTheory
 open scoped Pointwise
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WhittakerFunctionals
 open SymplecticTransfer SymplecticTransfer.GeometricLemmaDoubleCoset
@@ -338,7 +336,6 @@ end
 section
 open Set Filter Topology MeasureTheory
 open scoped Pointwise
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WhittakerFunctionals
 open SymplecticTransfer SymplecticTransfer.GeometricLemmaDoubleCoset

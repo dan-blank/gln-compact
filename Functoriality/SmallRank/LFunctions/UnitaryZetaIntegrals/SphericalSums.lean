@@ -3,8 +3,6 @@ import Functoriality.SmallRank.PadicGroups.QuasiSplitUnitaryGroups.FixedUniformi
 import Functoriality.SmallRank.AutomorphicForms.PoincareSeries.LatticeSums
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter
 open scoped ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift.UnipotentQuotientIntegral₂
 open AdelicSymplecticBasics (Pl Fv toV)

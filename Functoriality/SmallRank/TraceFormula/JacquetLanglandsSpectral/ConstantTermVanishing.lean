@@ -6,7 +6,6 @@ import Functoriality.SmallRank.AutomorphicForms.WhittakerFunctions.SphericalWhit
 section
 open scoped Classical
 open Finset
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.ConstantTermVanishing₂
 section orbit
@@ -216,8 +215,6 @@ section
 open MeasureTheory Filter Matrix Topology
 open AutomorphicComparison (GLv)
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace QuaternionJacquetLanglands.S3
 open SymplecticTransfer
@@ -355,8 +352,6 @@ section
 open MeasureTheory Filter Matrix Topology
 open AutomorphicComparison (GLv)
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace QuaternionJacquetLanglands.S3
 open SymplecticTransfer
@@ -444,9 +439,6 @@ open MeasureTheory Filter Matrix Topology
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open SimpleTraceFormula (IsLocallyConstantCompactSupport₂ BiInv doubleCosetIndicator₄)
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.ambiguousOpen false
 noncomputable section
 namespace QuaternionJacquetLanglands.SatakeParameterBound₂
 open SymplecticTransfer S3
@@ -662,9 +654,6 @@ open MeasureTheory Filter Matrix Topology
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open SimpleTraceFormula (IsLocallyConstantCompactSupport₂ BiInv doubleCosetIndicator₄)
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.ambiguousOpen false
 noncomputable section
 namespace QuaternionJacquetLanglands.SatakeParameterBound₂
 open SymplecticTransfer S3
@@ -932,8 +921,6 @@ open AutomorphicComparison (GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open SymplecticTransfer (tμ IntegralGLSubgroup qv unif)
 open QuaternionJacquetLanglands.S3 (nv_val_eq_upperUnipotent localUnipotent_add localUnipotent_zero localUnipotent_neg continuous_nv iw2)
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace QuaternionJacquetLanglands.ConstantTermVanishing₂
 variable {F : Type} [Field F] [NumberField F] {v : Pl F}
@@ -1119,8 +1106,6 @@ open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open SimpleTraceFormula (IsLocallyConstantCompactSupport₂ BiInv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace QuaternionJacquetLanglands.S3
 open SymplecticTransfer WhittakerFunctionals LocalHarmonicAnalysis LocalHarmonicAnalysis.Sph LocalHarmonicAnalysis.GelfandKazhdan AutomorphicRepresentationsGL
@@ -1218,8 +1203,6 @@ open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open SimpleTraceFormula (IsLocallyConstantCompactSupport₂ BiInv cv opR)
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace QuaternionJacquetLanglands.S3
 open SymplecticTransfer
@@ -1325,8 +1308,6 @@ open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open SimpleTraceFormula (IsLocallyConstantCompactSupport₂ BiInv cv opR doubleCosetIndicator₄)
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace QuaternionJacquetLanglands.S3
 open SymplecticTransfer
@@ -1421,8 +1402,6 @@ open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open SimpleTraceFormula (IsLocallyConstantCompactSupport₂ BiInv cv opR doubleCosetIndicator₄)
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace QuaternionJacquetLanglands.S3
 open SymplecticTransfer
@@ -1532,8 +1511,6 @@ open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open SimpleTraceFormula (IsLocallyConstantCompactSupport₂ BiInv cv opR doubleCosetIndicator₄)
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace QuaternionJacquetLanglands.S3
 open SymplecticTransfer WhittakerFunctionals LocalHarmonicAnalysis LocalHarmonicAnalysis.Sph LocalHarmonicAnalysis.GelfandKazhdan AutomorphicRepresentationsGL

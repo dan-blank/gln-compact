@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPGrothendieckConjecture.HomConjecture
 import AnabelianGeometry.ProPGrothendieckConjecture.FunctionFieldTowers.Main
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ProPGrothendieck
 open AbsoluteGrothendieck AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.SecondMomentDistributions IntermediateField

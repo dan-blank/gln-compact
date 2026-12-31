@@ -361,7 +361,6 @@ end AdjacentRelabelling
 end ChangeOfWeight
 end
 end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -428,8 +427,6 @@ theorem integralUnipotent_conj_dominant {e : Fin m → ℕ} (he : Antitone e) {g
 end UnipotentRepresentatives
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -491,8 +488,6 @@ theorem unipotentCosetReps_mul {e e' : Fin m → ℕ} (he : Antitone e) (he' : A
 end UnipotentRepresentatives
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -586,8 +581,6 @@ theorem exists_unipotentCosetReps {e : Fin m → ℕ} (he : Antitone e) :
 end UnipotentRepresentatives
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -604,7 +597,6 @@ theorem rpDomHolds : ChangeOfWeight.T.DominantDoubleCosetMul := by
   exact h
 
 end ChangeOfWeight
-end
 end
 section
 
@@ -1236,15 +1228,12 @@ end ChangeOfWeight
 
 end
 end
-section
 
 namespace ChangeOfWeight
 theorem intertwinerRelations_holds : T.IntertwinerRelations := IndicatorCocharacter.raPkgOf rpDomHolds iwahoriHeckeRepresentation_holds IwahoriDoubleCosetFiniteness.iwahori_doubleCoset_finite_holds EichlerShimuraIwahori.ihTau
 theorem adjacentRelabelling_holds : T.AdjacentRelabellingPlainFunctor := AdjacentRelabelling.adjacentRelabelling_of_intertwinerRelations intertwinerRelations_holds
 theorem heckeU_ne_zero_holds : T.UNz := IndicatorCocharacter.uNzOf rpDomHolds iwahoriHeckeRepresentation_holds IwahoriDoubleCosetFiniteness.iwahori_doubleCoset_finite_holds EichlerShimuraIwahori.ihTau
 end ChangeOfWeight
-end
-section
 
 namespace ChangeOfWeight
 theorem heckeOperatorMonomial_holds : T.HeckeOperatorMonomial₂ := EichlerShimuraIwahori.utMon heckeOperator_mul_holds locPExHolds doubleCoset_hypotheses_hold
@@ -1252,4 +1241,3 @@ theorem iwahoriLocalSetting_holds : EichlerShimuraIwahori.LocalSettingAtPlace.Iw
 theorem localDatum_statement_holds : T.AdjacentSwapsPreserveGood := EichlerShimuraIwahori.refinementSwap_of_adjacentRelabelling adjacentRelabelling_holds iwahoriLocalSetting_holds heckeOperatorMonomial_holds anchored_killing_holds
 theorem heckeU_ne_zero_concrete_holds : T.UValuesNonzeroAtSupport := EichlerShimuraIwahori.unzC_of_anchoredAnnihilation heckeU_ne_zero_holds iwahoriLocalSetting_holds heckeOperatorMonomial_holds anchored_killing_holds
 end ChangeOfWeight
-end

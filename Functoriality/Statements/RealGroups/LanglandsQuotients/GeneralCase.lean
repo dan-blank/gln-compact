@@ -6,7 +6,6 @@ import Functoriality.Statements.RealGroups.LanglandsQuotients.LastBlock
 section
 open Matrix
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule.ProdUOperators
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk
@@ -79,7 +78,6 @@ end
 section
 open Matrix
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule.ProdUOperators
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk
@@ -141,7 +139,6 @@ end
 section
 open Matrix
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule.ProdUOperators
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk
@@ -205,7 +202,6 @@ end
 section
 open Matrix
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule.ProdUOperators
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk

@@ -1,8 +1,6 @@
 import ArtinConjecture.GaloisFields.TraceFormula.TrivialSlices.HybridLevel
 import ArtinConjecture.GaloisFields.AutomorphicForms.SpectralKernel.LocalEmbedding
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open NumberField Matrix Topology IsDedekindDomain
 open scoped Classical
 noncomputable section

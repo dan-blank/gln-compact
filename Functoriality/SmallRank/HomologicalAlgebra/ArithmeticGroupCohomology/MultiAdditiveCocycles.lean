@@ -23,7 +23,6 @@ import Functoriality.SmallRank.Assembly.VanishingBelowMiddleDegree.DoubleCosetFu
 import Functoriality.SmallRank.EtaleCohomology.HeckeOperatorsOnStrata.LocalHeckeStatements
 section
 open CategoryTheory groupCohomology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields
 namespace MultiadditiveCocyclePullback
@@ -170,7 +169,6 @@ end
 end
 section
 open CategoryTheory groupCohomology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields
 namespace MultiadditiveCocyclePullback
@@ -281,7 +279,6 @@ end
 end
 section
 open CategoryTheory groupCohomology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields
 namespace MultiadditiveCocyclePullback
@@ -407,7 +404,6 @@ end
 end
 section
 open CategoryTheory groupCohomology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields
 namespace MultiadditiveCocyclePullback
@@ -461,8 +457,6 @@ end
 end
 section
 open Matrix NumberField
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace ArithmeticGroupCohomology.EquivariantEndomorphismAction
 open Sum ModularityOverCMFields.LocalComponentsOrbitFinite
@@ -708,8 +702,6 @@ end
 section
 open Matrix NumberField IsDedekindDomain
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace ArithmeticGroupCohomology.EquivariantEndomorphismAction
 open Sum ModularityOverCMFields.LocalComponentsOrbitFinite AutomorphicRepresentationsGL
@@ -891,8 +883,6 @@ end
 section
 open Matrix NumberField IsDedekindDomain
 open AdelicSymplecticBasics (Pl Fv toV)
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace ArithmeticGroupCohomology.EquivariantEndomorphismAction
 open Sum ModularityOverCMFields.LocalComponentsOrbitFinite AutomorphicRepresentationsGL LatticeIwasawaGLFour
@@ -1048,9 +1038,6 @@ end
 section
 open Matrix NumberField IsDedekindDomain
 open AdelicSymplecticBasics (Pl Fv toV)
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArithmeticGroupCohomology.EquivariantEndomorphismAction
 open Sum ModularityOverCMFields.LocalComponentsOrbitFinite AutomorphicRepresentationsGL LatticeIwasawaGLFour
@@ -1245,7 +1232,6 @@ open NumberField MvPolynomial
 open scoped Classical
 open UnitaryLift (cP)
 open TameTaylorWilesSystems (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 namespace ReversedDiagonalTranspose
@@ -1322,7 +1308,6 @@ theorem transpU (hS : ArithmeticGroupCohomology.LocStr) (hC : ArithmeticGroupCoh
 end ArithmeticGroupCohomology
 end
 end
-section
 namespace ArithmeticGroupCohomology
 theorem diesLow_of (hV : MiddleDegreeVanishing.Van) : DiesFiniteLengthLevel := diesLow hV MiddleDegreeVanishing.genNe devChi levDesc actMk locGlob locComm MiddleDegreeVanishing.coefCh
 theorem flatCoefficientCohomologyFiniteness_of_chase (hV : MiddleDegreeVanishing.Van) (hB : TopBd) (hF : TopFin) (hS : IntegralDiagramChase) : FlatCoefficientCohomologyFiniteness :=
@@ -1331,4 +1316,3 @@ theorem flatCoefficientCohomologyFiniteness_of_chase (hV : MiddleDegreeVanishing
 theorem midU2_top (G : BaseChangeAndInduction.Glob) (hV : MiddleDegreeVanishing.Van) (hC : LocallySymmetricDeRham.Chr) (hB : TopBd) (hF : TopFin) (hS : IntegralDiagramChase) (hU : UnitaryCohomologyBaseChange) : SiegelMiddleDegreeResidue :=
   LocallySymmetricDeRham.midU2_fin G (flatCoefficientCohomologyFiniteness_of_chase hV hB hF hS) hU (diesLow_of hV) hC
 end ArithmeticGroupCohomology
-end

@@ -93,7 +93,6 @@ section
 
 open scoped Matrix Classical NumberField
 open IsDedekindDomain CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing Polynomial
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace DeRhamReciprocity.W
@@ -171,7 +170,6 @@ open scoped Matrix Classical NumberField
 open NumberField IsDedekindDomain CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing Polynomial
 open AutomorphicComparison (Rp GLv)
 open scoped UnitaryBaseChange SimpleTraceFormula TR LocalHarmonicAnalysis
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace DeRhamReciprocity.W
@@ -420,7 +418,6 @@ open UnitaryBaseChange (rationalUnitaryInclusion)
 open TameTaylorWilesSystems.UnitaryDatumConstruction₂ (trM cjH)
 open AutomorphyLifting.U (FiniteAdelicUnitaryGroup EllAdicCoefficientTransport pV)
 open AutomorphyLifting.U.DefiniteUnitaryDeepLevel (xi xi_apply Tm transportMap_injective Tm_equivariant mem_range_Tm_iff)
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace DeRhamReciprocity.W
@@ -480,7 +477,6 @@ open UnitaryBaseChange (rationalUnitaryInclusion)
 open TameTaylorWilesSystems.UnitaryDatumConstruction₂ (trM cjH)
 open AutomorphyLifting.U (FiniteAdelicUnitaryGroup EllAdicCoefficientTransport pV)
 open AutomorphyLifting.U.DefiniteUnitaryDeepLevel (xi xi_apply Tm transportMap_injective Tm_equivariant mem_range_Tm_iff exists_congruenceSubgroup_norm_sub_one_lt_one)
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace DeRhamReciprocity.W
@@ -581,7 +577,6 @@ open UnitaryTraceFormula (A0 StandardMatrixAlgebra HermitianMatrixFrame Algebrai
 open UnitaryTraceFormula.SplitPlaceFrame (pG jG FixesSphericalVector)
 open UnitaryTraceFormula.UnitaryOrbitalIntegral (U1)
 open UnitaryBaseChange (IsIrreducibleSubrepresentation rationalUnitaryInclusion)
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace DeRhamReciprocity.W
@@ -709,7 +704,6 @@ section
 open scoped Matrix Classical NumberField
 open NumberField IsDedekindDomain CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
 open UnitaryLift (cP)
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace DeRhamReciprocity.W
@@ -740,7 +734,6 @@ theorem unitaryDatumOneExists_of (g0 : AutomorphyLifting.E.GaloisRepresentationE
 end DeRhamReciprocity.W
 end
 end
-section
 
 namespace DeRhamReciprocity.W
 
@@ -753,7 +746,6 @@ theorem strongWeightChange_holds (g0 : AutomorphyLifting.E.GaloisRepresentationE
     (auxiliaryTowerImplication_holds hFl) wtC_holds hFl hLo hUp hKill hIw (AutomorphyLifting.T.bfF hFl) hAt
 
 end DeRhamReciprocity.W
-end
 section
 
 open scoped Matrix Pointwise Classical
@@ -1008,7 +1000,6 @@ theorem iwahoriWeightChangeAssembly_holds : IwahoriWeightChangeAssembly := by
 end DeRhamReciprocity.W
 end
 end
-section
 
 namespace DeRhamReciprocity.W
 
@@ -1021,4 +1012,3 @@ theorem iwahoriWeightChange_holds (g0 : AutomorphyLifting.E.GaloisRepresentation
     (auxiliaryTowerImplication_holds hFl) (towi_holds inertKummerStep_holds) muAdj_holds cycLoc_holds residueCardIsPower_holds powLem_holds wtC_holds hFl hLo hUp
     hKill hIw (AutomorphyLifting.T.bfF hFl) hAt
 end DeRhamReciprocity.W
-end

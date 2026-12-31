@@ -5,7 +5,6 @@ import Functoriality.SmallRank.TraceFormula.TwistedClasses.SimultaneousDiagonali
 section
 open scoped NumberField TensorProduct ComplexOrder Classical ComplexConjugate symmDiff
 open IsDedekindDomain NumberField AutomorphyLiftingStatement WithZero DefiniteUnitaryGroup UnitaryTraceComparison.LandherrPencil UnitaryTraceComparison.CMClassFieldTheory WeilDeligneTheory.F
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.Ct
 section
@@ -217,7 +216,6 @@ end
 section
 open scoped NumberField TensorProduct Classical ComplexConjugate Matrix
 open NumberField Matrix Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.Ct
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {𝔅 : Type} [Ring 𝔅] [Algebra E 𝔅] [StarRing 𝔅]
@@ -422,7 +420,6 @@ end
 section
 open scoped NumberField TensorProduct Classical ComplexConjugate Matrix symmDiff
 open NumberField Matrix AutomorphyLiftingStatement
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.Ct
 theorem ncard_finsets_even_card_add {X : Type} [Fintype X] [Nonempty X] (m : ℕ) :
@@ -593,7 +590,6 @@ end
 section
 open scoped NumberField TensorProduct Classical ComplexConjugate Matrix
 open NumberField Matrix AutomorphyLiftingStatement
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.Ct
 section grp
@@ -779,7 +775,6 @@ end
 section
 open scoped NumberField TensorProduct Classical Matrix
 open NumberField MeasureTheory Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.Ct
 open SimpleTraceFormula
@@ -962,7 +957,6 @@ end
 section
 open scoped NumberField TensorProduct Classical Matrix
 open NumberField MeasureTheory Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.Ct
 open SimpleTraceFormula

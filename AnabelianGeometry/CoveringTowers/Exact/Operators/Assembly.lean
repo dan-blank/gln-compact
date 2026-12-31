@@ -3,7 +3,6 @@ import AnabelianGeometry.CoveringTowers.Exact.Basic.Johnson
 import AnabelianGeometry.CoveringTowers.Exact.Members.Steps
 import AnabelianGeometry.CoveringTowers.Exact.Operators.Multipliers
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower.Exact.Operators
 

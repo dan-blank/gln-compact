@@ -5,7 +5,6 @@ import AbcConjecture.Foundations.WittJets.ExactJets.ConditionalIndependence.Dual
 
 @[expose] public section
 open scoped NNReal BigOperators
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AbcFoundations.WittJets
 open HCone JetTheory

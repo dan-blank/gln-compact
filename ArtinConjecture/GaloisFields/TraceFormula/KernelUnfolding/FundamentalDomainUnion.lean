@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.Statements.MassFormula.GlobalUnfolding
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField MeasureTheory
 open scoped Classical ComplexConjugate Pointwise
 noncomputable section

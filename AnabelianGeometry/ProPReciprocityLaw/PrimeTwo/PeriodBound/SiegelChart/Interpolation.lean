@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.Family.Chart.Residue
 import AbelianVarieties.PadicPeriodBound.SiegelFamilies.Assembly.Fields
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Two.SmallDisc.Chart
 

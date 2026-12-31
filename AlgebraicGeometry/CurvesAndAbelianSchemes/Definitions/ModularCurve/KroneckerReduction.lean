@@ -31,13 +31,11 @@ theorem laurentMap_coeff (f : R →+* S) (x : LaurentSeries R) (k : ℤ) :
 
 end LaurentMap
 
-section BivariateReductionMod
 
 def reduceBivariateMod (ℓ : ℕ) :
     Polynomial (Polynomial ℤ) →+* Polynomial (Polynomial (ZMod ℓ)) :=
   Polynomial.mapRingHom (Polynomial.mapRingHom (Int.castRingHom (ZMod ℓ)))
 
-end BivariateReductionMod
 
 def KroneckerCongruence (ℓ : ℕ) [NeZero ℓ] (data : ModularPolynomialData ℓ) : Prop :=
   reduceBivariateMod ℓ data.Φ =

@@ -2,7 +2,6 @@ import Results.AllFields.CohomologyOfPairs.Statement
 import Results.Clauses.EtaleCohomology.Mixed.Devissage
 import Functoriality.SmallRank.Schemes.TopForms.Statement
 
-set_option autoImplicit false
 
 noncomputable section
 

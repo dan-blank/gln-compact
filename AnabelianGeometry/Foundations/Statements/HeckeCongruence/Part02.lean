@@ -1,7 +1,6 @@
 import Mathlib
 import AnabelianGeometry.Foundations.Statements.HeckeCongruence.HeckeRecursion
 
-set_option linter.unusedVariables false
 
 noncomputable section
 

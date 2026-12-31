@@ -4,7 +4,6 @@ import Functoriality.SmallRank.LFunctions.EulerProductComparison.FactorsFromGamm
 import Functoriality.SmallRank.LFunctions.GL2ConverseTheorem.MellinTransforms
 open NumberField Filter Complex Polynomial
 open scoped Classical
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace BaseChangeAndInduction.QuadraticBaseChangeDatum

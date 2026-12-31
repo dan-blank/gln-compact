@@ -3,7 +3,6 @@ import Functoriality.Statements.LFunctions.CompletedLFunctions.GammaDecay
 import Functoriality.Statements.LFunctions.CompletedLFunctions.Part01
 open NumberField IsDedekindDomain Complex Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace CompletedLFunctionTheory.PoleMultisetUniqueness
 open CharactersWithLocalConditions (Fld)

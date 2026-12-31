@@ -5,7 +5,6 @@ import ArtinConjecture.AllFieldsProofs.EveryField.InnerAction.Homology
 import ArtinConjecture.AllFieldsProofs.EveryField.InnerAction.KillingCombinations
 import ArtinConjecture.AllFieldsProofs.EveryField.InnerAction.CommonDenominator
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.ComplexesToMatrices
 open CategoryTheory ArtinAllFields.EF.BlockStep₂

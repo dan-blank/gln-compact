@@ -1,6 +1,5 @@
 import Results.AllFields.TensorInduction.IsobaricSums
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Matrix Complex Kronecker

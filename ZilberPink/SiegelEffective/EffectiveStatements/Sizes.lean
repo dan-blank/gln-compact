@@ -1,6 +1,5 @@
 import ZilberPink.SiegelEffective.ScaleArithmetic
 import ZilberPink.Siegel.SizeStatements
-set_option autoImplicit false
 noncomputable section
 namespace SiegelZilberPink
 open Matrix Complex MvPolynomial

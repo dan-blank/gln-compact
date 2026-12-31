@@ -2,7 +2,6 @@ import Functoriality.SmallRank.AutomorphicForms.TemperednessGL2.Defs
 import Functoriality.SmallRank.AutomorphicForms.QuadraticBaseChange.Main
 open NumberField Filter Complex
 open scoped Classical
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace GT.H

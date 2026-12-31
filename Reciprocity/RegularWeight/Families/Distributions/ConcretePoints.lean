@@ -6,7 +6,6 @@ import Reciprocity.RegularWeight.Families.AnalyticFunctions.WeightedBounds
 import Reciprocity.RegularWeight.Families.Distributions.AdicSums
 import Reciprocity.RegularWeight.Families.DistributionModules.IwahoriCoordinates
 import Reciprocity.RegularWeight.Families.Distributions.TorusContraction
-section
 
 namespace PhiModuleTheory.D.PositiveRootVariablesFinite
 open ChangeOfWeight ChangeOfWeight.UnipotentCoordinates ChangeOfWeight.TateRestrictedSeries PhiModuleTheory.D.WeightedCoefficientBounds PhiModuleTheory.D.SeriesLiftLimit PhiModuleTheory.D.KernelRepresentation PhiModuleTheory.D.RestrictedLimitIdentity
@@ -46,8 +45,6 @@ theorem ident_c {B : Type} [CommRing B] [IsDomain B] [Algebra O B] {π : B}
     exact ⟨(c, fun e α => o (e, α)), rfl, funext fun v => ho v⟩
 end
 end PhiModuleTheory.D.PositiveRootVariablesFinite
-end
-section
 
 namespace PhiModuleTheory.D.IwahoriCosetSeries
 open ChangeOfWeight ChangeOfWeight.UnipotentCoordinates ChangeOfWeight.TateRestrictedSeries PhiModuleTheory.D.WeightedCoefficientBounds PhiModuleTheory.D.SeriesLiftLimit PhiModuleTheory.D.KernelRepresentation
@@ -97,8 +94,6 @@ theorem concretePoints_iwahori_expansion {F : Type} [Field F] {O : Subring F} (L
   exact (restrictedEval_renameMapSeries (hinj v.1) (algebraMap O B) (y p.1 v.1 v.2) (pow_map _ (hπd v.1)) (p.2 v.1) _
     (fun x => rfl) (isLimSum_nsum (hres.isNull_terms (p.2 v.1)))).symm
 end PhiModuleTheory.D.IwahoriCosetSeries
-end
-section
 
 namespace PhiModuleTheory.D.TorusChartWeights
 open ChangeOfWeight ChangeOfWeight.UnipotentCoordinates ChangeOfWeight.TateRestrictedSeries PhiModuleTheory.D.WeightedCoefficientBounds PhiModuleTheory.D.SeriesLiftLimit PhiModuleTheory.D.KernelRepresentation PhiModuleTheory.D.AffineSubstitutionBounds
@@ -158,8 +153,6 @@ theorem tor_lo (hW₀ : ∀ c b' b, W₀ c b' b ∈ Ideal.span {π ^ d b'} ∧ (
   beta_reduce; rw [hM0 c v.1 v.2 x (by simpa [wv] using h), map_zero]
 end
 end PhiModuleTheory.D.TorusChartWeights
-end
-section
 
 namespace PhiModuleTheory.D
 open ChangeOfWeight ChangeOfWeight.UnipotentCoordinates ChangeOfWeight.TateRestrictedSeries PhiModuleTheory.D.WeightedCoefficientBounds PhiModuleTheory.D.KernelRepresentation
@@ -215,8 +208,6 @@ theorem conK_of_cosetActions (hC : IwahoriCosetAnalyticAction) (hT : TorusCosetA
   exact (congrFun (congrFun e j) l) ▸ hlo j l
 
 end PhiModuleTheory.D
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.GoodMatrixSubmonoid
@@ -365,8 +356,6 @@ end
 end PhiModuleTheory.GoodMatrixSubmonoid
 
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O.CosetChartExistence
@@ -421,8 +410,6 @@ theorem hasChartOnCosets_mul [IsLocalRing O] [IsAdicComplete (Ideal.span {π}) B
 end
 end PhiModuleTheory.O.CosetChartExistence
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O.CosetChartExistence
@@ -479,8 +466,6 @@ theorem hasChartOnCosets_of_mem_dl [IsLocalRing O] [IsAdicComplete (Ideal.span {
 end
 end PhiModuleTheory.O.CosetChartExistence
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O.CosetChartExistence
@@ -537,5 +522,4 @@ theorem t0_chart [IsLocalRing O] [Fintype (PositiveRootVariables L S)] [IsAdicCo
     · simp only [id, if_true, map_mul, ← hmb]
 end
 end PhiModuleTheory.O.CosetChartExistence
-end
 end

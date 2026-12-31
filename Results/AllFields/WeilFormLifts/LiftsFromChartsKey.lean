@@ -2,7 +2,6 @@ import Results.AllFields.WeilFormLifts.Steps
 import Results.AllFields.Lifts.Main
 import Results.AllFields.WeilForm.Main
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Matrix Complex

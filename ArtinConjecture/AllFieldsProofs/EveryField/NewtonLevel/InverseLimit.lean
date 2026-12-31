@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.EveryField.NewtonLemma.UniformPrimes
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.NewtonLifting
 open ArtinSoluble

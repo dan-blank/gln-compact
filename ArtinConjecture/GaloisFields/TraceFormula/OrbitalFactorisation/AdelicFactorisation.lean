@@ -4,7 +4,6 @@ import ArtinConjecture.GaloisFields.Statements.Orbits.LocalConjugation
 import ArtinConjecture.GaloisFields.Statements.Orbits.IntegralSupport
 set_option autoImplicit false
 set_option maxHeartbeats 1600000
-set_option linter.unusedSectionVars false
 open NumberField MeasureTheory Matrix
 open scoped Classical
 noncomputable section

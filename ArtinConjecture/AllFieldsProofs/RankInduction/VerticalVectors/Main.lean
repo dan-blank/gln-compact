@@ -1,10 +1,8 @@
 import ArtinConjecture.AllFieldsProofs.RankInduction.VerticalVectors.Vertical
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 namespace ArtinAllFieldsProofs.VerticalErrorTwist
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.RankInduction₂
 open ArtinSoluble ArtinSoluble.CA Gal Filter IsLocalRing Ideal.Quotient
-set_option linter.unusedSectionVars false
 
 variable {p : ℕ} [Fact p.Prime] {O : Type} [CommRing O] [IsScal p O] {D : Setting p} {A : D.Cls} {n b m : ℕ} {S : D.K.Lev}
 

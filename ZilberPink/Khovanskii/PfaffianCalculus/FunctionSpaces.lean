@@ -1,8 +1,6 @@
 import Mathlib
 import ZilberPink.Khovanskii.IndexedPointStatements
 
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 namespace KhovanskiiBound.A
 

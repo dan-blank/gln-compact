@@ -1,7 +1,6 @@
 import Results.AllFields.Descent.Reduction
 import Results.AllFields.Descent.GaloisConjugation
 
-set_option autoImplicit false
 
 open scoped Classical
 

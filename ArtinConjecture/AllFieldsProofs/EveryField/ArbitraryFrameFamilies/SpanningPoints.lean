@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.GaloisPoints.PointsAndPrimes
 
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 open Matrix ArtinSoluble ArtinSoluble.CA ArtinSoluble.MatRep ArtinSoluble.Iwasawa ArtinAllFields ArtinAllFields.Gal ArtinAllFields.Fld ArtinAllFields.BaseChange₃ IsLocalRing Module ArtinAllFieldsProofs.TripleLevelChange
 

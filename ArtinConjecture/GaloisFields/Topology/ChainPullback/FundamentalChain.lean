@@ -1,7 +1,5 @@
 import ArtinConjecture.GaloisFields.Topology.ChainPullback.ChainIntegral
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 set_option maxHeartbeats 800000
 open NumberField Matrix MeasureTheory Complex ArtinGalois.Z
 open scoped Classical ComplexOrder ENNReal

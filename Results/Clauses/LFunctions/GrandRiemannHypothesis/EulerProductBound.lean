@@ -1,7 +1,6 @@
 import Results.Clauses.LFunctions.GrandRiemannHypothesis.Steps
 import Reciprocity.LocalLanglands.EulerFactors.RankinSelbergFactors
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Complex

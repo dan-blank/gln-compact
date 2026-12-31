@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.PatchedComplexes.Frames.GradedMaps
 import ArtinConjecture.AllFields.EveryField.BlockStep.LetterPolynomialDefs
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.StageRingChange.FaithfulCore
 open ArtinAllFields ArtinAllFields.EF.BlockStep₂ CategoryTheory

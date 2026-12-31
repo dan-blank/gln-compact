@@ -2,7 +2,6 @@ import GaussianModel.ArthurParameters.Trace.Limit.Family
 import GaussianModel.ArthurParameters.Chow.TorusLimit
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArthurParameters.Limit
 open Module Function IsLocalRing RamanujanBound Variety

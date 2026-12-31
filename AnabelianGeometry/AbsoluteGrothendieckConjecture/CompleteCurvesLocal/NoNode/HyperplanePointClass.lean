@@ -17,7 +17,6 @@ def OmZ (T : Pre0 A) {M : Mod X} (z : Pt M) (g : Fin (M.d + 1) → T.KK) : Prop 
   ∀ j, T.IsDifferentialFormOf M.V (fun v => form (z.c j) (M.ab v)) (g j)
 end AbsoluteGrothendieck.ClosedSurfaceTowers.N.K
 
-section
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.N.K
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound Filter Topology
 open AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers (ArithSemidirectProduct Pre0 SurfaceWeightOneHoms GaloisTheoryStatement closedSurfaceTowers_Gal closedSurfaceTowers_Pnt)
@@ -46,9 +45,7 @@ end
 
 end
 end AbsoluteGrothendieck.ClosedSurfaceTowers.N.K
-end
 
-section
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.N.K
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound Filter Topology
 open AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers (ArithSemidirectProduct Pre0 SurfaceWeightOneHoms GaloisTheoryStatement closedSurfaceTowers_Gal closedSurfaceTowers_Pnt)
@@ -78,10 +75,8 @@ theorem frm_eta_mul_theta_eq (T : FinitelyRamifiedPretower A) (z : Pt M) (hw : �
 
 end
 end AbsoluteGrothendieck.ClosedSurfaceTowers.N.K
-end
 
 
-section
 
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.N.K
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound Filter Topology
@@ -97,7 +92,6 @@ noncomputable section
 
 variable {p : ℕ} [Fact p.Prime] {X : Ctx p} {A : Arith X.toBase} {M : Mod X}
 
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in
@@ -170,9 +164,7 @@ theorem hyperplane_point_not_mem_constants (hg : GaloisTheoryStatement p) (ho : 
 
 end
 end AbsoluteGrothendieck.ClosedSurfaceTowers.N.K
-end
 
-section
 
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.N.K
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound Filter Topology
@@ -252,9 +244,7 @@ theorem pt_lift_uniq (T : Pre0 A) {n : ℕ} (G : GaussField₂ p n) (io : T.KK �
 
 end
 end AbsoluteGrothendieck.ClosedSurfaceTowers.N.K
-end
 
-section
 
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.N.K
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound Filter Topology
@@ -302,9 +292,7 @@ theorem isAlgebraicOverSubfield_of_mem_M₂ (hg : GaloisTheoryStatement p) (T : 
 
 end
 end AbsoluteGrothendieck.ClosedSurfaceTowers.N.K
-end
 
-section
 
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.N.K
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound Filter Topology
@@ -351,9 +339,7 @@ theorem pt_unif (A : Arith X.toBase) (U : Subgroup (padicInertiaSubgroup p)) (hU
 
 end
 end AbsoluteGrothendieck.ClosedSurfaceTowers.N.K
-end
 
-section
 
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.N.K
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound Filter Topology
@@ -422,10 +408,8 @@ theorem pt_fact (hg : GaloisTheoryStatement p) (hGs : GeneratorsOpenStabiliser p
 
 end
 end AbsoluteGrothendieck.ClosedSurfaceTowers.N.K
-end
 
 
-section
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.N.K
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound Filter Topology
 open AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers (ArithSemidirectProduct Pre0 SurfaceWeightOneHoms GaloisTheoryStatement closedSurfaceTowers_Gal closedSurfaceTowers_Pnt)
@@ -558,4 +542,3 @@ theorem hyperplanePointGivesClass_of_cocycle (h : HyperplaneCocycleGivesClass p)
 
 end
 end AbsoluteGrothendieck.ClosedSurfaceTowers.N.K
-end

@@ -3,7 +3,6 @@ import Functoriality.SmallRank.LFunctions.ShiftedNonvanishing.Statements
 import Functoriality.SmallRank.LFunctions.ShiftedNonvanishing.IrreducibleOnLine
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker.ShiftedLocalZetaOrder
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -177,7 +176,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker.ShiftedLocalZetaOrder
 open AdelicSymplecticBasics (Pl Fv toV)

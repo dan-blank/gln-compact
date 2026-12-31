@@ -3,7 +3,6 @@ import Functoriality.Statements.AutomorphicForms.InducedModules.OrthogonalProjec
 import Functoriality.Statements.RealGroups.LanglandsQuotients.InfinitePlaces
 section
 open Matrix MeasureTheory
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule.SimpleModuleMaps
 open SymplecticTransfer (rt)
@@ -85,7 +84,6 @@ end
 end
 section
 open Matrix MeasureTheory
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule.SimpleModuleMaps
 open SymplecticTransfer (rt)
@@ -212,7 +210,6 @@ end
 end
 section
 open Matrix MeasureTheory Filter Topology
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule.SimpleModuleMaps
 open SymplecticTransfer (rt)
@@ -295,7 +292,6 @@ end
 end
 section
 open Matrix MeasureTheory
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule.SimpleModuleMaps
 open SymplecticTransfer (rt)
@@ -427,7 +423,6 @@ end
 end
 section
 open Matrix MeasureTheory
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule.SimpleModuleMaps
 open AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification

@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Index.Large.Monodromy
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.TateModule.Fibres
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.TateModule.Variation
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Two.Tate

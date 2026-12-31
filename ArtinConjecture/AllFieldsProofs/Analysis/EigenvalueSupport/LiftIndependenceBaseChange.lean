@@ -7,7 +7,6 @@ import ArtinConjecture.AllFields.EveryField.Analysis.Block.LocalReciprocity
 import ArtinConjecture.AllFields.EveryField.Automorphy.DomainFamilies
 import ArtinConjecture.AllFieldsProofs.Analysis.EigenvalueSupport.Ultrapower
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 namespace ArtinAllFieldsProofs.InducedTowerSupport.Iff3

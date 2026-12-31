@@ -2,7 +2,6 @@ import Results.Clauses.EtaleCohomology.Mixed.GeometricSteps
 import Results.Clauses.EtaleCohomology.Mixed.SemipurityCohomology
 import Functoriality.SmallRank.EtaleCohomology.Duality.AffineSpaceOverLine
 
-set_option autoImplicit false
 
 noncomputable section
 

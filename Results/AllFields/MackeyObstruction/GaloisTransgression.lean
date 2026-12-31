@@ -1,7 +1,6 @@
 import Results.AllFields.MackeyObstruction.Steps
 import Results.AllFields.MackeyObstruction.GroupExtensions
 
-set_option autoImplicit false
 
 open Matrix groupCohomology
 open Matrix.GeneralLinearGroup (det)

@@ -4,8 +4,6 @@ import Functoriality.SmallRank.AutomorphicForms.CuspidalBasics.AdelicGroup
 section
 open NumberField Matrix Filter Topology
 open AdelicSymplecticBasics (Pl Fv toV)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace MiddleDegreeVanishing
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]
@@ -110,8 +108,6 @@ end
 section
 open NumberField Matrix Filter Topology
 open AdelicSymplecticBasics (Pl Fv toV)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace MiddleDegreeVanishing
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]

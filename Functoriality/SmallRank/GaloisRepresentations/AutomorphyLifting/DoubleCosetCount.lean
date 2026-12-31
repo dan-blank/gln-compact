@@ -173,7 +173,6 @@ open NumberField IsDedekindDomain WithZero
 
 namespace AutomorphyLiftingStatement
 
-set_option linter.unusedSectionVars false
 
 variable {E : Type} [Field E] [NumberField E]
 
@@ -483,7 +482,6 @@ open NumberField IsDedekindDomain WithZero Matrix
 
 namespace AutomorphyLiftingStatement
 
-set_option linter.unusedSectionVars false
 
 variable {E : Type} [Field E] [NumberField E] [IsCMField E]
 

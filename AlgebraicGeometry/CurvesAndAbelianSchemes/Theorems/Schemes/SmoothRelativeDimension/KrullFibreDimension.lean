@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SmoothRelativeDimension.KrullDimensionLowerBound
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SmoothRelativeDimension.KrullDimensionUpperBound
-section
 namespace FermatProofs.S_AlgebraicGeometry_SmoothOfRelativeDimension_topologicalKrullDim_preimage_singleton_eq
 
-set_option autoImplicit false
 
 universe u
 
@@ -31,10 +29,8 @@ theorem solution
   exact le_antisymm h2 h1
 end S_AlgebraicGeometry_SmoothOfRelativeDimension_topologicalKrullDim_preimage_singleton_eq
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

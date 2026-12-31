@@ -215,7 +215,6 @@ theorem gauss_le {F ι : Type} [Field F] [Fintype ι] {v : AbsoluteValue F ℝ}
   have hw : v w ≤ A / R := le_of_mul_le_mul_right hRHS hφ4
   exact (le_div_iff₀ hR).mp hw
 
-section CHGaussEntire
 
 theorem taylorSeries_mul₂ {f g : ℂ → ℂ} (hf : Differentiable ℂ f) (hg : Differentiable ℂ g) :
     PowerSeries.mk (co (fun z => f z * g z)) = PowerSeries.mk (co f) * PowerSeries.mk (co g) := by
@@ -271,7 +270,6 @@ theorem taylorSeries_mul_four {f1 f2 f3 f4 : ℂ → ℂ} (h1 : Differentiable �
   rw [taylorSeries_mul₂ (f := fun z => f1 z * f2 z * f3 z) ((h1.mul h2).mul h3) h4,
     taylorSeries_mul₂ (f := fun z => f1 z * f2 z) (h1.mul h2) h3, taylorSeries_mul₂ h1 h2]
 
-end CHGaussEntire
 
 theorem gauss_le_entire {ι : Type} [Fintype ι] {v : AbsoluteValue ℂ ℝ}
     (hv : IsNonarchimedean v) {f : ι → ℂ → ℂ} (hf : ∀ i, Differentiable ℂ (f i)) {R M A : ℝ}

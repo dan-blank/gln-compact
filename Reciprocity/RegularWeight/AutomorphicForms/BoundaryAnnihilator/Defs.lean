@@ -36,8 +36,6 @@ open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂)
 open ArithmeticGroupCohomology (IsLev Level IsTorsionFreeLevel Induces)
 open IntegralDuality (Hcs InteriorCohomology unitaryIsotropicSubspaces powerTorsionSubmodule)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace VectorRepresentationStatements
@@ -124,8 +122,6 @@ open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂)
 open ArithmeticGroupCohomology (IsLev Level IsTorsionFreeLevel Induces)
 open IntegralDuality (Hcs InteriorCohomology unitaryIsotropicSubspaces powerTorsionSubmodule)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace VectorRepresentationStatements
@@ -247,8 +243,6 @@ open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂)
 open ArithmeticGroupCohomology (IsLev Level IsTorsionFreeLevel Induces)
 open IntegralDuality (Hcs InteriorCohomology unitaryIsotropicSubspaces powerTorsionSubmodule)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace VectorRepresentationStatements
@@ -353,8 +347,6 @@ open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂)
 open ArithmeticGroupCohomology (IsLev Level IsTorsionFreeLevel Induces)
 open IntegralDuality (Hcs InteriorCohomology unitaryIsotropicSubspaces powerTorsionSubmodule)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace VectorRepresentationStatements
@@ -398,8 +390,6 @@ end AutomorphicCohomology
 end
 end
 section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace AutomorphicCohomology
@@ -487,8 +477,6 @@ open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂)
 open ArithmeticGroupCohomology (IsLev Level IsTorsionFreeLevel Induces)
 open IntegralDuality (Hcs InteriorCohomology unitaryIsotropicSubspaces powerTorsionSubmodule)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace GenericTorsionPair
@@ -529,9 +517,6 @@ end GenericTorsionPair
 end AutomorphicCohomology
 end
 end
-section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace IntegralDoubleCoset
@@ -562,7 +547,6 @@ theorem dblZ : VectorRepresentationStatements.KernelIsIntegralDoubleCoset := by
 end IntegralDoubleCoset
 end AutomorphicCohomology
 end
-end
 section
 open scoped NumberField Matrix Classical
 open NumberField CategoryTheory
@@ -573,8 +557,6 @@ open CharactersWithLocalConditions (Fld)
 open AutomorphyLiftingStatement (Ol Ql)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace IntegralMatrixOperators
@@ -659,8 +641,6 @@ end AutomorphicCohomology
 end
 end
 section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace AutomorphicCohomology
@@ -732,8 +712,6 @@ end AutomorphicCohomology
 end
 end
 section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace AutomorphicCohomology
@@ -821,8 +799,6 @@ end AutomorphicCohomology
 end
 end
 section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace AutomorphicCohomology
@@ -888,13 +864,11 @@ end ModelModuleStructure
 end AutomorphicCohomology
 end
 end
-section
 namespace AutomorphicCohomology
 namespace ModelExistence
 theorem modelExistence_holds : VectorRepresentationStatements.ExA := ModelModuleStructure.exA
 end ModelExistence
 end AutomorphicCohomology
-end
 section
 open scoped NumberField Matrix Classical
 open NumberField CategoryTheory
@@ -908,8 +882,6 @@ open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂)
 open ArithmeticGroupCohomology (IsLev Level IsTorsionFreeLevel Induces)
 open IntegralDuality (Hcs InteriorCohomology unitaryIsotropicSubspaces powerTorsionSubmodule)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace InteriorCohomologyAnnihilation
@@ -1002,8 +974,6 @@ open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂)
 open ArithmeticGroupCohomology (IsLev Level IsTorsionFreeLevel Induces)
 open IntegralDuality (Hcs InteriorCohomology unitaryIsotropicSubspaces powerTorsionSubmodule)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace AnnihilatorFormFinalStep
@@ -1116,8 +1086,6 @@ open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂)
 open ArithmeticGroupCohomology (IsLev Level IsTorsionFreeLevel Induces)
 open IntegralDuality (Hcs InteriorCohomology unitaryIsotropicSubspaces powerTorsionSubmodule)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace UnitaryModelExistence
@@ -1181,8 +1149,6 @@ open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂)
 open ArithmeticGroupCohomology (IsLev Level IsTorsionFreeLevel Induces)
 open IntegralDuality (Hcs InteriorCohomology unitaryIsotropicSubspaces powerTorsionSubmodule)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace CoefficientKernel
@@ -1283,8 +1249,6 @@ end
 end
 section
 open CategoryTheory
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace CoefficientwiseModelMorphism
@@ -1367,8 +1331,6 @@ end
 end
 section
 open CategoryTheory
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 theorem ModelShortExact.modelExactness_holds : VectorRepresentationStatements.ModelExactness := by
@@ -1430,8 +1392,6 @@ end
 end
 section
 open CategoryTheory
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 theorem ModelLifting.liftAOf_holds : VectorRepresentationStatements.LiftAOf := by
@@ -1463,7 +1423,6 @@ theorem ModelLifting.liftAOf_holds : VectorRepresentationStatements.LiftAOf := b
 end AutomorphicCohomology
 end
 end
-section
 noncomputable section
 namespace AutomorphicCohomology
 namespace ModelFunctoriality
@@ -1479,7 +1438,6 @@ theorem liftAOf_holds : VectorRepresentationStatements.LiftAOf := ModelLifting.l
 end ModelFunctoriality
 end AutomorphicCohomology
 end
-end
 section
 open scoped NumberField Matrix Classical
 open NumberField
@@ -1490,8 +1448,6 @@ open CharactersWithLocalConditions (Fld)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂)
 open ArithmeticGroupCohomology (Level)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace HeckeLevelChange
@@ -1553,7 +1509,6 @@ end
 end
 section
 open Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicCohomology
 namespace CoefficientShortExact
@@ -1608,8 +1563,6 @@ open AutomorphicComparison (GLv)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂)
 open ArithmeticGroupCohomology (IsLev Level)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace CoefficientDecomposition₂
@@ -1699,8 +1652,6 @@ open AutomorphicComparison (GLv)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂)
 open ArithmeticGroupCohomology (IsLev Level IsTorsionFreeLevel)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace ComponentContinuity
@@ -1752,8 +1703,6 @@ open AutomorphicComparison (GLv)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂)
 open ArithmeticGroupCohomology (IsLev Level IsTorsionFreeLevel)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace AuxiliaryLevelConstruction
@@ -1845,7 +1794,6 @@ end
 section
 open AutomorphyLiftingStatement (Ol Ql)
 open IwahoriModel (Rank)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicCohomology
 namespace CoefficientLevelAssembly
@@ -1876,8 +1824,6 @@ end
 section
 open CategoryTheory
 open ArithmeticGroupCohomology (Level Induces)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace TrivialLevelCharacterTwist
@@ -1929,8 +1875,6 @@ end
 section
 open CategoryTheory
 open ArithmeticGroupCohomology (Level Induces)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace LevelCharacterRestriction
@@ -1998,8 +1942,6 @@ end
 section
 open CategoryTheory
 open ArithmeticGroupCohomology (Level Induces)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace LinearFunctionInclusionSum
@@ -2037,8 +1979,6 @@ end
 section
 open CategoryTheory
 open ArithmeticGroupCohomology (Level Induces)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace AbstractComparisonProof
@@ -2117,8 +2057,6 @@ open AutomorphyLiftingStatement (Ol Ql)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂)
 open ArithmeticGroupCohomology (IsLev Level IsTorsionFreeLevel)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace DivisibilityPrimePower
@@ -2149,8 +2087,6 @@ open AutomorphyLiftingStatement (Ol Ql)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂)
 open ArithmeticGroupCohomology (IsLev Level IsTorsionFreeLevel)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace LevelComparisonProof
@@ -2187,8 +2123,6 @@ end LevelComparisonProof
 end AutomorphicCohomology
 end
 end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicCohomology
 namespace CohomologyComparisonResults
@@ -2196,7 +2130,6 @@ theorem abstractComparisonOfInputs_holds : VectorRepresentationStatements.Abstra
 theorem levelComparisonOfInputs_holds [IwahoriModel.Rank] : VectorRepresentationStatements.LevelComparisonOfInputs := LevelComparisonProof.levelComparisonOfInputs_holds
 end CohomologyComparisonResults
 end AutomorphicCohomology
-end
 end
 section
 open scoped NumberField Matrix Classical
@@ -2208,8 +2141,6 @@ open CharactersWithLocalConditions (Fld)
 open AutomorphyLiftingStatement (Ol Ql)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace VectorPadicContinuity
@@ -2294,8 +2225,6 @@ open CharactersWithLocalConditions (Fld)
 open AutomorphyLiftingStatement (Ol Ql)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace IntegralOperatorResults
@@ -2315,8 +2244,6 @@ open AutomorphicComparison (Rp GLv)
 open CharactersWithLocalConditions (Fld)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace TranslationMapDomain
@@ -2350,8 +2277,6 @@ open AutomorphicComparison (Rp GLv)
 open CharactersWithLocalConditions (Fld)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 open TranslationMapDomain
@@ -2431,8 +2356,6 @@ open CharactersWithLocalConditions (Fld)
 open AutomorphyLiftingStatement (Ol Ql)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace CongruenceSPartProjection
@@ -2483,8 +2406,6 @@ open CharactersWithLocalConditions (Fld)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq)
 open IntegralDuality (Hcs unitaryIsotropicSubspaces)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace AbstractAnnihilation
@@ -2533,8 +2454,6 @@ open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent I
 open ArithmeticGroupCohomology (IsLev Level IsTorsionFreeLevel Induces)
 open IntegralDuality (Hcs InteriorCohomology unitaryIsotropicSubspaces powerTorsionSubmodule)
 open AutomorphicCohomology.VectorRepresentationStatements (RestrictionRespectsGenericElement IndMap TorsionCoefficientKernel)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace KernelSubstatements
@@ -2565,8 +2484,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open CharactersWithLocalConditions (Fld)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace CoefficientModelKernel
@@ -2617,7 +2534,6 @@ end CoefficientModelKernel
 end AutomorphicCohomology
 end
 end
-section
 namespace AutomorphicCohomology
 namespace KernelResults
 theorem kerAb_holds : KernelSubstatements.KerAb := fun _ _ _ _ _ _ _ _ A B C i q t G t'' n β hi hq hG hinj hex hs hit hqt hind hvan =>
@@ -2625,7 +2541,6 @@ theorem kerAb_holds : KernelSubstatements.KerAb := fun _ _ _ _ _ _ _ _ A B C i q
 theorem kerCoOf_holds [IwahoriModel.Rank] : KernelSubstatements.KerCoOf := CoefficientModelKernel.kerCoOf
 end KernelResults
 end AutomorphicCohomology
-end
 section
 open scoped NumberField Matrix Classical
 open NumberField CategoryTheory Matrix
@@ -2637,8 +2552,6 @@ open AutomorphyLiftingStatement (Ol Ql)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂)
 open ArithmeticGroupCohomology (IsLev Level IsTorsionFreeLevel Induces)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace TwistedBasisCondition
@@ -2686,8 +2599,6 @@ open AutomorphyLiftingStatement (Ol Ql)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂)
 open ArithmeticGroupCohomology (IsLev Level IsTorsionFreeLevel Induces)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace TwistedBasisCondition
@@ -2753,8 +2664,6 @@ open AutomorphyLiftingStatement (Ol Ql)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂)
 open ArithmeticGroupCohomology (IsLev Level IsTorsionFreeLevel Induces)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace TwistedBasisCondition
@@ -2820,8 +2729,6 @@ open AutomorphyLiftingStatement (Ol Ql)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂)
 open ArithmeticGroupCohomology (IsLev Level IsTorsionFreeLevel Induces)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace TwistedBasisCondition
@@ -2868,8 +2775,6 @@ open AutomorphyLiftingStatement (Ol Ql)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂)
 open ArithmeticGroupCohomology (IsLev Level IsTorsionFreeLevel Induces)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace TwistedBasisCondition

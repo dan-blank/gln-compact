@@ -3,7 +3,6 @@ import AnabelianGeometry.CoveringTowers.Cyclic.Density
 import AnabelianGeometry.CoveringTowers.Cyclic.Heights
 import AnabelianGeometry.CoveringTowers.Iwasawa.Logarithm
 
-set_option autoImplicit false
 
 noncomputable section
 

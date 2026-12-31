@@ -1,7 +1,5 @@
 import ArtinConjecture.GaloisFields.Statements.Slices.KernelContinuity
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open NumberField MeasureTheory Filter Topology
 open scoped Classical
 noncomputable section

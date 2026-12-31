@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.Chains.LocallyFiniteFunctions.TopHomology
 import ArtinConjecture.AllFields.Chains.Pullback
 import ArtinConjecture.AllFields.Chains.AcyclicCarriers
 import ArtinConjecture.AllFields.Chains.CapProduct
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical
 namespace ArtinAllFields.Zeta.Pol

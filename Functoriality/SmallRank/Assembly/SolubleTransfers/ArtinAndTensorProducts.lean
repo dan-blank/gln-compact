@@ -22,7 +22,6 @@ import Functoriality.SmallRank.GaloisRepresentations.SolubleArtin.BaseFieldChang
 import Functoriality.SmallRank.GaloisRepresentations.SolubleArtin.AlmostEverywhereMatching
 import Functoriality.SmallRank.GaloisRepresentations.SolubleArtin.PairOfPlaces
 import Functoriality.SmallRank.LFunctions.Asai.DualsAndTwists
-section
 namespace SolubleTowers.M
 open UnitaryConverseTheorem.SolubleBaseChangeInduction
 theorem O : TotallyRealFunctoriality.Open := LocalLanglandsCorrespondence.LocalLanglandsMain.op LocalLanglandsCorrespondence.Top.coh
@@ -51,7 +50,6 @@ theorem tpt : TensorProductsOverTowers := tPt I assembled_auxiliary_statement qe
 theorem tpu : TPu := tPu I assembled_auxiliary_statement tpt
 theorem c4 : C4g := c4g I (wXt I)
 end SolubleTowers.M
-end
 section
 open NumberField
 theorem CyclicBaseChange.t4A : ∀ (K : CharactersWithLocalConditions.Fld) [NumberField K], SolubleTowers.Adm K → ∀ π : AutomorphicRepresentationsGL.UC K, CMBaseChange.IsTemperedAlmostEverywhere₃ {TotallyRealFunctoriality.ofUnitaryCusp π} → TotallyRealAndCMFunctoriality.Tempered π :=
@@ -59,7 +57,6 @@ theorem CyclicBaseChange.t4A : ∀ (K : CharactersWithLocalConditions.Fld) [Numb
     (CyclicBaseChange.TemperedWeakLiftSoluble.core SolubleTowers.M.I UnitaryConverseTheorem.SolubleBaseChangeInduction.fieldX UnitaryConverseTheorem.SolubleBaseChangeInduction.tpInf SolubleTowers.M.infO SolubleTowers.M.tU SolubleTowers.M.tB SolubleTowers.M.automorphic_induction_statement_holds SolubleTowers.M.bco UnitaryConverseTheorem.SolubleBaseChangeInduction.locEx
       SolubleTowers.M.t4f SolubleTowers.M.t4i K ad (TotallyRealFunctoriality.ofUnitaryCusp π) π.2.2 ae)
 end
-section
 namespace SolubleTowers.M
 theorem mA : MtA := Sh.mtA I
 theorem mB : MtB := Sh.mtB I
@@ -79,4 +76,3 @@ theorem strongArtinTower_holds : StrongArtinTower := strongArtinTower_of I stron
 theorem strongArtinTotallyReal_holds : StrongArtinSolubleTotallyReal := strongArtinTotallyReal_of_weakInduction strongArtinTower_holds (brQ eig monI vg) O.aiW mB vg v1
 theorem inf00 : ArtinInfinityTypeOfMatching := infinitesimalChar_zero_of_baseChange I bct twF mA mB O.bcW (TotallyRealFunctoriality.real_place_restriction hx ArchimedeanWhittakerTheory.HeckeCharacterDensity.heckeInfinityTypeDensity_holds RankinSelbergTheory.Main.ms O.aiW O.op4.op3.reI')
 end SolubleTowers.M
-end

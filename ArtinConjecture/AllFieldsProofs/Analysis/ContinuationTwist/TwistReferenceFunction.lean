@@ -1,12 +1,10 @@
 import ArtinConjecture.AllFields.EveryField.Analysis.ContinuationRules.Twist
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.ContinuationTwist.ReferenceWeightShift
 open _root_.ArtinAllFields _root_.ArtinAllFields.EF _root_.ArtinAllFields.EF.An ArtinSoluble ArtinSoluble.L IsLocalRing
 open ArtinSoluble.L.Loc (Curve Model Z2)
 variable {p N : ℕ} [Fact p.Prime] {K : PField p} [FiniteDimensional ℚ_[p] K]
-set_option linter.unusedSectionVars false
 
 theorem exists_unit {q : ℚ_[p]} (h : q ≠ 0) : ∃ (u : ℤ_[p]ˣ) (d : ℤ), q = (u.val : ℚ_[p]) * (p : ℚ_[p]) ^ d := by
   have pp : (0 : ℝ) < p := Nat.cast_pos.2 (Fact.out : p.Prime).pos

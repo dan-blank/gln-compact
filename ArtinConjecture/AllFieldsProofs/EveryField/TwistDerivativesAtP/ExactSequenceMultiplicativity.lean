@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EveryField.MainConjecture.MeasureSystem
 import ArtinConjecture.AllFields.EveryField.MainConjecture.XiElement
 import ArtinConjecture.AllFields.EveryField.MainConjecture.Transfer.LocalForms
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.KuranishiAtP
 open ArtinAllFields ArtinAllFields.EF ArtinSoluble ArtinSoluble.CA IsLocalRing Gal

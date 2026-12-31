@@ -5,7 +5,6 @@ import AnabelianGeometry.PadicSection.EigenvalueCount.Monodromy
 import AnabelianGeometry.PadicSection.EigenvalueCount.ProPrimeElements
 import AnabelianGeometry.PadicSection.EigenvalueCount.Tame
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.PadicSection
 open SectionsAndComplements.FunctionField₂ Filter Topology Curve MainClauses.AnabelianReciprocity.PadicSection.Count

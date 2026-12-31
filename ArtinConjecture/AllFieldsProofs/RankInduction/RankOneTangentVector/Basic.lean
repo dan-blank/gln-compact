@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.RankInduction.Linking.Coordinates
 import ArtinConjecture.AllFields.EveryField.RankInduction.Unobstructedness
 import ArtinConjecture.AllFields.EveryField.RankInduction.Summands.Twist
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.RankOneTangentVector
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.RankInduction₂ ArtinAllFields.EF.RankInduction₂.Summands₂ ArtinAllFields.Gal ArtinSoluble ArtinSoluble.CA Filter IsLocalRing Ideal.Quotient ArtinAllFieldsProofs.TwoBlockLinking

@@ -10,7 +10,6 @@ open NumberField Matrix Filter
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open SymplecticTransfer SymplecticTransfer.LB LocalHarmonicAnalysis.Jac AutomorphicRepresentationsGL SimpleTraceFormula.Iw
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace UnitarySimilitudeShimura
@@ -138,7 +137,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura
 namespace HeckeOperatorPowers
@@ -300,7 +298,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open SymplecticTransfer SymplecticTransfer.LB LocalHarmonicAnalysis.Jac AutomorphicRepresentationsGL SimpleTraceFormula.Iw
 open MeasureTheory PiTensorProduct LocalHarmonicAnalysis.Sph
 open scoped Classical TensorProduct
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace UnitarySimilitudeShimura
@@ -431,7 +428,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open SymplecticTransfer SymplecticTransfer.LB LocalHarmonicAnalysis.Jac AutomorphicRepresentationsGL SimpleTraceFormula.Iw SimpleTraceFormula
 open MeasureTheory PiTensorProduct LocalHarmonicAnalysis.Sph
 open scoped Classical TensorProduct
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace UnitarySimilitudeShimura
@@ -548,7 +544,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open SymplecticTransfer SymplecticTransfer.LB LocalHarmonicAnalysis.Jac AutomorphicRepresentationsGL SimpleTraceFormula.Iw SimpleTraceFormula
 open MeasureTheory PiTensorProduct LocalHarmonicAnalysis.Sph
 open scoped Classical TensorProduct
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace UnitarySimilitudeShimura
@@ -612,7 +607,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open SymplecticTransfer SymplecticTransfer.LB LocalHarmonicAnalysis.Jac AutomorphicRepresentationsGL SimpleTraceFormula.Iw SimpleTraceFormula
 open MeasureTheory PiTensorProduct LocalHarmonicAnalysis.Sph
 open scoped Classical TensorProduct
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace UnitarySimilitudeShimura
@@ -712,7 +706,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open SymplecticTransfer SymplecticTransfer.LB LocalHarmonicAnalysis.Jac AutomorphicRepresentationsGL SimpleTraceFormula.Iw SimpleTraceFormula
 open MeasureTheory PiTensorProduct LocalHarmonicAnalysis.Sph
 open scoped Classical TensorProduct
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace UnitarySimilitudeShimura
@@ -857,7 +850,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open SymplecticTransfer SymplecticTransfer.LB LocalHarmonicAnalysis.Jac AutomorphicRepresentationsGL SimpleTraceFormula.Iw SimpleTraceFormula
 open MeasureTheory PiTensorProduct LocalHarmonicAnalysis.Sph
 open scoped Classical TensorProduct
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace UnitarySimilitudeShimura
@@ -938,7 +930,6 @@ open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open SymplecticTransfer SymplecticTransfer.LB LocalHarmonicAnalysis.Jac AutomorphicRepresentationsGL SimpleTraceFormula.Iw SimpleTraceFormula
 open scoped Classical
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace UnitarySimilitudeShimura
@@ -1100,10 +1091,8 @@ end ParahoricTrace₂
 end UnitarySimilitudeShimura
 end
 end
-section
 namespace UnitarySimilitudeShimura
 namespace ParahoricTrace₂
 theorem l3' (h1 : L1) : L3 := l3 h1 (SimpleTraceFormula.iwahoriDoubleCosetTrace_of_smoothOperatorCalculus SimpleTraceFormula.operatorDatum)
 end ParahoricTrace₂
 end UnitarySimilitudeShimura
-end

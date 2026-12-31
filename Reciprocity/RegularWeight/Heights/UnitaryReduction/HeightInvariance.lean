@@ -9,7 +9,6 @@ open ArithmeticGroupCohomology (GLq GLa rationalToAdelicGL₅ prodGL atC absF fi
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUq UUa rationalToAdelicUnitary₂ unitaryProductLevel₂ unitaryLocalComponent reindexGL₃ ix4)
 open IntegralDuality (IsUnitaryLevel standardHermitianForm)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryCusps.UnitarySymmetricSpace₂
 namespace UnitaryCellGeometry
@@ -141,7 +140,6 @@ open ArithmeticGroupCohomology (GLq GLa rationalToAdelicGL₅ prodGL atC absF fi
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUq UUa rationalToAdelicUnitary₂ unitaryProductLevel₂ unitaryLocalComponent reindexGL₃ ix4)
 open IntegralDuality (IsUnitaryLevel standardHermitianForm)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryCusps.UnitarySymmetricSpace₂
 namespace UnitaryCellGeometry
@@ -242,7 +240,6 @@ open ArithmeticGroupCohomology (GLq GLa rationalToAdelicGL₅ prodGL atC absF fi
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUq UUa rationalToAdelicUnitary₂ unitaryProductLevel₂)
 open IntegralDuality (IsUnitaryLevel standardHermitianForm)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryCusps.UnitarySymmetricSpace₂
 namespace UnitaryCellGeometry
@@ -288,7 +285,6 @@ open NumberField Matrix
 open ArithmeticGroupCohomology (GLq GLa rationalToAdelicGL₅ prodGL atC finiteLatticeHeight)
 open UnitaryCusps.UnitarySymmetricSpace₂
 open scoped LinearAlgebra.Projectivization
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryCusps.HeightOnCosets
 variable {E : Type} [Field E] [NumberField E] [IsCMField E]
@@ -407,7 +403,6 @@ open ArithmeticGroupCohomology (GLq GLa rationalToAdelicGL₅ prodGL atC finiteL
 open UnitaryCusps.UnitarySymmetricSpace₂
 open scoped ComplexOrder
 open scoped LinearAlgebra.Projectivization
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryCusps.HeightOnCosets
 variable {E : Type} [Field E] [NumberField E] [IsCMField E]
@@ -524,7 +519,6 @@ open NumberField Matrix
 open ArithmeticGroupCohomology (GLq GLa rationalToAdelicGL₅ prodGL atC finiteLatticeHeight)
 open UnitaryCusps.UnitarySymmetricSpace₂
 open scoped LinearAlgebra.Projectivization
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryCusps.HeightOnCosets
 theorem starHull_of {D : Type} [TopologicalSpace D] {r : ℕ} (ψ : D → Fin r → ℝ) (hψ : Topology.IsEmbedding ψ)
@@ -604,7 +598,6 @@ open NumberField Matrix
 open ArithmeticGroupCohomology (GLq GLa rationalToAdelicGL₅ prodGL IsTorsionFreeLevel)
 open UnitaryCusps.UnitarySymmetricSpace₂
 open scoped LinearAlgebra.Projectivization
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryCusps.HeightOnCosets
 variable {E : Type} [Field E] [NumberField E] [IsCMField E]

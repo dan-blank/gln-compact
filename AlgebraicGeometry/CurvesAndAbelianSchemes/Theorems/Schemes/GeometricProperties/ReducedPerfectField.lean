@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_Algebra_TensorProduct_isReduced_of_perfectField_of_isReduced
 
-set_option autoImplicit false
 
 open scoped TensorProduct
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
@@ -202,7 +200,6 @@ p2m_reactivate "FermatProofs.S_Algebra_TensorProduct_isReduced_of_perfectField_o
 
 namespace F1
 
-section FieldCase
 
 theorem isReduced_tensor_of_isSeparable (F E L : Type*) [Field F] [Field E] [Field L] [Algebra F E] [Algebra F L]
     [Algebra.IsSeparable F L] [Algebra.EssFiniteType F L] : IsReduced (L ⊗[F] E) := by
@@ -271,7 +268,6 @@ theorem isReduced_tensor_field_of_perfectField {k : Type*} [Field k] [PerfectFie
     Algebra.EssFiniteType.of_comp k _ L
   exact isReduced_tensor_of_adjoin_of_isSeparable K ((↑) : s → L) hs.1
 
-end FieldCase
 p2m_reactivate "FermatProofs.S_Algebra_TensorProduct_isReduced_of_perfectField_of_isReduced.F1"
 
 theorem main (k : Type*) [Field k] [PerfectField k] (A : Type*) [CommRing A] [Algebra k A] [Algebra.FiniteType k A]
@@ -295,10 +291,8 @@ theorem solution
   exact F1.main k A K
 end S_Algebra_TensorProduct_isReduced_of_perfectField_of_isReduced
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open scoped TensorProduct
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
@@ -310,9 +304,7 @@ theorem Algebra.TensorProduct.isReduced_of_perfectField_of_isReduced
     (K : Type w) [Field K] [Algebra k K] :
     IsReduced (K ⊗[k] A) := by p2m_exact_reverting @_root_.FermatProofs.S_Algebra_TensorProduct_isReduced_of_perfectField_of_isReduced.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_GeometricallyReduced_of_isReduced_of_perfectField
-set_option autoImplicit false
 open scoped TensorProduct
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 universe u v w
@@ -364,10 +356,8 @@ theorem solution {k : Type u} [Field k] [PerfectField k] {X : Scheme.{u}}
   exact F2aux.isReduced_pullback_Spec (X.affineCover.f i ≫ f) hred hft K
 end S_AlgebraicGeometry_GeometricallyReduced_of_isReduced_of_perfectField
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open scoped TensorProduct
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry

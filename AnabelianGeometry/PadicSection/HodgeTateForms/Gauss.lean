@@ -1,7 +1,6 @@
 import AnabelianGeometry.PadicSection.HodgeTateForms.Expansion
 import AnabelianGeometry.PadicSection.HodgeTateForms.Eisenstein
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.PadicSection.Forms

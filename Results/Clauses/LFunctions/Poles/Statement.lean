@@ -2,7 +2,6 @@ import Results.Clauses.GaloisRepresentations.IsobaricSums.Defs
 import Reciprocity.LocalLanglands.Compatibility.Propositions
 import Reciprocity.FontaineMazur.Automorphy.HasseWeil.SerreGammaFactor.Defs
 
-set_option autoImplicit false
 
 open NumberField Filter Matrix Complex
 open scoped Classical

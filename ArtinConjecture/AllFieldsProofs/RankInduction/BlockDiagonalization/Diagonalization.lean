@@ -1,7 +1,5 @@
 import ArtinConjecture.AllFields.GaloisPoints.DualCocycles.AlgebraRepresentations
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace ArtinAllFieldsProofs.SelmerBlockMultiplicativity
 open ArtinAllFields ArtinAllFields.Gal ArtinAllFields.Gal.Det Matrix Polynomial

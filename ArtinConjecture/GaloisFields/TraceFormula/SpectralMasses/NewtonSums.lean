@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.Statements.ConverseTheorem.Masses
 import ArtinConjecture.GaloisFields.LFunctions.SatakePowerSums.Main
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField
 open scoped Classical
 noncomputable section
@@ -89,7 +88,6 @@ theorem trp_W0_eq_powerSum (hM : MemShape) (hk : BaseField k) (T : ArtinGalois.T
     exact (congrArg (fun s : Multiset ℂ => (s.map (· ^ (m : ℕ))).sum) hex.choose_spec).symm
 
 
-section B
 
 
 theorem indep_chars {G ι : Type} [Monoid G] [Fintype ι] (χ : ι → G →* ℂ) (hχ : Function.Injective χ)
@@ -144,7 +142,6 @@ theorem multiset_eq_of_powerSum_eq (s t : Multiset ℂ) (hc : s.card = t.card)
     rw [Multiset.count_eq_zero_of_notMem h1, Multiset.count_eq_zero_of_notMem h2]
 
 
-end B
 
 
 

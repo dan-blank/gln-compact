@@ -1,7 +1,6 @@
 import AnabelianGeometry.CoveringTowers.Exact.Irreducible.Dichotomy
 import AnabelianGeometry.CoveringTowers.Exact.Irreducible.Thin
 
-set_option autoImplicit false
 
 noncomputable section
 

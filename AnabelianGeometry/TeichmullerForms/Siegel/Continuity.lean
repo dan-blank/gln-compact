@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Siegel.Relations
 import AnabelianGeometry.TeichmullerForms.Siegel.Theta.Convergence
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Siegel

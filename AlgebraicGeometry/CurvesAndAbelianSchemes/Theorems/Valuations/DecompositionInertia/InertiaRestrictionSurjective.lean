@@ -1,10 +1,8 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.FreyCurve.Ramification
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Valuations.DecompositionInertia.DecompositionRestrictionSurjective
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Valuations.DecompositionInertia.DiscreteFrobeniusConjugationWildInertia
-section
 namespace FermatProofs.S_ValuationSubring_mem_inertiaSubgroup_map_subtype_iff
 
-set_option autoImplicit false
 
 open scoped Pointwise
 
@@ -64,11 +62,8 @@ end ValuationSubring.DecompositionRestriction
 
 end S_ValuationSubring_mem_inertiaSubgroup_map_subtype_iff
 end FermatProofs
-end
-section
 namespace FermatProofs.S_ValuationSubring_exists_mem_decompositionSubgroup_forall_residue_smul_eq
 
-set_option autoImplicit false
 
 open scoped Pointwise
 
@@ -344,11 +339,8 @@ theorem _root_.ValuationSubring.exists_mem_decompositionSubgroup_forall_residue_
   convert this using 2
 end S_ValuationSubring_exists_mem_decompositionSubgroup_forall_residue_smul_eq
 end FermatProofs
-end
-section
 namespace FermatProofs.S_ValuationSubring_exists_mem_inertiaSubgroupIn_restrictNormal_eq
 
-set_option autoImplicit false
 
 open scoped Pointwise
 
@@ -478,4 +470,3 @@ theorem _root_.ValuationSubring.exists_mem_inertiaSubgroupIn_restrictNormal_eq
     exact (g⁻¹).commutes m
 end S_ValuationSubring_exists_mem_inertiaSubgroupIn_restrictNormal_eq
 end FermatProofs
-end

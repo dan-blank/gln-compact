@@ -1,6 +1,5 @@
 import AbelianVarieties.MumfordTate.ThetaModels.Foundations.AbelianVariety.Multiplication
 
-section
 
 section
 open Abc.Galois
@@ -323,4 +322,3 @@ end Abc.AbelianVariety
 
 end
 
-end

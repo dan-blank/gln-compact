@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.RankInduction.PotentialDiagonalizability.Unbroken.Defs
 import ArtinConjecture.AllFieldsProofs.PotentialDiagonalizability.UnbrokenFamilies.PowerSeries
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.NilpotencyTransferInFamily
 open PadicHodge PowerSeries

@@ -5,9 +5,6 @@ import Functoriality.SmallRank.LFunctions.MirabolicIntegrals.ConjugationBasic
 import Functoriality.SmallRank.LFunctions.UnitaryConverse.Minors
 section
 open NumberField Matrix Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryConverseTheorem.Cp.C4
 open AutomorphicRepresentationsGL hiding WBC
@@ -149,9 +146,6 @@ end
 end
 section
 open NumberField Matrix Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryConverseTheorem.Cp.C4
 open AutomorphicRepresentationsGL hiding WBC
@@ -224,9 +218,6 @@ end
 end
 section
 open NumberField Matrix Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryConverseTheorem.Cp.C4
 open AutomorphicRepresentationsGL hiding WBC
@@ -334,9 +325,6 @@ end
 end
 section
 open NumberField Matrix Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryConverseTheorem.Cp.C4
 open AutomorphicRepresentationsGL hiding WBC
@@ -433,9 +421,6 @@ end
 section
 open NumberField Matrix Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryConverseTheorem.Cp.C4
 open AutomorphicRepresentationsGL hiding WBC
@@ -534,8 +519,6 @@ end
 section
 open NumberField Matrix Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.Cp
 open AutomorphicRepresentationsGL hiding WBC

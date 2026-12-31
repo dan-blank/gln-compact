@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.EveryField.PatchedComplexes.FixedField
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.Weights.HidaEigenvalues
 import ArtinConjecture.AllFields.Complexes.OrdinaryChains.Basic
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open ArtinAllFields.EF ArtinAllFields.EF.EveryFieldAutomorphy ArtinAllFields.EF.An CategoryTheory ArtinAllFieldsProofs.EfAuto ArtinAllFieldsProofs.EfAuto.AlgebraicModule ThetaMeasures.EfAuto.CharacteristicZeroChains
 namespace ArtinAllFieldsProofs.EfAuto.StageDecomposition

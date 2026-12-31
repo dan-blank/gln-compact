@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.Family.Disc
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.PeriodBound.SiegelChart.PrimitiveElement
 
-set_option autoImplicit false
 
 noncomputable section
 

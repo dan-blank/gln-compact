@@ -6,7 +6,6 @@ import Reciprocity.RegularWeight.Statements.WeightChange.EndPoint
 import Reciprocity.RegularWeight.Families.ChangeOfWeight.CoefficientFunctor
 import Reciprocity.RegularWeight.Algebra.CompleteLocalRings.LocalizationQuotient
 import Reciprocity.RegularWeight.Families.Patching.HeckeActionTransfer
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -101,8 +100,6 @@ end
 end CohomologyPowerIso
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -182,8 +179,6 @@ end
 end CohomologyPowerIso
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -256,8 +251,6 @@ theorem exists_filtrationOpen_le {A Δ : Type} [CommRing A] [Monoid Δ] (V₀ : 
 end CohomologyPowerIso
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -369,8 +362,6 @@ end
 end CohomologyPowerIso
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -447,8 +438,6 @@ end
 end CohomologyPowerIso
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -531,8 +520,6 @@ end
 end CohomologyPowerIso
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -610,8 +597,6 @@ end
 end CohomologyPowerIso
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -706,7 +691,6 @@ end
 
 end CohomologyPowerIso
 end ChangeOfWeight
-end
 end
 section
 
@@ -1021,7 +1005,6 @@ end KillingAfterLocalization
 end ChangeOfWeight
 end
 end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -1073,8 +1056,6 @@ end
 end CohomologyPowerIso
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -1138,8 +1119,6 @@ theorem poly_rep {R S : Type} [CommRing R] [CommRing S] [Algebra R S] (s : Set S
 end CohomologyPowerIso
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -1174,7 +1153,6 @@ theorem piPowHolds : ChangeOfWeight.T.PiPow := by
     rw [mul_smul, hΘ1 _ (hP i), hpow, if_pos (by rw [Finset.mem_range] at hi; omega)]
 
 end ChangeOfWeight
-end
 end
 section
 

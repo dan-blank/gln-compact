@@ -3,7 +3,6 @@ import Functoriality.Statements.ArchimedeanWeilGroups.ParameterAlgebra
 import Functoriality.SmallRank.RealGroups.ArchimedeanWhittaker.Defs
 open NumberField Complex Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArchimedeanWeilGroup.WeakBaseChangeArchExactness
 open AutomorphicRepresentationsGL hiding WBC

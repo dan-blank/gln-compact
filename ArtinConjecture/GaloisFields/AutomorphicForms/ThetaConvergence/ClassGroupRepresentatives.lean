@@ -4,8 +4,6 @@ import Mathlib.RingTheory.DedekindDomain.Factorization
 import ArtinConjecture.GaloisFields.AutomorphicForms.CentralCharacter.Norm
 import ArtinConjecture.GaloisFields.LFunctions.SatakePowerSums.ConjugatePlaces
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open NumberField IsDedekindDomain
 open scoped Classical nonZeroDivisors
 noncomputable section

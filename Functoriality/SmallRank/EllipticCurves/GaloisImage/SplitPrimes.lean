@@ -151,10 +151,8 @@ theorem not_mem_Gal_adjoin_and_Ine_le_Gal_adjoin (N : Fld) (B : Finset ℕ) (b :
     simpa [← mul_assoc, (kR Zb).2] using P.mul_mem_left ((s : ℤ) : Zb) h1
 end EllipticTateModule.Se
 end
-section
 namespace EllipticTateModule
 theorem sel (hCh : CharactersWithLocalConditions.Chebotarev) : T.SplitPrimesBoundedPPart :=
   ⟨fun N B h => Se.exists_split_prime_not_pow_dvd_sub_one hCh N B h, fun N B b s h => Se.not_mem_Gal_adjoin_and_Ine_le_Gal_adjoin N B b s h⟩
 theorem dck : T.HalfCartanSubgroups := Se.halfCartanSubgroups_holds
 end EllipticTateModule
-end

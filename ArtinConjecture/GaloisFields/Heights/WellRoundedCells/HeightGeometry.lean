@@ -7,7 +7,6 @@ open UnitaryCusps.UnitarySymmetricSpace₂ (congruenceByInverse archimedeanHeigh
 open ArtinGalois.RCt (nrmA_pos facG_pos HtAll NorthcottLocalFiniteness₂ PropAll CountableCosetsGL CellStatementGL OrientationGL SmallG ConvG CoreG)
 open scoped ComplexOrder
 open scoped LinearAlgebra.Projectivization
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinGaloisProofs.t6_geo
 theorem starHull_of {D : Type} [TopologicalSpace D] {r : ℕ} (ψ : D → Fin r → ℝ) (hψ : Topology.IsEmbedding ψ)

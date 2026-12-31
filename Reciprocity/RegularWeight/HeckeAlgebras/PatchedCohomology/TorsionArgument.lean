@@ -6,8 +6,6 @@ open CategoryTheory
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing
 open ArithmeticGroupCohomology (Level)
 open AutomorphicCohomology (coefficientModule coefficientCohomology)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 namespace LatticeTorsionArgument

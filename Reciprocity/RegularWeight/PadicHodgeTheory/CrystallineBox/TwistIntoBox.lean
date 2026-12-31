@@ -9,8 +9,6 @@ open AutomorphicRepresentationsGL (Cusp coE CP Hecke chC rhoB)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace FramedDeformation.CrystallineBox.CharacterTwistIntoBox
 open _root_.Crystallinity _root_.Crystallinity.CrystallineWeightTwist _root_.Crystallinity.WeightCharacterTwist
@@ -89,8 +87,6 @@ open AutomorphicRepresentationsGL (Cusp coE CP Hecke chC rhoB)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace FramedDeformation.CrystallineBox.TwistedLimitFamily
 open _root_.Crystallinity _root_.Crystallinity.CrystallineWeightTwist _root_.Crystallinity.WeightCharacterTwist FramedDeformation.CrystallineBox.CharacterTwistIntoBox

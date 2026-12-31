@@ -1,7 +1,6 @@
 import Reciprocity.LocalLanglands.Compatibility.Interface
 import AutomorphicForms.GeneralLinear.NumberFields.Statements.Representations.Statement
 
-set_option autoImplicit false
 
 open NumberField Matrix Complex
 open scoped ComplexConjugate

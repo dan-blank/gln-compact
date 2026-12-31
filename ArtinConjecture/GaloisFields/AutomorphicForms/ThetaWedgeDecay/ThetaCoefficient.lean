@@ -7,7 +7,6 @@ open scoped Classical ComplexOrder ContDiff
 noncomputable section
 namespace ArtinGaloisProofs.OmegaLeibnizDecay
 open ArtinGalois.Z ArtinGalois.QuotientStokesForms ArtinGaloisProofs.StabilizerFiniteness ArtinGaloisProofs.ThetaIntegralHolomorphy ArtinGaloisProofs.OmegaIntegrability ArtinGalois.ThetaKernelLeibniz
-set_option linter.unusedSectionVars false
 variable {K : Type} [Field K] [NumberField K] {N : ℕ} (X : Setup K N)
 
 def cw (η : X.ValuedDifferentialForm X.q) (a' : FiniteAdelicGeneralLinear₂ K N) (W : X.ι ⊕ Fin X.q → X.H × X.H) (τ : Equiv.Perm (X.ι ⊕ Fin X.q))

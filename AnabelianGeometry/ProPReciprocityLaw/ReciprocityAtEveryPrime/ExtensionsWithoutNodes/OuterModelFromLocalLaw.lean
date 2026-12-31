@@ -3,7 +3,6 @@ import AnabelianGeometry.ProPReciprocityLaw.ReciprocityAtEveryPrime.Weights.Fram
 import AnabelianGeometry.ProPReciprocityLaw.ReciprocityAtEveryPrime.Weights.WeightsAndLocalLawStatements
 import AnabelianGeometry.ProPReciprocityLaw.Eigenforms.SmoothCase.LocalLaw
 
-set_option autoImplicit false
 
 noncomputable section
 

@@ -1,10 +1,8 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.EllipticCurve.TateModule
-section
 namespace FermatProofs.S_Module_End_sub_one_pow_eq_zero_of_pow_sub_one_pow_eq_zero_of_eq_one_add_pow_smul
 
-set_option autoImplicit false
 
 namespace SerreMinkowskiRigidity
 
@@ -327,10 +325,7 @@ theorem solution
   simpa using h2
 end S_Module_End_sub_one_pow_eq_zero_of_pow_sub_one_pow_eq_zero_of_eq_one_add_pow_smul
 end FermatProofs
-end
-section
 
-set_option autoImplicit false
 
 theorem Module.End.sub_one_pow_eq_zero_of_pow_sub_one_pow_eq_zero_of_eq_one_add_pow_smul
     {R : Type*} [CommRing R] {M : Type*} [AddCommGroup M] [Module R M]
@@ -340,11 +335,8 @@ theorem Module.End.sub_one_pow_eq_zero_of_pow_sub_one_pow_eq_zero_of_eq_one_add_
     {m : ℕ} (hm : 0 < m) (hunit : ∀ r : ℕ, r.Prime → r ∣ m → r ≠ ℓ → IsUnit (r : R))
     (g y : Module.End R M) (hg : g = 1 + ((ℓ : R) ^ a) • y)
     {n : ℕ} (hn : (g ^ m - 1) ^ n = 0) : (g - 1) ^ n = 0 := by p2m_exact_reverting @_root_.FermatProofs.S_Module_End_sub_one_pow_eq_zero_of_pow_sub_one_pow_eq_zero_of_eq_one_add_pow_smul.solution
-end
-section
 namespace FermatProofs.S_TateModule_sub_one_pow_rep_eq_zero_of_pow_sub_one_pow_eq_zero_of_forall_torsionBy_smul_eq
 
-set_option autoImplicit false
 
 namespace TateModuleRigidity
 
@@ -439,10 +431,7 @@ theorem solution
     (TateModule.rep p M G g) y hy hn
 end S_TateModule_sub_one_pow_rep_eq_zero_of_pow_sub_one_pow_eq_zero_of_forall_torsionBy_smul_eq
 end FermatProofs
-end
-section
 
-set_option autoImplicit false
 
 theorem TateModule.sub_one_pow_rep_eq_zero_of_pow_sub_one_pow_eq_zero_of_forall_torsionBy_smul_eq
     {p : ℕ} [Fact p.Prime] {M : Type} [AddCommGroup M] {G : Type} [Monoid G] [DistribMulAction G M]
@@ -451,4 +440,3 @@ theorem TateModule.sub_one_pow_rep_eq_zero_of_pow_sub_one_pow_eq_zero_of_forall_
     {m : ℕ} (hm : 0 < m) {n : ℕ}
     (hn : ((TateModule.rep p M G g) ^ m - 1) ^ n = 0) :
     (TateModule.rep p M G g - 1) ^ n = 0 := by p2m_exact_reverting @_root_.FermatProofs.S_TateModule_sub_one_pow_rep_eq_zero_of_pow_sub_one_pow_eq_zero_of_forall_torsionBy_smul_eq.solution
-end

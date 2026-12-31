@@ -6,7 +6,6 @@ import Functoriality.SmallRank.LFunctions.AutomorphicLFunctions.AlgebraicPropert
 import Functoriality.SmallRank.AutomorphicForms.LocalComponents.RealStandardModules
 open NumberField Matrix Filter Topology
 open scoped ContDiff Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RankinSelbergTheory.CuspFormTwists
 open AutomorphicRepresentationsGL AutomorphicRepresentationsGL.Loc

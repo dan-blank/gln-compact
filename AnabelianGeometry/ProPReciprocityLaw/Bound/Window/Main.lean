@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.Bound.Window.Image
 import AbelianVarieties.PadicPeriodBound.TranscendenceDegreeOne.NumberFields.Window.AtFixedPlace
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open Filter Topology Fintype NumberField

@@ -4,7 +4,6 @@ import ArtinConjecture.GaloisFields.Statements.SpectralMembers.FinitenessOverCMF
 import ArtinConjecture.GaloisFields.Statements.ThetaSystems.ArchimedeanRegularity
 import ArtinConjecture.GaloisFields.Statements.MassFormula.VanishingComponents
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField MeasureTheory
 open scoped Classical ComplexConjugate
 noncomputable section

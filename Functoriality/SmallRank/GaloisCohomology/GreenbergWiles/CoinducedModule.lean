@@ -6,7 +6,6 @@ import Functoriality.SmallRank.GroupTheory.LarsenPink.TypeAStatement
 section
 
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace PolarisedDeformation.GreenbergWilesCohomology
 variable {Γ H : Type} [Group Γ] [Group H]
@@ -223,7 +222,6 @@ end
 section
 
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace PolarisedDeformation.GreenbergWilesCohomology
 namespace AugmentationSequences
@@ -410,7 +408,6 @@ end
 section
 
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace PolarisedDeformation.GreenbergWilesCohomology
 namespace AugmentationSequences
@@ -516,7 +513,6 @@ end
 section
 
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace PolarisedDeformation.GreenbergWilesCohomology
 namespace AugmentationSequences
@@ -602,7 +598,6 @@ end
 section
 
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace PolarisedDeformation.GreenbergWilesCohomology
 namespace AugmentationSequences
@@ -705,7 +700,6 @@ end
 section
 
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace PolarisedDeformation.GreenbergWilesCohomology
 namespace AugmentationSequences
@@ -876,7 +870,6 @@ end
 section
 
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace PolarisedDeformation.GreenbergWilesCohomology
 namespace AugmentationSequences
@@ -939,7 +932,6 @@ end
 section
 
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace PolarisedDeformation.GreenbergWilesCohomology
 namespace AugmentationSequences
@@ -1029,7 +1021,6 @@ end
 section
 
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace PolarisedDeformation.GreenbergWilesCohomology
 namespace AugmentationSequences
@@ -1500,7 +1491,6 @@ end
 section
 
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace PolarisedDeformation.GreenbergWilesCohomology.U
 variable {Γ Γ₁ Γ₂ V : Type} [Group Γ] [Group Γ₁] [Group Γ₂] [AddCommGroup V] [Module (IntegralGroupRing₂ Γ) V]

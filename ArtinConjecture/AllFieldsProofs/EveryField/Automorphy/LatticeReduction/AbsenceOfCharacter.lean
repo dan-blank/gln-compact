@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.RigidSpaces.OperatorDefs
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.PatchingDefs
 import ArtinConjecture.AllFieldsProofs.EveryField.Automorphy.Assembly.Statements
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 namespace ArtinAllFieldsProofs.EfAuto.AlgebraicModule

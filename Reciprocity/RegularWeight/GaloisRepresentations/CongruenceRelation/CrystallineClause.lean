@@ -13,8 +13,6 @@ import Reciprocity.RegularWeight.PadicHodgeTheory.CrystallineBox.SemisimpleLimit
 section
 open scoped Classical NumberField TensorProduct Matrix
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Filter AutomorphicRepresentationsGL UnitarySimilitudeShimura UnitarySimilitudeShimura.D
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace EichlerShimuraIwahori
 namespace EichlerShimuraFromCoefficients
@@ -174,7 +172,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix Classical Topology ComplexConjugate
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Filter WeilDeligneTheory WeilDeligneTheory.F WeilDeligneTheory.A WithZero Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori
 namespace GaloisCongruenceRelation
@@ -298,11 +295,9 @@ theorem semisimpleLimitRelation_of_algebraicLemma (A : EichlerShimuraAlgebraicLe
 end EichlerShimuraIwahori.EichlerShimuraLimit
 end
 end
-section
 namespace EichlerShimuraIwahori
 
 theorem semisimpleLimitRelation_of_eigenvalues (h : ∀ (p : ℕ) [Fact p.Prime], TorsionLimitEigenvalues p) (hr : RDw) : EichlerShimuraIwahori.EichlerShimuraSemisimpleLimit :=
   EichlerShimuraLimit.semisimpleLimitRelation_of_algebraicLemma (AlgebraTorsionLimit.eichlerShimuraAlgebraicLemma_of_torsionLimit h hr)
 
 end EichlerShimuraIwahori
-end

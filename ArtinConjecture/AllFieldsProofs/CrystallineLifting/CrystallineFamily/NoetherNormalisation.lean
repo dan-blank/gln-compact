@@ -1,11 +1,9 @@
 import ArtinConjecture.AllFieldsProofs.CrystallineLifting.CrystallineFamily.PowerSeriesExpansion
 import ArtinConjecture.SolubleLayers.Algebra.CohenMacaulay.Dimension
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.FiniteAlgebraDilation
 open IsLocalRing MvPowerSeries ArtinAllFields.EF.EveryFieldAutomorphy ArtinSoluble ArtinSoluble.L
-set_option linter.unusedSectionVars false
 set_option synthInstance.maxHeartbeats 100000
 variable {p : ℕ} [Fact p.Prime]
 

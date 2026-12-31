@@ -6,7 +6,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.RatF
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RationalFunctionField.NonfinitePlaceUniqueness
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RationalFunctionField.PlaceAtInfinityDegree
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RationalFunctionField.PrincipalDivisors
-section
 namespace FermatProofs.S_AlgebraicCurve_instIsCurveOverRatFunc
 attribute [-instance] AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
 attribute [-simp] AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_some AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_none
@@ -22,7 +21,6 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_instIsCurveOverRatFunc.AlgebraicCu
 
 section
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -88,7 +86,6 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_instIsCurveOverRatFunc.AlgebraicCu
 
 section
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -132,7 +129,6 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_instIsCurveOverRatFunc.AlgebraicCu
 
 section
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -186,7 +182,6 @@ end
 end
 end S_AlgebraicCurve_instIsCurveOverRatFunc
 end FermatProofs
-end
 section
 attribute [-instance] AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
 attribute [-simp] AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply AlgebraicCurve.RationalFunctionField.placeInfty_toValuationSubring AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_some AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_none AlgebraicCurve.Place.evalAt_one

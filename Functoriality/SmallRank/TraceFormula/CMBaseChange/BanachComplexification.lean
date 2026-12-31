@@ -5,8 +5,6 @@ import Functoriality.SmallRank.TraceFormula.GeometricComparison.Statement
 section
 open scoped Topology ContDiff
 open Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.R.BanachComplexificationDescent
 section ring
@@ -269,8 +267,6 @@ end
 section
 open scoped Topology ENNReal Classical
 open MeasureTheory Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.R.BanachComplexificationDescent
 open SimpleTraceFormula SimpleTraceFormula.Desc
@@ -388,8 +384,6 @@ end
 section
 open scoped Topology ENNReal Classical
 open MeasureTheory Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.R.BanachComplexificationDescent
 open SimpleTraceFormula SimpleTraceFormula.Desc
@@ -542,8 +536,6 @@ end
 section
 open scoped Topology ContDiff ENNReal Classical
 open Filter MeasureTheory Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.R.BanachComplexificationDescent
 open SimpleTraceFormula
@@ -694,8 +686,6 @@ end
 section
 open scoped Topology ContDiff ENNReal Classical
 open Filter MeasureTheory Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.R.BanachComplexificationDescent
 open SimpleTraceFormula
@@ -789,8 +779,6 @@ end
 section
 open scoped Topology ContDiff ENNReal Classical
 open Filter MeasureTheory Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.R.BanachComplexificationDescent
 open SimpleTraceFormula
@@ -909,8 +897,6 @@ end
 section
 open scoped Topology ContDiff ENNReal Classical
 open Filter MeasureTheory Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.R.BanachComplexificationDescent
 open SimpleTraceFormula
@@ -977,8 +963,6 @@ end
 section
 open scoped Topology ContDiff ENNReal Classical
 open Filter MeasureTheory Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.R.BanachComplexificationDescent
 open SimpleTraceFormula
@@ -1056,8 +1040,6 @@ section
 open scoped Topology ContDiff ENNReal Classical ComplexConjugate
 open Filter MeasureTheory Topology Matrix
 open scoped Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.R.BanachComplexificationDescent
 open SimpleTraceFormula
@@ -1151,8 +1133,6 @@ section
 open scoped Topology ContDiff ENNReal Classical ComplexConjugate
 open Filter MeasureTheory Topology Matrix
 open scoped Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.M.MatrixAlgebraDescent
 open SimpleTraceFormula UnitaryWhittaker.R.BanachComplexificationDescent

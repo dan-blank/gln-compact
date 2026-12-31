@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Comparison.PeriodSteps
 import AnabelianGeometry.ProPReciprocityLaw.Comparison.Analytic
 import AnabelianGeometry.ProPReciprocityLaw.Comparison.Periods.Descent
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Comparison.Fontaine

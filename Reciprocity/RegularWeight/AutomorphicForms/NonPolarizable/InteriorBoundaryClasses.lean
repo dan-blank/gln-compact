@@ -14,7 +14,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdelicGL localComponentGL)
 open WeightedShifting (HeckeRingGLAwayS Kills hyperspecialAwayLevel IsSphG)
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.J
 namespace InteriorBoundaryAnnihilation
@@ -76,8 +75,6 @@ open CategoryTheory
 open ArithmeticGroupCohomology (Level)
 open AutomorphyLiftingStatement (Ol Ql)
 open WeightedShifting (Ok)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.J
 namespace CoefficientSummandAnnihilation
@@ -149,8 +146,6 @@ open CategoryTheory
 open ArithmeticGroupCohomology (Level)
 open AutomorphyLiftingStatement (Ol Ql)
 open WeightedShifting (Ok)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.J
 namespace CoefficientDevissageProof
@@ -257,8 +252,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions (Fld)
 open AutomorphyLiftingStatement (Ol Ql)
 open ArithmeticGroupCohomology (GLq rationalToAdelicGL₅ localComponentGL)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.J
 namespace RationalCoefficientCongruence
@@ -404,8 +397,6 @@ end
 section
 open scoped Matrix
 open AutomorphyLiftingStatement (Ol Ql)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.J
 namespace StableLatticeIntegralConjugate

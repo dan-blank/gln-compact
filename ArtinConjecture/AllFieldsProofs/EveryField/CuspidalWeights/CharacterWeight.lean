@@ -1,7 +1,6 @@
 import ArtinConjecture.SolubleLayers.ZetaCocycles.AlgebraicCharacterExistence
 import Mathlib.GroupTheory.CosetCover
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.ClassicalPointWeights.Zero
 open ArtinSoluble ArtinSoluble.P Filter Topology

@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Prym.Embeddings
 import AnabelianGeometry.TeichmullerForms.Theta.HankelRank.Components
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Theta.Components

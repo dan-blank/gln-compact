@@ -1,7 +1,6 @@
 import Results.Clauses.Motives.HomologicalMotives.Steps
 import Results.Clauses.Motives.ChowCorrespondences.GradedCompositionLemmas
 
-set_option autoImplicit false
 
 noncomputable section
 

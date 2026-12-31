@@ -1,7 +1,5 @@
 import Functoriality.SmallRank.Lattices.AdelicLatticeDegree.PluckerVector
 import Functoriality.SmallRank.HomologicalAlgebra.ArithmeticGroupCohomology.Defs
-section
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 section gray
@@ -20,11 +18,8 @@ def GraysonHeightProperties : Prop := ∀ (K V : Type) [Field K] [AddCommGroup V
   ∀ T : ℝ, 0 ≤ T → (∀ W, W ≠ ⊥ → W ≠ ⊤ → gray D.deg W ≤ T) → ∀ k, 1 ≤ k → k < Module.finrank K V → D.gap k ≤ T
 end AutomorphicCohomology
 end
-end
 section
 open Module
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace GraysonSlopeFlag
@@ -151,8 +146,6 @@ end
 end
 section
 open Module
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 open GraysonSlopeFlag
@@ -359,8 +352,6 @@ end
 end
 section
 open Module Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 open GraysonSlopeFlag
@@ -600,9 +591,6 @@ end GraysonHeightFlow
 end AutomorphicCohomology
 end
 end
-section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace GroupProjectionGenerators
@@ -666,10 +654,6 @@ theorem gen_mem {K : Subgroup 𝒢} {k : 𝒢} (hk : k ∈ K) :
 end GroupProjectionGenerators
 end AutomorphicCohomology
 end
-end
-section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace ProjectionHeckeAction
@@ -752,11 +736,8 @@ def act (hK' : ∀ k ∈ K', P.complementaryProjection k ∈ K) (hK : ∀ k ∈ 
 end ProjectionHeckeAction
 end AutomorphicCohomology
 end
-end
 section
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace ProjectionIdealSupport

@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.LieTheory.UnitaryCohomology.Statement
 open Matrix Module
 open scoped Kronecker
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryModuleCohomology
 variable {ι : Type} [Fintype ι] [DecidableEq ι] {sg : ι → Bool} {ν κ δ : Type} [Fintype ν] [LinearOrder ν]

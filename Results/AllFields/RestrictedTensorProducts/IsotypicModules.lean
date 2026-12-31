@@ -4,7 +4,6 @@ import Mathlib.FieldTheory.IsAlgClosed.Basic
 import Mathlib.Analysis.Complex.Polynomial.Basic
 import Mathlib.Analysis.Complex.Cardinality
 
-set_option autoImplicit false
 
 open Module
 

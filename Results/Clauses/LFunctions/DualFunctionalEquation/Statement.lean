@@ -2,7 +2,6 @@ import Results.Clauses.GaloisRepresentations.PureRepresentations.Statement
 import Results.Clauses.LFunctions.SerreFactors.PolesStatement
 import Results.Clauses.LFunctions.SerreFactors.ConductorStatement
 
-set_option autoImplicit false
 
 open NumberField IsDedekindDomain Matrix Filter Complex
 

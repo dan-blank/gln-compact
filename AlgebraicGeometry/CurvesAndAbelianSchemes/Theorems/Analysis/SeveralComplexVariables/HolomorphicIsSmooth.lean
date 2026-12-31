@@ -1,8 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Analysis.SeveralComplexVariables.HolomorphicIsContinuouslyDifferentiable
-section
 namespace FermatProofs.S_Complex_contDiffOn_infty_of_differentiableOn_pi
 
-set_option autoImplicit false
 
 open Topology Metric Filter MeasureTheory Set
 open scoped ContDiff Real
@@ -149,10 +147,8 @@ theorem solution {n : ℕ} {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E
     exact ⟨hg, by simp, ih _ (fun y => fderiv ℂ g y) (differentiableOn_fderiv hU hg)⟩
 end S_Complex_contDiffOn_infty_of_differentiableOn_pi
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open Topology
 open scoped ContDiff

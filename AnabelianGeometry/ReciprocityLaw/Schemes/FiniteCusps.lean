@@ -1,6 +1,5 @@
 import AnabelianGeometry.ReciprocityLaw.Schemes.Centres
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Schemes
 open CategoryTheory AlgebraicGeometry IsDedekindDomain

@@ -3,7 +3,6 @@ import GaussianModel.ArthurParameters.BaseChange.ConvolutionKernel
 
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArthurParameters.Change
 open MeasureTheory Filter Topology Arithmetic
 open Matrix (vecCons)

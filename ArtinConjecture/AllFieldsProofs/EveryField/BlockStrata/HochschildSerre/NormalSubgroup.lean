@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.EveryField.BlockStrata.HochschildSerre.InducedChains
 import ArtinConjecture.AllFieldsProofs.EveryField.BlockStrata.HochschildSerre.GhostLemma
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 namespace ArtinAllFieldsProofs.StrataBlockAnnihilation

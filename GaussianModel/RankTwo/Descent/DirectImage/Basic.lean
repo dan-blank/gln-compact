@@ -6,7 +6,6 @@ import GaussianModel.RankTwo.BaseChange.Values.FlatSystems
 noncomputable section
 namespace RankTwoForms.Descent.Image
 open GaussianFoundations GaussianFoundations.Galois Maass Lin.Sub Hulls
-set_option linter.unusedSectionVars false
 
 theorem avoids_emb {L L' : Lin} [Sited L] [Sited L'] {ι : Type} [Finite ι] {u} {X : L.Sub ι} (σ : SitedFieldEmbedding L L') : Sites.Avoids u X → Sites.Avoids u (σ X) :=
   fun ⟨S, s, h⟩ => ⟨S, s, σ.on h⟩

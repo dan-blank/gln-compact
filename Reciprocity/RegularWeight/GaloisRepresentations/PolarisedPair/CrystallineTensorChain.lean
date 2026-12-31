@@ -841,7 +841,6 @@ end LatticeRescalingReduction
 end DeRhamReciprocity
 end
 end
-section
 
 noncomputable section
 namespace DeRhamReciprocity
@@ -857,7 +856,6 @@ theorem semisimpleReduction_of_flag_of_uniformBound (hF : ExistsFlagGradedSemisi
 end LatticeRescalingAssembly
 end DeRhamReciprocity
 
-end
 end
 section
 

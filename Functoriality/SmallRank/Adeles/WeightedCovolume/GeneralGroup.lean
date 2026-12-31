@@ -2,8 +2,6 @@ import Functoriality.SmallRank.Adeles.WeightedCovolume.SiegelSet
 import Functoriality.SmallRank.Adeles.ReductionTheory.GeneralLinearFiniteVolume
 open Matrix Set Filter Topology MeasureTheory
 open scoped Pointwise ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.ArchimedeanDiagonalIntegration
 open LocalHarmonicAnalysis.FlathNumberField SymplecticTransfer WhittakerFunctionals

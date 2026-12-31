@@ -7,7 +7,6 @@ import Reciprocity.AllWeights.AutomorphicForms.AdmissibleFields.HypothesisClasse
 import Reciprocity.AllWeights.PadicHodgeTheory.LocalGlobalCompatibility.HodgeTateWeights
 import Reciprocity.FontaineMazur.Automorphy.HasseWeil.SerreGammaFactor.HodgeTate.Main
 
-set_option autoImplicit false
 
 noncomputable section
 

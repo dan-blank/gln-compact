@@ -4,7 +4,6 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Tow
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Towers.GaussFields.Main
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Towers.Levels.QuotientLatticePoint
 
-section
 namespace AbsoluteGrothendieck.CrossedProductExtension.W80
 open AbsoluteGrothendieck.CrossedProductExtension.L0 AbsoluteGrothendieck.CrossedProductExtension.W71
 variable (p : ℕ) [Fact p.Prime]
@@ -12,4 +11,3 @@ variable (p : ℕ) [Fact p.Prime]
 theorem oneStepClusters_holds₄ : StepZeroStatement p := Mult.step0_main p (w71_Ex p) (gaussFieldIsometricEmbeddings_holds₂ p)
 
 end AbsoluteGrothendieck.CrossedProductExtension.W80
-end

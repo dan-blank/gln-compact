@@ -3,7 +3,6 @@ import Functoriality.SmallRank.AutomorphicForms.Definitions.SmoothRepresentation
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter
 open scoped Pointwise Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicRepresentationsGL
 open AutomorphicComparison (Rp GLv)

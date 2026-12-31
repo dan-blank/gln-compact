@@ -2,7 +2,6 @@ import Functoriality.Statements.Statements.LanglandsQuotients.RealQuotients
 import Functoriality.SmallRank.RealGroups.LanglandsClassification.SphericalFunctions
 open NumberField Matrix Filter Topology
 open scoped Classical ComplexConjugate
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule
 open SymplecticTransfer (rt)

@@ -2,7 +2,6 @@ import AnabelianGeometry.CoveringTowers.Crowell.Topology
 import AnabelianGeometry.CoveringTowers.Lifts.Defs
 import AnabelianGeometry.CoveringTowers.Profinite.Cover
 
-set_option autoImplicit false
 
 noncomputable section
 

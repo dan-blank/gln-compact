@@ -1,6 +1,5 @@
 import Motives.AbelianVarieties.ClassicalResults.AbelianVarieties.Specialisation.FibreTateModule
 
-set_option autoImplicit false
 
 noncomputable section
 namespace AbelianMotives.ClassicalResults₂.HalfTwist₂

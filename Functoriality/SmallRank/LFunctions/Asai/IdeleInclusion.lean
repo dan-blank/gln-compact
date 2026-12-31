@@ -2,8 +2,6 @@ import Functoriality.SmallRank.LFunctions.MirabolicIntegrals.ConjugationBasic
 import Functoriality.SmallRank.AutomorphicForms.CuspidalBasics.CentralCharacter
 open NumberField Filter Topology Set
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.A.HeckeCharacterExtension
 open AutomorphicRepresentationsGL RankinSelbergTheory CMBaseChange RankinSelbergTheory.AsC

@@ -1,7 +1,6 @@
 import AnabelianGeometry.ReciprocityLaw.DeRham.Approximation
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.TateModule.CurveApproximationStatement
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Two.Tate
 open Filter IntermediateField AnabelianReciprocityLaw AnabelianReciprocityLaw.DeRham AnabelianReciprocityLaw.DeRham.Specialisation

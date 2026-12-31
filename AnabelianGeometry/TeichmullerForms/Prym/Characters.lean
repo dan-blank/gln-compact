@@ -1,6 +1,5 @@
 import AnabelianGeometry.TeichmullerForms.Prym.Characters.Unitriangular
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Forms.Prym
 

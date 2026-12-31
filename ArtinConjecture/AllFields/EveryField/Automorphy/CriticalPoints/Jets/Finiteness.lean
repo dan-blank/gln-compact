@@ -3,7 +3,6 @@ import ForMathlib.Compatibility.MemLp
 import ArtinConjecture.AllFields.EveryField.Automorphy.DomainFamilies
 import ArtinConjecture.SolubleLayers.PadicPeriods.Continuity
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.EF.LocalAtP.CriticalPoints₂.CriticalJets
 open ArtinSoluble ArtinSoluble.CA Gal RankInduction₂ Filter IsLocalRing Function
 open ArtinSoluble.L (PField)

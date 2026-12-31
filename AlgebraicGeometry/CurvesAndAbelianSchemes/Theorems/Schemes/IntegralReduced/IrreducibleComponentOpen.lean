@@ -1,10 +1,8 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_isOpen_irreducibleComponent_of_isDomain_stalk
 set_option maxHeartbeats 1600000
 
-set_option autoImplicit false
 
 universe u
 
@@ -101,10 +99,8 @@ theorem solution
   SchemeRationalMapLemmas.C2.main hX x
 end S_AlgebraicGeometry_isOpen_irreducibleComponent_of_isDomain_stalk
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

@@ -2,7 +2,6 @@ import Results.Clauses.AutomorphicForms.AbstractNumberField.Statement
 import Functoriality.Statements.AutomorphicForms.ModelComparison.Archimedean
 import Functoriality.SmallRank.AutomorphicForms.CuspidalBasics.FieldIsomorphismTransport
 
-set_option autoImplicit false
 
 open NumberField
 

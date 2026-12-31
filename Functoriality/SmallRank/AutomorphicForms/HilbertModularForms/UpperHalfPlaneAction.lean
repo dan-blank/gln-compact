@@ -3,7 +3,6 @@ import Functoriality.SmallRank.Adeles.ThetaSums.PureTensors
 section
 open NumberField IsDedekindDomain Matrix Complex Filter Topology
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers.UpperHalfPlaneAction
 open SolubleTowers.H
@@ -100,7 +99,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Complex Filter Topology
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers.UpperHalfPlaneAction
 open SolubleTowers.H
@@ -220,7 +218,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Complex Filter Topology
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers.UpperHalfPlaneAction
 open SolubleTowers.H
@@ -379,7 +376,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Complex Filter Topology
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers.UpperHalfPlaneAction
 open SolubleTowers.H
@@ -490,7 +486,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Complex Filter Topology
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers.UpperHalfPlaneAction
 open SolubleTowers.H
@@ -671,7 +666,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Complex Filter Topology
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers.UpperHalfPlaneAction
 open SolubleTowers.H
@@ -891,11 +885,9 @@ theorem in4 (hS : FourierSeriesBasicProperties) (hA : StrongApproximationReducti
 end SolubleTowers.UpperHalfPlaneAction
 end
 end
-section
 noncomputable section
 namespace SolubleTowers.H
 theorem in3 (hQ : CuspidalFourierExpansion) (hS : FourierSeriesBasicProperties) : CoefficientsOfHolomorphicFunction := SolubleTowers.UpperHalfPlaneAction.in3 hQ hS
 theorem in4 (hS : FourierSeriesBasicProperties) (hA : StrongApproximationReduction) (hH : HkC) (hX : ExistsLevelSubgroup) (hE : HkE) : EigenformNormalization := SolubleTowers.UpperHalfPlaneAction.in4 hS hA hH hX hE
 end SolubleTowers.H
-end
 end

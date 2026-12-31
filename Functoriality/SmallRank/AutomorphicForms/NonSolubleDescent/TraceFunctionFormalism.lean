@@ -1,7 +1,6 @@
 import Mathlib
 section
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonSolubleDescent
 section grp
@@ -170,7 +169,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonSolubleDescent
 namespace ClassFunctionInnerProduct
@@ -286,7 +284,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonSolubleDescent
 namespace ClassFunctionInnerProduct
@@ -518,7 +515,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonSolubleDescent
 namespace ClassFunctionInnerProduct
@@ -632,8 +628,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonSolubleDescent
 namespace BrauerInducedCharacters
@@ -815,8 +809,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonSolubleDescent
 namespace BrauerInducedCharacters
@@ -950,8 +942,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonSolubleDescent
 namespace FrobeniusReciprocityInduction
@@ -1108,8 +1098,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonSolubleDescent
 namespace FrobeniusReciprocityInduction
@@ -1219,9 +1207,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.deprecated false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace NonSolubleDescent
 namespace FiniteGroupCharacterExtension
@@ -1450,9 +1435,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.deprecated false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace NonSolubleDescent
 namespace FiniteGroupCharacterExtension
@@ -1747,8 +1729,6 @@ end
 end
 section
 open scoped Classical Kronecker
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonSolubleDescent
 namespace RepresentationTraceTensor

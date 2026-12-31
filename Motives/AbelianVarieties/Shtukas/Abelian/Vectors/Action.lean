@@ -1,7 +1,6 @@
 import Motives.AbelianVarieties.Shtukas.Abelian.Vectors.TensorProducts
 import Motives.AbelianVarieties.Shtukas.Shtuka.Lemmas
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ShtukaTheory.Abelian.Vectors
 open Filter TensorProduct Theta Matrix Shtuka

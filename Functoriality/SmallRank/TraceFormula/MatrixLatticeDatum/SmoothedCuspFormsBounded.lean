@@ -4,8 +4,6 @@ open scoped NumberField Matrix Topology Classical ComplexConjugate
 open NumberField MeasureTheory Matrix
 open AutomorphicRepresentationsGL (GA Cusp coE CP)
 open SimpleTraceFormula LocalHarmonicAnalysis
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.SmoothedCuspFormBound
 open UnitaryBaseChange.MatrixLatticeDatum

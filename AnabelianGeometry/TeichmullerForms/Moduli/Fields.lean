@@ -3,7 +3,6 @@ import AnabelianGeometry.TeichmullerForms.Moduli.FieldOfModuli
 import AnabelianGeometry.TeichmullerForms.Moduli.MarkedCurves
 import AnabelianGeometry.TeichmullerForms.Transfer.Points
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Moduli.GenericCurve

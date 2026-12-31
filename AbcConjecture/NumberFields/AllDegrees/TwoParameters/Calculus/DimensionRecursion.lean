@@ -9,7 +9,6 @@ variable [Size]
 
 namespace RecStage
 
-section lists
 
 theorem lsum_const {α : Type} (L : List α) (w c : α → ℝ) (D : ℝ) (h : ∀ f ∈ L, c f = D) :
     (L.map fun f => w f * c f).sum = (L.map w).sum * D := by
@@ -34,7 +33,6 @@ theorem sum_univ_filter {α : Type} [Fintype α] (q : α → Bool) (a : α → �
   rw [lsum_filter, Finset.sum_filter]
   exact Finset.sum_map_toList _ _
 
-end lists
 
 section generic
 variable {ι V : Type} [Fintype ι] [DecidableEq ι] {p : ℕ} [Fact p.Prime] {dep : ι → ℕ} {N : ℝ}
@@ -244,7 +242,6 @@ theorem aWord_Gam_le (hspan : GridSpanWith Size.grid) (hL : Large ι κ Unit n s
 
 end main
 
-section consts
 
 def stepFactor (k : ℕ) : ℝ := (k : ℝ) ^ 2 / (3 * eC k)
 
@@ -278,7 +275,6 @@ theorem cC_mono {k s j : ℕ} (hk : 1 ≤ k) (hj : 1 ≤ j) : cC k s 1 ≤ cC k 
   apply mul_le_mul_of_nonneg_left _ (by unfold qC; positivity)
   exact pow_le_pow_of_le_one (div_nonneg (recursionConst_pos₂ hk).le (sq_nonneg _)) (recursionConst_div_sq_le_one₂ hk) (by omega)
 
-end consts
 
 end RecStage
 

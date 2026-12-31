@@ -4,7 +4,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.Robustness.Hodge.ComparablePolari
 import GaussianModel.FormsAsCovers.MainTheorem.Robustness.Hodge.ComparablePolarisationBound
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 

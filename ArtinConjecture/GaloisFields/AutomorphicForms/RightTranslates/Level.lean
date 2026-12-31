@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.AutomorphicForms.RightTranslates.Statement
 import Functoriality.SmallRank.Adeles.ThetaSums.AdelicVectors
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField Filter
 open scoped Classical
 noncomputable section

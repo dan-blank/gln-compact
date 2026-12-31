@@ -641,14 +641,12 @@ end GlobalDataConstruction
 end FramedDeformation
 end
 end
-section
 
 theorem FramedDeformation.GtSt.globalDataConstruction_of_goodDecompositionGroups (hL : FramedDeformation.T.LocEx) (hC : FramedDeformation.T.ChainEx) (hG : FramedDeformation.GtSt.GoodDecompositionGroups) : FramedDeformation.GtSt.GlobalDataConstruction₂ := by
   intro l _ m pol L B a R R' C tp Y Z L' M u h δ x a₀ s c₁ N₀ E₀ σ₀ Np No Eo T cc hP _ hI hF E₁ hE₁
   exact FramedDeformation.CoeffFieldChoiceStatements.asm FramedDeformation.SeparableRootField.eX_holds FramedDeformation.GlobalDataConstruction.goodGroupChoice_holds FramedDeformation.LiftMonotoneNilpotent.placeChoice_holds FramedDeformation.GlobalDataFieldLemmas.integersChoice_holds FramedDeformation.CoeffFieldArithmetic.localChoice_holds FramedDeformation.CoeffFieldArithmetic.aX_holds
     FramedDeformation.CoeffFieldArithmetic.degreeChoice_holds hC hL hG hP hI hF ⟨hF.locM, hF.inertiaMem⟩ hF.upos E₁ hE₁
 
-end
 section
 
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing PolarisedDeformation

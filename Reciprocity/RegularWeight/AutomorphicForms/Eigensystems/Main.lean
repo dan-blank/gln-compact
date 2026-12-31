@@ -4,14 +4,10 @@ import Reciprocity.RegularWeight.RepresentationTheory.HighestWeight.PolynomialDe
 import Reciprocity.RegularWeight.AutomorphicForms.Eigensystems.PolynomialIdentity
 import Reciprocity.RegularWeight.AutomorphicForms.Eigensystems.Flatness
 import Reciprocity.RegularWeight.AutomorphicForms.Eigensystems.FunctionComparison
-section
 namespace AutomorphicCohomology
 theorem eigPiOf_holds : EigPiOf := EigensystemRepresentation.eigPi_of wMod_holds devis_holds
 end AutomorphicCohomology
-end
-section
 namespace AutomorphicCohomology
 theorem eigPiJOf_holds : EigPiJOf :=
   LocalEigenvalueStatements.asm AbstractCohomologyComparison.bridgeOf wMod_holds LocalEigenvalueOccurrenceProof.localEigenvalueOccurrenceOfInputs_holds actDesc_holds devis_holds FiniteCoefficientAlgebra.algO FiniteCoefficientAlgebra.algE finalJ_holds
 end AutomorphicCohomology
-end

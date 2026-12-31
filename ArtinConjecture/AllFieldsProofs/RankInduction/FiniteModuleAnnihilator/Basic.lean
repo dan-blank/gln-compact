@@ -3,7 +3,6 @@ import Mathlib.RingTheory.Artinian.Module
 import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
 import Mathlib.LinearAlgebra.TensorProduct.Basic
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 namespace ArtinAllFieldsProofs.FiniteModuleMaximalIdealPower
 open TensorProduct
 

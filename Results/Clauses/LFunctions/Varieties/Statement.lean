@@ -5,7 +5,6 @@ import Results.Clauses.LFunctions.SerreFactors.PolesStatement
 import Results.Clauses.GaloisRepresentations.PureRepresentations.Statement
 import Reciprocity.AllWeights.EtaleCohomology.WeightMonodromy.PlacesDefs
 
-set_option autoImplicit false
 
 noncomputable section
 

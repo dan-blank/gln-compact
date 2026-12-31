@@ -4,7 +4,6 @@ import Functoriality.SmallRank.GaloisRepresentations.WeilDeligne.InductionMackey
 open scoped Classical Matrix Pointwise
 open Finset hiding sup
 open CharactersWithLocalConditions MeasureTheory SymmetricPowerDeduction SymmetricPowerDeduction.Loc SymmetricPowerDeduction.AutomorphicData Filter NumberField
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeilDeligneTheory.E
 variable {F K : TotallyRealSubfield} {R : Rest}

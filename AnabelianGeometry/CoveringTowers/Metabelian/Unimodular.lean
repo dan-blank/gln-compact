@@ -3,7 +3,6 @@ import AnabelianGeometry.CoveringTowers.Iwasawa.Logarithm
 import AnabelianGeometry.CoveringTowers.Metabelian.Fibres
 import AnabelianGeometry.CoveringTowers.Metabelian.Roots
 
-set_option autoImplicit false
 
 noncomputable section
 

@@ -2,7 +2,6 @@ import AnabelianGeometry.CoveringTowers.Exponent.Adams
 import AnabelianGeometry.CoveringTowers.Exponent.Congruence
 import AnabelianGeometry.CoveringTowers.Lefschetz.Main
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower
 

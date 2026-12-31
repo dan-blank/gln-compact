@@ -2,7 +2,6 @@ import Mathlib
 import ArtinConjecture.AllFieldsProofs.EveryField.TraitReduction.Point
 import ArtinConjecture.AllFieldsProofs.EveryField.TraitReduction.Reduction
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.TraitOperators
 open ArtinAllFields.EF.BlockStep₂ IsLocalRing Matrix

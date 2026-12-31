@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.ClassFieldTheory.PadicCharacterModule.Univer
 import ArtinConjecture.GaloisFields.GaloisRepresentations.AuxiliaryPrimes.FiniteExtension
 
 set_option autoImplicit false
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace ArtinGaloisProofs.B3axis

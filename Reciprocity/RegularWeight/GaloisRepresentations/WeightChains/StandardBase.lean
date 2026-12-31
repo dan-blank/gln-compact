@@ -12,7 +12,6 @@ open IwahoriModel (Rank)
 open FramedDeformation (GlobalLiftingData OPt BlockMatrix₃)
 open ChangeOfWeight ChangeOfWeight.PatchingLocalRings ChangeOfWeight.WeightChangeSteps
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace FramedDeformation.StandardBaseSteps
 
@@ -152,16 +151,12 @@ theorem stDExC : StDExC := by
 end FramedDeformation.StandardBaseSteps
 end
 end
-section
 
 theorem ChangeOfWeight.standardBase_steps_exist : ChangeOfWeight.T.WeightStepsThroughBasePlaces := FramedDeformation.StandardBaseSteps.stDExC
 
-end
-section
 
 theorem ChangeOfWeight.weight_chain_input_holds : ChangeOfWeight.T.NeedAOf := by
   intro n₀ mC l _ δ₁ δ₀ _ _
   refine ⟨1, one_pos, fun L _ _ ι E I _ _ _ => ⟨fun _ => 0, fun r b e hc hS _ => ?_⟩⟩
   exact FramedDeformation.ExponentNormBound.core I b e hc hS
 
-end

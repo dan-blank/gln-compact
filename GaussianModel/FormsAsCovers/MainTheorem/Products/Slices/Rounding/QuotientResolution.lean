@@ -6,7 +6,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.Products.FirstSlices.TwistPowerGr
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 namespace FormsAsCovers.Summit.Products.Second
 open CategoryTheory GaussianFoundations.Laurent QuaternionForms Grand Grand.Limit RamanujanBound Filter Topology Finset Products.Lat Products.Lat.Stage First Tests.Filtration
 open Order.Ideal (principal)

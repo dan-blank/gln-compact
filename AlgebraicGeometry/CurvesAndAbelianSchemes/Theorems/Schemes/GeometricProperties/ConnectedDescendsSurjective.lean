@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_GeometricallyConnected_descendsAlong_surjective
 
-set_option autoImplicit false
 
 universe u
 
@@ -52,7 +50,6 @@ theorem solution :
   exact AlgebraicGeometry.GeometricallyConnectedDescentAux.geometricallyConnected_of_pullback_snd g f
 end S_AlgebraicGeometry_GeometricallyConnected_descendsAlong_surjective
 end FermatProofs
-end
 section
 
 universe u

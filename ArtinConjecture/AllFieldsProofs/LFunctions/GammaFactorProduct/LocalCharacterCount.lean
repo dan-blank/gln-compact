@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.LFunctions.GammaFactorProduct.LocalCharacterCountStatement
 import ArtinConjecture.AllFieldsProofs.LFunctions.GammaFactorProduct.SmoothPartNorm
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open NumberField IsDedekindDomain Filter Topology ArtinAllFieldsProofs.Z
 open scoped Classical

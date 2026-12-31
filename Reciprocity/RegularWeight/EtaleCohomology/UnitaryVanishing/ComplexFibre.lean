@@ -13,7 +13,6 @@ import Reciprocity.RegularWeight.EtaleCohomology.UnitaryVanishing.GeometricData
 import Functoriality.SmallRank.Assembly.VanishingBelowMiddleDegree.DoubleCosetFunctions
 import Functoriality.SmallRank.Schemes.Correspondences.Compactification
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory Limits AlgebraicGeometry EtaleCohomologyTheory IsLocalRing
@@ -65,8 +64,6 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory Limits AlgebraicGeometry
@@ -142,7 +139,6 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory Limits AlgebraicGeometry NumberField IsLocalRing Matrix
@@ -189,7 +185,6 @@ end IwahoriModel.SG
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory Limits AlgebraicGeometry NumberField IsLocalRing
@@ -353,7 +348,6 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory Limits AlgebraicGeometry NumberField IsLocalRing
@@ -395,7 +389,6 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory Limits AlgebraicGeometry NumberField IsLocalRing
@@ -466,7 +459,6 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory AlgebraicGeometry NumberField IsLocalRing
 open scoped Matrix Classical
 noncomputable section
@@ -698,7 +690,6 @@ end UnitaryVanishing.WeylMoveRepresentation
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory AlgebraicGeometry NumberField IsLocalRing
 open scoped Matrix Classical
 noncomputable section
@@ -1018,13 +1009,11 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open NumberField Matrix Filter Topology
 open AdelicSymplecticBasics (Pl Fv)
 open _root_.ArithmeticGroupCohomology (IsLev)
-set_option linter.unusedVariables false
 noncomputable section
 namespace IwahoriModel
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]
@@ -1124,8 +1113,6 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory Limits AlgebraicGeometry NumberField IsLocalRing Matrix
@@ -1209,13 +1196,11 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open NumberField Matrix Filter Topology
 open AdelicSymplecticBasics (Pl Fv)
 open _root_.ArithmeticGroupCohomology (IsLev)
-set_option linter.unusedVariables false
 noncomputable section
 namespace IwahoriModel
 open AdelicSimilitudeCharacter IntegralAdeleLattice LevelSubgroupConjugation LocalLevelFiniteIndex PrincipalLevelCofinal CongruenceLevelExponent
@@ -1278,7 +1263,6 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing
@@ -1341,7 +1325,6 @@ end IwahoriModel.TorsionChartForget
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory groupCohomology ArithmeticGroupCohomology
@@ -1363,7 +1346,6 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory EtaleCohomologyTheory NumberField

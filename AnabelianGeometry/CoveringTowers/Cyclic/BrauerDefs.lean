@@ -1,6 +1,5 @@
 import AnabelianGeometry.CoveringTowers.Algebra.Koszul
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower.Cyclic.Brauer
 

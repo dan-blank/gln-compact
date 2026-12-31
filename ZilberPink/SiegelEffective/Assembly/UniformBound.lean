@@ -16,7 +16,6 @@ import ZilberPink.SiegelEffective.UniformBounds.Descent
 import ZilberPink.SiegelEffective.UniformBounds.ConeIdealTree
 import ZilberPink.SiegelEffective.UniformBounds.ThetaLevelCount
 
-set_option autoImplicit false
 namespace SiegelEffective.EffectiveBoundCorollaries
 open SiegelZilberPink SiegelZilberPinkAssembly
 

@@ -1,7 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.HomologicalAlgebra.DoubleComplex.TotalCohomologyOfLevelwiseEquivalence
 namespace FermatProofs.S_DoubleComplex_nonempty_HTot_equiv_prod_of_levelwise_equiv_prod
 
-set_option autoImplicit false
 
 universe u
 

@@ -5,7 +5,6 @@ import Functoriality.SmallRank.Statements.BaseChangeAndInduction.ConverseTheorem
 import Functoriality.SmallRank.AutomorphicForms.LocalComponents.Basic
 open NumberField Filter
 open scoped Classical Topology
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace BaseChangeAndInduction

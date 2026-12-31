@@ -3,7 +3,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.StrongRank.Cells.Su
 import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.Lift.Quotients.ConvexRows
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 

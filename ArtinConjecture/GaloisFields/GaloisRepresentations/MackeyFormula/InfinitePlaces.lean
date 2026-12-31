@@ -1,8 +1,6 @@
 import ArtinConjecture.GaloisFields.GaloisRepresentations.MackeyFormula.IndexBijection
 import ArtinConjecture.GaloisFields.GaloisRepresentations.MackeyFormula.RealRestriction
 set_option autoImplicit false
-set_option linter.style.haveILetI false
-set_option linter.unusedSectionVars false
 open NumberField
 open scoped Classical
 noncomputable section

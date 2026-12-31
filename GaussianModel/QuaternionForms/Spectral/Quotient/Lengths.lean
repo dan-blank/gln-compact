@@ -5,7 +5,6 @@ namespace QuaternionForms.Refine
 open GaussianFoundations.Laurent Function MulOpposite MeasureTheory Matrix
 open Set hiding diagonal
 open scoped ENNReal
-set_option linter.unusedSectionVars false
 
 section
 variable {Z Z' B κ : Type} [Ring Z] [Ring Z'] [Ring B] {I J : RIdeal Z} {b : κ → Z} {a a' r r' : Z}

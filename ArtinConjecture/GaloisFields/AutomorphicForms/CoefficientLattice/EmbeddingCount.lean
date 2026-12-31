@@ -1,8 +1,5 @@
 import Functoriality.SmallRank.AutomorphicForms.DefiniteUnitaryGroups.EmbeddingsAndPlaces
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
-set_option linter.unusedVariables false
 open NumberField IsDedekindDomain AutomorphyLiftingStatement
 noncomputable section
 namespace ArtinGaloisProofs.CoefficientPlaceEmbedding

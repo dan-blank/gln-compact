@@ -4,8 +4,6 @@ import ArtinConjecture.SolubleLayers.SelmerGroups.Representations.Models
 import ArtinConjecture.SolubleLayers.SelmerGroups.LimitFields.Main
 import ArtinConjecture.AllFields.EveryField.LocalAtP.ParallelSolutions.Smoothness.PoitouTateDuality
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinAllFieldsProofs.LiftingAtP.LocH2Aux
 open ArtinSoluble ArtinSoluble.CA DiscreteCohomology Dual Function IsLocalRing Filter

@@ -1,5 +1,4 @@
 import Functoriality.SmallRank.HeckeAlgebras.Congruences.Statement
-section
 
 namespace CellEstimates.HeckeCongruences
 open scoped ComplexConjugate IntermediateField
@@ -92,8 +91,6 @@ lemma cyc_dedekind {ζ : ℂ} {N : ℕ} (hN : N ≠ 0) (h : IsPrimitiveRoot ζ N
   exact {}
 
 end CellEstimates.HeckeCongruences
-end
-section
 
 namespace CellEstimates.HeckeCongruences
 open scoped TensorProduct
@@ -228,4 +225,3 @@ lemma glue {O : Type} [CommRing O] [IsDedekindDomain O] [Algebra.IsIntegral ℤ 
   exact ⟨z, hz, e'.trans (map_sub χ _ _)⟩
 
 end CellEstimates.HeckeCongruences
-end

@@ -7,7 +7,6 @@ open scoped ComplexConjugate
 noncomputable section
 namespace ArtinGaloisProofs.SplitPlaceFold
 open LocalCorrespondence LocalCorrespondence.LF ArtinGalois.EllipticWhittakerLocal
-set_option linter.unusedSectionVars false
 variable {F k : Type} [Field F] [NumberField F] [Field k] [NumberField k] [Algebra F k]
   {G : Glob F k} (Q : QS G) {n r : ℕ}
 

@@ -8,8 +8,6 @@ import Functoriality.SmallRank.LFunctions.TensorProduct.StrongMultiplicityOne
 section
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SolubleTowers.Tc
@@ -71,8 +69,6 @@ end
 section
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SolubleTowers.Tc
@@ -171,8 +167,6 @@ end
 section
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SolubleTowers.Tc
@@ -224,8 +218,6 @@ end
 section
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SolubleTowers.Tc
@@ -312,7 +304,6 @@ theorem tpt (I : AutomorphicTensorProduct.In) (TP' : TPc) (Q : SplitImaginaryQua
 end SolubleTowers.Tc
 end
 end
-section
 noncomputable section
 namespace SolubleTowers
 theorem tPc (I : AutomorphicTensorProduct.In) (t : TotallyRealFunctoriality.SatakeTensorOverCMFields) (S1 : Step1) (A2 : AuxiliaryFieldAtInertPlace) (BC : BCt) (Cm : Cmp) (TF : TwF) (SM : SplitSMO) : TPc :=
@@ -320,5 +311,4 @@ theorem tPc (I : AutomorphicTensorProduct.In) (t : TotallyRealFunctoriality.Sata
 theorem tPt (I : AutomorphicTensorProduct.In) (T : TPc) (Q : SplitImaginaryQuadraticExists₂) (Cm : Cmp) (TF : TwF) (AO : ComplexCyclicInductionAndBaseChange) (NU : NonUnitaryIsobaricCyclicTransfer) : TensorProductsOverTowers :=
   Tc.tpt I T Q Cm TF AO NU
 end SolubleTowers
-end
 end

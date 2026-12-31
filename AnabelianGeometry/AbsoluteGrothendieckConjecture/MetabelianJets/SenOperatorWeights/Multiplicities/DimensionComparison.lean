@@ -1,6 +1,5 @@
 import Mathlib
 
-set_option autoImplicit false
 
 namespace AbsoluteGrothendieck.TM.OpenSubgroupModule.Multiplicities₂
 open Module Submodule

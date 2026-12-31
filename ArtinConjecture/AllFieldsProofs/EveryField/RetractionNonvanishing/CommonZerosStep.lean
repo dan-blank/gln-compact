@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.EveryField.MainConjecture.Annihilation
 import ArtinConjecture.AllFieldsProofs.EveryField.RetractionNonvanishing.UniversalTwist
 import ArtinConjecture.AllFieldsProofs.EveryField.RetractionNonvanishing.EulerFactorNonvanishing
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical Matrix PowerSeries
 namespace ArtinAllFieldsProofs.RetractionZeroLocus

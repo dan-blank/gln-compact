@@ -4,7 +4,6 @@ import Reciprocity.RegularWeight.LinearAlgebra.LUDecomposition.LeadingMinors
 import Reciprocity.RegularWeight.Families.Distributions.ConcretePoints
 import Reciprocity.RegularWeight.Analysis.PowerSeries.DecayStatements
 import Reciprocity.RegularWeight.PadicGroups.Iwahori.IdentityTheorem
-section
 
 noncomputable section
 namespace PhiModuleTheory.PowerSeriesDivisionCancellation
@@ -85,8 +84,6 @@ end
 end PhiModuleTheory.PowerSeriesDivisionCancellation
 
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.BinomialSeriesLimit
@@ -181,8 +178,6 @@ end
 end PhiModuleTheory.BinomialSeriesLimit
 
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.UnitPowerMonomialSeries
@@ -289,8 +284,6 @@ end
 end PhiModuleTheory.UnitPowerMonomialSeries
 
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.DecompositionUniqueness₂
@@ -372,8 +365,6 @@ end
 end PhiModuleTheory.DecompositionUniqueness₂
 
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.MonomialCoefficientConstruction
@@ -472,8 +463,6 @@ end
 end PhiModuleTheory.MonomialCoefficientConstruction
 
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.CoefficientFamilyBound
@@ -558,8 +547,6 @@ end
 end PhiModuleTheory.CoefficientFamilyBound
 
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.CoefficientFamilyMultiplicativity
@@ -696,8 +683,6 @@ end
 end PhiModuleTheory.CoefficientFamilyMultiplicativity
 
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.MonomialModuleExistence
@@ -803,8 +788,6 @@ end
 end PhiModuleTheory.MonomialModuleExistence
 
 end
-end
-section
 
 namespace PhiModuleTheory.MonomialModuleReduction
 
@@ -817,4 +800,3 @@ namespace Classicality
 theorem modEx_holds : T.ModEx := PhiModuleTheory.MonomialModuleReduction.redHolds ptsId_holds
 
 end Classicality
-end

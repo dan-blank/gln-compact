@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFields.EveryField.RankInduction.LinkedSums
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 namespace ArtinAllFieldsProofs.TiedLocalLift
 open ArtinAllFields.EF ArtinAllFields.EF.RankInduction₂ ArtinAllFields.Gal ArtinSoluble ArtinSoluble.CA Filter IsLocalRing Ideal.Quotient Matrix

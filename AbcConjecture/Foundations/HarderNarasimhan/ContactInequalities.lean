@@ -52,7 +52,6 @@ theorem Curve.con_box (z z' : M.F) {r : ℝ}
   have := coneInner_box_superadditive (c.jet g hg q) (jetLabel z q) (directSumFiltration fun _ => z')
   rw [Curve.incr, jetLabel_box, coneInner_comm, coneInner_comm (jetLabel z q)]
   linarith [c.generic_le_jet hg hr q]
-set_option linter.unusedSectionVars false in
 theorem Curve.con_le_fib (z : M.F) : c.con g z ≤ ip z (c.fib (zeroPt g)) := by
   have hp : zeroPt g ≠ 0 := fun h => hg (by
     rw [zeroPt, Prod.mk_eq_zero, neg_eq_zero] at h
@@ -76,7 +75,6 @@ theorem Curve.con_lip (z z' : M.F) : c.con g z - c.con g z' ≤ dist z z' * √(
   refine ContactBounds.le_of_slopes (c.tendsto_incr hg z' z) (ContactBounds.tendsto_slope _) fun q => ?_
   rw [Curve.incr, coneInner_comm, coneInner_comm (jetLabel z' q), ← ContactBounds.sqrt_mul_sqrt, ← dist_jetLabel_eq, ← c.nrm_jet_eq hg, mul_comm]
   exact product_sub_product_le _ _ _
-set_option linter.unusedSectionVars false in
 theorem Curve.con_concave : GConcave (c.con g) := fun z z' t ht => by
   refine le_of_tendsto_of_tendsto' (((c.tendsto_con hg z).const_mul _).add ((c.tendsto_con hg z').const_mul _))
     (c.tendsto_con hg _) fun q => ?_
@@ -98,8 +96,6 @@ theorem Curve.con_ray (z z' : M.F) :
   rw [← Curve.incr, ← Curve.incr, root, Real.sqrt_mul pos.le, c'.nrm_jet_eq hg, ContactBounds.sqrt_mul_sqrt] at ray
   rw [le_div_iff₀' pos]
   linarith [Curve.mul_genericProduct_le_inner_jet hg c c' q]
-set_option linter.unusedSectionVars false in
-set_option linter.unusedVariables false in
 theorem Subbundle₂.con_sub_le (h : 𝔟.FinDeg) (h' : 𝔟'.FinDeg) (z : M.F) :
     𝔟.con g z - 𝔟'.con g z ≤ nrm z * √(𝔟.rk + 𝔟'.rk - 2 * (𝔟.inf 𝔟').rk) := by
   refine ContactBounds.le_of_slopes (u := fun q => 𝔟.conSeq g z q - 𝔟'.conSeq g z q) ?_ (ContactBounds.tendsto_slope _) fun q => ?_

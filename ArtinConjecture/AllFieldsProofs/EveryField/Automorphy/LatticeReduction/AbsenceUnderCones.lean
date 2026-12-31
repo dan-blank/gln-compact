@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.EveryField.Automorphy.Assembly.Statements
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.TotalComplexCone
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 namespace ArtinAllFieldsProofs.EfAuto.S1SharpP

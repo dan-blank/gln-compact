@@ -1,6 +1,5 @@
 import Functoriality.SmallRank.AutomorphicForms.SiegelBoundaryCohomology.CupProductCocycles
 open CategoryTheory groupCohomology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 namespace StratumEmbeddingCup

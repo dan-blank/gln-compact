@@ -3,7 +3,6 @@ import Results.Clauses.Motives.Projectors.Steps
 import Functoriality.SmallRank.EtaleCohomology.WeilCohomology.PoincareDuality
 import Functoriality.SmallRank.EtaleCohomology.Lefschetz.TraceExtension
 
-set_option autoImplicit false
 
 noncomputable section
 

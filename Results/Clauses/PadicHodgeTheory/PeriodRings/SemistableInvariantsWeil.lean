@@ -1,6 +1,5 @@
 import Results.Clauses.PadicHodgeTheory.PeriodRings.WeilDeligneMatrices
 
-set_option autoImplicit false
 
 noncomputable section
 

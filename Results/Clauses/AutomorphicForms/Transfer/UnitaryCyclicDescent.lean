@@ -3,7 +3,6 @@ import Results.Clauses.AutomorphicForms.Transfer.CliffordCyclicQuotient
 import Results.Clauses.LFunctions.RankinSelberg.RiemannHypothesis
 import Functoriality.SmallRank.Statements.BaseChangeAndInduction.ConverseTheorem
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Matrix

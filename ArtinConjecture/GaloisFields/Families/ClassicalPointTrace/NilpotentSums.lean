@@ -1,8 +1,6 @@
 import ArtinConjecture.GaloisFields.Families.ClassicalPointTrace.MiddleDegreeHomotopy
 import Mathlib.Data.Nat.Choose.Sum
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 open Matrix
 namespace ArtinGaloisProofs.FiniteLevelHomotopy

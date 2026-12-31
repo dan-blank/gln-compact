@@ -2,7 +2,6 @@ import Functoriality.SmallRank.AbelianVarieties.AbelianSchemes.FrobeniusSymmetri
 import Functoriality.SmallRank.Schemes.SmoothOverDedekind.SmoothnessSpreading
 import Functoriality.SmallRank.ModuliSpaces.UnitaryShimuraHecke.HasseInvariant
 section
-set_option linter.style.haveILetI false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 noncomputable section
 namespace MiddleDegreeVanishing.SG
@@ -101,7 +100,6 @@ end MiddleDegreeVanishing.SG
 end
 end
 section
-set_option linter.style.haveILetI false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 noncomputable section
 namespace MiddleDegreeVanishing.SG
@@ -263,7 +261,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry GoodReductionJacobian
 open scoped TensorProduct
 noncomputable section

@@ -1,6 +1,5 @@
 import AnabelianGeometry.TeichmullerForms.Hecke.Rueckert
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Forms.Hecke.Bautin
 open Filter Topology Asymptotics

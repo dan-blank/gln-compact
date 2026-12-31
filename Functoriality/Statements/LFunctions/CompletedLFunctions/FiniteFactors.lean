@@ -12,7 +12,6 @@ import Functoriality.Statements.AutomorphicForms.CuspidalRepresentations.Transfe
 section
 open NumberField IsDedekindDomain Complex Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace CompletedLFunctionTheory
 namespace FiniteLocalFactors
@@ -58,7 +57,6 @@ end
 section
 open NumberField Complex Filter
 open scoped Classical Quaternion
-set_option linter.unusedVariables false
 noncomputable section
 namespace CompletedLFunctionTheory
 namespace FiniteLocalFactors
@@ -143,7 +141,6 @@ end
 section
 open NumberField Complex Filter
 open scoped Classical Quaternion
-set_option linter.unusedVariables false
 noncomputable section
 namespace CompletedLFunctionTheory
 namespace FiniteLocalFactors

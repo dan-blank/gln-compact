@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.GaloisRepresentations.AdaptedIntegralModel.IndexTwoExtension
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open scoped Matrix Classical
 open ArtinGalois.Lift
 noncomputable section

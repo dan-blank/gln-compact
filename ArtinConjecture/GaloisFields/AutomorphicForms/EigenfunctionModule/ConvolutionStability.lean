@@ -2,8 +2,6 @@ import ArtinConjecture.GaloisFields.Statements.SpectralDecomposition.Eigenfuncti
 import ForMathlib.Compatibility.MemLp
 import ArtinConjecture.GaloisFields.Parts.Part01Key08
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 800000
 open NumberField MeasureTheory Filter Topology Set
 open scoped Classical Pointwise
@@ -15,7 +13,6 @@ variable {k : Type} [Field k] [NumberField k] [IsTotallyComplex k] {r : ℕ}
 
 set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
-set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in
 theorem good_smoothing (Z : Fix k r) (Sg : Finset (RamanujanSelberg.Pl k)) (φ β : RamanujanSelberg.G k r → ℂ) (hφ : IsSmoothAutomorphicModerateGrowth φ) (hβ : IsAdelicTestFunction₂ Sg β) :
     IsSmoothAutomorphicModerateGrowth (Z.R β φ) := by

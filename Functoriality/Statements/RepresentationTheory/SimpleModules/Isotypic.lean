@@ -34,9 +34,6 @@ import Functoriality.Statements.RealGroups.LanglandsQuotients.BlockExchange
 import Functoriality.Statements.RealGroups.LanglandsQuotients.GeneralCase
 section
 open Matrix MeasureTheory Complex
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule.DiscreteSeriesFourierCoeff
 open SymplecticTransfer (rt)
@@ -82,13 +79,10 @@ theorem dIrr : InducedModule.OneBlockAndEqualRealPartSimple := by
 end InducedModule
 end
 end
-section
 namespace InducedModule
 theorem langlandsLemmaTwoBlocks_holds : LanglandsLemmaTwoBlocks := asLqs evOn tensorUniqueMaximalStable_holds umO
 theorem regU : PeelableUniqueMaximalSubmodule := regularUniqueQuotientImplication_holds (translationCoreImplication_holds casimirScalarAction_holds) principalSeriesMultipliers_holds evOn umO dIrr langlandsLemmaTwoBlocks_holds
 end InducedModule
-end
-section
 namespace InducedModule
 theorem limZ : SubmoduleCoefficientsNoLeadingTerm := langlands_lemma_of_two_block_reduction evOn tensorUniqueMaximalStable_holds umO
 theorem simD : SimpleOfHermitianDualSimple := asSd pairg
@@ -96,4 +90,3 @@ theorem ontoA : StandardModulePermutationOnto := blockExchangeOntoImplication_ho
 theorem uAll_of (H : Multiset (SymmetricPowerDeduction.RI × ℝ) → Prop) (h : ∀ φ ψ, ψ ≤ φ → H φ → H ψ) (t : TemperedIrreducibility H) : UniqueIrreducibleQuotients H :=
   (uniqueQuotientImplication_holds regU langlandsLemmaTwoBlocks_holds simD discreteSeriesSignFlip_holds ontoA).2 H h t
 end InducedModule
-end

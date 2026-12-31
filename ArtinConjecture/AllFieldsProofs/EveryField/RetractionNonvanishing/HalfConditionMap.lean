@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFields.EveryField.Companions.GlobalTwistDefs
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical Matrix PowerSeries
 namespace ArtinAllFieldsProofs.RetractionZeroLocus

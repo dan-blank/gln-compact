@@ -1,6 +1,5 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.DivisorClassGroup
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicCurve_Place_min_ord_le_ord_add
 
 namespace AlgebraicCurve
@@ -31,9 +30,6 @@ theorem solution {K F : Type*} [Field K] [Field F] [Algebra K F] (v : AlgebraicC
   AlgebraicCurve.PlaceOrderAddition.le_ord_add v hf hg hfg
 end S_AlgebraicCurve_Place_min_ord_le_ord_add
 end FermatProofs
-end
-section
 
 theorem AlgebraicCurve.Place.min_ord_le_ord_add {K F : Type*} [Field K] [Field F] [Algebra K F] (v : AlgebraicCurve.Place K F) {f g : F} (hf : f ≠ 0) (hg : g ≠ 0) (hfg : f + g ≠ 0) :
     min (v.ord f) (v.ord g) ≤ v.ord (f + g) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicCurve_Place_min_ord_le_ord_add.solution
-end

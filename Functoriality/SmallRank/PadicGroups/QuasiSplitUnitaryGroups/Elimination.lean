@@ -4,8 +4,6 @@ import Functoriality.SmallRank.PadicGroups.QuasiSplitUnitaryGroups.EvenMatrixIde
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
 open scoped Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift.Wh
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -173,8 +171,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
 open scoped Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift.Wh
 open AdelicSymplecticBasics (Pl Fv toV)

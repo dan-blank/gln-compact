@@ -1,7 +1,6 @@
 import AnabelianGeometry.ReciprocityLaw.Prym.MotiveWeil
 import AnabelianGeometry.ReciprocityLaw.GaloisRepresentations.InductionTraces
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Prym.Motive

@@ -4,7 +4,6 @@ import Results.Clauses.PadicHodgeTheory.PeriodRingComparison.CommonEmbedding
 import Results.Clauses.PadicHodgeTheory.PeriodRingComparison.InvariantsAgree
 import Results.Clauses.PadicHodgeTheory.PeriodRingComparison.WeilDeligneComparison
 
-set_option autoImplicit false
 
 namespace MainClauses.ArithmeticGeometry.Ring
 

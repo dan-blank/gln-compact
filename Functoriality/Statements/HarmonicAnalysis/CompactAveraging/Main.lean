@@ -2,7 +2,6 @@ import Functoriality.Statements.HarmonicAnalysis.CompactAveraging.CharacterProje
 import Functoriality.Statements.Statements.LanglandsQuotients.GlobalBlocks
 section
 open MeasureTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace InducedModule.AveragingAwayFromPlace
 open SymplecticTransfer (rt)
@@ -40,7 +39,6 @@ end
 end
 section
 open MeasureTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace InducedModule.AveragingAwayFromPlace
 open SymplecticTransfer (rt)
@@ -113,8 +111,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter
 open scoped Classical TensorProduct
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace InducedModule.AveragingAwayFromPlace
 open SymplecticTransfer (rt)
@@ -170,8 +166,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter
 open scoped Classical TensorProduct
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace InducedModule.AveragingAwayFromPlace
 open SymplecticTransfer (rt)
@@ -222,8 +216,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter
 open scoped Classical TensorProduct
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace InducedModule.AveragingAwayFromPlace
 open SymplecticTransfer (rt)
@@ -263,8 +255,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter
 open scoped Classical TensorProduct
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace InducedModule.AveragingAwayFromPlace
 open SymplecticTransfer (rt)
@@ -304,8 +294,6 @@ theorem kern_of {c : Fa K (∑ i, m i)} (hc : Fin' c) (hcJ : ∀ g a, c (g * J _
 end InducedModule.AveragingAwayFromPlace
 end
 end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace InducedModule
 theorem proj : Proj := by
@@ -317,12 +305,9 @@ theorem proj : Proj := by
   exact ⟨e, by rw [he' f hf, he], g.1, g.2.1, g.2.2⟩
 end InducedModule
 end
-end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter
 open scoped Classical TensorProduct
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace InducedModule
 open SymplecticTransfer (rt)

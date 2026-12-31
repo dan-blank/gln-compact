@@ -8,7 +8,6 @@ import ArtinConjecture.GaloisFields.Assembly.MainTheorems.LocalComponentExistenc
 import ArtinConjecture.GaloisFields.AutomorphicForms.InductionSupport.RankOneCharacter
 import ArtinConjecture.GaloisFields.Statements.Automorphy.RamificationBreaks
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open NumberField DworkFamily.St Polynomial
 namespace ArtinAllFieldsProofs.DeterminantChebotarev

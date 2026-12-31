@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFields.EveryField.Operators.KernelFaces.DistributionFamilies
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open Function Set Topology
 namespace ThetaMeasures.CochainDifferenceExact

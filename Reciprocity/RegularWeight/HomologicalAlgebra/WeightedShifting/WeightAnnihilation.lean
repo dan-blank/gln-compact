@@ -4,8 +4,6 @@ import Reciprocity.RegularWeight.HomologicalAlgebra.WeightedShifting.Statement
 import Reciprocity.RegularWeight.LinearAlgebra.Hermitian.SkewHermitianDimension
 section
 open CategoryTheory groupCohomology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open ArithmeticGroupCohomology (IsCob IsCoc)
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
@@ -53,8 +51,6 @@ end
 end
 section
 open CategoryTheory groupCohomology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 open ArithmeticGroupCohomology (IsCob IsCoc)
 noncomputable section
@@ -105,8 +101,6 @@ end
 end
 section
 open CategoryTheory groupCohomology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 open ArithmeticGroupCohomology (IsCob IsCoc)
 noncomputable section
@@ -173,8 +167,6 @@ end
 end
 section
 open CategoryTheory groupCohomology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 open ArithmeticGroupCohomology (IsCob IsCoc)
 noncomputable section
@@ -227,8 +219,6 @@ end
 end
 section
 open CategoryTheory groupCohomology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace WeightedShifting

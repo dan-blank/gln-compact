@@ -8,7 +8,6 @@ open NumberField
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open scoped Pointwise
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace CompleteSplittingFrobenius

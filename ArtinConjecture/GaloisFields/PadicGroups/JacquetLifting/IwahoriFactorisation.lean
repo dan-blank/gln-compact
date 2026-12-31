@@ -3,7 +3,6 @@ import ArtinConjecture.GaloisFields.Statements.LocalLemmas.JacquetModules
 import ArtinConjecture.GaloisFields.PadicGroups.JacquetLifting.TwistedAverage
 import ArtinConjecture.GaloisFields.PadicGroups.JacquetLifting.ParahoricCongruenceSubgroup
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open Matrix SymplecticTransfer
 open scoped Classical
 noncomputable section

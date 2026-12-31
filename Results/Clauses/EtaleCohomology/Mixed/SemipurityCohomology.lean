@@ -1,6 +1,5 @@
 import Functoriality.SmallRank.EtaleCohomology.CupProduct.TensorProduct
 
-set_option autoImplicit false
 
 noncomputable section
 

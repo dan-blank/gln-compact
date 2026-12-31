@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.BaseChange.CyclicSteps.TrivialCoefficient
 import ArtinConjecture.SolubleLayers.SelmerGroups.Selmer.Dimensions
 import ArtinConjecture.SolubleLayers.SelmerGroups.AuxiliaryPrimes
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.CyclicStepsUnramified
 open ArtinSoluble ArtinAllFields ArtinAllFields.Gal DiscreteCohomology

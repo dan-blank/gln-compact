@@ -4,8 +4,6 @@ import Functoriality.SmallRank.Adeles.AdelicGroups.MatrixGroups
 import Functoriality.SmallRank.PadicGroups.LocalSections.OpenCell
 section
 open Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace SymplecticTransfer.LB
 variable {H : Type} [Group H] {V : Type} [AddCommGroup V] [Module ℂ V]
@@ -134,8 +132,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace SymplecticTransfer.LB
 open AdelicSymplecticBasics

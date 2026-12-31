@@ -4,8 +4,6 @@ import Reciprocity.RegularWeight.PadicHodgeTheory.CrystallineBox.SemisimpleLimit
 section
 open scoped TensorProduct Matrix
 open PadicHodge BreuilKisin.LimitsOfData EichlerShimuraIwahori.KilledTateTwist EichlerShimuraIwahori.KilledConjugatePeriodRing EichlerShimuraIwahori.DeterminantNonvanishingKilling
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori.ScalarRestrictionFrobeniusRelation
 variable {p : ℕ} [Fact p.Prime] {n : ℕ}
@@ -106,8 +104,6 @@ end
 section
 open scoped Matrix
 open PadicHodge BreuilKisin BreuilKisin.LimitsOfData
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori.RestrictedScalarMatrix
 variable {p : ℕ} [Fact p.Prime]
@@ -190,8 +186,6 @@ end
 section
 open scoped Matrix
 open PadicHodge BreuilKisin BreuilKisin.LimitsOfData FramedDeformation.CrystallineBox.NormDivisibilityMatrices EichlerShimuraIwahori.RestrictedScalarMatrix
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori.KilledCongruence
 variable {p : ℕ} [Fact p.Prime]
@@ -246,8 +240,6 @@ end
 section
 open scoped Matrix
 open PadicHodge PadicHodge.Z PadicHodge.G BreuilKisin BreuilKisin.LimitsOfData FramedDeformation.CrystallineBox.NormDivisibilityMatrices FramedDeformation.CrystallineBox.AdmissiblePushforward EichlerShimuraIwahori.RestrictedScalarMatrix
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori.CrystallineKilledRestrictScalars
 variable {p : ℕ} [Fact p.Prime]
@@ -307,7 +299,6 @@ end
 end
 section
 open scoped Matrix
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori.BlockDiagonalSum
 variable {p : ℕ} [Fact p.Prime]
@@ -349,7 +340,6 @@ end
 section
 open scoped Matrix
 open PadicHodge BreuilKisin BreuilKisin.LimitsOfData
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori.KilledQuotientExtension
 open FramedDeformation.CrystallineBox.LatticeBasisArtinRees FramedDeformation.CrystallineBox.MatrixDivisibilityLattice FramedDeformation.CrystallineBox.DivisibilityFamily EichlerShimuraIwahori.IntegralKilledSum EichlerShimuraIwahori.BlockDiagonalSum
@@ -522,8 +512,6 @@ end
 section
 open scoped Matrix
 open PadicHodge BreuilKisin BreuilKisin.LimitsOfData FramedDeformation.CrystallineBox.NormDivisibilityMatrices FramedDeformation.CrystallineBox.AdmissiblePushforward EichlerShimuraIwahori.RestrictedScalarMatrix
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori.IntegralKilledBaseCase
 variable {p : ℕ} [Fact p.Prime]
@@ -612,8 +600,6 @@ end
 section
 open scoped Matrix
 open PadicHodge FramedDeformation.CrystallineBox.TorsionLiuTwist
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori.KilledRangeScaling
 variable {p : ℕ} [Fact p.Prime]
@@ -675,8 +661,6 @@ end
 section
 open scoped Matrix
 open PadicHodge EichlerShimuraIwahori.KilledRangeScaling EichlerShimuraIwahori.IntegralKilledBaseCase
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori.LiftedSumRelation
 variable {p : ℕ} [Fact p.Prime]
@@ -716,8 +700,6 @@ end
 section
 open scoped Matrix
 open PadicHodge EichlerShimuraIwahori.KilledRangeScaling EichlerShimuraIwahori.IntegralKilledBaseCase EichlerShimuraIwahori.LiftedSumRelation EichlerShimuraIwahori.KilledTateTwist
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori.TwistExponentNorm
 variable {p : ℕ} [Fact p.Prime]
@@ -788,10 +770,8 @@ theorem main (h0 : EichlerShimuraIwahori.TorsionLimitKeepsRelation p) (h3 : Eich
 end EichlerShimuraIwahori.TwistExponentNorm
 end
 end
-section
 namespace EichlerShimuraIwahori
 theorem tLE (p : ℕ) [Fact p.Prime] (h0 : EichlerShimuraIwahori.TorsionLimitKeepsRelation p) (h3 : EichlerShimuraIwahori.Max p) (h4 : EichlerShimuraIwahori.SubQ p) (h5 : EichlerShimuraIwahori.Laws p) :
     EichlerShimuraIwahori.TorsionLimitEigenvalues p :=
   fun _ _ _ _ _ _ _ _ hl hρ hI hrd ha hy => TwistExponentNorm.main h0 h3 h4 h5 hl hρ hI hrd ha hy
 end EichlerShimuraIwahori
-end

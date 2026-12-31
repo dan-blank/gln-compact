@@ -3,7 +3,6 @@ import Functoriality.SmallRank.RealGroups.LanglandsClassification.InducedExponen
 import Functoriality.SmallRank.RealGroups.LanglandsClassification.RealExistence
 open Matrix MeasureTheory
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule
 namespace StripReordering

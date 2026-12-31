@@ -1,7 +1,6 @@
 import Results.AllFields.BlockLifts.Main
 import Reciprocity.RegularWeight.PadicGroups.LocalLanglands.WeilDeligneComparison
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Matrix Complex

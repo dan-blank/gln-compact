@@ -239,7 +239,6 @@ open AutomorphicRepresentationsGL (Cusp)
 
 noncomputable section
 namespace PolarisedDeformation.ka
-set_option linter.unusedSectionVars false
 variable {l : ℕ} [Fact l.Prime] {K K' : Fld} [NumberField K] {n : ℕ}
 
 lemma card_sat (gl : BaseChangeAndInduction.Glob) (π : Cusp K (Fin n)) (hn : 0 < n) (v : AutomorphicTensorProduct.Pl K) (s : (π.loc v).Sph) :

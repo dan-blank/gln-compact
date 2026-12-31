@@ -7,7 +7,6 @@ open NumberField IsDedekindDomain Matrix Filter Topology
 noncomputable section
 namespace ArtinGaloisProofs.SupercuspidalFixedPlace
 open SymplecticTransfer AdelicSymplecticBasics SymplecticTransfer.G1 WhittakerFunctionals LocalCorrespondence LocalCorrespondence.LF
-set_option linter.unusedSectionVars false
 variable {x : LocalCorrespondence.LF} {m n : ℕ} {σ : LocalCorrespondence.Irr x n} {ψ : AddChar x.K Circle} {W : x.G n → ℂ}
 
 theorem sup_eq (u : Matrix (Fin n) (Fin n) x.K) :

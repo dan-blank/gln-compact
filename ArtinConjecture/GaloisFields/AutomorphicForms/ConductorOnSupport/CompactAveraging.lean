@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.AutomorphicForms.ConductorOnSupport.Reduction
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace ArtinGaloisProofs.ConductorCarrier

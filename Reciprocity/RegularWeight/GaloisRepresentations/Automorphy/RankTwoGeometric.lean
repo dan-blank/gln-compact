@@ -6,7 +6,6 @@ import Reciprocity.RegularWeight.Statements.EndStatements.PotentiallySemistable
 section
 open scoped NumberField Polynomial Matrix Pointwise Classical
 open Polynomial NumberField IsDedekindDomain DworkFamily.St
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.RankTwoGeometric
 open St World RegularReciprocity.AlmostEverywhereDual RegularReciprocity.QuadraticBaseChangeMembers
@@ -120,7 +119,6 @@ end
 section
 open scoped NumberField Polynomial Classical Pointwise
 open Polynomial NumberField IsDedekindDomain DworkFamily.St
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.PolarisedGeometricWeights₂
 open St World GaloisAlmostEverywhereTransfer
@@ -208,7 +206,6 @@ end
 section
 open scoped NumberField Polynomial Matrix Pointwise Classical
 open Polynomial NumberField IsDedekindDomain DworkFamily.St
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.PotentiallySemistableGeometric
 open St World RegularReciprocity.AlmostEverywhereDual RegularReciprocity.QuadraticBaseChangeMembers

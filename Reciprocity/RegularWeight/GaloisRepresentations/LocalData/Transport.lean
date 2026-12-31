@@ -168,7 +168,6 @@ end
 end
 section
 open CategoryTheory Limits AlgebraicGeometry EtaleCohomologyTheory IsLocalRing
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori.V
 open NearbyCycles NearbyCycles.IntegralModel₂ MiddleDegreeVanishing
@@ -303,8 +302,6 @@ theorem coreT_of (h2 : _root_.EichlerShimuraIwahori.V.T2 Λ l) (h4 : _root_.Eich
 end EichlerShimuraIwahori.V
 end
 end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori
 namespace SandwichEigenvalueNilpotency
@@ -360,10 +357,8 @@ end
 end SandwichEigenvalueNilpotency
 end EichlerShimuraIwahori
 end
-end
 section
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori
 namespace HeckeTraceFixedVectors
@@ -476,7 +471,6 @@ end
 end
 section
 open scoped Classical TensorProduct
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori
 namespace FixedVectorTraceGalois
@@ -523,7 +517,6 @@ end
 end
 section
 open scoped Classical TensorProduct
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori
 namespace FixedVectorInjectivity
@@ -596,8 +589,6 @@ end
 section
 open scoped Classical NumberField TensorProduct Matrix
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Polynomial Filter AutomorphicRepresentationsGL
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace EichlerShimuraIwahori
 namespace SandwichElementExistence
@@ -742,8 +733,6 @@ end
 section
 open scoped Classical NumberField TensorProduct Matrix
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Polynomial Filter AutomorphicRepresentationsGL
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace EichlerShimuraIwahori
 namespace SandwichCombinationLevel
@@ -813,8 +802,6 @@ end
 section
 open scoped Classical NumberField TensorProduct Matrix
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Polynomial Filter AutomorphicRepresentationsGL
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace EichlerShimuraIwahori
 namespace FiniteIndexGaloisAction
@@ -901,8 +888,6 @@ end
 section
 open scoped Classical NumberField TensorProduct Matrix
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Polynomial Filter AutomorphicRepresentationsGL
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace EichlerShimuraIwahori
 namespace CharpolyRootsNilpotent
@@ -990,8 +975,6 @@ end
 section
 open scoped Classical NumberField TensorProduct Matrix
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Polynomial Filter AutomorphicRepresentationsGL
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace EichlerShimuraIwahori
 namespace IwahoriConstituentRepresentation
@@ -1059,7 +1042,6 @@ end
 section
 open scoped Classical Matrix
 open Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori
 namespace CharpolyPowerTraces
@@ -1118,8 +1100,6 @@ end
 section
 open scoped Classical NumberField TensorProduct Matrix
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Polynomial Filter AutomorphicRepresentationsGL
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace EichlerShimuraIwahori
 namespace SandwichRangeTraceMap
@@ -1167,8 +1147,6 @@ end
 section
 open scoped Classical NumberField TensorProduct Matrix
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Polynomial Filter AutomorphicRepresentationsGL
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace EichlerShimuraIwahori
 namespace FrobeniusHeckeCompatibility
@@ -1270,7 +1248,6 @@ end
 end
 section
 open scoped Classical ComplexConjugate
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori
 namespace OrbitSumIndependence
@@ -1476,8 +1453,6 @@ end
 end
 section
 open scoped Classical ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori
 namespace InvariantHermitianPositivity
@@ -1644,8 +1619,6 @@ end
 end
 section
 open scoped Classical ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori
 namespace AutomorphicInnerProductUnitarity

@@ -4,7 +4,6 @@ import GaussianModel.RankTwo.HybridCorrelationCriterion.Tower.Balls.HammingThick
 import GaussianModel.RankTwo.Multipliers.Nagata.NefProperty
 import GaussianModel.RankTwo.HybridCorrelationCriterion.Degenerations.Growth.ExtensionComparison
 
-set_option linter.unusedSectionVars false
 namespace RankTwoForms.Hybrid.Origins
 open GaussianFoundations GaussianFoundations.Galois Maass Multi Filter Topology
 variable {A A' L : Multi} {n l : ℕ} [NeZero n] {O : Origins A} {u : ℕ → ℕ} {s : Finset (Fin n)} {B : Ball} {ξ : NS (A.scaled u n)} {t : ℝ}

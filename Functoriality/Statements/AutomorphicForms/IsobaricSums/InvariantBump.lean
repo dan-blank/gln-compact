@@ -2,7 +2,6 @@ import Functoriality.Statements.AutomorphicForms.IsobaricSums.Defs
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped ContDiff
-set_option linter.unusedVariables false
 noncomputable section
 namespace IsobaricSumTheory.ConjInvariantDistance
 open RankinSelbergTheory (ArchimedeanGL₃ ArchimedeanMatrixAlgebra₂ GF rI uI)
@@ -181,7 +180,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped ContDiff Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace IsobaricSumTheory.SmoothBumpConjInvariant
 open RankinSelbergTheory (G ArchimedeanGL₃ GF rI uI lc)

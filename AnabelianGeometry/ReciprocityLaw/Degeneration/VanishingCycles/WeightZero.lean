@@ -2,7 +2,6 @@ import AnabelianGeometry.ReciprocityLaw.Degeneration.HomologyCovers.CharacterSum
 import AnabelianGeometry.ReciprocityLaw.Degeneration.DualGraphs.Defs
 import AnabelianGeometry.ReciprocityLaw.Prym.Basic
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Degeneration.WeightZero

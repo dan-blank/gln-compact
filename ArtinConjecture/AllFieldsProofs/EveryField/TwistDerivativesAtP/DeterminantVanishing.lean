@@ -1,6 +1,5 @@
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 namespace ArtinAllFieldsProofs.KuranishiAtP
 open scoped Matrix
 

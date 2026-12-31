@@ -2,7 +2,6 @@ import AnabelianGeometry.PadicSection.Excision.Lifting
 import AnabelianGeometry.PadicSection.Excision.Genus
 import AnabelianGeometry.PadicSection.Excision.Sylow
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.PadicSection.Excision

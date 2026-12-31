@@ -3,7 +3,6 @@ import ZilberPink.SiegelEffective.ScaleArithmetic
 import ZilberPink.SiegelEffective.EffectiveStatements.Sizes
 import ZilberPink.SiegelEffective.EffectiveStatements.ComplexityDescent
 
-set_option autoImplicit false
 noncomputable section
 namespace AbelianUniformBounds
 open Matrix

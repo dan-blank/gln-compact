@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.AutomorphicForms.CochainDecomposition.IsotypicRepresentations
 set_option autoImplicit false
 set_option maxHeartbeats 800000
-set_option linter.unusedVariables false
 open scoped TensorProduct Classical
 noncomputable section
 namespace ArtinGaloisProofs.IsotypicCochainTensor

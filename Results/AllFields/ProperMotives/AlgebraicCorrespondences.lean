@@ -4,7 +4,6 @@ import Results.Clauses.Motives.Correspondences.ChowMain
 import Results.Clauses.Motives.ChowCohomology.FiniteEtaleGysin
 import Results.Clauses.Schemes.ProjectiveSpace.GenericSmoothness
 
-set_option autoImplicit false
 
 noncomputable section
 

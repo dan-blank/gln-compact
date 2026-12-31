@@ -13,8 +13,6 @@ open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open AutomorphicRepresentationsGL (Cusp)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula
 def LocalTraceProperties : Prop := LocalOrbitalIntegralBasics → HeckePreservesSpherical → ∀ (E : CharactersWithLocalConditions.Fld) [NumberField E] (N : ℕ) (w : Pl E), 0 < N → ∀ ρ : Rp (GLv (Fin N) w), ρ.Good →
@@ -128,8 +126,6 @@ open MeasureTheory Filter
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (Rp GLv)
 open SimpleTraceFormula (IsLocallyConstantCompactSupport₂ BiInv opR trR finiteRankTrace₃)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.LocalRepresentationTraces
 section ftr
@@ -334,8 +330,6 @@ open MeasureTheory Filter
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (Rp GLv)
 open SimpleTraceFormula (IsLocallyConstantCompactSupport₂ BiInv opR trR finiteRankTrace₃ CuspLoc)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.LocalRepresentationTraces
 variable {E : Type} [Field E] [NumberField E] {N : ℕ} {w : Pl E}
@@ -481,8 +475,6 @@ open NumberField MeasureTheory Polynomial Filter Matrix
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.TwistedDistributionEigensystem
 variable {N : ℕ}
@@ -696,8 +688,6 @@ open scoped NumberField TensorProduct Matrix Topology Classical
 open NumberField MeasureTheory Polynomial Filter
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
 open UnitaryBaseChange.CocompactLatticeForms
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula
 namespace SplitPlaceFrame

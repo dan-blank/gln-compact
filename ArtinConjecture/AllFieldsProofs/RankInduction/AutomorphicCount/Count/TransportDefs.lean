@@ -3,7 +3,6 @@ import ArtinConjecture.GaloisFields.AutomorphicForms.UnitaryGroupCount.PadicForm
 import ArtinConjecture.GaloisFields.AutomorphicForms.UnitaryGroupCount.IntegralEigenvalues
 import ArtinConjecture.GaloisFields.AutomorphicForms.UnitaryGroupCount.SemilinearRank
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.EligibleFormCount.Count
 open NumberField

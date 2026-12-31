@@ -3,9 +3,6 @@ import Functoriality.SmallRank.Adeles.AdelicGroups.CompactQuotient
 section
 open Set Filter Topology MeasureTheory NormedSpace
 open scoped Pointwise InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace LocalHarmonicAnalysis.RealWhittakerUniqueness
 open SymplecticTransfer IntertwinerWhittakerLemmas
@@ -101,9 +98,6 @@ end
 section
 open Set Filter Topology MeasureTheory NormedSpace
 open scoped Pointwise InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace LocalHarmonicAnalysis.RealWhittakerUniqueness
 open SymplecticTransfer IntertwinerWhittakerLemmas
@@ -226,9 +220,6 @@ end
 section
 open Set Filter Topology MeasureTheory NormedSpace
 open scoped Pointwise InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace LocalHarmonicAnalysis.RealWhittakerUniqueness
 open SymplecticTransfer IntertwinerWhittakerLemmas
@@ -391,9 +382,6 @@ end
 section
 open Set Filter Topology MeasureTheory NormedSpace
 open scoped Pointwise InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace LocalHarmonicAnalysis.RealWhittakerUniqueness
 open SymplecticTransfer IntertwinerWhittakerLemmas
@@ -496,9 +484,6 @@ end
 section
 open Set Filter Topology MeasureTheory NormedSpace
 open scoped Pointwise InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace LocalHarmonicAnalysis.RealWhittakerUniqueness
 open SymplecticTransfer IntertwinerWhittakerLemmas
@@ -657,9 +642,6 @@ end
 section
 open Set Filter Topology MeasureTheory NormedSpace
 open scoped Pointwise InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace LocalHarmonicAnalysis.RealWhittakerUniqueness
 open SymplecticTransfer IntertwinerWhittakerLemmas
@@ -846,9 +828,6 @@ end
 section
 open Set Filter Topology MeasureTheory NormedSpace
 open scoped Pointwise InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace LocalHarmonicAnalysis.RealWhittakerUniqueness
 open SymplecticTransfer IntertwinerWhittakerLemmas
@@ -1006,9 +985,6 @@ end
 section
 open Set Filter Topology MeasureTheory NormedSpace
 open scoped Pointwise InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace LocalHarmonicAnalysis.RealWhittakerUniqueness
 open SymplecticTransfer IntertwinerWhittakerLemmas
@@ -1182,9 +1158,6 @@ end
 section
 open Set Filter Topology MeasureTheory NormedSpace
 open scoped Pointwise InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace LocalHarmonicAnalysis.RealWhittakerUniqueness
 open SymplecticTransfer IntertwinerWhittakerLemmas

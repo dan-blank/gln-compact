@@ -3,7 +3,6 @@ import ForMathlib.Compatibility.MemLp
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.HeckeFiniteness
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.Multiplicity
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.WeightsCommutativeAlgebra
 

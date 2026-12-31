@@ -3,7 +3,6 @@ import AnabelianGeometry.CoveringTowers.Exact.Twist.Span
 import AnabelianGeometry.CoveringTowers.Exact.Twist.Taylor
 import AnabelianGeometry.CoveringTowers.Iwasawa.Cosets
 
-set_option autoImplicit false
 
 noncomputable section
 

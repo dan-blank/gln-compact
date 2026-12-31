@@ -2,7 +2,6 @@ import Mathlib
 import Reciprocity.RegularWeight.HeckeAlgebras.IwahoriHecke.RelationsAndIntertwiners
 import Functoriality.SmallRank.PadicGroups.Iwahori.Decomposition
 import Functoriality.SmallRank.Adeles.AdelicGroups.LocalField
-section
 
 noncomputable section
 namespace Classicality
@@ -101,8 +100,6 @@ theorem prod_zpow {R G ι : Type} [CommRing R] [Group G] [MulSemiringAction G R]
 end InvariantProductOneAdd
 end Classicality
 end
-end
-section
 
 noncomputable section
 namespace Classicality
@@ -134,14 +131,12 @@ theorem norm_unif_lt {O S : Type} [CommRing O] [IsDomain O] [IsDiscreteValuation
 end UniformizerNormBound
 end Classicality
 end
-end
 section
 
 open NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (GLv)
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace LocalDataIwahori

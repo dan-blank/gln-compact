@@ -3,7 +3,6 @@ import ArtinConjecture.GaloisFields.GaloisRepresentations.BasePoint.InducedHodge
 import ArtinConjecture.GaloisFields.GaloisRepresentations.BasePoint.PlacesAboveP
 
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open scoped Classical Pointwise Matrix
 open DworkFamily.St RegularReciprocity.PadicHodgeComparison
 open ArtinGalois.Data (LieOverSamePlace Over Cosets IndRep stepWeights HasStepHodgeTateWeights sqrtF TotReal I1 I2 I3 I4 I5 I6 I7 I8)

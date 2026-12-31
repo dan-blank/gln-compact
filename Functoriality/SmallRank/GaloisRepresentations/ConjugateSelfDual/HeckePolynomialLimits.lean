@@ -15,8 +15,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open CharactersWithLocalConditions
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.HeckePolynomialLimits
 open UnitarySimilitudeShimura UnitarySimilitudeShimura.FromSplitPrimes UnitarySimilitudeShimura.Cg
@@ -161,8 +159,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open CharactersWithLocalConditions
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.HeckePolynomialLimits
 open UnitarySimilitudeShimura UnitarySimilitudeShimura.FromSplitPrimes UnitarySimilitudeShimura.Cg
@@ -273,8 +269,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open CharactersWithLocalConditions
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.HeckePolynomialLimits
 open UnitarySimilitudeShimura UnitarySimilitudeShimura.FromSplitPrimes UnitarySimilitudeShimura.Cg
@@ -412,8 +406,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open CharactersWithLocalConditions
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.HeckePolynomialLimits
 open UnitarySimilitudeShimura UnitarySimilitudeShimura.FromSplitPrimes UnitarySimilitudeShimura.Cg
@@ -549,8 +541,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open CharactersWithLocalConditions
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.HeckePolynomialLimits
 open UnitarySimilitudeShimura UnitarySimilitudeShimura.FromSplitPrimes UnitarySimilitudeShimura.Cg
@@ -633,8 +623,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open CharactersWithLocalConditions
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.HeckePolynomialLimits
 open UnitarySimilitudeShimura UnitarySimilitudeShimura.FromSplitPrimes UnitarySimilitudeShimura.Cg
@@ -757,8 +745,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula TR
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula
 namespace GaloisLimitDegreeOne

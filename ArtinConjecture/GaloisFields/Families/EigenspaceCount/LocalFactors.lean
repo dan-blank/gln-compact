@@ -3,7 +3,6 @@ import ArtinConjecture.GaloisFields.Families.EigenspaceCount.LocalOperatorsBadPl
 import ArtinConjecture.GaloisFields.HeckeAlgebras.OperatorExistence.RestrictToPlaces
 import ArtinConjecture.GaloisFields.HeckeAlgebras.BlockIdempotents.MaximalCompactElement
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 800000
 open Matrix NumberField IsDedekindDomain Filter
 open scoped Classical

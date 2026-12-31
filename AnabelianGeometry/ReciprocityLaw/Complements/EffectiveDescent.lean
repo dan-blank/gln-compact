@@ -2,7 +2,6 @@ import AnabelianGeometry.ReciprocityLaw.Complements.AffineNeighbourhood
 import AnabelianGeometry.ReciprocityLaw.Complements.GaloisQuotient
 import AnabelianGeometry.ReciprocityLaw.Complements.JacobianStatements
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Complements
 

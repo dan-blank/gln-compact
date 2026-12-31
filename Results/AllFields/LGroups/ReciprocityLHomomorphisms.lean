@@ -1,7 +1,6 @@
 import Results.AllFields.LGroups.Statement
 import Results.Clauses.GaloisRepresentations.LGroup.SatakeParameters
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Matrix Complex

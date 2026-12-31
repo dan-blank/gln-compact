@@ -17,8 +17,6 @@ section
 open NumberField Matrix Complex Filter
 open NumberField.InfinitePlace NumberField.InfinitePlace.Completion
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWeilGroup.CuspFormReciprocityLink
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk Langlands
@@ -193,8 +191,6 @@ section
 open NumberField Complex Filter Matrix
 open NumberField.InfinitePlace NumberField.InfinitePlace.Completion
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWeilGroup.ReciprocityWellDefinedData
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk Langlands WBC
@@ -275,8 +271,6 @@ end
 section
 open NumberField Matrix Complex Filter Representation
 open scoped Classical DirectSum Quaternion
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWeilGroup.DualArtinExactness
 open ArchimedeanLanglandsParameter (W Rec IsParameterOfIsobaricSum UnitaryCuspidalSum)
@@ -373,8 +367,6 @@ end
 section
 open NumberField Matrix Complex Filter Representation
 open scoped Classical DirectSum Quaternion
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWeilGroup.FunctorialExactness
 open ArchimedeanLanglandsParameter (W Rec IsParameterOfIsobaricSum UnitaryCuspidalSum FormTemperedAtEmbedding WellDef)
@@ -496,11 +488,9 @@ theorem exact (h : ArchimedeanWeilGroupFacts) (hx : ArchimedeanLanglandsParamete
 end ArchimedeanWeilGroup
 end
 end
-section
 namespace ArchimedeanWeilGroup
 theorem formLink : AutomorphicRepresentation.FormLink := (AutomorphicRepComparison.multiplicityOneImplication_holds AutomorphicRepComparison.e0 AutomorphicRepComparison.e1 AutomorphicRepComparison.e2 AutomorphicRepComparison.u1 AutomorphicRepComparison.upR AutomorphicRepComparison.dnR AutomorphicRepComparison.ofR).1
 theorem wellDefAll : ArchimedeanLanglandsParameter.WellDef := wellDef wAll archimedeanDictionary_holds mods trS cenInf (vLink mem wAll formLink) mem convI
 theorem exactAll : ArchimedeanLanglandsParameter.Exact := exact wAll exactRep (vLink mem wAll formLink) formLink wellDefAll
 theorem mainForm : ArchimedeanLanglandsParameter.ArchimedeanReciprocityForForms := ⟨wellDefAll, exactAll⟩
 end ArchimedeanWeilGroup
-end

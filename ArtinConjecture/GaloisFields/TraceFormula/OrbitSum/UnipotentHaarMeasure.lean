@@ -1,8 +1,6 @@
 import ArtinConjecture.GaloisFields.TraceFormula.OrbitSum.EntryCoordinates
 import ForMathlib.Compatibility.MemLp
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open NumberField MeasureTheory Matrix
 open scoped Classical
 noncomputable section

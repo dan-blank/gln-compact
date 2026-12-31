@@ -7,7 +7,6 @@ import ArtinConjecture.GaloisFields.Statements.ThetaSystems.EllipticParameterSha
 import ArtinConjecture.GaloisFields.Statements.ConverseTheorem.SupercuspidalFiniteness
 import ArtinConjecture.GaloisFields.Statements.ThetaSystems.StandardConjugation
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField IsDedekindDomain Filter Topology Complex MeasureTheory Matrix
 open NumberField.InfinitePlace.Completion
 open scoped Classical
@@ -148,7 +147,6 @@ def ConjugationOnAdelicComponents : Prop := ∀ (k : Fld) [NumberField k] [IsCMF
   ∀ (w : InfinitePlace k) (x : RamanujanSelberg.Ad k), x.2 = 0 → (∀ w', w' ≠ w → x.1 w' = 0) → (c x).2 = 0 ∧ ∀ w', w' ≠ w → (c x).1 w' = 0
 
 
-section locS
 def IsPrincipalCongruent {x : LocalCorrespondence.LF} {N : ℕ} (g : Matrix (Fin N) (Fin N) x.K) (a : ℕ) : Prop :=
   (∀ i j, ‖g i j‖ ≤ 1) ∧ ‖g.det‖ = 1 ∧ ∀ i j, ‖(g - 1) i j‖ ≤ (x.q : ℝ) ^ (-(a : ℤ))
 
@@ -190,10 +188,8 @@ def AdelicBoundsOfSplitLocalBounds : Prop := AdelicConjugationCompatible → ∀
       ∀ s, g.InAdelicSymmetricSpace s → Φ (cpt (g.Qs v h).w s).val ≠ 0 → ∃ z : (RamanujanSelberg.Ad k)ˣ, z.val * g.c z.val = 1 ∧
         (∀ w ∉ above v, z.val.2 w = 1) ∧ z.val.1 = 1 ∧ ∀ w ∈ above v, ∀ a b : Fin (2 * n + 1),
           ‖(cpt w (RamanujanSelberg.blockScalarDiagonal (2 * n + 1) z * s)).val a b‖ ≤ (((places k).q v : ℕ) : ℝ) ^ (C + (e : ℝ) * ((b.val : ℝ) - a.val))
-end locS
 
 
-section locO
 def hkLoc {k : Type} [Field k] [NumberField k] {N : ℕ} (w : RamanujanSelberg.Pl k) (h : GL (Fin N) (w.adicCompletion k))
     (F : GL (Fin N) (w.adicCompletion k) → ℂ) (x : GL (Fin N) (w.adicCompletion k)) : ℂ :=
   ∑ᶠ (h' : GL (Fin N) (w.adicCompletion k) ⧸ RamanujanSelberg.KO w N)
@@ -263,7 +259,6 @@ def HaarGrpP : Prop := ∀ (n : ℕ) (sp : Prop), ∃ μ : Measure (grp n sp), I
 def LocalHypothesesOutsideS : Prop := In ∧ Tree ∧ SatakeG ∧ LocalWhittakerBounds₂ ∧ ArtinGalois.EllipticPrimeRank.E1 ∧ AsaiContinuation ∧ ArtinGalois.BaseChangeLemmaOfInputs.WeylSU ∧ ArtinGalois.BaseChangeLemmaOfInputs.WeylIntegrationSymplectic ∧ ArtinGalois.PW.MemShape ∧
   ArtinGalois.BaseChangeIntermediate.NearPar ∧ ArtinGalois.LocalGlobalCompatibilityInputs.One ∧ ArtinGalois.BaseChangeLemmaOfInputs.SpanLoc
 
-end locO
 
 def AdelicConjugationCompatibleOfStandard : Prop := ArtinGalois.BaseChangeLemmaOfInputs.ConjStd → AdelicConjugationCompatible
 

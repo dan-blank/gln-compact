@@ -3,7 +3,6 @@ import AnabelianGeometry.TeichmullerForms.Rigidity.Mochizuki.Completion
 import AnabelianGeometry.TeichmullerForms.Rigidity.Mochizuki.CousinProblem
 import AnabelianGeometry.TeichmullerForms.Rigidity.Mochizuki.AxLemma
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Rigidity.MochizukiProPIsomorphism

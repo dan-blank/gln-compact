@@ -6,7 +6,6 @@ import ArtinConjecture.GaloisFields.AutomorphicForms.QuadraticDescent.Unramified
 import ArtinConjecture.GaloisFields.Families.SolubleDescent.FormPredicates
 import ArtinConjecture.GaloisFields.GaloisRepresentations.OperationsExistence.Uniqueness
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 open NumberField IsDedekindDomain
 noncomputable section
 open DworkFamily.St (Fld Qb Zb Ql AbsGaloisRat Gal)

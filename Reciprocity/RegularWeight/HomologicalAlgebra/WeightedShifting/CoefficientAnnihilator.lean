@@ -5,7 +5,6 @@ import Mathlib.Data.Matrix.Mul
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 section
 open CategoryTheory groupCohomology
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace WeightedShifting.IdealAnnihilatesCohomology
@@ -36,7 +35,6 @@ end
 end
 section
 open CategoryTheory groupCohomology
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace WeightedShifting.CohomologyVanishingBijection
@@ -116,8 +114,6 @@ end
 end
 section
 open ArithmeticGroupCohomology (Level)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace LeftCosetSum
@@ -239,9 +235,6 @@ end LeftCosetSum
 end WeightedShifting
 end
 end
-section
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace CongruenceExtension
@@ -301,7 +294,6 @@ theorem extend (L1 : Level R G) (L2 : Level R H) (ι : P →* G) (π : P →* H)
   exact ⟨y, fun t => (hy t).1, fun t => (hy t).2⟩
 end CongruenceExtension
 end WeightedShifting
-end
 end
 section
 open Matrix Module
@@ -366,7 +358,6 @@ end
 end
 section
 open scoped Classical Matrix
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace SelectionMatrixOfMap

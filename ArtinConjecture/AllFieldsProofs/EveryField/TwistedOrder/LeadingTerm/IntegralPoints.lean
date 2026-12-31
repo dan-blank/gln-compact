@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.EveryField.TwistedOrder.LeadingTerm.Ident
 import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryRing.Characters
 import ArtinConjecture.SolubleLayers.PadicPeriods.PolydiscCharacters
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.RetractionTameTwist
 open Filter Topology ArtinAllFields.EF.An ArtinSoluble ArtinSoluble.L

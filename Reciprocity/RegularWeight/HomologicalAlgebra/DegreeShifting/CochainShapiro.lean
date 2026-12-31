@@ -5,7 +5,6 @@ import Reciprocity.RegularWeight.HomologicalAlgebra.DegreeShifting.HeckeActionSt
 import Functoriality.SmallRank.HomologicalAlgebra.ArithmeticGroupCohomology.MultilinearCocycle
 section
 open CategoryTheory groupCohomology
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace WeightedShifting.CohomologyBijectivityCriteria
@@ -98,7 +97,6 @@ end
 end
 section
 open CategoryTheory groupCohomology
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace WeightedShifting.CochainShapiro
@@ -174,7 +172,6 @@ end
 end
 section
 open CategoryTheory
-set_option linter.unusedSectionVars false
 set_option warn.classDefReducibility false
 noncomputable section
 namespace WeightedShifting.FibreOrbitBijection
@@ -276,7 +273,6 @@ end
 section
 open CategoryTheory
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting.CoboundaryRestrictionBijection
 open WeightedShifting.CoboundaryGluing WeightedShifting.CochainShapiro
@@ -377,7 +373,6 @@ end
 end
 section
 open CategoryTheory
-set_option linter.unusedSectionVars false
 set_option warn.classDefReducibility false
 noncomputable section
 namespace WeightedShifting.InvariantFunctionsOnCosets
@@ -437,7 +432,6 @@ end
 end
 section
 open CategoryTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting.LocalComparisonProof
 open WeightedShifting.CoboundaryGluing WeightedShifting.CohomologyBijectivityCriteria WeightedShifting.CochainShapiro WeightedShifting.FibreOrbitBijection WeightedShifting.InvariantFunctionsOnCosets

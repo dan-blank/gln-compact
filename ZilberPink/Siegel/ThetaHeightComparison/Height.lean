@@ -7,7 +7,6 @@ import AbelianVarieties.EffectiveTheta.Tangent.Main
 import AbelianVarieties.EffectiveTheta.Torsion.TangentKernel
 import AbelianVarieties.EffectiveTheta.Torsion.Rational
 
-set_option autoImplicit false
 
 noncomputable section
 namespace SiegelZilberPink.Bridge

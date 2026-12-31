@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.AutomorphicForms.BettiBound.Statement
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinAllFieldsLemmas.JO3_d11_ClassLine
 

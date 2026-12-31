@@ -1,15 +1,12 @@
 import Functoriality.SmallRank.RealGroups.GodementSections.GaugeCalculus
 import Functoriality.SmallRank.RealGroups.ArchimedeanWhittaker.RealComplexStatement
-section
 namespace ArchimedeanWhittakerTheory
 open GodementSections
 def FunctionalEquationsOfLocalGodement : Prop := IwasawaMeasureFormula → WhB → GaugeIntegrability₂ → GodementStepPreservesGauge → GodementTranslationProperty → GodementEqJacquetIntegral → ApI → ArchimedeanLocalFunctionalEquation → ExistsCharacterFamilies → GindikinKarpelevichOpenCone₂ → R.FEs
 end ArchimedeanWhittakerTheory
-end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical Matrix.Norms.Operator ComplexConjugate ENNReal
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.ArchimedeanLocalIntegrands
 open AutomorphicRepresentationsGL RankinSelbergTheory ArchimedeanWhittakerTheory ArchimedeanWhittakerTheory.R
@@ -41,7 +38,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical Matrix.Norms.Operator ComplexConjugate ENNReal
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.GodementSectionDensity
 open AutomorphicRepresentationsGL RankinSelbergTheory ArchimedeanWhittakerTheory ArchimedeanWhittakerTheory.R ArchimedeanWhittakerTheory.GodementSections
@@ -128,7 +124,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical Matrix.Norms.Operator ComplexConjugate ENNReal
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.GodementSectionDensity
 open AutomorphicRepresentationsGL RankinSelbergTheory ArchimedeanWhittakerTheory ArchimedeanWhittakerTheory.R ArchimedeanWhittakerTheory.GodementSections ArchimedeanWhittakerTheory.ArchimedeanLocalIntegrands

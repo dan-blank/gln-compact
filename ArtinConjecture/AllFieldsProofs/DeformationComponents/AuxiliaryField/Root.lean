@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.DeformationComponents.Statements.Families
 import ArtinConjecture.AllFieldsProofs.CrystallineLifting.AdjoiningFrobeniusRoot.AdjoinRoot
 import ArtinConjecture.AllFieldsProofs.CrystallineLifting.AdjoiningFrobeniusRoot.RootIndependence
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.CrystallinePath
 variable {p : ℕ} [Fact p.Prime]

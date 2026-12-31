@@ -17,8 +17,6 @@ import Functoriality.SmallRank.ClassFieldTheory.CyclicExtensions.LocalComponents
 section
 open NumberField Filter Topology
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SolubleTowers.SplitMultiplicityOne
@@ -100,8 +98,6 @@ end
 section
 open NumberField Filter Topology
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SolubleTowers.SplitMultiplicityOne
@@ -173,8 +169,6 @@ end
 section
 open NumberField Filter Topology
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SolubleTowers

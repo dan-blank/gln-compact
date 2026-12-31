@@ -3,8 +3,6 @@ import Functoriality.SmallRank.LFunctions.GL2ConverseTheorem.WhittakerBounds
 import Functoriality.SmallRank.PadicGroups.IwahoriSegments.IrreducibleProducts
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicTensorProduct
 open BaseChangeAndInduction BaseChangeAndInduction.Cp BaseChangeAndInduction.LocalWhittakerBounds₃

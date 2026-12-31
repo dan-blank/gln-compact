@@ -17,8 +17,6 @@ open MeasureTheory Filter Matrix NumberField
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA finitePlaceEmbeddingGL Cusp)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonSolubleDescent.ProductTestFunction
 open SimpleTraceFormula SimpleTraceFormula.SpectralComparison SimpleTraceFormula.Side LocalHarmonicAnalysis SimpleTraceFormulaKernel TensorTestFunction
@@ -151,13 +149,11 @@ end
 section
 open NumberField
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonSolubleDescent
 open AutomorphicRepresentationsGL hiding WBC
 open WeilDeligneTheory hiding Mat
 open CharactersWithLocalConditions AutomorphyLiftingStatement AutomorphicTensorProduct BaseChangeAndInduction AutomorphicRepresentationsGL.La
-set_option linter.style.haveILetI false
 namespace FiniteGaloisQuotients
 
 theorem tr_sub {k k' : Fld} [NumberField k] [NumberField k'] (le : k ≤ k') (t : TotallyRealFunctoriality.IsTotallyRealOrCM₂ k') : TotallyRealFunctoriality.IsTotallyRealOrCM₂ k := by
@@ -425,8 +421,6 @@ end
 section
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonSolubleDescent.SatakeConjugation
 open AutomorphicRepresentationsGL hiding WBC
@@ -519,8 +513,6 @@ end
 section
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonSolubleDescent.SatakeConjugation
 open AutomorphicRepresentationsGL hiding WBC
@@ -596,7 +588,6 @@ end
 section
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonSolubleDescent
 open AutomorphicRepresentationsGL hiding WBC

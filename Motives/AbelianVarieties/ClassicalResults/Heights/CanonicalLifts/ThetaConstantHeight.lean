@@ -7,7 +7,6 @@ import AbelianVarieties.EffectiveTheta.Torsion.Rational
 import Motives.AbelianVarieties.ClassicalResults.Heights.CanonicalLifts.Defs
 import Motives.AbelianVarieties.ClassicalResults.Heights.CanonicalLifts.ThetaConstantDescent
 
-set_option autoImplicit false
 
 namespace AbelianMotives.ClassicalResults₂.CanonicalLiftHeight
 open ShtukaTheory.Abelian Matrix NumberField Module ThetaBound

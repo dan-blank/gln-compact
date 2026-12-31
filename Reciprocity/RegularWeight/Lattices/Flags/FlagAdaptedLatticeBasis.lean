@@ -5,7 +5,6 @@ import Reciprocity.RegularWeight.AbelianVarieties.IsogenyChains.Defs
 import Reciprocity.RegularWeight.AbelianVarieties.IsogenyChains.SchemeCriteria
 import Reciprocity.RegularWeight.HeckeAlgebras.OrdinaryCount.StandardFlag
 section
-set_option linter.unusedSectionVars false
 open scoped Classical
 open IsDedekindDomain NumberField Matrix AutomorphyLiftingStatement DefiniteUnitaryGroup
 noncomputable section
@@ -102,7 +101,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing
 open scoped Matrix
 noncomputable section
@@ -158,8 +156,6 @@ def CovZ : Prop := ∀ (κ : Type) [Field κ] (M : Type) [AddCommGroup M] [Modul
 end UnitaryVanishing
 end
 end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryVanishing
 namespace DoubleCosetRepresentatives₃
@@ -273,9 +269,6 @@ theorem dbl {K P I : Subgroup G} {O : Type} [Fintype O] {r : O → G} (hIP : I �
 end DoubleCosetRepresentatives₃
 end UnitaryVanishing
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryVanishing
 namespace UOperatorUnits
@@ -337,9 +330,6 @@ end
 end UOperatorUnits
 end UnitaryVanishing
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryVanishing
 namespace EsymmInUVariables
@@ -410,9 +400,6 @@ end
 end EsymmInUVariables
 end UnitaryVanishing
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryVanishing
 namespace SubsetCosumPowerSum
@@ -494,9 +481,6 @@ theorem subsetCosumPowSum_mul_flg_mul_flg (l h j : ℕ) (hj : j ≤ h) :
 end SubsetCosumPowerSum
 end UnitaryVanishing
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryVanishing
 namespace BernsteinRelationCommute
@@ -562,9 +546,6 @@ end
 end BernsteinRelationCommute
 end UnitaryVanishing
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryVanishing
 namespace EsymmSwapCommute
@@ -692,9 +673,6 @@ end
 end EsymmSwapCommute
 end UnitaryVanishing
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryVanishing
 namespace AbstractSatakeTelescoping
@@ -886,9 +864,7 @@ theorem satAbs {V : Type} [AddCommGroup V] (l : ℕ) (hl : l ≠ 0) (ρ : MvPoly
 end AbstractSatakeTelescoping
 end UnitaryVanishing
 end
-end
 section
-set_option linter.unusedSectionVars false
 open NumberField
 open scoped Classical
 noncomputable section

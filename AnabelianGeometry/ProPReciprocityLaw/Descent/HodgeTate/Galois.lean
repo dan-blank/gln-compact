@@ -4,7 +4,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Descent.HodgeTate.Eigenforms
 import AnabelianGeometry.ProPReciprocityLaw.Descent.HodgeTate.Weights
 import AnabelianGeometry.TeichmullerForms.Rigidity.Mochizuki.Specialization
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Descent

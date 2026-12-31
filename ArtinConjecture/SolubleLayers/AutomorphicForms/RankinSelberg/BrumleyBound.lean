@@ -4,7 +4,6 @@ import ArtinConjecture.GaloisFields.LFunctions.RankinSelbergConvexity.Main
 import ArtinConjecture.GaloisFields.AutomorphicForms.StrongMultiplicityOne.LocalParameterMatching
 namespace ArtinSoluble.X.A12.BrumleyBound
 open Complex Filter NumberField ArtinGalois ArtinGalois.AutomorphicAnalyticInputs ArtinGalois.Par
-set_option linter.unusedSectionVars false
 variable {F : Type} [Field F] [NumberField F] [IsCMField F] {r : LocalCorrespondence.Rec}
 
 theorem ofForm_near {f g : RamanujanSelberg.Form F} {φ} (hf : IsNormalizedForm f) (hg : IsNormalizedForm g) (h : Pair.Near f g) (o : OfForm r f φ) : OfForm r g φ := by

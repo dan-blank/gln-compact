@@ -3,7 +3,6 @@ import AnabelianGeometry.TeichmullerForms.Rigidity.Unramified
 import AnabelianGeometry.ReciprocityLaw.GoodReduction.KummerDivisors
 import AnabelianGeometry.ReciprocityLaw.GoodReduction.KummerLimitTate
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Motives.CurveMembers

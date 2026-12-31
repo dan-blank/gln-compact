@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ThetaGroups.LevelGroup
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_ThetaLevel_exists_eq_smul_one_of_forall_mul_schrodMat_eq_schrodMat_mul
 
-set_option autoImplicit false
 
 open scoped BigOperators
 open AlgebraicGeometry AlgebraicGeometry.ThetaLevel
@@ -141,10 +139,8 @@ theorem solution
       exact apply_eq_zero_of_ne δ d B ω e hδd ζ hζ hζu hω T (fun k => hT _) i j hij
 end S_AlgebraicGeometry_ThetaLevel_exists_eq_smul_one_of_forall_mul_schrodMat_eq_schrodMat_mul
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open scoped BigOperators
 open AlgebraicGeometry AlgebraicGeometry.ThetaLevel

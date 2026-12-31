@@ -6,7 +6,6 @@ section
 open Topology Filter
 open ArithmeticGroupCohomology.Top (AlexanderSpanierCochain₂ Cpc sat)
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.FiniteKernelOperator
 open IntegralDuality.Top
@@ -115,7 +114,6 @@ end
 section
 open Topology Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.MinimalHeightPrism
 open ArithmeticGroupCohomology.MinimalHeightLines
@@ -299,7 +297,6 @@ end
 section
 open Topology Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.Top
 open IntegralDuality.FiniteKernelOperator IntegralDuality.MinimalHeightPrism
@@ -360,7 +357,6 @@ end
 end
 section
 open scoped Classical Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality
 variable {Γ S : Type} [Group Γ] [MulAction Γ S]
@@ -390,7 +386,6 @@ end
 end
 section
 open scoped Classical Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.GroupRingExtSplitting
 variable {Γ : Type} [Group Γ] {Λ N : Type} [CommRing Λ] [AddCommGroup N] [Module Λ N] (ρ : Representation Λ Γ N)
@@ -480,8 +475,6 @@ theorem ext_split {a b c : ℕ} (A : Matrix (Fin b) (Fin a) (MonoidAlgebra ℤ �
 end IntegralDuality.GroupRingExtSplitting
 end
 end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.TensorShortExact
 open CategoryTheory TensorProduct
@@ -597,9 +590,6 @@ theorem tensor_shortExact_of_projective (N : Rep.{0} k Γ) {X : ShortComplex (Re
     exact (lTensor_exact N h3 h2 y).1 hy
 end IntegralDuality.TensorShortExact
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.ProductComparisonFG
 open CategoryTheory MonoidalCategory IntegralDuality.TensorShortExact
@@ -746,9 +736,6 @@ theorem four (f : A →+ B) (g : B →+ C) (h : C →+ D) (f' : ∀ j, A' j →+
     rw [map_add, Pi.add_apply, s1, hy, ht, add_sub_cancel]
 end IntegralDuality.ProductComparisonFG
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.FreeLiftKernelStep
 open CategoryTheory MonoidalCategory
@@ -890,9 +877,6 @@ theorem step (M : Rep.{0} k Γ) (hM : Good M) : ∃ (m : ℕ) (x : Fin m → M),
   | s' + 1 => exact IntegralDuality.FreeLiftKernelStep.pc_kerR_succ_dimensionShift _ hsurj hFa s' (hM.pc (s' + 2))
 end IntegralDuality.FreeLiftKernelStep
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.FiniteFreeResolution
 open CategoryTheory
@@ -1031,10 +1015,8 @@ theorem nonempty_freeResolution_of_good {S : Type} [MulAction Γ S] (h : Good (p
   exact ⟨⟨fun i => mS (stageSeq st0 i), fun i => mat (stageSeq st0 i), e, A, B, C⟩⟩
 end IntegralDuality.FiniteFreeResolution
 end
-end
 section
 open scoped Classical Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.TorSplittingColumns
 variable {Γ : Type} [Group Γ] {a b : ℕ} (A : Matrix (Fin b) (Fin a) (MonoidAlgebra ℤ Γ))

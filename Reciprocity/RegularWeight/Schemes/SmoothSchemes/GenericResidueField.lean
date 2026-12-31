@@ -6,7 +6,6 @@ import Functoriality.SmallRank.Assembly.UnitaryShimuraVariety.DiscreteValuationC
 import Functoriality.SmallRank.ModuliSpaces.ComplexUniformisation.Ampleness
 section
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryCusps.GenericPointTranscendenceDegree
 open _root_.UnitaryShimuraModels
@@ -62,7 +61,6 @@ end
 section
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing
 open scoped TensorProduct
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryCusps.GenericPointTranscendenceDegree
 open _root_.UnitaryShimuraModels _root_.UnitaryShimuraModels.SmoothnessCriterion
@@ -216,7 +214,6 @@ end
 end
 section
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryCusps.GenericPointTranscendenceDegree
 open _root_.UnitaryShimuraModels
@@ -463,7 +460,6 @@ theorem tanCore (O k : Type) [CommRing O] [Field k] (ρ : O →+* k) (n : ℕ) (
 end UnitaryCusps.EtaleCriterionNearPoint
 end
 end
-section
 noncomputable section
 namespace UnitaryCusps.EtaleCriterionNearPoint
 
@@ -521,8 +517,6 @@ theorem etale_of_surj [Algebra.FinitePresentation B C] [Subsingleton (Algebra.H1
 
 end UnitaryCusps.EtaleCriterionNearPoint
 end
-end
-section
 noncomputable section
 namespace UnitaryCusps.EtaleCriterionNearPoint
 
@@ -648,7 +642,6 @@ theorem etale_away {k B C : Type} [Field k] [CommRing B] [CommRing C] [Algebra k
   exact (KaehlerDifferential.exact_mapBaseChange_map k B (Localization.Away r) y).mp h0
 
 end UnitaryCusps.EtaleCriterionNearPoint
-end
 end
 section
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry

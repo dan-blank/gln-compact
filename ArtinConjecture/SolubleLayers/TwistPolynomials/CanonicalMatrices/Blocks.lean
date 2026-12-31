@@ -3,7 +3,6 @@ import ArtinConjecture.SolubleLayers.TwistPolynomials.CanonicalMatrices.Rigidity
 namespace ArtinSoluble.G.Can
 open Matrix Charts Finset Polynomial
 
-set_option linter.unusedSectionVars false
 variable {K Q H H' ι σ τ : Type} [Field K] [CharZero K] [Fintype Q] [DecidableEq Q] [Fintype H] [DecidableEq H] [Group H]
   [Fintype H'] [DecidableEq H'] [Group H'] [Fintype ι] [DecidableEq ι] [Fintype σ] [Fintype τ]
 

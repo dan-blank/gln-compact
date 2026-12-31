@@ -1,7 +1,6 @@
 import Results.Clauses.EtaleCohomology.SmoothProper.DirectSummandSteps
 import Reciprocity.AllWeights.EtaleCohomology.WeightMonodromy.FinitenessContinuity
 
-set_option autoImplicit false
 
 noncomputable section
 

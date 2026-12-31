@@ -1,6 +1,5 @@
 import AnabelianGeometry.ReciprocityLaw.SurfaceGroupCuts.LocalPeriodic
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Cuts
 open NumberField Weights AbsoluteGrothendieck

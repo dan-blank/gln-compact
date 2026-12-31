@@ -2,7 +2,6 @@ import Functoriality.SmallRank.RealGroups.UnitaryDiscreteSeries.Basic
 import Functoriality.SmallRank.AutomorphicForms.FlathNumberField.MatrixGroups
 open Matrix Set Topology Function
 open scoped InnerProductSpace ComplexOrder
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker.Adm
 open SymplecticTransfer LocalHarmonicAnalysis LocalHarmonicAnalysis.NumberFieldFlath LocalHarmonicAnalysis.HarishChandraAdmissibility

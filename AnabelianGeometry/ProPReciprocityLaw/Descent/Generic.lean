@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.Descent.Steps
 import AnabelianGeometry.TeichmullerForms.Prym.OpenSubgroups
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP

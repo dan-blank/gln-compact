@@ -1,7 +1,5 @@
 import Functoriality.SmallRank.PadicGroups.CasselmanShalika.Averaging
 open Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.SphericalIntertwinerFunctionals
 open SymplecticTransfer SymplecticTransfer.LB LocalHarmonicAnalysis.Jac LocalHarmonicAnalysis.CasselmanShalikaSymplectic

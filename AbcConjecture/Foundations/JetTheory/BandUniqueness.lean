@@ -11,7 +11,6 @@ import AbcConjecture.Foundations.Preliminaries.ConeSums.CommutingGradings
 
 open Filter Topology MeasureTheory
 open scoped NNReal BigOperators
-set_option linter.dupNamespace false
 noncomputable section
 namespace AbcFoundations.JetTheory
 open HCone Hadamard
@@ -49,7 +48,6 @@ structure FibCone₂ (𝒦 : Set (M.F × M'.F)) : Prop where
   box : ∀ x x' y y', (x, x') ∈ 𝒦 → (y, y') ∈ 𝒦 → (x ⊞₂ y, x' ⊞₂ y') ∈ 𝒦
   closed : IsClosed 𝒦
   fib : ∀ N z z' s, (∀ v ∈ N, (z v, z' v) ∈ 𝒦) → (hR p N z s, hR p N z' s) ∈ 𝒦
-set_option linter.unusedVariables false in
 theorem fibCone_inner_nonneg (hM : M.mass = 1) (u : M.F) : FibCone {x | 0 ≤ ip u x} where
   cone := (isCone_inner_nonneg u).1
   closed := (isCone_inner_nonneg u).2
@@ -59,7 +57,6 @@ theorem fibCone_inner_nonneg (hM : M.mass = 1) (u : M.F) : FibCone {x | 0 ≤ ip
     obtain ⟨w, hw, rfl⟩ := Finset.mem_map.1 hv
     rw [Function.leftInverse_invFun (rat p).injective, coneInner_comm]
     exact hz w hw
-set_option linter.unusedVariables false in
 theorem fibCone_keeps (hM : M.mass = 1) {n n' : M.F} (h : Fil.Opp n n') : FibCone {x | Fil.Keeps n n' x} where
   cone := ⟨(h.keeps_iff _).2 (par_zero n n'), fun c x hx => (h.keeps_iff _).2 (Par.smul ((h.keeps_iff x).1 hx) c),
     fun x hx y hy => (h.keeps_iff _).2 (Par.box h ((h.keeps_iff x).1 hx) ((h.keeps_iff y).1 hy))⟩
@@ -75,8 +72,6 @@ private theorem FibCone₂.starCone {𝒦 : Set (M.F × M'.F)} (h : FibCone₂ �
   ⟨h.closed, fun c x => h.smul c x.1 x.2, fun _ hx _ hy => h.box _ _ _ _ hx hy,
     fun z z' s hz => h.fib Finset.univ z z' s fun v _ => hz v⟩
 
-section Profiles
-set_option linter.unusedSectionVars false
 theorem IsBoundedBorelProfile.const (c : ℝ≥0) : IsBoundedBorelProfile p fun _ => c := BoundedBorelProfile.measurable_bddAbove_const c
 theorem IsBoundedBorelProfile.add {γ γ' : ℝ → ℝ≥0} (h : IsBoundedBorelProfile p γ) (h' : IsBoundedBorelProfile p γ') : IsBoundedBorelProfile p (γ + γ') :=
   BoundedBorelProfile.measurable_bddAbove_profile_add ⟨γ, h⟩ ⟨γ', h'⟩
@@ -105,7 +100,6 @@ theorem IsBoundedBorelProfile.id : IsBoundedBorelProfile p Real.toNNReal := by
   rintro _ ⟨μ, hμ, rfl⟩
   exact Real.toNNReal_le_toNNReal hμ.2.le
 private def IsBoundedBorelProfile.toBoundedBorelProfile {γ : ℝ → ℝ≥0} (h : IsBoundedBorelProfile p γ) : BoundedBorelProfile (p := p) := ⟨γ, h⟩
-end Profiles
 
 namespace Bands
 variable (B : Bands p M)

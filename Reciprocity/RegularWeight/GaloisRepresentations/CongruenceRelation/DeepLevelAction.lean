@@ -6,8 +6,6 @@ import Functoriality.SmallRank.PadicHodgeTheory.BreuilKisinModules.LiftingRingSt
 section
 open scoped NumberField TensorProduct Matrix Classical
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup UnitarySimilitudeShimura UnitarySimilitudeShimura.ShimuraTowerCohomology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori.DeepNormalLevel
 variable {k : Fld} [NumberField k] [IsCMField k] {B : Type} [DivisionRing B] [Algebra k B] [StarRing B]
@@ -59,8 +57,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix Classical
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup UnitarySimilitudeShimura UnitarySimilitudeShimura.ShimuraTowerCohomology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori.LevelQuotientAction
 open EichlerShimuraIwahori.DeepNormalLevel
@@ -107,8 +103,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix Classical
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup UnitarySimilitudeShimura UnitarySimilitudeShimura.ShimuraTowerCohomology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori.DeepLevelPointSurjective
 open EichlerShimuraIwahori.DeepNormalLevel EichlerShimuraIwahori.LevelQuotientAction
@@ -165,8 +159,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix Classical
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup UnitarySimilitudeShimura UnitarySimilitudeShimura.ShimuraTowerCohomology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori.CorrespondencePointPermutation
 open EichlerShimuraIwahori.DeepNormalLevel EichlerShimuraIwahori.LevelQuotientAction EichlerShimuraIwahori.DeepLevelPointSurjective
@@ -247,8 +239,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix Classical
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup UnitarySimilitudeShimura UnitarySimilitudeShimura.ShimuraTowerCohomology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori.HeckeOperatorGenericFibre
 open EichlerShimuraIwahori.DeepNormalLevel EichlerShimuraIwahori.LevelQuotientAction EichlerShimuraIwahori.DeepLevelPointSurjective EichlerShimuraIwahori.CorrespondencePointPermutation
@@ -296,8 +286,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix Classical
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup UnitarySimilitudeShimura UnitarySimilitudeShimura.ShimuraTowerCohomology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori.HeckeTermIdentity
 open EichlerShimuraIwahori.DeepNormalLevel EichlerShimuraIwahori.LevelQuotientAction EichlerShimuraIwahori.DeepLevelPointSurjective EichlerShimuraIwahori.CorrespondencePointPermutation EichlerShimuraIwahori.HeckeOperatorGenericFibre
@@ -344,7 +332,6 @@ end
 section
 open scoped TensorProduct Matrix
 open PadicHodge PadicHodge.W
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori.CyclotomicPeriodAction
 variable {p : ℕ} [Fact p.Prime]
@@ -415,7 +402,6 @@ end
 section
 open scoped TensorProduct Matrix
 open PadicHodge PadicHodge.W EichlerShimuraIwahori.CyclotomicPeriodAction
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori.KilledTateTwist
 variable {p : ℕ} [Fact p.Prime] {n : ℕ}
@@ -502,7 +488,6 @@ end
 section
 open scoped TensorProduct Matrix
 open PadicHodge
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori.KilledConjugatePeriodRing
 variable {p : ℕ} [Fact p.Prime] {n : ℕ}
@@ -575,7 +560,6 @@ end
 section
 open scoped TensorProduct Matrix
 open PadicHodge
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori.DeterminantNonvanishingKilling
 variable {p : ℕ} [Fact p.Prime]
@@ -691,7 +675,6 @@ end
 section
 open scoped Matrix
 open PadicHodge BreuilKisin
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori.IntegralKilledSum
 variable {p : ℕ} [Fact p.Prime]

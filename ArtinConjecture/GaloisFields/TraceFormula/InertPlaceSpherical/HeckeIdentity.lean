@@ -5,8 +5,6 @@ open scoped Classical
 noncomputable section
 namespace ArtinGaloisProofs.InertOutsideComparison
 open DworkFamily.St ArtinGalois.PW ArtinGalois.EllipticWhittakerLocal ArtinGalois.AutomorphicAnalyticInputs ArtinGalois.SliceCentralCharacter
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 variable {k : Fld} [NumberField k] [IsCMField k]
 
 theorem above_eq (v : (places k).V) (hcv : conjOf v.1 = v.1) : ArtinGalois.AutomorphicHeckeAnalysis.Sx.above v = {v.1} := by

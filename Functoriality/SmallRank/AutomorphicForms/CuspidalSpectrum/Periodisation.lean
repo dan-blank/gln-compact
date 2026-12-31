@@ -9,8 +9,6 @@ import Functoriality.SmallRank.AutomorphicForms.CuspidalSpectrum.RapidDecay
 section
 open MeasureTheory Filter Topology
 open scoped ENNReal NNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.PeriodisationDensity
 open SymplecticTransfer LocalHarmonicAnalysis EisensteinContinuation.N
@@ -195,8 +193,6 @@ end
 section
 open scoped InnerProductSpace ComplexConjugate ENNReal
 open MeasureTheory Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.S.LpHilbertSchmidt
 variable {X : Type} [MeasurableSpace X] {ν : Measure X}
@@ -337,8 +333,6 @@ end
 section
 open scoped InnerProductSpace ComplexConjugate ENNReal Topology
 open MeasureTheory Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.S.PlacewiseFubini
 open LocalHarmonicAnalysis TwistedTraceFormula.S
@@ -490,8 +484,6 @@ end
 section
 open scoped InnerProductSpace ComplexConjugate ENNReal Topology
 open MeasureTheory Filter NumberField
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.S.PlacewiseFubini
 open LocalHarmonicAnalysis TwistedTraceFormula.S UnitaryTraceFormula UnitaryBaseChange
@@ -567,8 +559,6 @@ end
 section
 open scoped InnerProductSpace ComplexConjugate ENNReal Topology Classical Matrix.Norms.Operator
 open MeasureTheory Filter NumberField
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.S.PlacewiseFubini
 open LocalHarmonicAnalysis TwistedTraceFormula.S UnitaryTraceFormula UnitaryBaseChange
@@ -674,8 +664,6 @@ end
 section
 open scoped InnerProductSpace ComplexConjugate ENNReal Topology Classical Matrix.Norms.Operator
 open MeasureTheory Filter NumberField
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.S.PlacewiseFubini
 open LocalHarmonicAnalysis TwistedTraceFormula.S UnitaryTraceFormula UnitaryBaseChange
@@ -788,8 +776,6 @@ end
 section
 open scoped InnerProductSpace ComplexConjugate ENNReal Topology Classical Matrix.Norms.Operator
 open MeasureTheory Filter NumberField
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.S.CoordinatewiseAdjoints
 open LocalHarmonicAnalysis TwistedTraceFormula.S UnitaryTraceFormula UnitaryBaseChange
@@ -873,8 +859,6 @@ open scoped InnerProductSpace NumberField Matrix Topology Classical Matrix.Norms
 open NumberField MeasureTheory Filter LocalHarmonicAnalysis
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (GLv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 open UnitaryBaseChange UnitaryTraceFormula S
@@ -964,8 +948,6 @@ open scoped InnerProductSpace NumberField Matrix Topology Classical Matrix.Norms
 open NumberField MeasureTheory Filter LocalHarmonicAnalysis
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (GLv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 open UnitaryBaseChange UnitaryTraceFormula S
@@ -1015,8 +997,6 @@ section
 open scoped InnerProductSpace NumberField Matrix Topology Classical Matrix.Norms.Operator
 open NumberField MeasureTheory Filter LocalHarmonicAnalysis
 open scoped Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.PeriodisationDensity
 section lp
@@ -1119,8 +1099,6 @@ end
 section
 open scoped InnerProductSpace NumberField Matrix Topology Classical Matrix.Norms.Operator Kronecker
 open NumberField MeasureTheory Filter LocalHarmonicAnalysis
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 open UnitaryBaseChange UnitaryTraceFormula S
@@ -1176,8 +1154,6 @@ end
 section
 open scoped InnerProductSpace ComplexConjugate ENNReal Topology Classical Matrix.Norms.Operator
 open MeasureTheory Filter NumberField
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.S.CoordinatewiseAdjoints
 open LocalHarmonicAnalysis TwistedTraceFormula.S UnitaryTraceFormula UnitaryBaseChange TwistedTraceFormula.S.PlacewiseFubini
@@ -1258,8 +1234,6 @@ end
 section
 open scoped InnerProductSpace ComplexConjugate ENNReal Topology Classical Matrix.Norms.Operator
 open MeasureTheory Filter NumberField
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.S.CoordinatewiseAdjoints
 open LocalHarmonicAnalysis TwistedTraceFormula.S UnitaryTraceFormula UnitaryBaseChange TwistedTraceFormula.S.PlacewiseFubini

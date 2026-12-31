@@ -3,7 +3,6 @@ import GaussianModel.ArthurParameters.Trace.Limit.SplicedDegrees
 import GaussianModel.ArthurParameters.Trace.Limit.PureClasses
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 1600000
 noncomputable section
 namespace ArthurParameters.Limit

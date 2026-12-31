@@ -3,7 +3,6 @@ import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.NonsplitLoc
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Towers.Levels.QuotientLatticePoint
 
 
-section
 
 namespace AbsoluteGrothendieck.CrossedProductExtension.W80
 open AbsoluteGrothendieck.CrossedProductExtension.L0 AbsoluteGrothendieck.CrossedProductExtension.W71
@@ -13,4 +12,3 @@ theorem oneStepClusters_holds₄_atEveryPrime : StepZeroStatementAtEveryPrime p 
 
 end AbsoluteGrothendieck.CrossedProductExtension.W80
 
-end

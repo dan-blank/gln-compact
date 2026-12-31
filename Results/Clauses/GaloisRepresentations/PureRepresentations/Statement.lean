@@ -2,7 +2,6 @@ import Results.Clauses.GaloisRepresentations.PureRepresentations.Defs
 import Results.Clauses.LFunctions.SerreFactors.Statement
 import Reciprocity.AllWeights.EtaleCohomology.WeightMonodromy.CohomologyStatements
 
-set_option autoImplicit false
 
 open NumberField AlgebraicGeometry CategoryTheory
 

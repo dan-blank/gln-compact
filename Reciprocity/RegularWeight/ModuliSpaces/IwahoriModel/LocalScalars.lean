@@ -3,7 +3,6 @@ import Reciprocity.RegularWeight.ModuliSpaces.IwahoriModel.GenericFibre
 import Reciprocity.RegularWeight.ModuliSpaces.IwahoriModel.ModelsOverTrait
 import Reciprocity.RegularWeight.ModuliSpaces.IwahoriModel.Defs
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open scoped Classical
@@ -139,7 +138,6 @@ end IwahoriModel.IntegralBaseValuation
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open scoped Classical
@@ -434,7 +432,6 @@ end IwahoriModel.IntegralBaseValuation
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open scoped Classical
@@ -498,7 +495,6 @@ end IwahoriModel.IntegralBaseValuation
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open scoped Classical
@@ -611,7 +607,6 @@ end IwahoriModel.IntegralBaseValuation
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open scoped Classical
@@ -633,7 +628,6 @@ end IwahoriModel.IwahoriLevelModel₂
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry EtaleCohomologyTheory NearbyCycles
 noncomputable section

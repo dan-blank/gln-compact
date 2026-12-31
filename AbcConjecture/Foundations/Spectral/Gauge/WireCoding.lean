@@ -8,7 +8,6 @@ open Finset
 
 namespace AbcFoundations.Gauge
 
-set_option linter.unusedSectionVars false
 
 variable {V : Type} {X : V → Type} [Fintype V] [DecidableEq V] [∀ v, Fintype (X v)]
 

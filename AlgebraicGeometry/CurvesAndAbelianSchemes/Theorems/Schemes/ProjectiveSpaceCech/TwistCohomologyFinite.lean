@@ -1,15 +1,10 @@
 import ForMathlib.Compatibility.Declarations
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.CechTwist
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_ProjSpaceCech_Twist_finite_cohomology
 
-set_option autoImplicit false
 set_option maxHeartbeats 6400000
 set_option synthInstance.maxHeartbeats 1600000
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
 
 universe u
 
@@ -1003,10 +998,8 @@ end
 p2m_reactivate "FermatProofs.S_ProjSpaceCech_Twist_finite_cohomology.ProjSpaceCech.Twist FermatProofs.S_ProjSpaceCech_Twist_finite_cohomology.ProjSpaceCech"
 end S_ProjSpaceCech_Twist_finite_cohomology
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

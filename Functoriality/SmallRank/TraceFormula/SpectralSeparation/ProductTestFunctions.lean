@@ -5,7 +5,6 @@ import Functoriality.SmallRank.PadicGroups.Characters.ConvolutionOperators
 section
 open scoped Topology ENNReal ComplexConjugate
 open MeasureTheory Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.TensorTestFunction
 open LocalHarmonicAnalysis SimpleTraceFormulaKernel
@@ -173,7 +172,6 @@ end
 section
 open scoped Topology ENNReal
 open MeasureTheory Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.GodementJacquetIntegrability
 section gen

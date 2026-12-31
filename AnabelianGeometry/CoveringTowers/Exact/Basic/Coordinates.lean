@@ -1,7 +1,6 @@
 import AnabelianGeometry.CoveringTowers.Exact.Basic.MagnusKernel
 import AnabelianGeometry.CoveringTowers.Iwasawa.Rigidity
 
-set_option autoImplicit false
 
 noncomputable section
 

@@ -9,8 +9,6 @@ open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open ArithmeticGroupCohomology (Level LocalisationVanishes GLa GLq rationalToAdelicGL₅ localToAdelicGL prodGL IsLev)
 open AutomorphicCohomology.TwistCharacterVanishing (nuH OperatorCoefficientsRelated)
 open ArtinGaloisProofs.t5_a2i (nu_lev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArtinGaloisProofs.BettiCohomology.HarmonicClassRepresentation.HarmonicEigenclass
 open ArtinGalois.HarmonicCochainModel ArtinGalois.CuspidalCohomologyInputs

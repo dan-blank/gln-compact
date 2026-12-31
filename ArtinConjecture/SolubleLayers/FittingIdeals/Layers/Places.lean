@@ -1,7 +1,6 @@
 import ArtinConjecture.SolubleLayers.FittingIdeals.Layers.Gluing
 import ArtinConjecture.SolubleLayers.FittingIdeals.BasicData.Basic
 
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace ArtinSoluble.R

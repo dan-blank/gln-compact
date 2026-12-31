@@ -1,10 +1,8 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CerednikDrinfeld.FakeEllipticModuli
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Cotangent.LinearMapOfSquareZeroLift
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Cotangent.SquareZeroLiftUnique
-section
 namespace FermatProofs.CerednikDrinfeldTangentDimension
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing TrivSqZeroExt NeronModelInfra GoodReductionJacobian CerednikDrinfeld.QM
 
@@ -623,10 +621,8 @@ theorem solution
   TangentDimBody.main (L := L) (k := k) (sk := sk) n V τ hinj hrange hadd hsmul
 end CerednikDrinfeldTangentDimension
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

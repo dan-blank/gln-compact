@@ -5,7 +5,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.Transport.StabilityConditions.Cha
 import GaussianModel.FormsAsCovers.HallTheorem.Angles.OrdinaryConstructions.CloseConditions
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 

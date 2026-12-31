@@ -9,7 +9,6 @@ noncomputable section
 namespace AutomorphyLifting.E
 open PolarisedDeformation hiding IsAttachedIntegerExponent hp hf Rg Known Out Res
 namespace HalfExponentBaseChange
-set_option linter.unusedSectionVars false
 variable {l : ℕ} [Fact l.Prime] {K K' : Fld} [NumberField K] [NumberField K'] {n : ℕ}
 
 def sq (K : Fld) [NumberField K] (P : Ideal Zb) (e : ℤ) : ℂ := (GaloisComparison.qq K P : ℂ) ^ ((e : ℂ) / 2)

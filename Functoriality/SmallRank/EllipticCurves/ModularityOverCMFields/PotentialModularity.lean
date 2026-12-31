@@ -11,7 +11,6 @@ open PolarisedDeformation (pt Sph HasIwahoriFixedVector UnramifiedWithFrobeniusC
 open AutomorphicTensorProduct (Isob CF cf satI WBC IsWeakAutomorphicInduction)
 open CMBaseChange (IsTemperedAlmostEverywhere₃)
 open TotallyRealModularity (hp2 pl SphericalWithParameterAt WeightTwoMatchingOverCM sI hs)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields.PotentialModularityGaloisCM₂
 variable {l : ℕ} [Fact l.Prime]

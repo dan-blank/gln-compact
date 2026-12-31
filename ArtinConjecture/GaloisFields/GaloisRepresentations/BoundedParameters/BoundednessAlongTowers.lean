@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.GaloisRepresentations.BoundedParameters.Inte
 import ForMathlib.Compatibility.MemLp
 import ArtinConjecture.GaloisFields.Assembly.BaseChange.DegreeOneTowers
 set_option autoImplicit false
-set_option linter.all false
 open NumberField IsDedekindDomain Filter
 noncomputable section
 namespace ArtinGaloisProofs.locBdJ

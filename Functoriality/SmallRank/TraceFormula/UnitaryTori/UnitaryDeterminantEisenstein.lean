@@ -279,7 +279,6 @@ theorem unitDet_aux : UnitaryBaseChange.UnitDet := by
 
 end UnitaryBaseChange.EisensteinCompanionMatrix
 end
-section
 namespace UnitaryBaseChange
 
 theorem unitDet : UnitaryBaseChange.UnitDet := EisensteinCompanionMatrix.unitDet_aux
@@ -287,4 +286,3 @@ theorem unitDet : UnitaryBaseChange.UnitDet := EisensteinCompanionMatrix.unitDet
 theorem eisCp : UnitaryBaseChange.ExistsEisensteinCompanion := EisensteinCompanionMatrix.eisCp_aux
 
 end UnitaryBaseChange
-end

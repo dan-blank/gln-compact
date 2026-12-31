@@ -4,7 +4,6 @@ import Functoriality.SmallRank.AutomorphicForms.StrongMultiplicityOne.AdelicData
 import Functoriality.SmallRank.AutomorphicForms.BaseChangeGL1.LocalCharacters
 open NumberField Matrix Filter Topology Set
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.LevelSatakeConductor
 open AutomorphicRepresentationsGL SymplecticTransfer

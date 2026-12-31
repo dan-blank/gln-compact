@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Moduli.Bounded.Density
 import AnabelianGeometry.TeichmullerForms.Transfer.Norms
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Moduli.Bounded

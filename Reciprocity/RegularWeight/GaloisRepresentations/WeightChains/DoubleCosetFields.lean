@@ -82,7 +82,6 @@ open IwahoriModel (Rank)
 open FramedDeformation (TaylorWilesPrimes GlobalLiftingData OPt BlockMatrix₃ spanAlgebraMapPow TanLe)
 open FramedDeformation.GlobalPatchedRing FramedDeformation.PatchedFullnessStatements ChangeOfWeight.PatchingLocalRings ChangeOfWeight.WeightChangeSteps
 
-set_option linter.unusedVariables false
 attribute [local instance 2000] PadicHodge.instAlgebraPadicIntAinf PadicHodge.instCommRingBdR PadicHodge.instAlgebraBdRpBdR PadicHodge.instAlgebraPadicIntBdR PadicHodge.instAlgebraAinfPBdRp PadicHodge.instIsLocalizationBdRpDeRhamSubmonoidBdR
 noncomputable section
 namespace FramedDeformation.ChainLinkMonotone
@@ -133,7 +132,6 @@ open IwahoriModel (Rank)
 open FramedDeformation (TaylorWilesPrimes GlobalLiftingData OPt BlockMatrix₃ spanAlgebraMapPow TanLe)
 open FramedDeformation.GlobalPatchedRing FramedDeformation.PatchedFullnessStatements ChangeOfWeight.PatchingLocalRings ChangeOfWeight.WeightChangeSteps
 
-set_option linter.unusedVariables false
 
 theorem ChangeOfWeight.galois_data_of_base : ChangeOfWeight.T.GalOfB := by
   intro L _ _ n₀ mC l _ ι E I Y s hR hS
@@ -182,7 +180,6 @@ open IwahoriModel (Rank)
 open FramedDeformation (TaylorWilesPrimes GlobalLiftingData OPt BlockMatrix₃ spanAlgebraMapPow TanLe)
 open FramedDeformation.GlobalPatchedRing FramedDeformation.PatchedFullnessStatements ChangeOfWeight.PatchingLocalRings ChangeOfWeight.WeightChangeSteps
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace ChangeOfWeight.CharpolyTopCoefficient
 variable {L : Fld} [NumberField L] [IsCMField L] {n₀ mC l : ℕ} [Fact l.Prime] {ι : Ql l ≃+* ℂ} {E : Cf l}
@@ -241,9 +238,7 @@ theorem needH_of (I : PatchingInputRecord L n₀ mC l ι E) {r : ℕ} (b : I.Bas
 end ChangeOfWeight.CharpolyTopCoefficient
 end
 end
-section
 
-set_option linter.unusedVariables false
 noncomputable section
 
 theorem ChangeOfWeight.weight_chain_input_of_weightDescent (hSm : ChangeOfWeight.WeightDescent₂.T.SmallEx) (hFin : ChangeOfWeight.WeightDescent₂.T.FinOf) (hFo : ChangeOfWeight.WeightDescent₂.T.StandardFinitenessImplication) : ChangeOfWeight.T.NeedHOf := by
@@ -261,7 +256,6 @@ theorem ChangeOfWeight.weight_chain_input_of_weightDescent (hSm : ChangeOfWeight
     exact ChangeOfWeight.CharpolyTopCoefficient.needH_of I b e hc hS (hFo I r b e hc hS hsm (hFin I r b e hc hS hsm))
   · refine ⟨1, one_pos, fun L _ _ ι E I hd1 hd0 hle => absurd I.one_lt (by omega)⟩
 
-end
 end
 section
 
@@ -283,11 +277,9 @@ theorem ChangeOfWeight.preliminary_existence_of_generic_step (hd : ChangeOfWeigh
 
 end
 end
-section
 
 theorem ChangeOfWeight.preliminary_existence_holds : ChangeOfWeight.T.PreEx := ChangeOfWeight.preliminary_existence_of_generic_step ChangeOfWeight.GenericElementStatements₂.genericStepElementExists_holds
 
-end
 section
 
 open scoped Classical
@@ -295,7 +287,6 @@ open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing P
 open IwahoriModel (Rank)
 open ChangeOfWeight.PatchingLocalRings ChangeOfWeight.WeightChangeSteps
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace FramedDeformation.SmallnessCriterion
 
@@ -337,7 +328,6 @@ open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing P
 open IwahoriModel (Rank)
 open ChangeOfWeight ChangeOfWeight.PatchingLocalRings ChangeOfWeight.WeightChangeSteps
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace FramedDeformation
 namespace ExponentNormBound

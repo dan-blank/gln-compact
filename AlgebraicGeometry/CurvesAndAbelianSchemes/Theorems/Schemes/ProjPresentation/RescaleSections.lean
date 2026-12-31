@@ -1,8 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjPresentation.DeterminedBySectionsUniverse
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_ProjPresentation_toProj_eq_of_sigma_eq_smul
 
-set_option autoImplicit false
 
 universe u
 
@@ -46,10 +44,8 @@ theorem solution
   exact e
 end S_AlgebraicGeometry_Scheme_Modules_ProjPresentation_toProj_eq_of_sigma_eq_smul
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

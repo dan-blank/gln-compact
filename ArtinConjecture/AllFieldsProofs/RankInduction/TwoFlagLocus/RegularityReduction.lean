@@ -1,14 +1,11 @@
 import ArtinConjecture.AllFieldsProofs.RankInduction.TwoFlagLocus.LocalConditionStatement
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace ArtinAllFieldsProofs.TwoFlagLocus.W
 open ArtinAllFields ArtinAllFields.Gal ArtinAllFields.EF ArtinAllFields.EF.RankInduction₂ ArtinSoluble ArtinSoluble.CA IsLocalRing
 
 section Base
-set_option linter.unusedSectionVars false
 variable (O : Type) [CommRing O] [IsCNL O] [IsRegularLocalRing O] (σ : Type) [Fintype σ] [DecidableEq σ]
 
 theorem ser_regular : IsRegularLocalRing (Ser O σ) := by

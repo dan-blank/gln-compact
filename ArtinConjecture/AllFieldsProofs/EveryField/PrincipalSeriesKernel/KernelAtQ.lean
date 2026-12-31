@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.EveryField.PrincipalSeriesKernel.LevelProduct
 import ArtinConjecture.AllFieldsProofs.PatchedComplexes.ChartPrincipalSeries.Defs
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical Topology
 namespace ArtinAllFieldsProofs.PrincipalSeriesInjectivity

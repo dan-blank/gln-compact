@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.Index.Harnack.Discs
 import AnabelianGeometry.ProPReciprocityLaw.Index.Harnack.Barrier
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Index.Harnack

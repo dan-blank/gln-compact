@@ -6,7 +6,6 @@ import ArtinConjecture.AllFields.EisensteinDivisor.Ladder.Links.Defs
 import ArtinConjecture.SolubleLayers.CharacterMainConjecture.Levels.Homomorphisms
 
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 namespace ArtinAllFieldsProofs.HartshorneTwoEquationConnectedness
 open ArtinSoluble Iwasawa IsLocalRing ArtinAllFields ArtinAllFields.Fld ArtinAllFields.BaseChange₃ Module

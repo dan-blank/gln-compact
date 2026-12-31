@@ -2,7 +2,6 @@ import Results.AllFields.WeilForm.Reduction
 import Results.Clauses.AutomorphicForms.Transfer.GlobalParameter
 import Results.Clauses.GaloisRepresentations.LGroup.ParameterExtension
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Matrix Complex

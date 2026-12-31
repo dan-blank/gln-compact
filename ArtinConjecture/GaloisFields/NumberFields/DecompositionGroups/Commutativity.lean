@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.NumberFields.DecompositionGroups.Stabilizer
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 open NumberField DworkFamily.St
 open LocalCorrespondence (lf)
 

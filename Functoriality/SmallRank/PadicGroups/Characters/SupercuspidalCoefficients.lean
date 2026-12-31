@@ -6,7 +6,6 @@ open MeasureTheory Filter Matrix
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (twC)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.SupercuspidalOrbitalVanishing
 open SymplecticTransfer.LB (pi_mul)

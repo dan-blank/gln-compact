@@ -4,7 +4,6 @@ noncomputable section
 open NumberField IsDedekindDomain
 namespace ArtinGaloisProofs.AdelicComplexConjugation
 
-set_option linter.unusedSectionVars false
 variable {k : DworkFamily.St.Fld} [NumberField k] [NumberField.IsCMField k]
 
 theorem fin_zero (c : RamanujanSelberg.Ad k ≃+* RamanujanSelberg.Ad k) (hn : ∀ (x : RamanujanSelberg.Ad k) (w : RamanujanSelberg.Pl k), ‖(c x).2 w‖ = ‖x.2 (ArtinGalois.PW.conjOf w)‖)

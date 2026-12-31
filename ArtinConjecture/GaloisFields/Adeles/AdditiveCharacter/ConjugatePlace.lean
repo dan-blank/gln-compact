@@ -8,7 +8,6 @@ namespace ArtinGaloisProofs.AdditiveCharacterNormalisation
 open ArtinGalois.PW ArtinGalois.SliceCentralCharacter
 
 variable {k : DworkFamily.St.Fld} [NumberField k] [IsCMField k]
-set_option linter.unusedSectionVars false
 
 abbrev sg (w : RamanujanSelberg.Pl k) (y : w.adicCompletion k) : RamanujanSelberg.Ad k :=
   ArtinGaloisProofs.a12_conj.inF (RestrictedProduct.single (fun u : RamanujanSelberg.Pl k => u.adicCompletionIntegers k) w y)

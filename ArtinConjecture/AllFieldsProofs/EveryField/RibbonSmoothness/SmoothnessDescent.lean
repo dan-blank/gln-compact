@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.RankInduction.SmoothMaps
 import ArtinConjecture.AllFields.EveryField.RankInduction.Smoothness.Flat
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.SmoothnessBaseChangeDescent
 open ArtinAllFields.EF ArtinAllFields.EF.Smo IsLocalRing ArtinSoluble.CA Ideal.Quotient MvPowerSeries

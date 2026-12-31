@@ -11,8 +11,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open DefiniteUnitaryGroup (HasChar Match reducedNorm₂ IsUnramifiedTwist)
 open WeilDeligneTheory (Mat)
 open AutomorphicRepresentationsGL (twC IsIsomorphicRep SC)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace SimpleTraceFormula.LocalJacquetLanglandsExistence
 open AutomorphicRepresentationsGL.Ld
@@ -193,8 +191,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open DefiniteUnitaryGroup (HasChar Match reducedNorm₂ IsUnramifiedTwist)
 open WeilDeligneTheory (Mat)
 open AutomorphicRepresentationsGL (twC IsIsomorphicRep SC)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace SimpleTraceFormula.LocalJacquetLanglandsExistence
 open AutomorphicRepresentationsGL (GA finitePlaceEmbeddingGL Cusp)

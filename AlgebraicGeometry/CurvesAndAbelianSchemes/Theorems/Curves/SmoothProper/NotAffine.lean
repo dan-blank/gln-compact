@@ -1,8 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SmoothRelativeDimension.ClosedPointStalkDiscreteValuation
-section
 namespace FermatProofs.S_AlgebraicGeometry_not_isAffine_of_isProper_of_smoothOfRelativeDimension_one
 
-set_option autoImplicit false
 
 open AlgebraicGeometry TopologicalSpace CategoryTheory
 
@@ -50,7 +48,6 @@ theorem solution {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (CommRi
     (Field.toIsField X.functionField)
 end S_AlgebraicGeometry_not_isAffine_of_isProper_of_smoothOfRelativeDimension_one
 end FermatProofs
-end
 section
 
 open CategoryTheory AlgebraicGeometry

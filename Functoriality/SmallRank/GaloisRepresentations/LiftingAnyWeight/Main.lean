@@ -9,7 +9,6 @@ import Functoriality.SmallRank.GaloisRepresentations.LiftingEveryRank.Purity
 import Functoriality.SmallRank.GaloisRepresentations.LiftingAnyWeight.ParahoricLevels
 import Functoriality.SmallRank.GaloisRepresentations.LiftingAnyWeight.MonodromyLifting
 import Functoriality.SmallRank.GaloisRepresentations.AutomorphyLifting.TraceCongruence
-section
 
 namespace AutomorphyLifting.X
 open AutomorphicTensorProduct.TensorProductFromCohomology
@@ -18,4 +17,3 @@ variable (s : UnitaryTraceFormula.TwistedSpectralExpansion)
 include s
 theorem udX : E.UnitaryFormsExistEveryRank := E.ud (E.inp s)
 end AutomorphyLifting.X
-end

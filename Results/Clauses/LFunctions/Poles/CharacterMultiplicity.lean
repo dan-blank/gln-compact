@@ -1,6 +1,5 @@
 import Results.Clauses.LFunctions.Poles.Steps
 
-set_option autoImplicit false
 
 open Matrix Module
 open scoped Classical

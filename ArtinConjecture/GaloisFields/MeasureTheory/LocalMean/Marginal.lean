@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.Statements.ThetaSystems.SidesOfPlace
 import Mathlib.Analysis.CStarAlgebra.Matrix
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField MeasureTheory Complex Filter Topology
 open scoped Classical ComplexConjugate
 noncomputable section

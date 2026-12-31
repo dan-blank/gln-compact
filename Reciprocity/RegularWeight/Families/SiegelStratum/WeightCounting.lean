@@ -6,7 +6,6 @@ open ChangeOfWeight Filter CategoryTheory NumberField IsLocalRing CharactersWith
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace WindowCellCounting
@@ -71,7 +70,6 @@ end WindowCellCounting
 end Classicality
 end
 end
-section
 
 namespace Classicality
 open T FamilyNonvanishingStatements FamilyDegreeWindow WindowCellCounting
@@ -81,7 +79,6 @@ theorem zMidOf_holds (hB : BaseEx) (hW : DegreeWindowOverBase) (hF : FamEx) (hP 
 
 end Classicality
 
-end
 section
 
 open ChangeOfWeight Filter CategoryTheory NumberField IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing PolarisedDeformation
@@ -89,7 +86,6 @@ open ArithmeticGroupCohomology (GLa GLq)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 open T FamilyNonvanishingStatements FamilyDegreeWindow
@@ -136,7 +132,6 @@ open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq siegel)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace WeightComparisonNormFactor
@@ -229,7 +224,6 @@ open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq siegel)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace FamilyExistenceProof

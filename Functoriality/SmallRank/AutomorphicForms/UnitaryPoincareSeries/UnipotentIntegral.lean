@@ -4,7 +4,6 @@ import Functoriality.SmallRank.AutomorphicForms.UnitaryPoincareSeries.AdelicUnit
 import Functoriality.SmallRank.RealGroups.UnitaryDiscreteSeries.IwasawaDecomposition
 section
 open MeasureTheory Matrix Topology Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryConverseTheorem.UnipotentIntegralDecay
 open SymplecticTransfer UnitaryWhittaker
@@ -141,7 +140,6 @@ end
 section
 open MeasureTheory Matrix Topology Filter
 open scoped ENNReal NNReal
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryConverseTheorem.UnipotentIntegralDecay
 open SymplecticTransfer UnitaryWhittaker
@@ -257,8 +255,6 @@ end
 section
 open NumberField MeasureTheory Matrix Topology Filter
 open scoped ENNReal NNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.UnipotentIntegralDecay
 open SymplecticTransfer UnitaryWhittaker AdelicUnitaryBasics
@@ -387,8 +383,6 @@ end
 section
 open NumberField MeasureTheory Matrix Topology Filter
 open scoped ENNReal NNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.UnipotentIntegralDecay
 open SymplecticTransfer UnitaryWhittaker AdelicUnitaryBasics
@@ -531,8 +525,6 @@ end
 section
 open NumberField MeasureTheory Matrix Topology Filter
 open scoped ENNReal NNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.UnipotentIntegralDecay
 open SymplecticTransfer UnitaryWhittaker AdelicUnitaryBasics
@@ -655,8 +647,6 @@ end
 section
 open NumberField MeasureTheory Matrix Topology Filter
 open scoped ENNReal NNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.UnipotentIntegralDecay
 open SymplecticTransfer UnitaryWhittaker AdelicUnitaryBasics

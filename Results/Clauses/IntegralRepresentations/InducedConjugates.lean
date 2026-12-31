@@ -13,7 +13,6 @@ import Results.Clauses.IntegralRepresentations.NumberFieldPrimeSum
 import Results.Clauses.IntegralRepresentations.PadicModel
 import Results.Clauses.IntegralRepresentations.Purity
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.IntegralRep

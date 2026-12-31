@@ -2,7 +2,6 @@ import ZilberPink.Siegel.ThetaHeightExplicit.GoodLevel
 import ZilberPink.Siegel.ThetaHeightExplicit.Height
 import ZilberPink.Siegel.ThetaHeightExplicit.NullRelations
 
-set_option autoImplicit false
 
 namespace SiegelZilberPink.N
 

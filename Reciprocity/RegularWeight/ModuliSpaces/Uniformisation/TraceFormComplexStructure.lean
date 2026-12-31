@@ -3,7 +3,6 @@ import Reciprocity.RegularWeight.ModuliSpaces.Uniformisation.RationalForm
 import Reciprocity.RegularWeight.ModuliSpaces.Uniformisation.ComplexTorusLattice
 import Reciprocity.RegularWeight.ModuliSpaces.Uniformisation.MajorantPositivity
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 set_option backward.isDefEq.respectTransparency.types false
@@ -142,7 +141,6 @@ end IwahoriModel.TraceFormUniformisation
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 set_option backward.isDefEq.respectTransparency.types false
@@ -303,7 +301,6 @@ end IwahoriModel.TraceFormUniformisation
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 set_option backward.isDefEq.respectTransparency.types false
@@ -492,7 +489,6 @@ end IwahoriModel.TraceFormUniformisation
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 set_option backward.isDefEq.respectTransparency.types false
@@ -556,7 +552,6 @@ end IwahoriModel.UnIff
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 set_option backward.isDefEq.respectTransparency.types false

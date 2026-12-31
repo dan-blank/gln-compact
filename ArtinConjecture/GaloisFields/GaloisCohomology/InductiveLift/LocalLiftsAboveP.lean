@@ -6,7 +6,6 @@ open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing A
 noncomputable section
 namespace ArtinGaloisProofs.LiftingIterationStep
 
-section places
 
 theorem mem_dec_smul {P : Ideal Zb} {g a : G} : a ∈ Dec (g • P) ↔ g⁻¹ * a * g ∈ Dec P := by
   unfold Dec
@@ -30,7 +29,6 @@ theorem conj_fix' {δ : Qb} {d : ℚ} (hd : δ ^ 2 = -(d : Qb)) {c x : G} (hx : 
     (c⁻¹ * x * c) δ = δ := by
   simpa using conj_fix hd (c := c⁻¹) hx
 
-end places
 
 section lifts
 variable {p : ℕ} [Fact p.Prime] (S : NewtonLiftingData p) (𝔟 : Ideal S.B.R)

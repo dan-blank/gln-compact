@@ -2,10 +2,6 @@ import ArtinConjecture.GaloisFields.GaloisRepresentations.AbelianCharacters.Loca
 set_option autoImplicit false
 open NumberField
 open scoped Classical Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArtinGaloisProofs.CyclicStepCharacters
 open DworkFamily.St (Fld AbsGaloisRat Qb)
@@ -13,7 +9,6 @@ open DworkFamily.St (Fld AbsGaloisRat Qb)
 theorem tr_scalar (u : ℂˣ) : (Matrix.GeneralLinearGroup.scalar (Fin 1) u : Matrix (Fin 1) (Fin 1) ℂ).trace = u := by
   simp [Matrix.GeneralLinearGroup.scalar, Matrix.trace]
 
-section chars
 def chU {G : Type} [Group G] (ψ : AddChar (Additive G) ℂ) : G →* ℂˣ where
   toFun σ := Units.mk0 (ψ (Additive.ofMul σ)) (by
     intro h0
@@ -34,7 +29,6 @@ theorem chars_exist {G : Type} [CommGroup G] [Fintype G] (n : ℕ) (hn : Fintype
   show ∑ ψ : AddChar (Additive G) ℂ, ψ (Additive.ofMul σ) = _
   rw [AddChar.sum_apply_eq_ite]
   simp only [ofMul_eq_zero, Fintype.card_congr Additive.toMul]
-end chars
 
 section gal
 variable {F K : Fld} [Algebra F K] (hal : ∀ x : F, ((algebraMap F K x : K) : Qb) = (x : Qb))

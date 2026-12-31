@@ -161,7 +161,6 @@ theorem exists_ne_zero_log_eq_zero : ∃ e : E.toSv.Z, e ≠ 0 ∧ lg0 E.toSv e 
   refine hno (E.V.g σ z - z) (sub_ne_zero.2 hne) ((lg0_eq_zero_iff_theta_lg_eq_zero E _).2 ?_)
   rw [map_sub, map_sub, ((E.V.pe (0, 0)).1 z).2.2 σ hσ, ((P.ga σ hσ).2.2.2.2 _).1, hθ, map_neg, hσ.2 c hck, sub_self]
 
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in

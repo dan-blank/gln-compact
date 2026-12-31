@@ -3,8 +3,6 @@ import Functoriality.SmallRank.RealGroups.UnitaryExponents.LanglandsLimit
 import Functoriality.SmallRank.Adeles.ThetaSums.AdelicVectors
 open NumberField Matrix MeasureTheory
 open scoped ENNReal Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.H
 open AutomorphicRepresentationsGL SymplecticTransfer

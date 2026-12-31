@@ -21,7 +21,6 @@ import GaussianModel.SteinbergForms.FilledFibre.Ultralimit.AlmostIdentityOperato
 import GaussianModel.SteinbergForms.FilledFibre.Restriction.ActionLimit
 import AutomorphicForms.GeneralLinear.NumberFields.LFunctions.ConductorGrowth.Theorem
 
-set_option autoImplicit false
 
 namespace Collection.Top
 

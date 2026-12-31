@@ -1,6 +1,5 @@
 import Results.Clauses.PadicHodgeTheory.PeriodRings.DeRhamFiltration
 
-set_option autoImplicit false
 
 noncomputable section
 

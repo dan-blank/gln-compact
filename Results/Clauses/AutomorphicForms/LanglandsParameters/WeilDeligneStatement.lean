@@ -1,6 +1,5 @@
 import Results.Clauses.AutomorphicForms.LanglandsParameters.Statement
 
-set_option autoImplicit false
 
 open NumberField Matrix
 open scoped Classical Kronecker

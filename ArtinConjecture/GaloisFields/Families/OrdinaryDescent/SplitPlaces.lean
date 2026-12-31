@@ -3,7 +3,6 @@ import ArtinConjecture.GaloisFields.NumberFields.DecompositionGroups.FrobeniusWe
 import ArtinConjecture.GaloisFields.AutomorphicForms.ParametersAboveP.ExtensionComposition
 import ArtinConjecture.GaloisFields.Families.Nebentypus.ResidueLift
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 set_option maxHeartbeats 800000
 open NumberField IsDedekindDomain
 open scoped Classical Pointwise

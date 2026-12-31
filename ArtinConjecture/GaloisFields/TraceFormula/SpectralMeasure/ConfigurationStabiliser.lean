@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.TraceFormula.SpectralMeasure.BorelSection
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField MeasureTheory Complex IsDedekindDomain
 noncomputable section
 open scoped Classical

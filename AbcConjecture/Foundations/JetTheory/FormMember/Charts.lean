@@ -6,7 +6,6 @@ public import AbcConjecture.Foundations.JetTheory.FormMember.Member
 
 open Filter Topology MeasureTheory
 open scoped NNReal BigOperators
-set_option linter.dupNamespace false
 noncomputable section
 namespace AbcFoundations.JetTheory
 open HCone Hadamard

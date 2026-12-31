@@ -7,7 +7,6 @@ import Functoriality.SmallRank.LinearAlgebra.CharacteristicPolynomial.TracesOfPo
 import Functoriality.SmallRank.HeckeAlgebras.CongruenceInterpolation.RankOneIdempotentLifting
 import Mathlib.RingTheory.Flat.TorsionFree
 import Mathlib.RingTheory.Flat.FaithfullyFlat.Algebra
-section
 
 namespace LocalGlobalTorsion.T.RankFourTraceIdentities
 
@@ -108,7 +107,6 @@ theorem tri_zero (f : R →ₗ[T] T) (hc : ∀ x y, f (x * y) = f (y * x)) (hu :
   linear_combination h1 - h2 - h3 - h4 + h5 + h6 + h7
 
 end LocalGlobalTorsion.T.RankFourTraceIdentities
-end
 section
 
 open IsLocalRing Polynomial
@@ -273,7 +271,6 @@ theorem rep_gen [IsLocalRing T] [HenselianRing T (maximalIdeal T)] (hu : IsUnit 
 
 end LocalGlobalTorsion.T.RankFourTraceIdentities
 end
-section
 
 namespace LocalGlobalTorsion.T.RankFourTraceIdentities
 variable {T H : Type} [CommRing T] [Group H]
@@ -352,7 +349,6 @@ theorem grp_tri (F F' : MonoidAlgebra T H →ₗ[T] T) (τ : H) (ζ c : T) (hc :
     all_goals simp
 
 end LocalGlobalTorsion.T.RankFourTraceIdentities
-end
 section
 
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing LocalLiftingRing.A IsLocalRing

@@ -3,7 +3,6 @@ import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.TateModule.PrymEigenspacesO
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.TateModule.DeRham
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.TateModule.Eigenspaces
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Two.Tate
 open AnabelianReciprocityLaw.DeRham ProP.Motives

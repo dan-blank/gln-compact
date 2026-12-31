@@ -1,8 +1,6 @@
 import Functoriality.SmallRank.Adeles.ReductionTheory.SiegelSetVolume
 open NumberField IsDedekindDomain Matrix Set Filter Topology MeasureTheory
 open scoped Pointwise ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.ArchimedeanDiagonalIntegration
 open SymplecticTransfer AdelicSymplecticBasics LocalHarmonicAnalysis.Red

@@ -26,7 +26,6 @@ import Motives.AbelianVarieties.ClassicalResults.AbelianVarieties.FaltingsTheore
 import Motives.AbelianVarieties.ClassicalResults.AbelianVarieties.FaltingsTheorems.Specialisation
 import Motives.AbelianVarieties.ClassicalResults.AbelianVarieties.FaltingsTheorems.IsogenyNumberField
 
-set_option autoImplicit false
 
 namespace AbelianMotives.ClassicalResults₂.PeriodTheorem
 

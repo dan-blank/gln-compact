@@ -9,8 +9,6 @@ import AbelianVarieties.IsogenyEstimate.Velu.Part02
 import AbelianVarieties.IsogenyEstimate.Lifting.Statements
 import ZilberPink.ModularCurves.GeneralField.EmbeddingExtension
 
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 namespace ModularTori.RanksUltrapowersArcs
 

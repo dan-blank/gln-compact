@@ -1,8 +1,6 @@
 import ArtinConjecture.GaloisFields.Parts.Part01Key06
 import ArtinConjecture.GaloisFields.AutomorphicForms.EigenfunctionModule.ConvolutionEigenfunction
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open NumberField Filter Topology
 open scoped ContDiff Classical
 noncomputable section

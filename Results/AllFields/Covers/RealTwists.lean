@@ -4,7 +4,6 @@ import Results.Clauses.AutomorphicForms.LanglandsParameters.SpecialRepresentatio
 import Results.Clauses.AutomorphicForms.IsobaricReciprocity.BrauerNesbitt
 import Results.Clauses.AutomorphicForms.IsobaricReciprocity.SemisimpleDecomposition
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open Matrix Complex

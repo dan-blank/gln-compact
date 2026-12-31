@@ -2,7 +2,6 @@ import Functoriality.SmallRank.AutomorphicForms.CuspidalBasics.IdeleClassCompact
 import Functoriality.SmallRank.LFunctions.Unfolding.ContragredientInvolution
 import Functoriality.SmallRank.AutomorphicForms.PoincareSeries.Main
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicRepresentationsGL
 open AdelicSymplecticBasics (Pl Fv toV)

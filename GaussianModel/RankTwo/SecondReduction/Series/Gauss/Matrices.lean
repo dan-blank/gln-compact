@@ -8,7 +8,6 @@ open scoped Kronecker
 
 variable {τ : Scale} {Q Q' : Width τ} {R : (τ → Qbar) → Prop} [RingClosed R] {L : Lin} {κ : Type} [Finite κ] {ι ι' : τ → Type}
   [∀ i, Fintype (ι i)] [∀ i, Fintype (ι' i)] [∀ i, DecidableEq (ι i)] [∀ i, DecidableEq (ι' i)]
-set_option linter.unusedSectionVars false
 
 theorem entries_diagonal {α : Type} [Nonempty α] (e : ∀ i, ι i → α) {w : τ → α → Qbar}
     (h : ∀ k : τ → α, (∀ᶠ i in τ.𝒰, k i ∈ Set.range (e i)) → R fun i => w i (k i)) : Entries R fun i => diagonal fun u => w i (e i u) := by

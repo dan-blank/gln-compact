@@ -4,8 +4,6 @@ import Functoriality.SmallRank.PadicGroups.QuasiSplitUnitaryGroups.FixedUniformi
 import Functoriality.SmallRank.PadicGroups.JacquetModules.Admissibility
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -168,8 +166,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory MeasureTheory.Measure Filter Topology
 open scoped NNReal ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift
 open AdelicSymplecticBasics (Pl Fv toV)

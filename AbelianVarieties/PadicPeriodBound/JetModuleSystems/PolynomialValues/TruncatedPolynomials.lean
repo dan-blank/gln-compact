@@ -13,7 +13,6 @@ namespace Vl
 variable {k G V ι κ σ ν ν' μ : Type} [CommRing k] [Group G] [Fintype V] [DecidableEq V] [Fintype ι] [Fintype κ] [Fintype σ] [Fintype μ]
   [Fintype ν] [DecidableEq ν] [Fintype ν'] [DecidableEq ν'] [DecidableEq ι] [DecidableEq κ] [DecidableEq σ] [DecidableEq μ] {M : FiniteLengthSystem.{0} k} {α : FiniteLengthSystem.Act G M}
   {e n N : V → ℕ}
-set_option linter.unusedSectionVars false
 attribute [-instance] CStarMatrix.instHMulOfFintypeOfMulOfAddCommMonoid
 @[simp] theorem mon_apply (a : ExponentBox₅ e) (v) : mon a v = a v := rfl
 theorem mon_inj {a c : ExponentBox₅ e} : mon a = mon c ↔ a = c := ⟨fun h => funext fun v => Fin.ext (DFunLike.congr_fun h v), congrArg _⟩

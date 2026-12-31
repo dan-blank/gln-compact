@@ -10,8 +10,6 @@ import Functoriality.SmallRank.TraceFormula.UnitaryGeometricSide.TwistedOrbitalI
 open scoped NumberField TensorProduct Matrix Topology Classical ENNReal NNReal Matrix.Norms.Operator
 open NumberField MeasureTheory Filter
 open SimpleTraceFormula LocalHarmonicAnalysis UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula
 open AnisotropicLatticeDatum

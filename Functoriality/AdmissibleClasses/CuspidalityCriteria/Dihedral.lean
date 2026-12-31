@@ -18,7 +18,6 @@ end AdmissibleClasses.P.CuspidalityCriteria₃
 namespace AdmissibleClasses.P
 section
 variable [AdmissibleFieldClass] [ClassCuspidalityHypotheses]
-set_option linter.unusedSectionVars false
 set_option synthInstance.maxHeartbeats 400000
 set_option maxHeartbeats 800000
 section
@@ -28,7 +27,6 @@ open Matrix
 open Complex
 open Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace DihedralCuspidalityModels
 open _root_.AutomorphicRepresentationsGL hiding IsCusp SCusp blk Langlands
@@ -133,7 +131,6 @@ end AdmissibleClasses.P.CuspidalityCriteria₃.TensorWithDihedral
 namespace AdmissibleClasses.P
 section
 variable [AdmissibleFieldClass] [ClassCuspidalityHypotheses]
-set_option linter.unusedSectionVars false
 set_option synthInstance.maxHeartbeats 400000
 set_option maxHeartbeats 800000
 section
@@ -252,7 +249,6 @@ end AdmissibleClasses.P.CuspidalityCriteria₃
 namespace AdmissibleClasses.P
 section
 variable [AdmissibleFieldClass] [ClassCuspidalityHypotheses]
-set_option linter.unusedSectionVars false
 set_option synthInstance.maxHeartbeats 400000
 set_option maxHeartbeats 800000
 section
@@ -334,7 +330,6 @@ end AdmissibleClasses.P.CuspidalityCriteria₃.SymPowerDecompositions
 namespace AdmissibleClasses.P
 section
 variable [AdmissibleFieldClass] [ClassCuspidalityHypotheses]
-set_option linter.unusedSectionVars false
 set_option synthInstance.maxHeartbeats 400000
 set_option maxHeartbeats 800000
 section

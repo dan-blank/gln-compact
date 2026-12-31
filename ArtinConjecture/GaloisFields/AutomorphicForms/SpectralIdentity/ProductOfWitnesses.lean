@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.AutomorphicForms.SpectralIdentity.PeterssonS
 import ArtinConjecture.GaloisFields.AutomorphicForms.SpectralIdentity.Assembly
 import ArtinConjecture.GaloisFields.AutomorphicForms.SpectralIdentity.ConjugateCompletions
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField MeasureTheory
 open scoped Classical ComplexConjugate
 noncomputable section

@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.Topology.FanSubdivision.LebesgueDepths
 
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace ArtinGaloisProofs.FanDerivedSubdivision

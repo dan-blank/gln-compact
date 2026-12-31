@@ -4,7 +4,6 @@ import Reciprocity.RegularWeight.GaloisRepresentations.Polarisations.InducedIrre
 import Reciprocity.RegularWeight.AutomorphicForms.IwahoriCompatibility.ProductGroupAlgebras
 open scoped NumberField
 open DworkFamily.St
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.ReciprocityAssembly₂
 open St

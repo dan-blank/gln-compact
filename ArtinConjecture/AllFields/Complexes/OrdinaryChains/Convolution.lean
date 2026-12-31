@@ -4,7 +4,6 @@ import ArtinConjecture.AllFields.Complexes.OrdinaryChains.HeckePolynomial
 noncomputable section
 open scoped Classical
 open Matrix Function
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.Cx
 open Ch Lc
 variable {p N : ℕ} [Fact p.Prime] {K R W M : Type} [Field K] [NumberField K] [CommRing R] [AddCommGroup W] [Module R W] [AddCommGroup M] [Module R M]

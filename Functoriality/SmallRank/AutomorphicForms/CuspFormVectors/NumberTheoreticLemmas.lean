@@ -2,7 +2,6 @@ import Functoriality.SmallRank.LFunctions.ArtinConjecture.IntermediateStatements
 import Functoriality.SmallRank.LFunctions.ArtinConjecture.OpenKernel
 open NumberField IsDedekindDomain Filter Polynomial Matrix
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RamanujanSelberg.CuspFormVectorClauses
 abbrev P (F : Type) [Field F] := HeightOneSpectrum (𝓞 F)

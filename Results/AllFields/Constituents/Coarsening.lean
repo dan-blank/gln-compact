@@ -1,6 +1,5 @@
 import Results.AllFields.Constituents.InductionInStages
 
-set_option autoImplicit false
 
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
 open scoped TensorProduct Pointwise NNReal

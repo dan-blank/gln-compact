@@ -3,7 +3,6 @@ import ArtinConjecture.GaloisFields.AutomorphicForms.CyclicBaseChange.PlacesBelo
 import ArtinConjecture.GaloisFields.AutomorphicForms.CyclicInduction.SumOfCharacters
 import ArtinConjecture.GaloisFields.Families.Oldforms.DiagonalUnramifiedParameters
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 open NumberField IsDedekindDomain Filter Polynomial Topology Matrix
 open scoped Classical Pointwise
 noncomputable section

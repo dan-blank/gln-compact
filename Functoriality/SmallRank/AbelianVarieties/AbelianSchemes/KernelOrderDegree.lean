@@ -347,11 +347,9 @@ theorem ordTor_holds : OrdTor := by
 end UnitaryShimuraModels
 end
 end
-section
 noncomputable section
 namespace UnitaryShimuraModels
 
 theorem ordCalc_holds : OrdCalc := ordCalc_of_ordTor isogOf_holds bcPt_holds ordTor_holds
 end UnitaryShimuraModels
-end
 end

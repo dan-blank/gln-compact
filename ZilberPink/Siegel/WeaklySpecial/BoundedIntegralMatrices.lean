@@ -4,7 +4,6 @@ import ZilberPink.Siegel.WeaklySpecial.ComparableInverse
 import ZilberPink.Siegel.WeaklySpecial.WeightedAnnihilator
 import ZilberPink.Siegel.WeaklySpecial.WeightedComparison
 
-set_option autoImplicit false
 namespace SiegelZilberPink
 
 open Matrix

@@ -24,7 +24,6 @@ end
 end ArtinAllFields.CyclicPatchedModules.Sd
 end
 
-section
 namespace ArtinAllFields.Common
 open IsLocalRing ArtinSoluble CA Iwasawa Fld.Lev
 variable {p : ℕ} [Fact p.Prime] {E : ImagQuad p} {F : Fld E} {S : F.Lev} {N : ℕ} {O A R C : Type} [CommRing O] [IsCoef p O]
@@ -141,4 +140,3 @@ theorem WeakLowering.step (h : WeakLowering x y g) (hU : S.HasSplitArtinAndInjec
     simp
 
 end ArtinAllFields.Common
-end

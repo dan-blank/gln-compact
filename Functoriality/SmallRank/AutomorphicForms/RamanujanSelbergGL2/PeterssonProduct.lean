@@ -6,8 +6,6 @@ import Functoriality.SmallRank.AutomorphicForms.EisensteinContinuation.CuspidalU
 section
 open NumberField IsDedekindDomain MeasureTheory Matrix Complex
 open scoped ComplexConjugate InnerProductSpace
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace GT.PeterssonProductUnitary
 open AutomorphicRepresentationsGL hiding IsCusp
@@ -105,8 +103,6 @@ end
 section
 open NumberField IsDedekindDomain MeasureTheory Matrix Complex
 open scoped ComplexConjugate InnerProductSpace
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace GT.PeterssonProductUnitary
 open AutomorphicRepresentationsGL hiding IsCusp
@@ -179,8 +175,6 @@ end
 section
 open NumberField IsDedekindDomain MeasureTheory Matrix Complex
 open scoped ComplexConjugate InnerProductSpace
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace GT
 open AutomorphicRepresentationsGL hiding IsCusp

@@ -7,7 +7,6 @@ import Functoriality.SmallRank.AutomorphicForms.MaassRamanujan.EulerProductCompa
 import Functoriality.SmallRank.NumberFields.PlacesInExtensions.HeckeCharacterComponents
 open NumberField Filter Topology Polynomial
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.N.B
 open AutomorphicRepresentationsGL hiding WBC

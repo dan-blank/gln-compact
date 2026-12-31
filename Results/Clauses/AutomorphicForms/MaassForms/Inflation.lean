@@ -1,7 +1,6 @@
 import Results.Clauses.AutomorphicForms.MaassForms.IntermediateStatements
 import Results.Clauses.AutomorphicForms.Newforms.DeligneSerreComparison
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Topology

@@ -1004,7 +1004,6 @@ theorem localCohomologyAlmostBaseChange_of {p : ℕ} [Fact p.Prime] (hO : T.Inte
 end
 end PerfectRingCohomology.LP
 end
-section
 
 namespace PerfectRingCohomology.LP
 variable {p : ℕ} [Fact p.Prime]
@@ -1012,4 +1011,3 @@ theorem good_untiltModPowFunctor (n : ℕ) : Good (UntiltModPowFunctor p n) := (
 theorem pc1' (hA : T.AlmostFin.{2} p) : T.CohomologyAlmostFiniteness p :=
   pc1 p (good_untiltModPowFunctor 1) FiniteLevelApproximation.almost_finiteness_aux_statement hA (localCohomologyAlmostBaseChange_of FiniteLevelApproximation.almost_finiteness_aux_statement kosCont (good_untiltModPowFunctor 1))
 end PerfectRingCohomology.LP
-end

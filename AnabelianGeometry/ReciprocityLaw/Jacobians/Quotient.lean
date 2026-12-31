@@ -3,7 +3,6 @@ import AnabelianGeometry.ReciprocityLaw.Jacobians.ConstantExtension
 import AnabelianGeometry.ReciprocityLaw.Jacobians.TateBasis
 import AnabelianGeometry.ReciprocityLaw.Motives.Defs
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Jacobians

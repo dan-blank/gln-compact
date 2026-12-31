@@ -8,7 +8,6 @@ import Functoriality.SmallRank.RealGroups.GodementSections.LocalIntegrands
 section
 open MeasureTheory Filter Topology Set
 open scoped ENNReal
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.I.ComplexArchimedeanExponents
 def Pd {Z : Type} [MeasurableSpace Z] (x η ρ : ℝ) (P : ℂ → ℂ) (Q : ℂ → Z → ℂ) (R : ℝ → Z → ℝ≥0∞) (h : Z → ℝ) : Prop :=
@@ -174,7 +173,6 @@ end
 section
 open MeasureTheory Filter Topology Set
 open scoped ENNReal
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.I.IntegralRepresentationProducts
 def Pd {Z : Type} [MeasurableSpace Z] (P : ℂ → ℂ) (Q : ℂ → Z → ℂ) (R : ℝ → Z → ℝ≥0∞) (h : Z → ℝ) : Prop :=
@@ -335,8 +333,6 @@ end
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped Classical ENNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.I.IntegralRepresentationProducts
 variable {n m : ℕ}
@@ -407,8 +403,6 @@ end
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped Classical ENNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.I.ComplexArchimedeanExponents
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr ArchimedeanWhittakerTheory.GodementSections GaussianPairInduction
@@ -549,8 +543,6 @@ end
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped Classical ENNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.I.ComplexArchimedeanExponents
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr ArchimedeanWhittakerTheory.GodementSections GaussianPairInduction
@@ -699,8 +691,6 @@ end
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped Classical ENNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.I.ComplexArchimedeanExponents
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr ArchimedeanWhittakerTheory.GodementSections GaussianPairInduction

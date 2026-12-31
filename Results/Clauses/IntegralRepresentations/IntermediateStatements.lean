@@ -1,6 +1,5 @@
 import Results.Clauses.IntegralRepresentations.Statement
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.IntegralRep

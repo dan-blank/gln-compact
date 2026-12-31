@@ -259,8 +259,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace CoordinateUniformity
@@ -444,9 +442,6 @@ end CoordinateUniformity
 end AutomorphicCohomology
 end
 end
-section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace FactorwiseAlgebraicity
@@ -464,5 +459,4 @@ theorem algebraicInEachFactor_holds : UnipotentRadicalStructureProof.AlgebraicIn
     exact ⟨e₂, fun p q => Q (p, q), fun x p q => hQ x (p, q)⟩
 end FactorwiseAlgebraicity
 end AutomorphicCohomology
-end
 end

@@ -1,8 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.ModuliSpaces.HilbertFunctor.GradedPieceBaseChange
-section
 namespace FermatProofs.S_AlgebraicGeometry_HilbertFunctor_exists_point_I_eq_map
 
-set_option autoImplicit false
 
 open MvPolynomial AlgebraicGeometry.HilbertFunctor
 open scoped TensorProduct
@@ -38,10 +36,8 @@ theorem solution
            rankAtStalk_piece := hrank }, rfl⟩
 end S_AlgebraicGeometry_HilbertFunctor_exists_point_I_eq_map
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open MvPolynomial AlgebraicGeometry.HilbertFunctor
 open scoped TensorProduct

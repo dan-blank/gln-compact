@@ -2,8 +2,6 @@ import ArtinConjecture.GaloisFields.AutomorphicForms.ApproximateIdentity.Congrue
 import ForMathlib.Compatibility.MemLp
 import ArtinConjecture.GaloisFields.AutomorphicForms.PoincareSeries.GeneralisedEigenfunctions
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open NumberField Filter Topology Set IsDedekindDomain MeasureTheory
 open scoped ContDiff Classical ENNReal
 noncomputable section

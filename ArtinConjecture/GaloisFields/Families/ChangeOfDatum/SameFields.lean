@@ -46,7 +46,6 @@ theorem loc {A A' : Fld} [NumberField A] [NumberField A'] (h : A = A') (hle : A 
   rfl
 
 set_option maxHeartbeats 800000
-set_option linter.unusedSectionVars false
 variable [CanP] {B : Base} {D D' : Datum B}
 
 theorem rho_bij (L : DatumLiesOver D D') (hF : D'.F = D.F) : Function.Bijective L.ρ := by

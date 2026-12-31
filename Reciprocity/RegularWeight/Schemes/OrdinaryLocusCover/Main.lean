@@ -27,7 +27,6 @@ import Reciprocity.RegularWeight.Schemes.OrdinaryLocusCover.IntegralClosure
 import Reciprocity.RegularWeight.Schemes.OrdinaryLocusCover.RelativeNormalisation
 import Reciprocity.RegularWeight.Schemes.OrdinaryLocusCover.ProjectivityAndDimension
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory Limits AlgebraicGeometry NumberField Matrix Filter Topology
 open UnitaryShimuraModels (Coc evalAt Chart)
 open EtaleCohomologyTheory (SmallScheme₂ Sp specMapOfRingHom₂ GPt IsQuasiCompactSeparated)
@@ -213,7 +212,6 @@ end UnitaryCusps.Cdx
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory Limits AlgebraicGeometry NumberField Matrix Filter Topology
 open UnitaryShimuraModels (Coc evalAt Chart)
 open EtaleCohomologyTheory (SmallScheme₂ Sp specMapOfRingHom₂ GPt IsQuasiCompactSeparated)
@@ -320,7 +318,6 @@ end UnitaryCusps.Cdx
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory Limits AlgebraicGeometry NumberField Matrix Filter Topology
 open UnitaryShimuraModels (Coc evalAt Chart)
 open EtaleCohomologyTheory (SmallScheme₂ Sp specMapOfRingHom₂ GPt IsQuasiCompactSeparated)
@@ -468,7 +465,6 @@ end UnitaryCusps.Cdx
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory Limits AlgebraicGeometry NumberField Matrix Filter Topology
 open UnitaryShimuraModels (Coc evalAt Chart)
 open EtaleCohomologyTheory (SmallScheme₂ Sp specMapOfRingHom₂ GPt IsQuasiCompactSeparated)
@@ -581,7 +577,6 @@ end UnitaryCusps.Cdx
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory Limits AlgebraicGeometry NumberField Matrix Filter Topology
 open UnitaryShimuraModels (Coc evalAt Chart)
 open EtaleCohomologyTheory (SmallScheme₂ Sp specMapOfRingHom₂ GPt IsQuasiCompactSeparated)
@@ -698,10 +693,8 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory Limits AlgebraicGeometry NumberField Matrix Filter Topology
 open scoped ComplexOrder
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryCusps
 variable [IwahoriModel.Rank]
@@ -898,12 +891,10 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory Limits AlgebraicGeometry NumberField Matrix Filter Topology
 open UnitaryShimuraModels (Coc evalAt Chart)
 open EtaleCohomologyTheory (SmallScheme₂ Sp specMapOfRingHom₂ GPt IsQuasiCompactSeparated)
 open UnitarySimilitudeShimura.AutomorphicAmpleness (ComplexPointsOver In ev)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryCusps
 variable [IwahoriModel.Rank]
@@ -978,12 +969,10 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory Limits AlgebraicGeometry NumberField Matrix Filter Topology
 open UnitaryShimuraModels (Coc evalAt Chart)
 open EtaleCohomologyTheory (SmallScheme₂ Sp specMapOfRingHom₂ GPt IsQuasiCompactSeparated)
 open UnitarySimilitudeShimura.AutomorphicAmpleness (ComplexPointsOver In ev)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryCusps
 variable [IwahoriModel.Rank]
@@ -1091,12 +1080,10 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory Limits AlgebraicGeometry NumberField Matrix Filter Topology
 open UnitaryShimuraModels (Coc evalAt Chart)
 open EtaleCohomologyTheory (SmallScheme₂ Sp specMapOfRingHom₂ GPt IsQuasiCompactSeparated)
 open UnitarySimilitudeShimura.AutomorphicAmpleness (ComplexPointsOver In ev)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryCusps
 variable [IwahoriModel.Rank]
@@ -1169,12 +1156,10 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory Limits AlgebraicGeometry NumberField Matrix Filter Topology
 open UnitaryShimuraModels (Coc evalAt Chart)
 open EtaleCohomologyTheory (SmallScheme₂ Sp specMapOfRingHom₂ GPt IsQuasiCompactSeparated)
 open UnitarySimilitudeShimura.AutomorphicAmpleness (ComplexPointsOver In ev)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryCusps
 variable [IwahoriModel.Rank]
@@ -1271,12 +1256,10 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory Limits AlgebraicGeometry NumberField Matrix Filter Topology
 open UnitaryShimuraModels (Coc evalAt Chart)
 open EtaleCohomologyTheory (SmallScheme₂ Sp specMapOfRingHom₂ GPt IsQuasiCompactSeparated)
 open UnitarySimilitudeShimura.AutomorphicAmpleness (ComplexPointsOver In ev)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryCusps
 variable [IwahoriModel.Rank]
@@ -1408,8 +1391,6 @@ theorem boundaryPointEstimates_of_adaptedSeries : EisensteinSeriesBoundaryValues
 end UnitaryCusps
 end
 end
-section
-set_option linter.unusedSectionVars false
 namespace UnitaryCusps
 variable [IwahoriModel.Rank]
 open UniformisedCompactification (IntegralOfBoundedOnLines RingTheoreticFiniteness ZariskiMainTheoremChart tCpt koecherPrinciple_of_proper_finite_maps tPt tSec tVal)
@@ -1423,18 +1404,12 @@ theorem coreC_of' (hqa : ZariskiMainTheoremChart) (h3 : RingTheoreticFiniteness)
     (boundaryPointEstimates_of_adaptedSeries eis nz standardSequenceProperties_holds atop tPt tSec inst fin fn) (boundaryEquationsFromCuspForms_of_sectionsAreForms standardSequenceProperties_holds aform atop tPt tSec inst)
     (analyticBoundaryDecay_of_arcDecay standardSequenceProperties_holds arc abr atop tPt tSec inst)
 end UnitaryCusps
-end
-section
-set_option linter.unusedSectionVars false
 namespace UnitaryCusps
 variable [IwahoriModel.Rank]
 open UniformisedCompactification (algebraicity_integral ringTheoreticFiniteness_holds tQA)
 theorem coreC_of₂ (eis : EisensteinSeriesBoundaryValues) (nz : ExistsAdaptedSeries) (arc : CuspFormArcDecay) (aeis : EisensteinSeriesAreSections) (afam : ExistsSectionFamily) (abr : BranchLiftsWithMonodromy) : CoreC :=
   coreC_of' tQA ringTheoreticFiniteness_holds eis nz arc aeis (sectionsAreForms_of_holomorphic piHol') afam alTop' abr algebraicity_integral
 end UnitaryCusps
-end
-section
-set_option linter.unusedSectionVars false
 namespace UnitaryCusps
 variable [IwahoriModel.Rank]
 theorem coreC_of₃ (nz : ExistsAdaptedSeries) (arc : CuspFormArcDecay) (fam : SeriesFamilyNoCommonZero)
@@ -1442,16 +1417,11 @@ theorem coreC_of₃ (nz : ExistsAdaptedSeries) (arc : CuspFormArcDecay) (fam : S
   have h := algebraic_section_properties eisensteinSeriesBoundaryValues_holds (fun F _ _ _ => majorant_polynomial_growth_along_disc F) (fun F _ _ _ => free_and_properly_discontinuous F) fam nzi
   coreC_of₂ eisensteinSeriesBoundaryValues_holds nz arc h.1 h.2.2.1 h.2.2.2.2.1
 end UnitaryCusps
-end
-section
-set_option linter.unusedSectionVars false
 namespace UnitaryCusps
 variable [IwahoriModel.Rank]
 theorem coreC : CoreC := coreC_of₃ existsAdaptedSeries_holds cuspFormArcDecay_holds seriesFamilyNoCommonZero_holds fun F _ _ _ => nzIAll F
 end UnitaryCusps
-end
 section
-set_option linter.unusedSectionVars false
 open NumberField
 namespace UnitaryCusps
 variable [IwahoriModel.Rank]
@@ -1484,10 +1454,8 @@ theorem mainCov_of (hA : AssembleY) (hY : YConv) : MainCov := by
     (FiniteEtaleCoverOfOpen.covOf _ π₀) hcv)
 end UnitaryCusps
 end
-section
 namespace UnitaryCusps
 theorem assembleYAll : AssembleY :=
   assembleY (aCoreL rDesc localisedInvariantsComparison₂ sCov) sFin sNorm (kzL rNorm rBase (rIter rPow) sCst)
 theorem mainCov [IwahoriModel.Rank] : MainCov := mainCov_of assembleYAll yConv
 end UnitaryCusps
-end

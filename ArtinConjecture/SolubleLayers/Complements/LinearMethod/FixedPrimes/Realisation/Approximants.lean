@@ -3,7 +3,6 @@ import ArtinConjecture.SolubleLayers.Complements.LinearMethod.FixedPrimes.EulerT
 import ArtinConjecture.SolubleLayers.Complements.LinearMethod.Assembly.FamilyProperties
 set_option maxHeartbeats 2000000
 set_option synthInstance.maxHeartbeats 200000
-set_option synthInstance.maxHeartbeats 200000
 namespace ArtinSoluble.L.Fix.LimitFormRealisation
 open Filter Main.LayerFamilies Topology
 open DworkFamily.St (Gal)

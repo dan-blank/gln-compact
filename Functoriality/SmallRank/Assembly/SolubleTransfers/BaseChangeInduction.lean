@@ -11,18 +11,15 @@ import Functoriality.SmallRank.AutomorphicForms.CyclicBaseChange.ComplexPlaces
 import Functoriality.SmallRank.AutomorphicForms.CyclicBaseChange.BlockParameter
 import Functoriality.SmallRank.AutomorphicForms.CyclicBaseChange.InductionParameters
 import Functoriality.SmallRank.AutomorphicForms.CyclicBaseChange.InductionDatum
-section
 namespace SolubleTowers
 open M
 theorem baseChange : BaseChange := fun K K' _ _ _ _ _ a =>
   ⟨e1 automorphicTransferInputs_holds I (modelsInAlgClosure_of_towers twF) (plD I) (aIt ac infinitesimalCharArtin_holds twF) (wXa I) bct K K' a, fun g p =>
     ⟨e2 automorphicTransferInputs_holds I (modelsInAlgClosure_of_towers twF) (plD I) ac K K' a g p, fib automorphicTransferInputs_holds I (modelsInAlgClosure_of_towers twF) (plD I) ac K K' a g p⟩⟩
 end SolubleTowers
-end
 section
 open NumberField
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.C
 open AutomorphicRepresentationsGL hiding WBC

@@ -4,7 +4,6 @@ import Results.Clauses.AutomorphicForms.MaassForms.Inflation
 import Results.Clauses.AutomorphicForms.MaassForms.DihedralCubic
 import Results.Clauses.AutomorphicForms.Newforms.Assembly
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Equiv

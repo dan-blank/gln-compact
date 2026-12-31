@@ -4,7 +4,6 @@ import ArtinConjecture.SolubleLayers.FittingIdeals.Cube.Identity
 noncomputable section
 namespace ArtinSoluble.R.Higman
 open TensorProduct Function
-set_option linter.unusedSectionVars false
 attribute [local instance] Subgroup.fintypeQuotientOfFiniteIndex
 variable {A H M K Q V : Type} [CommRing A] [Group H] [AddCommGroup M] [Module A M] [AddCommGroup K] [Module A K]
   [AddCommGroup Q] [Module A Q] [AddCommGroup V] {p : ℕ} [Fact p.Prime] {N : Subgroup H} [N.Normal] [N.FiniteIndex]

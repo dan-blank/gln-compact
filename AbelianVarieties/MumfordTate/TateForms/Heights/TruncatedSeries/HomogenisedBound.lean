@@ -195,7 +195,6 @@ lemma ringHom_map_aeval_int₃ {A B σ : Type} [CommRing A] [CommRing B] (φ : A
 
 end lmUs08Ht
 
-section lmUs08Bd
 
 lemma degree_le_totalDegree_of_mem_support_int {m : ℕ} {Q : MvPolynomial (Fin m) ℤ} {μ : Fin m →₀ ℕ} (hμ : μ ∈ Q.support) :
     μ.degree ≤ Q.totalDegree := by
@@ -252,6 +251,5 @@ lemma norm_embedding_homogenised_sum_le {L : Type} [Field L] (σ : L →+* ℂ) 
     _ = (Q.support.card : ℝ) * ((2 : ℝ) ^ s * 2 ^ (H * E)) := by rw [Finset.sum_const, nsmul_eq_mul]
     _ ≤ _ := mul_le_mul_of_nonneg_right (by exact_mod_cast hc) (by positivity)
 
-end lmUs08Bd
 
 end MumfordTateTateForms.LU.S

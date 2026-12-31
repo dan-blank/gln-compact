@@ -1,8 +1,6 @@
 import ArtinConjecture.GaloisFields.Families.LocalComponents.CommonComponent
 import ArtinConjecture.GaloisFields.Statements.SpectralMembers.SupercuspidalDual
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open NumberField
 open scoped Classical
 noncomputable section

@@ -4,7 +4,6 @@ import Results.Clauses.AbelianVarieties.Statements.Statement
 import Results.Clauses.AbelianVarieties.Assembly.AbstractForms
 import Results.Clauses.IntegralRepresentations.Burnside
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AbelianCuspForms

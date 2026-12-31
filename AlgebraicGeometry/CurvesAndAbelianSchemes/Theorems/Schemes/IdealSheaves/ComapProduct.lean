@@ -3,10 +3,8 @@ import Mathlib.Algebra.Category.Ring.Constructions
 import Mathlib.LinearAlgebra.TensorProduct.RightExactness
 import Mathlib.RingTheory.IsTensorProduct
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_IdealSheafData_comap_mul
 
-set_option autoImplicit false
 
 universe u
 
@@ -149,10 +147,8 @@ theorem solution {X Y : Scheme.{u}}
       Scheme.IdealSheafData.ideal_comap_of_le₂ J f U V hVU, Ideal.map_mul]
 end S_AlgebraicGeometry_Scheme_IdealSheafData_comap_mul
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

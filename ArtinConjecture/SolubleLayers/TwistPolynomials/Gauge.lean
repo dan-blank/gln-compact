@@ -1,7 +1,6 @@
 import ArtinConjecture.SolubleLayers.TwistPolynomials.Gauge.Lifting
 namespace ArtinSoluble.G
 open Matrix Charts
-set_option linter.unusedSectionVars false
 variable {σ σ' ι κ R R' R'' K K' : Type} [CommRing R] [CommRing R'] [CommRing R''] [Field K] [Field K']
 variable [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
 variable {r : ℕ} {G : Pair ι K} {H : Pair ι K'} {y : σ → K} {y' : σ → K'} {a : Bool × Finset ι → K}

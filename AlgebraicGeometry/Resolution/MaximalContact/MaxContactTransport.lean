@@ -50,7 +50,6 @@ def LocalAdmissibleAt (A₁ : P₁.IdealSheafData) (m : ℕ) (H₁ : P₁.IdealS
 
 end LocalForm
 
-section Transport
 
 private theorem idealSheafData_eq_of_ideal_eq {Y : Scheme.{u}} {A B : Y.IdealSheafData}
     (h : ∀ V : Y.affineOpens, A.ideal V = B.ideal V) : A = B :=
@@ -538,6 +537,5 @@ theorem isAdmissibleHypersurface_strictTransform (k : Type u) [Field k] [CharZer
   exact isAdmissibleHypersurface_strictTransform_of_support_subset k p π Z E hZ hπ A A₁ μ hμ
     hsupp htr H hH
 
-end Transport
 
 end Hironaka

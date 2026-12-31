@@ -3,8 +3,6 @@ import AnabelianGeometry.TeichmullerForms.Rigidity.Mochizuki.KummerCocycle
 import AnabelianGeometry.TeichmullerForms.Rigidity.Mochizuki.Logarithmic
 import AnabelianGeometry.TeichmullerForms.Rigidity.Mochizuki.CauchyInequality
 
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Rigidity.MochizukiProPIsomorphism

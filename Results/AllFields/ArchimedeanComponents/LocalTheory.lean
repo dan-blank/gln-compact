@@ -1,6 +1,5 @@
 import Results.AllFields.ArchimedeanComponents.Steps
 
-set_option autoImplicit false
 
 open NumberField Matrix
 open scoped InnerProductSpace

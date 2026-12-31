@@ -97,7 +97,6 @@ end
 end ComponentEigenvectors
 end PhiModuleTheory.X
 end
-section
 
 namespace PhiModuleTheory.X
 namespace CharacterSpanExtraction
@@ -156,8 +155,6 @@ theorem not_dvd {R : Type} [CommRing R] {t u : R} (ht : Prime t) (hn : ∀ x, t 
 
 end CharacterSpanExtraction
 end PhiModuleTheory.X
-end
-section
 
 namespace PhiModuleTheory.N.SegmentWindowCover
 open SymmetricPowerDeduction SymmetricPowerDeduction.Loc
@@ -236,8 +233,6 @@ theorem exists_pt (ψ : l.Par) (hψ : Unlinked ψ) (c : l.Irr) (x : ℝ) (k : �
   · exact absurd (cov_of_ends h0 hk) hn
 
 end PhiModuleTheory.N.SegmentWindowCover
-end
-section
 
 namespace PhiModuleTheory.N.SegmentWindowCount
 open SymmetricPowerDeduction SymmetricPowerDeduction.Loc PhiModuleTheory.N.SegmentWindowCover
@@ -347,8 +342,6 @@ theorem windowCoverCount_le_of_unlinked (φ ψ : l.Par) (hs : sup φ = sup ψ) (
   exact windowCoverCount_le_point φ c x hj
 
 end PhiModuleTheory.N.SegmentWindowCount
-end
-section
 
 namespace PhiModuleTheory.N.SegmentCountInjectivity
 open SymmetricPowerDeduction SymmetricPowerDeduction.Loc PhiModuleTheory.N.SegmentWindowCover PhiModuleTheory.N.SegmentWindowCount
@@ -454,8 +447,6 @@ theorem key_inj (hS : SegInj l) : Function.Injective (keyS l) := by
   exact Prod.ext e1 (by linarith)
 
 end PhiModuleTheory.N.SegmentCountInjectivity
-end
-section
 
 namespace PhiModuleTheory.N.MultisegmentWindowDetermination
 open SymmetricPowerDeduction SymmetricPowerDeduction.Loc PhiModuleTheory.N.SegmentWindowCover PhiModuleTheory.N.SegmentWindowCount PhiModuleTheory.N.SegmentCountInjectivity
@@ -536,7 +527,6 @@ namespace PhiModuleTheory.N
 theorem l10 : PhiModuleTheory.N.MonodromyRankComparison := PhiModuleTheory.N.MultisegmentWindowDetermination.componentEigenvectors_holds
 
 end PhiModuleTheory.N
-end
 section
 
 open Module LinearMap Matrix
@@ -579,7 +569,6 @@ end
 section
 
 open Module LinearMap Finset
-set_option linter.unusedSectionVars false
 
 namespace PhiModuleTheory.N.NilpotentPowerRank
 section
@@ -1811,7 +1800,6 @@ theorem tr_sub [IsAlgClosed K] {f : End K V} (U : Submodule K V) (hU : ∀ v ∈
 
 end tr
 
-section ev
 theorem fin_supp {K V : Type} [Field K] [AddCommGroup V] [Module K V] [FiniteDimensional K V]
     (f : End K V) : ∃ S : Finset K, ∀ μ ∉ S, f.maxGenEigenspace μ = ⊥ := by
   classical
@@ -1873,7 +1861,6 @@ theorem ev_one {k : ℕ} {B B' : Matrix (Fin k) (Fin k) ℂ} (h1 : B' * B = 1) {
     have := one_lt_inv_iff₀.2 ⟨hp, h⟩
     linarith
   linarith
-end ev
 
 end PhiModuleTheory.N.PowerSumEigenvalueNorm
 end

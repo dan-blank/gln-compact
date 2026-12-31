@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.Selmer.Statements
 import ArtinConjecture.AllFields.EveryField.RankInduction.SolutionDefs
 import ArtinConjecture.AllFields.BaseChange.Units.LocalReciprocity
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.KummerTorsionPairing
 open ArtinAllFields ArtinAllFields.Gal ArtinSoluble DiscreteCohomology Dual

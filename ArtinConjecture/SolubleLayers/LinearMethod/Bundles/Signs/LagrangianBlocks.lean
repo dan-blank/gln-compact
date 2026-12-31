@@ -4,7 +4,6 @@ import ArtinConjecture.SolubleLayers.Algebra.PluckerCharts.Lagrangian
 noncomputable section
 namespace ArtinSoluble.L.LagrangianBundles.LagrangianSigns
 open Charts Function Matrix Module
-set_option linter.unusedSectionVars false
 variable {ι G R κ : Type} [Fintype ι] [DecidableEq ι] [Group G] [Fintype G] [DecidableEq G] [CommRing R] [Field κ] [Algebra κ R]
   {W V : Submodule κ (ι × G ⊕ ι × G → κ)} {x : ι → κ} (η : G →* R) {χ : G →* κ}
 

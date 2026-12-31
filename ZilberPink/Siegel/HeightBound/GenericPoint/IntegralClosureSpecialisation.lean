@@ -2,7 +2,6 @@ import ZilberPink.Siegel.HeightBound.EquationStatements
 import ZilberPink.Siegel.AuxiliaryFunction.Steps.Part05
 import ZilberPink.Siegel.ThetaHeightComparison.LocalLemmas
 
-set_option autoImplicit false
 
 noncomputable section
 namespace SiegelZilberPink.SiegelHeightBound.IntegralClosureSpecialisation

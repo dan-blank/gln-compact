@@ -2,7 +2,6 @@ import AnabelianGeometry.TeichmullerForms.Complements.Parameters
 import AnabelianGeometry.TeichmullerForms.LGroup.SplitExtension
 import AnabelianGeometry.ReciprocityLaw.ComplementsMain
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Forms.HyperbolicCurveLGroup
 

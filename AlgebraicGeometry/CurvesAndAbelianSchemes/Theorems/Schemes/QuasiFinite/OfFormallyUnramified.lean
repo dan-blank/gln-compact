@@ -1,6 +1,5 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_LocallyQuasiFinite_of_formallyUnramified_of_locallyOfFiniteType
 
 open AlgebraicGeometry CategoryTheory
@@ -17,11 +16,8 @@ theorem solution
   exact inferInstanceAs (Algebra.QuasiFinite Γ(Y, U) Γ(X, V))
 end S_AlgebraicGeometry_LocallyQuasiFinite_of_formallyUnramified_of_locallyOfFiniteType
 end FermatProofs
-end
-section
 
 theorem AlgebraicGeometry.LocallyQuasiFinite.of_formallyUnramified_of_locallyOfFiniteType
     {X Y : AlgebraicGeometry.Scheme} (f : X ⟶ Y)
     [AlgebraicGeometry.FormallyUnramified f] [AlgebraicGeometry.LocallyOfFiniteType f] :
     AlgebraicGeometry.LocallyQuasiFinite f := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_LocallyQuasiFinite_of_formallyUnramified_of_locallyOfFiniteType.solution
-end

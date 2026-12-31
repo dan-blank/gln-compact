@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.HeckeAlgebras.LocalOperators.SupportAtOnePlace
 set_option autoImplicit false
 set_option maxHeartbeats 800000
-set_option linter.unusedSectionVars false
 open CategoryTheory Matrix NumberField
 open scoped Classical
 noncomputable section

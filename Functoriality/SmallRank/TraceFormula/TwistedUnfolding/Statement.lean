@@ -1,8 +1,6 @@
 import Functoriality.SmallRank.TraceFormula.TwistedTruncation.Statement
 open NumberField Matrix Module MeasureTheory Filter Topology
 open scoped ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C

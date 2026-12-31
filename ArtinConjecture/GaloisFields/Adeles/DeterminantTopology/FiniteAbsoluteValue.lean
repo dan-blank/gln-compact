@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.Statements.Volumes.AdelicTopology
 import ArtinConjecture.GaloisFields.AutomorphicForms.SliceSum.ProductFormulaCover
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField MeasureTheory Topology Filter
 open scoped Classical
 noncomputable section

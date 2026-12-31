@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.TraceFormula.SplitUnfoldingPointwise.Characters
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 800000
 open Matrix MeasureTheory
 open scoped Classical

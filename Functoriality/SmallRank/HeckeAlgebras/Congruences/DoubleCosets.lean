@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.HeckeAlgebras.Congruences.Statement
 import Functoriality.SmallRank.HeckeAlgebras.Congruences.CommonPrime
 import Functoriality.SmallRank.HeckeAlgebras.Congruences.WeightedAdjoint
-section
 
 namespace CellEstimates.HeckeCongruences
 open Matrix
@@ -104,8 +103,6 @@ theorem glGen : GLGeneratedByIntegralAndUniformizer := by
   exact Units.ext e ▸ hh
 
 end CellEstimates.HeckeCongruences
-end
-section
 
 namespace CellEstimates.HeckeCongruences
 open scoped ComplexConjugate
@@ -278,8 +275,6 @@ lemma hecke_edge {p : Place K θ} {g : G} {J : Finset G} {T : Module.End O (form
 end
 
 end CellEstimates.HeckeCongruences
-end
-section
 
 namespace CellEstimates.HeckeCongruences
 open scoped ComplexConjugate
@@ -402,8 +397,6 @@ lemma adjoint_formula [Fintype (DoubleCosetSpace₂ Γ K)] [DecidableEq (DoubleC
 end
 
 end CellEstimates.HeckeCongruences
-end
-section
 
 namespace CellEstimates.HeckeCongruences
 open Finset
@@ -497,4 +490,3 @@ theorem thm62Group : HeckeAlgebraConnectedGroupForm := by
     exact (mat H).injective ((main.2 _ (hmap x hx) (hn.map _)).trans (map_zero _).symm)
 
 end CellEstimates.HeckeCongruences
-end

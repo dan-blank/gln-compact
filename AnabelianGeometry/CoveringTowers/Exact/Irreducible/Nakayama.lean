@@ -1,6 +1,5 @@
 import AnabelianGeometry.CoveringTowers.Exact.Irreducible.DualLattice
 
-set_option autoImplicit false
 
 noncomputable section
 

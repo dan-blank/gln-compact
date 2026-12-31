@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_Algebra_exists_ne_zero_algebraicIndependent_forall_isIntegral_pow_smul_of_finiteType
 
-set_option autoImplicit false
 
 open Polynomial
 
@@ -298,10 +296,8 @@ theorem solution
   GenericNoetherNormalization.main
 end S_Algebra_exists_ne_zero_algebraicIndependent_forall_isIntegral_pow_smul_of_finiteType
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u v
 

@@ -2,7 +2,6 @@ import Results.AllFields.LawsOfLifts.CharpolyContinuity
 import Results.AllFields.LawsOfLifts.TransferProperties
 import Results.AllFields.LawsOfLifts.SatakeElements
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Matrix Complex

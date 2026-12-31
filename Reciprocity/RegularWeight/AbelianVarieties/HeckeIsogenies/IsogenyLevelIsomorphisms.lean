@@ -4,7 +4,6 @@ import Reciprocity.RegularWeight.Families.CoefficientBaseChange.TransportLemmas
 import Functoriality.SmallRank.ModuliSpaces.UnitaryShimuraHecke.HeckeMaps
 import Functoriality.SmallRank.AbelianVarieties.ComplexUniformization.CountablyManyConjugates
 section
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency.types false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian NumberField
 noncomputable section
@@ -159,7 +158,6 @@ end NonPolarizableAndCovers.LevelIsogenyConditions
 end
 end
 section
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency.types false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian NumberField
 noncomputable section
@@ -329,8 +327,6 @@ end NonPolarizableAndCovers.LevelIsogenyConditions
 end
 end
 section
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 set_option backward.isDefEq.respectTransparency.types false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian NumberField
 noncomputable section
@@ -491,8 +487,6 @@ end NonPolarizableAndCovers.LevelIsogenyConditions
 end
 end
 section
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 set_option backward.isDefEq.respectTransparency.types false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian NumberField
 noncomputable section
@@ -661,8 +655,6 @@ end NonPolarizableAndCovers.LevelIsogenyConditions
 end
 end
 section
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 set_option backward.isDefEq.respectTransparency.types false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian NumberField
 noncomputable section
@@ -759,8 +751,6 @@ end NonPolarizableAndCovers.LevelIsogenyConditions
 end
 end
 section
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 set_option backward.isDefEq.respectTransparency.types false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian NumberField
 noncomputable section
@@ -886,8 +876,6 @@ end NonPolarizableAndCovers.LevelIsogenyConditions
 end
 end
 section
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 set_option backward.isDefEq.respectTransparency.types false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian NumberField
 noncomputable section
@@ -985,8 +973,6 @@ end NonPolarizableAndCovers.LevelIsogenyConditions
 end
 end
 section
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 set_option backward.isDefEq.respectTransparency.types false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian NumberField
 noncomputable section

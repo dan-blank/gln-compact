@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.EveryField.RankInduction.GenericSummands
 import ArtinConjecture.AllFields.EveryField.RankInduction.GaloisDerivations
 import ArtinConjecture.AllFields.EveryField.RankInduction.Branches.Basic
 import ArtinConjecture.AllFields.EveryField.RankInduction.Branches.Loci
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.EF.RankInduction₂
 open ArtinSoluble ArtinSoluble.CA Gal Filter IsLocalRing Ideal.Quotient
 variable {p : ℕ} [Fact p.Prime] {O : Type} [CommRing O] [IsScal p O] {D : Setting p} {A : D.Cls} {n : ℕ} {S T : D.K.Lev} {a k b : ℕ} {𝔜 : Chain O A}

@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.Analysis.SpectralTheorem.RieszRepresentation
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open MeasureTheory Complex WeakDual BoundedContinuousFunction
 open scoped InnerProductSpace ComplexConjugate
 noncomputable section

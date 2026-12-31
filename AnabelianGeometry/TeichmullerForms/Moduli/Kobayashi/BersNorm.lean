@@ -5,7 +5,6 @@ import AnabelianGeometry.TeichmullerForms.Moduli.Hurwitz.Branch
 import AnabelianGeometry.TeichmullerForms.Rigidity.BoundedFunctionals
 import AnabelianGeometry.TeichmullerForms.Rigidity.Frames
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Moduli

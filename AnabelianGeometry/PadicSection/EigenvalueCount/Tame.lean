@@ -2,7 +2,6 @@ import AnabelianGeometry.PadicSection.Basic.Sections
 import AnabelianGeometry.PadicSection.EigenvalueCount.Inertia
 import AnabelianGeometry.PadicSection.EigenvalueCount.Statements
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.PadicSection.Count
 open SectionsAndComplements.FunctionField₂ Curve Filter Topology Inertia

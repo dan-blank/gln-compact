@@ -998,7 +998,6 @@ theorem FramedDeformation.SmoothPointStatements.gen_holds : FramedDeformation.Sm
 
 end
 end
-section
 
 noncomputable section
 namespace FramedDeformation.CotangentDerivationCount
@@ -1180,5 +1179,4 @@ theorem card_le_finrank {F W : Type} [Field F] [AddCommGroup W] [Module F W] [Mo
   simpa using hli.fintype_card_le_finrank
 
 end FramedDeformation.CotangentDerivationCount
-end
 end

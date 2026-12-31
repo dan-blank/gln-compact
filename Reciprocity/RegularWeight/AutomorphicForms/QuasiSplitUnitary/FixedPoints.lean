@@ -10,7 +10,6 @@ section
 open IwahoriModel (Rank)
 open NumberField Matrix
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicCohomology
 namespace UnitaryGroupFixedPoints
@@ -150,8 +149,6 @@ end AutomorphicCohomology
 end
 end
 section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace AutomorphicCohomology
@@ -254,8 +251,6 @@ end AutomorphicCohomology
 end
 end
 section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace AutomorphicCohomology
@@ -323,8 +318,6 @@ end
 end
 section
 open ArithmeticGroupCohomology (Level)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace HeckeRingTransport
@@ -377,9 +370,6 @@ end HeckeRingTransport
 end AutomorphicCohomology
 end
 end
-section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace DoubleCosetCoefficients
@@ -432,7 +422,6 @@ theorem dbl_coeff (Q : Type) [CommRing Q] [CharZero Q] {H : Type} [Group H] (j :
   · simp [hx]
 end DoubleCosetCoefficients
 end AutomorphicCohomology
-end
 end
 section
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
@@ -793,7 +782,6 @@ noncomputable section
 namespace AutomorphicCohomology
 namespace CochainAnnihilationTransfer
 open IntegralDuality Classicality ChangeOfWeight
-set_option linter.unusedVariables false
 variable {Γ Y T T' : Type} [Group Γ] [MulAction Γ Y] [CommRing T] [CommRing T'] {M : Rep.{0} T Γ} {M' : Rep.{0} T' Γ}
 def coU (𝒮 𝒯 : InvariantDownwardFamily Γ Y) (u : M.V →+ M'.V) (hu : ∀ γ v, u (M.ρ γ v) = M'.ρ γ (u v)) (n : ℕ) (f : coch 𝒮 𝒯 M n) :
     coch 𝒮 𝒯 M' n :=
@@ -844,7 +832,6 @@ end CochainAnnihilationTransfer
 end AutomorphicCohomology
 end
 end
-section
 noncomputable section
 namespace AutomorphicCohomology
 namespace CosetRepresentativeLift
@@ -878,11 +865,8 @@ theorem liftInd {A B : Type} (ρ : K → A → A) (σ : K → B → B) (Ψ : A �
 end CosetRepresentativeLift
 end AutomorphicCohomology
 end
-end
 section
 open CategoryTheory
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicCohomology
 namespace QuotientRepresentationTranslation

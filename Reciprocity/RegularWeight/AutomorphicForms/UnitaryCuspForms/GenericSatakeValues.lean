@@ -18,7 +18,6 @@ open AutomorphyLiftingStatement (Ql Ol)
 open LocalLiftingRing (Cf OE)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace NearbyCycles
 namespace SatakeMapOnHeckeVariables
@@ -100,7 +99,6 @@ end NearbyCycles
 
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace NearbyCycles
 namespace GenericElementImage
@@ -171,7 +169,6 @@ open LocalLiftingRing (Cf OE)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace NearbyCycles
 namespace SpecialisationResidueCardinality
@@ -259,7 +256,6 @@ open IwahoriModel (Rank)
 open PolarisedDeformation (PS)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace NearbyCycles
 namespace SatakeRootsGenericElement
@@ -361,7 +357,6 @@ open IwahoriModel (Rank)
 open PolarisedDeformation (PS)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace NearbyCycles
 namespace EigenvalueProductAvoidance
@@ -474,7 +469,6 @@ end FramedDeformation
 end
 end
 end
-section
 
 namespace Classicality
 namespace UnitTorsionInputs
@@ -482,4 +476,3 @@ theorem bdZ_of_fibreTowerFinite (hA : T.BdAnn) (hF : T.FibreTowerFinite) (hP : W
   bdZ hA (boundaryPoint_of_fibreTowerFinite hF (FramedDeformation.ValuesAtEllStatements.valEll_holds pointFactorsThroughUltrafilter₂ (CentralScalarLimit.zetaLim pointFactorsThroughUltrafilter₂)) hP)
 end UnitTorsionInputs
 end Classicality
-end

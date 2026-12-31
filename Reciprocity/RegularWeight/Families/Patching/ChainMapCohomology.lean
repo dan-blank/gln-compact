@@ -1,5 +1,4 @@
 import Reciprocity.RegularWeight.Statements.WeightChange.EulerLengths
-section
 
 namespace ChangeOfWeight.CohomologyChainMaps
 variable {R : Type} [CommRing R] {C C' C'' : NonnegCochainComplex R}
@@ -85,8 +84,6 @@ theorem cohomologyMap_injective_of_bijective (f : NonnegCochainMap C C') (hinj :
       exact ⟨w, hinj (k + 1) (by rw [f.comm]; exact hw')⟩
 
 end ChangeOfWeight.CohomologyChainMaps
-end
-section
 
 namespace ChangeOfWeight.KilledUltraproductFinite
 open CohomologyChainMaps
@@ -204,8 +201,6 @@ theorem finite_VV (a : FiniteCoefficientModule A Δ) (j : ℕ) : Finite (Cohomol
   exact finite_ultraproduct_of_card_le 𝔇 (c j) (hc.mono fun n h => h j)
 
 end ChangeOfWeight.KilledUltraproductFinite
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -320,8 +315,6 @@ theorem hEq_shift (j : ℕ) (h : R) (hh : ∀ v i, E j (h • v) i = if hi : (i 
 end CohomologyPowerIso
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -398,8 +391,6 @@ end
 end CohomologyPowerIso
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -483,8 +474,6 @@ end
 end CohomologyPowerIso
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -555,8 +544,6 @@ end
 end CohomologyPowerIso
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -619,8 +606,6 @@ end
 end CohomologyPowerIso
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -711,5 +696,4 @@ end
 
 end CohomologyPowerIso
 end ChangeOfWeight
-end
 end

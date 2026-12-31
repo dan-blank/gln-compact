@@ -4,7 +4,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Eigenforms.AbelianSummands.LinkedPar
 import AnabelianGeometry.ProPReciprocityLaw.Eigenforms.AbelianSummands.Periods
 import AnabelianGeometry.ProPReciprocityLaw.Eigenforms.AbelianSummands.Relations
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Eigenforms.Summands
 open ProP.Count

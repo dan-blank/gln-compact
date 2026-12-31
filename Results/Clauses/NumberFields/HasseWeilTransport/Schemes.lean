@@ -3,7 +3,6 @@ import Reciprocity.AllWeights.EtaleCohomology.DelignePurity.Defs
 import Reciprocity.AllWeights.EtaleCohomology.KisinLocalConstancy.IntegralCohomologyFunctor
 import Reciprocity.AllWeights.EtaleCohomology.WeightMonodromy.CohomologyStatements
 
-set_option autoImplicit false
 
 open AlgebraicGeometry CategoryTheory Limits UnitarySimilitudeShimura ReciprocityAllWeights.EtaleCohomologyOfVarieties
 

@@ -4,7 +4,6 @@ import Functoriality.SmallRank.PadicGroups.BernsteinZelevinsky.MultiplicityOne
 import Functoriality.SmallRank.PadicGroups.SquareIntegrable.InvariantInnerProduct
 import Functoriality.SmallRank.LFunctions.LocalRankinSelberg.FunctionalEquation
 import Functoriality.SmallRank.LFunctions.LocalRankinSelberg.RationalWhittakerFamilies
-section
 namespace LocalHarmonicAnalysis.RankinSelbergGammaFactors.X
 universe u
 structure Alg {O : Type u} {K : Type} [Field K] (sz : O → ℕ) (G : O → Prop) (g : O → O → K) (Pd : O → O → Prop) (u : O) : Prop where
@@ -92,11 +91,8 @@ theorem Alg.all {I : Type} [Fintype I] {π : O} {τ : I → O} (a : G π) (b : �
     rw [pd ρ y π r hy a, Finset.prod_congr rfl fun i _ => pd ρ y _ r hy (b i).1, Finset.prod_mul_distrib, ← e] at this
     exact mul_right_cancel₀ (H π a).1 this
 end LocalHarmonicAnalysis.RankinSelbergGammaFactors.X
-end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology MeasureTheory Polynomial
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace LocalHarmonicAnalysis.WhittakerTypeLFactors
@@ -302,8 +298,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology MeasureTheory Polynomial
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace LocalHarmonicAnalysis.WhittakerTypeLFactors
@@ -417,8 +411,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology MeasureTheory Polynomial
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace LocalHarmonicAnalysis.WhittakerTypeLFactors
@@ -593,8 +585,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology MeasureTheory Polynomial
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace LocalHarmonicAnalysis.WhittakerTypeLFactors
@@ -772,8 +762,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology MeasureTheory Polynomial
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace LocalHarmonicAnalysis.WhittakerTypeLFactors
@@ -949,8 +937,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology MeasureTheory Polynomial
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace LocalHarmonicAnalysis.RankinSelbergGammaFactors.X

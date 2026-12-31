@@ -24,7 +24,6 @@ open TameTaylorWilesSystems (Pl Fv)
 noncomputable section
 namespace LocalGlobalTorsion
 namespace AdmissibleCharacterExistence
-set_option linter.unusedSectionVars false
 variable {F : Fld} [NumberField F] [IsCMField F]
 
 theorem natCast_mem_conjugatePlace₃ (w : Pl F) (p : ℕ) : (p : 𝓞 F) ∈ (cP (E := F) w).asIdeal ↔ (p : 𝓞 F) ∈ w.asIdeal := by
@@ -89,7 +88,6 @@ open TameTaylorWilesSystems (Pl Fv)
 noncomputable section
 namespace LocalGlobalTorsion
 namespace AdmissibleCharacterExistence
-set_option linter.unusedSectionVars false
 variable {l : ℕ} [Fact l.Prime] {E' : Cf l} {F : Fld} [NumberField F] [IsCMField F]
 
 theorem pow_zmod (n : ℕ) [NeZero n] (x : Multiplicative (ZMod n)) : x ^ n = 1 := by
@@ -202,8 +200,6 @@ open TameTaylorWilesSystems (Pl Fv)
 noncomputable section
 namespace LocalGlobalTorsion
 namespace AdmissibleCharacterExistence
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 variable {l : ℕ} [Fact l.Prime] {E' : Cf l} {F : Fld} [NumberField F] [IsCMField F]
 
 def rcOne (F : Fld) [NumberField F] (A : Type) [CommRing A] : RC F A where
@@ -289,8 +285,6 @@ open TameTaylorWilesSystems (Pl Fv)
 noncomputable section
 namespace LocalGlobalTorsion
 namespace AdmissibleCharacterExistence
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 
 set_option maxHeartbeats 1600000 in
 theorem thetaEx_of_chr_of_splitDeg1_of_primeEx (hchr : T.Chr) (hsd : SplitDeg1) (hpe : PrimeEx) (hl53 : TameCharacterOrder53) : ThetaEx := by

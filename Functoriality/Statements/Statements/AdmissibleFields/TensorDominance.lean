@@ -2,7 +2,6 @@ import Functoriality.Statements.Statements.AdmissibleFields.ExactLifts
 import Functoriality.Statements.Statements.AdmissibleFields.UnramifiedLines
 open NumberField IsDedekindDomain Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace AdmissibleField.In
 open AutomorphicRepresentationsGL hiding WBC

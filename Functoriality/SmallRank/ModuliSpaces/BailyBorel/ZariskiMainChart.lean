@@ -2,7 +2,6 @@ import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Normalization.FiniteNormalization
 import Functoriality.SmallRank.ModuliSpaces.BailyBorel.UniformisedVarieties
 import Functoriality.SmallRank.ModuliSpaces.ComplexUniformisation.Ampleness
-section
 noncomputable section
 namespace UniformisedCompactification.ChartZariskiMainTheorem
 
@@ -119,8 +118,6 @@ theorem away_sub {Γ S B : Type} [CommRing Γ] [CommRing S] [CommRing B] [Algebr
     exact hc
 end UniformisedCompactification.ChartZariskiMainTheorem
 end
-end
-section
 noncomputable section
 namespace UniformisedCompactification.ChartZariskiMainTheorem
 
@@ -274,7 +271,6 @@ theorem fin_main {Γ : Type} [CommRing Γ] [Algebra ℂ Γ] [IsReduced Γ] (A : 
     rw [hn, zero_mul]
   exact eq_zero_of_pow_eq_zero this
 end UniformisedCompactification.ChartZariskiMainTheorem
-end
 end
 section
 open CategoryTheory AlgebraicGeometry TopologicalSpace

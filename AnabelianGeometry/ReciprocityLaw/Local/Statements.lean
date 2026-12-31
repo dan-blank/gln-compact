@@ -2,7 +2,6 @@ import AnabelianGeometry.ReciprocityLaw.LocalStatement
 import AnabelianGeometry.ReciprocityLaw.FunctionField
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.HomologyCharacter.Statement
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Local

@@ -1,7 +1,6 @@
 import Results.AllFields.SatoTateIndependence.FrobeniusDensity
 import Results.AllFields.SatoTate.Main
 
-set_option autoImplicit false
 
 noncomputable section
 

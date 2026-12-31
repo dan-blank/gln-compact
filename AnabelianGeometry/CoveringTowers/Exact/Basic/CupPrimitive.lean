@@ -2,7 +2,6 @@ import AnabelianGeometry.CoveringTowers.Exact.Basic.Characters
 import AnabelianGeometry.CoveringTowers.Exact.Basic.Surface
 import AnabelianGeometry.CoveringTowers.Surface.Projective
 
-set_option autoImplicit false
 
 noncomputable section
 

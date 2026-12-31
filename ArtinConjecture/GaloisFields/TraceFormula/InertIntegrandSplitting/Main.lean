@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.TraceFormula.InertIntegrandSplitting.Factorization
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField MeasureTheory IsDedekindDomain Topology Matrix
 open scoped Classical ComplexConjugate
 noncomputable section

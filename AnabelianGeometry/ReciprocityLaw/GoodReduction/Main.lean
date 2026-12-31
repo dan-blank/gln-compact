@@ -5,7 +5,6 @@ import AnabelianGeometry.ReciprocityLaw.GoodReduction.Composition
 import AnabelianGeometry.ReciprocityLaw.GoodReduction.Kummer
 import AnabelianGeometry.ReciprocityLaw.GoodReduction.WeilFunctionalEquation
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Reduction
 

@@ -3,7 +3,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Bound.Weight.Cauchy
 import AnabelianGeometry.ProPReciprocityLaw.Bound.Weight.Steinitz
 import AnabelianGeometry.ProPReciprocityLaw.Bound.Approximate.Newton
 
-set_option autoImplicit false
 
 open MvPolynomial
 

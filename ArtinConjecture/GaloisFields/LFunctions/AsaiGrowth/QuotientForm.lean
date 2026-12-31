@@ -4,8 +4,6 @@ import ArtinConjecture.GaloisFields.LFunctions.AsaiGrowth.ArchimedeanMellinBound
 set_option autoImplicit false
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ENNReal ComplexOrder
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinGaloisProofs.a12_as
 open CyclicBaseChange.A.AsaiPoleTheorem

@@ -2,8 +2,6 @@ import ArtinConjecture.GaloisFields.Parts.Part01Key05
 import ArtinConjecture.GaloisFields.Parts.Part01Key06
 import ArtinConjecture.GaloisFields.Parts.Part01Key07
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open NumberField MeasureTheory Filter Topology Set
 open scoped Classical Pointwise
 noncomputable section

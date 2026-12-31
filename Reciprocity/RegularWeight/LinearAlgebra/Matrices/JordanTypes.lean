@@ -14,7 +14,6 @@ import Functoriality.SmallRank.PadicHodgeTheory.AdmissibleRepresentations.Unrami
 import Reciprocity.RegularWeight.GaloisRepresentations.SymmetricPowerProducts.ProductMatrix
 import Reciprocity.RegularWeight.GaloisRepresentations.RankTwoBlocks.WeightMultisets
 import Reciprocity.RegularWeight.LinearAlgebra.Matrices.RankTwoIdentities
-section
 
 namespace DeRhamReciprocity.F.JordanTypeCounts
 
@@ -56,8 +55,6 @@ theorem eq_of_fty_eq (β β' : Multiset ℕ) (h0 : 0 ∉ β) (h0' : 0 ∉ β') (
     omega
 
 end DeRhamReciprocity.F.JordanTypeCounts
-end
-section
 
 namespace DeRhamReciprocity.F.JordanTypeConstruction
 open DeRhamReciprocity.F.JordanTypeCounts
@@ -147,8 +144,6 @@ theorem of_ranks (r : ℕ → ℕ) (n : ℕ) (h1 : ∀ i, r (i + 1) ≤ r i)
     rwa [show n - (n - i) = i by omega] at this
 
 end DeRhamReciprocity.F.JordanTypeConstruction
-end
-section
 
 namespace DeRhamReciprocity.F.NilpotentRankConvexity
 open Module LinearMap DeRhamReciprocity.F.JordanTypeCounts DeRhamReciprocity.F.JordanTypeConstruction
@@ -217,8 +212,6 @@ theorem nil_type (hX : IsNilpotent X) :
   exact this
 
 end DeRhamReciprocity.F.NilpotentRankConvexity
-end
-section
 
 namespace DeRhamReciprocity.F.NilpotentExponentialRank
 open Finset
@@ -266,8 +259,6 @@ theorem rank_exp (X : Matrix (Fin m) (Fin m) F) (c : F) (hX : IsNilpotent X) (hc
   exact Matrix.rank_smul_of_mem_nonZeroDivisors _ (mem_nonZeroDivisors_of_ne_zero (pow_ne_zero i hc))
 
 end DeRhamReciprocity.F.NilpotentExponentialRank
-end
-section
 
 namespace DeRhamReciprocity.F.JordanTypeRanks
 
@@ -279,7 +270,6 @@ theorem jordanTypeUnique_holds : JordanTypeUnique := fun β β' h0 h0' h => DeRh
 
 end DeRhamReciprocity.F.JordanTypeRanks
 
-end
 section
 
 open scoped Matrix Pointwise Classical
@@ -466,13 +456,11 @@ end DeRhamReciprocity.F.SymPowerTensorMap
 
 end
 end
-section
 
 namespace DeRhamReciprocity.F
 theorem symA_holds : SymmetricPowerBlockAlgebra :=
   symPowerProperties_of_components SymPowerTensorMap.symMul_holds SymPowerTensorMap.symSpan1_holds SymPowerTensorMap.symSep_holds
 end DeRhamReciprocity.F
-end
 section
 
 open scoped Matrix
@@ -527,7 +515,6 @@ def ChrMonoP : Prop := ∀ (n : ℕ) (H H' : Subgroup (Γ p)) (χ : Fin n → Γ
 end DeRhamReciprocity.F.BlockSumRelation
 end
 end
-section
 
 noncomputable section
 namespace DeRhamReciprocity.F.HodgeTateRestriction
@@ -633,8 +620,6 @@ theorem oppositeClustersTrivialBreaks_holds : OppositeClustersTrivialBreaks (p :
 
 end DeRhamReciprocity.F.HodgeTateRestriction
 end
-end
-section
 
 noncomputable section
 namespace DeRhamReciprocity.F.ClusterRelationAssembly
@@ -739,7 +724,6 @@ theorem relCl_of (hL : T.HodgeTateDeRhamProperties p) (hC : ConjIntP p) (hS : Su
 
 end DeRhamReciprocity.F.ClusterRelationAssembly
 end
-end
 section
 
 open scoped Matrix
@@ -837,7 +821,6 @@ theorem conjInt : ConjIntP p := by
 end DeRhamReciprocity.F.IntegralConjugateBound
 end
 end
-section
 
 namespace DeRhamReciprocity.F.ClusterRelationFromSum
 open DeRhamReciprocity.F.BlockSumRelation
@@ -845,7 +828,6 @@ variable {p : ℕ} [Fact p.Prime]
 theorem relCl_of_sum (hS : SumLawP p) (hR : RelSumP p) : RelCl (p := p) :=
   ClusterRelationAssembly.relCl_of (PadicHodge.local_admissibility_laws p) IntegralConjugateBound.conjInt hS hR
 end DeRhamReciprocity.F.ClusterRelationFromSum
-end
 section
 
 open scoped Matrix TensorProduct
@@ -1011,7 +993,6 @@ theorem ht (hL : T.HodgeTateDeRhamProperties p) {a b : ℕ} {H : Subgroup (Γ p)
 end DeRhamReciprocity.F.BlockSumRelation.BlockSumHodgeTate
 end
 end
-section
 
 noncomputable section
 namespace DeRhamReciprocity.F.BlockSumRelation
@@ -1023,7 +1004,6 @@ theorem sumLawP_holds (hL : T.HodgeTateDeRhamProperties p) : SumLawP p := fun _ 
 
 end DeRhamReciprocity.F.BlockSumRelation
 
-end
 end
 section
 
@@ -1228,7 +1208,6 @@ end RelationDirectSum
 end DeRhamReciprocity.F.BlockSumRelation
 end
 end
-section
 
 namespace DeRhamReciprocity.F.BlockSumRelation
 variable {p : ℕ} [Fact p.Prime]
@@ -1238,15 +1217,12 @@ theorem relSumP_holds (hN : IntegralRepNearOneOnOpenSubgroup p) (hS : SumLawP p)
 
 end DeRhamReciprocity.F.BlockSumRelation
 
-end
-section
 
 namespace DeRhamReciprocity.F
 open BlockSumRelation in
 theorem relCl_holds {p : ℕ} [Fact p.Prime] (hL : PadicHodge.T.HodgeTateDeRhamProperties p) : RelCl (p := p) :=
   ClusterRelationFromSum.relCl_of_sum (sumLawP_holds hL) (relSumP_holds IntegralConjugateBound.near (sumLawP_holds hL))
 end DeRhamReciprocity.F
-end
 section
 
 open scoped Matrix

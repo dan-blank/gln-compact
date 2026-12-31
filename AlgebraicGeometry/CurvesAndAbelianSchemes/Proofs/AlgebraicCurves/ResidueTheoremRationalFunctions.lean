@@ -14,7 +14,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RationalFunctio
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RationalFunctionField.NonfinitePlaceUniqueness
 namespace FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed
 
-set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 6400000
 set_option maxHeartbeats 12800000
 
@@ -107,8 +106,6 @@ p2m_export "WithZero" "log_le_log map coe_mul exp_lt_exp log_zpow exp_neg coe lo
 p2m_open "WithZero"
 end WithZero
 
-section
-section
 
 noncomputable section
 
@@ -189,11 +186,8 @@ end Place
 end AlgebraicCurve
 
 end
-end
 
-end
 
-section
 section
 
 p2m_open "Polynomial FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.Polynomial Module FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.Module Algebra FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.Algebra"
@@ -281,10 +275,7 @@ end FLT.EulerDualBasis.Gates
 
 end
 
-end
 
-section
-section
 
 noncomputable section
 
@@ -333,12 +324,8 @@ variable (K F : Type*) [Field K] [Field F] [Algebra K F]
 end AlgebraicCurve
 
 end
-end
 
-end
 
-section
-section
 
 noncomputable section
 
@@ -358,12 +345,8 @@ end AlgebraicCurve
 
 end
 
-end
 
-end
 
-section
-section
 
 noncomputable section
 
@@ -425,14 +408,10 @@ variable (v : AlgebraicCurve.Place F W.FunctionField)
 end WeierstrassCurve.Affine
 
 end
-end
 
-end
 
 section
-section
 
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 1600000
 set_option maxRecDepth 8000
 
@@ -478,10 +457,7 @@ end
 
 end
 
-end
 
-section
-section
 
 noncomputable section
 
@@ -516,12 +492,8 @@ end Place
 end AlgebraicCurve
 
 end
-end
 
-end
 
-section
-section
 
 noncomputable section
 
@@ -536,9 +508,7 @@ p2m_open "AlgebraicCurve.Place AlgebraicCurve"
 end AlgebraicCurve.Place
 
 end
-end
 
-end
 
 section
 section
@@ -962,7 +932,6 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgCl
 section
 section
 
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 1600000
 set_option maxRecDepth 8000
 
@@ -2240,7 +2209,6 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgCl
 section
 section
 
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 1600000
 set_option maxRecDepth 8000
 
@@ -3730,7 +3698,6 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgCl
 section
 section
 
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 1600000
 set_option maxRecDepth 8000
 
@@ -6780,7 +6747,6 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgCl
 section
 section
 
-set_option linter.unusedSectionVars false
 
 noncomputable section
 
@@ -7103,7 +7069,6 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgCl
 section
 section
 
-set_option linter.unusedSectionVars false
 
 noncomputable section
 
@@ -7661,7 +7626,6 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgCl
 section
 section
 
-set_option linter.unusedSectionVars false
 
 noncomputable section
 
@@ -8064,7 +8028,6 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgCl
 section
 section
 
-set_option linter.unusedSectionVars false
 
 noncomputable section
 
@@ -8079,7 +8042,6 @@ p2m_open "FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.A
 
 variable (K : Type*) [Field K] [DecidableEq (RatFunc K)]
 
-section MonicRatioResidue
 
 theorem ord_placeInfty_X_pow_natDegree_div {p : K[X]} (hp : p ≠ 0) :
     (RationalFunctionField.placeInfty K).ord
@@ -8155,7 +8117,6 @@ theorem residue_placeInfty_X_pow_natDegree_div_monic_eq_one {p : K[X]} (hpmon : 
       Polynomial.natDegree_lt_natDegree h0 (degree_X_pow_natDegree_sub_lt_of_monic K hpmon)
     omega
 
-end MonicRatioResidue
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.ModularCurve"
 
 section UnderlyingObject
@@ -8363,7 +8324,6 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgCl
 section
 section
 
-set_option linter.unusedSectionVars false
 
 noncomputable section
 
@@ -8820,7 +8780,6 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgCl
 section
 section
 
-set_option linter.unusedSectionVars false
 
 noncomputable section
 
@@ -9675,7 +9634,6 @@ theorem trace_adjoinRoot_mk_div_mk_derivative_of_perfectField (hpmon : p.Monic)
 end EulerPerfectField
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.ModularCurve"
 
-section DerivativeRegular
 
 private theorem differentialCoeff_add (v : Place K (RatFunc K))
     (ω₁ ω₂ : Ω[(RatFunc K)⁄K]) :
@@ -9714,10 +9672,8 @@ theorem differentialCoeff_D_mem_finitePlace₂ {p : K[X]} (hpirr : Irreducible p
         (heightOneSpectrumOfIrreducible_asIdeal K hpirr)
         (PerfectField.separable_of_irreducible hpirr)).ge
 
-end DerivativeRegular
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.ModularCurve"
 
-section LeibnizCore
 
 theorem uniformizer_div_mem_finitePlace₂ {p : K[X]} (hpirr : Irreducible p) :
     (finitePlace K hpirr).uniformizer / algebraMap K[X] (RatFunc K) p
@@ -9819,10 +9775,8 @@ theorem residue_uniformizer_div_mul_differentialCoeff_D_eq_one₂
   rw [hprod]
   exact Ideal.mul_mem_right _ _ hpmem
 
-end LeibnizCore
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.ModularCurve"
 
-section BridgeDischarge
 
 theorem residue_algebraMap_derivative_ne_zero₂ {p : K[X]} (hpirr : Irreducible p) :
     IsLocalRing.residue _ ⟨algebraMap K[X] (RatFunc K) p.derivative,
@@ -9902,10 +9856,8 @@ theorem p1FinitePlaceSimplePoleResidueAdjoinRootValue_of_perfectField :
     finitePlaceResidueFieldAlgEquivAdjoinRoot_mk K hpirr c,
     finitePlaceResidueFieldAlgEquivAdjoinRoot_mk K hpirr p.derivative]
 
-end BridgeDischarge
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.ModularCurve"
 
-section TraceValue
 
 theorem trace_finitePlace_simplePoleResidue_mOne_of_perfectField
     {p c : K[X]} (hpmon : p.Monic) (hpirr : Irreducible p) (hdeg : c.degree < p.degree)
@@ -9928,7 +9880,6 @@ theorem p1PrincipalPartMOneSimplePoleCancel_of_inftyEulerValue
       hpmon hpirr hdeg hfmem,
     hinf p c hpmon hpirr hdeg himem, add_neg_cancel]
 
-end TraceValue
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.ModularCurve"
 
 end AlgebraicCurve
@@ -10083,7 +10034,6 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgCl
 section
 section
 
-set_option linter.unusedSectionVars false
 
 noncomputable section
 
@@ -10397,7 +10347,6 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgCl
 section
 section
 
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 3200000
 set_option synthInstance.maxHeartbeats 1600000
 set_option synthInstance.maxSize 4096
@@ -10415,7 +10364,6 @@ p2m_open_scoped "Polynomial FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFun
 
 p2m_open "FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField"
 
-section MOnePerfect
 
 theorem p1PrincipalPartMOneSimplePoleCancel_of_perfectField
     (K : Type*) [Field K] [PerfectField K] [DecidableEq (RatFunc K)] :
@@ -10423,7 +10371,6 @@ theorem p1PrincipalPartMOneSimplePoleCancel_of_perfectField
   p1PrincipalPartMOneSimplePoleCancel_of_inftyEulerValue K
     (p1PlaceInftySimplePoleResidueEulerValue_of_perfectField K)
 
-end MOnePerfect
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.ModularCurve"
 
 section PerGenerator
@@ -10591,7 +10538,6 @@ theorem residueTheoremK_ratFunc_of_coordIndep_higherDeg_of_perfectField
 end ResidueAnyCharacteristic
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.ModularCurve"
 
-section AlgClosedAnyChar
 
 theorem residueTheoremK_ratFunc_of_isAlgClosed_of_coordIndep
     (K : Type*) [Field K] [IsAlgClosed K] [DecidableEq (RatFunc K)]
@@ -10600,7 +10546,6 @@ theorem residueTheoremK_ratFunc_of_isAlgClosed_of_coordIndep
   residueTheoremK_ratFunc_of_coordIndep_higherDeg_of_perfectField hcoord
     (p1FinitePlaceCanonicalResidueAtomMGeTwoTraceHigherDeg_of_algClosed K)
 
-end AlgClosedAnyChar
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.ModularCurve"
 
 section BaseChangeObjects
@@ -10610,7 +10555,6 @@ local notation "Qbar" => AlgebraicClosure ℚ
 end BaseChangeObjects
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.ModularCurve"
 
-section ResidualLocation
 
 theorem surjective_algebraMap_residueField_of_deg_eq_one₂
     {K F : Type*} [Field K] [Field F] [Algebra K F]
@@ -10634,7 +10578,6 @@ theorem surjective_algebraMap_residueField_ratFunc_of_isAlgClosed₂
     exact_mod_cast h
   · exact surjective_algebraMap_residueField_placeInfty K
 
-end ResidualLocation
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.ModularCurve"
 
 end AlgebraicCurve
@@ -11475,7 +11418,6 @@ theorem res_differentialCoeff_D_mul_pow_inv_of_surjective
 end CharPCartier
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.ModularCurve"
 
-section MainResidueTheorems
 
 theorem residueDifferentialCoordIndep_ratFunc_of_isAlgClosed
     (K : Type*) [Field K] [IsAlgClosed K] (p : ℕ) [Fact p.Prime] [CharP K p] :
@@ -11502,7 +11444,6 @@ theorem residueTheoremK_ratFunc_algClosed
     have : CharZero K := CharP.charP_to_charZero K
     exact residueTheoremK_ratFunc_of_isAlgClosed_main K
 
-end MainResidueTheorems
 p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.ModularCurve"
 
 section BaseChangeObjects

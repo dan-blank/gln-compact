@@ -1,7 +1,6 @@
 import AnabelianGeometry.SectionConjecture.SchemesToFields.PointsOfCovers
 import AnabelianGeometry.SectionConjecture.UnramifiedOutsideS.Basic
 
-set_option autoImplicit false
 
 noncomputable section
 namespace SectionsAndComplements.SchemesToFields
@@ -9,7 +8,6 @@ open CategoryTheory AlgebraicGeometry Opposite SectionsAndComplements.FunctionFi
 
 variable {K : Type} [Field K] {X : Over (Spec (.of K))}
 
-section algebra
 theorem valuationSubring_le_of_centre {B L : Type} [CommRing B] [IsDedekindDomain B] [Field L] [Algebra B L] [IsFractionRing B L]
     {w w' : ValuationSubring L} (φ : B →+* w) (φ' : B →+* w') (h : ∀ b, (φ b : L) = algebraMap B L b)
     (h' : ∀ b, (φ' b : L) = algebraMap B L b)
@@ -62,7 +60,6 @@ theorem existsUnique_algHom_of_isIntegralClosure {A B F L E : Type} [CommRing A]
   refine ⟨⟨IsLocalization.lift hu, fun a => congr($hc a)⟩, IsLocalization.lift_comp hu, fun j hj => ?_⟩
   exact AlgHom.coe_ringHom_injective (IsLocalization.ringHom_ext (Algebra.algebraMapSubmonoid B (nonZeroDivisors A))
     (hj.trans (IsLocalization.lift_comp hu).symm))
-end algebra
 
 section scheme
 variable {R : Type} [CommRing R] {Y Z : Scheme.{0}}

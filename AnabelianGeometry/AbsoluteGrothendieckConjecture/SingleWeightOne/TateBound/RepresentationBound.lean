@@ -19,7 +19,6 @@ theorem cyclotomicCongrOne_mono {m n : ℕ} (h : m ≤ n) {σ : padicInertiaSubg
   have hp1 : (1 : ℝ) ≤ p := by exact_mod_cast (Fact.out : p.Prime).one_lt.le
   exact hσ.trans (zpow_le_zpow_right₀ hp1 (by omega))
 
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in

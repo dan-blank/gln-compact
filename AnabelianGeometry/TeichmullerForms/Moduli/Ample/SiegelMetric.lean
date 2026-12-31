@@ -2,7 +2,6 @@ import AnabelianGeometry.TeichmullerForms.Moduli.Ample.Curvature
 import AnabelianGeometry.TeichmullerForms.Hecke.Lines
 import AnabelianGeometry.TeichmullerForms.Siegel.Theta.Metric
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Moduli.Ample

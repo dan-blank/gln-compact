@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.RankInduction.PotentialDiagonalizability.
 import Reciprocity.RegularWeight.PadicHodgeTheory.TangentBound.TorsionFreeQuotient
 import Reciprocity.RegularWeight.GaloisRepresentations.CongruenceRelation.CentralCharacters
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.CyclotomicTwistFrobenius
 open PadicHodge

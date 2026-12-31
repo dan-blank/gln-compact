@@ -6,8 +6,6 @@ import Functoriality.SmallRank.LFunctions.LocalRankinSelberg.LocalConverseTheore
 import Functoriality.SmallRank.HeckeAlgebras.SphericalRepresentations.CasselmanShalika
 section
 open NumberField IsDedekindDomain Matrix Filter Topology MeasureTheory Polynomial
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace WeilDeligneDictionary.SymmetricLaurentCoefficients
@@ -104,8 +102,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology MeasureTheory Polynomial
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace WeilDeligneDictionary.SymmetricLaurentCoefficients

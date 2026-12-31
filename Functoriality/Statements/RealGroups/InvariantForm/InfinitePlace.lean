@@ -7,8 +7,6 @@ import Functoriality.SmallRank.RealGroups.UnitaryExponents.ArchimedeanPlace
 import Functoriality.SmallRank.RealGroups.UnitaryExponents.SchurTest
 open NumberField Matrix MeasureTheory
 open scoped Classical ContDiff Matrix.Norms.Operator ComplexConjugate
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace InducedModule.Form
 open SymplecticTransfer (rt)

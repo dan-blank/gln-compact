@@ -3,7 +3,6 @@ import AnabelianGeometry.ReciprocityLaw.DeRham.Duality
 import AnabelianGeometry.ReciprocityLaw.HodgeTateWeights.FillingExists
 import AnabelianGeometry.ReciprocityLaw.HodgeTateWeights.LocalBasic
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Strong.WeightOne

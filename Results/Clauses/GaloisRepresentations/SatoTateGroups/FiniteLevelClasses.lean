@@ -1,7 +1,6 @@
 import Results.Clauses.GaloisRepresentations.SatoTateGroups.Steps
 import Results.Clauses.GaloisRepresentations.SatoTateGroups.TopologicalGeneralLinear
 
-set_option autoImplicit false
 
 noncomputable section
 

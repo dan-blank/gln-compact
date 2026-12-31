@@ -2,8 +2,6 @@ import ArtinConjecture.GaloisFields.LocalFields.LocalNorm.UltrametricProducts
 import ArtinConjecture.GaloisFields.LocalFields.LocalNorm.PadicEmbedding
 import ArtinConjecture.GaloisFields.LocalFields.LocalNorm.NormAsProduct
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 open NumberField IsDedekindDomain
 noncomputable section
 namespace ArtinGaloisProofs.LocalNormPrimesOver

@@ -8,8 +8,6 @@ import Functoriality.SmallRank.TraceFormula.TwistedUnfolding.ParabolicSupport
 section
 open Matrix MeasureTheory Filter Topology Module
 open scoped Kronecker Matrix.Norms.Operator ContDiff
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace ArchimedeanBlockDecomposition
@@ -119,8 +117,6 @@ end
 section
 open Matrix MeasureTheory Filter Topology Module
 open scoped Kronecker Matrix.Norms.Operator ContDiff
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace ArchimedeanBlockDecomposition
@@ -263,8 +259,6 @@ end
 section
 open Matrix Module MeasureTheory Filter Topology
 open scoped Kronecker Matrix.Norms.Operator ContDiff
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace ArchimedeanBlockDecomposition
@@ -380,8 +374,6 @@ end
 section
 open Matrix Module MeasureTheory Filter Topology
 open scoped Kronecker Matrix.Norms.Operator ContDiff
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace ArchimedeanBlockDecomposition
@@ -485,8 +477,6 @@ end
 section
 open Matrix Module MeasureTheory Filter Topology
 open scoped Kronecker Matrix.Norms.Operator ContDiff
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace ArchimedeanBlockDecomposition
@@ -527,8 +517,6 @@ end
 section
 open Matrix Module MeasureTheory Filter Topology
 open scoped Kronecker Matrix.Norms.Operator ContDiff
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace ArchimedeanBlockDecomposition
@@ -578,16 +566,12 @@ end ArchimedeanBlockDecomposition
 end TwistedTraceFormula
 end
 end
-section
 namespace TwistedTraceFormula.C
 theorem locLem' : ∀ N, TwistedTraceFormula.C.LocLem' (N := N) := TwistedTraceFormula.ArchimedeanBlockDecomposition.locLem_of TwistedTraceFormula.ArchimedeanBlockDecomposition.eqvP TwistedTraceFormula.ArchimedeanBlockDecomposition.bdP
 end TwistedTraceFormula.C
-end
 section
 open NumberField Matrix MeasureTheory Measure Filter Topology
 open scoped Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C
@@ -717,8 +701,6 @@ end
 section
 open NumberField Matrix MeasureTheory Measure Filter Topology
 open scoped Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C
@@ -777,8 +759,6 @@ end
 section
 open NumberField Matrix MeasureTheory Measure Filter Topology
 open scoped Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C
@@ -878,8 +858,6 @@ end
 section
 open NumberField Matrix MeasureTheory Measure Filter Topology
 open scoped Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C
@@ -968,8 +946,6 @@ end
 section
 open NumberField Matrix MeasureTheory Measure Filter Topology
 open scoped Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C
@@ -1102,8 +1078,6 @@ end
 section
 open NumberField Matrix MeasureTheory Measure Filter Topology
 open scoped Matrix.Norms.Operator Convolution
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C
@@ -1174,8 +1148,6 @@ end
 section
 open NumberField Matrix MeasureTheory Measure Filter Topology
 open scoped Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C

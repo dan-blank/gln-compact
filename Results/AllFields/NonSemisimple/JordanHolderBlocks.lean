@@ -1,7 +1,6 @@
 import Results.AllFields.NonSemisimple.Statement
 import Reciprocity.AllWeights.EtaleCohomology.WeightMonodromy.JordanHolder
 
-set_option autoImplicit false
 
 open Matrix Polynomial ReciprocityAllWeights.EtaleCohomologyOfVarieties
 

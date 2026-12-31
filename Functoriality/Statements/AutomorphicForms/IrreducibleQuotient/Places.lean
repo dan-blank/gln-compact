@@ -2,7 +2,6 @@ import Functoriality.Statements.Statements.LanglandsQuotients.GlobalBlocks
 import Functoriality.SmallRank.AutomorphicForms.FlathNumberField.Main
 open NumberField
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule.TypeSpaceFiniteDim
 open SymplecticTransfer (rt)

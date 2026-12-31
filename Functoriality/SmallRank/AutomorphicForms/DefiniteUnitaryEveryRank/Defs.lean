@@ -131,8 +131,6 @@ open IsDedekindDomain CharactersWithLocalConditions AutomorphyLiftingStatement L
 open AutomorphicRepresentationsGL (Cusp)
 open _root_.TameTaylorWilesSystems hiding Aut
 open _root_.TameTaylorWilesSystems.UnitaryFormTowers
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 
 namespace AutomorphyLifting.E
 namespace UnitaryLevelSystemAllRanks
@@ -271,7 +269,6 @@ section
 
 open scoped Matrix Classical NumberField Kronecker
 open IsDedekindDomain IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
-set_option linter.unusedSectionVars false
 
 namespace AutomorphyLifting
 namespace E
@@ -427,7 +424,6 @@ section
 
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing
 open AutomorphicRepresentationsGL (Cusp)
-set_option linter.unusedSectionVars false
 
 namespace AutomorphyLifting.E
 namespace LiftingCoefficientField
@@ -537,9 +533,6 @@ section
 open scoped Matrix Classical NumberField
 open IsDedekindDomain IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
 open AutomorphicRepresentationsGL (Cusp)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.style.haveILetI false
 
 namespace AutomorphyLifting.E
 open _root_.TameTaylorWilesSystems hiding Aut

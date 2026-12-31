@@ -5,7 +5,6 @@ import Functoriality.SmallRank.AutomorphicForms.DefiniteUnitaryGroups.UnitaryGro
 import Functoriality.SmallRank.PadicGroups.TameDivisionAlgebra.ReducedNormTwist
 import Functoriality.SmallRank.PadicGroups.DivisionAlgebraRepresentations.TameCharacters
 import Functoriality.SmallRank.Statements.SimpleTraceFormula.SmoothRepresentations
-section
 namespace BaseChangeAndInduction.SelfTwistMultiplicities
 theorem totient_small {N c : ℕ} (h : Nat.totient N = c) (hc : c = 1 ∨ Odd c) : N ≤ 2 := by
   by_contra l
@@ -89,7 +88,6 @@ theorem order_dvd {N t m q : ℕ} (hN : 0 < N) (hm : m.Prime) (h2 : m ≠ 2) (ht
       have n0 : 0 < N₁ := Nat.pos_of_ne_zero fun c => by simp [c] at hN₁; omega
       rcases (by omega : N₁ = 1 ∨ N₁ = 2) with h | h <;> simp [h]
 end BaseChangeAndInduction.SelfTwistMultiplicities
-end
 section
 open scoped Classical
 namespace BaseChangeAndInduction.SelfTwistMultiplicities
@@ -181,7 +179,6 @@ section
 open scoped NumberField TensorProduct Matrix Topology Classical Pointwise
 open IsDedekindDomain NumberField AutomorphyLiftingStatement CharactersWithLocalConditions Polynomial DefiniteUnitaryGroup
 open WeilDeligneTheory (Mat Irred)
-set_option linter.unusedSectionVars false
 namespace BaseChangeAndInduction.SelfTwistMultiplicities
 variable {n : ℕ} {E : Type} [Field E] [NumberField E] [IsCMField E]
   {B : Type} [DivisionRing B] [Algebra E B] [StarRing B] [StarModule E B] [FiniteDimensional E B]
@@ -248,7 +245,6 @@ section
 open scoped NumberField TensorProduct Matrix Topology Classical Pointwise
 open IsDedekindDomain NumberField AutomorphyLiftingStatement CharactersWithLocalConditions Polynomial DefiniteUnitaryGroup
 open WeilDeligneTheory (Mat Irred)
-set_option linter.unusedSectionVars false
 namespace BaseChangeAndInduction.SelfTwistMultiplicities
 variable {n : ℕ} {E : Type} [Field E] [NumberField E] [IsCMField E]
   {B : Type} [DivisionRing B] [Algebra E B] [StarRing B] [StarModule E B] [FiniteDimensional E B]
@@ -361,7 +357,6 @@ section
 open scoped NumberField TensorProduct Matrix Topology Classical Pointwise
 open IsDedekindDomain NumberField AutomorphyLiftingStatement CharactersWithLocalConditions Polynomial DefiniteUnitaryGroup
 open WeilDeligneTheory (Mat Irred)
-set_option linter.unusedSectionVars false
 namespace BaseChangeAndInduction.SelfTwistMultiplicities
 variable {n : ℕ} {E : Type} [Field E] [NumberField E] [IsCMField E]
   {B : Type} [DivisionRing B] [Algebra E B] [StarRing B] [StarModule E B] [FiniteDimensional E B]
@@ -437,7 +432,6 @@ section
 open scoped NumberField TensorProduct Matrix Topology Classical Pointwise
 open IsDedekindDomain NumberField AutomorphyLiftingStatement CharactersWithLocalConditions Polynomial DefiniteUnitaryGroup
 open WeilDeligneTheory (Mat Irred)
-set_option linter.unusedSectionVars false
 namespace BaseChangeAndInduction.SelfTwistMultiplicities
 theorem normExponent_mod_two {Q : ℕ} (hQ : Odd Q) (n : ℕ) : NormExponent₂ Q n % 2 = n % 2 := by
   induction n with
@@ -597,7 +591,6 @@ section
 open scoped NumberField TensorProduct Matrix Topology Classical Pointwise
 open IsDedekindDomain NumberField AutomorphyLiftingStatement CharactersWithLocalConditions Polynomial DefiniteUnitaryGroup
 open WeilDeligneTheory (Mat Irred)
-set_option linter.unusedSectionVars false
 namespace BaseChangeAndInduction.SelfTwistMultiplicities
 theorem fixed_image {R κ : Type} [CommRing R] [Field κ] (I : Ideal R) [hI : I.IsMaximal] [Finite (R ⧸ I)]
     (φ : R →+* κ) (h : I ≤ RingHom.ker φ) (c : κ) (hc : c ^ Nat.card (R ⧸ I) = c) : ∃ b, φ b = c := by
@@ -675,7 +668,6 @@ section
 open scoped NumberField TensorProduct Matrix Topology Classical Pointwise
 open IsDedekindDomain NumberField AutomorphyLiftingStatement CharactersWithLocalConditions Polynomial DefiniteUnitaryGroup
 open WeilDeligneTheory (Mat Irred)
-set_option linter.unusedSectionVars false
 namespace BaseChangeAndInduction.SelfTwistMultiplicities
 variable {n : ℕ} {E : Type} [Field E] [NumberField E] [IsCMField E]
   {B : Type} [DivisionRing B] [Algebra E B] [StarRing B] [StarModule E B] [FiniteDimensional E B]
@@ -735,7 +727,6 @@ open scoped NumberField TensorProduct Matrix Topology Classical Pointwise WithZe
 open IsDedekindDomain NumberField AutomorphyLiftingStatement CharactersWithLocalConditions Polynomial DefiniteUnitaryGroup
 open WeilDeligneTheory (Mat Irred)
 open AutomorphicComparison (Rp)
-set_option linter.unusedSectionVars false
 namespace BaseChangeAndInduction.SelfTwistMultiplicities
 section
 variable {G : Type} [Group G] {d : ℕ}
@@ -821,7 +812,6 @@ open scoped NumberField TensorProduct Matrix Topology Classical Pointwise WithZe
 open IsDedekindDomain NumberField AutomorphyLiftingStatement CharactersWithLocalConditions Polynomial DefiniteUnitaryGroup
 open WeilDeligneTheory (Mat Irred)
 open AutomorphicComparison (Rp)
-set_option linter.unusedSectionVars false
 namespace BaseChangeAndInduction.SelfTwistMultiplicities
 variable {n : ℕ} {E : Fld} [NumberField E] [IsCMField E]
   {B : Type} [DivisionRing B] [Algebra E B] [StarRing B] [StarModule E B] [FiniteDimensional E B]
@@ -851,7 +841,6 @@ open scoped NumberField TensorProduct Matrix Topology Classical Pointwise WithZe
 open IsDedekindDomain NumberField AutomorphyLiftingStatement CharactersWithLocalConditions Polynomial DefiniteUnitaryGroup
 open WeilDeligneTheory (Mat Irred)
 open AutomorphicComparison (Rp)
-set_option linter.unusedSectionVars false
 namespace BaseChangeAndInduction.SelfTwistMultiplicities
 variable {n : ℕ} {E : Fld} [NumberField E] [IsCMField E]
   {B : Type} [DivisionRing B] [Algebra E B] [StarRing B] [StarModule E B] [FiniteDimensional E B]
@@ -905,7 +894,6 @@ open scoped NumberField TensorProduct Matrix Topology Classical Pointwise WithZe
 open IsDedekindDomain NumberField AutomorphyLiftingStatement CharactersWithLocalConditions Polynomial DefiniteUnitaryGroup
 open WeilDeligneTheory (Mat Irred)
 open AutomorphicComparison (Rp)
-set_option linter.unusedSectionVars false
 namespace BaseChangeAndInduction.SelfTwistMultiplicities
 variable {n : ℕ} {E : Fld} [NumberField E] [IsCMField E]
   {B : Type} [DivisionRing B] [Algebra E B] [StarRing B] [StarModule E B] [FiniteDimensional E B]

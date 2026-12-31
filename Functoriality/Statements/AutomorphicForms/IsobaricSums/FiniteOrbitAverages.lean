@@ -4,7 +4,6 @@ import Functoriality.SmallRank.HeckeAlgebras.HeckePolynomials.HeckeSumIntegral
 section
 open Finset
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace IsobaricSumTheory.HeckeOrbitAverages
 section act
@@ -175,7 +174,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Finset
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace IsobaricSumTheory.HeckeOrbitAverages
 open SymplecticTransfer AdelicSymplecticBasics LocalHarmonicAnalysis.Sph UnitarySimilitudeShimura.HeckePolynomialTransfer
@@ -270,7 +268,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Finset
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace IsobaricSumTheory.HeckeOrbitAverages
 open SymplecticTransfer AdelicSymplecticBasics LocalHarmonicAnalysis.Sph
@@ -429,7 +426,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Finset
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace IsobaricSumTheory
 namespace HeckeOrbitAverages

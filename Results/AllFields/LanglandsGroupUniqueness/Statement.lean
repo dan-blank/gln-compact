@@ -1,7 +1,6 @@
 import Results.AllFields.WeilForm.Statement
 import Results.AllFields.WeilFormLifts.GlobalParameterDefs
 
-set_option autoImplicit false
 
 open NumberField
 

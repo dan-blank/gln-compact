@@ -2,10 +2,7 @@ import ArtinConjecture.AllFields.Monodromy.PointsAndMoments
 import ArtinConjecture.SolubleLayers.Algebra.IwasawaAlgebra.Main
 import Mathlib
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 namespace ArtinAllFieldsProofs.DistinguishedPolynomialComparison
 open ArtinSoluble Iwasawa IsLocalRing Polynomial ArtinAllFields
 

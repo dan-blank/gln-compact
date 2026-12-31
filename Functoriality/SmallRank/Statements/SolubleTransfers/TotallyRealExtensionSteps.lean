@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.AutomorphicForms.SystemsOfForms.MatrixAveraging
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers.N
 open AutomorphicRepresentationsGL hiding WBC

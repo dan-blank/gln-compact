@@ -3,7 +3,6 @@ import ArtinConjecture.SolubleLayers.AutomorphicForms.LocalComponents.CentralCha
 import ArtinConjecture.SolubleLayers.AutomorphicForms.AutomorphicFamilies.TowerOfLevels
 
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 open ArtinSoluble ArtinSoluble.L NumberField
 

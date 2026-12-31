@@ -4,7 +4,6 @@ import ArtinConjecture.AllFields.EveryField.Operators.RankOneMainConjecture.Expl
 import ArtinConjecture.AllFields.EveryField.Operators.RankOneMainConjecture.ExplicitUnit.TwistRetraction
 import ArtinConjecture.AllFields.EveryField.Operators.RankOneMainConjecture.ExplicitUnit.LocalUnit
 import ArtinConjecture.AllFields.EveryField.Companions.LocalTorus
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinAllFields.EF.MC.ExplicitLocalUnit
 open scoped Classical Matrix PowerSeries

@@ -1,6 +1,5 @@
 import AnabelianGeometry.TeichmullerForms.Theta.Volume.Differentials
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Theta.Volume

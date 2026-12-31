@@ -4,7 +4,6 @@ import Functoriality.Statements.ArchimedeanParameters.ExistenceUniquenessWeights
 import Functoriality.Statements.AutomorphicForms.CuspidalRepresentations.TransferCuspidality
 open NumberField IsDedekindDomain Complex Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace CompletedLFunctionTheory
 open CharactersWithLocalConditions (Fld)

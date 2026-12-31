@@ -164,7 +164,6 @@ end SymmetricPowerStrongIrreducibility
 end DeRhamReciprocity.N
 end
 end
-section
 
 namespace DeRhamReciprocity.N
 
@@ -173,7 +172,6 @@ theorem separationAndDensity_holds : SeparationAndDensity :=
 
 end DeRhamReciprocity.N
 
-end
 section
 
 open scoped Matrix Pointwise Classical
@@ -229,7 +227,6 @@ theorem sdCalc : SdCalc := by
 end DeRhamReciprocity.N.SelfDualCalculation
 end
 end
-section
 
 noncomputable section
 namespace DeRhamReciprocity.N.SelfDualRegularity
@@ -254,8 +251,6 @@ theorem noBreakOppositeClusters_of_localClusterBreak (h : SeedBreakStatements.Lo
 end DeRhamReciprocity.N.SelfDualRegularity
 
 end
-end
-section
 
 namespace DeRhamReciprocity.N.SeedBreakStatements
 
@@ -264,7 +259,6 @@ theorem localCrystallineClusterBreak_holds (hS : ∀ (p : ℕ) [Fact p.Prime], D
 
 end DeRhamReciprocity.N.SeedBreakStatements
 
-end
 section
 
 open scoped Matrix Pointwise Classical
@@ -410,7 +404,6 @@ end DeRhamReciprocity.N
 
 end
 end
-section
 
 noncomputable section
 namespace DeRhamReciprocity.N
@@ -432,8 +425,6 @@ theorem xLoopOf_holds : XLoopOf := NonpolarisedMain₃.xLoopOf_of_stepF Auxiliar
 end DeRhamReciprocity.N
 
 end
-end
-section
 
 noncomputable section
 namespace DeRhamReciprocity.N
@@ -501,8 +492,6 @@ theorem inputs_of_purity_statements (gal : W0.GaloisRepOfForms False) (lift : Li
 
 end DeRhamReciprocity.N
 end
-end
-section
 
 noncomputable section
 namespace DeRhamReciprocity.N
@@ -524,5 +513,4 @@ theorem potential_automorphy_potCrystalline_of_inputs (gal : W0.GaloisRepOfForms
     (NonpolarisedMain.oneOf) (potentialAutomorphyOf_of_addOneFiller UntensorStages.untensoringStep_holds) potCrystallineAutomorphyImplication_holds
 
 end DeRhamReciprocity.N
-end
 end

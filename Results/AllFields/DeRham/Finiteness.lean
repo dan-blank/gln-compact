@@ -4,7 +4,6 @@ import Results.Clauses.EtaleCohomology.Mixed.RelativeCohomologyFunctoriality
 import Results.Clauses.EtaleCohomology.Mixed.LongExactSequence
 import Reciprocity.AllWeights.PadicHodgeTheory.PeriodSheaf.DualGysinClasses
 
-set_option autoImplicit false
 
 open CategoryTheory AlgebraicGeometry Function ReciprocityAllWeights.EtaleCohomologyOfVarieties ReciprocityAllWeights.EtaleCohomologyOfVarieties.DeRhamComparison
 

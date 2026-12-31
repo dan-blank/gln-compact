@@ -1,7 +1,6 @@
 import ZilberPink.Siegel.GaloisAction.MarkingsExistence
 import ZilberPink.Siegel.AlgebraicityStatements
 import ZilberPink.Siegel.ThetaHeightComparison.Defs
-set_option autoImplicit false
 
 namespace SiegelZilberPink.ThetaGaloisAction
 

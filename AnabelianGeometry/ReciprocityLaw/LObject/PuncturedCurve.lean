@@ -1,7 +1,6 @@
 import AnabelianGeometry.ReciprocityLaw.Layers.Places
 import AnabelianGeometry.ReciprocityLaw.Layers.Cusps
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.LObject.SecondHomology

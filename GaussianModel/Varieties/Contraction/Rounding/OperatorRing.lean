@@ -1,7 +1,6 @@
 import GaussianModel.Varieties.Contraction.Rounding.FreeSheaves
 import GaussianModel.Varieties.Contraction.Kernel
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace GaussianVarieties.Contract
 open Filter Module RamanujanBound Function Finset Local

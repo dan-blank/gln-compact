@@ -3,7 +3,6 @@ import AnabelianGeometry.ReciprocityLaw.Schemes.Statements
 import AnabelianGeometry.ReciprocityLaw.GaloisRepresentations.Statements
 import AnabelianGeometry.ReciprocityLaw.HodgeTateWeights.FillingDefs
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw
 open NumberField Filter Polynomial

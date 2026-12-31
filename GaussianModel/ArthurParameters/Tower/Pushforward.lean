@@ -9,7 +9,6 @@ open scoped ENNReal
 
 noncomputable section
 
-set_option linter.unusedSectionVars false
 
 def extra (q : ℕ) : (ℕ → ℝ) →ₗ[ℝ] ℝ := ∑ s ∈ .range (q + 1), ((-1) ^ s * (q + 1).choose (s + 1) : ℝ) • LinearMap.proj s
 

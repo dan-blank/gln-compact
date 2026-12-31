@@ -1,6 +1,5 @@
 import AnabelianGeometry.TeichmullerForms.Prym.ZeroSums
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Prym

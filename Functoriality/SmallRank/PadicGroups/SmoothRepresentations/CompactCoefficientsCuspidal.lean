@@ -4,7 +4,6 @@ import Functoriality.SmallRank.PadicGroups.MetaplecticCover.ModulusCharacter
 import Functoriality.SmallRank.Adeles.AdelicGroups.ProductMeasures
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WhittakerFunctionals
 open SymplecticTransfer SymplecticTransfer.GeometricLemmaDoubleCoset AdelicSymplecticBasics
@@ -120,7 +119,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WhittakerFunctionals
 open SymplecticTransfer SymplecticTransfer.GeometricLemmaDoubleCoset AdelicSymplecticBasics

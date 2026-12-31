@@ -3,7 +3,6 @@ import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Tactic
 
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace FormsAsCovers.Summit.Robustness.Exact
 open QuaternionForms Finset Submodule
 open scoped ENNReal

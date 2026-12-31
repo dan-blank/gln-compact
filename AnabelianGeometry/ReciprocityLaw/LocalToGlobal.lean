@@ -1,6 +1,5 @@
 import AnabelianGeometry.ReciprocityLaw.IntermediateStatements
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw
 open NumberField Filter

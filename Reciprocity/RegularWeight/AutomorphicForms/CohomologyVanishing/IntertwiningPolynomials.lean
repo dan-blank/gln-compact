@@ -109,7 +109,6 @@ end IntertwiningPolynomials
 end IntegralDuality
 
 open ArithmeticGroupCohomology (Level)
-set_option linter.unusedSectionVars false
 
 namespace IntegralDuality
 namespace TranslationKernelSum
@@ -169,8 +168,6 @@ open ArithmeticGroupCohomology (Level)
 open AutomorphicCohomology (unitaryLevelAwayFrom unitaryCongruenceSubgroup₂ ιU)
 open Classicality (ComplexCohomology cyC bdU UnitaryLines)
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace IntegralDuality
@@ -303,8 +300,6 @@ open ArithmeticGroupCohomology (Level)
 open AutomorphicCohomology (unitaryLevelAwayFrom unitaryCongruenceSubgroup₂)
 open Classicality
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace IntegralDuality
@@ -463,8 +458,6 @@ open ArithmeticGroupCohomology (Level)
 open AutomorphicCohomology (unitaryLevelAwayFrom unitaryCongruenceSubgroup₂)
 open Classicality
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace IntegralDuality
@@ -571,8 +564,6 @@ open CharactersWithLocalConditions (Fld)
 open IwahoriModel (Rank)
 open Classicality
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace IntegralDuality
@@ -651,7 +642,6 @@ end IntegralDuality
 
 end
 end
-section
 noncomputable section
 namespace UnitaryVanishing
 open IwahoriModel (Rank)
@@ -659,11 +649,8 @@ variable [Rank]
 theorem van_all : Van := van_ofD NearbyCycles.uniformAbstractVanishing_zmod_prime_pow
 end UnitaryVanishing
 end
-end
-section
 noncomputable section
 namespace IntegralDuality
 theorem vanU_holds : Classicality.T.UnitaryCohomologyVanishing := vanU_of_torsionVanishing (fun {_} => AutomorphicCohomology.torsionCoefficientVanishingStatement_of UnitaryVanishing.van_all) unitary_level_induced Classicality.smFin_holds AutomorphicCohomology.shK_holds unitaryCohomologyBounds_holds
 end IntegralDuality
-end
 end

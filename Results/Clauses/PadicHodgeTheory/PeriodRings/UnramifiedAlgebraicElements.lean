@@ -3,7 +3,6 @@ import Reciprocity.AllWeights.PadicHodgeTheory.PeriodRingComparison.Tilt
 import Reciprocity.AllWeights.PadicHodgeTheory.PrimitiveComparison.TiltOfIntegers
 import PadicHodgeTheory.DeRham.RobbaRings.GaussIrrationalRadiusField
 
-set_option autoImplicit false
 
 noncomputable section
 

@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.LFunctions.KatzMeasureRelations.AllPrimesStatements
 import ArtinConjecture.AllFieldsProofs.LFunctions.GaloisKatzMeasure.ModulusLevel
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open NumberField IsDedekindDomain
 namespace ArtinAllFieldsLemmas.GaloisProjectionUnramified

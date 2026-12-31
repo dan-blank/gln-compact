@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.PeriodBound.ChartStatements
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.PeriodBound.Rescaling.EtaleModelOfBase
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.PeriodBound.Rescaling.Theta
 
-set_option autoImplicit false
 
 noncomputable section
 

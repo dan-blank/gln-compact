@@ -1,6 +1,5 @@
 import Mathlib
 import ZilberPink.Siegel.AxSchanuel.Statements.Part06
-set_option autoImplicit false
 
 namespace SiegelZilberPink.AxSchanuelOnArc
 

@@ -2,7 +2,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.DestabilisingCell
 import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.Matrices.Product.LocalRing
 import GaussianModel.QuaternionForms.Rings.TensorPowers
 
-set_option linter.unusedSectionVars false
 
 noncomputable section
 

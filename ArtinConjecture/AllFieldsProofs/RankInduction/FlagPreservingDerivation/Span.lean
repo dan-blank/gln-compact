@@ -2,7 +2,6 @@ import Mathlib
 import ArtinConjecture.AllFields.GaloisPoints.TriangularAlgebra
 import ArtinConjecture.AllFields.EveryField.RankInduction.Defs
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 namespace ArtinAllFieldsProofs.FlaggedDualDerivations
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.RankInduction₂ ArtinAllFields.Gal

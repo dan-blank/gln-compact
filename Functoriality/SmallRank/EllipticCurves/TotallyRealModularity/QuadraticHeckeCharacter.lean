@@ -10,7 +10,6 @@ import Functoriality.SmallRank.AutomorphicForms.FieldTransport.Completions
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TotallyRealModularity.QuadraticHeckeCharacter
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory AutomorphicRepresentationsGL
@@ -115,7 +114,6 @@ end
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TotallyRealModularity.QuadraticHeckeCharacter
 open CharactersWithLocalConditions AutomorphyLiftingStatement AutomorphicRepresentationsGL

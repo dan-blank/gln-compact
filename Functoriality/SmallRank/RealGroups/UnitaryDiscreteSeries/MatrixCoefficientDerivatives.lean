@@ -3,7 +3,6 @@ import Functoriality.SmallRank.RealGroups.UnitaryDiscreteSeries.SingularValueDec
 section
 open Matrix Filter Topology
 open scoped InnerProductSpace
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker.Hs
 open LocalHarmonicAnalysis LocalHarmonicAnalysis.Hs AutomorphicComparison
@@ -173,7 +172,6 @@ end
 section
 open Matrix Filter Topology
 open scoped InnerProductSpace
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker.Hs
 open LocalHarmonicAnalysis LocalHarmonicAnalysis.Hs AutomorphicComparison
@@ -383,7 +381,6 @@ end
 section
 open Matrix Filter Topology Finset
 open scoped InnerProductSpace
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker
 namespace Hs

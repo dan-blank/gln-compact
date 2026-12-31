@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.Statements.BaseChange.InducedDeterminant
 import ArtinConjecture.GaloisFields.Statements.BaseChange.UnramifiedComparison
 import ArtinConjecture.GaloisFields.GaloisRepresentations.Determinants.LocalInductionFormula
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 open NumberField
 namespace ArtinGaloisProofs.DeterminantOfInduction
 open LocalCorrespondence ArtinGalois.Par

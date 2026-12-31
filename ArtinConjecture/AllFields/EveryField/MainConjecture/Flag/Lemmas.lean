@@ -1,6 +1,5 @@
 import ArtinConjecture.SolubleLayers.Algebra.Normality.Nagata
 import ForMathlib.Compatibility.MemLp
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.EF.MC.Flag
 open ArtinSoluble ArtinSoluble.CA IsLocalRing Filter
 variable {p : ℕ} [hp : Fact p.Prime] {A B : Type} [CommRing A] [CommRing B]

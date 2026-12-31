@@ -2,7 +2,6 @@ import Results.Clauses.AutomorphicForms.CuspFormCorrespondence.Steps
 import Functoriality.SmallRank.ClassFieldTheory.ArtinMap.StandardAdditiveCharacter
 import Functoriality.SmallRank.Adeles.AdelicGroups.LocalField
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Complex IsDedekindDomain

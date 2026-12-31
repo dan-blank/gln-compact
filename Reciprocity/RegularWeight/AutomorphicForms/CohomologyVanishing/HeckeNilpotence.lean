@@ -24,7 +24,6 @@ open ArithmeticGroupCohomology (Level)
 open ArithmeticGroupCohomology.Top (Cos)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 namespace TrivialPieceAnnihilator
@@ -152,7 +151,6 @@ section
 open CategoryTheory Classicality
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 namespace PermutationPieceAnnihilator
@@ -255,7 +253,6 @@ section
 open CategoryTheory Classicality
 open scoped Classical
 
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace IntegralDuality
@@ -379,7 +376,6 @@ section
 
 open ArithmeticGroupCohomology.Top (Cos)
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 namespace FiniteCosetRepresentatives
@@ -439,7 +435,6 @@ open IwahoriModel (Rank)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel levelAwayFromPrime levelArithmeticSubgroup)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 namespace InducedLevelModule
@@ -649,7 +644,6 @@ open IwahoriModel (Rank)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel MaximalCompactAtQ piQ)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 namespace OperatorPrimePowerAnnihilation
@@ -722,7 +716,6 @@ end OperatorPrimePowerAnnihilation
 end IntegralDuality
 end
 end
-section
 
 namespace IntegralDuality
 
@@ -732,13 +725,11 @@ theorem opE : NormalFiniteIndexLevel.OpE := by
 
 end IntegralDuality
 
-end
 section
 
 open ArithmeticGroupCohomology.Top (Cpc sat Nice)
 open ArithmeticGroupCohomology.Top (Cos)
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 namespace TrivialGroupDatum
@@ -824,7 +815,6 @@ end TrivialGroupDatum
 end IntegralDuality
 end
 end
-section
 
 namespace IntegralDuality
 
@@ -832,8 +822,6 @@ theorem groupDatumNonempty_holds : NormalFiniteIndexLevel.GroupDatumNonempty := 
 
 end IntegralDuality
 
-end
-section
 
 noncomputable section
 namespace IntegralDuality
@@ -844,8 +832,6 @@ theorem idC_of (hE : TwistedLatticeFiltration.OcE) : HeckeFinitenessDatum.Cohomo
 end IntegralDuality
 
 end
-end
-section
 
 noncomputable section
 namespace IntegralDuality
@@ -857,11 +843,8 @@ theorem hkFin : HeckeNilpotenceProperty.HeckeNilpotentOnFiniteModules :=
 end IntegralDuality
 
 end
-end
-section
 noncomputable section
 namespace IntegralDuality
 theorem hkNil : Classicality.T.HeckeResiduallyFiniteField := hkNil_of hkFin
 end IntegralDuality
-end
 end

@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.Statements.Automorphy.FormsCorrespondence
 import Functoriality.SmallRank.AutomorphicForms.CuspFormVectors.UnipotentRadical
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open scoped Classical
 open NumberField MeasureTheory
 noncomputable section

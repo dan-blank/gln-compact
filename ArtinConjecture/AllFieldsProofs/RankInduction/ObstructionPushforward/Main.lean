@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.Selmer.Obstruction.Main
 
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 namespace ArtinAllFieldsProofs.EndoObstructionModPullback
 open ArtinAllFields ArtinSoluble DiscreteCohomology Dual Function ArtinAllFields.AppS.SelmerObstruction

@@ -1,10 +1,8 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GroupSchemeQuotients.JacobianSliceRelationSwap
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.EndomorphismDegree.JacobianEtaleKernelCardinality
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.MultiplicationMap.JacobianLiftsDifferByTorsionTranslate
-section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_etale_isSeparated_quasiCompact_pullback_snd_action_slice
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
@@ -13,11 +11,8 @@ universe u
 
 end S_GoodReductionJacobian_RelativeGroupLaw_etale_isSeparated_quasiCompact_pullback_snd_action_slice
 end FermatProofs
-end
-section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_opens_isFinite_morphismRestrict_action_slice_maximal_stable
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 
@@ -377,11 +372,8 @@ theorem _root_.GoodReductionJacobian.RelativeGroupLaw.exists_opens_isFinite_morp
             preimage_mono' _ hinv
 end S_GoodReductionJacobian_RelativeGroupLaw_exists_opens_isFinite_morphismRestrict_action_slice_maximal_stable
 end FermatProofs
-end
-section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_preimage_eq_preimage_and_isFinite_pullback_snd_action_slice_of_stable
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 
@@ -571,11 +563,8 @@ theorem _root_.GoodReductionJacobian.RelativeGroupLaw.preimage_eq_preimage_and_i
     morphismRestrict_pullback_snd @IsFinite _ j U hUfin⟩
 end S_GoodReductionJacobian_RelativeGroupLaw_preimage_eq_preimage_and_isFinite_pullback_snd_action_slice_of_stable
 end FermatProofs
-end
-section
 namespace FermatProofs.S_Algebra_QuasiFinite_exists_not_mem_finite_awayMap_of_mem_minimalPrimes
 
-set_option autoImplicit false
 
 universe u
 
@@ -732,11 +721,8 @@ theorem _root_.Algebra.QuasiFinite.exists_not_mem_finite_awayMap_of_mem_minimalP
   simpa using fun a (_ : a ∈ gens) => ht a
 end S_Algebra_QuasiFinite_exists_not_mem_finite_awayMap_of_mem_minimalPrimes
 end FermatProofs
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_LocallyQuasiFinite_exists_not_mem_isFinite_morphismRestrict_basicOpen_of_mem_minimalPrimes
 
-set_option autoImplicit false
 
 universe u
 
@@ -929,11 +915,8 @@ end AlgebraicGeometry.GenericFinitenessLocal
 
 end S_AlgebraicGeometry_LocallyQuasiFinite_exists_not_mem_isFinite_morphismRestrict_basicOpen_of_mem_minimalPrimes
 end FermatProofs
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_LocallyQuasiFinite_exists_isFinite_morphismRestrict_of_irreducibleSpace
 
-set_option autoImplicit false
 
 universe u
 
@@ -989,11 +972,8 @@ theorem _root_.AlgebraicGeometry.LocallyQuasiFinite.exists_isFinite_morphismRest
     exact ((MorphismProperty.arrow_mk_iso_iff @IsFinite (morphismRestrictRestrict f V W)).mp h1)
 end S_AlgebraicGeometry_LocallyQuasiFinite_exists_isFinite_morphismRestrict_of_irreducibleSpace
 end FermatProofs
-end
-section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_base_mem_of_forall_isFinite_morphismRestrict_le_of_stable
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 
@@ -1178,11 +1158,8 @@ theorem _root_.GoodReductionJacobian.RelativeGroupLaw.exists_base_mem_of_forall_
   exact key z hzcl (hW₁U hzW)
 end S_GoodReductionJacobian_RelativeGroupLaw_exists_base_mem_of_forall_isFinite_morphismRestrict_le_of_stable
 end FermatProofs
-end
-section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_pullback_action_slice_mono_and_equivalence_of_preimage_eq
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 
@@ -1444,11 +1421,8 @@ theorem _root_.GoodReductionJacobian.RelativeGroupLaw.pullback_action_slice_mono
 end
 end S_GoodReductionJacobian_RelativeGroupLaw_pullback_action_slice_mono_and_equivalence_of_preimage_eq
 end FermatProofs
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_exists_isAffineOpen_subset_of_finite_of_isAffine
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 universe u
@@ -1510,11 +1484,8 @@ theorem _root_.AlgebraicGeometry.exists_isAffineOpen_subset_of_finite_of_isAffin
     exact (key v.1 r).mp (fun h => hr (Set.mem_biUnion (Finset.mem_coe.mpr (hF.mem_toFinset.mpr hv)) h))
 end S_AlgebraicGeometry_exists_isAffineOpen_subset_of_finite_of_isAffine
 end FermatProofs
-end
-section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_isFinite_flat_locallyOfFinitePresentation_pullback_action_slice_of_preimage_eq
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
@@ -1586,11 +1557,8 @@ theorem _root_.GoodReductionJacobian.RelativeGroupLaw.isFinite_flat_locallyOfFin
     infer_instance
 end S_GoodReductionJacobian_RelativeGroupLaw_isFinite_flat_locallyOfFinitePresentation_pullback_action_slice_of_preimage_eq
 end FermatProofs
-end
-section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_opens_saturated_finiteLocallyFree_sliceRelation_of_etale
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 
@@ -1681,4 +1649,3 @@ theorem _root_.GoodReductionJacobian.RelativeGroupLaw.exists_opens_saturated_fin
   exact ⟨W, hW, fun r hr => hFW ⟨r, hr, rfl⟩⟩
 end S_GoodReductionJacobian_RelativeGroupLaw_exists_opens_saturated_finiteLocallyFree_sliceRelation_of_etale
 end FermatProofs
-end

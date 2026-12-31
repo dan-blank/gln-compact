@@ -2,7 +2,6 @@ import Functoriality.SmallRank.AutomorphicForms.CuspidalDensity.Statement
 import Functoriality.SmallRank.PadicGroups.QuasiSplitUnitaryGroups.Topology
 section
 open NumberField Matrix MeasureTheory Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker
 namespace Red
@@ -75,7 +74,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker
 namespace Red
@@ -143,7 +141,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker
 namespace Red
@@ -254,7 +251,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker
 namespace Red
@@ -299,7 +295,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker
 namespace Red
@@ -372,7 +367,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker
 namespace Red
@@ -466,7 +460,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker
 namespace Red
@@ -628,7 +621,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker
 namespace Red
@@ -691,7 +683,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter Set
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker
 namespace Red
@@ -867,7 +858,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter Set
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker
 namespace Red
@@ -976,7 +966,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter Set
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker
 namespace Red
@@ -1041,7 +1030,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter Set
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker
 namespace Red
@@ -1104,7 +1092,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter Set
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker
 namespace Red
@@ -1137,7 +1124,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter Set
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker
 namespace Red
@@ -1362,7 +1348,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter Set
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker
 namespace Red
@@ -1449,7 +1434,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter Set
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker
 namespace Red

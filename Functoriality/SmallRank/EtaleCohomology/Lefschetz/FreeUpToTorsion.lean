@@ -3,7 +3,6 @@ import Functoriality.SmallRank.EtaleCohomology.Foundations.ProjectiveObjects
 import Functoriality.SmallRank.EtaleCohomology.Sections.GlobalSections
 import Functoriality.SmallRank.EtaleCohomology.Foundations.ExtAsArrows
 import Functoriality.SmallRank.EtaleCohomology.Lefschetz.CompositionMaps
-section
 noncomputable section
 namespace EtaleCohomologyTheory
 theorem mod_split {Λ V : Type*} [CommRing Λ] [AddCommGroup V] [Module Λ V] {ι : Type*} [Fintype ι] (c : ι → V)
@@ -44,7 +43,6 @@ theorem ind_transfer {Λ V V' : Type*} [CommRing Λ] [AddCommGroup V] [Module Λ
   intro r hr
   exact ind r (by simpa [map_sum] using congrArg A hr)
 end EtaleCohomologyTheory
-end
 end
 section
 open CategoryTheory Limits AlgebraicGeometry Opposite

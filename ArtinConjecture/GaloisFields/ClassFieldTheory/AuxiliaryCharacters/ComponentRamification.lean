@@ -1,7 +1,5 @@
 import ArtinConjecture.GaloisFields.ClassFieldTheory.AuxiliaryCharacters.InductionIdentities
 set_option autoImplicit false
-set_option linter.style.haveILetI false
-set_option linter.unusedSectionVars false
 open NumberField IsDedekindDomain Filter
 open scoped Classical
 noncomputable section

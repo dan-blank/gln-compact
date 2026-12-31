@@ -9,7 +9,6 @@ open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing I
 open AutomorphicRepresentationsGL (Cusp Hecke UC)
 open PolarisedDeformation (pt Sph HasIwahoriFixedVector UnramifiedWithFrobeniusCharpoly Big Lrg c1)
 open AutomorphicTensorProduct (Isob CF cf satI WBC IsWeakAutomorphicInduction)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TotallyRealModularity.PotentialModularityFields₂
 variable {l : ℕ} [Fact l.Prime]

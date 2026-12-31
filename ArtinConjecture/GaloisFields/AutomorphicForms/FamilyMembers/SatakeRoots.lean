@@ -2,8 +2,6 @@ import ArtinConjecture.GaloisFields.Families.FamilyCount.NearlyEquivalentMembers
 import ForMathlib.Compatibility.MemLp
 import ArtinConjecture.GaloisFields.GaloisRepresentations.ConjugateDual.NearlyEquivalentFormsConductor
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open NumberField
 open scoped Classical
 noncomputable section

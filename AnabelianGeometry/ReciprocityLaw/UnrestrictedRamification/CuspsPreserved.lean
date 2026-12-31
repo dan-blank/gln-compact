@@ -1,7 +1,6 @@
 import AnabelianGeometry.ReciprocityLaw.UnrestrictedRamification.CuspRanks
 import AnabelianGeometry.ReciprocityLaw.Layers.DirectProduct
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Strong

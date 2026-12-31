@@ -4,7 +4,6 @@ public import Mathlib.LinearAlgebra.Matrix.PosDef
 public import Mathlib.LinearAlgebra.SymplecticGroup
 public import Mathlib.Analysis.Complex.Basic
 
-set_option autoImplicit false
 
 @[expose] public section
 

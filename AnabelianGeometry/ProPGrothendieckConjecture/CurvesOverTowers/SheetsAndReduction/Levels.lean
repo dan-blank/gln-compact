@@ -57,7 +57,6 @@ theorem Op_iff_of_Le (l : A.IsCoveringWithSameCusps A₁) (H) : A₁.IsCoveringG
 theorem op_inf_group_of_le (l : A.IsCoveringWithSameCusps A₁) (o : A.IsCoveringGroup H) : A₁.IsCoveringGroup (H ⊓ A₁.J) := ⟨inf_le_right, Gm_and o.2.1 l.1.2.1, fun V v n s m e => ⟨o.2.2 V v (l.2 ▸ n) s (l.1.1 m) e, m⟩⟩
 theorem exists_transcendental_group_le_fixing_insert (A : CurveWithCusps X) : ∃ t, Transcendental (Qb p) t ∧ A.J ≤ X.PointwiseFixingSubgroup (insert t X.ConstantField₃) := let ⟨_, _, e, t, m, a⟩ := A.lv
   ⟨t, a, e.le.trans (Fx_le_Fx_of_subset (Set.insert_subset (.inl m) Set.subset_union_right))⟩
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in

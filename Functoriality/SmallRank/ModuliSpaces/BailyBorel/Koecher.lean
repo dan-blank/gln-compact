@@ -539,8 +539,6 @@ end
 end
 section
 open NumberField Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace UniformisedCompactification
 namespace IntegersPrimeTo
@@ -602,7 +600,6 @@ end
 end
 section
 open NumberField Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UniformisedCompactification
 namespace IsotropicPairUnitaryExtension
@@ -1581,12 +1578,9 @@ theorem analyticBoundaryDecay_of_cuspFormArcDecay : StandardSequenceProperties â
 end UniformisedCompactification
 end
 end
-section
 namespace UniformisedCompactification
 theorem standardSequenceProperties_holds : StandardSequenceProperties := standardSequenceProperties_of_forall fun F _ _ _ => standardSequencePropertiesOver_of_witt F (htInfA F) witt_isotropic_subspace_eq_cusp
 end UniformisedCompactification
-end
-section
 namespace UniformisedCompactification
 theorem coreC_of' (hqa : ZariskiMainTheoremChart) (h3 : RingTheoreticFiniteness) (eis : EisensteinSeriesBoundaryValues) (nz : ExistsAdaptedSeries) (arc : CuspFormArcDecay) (aeis : EisensteinSeriesAreSections) (aform : SectionsAreForms)
     (afam : ExistsSectionFamily) (atop : UniformisationContinuousOpen) (abr : BranchLiftsWithMonodromy) (aint : IntegralOfBoundedOnLines) : CoreC :=
@@ -1598,12 +1592,9 @@ theorem coreC_of' (hqa : ZariskiMainTheoremChart) (h3 : RingTheoreticFiniteness)
     (boundaryPointEstimates_of_properties eis nz standardSequenceProperties_holds atop tPt tSec inst fin fn) (boundaryEquationsFromCuspForms_of_properties standardSequenceProperties_holds aform atop tPt tSec inst)
     (analyticBoundaryDecay_of_cuspFormArcDecay standardSequenceProperties_holds arc abr atop tPt tSec inst)
 end UniformisedCompactification
-end
 section
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace UniformisedCompactification
 namespace SemidefiniteMonodromy

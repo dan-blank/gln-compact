@@ -4,7 +4,6 @@ import Results.Clauses.AutomorphicForms.LanglandsParameters.BrauerNesbitt
 import Results.Clauses.GaloisRepresentations.Artin.RootsOfUnity
 import Results.Clauses.AutomorphicForms.CuspFormCorrespondence.Statement
 
-set_option autoImplicit false
 
 noncomputable section
 

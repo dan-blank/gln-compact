@@ -1,6 +1,5 @@
 import Functoriality.SmallRank.PadicGroups.ZelevinskyClassification.GeometricLemma
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Matrix Polynomial

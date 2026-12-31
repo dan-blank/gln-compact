@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.PadicHodgeTheory.CrystallineCharacter.LubinT
 import ArtinConjecture.GaloisFields.Statements.GlobalData.AxisData
 import ArtinConjecture.GaloisFields.ClassFieldTheory.DihedralCocycle.CharacterLocalData
 set_option autoImplicit false
-set_option linter.unusedVariables false
 set_option maxHeartbeats 800000
 
 open scoped Matrix

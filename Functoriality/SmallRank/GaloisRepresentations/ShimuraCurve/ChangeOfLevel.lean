@@ -5,7 +5,6 @@ import Functoriality.SmallRank.HeckeAlgebras.UnitarySimilitude.SubspaceProjectio
 section
 open scoped Classical
 open UnitarySimilitudeShimura (HFn hk subgroupFixedVectors trOn rt DoubleCosetFunctions)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 namespace TraceSeparation
@@ -207,7 +206,6 @@ end
 section
 open scoped Classical Matrix
 open UnitarySimilitudeShimura (trOn rt DoubleCosetFunctions)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 namespace TraceSeparation
@@ -381,7 +379,6 @@ open scoped NumberField Matrix Classical
 open NumberField IsDedekindDomain Filter Polynomial CharactersWithLocalConditions AutomorphyLiftingStatement
 open UnitarySimilitudeShimura (KOs SplitE Far Over HasFrobeniusCharpoly CrisBox)
 open HilbertGaloisRepresentation.A (CMQuaternionData AdelicUnitaryGroupFacts)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation.GoodRepresentationPatching
 
@@ -437,7 +434,6 @@ open NumberField IsDedekindDomain Filter Polynomial CharactersWithLocalCondition
 open UnitarySimilitudeShimura (KOs SplitE Far Over GLw rt EigV qw)
 open QuaternionJacquetLanglands (FormsOfLevel₃ IsSplitPlaceEmbedding pw)
 open HilbertGaloisRepresentation.A (CMQuaternionData AdelicUnitaryGroupFacts)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 namespace GoodRepresentationPatching
@@ -580,7 +576,6 @@ open UnitarySimilitudeShimura (KOs SplitE Far Over GLw rt EigV qw hk HeckeIndica
 open AutomorphicComparison (Rp)
 open QuaternionJacquetLanglands (FormsOfLevel₃ IsSplitPlaceEmbedding pw)
 open HilbertGaloisRepresentation.A (CMQuaternionData AdelicUnitaryGroupFacts)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 namespace TraceLevelChange

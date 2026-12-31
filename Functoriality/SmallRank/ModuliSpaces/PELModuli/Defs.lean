@@ -673,7 +673,6 @@ end LevelGroupActionPolarization
 end UnitaryShimuraModels
 end
 end
-section
 noncomputable section
 namespace UnitaryShimuraModels
 
@@ -681,7 +680,6 @@ theorem Act_of_quot_pol (hQ : LevelGroupActionPolarization.Quot) (hP : LevelGrou
   levelGroupAction_of_quot_kottwitz_pol₂ hQ (LevelGroupActionPolarization.kottwitzIsogenyInvariant_of lieEx_holds lieD_holds) hP
 
 end UnitaryShimuraModels
-end
 end
 section
 open CategoryTheory AlgebraicGeometry NumberField

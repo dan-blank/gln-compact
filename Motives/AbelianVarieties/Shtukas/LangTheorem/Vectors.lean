@@ -3,7 +3,6 @@ import Motives.AbelianVarieties.Shtukas.LangTheorem.Subgroup
 import Motives.AbelianVarieties.Shtukas.Noise.IntegralMaps
 
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ShtukaTheory.Lang
 open Filter Function Fibre Finset Module
 

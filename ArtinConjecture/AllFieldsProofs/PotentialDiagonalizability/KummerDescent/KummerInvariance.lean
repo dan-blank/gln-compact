@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.PotentialDiagonalizability.KummerReduction.KummerInvariance
 import Functoriality.SmallRank.PadicHodgeTheory.BreuilKisinModules.Filtrations
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.FrobeniusIterationDescent
 open PadicHodge

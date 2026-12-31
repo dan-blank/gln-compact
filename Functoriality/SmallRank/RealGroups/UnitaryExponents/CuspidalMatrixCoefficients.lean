@@ -4,8 +4,6 @@ import Functoriality.SmallRank.AutomorphicForms.WhittakerFunctions.PureVectors
 import Functoriality.SmallRank.Analysis.IntegralTransforms.GammaVerticalStrips
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped ComplexConjugate InnerProductSpace Classical Matrix.Norms.Operator Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.CuspidalMatrixCoefficients
 open SymplecticTransfer LocalHarmonicAnalysis LocalHarmonicAnalysis.NumberFieldFlath AutomorphicRepresentationsGL LocalHarmonicAnalysis.StrongMultiplicityOne₂ EisensteinContinuation.N WhittakerModels

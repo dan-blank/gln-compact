@@ -9,7 +9,6 @@ open MvPolynomial AbcNumberFields.V AbcNumberFields.V.EffectiveHeightInequalitie
 open Fintype (card)
 open AbcNumberFields.Extra.Towers.Normal.IntegralDirections.Slopes
 
-section Bottom
 
 theorem algebraicIndependent_bot_iff {F ι : Type} [Field F] [CharZero F] (x : ι → F) :
     AlgebraicIndependent (⊥ : IntermediateField ℚ F) x ↔ AlgebraicIndependent ℚ x := by
@@ -44,7 +43,6 @@ theorem isAlgebraic_adjoin_of_top {k : Type} [Field k] [CharZero k] (G : Set k)
       field_simp
       ring
 
-end Bottom
 
 section Generic
 variable {γ σ k : Type} [Fintype γ] [Fintype σ] [DecidableEq σ] [Field k] [CharZero k] {s r : ℕ}

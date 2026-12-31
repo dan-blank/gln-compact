@@ -13,8 +13,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (Level GLa prodGL localComponentGL localToAdelicGL dbl)
 open IwahoriModel (Rank)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace ParahoricSphericalGenerators
@@ -156,8 +154,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (Level GLa localToAdelicGL dbl)
 open IwahoriModel (Rank)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace ParahoricOperatorGenerators
@@ -260,8 +256,6 @@ end ParahoricOperatorGenerators
 end WeightedShifting
 end
 end
-section
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace ParahoricSatakeSiegel
@@ -277,5 +271,4 @@ theorem satakeSiegelParahoric_of (hQ2 : LocSatQ2) : SatakeSiegelParahoric := by
 end ParahoricSatakeSiegel
 theorem satakeSiegelParahoric_holds : SatakeSiegelParahoric := ParahoricSatakeSiegel.satakeSiegelParahoric_of locSatQ2_holds
 end WeightedShifting
-end
 end

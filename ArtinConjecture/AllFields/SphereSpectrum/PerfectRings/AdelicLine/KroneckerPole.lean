@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.Complexes.KroneckerClass.RestrictionOfScalars
 import ArtinConjecture.AllFields.Complexes.KroneckerClass.Basic
 import ArtinConjecture.AllFields.Complexes.KroneckerClass.Affine.DirectSum
 import ArtinConjecture.AllFields.Complexes.KroneckerClass.Affine.Monic.TorusCycle
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinAllFields.SphereSpectrum.PerfectRings.AdelicHalfLine
 open ArtinSoluble.Z.K (Af Pl cob CMTypeData Witt)

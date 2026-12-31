@@ -2,7 +2,6 @@ import Results.Clauses.GaloisRepresentations.LGroup.Representations
 import Results.Clauses.AutomorphicForms.Functoriality.UnitaryTrickProducts
 import Reciprocity.LocalLanglands.WeilGroups.FrobeniusElements
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open Filter Matrix Topology

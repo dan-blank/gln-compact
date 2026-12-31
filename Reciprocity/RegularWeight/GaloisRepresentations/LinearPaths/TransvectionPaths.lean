@@ -445,7 +445,6 @@ theorem ptCont : FramedDeformation.LinearPathStatements.T.PtCont := by
 end FramedDeformation.LinearPathUniqueness
 end
 end
-section
 
 namespace FramedDeformation.LinearPathStatements
 
@@ -455,7 +454,6 @@ theorem ptCont_holds : FramedDeformation.LinearPathStatements.T.PtCont := Framed
 
 end FramedDeformation.LinearPathStatements
 
-end
 section
 
 open scoped Matrix
@@ -849,7 +847,6 @@ theorem FramedDeformation.LinearPathStatements.ext_holds : FramedDeformation.Lin
   exact FramedDeformation.TameRelationExtension.ext_main k P φ r Φ 𝔞 hk hP hφ ha hr h1 hra hΦ hc hrel
 
 end
-section
 
 namespace FramedDeformation
 
@@ -862,7 +859,6 @@ theorem linPath_holds : FramedDeformation.T.LinPath := linPath_of_ext FramedDefo
 
 end FramedDeformation
 
-end
 section
 
 open scoped Matrix Classical

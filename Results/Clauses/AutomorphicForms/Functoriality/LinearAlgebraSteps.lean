@@ -1,6 +1,5 @@
 import Results.Clauses.AutomorphicForms.Functoriality.AlgebraicRepresentations
 
-set_option autoImplicit false
 
 open Matrix Complex
 

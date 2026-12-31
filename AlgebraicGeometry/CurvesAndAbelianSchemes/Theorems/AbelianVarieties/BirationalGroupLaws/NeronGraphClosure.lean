@@ -3,10 +3,8 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Smooth.Reduced
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.IdealSheaves.ReducedInducedSubscheme
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Smooth.StalkNormalDiscreteValuation
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.QuasiFinite.OpenImmersionOverNormal
-section
 namespace FermatProofs.NeronGraphClosureUniqueness
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -16,7 +14,6 @@ universe u
 
 namespace GraphClosureInjectivity
 
-section Topology
 
 theorem dense_of_forall_dense_fibre {X Y : Type*} [TopologicalSpace X] (p : X → Y) (S : Set X)
     (h : ∀ y : Y, Dense ((Subtype.val : {x : X // p x = y} → X) ⁻¹' S)) : Dense S := by
@@ -26,7 +23,6 @@ theorem dense_of_forall_dense_fibre {X Y : Type*} [TopologicalSpace X] (p : X �
   rw [closure_subtype] at hx
   exact closure_mono (Set.image_preimage_subset _ _) hx
 
-end Topology
 
 section Family
 
@@ -1009,10 +1005,8 @@ theorem solution
 end
 end NeronGraphClosureUniqueness
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 
@@ -1056,10 +1050,8 @@ theorem NeronModelInfra.eq_of_comp_eq_of_range_subset_closure_range_lift_of_fora
         (pullback.fst (pullback.fst y y ≫ y) y ≫ pullback.snd y y) (pullback.snd (pullback.fst y y ≫ y) y)
         (by rw [Category.assoc, ← pullback.condition (f := y) (g := y)]; exact pullback.condition) → g = g') := by p2m_exact_reverting @_root_.FermatProofs.NeronGraphClosureUniqueness.solution
 end
-section
 namespace FermatProofs.NeronGraphClosureImmersion
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -1069,7 +1061,6 @@ universe u
 
 namespace GraphClosureOpenImmersion
 
-section Topology
 
 theorem dense_of_forall_dense_fibre {X Y : Type*} [TopologicalSpace X] (p : X → Y) (S : Set X)
     (h : ∀ y : Y, Dense ((Subtype.val : {x : X // p x = y} → X) ⁻¹' S)) : Dense S := by
@@ -1107,7 +1098,6 @@ theorem dense_fibre_image_of_homeomorph {X Z : Type*} [TopologicalSpace X] (e : 
   rw [hS]
   exact h.preimage e'.symm.isOpenMap
 
-end Topology
 
 section Graph
 
@@ -1438,10 +1428,8 @@ theorem solution
 end
 end NeronGraphClosureImmersion
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 

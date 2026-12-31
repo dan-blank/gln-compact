@@ -3,10 +3,6 @@ import ArtinConjecture.GaloisFields.Parts.Part01Key06
 import ArtinConjecture.GaloisFields.AutomorphicForms.EigenfunctionModule.FiniteArchimedeanFactors
 import ArtinConjecture.GaloisFields.Adeles.Unimodularity.Main
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
-set_option linter.unusedSimpArgs false
 open NumberField MeasureTheory Filter Topology Set
 open scoped Classical ENNReal
 noncomputable section

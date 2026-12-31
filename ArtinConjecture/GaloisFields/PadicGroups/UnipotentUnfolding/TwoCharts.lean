@@ -5,7 +5,6 @@ open scoped ENNReal NNReal
 noncomputable section
 namespace ArtinGaloisProofs.z6swap
 open SymplecticTransfer AdelicSymplecticBasics WhittakerFunctionals LocalCorrespondence LocalCorrespondence.LF ArtinGaloisProofs.SupercuspidalFixedPlace
-set_option linter.unusedSectionVars false
 variable {x : LocalCorrespondence.LF}
 
 def eL (m : ℕ) : ArtinGalois.EllipticWhittakerLocal.QL.Tri (m + 1) ≃ ArtinGalois.EllipticWhittakerLocal.QL.Tri m ⊕ Fin m where

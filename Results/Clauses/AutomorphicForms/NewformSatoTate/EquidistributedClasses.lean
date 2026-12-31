@@ -5,7 +5,6 @@ import Results.Clauses.GaloisRepresentations.SatoTateLaw.WeylCriterionMean
 import Results.Clauses.LieTheory.MaximalCompactSubgroups.TensorRepresentations
 import Results.Clauses.EllipticCurves.Modularity.RationalNewform
 
-set_option autoImplicit false
 
 noncomputable section
 

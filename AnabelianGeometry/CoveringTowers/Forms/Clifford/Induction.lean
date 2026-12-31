@@ -2,7 +2,6 @@ import AnabelianGeometry.CoveringTowers.Forms.Clifford.Expansion
 import AnabelianGeometry.CoveringTowers.Forms.TypeSteps
 import AnabelianGeometry.CoveringTowers.Traces.Stabilizer
 
-set_option autoImplicit false
 
 noncomputable section
 

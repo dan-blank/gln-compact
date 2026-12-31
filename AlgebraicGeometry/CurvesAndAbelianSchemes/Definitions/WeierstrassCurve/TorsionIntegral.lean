@@ -1,6 +1,5 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.WeierstrassCurve.ReductionMap
 
-set_option autoImplicit false
 
 open IsLocalRing
 

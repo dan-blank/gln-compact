@@ -1,7 +1,6 @@
 import Results.Clauses.GaloisRepresentations.ArtinFormalism.Statement
 import Results.Clauses.PadicHodgeTheory.PeriodRingComparison.NumberFieldStatement
 
-set_option autoImplicit false
 
 open NumberField
 

@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EveryField.MainConjecture.Density.CohomologyCou
 import ArtinConjecture.AllFields.EveryField.MainConjecture.Density.Generators.Half
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArtinAllFields.EF.MC.ParallelDensity.PlusMinusDualBases
 open ArtinSoluble ArtinSoluble.CA Filter Topology Module CMFieldCohomologyBounds

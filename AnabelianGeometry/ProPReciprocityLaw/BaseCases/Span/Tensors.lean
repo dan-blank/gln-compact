@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.BaseCases.Span.Curve
 import AbelianVarieties.PadicPeriodBound.SiegelFamilies.Tensors.SpanningFamilies
 import AbelianVarieties.PadicPeriodBound.SiegelFamilies.Tensors.Weights
 
-set_option autoImplicit false
 
 open scoped MatrixGroups Topology UpperHalfPlane
 open Matrix MumfordTateTateForms MumfordTateTateForms.LG MumfordTateTateForms.LG.LevelRing

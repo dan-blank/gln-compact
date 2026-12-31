@@ -6,8 +6,6 @@ import Functoriality.SmallRank.AutomorphicForms.FieldTransport.Completions
 open NumberField IsDedekindDomain MeasureTheory Matrix Complex Filter
 open NumberField.InfinitePlace.Completion
 open scoped Classical ComplexConjugate
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicRepComparison
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk Langlands

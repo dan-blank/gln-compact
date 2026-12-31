@@ -9,7 +9,6 @@ open AbsoluteGrothendieck.L0 (BaseChangeStatement Conv Eig EigBasis EmbeddingSta
   RestrictionToSigmaRingHom SplittingProperty Split ThetaConnection Tors beta chi dZ dd eps es expSeries_add₅ expSeries_zero₅ form onS onZ shift toV val)
 open AbsoluteGrothendieck.W72 (Cong Lin IsNearModLattice Tate ev0 IsSublatticeBasisIso)
 
-section
 
 noncomputable section
 variable {p : ℕ} [Fact p.Prime] {X : CtxAtEveryPrime p} {M M' : ModAtEveryPrime X}
@@ -104,9 +103,7 @@ theorem eventually_norm_pt_c_le_atEveryPrime {z : PtAtEveryPrime M} {z' : PtAtEv
 
 end
 
-end
 
-section
 
 noncomputable section
 variable {p : ℕ} [Fact p.Prime]
@@ -176,6 +173,5 @@ theorem nr_iff_eqv_of_Cl_atEveryPrime (hC : ClassesOfPointAtEveryPrime p) (hμ :
 
 end
 
-end
 
 end AbsoluteGrothendieck.ClosedSurfaceClasses.EigensectionInduction

@@ -2,7 +2,6 @@ import AnabelianGeometry.SectionConjecture.ExtensionOfASection.InertiaLifts
 import AnabelianGeometry.SectionConjecture.ExtensionOfASection.GroupTheory
 import AnabelianGeometry.SectionConjecture.ExtensionOfASection.MarkedCurveConstruction
 
-set_option autoImplicit false
 
 noncomputable section
 namespace SectionsAndComplements.FunctionField₂.SectionExtension₂

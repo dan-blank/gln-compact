@@ -3,7 +3,6 @@ import Functoriality.Statements.AutomorphicForms.LocalGlobal.CompletionModels
 import Reciprocity.RegularWeight.PadicGroups.LocalLanglands.InductionAndRestriction
 import Reciprocity.RegularWeight.PadicGroups.LocalLanglands.FiniteExtensions
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Matrix Complex

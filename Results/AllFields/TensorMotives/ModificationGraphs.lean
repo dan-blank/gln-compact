@@ -1,7 +1,6 @@
 import Results.AllFields.Kunneth.CohomologyRing
 import Results.AllFields.ProperCorrespondences.RoofsLinearAlgebra
 
-set_option autoImplicit false
 
 noncomputable section
 

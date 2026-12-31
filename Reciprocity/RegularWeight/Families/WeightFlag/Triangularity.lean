@@ -1,5 +1,4 @@
 import Reciprocity.RegularWeight.Families.WeightFlag.ChangeOfFrame
-section
 
 noncomputable section
 namespace PhiModuleTheory.O.UnipotentLeftTranslation
@@ -63,8 +62,6 @@ theorem tri_K (hh : Hyp L s) (hlam : ∀ e, Antitone (lam e)) (hU : LowUp L s D)
 
 end PhiModuleTheory.O.UnipotentLeftTranslation
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O.UnipotentLeftTranslation
@@ -110,8 +107,6 @@ theorem cosetPolynomial_cauchyBinetCoeff (lam : L.Emb → Fin L.m → ℤ) {n : 
 
 end PhiModuleTheory.O.UnipotentLeftTranslation
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O.UnipotentLeftTranslation
@@ -171,8 +166,6 @@ theorem a0_le (a : Fin (Fintype.card (weightBasisIndex D lam hP))) : aTop D lam 
 
 end PhiModuleTheory.O.UnipotentLeftTranslation
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O.UnipotentLeftTranslation
@@ -212,8 +205,6 @@ theorem clMat_eq [IsLocalRing O] (hh : Hyp L s) (hlam : ∀ e, Antitone (lam e))
 
 end PhiModuleTheory.O.UnipotentLeftTranslation
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O.UnipotentLeftTranslation
@@ -290,8 +281,6 @@ theorem Gm_first (p : Pt L s D) (b : β₁) :
 
 end PhiModuleTheory.O.UnipotentLeftTranslation
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O.UnipotentLeftTranslation
@@ -321,8 +310,6 @@ theorem Gm_tri (hlam : ∀ e, Antitone (lam e)) (hU : LowUp L s D) {γ : L.Integ
 
 end PhiModuleTheory.O.UnipotentLeftTranslation
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O
@@ -356,5 +343,4 @@ theorem vGauge : VGauge := by
     exact exists_shiftedWeight_ne_of_monomialWeight_ne_zero lam hc0
 
 end PhiModuleTheory.O
-end
 end

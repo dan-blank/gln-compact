@@ -3,7 +3,6 @@ import ArtinConjecture.SolubleLayers.BoundaryPoints.Local.GrunwaldWangLayers
 import ArtinConjecture.SolubleLayers.SelmerGroups.LimitFields.Main
 import ArtinConjecture.SolubleLayers.SelmerGroups.LocalCohomology.UnramifiedComplex
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFields.EF.EveryFieldAutomorphy.GaloisApproximation.LiftObstruction.TwistAux
 open ArtinSoluble ArtinAllFields.EF.EveryFieldAutomorphy

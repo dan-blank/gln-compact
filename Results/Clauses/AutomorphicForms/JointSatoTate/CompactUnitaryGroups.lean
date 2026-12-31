@@ -4,7 +4,6 @@ import Results.Clauses.EllipticCurves.SatoTate.FrobeniusClasses
 import Results.Clauses.EllipticCurves.SatoTate.CompactSubgroupsSL2
 import Results.Clauses.EllipticCurves.SatoTate.Measures
 
-set_option autoImplicit false
 
 noncomputable section
 

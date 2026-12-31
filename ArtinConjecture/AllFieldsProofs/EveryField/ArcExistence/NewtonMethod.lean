@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFields.EveryField.RankInduction.SeriesRings
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open IsLocalRing ArtinSoluble.CA
 open scoped Classical PowerSeries Matrix

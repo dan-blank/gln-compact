@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.FiniteFreeResolutions.GlobalBound
 import ArtinConjecture.AllFieldsProofs.FiniteFreeResolutions.Localization
 import ArtinConjecture.AllFieldsProofs.FiniteFreeResolutions.SerreCriterion
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 namespace ArtinAllFieldsProofs.RRegular1
 open IsLocalRing

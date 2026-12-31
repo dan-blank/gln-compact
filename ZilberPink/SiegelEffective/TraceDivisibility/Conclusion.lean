@@ -1,7 +1,6 @@
 import ZilberPink.SiegelEffective.ScaleArithmetic
 import ZilberPink.SiegelEffective.TraceDivisibility.Main
 
-set_option autoImplicit false
 namespace SiegelEffective
 open Matrix
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra

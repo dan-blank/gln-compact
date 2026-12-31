@@ -6,7 +6,6 @@ import AnabelianGeometry.ReciprocityLaw.GoodReduction.HomologyField
 import AnabelianGeometry.ReciprocityLaw.HodgeTateWeights.Embeddings
 import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.SectionOne.Part24
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Complements

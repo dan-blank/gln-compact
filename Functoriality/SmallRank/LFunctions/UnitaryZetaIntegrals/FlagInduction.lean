@@ -2,8 +2,6 @@ import Functoriality.SmallRank.LFunctions.UnitaryZetaIntegrals.Shears
 import ForMathlib.Compatibility.ShortNames
 import Functoriality.SmallRank.PadicGroups.QuasiSplitUnitaryGroups.FixedUniformiser
 open Matrix MeasureTheory Filter Topology Set
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.ZetaIntegralNonvanishing₂
 open SymplecticTransfer SymplecticTransfer.E5 UnitaryLift

@@ -2,7 +2,6 @@ import Mathlib
 import ArtinConjecture.AllFields.RigidSpaces.Defs
 
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 namespace ArtinAllFieldsProofs.RCm2
 open IsLocalRing RingTheory.Sequence

@@ -534,14 +534,12 @@ theorem finrank_semistableCocycles_le (hI : SemistableCompatibility.T.PeriodInva
 end
 end SemistableCompatibility.SemistableCocycleDimension
 end
-section
 
 namespace SemistableCompatibility
 theorem semistableCocycleDimBound_of_cocycleLaws (p : ℕ) [Fact p.Prime] (hI : SemistableCompatibility.T.PeriodInvariants₂ p) (hG : SemistableCompatibility.T.GenSurj p) (hC : SemistableCompatibility.T.LogCocycleLaws p) :
     SemistableCompatibility.SemistableCocycleSpace.SemistableCocycleDimBound p := fun _ _ _ _ _ _ _ _ _ _ γ μ hK hH iP PQ ht hom hRep hGen cov _ hμ =>
   SemistableCompatibility.SemistableCocycleDimension.finrank_semistableCocycles_le hI hG hC hK hH iP PQ ht hom hRep hGen γ cov μ hμ
 end SemistableCompatibility
-end
 section
 
 open scoped Matrix
@@ -549,7 +547,6 @@ open Polynomial
 
 namespace SemistableCompatibility.SlTwoAdjointIrreducible
 noncomputable section
-set_option linter.unusedSectionVars false
 variable {A : Type} [CommRing A]
 
 theorem lin_mul (a b c d : A) : (C a + C b * X) * (C c + C d * X) = C (a * c) + C (a * d + b * c) * X + C (b * d) * X ^ 2 := by

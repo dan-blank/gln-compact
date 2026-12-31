@@ -7,9 +7,6 @@ import Functoriality.SmallRank.TraceFormula.FundamentalLemma.TraceDual
 import Functoriality.SmallRank.TraceFormula.FundamentalLemma.PowerBasisFunctional
 section
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryTraceFormula.Fl.NormClassesAtFactor
 open UnitaryTraceFormula.Fl
@@ -223,10 +220,6 @@ end
 section
 open Polynomial IsLocalRing
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
-set_option linter.deprecated false
 noncomputable section
 namespace UnitaryTraceFormula.Fl.PowerBasisDecomposition
 
@@ -400,9 +393,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryTraceFormula.Fl
 namespace NormClassesAtFactor
@@ -539,9 +529,6 @@ end
 section
 open UnitaryTraceFormula.Fl UnitaryTraceFormula.IntegralClosureIndex
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryTraceFormula.AlternatingSubsetSums
 variable {F : Type} [NormedField F] {q : ℕ} {ϖ a b : F}
@@ -650,9 +637,6 @@ end
 section
 open UnitaryTraceFormula.Fl UnitaryTraceFormula.IntegralClosureIndex
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryTraceFormula.AlternatingSubsetSums
 variable {F : Type} [NormedField F] {q : ℕ} {ϖ a b : F}
@@ -731,9 +715,6 @@ end
 section
 open Polynomial
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryTraceFormula.Fl
 
@@ -785,9 +766,6 @@ end
 section
 open UnitaryTraceFormula.Fl UnitaryTraceFormula.IntegralClosureIndex UnitaryTraceFormula.DualLatticeEta
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryTraceFormula.AlternatingSubsetSums
 section one
@@ -872,9 +850,6 @@ end
 section
 open UnitaryTraceFormula.Fl UnitaryTraceFormula.IntegralClosureIndex UnitaryTraceFormula.DualLatticeEta
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryTraceFormula.AlternatingSubsetSums
 variable {F : Type} [NormedField F] {q : ℕ} {ϖ a b : F}
@@ -1006,7 +981,6 @@ end
 end
 section
 open UnitaryTraceFormula.Fl
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula
 

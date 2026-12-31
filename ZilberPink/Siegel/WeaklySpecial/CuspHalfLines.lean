@@ -1,7 +1,6 @@
 import Mathlib
 import ZilberPink.Siegel.SiegelMethodStatements
 import ZilberPink.Siegel.WeaklySpecial.CuspHalfLines.PreimageDistance
-set_option autoImplicit false
 
 noncomputable section
 namespace SiegelZilberPink

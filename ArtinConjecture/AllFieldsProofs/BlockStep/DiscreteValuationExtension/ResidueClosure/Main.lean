@@ -1,7 +1,6 @@
 import Mathlib
 import ArtinConjecture.AllFieldsProofs.BlockStep.DiscreteValuationExtension.ResidueClosure.IntermediateField
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 namespace ArtinAllFieldsProofs.TraitExistence.AlgClosedResidueField
 open IsLocalRing Polynomial

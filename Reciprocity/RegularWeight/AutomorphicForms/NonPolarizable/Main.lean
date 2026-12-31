@@ -23,15 +23,12 @@ import Reciprocity.RegularWeight.AutomorphicForms.NonPolarizable.EigenclassGener
 import Reciprocity.RegularWeight.PadicHodgeTheory.ExactWeights.SenOperatorBound
 import Reciprocity.RegularWeight.PadicHodgeTheory.CrystallineBox.SemisimpleLimit
 import Functoriality.SmallRank.GaloisRepresentations.Patching.Statement
-section
 namespace NonPolarizableAndCovers.J
 theorem ext_holds : Ext :=
   ⟨WeightedShifting.altCoh_holds, WeightedShifting.SatakeSiegelData.satLg, WeightedShifting.locIw_holds, WeightedShifting.nilI_holds, WeightedShifting.actG_holds, AutomorphicCohomology.pureSat_holds, AutomorphicCohomology.cohIso_holds,
     AutomorphicCohomology.resAct_holds, AutomorphicCohomology.highestWeightDecomposition_holds, AutomorphicCohomology.a2i_holds, IntegralDuality.bdK, IntegralDuality.baseCh_holds, IntegralDuality.finTop_holds, IntegralDuality.shP, IntegralDuality.partGL, IntegralDuality.generalLinear_geometricData, IntegralDuality.pullS,
     IntegralDuality.congruenceTorsionFree_holds₂, IntegralDuality.cohV, IntegralDuality.psepV, IntegralDuality.locP_holds⟩
 end NonPolarizableAndCovers.J
-end
-section
 namespace NonPolarizableAndCovers.J
 theorem unipotentCrossedHomAtLevel_holds : UnipotentCrossedHomAtLevel :=
   ParabolicLatticeAssembly.unipotentCrossedHomAtLevel_of ParabolicBlockLatticeData.faceGroupLeviProjection_holds ParabolicBlockLatticeData.denseW_holds (crC_of_idempotent_thEx_latticeBasis idempotent_existence_holds thEx_holds latC_holds) ParabolicBlockLatticeData.unipotentCoordinateLattice_holds
@@ -42,4 +39,3 @@ theorem dsB_of_interiorClasses (s : Prop) (h : ∀ n, 0 < n → InteriorClassesS
 theorem geoB0_of_interior_box_limit (s : Prop) (h : ∀ n, 0 < n → InteriorClassesShiftFamilies s n) (r : PolarisedBoxAtPlace s) (l : BoxLimitTheorem s) : GeoB0 s :=
   geometricBoxOfLimit_holds s UnitaryTraceFormula.pLC FramedDeformation.CrystallineBox.tQs_holds etaWithGaloisCharacterExists_holds (dsB_of_interiorClasses s h) r l
 end NonPolarizableAndCovers.J
-end

@@ -3,7 +3,6 @@ import Functoriality.SmallRank.ModuliSpaces.PELLocalTheory.Defs
 import Functoriality.SmallRank.ModuliSpaces.UnitaryCorrespondences.FrobeniusLattice
 import Functoriality.SmallRank.ModuliSpaces.UnitaryCorrespondences.FrobeniusFinite
 open CategoryTheory Limits AlgebraicGeometry IsLocalRing
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing.HeckeCorrespondence
 open _root_.UnitaryShimuraModels (SmallScheme₄ Sp spm AbS IsOrderLinearHom HasQuasiInverse orderActionOnPoints IsFrob)

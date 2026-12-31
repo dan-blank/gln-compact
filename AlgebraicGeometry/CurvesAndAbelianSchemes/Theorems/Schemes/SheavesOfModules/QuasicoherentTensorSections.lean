@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.SectionsTensor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.OfModules
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_bijective_lift_tensorSectionsBilin_of_isQuasicoherent
 
-set_option autoImplicit false
 
 universe u
 
@@ -434,10 +432,8 @@ theorem solution
   QuasicoherentTensorSections.theta_bijective L M π hL hM U
 end S_AlgebraicGeometry_Scheme_Modules_bijective_lift_tensorSectionsBilin_of_isQuasicoherent
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

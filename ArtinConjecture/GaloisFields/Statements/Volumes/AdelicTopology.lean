@@ -5,7 +5,6 @@ import ArtinConjecture.GaloisFields.AutomorphicForms.Slices.MinimalSlice
 import ArtinConjecture.GaloisFields.AutomorphicForms.ThetaConvergence.ArchimedeanCoordinate
 import ArtinConjecture.GaloisFields.AutomorphicForms.Slices.DecayReduction
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField MeasureTheory
 open scoped Classical
 noncomputable section

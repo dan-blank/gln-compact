@@ -3,7 +3,6 @@ import ArtinConjecture.SolubleLayers.LinearMethod.LocalClassFieldTheory
 import ArtinConjecture.AllFields.EveryField.Automorphy.DomainFamiliesDefs
 import Mathlib
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.CyclotomicLocalResidues
 open ArtinSoluble ArtinSoluble.L ArtinAllFields.EF.EveryFieldAutomorphy

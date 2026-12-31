@@ -4,7 +4,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.Transport.FreeAction.Defs
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 namespace FormsAsCovers.Summit.Robustness.Exact
 open CategoryTheory Limits GaussianFoundations GaussianFoundations.Laurent QuaternionForms Grand Grand.Variety RamanujanBound Tests.Filtration Finset Transport
 open Grand.Limit (Divisors IsConvex)

@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.TraceFormula.LocalMeans.ProductLimit
 import ArtinConjecture.GaloisFields.MeasureTheory.FiniteProductMean.Main
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField MeasureTheory Complex Filter Topology
 open scoped Classical
 noncomputable section

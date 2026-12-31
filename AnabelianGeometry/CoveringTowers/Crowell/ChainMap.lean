@@ -1,7 +1,6 @@
 import AnabelianGeometry.CoveringTowers.Algebra.CohenMacaulay
 import AnabelianGeometry.CoveringTowers.Crowell.Basic
 
-set_option autoImplicit false
 
 noncomputable section
 

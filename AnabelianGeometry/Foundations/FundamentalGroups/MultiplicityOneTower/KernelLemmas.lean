@@ -8,7 +8,6 @@ namespace G
 namespace KernelFrattiniClosed
 
 variable {E : Type} [Group E] [TopologicalSpace E] [IsTopologicalGroup E]
-set_option linter.unusedSectionVars false
 variable {H : Type} [Group H] [TopologicalSpace H] [IsTopologicalGroup H]
 
 theorem t2 [TotallyDisconnectedSpace E] : T2Space E := by infer_instance

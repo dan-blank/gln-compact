@@ -1307,7 +1307,6 @@ end DworkFamily.DworkPicardLefschetz.QuadricOverTrait
 
 end
 end
-section
 
 namespace DworkFamily.DworkPicardLefschetz.QuadricOverTrait
 
@@ -1317,4 +1316,3 @@ theorem affineQuadricMiddleCyclic_holds : DworkFamily.DworkPicardLefschetz.Q.Aff
 
 end DworkFamily.DworkPicardLefschetz.QuadricOverTrait
 
-end

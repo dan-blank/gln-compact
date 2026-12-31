@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.GaloisRepresentations.BoundedParameters.TemperedBaseChangeUnitary
 import ArtinConjecture.GaloisFields.Statements.RamifiedPlaces.BoundedParameters
 set_option autoImplicit false
-set_option linter.all false
 open NumberField IsDedekindDomain Filter
 noncomputable section
 namespace ArtinGaloisProofs.LocalBoundGaloisDescent

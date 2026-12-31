@@ -12,7 +12,6 @@ import AnabelianGeometry.ReciprocityLaw.LObject.Transfer
 import AnabelianGeometry.ReciprocityLaw.LObject.Values
 import AnabelianGeometry.ReciprocityLaw.Schemes.Main
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw
 

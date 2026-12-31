@@ -10,8 +10,6 @@ section
 open MeasureTheory Matrix Filter Topology Set
 open LocalHarmonicAnalysis LocalHarmonicAnalysis.IntertwinerWhittakerLemmas
 open scoped ContDiff
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.RingValuedConvolution
 open UnitaryBaseChange
@@ -129,8 +127,6 @@ section
 open MeasureTheory Matrix Filter Topology Set
 open LocalHarmonicAnalysis LocalHarmonicAnalysis.IntertwinerWhittakerLemmas
 open scoped Kronecker Matrix.Norms.Operator ContDiff
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.RingValuedConvolution
 open UnitaryBaseChange
@@ -192,8 +188,6 @@ section
 open MeasureTheory Matrix Filter Topology Set
 open LocalHarmonicAnalysis LocalHarmonicAnalysis.IntertwinerWhittakerLemmas
 open scoped Kronecker Matrix.Norms.Operator ContDiff
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.RingValuedConvolution
 open UnitaryBaseChange
@@ -266,8 +260,6 @@ section
 open MeasureTheory Matrix Filter Topology Set
 open LocalHarmonicAnalysis LocalHarmonicAnalysis.IntertwinerWhittakerLemmas
 open scoped Kronecker Matrix.Norms.Operator ContDiff
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.RingValuedConvolution
 open UnitaryBaseChange
@@ -343,8 +335,6 @@ end
 end
 section
 open Matrix Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.ChainKernelAnalysis
 open UnitaryBaseChange UnitaryBaseChange.ExteriorMultiplicationMatrices UnitaryBaseChange.Sy
@@ -414,8 +404,6 @@ end
 end
 section
 open Matrix Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.ChainKernelAnalysis
 open UnitaryBaseChange UnitaryBaseChange.ExteriorMultiplicationMatrices UnitaryBaseChange.Sy
@@ -581,8 +569,6 @@ end
 section
 open Matrix Filter Topology
 open scoped Kronecker Matrix.Norms.Operator ContDiff
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.ChainKernelAnalysis
 open UnitaryBaseChange UnitaryBaseChange.Sy TwistedTraceFormula.RingValuedConvolution
@@ -618,8 +604,6 @@ end
 section
 open Matrix Filter Topology
 open scoped Kronecker Matrix.Norms.Operator ContDiff
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.ChainKernelAnalysis
 open UnitaryBaseChange UnitaryBaseChange.Sy TwistedTraceFormula.RingValuedConvolution
@@ -696,8 +680,6 @@ end
 section
 open Matrix Filter Topology
 open scoped Kronecker Matrix.Norms.Operator ContDiff
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.ChainKernelAnalysis
 open UnitaryBaseChange UnitaryBaseChange.Sy TwistedTraceFormula.RingValuedConvolution
@@ -797,13 +779,10 @@ end
 section
 open Matrix Filter Topology
 open scoped Kronecker Matrix.Norms.Operator ContDiff
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.ChainKernelAnalysis
 open UnitaryBaseChange UnitaryBaseChange.Sy TwistedTraceFormula.RingValuedConvolution
 variable {N : ℕ} {δ : Type} [Fintype δ] [DecidableEq δ] (w : (SymmetricComplexGL N).CoefficientSystem δ)
-section hasIntegral_antiholomorphic_mul_gaussian_via_fock
 theorem aM_cyc (i j l : ιP N) : aM (HermitianBasisMatrix₂ i) j l = -aM (HermitianBasisMatrix₂ j) i l := by
   simp only [aM_ap, Matrix.mul_sub, trace_sub]
   have a : (HermitianBasisMatrix₂ j * (HermitianBasisMatrix₂ i * HermitianBasisMatrix₂ l)).trace = (HermitianBasisMatrix₂ i * (HermitianBasisMatrix₂ l * HermitianBasisMatrix₂ j)).trace := by
@@ -832,7 +811,6 @@ theorem cubicExteriorElement_anticommutator_eps (j : ιP N) : CubicExteriorEleme
   generalize (∑ x, eps ℂ x * (dLam (aM (HermitianBasisMatrix₂ x)) * (eps ℂ j)ᵀ)) = X at s ⊢
   generalize (∑ x, eps ℂ x * ((eps ℂ j)ᵀ * dLam (aM (HermitianBasisMatrix₂ x)))) = Y at s ⊢
   rw [← s]; module
-end hasIntegral_antiholomorphic_mul_gaussian_via_fock
 def io (j : ιP N) : CochainMatrix N δ := (eps ℂ j)ᵀ ⊗ₖ (1 : Matrix δ δ ℂ)
 def BB : CochainMatrix N δ := CubicExteriorElement ⊗ₖ (1 : Matrix δ δ ℂ)
 def TotalLeftLieDeriv (Z : M N) (B : GC N → CochainMatrix N δ) (x : GC N) : CochainMatrix N δ := dE w (mkZ Z) * B x - dL (LL N) (mkZ Z) B x
@@ -859,8 +837,6 @@ end
 section
 open Matrix Filter Topology
 open scoped Kronecker Matrix.Norms.Operator ContDiff
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.ChainKernelAnalysis
 open UnitaryBaseChange UnitaryBaseChange.Sy TwistedTraceFormula.RingValuedConvolution
@@ -963,8 +939,6 @@ end
 section
 open Matrix Filter Topology
 open scoped Kronecker Matrix.Norms.Operator ContDiff
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.ChainKernelAnalysis
 open UnitaryBaseChange UnitaryBaseChange.Sy TwistedTraceFormula.RingValuedConvolution
@@ -1060,8 +1034,6 @@ end
 section
 open Matrix Filter Topology MeasureTheory
 open scoped Kronecker Matrix.Norms.Operator ContDiff
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.ChainKernelAnalysis
 open UnitaryBaseChange UnitaryBaseChange.Sy TwistedTraceFormula.RingValuedConvolution
@@ -1164,8 +1136,6 @@ end
 section
 open Matrix Filter Topology MeasureTheory
 open scoped Kronecker Matrix.Norms.Operator ContDiff
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.ChainKernelAnalysis
 open UnitaryBaseChange UnitaryBaseChange.Sy TwistedTraceFormula.RingValuedConvolution
@@ -1278,8 +1248,6 @@ end
 section
 open Matrix Filter Topology
 open scoped Kronecker Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.ChainKernelAnalysis
 open UnitaryBaseChange UnitaryBaseChange.Sy
@@ -1295,8 +1263,6 @@ end
 section
 open MeasureTheory Matrix Filter Topology
 open scoped Kronecker Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.ChainKernelAnalysis
 open UnitaryBaseChange UnitaryBaseChange.Sy TwistedTraceFormula.RingValuedConvolution
@@ -1312,8 +1278,6 @@ section
 open MeasureTheory Matrix Filter Topology Set
 open LocalHarmonicAnalysis LocalHarmonicAnalysis.IntertwinerWhittakerLemmas
 open scoped Kronecker Matrix.Norms.Operator ContDiff Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.RingValuedConvolution
 open UnitaryBaseChange
@@ -1384,8 +1348,6 @@ end
 end
 section
 open Matrix Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.ChainKernelAnalysis.HermitianMatrixLog
 open UnitaryBaseChange UnitaryBaseChange.Sy
@@ -1447,8 +1409,6 @@ end
 section
 open Matrix Filter Topology
 open scoped Matrix.Norms.Operator ComplexOrder
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.ChainKernelAnalysis.HermitianMatrixLog
 open UnitaryBaseChange UnitaryBaseChange.Sy
@@ -1545,8 +1505,6 @@ end
 section
 open Matrix Filter Topology
 open scoped Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.ChainKernelAnalysis
 theorem continuousPolarCoordinates_holds : ∀ N, ContinuousPolarCoordinates N := fun N =>

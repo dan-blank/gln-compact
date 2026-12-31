@@ -5,8 +5,6 @@ import Functoriality.SmallRank.RealGroups.SymmetricSpaces.GelfandInvariants
 section
 open Matrix
 open scoped Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 def GelfandInvariantHighestWeight : Prop := ∀ (N d : ℕ) (a : Fin N → ℤ) (ξ : GL (Fin N) ℂ →* WeilDeligneTheory.Mat d ℂ) (hξ : DefiniteUnitaryGroup.IsHighestWeightRep a ξ) (h r : Bool) (k : ℕ),
@@ -18,8 +16,6 @@ end
 section
 open Matrix Complex Module
 open scoped Kronecker Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.HighestWeightScalars
 open UnitaryBaseChange UnitaryBaseChange.Wt AutomorphicRepresentationsGL.Loc

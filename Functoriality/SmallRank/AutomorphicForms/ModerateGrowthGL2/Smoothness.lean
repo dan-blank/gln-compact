@@ -1,8 +1,6 @@
 import Functoriality.SmallRank.AutomorphicForms.RamanujanSelbergGL2.Converse
 open Matrix Filter Topology
 open scoped ContDiff
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace GT.Bd
 open AutomorphicRepresentationsGL AutomorphicRepresentationsGL.Loc

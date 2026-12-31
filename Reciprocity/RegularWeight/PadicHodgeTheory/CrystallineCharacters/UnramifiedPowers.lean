@@ -393,7 +393,6 @@ end
 end FrobeniusPowerValues
 end PeriodModule
 end
-section
 
 namespace PeriodModule
 
@@ -405,12 +404,10 @@ theorem chrLw (p : ℕ) [Fact p.Prime] : CrystallineCharacterLaws p where
   fld _ _ _ _ _ _ _ _ _ _ hv h := UnramifiedCharacterCrystalline.crys_fld hv h
 
 end PeriodModule
-end
 section
 
 open scoped NumberField Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory WeilDeligneTheory.F ClassFieldsTheory ClassFieldsTheory.LT PadicHodge Filter Topology
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace PeriodModule

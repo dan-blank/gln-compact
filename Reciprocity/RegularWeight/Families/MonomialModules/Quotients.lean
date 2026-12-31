@@ -156,7 +156,6 @@ open IwahoriModel (Rank)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace MonomialFibrePoint
@@ -222,7 +221,6 @@ section
 
 open ChangeOfWeight Filter IsLocalRing RingTheory.Sequence
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace PointLiftNonvanishing
@@ -305,7 +303,6 @@ section
 
 open ChangeOfWeight Filter NumberField IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing PolarisedDeformation
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace FibrePointRing
@@ -406,7 +403,6 @@ open AutomorphyLiftingStatement (Ql)
 open LocalLiftingRing (Cf OE)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace MonomialRescaling
@@ -526,7 +522,6 @@ section
 open ChangeOfWeight Filter CategoryTheory NumberField IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing PolarisedDeformation
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace ReindexTwistNonvanishing

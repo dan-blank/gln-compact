@@ -1,6 +1,5 @@
 import Functoriality.SmallRank.PadicHodgeTheory.PotentialDiagonalisability.SpecialFibre
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 open PadicHodge
 
 namespace ArtinAllFieldsProofs.CauchyBinetTelescopingNilpotent

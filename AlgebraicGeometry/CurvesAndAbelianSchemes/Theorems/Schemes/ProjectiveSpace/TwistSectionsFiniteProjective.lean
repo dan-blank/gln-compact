@@ -1,11 +1,8 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.HilbertFunctor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.TwistCochainBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.FormsToTwistSections
-section
 namespace FermatProofs.S_AlgebraicGeometry_ProjSpace_finite_projective_H0_twist_of_ker_baseChange_of_isPullback
 
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
 
 universe u
 
@@ -209,7 +206,6 @@ theorem exists_theta :
 
 end Theta
 
-section KerEquiv
 
 theorem exists_kerEquiv {R : Type*} [CommRing R] {M M' N N' : Type*}
     [AddCommGroup M] [Module R M] [AddCommGroup M'] [Module R M'] [AddCommGroup N] [Module R N]
@@ -226,7 +222,6 @@ theorem exists_kerEquiv {R : Type*} [CommRing R] {M M' N N' : Type*}
   refine ⟨(LinearEquiv.ofEq _ _ hk).trans (LinearEquiv.ofSubmodule' e₀ (LinearMap.ker f')), fun x => ?_⟩
   rw [LinearEquiv.trans_apply, LinearEquiv.ofSubmodule'_apply, LinearEquiv.coe_ofEq_apply]
 
-end KerEquiv
 
 end TwistH0KernelBaseChange
 
@@ -350,10 +345,8 @@ theorem solution
   exact this
 end S_AlgebraicGeometry_ProjSpace_finite_projective_H0_twist_of_ker_baseChange_of_isPullback
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

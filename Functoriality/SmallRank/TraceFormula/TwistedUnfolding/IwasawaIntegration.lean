@@ -12,8 +12,6 @@ import Functoriality.SmallRank.TraceFormula.TwistedUnfolding.FiniteDifferences
 section
 open MeasureTheory MeasureTheory.Measure Topology Set
 open scoped ENNReal NNReal Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C
@@ -170,8 +168,6 @@ end
 section
 open MeasureTheory MeasureTheory.Measure Topology Set
 open scoped ENNReal NNReal Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C
@@ -292,8 +288,6 @@ end
 section
 open MeasureTheory MeasureTheory.Measure Topology Set
 open scoped ENNReal NNReal Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C
@@ -521,8 +515,6 @@ end
 section
 open MeasureTheory MeasureTheory.Measure Topology Set
 open scoped ENNReal NNReal Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C
@@ -638,8 +630,6 @@ end
 end
 section
 open NumberField Matrix Module MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C
@@ -806,8 +796,6 @@ end
 section
 open NumberField Matrix Module MeasureTheory Filter Topology
 open LocalHarmonicAnalysis.FlathNumberField (adelicMatrixHom₂ jG tG continuous_vG isClosedEmbedding_jG jG_tG_eq_self)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C
@@ -986,8 +974,6 @@ end
 section
 open NumberField Matrix Module MeasureTheory Filter Topology
 open LocalHarmonicAnalysis.FlathNumberField (adelicMatrixHom₂ jG tG continuous_vG isClosedEmbedding_jG jG_tG_eq_self AdeleRingProduct φK)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C
@@ -1126,8 +1112,6 @@ section
 open NumberField Matrix Module MeasureTheory Filter Topology
 open scoped ENNReal
 open LocalHarmonicAnalysis.FlathNumberField (adelicMatrixHom₂ jG tG continuous_vG isClosedEmbedding_jG jG_tG_eq_self AdeleRingProduct φK)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C
@@ -1285,8 +1269,6 @@ section
 open NumberField Matrix Module MeasureTheory Filter Topology
 open scoped ENNReal
 open LocalHarmonicAnalysis.FlathNumberField (adelicMatrixHom₂ jG tG continuous_vG isClosedEmbedding_jG jG_tG_eq_self AdeleRingProduct φK ideleToAdele)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C
@@ -1437,8 +1419,6 @@ section
 open NumberField Matrix Module MeasureTheory Filter Topology
 open scoped ENNReal
 open LocalHarmonicAnalysis.FlathNumberField (adelicMatrixHom₂ jG tG continuous_vG isClosedEmbedding_jG jG_tG_eq_self AdeleRingProduct φK ideleToAdele)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C
@@ -1542,8 +1522,6 @@ section
 open NumberField Matrix Module MeasureTheory Filter Topology
 open scoped ENNReal
 open LocalHarmonicAnalysis.FlathNumberField (adelicMatrixHom₂ jG tG continuous_vG isClosedEmbedding_jG jG_tG_eq_self AdeleRingProduct φK ideleToAdele)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C
@@ -1684,8 +1662,6 @@ section
 open NumberField Matrix Module MeasureTheory Filter Topology
 open RankinSelbergTheory AutomorphicRepresentationsGL
 open LocalHarmonicAnalysis.FlathNumberField (ArchimedeanCompletionProduct AdeleRingProduct tG jG adelicMatrixHom₂ jG_tG_eq_self)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C
@@ -1812,8 +1788,6 @@ section
 open NumberField Matrix Module MeasureTheory Filter Topology
 open RankinSelbergTheory AutomorphicRepresentationsGL
 open LocalHarmonicAnalysis.FlathNumberField (ArchimedeanCompletionProduct AdeleRingProduct tG jG adelicMatrixHom₂ jG_tG_eq_self)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C

@@ -1,5 +1,4 @@
 import Functoriality.Statements.Statements.Cuspidality.BasedRings
-section
 namespace TransferCuspidality.BasedRingTensorNorm
 open TransferCuspidality TransferCuspidality.Based
 
@@ -168,8 +167,6 @@ theorem tensorGL2GL2Criterion_holds : TensorGL2GL2Criterion := by
 
 end TransferCuspidality
 
-end
-section
 namespace TransferCuspidality.BasedRingRankTwoProduct
 open TransferCuspidality TransferCuspidality.Based TransferCuspidality.BasedRingTensorNorm
 
@@ -443,4 +440,3 @@ theorem tensorGL2GL3Criterion_holds : TensorGL2GL3Criterion := by
 
 end TransferCuspidality
 
-end

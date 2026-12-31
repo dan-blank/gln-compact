@@ -3,7 +3,6 @@ import Reciprocity.RegularWeight.PadicHodgeTheory.TangentBound.Statements
 open scoped Matrix Classical
 open PadicHodge Polynomial Filter
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 variable {p : ℕ} [Fact p.Prime]

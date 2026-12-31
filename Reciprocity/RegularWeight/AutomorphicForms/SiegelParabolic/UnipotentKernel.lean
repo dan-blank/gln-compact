@@ -145,7 +145,6 @@ open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent I
 open Classicality Classicality.SectionRestrictionMapDefs Classicality.T
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 namespace QuotientClassSums
@@ -205,8 +204,6 @@ open Classicality Classicality.T Classicality.SectionRestrictionMapDefs
 open IntegralDuality.PlaceTransportTheta (leviEmbedding leviWeylEmbedding)
 open IntegralDuality.LeviWeylRepresentatives (IsMinimalLeviCosetReps)
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace IntegralDuality
@@ -274,8 +271,6 @@ open Classicality Classicality.T Classicality.SectionRestrictionMapDefs
 open IntegralDuality.PlaceTransportTheta (leviEmbedding leviWeylEmbedding)
 open IntegralDuality.LeviWeylRepresentatives (IsMinimalLeviCosetReps)
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace IntegralDuality
@@ -534,7 +529,6 @@ open Classicality Classicality.T Classicality.SectionRestrictionMapDefs
 open IntegralDuality.QuotientClassSums (eliminationClass_sum good)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 namespace SectionRestrictionCore
@@ -622,13 +616,11 @@ end IntegralDuality
 
 end
 end
-section
 noncomputable section
 namespace IntegralDuality
 theorem siegelRestrictionAgreement_holds : SiegelRestrictionAgreement := siegelRestrictionAgreement_of_t1L t1L
 theorem rmB : Classicality.SectionRestrictionMapDefs.RmB := rmB_of_siegelIwasawaDecomposition siegelRestrictionAgreement_holds siegelIwasawaDecomposition_holds
 end IntegralDuality
-end
 end
 section
 
@@ -769,7 +761,6 @@ end IntegralDuality
 
 end
 end
-section
 
 noncomputable section
 namespace IntegralDuality
@@ -779,7 +770,6 @@ theorem rcU : RcU := by
   exact BasePointAction.core saJ unipotentInSiegelParabolic_holds ruRho ruDisc thetaDiagonalFormula_holds 𝒢.prA 𝒢.sA 𝒢.isSiegelProjectionA 𝒢.hsA hd hUU hGL
 end IntegralDuality
 
-end
 end
 section
 
@@ -792,7 +782,6 @@ open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂ siegel)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 theorem rcSat_of (hS : UnitaryBlockComponents.SaCmp) (hC : UnitaryBlockComponents.UnitaryComponentConjPlace) : RcSat := by
@@ -846,7 +835,6 @@ end IntegralDuality
 
 end
 end
-section
 
 namespace IntegralDuality
 theorem rmC : Classicality.SectionRestrictionMapDefs.RmC := by
@@ -860,7 +848,6 @@ theorem rmC : Classicality.SectionRestrictionMapDefs.RmC := by
     (rcSat L l q U Λ Λ₂ S Jl Jt 𝒬t 𝒬₂ twistedPlaceIndex ix₂ O E Lc pv κ 𝒢 h1 h2 h3 h4 h5 h6 h7 h8)
 end IntegralDuality
 
-end
 section
 
 open ChangeOfWeight CategoryTheory Classicality NumberField
@@ -871,8 +858,6 @@ open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent u
 open Classicality.OrbitFunctionStatements (FnL FnU UnitaryLevelSubgroup UlC)
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.StabilizerAndLatticeClauses
 variable [Rank] {L : Fld} [NumberField L] [IsCMField L] {l q : ℕ} [Fact l.Prime] {U : Ultrafilter ℕ} {Λ : AuxiliaryLocalData L l q U}
@@ -921,8 +906,6 @@ open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent u
 open Classicality.OrbitFunctionStatements (FnL FnU UnitaryLevelSubgroup UlC)
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.InducedFunctionCore
 variable [Rank] {L : Fld} [NumberField L] [IsCMField L] {l q : ℕ} [Fact l.Prime] {U : Ultrafilter ℕ} {Λ : AuxiliaryLocalData L l q U}
@@ -1012,9 +995,7 @@ theorem core (hUnr : UnitaryLift.Unr L) (hsh : ∃ S₀ : Finset (Pl L), (S₀ :
 end IntegralDuality.InducedFunctionCore
 end
 end
-section
 
-set_option linter.unusedVariables false
 namespace IntegralDuality
 theorem indFnC_of (hL : Classicality.LatticeComparisonStatement.LatC) : Classicality.OrbitFunctionStatements.IndFnC := by
   intro _ L _ _ l q _ U Λ Λ₂ S Jl Jt 𝒬t 𝒬₂ twistedPlaceIndex ix₂ O E _ _ _ _ Lc pv κ 𝒢 hr hUnr hLoc hDbl hUUd hGLd hCompatibleLevels hix
@@ -1024,8 +1005,6 @@ theorem indFnC_of (hL : Classicality.LatticeComparisonStatement.LatC) : Classica
 theorem indFnC : Classicality.OrbitFunctionStatements.IndFnC := indFnC_of Classicality.latticeComparison_holds
 end IntegralDuality
 
-end
-section
 
 namespace Classicality
 namespace SiegelCochainTowers
@@ -1034,4 +1013,3 @@ theorem siegelZigzag_holds : T.SiegelZigzag := siegelZigzagOfParts_holds kerMap_
 theorem upB : T.UpB := T.upBOf_holds IntegralDuality.generalLinearCohomologyBounds_holds IntegralDuality.valuationKernelBounds_holds nuEx_holds IntegralDuality.unitaryCohomologyBounds_holds siegelZigzag_holds UnitaryCusps.globEx locIw_holds
 end SiegelCochainTowers
 end Classicality
-end

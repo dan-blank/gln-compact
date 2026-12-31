@@ -4,7 +4,6 @@ import ArtinConjecture.AllFields.GaloisPoints.Cone
 import ArtinConjecture.AllFields.GaloisPoints.Versality
 import ArtinConjecture.SolubleLayers.SelmerGroups.Selmer.Level
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.EisensteinContinuation₃.FamilyConstruction
 open ArtinSoluble CA IsLocalRing Function Iwasawa
 open Gal hiding lower up

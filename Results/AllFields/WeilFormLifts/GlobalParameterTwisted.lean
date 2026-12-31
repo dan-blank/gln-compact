@@ -3,7 +3,6 @@ import Results.AllFields.Lifts.NormalMatrices
 import Results.AllFields.WeilForm.Parameters
 import Results.AllFields.BlockLifts.Main
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Matrix Complex

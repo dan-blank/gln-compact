@@ -2,7 +2,6 @@ import Reciprocity.LocalLanglands.Conjugates.Propositions
 import Functoriality.SmallRank.AutomorphicForms.CuspFormVectors.LocalHeckeOperators
 import AutomorphicForms.GeneralLinear.NumberFields.PadicGroups.LocalLanglandsCorollaries.Statement
 
-set_option autoImplicit false
 
 namespace LocalLanglandsTheory.ConjugatesUnderAutComplex
 open AutomorphicComparison (Rp)

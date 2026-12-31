@@ -124,7 +124,6 @@ open CategoryTheory AlgebraicGeometry Filter Topology NumberField Matrix
 open UnitaryShimuraModels (Coc evalAt)
 open EtaleCohomologyTheory (SmallScheme₂ Sp specMapOfRingHom₂)
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UniformisedCompactification
 namespace HolomorphicFrames
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]
@@ -243,7 +242,6 @@ open CategoryTheory AlgebraicGeometry Filter Topology NumberField Matrix
 open UnitaryShimuraModels (Coc evalAt)
 open EtaleCohomologyTheory (SmallScheme₂ Sp specMapOfRingHom₂ IsQuasiCompactSeparated)
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UniformisedCompactification
 namespace HolomorphicFrames
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]
@@ -324,8 +322,6 @@ open UnitaryShimuraModels (Coc evalAt)
 open EtaleCohomologyTheory (SmallScheme₂ Sp specMapOfRingHom₂)
 open UnitarySimilitudeShimura.AutomorphicAmpleness (ComplexPointsOver In ev algOn jpA evA rho)
 noncomputable section
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 namespace UniformisedCompactification.FlatFrameCoordinates
 attribute [local instance] Matrix.normedAddCommGroup Matrix.normedSpace
 variable {F : Type} [Field F] [NumberField F] [IsCMField F] {X Y : SmallScheme₂} {f : Y ⟶ Sp ℂ} {ω : Coc X} {a : Y ⟶ X}
@@ -407,8 +403,6 @@ open UnitaryShimuraModels (Coc evalAt)
 open EtaleCohomologyTheory (SmallScheme₂ Sp specMapOfRingHom₂)
 open UnitarySimilitudeShimura.AutomorphicAmpleness (ComplexPointsOver In ev)
 noncomputable section
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 namespace UniformisedCompactification.FlatFrameCoordinates
 attribute [local instance] Matrix.normedAddCommGroup Matrix.normedSpace
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]
@@ -469,8 +463,6 @@ open UnitaryShimuraModels (Coc evalAt)
 open EtaleCohomologyTheory (SmallScheme₂ Sp specMapOfRingHom₂)
 open UnitarySimilitudeShimura.AutomorphicAmpleness (ComplexPointsOver In ev)
 noncomputable section
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 namespace UniformisedCompactification.FlatFrameCoordinates
 attribute [local instance] Matrix.normedAddCommGroup Matrix.normedSpace
 variable {F : Type} [Field F] [NumberField F] [IsCMField F] {X Y : SmallScheme₂} {f : Y ⟶ Sp ℂ} {ω : Coc X} {a : Y ⟶ X}
@@ -517,8 +509,6 @@ open UnitaryShimuraModels (Coc evalAt)
 open EtaleCohomologyTheory (SmallScheme₂ Sp specMapOfRingHom₂)
 open UnitarySimilitudeShimura.AutomorphicAmpleness (ComplexPointsOver In ev)
 noncomputable section
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 namespace UniformisedCompactification.FlatFrameCoordinates
 attribute [local instance] Matrix.normedAddCommGroup Matrix.normedSpace
 variable {F : Type} [Field F] [NumberField F] [IsCMField F] {X Y : SmallScheme₂} {f : Y ⟶ Sp ℂ} {ω : Coc X} {a : Y ⟶ X}
@@ -594,8 +584,6 @@ open UnitaryShimuraModels (Coc evalAt)
 open EtaleCohomologyTheory (SmallScheme₂ Sp specMapOfRingHom₂)
 open UnitarySimilitudeShimura.AutomorphicAmpleness (ComplexPointsOver In ev)
 noncomputable section
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 namespace UniformisedCompactification
 open FlatFrameCoordinates
 attribute [local instance] Matrix.normedAddCommGroup Matrix.normedSpace
@@ -770,7 +758,6 @@ open UnitaryShimuraModels (Coc evalAt)
 open EtaleCohomologyTheory (SmallScheme₂ Sp specMapOfRingHom₂)
 open UnitarySimilitudeShimura.AutomorphicAmpleness (ComplexPointsOver In ev algOn jpA evA rho)
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UniformisedCompactification.ComplexPointSections
 open FlatFrameCoordinates
 attribute [local instance] Matrix.normedAddCommGroup Matrix.normedSpace
@@ -877,23 +864,18 @@ theorem cov_of_sheets {E B : Type*} [TopologicalSpace E] [TopologicalSpace B] {p
 end UniformisedCompactification.ComplexPointSections
 end
 end
-section
 namespace UniformisedCompactification
 theorem alTop' : UniformisationContinuousOpen := alTop osgood
 end UniformisedCompactification
-end
-section
 namespace UniformisedCompactification
 theorem piHol' : PiHol := piHol osgood
 end UniformisedCompactification
-end
 section
 open CategoryTheory AlgebraicGeometry NumberField Matrix Filter Topology Metric
 open UnitaryShimuraModels (Coc evalAt)
 open EtaleCohomologyTheory (SmallScheme₂ Sp specMapOfRingHom₂)
 open UnitarySimilitudeShimura.AutomorphicAmpleness (ComplexPointsOver In ev)
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UniformisedCompactification.ComplexPointSections
 open FlatFrameCoordinates
 attribute [local instance] Matrix.normedAddCommGroup Matrix.normedSpace
@@ -1010,7 +992,6 @@ open UnitaryShimuraModels (Coc evalAt)
 open EtaleCohomologyTheory (SmallScheme₂ Sp specMapOfRingHom₂)
 open UnitarySimilitudeShimura.AutomorphicAmpleness (ComplexPointsOver In ev)
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UniformisedCompactification.ComplexPointSections
 open FlatFrameCoordinates
 attribute [local instance] Matrix.normedAddCommGroup Matrix.normedSpace
@@ -1142,7 +1123,6 @@ open UnitaryShimuraModels (Coc evalAt)
 open EtaleCohomologyTheory (SmallScheme₂ Sp specMapOfRingHom₂)
 open UnitarySimilitudeShimura.AutomorphicAmpleness (ComplexPointsOver In ev)
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UniformisedCompactification.ComplexPointSections
 open FlatFrameCoordinates
 attribute [local instance] Matrix.normedAddCommGroup Matrix.normedSpace

@@ -7,7 +7,6 @@ import Functoriality.SmallRank.RealGroups.LanglandsClassification.ComplexStandar
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ENNReal
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.I
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr ArchimedeanWhittakerTheory.GodementSections
@@ -151,7 +150,6 @@ end
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ENNReal
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.I.CompactPictureSections
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr ArchimedeanWhittakerTheory.GodementSections MvPolynomial
@@ -338,7 +336,6 @@ end
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ENNReal
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.I.CompactPictureSections
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr ArchimedeanWhittakerTheory.GodementSections MvPolynomial
@@ -464,7 +461,6 @@ end
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ENNReal ContDiff
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.I.PartsPart04
 open AutomorphicRepresentationsGL AutomorphicRepresentationsGL.Loc AutomorphicRepresentationsGL.BadulescuRenardClassification LocalHarmonicAnalysis.Lr ArchimedeanWhittakerTheory.GodementSections
@@ -603,7 +599,6 @@ end
 section
 open Set Filter Topology Function MeasureTheory Matrix
 open scoped Classical ComplexConjugate InnerProductSpace Nat ContDiff
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.I.PartsPart04
 open SymplecticTransfer LocalHarmonicAnalysis.HarishChandraAdmissibility AutomorphicRepresentationsGL AutomorphicRepresentationsGL.Loc AutomorphicRepresentationsGL.BadulescuRenardClassification LocalHarmonicAnalysis.NumberFieldFlath LocalHarmonicAnalysis.Lr LocalHarmonicAnalysis.Lr.F ArchimedeanWhittakerTheory.GodementSections
@@ -691,8 +686,6 @@ theorem stable {l μ} (U : Submodule ℂ (Fn n)) (hU : ∀ f ∈ U, E l μ f ∧
 end CyclicBaseChange.I.PartsPart04
 end
 end
-section
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.I
 open AutomorphicRepresentationsGL AutomorphicRepresentationsGL.Loc PartsPart04
@@ -705,12 +698,9 @@ theorem ana (hK : KP) : Ana := fun n l μ => ⟨fun f hf X g => by
   exact a.differentiableAt, fun U hU h hh ho f hf g => stable U hU h hh ho f hf g⟩
 end CyclicBaseChange.I
 end
-end
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped ComplexConjugate ENNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.I.NRAISp
 section core
@@ -997,8 +987,6 @@ end
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped ComplexConjugate ENNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.I.NRAISp
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr ArchimedeanWhittakerTheory.GodementSections
@@ -1217,8 +1205,6 @@ end
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped ComplexConjugate ENNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.I.NRAISp
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr ArchimedeanWhittakerTheory.GodementSections
@@ -1314,8 +1300,6 @@ end
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped ComplexConjugate ENNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.I.NRAISp
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr ArchimedeanWhittakerTheory.GodementSections
@@ -1455,8 +1439,6 @@ end
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ENNReal ContDiff
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.I
 namespace NRAIPg
@@ -1662,7 +1644,6 @@ end
 section
 open MeasureTheory Filter Topology Set
 open scoped Nat
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.I
 namespace NRAIPg
@@ -1742,7 +1723,6 @@ end
 section
 open MeasureTheory Filter Topology Set
 open scoped ENNReal
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.I
 namespace NRAIPg
@@ -1823,7 +1803,6 @@ end
 section
 open MeasureTheory Filter Topology Set
 open scoped ENNReal
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.I
 namespace NRAIPg

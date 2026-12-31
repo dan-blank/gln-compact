@@ -5,7 +5,6 @@ open GaussianFoundations.Lie (IsLie Exp Ad diff)
 open ModelCorollaries.Statement (Rep)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace GeneralLinearForms.Unique
 attribute [local instance 100] LieRing.ofAssociativeRing

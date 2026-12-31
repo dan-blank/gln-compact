@@ -7,7 +7,6 @@ import ArtinConjecture.GaloisFields.Families.SolubleDescent.BlocksAtLimitPrime
 import ArtinConjecture.GaloisFields.GaloisRepresentations.OperationsExistence.Uniqueness
 set_option autoImplicit false
 set_option maxHeartbeats 800000
-set_option linter.style.haveILetI false
 open NumberField IsDedekindDomain
 noncomputable section
 open ArtinGalois.Fam

@@ -6,8 +6,6 @@ open scoped NumberField Matrix Topology Classical Kronecker ComplexConjugate
 open NumberField Matrix
 open ArithmeticGroupCohomology (GLq)
 open AutomorphicCohomology.AlgebraicSchurLemma AutomorphicCohomology.HighestWeightReduction AutomorphicCohomology.DecompositionBaseCase AutomorphicCohomology.RationalRepDecomposition₂
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option maxHeartbeats 800000
 noncomputable section
 namespace ArtinAllFieldsLemmas.ProductGLRepDecomposition

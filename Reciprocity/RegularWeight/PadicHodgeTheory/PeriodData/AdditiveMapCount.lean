@@ -1,7 +1,6 @@
 import Mathlib
 import Reciprocity.RegularWeight.PadicHodgeTheory.DeRhamClasses.SenFinitenessStatements
 import Functoriality.SmallRank.PadicHodgeTheory.PeriodRings.FrobeniusMaxToCrystalline
-section
 
 namespace PhiModuleTheory.X.AdditiveMapsKillingSubmodule
 noncomputable section
@@ -134,7 +133,6 @@ theorem count_kill {M J : Type} [AddCommGroup M] [Module ℤ_[p] M] [Fintype J]
 
 end
 end PhiModuleTheory.X.AdditiveMapsKillingSubmodule
-end
 section
 
 open scoped Matrix
@@ -393,7 +391,6 @@ theorem rank_bound (hs : IsCongruentOneModP H ρ) {n : ℕ} (v : Fin n → ι �
 end
 end PhiModuleTheory.X.CardFinrankBound
 end
-section
 
 namespace PhiModuleTheory.X.QuotientRankRootsOfUnity
 open PadicHodge
@@ -559,7 +556,6 @@ theorem exists_injective_hom_to_cyclotomic_maps {H N : Subgroup (Γ p)} {Q S A :
 
 end
 end PhiModuleTheory.X.QuotientRankRootsOfUnity
-end
 section
 
 open scoped Matrix

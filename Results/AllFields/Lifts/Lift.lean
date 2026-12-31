@@ -1,7 +1,6 @@
 import Results.AllFields.Lifts.Reduction
 import Results.AllFields.Lifts.LiftComparison
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 namespace SectionsAndComplements.Close.FunctorialLifts

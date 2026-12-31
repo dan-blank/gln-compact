@@ -4,7 +4,6 @@ import GaussianModel.Foundations.Nullstellensatz.RoughLabels.UltraproductLimits
 namespace GaussianFoundations.Nullstellensatz
 open Galois Set Filter Topology MeasureTheory
 
-set_option linter.unusedSectionVars false
 
 variable {I : Type} {𝒰 : Ultrafilter I} {K : I → Lin} [∀ i, Sited (K i)] {Ω : Lin} [Tensor Ω] {Λ : SitedUltraproduct 𝒰 K Ω} [Λ.Termwise] {ε δ : ℝ}
   {R R' S : Set Site} {g : Equiv.Perm Site} {T U G : Type} [MetricSpace T] [MeasurableSpace T] [BorelSpace T] [CompactSpace T] [MetricSpace U]

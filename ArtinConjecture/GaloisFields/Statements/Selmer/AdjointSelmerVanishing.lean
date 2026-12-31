@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.Statements.Selmer.TamePoitouTateDuality
 import ArtinConjecture.GaloisFields.Statements.Deformations.IntermediateStatements
 import ArtinConjecture.GaloisFields.Statements.Rigidity.PoitouTateDuality
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open scoped Matrix Classical Pointwise
 noncomputable section
 namespace ArtinGalois.Sel

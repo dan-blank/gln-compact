@@ -5,7 +5,6 @@ import Functoriality.SmallRank.Assembly.CuspForms.FunctionsAndRepresentations
 section
 open NumberField IsDedekindDomain MeasureTheory Matrix Complex Filter
 open scoped Classical ContDiff
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicRepComparison.ConstantFunctions
 section lines
@@ -103,7 +102,6 @@ end
 section
 open NumberField IsDedekindDomain MeasureTheory Matrix Complex Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicRepComparison
 namespace ConstantFunctions

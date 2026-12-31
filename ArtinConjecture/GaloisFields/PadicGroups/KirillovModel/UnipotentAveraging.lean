@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.PadicGroups.KirillovModel.AveragingOperators
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open MeasureTheory Topology Filter
 noncomputable section
 namespace ArtinGaloisProofs.LocalAveragingAdjoint

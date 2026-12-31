@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.LFunctions.ElementaryDecomposition.Hessenber
 import ArtinConjecture.GaloisFields.HarmonicAnalysis.HessenbergFourier.PartialFourierInversion
 import Functoriality.SmallRank.Adeles.AdelicGroups.Topology
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open MeasureTheory Matrix ArtinGalois.LocalZetaUnfolding ArtinGalois.Z
 open scoped Classical
 noncomputable section

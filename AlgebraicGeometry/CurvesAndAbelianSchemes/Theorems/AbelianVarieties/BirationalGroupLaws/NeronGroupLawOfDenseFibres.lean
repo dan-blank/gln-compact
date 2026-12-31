@@ -1,10 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.BirationalGroupLaws.NeronFiniteEtaleEnlargement
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.BirationalGroupLaws.NeronFiniteEtaleDescent
-section
 namespace FermatProofs.NeronMulExtensionOfDenseFibres
 
-set_option autoImplicit false
-set_option linter.unusedSimpArgs false
 
 noncomputable section
 
@@ -14,7 +11,6 @@ universe u
 
 namespace MultiplicationExtension
 
-section FibreMax
 
 def FibMax {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X) : Prop :=
   ∀ x' : X, x' ⤳ x → f.base x' = f.base x → x' = x
@@ -218,9 +214,7 @@ theorem maximal_of_injective {A B : Scheme.{u}} (e : A ⟶ B) (he : Function.Inj
     (h : ∀ x' : B, x' ⤳ e.base q → x' = e.base q) (q' : A) (hq' : q' ⤳ q) : q' = q :=
   he (h _ (hq'.map e.continuous))
 
-end FibreMax
 
-section Descent
 
 theorem exists_extension_of_descent {S Z Z' Yt : Scheme.{u}} (s : Z ⟶ S) (yS : Yt ⟶ S) [IsSeparated yS]
     [IsReduced Z] (V : Z.Opens) (f : (V : Scheme.{u}) ⟶ Yt) (hf : f ≫ yS = V.ι ≫ s)
@@ -274,7 +268,6 @@ theorem exists_extension_of_descent {S Z Z' Yt : Scheme.{u}} (s : Z ⟶ S) (yS :
   · rw [Category.assoc, hFs, hf]
   · rw [reassoc_of% hρ, hF, hagree]
 
-end Descent
 
 structure Chunk (R : Type u) [CommRing R] where
 
@@ -853,7 +846,6 @@ p2m_reactivate "FermatProofs.NeronMulExtensionOfDenseFibres.MultiplicationExtens
 
 open NeronModelInfra GoodReductionJacobian
 
-set_option linter.unusedVariables false in
 theorem _root_.NeronModelInfra.exists_mul_extension_isIso_lift_of_forall_dense_preimage_fibre_of_forall_mem_opens_of_section
     {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
     {Y : Scheme.{u}} (y : Y ⟶ Spec (CommRingCat.of R))
@@ -944,11 +936,8 @@ theorem _root_.NeronModelInfra.exists_mul_extension_isIso_lift_of_forall_dense_p
 end
 end NeronMulExtensionOfDenseFibres
 end FermatProofs
-end
-section
 namespace FermatProofs.NeronGroupLawOfDenseFibres
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -1375,11 +1364,8 @@ theorem _root_.NeronModelInfra.exists_relativeGroupLaw_mul_eq_of_forall_dense_pr
 end
 end NeronGroupLawOfDenseFibres
 end FermatProofs
-end
-section
 namespace FermatProofs.NeronFiniteEtaleGroupLawOfDenseFibres
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 
@@ -1505,13 +1491,10 @@ theorem _root_.NeronModelInfra.exists_finite_etale_relativeGroupLaw_isOpenImmers
     exact key.symm
 end NeronFiniteEtaleGroupLawOfDenseFibres
 end FermatProofs
-end
-section
 namespace FermatProofs.NeronHenselianGroupLawOfDenseFibres
 attribute [-instance] instTopologicallyFGOfFiniteType
 attribute [-simp] AlgebraicGeometry.DescentAction.toTriple_fst_assoc AlgebraicGeometry.DescentAction.invol_snd_assoc AlgebraicGeometry.DescentAction.unitMap_fst AlgebraicGeometry.DescentAction.flipMap_snd_assoc AlgebraicGeometry.DescentAction.actMap_snd_assoc AlgebraicGeometry.DescentAction.unitMap_fst_assoc AlgebraicGeometry.DescentAction.unitMap_snd AlgebraicGeometry.DescentAction.toTriple_fst AlgebraicGeometry.DescentAction.invol_invol AlgebraicGeometry.DescentAction.proj₁₃_snd AlgebraicGeometry.DescentAction.invol_invol_assoc AlgebraicGeometry.DescentAction.invol_act AlgebraicGeometry.DescentAction.actMap_fst_assoc AlgebraicGeometry.DescentAction.flipMap_fst_assoc AlgebraicGeometry.DescentAction.invol_act_assoc AlgebraicGeometry.DescentAction.invol_fst_assoc AlgebraicGeometry.DescentAction.proj₁₃_snd_assoc AlgebraicGeometry.DescentAction.mk.injEq AlgebraicGeometry.DescentAction.flipMap_fst AlgebraicGeometry.DescentAction.proj₁₃_fst AlgebraicGeometry.DescentAction.invol_fst AlgebraicGeometry.DescentAction.unitMap_snd_assoc AlgebraicGeometry.DescentAction.actMap_fst AlgebraicGeometry.DescentAction.toTriple_snd_assoc AlgebraicGeometry.DescentAction.invol_snd AlgebraicGeometry.DescentAction.actMap_snd AlgebraicGeometry.DescentAction.flipMap_snd AlgebraicGeometry.DescentAction.proj₁₃_fst_assoc AlgebraicGeometry.DescentAction.mk.sizeOf_spec AlgebraicGeometry.DescentAction.toTriple_snd RegularLocalRingQuotientAscent.dualNumberFst_apply
 
-set_option autoImplicit false
 
 p2m_open "CategoryTheory CategoryTheory.Limits AlgebraicGeometry~DescentAction NeronModelInfra GoodReductionJacobian"
 
@@ -1610,4 +1593,3 @@ theorem _root_.NeronModelInfra.exists_relativeGroupLaw_isOpenImmersion_opens_of_
       K LXK f hXk e W m hW₁ hW₂ hmK hΦ hΦ₂ hΨ hΨ₂ X' U hUW hX'₁ hX'₂ hU₁ hU₂ hU₃ R' g' LB' jY' hjY'₁ hjY'₂ hres'
 end NeronHenselianGroupLawOfDenseFibres
 end FermatProofs
-end

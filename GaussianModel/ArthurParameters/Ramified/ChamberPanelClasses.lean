@@ -2,7 +2,6 @@ import GaussianModel.ArthurParameters.Ramified.DominantRays
 import Mathlib.RingTheory.MvPolynomial.Homogeneous
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArthurParameters.Ramified
 open Cartan Soergel LaurentPolynomial Satake Module

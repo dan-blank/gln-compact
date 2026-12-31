@@ -5,7 +5,6 @@ import ZilberPink.SiegelEffective.OptimalSubvarieties.NoetherianQuotients
 import ZilberPink.SiegelEffective.OptimalSubvarieties.Constants
 import ZilberPink.SiegelEffective.Monotonicity
 
-set_option autoImplicit false
 noncomputable section
 namespace SiegelEffective.U
 open SiegelZilberPink Matrix Complex MvPolynomial SpecialDimensionCount

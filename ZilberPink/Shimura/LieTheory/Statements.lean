@@ -1,6 +1,5 @@
 import ZilberPink.Shimura.Reduction
 
-set_option autoImplicit false
 noncomputable section
 namespace ShimuraZilberPink.Lie
 open Matrix Complex

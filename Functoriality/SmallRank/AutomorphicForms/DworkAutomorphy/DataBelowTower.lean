@@ -13,7 +13,6 @@ namespace DworkFamily
 open PolarisedDeformation
 namespace ClearedFamilyPolarisation
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 
 lemma ex_over {l : ℕ} (lp : l.Prime) : ∃ P : Ideal Zb, P.IsMaximal ∧ (l : Zb) ∈ P := by
   have pr : (Ideal.span {(l : ℤ)}).IsPrime :=
@@ -118,7 +117,6 @@ end ClearedFamilyPolarisation
 open AutomorphicRepresentationsGL (Cusp)
 namespace ClearedFamilyPolarisation
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 
 variable {N n u p l : ℕ} [Fact p.Prime] [Fact l.Prime] {jp : Qb →+* Ql p} {jl : Qb →+* Ql l}
   {ιp : Ql p ≃+* ℂ} {ιl : Ql l ≃+* ℂ} {Jp : Jac p jp} {Jl : Jac l jl}
@@ -242,7 +240,6 @@ namespace DworkFamily
 open PolarisedDeformation
 namespace ClearedFamilyPolarisation
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 
 variable {N n u p l : ℕ} [Fact p.Prime] [Fact l.Prime] {jp : Qb →+* Ql p} {jl : Qb →+* Ql l}
   {ιp : Ql p ≃+* ℂ} {ιl : Ql l ≃+* ℂ} {Jp : Jac p jp} {Jl : Jac l jl}
@@ -371,7 +368,6 @@ namespace DworkFamily
 open PolarisedDeformation
 namespace ClearedFamilyPolarisation
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 
 variable {N n u p l : ℕ} [Fact p.Prime] [Fact l.Prime] {jp : Qb →+* Ql p} {jl : Qb →+* Ql l}
   {ιp : Ql p ≃+* ℂ} {ιl : Ql l ≃+* ℂ} {Jp : Jac p jp} {Jl : Jac l jl}
@@ -554,7 +550,6 @@ namespace DworkFamily
 open PolarisedDeformation
 namespace ClearedFamilyPolarisation
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 
 lemma frob_gen {k k' : Fld} [FiniteDimensional ℚ k] [FiniteDimensional ℚ k'] (le : k ≤ k') {Q : Type} [Group Q] {R : G → Q}
     (hR : IsHom (Gal k) R) {P : Ideal Zb} [P.IsMaximal] {f : ℕ} (hq : GaloisComparison.qq k' P = GaloisComparison.qq k P ^ f)
@@ -575,7 +570,6 @@ end ClearedFamilyPolarisation
 
 namespace ClearedFamilyPolarisation
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 
 lemma irr_iso {F : Type} [Field F] {m : ℕ} {H : Subgroup G} {r r' : Rep m F} (iso : Iso H r r') (i : Irr H r) : Irr H r' := by
   obtain ⟨X, hX⟩ := iso

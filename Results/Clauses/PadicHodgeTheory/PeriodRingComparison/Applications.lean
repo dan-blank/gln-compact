@@ -7,7 +7,6 @@ import Results.Clauses.PadicHodgeTheory.HodgeNumbers.Main
 import Results.Clauses.Statements.Definitions.ChosenObjects
 import GaussianModel.RankTwo.SupplementaryTheorems
 
-set_option autoImplicit false
 
 namespace MainClauses.ArithmeticGeometry.Ring
 

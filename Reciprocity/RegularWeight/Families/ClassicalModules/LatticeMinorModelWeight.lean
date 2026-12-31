@@ -19,7 +19,6 @@ end
 section
 
 open NumberField
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace ChangeOfWeight.TransposedMinorTensor
@@ -74,7 +73,6 @@ end
 section
 
 open NumberField
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace ChangeOfWeight.TransposedMinorTensor

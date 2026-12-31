@@ -5,7 +5,6 @@ import Results.Clauses.GaloisRepresentations.SatoTateConjugacy.AlgebraicHeckeCha
 import Results.Clauses.GaloisRepresentations.SatoTateConjugacy.HilbertNinetyDescent
 import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.SatoTateUniqueness.ModuloCentre
 
-set_option autoImplicit false
 
 namespace MainClauses.ArithmeticGeometry.Twist
 open LocalLanglandsTheory

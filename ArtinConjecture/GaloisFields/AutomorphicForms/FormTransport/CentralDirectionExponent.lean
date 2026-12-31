@@ -4,7 +4,6 @@ import ArtinConjecture.GaloisFields.AutomorphicForms.FormTransport.AdelicIdentif
 import Functoriality.SmallRank.AutomorphicForms.CuspidalBasics.AdelicGroup
 set_option autoImplicit false
 set_option maxHeartbeats 800000
-set_option linter.unusedSectionVars false
 open NumberField IsDedekindDomain Filter
 open scoped Classical TensorProduct Matrix Kronecker Matrix.Norms.Operator
 noncomputable section

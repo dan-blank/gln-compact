@@ -10,7 +10,6 @@ open MvPolynomial
 open scoped Polynomial ENNReal
 
 namespace OrdAux
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [Fact p.Prime] {n : ℕ} {k : Type*} [Field k] [CharP k p] {β : Type*}
   {B' : β → Matrix (Fin n) (Fin n) (WittVector p k)} {m μ₁ μ₂ T : ℕ} {P : MvPolynomial (V n) k}
 

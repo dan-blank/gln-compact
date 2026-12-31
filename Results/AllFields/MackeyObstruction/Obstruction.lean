@@ -1,6 +1,5 @@
 import Results.AllFields.MackeyObstruction.Steps
 
-set_option autoImplicit false
 
 open NumberField Matrix
 open Matrix.GeneralLinearGroup (det)

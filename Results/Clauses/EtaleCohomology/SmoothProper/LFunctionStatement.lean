@@ -3,7 +3,6 @@ import Results.Clauses.LFunctions.Varieties.Statement
 import Results.Clauses.NumberFields.HasseWeilTransport.Statement
 import Results.Clauses.Statements.Definitions.ChosenObjects
 
-set_option autoImplicit false
 
 noncomputable section
 

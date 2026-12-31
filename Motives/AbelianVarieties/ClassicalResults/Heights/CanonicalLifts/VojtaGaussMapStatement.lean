@@ -1,6 +1,5 @@
 import AbcConjecture.NumberFields.Vojta.GaussMap.Main
 
-set_option autoImplicit false
 
 namespace AbelianMotives.ClassicalResults₂.CanonicalLiftHeight
 

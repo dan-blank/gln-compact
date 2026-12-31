@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.Analysis.AnalyticPairing.Frame.Defs
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.AnalyticPairing.Frame.SplitSep
 open Matrix

@@ -8,7 +8,6 @@ import Motives.AbelianVarieties.ClassicalResults.Families.VersalFamily.SameReduc
 import Motives.AbelianVarieties.ClassicalResults.Families.VersalFamily.AbelianSchemeFibres
 import Motives.AbelianVarieties.ClassicalResults.Families.VersalFamily.TorsionSpecialisation
 
-set_option autoImplicit false
 
 noncomputable section
 namespace AbelianMotives.ClassicalResults₂.CanonicalThetaHeight

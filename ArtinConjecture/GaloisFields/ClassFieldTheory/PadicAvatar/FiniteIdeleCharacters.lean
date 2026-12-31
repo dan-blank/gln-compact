@@ -1,7 +1,5 @@
 import ArtinConjecture.GaloisFields.ClassFieldTheory.PadicAvatar.LocalIdeles
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 open NumberField IsDedekindDomain Filter Topology
 open scoped Classical

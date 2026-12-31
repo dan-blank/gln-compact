@@ -224,8 +224,6 @@ open AdelicSymplecticBasics (Pl)
 open UnitaryLift (cP)
 open CharactersWithLocalConditions
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.J.OpenCosetBound
 variable {F : Fld} [NumberField F] [IsCMField F] {p : ℕ} [Fact p.Prime]
@@ -333,8 +331,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open WeightedShifting (HeckeRingGLAwayS HeckeRingUnitaryAwayS tv tu qu siegelSatake tw)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open scoped Classical
 noncomputable section
 namespace NonPolarizableAndCovers.J
@@ -441,8 +437,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open WeightedShifting (HeckeRingGLAwayS HeckeRingUnitaryAwayS LeviHeckeRing tv tu qu siegelSatake parabolicSatake)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open scoped Classical
 noncomputable section
 namespace NonPolarizableAndCovers.J
@@ -535,8 +529,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open WeightedShifting (HeckeRingGLAwayS HeckeRingUnitaryAwayS LeviHeckeRing tv tu qu siegelSatake parabolicSatake)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open scoped Classical
 noncomputable section
 namespace NonPolarizableAndCovers.J
@@ -603,8 +595,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open WeightedShifting (HeckeRingGLAwayS HeckeRingUnitaryAwayS LeviHeckeRing tv tu qu siegelSatake parabolicSatake)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open scoped Classical
 noncomputable section
 namespace NonPolarizableAndCovers.J
@@ -710,7 +700,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace NonPolarizableAndCovers.J
@@ -739,8 +728,6 @@ end
 section
 open scoped Matrix
 open AutomorphyLiftingStatement (Ol Ql)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.J.ColumnLatticeBasis
 open Matrix Finset
@@ -779,8 +766,6 @@ end
 section
 open scoped Matrix
 open AutomorphyLiftingStatement (Ol Ql)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.J.IdempotentAdaptedBasis
 open Matrix Finset NonPolarizableAndCovers.J.ColumnLatticeBasis
@@ -892,8 +877,6 @@ end
 section
 open scoped Matrix
 open AutomorphyLiftingStatement (Ol Ql)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.J.BlockEntryIntegrality
 open Matrix Finset NonPolarizableAndCovers.J.ColumnLatticeBasis NonPolarizableAndCovers.J.IdempotentAdaptedBasis
@@ -941,8 +924,6 @@ end
 section
 open scoped Matrix
 open AutomorphyLiftingStatement (Ol Ql)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.J.ConjugationHomomorphism
 open Matrix Finset NonPolarizableAndCovers.J.ColumnLatticeBasis NonPolarizableAndCovers.J.IdempotentAdaptedBasis NonPolarizableAndCovers.J.BlockEntryIntegrality
@@ -975,8 +956,6 @@ end
 section
 open scoped Matrix
 open AutomorphyLiftingStatement (Ol Ql)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.J.BranchingAssembly
 open Matrix Finset NonPolarizableAndCovers.J.ColumnLatticeBasis NonPolarizableAndCovers.J.IdempotentAdaptedBasis NonPolarizableAndCovers.J.BlockEntryIntegrality NonPolarizableAndCovers.J.ConjugationHomomorphism

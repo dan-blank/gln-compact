@@ -1,8 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.FinitelyGenerated.GenericNoetherNormalization
-section
 namespace FermatProofs.S_Algebra_TensorProduct_isField_of_isSeparable_of_forall_isSeparable_mem_range
 
-set_option autoImplicit false
 
 open Polynomial
 open scoped TensorProduct IntermediateField
@@ -170,10 +168,8 @@ theorem solution
   exact linearDisjoint_range fa fb hsc
 end S_Algebra_TensorProduct_isField_of_isSeparable_of_forall_isSeparable_mem_range
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u v w
 
@@ -185,10 +181,8 @@ theorem Algebra.TensorProduct.isField_of_isSeparable_of_forall_isSeparable_mem_r
     (hsc : ∀ y : F, IsSeparable k y → y ∈ (algebraMap k F).range) :
     IsField (F ⊗[k] K) := by p2m_exact_reverting @_root_.FermatProofs.S_Algebra_TensorProduct_isField_of_isSeparable_of_forall_isSeparable_mem_range.solution
 end
-section
 namespace FermatProofs.S_Algebra_TensorProduct_nilradical_isPrime_of_isAlgebraic_of_forall_isSeparable_mem_range
 
-set_option autoImplicit false
 
 open scoped TensorProduct
 
@@ -294,10 +288,8 @@ theorem solution
   TensorNilradicalPrime.main hsc
 end S_Algebra_TensorProduct_nilradical_isPrime_of_isAlgebraic_of_forall_isSeparable_mem_range
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u v w
 
@@ -309,10 +301,8 @@ theorem Algebra.TensorProduct.nilradical_isPrime_of_isAlgebraic_of_forall_isSepa
     (hsc : ∀ y : L, IsSeparable K y → y ∈ (algebraMap K L).range) :
     (nilradical (L ⊗[K] Ω)).IsPrime := by p2m_exact_reverting @_root_.FermatProofs.S_Algebra_TensorProduct_nilradical_isPrime_of_isAlgebraic_of_forall_isSeparable_mem_range.solution
 end
-section
 namespace FermatProofs.S_Polynomial_irreducible_map_map_algebraicClosure_of_separable_of_forall_isSeparable_mem_range
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open Polynomial
@@ -645,7 +635,6 @@ lemma nilradical_baseChangeQuotient_isPrime (hsc : ∀ θ : L, IsSeparable K θ 
 
 end StageB
 
-section StageC
 
 abbrev Mb (K : Type u) [Field K] (d : ℕ) : Type u := FractionRing (MvPolynomial (Fin d) (Kb K))
 
@@ -707,9 +696,7 @@ lemma isReduced_baseChangeQuotient (F : (MvPolynomial (Fin d) K)[X]) (hFm : F.Mo
     exact (Polynomial.modByMonic_eq_zero_iff_dvd (hFbm.map _)).mpr ha
   exact isReduced_of_injective ρ hρ
 
-end StageC
 
-section StageD
 
 theorem main (hsc : ∀ θ : L, IsSeparable K θ → θ ∈ (algebraMap K L).range)
     (x : Fin d → L) (hx : AlgebraicIndependent K x) (y : L)
@@ -738,7 +725,6 @@ theorem main (hsc : ∀ θ : L, IsSeparable K θ → θ ∈ (algebraMap K L).ran
     (Ideal.Quotient.isDomain_iff_prime (Ideal.span {Fb F})).mp hdom
   exact ((Ideal.span_singleton_prime hFbm.ne_zero).mp hsp).irreducible
 
-end StageD
 
 end AbsoluteIrreducibility
 p2m_reactivate "FermatProofs.S_Polynomial_irreducible_map_map_algebraicClosure_of_separable_of_forall_isSeparable_mem_range.AbsoluteIrreducibility"
@@ -759,10 +745,8 @@ theorem solution
   AbsoluteIrreducibility.main hsc x hx y F hFm hFirr hFsep hroot
 end S_Polynomial_irreducible_map_map_algebraicClosure_of_separable_of_forall_isSeparable_mem_range
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u v
 
@@ -778,10 +762,8 @@ theorem Polynomial.irreducible_map_map_algebraicClosure_of_separable_of_forall_i
     (hroot : F.eval₂ (MvPolynomial.aeval x : MvPolynomial (Fin d) K →ₐ[K] L).toRingHom y = 0) :
     Irreducible (F.map (MvPolynomial.map (algebraMap K (AlgebraicClosure K)))) := by p2m_exact_reverting @_root_.FermatProofs.S_Polynomial_irreducible_map_map_algebraicClosure_of_separable_of_forall_isSeparable_mem_range.solution
 end
-section
 namespace FermatProofs.S_Algebra_exists_monic_irreducible_map_algebraicClosure_hypersurfaceModel_of_forall_isSeparable
 
-set_option autoImplicit false
 
 universe u v w
 
@@ -870,7 +852,6 @@ theorem forall_isSeparable_mem_range
 
 end FracRange
 
-section Denom
 
 theorem exists_ne_zero_map_eq_C_mul {R K : Type*} [CommRing R] [IsDomain R] [Field K] [Algebra R K]
     [IsFractionRing R K] {d : ℕ} (p : MvPolynomial (Fin d) K) :
@@ -886,7 +867,6 @@ theorem exists_ne_zero_map_eq_C_mul {R K : Type*} [CommRing R] [IsDomain R] [Fie
       MvPolynomial.map (algebraMap R K) p₀ := hps
   rw [← hps', ← hρs, MvPolynomial.map_C, mul_comm]
 
-end Denom
 
 section Main
 
@@ -1391,10 +1371,8 @@ theorem solution
   HypersurfaceModel.main k hgi
 end S_Algebra_exists_monic_irreducible_map_algebraicClosure_hypersurfaceModel_of_forall_isSeparable
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u v w
 

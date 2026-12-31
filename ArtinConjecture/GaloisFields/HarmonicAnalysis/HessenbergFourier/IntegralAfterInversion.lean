@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.HarmonicAnalysis.HessenbergFourier.UnipotentCoordinates
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 open MeasureTheory Matrix ArtinGalois.LocalZetaUnfolding ArtinGalois.Z ArtinGalois.AutZ
 open scoped Classical
 noncomputable section

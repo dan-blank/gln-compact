@@ -1,6 +1,5 @@
 import AnabelianGeometry.TeichmullerForms.Defs
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Forms.Transfer.Nonarch.Lifting
 open Filter Topology

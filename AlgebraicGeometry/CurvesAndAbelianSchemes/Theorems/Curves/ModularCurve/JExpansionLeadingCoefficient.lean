@@ -1,7 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModularCurve.ModularFunctionField
 import Mathlib.RingTheory.Algebraic.Basic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_ModularCurve_coeff_jqModC_neg_one
 
 noncomputable section
@@ -43,7 +42,6 @@ theorem solution (K : Type*) [CommRing K] :
   CharLRows.coeff_jExpansionOverField_neg_one K
 end S_ModularCurve_coeff_jqModC_neg_one
 end FermatProofs
-end
 section
 
 open ModularCurve

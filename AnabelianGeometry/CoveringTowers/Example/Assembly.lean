@@ -4,7 +4,6 @@ import AnabelianGeometry.CoveringTowers.Example.Statement
 import AnabelianGeometry.CoveringTowers.Forms.Layers.Quotient
 import AnabelianGeometry.ReciprocityLaw.GaloisRepresentations.CuspForms
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower.Example
 

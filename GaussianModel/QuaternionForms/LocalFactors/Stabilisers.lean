@@ -7,7 +7,6 @@ open GaussianFoundations.Laurent Set Function Filter Topology
 open GaussianFoundations (Flow)
 variable {K L G : Type} [CField K] [CField L] [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G] {α : Translations K Flow.line}
   {Z : Flow} {β : Translations L (Flow.line × G)} {i : K →ₒ L} {o : α.Place} {C : o.Completion} {T : Largest C}
-set_option linter.unusedSectionVars false
 
 variable (β i T) in
 structure Embedding where

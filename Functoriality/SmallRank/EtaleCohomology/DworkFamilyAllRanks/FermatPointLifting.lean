@@ -830,7 +830,6 @@ theorem op_gr {k : Fld} {w : HeightOneSpectrum (𝓞 k)} (t : FermatModel D (Uni
   rw [e, tr2]
   rfl
 
-section lef
 variable (D) in
 theorem lefschetz_trace_eq_count {k : Fld} [FiniteDimensional ℚ k] {w : HeightOneSpectrum (𝓞 k)} (v : UnitarySimilitudeShimura.Over k w)
     (t : FermatModel D (UnitarySimilitudeShimura.LocalizedIntegers.toQ w)) (hM : 1 ≤ M) (hl : (l : Zb) ∉ v.P) (hm : (m : Zb) ∉ v.P) {φ : G}
@@ -853,7 +852,6 @@ theorem lefschetz_trace_eq_count {k : Fld} [FiniteDimensional ℚ k] {w : Height
     fun A B => (LinearEquiv.conj_comp _ B A).symm
   rw [op_gr t _ (EtaleCohomologyTheory.weilCoh l) hM, pull_baseChangeMap_eq_conj t _ (EtaleCohomologyTheory.weilCoh l) hu α ho hE,
     FermatModel.gal_conj _ (EtaleCohomologyTheory.weilCoh l) t i _ (toQ_fix w hg), e2, LinearMap.trace_conj']
-end lef
 end FermatCohomologyPairing
 end DworkFamily.DworkGeometryAllRanks
 end

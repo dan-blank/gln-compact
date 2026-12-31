@@ -5,7 +5,6 @@ import ArtinConjecture.SolubleLayers.LinearMethod.LocalModel.ClassicalVectors
 noncomputable section
 open Matrix Filter Topology
 namespace ArtinSoluble.L.Op.Ker
-set_option linter.unusedSectionVars false
 open C.Rec Loc
 open Z.K (cob herm Frac gauss push)
 variable {p : ℕ} [hp : Fact p.Prime] {k J I : Type} [Field k] [NumberField k] [Fintype J] [DecidableEq J]

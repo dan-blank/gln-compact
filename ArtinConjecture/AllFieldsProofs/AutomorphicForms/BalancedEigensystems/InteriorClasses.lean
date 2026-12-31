@@ -4,8 +4,6 @@ open scoped Matrix Topology Classical ComplexConjugate Kronecker InnerProductSpa
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open LocallySymmetricDeRham (complexify₂ contr ParabolicData Cusps latticeImage Repr OpenLev IsIsotypicVector)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 
 theorem ArtinAllFieldsProofs.P3_11.projBOf_holds : ArtinAllFieldsProofs.P3_11.ProjBOf := by

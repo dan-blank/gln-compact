@@ -4,7 +4,6 @@ import Functoriality.SmallRank.TraceFormula.UnitaryAscent.LocalComponents
 import Functoriality.SmallRank.Assembly.UnitaryBaseChange.ConditionalLift
 import Functoriality.SmallRank.TraceFormula.EigenspaceSeparation.BlockTraces
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open scoped Classical
 open NumberField
 open AutomorphicComparison (Rp)

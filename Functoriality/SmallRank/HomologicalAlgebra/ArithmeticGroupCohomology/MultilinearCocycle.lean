@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.HomologicalAlgebra.ArithmeticGroupCohomology.Defs
 section
 open CategoryTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.InitialProductCocycle
 
@@ -157,7 +156,6 @@ end
 end
 section
 open CategoryTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 open Classical
 namespace ArithmeticGroupCohomology.InitialProductCocycle
@@ -246,7 +244,6 @@ end
 end
 section
 open CategoryTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 open Classical
 namespace ArithmeticGroupCohomology.InitialProductCocycle
@@ -310,7 +307,6 @@ end
 end
 section
 open CategoryTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 open Classical
 namespace ArithmeticGroupCohomology.InitialProductCocycle
@@ -420,7 +416,6 @@ end
 end
 section
 open CategoryTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 open Classical
 namespace ArithmeticGroupCohomology.InitialProductCocycle
@@ -504,7 +499,6 @@ end
 end
 section
 open CategoryTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 open Classical
 namespace ArithmeticGroupCohomology.InitialProductCocycle
@@ -580,7 +574,6 @@ end
 end
 section
 open CategoryTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 open Classical
 namespace ArithmeticGroupCohomology.InitialProductCocycle
@@ -661,7 +654,6 @@ end
 end
 section
 open CategoryTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 open Classical
 namespace ArithmeticGroupCohomology.InitialProductCocycle
@@ -738,7 +730,6 @@ end
 end
 section
 open CategoryTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 open Classical
 namespace ArithmeticGroupCohomology.InitialProductCocycle
@@ -833,7 +824,6 @@ end
 end
 section
 open CategoryTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 

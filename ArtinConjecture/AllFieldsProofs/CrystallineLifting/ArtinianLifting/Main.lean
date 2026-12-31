@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.DeformationComponents.Statements.Componen
 import ArtinConjecture.AllFieldsProofs.CrystallineLifting.ArtinianLifting.LiftingPointsKey
 import Reciprocity.RegularWeight.GaloisRepresentations.CrystallinePotentialAutomorphy.LocalConditionsCongruence
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open IsLocalRing ArtinAllFields.EF.EveryFieldAutomorphy ArtinSoluble.L ArtinAllFieldsProofs.CrystallinePath
 

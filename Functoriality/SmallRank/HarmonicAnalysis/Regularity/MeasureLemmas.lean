@@ -9,8 +9,6 @@ import Functoriality.SmallRank.RealGroups.GelfandInvariants.Smoothing
 section
 open MeasureTheory Set
 open scoped ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.PolynomialHeightBounds₂
 theorem marg {ι X : Type} [Fintype ι] [DecidableEq ι] [MeasurableSpace X] (ν : Measure X) [SigmaFinite ν] (o : X)
@@ -101,8 +99,6 @@ open scoped InnerProductSpace NumberField Matrix Topology Classical Matrix.Norms
 open NumberField MeasureTheory Filter LocalHarmonicAnalysis Set
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (GLv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 open UnitaryBaseChange UnitaryTraceFormula S SymplecticTransfer EisensteinContinuation.N
@@ -175,8 +171,6 @@ end
 section
 open scoped Topology
 open MeasureTheory Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.TruncatedKernelOperator
 section grp
@@ -215,8 +209,6 @@ end
 section
 open scoped Topology
 open MeasureTheory Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.TruncatedKernelOperator
 abbrev CoordinateContinuousEnd (ι : Type) [Fintype ι] : Type := (ι → ℂ) →L[ℂ] (ι → ℂ)
@@ -419,8 +411,6 @@ end
 section
 open scoped Topology NNReal Pointwise
 open MeasureTheory Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.TruncatedKernelOperator
 section conv
@@ -508,8 +498,6 @@ end
 section
 open scoped Topology ENNReal Pointwise
 open MeasureTheory Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.TruncatedKernelOperator
 variable {H : Type} [Group H] [TopologicalSpace H] [MeasurableSpace H] [SimpleTraceFormula.LG H] (μ : Measure H) [SimpleTraceFormula.IsTwoSidedHaarMeasure μ]

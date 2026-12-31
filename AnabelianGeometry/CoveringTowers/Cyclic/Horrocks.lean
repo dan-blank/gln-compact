@@ -1,6 +1,5 @@
 import AnabelianGeometry.CoveringTowers.Cyclic.FirstOrder
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower.Cyclic
 

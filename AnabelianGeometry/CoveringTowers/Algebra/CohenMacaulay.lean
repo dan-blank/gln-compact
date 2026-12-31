@@ -2,7 +2,6 @@ import AnabelianGeometry.CoveringTowers.Algebra.Grade
 import AnabelianGeometry.CoveringTowers.Algebra.Height
 import AnabelianGeometry.CoveringTowers.Algebra.Serre
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower
 

@@ -4,7 +4,6 @@ import ArtinConjecture.AllFieldsProofs.RankInduction.JacobianCriterion.Basic
 import ArtinConjecture.AllFieldsProofs.RankInduction.PowerSeriesDerivations.Basic
 import ArtinConjecture.AllFieldsProofs.RankInduction.PowerSeriesRetract.Basic
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.BasePointObstruction
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.RankInduction₂ ArtinSoluble ArtinSoluble.CA IsLocalRing

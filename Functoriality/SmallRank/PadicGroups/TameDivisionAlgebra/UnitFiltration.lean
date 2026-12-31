@@ -7,7 +7,6 @@ variable {k D : Type} [NontriviallyNormedField k] [IsUltrametricDist k] [ProperS
   [NormedDivisionRing D] [IsUltrametricDist D] [NormedAlgebra k D] [FiniteDimensional k D]
   {F κ : Type} [Field F] [Field κ] [Algebra F κ] [Fintype F] [Fintype κ] (r : Res k F) (R : Res D κ)
   (hR : ∀ a, R.red (inc D a) = algebraMap F κ (r.red a))
-set_option linter.unusedSectionVars false
 
 theorem norm_sub_le_of_le₂ {x y : D} {δ : ℝ} (hx : ‖x‖ ≤ δ) (hy : ‖y‖ ≤ δ) : ‖x - y‖ ≤ δ := by
   rw [sub_eq_add_neg]; exact (norm_add_le_max _ _).trans (max_le hx (by rwa [norm_neg]))
@@ -429,7 +428,6 @@ variable {k D : Type} [NontriviallyNormedField k] [IsUltrametricDist k] [ProperS
   (hz : ∀ x : D, (∀ y, x * y = y * x) → ∃ a, x = algebraMap k D a) (hf : Module.finrank F κ = c)
   (hc : 0 < c) (hq : c ∣ Fintype.card F - 1)
   (π : kˣ) (h1 : ‖(π : k)‖ < 1) (hπ : ∀ z : k, z ≠ 0 → ∃ m : ℤ, ‖z‖ = ‖(π : k)‖ ^ m)
-set_option linter.unusedSectionVars false
 
 include hq in
 theorem cast_ne : (c : F) ≠ 0 := fun h => by

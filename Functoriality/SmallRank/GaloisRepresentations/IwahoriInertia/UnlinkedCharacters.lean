@@ -6,8 +6,6 @@ open scoped Matrix Classical NumberField
 open IsDedekindDomain IsLocalRing CharactersWithLocalConditions LocalLiftingRing
 open AutomorphyLiftingStatement hiding Pl
 open TameTaylorWilesSystems TameTaylorWilesSystems.S1 NumberField
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 namespace LocalGlobalTorsion
 namespace IwahoriEigenvector

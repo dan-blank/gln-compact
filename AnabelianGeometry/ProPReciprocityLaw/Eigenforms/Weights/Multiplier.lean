@@ -4,7 +4,6 @@ import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.SectionOne.Part24
 import AnabelianGeometry.ProPGrothendieckConjecture.AbsoluteGenusZero.Statement
 import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.PadicSimpson.SeriesCocycles.ContinuousExtension
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Eigenforms.Weights

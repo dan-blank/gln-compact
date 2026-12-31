@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.EveryField.FullLevelLiftingStep.KernelFinite
 import ArtinConjecture.AllFieldsProofs.EveryField.FullLevelLiftingStep.Congruences
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 namespace ArtinAllFieldsProofs.OrderLiftingStep

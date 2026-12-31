@@ -5,7 +5,6 @@ noncomputable section
 namespace GaussianFoundations.Nullstellensatz.Hensel
 open Galois Set Filter Topology Equiv
 
-set_option linter.unusedSectionVars false
 
 variable {I ι : Type} [Finite ι] {𝒰 : Ultrafilter I} [Unbounded (𝒰 : Filter I)] {K : I → Lin} [∀ i, Tensor (K i)] [∀ i, Complete (K i)]
   (C : ∀ i, Closure (K i)) {L Ω : Lin} [Tensor L] [Complete L] [Tensor Ω] [Complete Ω] (Λ : SitedUltraproduct 𝒰 K L) [Λ.Termwise]

@@ -31,7 +31,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.WeierstrassCurve.El
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 namespace FermatProofs.S_FrobeniusEndo_frobCharEqOnPoints_of_charEq_on_torsion_of_trace_ne_zero
 
-section MultipleXCoordinate
 
 namespace DivisionPolynomialMultiple
 
@@ -86,9 +85,7 @@ theorem zsmul_some_eq_zero_iff_eval_ΨSq {x y : F} (h : W.toAffine.Nonsingular x
 
 end DivisionPolynomialMultiple
 
-end MultipleXCoordinate
 
-set_option autoImplicit false
 
 open Polynomial
 

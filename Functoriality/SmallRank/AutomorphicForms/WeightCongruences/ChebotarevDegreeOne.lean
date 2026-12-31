@@ -4,7 +4,6 @@ import Functoriality.SmallRank.GaloisRepresentations.Basics.BrauerNesbitt
 section
 open scoped NumberField Classical ComplexConjugate
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura
 namespace HeckeEigenvalueUniqueness
@@ -106,7 +105,6 @@ end
 section
 open scoped NumberField Classical ComplexConjugate
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement Polynomial UnitarySimilitudeShimura UnitarySimilitudeShimura.HeckeEigenvalueUniqueness
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 

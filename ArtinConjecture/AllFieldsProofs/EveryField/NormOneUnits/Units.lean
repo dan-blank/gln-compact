@@ -3,7 +3,6 @@ import ArtinConjecture.SolubleLayers.LinearMethod.Blocks.Defs
 import ArtinConjecture.SolubleLayers.LinearMethod.WeightLemmas
 import ArtinConjecture.SolubleLayers.LinearMethod.LocalClassFieldTheory
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.NormOneUnitCMType
 open ArtinSoluble ArtinSoluble.L ArtinSoluble.L.LocalCharacterWeights Filter Topology

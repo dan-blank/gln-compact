@@ -2,7 +2,6 @@ import Mathlib
 import AnabelianGeometry.Foundations.AutomorphicForms.ModularFunctions.QuasimodularAlgebraicity
 import AnabelianGeometry.Foundations.AutomorphicForms.ProModularity.FiniteSystems
 
-set_option linter.unusedVariables false
 
 noncomputable section
 

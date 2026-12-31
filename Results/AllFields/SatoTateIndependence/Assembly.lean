@@ -2,7 +2,6 @@ import Results.AllFields.SatoTateIndependence.Steps
 import Results.Clauses.GaloisRepresentations.SatoTateGroups.ImageClosureProjections
 import Results.Clauses.AutomorphicForms.JointSatoTate.CompactUnitaryGroups
 
-set_option autoImplicit false
 
 noncomputable section
 

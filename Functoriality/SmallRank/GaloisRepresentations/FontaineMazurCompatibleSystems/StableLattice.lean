@@ -84,7 +84,6 @@ theorem exists_lat (f : O →+* K) {S : Set (Matrix (Fin n) (Fin n) K)} {c : O} 
 end DworkFamily.StableLatticeBoundedMonoid
 end
 end
-section
 
 namespace DworkFamily.St
 
@@ -102,7 +101,6 @@ theorem isRepL_iff : ∀ (p : ℕ) [Fact p.Prime] n H ρ, DworkFamily.St.IsConti
   fun _ _ _ _ _ => Iff.rfl
 
 end DworkFamily.St
-end
 section
 
 open scoped TensorProduct Matrix

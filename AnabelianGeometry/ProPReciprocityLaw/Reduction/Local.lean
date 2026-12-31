@@ -1,6 +1,5 @@
 import AnabelianGeometry.ProPReciprocityLaw.Reduction.Flat
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Reduction.IsFlat
 open Filter Topology

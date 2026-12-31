@@ -2,7 +2,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.Diagonal.LatticeTranslates.Quotie
 import GaussianModel.FormsAsCovers.MainTheorem.Robustness.HilbertFunctional.TranslationDirectImage
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 

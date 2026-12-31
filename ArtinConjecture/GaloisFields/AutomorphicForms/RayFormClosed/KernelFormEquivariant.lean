@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.AutomorphicForms.RayFormClosed.KernelFormLinear
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open NumberField Matrix MeasureTheory Complex ArtinSoluble.Z.K
 open scoped Classical ContDiff ComplexOrder Topology
 noncomputable section

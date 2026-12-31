@@ -10,7 +10,6 @@ import Mathlib.Analysis.Fourier.FiniteAbelian.PontryaginDuality
 import Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar
 import Mathlib.RingTheory.RootsOfUnity.Complex
 import Reciprocity.RegularWeight.PadicHodgeTheory.DeRhamClasses.SenFinitenessStatements
-section
 
 namespace PhiModuleTheory.X.FreeModPRepresentation
 open Finsupp
@@ -162,8 +161,6 @@ theorem free_modp [Finite k] [Finite X] [Fintype Q] (hQ : IsPGroup p Q) (hp : (p
   exact hmem.symm
 end fld
 end PhiModuleTheory.X.FreeModPRepresentation
-end
-section
 
 namespace PhiModuleTheory.X.FreeLiftKernel
 open Finsupp PhiModuleTheory.X.FreeModPRepresentation TensorProduct
@@ -388,8 +385,6 @@ theorem ker_free (hQ : IsPGroup p Q) (ρ : Representation ℤ_[p] Q S) (s : ι �
   simp [resRep_val]
 end pad
 end PhiModuleTheory.X.FreeLiftKernel
-end
-section
 
 namespace PhiModuleTheory.X.TorsionCardinalityBound
 variable {p : ℕ} [Fact p.Prime]
@@ -496,8 +491,6 @@ theorem card_le_hom (C : Type) [AddCommGroup C] [Finite C] (n : ℕ) [NeZero n]
   have h3 := Nat.card_le_card_of_injective _ hinj
   rwa [Nat.card_eq_fintype_card (α := AddChar C ℂ), AddChar.card_eq, ← Nat.card_eq_fintype_card] at h3
 end PhiModuleTheory.X.TorsionCardinalityBound
-end
-section
 
 namespace PhiModuleTheory.X.CharacterInjectivity
 open Finsupp PhiModuleTheory.X.FreeModPRepresentation PhiModuleTheory.X.TorsionCardinalityBound
@@ -685,8 +678,6 @@ theorem chi_inj (hinj : Function.Injective (phi eL)) (m : ℕ) (χ χ' : (κ →
   exact hi i x
 end
 end PhiModuleTheory.X.CharacterInjectivity
-end
-section
 
 namespace PhiModuleTheory.X
 namespace KernelCountInequality
@@ -822,4 +813,3 @@ theorem countingLemmaPadicGroupRing_holds (p : ℕ) [Fact p.Prime] : CountingLem
   · rw [hphi, hphi] at h
     exact he.1 (Subtype.ext h)
 end PhiModuleTheory.X
-end

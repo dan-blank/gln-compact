@@ -372,7 +372,6 @@ theorem part1 (n : ℕ) (g g' : G) (h : g⁻¹ * g' ∈ Gal (AutomorphyLiftingSt
 end FramedDeformation.CyclotomicCharacterEstimates
 end
 end
-section
 
 noncomputable section
 namespace FramedDeformation.PadicUnitPowerEstimates
@@ -469,7 +468,6 @@ theorem exists_prime_pow_dvd_pow_sub (u b : ℤ_[l]) (w : ℕ) (hw : 2 ≤ w) (h
         rw [← pow_mul]; exact pow_dvd_pow _ (by omega)) _)
 
 end FramedDeformation.PadicUnitPowerEstimates
-end
 end
 section
 
@@ -579,13 +577,11 @@ theorem cyclo : FramedDeformation.LinearPaths.Cyclo := fun l _ => ⟨fun n g g' 
 end FramedDeformation.CyclotomicConclusion
 end
 end
-section
 
 theorem FramedDeformation.LinearPaths.truncatedAndPowerSeriesRings_holds : FramedDeformation.LinearPaths.TruncatedAndPowerSeriesRings₂ := FramedDeformation.TruncatedRingConclusion.truncatedAndPowerSeriesRings
 
 theorem FramedDeformation.LinearPaths.cyclo_holds : FramedDeformation.LinearPaths.Cyclo := FramedDeformation.CyclotomicConclusion.cyclo
 
-end
 section
 
 open scoped Matrix Classical
@@ -1250,14 +1246,10 @@ theorem FramedDeformation.LinearPaths.pLift_holds (h0 : FramedDeformation.T.Real
 
 end
 end
-section
 
 theorem FramedDeformation.LinearPaths.pathEx_of_scal (h : FramedDeformation.T.Scal) : FramedDeformation.T.PathEx :=
   FramedDeformation.LinearPaths.PathExistence.pathEx_of (FramedDeformation.LinearPaths.pick_holds h FramedDeformation.LinearPaths.tower_holds)
     (FramedDeformation.LinearPaths.pLift_holds FramedDeformation.realise_holds FramedDeformation.LinearPaths.interp_holds FramedDeformation.LinearPaths.tower_holds FramedDeformation.LinearPaths.truncatedAndPowerSeriesRings_holds) FramedDeformation.LinearPaths.tower_holds
     FramedDeformation.LinearPaths.interp_holds FramedDeformation.LinearPaths.spanOfLifts_holds FramedDeformation.LinearPaths.firstBlockSpansLieAlgebra_holds FramedDeformation.LinearPaths.truncatedAndPowerSeriesRings_holds FramedDeformation.LinearPaths.cyclo_holds FramedDeformation.LinearPaths.pert_holds
-end
-section
 
 theorem FramedDeformation.pathEx_holds : FramedDeformation.T.PathEx := FramedDeformation.LinearPaths.pathEx_of_scal FramedDeformation.scal_holds
-end

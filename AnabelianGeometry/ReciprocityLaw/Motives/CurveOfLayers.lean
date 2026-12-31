@@ -4,7 +4,6 @@ import AnabelianGeometry.ReciprocityLaw.Motives.CohomologyTrace
 import AnabelianGeometry.ReciprocityLaw.Motives.Kummer
 import AnabelianGeometry.ProPGrothendieckConjecture.Monodromy.Part03
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Motives
 

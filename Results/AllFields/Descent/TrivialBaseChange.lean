@@ -2,7 +2,6 @@ import Results.AllFields.Descent.Reduction
 import Results.Clauses.GaloisRepresentations.LGroup.DescentMain
 import Results.Clauses.GaloisRepresentations.ArtinFormalism.Main
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter

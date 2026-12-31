@@ -325,8 +325,6 @@ end IntegralDuality
 end
 end
 section
-set_option linter.unusedVariables false
-set_option linter.style.haveILetI false
 open scoped Classical
 open Matrix
 noncomputable section
@@ -425,8 +423,6 @@ end IntegralDuality
 end
 end
 section
-set_option linter.unusedVariables false
-set_option linter.style.haveILetI false
 open scoped Classical
 open Matrix Finset
 noncomputable section
@@ -560,8 +556,6 @@ end IntegralDuality
 end
 end
 section
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open scoped Classical
 open Matrix
 noncomputable section
@@ -679,8 +673,6 @@ end IntegralDuality
 end
 end
 section
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open scoped Classical
 open Matrix
 noncomputable section

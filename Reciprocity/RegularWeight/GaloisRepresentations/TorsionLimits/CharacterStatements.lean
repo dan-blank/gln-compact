@@ -11,7 +11,6 @@ open ArithmeticGroupCohomology (GLa GLq rationalToAdelicGL₅ localToAdelicGL lo
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 structure ThD (l : ℕ) [Fact l.Prime] (L : Fld) [NumberField L] (m : ℕ) : Type where

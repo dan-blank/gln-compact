@@ -6,7 +6,6 @@ section
 open scoped Matrix
 open PadicHodge Matrix PowerSeries
 
-set_option linter.unusedSectionVars false
 
 namespace PhiModuleTheory.T
 noncomputable section
@@ -131,7 +130,6 @@ section
 open scoped Matrix
 open PadicHodge Matrix PowerSeries
 
-set_option linter.unusedSectionVars false
 
 namespace PhiModuleTheory.T
 noncomputable section
@@ -252,7 +250,6 @@ section
 open scoped Matrix
 open PadicHodge Matrix PowerSeries
 
-set_option linter.unusedSectionVars false
 
 namespace PhiModuleTheory.T
 noncomputable section
@@ -381,7 +378,6 @@ section
 open scoped Matrix
 open PadicHodge Matrix PowerSeries
 
-set_option linter.unusedSectionVars false
 
 namespace PhiModuleTheory.T
 noncomputable section
@@ -514,7 +510,6 @@ section
 open scoped Matrix Topology
 open PadicHodge Matrix PowerSeries Filter
 
-set_option linter.unusedSectionVars false
 
 namespace PhiModuleTheory.T
 noncomputable section
@@ -651,7 +646,6 @@ section
 open scoped Matrix Topology
 open PadicHodge Matrix PowerSeries Filter
 
-set_option linter.unusedSectionVars false
 
 namespace PhiModuleTheory.T
 noncomputable section

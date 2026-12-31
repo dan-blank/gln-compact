@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EveryField.Operators.StandardFlagCohomology.Sta
 noncomputable section
 open scoped Classical
 open Matrix Module NumberField Filter Topology
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.EF.Op.StandardFlagCohomology
 open Ch ArtinAllFields.Cx EndAndLeviPositions
 open Kron (IsTest)

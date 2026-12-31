@@ -2,18 +2,14 @@ import Functoriality.SmallRank.AutomorphicForms.HilbertModularForms.TeichmullerL
 import Functoriality.SmallRank.AutomorphicForms.HilbertModularForms.FourierCoefficients
 import Functoriality.SmallRank.AutomorphicForms.CuspidalBasics.AdelicGroup
 import Functoriality.SmallRank.PadicGroups.TemperedGL2.LocalField
-section
 noncomputable section
 theorem SolubleTowers.H.soluble_image_lifting : SolubleTowers.H.GL2RepresentationLifting := by
   intro G _ p k _ _ _ red r hp hf hs hI
   exact SolubleTowers.TeichmullerLifts.core red (SolubleTowers.H.rd red) (fun z => dif_pos z.2) r hp hf hs hI
 end
-end
 section
 open NumberField IsDedekindDomain Matrix Complex Filter
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SolubleTowers.HilbertFourierSeries
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk
@@ -229,8 +225,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Complex Filter
 open scoped Classical nonZeroDivisors
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SolubleTowers.HilbertFourierSeries
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk
@@ -393,8 +387,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Complex Filter
 open scoped Classical nonZeroDivisors
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SolubleTowers.HilbertFourierSeries
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk
@@ -526,8 +518,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Complex Filter
 open scoped Classical nonZeroDivisors
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SolubleTowers.HilbertFourierSeries
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk
@@ -741,8 +731,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Complex Filter
 open scoped Classical nonZeroDivisors
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SolubleTowers.HilbertFourierSeries
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk
@@ -910,7 +898,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Complex Filter
 open scoped Classical nonZeroDivisors
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers.H
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk

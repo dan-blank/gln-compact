@@ -11,7 +11,6 @@ open ArithmeticGroupCohomology (GLa localComponentGL prodGL)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa siegel unitaryLocalComponent unitaryProductLevel₂ ix4)
 open CharactersWithLocalConditions (Fld)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality
 namespace AdelicSiegelIwasawa

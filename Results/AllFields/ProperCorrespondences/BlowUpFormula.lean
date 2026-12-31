@@ -2,7 +2,6 @@ import Results.AllFields.ProperCorrespondences.Steps
 import Mathlib.LinearAlgebra.Eigenspace.Minpoly
 import Mathlib.LinearAlgebra.Dual.Lemmas
 
-set_option autoImplicit false
 
 namespace MainClauses.ArithmeticGeometry.ProperChow
 

@@ -598,7 +598,6 @@ end
 end CyclotomicPeriodPowers
 end PeriodModule
 end
-section
 
 namespace PeriodModule
 namespace InitialSubsetWeightSum
@@ -649,4 +648,3 @@ theorem sum_top_lt (w : Fin m → ℤ) (hw : StrictMono w) (hi : i ≤ m) (I : S
 end
 end InitialSubsetWeightSum
 end PeriodModule
-end

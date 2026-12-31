@@ -1,8 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Flatness.FlatCokernelTensorInjective
-section
 namespace FermatProofs.S_Module_Flat_ker_of_surjective_of_flat
 
-set_option autoImplicit false
 
 universe u
 
@@ -31,10 +29,8 @@ theorem solution
   exact Function.Injective.of_comp h2
 end S_Module_Flat_ker_of_surjective_of_flat
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

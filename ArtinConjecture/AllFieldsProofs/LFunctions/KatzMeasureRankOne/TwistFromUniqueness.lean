@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.LFunctions.KatzMeasureRankOne.TwistPullback
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 namespace ArtinAllFieldsLemmas.KatzMeasureTwistPullback

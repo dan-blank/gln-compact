@@ -3,9 +3,6 @@ import ArtinConjecture.GaloisFields.AutomorphicForms.InductionLocalGlobal.Infini
 import ArtinConjecture.GaloisFields.HeckeAlgebras.SatakeData.NewtonUniqueness
 import ArtinConjecture.GaloisFields.LFunctions.RankinSelberg.LogarithmicGrowth
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 open NumberField Filter Topology Complex MeasureTheory
 open scoped Classical
 noncomputable section

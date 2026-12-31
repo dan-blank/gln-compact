@@ -2,7 +2,6 @@ import Results.Clauses.EtaleCohomology.Automorphy.WeilDeligneIndependence
 import Results.Clauses.GaloisRepresentations.PureRepresentations.Main
 import Results.Clauses.LFunctions.Poles.Main
 
-set_option autoImplicit false
 
 namespace MainClauses.ArithmeticGeometry.Etale
 

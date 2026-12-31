@@ -4,7 +4,6 @@ import Functoriality.SmallRank.PadicGroups.GelfandKazhdan.SphericalWhittaker
 import Functoriality.SmallRank.PadicGroups.MetaplecticCover.ModulusCharacter
 import Functoriality.SmallRank.PadicGroups.SmoothRepresentations.SeparationLemma
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalHarmonicAnalysis.GelfandKazhdan
 open SymplecticTransfer AdelicSymplecticBasics WhittakerFunctionals

@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.Complexes.KroneckerClass.Euler.CyclicAction
 import ArtinConjecture.AllFields.Complexes.KroneckerClass.Basic.Distributions
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped Classical Pointwise Topology
 namespace ArtinAllFields.Kron.EulerLocalisation
 open Finset

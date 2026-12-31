@@ -4,7 +4,6 @@ import ArtinConjecture.GaloisFields.GaloisRepresentations.WeilDeligne.HomSpaces
 import ArtinConjecture.GaloisFields.HeckeAlgebras.SatakeData.NewtonUniqueness
 set_option autoImplicit false
 set_option maxHeartbeats 400000
-set_option linter.unusedSectionVars false
 open NumberField Filter
 open scoped Classical
 noncomputable section

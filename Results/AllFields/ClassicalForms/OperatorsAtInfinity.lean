@@ -1,7 +1,6 @@
 import Results.AllFields.ClassicalForms.Steps
 import Results.AllFields.ClassicalForms.CongruenceSubgroups
 
-set_option autoImplicit false
 
 open NumberField IsDedekindDomain Filter Matrix Complex MeasureTheory Topology
 open scoped Classical

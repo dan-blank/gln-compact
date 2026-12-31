@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EveryField.Operators.Boundary.AdelicParabolic
 import ArtinConjecture.AllFields.Complexes.Boundary.TwoFrames.LocalTrace
 noncomputable section
 open scoped Classical
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.EF.Op.Bd.Two
 open Matrix Ch ArtinAllFields.Cx Lc Md
 open Kron (IsTest IsDist)

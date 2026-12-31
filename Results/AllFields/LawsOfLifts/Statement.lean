@@ -4,7 +4,6 @@ import Results.AllFields.LHomomorphisms.Statement
 import Results.AllFields.WeilDeligneOperations.SubquotientsStatement
 import Functoriality.SmallRank.AutomorphicForms.QuadraticInduction.CentralCharacter02
 
-set_option autoImplicit false
 
 open NumberField Filter Matrix Complex Kronecker
 open scoped Classical Pointwise

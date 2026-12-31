@@ -3,7 +3,6 @@ import Results.AllFields.SatoTate.Dual
 import Results.AllFields.Lifts.Statement
 import Results.AllFields.NonUnitaryPairs.GrandRiemannHypothesis
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Matrix Complex

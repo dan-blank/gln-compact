@@ -33,7 +33,6 @@ end
 section
 open CharactersWithLocalConditions LocalLiftingRing IsLocalRing
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 namespace ShrunkenLevelCoefficientChange
@@ -74,7 +73,6 @@ end
 section
 open NumberField
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 namespace ShrunkenLevelCoefficientChange
@@ -151,7 +149,6 @@ end ShrunkenLevelCoefficientChange
 end ArithmeticGroupCohomology
 end
 end
-section
 noncomputable section
 namespace MiddleDegreeVanishing
 section
@@ -373,10 +370,8 @@ theorem diesOverFiniteFieldOfVanishing_holds : DiesOverFiniteFieldOfVanishing :=
 end
 end MiddleDegreeVanishing
 end
-end
 section
 open CategoryTheory MvPolynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 namespace ShrunkenLevelCoefficientChange
@@ -496,7 +491,6 @@ section
 open NumberField MvPolynomial Matrix
 open UnitaryLift (cP)
 open TameTaylorWilesSystems (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 namespace ShrunkenLevelCoefficientChange
@@ -608,7 +602,6 @@ section
 open NumberField MvPolynomial Matrix
 open UnitaryLift (cP)
 open TameTaylorWilesSystems (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 namespace ShrunkenLevelCoefficientChange
@@ -811,7 +804,6 @@ open CharactersWithLocalConditions LocalLiftingRing IsLocalRing NumberField MvPo
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryLift (cP)
 open TameTaylorWilesSystems (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 namespace ShrunkenLevelCoefficientChange
@@ -902,7 +894,6 @@ open CharactersWithLocalConditions LocalLiftingRing IsLocalRing NumberField MvPo
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryLift (cP)
 open TameTaylorWilesSystems (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 open ShrunkenLevelCoefficientChange
@@ -999,7 +990,6 @@ end
 end
 section
 open ArithmeticGroupCohomology MonoidAlgebra
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields.HeckeOperatorTermSum
 section
@@ -1111,7 +1101,6 @@ end
 end
 section
 open NumberField IsDedekindDomain AdelicSymplecticBasics SymplecticTransfer
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields.HeckeOperatorTermSum
 variable {F : Type} [Field F] [NumberField F]
@@ -1196,7 +1185,6 @@ end
 end
 section
 open NumberField IsDedekindDomain AdelicSymplecticBasics SymplecticTransfer
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields.HeckeOperatorTermSum
 variable {F : Type} [Field F] [NumberField F]
@@ -1311,7 +1299,6 @@ open UnitaryLift (cP)
 open TameTaylorWilesSystems (Fv)
 open scoped Classical
 open AdelicSymplecticBasics (toV)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields.HeckeOperatorTermSum
 
@@ -1441,7 +1428,6 @@ open CharactersWithLocalConditions LocalLiftingRing IsLocalRing NumberField MvPo
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryLift (cP)
 open TameTaylorWilesSystems (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocallySymmetricDeRham
 open ArithmeticGroupCohomology ArithmeticGroupCohomology.ShrunkenLevelCoefficientChange

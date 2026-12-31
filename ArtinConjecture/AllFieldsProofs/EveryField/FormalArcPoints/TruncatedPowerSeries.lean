@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFields.EveryField.Companions.Defs
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped PowerSeries
 namespace ArtinAllFieldsProofs.FormalArcTruncation

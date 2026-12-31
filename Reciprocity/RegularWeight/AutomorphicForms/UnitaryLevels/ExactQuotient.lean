@@ -6,7 +6,6 @@ section
 
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 namespace RelationQuotientExactness
@@ -147,7 +146,6 @@ section
 
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 namespace QuotientNormIso
@@ -225,7 +223,6 @@ section
 open ChangeOfWeight CategoryTheory Classicality IntegralDuality.RelationQuotientExactness
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 namespace RelationQuotientFunctor
@@ -277,7 +274,6 @@ section
 open ChangeOfWeight CategoryTheory Classicality IntegralDuality.RelationQuotientExactness IntegralDuality.RelationQuotientFunctor IntegralDuality.FixedLevelDevissage Classicality.CoefficientFunctorKernelLift
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 namespace QuotientCohomologyBijection
@@ -366,7 +362,6 @@ section
 open ChangeOfWeight CategoryTheory Classicality
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 namespace ReductionBijection

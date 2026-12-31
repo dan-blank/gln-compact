@@ -23,7 +23,6 @@ theorem Gw_forall_of_fintype {I : Type} [Fintype I] {R : I → (V →* ℂ_[p]) 
   exact ⟨Finset.univ.biUnion S, fun y m => (Finset.mem_biUnion.1 m).elim fun i o => h i y o.2, fun t a b c i => k i t a b fun y m => c y (Finset.mem_biUnion.2 ⟨i, Finset.mem_univ i, m⟩)⟩
 theorem holdsOffFinitelyManyWalls_and (h : HoldsOffFinitelyManyWalls B ζ R) (k : HoldsOffFinitelyManyWalls B ζ R') : HoldsOffFinitelyManyWalls B ζ fun t => R t ∧ R' t :=
   holdsOffFinitelyManyWalls_imp (Gw_forall_of_fintype (R := fun b : Bool => cond b R R') (by rintro (_ | _) <;> assumption)) fun _ _ _ o => ⟨o true, o false⟩
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in

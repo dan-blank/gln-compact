@@ -1,10 +1,8 @@
 import ForMathlib.Compatibility.Declarations
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Smooth.StalkNormalDiscreteValuation
-section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_extension_of_diagonal_difference_extension
 
-set_option autoImplicit false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 1600000
 
@@ -376,10 +374,8 @@ theorem solution
   GoodReductionJacobian.RelativeGroupLaw.DESC.main R G t V hVη hVs v W d hd
 end S_GoodReductionJacobian_RelativeGroupLaw_exists_extension_of_diagonal_difference_extension
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

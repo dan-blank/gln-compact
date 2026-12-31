@@ -6,7 +6,6 @@ import ArtinConjecture.GaloisFields.Adeles.Unimodularity.GeneralLinear
 import ArtinConjecture.GaloisFields.AutomorphicForms.CongruentFormsLowerBound.ConjugatePlace
 import ArtinConjecture.GaloisFields.AutomorphicForms.EigenfunctionModule.ConvolutionEigenfunction
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField MeasureTheory
 open scoped Classical
 noncomputable section
@@ -50,7 +49,6 @@ theorem pair_disj {v u : (places k).V} (h : v ≠ u) {w : RamanujanSelberg.Pl k}
 
 end conj
 
-section haar
 theorem haar_gen {H A B : Type} [Group H] [TopologicalSpace H] [MeasurableSpace H] [SimpleTraceFormula.LG H]
     [Group A] [TopologicalSpace A] [MeasurableSpace A] [SimpleTraceFormula.LG A]
     [Group B] [TopologicalSpace B] [MeasurableSpace B] [SimpleTraceFormula.LG B]
@@ -68,6 +66,5 @@ theorem haar_gen {H A B : Type} [Group H] [TopologicalSpace H] [MeasurableSpace 
       (integral_congr_ae (.of_forall fun x => congrArg Φ (e.symm_apply_apply x)))
   rw [← h1, eq, integral_smul_nnreal_measure]
   simp [NNReal.smul_def]
-end haar
 
 end ArtinGaloisProofs.GlobalFubiniFactorization

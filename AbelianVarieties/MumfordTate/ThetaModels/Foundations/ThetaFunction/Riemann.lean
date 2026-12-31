@@ -5,7 +5,6 @@ namespace Abc.ThetaFunction
 
 open Matrix MvPolynomial
 variable {n : Type} [Fintype n] [DecidableEq n] {Ω : Matrix n n ℂ}
-section
 
 theorem summable_and_tsum_prod_pi {Z : Type} (R : ℕ) (f : Fin R → Z → ℂ) (h : ∀ i, Summable fun l =>
     ‖f i l‖) :
@@ -115,7 +114,6 @@ theorem sum_character_eq_ite {r : ℕ} (hr : r ≠ 0) (w : n → ℤ) :
     field_simp at hu
     linear_combination hu
 
-end
 
 theorem riemann_relations_theta (h : IsPeriodMatrix Ω) {r : ℕ} (hr : r ≠ 0) :
     IsThetaValues r (fun t => expPiI t) fun a => realTheta Ω (toRealVector a) := by

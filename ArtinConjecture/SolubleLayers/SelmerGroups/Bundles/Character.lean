@@ -10,7 +10,6 @@ open Iwasawa Matrix Lines IsLocalRing
 variable {p : ℕ} [Fact p.Prime] {F G G' : Type} [Field F] [CharP F p] [CommGroup G] [TopologicalSpace G] [IsFiniteZpModule p G]
   [CommGroup G'] [TopologicalSpace G'] [IsFiniteZpModule p G'] {K : LimitField p} {E : ImagQuad p} {S T Z X : Set (Place p)}
   {ω : K.toSubgroup →* Fˣ} {a : K.toSubgroup →ₜ* G}
-set_option linter.unusedSectionVars false
 
 variable (ω a) in
 def U : MatRep K.toSubgroup Unit (Iwasawa F G) :=

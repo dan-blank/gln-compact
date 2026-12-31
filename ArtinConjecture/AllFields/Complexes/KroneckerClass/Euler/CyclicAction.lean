@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFields.Complexes.KroneckerClass.Euler.Prisms
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.Kron.EulerLocalisation
 open Finset
 variable {N V V' B B' : Type} [AddCommGroup N] [AddAction N V] [AddCommGroup B] [AddCommGroup B'] (p : ℕ)

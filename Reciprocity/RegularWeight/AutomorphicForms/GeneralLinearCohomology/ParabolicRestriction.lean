@@ -3,8 +3,6 @@ import Reciprocity.RegularWeight.AutomorphicForms.GeneralLinearCohomology.Statem
 section
 open CategoryTheory
 open ArithmeticGroupCohomology (Level)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace DoubleCosetComparison
@@ -134,8 +132,6 @@ end DoubleCosetComparison
 end AutomorphicCohomology
 end
 end
-section
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace ParabolicCohomologyProof
@@ -148,5 +144,4 @@ theorem lvCoh_holds : ParabolicLevelStatements.ParabolicCohomologyComparison := 
   exact ⟨y, h1, h2, fun h hh c hc => AdelicIwasawaDecomposition.comm_Cs hc (h3 h hh)⟩
 end ParabolicCohomologyProof
 end AutomorphicCohomology
-end
 end

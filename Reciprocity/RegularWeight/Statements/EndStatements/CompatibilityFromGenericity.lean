@@ -2,7 +2,6 @@ import Reciprocity.RegularWeight.GaloisRepresentations.LocalGlobal.Statements
 import Reciprocity.RegularWeight.GaloisRepresentations.LocalGlobal.MonodromyRanks
 open scoped NumberField
 open DworkFamily.St
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.LocalGlobal₂
 def GnC (k : St.Kind) : Prop := ForAllPrimes fun p _ => ∀ (n : ℕ) (F : Fld) (ι : Ql p ≃+* ℂ) (μ : HTw p) (ρ : Rep p n) (x : WeilDeligneTheory.Pt), IsCMNumberField₂ F →

@@ -2,7 +2,6 @@ import AnabelianGeometry.CoveringTowers.Algebra.Factorial
 import AnabelianGeometry.CoveringTowers.Algebra.Reflexive
 import AnabelianGeometry.CoveringTowers.Cyclic.GoldmanLocal
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower.Cyclic
 

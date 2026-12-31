@@ -1,7 +1,6 @@
 import AnabelianGeometry.PadicSection.Excision.Cartan
 import AnabelianGeometry.PadicSection.Excision.Circle
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.PadicSection.Excision

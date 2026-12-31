@@ -8,7 +8,6 @@ import Reciprocity.RegularWeight.HeckeAlgebras.SiegelParabolic.BlockCalculus
 section
 
 open MvPolynomial
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace Classicality
@@ -124,7 +123,6 @@ end
 section
 
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace Classicality
@@ -307,7 +305,6 @@ open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq siegel unitaryLocalComponent IsLocalUnitaryEmbedding)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace T

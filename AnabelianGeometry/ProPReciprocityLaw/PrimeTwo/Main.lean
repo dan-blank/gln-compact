@@ -4,7 +4,6 @@ import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.PeriodBound.Main
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.TranscendenceDegreeCount.HilbertIrreducibility.DenseSpecialisations
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.TateModule.TwistedHomologyInAbelianVarieties
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP
 

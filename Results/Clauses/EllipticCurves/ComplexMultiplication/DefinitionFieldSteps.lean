@@ -3,7 +3,6 @@ import Reciprocity.FontaineMazur.EllipticCurves.TateModule
 import Reciprocity.FontaineMazur.EllipticCurves.SatoTate.Statement
 import ForMathlib.Modular.Galois.TorsionRepresentation
 
-set_option autoImplicit false
 
 noncomputable section
 

@@ -7,7 +7,6 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.PicardTorsionPairing.Nor
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.PicardTorsionPairing.Reciprocity.Main
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.PicardTorsionPairing.DivisorClasses.Top
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.PadicSection.Index

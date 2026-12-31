@@ -12,7 +12,6 @@ open DworkFamily.St (Ql)
 open Fam.Partner (moreF)
 open Main.LayerFamilies (pl place_surjective₃ natCast_mem_place_iff)
 set_option maxHeartbeats 1600000
-set_option synthInstance.maxHeartbeats 200000
 variable {J : ArtinGalois.Fam.Base} {D : Datum J} {c : Coef J} {φ0 : RamanujanSelberg.G D.K D.N → ℂ} {𝔊 : Loci D c} {𝓕 : FamilyThroughAnchor 𝔊 φ0} {R : Type} [CommRing R] {g : 𝓕.TT →+* R}
 
 variable (hF : Main.FamilyTheorems)

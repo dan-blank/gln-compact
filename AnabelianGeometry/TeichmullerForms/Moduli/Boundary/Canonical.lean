@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Moduli.Boundary.Equations
 import AnabelianGeometry.TeichmullerForms.Moduli.Statement
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Moduli.Boundary

@@ -6,7 +6,6 @@ import ArtinConjecture.AllFields.GaloisPoints.DualCocycles.AlgebraRepresentation
 import ArtinConjecture.AllFieldsProofs.RankInduction.DualNumberPoints.DualNumberMaps
 import ArtinConjecture.AllFieldsProofs.RankInduction.TangentFromCocycle.CommutingMatrices
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.TwoBlockLinking
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.RankInduction₂ ArtinAllFields.Gal ArtinAllFields.Gal.Det ArtinSoluble ArtinSoluble.CA Filter IsLocalRing Ideal.Quotient

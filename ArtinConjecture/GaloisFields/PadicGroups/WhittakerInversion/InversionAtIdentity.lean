@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.PadicGroups.WhittakerInversion.PeriodFunctional
 set_option autoImplicit false
-set_option linter.all false
 open MeasureTheory Matrix Filter NumberField Metric
 open scoped Topology ComplexConjugate
 noncomputable section

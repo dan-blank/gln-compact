@@ -2,7 +2,6 @@ import Results.Clauses.Schemes.Modifications.Steps
 import Results.Clauses.Schemes.Modifications.ProjectiveSpaceComparison
 import Reciprocity.AllWeights.Schemes.Bertini.GoodModels
 
-set_option autoImplicit false
 
 noncomputable section
 

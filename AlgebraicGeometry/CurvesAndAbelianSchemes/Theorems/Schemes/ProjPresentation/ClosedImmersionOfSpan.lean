@@ -1,10 +1,8 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.ChartAlgHom
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Proj.BasicOpenMul
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.FramedPolarisedAbelianScheme
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_ProjPresentation_surjectiveOnStalks_of_forall_exists_eq_sum_smul
 
-set_option autoImplicit false
 
 universe u
 
@@ -330,10 +328,8 @@ theorem solution
   AlgebraicGeometry.Scheme.Modules.D2.surjectiveOnStalks 𝔓 𝔔 h
 end S_AlgebraicGeometry_Scheme_Modules_ProjPresentation_surjectiveOnStalks_of_forall_exists_eq_sum_smul
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 
@@ -348,10 +344,8 @@ theorem AlgebraicGeometry.Scheme.Modules.ProjPresentation.surjectiveOnStalks_of_
       𝔓.σ i = ∑ j, (f.appTop ((Scheme.ΓSpecIso (.of R)).inv (c j))) • 𝔔.σ j) :
     SurjectiveOnStalks 𝔔.toProj := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_Scheme_Modules_ProjPresentation_surjectiveOnStalks_of_forall_exists_eq_sum_smul.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_ProjPresentation_injective_toProj_of_forall_exists_eq_sum_smul
 
-set_option autoImplicit false
 
 universe u
 
@@ -775,10 +769,8 @@ theorem solution
   exact hxx'
 end S_AlgebraicGeometry_Scheme_Modules_ProjPresentation_injective_toProj_of_forall_exists_eq_sum_smul
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 
@@ -793,10 +785,8 @@ theorem AlgebraicGeometry.Scheme.Modules.ProjPresentation.injective_toProj_of_fo
       𝔓.σ i = ∑ j, (f.appTop ((Scheme.ΓSpecIso (.of R)).inv (c j))) • 𝔔.σ j) :
     Function.Injective 𝔔.toProj.base := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_Scheme_Modules_ProjPresentation_injective_toProj_of_forall_exists_eq_sum_smul.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_ProjPresentation_isClosedImmersion_toProj_of_forall_exists_eq_sum_smul
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -836,10 +826,7 @@ theorem solution
 end
 end S_AlgebraicGeometry_Scheme_Modules_ProjPresentation_isClosedImmersion_toProj_of_forall_exists_eq_sum_smul
 end FermatProofs
-end
-section
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -856,5 +843,4 @@ theorem AlgebraicGeometry.Scheme.Modules.ProjPresentation.isClosedImmersion_toPr
       𝔔.σ j = ∑ k, ((f.appLE ⊤ ⊤ le_top).hom ((Scheme.ΓSpecIso (CommRingCat.of S)).inv.hom (a k))) • 𝔓.σ k)
     (hQ : IsClosedImmersion 𝔔.toProj) :
     IsClosedImmersion 𝔓.toProj := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_Scheme_Modules_ProjPresentation_isClosedImmersion_toProj_of_forall_exists_eq_sum_smul.solution
-end
 end

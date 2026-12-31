@@ -10,7 +10,6 @@ open scoped ENNReal NNReal
 noncomputable section
 namespace ArtinGaloisProofs.SplitPlaceFold
 open SymplecticTransfer AdelicSymplecticBasics SymplecticTransfer.G1 WhittakerFunctionals LocalCorrespondence LocalCorrespondence.LF ArtinGaloisProofs.SupercuspidalFixedPlace LocalHarmonicAnalysis.MirabolicRankinSelberg
-set_option linter.unusedSectionVars false
 variable {x : LocalCorrespondence.LF} {n : ℕ}
 
 abbrev μN (x : LocalCorrespondence.LF) (n : ℕ) : Measure (GL (Fin n) (Fv x.F x.v)) := LocalHarmonicAnalysis.MirabolicRankinSelberg.mN n x.v

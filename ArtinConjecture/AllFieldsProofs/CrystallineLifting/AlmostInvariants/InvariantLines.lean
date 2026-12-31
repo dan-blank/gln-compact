@@ -1,8 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.CrystallineLifting.AlmostInvariants.Limits
 
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 
 open PadicHodge PadicHodge.G SemistableCompatibility.PXiAdicSmallness SemistableCompatibility.CyclotomicTwistedAction₂ Filter
 

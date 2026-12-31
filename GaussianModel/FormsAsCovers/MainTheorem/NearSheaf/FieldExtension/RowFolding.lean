@@ -4,7 +4,6 @@ import GaussianModel.FormsAsCovers.HallTheorem.Gluing.HallVariants
 import GaussianModel.QuaternionForms.Length.Packing.Tensor
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 

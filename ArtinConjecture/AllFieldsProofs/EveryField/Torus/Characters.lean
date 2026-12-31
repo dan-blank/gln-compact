@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.EveryField.Torus.FreeQuotient
 import ArtinConjecture.SolubleLayers.LinearMethod.Blocks.VolumeForm.DiscIdentityTheorem
 import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryRing.PrincipalUnitPowers
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 set_option synthInstance.maxHeartbeats 200000
 set_option maxHeartbeats 400000

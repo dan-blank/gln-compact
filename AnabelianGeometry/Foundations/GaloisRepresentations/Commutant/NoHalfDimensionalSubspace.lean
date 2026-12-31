@@ -2,7 +2,6 @@ import Mathlib
 import AnabelianGeometry.Foundations.GaloisRepresentations.Commutant.StableSubspaceDimension
 noncomputable section
 open Classical
-set_option linter.style.haveILetI false
 namespace PadicSections.G.StableSpanCommutant
 
 def RBh (K E A : Type) [Field K] [AddCommGroup E] [Module K E] (P : A → Prop) (e : A → Module.End K E) : Prop :=

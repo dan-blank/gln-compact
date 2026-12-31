@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_Hom_mono_iff_injective
 
-set_option autoImplicit false
 
 universe u
 
@@ -31,10 +29,8 @@ theorem solution
     simpa [Scheme.Modules.Hom.comp_app] using this
 end S_AlgebraicGeometry_Scheme_Modules_Hom_mono_iff_injective
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

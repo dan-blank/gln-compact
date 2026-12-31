@@ -2,7 +2,6 @@ import Results.Clauses.Motives.Projectors.PureFrobeniusSystem
 import Results.Clauses.GaloisRepresentations.PureRepresentations.Subquotients
 import Results.Clauses.GaloisRepresentations.PureRepresentations.TateTwists
 
-set_option autoImplicit false
 
 noncomputable section
 

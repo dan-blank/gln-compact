@@ -4,9 +4,6 @@ import Functoriality.SmallRank.PadicGroups.ZelevinskyClassification.DualQuotient
 import Functoriality.SmallRank.AutomorphicForms.DefiniteUnitaryGroups.UnitaryGroupDefs
 open NumberField IsDedekindDomain Matrix Filter Topology MeasureTheory Polynomial
 open scoped Pointwise NNReal TensorProduct
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace LocalCoefficients.SteinbergJacquetFiltration

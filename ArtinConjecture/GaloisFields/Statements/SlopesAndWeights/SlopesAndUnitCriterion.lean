@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.Statements.Deformations.IntermediateStatements
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open scoped Matrix Classical
 open DworkFamily.St ArtinGalois.Data ArtinGalois.Loc ArtinGalois.BMid
 noncomputable section

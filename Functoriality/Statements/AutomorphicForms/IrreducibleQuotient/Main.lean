@@ -8,7 +8,6 @@ import Functoriality.Statements.AutomorphicForms.InducedModules.OrthogonalProjec
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule.TypeSpaceFiniteDim
 open SymplecticTransfer (rt)
@@ -80,7 +79,6 @@ end
 section
 open NumberField
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule.TypeSpaceFiniteDim
 open SymplecticTransfer (rt)
@@ -140,7 +138,6 @@ end
 section
 open NumberField
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule.TypeSpaceFiniteDim
 open SymplecticTransfer (rt)
@@ -177,7 +174,6 @@ end
 section
 open NumberField
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule.TypeSpaceFiniteDim
 open SymplecticTransfer (rt)
@@ -218,7 +214,6 @@ end
 section
 open NumberField
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule.TypeSpaceFiniteDim
 open SymplecticTransfer (rt)
@@ -253,7 +248,6 @@ end
 section
 open NumberField
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule.TypeSpaceFiniteDim
 open SymplecticTransfer (rt)
@@ -290,7 +284,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule.TypeSpaceFiniteDim
 open SymplecticTransfer (rt)
@@ -331,7 +324,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule.TypeSpaceFiniteDim
 open SymplecticTransfer (rt)
@@ -375,7 +367,6 @@ end
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule
 open SymplecticTransfer (rt)
@@ -487,10 +478,8 @@ theorem maximalQuotientImplication_holds : MaximalQuotientImplication := by
 end InducedModule
 end
 end
-section
 namespace InducedModule
 open AutomorphicRepComparison (InducedModuleAdmissible A2I)
 theorem irreducible_quotient_of_admissible (h : InducedModuleAdmissible) : InducedHasIrreducibleQuotient := maximalQuotientImplication_holds grp finC placeStructure_holds ind0 indSt proj h
 theorem lQ4 (h : InducedModuleAdmissible) (a : A2I) : AutomorphicRepComparison.LanglandsQuotientAllPlaces := (((asEnd ind0 indSt finSp locFin locQ).2 a (irreducible_quotient_of_admissible h) fgFin infA quotientMapComposition_holds).2 t5C).2 t5R
 end InducedModule
-end

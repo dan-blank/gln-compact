@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EveryField.RankInduction.Levels
 import ArtinConjecture.AllFields.EveryField.RankInduction.InnerPoints.InvariantTraces
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.RegularPoints.DetectingPrimes
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.UniformAuxiliaryPrimes
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.RankInduction₂ ArtinAllFields.Gal ArtinSoluble ArtinSoluble.CA Filter IsLocalRing

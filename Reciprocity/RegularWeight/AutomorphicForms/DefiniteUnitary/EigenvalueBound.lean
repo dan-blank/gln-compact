@@ -1,8 +1,6 @@
 import Reciprocity.RegularWeight.AutomorphicForms.DefiniteUnitary.PolynomialModels
 section
 open scoped Matrix Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.EigenvalueBoundForms
 open NonPolarizableAndCovers.NonarchimedeanSection NonPolarizableAndCovers.TranslationContraction
@@ -58,8 +56,6 @@ end
 end
 section
 open scoped Matrix Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.FormCoordinates
 open NonPolarizableAndCovers.NonarchimedeanSection NonPolarizableAndCovers.TranslationContraction NonPolarizableAndCovers.EigenvalueBoundForms
@@ -134,8 +130,6 @@ end
 end
 section
 open scoped Matrix Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.ApproximateEigenvector
 open NonPolarizableAndCovers.NonarchimedeanSection NonPolarizableAndCovers.TranslationContraction
@@ -229,8 +223,6 @@ end
 end
 section
 open scoped Matrix Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.TwistDifference
 open NonPolarizableAndCovers.NonarchimedeanSection NonPolarizableAndCovers.TranslationContraction NonPolarizableAndCovers.EigenvalueBoundForms NonPolarizableAndCovers.FormCoordinates NonPolarizableAndCovers.ApproximateEigenvector

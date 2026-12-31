@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CommutativeAlgebra.MacaulayPower
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_Nat_macaulayPow_lt_macaulayPow_of_lt
 
-set_option autoImplicit false
 
 namespace MacaulayPowMonotone
 
@@ -140,11 +138,7 @@ theorem solution {d : ℕ} (hd : 1 ≤ d) {a b : ℕ} (h : a < b) :
   MacaulayPowMonotone.macaulayPow_strictMono hd h
 end S_Nat_macaulayPow_lt_macaulayPow_of_lt
 end FermatProofs
-end
-section
 
-set_option autoImplicit false
 
 theorem Nat.macaulayPow_lt_macaulayPow_of_lt {d : ℕ} (hd : 1 ≤ d) {a b : ℕ} (h : a < b) :
     Nat.macaulayPow d a < Nat.macaulayPow d b := by p2m_exact_reverting @_root_.FermatProofs.S_Nat_macaulayPow_lt_macaulayPow_of_lt.solution
-end

@@ -19,7 +19,6 @@ open UnitaryLift (cP)
 open TameTaylorWilesSystems (Pl Fv)
 open LocalGlobalTorsion
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace DerivedPatching.W.CongruencePolynomials
 variable {l : ℕ} [Fact l.Prime] {E : Cf l} {F : Fld} [NumberField F]
@@ -110,8 +109,6 @@ open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing I
 open UnitaryLift (cP)
 open LocalGlobalTorsion LocalGlobalTorsion.T.TameTorsionLemmas
 
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace DerivedPatching.W.CongruencePolynomials
 variable {l : ℕ} [Fact l.Prime] {E : Cf l} {F : Fld} [NumberField F]

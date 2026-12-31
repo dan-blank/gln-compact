@@ -2,7 +2,6 @@ import AnabelianGeometry.TeichmullerForms.Rigidity.GenusComparison
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ProPCurveGroup.ConstantExtension.LargeConstantField
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ProPCurveGroup.DivisorClasses.Main
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Dyadic.Gluing
 

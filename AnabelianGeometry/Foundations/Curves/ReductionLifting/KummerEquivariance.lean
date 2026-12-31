@@ -8,7 +8,6 @@ namespace PadicSections
 namespace G
 open Polynomial PadicSections.B PadicSections.V IntermediateField
 
-set_option linter.unusedVariables false in
 theorem exists_algEquiv_apply_eq_pow_mul_pow (hN : ReductionOfNonPowerIsNonPower) (hD : UnramifiedLTowerHasGoodReduction) (E : Type) [Field E]
     (O : ValuationSubring E) (F : Type) [Field F] [Algebra E F] (Fb : Type) [Field Fb]
     [Algebra (IsLocalRing.ResidueField O) Fb] (S : Set (HPlace E F)) (l : ℕ) (hE : IsClosedEquicharRankOneValuedField E O)

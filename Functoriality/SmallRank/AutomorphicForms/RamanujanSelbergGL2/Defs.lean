@@ -11,7 +11,6 @@ section
 open NumberField IsDedekindDomain MeasureTheory Matrix Complex
 open NumberField.InfinitePlace.Completion
 open scoped Classical ComplexConjugate ContDiff
-set_option linter.unusedVariables false
 noncomputable section
 namespace GT
 open AutomorphicRepresentationsGL hiding IsCusp
@@ -120,7 +119,6 @@ end
 section
 open NumberField IsDedekindDomain MeasureTheory Matrix Complex
 open scoped Classical ComplexConjugate ContDiff
-set_option linter.unusedVariables false
 noncomputable section
 namespace GT
 open AutomorphicRepresentationsGL hiding IsCusp
@@ -202,7 +200,6 @@ end
 section
 open Matrix Complex
 open scoped ContDiff
-set_option linter.unusedVariables false
 noncomputable section
 namespace GT.ComplexLieAlgebraAction
 open AutomorphicRepresentationsGL hiding IsCusp
@@ -257,7 +254,6 @@ end
 section
 open Matrix Complex
 open scoped ComplexConjugate
-set_option linter.unusedVariables false
 noncomputable section
 namespace GT.ComplexLieAlgebraAction
 open AutomorphicRepresentationsGL hiding IsCusp
@@ -354,8 +350,6 @@ end
 section
 open Matrix Complex
 open scoped ComplexConjugate ContDiff
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace GT.ComplexLieAlgebraAction
 open AutomorphicRepresentationsGL hiding IsCusp
@@ -447,8 +441,6 @@ end
 section
 open Matrix Complex
 open scoped ComplexConjugate ContDiff
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace GT.ComplexLieAlgebraAction
 open AutomorphicRepresentationsGL hiding IsCusp
@@ -897,18 +889,15 @@ theorem algR' : AlgR := fun β a ε hc h0 => by
 end GT.RealLieAlgebraWeight
 end
 end
-section
 noncomputable section
 namespace GT
 theorem algR : AlgR := RealLieAlgebraWeight.algR'
 theorem algK : AlgK := fun a => ⟨RealLieAlgebraWeight.sign a, fun ℓ ⟨f, hf, h0⟩ hi => RealLieAlgebraWeight.weights_eq_of_su2_invariant_functional a ℓ f hf h0 fun κ hκ => hi κ hκ f hf⟩
 end GT
 end
-end
 section
 open NumberField IsDedekindDomain MeasureTheory Matrix Complex
 open scoped Classical ComplexConjugate ContDiff
-set_option linter.unusedVariables false
 noncomputable section
 namespace GT
 open AutomorphicRepresentationsGL hiding IsCusp
@@ -964,7 +953,6 @@ end
 section
 open NumberField IsDedekindDomain MeasureTheory Matrix Complex
 open scoped Classical ComplexConjugate ContDiff
-set_option linter.unusedVariables false
 noncomputable section
 namespace GT
 open AutomorphicRepresentationsGL hiding IsCusp
@@ -1036,7 +1024,6 @@ section
 open NumberField IsDedekindDomain Matrix Complex
 open NumberField.InfinitePlace.Completion
 open scoped ContDiff
-set_option linter.unusedVariables false
 noncomputable section
 namespace GT
 open AutomorphicRepresentationsGL hiding IsCusp
@@ -1095,8 +1082,6 @@ end
 section
 open Matrix Filter Topology
 open scoped ContDiff
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace GT.MatrixGroupCalculus
 open AutomorphicRepresentationsGL AutomorphicRepresentationsGL.Loc
@@ -1205,7 +1190,6 @@ end
 section
 open Matrix Complex
 open scoped ComplexConjugate
-set_option linter.unusedVariables false
 noncomputable section
 namespace GT
 open AutomorphicRepresentationsGL hiding IsCusp
@@ -1291,7 +1275,6 @@ end
 section
 open Matrix Complex
 open scoped ComplexConjugate ContDiff
-set_option linter.unusedVariables false
 noncomputable section
 namespace GT
 open AutomorphicRepresentationsGL hiding IsCusp
@@ -1382,7 +1365,6 @@ end
 section
 open Matrix Complex
 open scoped ComplexConjugate ContDiff
-set_option linter.unusedVariables false
 noncomputable section
 namespace GT
 open AutomorphicRepresentationsGL hiding IsCusp
@@ -1488,7 +1470,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedVariables false
 noncomputable section
 namespace GT
 namespace PrincipalSeriesHeckeU

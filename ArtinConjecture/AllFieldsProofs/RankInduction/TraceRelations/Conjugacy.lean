@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.RankInduction.InductionDefs
 import ArtinConjecture.AllFields.EisensteinDivisor.Ladder.ProPGroup
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 namespace ArtinAllFieldsProofs.FrobeniusSumTorsion
 open ArtinSoluble ArtinAllFields

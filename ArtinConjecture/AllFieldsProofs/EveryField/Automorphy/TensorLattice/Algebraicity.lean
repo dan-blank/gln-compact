@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.EveryField.Automorphy.TensorLattice.RowModules
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 open scoped Classical TensorProduct
@@ -152,7 +151,6 @@ theorem factor_iota (V : Places p K) (u : V.ι) (𝒲 : Emb p (V.𝒦 u) → Wei
     exact eval₂_smul_homog ((𝒲 σ).homog (c σ) (a σ)) _ _ _
 end LocalInverse₂
 
-section polys
 def variableMatrix {m N : ℕ} (i : Fin m) : Matrix (Fin N) (Fin N) (MvPolynomial (Fin m × Fin N × Fin N) ℂ) :=
   Matrix.of fun a b => MvPolynomial.X (i, a, b)
 
@@ -173,7 +171,6 @@ theorem eval_variableMatrix_adj {m N : ℕ} {A : Type} [CommRing A] (s : Fin m �
   congr 1
   ext a b
   simp [variableMatrix]
-end polys
 
 section tensEntry
 variable {p N : ℕ} [Fact p.Prime] [NeZero N] {K : Type} [Field K] [NumberField K] {R : Type} [CommRing R]

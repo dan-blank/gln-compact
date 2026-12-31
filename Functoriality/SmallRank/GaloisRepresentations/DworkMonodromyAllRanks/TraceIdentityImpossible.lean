@@ -590,7 +590,6 @@ section
 open CharactersWithLocalConditions AutomorphyLiftingStatement Finset
 open scoped Classical
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace DworkFamily.DworkMonodromyAllRanks.TwistedCountIntegralityAnyRank
 open DworkFamily.M
@@ -954,7 +953,6 @@ section
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing NumberField Finset
 open scoped Classical
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace DworkFamily.DworkMonodromyAllRanks.TwistedCountIntegralityAnyRank
 open DworkFamily.M
@@ -1061,7 +1059,6 @@ section
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing NumberField
 open scoped Classical
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace DworkFamily.DworkMonodromyAllRanks.TwistedCountIntegralityAnyRank
 open DworkFamily.M
@@ -1145,7 +1142,6 @@ section
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing NumberField
 open scoped Classical
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace DworkFamily.DworkMonodromyAllRanks.TwistedCountIntegralityAnyRank
 open DworkFamily.M
@@ -1237,7 +1233,6 @@ section
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing NumberField
 open scoped Classical
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace DworkFamily.DworkMonodromyAllRanks
 open DworkFamily.M

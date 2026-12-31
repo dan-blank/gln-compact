@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Prym.OpenSubgroups
 import AnabelianGeometry.TeichmullerForms.Prym.Characters.Chains
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Forms.Prym
 open Rigidity Function Multiplicative Filter Topology

@@ -2,7 +2,6 @@ import Mathlib
 import AnabelianGeometry.Foundations.LFunctions.GeometricTower.IntegerRing
 import AnabelianGeometry.Foundations.GaloisRepresentations.DeterminantSquareRoot.NormOfPrime
 
-set_option linter.unusedSectionVars false
 
 noncomputable section
 

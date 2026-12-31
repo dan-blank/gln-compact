@@ -4,8 +4,6 @@ import Functoriality.SmallRank.Adeles.AlgebrasWithInvolution.CongruenceSubgroups
 import Functoriality.SmallRank.PadicGroups.Characters.ConvolutionOperators
 section
 open Module Module.End Set
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.BlockTraceLinearAlgebra
 variable {W : Type} [AddCommGroup W] [Module ℂ W]
@@ -75,8 +73,6 @@ end
 section
 open Module Module.End Set
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.BlockTraceLinearAlgebra
 variable {W : Type} [AddCommGroup W] [Module ℂ W] [FiniteDimensional ℂ W] {ι : Type} (T : ι → Module.End ℂ W)
@@ -164,8 +160,6 @@ end
 section
 open Module Module.End Set
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.BlockTraceLinearAlgebra
 variable {W : Type} [AddCommGroup W] [Module ℂ W] [FiniteDimensional ℂ W] {κ : Type} [Mul κ]
@@ -227,8 +221,6 @@ end
 end
 section
 open scoped Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange
 namespace LocA
@@ -336,8 +328,6 @@ open scoped Topology
 open NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (V cP Split)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange
 namespace LocB
@@ -453,8 +443,6 @@ open scoped Topology
 open NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (V SemilocalCompletion Ov cP Split LocalOddUnitary chosenPlaceAbove₂ ixE evO)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange
 namespace LocC
@@ -528,8 +516,6 @@ open scoped NumberField Classical
 open NumberField
 open UnitaryLift (V Split LocalOddUnitary uEig)
 open AutomorphicComparison (Rp)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.InertSatakeSeparation
 variable {E : CharactersWithLocalConditions.Fld} [NumberField E] [IsCMField E] {n : ℕ} {v : V E}
@@ -564,8 +550,6 @@ open scoped NumberField Classical
 open NumberField
 open UnitaryLift (V Split LocalOddUnitary uEig chosenPlaceAbove₂)
 open AutomorphicComparison (Rp)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.SphericalIntertwinerFunctionals
 open UnitaryBaseChange.InertSatakeSeparation
@@ -603,8 +587,6 @@ end
 end
 section
 open UnitaryLift (uEig symplecticEigenvalues ixE)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.NegativeChamberSatake
 theorem multiset_comp_perm {m : ℕ} (β : Fin m → ℂ) (e : Equiv.Perm (Fin m)) : AutomorphicRepresentationsGL.ms (β ∘ e) = AutomorphicRepresentationsGL.ms β := by
@@ -667,9 +649,6 @@ theorem exists_satake_conjugate_negativeChamber : UnitaryBaseChange.InertSatakeS
 end UnitaryBaseChange.NegativeChamberSatake
 end
 end
-section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.CommonEigenvectorCharacter₂
 open Module SymplecticTransfer Matrix
@@ -824,13 +803,10 @@ theorem prod_form {n : ℕ} (c : (Fin n → ℤ) → ℂ) (hm : ∀ μ ν, c (μ
   simpa using this
 end UnitaryBaseChange.CommonEigenvectorCharacter₂
 end
-end
 section
 open Module Module.End Set
 open UnitaryLift (uEig ixE)
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.IwahoriExponentSpaces
 open UnitaryBaseChange.BlockTraceLinearAlgebra
@@ -1010,8 +986,6 @@ end
 section
 open Module Module.End Set
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.BlockTraceLinearAlgebra
 variable {V : Type} [AddCommGroup V] [Module ℂ V] (X : Submodule ℂ V) {κ : Type} [Mul κ] (Tf : κ → V → V)
@@ -1094,8 +1068,6 @@ end
 section
 open Module Module.End Set
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.BlockTraceLinearAlgebra
 variable {V : Type} [AddCommGroup V] [Module ℂ V] {X : Submodule ℂ V} {κ : Type} [Mul κ] {Tf : κ → V → V}

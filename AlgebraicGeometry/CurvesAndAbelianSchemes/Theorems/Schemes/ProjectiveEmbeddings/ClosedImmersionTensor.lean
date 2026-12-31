@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Frames.TensorSectionsMonoidal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveEmbeddings.MorphismFromSections
-section
 namespace FermatProofs.S_AlgebraicGeometry_exists_eq_sum_mul_appLE_of_isSeparated_of_isAffineOpen
 
-set_option autoImplicit false
 
 universe u
 
@@ -155,10 +153,8 @@ theorem solution
   SeparatedAffineIntersection.main q g U hU V hV t
 end S_AlgebraicGeometry_exists_eq_sum_mul_appLE_of_isSeparated_of_isAffineOpen
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace
 
@@ -172,7 +168,6 @@ theorem AlgebraicGeometry.exists_eq_sum_mul_appLE_of_isSeparated_of_isAffineOpen
       t = ∑ k, (X.presheaf.map (homOfLE (inf_le_left : U ⊓ g ⁻¹ᵁ V ≤ U)).op).hom (a k) *
             (g.appLE V (U ⊓ g ⁻¹ᵁ V) inf_le_right).hom (b k) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_exists_eq_sum_mul_appLE_of_isSeparated_of_isAffineOpen.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_ClosedImmersionBySections_tensor_of_projPresentation_monoidalV2
 
 namespace AlgebraicGeometry p2m_export "AlgebraicGeometry" "Scheme.Hom.map_appLE Scheme.Opens.topIso_inv Surjective IsAffineHom.of_comp HasAffineProperty HasAffineProperty.iff_of_iSup_eq_top IsProper Scheme.Hom Proj.basicOpenIsoSpec Proj.basicOpenIsoAway IsFinite Scheme.Hom.image_preimage_eq_opensRange_inf IsAffine Scheme.preimage_basicOpen Spec Scheme.Hom.id_appTop Spec.map Proj.basicOpenToSpec Scheme.ΓSpecIso_inv_naturality Scheme Proj.awayι Scheme.mem_basicOpen'' Scheme.Hom.appTop Scheme.Hom.comp_appLE Proj.mem_basicOpen Scheme.Hom.comp_appTop Proj IsClosedImmersion IsSeparated IsFinite.iff_isProper_and_isAffineHom isAffineOpen_top isAffineHom_diagonal_iff Proj.stalkIso' Proj.basicOpenIsoSpec_inv_ι IsProper.of_comp Proj.isAffineOpen_basicOpen Proj.basicOpen IsAffineOpen Scheme.Modules Scheme.Hom.preimage_iSup Scheme.Opens Scheme.Hom.appLE_map Scheme.Hom.app_eq_appLE Proj.iSup_basicOpen_eq_top Scheme.Opens.ι_image_top Scheme.Hom.comp_preimage IsAffineHom Scheme.Opens.ι_appTop Proj.awayToSection Proj.basicOpenToSpec_app_top Proj.basicOpenIsoSpec_hom Scheme.Modules.map_smul Scheme.Opens.opensRange_ι ProjectiveSpectrum.Proj.awayToSection_germ morphismRestrict_appLE Scheme.ΓSpecIso Scheme.Modules.ClosedImmersionBySections ProjSpace.π ProjSpace.irrelevant_le_span_X ProjSpace.X_mem_one ProjSpace.awayι_comp_π ProjSpace.ratio ProjSpace.ratio_self ProjSpace.adjoin_range_ratio Scheme.Modules.tensorSections Scheme.Modules.tensorSections_smul_left Scheme.Modules.tensorSections_smul_right Scheme.Modules.map_homOfLE_tensorSections Scheme.Modules.IsFrameOn Scheme.Modules.IsFrameOn.tensorSections_monoidalV2 Scheme.Modules.exists_projPresentation_of_iSup_eq_top exists_eq_sum_mul_appLE_of_isSeparated_of_isAffineOpen" namespace Scheme p2m_export "AlgebraicGeometry.Scheme" "Hom.map_appLE mem_basicOpen basicOpen_res Opens.topIso_inv basicOpen_of_isUnit Hom mk Γ Hom.image_preimage_eq_opensRange_inf topIso preimage_basicOpen Hom.id_appTop ΓSpecIso_inv_naturality mem_basicOpen'' Hom.appTop Hom.comp_appLE Hom.comp_appTop affineOpens basicOpen Modules Hom.preimage_iSup Opens Hom.appLE_map Hom.app_eq_appLE Opens.ι_image_top Hom.comp_preimage Opens.ι_appTop Modules.map_smul Opens.opensRange_ι ΓSpecIso" namespace Modules p2m_export "AlgebraicGeometry.Scheme.Modules" "pullback presheaf Hom map_smul ProjPresentation FiniteBySections" namespace IsFrameOn p2m_export "AlgebraicGeometry.Scheme.Modules.IsFrameOn" "mono map" end IsFrameOn end Modules end Scheme end AlgebraicGeometry
@@ -182,7 +177,6 @@ private alias _root_.AlgebraicGeometry.Scheme.Modules.IsFrameOn.tensorSections :
 
 end AlgebraicGeometry.Scheme.Modules.IsFrameOn
 p2m_export "" "AlgebraicGeometry.Scheme.Modules.IsFrameOn.tensorSections"
-set_option autoImplicit false
 
 p2m_open "CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory AlgebraicGeometry FermatProofs.S_AlgebraicGeometry_Scheme_Modules_ClosedImmersionBySections_tensor_of_projPresentation_monoidalV2.AlgebraicGeometry Opposite TopologicalSpace"
 
@@ -738,11 +732,9 @@ theorem solution
   exact SegreClosedImmersion.closedImmersionBySections_tensor 𝔔 𝔓 hφ
 end S_AlgebraicGeometry_Scheme_Modules_ClosedImmersionBySections_tensor_of_projPresentation_monoidalV2
 end FermatProofs
-end
 section
 attribute [-simp] AlgebraicGeometry.Scheme.Modules.tensorPow_zero AlgebraicGeometry.Scheme.Modules.tensorPow_succ AlgebraicGeometry.Scheme.Modules.tensorSections_zero_right AlgebraicGeometry.Scheme.Modules.map_unitSection AlgebraicGeometry.Scheme.Modules.tensorSectionsBilin_apply AlgebraicGeometry.Scheme.Modules.tensorPowSection_zero AlgebraicGeometry.Scheme.Modules.tensorSections_zero_left
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits MonoidalCategory AlgebraicGeometry
 

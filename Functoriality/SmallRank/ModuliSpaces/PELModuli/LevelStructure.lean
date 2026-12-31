@@ -4,7 +4,6 @@ import Functoriality.SmallRank.Statements.UnitaryShimuraVariety.AbelianSchemes
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.PolarisationKernel.TrivialBaseChange
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 open GoodReductionJacobian.RelativeGroupLaw
 noncomputable section
@@ -106,7 +105,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 open scoped MonoidalCategory
 open AlgebraicGeometry.Polarisation

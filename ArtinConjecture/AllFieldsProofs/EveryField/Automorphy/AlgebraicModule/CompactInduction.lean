@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.EveryField.Automorphy.AlgebraicModule.Sta
 import ArtinConjecture.AllFields.EveryField.Analysis.TestComplex.Places
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.InducedModules
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 open scoped Classical

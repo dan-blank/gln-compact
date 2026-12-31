@@ -1,5 +1,4 @@
 import Reciprocity.RegularWeight.HeckeAlgebras.IwahoriHecke.RelationsAndIntertwiners
-section
 
 noncomputable section
 namespace EichlerShimuraIwahori
@@ -88,8 +87,6 @@ theorem goodK_convolution (hfin : ∀ s : G, Set.Finite {y : G ⧸ H | ∃ a ∈
 end DoubleCosetConvolution₂
 end EichlerShimuraIwahori
 end
-end
-section
 
 noncomputable section
 namespace EichlerShimuraIwahori
@@ -155,8 +152,6 @@ theorem exists_mul_pow_mem_integers {m : ℕ} (M : Matrix (Fin m) (Fin m) K) : �
 end UniformizerDigits
 end EichlerShimuraIwahori
 end
-end
-section
 
 noncomputable section
 namespace EichlerShimuraIwahori
@@ -203,8 +198,6 @@ theorem one_add_low {E : Matrix (Fin m) (Fin m) K} (hE : ∀ i j, PiD L (E i j))
 end PrincipalCongruenceMatrices
 end EichlerShimuraIwahori
 end
-end
-section
 
 noncomputable section
 namespace EichlerShimuraIwahori
@@ -290,8 +283,6 @@ theorem fin_orb (s : GL (Fin m) K) :
 end IwahoriDigitFiniteOrbit
 end EichlerShimuraIwahori
 end
-end
-section
 
 noncomputable section
 namespace EichlerShimuraIwahori
@@ -305,8 +296,6 @@ theorem good_convolution_iwahori {K : Type} [Field K] (L : EichlerShimuraIwahori
 end EichlerShimuraIwahori
 
 end
-end
-section
 
 noncomputable section
 namespace EichlerShimuraIwahori
@@ -426,8 +415,6 @@ theorem isBiinvariantFiniteSupport_linearCombination {χ₁ χ₂ : G → A} (h�
 end ConvolutionLinear
 end EichlerShimuraIwahori
 end
-end
-section
 
 noncomputable section
 namespace EichlerShimuraIwahori
@@ -510,8 +497,6 @@ theorem mass_indicator_one : totalMass₂ H (doubleCosetIndicator₃ (A := A) H 
 end ConvolutionMass
 end EichlerShimuraIwahori
 end
-end
-section
 
 noncomputable section
 namespace EichlerShimuraIwahori
@@ -589,8 +574,6 @@ end
 end SimpleHeckeOperator
 end EichlerShimuraIwahori
 end
-end
-section
 
 noncomputable section
 namespace EichlerShimuraIwahori
@@ -666,8 +649,6 @@ theorem convolution_tw_variant_left (l : List ℕ) (hl : ∀ i ∈ l, i + 1 < m)
 end WordHeckeOperator
 end EichlerShimuraIwahori
 end
-end
-section
 
 noncomputable section
 namespace EichlerShimuraIwahori
@@ -756,8 +737,6 @@ theorem wd_val (n j : ℕ) (hj : j ≤ n) (hn : n ≤ m) (k : Fin m) :
 end TranspositionWords
 end EichlerShimuraIwahori
 end
-end
-section
 
 noncomputable section
 namespace EichlerShimuraIwahori
@@ -843,8 +822,6 @@ theorem conj_monomial_entry (j : ℕ) (a : GL (Fin m) K) (x y : Fin m) :
 end ShiftPermutationMatrices
 end EichlerShimuraIwahori
 end
-end
-section
 
 noncomputable section
 namespace EichlerShimuraIwahori
@@ -941,8 +918,6 @@ theorem iwahori_conditions_conj_monomial (j : ℕ) (hj : j ≤ m) (a : GL (Fin m
 end IwahoriConjugation
 end EichlerShimuraIwahori
 end
-end
-section
 
 noncomputable section
 namespace EichlerShimuraIwahori
@@ -1028,8 +1003,6 @@ theorem tw_ge (l : List ℕ) (hl : ∀ i ∈ l, i + 1 < m) {ψ : GL (Fin m) K �
 end HeckeNonneg
 end EichlerShimuraIwahori
 end
-end
-section
 
 noncomputable section
 namespace EichlerShimuraIwahori
@@ -1137,8 +1110,6 @@ theorem kernelOperator_indicator_eq (j : ℕ) (hj : j ≤ m) :
 end CosetCount
 end EichlerShimuraIwahori
 end
-end
-section
 
 noncomputable section
 namespace EichlerShimuraIwahori
@@ -1207,8 +1178,6 @@ theorem cast_secondKernelOperator_indicator (j : ℕ) (hj : j ≤ m) :
 end HeckeCast
 end EichlerShimuraIwahori
 end
-end
-section
 
 noncomputable section
 namespace EichlerShimuraIwahori
@@ -1279,8 +1248,6 @@ theorem ihInv : IwahoriHeckeStatements.IwahoriHeckeIntegralQuasiInverse := by
 end EichlerShimuraIwahori
 
 end
-end
-section
 
 noncomputable section
 namespace EichlerShimuraIwahori
@@ -1330,5 +1297,4 @@ theorem span_le (E : Module.End A M) :
 
 end HeckeMonomialSpan
 end EichlerShimuraIwahori
-end
 end

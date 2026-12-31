@@ -7,8 +7,6 @@ open scoped Classical ComplexConjugate
 noncomputable section
 namespace ArtinGaloisProofs.SplitOrbitalConvergence
 open ArtinGalois.EllipticWhittakerLocal ArtinGaloisProofs.EntryBoundsBallVolumes
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 def rot (n r : ℕ) (h : r ≤ n) : Fin n ≃ Fin n :=
   Equiv.ofBijective (fun k : Fin n => if hk : k.val < n - r then (⟨k.val + r, by omega⟩ : Fin n) else ⟨k.val - (n - r), by omega⟩)

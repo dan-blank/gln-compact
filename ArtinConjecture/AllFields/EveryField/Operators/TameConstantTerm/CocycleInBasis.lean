@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EveryField.Operators.MatrixCocycleDefs
 import ArtinConjecture.SolubleLayers.LinearMethod.ZetaOperator.Existence
 import ArtinConjecture.SolubleLayers.LinearMethod.ZetaOperator.Operator.KernelCochain
 import ArtinConjecture.SolubleLayers.LinearMethod.ZetaOperator.Kernel
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical
 open Matrix Filter NumberField Function IsLocalRing

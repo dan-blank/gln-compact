@@ -18,7 +18,6 @@ lemma strictAnti_of_gapTwo {N : ℕ} {m : Fin N → ℤ} (hm : DecreasingWithGap
   omega
 
 section gen
-set_option linter.unusedSectionVars false
 variable {R : Type} [CommRing R] [IsDomain R] {K : Type} [NormedField K] [CharZero K] {N : ℕ}
   (W : Finset (Equiv.Perm (Fin N))) (J : Finset (Fin N)) (Rn Rd : (Fin N → ℤ) → R)
 

@@ -234,7 +234,6 @@ end Classicality
 
 end
 end
-section
 
 noncomputable section
 namespace Classicality
@@ -286,7 +285,6 @@ theorem limEx {Rg : Type} [CommRing Rg] {A B C : ℕ → Type} [∀ i, AddCommGr
 end InverseLimitExactness
 end Classicality
 
-end
 end
 section
 
@@ -358,7 +356,6 @@ end Classicality
 
 end
 end
-section
 
 noncomputable section
 namespace Classicality
@@ -378,7 +375,6 @@ end Classicality
 
 end
 
-end
 section
 
 open ChangeOfWeight Filter

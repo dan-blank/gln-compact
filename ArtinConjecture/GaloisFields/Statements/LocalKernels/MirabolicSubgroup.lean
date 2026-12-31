@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.Statements.LocalKernels.UnipotentTranslation
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField MeasureTheory Topology Filter
 open scoped Classical
 noncomputable section

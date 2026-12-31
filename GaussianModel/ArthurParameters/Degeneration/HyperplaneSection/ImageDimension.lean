@@ -8,7 +8,6 @@ namespace ArthurParameters.Cut.Hyper
 open RamanujanBound Variety Covering Filter Module
 open Test (twist chern)
 variable {k : Type} [Field k] [IsGround k] {N : Variety k} [N.Projective] {u v g : N.G} {j : ℕ} {V : N.Mod}
-set_option linter.unusedSectionVars false
 
 variable (N) in
 abbrev Class : Type 1 := (Covering.trivial N Unit ⊥).Test (.trivial ℂ Unit ℂ)

@@ -20,7 +20,6 @@ open CharactersWithLocalConditions (Fld G Gal Qb Zb Ine Dec GalOver)
 open AutomorphyLiftingStatement (Ql Ol)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace FramedDeformation.GaloisConjugationLemmas
 open FramedDeformation.ReSt
@@ -81,7 +80,6 @@ open CharactersWithLocalConditions (Fld G Gal Qb Zb Ine Dec GalOver)
 open AutomorphyLiftingStatement (Ql Ol)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace FramedDeformation.ConjugateFrobeniusValues
 open FramedDeformation.ReSt FramedDeformation.GaloisConjugationLemmas
@@ -160,7 +158,6 @@ open CharactersWithLocalConditions (Fld G Gal Qb Zb Ine Dec GalOver)
 open AutomorphyLiftingStatement (Ql Ol)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace FramedDeformation.ReC
 open FramedDeformation.ReSt FramedDeformation.GaloisConjugationLemmas FramedDeformation.ConjugateFrobeniusValues
@@ -200,7 +197,6 @@ open CharactersWithLocalConditions (Fld G Gal Qb Zb Ine Dec GalOver)
 open AutomorphyLiftingStatement (Ql Ol)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 open ArithmeticGroupCohomology (GLa)
 open IwahoriModel (Rank)
@@ -329,7 +325,6 @@ open CharactersWithLocalConditions (Fld G Gal Qb Zb Ine Dec GalOver)
 open AutomorphyLiftingStatement (Ql Ol)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace FramedDeformation.ReD
 open FramedDeformation.ReSt FramedDeformation.GaloisConjugationLemmas FramedDeformation.ConjugateFrobeniusValues FramedDeformation.ReC FramedDeformation.AuxiliaryPrimeProperties
@@ -486,7 +481,6 @@ end ChebotarevSplitPrimeChoice
 end FramedDeformation
 end
 end
-section
 namespace FramedDeformation.ReSt
 
 theorem pick_holds : FramedDeformation.ReSt.Pick := FramedDeformation.ChebotarevSplitPrimeChoice.pick_main
@@ -495,14 +489,12 @@ theorem placesOverSplitPrimeInCM_holds : FramedDeformation.ReSt.PlacesOverSplitP
 
 end FramedDeformation.ReSt
 
-end
 section
 
 open NumberField IsDedekindDomain
 open scoped Pointwise
 open CharactersWithLocalConditions (Fld G Gal Qb Zb Ine Dec)
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace FramedDeformation.ComplexConjugationElement
 
@@ -561,8 +553,6 @@ open AutomorphyLiftingStatement (Ql Ol)
 open AdelicSymplecticBasics (Pl)
 
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace FramedDeformation.DecompositionHomList
 
@@ -681,8 +671,6 @@ open CharactersWithLocalConditions (Fld G Gal Qb Zb Ine Dec)
 open AutomorphyLiftingStatement (Ql Ol)
 open AdelicSymplecticBasics (Pl)
 
-set_option linter.unusedVariables false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace FramedDeformation.ConjugationCosetElement
 
@@ -750,8 +738,6 @@ open AutomorphyLiftingStatement (Ql Ol)
 open AdelicSymplecticBasics (Pl)
 open FramedDeformation.ConjugationCosetElement (kc rep xe fv)
 
-set_option linter.unusedVariables false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace FramedDeformation.ConjugationElementExists
 
@@ -819,11 +805,9 @@ end FramedDeformation.ConjugationElementExists
 
 end
 end
-section
 
 theorem FramedDeformation.ReSt.xEx_holds : FramedDeformation.ReSt.XEx := FramedDeformation.ConjugationElementExists.auxiliary_existence_holds₂
 
-end
 section
 
 open NumberField
@@ -994,7 +978,6 @@ section
 
 open AutomorphyLiftingStatement (Ql Ol)
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace FramedDeformation.SmallDifferenceAdditive
 
@@ -1046,7 +1029,6 @@ open AdelicSymplecticBasics (Pl)
 open CharactersWithLocalConditions (Fld G Gal)
 open AutomorphyLiftingStatement (Ql Ol)
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace FramedDeformation.SmallDifferenceOpen
 
@@ -1112,7 +1094,6 @@ open CharactersWithLocalConditions (Fld G Gal Zb Ine)
 open AutomorphyLiftingStatement (Ql Ol)
 open FramedDeformation.SmallDifferenceAdditive FramedDeformation.SmallDifferenceOpen
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace FramedDeformation.InertiaClosureSmall
 
@@ -1162,7 +1143,6 @@ section
 open CharactersWithLocalConditions (Fld G Gal Qb)
 open AutomorphyLiftingStatement (Ql Ol)
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace FramedDeformation.ContinuousFiniteLevel
 
@@ -1205,7 +1185,6 @@ open CharactersWithLocalConditions (Fld G Gal Zb Ine)
 open AutomorphyLiftingStatement (Ql Ol)
 open FramedDeformation.SmallDifferenceAdditive FramedDeformation.SmallDifferenceOpen FramedDeformation.InertiaClosureSmall
 
-set_option linter.unusedVariables false
 noncomputable section
 
 theorem FramedDeformation.ReSt.seqLim_holds : FramedDeformation.ReSt.SeqLim := by
@@ -1319,7 +1298,6 @@ theorem FramedDeformation.ReSt.powNotDvdSqSubOneOfCongr_holds : FramedDeformatio
 
 end
 end
-section
 
 theorem FramedDeformation.ReSt.powNear_holds : FramedDeformation.ReSt.PowNear := by
   intro l _ m N₀ A B hA hAB hB a ha
@@ -1329,8 +1307,6 @@ theorem FramedDeformation.ReSt.cross_holds : FramedDeformation.ReSt.Cross := by
   intro l _ l₂ N₀ z a b u k h2 h2l hco hz hz1 ha hb hu hu0
   exact FramedDeformation.RootOfUnityCongruence.cross_core l₂ N₀ z a b u k h2 h2l hco hz hz1 ha hb hu hu0
 
-end
-section
 
 open FramedDeformation.ReSt in
 theorem Classicality.auxiliary_primes_ell_exist : Classicality.T.EllEx :=
@@ -1338,4 +1314,3 @@ theorem Classicality.auxiliary_primes_ell_exist : Classicality.T.EllEx :=
     complexConjNormalizesGalois_holds placesOverSplitPrimeInCM_holds seqLim_holds eigSmul_holds eigConj_holds powNear_holds cross_holds powNotDvdSqSubOneOfCongr_holds
     olNorm_holds lNorm_holds primeUnder_holds
 
-end

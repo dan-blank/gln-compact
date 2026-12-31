@@ -6,7 +6,6 @@ open MvPolynomial
 noncomputable section
 
 set_option synthInstance.maxHeartbeats 400000
-set_option linter.unusedVariables false
 
 namespace AbsoluteGrothendieck.ResiduesAndForms.P.LocalResidues
 

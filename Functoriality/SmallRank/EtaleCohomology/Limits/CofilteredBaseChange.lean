@@ -3,7 +3,6 @@ import Functoriality.SmallRank.EtaleCohomology.Limits.EtaleDescent
 section
 open CategoryTheory Limits AlgebraicGeometry Opposite
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace EtaleCohomologyTheory
 section basic
 variable {I : Type} [SmallCategory I] (F : I ⥤ SmallScheme₂) (c : Cone F)
@@ -116,7 +115,6 @@ end
 section
 open CategoryTheory Limits AlgebraicGeometry Opposite
 noncomputable section
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency.types false
 namespace EtaleCohomologyTheory
 section one
@@ -184,7 +182,6 @@ end
 section
 open CategoryTheory Limits AlgebraicGeometry Opposite
 noncomputable section
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency.types false
 namespace EtaleCohomologyTheory
 

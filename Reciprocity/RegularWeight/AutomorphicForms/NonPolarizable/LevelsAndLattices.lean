@@ -41,7 +41,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdelicGL localComponentGL)
 open WeightedShifting (HeckeRingGLAwayS HeckeRingUnitaryAwayS LeviHeckeRing Spl IxG Kills hyperspecialAwayLevel cong IsSphG Ok GPt)
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.J
 variable {F : Fld} [NumberField F] [IsCMField F] {p : ℕ} [Fact p.Prime]
@@ -142,7 +141,6 @@ open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdelicGL localComponentGL)
 open WeightedShifting (HeckeRingGLAwayS HeckeRingUnitaryAwayS LeviHeckeRing Spl IxG Kills hyperspecialAwayLevel cong IsSphG Ok GPt ParabolicLeviDatum Via)
 open AutomorphicCohomology (coefficientCohomology)
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.J
 def NSt : Prop := ∀ (p : ℕ) [Fact p.Prime] (σ : Type) (f g : MvPolynomial σ (Ol p)),
@@ -271,7 +269,6 @@ open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdelicGL localComponentGL)
 open WeightedShifting (HeckeRingGLAwayS HeckeRingUnitaryAwayS LeviHeckeRing Spl IxG Kills hyperspecialAwayLevel cong IsSphG Ok GPt ParabolicLeviDatum Via)
 open AutomorphicCohomology (coefficientCohomology)
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.J
 def FaceControl (s : Prop) {F : Fld} [NumberField F] [IsCMField F] {p : ℕ} [Fact p.Prime] (ι : Ql p ≃+* ℂ) {S : Finset (Pl F)} (E : Eta p S) (a : Pl F)
@@ -342,8 +339,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.J.RegularWeightSphericalPlace
 variable {F : Fld} [NumberField F] [IsCMField F] {p : ℕ} [Fact p.Prime] (ι : Ql p ≃+* ℂ)
@@ -474,7 +469,6 @@ open UnitaryLift (cP)
 open AutomorphicRepresentationsGL (Cusp)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.J
 def BoxAt (s : Prop) {p N : ℕ} [Fact p.Prime] (lo hi : ℤ) (k : Fld) (P : Ideal Zb) (r : Rep N (Ol p)) : Prop :=
@@ -518,8 +512,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.J.HodgeTateBoxExistence
 variable {F : Fld} [NumberField F] [IsCMField F] {p : ℕ} [Fact p.Prime] (ι : Ql p ≃+* ℂ)
@@ -596,7 +588,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.J
 
@@ -1082,7 +1073,6 @@ open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdelicGL localComponentGL)
 open WeightedShifting (HeckeRingGLAwayS HeckeRingUnitaryAwayS LeviHeckeRing Spl IxG Kills hyperspecialAwayLevel cong IsSphG Ok GPt ParabolicLeviDatum Via)
 open AutomorphicCohomology (coefficientCohomology)
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.J
 def InteriorClassesShiftFamilies (s : Prop) (n : ℕ) : Prop := UnitaryTraceFormula.AllL fun F _ _ p _ ι => ∀ (E₀ : Fld) (S : Finset (Pl F)) (a : Pl F), StandingHypotheses ι E₀ n S a →
@@ -1100,7 +1090,6 @@ def FullLevelVirtualTraceOfInputs : Prop := ∀ s n, 0 < n → IntegralDuality.B
 end NonPolarizableAndCovers.J
 end
 end
-section
 namespace NonPolarizableAndCovers.J
 structure NonPolarizableStatements : Prop where
   nst : NSt
@@ -1152,7 +1141,6 @@ theorem dsB_of_statements_of_interiorClasses (o : NonPolarizableStatements) (x :
     (o.virtualTraceRankInduction₂ s (fun n ih => o.boundaryVirtualTraceInduction₂ s n x.act o.nst o.genA (o.virasoroOrVirtualTraces s) pk ih) fun n hn hf =>
       o.tg0 s n hn x.bdK x.nil x.iso o.nst o.genA (o.virasoroOrVirtualTraces s) o.dev o.levB (o.dec x.hwd) (o.flag s) o.twI (h n hn) hf)
 end NonPolarizableAndCovers.J
-end
 section
 open MvPolynomial
 open AutomorphyLiftingStatement hiding Pl
@@ -1290,7 +1278,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open WeightedShifting (HeckeRingGLAwayS)
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.J
 namespace HeckeGenericElement

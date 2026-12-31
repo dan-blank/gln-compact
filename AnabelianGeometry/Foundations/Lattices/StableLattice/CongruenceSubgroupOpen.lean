@@ -1,7 +1,6 @@
 import Mathlib
 import AnabelianGeometry.Foundations.GaloisRepresentations.DeterminantSquareRoot.NormOfPrime
 
-set_option linter.unusedSectionVars false
 
 noncomputable section
 

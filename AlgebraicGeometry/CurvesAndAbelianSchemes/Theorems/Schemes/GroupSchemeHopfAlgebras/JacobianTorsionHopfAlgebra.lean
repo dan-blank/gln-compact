@@ -11,7 +11,6 @@ import Mathlib.AlgebraicGeometry.Morphisms.Flat
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.MultiplicationMap.JacobianUnramifiedOfUnit
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.AlgebraicGroupStructure.JacobianBijectiveHomomorphismCharZero
-section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_grpObj_schemeKer_eq
 
 p2m_open "CategoryTheory CategoryTheory.Limits AlgebraicGeometry CategoryTheory.CartesianMonoidalCategory NeronModelInfra GoodReductionJacobian FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_grpObj_schemeKer_eq.GoodReductionJacobian"
@@ -250,8 +249,6 @@ theorem _root_.GoodReductionJacobian.RelativeGroupLaw.exists_grpObj_schemeKer_eq
     rw [hcomp, L.ptsEquiv_natural n t t' ψ hψ]
 end S_GoodReductionJacobian_RelativeGroupLaw_exists_grpObj_schemeKer_eq
 end FermatProofs
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_exists_hopfAlgebra_flat_of_grpObj_over_spec
 
 open CategoryTheory AlgebraicGeometry
@@ -381,7 +378,6 @@ attribute [local instance] FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw
 open FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_hopfAlgebra_algEquiv_globalSections_of_isAffineHom.GlobalSectionsHopfAlgebra (hopfAlgebraUnop isCocommUnop ptsEquiv ptsEquiv_mul ptsEquiv_natural ΓOp)
 attribute [-instance] CommAlgCat.monObjOpOf in
 open GlobalSectionsHopfAlgebra FlatUpgrade in
-set_option autoImplicit false in
 theorem _root_.AlgebraicGeometry.exists_hopfAlgebra_flat_of_grpObj_over_spec (R : Type u) [CommRing R]
     (G : Over (Spec (CommRingCat.of R))) [GrpObj G] [IsCommMonObj G] [IsFinite G.hom]
     [Flat G.hom] :
@@ -402,12 +398,9 @@ theorem _root_.AlgebraicGeometry.exists_hopfAlgebra_flat_of_grpObj_over_spec (R 
     fun L L' _ _ _ _ g φ => ptsEquiv_natural G L L' g φ⟩
 end S_AlgebraicGeometry_exists_hopfAlgebra_flat_of_grpObj_over_spec
 end FermatProofs
-end
-section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_hopfAlgebra_torsion_of_isFinite_of_flat_schemeNsmul
 attribute [-simp] GoodReductionJacobian.relativeGroupLawOfGrpObj_inv GoodReductionJacobian.relativeGroupLawOfGrpObj_mul GoodReductionJacobian.overHomEquivSchemeHomOver_apply_coe GoodReductionJacobian.relativeGroupLawOfGrpObj_one GoodReductionJacobian.overHomEquivSchemeHomOver_symm_apply_left
 
-set_option autoImplicit false
 
 open CategoryTheory AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 open scoped CategoryTheory.MonObj
@@ -472,4 +465,3 @@ theorem _root_.GoodReductionJacobian.RelativeGroupLaw.exists_hopfAlgebra_torsion
     rfl
 end S_GoodReductionJacobian_RelativeGroupLaw_exists_hopfAlgebra_torsion_of_isFinite_of_flat_schemeNsmul
 end FermatProofs
-end

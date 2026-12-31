@@ -9,8 +9,6 @@ import Functoriality.SmallRank.Lattices.AdelicLatticeDegree.Submodularity
 import Functoriality.SmallRank.AutomorphicForms.CohomologyGL2.ThreeTermRecurrence
 section
 open Matrix Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace TranslateSummability
@@ -155,8 +153,6 @@ open Matrix Topology NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (finitePlaceEmbeddingGL)
 open scoped Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace TranslateSummability
@@ -238,8 +234,6 @@ open Matrix Topology NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (finitePlaceEmbeddingGL)
 open scoped Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace TranslateSummability
@@ -339,8 +333,6 @@ open Matrix Topology NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (finitePlaceEmbeddingGL rationalToAdelicGL₄ scA aI)
 open scoped Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace TranslateSummability
@@ -466,8 +458,6 @@ open Matrix Topology NumberField
 open AdelicSymplecticBasics (Pl Fv toV)
 open AutomorphicRepresentationsGL (finitePlaceEmbeddingGL)
 open TwistedTraceFormula.C (nuF degB deg columnMatrix₄)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace TranslateSummability
@@ -597,8 +587,6 @@ open AutomorphicRepresentationsGL (finitePlaceEmbeddingGL rationalToAdelicGL₄ 
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open UnitaryTraceFormula (A0 StandardMatrixAlgebra e0)
 open ArithmeticGroupCohomology (PGa PGq rationalToAdelicPGL localToAdelicPGL prodSubgroupPGL prodGL IsLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace TranslateSummability
@@ -696,8 +684,6 @@ open AutomorphicRepresentationsGL (finitePlaceEmbeddingGL rationalToAdelicGL₄ 
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open UnitaryTraceFormula (A0 StandardMatrixAlgebra e0)
 open ArithmeticGroupCohomology (PGa PGq rationalToAdelicPGL localToAdelicPGL prodSubgroupPGL prodGL IsLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace TranslateSummability
@@ -743,8 +729,6 @@ open AutomorphicRepresentationsGL (finitePlaceEmbeddingGL rationalToAdelicGL₄ 
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open UnitaryTraceFormula (A0 StandardMatrixAlgebra e0)
 open ArithmeticGroupCohomology (PGa PGq rationalToAdelicPGL localToAdelicPGL prodSubgroupPGL prodGL IsLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace TranslateSummability

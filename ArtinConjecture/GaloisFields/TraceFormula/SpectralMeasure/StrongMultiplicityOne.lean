@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.TraceFormula.SpectralMeasure.CountableForms
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField Complex Filter
 noncomputable section
 open scoped Classical

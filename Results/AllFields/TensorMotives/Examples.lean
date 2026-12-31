@@ -2,7 +2,6 @@ import Results.AllFields.TensorMotives.Steps
 import Results.AllFields.TensorMotives.ExamplesCohomology
 import Results.Clauses.EtaleCohomology.SmoothProper.DisjointUnion
 
-set_option autoImplicit false
 
 noncomputable section
 

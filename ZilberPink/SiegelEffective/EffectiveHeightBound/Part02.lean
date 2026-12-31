@@ -10,10 +10,8 @@ import ZilberPink.Siegel.HeightBound.Classes.ClassLemmas
 import ZilberPink.Siegel.HeightBound.Classes.TwoKindsOfClasses
 import ZilberPink.Siegel.HeightBound.Classes.AllClasses
 import ZilberPink.Siegel.HeightBound.Classes.HeightBound
-set_option autoImplicit false
 noncomputable section
 attribute [local irreducible] SiegelEffective.E
-section
 namespace SiegelZilberPink.SiegelHeightBound
 open Matrix Complex Filter Topology
 open SiegelZilberPink.AxSchanuelOnArc (SymmetricCoordinateSpace sym Tot Fib IsCov UpperHalfPlaneSet₃ actF actV)
@@ -234,9 +232,7 @@ theorem effective_height_intermediate_implication : GEOn → EffectiveCoveringBo
     · have a := place_L₂ G T ξ hPLC I (OC.comap G.j) s' l v v' t
       exact (hB _).2 ⟨a.1.2 h1, a.2.2.2 h2⟩
 end SiegelZilberPink.SiegelHeightBound
-end
 
-section
 namespace SiegelZilberPink.SiegelHeightBound.OneClassEstimate
 open Matrix Complex
 open SiegelZilberPink.ScaleAuxiliaryFunction (AZ IntegralClosureRat K0 val intPolyEval Model Sep Sat HasPolyHouseBound PS)
@@ -468,9 +464,7 @@ theorem cls_n : ScaleAuxiliaryFunction.EffectiveAlgebraicBoundSecond → ScaleAu
   · exact .inl (small_mono h top)
   · exact .inr (h.trans (add_le_add (div_le_div_of_nonneg_left h0 P0 (Nat.cast_le.2 PX)) top))
 end SiegelZilberPink.SiegelHeightBound.OneClassEstimate
-end
 
-section
 namespace SiegelZilberPink.SiegelHeightBound.OneClassEstimate
 open Matrix Complex NumberField IsDedekindDomain
 open SiegelZilberPink.MumfordTateComplexityBound (Fld ThetaPointInField House)
@@ -559,9 +553,7 @@ theorem small_or_sum_log_prime_le (hC : EffectiveSingleClassBound) (hH : HeightC
     nlinarith
   linarith
 end SiegelZilberPink.SiegelHeightBound.OneClassEstimate
-end
 
-section
 namespace SiegelZilberPink.SiegelHeightBound.OneClassEstimate
 open Matrix Complex NumberField
 open SiegelZilberPink.MumfordTateComplexityBound (Fld ThetaPointInField House)
@@ -785,9 +777,7 @@ theorem small_or_sum_log_le_second (hC : EffectiveSingleClassBound) (hH : Height
   rw [yz, ← map_pow]
   exact le_antisymm ((comap_le _ O _ _).1 e1.le) ((comap_le _ O _ _).1 e1.ge)
 end SiegelZilberPink.SiegelHeightBound.OneClassEstimate
-end
 
-section
 namespace SiegelZilberPink.SiegelHeightBound.OneClassEstimate
 open Matrix Complex NumberField
 open SiegelZilberPink.MumfordTateComplexityBound (Fld ThetaPointInField House)
@@ -895,9 +885,7 @@ theorem rad_n : EffectiveSingleClassBound → MarkingConjugateProjector → Tame
   have b6 := div_nonneg h0 P0.le
   linarith
 end SiegelZilberPink.SiegelHeightBound.OneClassEstimate
-end
 
-section
 namespace SiegelZilberPink.SiegelHeightBound
 open Matrix Complex
 open SiegelZilberPink.MumfordTateComplexityBound (Fld ThetaPointInField House)
@@ -1059,4 +1047,3 @@ theorem ht_n : EffectiveDiscriminantBound → RamifiedPrimeInertia → Effective
     refine ⟨le (s * y i).2, (hs i).1.map (IsScalarTower.toAlgHom ℤ k₀ ℂ), fun σ => ?_⟩
     exact ((hs i).2 (σ.toRingHom.comp (algebraMap k₀ ℂ))).trans (Real.exp_le_exp.2 (h3.trans top))
 end SiegelZilberPink.SiegelHeightBound
-end

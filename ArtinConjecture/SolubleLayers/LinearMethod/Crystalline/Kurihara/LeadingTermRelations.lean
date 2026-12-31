@@ -5,7 +5,6 @@ import ArtinConjecture.SolubleLayers.LinearMethod.Blocks.Sections
 import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryRing.BoundaryValues
 open Filter Topology
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinSoluble.L.Crys.Kur
 open Chars Multivectors
 open Blk (IsSec Off Frame)

@@ -1,6 +1,5 @@
 import ArtinConjecture.SolubleLayers.SelmerGroups.PoitouTate.Basic
 import ArtinConjecture.SolubleLayers.SelmerGroups.PoitouTate.Pontryagin
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinSoluble.PoitouTate₃
 variable {G X M M' A : Type} [Group G] [TopologicalSpace G] [AddCommGroup M] [AddCommGroup M'] [AddCommGroup A]

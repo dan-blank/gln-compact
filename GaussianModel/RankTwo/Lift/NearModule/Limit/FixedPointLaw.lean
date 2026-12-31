@@ -23,7 +23,6 @@ theorem tendsto_restrict {I : Type} {P : I → Type} {𝒰 : Ultrafilter I} (w :
 
 variable {τ : Scale} {L Ω : Lin} [World L] [Sheaves L] [Places L] {W : AllFields τ L} [Tensor Ω] [Complete Ω] {S : GenericSurface Ω}
   {Y : Coordinate W} (R : S.Realises Y) (𝒩 : Net) {α ι : Type} [Finite α] [Finite ι] {θ ε : ℝ}
-set_option linter.unusedSectionVars false
 
 theorem tendsto_test_rk {T A : Type} {K : Lin} [Tensor K] {l : Filter T} {k : SubField Ω} {j : PartialFieldEmb k K} {B : T → A → K.Sub Unit} {X : A → Ω.Sub Unit}
     (h : TendsToType l (fun _ => j) B X) (t : Test) {a : T → Lattices.G → Member → K.Sub Unit} {z : T → Member → K.Sub Unit} {z' : Member → Ω.Sub Unit}

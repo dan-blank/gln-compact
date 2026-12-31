@@ -5,7 +5,6 @@ namespace PadicSections.G.LinearDisjointFractions
 
 open PadicSections.G.LinearDisjointSpan
 
-set_option linter.unusedSectionVars false
 
 variable {K Ω F : Type} [Field K] [Field Ω] [Field F] [Algebra K Ω] [Algebra Ω F] [Algebra K F]
   [IsScalarTower K Ω F]

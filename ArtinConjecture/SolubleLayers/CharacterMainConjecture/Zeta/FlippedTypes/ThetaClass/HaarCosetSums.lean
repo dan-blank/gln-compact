@@ -5,7 +5,6 @@ noncomputable section
 namespace ArtinSoluble.C.Zeta.Flip.ThetaClass.HaarVolumes
 open NumberField IsDedekindDomain WithZero Module Matrix
 open Z.K hiding Pl emb psi
-set_option linter.unusedSectionVars false
 variable {k F n : Type} [Field k] [NumberField k] [Field F] [NumberField F] [Algebra k F] [Fintype n] [DecidableEq n] {P : Finset (Pl k)}
   {V : Finset (Pl F)} {p : ℕ} [hp : Fact p.Prime] (β : Basis n k F) (b : (Af k)ˣ)
 

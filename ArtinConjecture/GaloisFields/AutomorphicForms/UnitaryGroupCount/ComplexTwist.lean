@@ -2,8 +2,6 @@ import ArtinConjecture.GaloisFields.AutomorphicForms.UnitaryGroupCount.IntegralM
 import ForMathlib.Compatibility.MemLp
 import Functoriality.SmallRank.Assembly.TensorProduct.CoreHypotheses
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open scoped Matrix Classical Kronecker
 open AutomorphyLiftingStatement (Ql)
 noncomputable section

@@ -4,7 +4,6 @@ import ArtinConjecture.GaloisFields.Families.EigenspaceCount.CohomologyPart
 import ArtinConjecture.GaloisFields.RepresentationTheory.Burnside.Main
 import ArtinConjecture.GaloisFields.Statements.FamilyHypotheses.HypothesisReductions
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open CategoryTheory Matrix NumberField IsDedekindDomain
 open scoped Classical TensorProduct
 noncomputable section

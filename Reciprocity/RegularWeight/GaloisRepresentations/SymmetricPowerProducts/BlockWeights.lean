@@ -146,7 +146,6 @@ theorem symProductPotCrystalline_of (hA : SymPowerProductMultiplicative) (hW : S
 end DeRhamReciprocity.F.ProductPotentiallyCrystalline
 end
 end
-section
 
 namespace DeRhamReciprocity.F
 
@@ -156,7 +155,6 @@ theorem ProductCrystallineReduction.symProductPotCrystalline_holds : ProductCrys
 
 end DeRhamReciprocity.F
 
-end
 section
 
 open scoped Matrix Pointwise Classical
@@ -837,7 +835,6 @@ theorem core (hex : EmbeddingClusters.ClEx) (hdc : EmbeddingClusters.ClDec) : Em
 end DeRhamReciprocity.F.WeightBoundCore
 end
 end
-section
 
 namespace DeRhamReciprocity.F.EmbeddingClusters
 
@@ -851,4 +848,3 @@ theorem weightChoiceWithClusters_at : WeightChoiceWithClusters := DeRhamReciproc
 
 end DeRhamReciprocity.F.ClusteredWeightChoice
 
-end

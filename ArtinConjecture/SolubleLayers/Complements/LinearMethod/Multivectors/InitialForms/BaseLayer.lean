@@ -6,7 +6,6 @@ import ArtinConjecture.SolubleLayers.Complements.LinearMethod.FixedPrimes.Prelim
 import ArtinConjecture.SolubleLayers.Complements.LinearMethod.Multivectors.InitialForms.Main
 set_option maxHeartbeats 2000000
 set_option synthInstance.maxHeartbeats 200000
-set_option synthInstance.maxHeartbeats 200000
 namespace ArtinSoluble.L.Crys.CrystallineJets
 variable {J : ArtinGalois.Fam.Base} {Δ : Main.Data J} {c : ArtinGalois.Fam.Coef J} {G : Main.Ground Δ c} {B : Base J.p}
   {C A : Type} [NontriviallyNormedField C] [NormedAlgebra ℚ_[J.p] C] [NormedAlgebra (PadicAlgCl J.p) C]

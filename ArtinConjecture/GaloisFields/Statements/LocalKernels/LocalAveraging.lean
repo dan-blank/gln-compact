@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.Statements.LocalKernels.BoundedLocalFactor
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField MeasureTheory Topology
 open scoped Classical
 noncomputable section

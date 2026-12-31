@@ -672,7 +672,6 @@ theorem adTame : T.AdTame := by
 
 end TameTaylorWilesSystems
 end
-section
 
 namespace TameTaylorWilesSystems
 
@@ -681,4 +680,3 @@ theorem adAll : T.AdTens ∧ T.AdBasic ∧ T.AdPrime ∧ T.AdequacyDihedralCase 
   ⟨adTens, adBasic, adPrime, adDih, adElt, adequacyElementPair_holds, adTame, adNormal⟩
 
 end TameTaylorWilesSystems
-end

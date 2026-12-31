@@ -24,7 +24,6 @@ def four (m : ℤ) : Matrix (Fin 4) (Fin 4) ℤ := (exists_four m.natAbs).choose
 variable {h g : ℕ} {c₀ : ℝ} {w : Weil h c₀} {ι κ : Type} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
   {I : Index}
 
-set_option linter.unusedSectionVars false
 
 theorem modM_kronecker {A : I → Matrix ι ι ℤ} {B : I → Matrix κ κ ℤ} (a : HasModerateEntries A) (b : HasModerateEntries B) :
     HasModerateEntries fun i => A i ⊗ₖ B i := fun x y => (moderateIntegerSequences I).mul_mem (a x.1 y.1) (b x.2 y.2)

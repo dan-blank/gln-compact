@@ -4,7 +4,6 @@ import Functoriality.SmallRank.HomologicalAlgebra.FunctorCohomology.Statement
 section
 
 open CategoryTheory Ideal PadicHodge AlgebraicGeometry Function
-set_option linter.unusedSectionVars false
 
 namespace PerfectRingCohomology.CrystallinePoincareLemma
 noncomputable section

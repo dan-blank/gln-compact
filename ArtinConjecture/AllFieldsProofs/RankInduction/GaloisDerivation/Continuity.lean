@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EisensteinDivisor.Ladder.ProPGroup
 import ArtinConjecture.SolubleLayers.SelmerGroups.Cochains.ContinuousCocycles
 import ArtinConjecture.AllFieldsProofs.RankInduction.GaloisDerivation.DualNumberReduction
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 namespace ArtinAllFieldsProofs.GaloisDeformationChart
 open ArtinSoluble ArtinSoluble.CA IsLocalRing ArtinAllFields

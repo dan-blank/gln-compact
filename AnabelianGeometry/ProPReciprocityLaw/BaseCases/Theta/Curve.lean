@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.BaseCases.Theta.Level
 import AbelianVarieties.PadicPeriodBound.SiegelFamilies.Conclusion.SymmetricMatrixCoordinates
 
-set_option autoImplicit false
 
 open scoped MatrixGroups ModularForm UpperHalfPlane Topology
 open Complex Matrix Filter MumfordTateTateForms MumfordTateTateForms.LG MumfordTateTateForms.LG.LevelRing

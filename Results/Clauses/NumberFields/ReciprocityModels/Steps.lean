@@ -3,7 +3,6 @@ import Results.Clauses.AutomorphicForms.IsobaricReciprocity.Statement
 import Functoriality.Statements.Statements.CompletedLFunctions.RootNumberStatements
 import Functoriality.Statements.Statements.AutomorphicRepresentations.CuspidalityStatements
 
-set_option autoImplicit false
 
 namespace MainClauses.ArithmeticGeometry.Model
 open AutomorphicRepresentation (Fam)

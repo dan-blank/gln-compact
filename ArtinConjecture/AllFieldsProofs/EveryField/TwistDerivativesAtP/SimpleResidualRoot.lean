@@ -3,7 +3,6 @@ import ArtinConjecture.AllFieldsProofs.EveryField.TwistDerivativesAtP.IntegralPu
 import ArtinConjecture.AllFields.EveryField.RankInduction.Summands.Summand
 import ArtinConjecture.AllFields.EveryField.RankInduction.SummandsAndTwists
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.KuranishiAtP
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.LocalAtP ArtinSoluble ArtinSoluble.CA Gal RankInduction₂ Filter IsLocalRing Polynomial

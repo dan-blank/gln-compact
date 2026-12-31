@@ -4,7 +4,6 @@ import ArtinConjecture.AllFieldsProofs.RankInduction.AutomorphicCount.Count.Eige
 import ArtinConjecture.AllFieldsProofs.RankInduction.AutomorphicCount.Count.CoefficientLattice
 import ArtinConjecture.GaloisFields.RepresentationTheory.WeylModuleLattice.Main
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.EligibleFormCount.Count
 attribute [local instance] UnitaryBaseChange.DefiniteFrameBoxes.dS UnitaryBaseChange.DefiniteFrameBoxes.starModule_matrixAlgebra

@@ -1,7 +1,5 @@
 import ArtinConjecture.GaloisFields.AutomorphicForms.ConvolutionKernel.LatticePointCounting
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 open MeasureTheory Filter Topology
 open scoped ENNReal

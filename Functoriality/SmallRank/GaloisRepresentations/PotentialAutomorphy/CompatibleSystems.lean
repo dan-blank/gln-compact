@@ -6,7 +6,6 @@ import Functoriality.SmallRank.ClassFieldTheory.AlgebraicCharacters.HodgeTateCha
 import Functoriality.SmallRank.PadicHodgeTheory.AdmissibleRepresentations.OrdinaryLifts
 open NumberField IsDedekindDomain Matrix Filter Polynomial
 open scoped Pointwise Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicRepresentationsGL.LB
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory

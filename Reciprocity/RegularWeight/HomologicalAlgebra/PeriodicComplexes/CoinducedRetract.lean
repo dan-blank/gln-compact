@@ -9,7 +9,6 @@ import Reciprocity.RegularWeight.Statements.WeightChange.AbstractStep
 import Functoriality.SmallRank.HomologicalAlgebra.DerivedPatching.FreeComplexes
 import Reciprocity.RegularWeight.Algebra.CompleteLocalRings.PowerSeriesTensor
 import Reciprocity.RegularWeight.Algebra.CompleteLocalRings.LocalizationQuotient
-section
 
 namespace ChangeOfWeight.CommutingOperatorCoinvariants
 
@@ -64,8 +63,6 @@ theorem coind_good [NeZero M] (w δ : ι → R) (i : V →+ ((ι → ZMod M) →
 
 end
 end ChangeOfWeight.CommutingOperatorCoinvariants
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -123,8 +120,6 @@ theorem killTor {T : Type} [CommRing T] (x a : T) {M : Type} [AddCommGroup M] [M
 end LocalLengthAdditivity
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -174,8 +169,6 @@ theorem lgP_eq_quo_add_tor_of_shortExact {T : Type} [CommRing T] (𝔭 : Ideal T
 end LocalLengthAdditivity
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -240,8 +233,6 @@ theorem lgP_deltaFunctor_eq_quo_add_tor {T : Type} [CommRing T] {Ob : Type 1} (�
 end LocalLengthAdditivity
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -285,8 +276,6 @@ theorem altId (e q t : ℕ → ℤ) (n : ℕ) (h : ∀ j, e j = q j + t (j + 1))
 end LocalLengthAdditivity
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight.LocalLengthQuotient
@@ -371,8 +360,6 @@ theorem lenFin {T : Type} [CommRing T] (I : Ideal T) (hI : IsNoetherianRing (T �
 
 end ChangeOfWeight.LocalLengthQuotient
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight.LocalLengthQuotient
@@ -439,8 +426,6 @@ theorem torZero {T : Type} [CommRing T] (𝔭 : Ideal T) [h𝔭 : 𝔭.IsPrime] 
 
 end ChangeOfWeight.LocalLengthQuotient
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight.LocalLengthQuotient
@@ -500,8 +485,6 @@ theorem chiEq {T : Type} [CommRing T] {Ob : Type 1} (𝒦 : DeltaFunctor T Ob) (
 
 end ChangeOfWeight.LocalLengthQuotient
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight.LocalLengthQuotient
@@ -540,8 +523,6 @@ theorem supLe {T : Type} [CommRing T] {Ob : Type 1} (𝒦 : DeltaFunctor T Ob) (
 
 end ChangeOfWeight.LocalLengthQuotient
 end
-end
-section
 
 namespace ChangeOfWeight.HerbrandQuotient₂
 
@@ -600,7 +581,6 @@ theorem krull {T : Type} [CommRing T] (I : Ideal T) (hI : IsNoetherianRing (T �
   exact absurd this (by decide)
 
 end ChangeOfWeight.HerbrandQuotient₂
-end
 section
 
 open Function
@@ -1133,7 +1113,6 @@ theorem herbrandQuotient_holds : ChangeOfWeight.T.HerbrandQuotientDimOne := by
 
 end ChangeOfWeight
 end
-section
 
 noncomputable section
 namespace ChangeOfWeight.EulerLength
@@ -1173,8 +1152,6 @@ theorem lgP_eq_zero_of_subsingleton {T : Type} [CommRing T] (𝔭 : Ideal T) [�
 
 end ChangeOfWeight.EulerLength
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight.EulerLength
@@ -1212,8 +1189,6 @@ theorem telescope (c : ℕ → ℤ) (n : ℕ) :
 
 end ChangeOfWeight.EulerLength
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -1251,8 +1226,6 @@ theorem longExactTwoOutOfThree_holds : ChangeOfWeight.T.LongExactTwoOutOfThree :
 
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -1293,8 +1266,6 @@ theorem van_zero {T : Type} [CommRing T] (𝔭 : Ideal T) [𝔭.IsPrime] (L : Lo
 end LocalLengthExactSequence
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -1341,8 +1312,6 @@ theorem dVanHolds (h : ChangeOfWeight.T.LongExactEulerVanishing) (h' : ChangeOfW
 
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -1503,7 +1472,6 @@ end
 
 end TorsionLatticeAction
 end ChangeOfWeight
-end
 end
 section
 

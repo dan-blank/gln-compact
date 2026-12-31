@@ -1,7 +1,6 @@
 import Results.Clauses.GaloisRepresentations.SatoTateConjugacy.Steps
 import Results.Clauses.GaloisRepresentations.SatoTateConjugacy.HilbertNinetyTorus
 
-set_option autoImplicit false
 
 namespace MainClauses.ArithmeticGeometry.Name
 

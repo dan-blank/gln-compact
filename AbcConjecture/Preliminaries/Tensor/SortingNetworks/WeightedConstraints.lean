@@ -5,8 +5,6 @@ public import AbcConjecture.Preliminaries.Tensor.SpectralPoints.Gauges
 
 namespace SortingNetworks
 open Finset SpectralPoints
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open Classical
 noncomputable section
 scoped instance (priority := 100000) piF {ι : Type} {α : ι → Type} [Fintype ι]

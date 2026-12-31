@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Prym.AbelMaps
 import AnabelianGeometry.TeichmullerForms.Prym.Projector
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Prym

@@ -3,7 +3,6 @@ import AnabelianGeometry.CoveringTowers.Exact.Forms.Weights
 import AnabelianGeometry.CoveringTowers.Exact.Twist.Asymmetric
 import AnabelianGeometry.CoveringTowers.Forms.Main
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower.Exact
 

@@ -17,7 +17,6 @@ theorem Elem.continuousOn_smooth (a : SmoothOn H u K) : ContinuousOn u K := fun 
 theorem Elem.mul_eq_mul (e : ∀ x ∈ tsupport φ, f x = g x) : (fun x => φ x * f x) = fun x => φ x * g x :=
   funext fun x => mul_eq_mul_left_iff.2 (or_iff_not_imp_right.2 fun n => e x (subset_tsupport φ n))
 
-set_option linter.unusedSectionVars false
 variable [MeasurableSpace X] [BorelSpace X] [T2Space X] [MeasurableSpace X'] [BorelSpace X'] [T2Space X']
 
 @[simp] theorem isTest_zero : IsTest (0 : X → ℝ) := ⟨measurable_const, ⟨0, by simp⟩, .zero⟩

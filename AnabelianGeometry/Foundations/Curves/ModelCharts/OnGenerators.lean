@@ -14,7 +14,6 @@ section PXA
 variable {l : ℕ} [Fact l.Prime] {k : FinitePadicSubfield l} {ρ : ℝ} {f : ℕ} {R : Type} [NormedCommRing R] {P : HeightTwoPeriodRing k ρ f R}
   {Ω κ F : Type} [Field Ω] [Field κ] [Field F] [Algebra Ω F] {b : ConstantFieldWithResidueMap l Ω κ} {M : GaussModel b F} {τ : Au l → ConstantPreservingAut₃ Ω F}
   {r : ℕ} {S : Sv P r} {a : κ} {ε : ℤˣ} {E : El P b a ε}
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in
@@ -38,7 +37,6 @@ theorem exists_multiple_in_la_of_generators (X : ModelInDiscsAtInfinity M τ S.C
     obtain ⟨j₁, h₁, N₁, hN₁, r₁⟩ := hx
     exact ⟨-j₁, neg_mem h₁, N₁, hN₁, fun y' z z' hz hz' => by simp [r₁ y' z z' hz hz']⟩
 end PXA
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 theorem px_of_pxg (h : PXg) : GoodChartStatement := by
   intro l _ Ω κ F _ _ _ _ b k τ a ε t₀ a' hA hS hT hC

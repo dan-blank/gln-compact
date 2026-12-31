@@ -11,7 +11,6 @@ open JetModuleSystems.S MumfordTateTateForms.LG MumfordTateTateForms.LG.Raw Rc C
 open JetTheory (NameSampleSpace Ren coord iv nm)
 open HadamardCones (IsometryFamily)
 open MumfordTateTateForms.LU.S (Tiny jt)
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 attribute [-instance] CStarMatrix.instHMulOfFintypeOfMulOfAddCommMonoid
 namespace FN

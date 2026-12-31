@@ -2,7 +2,6 @@ import Results.AllFields.Descent.Reduction
 import Results.Clauses.NumberFields.ReciprocityModels.Main
 import Results.Clauses.GaloisRepresentations.ArtinFormalism.Main
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 namespace MainClauses.ArithmeticGeometry.DescentOverNumberFields

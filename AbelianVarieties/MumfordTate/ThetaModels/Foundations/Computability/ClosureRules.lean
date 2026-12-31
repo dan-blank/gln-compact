@@ -9,7 +9,6 @@ variable {α β γ σ : Type} [Primcodable α] [Primcodable β] [Primcodable γ]
 
 end Abc.Computability.Recursive
 
-section
 
 namespace Abc.Computability.ComputableRules
 
@@ -18,4 +17,3 @@ variable {α β γ σ : Type} [Primcodable α] [Primcodable β] [Primcodable γ]
 
 end Abc.Computability.ComputableRules
 
-end

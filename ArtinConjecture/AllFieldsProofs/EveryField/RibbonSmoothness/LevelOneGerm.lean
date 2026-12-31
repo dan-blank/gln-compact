@@ -2,8 +2,6 @@ import ArtinConjecture.AllFieldsProofs.EveryField.RibbonSmoothness.FlatRibbon
 import ArtinConjecture.AllFieldsProofs.EveryField.RibbonSmoothness.SmoothnessDescent
 import ArtinConjecture.AllFieldsProofs.EveryField.RibbonSmoothness.TorsionElementCoordinate
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinAllFieldsProofs.SmoothnessBaseChangeDescent
 open ArtinAllFields.EF ArtinAllFields.EF.RankInduction₂ ArtinAllFields.EF.LocalAtP ArtinSoluble ArtinSoluble.CA Filter

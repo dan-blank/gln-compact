@@ -3,8 +3,6 @@ import Functoriality.SmallRank.RealGroups.ArchimedeanZetaIntegrals.ConeSections
 import Functoriality.SmallRank.RealGroups.GodementSections.Density
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical Matrix.Norms.Operator ComplexConjugate ENNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.dec
 open AutomorphicRepresentationsGL RankinSelbergTheory ArchimedeanWhittakerTheory ArchimedeanWhittakerTheory.R UnitaryWhittaker.SectionKernelFamily

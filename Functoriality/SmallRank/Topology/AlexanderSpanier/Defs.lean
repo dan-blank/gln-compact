@@ -2,7 +2,6 @@ import Functoriality.SmallRank.HomologicalAlgebra.ArithmeticGroupCohomology.Defs
 section
 open Topology Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.Top
 abbrev AlexanderSpanierCochain₂ (S D Λ : Type) (q : ℕ) : Type := S → (Fin (q + 1) → D) → Λ
@@ -107,7 +106,6 @@ end
 end
 section
 open Topology Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.Top
 def Alg : Prop := ∀ (S S' D D' Λ : Type) [CommRing Λ],
@@ -146,7 +144,6 @@ end
 end
 section
 open Topology Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.CoboundaryZigzag
 open ArithmeticGroupCohomology.Top
@@ -374,8 +371,6 @@ end chains
 end ArithmeticGroupCohomology.CoboundaryZigzag
 end
 end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.AlexanderSpanierHomotopy
 variable {D D' Λ : Type} [CommRing Λ]
@@ -430,9 +425,6 @@ theorem dd_dd_eq_zero (n : ℕ) (g : (Fin n → D) → Λ) : dd (n + 1) (dd n g)
     simp
 end ArithmeticGroupCohomology.AlexanderSpanierHomotopy
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.AlexanderSpanierHomotopy
 variable {D D' Λ : Type} [CommRing Λ]
@@ -541,9 +533,6 @@ theorem leib (p : ℕ) : ∀ (q r : ℕ) (h : p + q = r) (h₁ : p + 1 + q = r +
     ring
 end ArithmeticGroupCohomology.AlexanderSpanierHomotopy
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.AlexanderSpanierHomotopy
 variable {D D' Λ : Type} [CommRing Λ]
@@ -631,9 +620,6 @@ theorem hom (u v : D' → D) (n : ℕ) (g : (Fin (n + 1) → D) → Λ) :
     linear_combination hI
 end ArithmeticGroupCohomology.AlexanderSpanierHomotopy
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.Top
 open ArithmeticGroupCohomology.AlexanderSpanierHomotopy
@@ -678,9 +664,6 @@ theorem alg : Alg := by
     exact Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ => by ring
 end ArithmeticGroupCohomology.Top
 end
-end
-section
-set_option linter.unusedSectionVars false
 namespace ArithmeticGroupCohomology.Top
 
 theorem eqv : Eqv := by
@@ -688,10 +671,8 @@ theorem eqv : Eqv := by
   exact ArithmeticGroupCohomology.CoboundaryZigzag.exa_neg_of_exa_van hs hU hE
 
 end ArithmeticGroupCohomology.Top
-end
 section
 open Topology Filter Metric
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.Top.SmallZeroCochains
 open ArithmeticGroupCohomology.Top
@@ -773,7 +754,6 @@ end
 end
 section
 open Topology Filter Metric
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.Top.SmallZeroCochains
 open ArithmeticGroupCohomology.Top
@@ -879,7 +859,6 @@ end
 end
 section
 open Topology Filter Metric
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.Top.SmallZeroCochains
 open ArithmeticGroupCohomology.Top
@@ -1004,7 +983,6 @@ end
 end
 section
 open Topology Filter Metric
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.Top.SmallZeroCochains
 open ArithmeticGroupCohomology.Top
@@ -1118,7 +1096,6 @@ end
 end
 section
 open Topology Filter Metric
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.Top.SmallZeroCochains
 open ArithmeticGroupCohomology.Top
@@ -1224,7 +1201,6 @@ end
 end
 section
 open Topology Filter Metric
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.Top.SmallZeroCochains
 open ArithmeticGroupCohomology.Top

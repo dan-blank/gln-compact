@@ -5,7 +5,6 @@ import ArtinConjecture.GaloisFields.PadicHodgeTheory.AcrisMap.CompletedMap
 import ArtinConjecture.GaloisFields.PadicHodgeTheory.DeRhamPeriods.LevelMapsAndLimit
 import ArtinConjecture.GaloisFields.PadicHodgeTheory.AnnulusLevelMaps.BoundedExtension
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 set_option synthInstance.maxHeartbeats 200000
 open PadicHodge ArtinGalois.AinfAnnulus ArtinGalois.BdRPlusMapByLevels
 open scoped TensorProduct

@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFields.PatchedComplexes.Words.Polar
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.PolarMeasureRelations
 open ArtinAllFields ArtinAllFields.CyclicPatchedModules ArtinSoluble Iwasawa IsLocalRing MvPowerSeries

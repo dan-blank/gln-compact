@@ -3,7 +3,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Index.Taylor.Shrinking
 import AnabelianGeometry.ProPReciprocityLaw.Index.Taylor.Elimination
 import AnabelianGeometry.ProPReciprocityLaw.Bound.Nearby.Base
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Index.Taylor

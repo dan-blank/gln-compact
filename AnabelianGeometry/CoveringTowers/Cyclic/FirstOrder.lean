@@ -1,7 +1,6 @@
 import AnabelianGeometry.CoveringTowers.Cyclic.Coresolution
 import AnabelianGeometry.CoveringTowers.Cyclic.QuasiRegular
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower.Cyclic
 

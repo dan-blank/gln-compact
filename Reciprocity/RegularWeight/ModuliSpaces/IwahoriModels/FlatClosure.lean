@@ -2,7 +2,6 @@ import Functoriality.SmallRank.ModuliSpaces.HeckeCorrespondences.FlatClosure
 import Reciprocity.RegularWeight.HeckeAlgebras.OrdinaryCount.StandardFlag
 section
 open CategoryTheory Limits AlgebraicGeometry IsLocalRing TopologicalSpace
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryVanishing
 open _root_.UnitaryShimuraModels (SmallScheme₄ Sp spm)
@@ -78,8 +77,6 @@ end
 end
 section
 open CategoryTheory Limits AlgebraicGeometry IsLocalRing
-set_option linter.style.haveILetI false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryVanishing
 open IwahoriModel (Rank)
@@ -182,7 +179,6 @@ end
 end
 section
 open CategoryTheory Limits AlgebraicGeometry NumberField IsLocalRing
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryVanishing
 open IwahoriModel (Rank)

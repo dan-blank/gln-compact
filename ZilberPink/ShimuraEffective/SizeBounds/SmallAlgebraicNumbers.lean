@@ -1,6 +1,5 @@
 import Mathlib
 
-set_option autoImplicit false
 noncomputable section
 namespace ShimuraEffective.SizeClosure
 open Finset

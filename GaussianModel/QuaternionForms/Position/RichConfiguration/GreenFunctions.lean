@@ -5,7 +5,6 @@ noncomputable section
 namespace QuaternionForms.Position
 open Set Function Filter Topology MeasureTheory
 open scoped ENNReal
-set_option linter.unusedSectionVars false
 
 variable {F D B R ι κ : Type} [VField F] [VComplete F] [Group D] [TopologicalSpace D] [MeasurableSpace D] [Scaled D] [NRing B] [NRing R]
   {c : Const F →ᵣ B} {d : Const F →ᵣ R} {S : Scaling F D} (Δ : Disc S)

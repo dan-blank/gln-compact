@@ -4,7 +4,6 @@ import Functoriality.SmallRank.AutomorphicForms.DefiniteUnitaryGroups.HeckeData
 import Functoriality.SmallRank.AutomorphicForms.DefiniteUnitaryGroups.IntermediateStatements
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Finset
-set_option linter.unusedSectionVars false
 open scoped Classical
 noncomputable section
 namespace UnitarySimilitudeShimura.HeckePolynomialTransfer
@@ -64,7 +63,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix Finset
-set_option linter.unusedSectionVars false
 open scoped Classical
 noncomputable section
 namespace UnitarySimilitudeShimura.HeckePolynomialTransfer
@@ -95,7 +93,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix Finset Polynomial
-set_option linter.unusedSectionVars false
 open scoped Classical
 noncomputable section
 namespace UnitarySimilitudeShimura.HeckePolynomialTransfer
@@ -143,7 +140,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix Finset
-set_option linter.unusedSectionVars false
 open scoped Classical
 noncomputable section
 namespace UnitarySimilitudeShimura.HeckePolynomialTransfer
@@ -185,7 +181,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix Finset
-set_option linter.unusedSectionVars false
 open scoped Classical DefiniteUnitaryGroup
 noncomputable section
 namespace UnitarySimilitudeShimura.HeckePolynomialTransfer

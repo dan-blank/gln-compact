@@ -1,6 +1,5 @@
 import Mathlib
 import ZilberPink.Siegel.CommutativeAlgebraStatements
-set_option autoImplicit false
 
 namespace SiegelZilberPink.F
 open MvPolynomial

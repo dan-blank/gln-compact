@@ -7,7 +7,6 @@ open scoped Pointwise
 variable {R R' : Type} [OpField R] [OpField R'] {G H : Type} [Group G] [TopologicalSpace G] [MeasurableSpace G] [CGroup G]
   [Group H] [TopologicalSpace H] [MeasurableSpace H] [CGroup H] {T U V γ : Type*} [MeasurableSpace T] [MulAction G T] [MeasurableSMul₂ G T]
   [MeasurableSpace U] [MeasurableSpace V] [MulAction Sym γ] {z : γ} {g : Sym}
-set_option linter.unusedSectionVars false
 
 namespace Label
 variable {c : Label R G} {s s' : Label R T} {P : Label R U} (φ : R →ₒ R')

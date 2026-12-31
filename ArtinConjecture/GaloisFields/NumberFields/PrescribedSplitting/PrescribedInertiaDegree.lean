@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.NumberFields.PrescribedSplitting.RootsOfUnityTraces
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 open NumberField IsDedekindDomain Ideal Polynomial
 namespace ArtinGaloisProofs.SplitPrimesGaloisFields
 

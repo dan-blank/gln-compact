@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackLocalSection
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.SectionZeroScheme
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_pullbackUnitIso_hom_app_pullbackLocalSection_toUnitSection
 
-set_option autoImplicit false
 
 universe u
 
@@ -22,10 +20,8 @@ theorem solution
   rfl
 end S_AlgebraicGeometry_Scheme_Modules_pullbackUnitIso_hom_app_pullbackLocalSection_toUnitSection
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

@@ -54,7 +54,6 @@ private theorem profileLogSqDist_le_two_mul (h : IsBoundedBorelProfile p γ) (h'
   simp only
   nlinarith [sq_nonneg ((γ μ : ℝ) - 2 * δ μ + γ' μ)]
 
-set_option linter.unusedSectionVars false in
 theorem exists_window₂ (hp : 7 ≤ p) {a b : ℝ} (ha : 2 ≤ a) (hab : a < b) (hb : b ≤ p / 2) (short : 5 * b < 6 * a) :
     ∃ η l, JetTheory.Par p η l ∧ lo η l = a ∧ hi η l = b := by
   have pos : 0 < 2 * a + b := by linarith

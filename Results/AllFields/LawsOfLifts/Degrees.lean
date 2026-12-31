@@ -3,7 +3,6 @@ import Results.AllFields.LawsOfLifts.CompositionFactors
 import Results.Clauses.AutomorphicForms.Functoriality.CompactForm
 import Results.Clauses.LieTheory.MaximalCompactSubgroups.ZariskiClosure
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open Matrix hiding scalar

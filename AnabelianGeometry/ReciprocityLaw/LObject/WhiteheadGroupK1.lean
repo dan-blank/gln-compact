@@ -1,6 +1,5 @@
 import AnabelianGeometry.ReciprocityLaw.LObject.Defs
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.LObject.KOne
 open Matrix

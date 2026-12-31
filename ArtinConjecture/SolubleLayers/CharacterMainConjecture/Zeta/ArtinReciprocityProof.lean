@@ -7,7 +7,6 @@ noncomputable section
 namespace ArtinSoluble.C.Zeta.ArtinReciprocity
 open Filter Topology WithZero
 open WeilDeligneTheory WeilDeligneTheory.F WeilDeligneTheory.A WeilDeligneTheory.R CharactersWithLocalConditions AutomorphyLiftingStatement
-set_option linter.unusedSectionVars false
 variable {A : Type} [CommGroup A] [Finite A] [TopologicalSpace A] [DiscreteTopology A]
 
 section

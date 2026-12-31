@@ -3,7 +3,6 @@ import AnabelianGeometry.ReciprocityLaw.Layers.Basic
 import AnabelianGeometry.ReciprocityLaw.LObject.BranchCycle
 import AnabelianGeometry.ReciprocityLaw.HodgeTateWeights.CurvePlaceCompletion
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Cuts

@@ -7,8 +7,6 @@ import Functoriality.SmallRank.LFunctions.MirabolicIntegrals.MirabolicSubgroup
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ENNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RankinSelbergTheory.HeightIntegrability
 open AutomorphicRepresentationsGL ArchimedeanWhittakerTheory RankinSelbergTheory.ArchimedeanIwasawa RankinSelbergTheory.UnfoldingMajorant
@@ -117,8 +115,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ENNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RankinSelbergTheory.HeightIntegrability
 open AutomorphicRepresentationsGL ArchimedeanWhittakerTheory RankinSelbergTheory.ArchimedeanIwasawa RankinSelbergTheory.UnfoldingMajorant RankinSelbergTheory.EqualRankIntegral

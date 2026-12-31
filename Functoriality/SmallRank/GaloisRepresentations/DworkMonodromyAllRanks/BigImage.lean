@@ -496,7 +496,6 @@ open scoped Matrix
 noncomputable section
 namespace DworkFamily.DworkMonodromyAllRanks.MonodromyTransvectionRank
 
-set_option linter.unusedSectionVars false
 variable {n : ℕ} [NeZero n] {k : Type} [Field k]
 
 lemma minor {A : Matrix (Fin n) (Fin n) k} (h : A.rank ≤ 1) (i i' j j' : Fin n) :

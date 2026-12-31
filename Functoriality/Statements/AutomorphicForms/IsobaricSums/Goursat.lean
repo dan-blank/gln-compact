@@ -1,6 +1,4 @@
 import Functoriality.Statements.AutomorphicForms.IsobaricSums.Defs
-section
-set_option linter.unusedVariables false
 noncomputable section
 namespace IsobaricSumTheory
 namespace GoursatGraph
@@ -244,9 +242,6 @@ theorem graph {E : Module.End ℂ S} {Mp V₀ V₁ : Submodule ℂ S} (hirr : Is
 end GoursatGraph
 end IsobaricSumTheory
 end
-end
-section
-set_option linter.unusedVariables false
 noncomputable section
 namespace IsobaricSumTheory
 namespace GoursatLemma
@@ -510,5 +505,4 @@ end GoursatLemma
 theorem conditionalGoursat_holds : ConditionalGoursat := GoursatLemma.conditionalGoursat_aux
 
 end IsobaricSumTheory
-end
 end

@@ -1,7 +1,6 @@
 import Motives.AbelianVarieties.ClassicalResults.AbelianVarieties.CanonicalLifts.Defs
 import Motives.AbelianVarieties.ClassicalResults.ModuliSpaces.SiegelFamily.HolomorphicMapLinear
 
-set_option autoImplicit false
 
 namespace AbelianMotives.ClassicalResults₂.CanonicalLifts₂
 open Matrix Metric

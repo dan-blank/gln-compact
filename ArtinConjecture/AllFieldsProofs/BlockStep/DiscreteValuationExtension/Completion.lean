@@ -3,7 +3,6 @@ import ForMathlib.Compatibility.MemLp
 import ArtinConjecture.SolubleLayers.Algebra.CompleteLocalRings.Defs
 import ArtinConjecture.SolubleLayers.Algebra.CompleteLocalRings.Completeness
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 namespace ArtinAllFieldsProofs.TraitExistence
 open IsLocalRing
 

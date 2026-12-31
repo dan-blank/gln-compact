@@ -5,7 +5,6 @@ import Functoriality.SmallRank.PadicHodgeTheory.PerfectRings.AdicCompletion
 section
 
 open CategoryTheory Ideal PadicHodge AlgebraicGeometry Function
-set_option linter.unusedSectionVars false
 
 namespace PerfectRingCohomology.CrystallinePoincareLemma
 noncomputable section
@@ -225,7 +224,6 @@ end
 section
 
 open Ideal Function
-set_option linter.unusedSectionVars false
 
 namespace PerfectRingCohomology.CrystallinePoincareLemma
 noncomputable section
@@ -482,7 +480,6 @@ end
 section
 
 open Ideal Function
-set_option linter.unusedSectionVars false
 
 namespace PerfectRingCohomology.CrystallinePoincareLemma
 noncomputable section
@@ -557,7 +554,6 @@ end
 section
 
 open Function MvPolynomial
-set_option linter.unusedSectionVars false
 
 namespace PerfectRingCohomology.CrystallinePoincareLemma.DividedPowerCoproduct
 noncomputable section
@@ -709,7 +705,6 @@ end
 section
 
 open Ideal Function
-set_option linter.unusedSectionVars false
 
 namespace PerfectRingCohomology.CrystallinePoincareLemma.DividedPowerCoproduct
 noncomputable section
@@ -783,7 +778,6 @@ section
 
 open Ideal Function PadicHodge
 open scoped TensorProduct
-set_option linter.unusedSectionVars false
 
 namespace PerfectRingCohomology.CrystallinePoincareLemma.DividedPowerCoproduct
 noncomputable section
@@ -942,7 +936,6 @@ section
 
 open Ideal Function PadicHodge
 open scoped TensorProduct
-set_option linter.unusedSectionVars false
 
 namespace PerfectRingCohomology.CrystallinePoincareLemma.DividedPowerCoproduct
 noncomputable section
@@ -1027,7 +1020,6 @@ section
 
 open Ideal Function PadicHodge
 open scoped TensorProduct
-set_option linter.unusedSectionVars false
 
 namespace PerfectRingCohomology.CrystallinePoincareLemma.DividedPowerCoproduct
 noncomputable section
@@ -1125,7 +1117,6 @@ end
 section
 
 open Ideal Function PadicHodge CategoryTheory
-set_option linter.unusedSectionVars false
 
 namespace PerfectRingCohomology.CrystallinePoincareLemma.DividedPowerCoproduct
 noncomputable section
@@ -1219,7 +1210,6 @@ end
 section
 
 open Ideal Function PadicHodge CategoryTheory
-set_option linter.unusedSectionVars false
 
 namespace PerfectRingCohomology.CrystallinePoincareLemma.DividedPowerCoproduct
 noncomputable section
@@ -1529,7 +1519,6 @@ end
 section
 
 open Ideal Function MvPolynomial
-set_option linter.unusedSectionVars false
 
 namespace PerfectRingCohomology.CrystallinePoincareLemma
 noncomputable section

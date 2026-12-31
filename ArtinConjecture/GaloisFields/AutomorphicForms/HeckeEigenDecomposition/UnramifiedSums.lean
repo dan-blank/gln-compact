@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.Statements.SpectralMembers.FinitenessOverCMF
 import ArtinConjecture.GaloisFields.AutomorphicForms.LocalReciprocity.CuspidalSpan
 import Functoriality.SmallRank.AutomorphicForms.CuspFormVectors.LocalHeckeOperators
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open NumberField
 open scoped Classical
 noncomputable section

@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.GaloisRepresentations.DepthRestriction.Eigen
 import ArtinConjecture.GaloisFields.GaloisRepresentations.DepthRestriction.ConjugationIsometry
 import ArtinConjecture.GaloisFields.GaloisRepresentations.BoundedConductorFiniteness.EpsilonInductivity
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace ArtinGaloisProofs.depthResZ
 open Matrix

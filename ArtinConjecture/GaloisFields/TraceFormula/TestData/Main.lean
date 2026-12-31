@@ -1,8 +1,6 @@
 import ArtinConjecture.GaloisFields.TraceFormula.TestData.Level
 import ArtinConjecture.GaloisFields.Statements.LocalKernels.TestDataBounded
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 open Matrix MeasureTheory Topology
 noncomputable section
 namespace ArtinGaloisProofs.TestFunctionNeighbourhoods

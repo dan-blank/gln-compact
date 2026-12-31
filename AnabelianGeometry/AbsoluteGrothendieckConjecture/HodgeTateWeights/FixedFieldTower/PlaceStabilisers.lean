@@ -27,7 +27,6 @@ theorem kernelFixedField_mem_valuationSubring_iff_algebraMap_mem (O : ValuationS
     (h : Ot.comap (algebraMap (kernelFixedField π) Ω) = O) (x : kernelFixedField π) : x ∈ O ↔ algebraMap (kernelFixedField π) Ω x ∈ Ot := by
   rw [← h, ValuationSubring.mem_comap]
 
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in
@@ -69,7 +68,6 @@ theorem exists_semidirectFixedFieldAction_inl_conj_places (O O' : Place (Qb p) (
     exact apply_eq_of_mem_kernelFixedField_of_map_eq π (kernelQuotientLift_pi hπ _) z.2
   rw [kernelFixedField_mem_valuationSubring_iff_coe_mem O.1 Ot hOt, hγ, ← e1, ← kernelFixedField_mem_valuationSubring_iff_coe_mem O'.1 Ot' hOt']
 
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 theorem exists_finset_places_conj_of_nontrivial_stabiliser {S : Finset (Place (Qb p) M)} (hG : CurveSurfaceGroup.Grp p S π) :
     ∃ SK : Finset (Place (Qb p) (kernelFixedField π)), ∀ (O : Place (Qb p) (kernelFixedField π)) (e : F ⋊[ρ1] G1), e.right = 1 →

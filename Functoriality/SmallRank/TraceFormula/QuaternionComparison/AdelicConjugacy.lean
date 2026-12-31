@@ -6,7 +6,6 @@ open NumberField IsDedekindDomain Matrix
 open QuaternionJacquetLanglands (FiniteAdelicGL2)
 open AutomorphicRepresentationsGL (FiniteAdeles₄)
 open AutomorphyLiftingStatement DefiniteUnitaryGroup
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation.PairConjugacyRelation
 section
@@ -188,7 +187,6 @@ open scoped NumberField TensorProduct Matrix Classical ComplexOrder
 open NumberField IsDedekindDomain Polynomial CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Matrix
 open UnitarySimilitudeShimura (RationalFiniteAdeles IsArch Inf Opp SplitE Over ClosureValuationRing GLw KOs)
 open HilbertGaloisRepresentation.A (CMQuaternionData)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 namespace HermitianFormLemmas

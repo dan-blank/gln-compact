@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.Statements.Selmer.AdjointSelmerVanishing
 import ArtinConjecture.GaloisFields.Statements.Rigidity.ContinuousModels
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open scoped Matrix Classical Pointwise
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing ArtinGalois.Loc ArtinGalois.Lift ArtinGalois.Newton ArtinGalois.Data ArtinGalois.B8 ArtinGalois.BImp ArtinGalois.BNodes
 noncomputable section

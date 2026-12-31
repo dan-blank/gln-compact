@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.Complexes.ZetaOperator.ResidueFormula.AbstractPairing
 import ArtinConjecture.AllFields.Chains.AcyclicCarriers
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped Classical
 namespace ArtinAllFields.Zeta.ResidueFormula
 open Ch

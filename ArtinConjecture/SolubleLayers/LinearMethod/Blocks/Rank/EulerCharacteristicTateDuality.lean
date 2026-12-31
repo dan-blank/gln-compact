@@ -155,7 +155,6 @@ theorem finrank_char (χ : K.fixingSubgroup →ₜ* C) : finrank C (cocycles (ma
 theorem finite_cocycles (χ : K.fixingSubgroup →ₜ* C) : FiniteDimensional C (cocycles (mat χ)) := by
   apply FiniteDimensional.of_finrank_pos; rw [finrank_char]; omega
 
-set_option linter.unusedSectionVars false in
 theorem duality {χ ψ : K.fixingSubgroup →ₜ* C} (e : ∀ g, cyclotomicCharacterHom₂ K C g = χ g * ψ g) {y} (hy : y ∈ cocycles (mat ψ))
     (H : ∀ z ∈ cocycles (mat χ), ∃ w : K.fixingSubgroup → C, Continuous w ∧ ∀ a b, w a + cyclotomicCharacterHom₂ K C a * w b - w (a * b) = y a () * χ a * z b ())
     (a b) : y a () * (ψ b - 1) = y b () * (ψ a - 1) := by

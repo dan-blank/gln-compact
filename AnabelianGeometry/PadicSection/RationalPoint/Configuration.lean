@@ -4,7 +4,6 @@ import AnabelianGeometry.PadicSection.RationalPoint.ConfigurationPuncture
 import AnabelianGeometry.PadicSection.RationalPoint.CurveGroupProper
 import AnabelianGeometry.PadicSection.RationalPoint.CurveGroupWeights
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.PadicSection.Point

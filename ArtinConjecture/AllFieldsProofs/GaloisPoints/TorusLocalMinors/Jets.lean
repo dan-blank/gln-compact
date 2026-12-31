@@ -5,7 +5,6 @@ import ArtinConjecture.AllFields.GaloisPoints.GroupIdentities
 import ArtinConjecture.SolubleLayers.SelmerGroups.LimitFields.Basic
 noncomputable section
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 namespace ArtinAllFieldsProofs.YTorus2
 open ArtinSoluble ArtinSoluble.CA IsLocalRing ArtinAllFields ArtinAllFields.Gal
 

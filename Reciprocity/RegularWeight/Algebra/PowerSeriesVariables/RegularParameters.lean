@@ -4,7 +4,6 @@ import Reciprocity.RegularWeight.Algebra.PowerSeriesVariables.CoefficientIsomorp
 import Mathlib.RingTheory.AdicCompletion.Topology
 import Reciprocity.RegularWeight.Families.ChangeOfWeight.PowerSeriesQuotients
 import Reciprocity.RegularWeight.Families.ClassicalModules.LatticeFiniteness
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -80,8 +79,6 @@ theorem parameterIdeal_eq_span_X_sub_C {O : Type} [CommRing O] {N r : ℕ} (j : 
 end ShiftedPointRestriction
 end ChangeOfWeight
 end
-end
-section
 
 namespace ChangeOfWeight.AdicLimitSumFiniteness
 open IsLocalRing
@@ -125,8 +122,6 @@ theorem finite_quotient_map_maximalIdeal_pow {A : Type} [CommRing A] [IsLocalRin
   exact ⟨Ideal.Quotient.mk _ a, rfl⟩
 
 end ChangeOfWeight.AdicLimitSumFiniteness
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -201,8 +196,6 @@ theorem ringY {O' : Type} [CommRing O'] {O : Type} [CommRing O] [IsDomain O] [Is
 end VariableZeroRestriction
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -246,5 +239,4 @@ theorem stdYHolds : ChangeOfWeight.T.StandardModulePowerSeries := by
     exact ⟨b, hb, c, hc⟩
 
 end ChangeOfWeight
-end
 end

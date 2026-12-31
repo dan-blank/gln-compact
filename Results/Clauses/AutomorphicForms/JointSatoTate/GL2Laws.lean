@@ -2,7 +2,6 @@ import Results.Clauses.AutomorphicForms.JointSatoTate.Defs
 import Results.Clauses.AutomorphicForms.JointSatoTate.LawsStatement
 import Results.Clauses.AutomorphicForms.JointSatoTate.DihedralLacunary
 
-set_option autoImplicit false
 
 noncomputable section
 

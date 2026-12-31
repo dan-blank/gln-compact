@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_nonempty_pullback_obj_unit_iso_unit
 
-set_option autoImplicit false
 
 open CategoryTheory AlgebraicGeometry
 
@@ -29,10 +27,8 @@ theorem solution
   PullbackUnitIso₂.main g
 end S_AlgebraicGeometry_Scheme_Modules_nonempty_pullback_obj_unit_iso_unit
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 

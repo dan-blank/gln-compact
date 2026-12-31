@@ -6,7 +6,6 @@ namespace ArthurParameters.Cut.Datum
 open RamanujanBound Variety Carrier Total Glue
 variable {k : Type} [Field k] {X : Variety k} [X.Projective] {Γ : Type} [Group Γ] {C : X.Covering Γ} {T : Bool → Cone k} {𝒦 : Carrier C T}
   (D : Datum 𝒦)
-set_option linter.unusedSectionVars false
 
 def s (i : Bool) : D.R.M.A := (D.polarised.unit i).choose
 

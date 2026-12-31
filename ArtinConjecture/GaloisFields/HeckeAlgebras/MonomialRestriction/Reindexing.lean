@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.HeckeAlgebras.MonomialRestriction.LocalGroup
 import ArtinConjecture.GaloisFields.Families.Nebentypus.LevelPart
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 800000
 open NumberField IsDedekindDomain
 open scoped Classical

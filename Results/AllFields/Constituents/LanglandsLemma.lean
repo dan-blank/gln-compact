@@ -3,7 +3,6 @@ import Results.AllFields.Constituents.TensorFactors
 import Results.AllFields.Constituents.FiniteGeneration
 import Results.AllFields.Constituents.LocalComponents
 
-set_option autoImplicit false
 
 open NumberField
 open scoped Classical

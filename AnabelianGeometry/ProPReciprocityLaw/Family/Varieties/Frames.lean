@@ -6,7 +6,6 @@ import AbelianVarieties.PadicPeriodBound.SiegelFamilies.Discs.FrameCocycle
 import AbelianVarieties.PadicPeriodBound.SiegelFamilies.Isogenies.IsogenyGerm
 import AbelianVarieties.PadicPeriodBound.SiegelFamilies.Isogenies.SecondOrderJets
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Family.Varieties

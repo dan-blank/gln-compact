@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_IsLocalRing_exists_isPrime_not_mem_ringKrullDim_quotient_eq_one
 
-set_option autoImplicit false
 
 universe u
 
@@ -136,10 +134,8 @@ theorem solution
   rfl
 end S_IsLocalRing_exists_isPrime_not_mem_ringKrullDim_quotient_eq_one
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

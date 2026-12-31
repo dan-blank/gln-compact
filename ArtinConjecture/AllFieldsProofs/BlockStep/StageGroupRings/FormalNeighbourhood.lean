@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.RigidSpaces.OperatorDefs
 import ArtinConjecture.AllFieldsProofs.BlockStep.StageGroupRings.Presentation
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.GroupRingStageLimit
 open CategoryTheory TensorProduct

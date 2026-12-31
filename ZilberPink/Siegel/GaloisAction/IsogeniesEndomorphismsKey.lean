@@ -1,5 +1,4 @@
 import ZilberPink.Siegel.GaloisAction.MarkingsIsogenyKey
-set_option autoImplicit false
 
 noncomputable section
 namespace SiegelZilberPink.ThetaGaloisAction

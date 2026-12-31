@@ -2,8 +2,6 @@ import Functoriality.SmallRank.Adeles.UnitaryGroups.Basic
 import Functoriality.SmallRank.AutomorphicForms.SiegelEisenstein.CuspidalAdmissibility
 section
 open NumberField Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.CuspidalAdmissibility
 open UnitaryLift
@@ -122,8 +120,6 @@ end
 end
 section
 open NumberField Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.CuspidalAdmissibility
 open SymplecticTransfer UnitaryLift
@@ -183,8 +179,6 @@ end
 end
 section
 open NumberField Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.CuspidalAdmissibility
 open SymplecticTransfer UnitaryLift
@@ -266,8 +260,6 @@ end
 end
 section
 open NumberField Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.CuspidalAdmissibility
 open SymplecticTransfer UnitaryLift
@@ -342,8 +334,6 @@ end
 end
 section
 open NumberField Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.CuspidalAdmissibility
 open SymplecticTransfer UnitaryLift
@@ -432,8 +422,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter Topology Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.CuspidalAdmissibility
 open SymplecticTransfer UnitaryLift
@@ -473,8 +461,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter Topology Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.CuspidalAdmissibility
 open SymplecticTransfer UnitaryLift
@@ -577,8 +563,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.CuspidalAdmissibility
 open SymplecticTransfer UnitaryLift
@@ -666,8 +650,6 @@ end
 end
 section
 open NumberField Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.CuspidalAdmissibility
 section seq
@@ -744,8 +726,6 @@ end
 end
 section
 open NumberField Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.CuspidalAdmissibility
 open SymplecticTransfer UnitaryLift
@@ -798,8 +778,6 @@ end
 end
 section
 open NumberField Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.CuspidalAdmissibility
 open SymplecticTransfer UnitaryLift
@@ -872,8 +850,6 @@ end
 end
 section
 open NumberField Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.CuspidalAdmissibility
 open SymplecticTransfer UnitaryLift
@@ -940,8 +916,6 @@ end
 end
 section
 open NumberField Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.CuspidalAdmissibility
 open SymplecticTransfer UnitaryLift
@@ -1057,8 +1031,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.CuspidalAdmissibility
 open SymplecticTransfer UnitaryLift
@@ -1117,8 +1089,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.CuspidalAdmissibility
 open SymplecticTransfer UnitaryLift
@@ -1172,8 +1142,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.CuspidalAdmissibility
 open SymplecticTransfer UnitaryLift
@@ -1247,8 +1215,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.CuspidalAdmissibility
 open SymplecticTransfer UnitaryLift

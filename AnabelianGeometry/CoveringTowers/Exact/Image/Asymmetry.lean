@@ -1,7 +1,6 @@
 import AnabelianGeometry.CoveringTowers.Exact.Basic.Model
 import AnabelianGeometry.CoveringTowers.Lefschetz.Fibre
 
-set_option autoImplicit false
 
 noncomputable section
 

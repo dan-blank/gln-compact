@@ -6,8 +6,6 @@ import Functoriality.SmallRank.LFunctions.RankinSelbergUnfolding.InverseTranspos
 section
 open NumberField IsDedekindDomain MeasureTheory Matrix Complex Set Filter Topology
 open scoped Classical ComplexConjugate ContDiff Matrix.Norms.Operator Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicRepComparison.Cv
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk
@@ -149,8 +147,6 @@ end
 section
 open NumberField IsDedekindDomain MeasureTheory Matrix Complex Set Filter Topology
 open scoped Classical ComplexConjugate ContDiff Matrix.Norms.Operator Pointwise NNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicRepComparison.Cv
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk

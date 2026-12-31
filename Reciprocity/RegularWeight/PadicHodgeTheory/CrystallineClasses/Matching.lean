@@ -3,7 +3,6 @@ import Reciprocity.RegularWeight.PadicHodgeTheory.CrystallineClasses.Statement
 import Reciprocity.RegularWeight.PadicHodgeTheory.CrystallineClasses.LinearFormProducts
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.GradedRings.HomogeneousPrimeAvoidance
 import Functoriality.SmallRank.PadicHodgeTheory.CrystallineComparison.Main
-section
 namespace EichlerShimuraIwahori.MatchingIdempotentVanishing
 open EichlerShimuraIwahori.IdempotentPieceDecomposition EichlerShimuraIwahori.GoodPiecePowerLift
 variable {A : Type} [CommRing A] {b : ℕ} {S S' : Type} [Fintype S] [Fintype S']
@@ -42,11 +41,8 @@ theorem matchT : Match := fun b d => ⟨(d + 1) ^ d, fun A _ w u N S S' _ _ l l'
   · exact .inr ⟨σ, fun s i => (c s i).trans (mul_dvd_mul_left _ (pow_dvd_pow _
       (Nat.pow_le_pow_right (by omega) hS)))⟩⟩
 end EichlerShimuraIwahori
-end
 section
 open CategoryTheory AlgebraicGeometry CharactersWithLocalConditions NumberField IsDedekindDomain UnitarySimilitudeShimura
-set_option linter.style.haveILetI false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori.DominantMapLocalisationInjective
 variable {k : Fld} [NumberField k] (w : HeightOneSpectrum (𝓞 k))
@@ -162,7 +158,6 @@ end
 end
 section
 open CategoryTheory AlgebraicGeometry CharactersWithLocalConditions NumberField IsDedekindDomain UnitarySimilitudeShimura
-set_option linter.style.haveILetI false
 noncomputable section
 namespace EichlerShimuraIwahori.AffineOpenChartCover
 variable {k : Fld} {w : HeightOneSpectrum (𝓞 k)} {X : SmallScheme₃} {f : X ⟶ Sp (LocalizedIntegers w)}
@@ -223,8 +218,6 @@ end
 end
 section
 open CategoryTheory AlgebraicGeometry CharactersWithLocalConditions NumberField IsDedekindDomain UnitarySimilitudeShimura
-set_option linter.style.haveILetI false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori.SpecMapSmoothLift
 open EichlerShimuraIwahori.AffineOpenChartCover
@@ -323,8 +316,6 @@ end
 end
 section
 open CategoryTheory AlgebraicGeometry CharactersWithLocalConditions NumberField IsDedekindDomain UnitarySimilitudeShimura
-set_option linter.style.haveILetI false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori.ChartPointSurjectivity
 open EichlerShimuraIwahori.AffineOpenChartCover EichlerShimuraIwahori.SpecMapSmoothLift
@@ -371,7 +362,6 @@ end
 end
 section
 open CategoryTheory AlgebraicGeometry CharactersWithLocalConditions UnitarySimilitudeShimura
-set_option linter.style.haveILetI false
 noncomputable section
 namespace EichlerShimuraIwahori.FrobeniusPointCongruence
 open EichlerShimuraIwahori.SpecMapSmoothLift
@@ -437,8 +427,6 @@ end
 end
 section
 open CategoryTheory AlgebraicGeometry CharactersWithLocalConditions NumberField IsDedekindDomain UnitarySimilitudeShimura
-set_option linter.style.haveILetI false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori.UniformiserPowerDivisibility
 open EichlerShimuraIwahori.AffineOpenChartCover EichlerShimuraIwahori.SpecMapSmoothLift

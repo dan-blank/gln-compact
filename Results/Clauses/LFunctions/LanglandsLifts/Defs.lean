@@ -1,6 +1,5 @@
 import Reciprocity.LocalLanglands.Compatibility.Statement
 
-set_option autoImplicit false
 
 open NumberField Filter Matrix Complex
 open scoped Classical ComplexConjugate Pointwise

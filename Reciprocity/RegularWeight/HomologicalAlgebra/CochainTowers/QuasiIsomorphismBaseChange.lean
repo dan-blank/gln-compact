@@ -15,7 +15,6 @@ section
 
 open Filter Polynomial
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace SwapToOccurrence
@@ -70,7 +69,6 @@ theorem SwapToOccurrence.kE2 : T.OccurrenceOfSwap := by
 end Classicality
 end
 end
-section
 
 namespace Classicality
 theorem desc_holds : T.Desc := IntertwinerDescent.desc
@@ -78,12 +76,10 @@ theorem occRel_holds : T.OccurrenceTransferCorrespondence := OccurrenceTransfer.
 theorem kE2_holds : T.OccurrenceOfSwap := SwapToOccurrence.kE2
 end Classicality
 
-end
 section
 
 open ChangeOfWeight CategoryTheory
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace QuasiIsoBaseExtensionDefs
@@ -104,8 +100,6 @@ section
 open ChangeOfWeight CategoryTheory
 open scoped TensorProduct
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace BaseExtensionTensorMaps
@@ -284,8 +278,6 @@ section
 open ChangeOfWeight CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace QuasiIsoBaseExtension
@@ -429,7 +421,6 @@ end QuasiIsoBaseExtension
 end Classicality
 end
 end
-section
 
 namespace Classicality
 
@@ -437,8 +428,6 @@ theorem zigzagExtendsBase_holds : T.ZigzagExtendsBase := BaseExtensionTensorMaps
 
 end Classicality
 
-end
-section
 
 namespace Classicality
 namespace SiegelCochainTowers
@@ -448,4 +437,3 @@ theorem dSwap : T.InvariantFamilyChange := dSwap_holds eEx
 theorem baseCh : T.BaseCh := baseChange_of_levelwise_maps LevelwiseBaseChange.baseChangeLevelMap_holds
 end SiegelCochainTowers
 end Classicality
-end

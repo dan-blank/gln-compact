@@ -1,8 +1,5 @@
 import ArtinConjecture.GaloisFields.TraceFormula.UnipotentFibration.MatrixCoordinates
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.deprecated false
 open NumberField Matrix MeasureTheory
 open scoped Classical
 noncomputable section

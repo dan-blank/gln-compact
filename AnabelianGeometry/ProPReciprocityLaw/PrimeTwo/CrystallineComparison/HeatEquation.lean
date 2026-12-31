@@ -3,7 +3,6 @@ import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.CrystallineComparison.HeatF
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.PeriodBound.Transport
 import AnabelianGeometry.ProPReciprocityLaw.Family.Basic
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Two.Comparison

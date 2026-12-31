@@ -8,7 +8,6 @@ import Motives.AbelianVarieties.Shtukas.Basic.AlmostAllPlaces
 import Motives.AbelianVarieties.Shtukas.Basic.ChangeOfIndex
 open scoped FiniteCoverTheory.Flags
 
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 800000
 noncomputable section
 namespace ShtukaTheory.Abelian.Fixed

@@ -4,7 +4,6 @@ import ArtinConjecture.AllFields.Chains.ListFormulas
 noncomputable section
 open scoped Classical
 open Function
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.Ch.Pl
 open ArtinSoluble.Z.K
 variable {R G I J X 𝒜 A M N W Y : Type} [CommRing R] [AddCommGroup A] [Module R A] [AddCommGroup M] [AddCommGroup N] [AddCommGroup W]

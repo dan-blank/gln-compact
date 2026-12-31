@@ -1,7 +1,6 @@
 import Results.AllFields.MackeyObstruction.Steps
 import Results.AllFields.MackeyObstruction.SchurDegrees
 
-set_option autoImplicit false
 
 open groupCohomology Matrix
 

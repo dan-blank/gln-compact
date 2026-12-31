@@ -11,7 +11,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open UnitaryLift (cP)
 open UnitaryTraceFormula (A0 StandardMatrixAlgebra HermitianMatrixFrame AlgebraicWeight₂ DefiniteUnitaryForms₂ e0 IsSplitLocalComponent IsSphericalAtInertPlaces)
 open UnitaryBaseChange (IsIrreducibleSubrepresentation)
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace AutomorphyLifting.U

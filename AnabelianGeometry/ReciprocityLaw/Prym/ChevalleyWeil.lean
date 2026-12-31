@@ -1,7 +1,6 @@
 import AnabelianGeometry.ReciprocityLaw.Prym.PartBasis
 import AnabelianGeometry.ReciprocityLaw.Prym.Steps
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Prym
 open PartBasis

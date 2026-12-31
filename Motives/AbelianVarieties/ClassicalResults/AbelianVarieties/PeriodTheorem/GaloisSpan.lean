@@ -1,7 +1,6 @@
 import Motives.AbelianVarieties.ClassicalResults.AbelianVarieties.PeriodTheorem.GaloisSpanStatements
 import Motives.AbelianVarieties.ClassicalResults.AbelianVarieties.PeriodTheorem.LatticeDoubleDual
 
-set_option autoImplicit false
 
 noncomputable section
 namespace AbelianMotives.ClassicalResults₂.PeriodTheorem

@@ -679,7 +679,6 @@ noncomputable def congIso {s' : B' →+* A} {σ' : B' →+* P} {d' : SquareMatri
 end
 end DerivedPatching.GradedMatrixComplexes
 end
-section
 
 namespace DerivedPatching.RegularSequencesModulo
 section
@@ -813,7 +812,6 @@ theorem variables_regular_descending_induction [Fintype ι] {Q : ℕ → Ideal (
   simpa [variablesIdeal_empty] using this Finset.univ
 end
 end DerivedPatching.RegularSequencesModulo
-end
 section
 
 open scoped Matrix
@@ -1234,7 +1232,6 @@ theorem chi_iff [IsNoetherianRing R] (hx : x ≤ q) (ha : a ∉ x.1) (hq : a ∈
 
 end DerivedPatching.ModuleLengths
 end
-section
 
 namespace DerivedPatching
 def Cx.Fr {T : Type} [CommRing T] (C : Cx T) {A : Type} [CommRing A] (s : A →+* T) : Prop :=
@@ -1252,7 +1249,6 @@ def MinimalComplexGaussianElimination : Prop := ∀ (A T : Type) [CommRing A] [C
     ∀ k (𝔟 : Ideal A) j, Ann (Ideal.Quotient.mk 𝔟) dg (d k) (τ k) j = (C k).QuotientCohomologyAnnihilator (𝔟.map s) j
 end C
 end DerivedPatching
-end
 section
 
 open scoped Matrix

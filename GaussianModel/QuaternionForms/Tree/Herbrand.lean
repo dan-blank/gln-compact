@@ -94,7 +94,6 @@ def lower (R : ℝ → Subgroup D) (J : Subgroup D) (σ : D) : ℝ≥0∞ := J.r
 section
 variable (h : IsFiltration R) (o : IsOpen (J : Set D))
 include h o
-set_option linter.unusedSectionVars false
 
 theorem dpsi_Iic_eq_ofReal_psi (s) : herbrandDerivative R J (Iic s) = .ofReal (psi R J s) := by
   rw [herbrandDerivative, withDensity_apply _ measurableSet_Iic, Measure.restrict_restrict measurableSet_Iic, Iic_inter_Ioi]

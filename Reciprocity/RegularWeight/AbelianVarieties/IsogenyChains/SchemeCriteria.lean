@@ -41,7 +41,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open Polynomial
 noncomputable section
 namespace UnitaryVanishing
@@ -239,7 +238,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing
 noncomputable section
 namespace UnitaryVanishing
@@ -354,7 +352,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing
 noncomputable section
 namespace UnitaryVanishing
@@ -444,7 +441,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedVariables false
 open IsLocalRing
 noncomputable section
 namespace UnitaryVanishing
@@ -551,7 +547,6 @@ end FrobeniusLift₂
 end UnitaryVanishing
 end
 end
-section
 noncomputable section
 namespace UnitaryVanishing
 namespace CyclicChainProduct
@@ -626,8 +621,6 @@ theorem chain_eq_mulVecModule_partialProduct (d : ℕ → Matrix (Fin r) (Fin r)
 end CyclicChainProduct
 end UnitaryVanishing
 end
-end
-section
 noncomputable section
 namespace UnitaryVanishing
 namespace CyclicProductLinearAlgebra
@@ -699,9 +692,7 @@ theorem cvL_eq_covectorApply (ρ : Fin r → κ) (x : Fin r → N) : cvL ρ x = 
 end CyclicProductLinearAlgebra
 end UnitaryVanishing
 end
-end
 section
-set_option linter.unusedSectionVars false
 open scoped Matrix
 noncomputable section
 namespace UnitaryVanishing

@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Count.Forest.Algebraic
 import AnabelianGeometry.ProPReciprocityLaw.Count.Forest.Transcendental
 import AnabelianGeometry.ProPReciprocityLaw.Count.Forest.Schur
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Count
 open Forest

@@ -1,6 +1,5 @@
 import ZilberPink.Siegel.HeightBound.EquationStatements
 
-set_option autoImplicit false
 noncomputable section
 namespace SiegelZilberPink.SiegelHeightBound.I
 open Filter Topology Polynomial

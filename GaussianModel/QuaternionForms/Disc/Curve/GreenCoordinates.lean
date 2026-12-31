@@ -82,7 +82,6 @@ private theorem coord [Fintype ι] (Z : Variety B R ι) (alg : ∀ a, Z.alg (c a
     exact (k (2 * n) (by omega)).trans_le (le_iSup_of_le n (Δ.G_le_len (eqn n).vanishes))
 
 variable [HasConst B] [Fintype ι] (V : Vars c d ι) [y.IsAnchored] (P : Profile D)
-set_option linter.unusedSectionVars false
 
 theorem Disc.coord_GAt_var_extendedPoint (i) (z : Point c) : (Δ.variety V).Coord y (Δ.GAt P (V.var i) (V.old z)) := by
   have t {p} (m : p ∈ (Δ.variety V).space y) : (V.var i).depthAt p ≠ 0 ∧ (V.old z).depthAt p = z.depthAt y := by

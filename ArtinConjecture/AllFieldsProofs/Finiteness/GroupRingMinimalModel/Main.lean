@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.Finiteness.GroupRingMinimalModel.ResidueFibreReduction
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 open scoped Classical
@@ -40,7 +39,6 @@ theorem exists_compl_in {K V : Type} [Field K] [AddCommGroup V] [Module K V] {R 
       exact ⟨y, hy, z, Submodule.mem_map_of_mem hz, by simpa using congrArg Subtype.val e⟩
 
 namespace Setup
-set_option linter.unusedSectionVars false
 variable {A : Type} [CommRing A] [IsLocalRing A] {P : Type} [Group P] (S : Setup A P)
 
 

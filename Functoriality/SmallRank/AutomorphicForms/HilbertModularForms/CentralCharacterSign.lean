@@ -8,8 +8,6 @@ import Functoriality.SmallRank.AutomorphicForms.HilbertModularForms.TraceDualLat
 section
 open NumberField Filter WithZero Matrix
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SolubleTowers.FieldIsomorphismTransport
@@ -75,8 +73,6 @@ end
 section
 open NumberField Filter Matrix Topology IsDedekindDomain
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SolubleTowers.FieldIsomorphismTransport
@@ -179,11 +175,9 @@ theorem oddC (I : In) : SolubleTowers.H.CentralCharacterAtRealPlaces := by
 end SolubleTowers.FieldIsomorphismTransport
 end
 end
-section
 noncomputable section
 namespace SolubleTowers.H
 theorem liftG (h : GL2RepresentationLifting) : LiftG := FieldIsomorphismTransport.liftG h
 theorem oddC (I : AutomorphicTensorProduct.In) : CentralCharacterAtRealPlaces := FieldIsomorphismTransport.oddC I
 end SolubleTowers.H
-end
 end

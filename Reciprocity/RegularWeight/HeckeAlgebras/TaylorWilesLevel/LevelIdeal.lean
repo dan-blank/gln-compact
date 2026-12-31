@@ -12,8 +12,6 @@ section
 
 open scoped Classical
 open ArithmeticGroupCohomology (Level transl)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace NormFunctor
@@ -103,8 +101,6 @@ section
 open scoped Classical
 open AdelicSymplecticBasics (Pl Fv)
 open ArithmeticGroupCohomology (Level GLa localToAdelicGL localComponentGL prodGL dbl transl)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace NormFunctor
@@ -172,8 +168,6 @@ section
 open scoped Classical
 open AdelicSymplecticBasics (Pl Fv)
 open ArithmeticGroupCohomology (Level GLa localToAdelicGL localComponentGL prodGL dbl transl)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace NormFunctor
@@ -302,7 +296,6 @@ section
 
 open scoped Classical
 open ArithmeticGroupCohomology (Level prodGL)
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace NormFunctor
@@ -755,7 +748,6 @@ open CharactersWithLocalConditions NumberField
 open AutomorphyLiftingStatement hiding Pl
 open AdelicSymplecticBasics (Pl Fv)
 open ArithmeticGroupCohomology (Level GLa localToAdelicGL localComponentGL prodGL IsLev)
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace NormFunctor
@@ -875,7 +867,6 @@ open CharactersWithLocalConditions NumberField
 open AutomorphyLiftingStatement hiding Pl
 open AdelicSymplecticBasics (Pl Fv)
 open ArithmeticGroupCohomology (Level GLa localToAdelicGL localComponentGL prodGL IsLev)
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace NormFunctor

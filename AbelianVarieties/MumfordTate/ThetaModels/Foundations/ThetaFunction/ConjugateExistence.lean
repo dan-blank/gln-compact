@@ -48,7 +48,6 @@ end Abc.ThetaFunction.Conjugate
 
 end
 
-section
 
 section
 open Abc.AbelianVariety
@@ -357,4 +356,3 @@ end Abc.ThetaFunction.Conjugate
 
 end
 
-end

@@ -14,7 +14,6 @@ section
 open CharactersWithLocalConditions AutomorphyLiftingStatement Polynomial NumberField
 open EllipticTateModule (normOfPlaceUnder)
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
 noncomputable section
 namespace AbelianSurfaceModularity
 namespace ModularSumsAndInduction
@@ -102,9 +101,6 @@ section
 open CharactersWithLocalConditions AutomorphyLiftingStatement Polynomial NumberField
 open EllipticTateModule (normOfPlaceUnder)
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace AbelianSurfaceModularity
 namespace ModularSumsAndInduction

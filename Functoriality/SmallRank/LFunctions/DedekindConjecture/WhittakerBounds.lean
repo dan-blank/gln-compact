@@ -12,8 +12,6 @@ import Functoriality.SmallRank.LFunctions.DedekindConjecture.LocalStatements
 section
 open Matrix
 open scoped Classical ContDiff
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace DedekindConjecture.WhittakerBoundedFamilies
@@ -76,8 +74,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set NormedSpace
 open scoped Classical Matrix.Norms.Operator ComplexConjugate ComplexOrder ENNReal ContDiff
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace DedekindConjecture.WhittakerGaugeGlobal
 open AutomorphicRepresentationsGL RankinSelbergTheory RankinSelbergTheory.A1 RankinSelbergTheory.S1

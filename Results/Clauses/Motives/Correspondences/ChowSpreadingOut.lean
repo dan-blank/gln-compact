@@ -2,7 +2,6 @@ import Results.Clauses.Motives.Correspondences.GeometricSteps
 import Results.Clauses.Motives.Projectors.SpreadingCorrespondence
 import Results.Clauses.Motives.Projectors.SpreadingFiniteness
 
-set_option autoImplicit false
 
 noncomputable section
 

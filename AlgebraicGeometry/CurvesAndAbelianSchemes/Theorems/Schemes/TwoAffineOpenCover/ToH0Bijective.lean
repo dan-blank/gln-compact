@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.TwoAffineOpenCover
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_TwoAffineOpenCover_toH0_bijective
 
-set_option autoImplicit false
 
 open CategoryTheory
 
@@ -99,7 +97,6 @@ theorem solution {R : Type u} [CommRing R] {X : AlgebraicGeometry.Scheme.{u}}
 end
 end S_AlgebraicGeometry_Scheme_TwoAffineOpenCover_toH0_bijective
 end FermatProofs
-end
 section
 
 universe u

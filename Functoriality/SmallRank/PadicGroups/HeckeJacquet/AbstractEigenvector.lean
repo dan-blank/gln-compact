@@ -3,8 +3,6 @@ import Functoriality.SmallRank.PadicGroups.JacquetModules.ParabolicSubgroups
 import Functoriality.SmallRank.Statements.SymplecticTransfer.PrimitiveLocalHypotheses
 open scoped Classical Pointwise
 open MeasureTheory
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.JacquetHeckeEigenvector
 open UnitaryTraceComparison SymplecticTransfer SymplecticTransfer.LB UnitaryBaseChange.ContractingHeckeOperators

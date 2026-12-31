@@ -5,7 +5,6 @@ import GaussianModel.Ramanujan.LengthCategory.Homology
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 universe u v w
 namespace FormsAsCovers.Summit.Far.Lift
 open CategoryTheory Limits RamanujanBound Opposite Hall

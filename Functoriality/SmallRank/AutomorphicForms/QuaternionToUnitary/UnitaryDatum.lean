@@ -14,7 +14,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open CharactersWithLocalConditions (Fld Gal)
 open AutomorphyLiftingStatement (conjPlace AdConj)
 open AutomorphicRepresentationsGL (FiniteAdeles₄ Cusp Hecke)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands
 section
@@ -61,8 +60,6 @@ def QuaternionFixedVectorGlobalization : Prop := ForAllTotallyRealQuaternion fun
 end QuaternionJacquetLanglands
 end
 end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.QuaternionGlobalVectors
 open QuaternionJacquetLanglands.QuaternionInnerProduct
@@ -138,7 +135,6 @@ theorem proj : FormsAdmissibleSemisimple → Proj := fun hS F _ _ _ Q f hf f0 =>
   exact eq_bot_iff.2 fun y hy => (Submodule.mem_bot ℂ).2 (Submodule.disjoint_def.1 hd y hy (gen_le hW hfW (hσU hy)))
 end QuaternionJacquetLanglands
 end
-end
 section
 open scoped NumberField Classical Topology
 open NumberField Matrix Filter
@@ -146,7 +142,6 @@ open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphyLiftingStatement (conjPlace AdConj)
 open AutomorphicRepresentationsGL (FiniteAdeles₄ Hecke ev)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.UnitaryRestriction
 variable {F L : Type} [Field F] [NumberField F] [Field L] [NumberField L] [IsCMField L] [Algebra F L]
@@ -257,7 +252,6 @@ open scoped Classical
 open Filter
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.QuaternionGlobalVectors
 open QuaternionJacquetLanglands.QuaternionInnerProduct QuaternionJacquetLanglands.QuaternionStrongApproximation
@@ -339,7 +333,6 @@ open scoped Classical
 open Filter
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.QuaternionGlobalVectors
 open QuaternionJacquetLanglands.QuaternionInnerProduct QuaternionJacquetLanglands.QuaternionStrongApproximation
@@ -457,7 +450,6 @@ section
 open scoped NumberField Classical Pointwise
 open NumberField Matrix CharactersWithLocalConditions AutomorphyLiftingStatement Polynomial
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace QuaternionJacquetLanglands.UnitaryDatumLevels
@@ -577,7 +569,6 @@ open scoped NumberField Classical
 open NumberField Matrix CharactersWithLocalConditions AutomorphyLiftingStatement
 open AutomorphicComparison (GLv)
 open AutomorphicRepresentationsGL (FiniteAdeles₄)
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace QuaternionJacquetLanglands

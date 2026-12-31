@@ -4,7 +4,6 @@ import ArtinConjecture.GaloisFields.AutomorphicForms.ShuffleProductCycle.Recursi
 import ArtinConjecture.GaloisFields.Analysis.ThetaSeries.TermDerivative
 import ArtinConjecture.GaloisFields.Statements.ZetaCocycle.HolomorphicSmooth
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open NumberField Matrix MeasureTheory Complex ArtinSoluble.Z.K ArtinGalois.Z
 open scoped Classical ContDiff ComplexOrder
 noncomputable section

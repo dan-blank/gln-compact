@@ -320,11 +320,9 @@ theorem finiteFontaineLaffailleIsSubquotient_of_closure (h1 : SubquotientClosure
 end LocalGlobalTorsion.FontaineLaffailleDualNumbers₂.FiniteRingSubquotient
 end
 end
-section
 
 namespace LocalGlobalTorsion.FontaineLaffailleDualNumbers₂
 theorem rebase_holds (p : ℕ) [Fact p.Prime] : Rebase p := FiniteRingSubquotient.rebase
 theorem grid_property_holds (p : ℕ) [Fact p.Prime] : Grid p := FiniteRingSubquotient.grid p
 theorem finiteFontaineLaffailleIsSubquotient_of_closure₂ (p : ℕ) [Fact p.Prime] (h1 : SubquotientClosure p) : FiniteFontaineLaffailleIsSubquotient p := FiniteRingSubquotient.finiteFontaineLaffailleIsSubquotient_of_closure h1
 end LocalGlobalTorsion.FontaineLaffailleDualNumbers₂
-end

@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Descent.Germs
 import AnabelianGeometry.ProPReciprocityLaw.Eigenforms.Towers.Layers
 import AnabelianGeometry.ProPReciprocityLaw.Eigenforms.Towers.LocalCurveStatements
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Eigenforms
 open AnabelianReciprocityLaw

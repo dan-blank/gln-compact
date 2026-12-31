@@ -3,7 +3,6 @@ import Reciprocity.RegularWeight.GaloisRepresentations.GaloisPoints.RepeatedRoot
 import Reciprocity.RegularWeight.GaloisRepresentations.GaloisPoints.TorsionToGalois
 import Reciprocity.RegularWeight.GaloisRepresentations.GaloisPoints.TorsionPointLimits
 import Reciprocity.RegularWeight.Algebra.Patching.FirstOrderDeterminant
-section
 
 noncomputable section
 namespace NormFunctor.C
@@ -25,5 +24,4 @@ theorem degreeShiftingWeakening_holds : NormFunctor.C.DegreeShiftingWeakening :=
 
 end NormFunctor.C
 
-end
 end

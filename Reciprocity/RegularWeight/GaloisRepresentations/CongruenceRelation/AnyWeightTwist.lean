@@ -10,8 +10,6 @@ open AutomorphicRepresentationsGL (Cusp coE CP Hecke)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori.CongruenceRelationTwist
 open _root_.Crystallinity _root_.Crystallinity.CrystallineWeightTwist
@@ -69,8 +67,6 @@ open AutomorphicRepresentationsGL (Cusp coE CP Hecke)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori.CongruenceRelationAnyWeight
 open _root_.Crystallinity _root_.Crystallinity.CrystallineWeightTwist EichlerShimuraIwahori.CongruenceRelationTwist

@@ -3,7 +3,6 @@ import ArtinConjecture.SolubleLayers.FittingIdeals.StrictSystems.TwoTermComplexe
 
 namespace ArtinSoluble.R
 open TensorProduct
-set_option linter.unusedSectionVars false
 attribute [local instance] Subgroup.fintypeQuotientOfFiniteIndex
 variable {A H M K Q : Type} [CommRing A] [Group H] [AddCommGroup M] [Module A M] [AddCommGroup K] [Module A K]
   [AddCommGroup Q] [Module A Q] {p : ℕ} [Fact p.Prime] {N : Subgroup H} [N.Normal] [N.FiniteIndex]

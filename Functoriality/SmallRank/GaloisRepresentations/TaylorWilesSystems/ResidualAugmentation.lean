@@ -1,7 +1,5 @@
 import Functoriality.SmallRank.GaloisRepresentations.TaylorWilesSystems.ResidualStatement
 import Functoriality.SmallRank.GaloisRepresentations.TaylorWilesSystems.ResidualLattices
-section
-set_option linter.unusedSectionVars false
 namespace AutomorphyLifting.E
 section
 open scoped Matrix Classical NumberField Pointwise
@@ -221,9 +219,6 @@ end
 end LR.ResidualHeckeModules
 end
 end AutomorphyLifting.E
-end
-section
-set_option linter.unusedSectionVars false
 namespace AutomorphyLifting.E
 section
 open scoped Matrix Classical NumberField Pointwise
@@ -440,9 +435,6 @@ end
 end LR.ResidualHeckeModules
 end
 end AutomorphyLifting.E
-end
-section
-set_option linter.unusedSectionVars false
 namespace AutomorphyLifting.E
 section
 open scoped Matrix Classical NumberField Pointwise
@@ -672,9 +664,6 @@ end
 end LR.ResidualHeckeModules
 end
 end AutomorphyLifting.E
-end
-section
-set_option linter.unusedSectionVars false
 namespace AutomorphyLifting.E
 section
 open scoped Matrix Classical NumberField Pointwise
@@ -846,9 +835,6 @@ end
 end LR.ResidualHeckeModules
 end
 end AutomorphyLifting.E
-end
-section
-set_option linter.unusedSectionVars false
 namespace AutomorphyLifting.E
 section
 open scoped Matrix Classical NumberField Pointwise
@@ -1046,9 +1032,6 @@ end
 end LR.ResidualHeckeModules
 end
 end AutomorphyLifting.E
-end
-section
-set_option linter.unusedSectionVars false
 namespace AutomorphyLifting.E
 section
 open scoped Matrix Classical NumberField Pointwise
@@ -1197,9 +1180,6 @@ end
 end LR.ResidualHeckeModules
 end
 end AutomorphyLifting.E
-end
-section
-set_option linter.unusedSectionVars false
 namespace AutomorphyLifting.E
 section
 open scoped Matrix Classical NumberField Pointwise
@@ -1450,9 +1430,6 @@ end
 end LR.ResidualHeckeModules
 end
 end AutomorphyLifting.E
-end
-section
-set_option linter.unusedSectionVars false
 namespace AutomorphyLifting.E
 section
 open scoped Matrix Classical NumberField TensorProduct
@@ -1708,4 +1685,3 @@ end
 end LR
 end
 end AutomorphyLifting.E
-end

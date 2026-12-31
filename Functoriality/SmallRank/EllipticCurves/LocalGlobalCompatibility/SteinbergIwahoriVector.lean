@@ -3,7 +3,6 @@ import Functoriality.SmallRank.GaloisRepresentations.Patching.GaloisFromLocalCom
 section
 open NumberField IsDedekindDomain Matrix Filter
 open scoped TensorProduct Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TotallyRealModularity.FrobeniusRootsBaseChange
 open AutomorphicRepresentationsGL AutomorphicRepresentationsGL.SteinbergAndConvergenceLemmas SymplecticTransfer SymplecticTransfer.LB LocalHarmonicAnalysis.Jac
@@ -162,7 +161,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Filter
 open scoped TensorProduct Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TotallyRealModularity.FrobeniusRootsBaseChange
 open AutomorphicRepresentationsGL AutomorphicRepresentationsGL.SteinbergAndConvergenceLemmas SymplecticTransfer SymplecticTransfer.LB LocalHarmonicAnalysis.Jac

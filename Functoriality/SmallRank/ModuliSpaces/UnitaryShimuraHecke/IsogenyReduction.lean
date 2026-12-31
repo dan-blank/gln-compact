@@ -9,8 +9,6 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra Good
 open NumberField IsDedekindDomain IsLocalRing
 open scoped Matrix
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryShimuraModels
 open AbS Cl IntegralPointsContraction
@@ -106,8 +104,6 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra Good
 open NumberField IsDedekindDomain IsLocalRing
 open scoped Matrix
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryShimuraModels
 open AbS Cl IntegralPointsContraction
@@ -180,7 +176,6 @@ theorem isogenyReduction_of (oc : OrdCalc) (db : ModelUniquenessDescent) (rc : R
 end UnitaryShimuraModels
 end
 end
-section
 noncomputable section
 namespace UnitaryShimuraModels
 
@@ -188,5 +183,4 @@ theorem isogenyReduction_of_ordCalc (oc : OrdCalc) : IsogenyReduction :=
   isogenyReduction_of oc modelUniquenessDescent_holds (relCalc_holds rigid_holds₂ isogOf_holds factor_holds (clCalc_of_bcEx bcEx_holds) (rosatiCalculus_of_clCalc (clCalc_of_bcEx bcEx_holds)))
 
 end UnitaryShimuraModels
-end
 end

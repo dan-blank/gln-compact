@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.Adeles.VolumeGrowth.GridCoveringKey
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField Matrix MeasureTheory
 open scoped Pointwise
 noncomputable section

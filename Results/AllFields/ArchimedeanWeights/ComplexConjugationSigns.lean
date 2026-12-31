@@ -1,7 +1,6 @@
 import Results.AllFields.ClassicalForms.Steps
 import Results.AllFields.ArchimedeanWeights.LaplaceEigenvaluesGL2
 
-set_option autoImplicit false
 
 open NumberField Matrix Complex NumberField.InfinitePlace.Completion
 open scoped Classical ComplexConjugate

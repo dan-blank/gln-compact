@@ -1,6 +1,5 @@
 import AnabelianGeometry.CoveringTowers.Action.Normalized
 
-set_option autoImplicit false
 
 noncomputable section
 

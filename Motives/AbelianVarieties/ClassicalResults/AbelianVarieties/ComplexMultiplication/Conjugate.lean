@@ -2,7 +2,6 @@ import Motives.AbelianVarieties.ClassicalResults.AbelianVarieties.ComplexMultipl
 import Motives.AbelianVarieties.ClassicalResults.Families.Properties.Basic
 import Motives.AbelianVarieties.ClassicalResults.Curves.DivisionTower.EisensteinTheorem
 
-set_option autoImplicit false
 
 noncomputable section
 namespace AbelianMotives.ClassicalResults₂.ComplexMultiplication

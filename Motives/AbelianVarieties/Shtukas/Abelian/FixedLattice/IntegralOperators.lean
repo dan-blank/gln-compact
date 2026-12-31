@@ -1,6 +1,5 @@
 import Motives.AbelianVarieties.Shtukas.Abelian.FixedLattice.Lattice
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ShtukaTheory.Abelian.Fixed
 open Filter Shtuka Speed TensorProduct

@@ -4,7 +4,6 @@ import Functoriality.SmallRank.AutomorphicForms.DefiniteUnitaryGroups.UnitaryGro
 open scoped NumberField TensorProduct WithZeroTopology
 open IsDedekindDomain NumberField AutomorphyLiftingStatement Matrix WithZero
 
-set_option linter.unusedSectionVars false
 
 namespace DefiniteUnitaryGroup
 section

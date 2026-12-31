@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.PadicGroups.FormalDegree.MatrixCoefficientIntegral
 set_option autoImplicit false
-set_option linter.all false
 open NumberField IsDedekindDomain Matrix Filter Topology MeasureTheory
 open scoped Classical ComplexConjugate
 noncomputable section

@@ -13,7 +13,6 @@ open MumfordTateTateForms.N (mx Tri)
 open JetModuleSystems.S (one)
 open MumfordTateTateForms.LG TranscendenceDegreeOne.E.Cx Rc Lf
 open JetTheory (NameSampleSpace Ren nm)
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 attribute [-instance] CStarMatrix.instHMulOfFintypeOfMulOfAddCommMonoid
 section

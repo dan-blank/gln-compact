@@ -2,7 +2,6 @@ import AnabelianGeometry.TeichmullerForms.Transfer.FinitePlaces.Gauss
 import AnabelianGeometry.TeichmullerForms.Transfer.FinitePlaces.TraceDerivation
 import AnabelianGeometry.TeichmullerForms.Transfer.Charts
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Transfer.Nonarch.Different

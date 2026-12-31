@@ -1,7 +1,6 @@
 import GaussianModel.FormsAsCovers.PresentedModules.ThickComplexes.ThickPart
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace FormsAsCovers.Language.Thick
 open CategoryTheory Limits RamanujanBound Filter Topology GenericFibreTheory.Test

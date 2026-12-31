@@ -21,9 +21,6 @@ import Functoriality.SmallRank.Statements.FontaineMazur.ParallelEvenWeight
 import Functoriality.SmallRank.EllipticCurves.TotallyRealModularity.StatementComparison
 section
 open NumberField IsDedekindDomain CharactersWithLocalConditions AutomorphyLiftingStatement
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace TotallyRealModularity.IntegralHeckeEigenvalues₂
 namespace HeckeEigenvalueIntegrality₃

@@ -2,7 +2,6 @@ import Results.Clauses.GaloisRepresentations.SatoTateLaw.ArithmeticSteps
 import Reciprocity.FontaineMazur.Traces.Purity.Main
 import Reciprocity.FontaineMazur.WeightZeroFiniteImage
 
-set_option autoImplicit false
 
 noncomputable section
 

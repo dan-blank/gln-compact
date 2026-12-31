@@ -9,7 +9,6 @@ section
 open scoped NumberField TensorProduct Matrix Classical
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup
 open UnitarySimilitudeShimura UnitarySimilitudeShimura.ParahoricTrace₂ UnitarySimilitudeShimura.Cg
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 
@@ -169,7 +168,6 @@ section
 open scoped NumberField TensorProduct Matrix Classical
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Polynomial
 open UnitarySimilitudeShimura UnitarySimilitudeShimura.ParahoricTrace₂ UnitarySimilitudeShimura.Cg
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 
@@ -340,7 +338,6 @@ section
 open scoped NumberField TensorProduct Matrix Classical
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Polynomial
 open UnitarySimilitudeShimura UnitarySimilitudeShimura.ParahoricTrace₂ UnitarySimilitudeShimura.Cg
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 
@@ -578,7 +575,6 @@ section
 open scoped NumberField TensorProduct Matrix Classical
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Polynomial
 open UnitarySimilitudeShimura UnitarySimilitudeShimura.ParahoricTrace₂ UnitarySimilitudeShimura.Cg
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 

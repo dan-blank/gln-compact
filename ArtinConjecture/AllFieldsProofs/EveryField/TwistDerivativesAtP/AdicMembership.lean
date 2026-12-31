@@ -4,7 +4,6 @@ import Mathlib.RingTheory.DiscreteValuationRing.Basic
 import Mathlib.RingTheory.Polynomial.Eisenstein.Distinguished
 import Mathlib.Algebra.CharP.Lemmas
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 namespace ArtinAllFieldsProofs.KuranishiAtP
 open IsLocalRing
 

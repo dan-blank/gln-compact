@@ -2,7 +2,6 @@ import Results.AllFields.WeilFormGalois.TorusCocycleTwist
 import Results.AllFields.WeilFormGalois.HeckeCharacterTypes
 import Results.AllFields.WeilFormGalois.Steps
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Matrix

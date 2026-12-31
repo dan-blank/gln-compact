@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Schemes.FinitelyGeneratedSubalgebra
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_FGSubalgebra_nonempty_isColimit_cocone
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
@@ -27,7 +25,6 @@ theorem solution
     exact Subtype.ext h
 end S_AlgebraicGeometry_FGSubalgebra_nonempty_isColimit_cocone
 end FermatProofs
-end
 section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
@@ -38,10 +35,8 @@ theorem AlgebraicGeometry.FGSubalgebra.nonempty_isColimit_cocone
     (R : Type u) [CommRing R] (A : Type u) [CommRing A] [Algebra R A] :
     Nonempty (IsColimit (FGSubalgebra.cocone R A)) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_FGSubalgebra_nonempty_isColimit_cocone.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_FGSubalgebra_nonempty_isLimit_specCone
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
@@ -53,7 +48,6 @@ theorem solution
   ⟨isLimitOfPreserves Scheme.Spec (FGSubalgebra.nonempty_isColimit_cocone R A).some.op⟩
 end S_AlgebraicGeometry_FGSubalgebra_nonempty_isLimit_specCone
 end FermatProofs
-end
 section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry

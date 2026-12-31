@@ -3,7 +3,6 @@ import Results.AllFields.NormalCrossings.Statement
 import Results.Clauses.Schemes.Modifications.OpenInSmoothProjective
 import Reciprocity.AllWeights.Schemes.Bertini.ProjectiveSpace
 
-set_option autoImplicit false
 
 noncomputable section
 

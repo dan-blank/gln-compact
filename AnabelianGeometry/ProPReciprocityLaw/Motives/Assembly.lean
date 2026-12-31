@@ -1,6 +1,5 @@
 import AnabelianGeometry.ProPReciprocityLaw.Motives.Steps
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Motives
 

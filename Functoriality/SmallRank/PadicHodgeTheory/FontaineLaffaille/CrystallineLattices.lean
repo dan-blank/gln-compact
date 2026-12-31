@@ -415,10 +415,8 @@ theorem coreE : T.HodgeFiltrationCoefficientRational p := by
   exact ⟨γ, μ, hMu.unit, hγ, by rw [← coe_bmaxToDeRham_eq_iota hO, IsUnit.unit_spec]; exact hPM⟩
 end TameTaylorWilesSystems
 end
-section
 
 namespace TameTaylorWilesSystems
 variable (p : ℕ) [Fact p.Prime]
 theorem fLess' : T.FontaineLaffailleEssentialSurjectivity p := fLess p (coreE p)
 end TameTaylorWilesSystems
-end

@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.EveryField.NewtonLemma.Defs
 import ArtinConjecture.AllFieldsProofs.EveryField.NewtonLemma.GluingDefs
 import ArtinConjecture.AllFieldsProofs.EveryField.NewtonGluing.Lemmas
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.NewtonLifting
 open ArtinSoluble ArtinSoluble.L ArtinAllFields ArtinAllFields.Gal ArtinAllFields.EF ArtinAllFields.EF.EveryFieldAutomorphy

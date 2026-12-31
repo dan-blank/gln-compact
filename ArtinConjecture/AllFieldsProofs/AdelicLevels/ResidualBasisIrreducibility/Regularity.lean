@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.AdelicLevels.ResidualBasisIrreducibility.RegularityWeights
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.UnipotentResidualBasis.Reg
 open PadicHodge PadicHodge.G PadicHodge.W PadicHodge.Z Polynomial IntermediateField

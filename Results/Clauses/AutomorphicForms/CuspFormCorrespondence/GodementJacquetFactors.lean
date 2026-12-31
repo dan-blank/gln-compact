@@ -3,7 +3,6 @@ import Reciprocity.LocalLanglands.GodementJacquet.Measure
 import Reciprocity.LocalLanglands.GodementJacquet.Germs
 import Functoriality.SmallRank.GaloisRepresentations.WeilDeligne.Main
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Complex MeasureTheory Polynomial

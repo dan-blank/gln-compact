@@ -6,7 +6,6 @@ import Functoriality.SmallRank.Statements.EllipticCurves.ComplexMultiplicationMo
 import Functoriality.SmallRank.Statements.Ramanujan.SatoTate
 open NumberField Filter MeasureTheory
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
 noncomputable section
 namespace IcosahedralArtin.B
 open AutomorphicRepresentationsGL hiding WBC

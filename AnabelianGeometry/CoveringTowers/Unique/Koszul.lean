@@ -1,7 +1,6 @@
 import AnabelianGeometry.CoveringTowers.Crowell.Basic
 import AnabelianGeometry.CoveringTowers.Unique.Matching
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower.Unique
 

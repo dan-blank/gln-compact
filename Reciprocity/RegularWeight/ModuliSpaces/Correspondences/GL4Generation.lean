@@ -3,7 +3,6 @@ import Reciprocity.RegularWeight.Adeles.UnitaryGroup.FixedPoints
 import Functoriality.SmallRank.HeckeAlgebras.UnitarySimilitude.SubspaceProjections
 import Functoriality.SmallRank.Lattices.LatticeTypes.ReductionOfSubspaces
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open Matrix
@@ -220,7 +219,6 @@ end IwahoriModel.IsogenyCorrespondence
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open scoped Classical
@@ -309,7 +307,6 @@ theorem IwahoriModel.latT_holds : IwahoriModel.LatticesOfHeckeType := by
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open scoped Classical
@@ -449,7 +446,6 @@ end IwahoriModel.AdelicLattices
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField IsLocalRing
@@ -517,7 +513,6 @@ end IwahoriModel.AdelicLattices
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open NumberField Matrix
@@ -589,7 +584,6 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open NumberField Matrix

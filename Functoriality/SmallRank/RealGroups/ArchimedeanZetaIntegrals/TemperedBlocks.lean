@@ -5,8 +5,6 @@ import Functoriality.SmallRank.RealGroups.LanglandsClassification.RealExistence
 import Functoriality.SmallRank.AutomorphicForms.LocalComponents.RealStandardModules
 open NumberField Matrix Filter Topology Set
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker.BlockParameterCone
 open AutomorphicRepresentationsGL AutomorphicRepresentationsGL.Loc ArchimedeanWhittakerTheory ArchimedeanWhittakerTheory.R

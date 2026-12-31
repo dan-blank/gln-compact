@@ -4,7 +4,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Eigenforms.Towers.Quotients
 import AnabelianGeometry.ProPReciprocityLaw.Eigenforms.Towers.SurfaceGroup
 import AnabelianGeometry.CoveringTowers.Forms.Layers.Quotient
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Eigenforms.Towers
 open Function AnabelianReciprocityLaw AnabelianReciprocityLaw.Schemes AnabelianReciprocityLaw.Schemes.Join Tower.Forms.Layers

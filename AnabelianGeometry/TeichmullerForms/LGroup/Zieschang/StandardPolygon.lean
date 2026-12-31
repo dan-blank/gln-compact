@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.LGroup.Zieschang.Polygon
 import AnabelianGeometry.TeichmullerForms.LGroup.PointPushing.FreeBasis
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.HyperbolicCurveLGroup.Zieschang

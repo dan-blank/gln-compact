@@ -186,13 +186,11 @@ theorem isProper_of_finite_lift_of_flat_of_ext (hP : MiddleDegreeVanishing.Hecke
 end DerivedPatching.ClosureProperBaseChange
 end
 end
-section
 noncomputable section
 namespace MiddleDegreeVanishing.SG
 theorem flatCorrValuativeProper_of_criterion (hP : MiddleDegreeVanishing.HeckeCorrespondence.PropCrit) (hC : UniformisedCompactification.Cmp) : FlatCorrValuativeProper :=
   fun R _ _ _ X X' C f f' _ _ _ c c' h hq hl hfin hfl H => DerivedPatching.ClosureProperBaseChange.isProper_of_finite_lift_of_flat_of_ext hP hC R X X' C f f' c c' h hq hl hfin hfl H
 end MiddleDegreeVanishing.SG
-end
 end
 section
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField

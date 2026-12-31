@@ -3,14 +3,12 @@ import Reciprocity.RegularWeight.HeckeAlgebras.ResidueFields.NullIdeal
 import Reciprocity.RegularWeight.Families.UnitTorsion.BlockInvariantLaurent
 import Reciprocity.RegularWeight.GaloisRepresentations.TorsionLimits.CentralCharacter
 import Reciprocity.RegularWeight.GaloisRepresentations.TorsionLimits.EigenvalueMultisets
-section
 
 namespace Classicality
 theorem integralPointOverWeightSpace_holds : UnitTorsionStatements.IntegralPointOverWeightSpace := by
   intro _ l _ E L _ _ q U _ _ F Z hF hZ hB 𝒢 h𝒢 M s hD o Φ hΦ
   exact (ApZ_holds l E L q U F Z hF hZ hB 𝒢 h𝒢 o Φ hΦ).1
 end Classicality
-end
 section
 
 open ChangeOfWeight Filter NumberField CategoryTheory
@@ -23,7 +21,6 @@ open PolarisedDeformation (PS)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace ResidualPigeonholeDefs
@@ -62,7 +59,6 @@ open PolarisedDeformation (PS)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace PigeonholeSequenceAssembly
@@ -101,7 +97,6 @@ section
 
 open AutomorphyLiftingStatement (Ql Ol kl)
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace ResidueOfIntegralElements
@@ -178,7 +173,6 @@ section
 
 open AutomorphyLiftingStatement (Ql Ol kl)
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace ResidueRootOfUnity
@@ -243,7 +237,6 @@ section
 
 open AutomorphyLiftingStatement (Ql Ol kl)
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace ResidualPigeonholeDerivation
@@ -315,7 +308,6 @@ open NumberField CharactersWithLocalConditions Filter Topology
 open AutomorphyLiftingStatement hiding Pl
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace IntegralUnitEigenvalueNormOne

@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Prym.Families.Normalisation
 import AnabelianGeometry.TeichmullerForms.Prym.Periods
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Prym.Families

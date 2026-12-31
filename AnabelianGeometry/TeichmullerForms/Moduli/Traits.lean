@@ -2,7 +2,6 @@ import AnabelianGeometry.TeichmullerForms.Moduli.Chart
 import AnabelianGeometry.TeichmullerForms.Rigidity.Places
 import AnabelianGeometry.TeichmullerForms.Transfer.Defs
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Moduli

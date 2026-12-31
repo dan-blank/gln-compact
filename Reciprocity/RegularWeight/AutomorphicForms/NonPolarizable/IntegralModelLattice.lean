@@ -2,8 +2,6 @@ import Functoriality.SmallRank.Statements.AutomorphyLifting.GaloisModel
 import Mathlib
 section
 open scoped Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.J
 namespace IntegralModelStableLattice
@@ -141,7 +139,6 @@ end
 end
 section
 open scoped Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.J
 namespace IntegralModelOfSummand
@@ -199,7 +196,6 @@ end IntegralModelOfSummand
 end NonPolarizableAndCovers.J
 end
 end
-section
 noncomputable section
 namespace NonPolarizableAndCovers.J
 namespace FaceIdealControl
@@ -255,8 +251,6 @@ theorem face_ideal {Fh F₁ F₂ : Type} [FunLike Fh R T] [RingHomClass Fh R T] 
 end FaceIdealControl
 end NonPolarizableAndCovers.J
 end
-end
-section
 noncomputable section
 namespace NonPolarizableAndCovers.J
 namespace InteriorIdealPowers
@@ -297,5 +291,4 @@ theorem int_ideal (P : ℕ) (h : R) (Ann Z : Ideal R) (l N Lc : ℕ) (hl : 0 < l
   rwa [Submodule.mem_comap, LinearMap.mulLeft_apply] at this
 end InteriorIdealPowers
 end NonPolarizableAndCovers.J
-end
 end

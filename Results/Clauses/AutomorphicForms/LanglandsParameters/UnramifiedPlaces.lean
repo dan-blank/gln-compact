@@ -1,7 +1,6 @@
 import Results.Clauses.AutomorphicForms.LanglandsParameters.ComparisonSteps
 import Results.Clauses.AutomorphicForms.LanglandsParameters.FinitePlaceComparison
 
-set_option autoImplicit false
 
 open NumberField RamanujanSelberg
 

@@ -3,7 +3,6 @@ import ArtinConjecture.AllFieldsProofs.RankInduction.AutomorphicCount.Count.Plac
 import ArtinConjecture.AllFieldsProofs.RankInduction.AutomorphicCount.Count.HodgeTateWeights
 import ArtinConjecture.AllFieldsProofs.AdelicLevels.SupercuspidalCrystalline.Lemmas
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.EligibleFormCount.Count
 open ArtinSoluble ArtinSoluble.L NumberField ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.EveryFieldAutomorphy

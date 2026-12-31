@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.Bound.Weight.Criterion
 import AnabelianGeometry.ProPReciprocityLaw.Bound.Approximate.Size
 
-set_option autoImplicit false
 
 open MvPolynomial NumberField
 

@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.RankInduction.TwoBlockCocycles.FormInvariance
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 namespace ArtinAllFieldsProofs.UpperLowerBlockAlgebra

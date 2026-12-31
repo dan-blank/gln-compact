@@ -2,7 +2,6 @@ import Reciprocity.RegularWeight.Algebra.CompleteLocalRings.LocalizationQuotient
 import Reciprocity.RegularWeight.Statements.WeightChange.EulerLengths
 import Reciprocity.RegularWeight.Families.Patching.PowerSeriesTorsion
 import Reciprocity.RegularWeight.Families.Patching.CommonAnnihilators
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -111,8 +110,6 @@ theorem lengthAtPrime_tensor_of_flat_general [Module.Flat T T'] (M : Type) [AddC
 end FlatTensorLength
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -155,7 +152,6 @@ theorem lengthAtPrime_maximalIdeal_eq_length (N : Type) [AddCommGroup N] [Module
 
 end LocalLengthMaximalIdeal
 end ChangeOfWeight
-end
 end
 section
 
@@ -380,7 +376,6 @@ theorem powerSeriesQuotientLength_holds : T.PowerSeriesQuotientLength := by
 end ChangeOfWeight
 end
 end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -427,8 +422,6 @@ theorem dimEq {G R : Type} [CommRing G] [CommRing R] (p : ℕ) (π : G →+* R) 
 end LengthUnderSaturation
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -442,7 +435,6 @@ theorem dimensionTransferUpToTorsion_holds : T.DimensionTransferUpToTorsion := b
   exact LengthUnderSaturation.dimEq p π hπ P Q hPQ
 
 end ChangeOfWeight
-end
 end
 section
 

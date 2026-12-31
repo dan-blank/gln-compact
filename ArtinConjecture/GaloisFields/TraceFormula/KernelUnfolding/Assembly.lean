@@ -4,7 +4,6 @@ import ArtinConjecture.GaloisFields.TraceFormula.KernelUnfolding.BoundedVectors
 import ArtinConjecture.GaloisFields.TraceFormula.KernelUnfolding.HaarMeasure
 import ArtinConjecture.GaloisFields.Statements.MassFormula.ThetaIntegrability
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField MeasureTheory
 open scoped Classical ComplexConjugate Pointwise
 noncomputable section

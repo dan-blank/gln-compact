@@ -1,7 +1,6 @@
 import AnabelianGeometry.PadicSection.HodgeTateForms.Constants
 import AnabelianGeometry.PadicSection.HodgeTateForms.Derivative
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.PadicSection.Forms

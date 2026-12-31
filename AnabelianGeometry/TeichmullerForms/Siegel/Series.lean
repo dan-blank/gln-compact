@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Siegel.Basic
 import AnabelianGeometry.TeichmullerForms.Siegel.Isogeny
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Siegel

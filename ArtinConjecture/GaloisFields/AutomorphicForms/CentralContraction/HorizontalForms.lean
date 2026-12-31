@@ -5,7 +5,6 @@ import Functoriality.SmallRank.RealGroups.EulerPoincareKernels.Defs
 import Functoriality.SmallRank.AutomorphicForms.GL2Eisenstein.ComplexBorelSubgroup
 import Functoriality.SmallRank.RealGroups.SymmetricSpaces.Products
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open NumberField IsDedekindDomain Filter
 open scoped Classical TensorProduct Matrix Kronecker Matrix.Norms.Operator
 noncomputable section

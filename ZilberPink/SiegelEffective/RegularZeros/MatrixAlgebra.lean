@@ -2,7 +2,6 @@ import Mathlib
 import ZilberPink.SiegelEffective.RegularZeros.LinearSystems
 import ZilberPink.SiegelEffective.RegularZeros.AlgebraicFunctions
 
-set_option autoImplicit false
 
 namespace SiegelEffective.AV
 

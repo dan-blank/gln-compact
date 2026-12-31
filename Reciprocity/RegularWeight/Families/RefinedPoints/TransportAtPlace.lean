@@ -116,7 +116,6 @@ end RefinedLimitAtPlace
 end ChangeOfWeight
 end
 end
-section
 
 namespace ChangeOfWeight
 
@@ -126,7 +125,6 @@ theorem trLimHolds (hq : RefinedLimitAtPlace.ResidueFieldCard) : ChangeOfWeight.
   exact RefinedLimitAtPlace.atPlace hq W Gl cj z y Φ ρ lam w hOk.ind hOk.same hcx hΦ hcj hχ hG hDR hEnd v
 
 end ChangeOfWeight
-end
 section
 
 open ChangeOfWeight NumberField IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing PolarisedDeformation
@@ -189,7 +187,6 @@ end PartialWeightSums
 end ChangeOfWeight
 end
 end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -220,5 +217,4 @@ theorem lowIneqHolds : ChangeOfWeight.T.LowIneq := fun _ lam w hD hB ha =>
 
 end ChangeOfWeight
 
-end
 end

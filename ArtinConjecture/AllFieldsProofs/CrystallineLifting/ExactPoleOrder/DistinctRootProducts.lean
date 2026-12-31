@@ -1,9 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.CrystallineLifting.ExactPoleOrder.Defs
 import ArtinConjecture.SolubleLayers.LinearMethod.LocalClassFieldTheory
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 open ArtinAllFields.EF ArtinAllFields.EF.EveryFieldAutomorphy ArtinSoluble ArtinSoluble.L PadicHodge
 open ArtinAllFieldsProofs.CrystallinePath

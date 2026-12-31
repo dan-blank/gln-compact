@@ -3,8 +3,6 @@ import Functoriality.SmallRank.TraceFormula.UnitaryComparison.SphericalCoefficie
 import Functoriality.SmallRank.MeasureTheory.QuotientMeasures.FundamentalDomains
 open NumberField Matrix Set Filter Topology MeasureTheory
 open scoped ComplexConjugate InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace GT.Spa
 open SymplecticTransfer AutomorphicRepresentationsGL LocalHarmonicAnalysis LocalHarmonicAnalysis.NumberFieldFlath

@@ -7,7 +7,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open ArithmeticGroupCohomology (GLq GLa rationalToAdelicGL₅ prodGL IsLev atC absF finiteLatticeHeight)
 open IntegralDuality (IsGeneralLinearLevel)
 open UnitaryCusps.UnitarySymmetricSpace₂ (congruenceByInverse archimedeanHeight archimedeanDetNormSq detF rationalToFiniteAdelic PosDefHermitianCell normalizedHeightGL)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinGalois.RCt
 section act

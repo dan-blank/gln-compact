@@ -2,8 +2,6 @@ import Functoriality.SmallRank.Statements.CuspForms.Defs
 import Functoriality.SmallRank.AutomorphicForms.RamanujanSelbergGL2.KFinitePetersson
 open NumberField Matrix Set Filter Topology MeasureTheory
 open scoped ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RamanujanSelberg
 namespace CuspFormSpectralPairing

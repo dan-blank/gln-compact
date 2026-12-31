@@ -1,8 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Flatness.FiniteTypeApproximation
-section
 namespace FermatProofs.S_Algebra_FiniteType_of_faithfullyFlat_of_finitePresentation
 
-set_option autoImplicit false
 
 universe u v w
 
@@ -447,7 +445,6 @@ theorem solution
   FiniteTypeFlatDescent.finiteType_of_faithfullyFlat_of_finitePresentation R A B
 end S_Algebra_FiniteType_of_faithfullyFlat_of_finitePresentation
 end FermatProofs
-end
 section
 
 universe u v w

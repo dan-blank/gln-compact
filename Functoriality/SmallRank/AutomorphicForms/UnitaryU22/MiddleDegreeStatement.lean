@@ -8,7 +8,6 @@ open AutomorphyLiftingStatement hiding Pl
 open scoped Classical
 open UnitaryLift (cP)
 open TameTaylorWilesSystems (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 variable {l : ℕ} [Fact l.Prime]
@@ -97,7 +96,6 @@ section
 open CharactersWithLocalConditions LocalLiftingRing IsLocalRing Polynomial
 open AutomorphyLiftingStatement hiding Pl
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocallySymmetricDeRham.CoefficientRingLocal
 

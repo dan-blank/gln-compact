@@ -5,8 +5,6 @@ import Functoriality.SmallRank.LFunctions.UnitaryZetaIntegrals.Statements02
 import Functoriality.SmallRank.PadicGroups.QuasiSplitUnitaryGroups.FixedUniformiser
 section
 open NumberField Matrix Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift.Fl
 open AdelicSymplecticBasics (Pl Fv)
@@ -76,8 +74,6 @@ end
 end
 section
 open NumberField Matrix Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift.Fl
 open AdelicSymplecticBasics (Pl Fv)
@@ -170,8 +166,6 @@ end
 end
 section
 open NumberField Matrix Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift.Fl
 open AdelicSymplecticBasics (Pl Fv)
@@ -239,8 +233,6 @@ end
 end
 section
 open NumberField Matrix Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift.Fl
 open AdelicSymplecticBasics (Pl Fv)
@@ -336,8 +328,6 @@ end
 end
 section
 open NumberField Matrix Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift.Fl
 open AdelicSymplecticBasics (Pl Fv)

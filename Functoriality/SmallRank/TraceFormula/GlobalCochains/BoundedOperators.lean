@@ -2,8 +2,6 @@ import Functoriality.SmallRank.TraceFormula.GlobalCochains.HilbertSpace
 section
 open scoped InnerProductSpace NumberField Matrix Topology Classical Matrix.Norms.Operator
 open NumberField MeasureTheory Filter LocalHarmonicAnalysis
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 open UnitaryBaseChange UnitaryTraceFormula S
@@ -76,8 +74,6 @@ end
 section
 open scoped InnerProductSpace NumberField Matrix Topology Classical Matrix.Norms.Operator
 open NumberField MeasureTheory Filter LocalHarmonicAnalysis
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 open UnitaryBaseChange UnitaryTraceFormula S

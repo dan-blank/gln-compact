@@ -4,7 +4,6 @@ import Functoriality.SmallRank.AutomorphicForms.DefiniteUnitaryGroups.AlgebraicF
 open ChangeOfWeight Filter MvPolynomial IsLocalRing
 open scoped Classical Matrix
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 def tensorWithMatrixAction {A Δ : Type} [CommRing A] [Monoid Δ] {d : ℕ} (W : Δ →* Matrix (Fin d) (Fin d) A) (M : ProfiniteCoefficientModule A Δ) : ProfiniteCoefficientModule A Δ where

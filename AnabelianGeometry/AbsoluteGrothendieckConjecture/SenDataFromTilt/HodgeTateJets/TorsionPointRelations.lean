@@ -10,7 +10,6 @@ noncomputable section
 
 variable {p : ℕ} [Fact p.Prime]
 
-section Rad
 
 theorem torsionPointRadius_pos (n : ℕ) : 0 < torsionPointRadius p n :=
   Real.rpow_pos_of_pos (by exact_mod_cast (Fact.out : p.Prime).pos) _
@@ -23,7 +22,6 @@ theorem torsionPointRadius_lt_one (n : ℕ) : torsionPointRadius p n < 1 := by
     mul_pos (pow_pos (by linarith) _) (by linarith)
   exact div_neg_of_neg_of_pos (by norm_num) hP
 
-end Rad
 
 end
 

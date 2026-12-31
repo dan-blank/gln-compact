@@ -121,7 +121,6 @@ def cls {c : TestObjectOverScheme ι f} (F : EtaleCohomologyTheory.Sh Λ (Geomet
     (toAb Λ).obj (F.obj.obj (op U)) ⟶ ((Phi f J Λ).obj F).obj c :=
   (pnt J c).toPresheafFiber U s (F.obj ⋙ toAb Λ)
 
-section St
 variable (p) in
 def ZModPowModule (n : ℕ) : ModuleCat.{0} ℤ_[p] :=
   letI : Algebra ℤ_[p] (ZMod (p ^ n)) := (PadicInt.toZModPow n).toAlgebra
@@ -139,7 +138,6 @@ def ZModPowModule.r {n m : ℕ} (h : m ≤ n) : ZModPowModule p n ⟶ ZModPowMod
 def galoisActionAwayP (g : Γ p) : Localization.Away (p : PadicComplexIntegers₃ p) →+* Localization.Away (p : PadicComplexIntegers₃ p) :=
   IsLocalization.Away.lift (p : PadicComplexIntegers₃ p) (g := (algebraMap _ _).comp (σO g))
     (by rw [RingHom.comp_apply, map_natCast]; exact IsLocalization.Away.algebraMap_isUnit _)
-end St
 
 def SheafFunctorStatements.Exact : Prop := ∀ {p : ℕ} [Fact p.Prime] {R₀ : Type} [CommRing R₀] {ι : R₀ →+* PadicComplexIntegers₃ p}
   {X : Scheme.{0}} {f : X ⟶ UnitarySimilitudeShimura.Sp R₀} {Ω : Type} [CommRing Ω] {φ₀ : R₀ →+* Ω} (J : Emb ι φ₀)

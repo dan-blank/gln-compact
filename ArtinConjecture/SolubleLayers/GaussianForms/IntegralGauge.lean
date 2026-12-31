@@ -1,7 +1,6 @@
 import ArtinConjecture.SolubleLayers.GaussianForms.GrassmannianForms
 namespace ArtinSoluble.Lin
 open Matrix Filter
-set_option linter.unusedSectionVars false
 variable {K Γ : Type} [Field K] [LinearOrderedCommGroupWithZero Γ] (v : Valuation K Γ)
   {ι m n σ : Type} [Fintype m] [Fintype n] [DecidableEq m] [DecidableEq n]
 

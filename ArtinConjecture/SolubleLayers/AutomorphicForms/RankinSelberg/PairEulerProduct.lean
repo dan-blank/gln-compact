@@ -3,7 +3,6 @@ import ArtinConjecture.GaloisFields.LFunctions.PairSeries.EulerIdentity
 noncomputable def ArtinGaloisProofs.a12_l1d.PairCounting.standardInverseRoots {k : Type} [Field k] [NumberField k] (f : RamanujanSelberg.Form k) (w : RamanujanSelberg.Pl k) : Multiset ℂ :=
   Classical.epsilon fun M => ∃ a ε r V Φ, LocalCorrespondence.IsLocalLanglandsData a ε r ∧ ArtinGalois.Aut.HasFiniteLocalParameter r w f.φ V ∧ LocalCorrespondence.LF.deg Φ = -1 ∧ M = ArtinGaloisProofs.a12_l1d.rt V Φ
 section
-set_option autoImplicit false
 open NumberField IsDedekindDomain Filter Topology Complex
 open scoped Classical
 noncomputable section

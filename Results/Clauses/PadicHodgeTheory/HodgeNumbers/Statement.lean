@@ -4,7 +4,6 @@ import Reciprocity.AllWeights.EtaleCohomology.DelignePurity.Defs
 import Reciprocity.AllWeights.Schemes.Bertini.HomogeneousCoordinates
 import AutomorphicForms.GeneralLinear.NumberFields.Statements.Representations.Statement
 
-set_option autoImplicit false
 
 noncomputable section
 

@@ -4,7 +4,6 @@ import Results.Clauses.LFunctions.DualFunctionalEquation.Statement
 import Reciprocity.AllWeights.GaloisRepresentations.WeightMonodromy.PurePairs
 import Reciprocity.FontaineMazur.SatoTate.Statement
 
-set_option autoImplicit false
 
 open NumberField IsDedekindDomain AlgebraicGeometry CategoryTheory Filter ReciprocityAllWeights.EtaleCohomologyOfVarieties
 

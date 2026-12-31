@@ -15,7 +15,6 @@ open scoped NumberField Classical
 open NumberField IsDedekindDomain Filter CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory BaseChangeAndInduction AutomorphicRepresentationsGL
 open AutomorphicComparison (Rp GLv)
 open LocalHarmonicAnalysis.LinkedSegments (Cl cl supp Cu dm)
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace HilbertGaloisRepresentation.A.At
@@ -132,8 +131,6 @@ open scoped NumberField Classical
 open NumberField IsDedekindDomain Filter CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory BaseChangeAndInduction AutomorphicRepresentationsGL
 open AutomorphicComparison (Rp GLv)
 open LocalHarmonicAnalysis.LinkedSegments (Cl cl supp Cu dm)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace HilbertGaloisRepresentation.A.At
@@ -275,7 +272,6 @@ theorem sat_z (I : AutomorphicTensorProduct.In) (tp : Ld.IsNormPreservingLocalIs
 end HilbertGaloisRepresentation.A.At
 namespace HilbertGaloisRepresentation.A
 open At
-set_option backward.isDefEq.respectTransparency false in
 theorem splitPlaceLocalDictionary_holds (I : AutomorphicTensorProduct.In) (Z : SupercuspidalCorrespondenceExists) (RS : LocalLanglandsCorrespondence.RecS) (RT : LocalLanglandsCorrespondence.ReciprocityTransport) (GD : QuaternionJacquetLanglands.QuaternionFixedVectorGlobalization) (UR : QuaternionJacquetLanglands.RestrictionToUnitaryGroup) : SplitPlaceLocalDictionary := by
   intro d σ χ π P hP τ h _ hτ
   obtain ⟨e, s⟩ := spl GD h hτ

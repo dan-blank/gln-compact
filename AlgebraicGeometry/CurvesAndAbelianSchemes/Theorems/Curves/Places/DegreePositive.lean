@@ -1,10 +1,8 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.IsCurveOver
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.AdelicIndex
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicCurve_one_le_deg
 
-set_option autoImplicit false
 set_option maxHeartbeats 3200000
 
 namespace AlgebraicCurve
@@ -25,7 +23,6 @@ namespace Divisor p2m_export "AlgebraicCurve.Divisor" "principal smul_def" end D
 variable {D : Divisor K F}
 end AlgebraicCurve
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -58,10 +55,7 @@ theorem solution {K F : Type*} [Field K] [Field F] [Algebra K F] [IsCurveOver K 
   AlgebraicCurve.one_le_deg₂ (K := K) (F := F) (P := P)
 end S_AlgebraicCurve_one_le_deg
 end FermatProofs
-end
-section
 
 namespace AlgebraicCurve
 theorem one_le_deg {K F : Type*} [Field K] [Field F] [Algebra K F] [IsCurveOver K F] (P : Place K F) : 1 ≤ P.deg := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicCurve_one_le_deg.solution
 end AlgebraicCurve
-end

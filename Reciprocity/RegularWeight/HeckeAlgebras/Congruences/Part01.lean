@@ -93,7 +93,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 open WeightedShifting
@@ -142,7 +141,6 @@ section
 open MvPolynomial
 open AutomorphyLiftingStatement hiding Pl
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace NRCRjC
@@ -220,7 +218,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 open WeightedShifting
@@ -309,7 +306,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 open WeightedShifting
@@ -380,7 +376,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 open WeightedShifting
@@ -438,7 +433,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 open WeightedShifting
@@ -626,7 +620,6 @@ open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open WeightedShifting
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace NRCRkSt
@@ -1002,7 +995,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open WeightedShifting
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace NRCRkB
@@ -1086,7 +1078,6 @@ open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open WeightedShifting
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace NRCRkD
@@ -1213,7 +1204,6 @@ open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open WeightedShifting
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 
@@ -1315,7 +1305,6 @@ open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open WeightedShifting
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace NRCRlB
@@ -1388,7 +1377,6 @@ open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open WeightedShifting
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace NRCRlMain

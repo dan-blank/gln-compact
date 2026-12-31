@@ -6,7 +6,6 @@ import Functoriality.SmallRank.AutomorphicForms.QuadraticInduction.NonSplitPlace
 open NumberField IsDedekindDomain
 open scoped Classical Pointwise
 noncomputable section
-set_option linter.style.haveILetI false
 set_option backward.isDefEq.respectTransparency false
 namespace TotallyRealFunctoriality.V4
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory AutomorphicRepresentationsGL AutomorphicRepresentationsGL.La

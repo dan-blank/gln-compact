@@ -14,7 +14,6 @@ open scoped NumberField Matrix Classical Kronecker
 open NumberField Matrix
 open ArithmeticGroupCohomology (GLq)
 open AutomorphicCohomology (matRep)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinGaloisProofs.l1a
 open AutomorphicCohomology.TensorUniformDenominator

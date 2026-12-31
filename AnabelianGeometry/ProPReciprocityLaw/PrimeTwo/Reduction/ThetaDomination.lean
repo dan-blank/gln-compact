@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.Reduction.TropicalTheta
 import AnabelianGeometry.ProPReciprocityLaw.Reduction.Domination
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Two.Tropical

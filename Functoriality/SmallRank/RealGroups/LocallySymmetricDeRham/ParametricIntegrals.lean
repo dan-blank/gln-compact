@@ -5,8 +5,6 @@ import Functoriality.SmallRank.AutomorphicForms.EisensteinContinuation.CuspidalU
 section
 open MeasureTheory Filter Topology
 open LocalHarmonicAnalysis UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace SmoothParametricIntegrals
@@ -118,8 +116,6 @@ section
 open scoped Matrix Topology Classical ComplexConjugate InnerProductSpace
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange EisensteinContinuation.N SymplecticTransfer LocallySymmetricDeRham.SmoothRepresentativeWeakClosed
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace SmoothParametricIntegrals
@@ -296,8 +292,6 @@ section
 open scoped Matrix Topology Classical ComplexConjugate InnerProductSpace
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange EisensteinContinuation.N SymplecticTransfer LocallySymmetricDeRham.SmoothRepresentativeWeakClosed
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace SmoothParametricIntegrals
@@ -416,8 +410,6 @@ section
 open scoped Matrix Topology Classical ComplexConjugate InnerProductSpace Pointwise
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange EisensteinContinuation.N SymplecticTransfer LocallySymmetricDeRham.SmoothRepresentativeWeakClosed
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace SmoothParametricIntegrals
@@ -538,8 +530,6 @@ section
 open scoped Matrix Topology Classical ComplexConjugate InnerProductSpace Pointwise
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange EisensteinContinuation.N SymplecticTransfer LocallySymmetricDeRham.SmoothRepresentativeWeakClosed
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace SmoothParametricIntegrals
@@ -590,8 +580,6 @@ section
 open scoped Matrix Topology Classical ComplexConjugate InnerProductSpace Pointwise
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange EisensteinContinuation.N SymplecticTransfer LocallySymmetricDeRham.SmoothRepresentativeWeakClosed
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace SmoothParametricIntegrals
@@ -705,8 +693,6 @@ section
 open scoped Matrix Topology Classical ComplexConjugate InnerProductSpace Pointwise
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange EisensteinContinuation.N SymplecticTransfer LocallySymmetricDeRham.SmoothRepresentativeWeakClosed
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace SmoothParametricIntegrals
@@ -845,8 +831,6 @@ section
 open scoped Matrix Topology Classical ComplexConjugate InnerProductSpace Pointwise
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange EisensteinContinuation.N SymplecticTransfer LocallySymmetricDeRham.SmoothRepresentativeWeakClosed
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace SmoothParametricIntegrals
@@ -970,8 +954,6 @@ end SmoothParametricIntegrals
 end LocallySymmetricDeRham
 end
 end
-section
-set_option linter.unusedVariables false
 namespace LocallySymmetricDeRham
 namespace SmoothRepresentativeWeakClosed
 theorem smoothDecayingRepresentative_holds : SmoothDecayingRepresentative := by
@@ -980,4 +962,3 @@ theorem smoothDecayingRepresentative_holds : SmoothDecayingRepresentative := by
   exact SmoothParametricIntegrals.rep_core hΦ hDec hOL hc hv hu0 hlev hW
 end SmoothRepresentativeWeakClosed
 end LocallySymmetricDeRham
-end

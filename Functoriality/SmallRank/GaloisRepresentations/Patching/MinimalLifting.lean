@@ -12,7 +12,6 @@ open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing I
 
 namespace PolarisedDeformation
 variable {l : ℕ} [Fact l.Prime]
-set_option linter.unusedSectionVars false
 
 theorem IsAttachedIntegerExponent.iso {K : Fld} [NumberField K] {n : ℕ} {π : AutomorphicRepresentationsGL.Cusp K (Fin n)} {ι : Ql l ≃+* ℂ} {e : ℤ}
     {R R₂ : Rep n (Ol l)} (h : IsAttachedIntegerExponent π ι e R) (r : IsRep (Gal K) R₂)

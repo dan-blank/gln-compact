@@ -3,7 +3,6 @@ import Results.Clauses.GaloisRepresentations.SatoTateConjugacy.MonomialRepresent
 import Reciprocity.LocalLanglands.WeilGroups.LocalMaps
 import Mathlib.FieldTheory.Galois.Profinite
 
-set_option autoImplicit false
 
 noncomputable section
 

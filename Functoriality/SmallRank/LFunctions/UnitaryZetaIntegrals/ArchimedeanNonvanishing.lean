@@ -6,8 +6,6 @@ import Functoriality.SmallRank.LFunctions.UnitaryUnfolding.SiegelSetsEmbedding
 section
 open NumberField Matrix MeasureTheory Filter Topology Set BoundedContinuousFunction
 open scoped ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.ZetaIntegralNonvanishing₂
 open SymplecticTransfer UnitaryLift
@@ -127,8 +125,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker
 open SymplecticTransfer UnitaryLift ZetaIntegralNonvanishing₂

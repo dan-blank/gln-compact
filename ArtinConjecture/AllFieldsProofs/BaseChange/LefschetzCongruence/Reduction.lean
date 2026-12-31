@@ -1,9 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.BaseChange.LefschetzCongruence.HomologyModPowers
 import ArtinConjecture.AllFields.BaseChange.LefschetzCongruence.Lefschetz.FreeComplexes
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace ArtinAllFieldsProofs.LefschetzTraceCongruence
 open CategoryTheory ArtinAllFields.Tr

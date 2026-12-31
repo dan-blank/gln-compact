@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.Operators.PreKernelBoxes.CutIndependence
 import ArtinConjecture.AllFieldsProofs.Operators.PreKernelBoxes.Translation
 import ArtinConjecture.AllFields.EveryField.Operators.EulerCycles.Interpolation.TameWildComponents
 import ArtinConjecture.AllFields.EveryField.Operators.KernelFaces.BlockMatrices
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical
 open Matrix Filter Topology Function IsLocalRing

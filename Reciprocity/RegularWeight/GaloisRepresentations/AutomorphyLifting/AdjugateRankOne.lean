@@ -1351,7 +1351,6 @@ theorem indep {E' : Cf l} (k c : ℕ) (hk : 3 * c + 1 ≤ k) (t1 : OE E') (V : M
 end FramedDeformation.SmallProductIndependence
 end
 end
-section
 
 namespace FramedDeformation.PseudoRepStatements
 
@@ -1361,7 +1360,6 @@ theorem newton_holds₂ : FramedDeformation.PseudoRepStatements.T.NewtonLemmaInt
 
 end FramedDeformation.PseudoRepStatements
 
-end
 section
 
 open Module

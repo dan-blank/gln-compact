@@ -1,11 +1,9 @@
 import ForMathlib.Compatibility.Declarations
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_ValuationSubring_exists_mem_decompositionSubgroup_restrictNormal_eq
 
 open scoped Pointwise
 
-set_option autoImplicit false
 
 namespace DecompositionRestrictionLift
 
@@ -582,7 +580,6 @@ theorem solution
     rw [hres, ρ.commutes]
 end S_ValuationSubring_exists_mem_decompositionSubgroup_restrictNormal_eq
 end FermatProofs
-end
 section
 
 open scoped Pointwise

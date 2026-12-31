@@ -5,7 +5,6 @@ import ArtinConjecture.GaloisFields.PadicGroups.PrincipalSeries.FiniteLength
 set_option autoImplicit false
 set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 200000
-set_option linter.style.haveILetI false
 open NumberField IsDedekindDomain Filter Topology Matrix MeasureTheory
 open scoped Classical Pointwise
 noncomputable section

@@ -8,7 +8,6 @@ import Functoriality.SmallRank.GaloisRepresentations.HarrisTrick.Statement
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace PolarisedDeformation.mm2
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory BaseChangeAndInduction AutomorphicTensorProduct
@@ -52,7 +51,6 @@ end
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace PolarisedDeformation.mm2
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory BaseChangeAndInduction AutomorphicTensorProduct
@@ -155,7 +153,6 @@ end
 section
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace PolarisedDeformation.mm2
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory BaseChangeAndInduction AutomorphicTensorProduct
@@ -258,7 +255,6 @@ end
 section
 open NumberField Filter IsDedekindDomain
 open scoped Classical Pointwise
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace PolarisedDeformation.mm2
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory BaseChangeAndInduction AutomorphicTensorProduct
@@ -337,7 +333,6 @@ end
 section
 open NumberField Filter IsDedekindDomain
 open scoped Classical Pointwise
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace PolarisedDeformation.mm2
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory BaseChangeAndInduction AutomorphicTensorProduct
@@ -503,7 +498,6 @@ end
 section
 open NumberField Filter IsDedekindDomain
 open scoped Classical Pointwise
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace PolarisedDeformation.mm2
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory BaseChangeAndInduction AutomorphicTensorProduct
@@ -688,7 +682,6 @@ end
 section
 open NumberField Filter IsDedekindDomain
 open scoped Classical Pointwise
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace PolarisedDeformation.mm2
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory BaseChangeAndInduction AutomorphicTensorProduct
@@ -752,7 +745,6 @@ end
 section
 open NumberField Filter IsDedekindDomain
 open scoped Classical Pointwise
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace PolarisedDeformation
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory BaseChangeAndInduction AutomorphicTensorProduct mm2

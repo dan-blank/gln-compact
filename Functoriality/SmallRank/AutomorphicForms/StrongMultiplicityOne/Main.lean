@@ -9,8 +9,6 @@ import Functoriality.SmallRank.RealGroups.WhittakerUniqueness.BigCell
 section
 open NumberField Matrix Set Filter Topology MeasureTheory
 open scoped Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.StrongMultiplicityOne₂
 open SymplecticTransfer EisensteinContinuation.N
@@ -80,10 +78,8 @@ theorem multiplicityOne_of_whittakerUniqueness (du : ∀ (W W' : Type) [Fintype 
 end LocalHarmonicAnalysis.StrongMultiplicityOne₂
 end
 end
-section
 namespace LocalHarmonicAnalysis
 open AutomorphicRepresentationsGL
 theorem StrongMultiplicityOne₂.uq : StrongMultiplicityOne₂.MatrixDatumUniqueness := fun _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ M μ _ _ _ _ _ a b c d e => M.uniq μ a b c d e
 theorem multiplicityOne₄ : MultiplicityOne₃ := StrongMultiplicityOne₂.multiplicityOne_of_whittakerUniqueness (StrongMultiplicityOne₂.du StrongMultiplicityOne₂.uq)
 end LocalHarmonicAnalysis
-end

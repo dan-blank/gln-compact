@@ -332,7 +332,6 @@ theorem conj_mem_iwahoriPowerSubgroupPi_of_prin {U : Subgroup (GQ w m)} (hU : U 
   exact mem_iwahoriPowerSubgroupPi_of_prin this M
 end prin
 
-section orb
 theorem orbit_coprime {G Ω : Type} [Group G] [MulAction G Ω] [Finite Ω] {l : ℕ} (hl : l.Prime)
     (h : ∀ g : G, ∃ e : ℕ, e.Coprime l ∧ ∀ ω : Ω, g ^ e • ω = ω) (b : Ω) :
     (Nat.card (MulAction.orbit G b)).Coprime l := by
@@ -367,7 +366,6 @@ theorem unit_of {T : Type} [CommRing T] {l n e : ℕ} (hn : (l : T) ^ n = 0) (he
   push_cast at this
   rw [hn, mul_zero, add_zero, mul_comm] at this
   exact ⟨⟨_, _, this, by rw [mul_comm]; exact this⟩, rfl⟩
-end orb
 
 section tame
 variable {F : Type} [Field F] [NumberField F] {q m : ℕ} {w : Fin q → HeightOneSpectrum (𝓞 F)}
@@ -522,7 +520,6 @@ theorem tr_apply {U V : Subgroup (GQ w m)} [Fintype (U ⧸ TameTaylorWilesSystem
   rw [FixedSubmoduleDiagonalResidue.heckeOperator_eq_sum_quotient, Submodule.coe_sum, Finset.sum_apply]
   simp only [mul_one, rho_apply]
 
-section rel
 theorem rel_self (U : Subgroup (GQ w m)) (z : Z) : z ∈ orbitModBotLevel D U z := ⟨1, U.one_mem, 1, one_mem _, by simp⟩
 
 theorem rel_symm {U : Subgroup (GQ w m)} {z z' : Z} (h : z' ∈ orbitModBotLevel D U z) : z ∈ orbitModBotLevel D U z' := by
@@ -573,7 +570,6 @@ theorem cnt_eq {U V : Subgroup (GQ w m)} [Fintype (U ⧸ TameTaylorWilesSystems.
   have e3 : (D.j (c.out : GQ w m))⁻¹ • x • D.j u • r = x • ((D.j (c.out : GQ w m))⁻¹ • D.j u • r) := by
     rw [← map_inv, comm_smul D hx]
   rw [e2, e3, mem_iff D (smul_x D V hx _), mem_iff D (smul_j D (V.inv_mem hv) _)]
-end rel
 
 section cut
 variable (U V : Subgroup (GQ w m)) [Fintype (U ⧸ TameTaylorWilesSystems.cap U V 1)]

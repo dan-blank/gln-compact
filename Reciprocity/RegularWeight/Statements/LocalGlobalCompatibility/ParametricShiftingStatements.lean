@@ -24,7 +24,6 @@ open LocalLiftingRing (Cf OE)
 open ArithmeticGroupCohomology (GLa GLq rationalToAdelicGL₅)
 open FramedDeformation (Trc HasRepresentativeNear TaylorWilesPrimes CyclotomicTowerGroup)
 open NormFunctor (TaylorWilesLevelData LvJ levelAwayFromPrime levelArithmeticSubgroup arithmeticSubgroupEmbedding sphericalHeckeMultiset IxS TwOf placesOverSplitPrimes heckeComparisonPlaces₂ AnnihilatesLatticeCohomology IntegersModPrimePow LatOf IsHyperspecialOutsideLevel AdmissibleFieldData IsPrincipalCongruenceLevel IsHeckeEigenvalueOfRep TorsionRepOfLevel TorsionLocalCondition mkT incO elementarySymmetricValue Cmn)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -156,7 +155,6 @@ open AutomorphyLiftingStatement (Ol Ql)
 open LocalLiftingRing (Cf OE)
 open ArithmeticGroupCohomology (GLq)
 open NormFunctor (LvJ levelArithmeticSubgroup LatOf)
-set_option linter.unusedVariables false
 open scoped Classical Matrix
 noncomputable section
 namespace WeightedShifting
@@ -221,7 +219,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open CharactersWithLocalConditions (Fld)
 open AutomorphyLiftingStatement (Ol Ql)
 open ArithmeticGroupCohomology (GLq)
-set_option linter.unusedVariables false
 open scoped Classical Matrix
 noncomputable section
 namespace WeightedShifting
@@ -286,7 +283,6 @@ open NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open CharactersWithLocalConditions (Fld)
 open AutomorphyLiftingStatement (Ol Ql)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -314,8 +310,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -361,8 +355,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -426,8 +418,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -474,8 +464,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -571,8 +559,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -615,8 +601,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -678,8 +662,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -708,8 +690,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -851,7 +831,6 @@ open LocalLiftingRing (Cf OE)
 open ArithmeticGroupCohomology (GLa GLq rationalToAdelicGL₅ localToAdelicGL Level Fn)
 open FramedDeformation (TaylorWilesPrimes)
 open NormFunctor (LvJ levelAwayFromPrime levelArithmeticSubgroup arithmeticSubgroupEmbedding TwOf placesOverSplitPrimes AnnihilatesLatticeCohomology IntegersModPrimePow IsHyperspecialOutsideLevel AdmissibleFieldData latticeRepBaseChange)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -914,7 +893,6 @@ open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open ArithmeticGroupCohomology (GLa GLq rationalToAdelicGL₅ localToAdelicGL Level)
 open NormFunctor (LvJ levelArithmeticSubgroup arithmeticSubgroupEmbedding AnnihilatesLatticeCohomology IntegersModPrimePow)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -938,8 +916,6 @@ end
 end
 section
 open MvPolynomial
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace PolynomialIntertwiningInduction
@@ -1032,7 +1008,6 @@ end
 end
 section
 open MvPolynomial
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace IntertwiningPolynomials₂
@@ -1100,8 +1075,6 @@ end
 section
 open MvPolynomial
 open ArithmeticGroupCohomology (Level)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace CoefficientRetractMaps
@@ -1181,7 +1154,6 @@ open MvPolynomial
 open AutomorphyLiftingStatement (Ol)
 open LocalLiftingRing (Cf OE)
 open NormFunctor (IntegersModPrimePow)
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace CoefficientExtension
@@ -1231,7 +1203,6 @@ open LocalLiftingRing (Cf OE)
 open ArithmeticGroupCohomology (GLa GLq rationalToAdelicGL₅)
 open FramedDeformation (Trc HasRepresentativeNear TaylorWilesPrimes CyclotomicTowerGroup)
 open NormFunctor (TaylorWilesLevelData LvJ levelAwayFromPrime levelArithmeticSubgroup arithmeticSubgroupEmbedding sphericalHeckeMultiset IxS TwOf placesOverSplitPrimes heckeComparisonPlaces₂ AnnihilatesLatticeCohomology IntegersModPrimePow LatOf IsHyperspecialOutsideLevel AdmissibleFieldData IsPrincipalCongruenceLevel IsHeckeEigenvalueOfRep TorsionRepOfLevel TorsionLocalCondition mkT incO elementarySymmetricValue Cmn)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -1278,7 +1249,6 @@ open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open FramedDeformation (Trc HasRepresentativeNear)
 open NormFunctor (mkT incO)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting

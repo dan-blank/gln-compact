@@ -2,7 +2,6 @@ import Functoriality.SmallRank.GaloisRepresentations.Automorphy.SteinbergIwahori
 import Functoriality.SmallRank.GaloisRepresentations.Automorphy.QuadraticDescent
 open NumberField IsDedekindDomain Matrix Filter
 open scoped TensorProduct Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicRepresentationsGL
 namespace SteinbergAndConvergenceLemmas

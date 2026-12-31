@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.Descent.Members
 import AnabelianGeometry.ProPReciprocityLaw.Motives.CurveMembersJacobian
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Motives

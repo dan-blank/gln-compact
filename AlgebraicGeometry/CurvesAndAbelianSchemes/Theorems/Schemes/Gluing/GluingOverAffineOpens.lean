@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_exists_hom_isPullback_opensInclusion_of_forall_affineOpens_isPullback
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
@@ -60,10 +58,8 @@ theorem solution
   exact ⟨_, _, _, hOI, h1, fun h => h2 (homOfLE h), h3, h4⟩
 end S_AlgebraicGeometry_Scheme_exists_hom_isPullback_opensInclusion_of_forall_affineOpens_isPullback
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 

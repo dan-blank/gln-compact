@@ -1,14 +1,12 @@
 import Functoriality.Statements.ArchimedeanParameters.LocalStatements
 open NumberField Complex Representation
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArchimedeanWeilGroup.IndInfty
 open AdmissibleField.In (atEm IndInf)
 open AutomorphicRepresentationsGL (RP CP restrictRealParameterToComplex weilInductionComplexReal incl)
 open InfinitePlace (mk)
 open ComplexEmbedding (conjugate)
-section basic
 theorem real_comp {F K : Type} [Field F] [Field K] (σ : F ≃+* K) (τ : K →+* ℂ) :
     (mk (τ.comp σ.toRingHom)).IsReal ↔ ComplexEmbedding.IsReal τ := by
   rw [InfinitePlace.isReal_mk_iff, ComplexEmbedding.isReal_iff, ComplexEmbedding.isReal_iff]
@@ -43,7 +41,6 @@ theorem complexTrace_finset_sum (h5 : W5) {ι : Type} (S : Finset ι) (a : ι �
   induction S using Finset.induction_on with
   | empty => simpa using h5.2.2.2.2.2.2.2.1
   | insert i S hi ih => rw [Finset.sum_insert hi, Finset.sum_insert hi, h5.2.2.2.2.2.1, ih]
-end basic
 section fam
 variable {k : CharactersWithLocalConditions.Fld} [NumberField k]
 theorem atEm_pos (φ : TotallyRealAndCMFunctoriality.Fam k) (u : k →+* ℂ) (hu : ¬ (mk u).IsReal) (e : u = (mk u).embedding) :

@@ -286,11 +286,9 @@ end OfDataK
 end FramedDeformation
 end
 end
-section
 
 theorem FramedDeformation.OfSt.data_holds (hE : FramedDeformation.T.ElemPath) : FramedDeformation.OfSt.Data := FramedDeformation.OfDataK.data_of hE
 
-end
 section
 
 open scoped Matrix Pointwise Classical
@@ -455,12 +453,9 @@ end FramedDeformation
 
 end
 end
-section
 
 theorem FramedDeformation.OfSt.gen_holds : FramedDeformation.OfSt.Gen := FramedDeformation.OfGenB.gen_aux
 
-end
-section
 
 namespace FramedDeformation
 
@@ -469,7 +464,6 @@ theorem offFam_holds (hE : T.ElemPath) : T.OffFam :=
 
 end FramedDeformation
 
-end
 section
 
 open scoped Matrix Classical
@@ -957,7 +951,6 @@ end ChainExistenceTangent
 end FramedDeformation
 end
 end
-section
 
 namespace FramedDeformation
 namespace ChainExistenceOfFamily
@@ -974,4 +967,3 @@ theorem chainEx_holds (h1 : T.TanBd) (h2 : T.LinPath) : T.ChainEx :=
 
 end FramedDeformation
 
-end

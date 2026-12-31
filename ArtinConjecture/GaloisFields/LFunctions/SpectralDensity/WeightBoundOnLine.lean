@@ -3,7 +3,6 @@ import ArtinConjecture.GaloisFields.LFunctions.SpectralDensity.ConductorSums
 import ArtinConjecture.GaloisFields.LFunctions.SpectralDensity.Statement
 import ArtinConjecture.GaloisFields.LFunctions.SpectralDensity.UniformBounds
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open MeasureTheory Complex Filter Set NumberField
 open scoped Classical ComplexConjugate Topology
 noncomputable section

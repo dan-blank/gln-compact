@@ -3,7 +3,6 @@ import AnabelianGeometry.CoveringTowers.Crowell.Intertwiner
 import AnabelianGeometry.CoveringTowers.Crowell.Topology
 import AnabelianGeometry.CoveringTowers.Crowell.Transport
 
-set_option autoImplicit false
 
 noncomputable section
 

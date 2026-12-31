@@ -1,6 +1,5 @@
 import Results.Clauses.GaloisRepresentations.LGroup.DescentStatement
 
-set_option autoImplicit false
 
 open NumberField
 

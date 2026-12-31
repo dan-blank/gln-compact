@@ -12,7 +12,6 @@ import Functoriality.SmallRank.PadicGroups.CasselmanShalika.SplitTorusCharacter
 import Functoriality.SmallRank.LFunctions.LocalRankinSelberg.LocalConverseTheorem
 section
 open MeasureTheory Finset
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryLift.S0
 section wint
@@ -113,7 +112,6 @@ end
 end
 section
 open MeasureTheory Finset
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryLift.S0
 variable {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [T2Space G]
@@ -226,7 +224,6 @@ end
 end
 section
 open MeasureTheory Finset
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryLift.S0
 theorem exists_eig {W : Type} [AddCommGroup W] [Module ℂ W] [FiniteDimensional ℂ W] (T : Module.End ℂ W)
@@ -373,7 +370,6 @@ end
 end
 section
 open MeasureTheory Finset
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryLift.S0
 variable {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [T2Space G]
@@ -487,7 +483,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryLift.S0
 open AdelicSymplecticBasics (Pl Fv)
@@ -574,7 +569,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryLift.S0
 open AdelicSymplecticBasics (Pl Fv)
@@ -635,8 +629,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
 open scoped Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift.S0
 open SymplecticTransfer
@@ -730,7 +722,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryLift.S0
 open AdelicSymplecticBasics (Pl Fv)
@@ -811,7 +802,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryLift.S0
 open AdelicSymplecticBasics (Pl Fv)
@@ -877,7 +867,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryLift.S0
 open AdelicSymplecticBasics (Pl Fv)
@@ -912,7 +901,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryLift.S0
 open AdelicSymplecticBasics (Pl Fv)

@@ -12,8 +12,6 @@ open AutomorphicCohomology (GfN eN KfN pulledBackGeneralLinearLevel cohomologyBo
 open AutomorphicCohomology.TwistCharacterVanishing (OperatorCoefficientsRelated dies_of_linearEquiv₂ dies_ker_prod dies_fst_of_prod dies_snd_of_prod)
 open ArtinGalois.ArchimedeanStandardDatum (GeneralLinearDatum₂ GiN SymmetricSpaceGL₂ ForallGeneralLinearData loI)
 open scoped ArtinGalois.ArchimedeanStandardDatum
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArtinAllFieldsLemmas.TrivialFlagType
 attribute [local instance] ArtinGalois.ArchimedeanStandardDatum.loI

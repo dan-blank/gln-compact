@@ -3,7 +3,6 @@ import AnabelianGeometry.TeichmullerForms.Theta.Nilsequences.Kernels
 import AnabelianGeometry.TeichmullerForms.Theta.Nilsequences.ThetaConstants
 import AnabelianGeometry.TeichmullerForms.Siegel.Theta.SymplecticForm
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Theta.Holomorphic

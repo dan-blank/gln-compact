@@ -2,7 +2,6 @@ import Motives.AbelianVarieties.ClassicalResults.AbelianVarieties.Specialisation
 import Results.Clauses.AbelianVarieties.GroupSchemes.NeronModel
 import Results.Clauses.AbelianVarieties.GroupSchemes.BaseChange
 
-set_option autoImplicit false
 
 noncomputable section
 namespace AbelianMotives.ClassicalResults₂.HalfTwist₂

@@ -10,8 +10,6 @@ namespace ArtinAllFieldsProofs.UnitKernelRegularity
 open ArtinAllFields ArtinAllFields.BaseChange₃ ArtinSoluble Iwasawa Fld
 
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedSectionVars false
 
 section gen
 variable {p : ℕ} {O Γ Δ Θ : Type} [CommRing O] [CommGroup Γ] [TopologicalSpace Γ]

@@ -7,7 +7,6 @@ import Functoriality.SmallRank.RealGroups.LanglandsClassification.Main
 section
 open NumberField IsDedekindDomain MeasureTheory Matrix Complex
 open scoped Classical ComplexConjugate ContDiff
-set_option linter.unusedVariables false
 noncomputable section
 namespace GT
 open AutomorphicRepresentationsGL hiding IsCusp
@@ -27,8 +26,6 @@ end
 section
 open Matrix Filter Topology
 open scoped ContDiff
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace GT.Bd
 open AutomorphicRepresentationsGL AutomorphicRepresentationsGL.Loc
@@ -85,8 +82,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace GT.HeckeCosetMatrices
 open AutomorphicRepresentationsGL hiding IsCusp
@@ -213,7 +208,6 @@ end
 end
 section
 open NumberField Matrix Complex
-set_option linter.unusedVariables false
 noncomputable section
 namespace GT.PrincipalSeriesExponentVanishing
 open AutomorphicRepresentationsGL hiding IsCusp
@@ -353,7 +347,6 @@ end
 end
 section
 open NumberField Matrix Complex MeasureTheory
-set_option linter.unusedVariables false
 noncomputable section
 namespace GT.PrincipalSeriesExponentVanishing
 open AutomorphicRepresentationsGL hiding IsCusp

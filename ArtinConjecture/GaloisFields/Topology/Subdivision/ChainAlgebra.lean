@@ -4,7 +4,6 @@ import ArtinConjecture.GaloisFields.Topology.BarycentricSubdivision.ConvexHull
 import ArtinConjecture.GaloisFields.Topology.BarycentricSubdivision.Naturality
 import ArtinConjecture.GaloisFields.Topology.BarycentricSubdivision.Mesh
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinGaloisProofs.SubdivisionArgument
 open ArtinGalois.FineTriangulation

@@ -3,7 +3,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Motives.FaltingsDictionary
 import AnabelianGeometry.TeichmullerForms.Prym.Polarisations
 import AnabelianGeometry.TeichmullerForms.Siegel.ConjugateTorus.Torsion
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Motives.Jacobians

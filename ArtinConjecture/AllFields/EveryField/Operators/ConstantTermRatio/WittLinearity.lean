@@ -5,7 +5,6 @@ import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryRing.Specialisation
 import ArtinConjecture.SolubleLayers.LinearMethod.Characters.GlobalRankOne.ReciprocityComparison
 import ArtinConjecture.AllFieldsProofs.Operators.KappaUniqueness.CyclotomicFactorContinuity
 import ArtinConjecture.AllFieldsProofs.Operators.ConstantTermLift.BigCell
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical
 open Matrix Filter Topology Function IsLocalRing

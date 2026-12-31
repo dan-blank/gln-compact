@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_AffineZariskiSite_isFinite_toBase_relativeGluingData
 
-set_option autoImplicit false
 
 universe u
 
@@ -57,10 +55,8 @@ theorem solution
   simp [IsAffineOpen.isoSpec_hom, e, h, U']
 end S_AlgebraicGeometry_Scheme_AffineZariskiSite_isFinite_toBase_relativeGluingData
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

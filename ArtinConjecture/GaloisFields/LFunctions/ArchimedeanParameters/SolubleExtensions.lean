@@ -5,7 +5,6 @@ import ArtinConjecture.GaloisFields.Assembly.BaseChange.FieldTowers
 import ArtinConjecture.GaloisFields.AutomorphicForms.WeakInduction.BoundedData
 import ArtinConjecture.GaloisFields.Statements.Hypotheses.GlobalAnalytic
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 open NumberField IsDedekindDomain Filter
 open scoped Classical
 noncomputable section

@@ -17,7 +17,6 @@ namespace G
 namespace FrobeniusTraceConstantExtension
 
 open B V UnramifiedGaloisCover FrobeniusTraceConstantExtension
-set_option linter.unusedSectionVars false
 
 theorem hilbertNinetyTrivialization_of_constantPlacesFixed (hC : ConstantPlacesFixed) (hPl : PlaceStabilizerIsOpen) : HilbertNinetyTrivialization := by
   intro k K _ _ _ _ hK Q s hTF l c hl hc hl0 Om _ _ _ _ _ F _ _ _ act eta xP cP ev P0 P1 g E Tl tl

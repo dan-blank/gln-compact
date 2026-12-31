@@ -11,7 +11,6 @@ open TranscendenceDegreeOne.E.Cx hiding X
 open MumfordTateTateForms.N (mx Tri)
 attribute [-instance] CStarMatrix.instHMulOfFintypeOfMulOfAddCommMonoid
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 section
 variable {K S ν : Type} [Field K] [CommRing S] [Fintype ν] [DecidableEq ν] (χ : S →+* Matrix ν ν K)
 def HasIntegralSize₂ (s : ℝ) (F : S) : Prop := ∀ y x, IsIntegral ℤ (χ F y x) ∧ ∀ σ : K →+* ℂ, card ν * ‖σ (χ F y x)‖ ≤ Real.exp s

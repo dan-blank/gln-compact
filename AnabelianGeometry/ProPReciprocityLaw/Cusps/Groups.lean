@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.Cusps.Levels
 import AnabelianGeometry.ProPReciprocityLaw.Cusps.Wreath
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP
 open Filter Topology Forms.Rigidity Cusps

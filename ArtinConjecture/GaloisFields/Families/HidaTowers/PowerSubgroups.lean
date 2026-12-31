@@ -2,8 +2,6 @@ import ArtinConjecture.GaloisFields.Statements.HidaSlices.ChainData
 import ArtinConjecture.SolubleLayers.Algebra.IwasawaAlgebra.Kernel
 import ArtinConjecture.SolubleLayers.Algebra.IwasawaAlgebra.ZpModules
 set_option autoImplicit false
-set_option linter.style.haveILetI false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinGaloisProofs.TowerImageFiniteness
 open ArtinSoluble ArtinSoluble.Z ArtinGalois.Z

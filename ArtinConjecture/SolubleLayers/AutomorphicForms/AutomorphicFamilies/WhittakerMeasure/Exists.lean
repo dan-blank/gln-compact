@@ -4,7 +4,6 @@ import ArtinConjecture.GaloisFields.AutomorphicForms.DerivativeStability.Main
 import ArtinConjecture.GaloisFields.AutomorphicForms.SpectralKernel.SpectralMeasureCombination
 noncomputable section
 open MeasureTheory Filter NumberField
-set_option linter.unusedSectionVars false
 namespace ArtinSoluble.X.Fr.WhittakerMeasure
 open ArtinGalois.AdelicMeasuresSpectralDensities ArtinGalois.AutomorphicAnalyticInputs ArtinGalois.Pair
 open ArtinGaloisProofs.SpectralMeasureMeasurability (hecke_eq word_good whittakerCoefficient_one_sum_mul)

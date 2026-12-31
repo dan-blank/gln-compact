@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.HeckeAlgebras.ModuloQMinusOne.MonomialMatric
 import ArtinConjecture.GaloisFields.HeckeAlgebras.ModuloQMinusOne.MonomialCosets
 import ArtinConjecture.GaloisFields.HeckeAlgebras.ModuloQMinusOne.OrbitsConvolution
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open NumberField IsDedekindDomain Matrix
 open scoped Classical
 noncomputable section

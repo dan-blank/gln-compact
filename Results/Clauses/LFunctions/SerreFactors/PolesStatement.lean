@@ -1,7 +1,6 @@
 import Results.Clauses.LFunctions.SerreFactors.Statement
 import Results.Clauses.LFunctions.Poles.Statement
 
-set_option autoImplicit false
 
 open NumberField
 

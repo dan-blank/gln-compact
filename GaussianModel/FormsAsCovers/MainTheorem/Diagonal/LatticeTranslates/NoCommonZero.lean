@@ -3,7 +3,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.Diagonal.Layers.FactorSections
 import GaussianModel.FormsAsCovers.MainTheorem.Diagonal.RelativeFreeModule.Denominators
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 

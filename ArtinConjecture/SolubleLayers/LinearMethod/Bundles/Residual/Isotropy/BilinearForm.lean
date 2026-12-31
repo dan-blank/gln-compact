@@ -1,5 +1,4 @@
 import ArtinConjecture.SolubleLayers.LinearMethod.Bundles.Residual.Isotropy.GaussPointCharts
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinSoluble.L.LagrangianBundles.Tr.Iso
 open Matrix Function Lines ArtinSoluble.R.Setting ArtinSoluble.R.Setting.PointWeights

@@ -66,7 +66,6 @@ open IwahoriModel (Rank)
 open FramedDeformation (TaylorWilesPrimes GlobalLiftingData OPt BlockMatrix₃)
 open ChangeOfWeight ChangeOfWeight.PatchingLocalRings ChangeOfWeight.WeightChangeSteps ChangeOfWeight.WeightDictionary
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace ReciprocityAssembly.ParahoricTwinLattice
 section
@@ -150,7 +149,6 @@ open IwahoriModel (Rank)
 open FramedDeformation (TaylorWilesPrimes GlobalLiftingData OPt BlockMatrix₃)
 open ChangeOfWeight ChangeOfWeight.PatchingLocalRings ChangeOfWeight.WeightChangeSteps ChangeOfWeight.WeightDictionary
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace ReciprocityAssembly.EndWeightAnnihilation
 section
@@ -234,7 +232,6 @@ open IwahoriModel (Rank)
 open FramedDeformation (TaylorWilesPrimes GlobalLiftingData OPt BlockMatrix₃)
 open ChangeOfWeight ChangeOfWeight.PatchingLocalRings ChangeOfWeight.WeightChangeSteps ChangeOfWeight.WeightDictionary
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace ReciprocityAssembly.ParahoricIwahoriLevel
 
@@ -272,7 +269,6 @@ open IwahoriModel (Rank)
 open FramedDeformation (TaylorWilesPrimes GlobalLiftingData OPt BlockMatrix₃)
 open ChangeOfWeight ChangeOfWeight.PatchingLocalRings ChangeOfWeight.WeightChangeSteps ChangeOfWeight.WeightDictionary
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace ReciprocityAssembly.EndWeightOccurrence
 
@@ -395,7 +391,6 @@ end ParahoricComparisonSecondPart
 end SemistableCompatibility
 end
 end
-section
 
 noncomputable section
 namespace SemistableCompatibility
@@ -410,7 +405,6 @@ theorem iwahoriToParahoric_of (h : SemistableCompatibility.ParahoricLifting.T.Pa
 end ParahoricLifting
 end SemistableCompatibility
 end
-end
 section
 
 open ChangeOfWeight Classicality NumberField IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing PolarisedDeformation
@@ -419,7 +413,6 @@ open IwahoriModel (Rank)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace SemistableCompatibility.ParahoricTwin
 
@@ -448,7 +441,6 @@ theorem twinP_holds : SemistableCompatibility.ParahoricLifting.T.ParahoricTwinOf
 end SemistableCompatibility.ParahoricTwin
 end
 end
-section
 
 namespace SemistableCompatibility.ParahoricLifting
 
@@ -457,7 +449,6 @@ theorem twinP : SemistableCompatibility.ParahoricLifting.T.ParahoricTwinOfIwahor
 theorem wtLatP : SemistableCompatibility.ParahoricLifting.T.WtLatP := SemistableCompatibility.ParahoricWeightLattice.wtLatP
 
 end SemistableCompatibility.ParahoricLifting
-end
 section
 
 open scoped Classical Matrix
@@ -467,7 +458,6 @@ open IwahoriModel (Rank)
 open FramedDeformation (TaylorWilesPrimes GlobalLiftingData OPt BlockMatrix₃)
 open ChangeOfWeight ChangeOfWeight.PatchingLocalRings ChangeOfWeight.WeightChangeSteps ChangeOfWeight.WeightDictionary
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace ReciprocityAssembly.ParahoricEndWeight
 
@@ -558,12 +548,10 @@ theorem localPlaceDataWithRows_holds (p : ℕ) [Fact p.Prime] {n₀ m : ℕ} : T
 
 end SemistableCompatibility
 end
-section
 
 namespace SemistableCompatibility.ParahoricLifting
 theorem semistableConditionsWithRows_holds : SemistableCompatibility.T.SemistableConditionsWithRows := SemistableCompatibility.atPWRS_of_localPlaceDataWithRows fun p _ _ _ => SemistableCompatibility.localPlaceDataWithRows_holds p
 end SemistableCompatibility.ParahoricLifting
-end
 section
 
 open scoped Matrix Classical Pointwise
@@ -626,7 +614,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdelicGL localComponentGL prodGL IsLev)
 open FramedDeformation (Trc HasRepresentativeNear TaylorWilesPrimes CyclotomicTowerGroup BlockMatrix₃ GlobalLiftingData BlockLocalCondition OPt)
 open NormFunctor
-set_option linter.unusedVariables false
 
 namespace SemistableCompatibility.ParahoricLifting
 open NormFunctor.PwM
@@ -854,7 +841,6 @@ open PolarisedDeformation hiding IsAttachedIntegerExponent hp hf Rg Known Out Re
 open AutomorphyLifting.E (IsAttachedHalfExponent hf)
 open AutomorphicRepresentationsGL (Cusp)
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace SemistableCompatibility.ParahoricLifting
@@ -961,7 +947,6 @@ open IwahoriModel (Rank)
 open FramedDeformation (GlobalLiftingData OPt BlockMatrix₃)
 open ChangeOfWeight ChangeOfWeight.PatchingLocalRings ChangeOfWeight.WeightChangeSteps
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace SemistableCompatibility.PlaceUnderConjugatePrime
 
@@ -1123,7 +1108,6 @@ open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing P
 open IwahoriModel (Rank)
 open FramedDeformation.GlobalPatchedRing ChangeOfWeight.PatchingLocalRings ChangeOfWeight.WeightChangeSteps
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace SemistableCompatibility.ParahoricLifting
 
@@ -1188,7 +1172,6 @@ theorem parahoricLiftingCore_of (hR : T.ReadyR) (h₀ : ChangeOfWeight.WeightCha
 end SemistableCompatibility.ParahoricLifting
 end
 end
-section
 
 namespace SemistableCompatibility.ParahoricLifting
 open ChangeOfWeight
@@ -1205,8 +1188,6 @@ theorem pTwoCP (sm : WeightDescent₂.T.SmallEx) (pre : ChangeOfWeight.T.PreEx) 
 theorem potentialAutomorphyLifting_of_iwahoriLevel (hP : T.PTwoCP) (hD : SemistableCompatibility.T.IwahoriDegreeShifting) (l3 : RegularReciprocity.St.GaloisRepExistsConjUnramified) (iwP : AutomorphyLifting.T.PotentiallyIwahoriLevel) (hB : ChangeOfWeight.T.BcY)
     (b2 : DeRhamReciprocity.FrattiniAvoidFieldKeepsJointImage) (b3 : DeRhamReciprocity.AvoidFieldsAndWitnesses) : SemistableCompatibility.Z.PotentialAutomorphyLifting := potentialAutomorphyLifting_of_degreeShifting hP hD semistableConditionsWithRows_holds l3 iwP hB b2 b3
 end SemistableCompatibility.ParahoricLifting
-end
-section
 
 namespace SemistableCompatibility.ParahoricLifting
 open ChangeOfWeight ReciprocityAssembly
@@ -1221,4 +1202,3 @@ theorem pTwoCP_holds : T.PTwoCP :=
 theorem potentialAutomorphyLifting_holds : SemistableCompatibility.Z.PotentialAutomorphyLifting :=
   potentialAutomorphyLifting_of_iwahoriLevel pTwoCP_holds iwahoriDegreeShifting_holds galoisRepExistsConjUnramified_holds DeRhamReciprocity.iwPot (ChangeOfWeight.nonPolarized_baseChange_of_galoisReps galM_false) DeRhamReciprocity.frattini_avoidFieldKeepsJointImage_holds DeRhamReciprocity.avoidFieldsAndWitnesses_holds
 end SemistableCompatibility.ParahoricLifting
-end

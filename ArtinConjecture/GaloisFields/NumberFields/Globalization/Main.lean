@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.NumberFields.Globalization.CompletionEmbedding
 import ArtinConjecture.GaloisFields.Statements.RamifiedPlaces.FieldConstruction
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 open NumberField
 noncomputable section
 namespace ArtinGaloisProofs.globN

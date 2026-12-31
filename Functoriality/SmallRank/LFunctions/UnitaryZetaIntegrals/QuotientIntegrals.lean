@@ -2,7 +2,6 @@ import Functoriality.SmallRank.LFunctions.UnitaryZetaIntegrals.Statements02
 section
 open Set Filter Topology MeasureTheory MeasureTheory.Measure
 open scoped ENNReal NNReal
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryLift
 open SymplecticTransfer
@@ -72,7 +71,6 @@ end
 section
 open Set Filter Topology MeasureTheory MeasureTheory.Measure
 open scoped ENNReal NNReal
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryLift.UnipotentQuotientIntegral₂
 open SymplecticTransfer
@@ -131,7 +129,6 @@ end
 section
 open Set Filter Topology MeasureTheory MeasureTheory.Measure
 open scoped ENNReal NNReal
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryLift.Xa
 open SymplecticTransfer
@@ -188,7 +185,6 @@ end
 section
 open Set Filter Topology MeasureTheory MeasureTheory.Measure
 open scoped ENNReal NNReal
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryLift.Xa
 open SymplecticTransfer

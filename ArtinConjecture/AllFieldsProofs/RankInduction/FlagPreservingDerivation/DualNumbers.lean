@@ -4,7 +4,6 @@ import ArtinConjecture.SolubleLayers.Algebra.CompleteLocalRings.Completeness
 import ArtinConjecture.AllFields.EveryField.RankInduction.AnalyticRingDefs
 import ArtinConjecture.AllFields.GaloisPoints.TriangularAlgebra
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 namespace ArtinAllFieldsProofs.FlaggedDualDerivations
 open IsLocalRing TrivSqZeroExt ArtinAllFields.Gal

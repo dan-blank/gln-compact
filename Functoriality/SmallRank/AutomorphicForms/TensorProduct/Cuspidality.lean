@@ -3,7 +3,6 @@ import Functoriality.SmallRank.AutomorphicForms.TensorProduct.LocalFactorsOnClas
 section
 open NumberField IsDedekindDomain Filter Matrix
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicTensorProduct
 open AutomorphicRepresentationsGL hiding WBC
@@ -114,7 +113,6 @@ theorem rk_dvd {ρ : CF k} {u : Pl k} {N : ℕ} (h : ∀ b ∈ supp (localCompon
     obtain ⟨b, mb, rfl⟩ := Multiset.mem_map.1 m
     rw [h b mb]
 end
-section
 theorem b7 (I : In) : B7 := fun k _ _ hk u N a X A τ z hN hai uX uτ cl pX W => by
   obtain ⟨cu, dma, M, _, _, s, σ, η, C, w, π₀, A₀, ok, hov, -, uπ₀, cπ₀, uA₀, wA₀, pA₀⟩ := hai
   have hw : und C.le w = u := mem_placesOver₅.1 (hov ▸ Finset.mem_singleton_self w)
@@ -147,14 +145,12 @@ theorem b7u (I : In) : B7u := fun k _ _ hk u N a A τ z hN hai uτ cl W => by
     exact ⟨χ⁻¹, TensorLocalData.cont_inv' kχ, fun v => by simp [nχ v], classDual_character χ⟩
   · intro Z' uZ' wZ
     rw [sing_B hB cτ τ (unit_one.2 uτ) uZ' wZ rfl]; exact pτ
-end
 end AutomorphicTensorProduct
 end
 end
 section
 open NumberField IsDedekindDomain Filter Matrix
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicTensorProduct
 open AutomorphicRepresentationsGL hiding WBC
@@ -253,7 +249,6 @@ end
 section
 open NumberField IsDedekindDomain Filter Matrix
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicTensorProduct
 open AutomorphicRepresentationsGL hiding WBC

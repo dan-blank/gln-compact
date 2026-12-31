@@ -668,14 +668,12 @@ theorem lift_uniq (P : Ideal Zb) [P.IsPrime] {m : ℕ} (hm : 0 < m) (hmP : (m : 
 end DworkFamily.DworkGeometryAllRanks.JacobiGaussSums
 end
 end
-section
 noncomputable section
 namespace DworkFamily.DworkGeometryAllRanks
 namespace T
 def AlgebraicOverRatFuncFieldAnyRank : Prop := Algebra.IsAlgebraic (IntermediateField.adjoin ℚ ({DworkFamily.tt} : Set DworkFamily.Kb)) DworkFamily.Kb
 end T
 end DworkFamily.DworkGeometryAllRanks
-end
 end
 section
 
@@ -1055,7 +1053,6 @@ end CyclotomicTraceField
 end DworkFamily.DworkGeometryAllRanks
 end
 end
-section
 
 noncomputable section
 namespace DworkFamily.DworkGeometryAllRanks
@@ -1066,13 +1063,11 @@ theorem frk : T.CyclotomicFrobeniusPowerAnyRank := CyclotomicTraceField.frk
 end DworkFamily.DworkGeometryAllRanks
 
 end
-end
 section
 
 open CharactersWithLocalConditions AutomorphyLiftingStatement Finset
 open scoped Classical
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace DworkFamily.DworkMonodromyAllRanks.EigenspaceLabels
 variable {N n u : ℕ}

@@ -12,8 +12,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open CharactersWithLocalConditions (Fld)
 open AutomorphyLiftingStatement (Ol Ql)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace CuspFormGaloisPoint
@@ -53,8 +51,6 @@ open AutomorphicComparison (Rp GLv)
 open CharactersWithLocalConditions (Fld)
 open AutomorphyLiftingStatement (Ol Ql)
 open IwahoriModel.VH (UUa unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace GaloisPointGeneric
@@ -142,8 +138,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions (Fld)
 open AutomorphyLiftingStatement (Ol Ql)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace CuspidalDecomposition
@@ -208,8 +202,6 @@ open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open IwahoriModel.VH (UUa unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂)
 open ArithmeticGroupCohomology (Level)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace CuspidalIsotypicVectors
@@ -235,8 +227,6 @@ section
 open NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (Rp GLv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace CuspidalEigenline
@@ -262,8 +252,6 @@ end CuspidalEigenline
 end WeightedShifting
 end
 end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 theorem qPt_holds : QPt := CuspFormGaloisPoint.qPt
@@ -272,5 +260,4 @@ theorem crDec_holds [IwahoriModel.Rank] : IwahoriLiftingStatements.Decomposition
 theorem crIso_holds [IwahoriModel.Rank] : IwahoriLiftingStatements.IsotypicVectorsLevelFixed := CuspidalIsotypicVectors.crIso
 theorem crLine_holds [IwahoriModel.Rank] : IwahoriLiftingStatements.SphericalVectorsAtMostLine := CuspidalEigenline.crLine
 end WeightedShifting
-end
 end

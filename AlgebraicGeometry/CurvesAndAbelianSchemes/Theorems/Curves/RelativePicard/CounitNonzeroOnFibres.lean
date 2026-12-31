@@ -15,10 +15,8 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.TwoAffineOpenC
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothProperCurve.FiniteMapBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothProperCurve.CohomologyFinite
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RelativePicard.FibreCohomologyPullback
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_baseChangeHom_comp_horizontal
 
-set_option autoImplicit false
 
 universe u
 
@@ -123,10 +121,8 @@ theorem _root_.FermatProofs.S_AlgebraicGeometry_Scheme_Modules_baseChangeHom_com
 end AlgebraicGeometry.Scheme.Modules
 end S_AlgebraicGeometry_Scheme_Modules_baseChangeHom_comp_horizontal
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 
@@ -143,10 +139,8 @@ theorem AlgebraicGeometry.Scheme.Modules.baseChangeHom_comp_horizontal
           Scheme.Modules.baseChangeHom h₂ ((Scheme.Modules.pullback g').obj F) ≫
             (Scheme.Modules.pushforward π'').map ((Scheme.Modules.pullbackComp g'' g').hom.app F) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_Scheme_Modules_baseChangeHom_comp_horizontal.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_isIso_baseChangeHom_of_forall_exists_isPullback
 
-set_option autoImplicit false
 
 universe u
 
@@ -257,10 +251,8 @@ theorem _root_.FermatProofs.S_AlgebraicGeometry_Scheme_Modules_isIso_baseChangeH
 end AlgebraicGeometry.Scheme.Modules
 end S_AlgebraicGeometry_Scheme_Modules_isIso_baseChangeHom_of_forall_exists_isPullback
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 
@@ -277,11 +269,9 @@ theorem AlgebraicGeometry.Scheme.Modules.isIso_baseChangeHom_of_forall_exists_is
       IsIso (Scheme.Modules.baseChangeHom hv.w ((Scheme.Modules.pullback u).obj F))) :
     IsIso (Scheme.Modules.baseChangeHom hcart.w F) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_Scheme_Modules_isIso_baseChangeHom_of_forall_exists_isPullback.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_isIso_baseChangeHom_of_twoAffineOpenCover
 attribute [-simp] TwoChartCech.Mumford.dK_apply TwoChartCech.Mumford.ι0_apply TwoChartCech.Mumford.ι1_apply TwoChartCech.KerCoprod.dK_apply TwoChartCech.KerCoprod.ι1_apply TwoChartCech.KerCoprod.ι0_apply
 
-set_option autoImplicit false
 
 universe u
 
@@ -717,12 +707,10 @@ theorem solution
 
 end S_AlgebraicGeometry_Scheme_Modules_isIso_baseChangeHom_of_twoAffineOpenCover
 end FermatProofs
-end
 section
 attribute [-instance] AlgebraicGeometry.Scheme.Hom.opensMapFinal AlgebraicGeometry.RelPicard.RigidifiedLineBundle.setoid AlgebraicGeometry.RelPicard.RigidifiedLineBundle.instInhabited
 attribute [-simp] AlgebraicGeometry.tilde.functorCompPullbackSpecIso_app AlgebraicGeometry.RelPicard.RigidifiedLineBundle.mk.sizeOf_spec AlgebraicGeometry.RelPicard.RigidifiedLineBundle.mk.injEq NeronModelInfra.specGenericFibreInclusion_eq NeronModelInfra.genericFibreRestrict_coe_comp_snd NeronModelInfra.genericFibreRestrict_coe_comp_fst TwoChartCech.Mumford.dK_apply TwoChartCech.Mumford.ι0_apply TwoChartCech.Mumford.ι1_apply TwoChartCech.KerCoprod.dK_apply TwoChartCech.KerCoprod.ι1_apply TwoChartCech.KerCoprod.ι0_apply
 
-set_option autoImplicit false
 
 universe u
 
@@ -741,11 +729,9 @@ theorem AlgebraicGeometry.Scheme.Modules.isIso_baseChangeHom_of_twoAffineOpenCov
     (hcart : IsPullback g' π' π (Scheme.TwoAffineOpenCover.specMap A A')) :
     IsIso (Scheme.Modules.baseChangeHom hcart.w F) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_Scheme_Modules_isIso_baseChangeHom_of_twoAffineOpenCover.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_RelPicard_isIso_baseChangeHom_pushforward_of_forall_fibre
 attribute [-simp] AlgebraicGeometry.tilde.functorCompPullbackSpecIso_app TwoChartCech.Mumford.dK_apply TwoChartCech.Mumford.ι0_apply TwoChartCech.Mumford.ι1_apply TwoChartCech.KerCoprod.dK_apply TwoChartCech.KerCoprod.ι1_apply TwoChartCech.KerCoprod.ι0_apply
 
-set_option autoImplicit false
 
 universe u
 
@@ -859,11 +845,9 @@ theorem solution
   exact e1.symm.toEquiv.subsingleton
 end S_AlgebraicGeometry_RelPicard_isIso_baseChangeHom_pushforward_of_forall_fibre
 end FermatProofs
-end
 section
 attribute [-simp] AlgebraicGeometry.tilde.functorCompPullbackSpecIso_app TwoChartCech.Mumford.dK_apply TwoChartCech.Mumford.ι0_apply TwoChartCech.Mumford.ι1_apply TwoChartCech.KerCoprod.dK_apply TwoChartCech.KerCoprod.ι1_apply TwoChartCech.KerCoprod.ι0_apply
 
-set_option autoImplicit false
 
 universe u
 
@@ -884,11 +868,9 @@ theorem AlgebraicGeometry.RelPicard.isIso_baseChangeHom_pushforward_of_forall_fi
     IsIso (Scheme.Modules.baseChangeHom
       (RelPicard.BaseChange.baseChangeSnd_snd' (cc := c) (ψ := ψ)) F) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_RelPicard_isIso_baseChangeHom_pushforward_of_forall_fibre.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_RelPicard_pullback_map_counit_app_ne_zero_of_forall_fibre
 attribute [-simp] AlgebraicGeometry.tilde.functorCompPullbackSpecIso_app TwoChartCech.Mumford.dK_apply TwoChartCech.Mumford.ι0_apply TwoChartCech.Mumford.ι1_apply TwoChartCech.KerCoprod.dK_apply TwoChartCech.KerCoprod.ι1_apply TwoChartCech.KerCoprod.ι0_apply
 
-set_option autoImplicit false
 
 universe u
 
@@ -1024,11 +1006,9 @@ theorem solution
   AlgebraicGeometry.RelPicard.CounitNonvanishing.main R c ε h𝔉 t M hM exists_place_above₆ x
 end S_AlgebraicGeometry_RelPicard_pullback_map_counit_app_ne_zero_of_forall_fibre
 end FermatProofs
-end
 section
 attribute [-simp] AlgebraicGeometry.tilde.functorCompPullbackSpecIso_app TwoChartCech.Mumford.dK_apply TwoChartCech.Mumford.ι0_apply TwoChartCech.Mumford.ι1_apply TwoChartCech.KerCoprod.dK_apply TwoChartCech.KerCoprod.ι1_apply TwoChartCech.KerCoprod.ι0_apply
 
-set_option autoImplicit false
 
 universe u
 

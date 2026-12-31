@@ -1,7 +1,6 @@
 import Results.AllFields.Purity.Companions
 import Results.Clauses.GaloisRepresentations.WeightMonodromy.FontaineMazurEquivalences
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField IsDedekindDomain Filter

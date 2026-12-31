@@ -2,7 +2,6 @@ import AnabelianGeometry.TeichmullerForms.Prym.Immersion
 import AnabelianGeometry.TeichmullerForms.Moduli.LocalModels
 import AnabelianGeometry.TeichmullerForms.Moduli.Fields
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Prym

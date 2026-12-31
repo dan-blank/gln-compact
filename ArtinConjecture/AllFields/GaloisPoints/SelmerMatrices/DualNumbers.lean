@@ -1,7 +1,6 @@
 import ArtinConjecture.SolubleLayers.SelmerGroups.Representations.Presentations
 import ArtinConjecture.SolubleLayers.SelmerGroups.Cochains.Continuity
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.Gal.Mx
 open ArtinSoluble Matrix
 variable {A R X Y T G Ω ι m l : Type} [CommRing A] [CommRing R] [Algebra A R] [AddCommGroup X] [Module A X] [AddCommGroup Y] [Module A Y]

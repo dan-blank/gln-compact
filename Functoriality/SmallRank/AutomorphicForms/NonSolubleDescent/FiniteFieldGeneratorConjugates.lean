@@ -10,7 +10,6 @@ import Functoriality.SmallRank.AutomorphicForms.CuspidalBasics.IdeleClassCompact
 section
 open Polynomial
 open scoped Classical
-set_option linter.unusedSectionVars false
 namespace NonSolubleDescent.FiniteFieldGeneratorConjugates
 variable {F κ : Type} [Field F] [Fintype F] [Field κ] [Fintype κ] [Algebra F κ]
 
@@ -131,7 +130,6 @@ end
 section
 open Polynomial DefiniteUnitaryGroup
 open scoped Classical
-set_option linter.unusedSectionVars false
 namespace NonSolubleDescent.LocalDivisionAlgebraExists
 section
 variable {k L F κ : Type} [NontriviallyNormedField k] [IsUltrametricDist k] [NormedField L] [IsUltrametricDist L]
@@ -199,7 +197,6 @@ end
 section
 open Polynomial DefiniteUnitaryGroup
 open scoped Classical
-set_option linter.unusedSectionVars false
 namespace NonSolubleDescent.LocalDivisionAlgebraExists
 section
 variable {k L F κ : Type} [NontriviallyNormedField k] [IsUltrametricDist k] [NormedField L] [IsUltrametricDist L]
@@ -336,7 +333,6 @@ end
 section
 open Polynomial IsDedekindDomain NumberField DefiniteUnitaryGroup DefiniteUnitaryGroup.CyclicAlgebraConstruction AutomorphyLiftingStatement
 open scoped Classical NumberField Valued
-set_option linter.unusedSectionVars false
 namespace NonSolubleDescent.LocalDivisionAlgebraExists
 
 theorem exists_unr {k : Type} [NontriviallyNormedField k] [IsUltrametricDist k] [ProperSpace k] [CharZero k]
@@ -438,7 +434,6 @@ end
 section
 open NumberField Filter Matrix
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonSolubleDescent
 def FrC : Prop := ∀ (K L : Type) [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L],
@@ -454,7 +449,6 @@ end
 section
 open NumberField Filter Matrix
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonSolubleDescent
 open AutomorphicRepresentationsGL hiding WBC
@@ -494,8 +488,6 @@ end
 section
 open NumberField Filter IsDedekindDomain
 open scoped Classical Pointwise nonZeroDivisors
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonSolubleDescent
 namespace BaseChangeCharacterTensor
@@ -529,8 +521,6 @@ end
 section
 open NumberField Filter IsDedekindDomain
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonSolubleDescent
 namespace BaseChangeCharacterTensor
@@ -548,8 +538,6 @@ end
 section
 open NumberField IsDedekindDomain Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonSolubleDescent
 namespace CosetOrbitSums

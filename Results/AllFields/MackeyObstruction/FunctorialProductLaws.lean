@@ -5,7 +5,6 @@ import Results.AllFields.Descent.TrivialBaseChange
 import Results.AllFields.Descent.DescentOnModels
 import Functoriality.SmallRank.LFunctions.TensorProduct.ConverseTheoremConclusion
 
-set_option autoImplicit false
 
 open NumberField Matrix
 

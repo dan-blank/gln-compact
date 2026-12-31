@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.EveryField.Companions.RigidExponentials
 import ArtinConjecture.AllFields.EveryField.MainConjecture.Pole.Banach
 import ArtinConjecture.SolubleLayers.LinearMethod.Blocks.Rank.TateGaloisCohomology
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical Matrix PowerSeries
 namespace ArtinAllFieldsProofs.MinorOrders
@@ -17,9 +16,6 @@ open ArtinAllFields.EF.LocalAtP (OfType IsOrd V2)
 open scoped ArtinAllFields.EF.An
 variable {p N : ℕ} [Fact p.Prime] [Fact (7 ≤ p)] [NeZero N] {𝔈 : Curve p} {E : ImagQuad p} {B : Base p} {F : Fld E} [B.Over F.G] {u : B.PrimesAboveP F.K} {𝒯 : Torus u.K}
   {t : Bool} {C : CompleteFieldOverPadicComplex p} {R : Type} [CommRing R] [IsCNL R] [PComplete p R] {X S T : F.Lev} {j : CompletedUnramifiedIntegers p u.K →+* R}
-set_option linter.unusedSimpArgs false
-set_option linter.style.haveILetI false
-set_option linter.unusedSectionVars false
 
 theorem val_map {G ι A A' : Type} [CommRing A] [CommRing A'] (f : A →+* A') (c : Form G ι A) (z : G → ι → A) :
     (c.map f).val (fun g i => f (z g i)) = f (c.val z) := by

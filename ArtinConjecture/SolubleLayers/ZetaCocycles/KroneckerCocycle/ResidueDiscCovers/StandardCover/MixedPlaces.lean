@@ -16,7 +16,6 @@ open Matrix NumberField Filter Topology Function
 namespace ArtinSoluble.Z.K.ResidueDiscCover.StandardCover
 open C.Rec (Disc M Emb Pole)
 open scoped C.Rec.Symb
-set_option linter.unusedSectionVars false
 variable {k : Type} [Field k] [NumberField k] {p : ℕ} [Fact p.Prime] {ι : ℂ →+* ℂ_[p]} {n J : Type} [Fintype n] [Fintype J]
   {𝕂 κ : Type} [NormedField 𝕂] [NormedAlgebra (PadicAlgCl p) 𝕂] {B : P.Boundary p 𝕂} {f : ℕ} [Field κ] [Fintype κ] [CharP κ p]
 

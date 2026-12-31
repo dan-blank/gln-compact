@@ -1,6 +1,5 @@
 import Functoriality.SmallRank.NumberFields.CharactersWithLocalConditions.Statement
 open NumberField IsDedekindDomain Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RamanujanSelberg.AlgebraicClosureModel
 open CharactersWithLocalConditions (Fld Qb Zb)

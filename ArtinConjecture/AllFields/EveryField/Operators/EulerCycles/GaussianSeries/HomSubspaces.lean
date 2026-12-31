@@ -4,7 +4,6 @@ import ArtinConjecture.AllFields.EveryField.Operators.MayerVietoris.AdelicDomain
 import ArtinConjecture.AllFields.Complexes.OrdinaryChains.Local.Components
 import ArtinConjecture.SolubleLayers.LinearMethod.ZetaOperator.KernelDefs
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped Classical ComplexOrder
 open Matrix Function
 namespace ArtinAllFields.EF.Op.EulerCycleRatio.GaussianSeries₂

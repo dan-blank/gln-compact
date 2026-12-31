@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EveryField.RankInduction.AnalyticRingDefs
 import ArtinConjecture.AllFieldsProofs.EveryField.ArcExistence.NewtonMethod
 import ArtinConjecture.AllFieldsProofs.EveryField.ArcExistence.LeadingForm
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical PowerSeries
 open ArtinSoluble ArtinSoluble.CA ArtinAllFields ArtinAllFields.EF

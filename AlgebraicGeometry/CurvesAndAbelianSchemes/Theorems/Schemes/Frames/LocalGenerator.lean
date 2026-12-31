@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_bijective_smul_of_forall_exists_bijective_smul
 
-set_option autoImplicit false
 
 universe u
 
@@ -76,7 +74,6 @@ theorem solution
   FrameLocalSol.main M σ V h
 end S_AlgebraicGeometry_Scheme_Modules_bijective_smul_of_forall_exists_bijective_smul
 end FermatProofs
-end
 section
 
 universe u

@@ -100,7 +100,6 @@ theorem conj_ex (v : RamanujanSelberg.Pl F) : ∃ v', St.ConjAt v v' := by
 end RegularReciprocity.WeilDeligneComparison₂
 end
 end
-section
 noncomputable section
 namespace RegularReciprocity.WeilDeligneComparison₂
 variable {H V Y : Type} [Group H] [AddCommGroup V] [Module ℂ V] [AddCommGroup Y] [Module ℂ Y]
@@ -163,7 +162,6 @@ theorem schur (πV : Representation ℂ H V) (πY : Representation ℂ H Y) (hV 
   exact ⟨LinearEquiv.ofBijective M ⟨LinearMap.ker_eq_bot.1 hk, LinearMap.range_eq_top.1 hr⟩, heq⟩
 
 end RegularReciprocity.WeilDeligneComparison₂
-end
 end
 section
 open NumberField DworkFamily.St

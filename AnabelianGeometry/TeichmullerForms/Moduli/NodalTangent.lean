@@ -2,8 +2,6 @@ import AnabelianGeometry.TeichmullerForms.Moduli.NodalFibre
 import AnabelianGeometry.TeichmullerForms.Moduli.Nodal.Derivations
 import AnabelianGeometry.TeichmullerForms.Moduli.Deformation
 
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Moduli

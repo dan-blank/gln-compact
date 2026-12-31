@@ -5,7 +5,6 @@ section
 open scoped Classical NumberField Matrix
 open IsDedekindDomain Matrix
 open TameTaylorWilesSystems (Fv Gv IwahoriSubgroup₃ Kx)
-set_option linter.unusedSimpArgs false
 
 noncomputable section
 namespace NormFunctor.ParahoricBruhatDecomposition
@@ -172,7 +171,6 @@ end
 section
 
 open TameTaylorWilesSystems (cap)
-set_option linter.unusedVariables false
 noncomputable section
 namespace NormFunctor.HeckeOrbitSumProduct
 section gen
@@ -423,8 +421,6 @@ open scoped Matrix Classical NumberField
 open Matrix IsDedekindDomain
 open TameTaylorWilesSystems (Fv Gv IwahoriSubgroup₃ Kx Mon)
 open TameTaylorWilesSystems.ParahoricHeckeTheory (Rb ParahoricUnitGroup IsMonomialMatrix₃ dg pw)
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace NormFunctor.MonomialFactorization
 section val
@@ -551,8 +547,6 @@ open Matrix IsDedekindDomain
 open TameTaylorWilesSystems (Fv Gv IwahoriSubgroup₃ Kx Mon Par)
 open TameTaylorWilesSystems.ParahoricHeckeTheory (Rb ParahoricUnitGroup IsMonomialMatrix₃ dg pw)
 open NormFunctor.MonomialFactorization (StandardIwahori IwahoriPowerDiagonalSubgroup HasDiagonalPowersModMaximal)
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace NormFunctor.PermutationDoubleCosets
 section val
@@ -673,8 +667,6 @@ open scoped Matrix Classical NumberField
 open Matrix IsDedekindDomain
 open TameTaylorWilesSystems (Fv Gv IwahoriSubgroup₃ Kx Mon Par cap diagonalPowerOnSet uniformiserDiagonal₂ firstS lastIndices)
 open TameTaylorWilesSystems.ParahoricHeckeTheory (ParahoricUnitGroup dg pw)
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace NormFunctor.LocalHeckeFormula
 variable {F : Type} [Field F] [NumberField F] {v : HeightOneSpectrum (𝓞 F)} {m : ℕ}
@@ -748,7 +740,6 @@ section
 
 open TameTaylorWilesSystems (cap)
 open NormFunctor.HeckeOrbitSumProduct (trans_left trans_right heckeOperator_one_eq_sum_doubleCosets)
-set_option linter.unusedVariables false
 namespace NormFunctor.C
 theorem hLevelM (h' : NormFunctor.C.HExact) : NormFunctor.C.HLevel := by
   intro F _ _ q w m M ϖ u T N _ _ _ ρ hT hm

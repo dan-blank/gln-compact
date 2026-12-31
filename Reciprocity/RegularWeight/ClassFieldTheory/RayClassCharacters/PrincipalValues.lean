@@ -18,7 +18,6 @@ open ArithmeticGroupCohomology (rationalToAdelicGL₅ localToAdelicGL)
 open NormFunctor (IwahoriPowerSubgroupPi)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace PrincipalValueDefs
@@ -64,9 +63,7 @@ end PrincipalValueDefs
 end Classicality
 end
 end
-section
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace ResidualValueCongruences
@@ -104,7 +101,6 @@ theorem congr_two (A B Y P : K) (h : A * B * Y * P = 1) (hP : ‖P - 1‖ < 1) :
 end ResidualValueCongruences
 end Classicality
 end
-end
 section
 
 open ChangeOfWeight Filter NumberField CategoryTheory
@@ -116,7 +112,6 @@ open PolarisedDeformation (PS)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace PrincipalValueAssembly
@@ -177,7 +172,6 @@ open LocalLiftingRing (Cf OE)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace TopElementarySymmetric
@@ -206,7 +200,6 @@ open PolarisedDeformation (PS)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace ProductValueCongrOne
@@ -273,7 +266,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace SmallDeterminantDefs
@@ -309,7 +301,6 @@ open LocalLiftingRing (Cf OE)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace DeepLevelDefs
@@ -340,13 +331,11 @@ open IwahoriModel (Rank)
 open ArithmeticGroupCohomology (rationalToAdelicGL₅ prodGL localComponentGL localToAdelicGL)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace LocalComponentDiagonalMembership
 open T UnitTorsionStatements CentralUnitDefs ScalarUnitMatrixComponents ScalarNearOneLevel
 section
-set_option linter.unusedSectionVars false
 variable {L : Fld} [NumberField L] {m : ℕ}
 theorem cmp_loc_self (w : Pl L) (x : GL (Fin m) (Fv L w)) : localComponentGL w (localToAdelicGL w x) = x :=
   Units.ext (Matrix.ext fun _ _ => AutomorphicRepresentationsGL.ev_update_self _ _ _)
@@ -364,7 +353,6 @@ theorem component_loc_tk_eq_scalar_zpow (v w : Pl L) (b : Bool) : localComponent
   · rw [cmp_loc_ne h, if_neg h, zpow_zero, map_one]
 end
 section
-set_option linter.unusedSectionVars false
 variable [Rank] {l : ℕ} [Fact l.Prime] {E : Cf l} {L : Fld} [NumberField L] [IsCMField L] {q : ℕ} {U : Ultrafilter ℕ}
   (F : UnitaryHeckeFrame l E L q U)
 def tq (n : ℕ) (γ : Lˣ) (a : Fin (q + q) → ℤ) (i : Fin (q + q)) : (Fv L (F.Λ₂.w n i))ˣ :=

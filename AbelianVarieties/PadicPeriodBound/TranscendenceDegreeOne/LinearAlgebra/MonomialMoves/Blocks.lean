@@ -12,7 +12,6 @@ open AbcFoundations HCone HeightLimitLattices HeightLimitLattices.Gr HeightLimit
 open MumfordTateTateForms.N (mx Tri)
 open JetModuleSystems.S MumfordTateTateForms.LG MumfordTateTateForms.LG.Raw JetModuleSystems.Vl MvPolynomial MumfordTateTateForms.AW
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 attribute [-instance] CStarMatrix.instHMulOfFintypeOfMulOfAddCommMonoid
 abbrev MonomialBlockAuxType (g : ℕ) := MvPolynomial (Fin (g + g)) ℤ
 theorem map_pairing_intCast_mul {σ ι S : Type} [Fintype σ] [DecidableEq σ] [Fintype ι] [CommRing S] (n : (σ →₀ ℕ) → S) (H : Matrix ι ι ℤ) (T : Matrix ι ι (MvPolynomial σ ℤ)) :

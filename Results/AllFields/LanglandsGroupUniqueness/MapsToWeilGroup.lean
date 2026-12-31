@@ -1,7 +1,6 @@
 import Results.AllFields.LanglandsGroupUniqueness.FrobeniusClassesCriterion
 import Results.AllFields.LanglandsGroupUniqueness.CentralLines
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 noncomputable section

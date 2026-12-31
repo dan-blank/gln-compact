@@ -18,8 +18,6 @@ namespace Member
 def MemberDifferenceFunctional (A B Y : Member a) : ℝ :=
   -ip (Y.leg (1 : ZMod p)) (A.leg (0 : ZMod p) ⊞₂ B.leg OnePoint.infty)
 variable {X Y Z L A B : Member a}
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 theorem Compat.memberInner_nonneg (h : Compat X Y) : 0 ≤ ipL X Y := by
   have := (Y.leg_opp zero_ne_infty).ip_add_ip_nonpos (X.leg (1 : ZMod p))
   rw [inner_leg_leg_of_ne h zero_ne_one'.symm, inner_leg_leg_of_ne h infty_ne_one.symm] at this

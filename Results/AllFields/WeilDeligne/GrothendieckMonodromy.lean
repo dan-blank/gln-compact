@@ -4,7 +4,6 @@ import Reciprocity.AllWeights.PadicHodgeTheory.LocalGlobalCompatibility.Unramifi
 import Reciprocity.FontaineMazur.Automorphy.CMFields.FinitePlaces.AwayFromEll
 import Results.Clauses.EtaleCohomology.Automorphy.CommonIsobaricSum
 
-set_option autoImplicit false
 
 open NumberField IsDedekindDomain Matrix FontaineMazurTheory.Automorphy.CMFields
 

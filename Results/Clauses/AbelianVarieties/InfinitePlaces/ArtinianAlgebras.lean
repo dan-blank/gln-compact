@@ -1,6 +1,5 @@
 import Results.Clauses.AbelianVarieties.Statements.InfinitePlaces
 
-set_option autoImplicit false
 
 namespace MainClauses.AbelianCuspForms.IArtinian
 open IsLocalRing

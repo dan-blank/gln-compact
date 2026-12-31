@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.IsCurveOver
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.FunctionFields.FiniteOverTranscendental
-section
 namespace FermatProofs.S_AlgebraicCurve_IsCurveOver_finiteDimensional_adjoin_simple_of_transcendental_of_essFiniteType
 
-set_option autoImplicit false
 
 open AlgebraicCurve IntermediateField
 
@@ -69,10 +67,8 @@ theorem solution
   exact AlgebraicCurve.finiteDimensional_adjoin_of_transcendental x ht
 end S_AlgebraicCurve_IsCurveOver_finiteDimensional_adjoin_simple_of_transcendental_of_essFiniteType
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 p2m_open "AlgebraicCurve~finiteDimensional_adjoin_of_transcendental IntermediateField"
 

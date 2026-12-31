@@ -2,7 +2,6 @@ import Results.AllFields.ClassicalForms.Steps
 import Results.AllFields.EigenvalueQuarter.DihedralSigns
 import AutomorphicForms.GeneralLinear.EveryPlace.Assembly
 
-set_option autoImplicit false
 
 open MainClauses.ArithmeticGeometry.Congruence Dihedral in
 theorem MainClauses.ArithmeticGeometry.Congruence.s_dihedral : St_dihedral := fun F _ _ => by

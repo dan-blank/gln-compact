@@ -6,8 +6,6 @@ import Functoriality.SmallRank.ClassFieldTheory.ArtinMap.GlobalNorm
 
 open scoped Matrix Classical NumberField
 open IsDedekindDomain IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 
 namespace TameTaylorWilesSystems
 namespace HeckeEigensystems

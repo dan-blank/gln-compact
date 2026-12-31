@@ -12,7 +12,6 @@ import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.NonsplitLoc
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Towers.BranchPoint.LeadingVector
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Towers.BranchPoint.PlaceCase
 
-section
 
 namespace AbsoluteGrothendieck.CrossedProductExtension.W82
 variable (p : ℕ) [Fact p.Prime]
@@ -67,4 +66,3 @@ theorem picardReductionImplication_holds₆_atEveryPrime : NonsplitBranchPointMa
 
 end AbsoluteGrothendieck.CrossedProductExtension.W82
 
-end

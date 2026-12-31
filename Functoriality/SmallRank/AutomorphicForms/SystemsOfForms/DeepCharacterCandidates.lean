@@ -4,8 +4,6 @@ import Functoriality.SmallRank.AutomorphicForms.SystemsOfForms.Basic
 section
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SolubleTowers.N
@@ -158,8 +156,6 @@ end DeepCharacterCandidates
 end SolubleTowers.N
 end
 end
-section
-set_option linter.unusedVariables false
 namespace SolubleTowers.N
 theorem finiteDeepCandidates_holds (I : AutomorphicTensorProduct.In) (WS : WsA) (W : ExactLiftsAreWeakLifts) (S : SyA) (CU : CliffU) (SC : SplitC) (hAC : CyclicInductionAndBaseChange) (hT : TwF) (hA : SolubleTowers.ArtinReciprocityForCharacters)
     (hO : EqualOrbitSums) (hM : MtA) (hXC : WeakCyclicLiftsExact₂) (gd : AllDescentProperties) (qa : ExactLiftsAllDegrees) : FiniteDeepCandidates := by
@@ -168,4 +164,3 @@ theorem finiteDeepCandidates_holds (I : AutomorphicTensorProduct.In) (WS : WsA) 
   exact DeepCharacterCandidates.cand c I WS W S CU SC hAC hT hA hO hM hXC (qa _) le_rfl g.1 g.2.1
     (qa _ c.F c.M c.F c.K c.tc c.sol (Nat.lt_succ_self _) le_rfl c.h c.hM).1 inv sy rs dp
 end SolubleTowers.N
-end

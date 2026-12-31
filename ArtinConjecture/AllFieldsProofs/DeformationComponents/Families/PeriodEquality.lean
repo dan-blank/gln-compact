@@ -6,7 +6,6 @@ import ArtinConjecture.AllFieldsProofs.DeformationComponents.Families.Factor
 import ArtinConjecture.AllFieldsProofs.CrystallineLifting.FamilyPeriods.TwistedFamily
 import ArtinConjecture.AllFieldsProofs.CrystallineLifting.FamilyPeriods.PeriodBaseChange
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.CrystallinePath
 variable {p : ℕ} [Fact p.Prime]

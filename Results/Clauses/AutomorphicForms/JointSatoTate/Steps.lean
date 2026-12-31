@@ -1,7 +1,6 @@
 import Results.Clauses.AutomorphicForms.JointSatoTate.Statement
 import Results.Clauses.AutomorphicForms.JointSatoTate.AnalyticSteps
 
-set_option autoImplicit false
 
 noncomputable section
 

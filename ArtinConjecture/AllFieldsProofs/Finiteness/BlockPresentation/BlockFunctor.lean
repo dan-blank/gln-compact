@@ -4,8 +4,6 @@ import ArtinConjecture.AllFieldsProofs.Finiteness.BlockPresentation.InductionTen
 import ArtinConjecture.AllFieldsProofs.Finiteness.BlockPresentation.ExactFunctor
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.ChartFlagComparison.ComparisonMap
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical
 

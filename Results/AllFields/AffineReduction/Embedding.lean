@@ -1,7 +1,6 @@
 import Results.AllFields.WeightFiltration.GeometricStatements
 import Results.AllFields.AffineReduction.ClosedSubschemes
 
-set_option autoImplicit false
 
 open AlgebraicGeometry CategoryTheory Limits AffineSpace EtaleCohomologyTheory
 

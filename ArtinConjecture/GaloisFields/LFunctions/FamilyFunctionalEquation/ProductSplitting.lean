@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.LFunctions.FamilyFunctionalEquation.CodiscreteZeros
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField IsDedekindDomain Filter Topology
 noncomputable section
 open scoped Classical
@@ -28,7 +27,6 @@ theorem exists_inverseLFactor_ne_zero_of_lt_re {x : LocalCorrespondence.LF} {n :
     _ = (1 / (x.q : ℝ)) ^ m := by rw [Real.rpow_neg hq0.le, Real.rpow_natCast, one_div, inv_pow]
     _ < r := hm
 
-section gam
 theorem gammaC_inv_diff : Differentiable ℂ (fun s : ℂ => (Complex.Gammaℂ s)⁻¹) := by
   have h2 : (2 * (Real.pi : ℂ)) ≠ 0 := mul_ne_zero two_ne_zero (Complex.ofReal_ne_zero.2 Real.pi_ne_zero)
   have e : (fun s : ℂ => (Complex.Gammaℂ s)⁻¹) =
@@ -45,7 +43,6 @@ theorem gammaC_inv_ne {z : ℂ} (hz : 0 < z.re) : (Complex.Gammaℂ z)⁻¹ ≠ 
   unfold Complex.Gammaℂ
   exact mul_ne_zero (mul_ne_zero two_ne_zero (Complex.cpow_ne_zero_iff.2 (Or.inl h2)))
     (Complex.Gamma_ne_zero_of_re_pos hz)
-end gam
 
 section invLFactorInfinite
 theorem invLFactorComplex_cons (c : ℤ × ℂ) (P : ArtinGalois.Par.ComplexParameter₅) (s : ℂ) :

@@ -6,7 +6,6 @@ import Motives.AbelianVarieties.Shtukas.Basic.AlmostAll
 import Motives.AbelianVarieties.Shtukas.Chart.ReadingFlags
 open scoped FiniteCoverTheory.Flags
 
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace ShtukaTheory

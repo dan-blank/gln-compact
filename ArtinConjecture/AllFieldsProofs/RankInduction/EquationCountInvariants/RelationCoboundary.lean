@@ -4,7 +4,6 @@ import ArtinConjecture.AllFields.GaloisPoints.GeneratorsRelations.LocalAbelianLi
 import ArtinConjecture.SolubleLayers.SelmerGroups.Duality.LocalInvariant
 
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 namespace ArtinAllFieldsProofs.CandidateLiftErased

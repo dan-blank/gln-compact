@@ -3,8 +3,6 @@ import Functoriality.SmallRank.TraceFormula.UnitaryComparison.LimitsOfContractio
 section
 open Filter Topology
 open scoped InnerProductSpace ComplexConjugate Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceComparison.FiniteTraceFormula
 open Spec
@@ -112,8 +110,6 @@ end
 section
 open Filter Topology
 open scoped InnerProductSpace ComplexConjugate Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceComparison.FiniteTraceFormula
 open Spec
@@ -192,8 +188,6 @@ end
 section
 open Filter Topology
 open scoped InnerProductSpace ComplexConjugate Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceComparison.FiniteTraceFormula
 open Spec
@@ -304,8 +298,6 @@ end
 section
 open Filter Topology
 open scoped InnerProductSpace ComplexConjugate Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceComparison.FiniteTraceFormula
 open Spec

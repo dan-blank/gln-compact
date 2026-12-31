@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.Selmer.LiftingObstruction.Defs
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.DualSelmerFiniteLayers
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.EveryFieldAutomorphy ArtinSoluble ArtinSoluble.L ArtinAllFields.Gal IsLocalRing ArtinAllFieldsProofs.SquareZeroLiftDefects

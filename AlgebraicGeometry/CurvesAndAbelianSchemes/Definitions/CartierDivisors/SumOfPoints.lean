@@ -2,7 +2,6 @@ import Mathlib.AlgebraicGeometry.Limits
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CartierDivisors.OfPoint
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.SymmetricPower
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits
 

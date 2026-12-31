@@ -13,8 +13,6 @@ open PolarisedDeformation (PS)
 open IwahoriModel (Rank)
 open ArithmeticGroupCohomology (GLa)
 open NormFunctor (LvJ)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace SatakeDoubleCosetOperators
@@ -72,7 +70,6 @@ open AutomorphyLiftingStatement (Ql)
 open LocalLiftingRing (Cf OE)
 open PolarisedDeformation (PS)
 open IwahoriModel (Rank)
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace SatakeLabels

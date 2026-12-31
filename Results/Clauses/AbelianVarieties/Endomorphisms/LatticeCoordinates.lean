@@ -1,7 +1,6 @@
 import Results.Clauses.AbelianVarieties.Statements.HomomorphismSteps
 import Results.Clauses.AbelianVarieties.TateModules.InducedMatrix
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AbelianCuspForms

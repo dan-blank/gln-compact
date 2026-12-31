@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.NeronModels.GenericFibreRestrictionInjective
-section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_isCommutative_of_isCommutative_genericFibre
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 
@@ -84,10 +82,8 @@ theorem solution
   CommutativeOfGenericFibre.main K LB h
 end S_GoodReductionJacobian_RelativeGroupLaw_isCommutative_of_isCommutative_genericFibre
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 

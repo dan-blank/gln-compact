@@ -2,7 +2,6 @@ import AnabelianGeometry.CoveringTowers.Crowell.Topology
 import AnabelianGeometry.CoveringTowers.Profinite.Cover
 import AnabelianGeometry.CoveringTowers.Unique.Koszul
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower.Unique
 

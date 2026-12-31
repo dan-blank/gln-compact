@@ -5,7 +5,6 @@ import ArtinConjecture.AllFields.Chains.ToCochainComplex
 import ArtinConjecture.AllFields.Chains.Homotopy
 import ArtinConjecture.AllFields.Chains.Orbits
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.Pat.RankOne₂
 open CategoryTheory ArtinAllFields.CyclicPatchedModules ArtinAllFields.Ch
 open ArtinSoluble.Z.K (map_cob cob_cons cob_map cob_smul cob_sum)

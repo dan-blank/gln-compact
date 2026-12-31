@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.LGroup.Stability.Words
 import AnabelianGeometry.TeichmullerForms.LGroup.Stability.FreeFactor
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.HyperbolicCurveLGroup.Stability

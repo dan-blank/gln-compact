@@ -1,7 +1,6 @@
 import AnabelianGeometry.CoveringTowers.Crowell.Basic
 import AnabelianGeometry.CoveringTowers.Exact.Basic.Rigidity
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower.Exact.Kernel
 

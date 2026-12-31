@@ -12,7 +12,6 @@ import Functoriality.SmallRank.GaloisRepresentations.AttachedRepresentations.Cry
 section
 
 open Matrix Polynomial IsLocalRing Cardinal
-set_option linter.unusedSectionVars false
 
 namespace AutomorphyLifting.X.TameUnipotentConjugacy
 variable {a q l : ℕ}
@@ -278,7 +277,6 @@ end
 section
 
 open Matrix IsLocalRing LocalLiftingRing LocalLiftingRing.A CharactersWithLocalConditions AutomorphyLiftingStatement TameTaylorWilesSystems.TameRingJordanTypes
-set_option linter.style.haveILetI false
 
 namespace AutomorphyLifting.X.TameUnipotentConjugacy
 variable {l : ℕ} [Fact l.Prime] {E : Cf l} {q a : ℕ} {z : OE E}

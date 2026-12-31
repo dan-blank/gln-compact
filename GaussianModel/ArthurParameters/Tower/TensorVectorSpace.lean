@@ -7,7 +7,6 @@ open CategoryTheory Limits Module Function RamanujanBound
 
 noncomputable section
 
-set_option linter.unusedSectionVars false
 
 variable {k : Type} [Field k] {V V' V'' : Type} [AddCommGroup V] [Module k V] [Module.Finite k V] [AddCommGroup V'] [Module k V'] [Module.Finite k V']
   [AddCommGroup V''] [Module k V''] [Module.Finite k V''] {C D : Type*} [Category C] [Category D]

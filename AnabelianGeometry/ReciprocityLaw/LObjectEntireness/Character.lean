@@ -10,7 +10,6 @@ import AnabelianGeometry.ReciprocityLaw.LObject.Values
 import AnabelianGeometry.ReciprocityLaw.EulerProducts
 import AnabelianGeometry.ReciprocityLaw.HodgeTateWeights.Embeddings
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.LObjectEntireness
 open NumberField Filter Topology LObject CompletedGroupRing

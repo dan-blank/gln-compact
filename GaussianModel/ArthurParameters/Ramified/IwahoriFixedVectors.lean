@@ -3,7 +3,6 @@ import GaussianModel.ArthurParameters.BaseChange.HilbertUnitaryRepresentations
 import GaussianModel.ArthurParameters.Satake.ChamberHecke
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArthurParameters.Ramified
 open Cartan Chevalley _root_.ArthurParameters.Bound

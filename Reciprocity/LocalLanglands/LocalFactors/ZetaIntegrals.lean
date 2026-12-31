@@ -2,7 +2,6 @@ import Reciprocity.LocalLanglands.LocalFactors.Propositions
 import Reciprocity.LocalLanglands.GodementJacquet.RankinSelbergFactors
 import Results.Clauses.AutomorphicForms.CuspFormCorrespondence.GodementJacquetFactors
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Complex MeasureTheory

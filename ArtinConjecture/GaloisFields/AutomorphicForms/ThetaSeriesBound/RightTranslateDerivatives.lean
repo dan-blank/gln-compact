@@ -4,8 +4,6 @@ import ArtinConjecture.GaloisFields.AutomorphicForms.ThetaConvergence.Archimedea
 import ArtinConjecture.GaloisFields.AutomorphicForms.ThetaConvergence.LocalConstancy
 import ArtinConjecture.GaloisFields.AutomorphicForms.ThetaConvergence.Reduction
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open NumberField Filter Topology
 open scoped Classical
 noncomputable section

@@ -51,7 +51,6 @@ theorem ordw_bounds_iff_mem_space_negBranchDivisor_atEveryPrime (hGal : GaloisTh
     · rw [if_neg hb] at h1
       exact ⟨by omega, fun _ => h1⟩
 
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in

@@ -5,7 +5,6 @@ set_option autoImplicit false
 noncomputable section
 namespace ArtinGaloisProofs.SliceExistenceAndDensity
 open ArtinSoluble ArtinSoluble.Iwasawa
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [Fact p.Prime] {A B G H : Type} [CommRing A] [CommRing B] [CommGroup G] [TopologicalSpace G]
   [CommGroup H] [TopologicalSpace H]
 

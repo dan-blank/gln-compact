@@ -2,7 +2,6 @@ import AnabelianGeometry.CoveringTowers.Exact.Irreducible.Basic
 import AnabelianGeometry.CoveringTowers.Exact.Irreducible.LatticeCocycle
 import AnabelianGeometry.CoveringTowers.Exact.Irreducible.Order
 
-set_option autoImplicit false
 
 noncomputable section
 

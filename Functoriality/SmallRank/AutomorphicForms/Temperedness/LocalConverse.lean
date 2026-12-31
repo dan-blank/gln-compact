@@ -4,7 +4,6 @@ import Functoriality.SmallRank.AutomorphicForms.Temperedness.MatrixCoefficientDe
 section
 open NumberField IsDedekindDomain MeasureTheory Matrix Complex Filter Topology
 open scoped Classical ComplexConjugate ENNReal
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace RamanujanSelberg.LocalConverseAbstract
@@ -77,7 +76,6 @@ end
 section
 open NumberField IsDedekindDomain MeasureTheory Matrix Complex Filter Topology
 open scoped Classical ComplexConjugate ENNReal
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace RamanujanSelberg

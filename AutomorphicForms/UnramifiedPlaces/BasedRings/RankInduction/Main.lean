@@ -1,7 +1,6 @@
 import AutomorphicForms.UnramifiedPlaces.BasedRings.RankInduction.Induction
 import AutomorphicForms.UnramifiedPlaces.BasedRings.RankInduction.DeepChamber
 import AutomorphicForms.UnramifiedPlaces.BasedRings.BasisCoefficients
-set_option autoImplicit false
 open Filter Multiset
 open scoped Classical
 noncomputable section

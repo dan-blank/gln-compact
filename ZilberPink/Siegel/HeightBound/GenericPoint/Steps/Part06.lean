@@ -1,5 +1,4 @@
 import ZilberPink.Siegel.HeightBound.GenericPoint.Branch
-set_option autoImplicit false
 noncomputable section
 namespace SiegelZilberPink.SiegelHeightBound
 open Matrix Complex Filter Topology Metric

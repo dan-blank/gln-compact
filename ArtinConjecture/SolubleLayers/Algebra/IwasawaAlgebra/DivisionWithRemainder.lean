@@ -49,7 +49,6 @@ section Weierstrass
 variable [IsFiniteZpModule p G] [IsLocalRing A] [PComplete p A] {θ θ' : Iwasawa A G}
 include p
 
-set_option linter.unusedSectionVars false
 
 theorem isPrimitive_iff [IsFiniteZpModule p H] [IsMulTorsionFree H] (φ : G →ₜ* H) (hφ : ∀ g, φ g = 1 → IsOfFinOrder g) :
     IsPrimitive θ ↔ mapCoeff H (residue A) (push A φ θ) ≠ 0 := by

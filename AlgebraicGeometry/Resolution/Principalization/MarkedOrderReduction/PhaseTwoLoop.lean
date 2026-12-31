@@ -31,7 +31,6 @@ noncomputable section
 
 namespace Hironaka
 
-section AuxTriple
 
 abbrev phaseTwoTriple (T : MarkedTriple.{u})
     (s : MarkedBlowupData T.structMap T.ideal T.mult T.boundary) : MarkedTriple.{u} :=
@@ -67,9 +66,7 @@ theorem phaseTwoTriple_valid (hG : GeomInputs.{u}) {T : MarkedTriple.{u}} (hT : 
     orderAt_topNonMonomial_le_phaseTwoInv hG hT s
   exact (valid_withNonMonomial_pow_sup_pow h1 hv hord).1
 
-end AuxTriple
 
-section Round
 
 theorem isMarked_phaseTwoCall (hG : GeomInputs.{u}) {T : MarkedTriple.{u}} (hT : T.Valid)
     (A : Principalization.{u}) (s : MarkedBlowupData T.structMap T.ideal T.mult T.boundary)
@@ -330,9 +327,7 @@ theorem goodStage_phaseTwoStep (hG : GeomInputs.{u}) (hinv : IsoInvariance.{u}) 
   exact MarkedBlowupData.concat_stage_of_forall s (phaseTwoTail hG hT A s hcont) hinv
     (fun D => GoodStage T.mult D) (isoInvariantStage_goodStage_of_two_le hm) hs ht i hi
 
-end Round
 
-section Loop
 
 theorem phaseTwoCont_of_phaseTwoCont_phaseTwoLoop (hinv : IsoInvariance.{u})
     (T : MarkedTriple.{u}) (rc : (S : MarkedTriple.{u}) → S.dim ≤ T.dim → S.Seq)
@@ -496,7 +491,6 @@ theorem isLocallyMonomialTriple_topTriple_phaseTwo (hG : GeomInputs.{u}) (hinv :
       (phaseTwo hinv T (recCall T A))).exists_monomial_of_orderAt_eq_zero hzero
   exact ⟨U, hxU, e, hU.trans (foldr_ofFn_mul_eq_prod _ _).symm⟩
 
-end Loop
 
 end Hironaka
 

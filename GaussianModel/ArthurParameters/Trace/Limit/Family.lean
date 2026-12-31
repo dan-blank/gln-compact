@@ -4,7 +4,6 @@ import GaussianModel.Ramanujan.Cycles.Degree.Multiplicity
 import GaussianModel.Ramanujan.Variety.Smooth.LaurentChart
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArthurParameters.Limit
 open Module Function IsLocalRing RamanujanBound Variety

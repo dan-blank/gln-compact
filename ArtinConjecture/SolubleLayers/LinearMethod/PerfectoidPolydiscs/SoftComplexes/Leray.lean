@@ -1,7 +1,6 @@
 import ArtinConjecture.SolubleLayers.LinearMethod.PerfectoidPolydiscs.SoftComplexes.DirectImage
 open Filter Topology Set
 namespace ArtinSoluble.L.BerkovichSpaces.SoftComplexes
-set_option linter.unusedSectionVars false
 variable {X X' Y A B : Type} [TopologicalSpace X] [TopologicalSpace X'] [TopologicalSpace Y] [AddCommGroup A] [AddCommGroup B]
   {𝒞 : Cx X A} {𝒟 : Cx X' B} {Z : Set X} {Z' : Set X'} {g : X → Y} {g' : X' → Y} {k n : ℤ} {a : A} {T : A →+ B}
 

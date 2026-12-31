@@ -1,6 +1,5 @@
 import AnabelianGeometry.SectionConjecture.GoodReduction.OrdersAndDegrees
 
-set_option autoImplicit false
 
 noncomputable section
 namespace SectionsAndComplements.FunctionField₂.AlmostAllGoodReduction

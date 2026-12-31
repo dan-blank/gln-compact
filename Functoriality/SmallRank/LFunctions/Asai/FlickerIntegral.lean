@@ -13,7 +13,6 @@ import Functoriality.SmallRank.LFunctions.MirabolicIntegrals.ConjugationBasic
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ENNReal ComplexOrder
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.A
 open AutomorphicRepresentationsGL RankinSelbergTheory CMBaseChange
@@ -54,7 +53,6 @@ end
 section
 open Matrix Set
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.A.DistinguishedPeriods
 open AutomorphicRepresentationsGL RankinSelbergTheory
@@ -168,7 +166,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ENNReal ComplexOrder
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.BumpFriedbergIntegral
 open AutomorphicRepresentationsGL RankinSelbergTheory CMBaseChange
@@ -300,8 +297,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ENNReal NNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.BumpFriedbergIntegral.BumpFriedbergEulerProduct
 open AutomorphicRepresentationsGL RankinSelbergTheory
@@ -330,8 +325,6 @@ end
 section
 open NumberField MeasureTheory Set Filter
 open scoped ENNReal NNReal Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.BumpFriedbergIntegral.BumpFriedbergEulerProduct
 open AutomorphicRepresentationsGL AutomorphicRepresentationsGL.Loc SymplecticTransfer AdelicSymplecticBasics RankinSelbergTheory.IntegralFactorisation
@@ -499,8 +492,6 @@ end
 section
 open NumberField MeasureTheory Set Filter
 open scoped ENNReal NNReal Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.BumpFriedbergIntegral.BumpFriedbergEulerProduct
 open AutomorphicRepresentationsGL AutomorphicRepresentationsGL.Loc SymplecticTransfer AdelicSymplecticBasics RankinSelbergTheory.IntegralFactorisation
@@ -620,8 +611,6 @@ end
 section
 open NumberField MeasureTheory Set Filter
 open scoped ENNReal NNReal Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.BumpFriedbergIntegral.BumpFriedbergEulerProduct
 open AutomorphicRepresentationsGL AutomorphicRepresentationsGL.Loc SymplecticTransfer AdelicSymplecticBasics RankinSelbergTheory.IntegralFactorisation
@@ -734,8 +723,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ENNReal ComplexOrder
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.BumpFriedbergIntegral.BumpFriedbergEmbedding
 open LocalHarmonicAnalysis.MirabolicRankinSelberg (emb upperLeftEmbedMatrix emb_val upperLeftEmbedMatrix_apply xk xk_val_eq_xM xM_apply_eq_dite)
@@ -930,8 +917,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ENNReal ComplexOrder
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.BumpFriedbergIntegral.BumpFriedbergEmbedding
 open AutomorphicRepresentationsGL RankinSelbergTheory CMBaseChange
@@ -1112,8 +1097,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ENNReal ComplexOrder
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.BumpFriedbergIntegral.BumpFriedbergEmbedding
 open AutomorphicRepresentationsGL RankinSelbergTheory CMBaseChange
@@ -1165,8 +1148,6 @@ theorem uh (h : IsUnitaryHeckeCharacter₃ χ) : ∃ z : ℂ, z.re = 0 ∧ ∀ �
 end CyclicBaseChange.BumpFriedbergIntegral.BumpFriedbergEmbedding
 end
 end
-section
-set_option linter.unusedVariables false
 namespace CyclicBaseChange.BumpFriedbergIntegral
 open BumpFriedbergEmbedding
 theorem interleavingExists_holds : InterleavingExists := ⟨fun a b h => exists_interleaving h, fun a b k σ h => size_of_interleaving h⟩
@@ -1179,12 +1160,9 @@ theorem cmG : CmG := fun K _ _ a b k σ h => ⟨continuous_adelicBlockDiagonal �
   fun χ => ⟨continuous_cD χ, cD_map_mul χ, cD_ratG χ, cD_eq_one_of_uniT χ, cL_cont χ, cL_ae χ, cD_eq_mul_finprod χ, uh χ⟩⟩
 theorem cmS : CmS := fun K _ _ a b k σ σ' h h' => ⟨fun g g' => adelicBlockDiagonal_em h h' g g', fun x => adelicBlockDiagonal_uu h h' x⟩
 end CyclicBaseChange.BumpFriedbergIntegral
-end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ENNReal ComplexOrder
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.BumpFriedbergIntegral.BumpFriedbergInterleaving
 open AutomorphicRepresentationsGL RankinSelbergTheory
@@ -1298,8 +1276,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ENNReal ComplexOrder
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.BumpFriedbergIntegral.BumpFriedbergInterleaving
 open AutomorphicRepresentationsGL RankinSelbergTheory
@@ -1420,8 +1396,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ENNReal ComplexOrder
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.BumpFriedbergIntegral.BumpFriedbergInterleaving
 open AutomorphicRepresentationsGL RankinSelbergTheory
@@ -1509,8 +1483,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ENNReal ComplexOrder
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.BumpFriedbergIntegral
 open AutomorphicRepresentationsGL RankinSelbergTheory
@@ -1553,8 +1525,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ENNReal ComplexOrder Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.BumpFriedbergIntegral
 open AutomorphicRepresentationsGL RankinSelbergTheory CMBaseChange
@@ -1719,8 +1689,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ENNReal ComplexOrder
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.A.FlickerIntegralFamily
 open AutomorphicRepresentationsGL RankinSelbergTheory CMBaseChange
@@ -1811,8 +1779,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ENNReal ComplexOrder
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.A
 open AutomorphicRepresentationsGL hiding SC

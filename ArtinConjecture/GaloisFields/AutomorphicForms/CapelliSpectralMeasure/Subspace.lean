@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.AutomorphicForms.CapelliSpectralMeasure.LevelMonotone
 import ArtinConjecture.GaloisFields.AutomorphicForms.DerivativeStability.Main
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField Filter Topology Complex MeasureTheory Matrix
 open scoped Classical
 noncomputable section

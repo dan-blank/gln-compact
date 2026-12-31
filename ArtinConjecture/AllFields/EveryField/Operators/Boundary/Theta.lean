@@ -4,7 +4,6 @@ import ArtinConjecture.AllFields.EveryField.Operators.FaceKatz
 import ArtinConjecture.AllFields.EveryField.Operators.Zeta
 import ArtinConjecture.AllFields.EveryField.Operators.LocalMeasure.WittCoefficients
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped Classical TensorProduct
 open Matrix Function IsLocalRing
 namespace ArtinAllFields.EF.Op.Bd

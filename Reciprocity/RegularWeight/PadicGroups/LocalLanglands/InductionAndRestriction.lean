@@ -497,7 +497,6 @@ end
 section
 open scoped Classical Matrix
 open Module Finset
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeilDeligneDictionary.WeilDeligneDirectSum₂
 open WeilDeligneTheory.P
@@ -663,7 +662,6 @@ end
 section
 open scoped Classical Matrix
 open Module Finset LocalCorrespondence LocalCorrespondence.LF SymmetricPowerDeduction.Loc
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace WeilDeligneDictionary.WeilDeligneDirectSum₂
@@ -1119,7 +1117,6 @@ end
 section
 open scoped Classical Matrix
 open Module LinearMap Finset Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeilDeligneDictionary.WeilDeligneDualParameter
 open WeilDeligneTheory.P
@@ -1240,7 +1237,6 @@ end
 section
 open NumberField Matrix LocalCorrespondence LocalCorrespondence.LF CharactersWithLocalConditions SymmetricPowerDeduction.Loc
 open scoped Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeilDeligneDictionary.WeilDeligneDualParameter
 variable {x : LF} {n : ℕ}
@@ -1551,7 +1547,6 @@ end WeilDeligneDictionary.InductionFrobeniusSemisimple
 open scoped Matrix Classical Pointwise
 open CharactersWithLocalConditions AutomorphyLiftingStatement SymmetricPowerDeduction.Loc WeilDeligneTheory
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeilDeligneDictionary.InductionFrobeniusSemisimple
 variable {x y : Pt} {s : G} {m n : ℕ} {T : Type} [Fintype T] {r : T → G}
@@ -1703,7 +1698,6 @@ section
 open scoped Matrix Classical Pointwise
 open CharactersWithLocalConditions AutomorphyLiftingStatement SymmetricPowerDeduction.Loc WeilDeligneTheory
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeilDeligneDictionary.InductionFrobeniusSemisimple
 variable {x y : Pt} {s : G} {m n : ℕ} {T : Type} [Fintype T] {r : T → G}
@@ -1807,7 +1801,6 @@ theorem inducedWeilDeligneExistence_holds : InducedWeilDeligneExistence := by
 end WeilDeligneDictionary
 end
 end
-section
 namespace WeilDeligneDictionary.Fin1
 theorem pSum : LocalCorrespondence.PSum := WeilDeligneDictionary.pSum flat pIso
 theorem parameterTwistCompat_holds : ParameterTwistCompat := WeilDeligneDictionary.parameterTwistCompat_of_flat flat pIso
@@ -1825,4 +1818,3 @@ theorem ovFact : ModelExtensionCompat := WeilDeligneDictionary.ovFact LocalCorre
 theorem pRes : LocalCorrespondence.ParameterRestrictionCompat := WeilDeligneDictionary.pRes flat pIso ovFact
 theorem pInd : LocalCorrespondence.ParameterInductionCompat := WeilDeligneDictionary.pInd flat pIso pSum ovFact inducedWeilDeligneExistence_holds indPar
 end WeilDeligneDictionary.Fin1
-end

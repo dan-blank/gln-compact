@@ -1,7 +1,6 @@
 import Results.AllFields.NormalCone.OpenPart
 import AlgebraicGeometry.Flattening.Comap
 
-set_option autoImplicit false
 
 noncomputable section
 

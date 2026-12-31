@@ -6,7 +6,6 @@ import Functoriality.SmallRank.AutomorphicForms.TowerBaseChange.SplitPlaceIsomet
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicTensorProduct.Pn
 open AutomorphicRepresentationsGL hiding WBC
@@ -105,7 +104,6 @@ end
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicTensorProduct.Pn
 open AutomorphicRepresentationsGL hiding WBC
@@ -189,7 +187,6 @@ end
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicTensorProduct.Pn
 open AutomorphicRepresentationsGL hiding WBC

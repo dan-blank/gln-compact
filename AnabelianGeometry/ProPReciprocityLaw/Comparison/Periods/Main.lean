@@ -1,6 +1,5 @@
 import AnabelianGeometry.ProPReciprocityLaw.Comparison.Periods.Legendre
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Comparison
 open MvPowerSeries Periods

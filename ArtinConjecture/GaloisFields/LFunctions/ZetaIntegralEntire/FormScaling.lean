@@ -5,7 +5,6 @@ open scoped Classical ComplexOrder
 noncomputable section
 namespace ArtinGaloisProofs.ThetaIntegralHolomorphy
 open ArtinGalois.Z ArtinGaloisProofs.StabilizerFiniteness
-set_option linter.unusedSectionVars false
 variable {K : Type} [Field K] [NumberField K] {N : ℕ} (X : Setup K N)
 
 lemma smul_cone {r : ℝ} (hr : 0 < r) {y : X.H} (hy : y ∈ X.cone) : r • y ∈ X.cone := fun σ => by

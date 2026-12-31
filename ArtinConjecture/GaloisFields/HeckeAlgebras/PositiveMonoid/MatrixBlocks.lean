@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.HeckeAlgebras.AuxiliaryOperators.BlockDeterminant
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 800000
 open scoped Classical
 noncomputable section

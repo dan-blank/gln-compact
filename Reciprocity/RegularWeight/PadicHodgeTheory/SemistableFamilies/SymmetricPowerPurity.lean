@@ -871,7 +871,6 @@ theorem surj_K0 (hc : SemistableCompatibility.T.LogCocycleLaws p) (hWD : Semista
 end
 end EichlerShimuraIwahori.UnramifiedCoefficientSurjection
 end
-section
 
 namespace EichlerShimuraIwahori
 
@@ -881,8 +880,6 @@ theorem genSurj {p : ℕ} [Fact p.Prime] (hc : SemistableCompatibility.T.LogCocy
 
 end EichlerShimuraIwahori
 
-end
-section
 
 namespace SemistableCompatibility.Main0
 theorem relL (p : ℕ) [Fact p.Prime] : T.OrbitConnectedBasicLaws p := SemistableCompatibility.orbitConnectedBasicLaws_holds (PadicHodge.local_admissibility_laws p) (PadicHodge.weilDeligneProperties_holds p) (A.lawN p) (A.weilDeligneLaws_holds p)
@@ -891,8 +888,6 @@ theorem purityLaws_holds (p : ℕ) [Fact p.Prime] : T.PurityLaws p := PhiModuleT
 theorem locS : T.SemistableLocalLaws := fun p _ => ⟨A.lawN p, A.weilDeligneLaws_holds p, relL p, purityLaws_holds p, PhiModuleTheory.G.blockDiagonal_laws p (A.lawN p) (A.weilDeligneLaws_holds p),
   PhiModuleTheory.G.symmetricPower_laws p (A.lawN p) (A.weilDeligneLaws_holds p), PhiModuleTheory.X.mono p⟩
 end SemistableCompatibility.Main0
-end
-section
 
 namespace SemistableCompatibility.Main1
 variable (hW : ∀ (p : ℕ) [Fact p.Prime], T.WeilDeligneOfPeriodMatrix p)
@@ -911,8 +906,6 @@ theorem semistableLinksAtPRefined_of_tangentBound (hT : T.SemistableGenericTange
   semistableLinksAtPRefined_of_purityLaws A.exponentialLaws_holds A.logCocycleLaws_holds A.ivP A.sqP (intP hW) A.lawN A.weilDeligneLaws_holds (realN hW) A.sStMax hW
     (fun p _ => galT_of_logCocycleLaws (A.exponentialLaws_holds p) (A.logCocycleLaws_holds p)) (clJ hW) (boxReg hW) hT Main0.purityLaws_holds
 end SemistableCompatibility.Main1
-end
-section
 
 namespace SemistableCompatibility.BlockC
 theorem genSurj (p : ℕ) [Fact p.Prime] : T.GenSurj p := EichlerShimuraIwahori.genSurj (A.logCocycleLaws_holds p) (A.weilDeligneOfPeriodMatrix_holds p)
@@ -925,4 +918,3 @@ theorem famSt : T.FamSt :=
 theorem boxSLaw : T.BoxSLaw := EichlerShimuraIwahori.boxSLaw (Main1.clJ A.weilDeligneOfPeriodMatrix_holds) (Main1.boxReg A.weilDeligneOfPeriodMatrix_holds) semistable_tangentBound
 end SemistableCompatibility.BlockC
 
-end

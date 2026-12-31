@@ -271,10 +271,8 @@ theorem supersingularData_holds : SsD := by
 end TotallyRealModularity.P.V
 end
 end
-section
 namespace TotallyRealModularity.P
 
 theorem ssD : SsD := V.supersingularData_holds
 
 end TotallyRealModularity.P
-end

@@ -2,7 +2,6 @@ import AnabelianGeometry.ReciprocityLaw.EntirenessStatement
 import AnabelianGeometry.ReciprocityLaw.LFunctions.Statements
 import AnabelianGeometry.ReciprocityLaw.Composition
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.LFunctions
 open NumberField Filter

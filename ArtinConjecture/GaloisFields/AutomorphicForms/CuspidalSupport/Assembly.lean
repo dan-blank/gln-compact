@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.Statements.SpectralTheory.SpectralComparison
 import Functoriality.SmallRank.PadicGroups.JacquetExponents.PolynomialRoots
 import ArtinConjecture.GaloisFields.AutomorphicForms.TwistConjugateDual.DualParameters
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField Filter Complex
 open scoped Classical
 noncomputable section

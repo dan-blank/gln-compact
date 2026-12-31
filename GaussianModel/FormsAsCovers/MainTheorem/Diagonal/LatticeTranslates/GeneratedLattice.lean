@@ -3,7 +3,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.Diagonal.SiuSection
 import GaussianModel.FormsAsCovers.MainTheorem.Diagonal.LatticeTests.TermwiseAgreement
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 

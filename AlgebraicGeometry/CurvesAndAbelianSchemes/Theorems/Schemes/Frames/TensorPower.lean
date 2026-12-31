@@ -1,12 +1,10 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Frames.TensorProduct
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsFrameOn_tensorPowSection
 
 universe u
 
 p2m_open "CategoryTheory CategoryTheory.MonoidalCategory AlgebraicGeometry"
 
-set_option autoImplicit false
 
 theorem solution {X : AlgebraicGeometry.Scheme.{u}} {L : X.Modules} {U V : X.Opens} {s : Γ(L, U)}
     (hs : AlgebraicGeometry.Scheme.Modules.IsFrameOn s V) (n : ℕ) :
@@ -19,7 +17,6 @@ theorem solution {X : AlgebraicGeometry.Scheme.{u}} {L : X.Modules} {U V : X.Ope
     exact AlgebraicGeometry.Scheme.Modules.IsFrameOn.tensorSections ih hs
 end S_AlgebraicGeometry_Scheme_Modules_IsFrameOn_tensorPowSection
 end FermatProofs
-end
 section
 
 universe u

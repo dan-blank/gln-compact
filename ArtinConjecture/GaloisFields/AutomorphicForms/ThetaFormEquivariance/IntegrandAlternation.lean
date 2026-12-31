@@ -6,7 +6,6 @@ open scoped Classical ContDiff ComplexOrder
 noncomputable section
 namespace ArtinGaloisProofs.AlternatingMapIntegrals
 open ArtinGaloisProofs.ThetaIntegralHolomorphy
-set_option linter.unusedSectionVars false
 
 section gen
 variable {M M' V : Type} [AddCommGroup M] [Module ℝ M] [AddCommGroup M'] [Module ℝ M'] [AddCommGroup V] [Module ℝ V]

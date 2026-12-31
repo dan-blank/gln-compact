@@ -3,7 +3,6 @@ import Results.Clauses.GaloisRepresentations.SatoTateGroups.FaithfulTensorCharac
 import Results.Clauses.GaloisRepresentations.SatoTateGroups.CharacterNorm
 import Results.Clauses.GaloisRepresentations.SatoTateGroups.ImageClosureProjections
 
-set_option autoImplicit false
 
 noncomputable section
 

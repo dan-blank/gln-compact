@@ -13,7 +13,6 @@ open MvPolynomial NumberField
 open scoped Classical
 open UnitaryLift (cP)
 open AdelicSymplecticBasics (Pl)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace DerivedPatching.HeckePolynomialMap
 open ArithmeticGroupCohomology DerivedPatching.UnitaryDoubleCosetTransport
@@ -208,7 +207,6 @@ open MvPolynomial NumberField
 open scoped Classical
 open UnitaryLift (cP)
 open TameTaylorWilesSystems (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace DerivedPatching.HeckePolynomialMap
 open ArithmeticGroupCohomology DerivedPatching.UnitaryDoubleCosetTransport
@@ -271,7 +269,6 @@ open AutomorphyLiftingStatement hiding Pl
 open scoped Classical
 open UnitaryLift (cP)
 open TameTaylorWilesSystems (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace DerivedPatching.HeckePolynomialMap
 open ArithmeticGroupCohomology DerivedPatching.UnitaryDoubleCosetTransport
@@ -431,7 +428,6 @@ open AutomorphyLiftingStatement hiding Pl
 open scoped Classical
 open UnitaryLift (cP)
 open TameTaylorWilesSystems (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace DerivedPatching.HeckePolynomialMap
 open ArithmeticGroupCohomology DerivedPatching.UnitaryDoubleCosetTransport
@@ -550,7 +546,6 @@ open AutomorphyLiftingStatement hiding Pl
 open scoped Classical
 open UnitaryLift (cP)
 open TameTaylorWilesSystems (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace DerivedPatching.HeckePolynomialMap
 open ArithmeticGroupCohomology DerivedPatching.UnitaryDoubleCosetTransport ShrunkenLevelCoefficientChange
@@ -641,7 +636,6 @@ open AutomorphyLiftingStatement hiding Pl
 open scoped Classical
 open UnitaryLift (cP)
 open TameTaylorWilesSystems (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace DerivedPatching.HeckePolynomialMap
 open ArithmeticGroupCohomology DerivedPatching.UnitaryDoubleCosetTransport ShrunkenLevelCoefficientChange
@@ -747,7 +741,6 @@ open AutomorphyLiftingStatement hiding Pl
 open scoped Classical
 open UnitaryLift (cP)
 open TameTaylorWilesSystems (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace DerivedPatching.HeckePolynomialMap
 open ArithmeticGroupCohomology DerivedPatching.UnitaryDoubleCosetTransport ShrunkenLevelCoefficientChange
@@ -866,7 +859,6 @@ open AutomorphyLiftingStatement hiding Pl
 open scoped Classical
 open UnitaryLift (cP)
 open TameTaylorWilesSystems (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace DerivedPatching.HeckePolynomialMap
 open ArithmeticGroupCohomology DerivedPatching.UnitaryDoubleCosetTransport ShrunkenLevelCoefficientChange
@@ -1007,7 +999,6 @@ open AutomorphyLiftingStatement hiding Pl
 open scoped Classical
 open UnitaryLift (cP)
 open TameTaylorWilesSystems (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocallySymmetricDeRham.StratumTorsionChase
 open ArithmeticGroupCohomology DerivedPatching.UnitaryDoubleCosetTransport ShrunkenLevelCoefficientChange DerivedPatching.HeckePolynomialMap

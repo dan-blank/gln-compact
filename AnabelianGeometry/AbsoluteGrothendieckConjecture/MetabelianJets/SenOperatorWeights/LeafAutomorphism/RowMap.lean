@@ -4,7 +4,6 @@ namespace AbsoluteGrothendieck.TM.OpenSubgroupModule.LeafAutomorphism
 open AbsoluteGrothendieck.OpenSubgroupModule
 open Matrix
 noncomputable section
-set_option autoImplicit false
 variable {A K : Type} [CommRing A] [Field K] {R : ℕ} (φ : A →+* K) (θ : A → A) (g : K →+* K)
   (hθ : ∀ x, φ (θ x) = g (φ x)) (J J' : Matrix (Fin R) (Fin R) A) (hJ : J * J' = 1)
 include hθ hJ

@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.LFunctions.TruncationTail.PointwiseBound
 import ArtinConjecture.GaloisFields.LFunctions.TruncationTail.GaussianMajorant
 import ArtinConjecture.GaloisFields.HeckeAlgebras.SatakeData.NewtonUniqueness
 set_option autoImplicit false
-set_option linter.unusedVariables false
 set_option maxHeartbeats 4000000
 open NumberField Complex Filter Topology MeasureTheory
 open scoped Classical

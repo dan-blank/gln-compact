@@ -5,10 +5,8 @@ import Mathlib.RingTheory.Localization.BaseChange
 import Mathlib.LinearAlgebra.TensorProduct.Pi
 import Mathlib.RingTheory.Artinian.Module
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_Module_rankAtStalk_eq_of_forall_localizedModule_equiv
 
-set_option autoImplicit false
 
 open TensorProduct
 
@@ -147,10 +145,8 @@ theorem solution
   exact ⟨(e₁ ≪≫ₗ e₂ ≪≫ₗ e₃ ≪≫ₗ e₄.symm ≪≫ₗ e₅.symm).restrictScalars k⟩
 end S_Module_rankAtStalk_eq_of_forall_localizedModule_equiv
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

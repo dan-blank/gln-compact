@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.Statements.TensorProductTheorem.Pieces
 import ArtinConjecture.GaloisFields.AutomorphicForms.PeterssonPositivity.Positivity
 import ArtinConjecture.GaloisFields.Statements.ConditionalForms.Part18
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField MeasureTheory
 open scoped Classical ComplexConjugate
 noncomputable section

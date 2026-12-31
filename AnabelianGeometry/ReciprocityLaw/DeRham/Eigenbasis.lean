@@ -1,6 +1,5 @@
 import AnabelianGeometry.ReciprocityLaw.DeRham.Action
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.DeRham.Sums

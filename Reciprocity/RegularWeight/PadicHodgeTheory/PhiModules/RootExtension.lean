@@ -187,7 +187,6 @@ theorem idx_add (q : ℤ) (s : Fin m) : idx m ((m : ℤ) * q + (s : ℕ)) = s �
 end
 end PhiModuleTheory.C.AdjoinUniformizerRoot
 end
-section
 
 namespace PhiModuleTheory.C.AdjoinRootNorm
 open PhiModuleTheory.C.AdjoinUniformizerRoot
@@ -395,8 +394,6 @@ instance instCompleteSpaceNormedAdjoin [CompleteSpace R] : CompleteSpace (Normed
 
 end
 end PhiModuleTheory.C.AdjoinRootNorm
-end
-section
 
 namespace PhiModuleTheory.C.AdjoinRootTeichmuller
 open PhiModuleTheory.C.AdjoinUniformizerRoot PhiModuleTheory.C.AdjoinRootNorm
@@ -538,8 +535,6 @@ theorem side_dense (hd : ∀ (f : R) (ε : ℝ), 0 < ε → ∃ x, ‖f - a (tei
 end side
 end
 end PhiModuleTheory.C.AdjoinRootTeichmuller
-end
-section
 
 namespace PhiModuleTheory.C.AdjoinRootFrobenius
 open PhiModuleTheory.C.AdjoinUniformizerRoot PhiModuleTheory.C.AdjoinRootNorm PhiModuleTheory.C.AdjoinRootTeichmuller
@@ -689,8 +684,6 @@ theorem norm_extendedFrobenius (f : N2 A m) : ‖rootExtendedFrobenius A m f‖ 
 
 end
 end PhiModuleTheory.C.AdjoinRootFrobenius
-end
-section
 
 namespace PhiModuleTheory.C.AnnulusRootExtension
 open PhiModuleTheory.C.AdjoinUniformizerRoot PhiModuleTheory.C.AdjoinRootNorm PhiModuleTheory.C.AdjoinRootTeichmuller PhiModuleTheory.C.AdjoinRootFrobenius
@@ -869,4 +862,3 @@ theorem rootExtensionExists_of_indexTheory (h1 : T.AnnulusIndexTheory p F) : T.R
   exact ⟨AnnulusRootExtension.ext A m, ⟨AnnulusRootExtension.rootExtensionData₂ A m⟩⟩
 
 end PhiModuleTheory.C
-end

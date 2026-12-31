@@ -1,7 +1,6 @@
 import ZilberPink.SiegelEffective.ThetaDerivatives.Derivatives
 import ZilberPink.SiegelEffective.ScaleArithmetic
 
-set_option autoImplicit false
 noncomputable section
 namespace SiegelEffective.P
 open SiegelZilberPink Matrix Complex Filter Topology

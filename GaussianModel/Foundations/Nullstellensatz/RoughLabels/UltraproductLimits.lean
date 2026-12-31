@@ -5,7 +5,6 @@ noncomputable section
 namespace GaussianFoundations.Nullstellensatz
 open Galois Set Filter Topology Metric MeasureTheory
 
-set_option linter.unusedSectionVars false
 
 variable {I ι : Type} [Finite ι] {𝒰 : Ultrafilter I} {K : I → Lin} [∀ i, Sited (K i)] {L Ω : Lin} [Sited Ω] {T U : Type*}
   {Λ : SitedUltraproduct 𝒰 K Ω} {ε δ : ℝ} {R S : Set Site} {A B : I → Set Site}

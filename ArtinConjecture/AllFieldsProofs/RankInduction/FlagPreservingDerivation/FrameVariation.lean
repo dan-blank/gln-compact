@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EveryField.RankInduction.Representability
 import ArtinConjecture.AllFields.GaloisPoints.GroupIdentities
 import ArtinConjecture.AllFieldsProofs.RankInduction.FlagPreservingDerivation.DualNumbers
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 namespace ArtinAllFieldsProofs.FlaggedDualDerivations
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.RankInduction₂ ArtinAllFields.Gal ArtinSoluble ArtinSoluble.CA IsLocalRing TrivSqZeroExt
