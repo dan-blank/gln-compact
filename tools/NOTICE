@@ -20,6 +20,9 @@ All can be used under terms that fit the Apache License 2.0. Who hands on a comp
 
   crate          version   licence                             authors
   bytemuck       1.25.2    Zlib OR Apache-2.0 OR MIT           Lokathor
+  equivalent     1.0.3     Apache-2.0 OR MIT                   names none (repository indexmap-rs/equivalent)
+  hashbrown      0.17.2    MIT OR Apache-2.0                   names none (repository rust-lang/hashbrown)
+  indexmap       2.15.0    Apache-2.0 OR MIT                   names none (repository indexmap-rs/indexmap)
   itoa           1.0.19    MIT OR Apache-2.0                   David Tolnay
   libc           0.2.192   MIT OR Apache-2.0                   The Rust Project Developers
   memchr         2.8.4     Unlicense OR MIT                    Andrew Gallant, bluss
@@ -30,8 +33,14 @@ All can be used under terms that fit the Apache License 2.0. Who hands on a comp
   serde_core     1.0.230   MIT OR Apache-2.0                   Erick Tryzelaar, David Tolnay
   serde_derive   1.0.230   MIT OR Apache-2.0                   Erick Tryzelaar, David Tolnay
   serde_json     1.0.157   MIT OR Apache-2.0                   names none (repository serde-rs/json)
+  serde_spanned  1.1.3     MIT OR Apache-2.0                   names none (repository toml-rs/toml)
   syn            3.0.12    MIT OR Apache-2.0                   David Tolnay
+  toml           1.2.3     MIT OR Apache-2.0                   names none (repository toml-rs/toml)
+  toml_datetime  1.1.3     MIT OR Apache-2.0                   names none (repository toml-rs/toml)
+  toml_parser    1.1.7     MIT OR Apache-2.0                   names none (repository toml-rs/toml)
+  toml_writer    1.2.0     MIT OR Apache-2.0                   names none (repository toml-rs/toml)
   unicode-ident  1.0.27    (MIT OR Apache-2.0) AND Unicode-3.0 David Tolnay; tables: Unicode, Inc.
+  winnow         1.0.5     MIT                                 names none (repository winnow-rs/winnow)
   zmij           1.0.23    MIT                                 David Tolnay, after Victor Zverovich's C++ (vitaut/zmij)
 
 3. Used as programs or data, not copied here

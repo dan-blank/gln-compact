@@ -12,3 +12,4 @@ debug = 1
 bytemuck = { version = "1", features = ["min_const_generics"] }
 memmap2 = "0.9"
 serde_json = "1"
+toml = "1.2.3"

@@ -20,6 +20,7 @@ python3 tidy.py diff /tmp/work > /tmp/demo.patch
 - `auto` edits by fixed rules, compiles, puts back what fails and records the cause.
 - `builder/build.py` compiles file by file, without network, and keeps what did not change. With Mathlib, `builder/make.sh` makes a program that loads Mathlib once for many files; it needs up to 12 GB. It also makes `asked.so`, for the notes of asked names (`ASKED=1`).
 - `export` reads the proof terms that [`lean4export`](https://github.com/leanprover/lean4export) writes: what does no proof use, what is there twice?
+- `checks OLD NEW LIST OUT` compares the text before and after a deletion: imports, names that are gone but still used, load order, new parse errors, changed statements. A check that read nothing counts as failed. `checks pick` chooses the files for a compile test.
 - `export order` puts all declarations in one order: what falls with X stands right behind X.
 
 ## What is proved

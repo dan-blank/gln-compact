@@ -10,9 +10,12 @@ mod facts;
 mod git;
 mod gone;
 mod hold;
+mod idle;
 mod join;
+mod lakefile;
 mod line;
 mod meant;
+mod options;
 mod order;
 mod pack;
 mod pairs;
@@ -20,6 +23,7 @@ mod plan;
 mod positions;
 mod random;
 mod reasons;
+mod scopes;
 mod sight;
 mod source;
 mod stream;
@@ -49,6 +53,12 @@ const USAGE: &str = "usage: export COMMAND
                                   what goes, stays, is written and compiled when a set of files goes and its users cite equals; SET: a folder, a file or @LIST;
                                   without SET the whole source is searched: OUT/list.tsv, and tables per set;
                                   --edits: OUT/edits.json, the finished edits for `auto`; DIR: MODULE.ilean files, Lean's own places of the declarations
+  options REPO BEFORE AFTER OUT.tsv
+                                  does every command still see the option values it saw, those of its library included? AFTER: a revision, or a folder with the
+                                  files that change; one row per option that differs, and exit 1. For every list of edits before it lands
+  options of LAKEFILE LIST        the library and the options that each file of LIST gets
+  idle REPO REV OUT               command lines without effect (options that say what holds, linters, empty sections): OUT/rows.tsv, and the new text in OUT/src
+  idle state ROOT LIST            what holds before every command, to compare with Lean's own scopes
   sight REPO REV EDITS.json LIBRARY.tsv FACTS.tsv|- OUT [SET ..]
                                   what the edits change for the files above that are not edited, per set and for all together: OUT/{sets,above}.tsv, OUT/new.txt;
                                   first with `-`: new.txt lists the modules whose facts are needed; LIBRARY, FACTS: sight/Facts.lean
@@ -93,6 +103,10 @@ fn main() -> Res {
         ["hold", repo, revision, list, library, want, out] => hold::hold(repo, revision, list, library, want, Path::new(out), None),
         ["hold", repo, revision, list, library, want, out, plan] => hold::hold(repo, revision, list, library, want, Path::new(out), Some(plan)),
         ["plan", dir, graph, out, ref base @ .., last] => plan::plan(Path::new(dir), Path::new(graph), base, last, out),
+        ["options", "of", lakefile, list] => options::of(lakefile, list),
+        ["options", repo, before, after, out] => options::options(repo, before, after, out),
+        ["idle", "state", root, list] => idle::state(root, list),
+        ["idle", repo, revision, out] => idle::command(repo, revision, out),
         ["mark", kind, list, text] => join::mark(kind, list, text, None),
         ["mark", kind, list, text, check] => join::mark(kind, list, text, Some(check)),
         ["join", dump, out, ref more @ ..] => join::join(dump, out, more),

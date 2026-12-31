@@ -17,24 +17,33 @@ LOW_GB (10): no new compile starts while less memory is available, except when n
 HEADS=1: a file that fails does not stop what stands above it: its heads (statements and definitions, every proof of a theorem as `sorry`: debug.proofAsSorry) are compiled into OUT/heads/lib, and what stands above is compiled whole on top of them, there too, so one run shows all faults. Outcome `rests`: green, but on heads. It is no result: not in OUT/lib, not in STORE, no key, compiled again by the next run. The last line says NOT GREEN and how many rest on heads, and the exit code is 1 unless every file is `ok`. If the heads fail too (a statement is broken), what stands above stays `needs`. OUT/heads/heads.tsv: file, what (heads | rests | kept: finished before the fault | red: fails above heads | broken: the heads fail), processor seconds, numbers of the failed files it rests on, key, its own number if it failed.
 The run after that (with or without HEADS) keeps the last heads in OUT/heads.was. When a file that had heads is well, it says whether it shows what its heads showed (needs `reuse`), so whether what was green on them had the same input; it is compiled again all the same. OUT/heads.again.tsv: file, before, now, how the files below it compare; `HEADS WRONG` when green on heads became an error though nothing else changed.
 LIST must be closed under imports: a start is refused when a file imports one of SRC that is neither in LIST nor compiled (OUT/not-in-list.txt); with OLD it is only said.
-Stamps: OUT/log/MODULE.by says for every result what made it: the texts it was made from (down to the last import) and size and time of the .olean, then one line for its own maker and one for each other maker below it: compiler, packages (by content), `lean` or worker, INDEX, recorder, other settings. What another compiler, worker, recorder or INDEX made is used all the same; one line at the start says how many. Another Mathlib is refused (OUT/packages). The sums are kept in SUMS (default sums.tsv beside this file).
+Settings for speed, all off by default; together they are the FORM of a run: LEAN = a compiler that is not in official.tsv (a patched one); ASYNC=0: `Elab.async=false`; MEMO=1: the shared process remembers instance searches (Memo.lean; MEMO=2 only counts), MEMO_WATCH=N: every N-th remembered answer is searched again (further MEMO_* of Memo.lean count, too). The form is part of every key, of the place in STORE, of the notes and of the stamp, so results and notes of two forms never stand for each other. A start is refused in an OUT, or with a MORE_LIB, of another form. If the shared process says `memo: watch` with anything but `0 different`, the run stops at once (exit 1). What was made with that memory is then in doubt: memo.wrong in OUT and STORE, and with it no start with MEMO there.
+MIMALLOC_* (MIMALLOC_PURGE_DELAY=-1: freed memory is kept) changes no byte of a result: it stands in the stamp and in the START line, in no key.
+Stamps: OUT/log/MODULE.by says for every result what made it: the texts it was made from (down to the last import) and size and time of the .olean, then one line for its own maker and one for each other maker below it: compiler, packages (by content), `lean` or worker, INDEX, recorder, other settings. What another worker, recorder or INDEX made is used all the same; one line at the start says how many. What another compiler made is not, except one that is official as well. Another Mathlib is refused (OUT/packages). The sums are kept in SUMS (default sums.tsv beside this file).
 OFFICIAL=1 (or a file; default official.tsv beside this file; its lines: `compiler SUM`, `packages SUM`, and `worker SUM` only if files of the shared process shall count): the last run. A finished or stored file counts only if its stamp says: made from exactly these texts, by the official compiler with the official packages and plain settings, on top of only such files. All others, also those without a stamp, are made again, each by `lean` alone. Refused with another compiler or Mathlib and with any switch that skips, adds or borrows. The last line says OFFICIAL GREEN or NOT GREEN, exit 1 if not. OFFICIAL=show: prints the two sums of now and ends.
 DRY=1: only says what is finished, what would be compiled and why, and ends; writes only OUT/start.tsv, OUT/lock and empty folders. With SRC = a planned text: what the change would cost now ("wait" or "go").
 MISSING_MAX: a start is refused when more files than this are neither compiled in OUT nor in the store; they are listed in OUT/missing.txt.
 After a restart of the machine (boot_id) what was compiled after the last time everything was on disk (OUT/synced, every PULSE seconds) is compiled again. A file that ends without any message (killed) is tried once more."""
-import fcntl,sys,os,re,json,shutil,runpy,tomllib,subprocess,threading,queue,time,hashlib,pathlib,heapq,collections
+import ast,fcntl,sys,os,re,json,shutil,runpy,tomllib,subprocess,threading,queue,time,hashlib,pathlib,heapq,collections
 SRC,OUT=(pathlib.Path(x).resolve() for x in sys.argv[1:3]); J=int(sys.argv[4]) if len(sys.argv)>4 else 9
 files=[l.strip() for l in open(sys.argv[3]) if l.strip()]; mod=lambda f:f[:-5].replace('/','.'); F={mod(f):f for f in files}
 libs=tomllib.load(open(os.environ.get('LAKEFILE') or SRC/'lakefile.toml','rb')).get('lean_lib',[]); root={r:l for l in libs for r in l.get('roots',[l['name']])}
 able={}   # which libraries name this file or folder in `globs` (all of gln's are plain names)
 for i,l in enumerate(libs):
     for x in l.get('globs',l.get('roots',[l['name']])): able.setdefault(x,[]).append(i)
+ASYNC=os.environ.get('ASYNC')!='0'; WATCH=0
+if os.environ.get('ASYNC','') not in('','0','1'): sys.exit('START REFUSED: ASYNC is 0 or 1')
+MEMO=sorted((k,v) for k,v in os.environ.items() if (k=='MEMO' or k.startswith('MEMO_')) and v and (k,v) not in(('MEMO','0'),('MEMO_WATCH','0')))
+if MEMO:
+    if MEMO[0][0]!='MEMO': sys.exit(f'START REFUSED: {MEMO[0][0]} without MEMO')
+    if (k:=[k for k,v in MEMO if k in('MEMO','MEMO_WATCH') and not re.fullmatch('[1-9][0-9]*',v)] or [k for k,v in MEMO if re.search(r'[\s,]',v)]): sys.exit(f'START REFUSED: {k[0]} has a value the worker would not understand')
+    WATCH=int(dict(MEMO).get('MEMO_WATCH',0))
 LIMIT=('-DmaxHeartbeats=','-DsynthInstance.max','-Dlinter.','--tstack=')
 def facing(m):   # the options that count for the files above: limits and linters change no result, so with only these other than by the old rule, what stands above stays compiled
     a,b=flags(m),flags(m,True); return b if [x for x in a if not x.startswith(LIMIT)]==[x for x in b if not x.startswith(LIMIT)] else a
 EXTRA=os.environ.get('EXTRA','').split()+(['--json','-Dtactic.simp.trace=true'] if os.environ.get('TRACE') else [])
 ILEAN=bool(os.environ.get('ILEAN')); OLD=bool(os.environ.get('OLD')); ONLY=os.environ.get('OLD')=='try'; STOP=bool(os.environ.get('STOP')); OWED=os.environ.get('OWED'); LINT=bool(os.environ.get('LINT'))   # LINT=1: leave out the lakefile's `linter.all=false`, so that such files give warnings too
-def flags(m,old=False): return [x for x in flags0(m,old) if not(LINT and x.startswith('-D') and x.endswith('linter.all=false'))]+EXTRA
+def flags(m,old=False): return [x for x in flags0(m,old) if not(LINT and x.startswith('-D') and x.endswith('linter.all=false'))]+([] if ASYNC else ['-DElab.async=false'])+EXTRA
 def flags0(m,old=False):   # Lake's rule (Package.findModule?): the last library that can build the module; `globs` name single files with their own options. old: the rule until 31 Dec 2026
     p=m.split('.'); pre=['.'.join(p[:i]) for i in range(len(p),0,-1)]
     for l in ([root[x] for x in pre if x in root] if old else [libs[i] for i in sorted({i for x in pre for i in able.get(x,()) if x==m or x in libs[i].get('roots',[libs[i]['name']])},reverse=True)]):
@@ -49,7 +58,8 @@ path=':'.join([str(OUT/'lib')]+os.environ.get('MORE_LIB','').split()+[str(p) for
 W="import sys,resource as r,subprocess as s;c=s.call(sys.argv[1:]);u=r.getrusage(r.RUSAGE_CHILDREN);print('USAGE',round(u.ru_utime+u.ru_stime,1),u.ru_maxrss//1024,flush=True);sys.exit(c)"
 OFF=os.environ.get('OFFICIAL') or ''; OFF='' if OFF=='0' else OFF; HERE=pathlib.Path(__file__).resolve().parent; SUMS=pathlib.Path(os.environ.get('SUMS') or HERE/'sums.tsv')
 SET=sorted((k,v) for k,v in os.environ.items() if v and (k in('LD_PRELOAD','LD_LIBRARY_PATH') or k.startswith('LEAN_') and k not in('LEAN_PATH','LEAN_NUM_THREADS','LEAN_CC')))   # what else of the environment reaches `lean`
-if OFF not in('','show') and (k:=[k for k in('ASKED','INDEX','REUSE','HEADS','OLD','OWED','EXTRA','TRACE','LINT','MORE_LIB') if os.environ.get(k,'') not in('','0')]+[k for k,_ in SET]): sys.exit('START REFUSED: OFFICIAL goes with none of '+' '.join(k))
+MALLOC=sorted((k,v) for k,v in os.environ.items() if v and k.startswith('MIMALLOC_'))   # no byte of a result depends on it
+if OFF not in('','show') and (k:=[k for k in('ASKED','INDEX','REUSE','HEADS','OLD','OWED','EXTRA','TRACE','LINT','MORE_LIB') if os.environ.get(k,'') not in('','0')]+[k for k,_ in [*SET,*MEMO,*MALLOC]]+['ASYNC']*(not ASYNC)): sys.exit('START REFUSED: OFFICIAL goes with none of '+' '.join(k))
 known=dict(l.rstrip('\n').rsplit('\t',1) for l in SUMS.open()) if SUMS.exists() and not OFF else {}; many=len(known)   # OFFICIAL reads everything itself
 def filesum(p):
     x=os.stat(p); k=f'{p}\t{x.st_size}\t{x.st_mtime_ns}\t{x.st_ctime_ns}'
@@ -80,7 +90,10 @@ for l in (q.open() if (q:=HERE/'official.tsv' if OFF in('','1') else pathlib.Pat
 if OFF:
     if COMP not in PIN['compiler']: sys.exit(f'START REFUSED: {LEAN} is not the official compiler: its sum is {COMP}, {q} has {" ".join(PIN["compiler"]) or "none"}')
     if PACK not in PIN['packages']: sys.exit(f'START REFUSED: the compiled packages are not the official ones: their sum is {PACK}, {q} has {" ".join(PIN["packages"]) or "none"}')
-maker=lambda w: f"compiler={COMP} packages={PACK} by={'worker:'+WORK if w else 'lean'} index={int(bool(w) and os.environ.get('INDEX','0') not in('','0'))} recorder={REC if os.environ.get('ASKED')=='1' and ILEAN and V=='434' else '-'} set={hashlib.sha256(repr(SET).encode()).hexdigest()[:8] if SET else '-'}"
+FORM=','.join([f'lean={COMP}']*(COMP not in PIN['compiler'])+['async=0']*(not ASYNC)+[f'{k.lower()}={v}' for k,v in MEMO]); FKEY=f' form={FORM}'.encode() if FORM else b''   # plain: nothing, so the keys of before stay
+maker=lambda w: f"compiler={COMP} packages={PACK} by={'worker:'+WORK if w else 'lean'} index={int(bool(w) and os.environ.get('INDEX','0') not in('','0'))} recorder={REC if os.environ.get('ASKED')=='1' and ILEAN and V=='434' else '-'} set={hashlib.sha256(repr(SET).encode()).hexdigest()[:8] if SET else '-'}"+(f' form={FORM}' if FORM else '')+(' mimalloc='+','.join('_'.join(f'{k[9:].lower()}:{v}'.split()) for k,v in MALLOC) if MALLOC else '')
+def formof(x):   # of a line of a stamp; one from before the forms names only its compiler
+    x=dict(y.split('=',1) for y in x.split() if '=' in y); return x.get('form') or ('' if x.get('compiler') is None or x['compiler'] in PIN['compiler'] else 'lean='+x['compiler'])
 GOODMAKER={f'compiler={c} packages={q} by={b} index=0 recorder=- set=-' for c in PIN['compiler'] for q in PIN['packages'] for b in('lean',*('worker:'+w for w in PIN['worker']))}
 for d in('lib','log','ilean'): (OUT/d).mkdir(parents=True,exist_ok=True)
 DRY=os.environ.get('DRY')=='1'; LOCK=open(OUT/'lock','a')   # free again when this process ends, however it ends
@@ -130,7 +143,7 @@ def face(t):   # the text without the proofs of its theorems: what the users of 
 okey={}; fo={}; fkey={}; key={}; mine={}; full={}; run={}; state={}; t0=time.time(); H=lambda *a: hashlib.sha256(b''.join(a)).digest(); L=lambda m,e: OUT/'log'/(m+e)
 order=[m for m in F if n[m]==0]; left=dict(n)
 for m in order:   # imports first; the keys of all files
-    fl=' '.join(flags(m)).encode(); ff=' '.join(facing(m)).encode(); ds=sorted(set(dep[m])); fd=b''.join(fkey[x] for x in ds)
+    fl,ff=(' '.join(f(m)).encode()+FKEY for f in(flags,facing)); ds=sorted(set(dep[m])); fd=b''.join(fkey[x] for x in ds)
     key[m]=H(b'3' if NAMED else b'2',txt[m],fl,fd); fkey[m]=H(face(txt[m].decode()).encode(),ff,fd); below=b''.join(fo[x] for x in ds); okey[m]=H(txt[m],fl,below); fo[m]=H(txt[m],ff,below); mine[m]=H(b'own3' if NAMED else b'own',txt[m],fl)
     for y in rev[m]:
         left[y]-=1
@@ -155,7 +168,14 @@ if was and was[0]!=BOOT and not DRY:   # the machine was restarted: a key can be
                 if d.stat().st_ctime>float(was[1])-1: shutil.rmtree(d,ignore_errors=True); gone+=1
     note(f'the machine was restarted: {len(late_)} files compiled after the last sync are compiled again, {gone} left the store')
 if not DRY and (not was or was[0]!=BOOT): synced()
-now_=repr(dict(LEANV=V,LINT=LINT,EXTRA=EXTRA)); last=get(OUT/'with').decode()   # what the options of every file, so every key, are made with; whoever asks what fits must set the same
+now_=repr(dict(LEANV=V,LINT=LINT,EXTRA=EXTRA,**({'FORM':FORM} if FORM else {}))); last=get(OUT/'with').decode()   # what the options of every file, so every key, are made with; whoever asks what fits must set the same
+formin=lambda d: ast.literal_eval(get(d/'with').decode() or '{}').get('FORM','')
+def refuse(d,f): sys.exit(f'START REFUSED: {d} has results of ANOTHER FORM ({f or "plain"}), now {FORM or "plain"}: they do not fit each other. Take a new OUT, or the settings of before.')
+if not OFF and formin(OUT)!=FORM and next((OUT/'log').glob('*.key'),None): refuse(OUT,formin(OUT))   # OFFICIAL makes everything again that is not official
+for x in map(pathlib.Path,E('MORE_LIB','').split()):
+    if formin(x.resolve().parent)!=FORM: refuse(x,formin(x.resolve().parent))
+for d in filter(None,(OUT,STORE)) if MEMO else ():
+    if (d/'memo.wrong').exists(): sys.exit(f'START REFUSED: the memory for instance searches gave a wrong answer, so what {d} has of this form is in doubt. When that is taken away, remove {d}/memo.wrong: {get(d/"memo.wrong").decode().strip()}')
 if DRY and last and last!=now_: sys.exit(f'DRY: other switches than the run in {OUT}, so the answer would be about other keys: {now_}, there {last}')
 if last and last!=now_: note(f'OTHER SWITCHES than last time: {now_}, before {last}'); print(f'{OUT}: other switches than last time, so files with changed options are compiled again: {now_}, before {last}',file=sys.stderr,flush=True)
 if last!=now_ and not DRY: (OUT/'with').write_text(now_)
@@ -221,7 +241,7 @@ def plan():   # the one definition of finished is `kept`. What a pass without fa
         elif OFF and whole(m) and k==key[m]: why[m]='finished, but not official'
         else: why[m]='never compiled without error' if not k else 'its files are missing' if not whole(m) else 'its own text or options changed' if get(L(m,'.own'))!=mine[m] else 'what it imports changed'
     return why
-def fits_(m): d=addr(m); return official(m,d/'by',d/'olean') if OFF else (x:=by(d/'by')[2][0])=='unknown' or f' packages={PACK} ' in x
+def fits_(m): d=addr(m); return official(m,d/'by',d/'olean') if OFF else (x:=by(d/'by')[2])[0]=='unknown' or f' packages={PACK} ' in x[0] and all(formof(y)==FORM for y in x)
 def lends(m):   # what `fetch` asks before it takes something
     ps=[*addr(m).iterdir()]; return fits_(m) and not(E('INDEX')=='2' and ILEAN and not any(p.name=='used' for p in ps)) and any(p.name=='olean' for p in ps) and all(p.name in('log','by','used','asked','asks') or p.stat().st_size for p in ps)
 T={}; MEM={}
@@ -232,13 +252,16 @@ late={}; skip={}; PLAN=plan(); SAID={m for m,w in PLAN.items() if w not in('fini
 h_=lambda ms:sum(T.get(F[m]) or 3+.028*txt[m].count(b'\n') for m in ms)/3600
 said=f"START: {sum(w=='finished' for w in PLAN.values())} of {len(F)} files are finished ({sum(L(m,'.key').exists() for m in F)} have a key), {sum(w=='from the store' for w in PLAN.values())} come from the store, {len(SAID)} are to compile, {h_(SAID):.1f} processor h: "+'; '.join(f'{n_} {w}, {h_([m for m in SAID if PLAN[m]==w]):.1f} h' for w,n_ in collections.Counter(PLAN[m] for m in SAID).most_common())
 if E('ASKED')=='1': said+=f"; {sum(w=='finished' and not (OUT/'ilean'/(m+'.asked')).exists() for m,w in PLAN.items())} finished ones have no notes and get none in this run"
-said+=f'; counted with {now_}'
+said+=f'; counted with {now_}; made by {maker(True)}'
+if not OFF:
+    for m,w in PLAN.items():
+        if w=='finished' and (k:=[f for y in by(L(m,'.by'))[2] if (f:=formof(y))!=FORM and y!='unknown']): refuse(OUT,k[0])   # compiled before the forms were in the keys
 (OUT/'start.tsv').write_text(''.join(F[m]+'\t'+w+'\n' for m,w in PLAN.items())); print(said,file=sys.stderr,flush=True)
 use=[(m,L(m,'.by') if w=='finished' else addr(m)/'by') for m,w in PLAN.items() if w in('finished','from the store')]; oth=collections.Counter(); ours2=[dict(x.split('=',1) for x in maker(w).split()) for w in(False,True)]; n_=0
 for m,p in use:
     x=by(p)[2][0]
     if x=='unknown': oth['without a stamp']+=1; continue
-    x=dict(y.split('=',1) for y in x.split()); d_=[{'by':'worker'}.get(k,k) for k in x if x[k]!=ours2[x['by']!='lean'].get(k)]; n_+=bool(d_); oth.update(d_)
+    x=dict(y.split('=',1) for y in x.split()); y=ours2[x['by']!='lean']; d_=[{'by':'worker'}.get(k,k) for k in dict.fromkeys([*x,*y]) if x.get(k)!=y.get(k)]; n_+=bool(d_); oth.update(d_)
 if oth: said+=(k:=f"; {n_} results made with another "+(', '.join(f'{a} ({b})' for a,b in oth.items() if a!='without a stamp') or 'compiler')+f", used; {oth['without a stamp']} without a stamp, used"); print('STAMPS: '+k[2:],file=sys.stderr,flush=True)
 if E('ASKED')=='1' and (k:=sum(not (p.with_name('asks') if p.name=='by' else OUT/'ilean'/(m+'.asks')).exists() for m,p in use)): said+=(x:=f'; !! ASKED=1: {k} of {len(use)} results that are used have NO NOTES and get none in this run'); print(x[2:],file=sys.stderr,flush=True)
 if DRY: sys.exit(0)
@@ -348,7 +371,7 @@ def done(m,s):
 ASKED=E('ASKED')=='1' and ILEAN and V=='434'
 if ASKED and not pathlib.Path(__file__).resolve().with_name('asked.so').exists(): sys.exit('START REFUSED: ASKED=1, but there is no asked.so beside build.py')   # `lean` would only warn and write no notes
 STATE='0'
-if ASKED: STATE=hashlib.sha256(repr((V,PACK,[x for x in SET if x[0]!='LD_PRELOAD'])).encode()).hexdigest()[:16]   # what a compile sees besides texts and options: the packages by content, and settings. It goes into the notes, and `reuse` takes only notes with the state of now. Not in it: compiler, worker, INDEX, recorder. Another one of these counts as the same until the last run (OFFICIAL); what the notes hold says their own mark (asked.c)
+if ASKED: STATE=hashlib.sha256(repr((V,PACK,[x for x in SET if x[0]!='LD_PRELOAD'],*([FORM] if FORM else []))).encode()).hexdigest()[:16]   # what a compile sees besides texts and options: the packages by content, settings, and the form. It goes into the notes, and `reuse` takes only notes with the state of now. Not in it: compiler, worker, INDEX, recorder. Another one of these counts as the same until the last run (OFFICIAL); what the notes hold says their own mark (asked.c)
 exact={}   # compiled from exactly these texts, down to the last import: only such a result can be an old one for REUSE
 def exactly(m): return ASKED and all(exact.get(x) for x in dep[m]) and not any(ours_(x) for x in imp[m])
 REUSE=E('REUSE') or ''; said_={}; RP=[None]; TSV=OUT/'reuse.tsv'
@@ -372,7 +395,7 @@ if REUSE:
     def rold(m):   # (okey, fo, is it the one it was compiled from) of the old text, as above
         if m not in ro:
             b=get(RS/(m.replace('.','/')+'.lean')); im=re.findall(r'^(?:public )?(?:meta )?import (?:all )?(\S+)',b.decode(),re.M); ds=[rold(x) for x in sorted({x for x in im if (RS/(x.replace('.','/')+'.lean')).exists()})]
-            fl,ff=(' '.join(f(m)).encode() for f in(flags,facing)); lo=b''.join(x[1] for x in ds); k=H(b,fl,lo); ro[m]=k,H(b,ff,lo),bool(b) and get(RO/'log'/(m+'.below'))==k and all(x[2] for x in ds)
+            fl,ff=(' '.join(f(m)).encode()+FKEY for f in(flags,facing)); lo=b''.join(x[1] for x in ds); k=H(b,fl,lo); ro[m]=k,H(b,ff,lo),bool(b) and get(RO/'log'/(m+'.below'))==k and all(x[2] for x in ds)
         return ro[m]
     def tell(*a):
         p=RP[0]
@@ -384,7 +407,9 @@ if REUSE:
         except (OSError,IndexError): big=False
         if big: p.stdin.close(); p.wait(); RP[0]=None
         return r
-    def judge(m): return ['compile','old result not of one text'] if not rold(m)[2] else ['compile','notes of another recorder than the record'] if REUSE=='skip' and f' recorder={REC} ' not in by(RO/'log'/(m+'.by'))[2][0] else ['compile','imports not of one text'] if not exactly(m) else tell('check',F[m],RS/F[m],SRC/F[m],RO/'ilean'/(m+'.asks'))
+    def judge(m):   # an old result counts only if its settings are known and are those of now: its stamp says the form (compiler, ASYNC, MEMO ..); options, LINT and EXTRA are in the key that `rold` makes anew; packages and LEAN_* in the state of the notes, with the form once more
+        ms=by(RO/'log'/(m+'.by'))[2]
+        return ['compile','old result without a stamp'] if 'unknown' in ms else ['compile','old result of another form'] if any(formof(y)!=FORM for y in ms) else ['compile','old result not of one text'] if not rold(m)[2] else ['compile','notes of another recorder than the record'] if REUSE=='skip' and f' recorder={REC} ' not in by(RO/'log'/(m+'.by'))[2][0] else ['compile','imports not of one text'] if not exactly(m) else tell('check',F[m],RS/F[m],SRC/F[m],RO/'ilean'/(m+'.asks'))
     def told_(m,result,parts=''):
         s=said_.pop(m)
         with open(TSV,'a') as h: h.write('\t'.join([F[m],s[0],result,' '.join(s[1:])[:200],parts[:200]])+'\n')
@@ -408,13 +433,29 @@ def start(m,bad,named=NAMED):
        '--setenv','LEAN_PATH',hpath if u else path,'nice','-n','19','python3','-I','-c',W,'timeout',str(TIMEOUT),*([] if u else ask(True)),LEAN,*fl,'-o',str(o),*(['-i',str(il)] if ILEAN and not u else []),str(SRC/F[m])]
     p=subprocess.Popen(c,stdout=open(logof(m),'w'),stderr=subprocess.STDOUT); run[m]=(time.time(),None,bad,named)
     threading.Thread(target=lambda:Q.put((m,p.wait(),None)),daemon=True).start()
-Q=queue.Queue(); MB=int(os.environ.get('SHARED_MB','12000')); pool={}; crashes=[]; byshared=0; TC=str(pathlib.Path(LEAN).parent.parent)
+Q=queue.Queue(); MB=int(os.environ.get('SHARED_MB','12000')); pool={}; crashes=[]; watched=set(); saw=threading.Condition(); byshared=0; TC=str(pathlib.Path(LEAN).parent.parent)
 SHARED=os.environ.get('SHARED')!='0' and (not OFF or WORK in PIN['worker']) and NAMED and not EXTRA and bool(MATHLIB) and sum(not kept(m) for m in F)>2
 if SHARED and not (HERE/'worker').exists(): SHARED=False; print(f'no {HERE}/worker: every file is compiled alone',file=sys.stderr)
+wrong=[]   # lines of the watch that say more than `0 different`
+def watch(w):   # MEMO_WATCH: the worker says one line per file, before the line with its result
+    with open(OUT/'shared.err','a') as h:
+        for l in w.stderr:
+            h.write(l); h.flush()
+            if not l.startswith('memo: watch'): continue
+            x=re.fullmatch(r'memo: watch (.+): \d+ hits so far, \d+ searched again, (\d+) different, \d+ us\s*',l)
+            with saw: (watched.add((id(w),re.sub('[«»]','',x[1]))) if x and x[2]=='0' else wrong.append((x[1] if x else '',l.strip()))); saw.notify_all()
+            if wrong: Q.put((None,'memo',w))
+def memowrong():   # nothing is stored any more
+    m,l=wrong[0]; o=[F[x] for x,r in run.items() if r[1] and x!=m]; x=f'MEMO WRONG: {F.get(m,m)}: {l}'+(f'; the counter is one for all files of the process, open beside it: {" ".join(o)}' if o else ''); print(x,file=sys.stderr,flush=True); note(x)
+    for d in filter(None,(OUT,STORE)): (d/'memo.wrong').write_text(x+'\n')
+    live(end='memo wrong'); print(f'NOT GREEN: stopped, a remembered instance search gave another answer. What was made with MEMO in {OUT}'+(f' and {STORE}' if STORE else '')+f' (form {FORM}) is in doubt.',flush=True)
+    for w in {r[1] for r in run.values() if r[1]}|set(pool.values()): w.kill()
+    os._exit(1)   # what `lean` runs alone ends with this process
 def worker(stack,u):   # one process per stack size (--tstack); started here, in the main thread: --die-with-parent looks at the thread
     c=['bwrap','--unshare-net','--unshare-pid','--die-with-parent','--ro-bind','/','/','--dev','/dev','--proc','/proc',*HIDE,*(['--bind',str(UP/'lib'),str(UP/'lib')] if u else ['--bind',str(OUT/'lib'),str(OUT/'lib'),'--bind',str(OUT/'ilean'),str(OUT/'ilean')]),'--chdir','/',
        '--setenv','INDEX','0' if u or E('INDEX','0') in('','0') else '1','--setenv','LEAN_PATH',hpath if u else path,'--setenv','LD_LIBRARY_PATH',f'{TC}/lib/lean:{TC}/lib','--setenv','PATH',f"{TC}/bin:{os.environ['PATH']}",'nice','-n','19',*([] if u else ask()),str(HERE/'worker'),'Mathlib',*stack]
-    w=subprocess.Popen(c,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=open(OUT/'shared.err','a'),text=True)
+    w=subprocess.Popen(c,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE if WATCH else open(OUT/'shared.err','a'),text=True)
+    if WATCH: threading.Thread(target=watch,args=(w,),daemon=True).start()
     def read():
         for l in w.stdout:
             if l.startswith('@@\t'): x=l.rstrip('\n').split('\t'); Q.put((x[1],x[2:],w))
@@ -517,6 +558,7 @@ while ready or run or aside:
     except queue.Empty:
         for w in {r[1] for r in run.values() if r[1] and time.time()-r[0]>TIMEOUT}: w.kill()   # as `timeout 1800` for a file alone; its files get their own 1800 s now
         continue
+    if wrong: memowrong()
     if m is None:   # a shared process has ended; what it still had goes the normal way
         lost=[x for x,r in run.items() if r[1] is w]; crashes+=[time.time()]*bool(lost); retire(w)
         if lost: print(f'a shared process ended with {len(lost)} files open; they are compiled alone',file=sys.stderr)
@@ -524,6 +566,10 @@ while ready or run or aside:
         if lost: note(f'a shared process ended with {len(lost)} files open')
         continue
     if m not in run or run[m][1] is not w: continue
+    if w and WATCH:
+        with saw: seen_=saw.wait_for(lambda: wrong or (id(w),re.sub('[«»]','',m)) in watched,float(E('WATCH_WAIT') or 60)); watched.discard((id(w),re.sub('[«»]','',m)))
+        if wrong: memowrong()
+        if not seen_: rc=['not watched',0,0,0,json.dumps('no word of the watch: once more alone')]
     t,_,bad,named=run.pop(m)
     if w:
         if rc[0]=='ok' and ASKED and m not in via and not (OUT/'ilean'/(m+'.asked')).exists(): rc=['no notes',0,0,0,json.dumps('no notes of the names Lean asked for: once more alone')]

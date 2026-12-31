@@ -1,0 +1,13 @@
+[package]
+name = "checks"
+version = "0.1.0"
+edition = "2024"
+
+[[bin]]
+name = "checks"
+path = "src/main.rs"
+
+[profile.release]
+debug = 1
+
+[workspace]

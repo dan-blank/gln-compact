@@ -7,6 +7,7 @@ import all Lean.Elab.Frontend
 import all Lean.Language.Basic
 import all Lean.LibrarySuggestions.SymbolFrequency
 import all Lean.LibrarySuggestions.SineQuaNon
+import Memo
 public import Lean
 open Lean Elab ScopedEnvExtension
 /-! worker BASE [STACK in KB]: one process that keeps BASE (Mathlib) loaded and compiles many files in full, each with just the state its own imports give.
@@ -342,6 +343,7 @@ public unsafe def main (a : List String) : IO UInt32 := do
                         scp := (← scopedEnvExtensionsRef.get).foldl (fun m e => m.insert e.ext.name e) {} }
   let b ← Runtime.markPersistent b
   let index := (← IO.getEnv "INDEX") == some "1"
+  Memo.install   -- MEMO=1: instance searches remembered in each file (Memo.lean); without MEMO nothing happens here
   let clock ← Std.Mutex.new ({ last := ← ticks } : Clock)
   let inp ← IO.getStdin; let out ← IO.getStdout
   let mut ts := #[]
@@ -357,6 +359,7 @@ public unsafe def main (a : List String) : IO UInt32 := do
     ts := (← ts.filterM fun t => return !(← IO.hasFinished t)).push (← IO.asTask (prio := .dedicated) do
       let r ← try one b j catch e => pure (.error ("not possible here: " ++ toString e))
       clock.atomically do
+        Memo.dropFile j.mod   -- MEMO_WATCH: says on stderr how the watched answers went. Under the lock: the counter is one for all files, so whatever it holds is said before the line of any file
         share; let cpu := (← get).open_.getD j.mod 0; modify fun s => { s with open_ := s.open_.erase j.mod }
         let (s, te, msg) := match r with | .ok (te, msg) => ("ok", te, msg) | .error e => ("alone", 0, e)
         out.putStrLn s!"@@\t{m}\t{s}\t{cpu}\t{← ownMB}\t{te}\t{(Json.str msg).compress}"; out.flush)
