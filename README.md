@@ -14,11 +14,11 @@ The changes in this repo are produced using static analysis and LLMs.
 
 ## Progress
 
-So far 270,930 code lines fewer $`\color{green}{\text{(−1.7\%)}}`$ than in the original, and 16,511 theorems fewer $`\color{green}{\text{(−1.4\%)}}`$. Worked on: 7 of 15 folders.
+So far 271,319 code lines fewer $`\color{green}{\text{(−1.7\%)}}`$ than in the original, and 16,572 theorems fewer $`\color{green}{\text{(−1.4\%)}}`$. Worked on: 8 of 15 folders.
 
 | Folder | Code lines<br>before | <br>now (%) | Theorems<br>before | <br>now (%) |
 |:--|--:|--:|--:|--:|
-| **All** | 16,369,609 | 16,098,679 $`\color{green}{\text{(−1.7\%)}}`$ | 1,199,619 | 1,183,108 $`\color{green}{\text{(−1.4\%)}}`$ |
+| **All** | 16,369,609 | 16,098,290 $`\color{green}{\text{(−1.7\%)}}`$ | 1,199,619 | 1,183,047 $`\color{green}{\text{(−1.4\%)}}`$ |
 | [AbcConjecture](https://github.com/dan-blank/gln-compact/tree/main/AbcConjecture) | 615,215 | 482,915 $`\color{green}{\text{(−21.5\%)}}`$ | 45,644 | 39,075 $`\color{green}{\text{(−14.4\%)}}`$ |
 | &nbsp;&nbsp;└&nbsp;[NumberFields](https://github.com/dan-blank/gln-compact/tree/main/AbcConjecture/NumberFields) | 378,702 | 246,402 $`\color{green}{\text{(−34.9\%)}}`$ | 20,000 | 13,431 $`\color{green}{\text{(−32.8\%)}}`$ |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└&nbsp;[ThetaHeights](https://github.com/dan-blank/gln-compact/tree/main/AbcConjecture/NumberFields/ThetaHeights)&nbsp;✓ | 88,421 | 33,899 $`\color{green}{\text{(−61.7\%)}}`$ | 4,196 | 1,655 $`\color{green}{\text{(−60.6\%)}}`$ |
@@ -36,19 +36,21 @@ So far 270,930 code lines fewer $`\color{green}{\text{(−1.7\%)}}`$ than in the
 | [AnabelianGeometry](https://github.com/dan-blank/gln-compact/tree/main/AnabelianGeometry) | 3,822,743 | 3,814,993 $`\color{green}{\text{(−0.2\%)}}`$ | 207,082 | 206,319 $`\color{green}{\text{(−0.4\%)}}`$ |
 | &nbsp;&nbsp;└&nbsp;[HilbertianFields](https://github.com/dan-blank/gln-compact/tree/main/AnabelianGeometry/HilbertianFields)&nbsp;✓ | 6,364 | 2,735 $`\color{green}{\text{(−57.0\%)}}`$ | 430 | 164 $`\color{green}{\text{(−61.9\%)}}`$ |
 | &nbsp;&nbsp;└&nbsp;the&nbsp;rest | 3,816,379 | 3,812,258 $`\color{green}{\text{(−0.1\%)}}`$ | 206,652 | 206,155 $`\color{green}{\text{(−0.2\%)}}`$ |
+| [ArtinConjecture](https://github.com/dan-blank/gln-compact/tree/main/ArtinConjecture) | 2,528,959 | 2,528,570 $`\color{green}{\text{(−0.02\%)}}`$ | 185,133 | 185,072 $`\color{green}{\text{(−0.03\%)}}`$ |
+| &nbsp;&nbsp;└&nbsp;[AllFieldsProofs](https://github.com/dan-blank/gln-compact/tree/main/ArtinConjecture/AllFieldsProofs) | 449,907 | 449,518 $`\color{green}{\text{(−0.1\%)}}`$ | 26,062 | 26,001 $`\color{green}{\text{(−0.2\%)}}`$ |
+| &nbsp;&nbsp;└&nbsp;the&nbsp;rest | 2,079,052 | same | 159,071 | same |
 | [ForMathlib](https://github.com/dan-blank/gln-compact/tree/main/ForMathlib) | 88,863 | same | 9,424 | same |
 | &nbsp;&nbsp;└&nbsp;[Compatibility](https://github.com/dan-blank/gln-compact/tree/main/ForMathlib/Compatibility) | 3,461 | same | 1,409 | same |
 | &nbsp;&nbsp;└&nbsp;the&nbsp;rest | 85,402 | same | 8,015 | same |
 | [GaussianModel](https://github.com/dan-blank/gln-compact/tree/main/GaussianModel) | 2,914,985 | 2,914,942 $`\color{green}{\text{(−0.001\%)}}`$ | 305,730 | same |
 | [ZilberPink](https://github.com/dan-blank/gln-compact/tree/main/ZilberPink) | 158,620 | 137,608 $`\color{green}{\text{(−13.2\%)}}`$ | 8,877 | 7,828 $`\color{green}{\text{(−11.8\%)}}`$ |
-| all others, unchanged | 7,533,156 | same | 548,308 | same |
+| all others, unchanged | 5,004,197 | same | 363,175 | same |
 
 <details>
-<summary>The others, unchanged: 8 folders and Challenge.lean</summary>
+<summary>The others, unchanged: 7 folders and Challenge.lean</summary>
 
 | Folder | Code lines | Theorems |
 |:--|--:|--:|
-| [ArtinConjecture](https://github.com/dan-blank/gln-compact/tree/main/ArtinConjecture) | 2,528,959 | 185,133 |
 | [AutomorphicForms](https://github.com/dan-blank/gln-compact/tree/main/AutomorphicForms) | 598,537 | 46,149 |
 | [Functoriality](https://github.com/dan-blank/gln-compact/tree/main/Functoriality) | 2,455,518 | 173,567 |
 | [Motives](https://github.com/dan-blank/gln-compact/tree/main/Motives) | 154,375 | 12,631 |
@@ -60,7 +62,7 @@ So far 270,930 code lines fewer $`\color{green}{\text{(−1.7\%)}}`$ than in the
 
 </details>
 
-Code lines: without blank lines (1,801,479, in the original 1,832,537) and comment lines (7, in the original 1). Theorems: `theorem` and `lemma`, private ones too.
+Code lines: without blank lines (1,801,407, in the original 1,832,537) and comment lines (7, in the original 1). Theorems: `theorem` and `lemma`, private ones too.
 
 ✓: after the changes all files of the folder compile with Lean 4.34.1. Without it: no compile of the whole folder is on record.
 
@@ -123,6 +125,12 @@ Steps: clear fixes (deprecated names, unused `simp` arguments, tactics without e
 | 2026-12-30 | clear fixes, 35 edits | 6,364 → 6,360 $`\color{green}{\text{(−0.1\%)}}`$ | 430 |
 | 2026-12-30 | `simp only`, 176 calls | 6,360 → 6,443 $`\color{orange}{\text{(+1.3\%)}}`$ | 430 |
 | 2026-12-30 | unused, 1,211 declarations (AnabelianGeometry) | 6,443 → 2,735 $`\color{green}{\text{(−57.6\%)}}`$ | 430 → 164 $`\color{green}{\text{(−61.9\%)}}`$ |
+
+**[ArtinConjecture/AllFieldsProofs](https://github.com/dan-blank/gln-compact/commits/main/ArtinConjecture/AllFieldsProofs)**
+
+| Date | Step | Code lines | Theorems |
+|:--|:--|:--|:--|
+| 2026-12-31 | duplicates, 37 statements | 449,907 → 449,518 $`\color{green}{\text{(−0.1\%)}}`$ | 26,062 → 26,001 $`\color{green}{\text{(−0.2\%)}}`$ |
 
 **[ForMathlib/Compatibility](https://github.com/dan-blank/gln-compact/commits/main/ForMathlib/Compatibility)**
 
