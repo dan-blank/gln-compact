@@ -121,27 +121,6 @@ theorem choose_terms {I T : Type} {r : ℕ} (q : I → ℝ) (x : Fin r → ℝ) 
   rw [hl, sum_map_add_zero x hx]
   exact Multiset.mem_sum.2 ⟨i, Finset.mem_univ i, hz⟩
 
-theorem eq_of_esymm {a b : Multiset ℂ} {m : ℕ} (ha : a.card = m) (hb : b.card = m) (h : ∀ i ≤ m, a.esymm i = b.esymm i) : a = b := by
-  have e : (a.map fun t => X - C t).prod = (b.map fun t => X - C t).prod := by
-    rw [Multiset.prod_X_sub_X_eq_sum_esymm, Multiset.prod_X_sub_X_eq_sum_esymm, ha, hb]
-    exact Finset.sum_congr rfl fun i hi => by rw [h i (Nat.lt_succ_iff.1 (Finset.mem_range.1 hi))]
-  rw [← roots_multiset_prod_X_sub_C a, e, roots_multiset_prod_X_sub_C]
-
-theorem eq_of_eigen {H : Type} {φ : H → ℂ} (hφ : φ ≠ 0) {q : ℝ} (hq : 0 < q) {m : ℕ} (T : ℕ → H → ℂ) {a b : Multiset ℂ} (ha : a.card = m) (hb : b.card = m)
-    (h : ∀ i ≤ m, ∀ g, T i g = √q ^ (i * (m - i)) * a.esymm i * φ g) (h' : ∀ i ≤ m, ∀ g, T i g = √q ^ (i * (m - i)) * b.esymm i * φ g) : a = b := by
-  obtain ⟨g, hg⟩ := Function.ne_iff.1 hφ
-  refine eq_of_esymm ha hb fun i hi => ?_
-  exact mul_left_cancel₀ (pow_ne_zero _ (Complex.ofReal_ne_zero.2 (Real.sqrt_pos.2 hq).ne')) (mul_right_cancel₀ hg ((h i hi g).symm.trans (h' i hi g)))
-
-theorem exists_uniformiser (v : Place K) : ∃ ϖ : (v.adicCompletion K)ˣ, Valued.v ϖ.val = WithZero.exp (-1 : ℤ) := by
-  obtain ⟨π, hπ⟩ := v.valuation_exists_uniformizer K
-  have h : Valued.v (π : v.adicCompletion K) = WithZero.exp (-1 : ℤ) := (v.valuedAdicCompletion_eq_valuation' π).trans hπ
-  exact ⟨Units.mk0 (π : v.adicCompletion K) (fun h0 => by rw [h0, map_zero] at h; exact WithZero.exp_ne_zero h.symm), h⟩
-
-theorem norm_pos (v : Place K) : (0 : ℝ) < Ideal.absNorm v.asIdeal := by
-  have : 2 ≤ Ideal.absNorm v.asIdeal := (MainClauses.IntegralRep.places K).two_le v
-  exact_mod_cast (by omega : 0 < Ideal.absNorm v.asIdeal)
-
 theorem dense (hs : MainClauses.IntegralRep.NumberFieldArithmeticProperties) (hp : MainClauses.IntegralRep.St_places) : FrobeniusDense := fun K _ _ S hS =>
   ((hs K).chebotarev Sᶜ ((hp K).cofinite (by rwa [compl_compl]))).mono (by rintro _ ⟨v, hv, -, 𝔓, ⟨h₁, h₂⟩, h₃⟩; exact ⟨v, hv, 𝔓, h₁, h₂, h₃⟩)
 

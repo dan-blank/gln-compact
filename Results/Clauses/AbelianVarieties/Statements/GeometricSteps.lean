@@ -97,7 +97,4 @@ structure PremisesFromStepsConjunction : Prop where
   real : RealStructure
   shimuraTaniyama : CitedAbelianVarietyFacts → St_frobenius_exists → ShimuraTaniyamaFormula
 theorem premises_of_tree (h₁ : Tree) (h₂ : PremisesFromTree) : PremisesFromStepsConjunction := ⟨(h₂ h₁).1, (h₂ h₁).2.1, (h₂ h₁).2.2.1, (h₂ h₁).2.2.2.1, (h₂ h₁).2.2.2.2⟩
-theorem premises_of (h : PremisesFromStepsConjunction) (hF : Faltings) (hσ : St_frobenius_exists) : CitedAbelianVarietyFacts ∧ Weil ∧ ClassicalFacts ∧ RealStructure ∧ ShimuraTaniyamaFormula :=
-  ⟨published_of_homology_faltings h.homology hF, h.weil, h.classical, h.real, h.shimuraTaniyama (published_of_homology_faltings h.homology hF) hσ⟩
-
 end MainClauses.AbelianCuspForms

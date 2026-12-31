@@ -216,8 +216,6 @@ end GammaGrowth
 
 open GammaGrowth
 
-theorem gamma_growth : St_gamma_growth := growth_iff.2 (orderOne_Gammaℝ one_half_pos)
-
 theorem order : St_order := by
   intro D w m ξ Φ hm hH hQ hR hξ heq hΦ hgr hprod
   have hf := (isFactor_sub (w / 2)).pow m |>.mul (isFactor_cpow (Complex.ofReal_ne_zero.2 hQ.ne')) |>.mul (isFactor_gamma D w hH)

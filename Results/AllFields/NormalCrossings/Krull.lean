@@ -72,30 +72,4 @@ theorem st_krull : St_krull := by
   · rw [himg]; exact hηy.mem_closure
   · rw [himg]; exact closure_minimal (Set.singleton_subset_iff.2 hη) O.isOpen.isClosed_compl
 
-theorem Components.isOpen_connectedComponent {X : Type} [TopologicalSpace X] [NoetherianSpace X] (x : X) : IsOpen (connectedComponent x) := by
-  have h : (connectedComponent x)ᶜ = ⋃ C ∈ {C ∈ irreducibleComponents X | Disjoint C (connectedComponent x)}, C := by
-    ext y
-    simp only [Set.mem_compl_iff, Set.mem_iUnion, Set.mem_setOf_eq, exists_prop]
-    refine ⟨fun hy => ⟨irreducibleComponent y, ⟨irreducibleComponent_mem_irreducibleComponents y, ?_⟩, mem_irreducibleComponent⟩, fun ⟨C, hC, hy⟩ => Set.disjoint_left.1 hC.2 hy⟩
-    refine Set.disjoint_left.2 fun z hz hzx => hy ?_
-    rw [connectedComponent_eq hzx, ← connectedComponent_eq (irreducibleComponent_subset_connectedComponent hz)]
-    exact mem_connectedComponent
-  rw [← isClosed_compl_iff, h]
-  exact (NoetherianSpace.finite_irreducibleComponents.subset fun C hC => hC.1).isClosed_biUnion fun C hC => isClosed_of_mem_irreducibleComponents C hC.1
-
-theorem st_components (integral : ∀ {k : Type} [Field k] {X : Scheme.{0}} (f : X ⟶ Spec (.of k)) [Smooth f] [ConnectedSpace X], IsIntegral X) : St_components := by
-  intro κ _ Z z _ _ C hC
-  haveI : CompactSpace Z := QuasiCompact.compactSpace_of_compactSpace z
-  haveI : IsNoetherian Z := { __ := LocallyOfFiniteType.isLocallyNoetherian z }
-  obtain ⟨x, hx⟩ := hC.1.nonempty
-  let K : Z.Opens := ⟨connectedComponent x, Components.isOpen_connectedComponent x⟩
-  haveI : ConnectedSpace K.toScheme := isConnected_iff_connectedSpace.1 (isConnected_connectedComponent (x := x))
-  haveI : IsIntegral K.toScheme := integral (K.ι ≫ z)
-  have hK : IsIrreducible (K : Set Z) := by
-    rw [← K.range_ι, ← Set.image_univ]
-    exact (IrreducibleSpace.isIrreducible_univ _).image _ K.ι.continuous.continuousOn
-  have hCK : C ⊆ (K : Set Z) := hC.1.isConnected.subset_connectedComponent hx
-  rw [hCK.antisymm (hC.2 hK hCK)]
-  exact K.isOpen
-
 end MainClauses.ArithmeticGeometry.SchemeModifications

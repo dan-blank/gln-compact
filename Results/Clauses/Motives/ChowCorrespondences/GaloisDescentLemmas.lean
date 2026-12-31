@@ -283,9 +283,6 @@ theorem isPure_bcMap (sheets : SheetsOfFiniteMap) (c : Correspondence d f) : IsP
   rw [map_snd c.hb]
   exact ((sheets k d c.Z).2 c.g c.pure).2.2.2 CharactersWithLocalConditions.Qb (algebraMap k CharactersWithLocalConditions.Qb)
 
-theorem act_eq (i : ℕ) (c : Correspondence d f) :
-    c.act ℓ i = gysin ℓ d (pullback.snd f _) (bcMap (algebraMap k CharactersWithLocalConditions.Qb) c.b c.hb) i ∘ₗ pull (bcMap (algebraMap k CharactersWithLocalConditions.Qb) c.a c.ha) i := rfl
-
 theorem variety (hf : IsVariety d f) : IsVariety d (pullback.snd f (spectrumMap₂ (algebraMap k CharactersWithLocalConditions.Qb))) := hf.baseChange (IsPullback.of_hasPullback f _)
 
 theorem galois_eq (i : ℕ) (g : Gal(CharactersWithLocalConditions.Qb/k)) : Projector.galois f ℓ i g = pull (gal f g) i := rfl

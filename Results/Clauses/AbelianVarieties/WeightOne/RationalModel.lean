@@ -12,8 +12,6 @@ namespace FModel
 section
 variable {G k k' : Type} [Field k] [Field k'] {n : ℕ}
 
-lemma toRep_apply [Group G] (r : G →* GL (Fin n) k) (g : G) (x : Fin n → k) : toRep r g x = (r g).val *ᵥ x := rfl
-
 lemma toRep_eq [Group G] (r : G →* GL (Fin n) k) (g : G) : toRep r g = Matrix.toLin' (r g).val := by
   ext1
   ext1

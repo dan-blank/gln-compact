@@ -32,17 +32,6 @@ theorem smul_mem {ρ : Γ p → GL (Fin n) E} {c : E ⊗[ℤ_[p]] B} (hc : ∀ g
   conv_rhs => rw [← mem_D.1 h g hg, ← mulVec_smul]
   exact congrArg _ (funext fun i => (map_mul _ c (d i)).trans (congrArg (· * _) (hc g hg)))
 
-theorem mulVec_mem {ρ : Γ p → GL (Fin n) E} {W : GL (Fin n) (E ⊗[ℤ_[p]] B)}
-    (hW : ∀ g ∈ K.fixingSubgroup, (ρ g).val.map (algebraMap _ _) * W.val.map (coeffTensorMap E (σ g)) = W.val) {c} :
-    W.val *ᵥ c ∈ D σ K ρ ↔ ∀ i, ∀ g ∈ K.fixingSubgroup, coeffTensorMap E (σ g) (c i) = c i := by
-  rw [mem_D, forall_comm]
-  refine forall_congr' fun g => ?_
-  rw [forall_comm]
-  refine forall_congr' fun hg => ?_
-  have e : (fun i => coeffTensorMap E (σ g) ((W.val *ᵥ c) i)) = W.val.map (coeffTensorMap E (σ g)) *ᵥ fun i => coeffTensorMap E (σ g) (c i) := by
-    ext i; simp [mulVec, dotProduct]
-  rw [e, mulVec_mulVec, hW g hg, (mulVec_injective_of_isUnit W.isUnit).eq_iff, funext_iff]
-
 theorem finrank_eq {L : Type} [Field L] [Algebra ℤ_[p] L] (i : E →ₐ[ℤ_[p]] L) {ρ₀ : Γ p → GL (Fin n) E} {ρ : Γ p → GL (Fin n) L}
     (h : ∀ g ∈ K.fixingSubgroup, (ρ g).val = (ρ₀ g).val.map i) : finrank E (D σ K ρ₀) = finrank L (D σ K ρ) := by
   let _ := i.toRingHom.toAlgebra
@@ -106,8 +95,6 @@ theorem isUnit_of_nz {x : Qp p ⊗[ℤ_[p]] B} (h : ∀ δ, nz f δ x ≠ 0) : I
 
 theorem nz_smul (δ : Γ p) (a : Qp p) (x : Qp p ⊗[ℤ_[p]] B) : nz f δ (a • x) = f (δ a) * nz f δ x := by
   rw [Algebra.smul_def, map_mul, nz_alg]
-
-theorem nz_one (δ : Γ p) (b : B) : nz f δ (1 ⊗ₜ b) = b := by rw [nz_tmul, map_one, map_one, one_mul]
 
 variable (f) in
 def scalars : Z.PadicAlgebraStructure p B := ⟨f.toRingHom.comp (algebraMap _ _), f.commutes⟩
@@ -236,23 +223,6 @@ theorem independent_cosets {ι : Type} [Fintype ι] {d : ι → D σ K ρ} (ind 
   rw [← hu]
   exact (Finset.sum_apply ..).symm.trans (congrFun zero (γ, l))
 
-theorem independent_part {ι : Type} [Fintype ι] {d : ι → Fin n → Qp p ⊗[ℤ_[p]] B} (ind : LinearIndependent (Qp p) d) (mem : ∀ i, d i ∈ D σ K ρ)
-    {τ : Γ p} (part : ∀ i, ∀ a ∈ K, ((1 : Qp p) ⊗ₜ[ℤ_[p]] f a) • d i = τ a • d i) : LinearIndependent B fun i k => nz f τ⁻¹ (d i k) := by
-  refine Fintype.linearIndependent_iff.2 fun c zero => Fintype.linearIndependent_iff.1 (h.independent ind τ⁻¹) c (funext₂ fun γ k => ?_)
-  simp only [Finset.sum_apply]
-  by_cases hγ : γ ∈ K.fixingSubgroup
-  · refine h.move mem (inv_mem hγ) (fun l => ?_) k
-    simp only [mul_inv_cancel, h.nz_act, h.one, inv_one, one_mul]
-    exact (Finset.sum_apply ..).symm.trans (congrFun zero l)
-  rw [IntermediateField.mem_fixingSubgroup_iff] at hγ
-  push Not at hγ
-  obtain ⟨a, ha, ne⟩ := hγ
-  refine Finset.sum_eq_zero fun i _ => mul_eq_zero_of_right _ (by_contra fun no => ne (f.toRingHom.injective (mul_right_cancel₀ no ?_)))
-  have := congrArg (fun x => nz f τ⁻¹ (coeffTensorMap _ (σ γ) x)) (congrFun (part i a ha) k)
-  simp only [Pi.smul_apply, smul_eq_mul, map_mul, map_smul, nz_smul] at this
-  rw [h.nz_act, nz_one, h.act] at this
-  simpa using this
-
 variable [fin : FiniteDimensional ℚ_[p] K]
 
 theorem rank_le : Module.rank (Qp p) (D σ K ρ) ≤ (n * finrank ℚ_[p] K : ℕ) := by
@@ -305,27 +275,6 @@ theorem finrank_of_hasBasis (b : HasBasis σ K ρ) : finrank (Qp p) (D σ K ρ) 
     smul_mem (h.fixed_iff.2 (Submodule.subset_span ⟨a i, (a i).2, rfl⟩)) (cols_mem.1 hW j)
   exact (finrank_le_of_rank_le h.rank_le).antisymm this
 
-theorem exists_idempotents : ∃ (s : Finset (Γ p)) (e : Γ p → Qp p ⊗[ℤ_[p]] B), ∑ τ ∈ s, e τ = 1 ∧
-    ∀ τ, (∀ g ∈ K.fixingSubgroup, coeffTensorMap _ (σ g) (e τ) = e τ) ∧ ∀ a ∈ K, (1 : Qp p) ⊗ₜ[ℤ_[p]] f a * e τ = τ a • e τ := by
-  classical
-  have := K.fixingSubgroup.quotient_finite_of_isOpen K.fixingSubgroup_isOpen
-  have := Fintype.ofFinite (Γ p ⧸ K.fixingSubgroup)
-  choose e he using fun τ : Γ p => (nz_spec f).2.2 (fun δ => if δ * τ ∈ K.fixingSubgroup then 1 else 0) _
-    (isOpen_conj K.fixingSubgroup_isOpen τ⁻¹) fun u hu δ => if_congr
-      (by rw [← mul_mem_cancel_right (y := δ * τ) (Subgroup.mem_comap.1 hu)]; simp [mul_assoc]) rfl rfl
-  refine ⟨Finset.univ.image (Quotient.out : Γ p ⧸ K.fixingSubgroup → Γ p), e, (nz_spec f).1 _ _ fun δ => ?_,
-    fun τ => ⟨fun g hg => (nz_spec f).1 _ _ fun δ => ?_, fun a ha => (nz_spec f).1 _ _ fun δ => ?_⟩⟩
-  · have iff (c : Γ p ⧸ K.fixingSubgroup) : δ * c.out ∈ K.fixingSubgroup ↔ (δ⁻¹ : Γ p) = c := by
-      conv_rhs => rw [← c.out_eq, QuotientGroup.eq, inv_inv]
-    rw [Finset.sum_image Quotient.out_injective.injOn]
-    simp [he, iff]
-  · rw [h.nz_act, he, he, mul_assoc, apply_ite (σ g), map_one, map_zero]
-    exact if_congr (mul_mem_cancel_left (inv_mem hg)) rfl rfl
-  · rw [map_mul, nz_one, nz_smul, he]
-    split_ifs with k
-    · exact congrArg (f · * 1) ((IntermediateField.mem_fixingSubgroup_iff ..).1 k a ha).symm
-    · rw [mul_zero, mul_zero]
-
 end IsPeriodField
 
 abbrev field (l : Laws p) : Field (BdR p) := have := l.deRham.2.2.1; IsFractionRing.toField (BdRPlus p)
@@ -333,37 +282,10 @@ abbrev field (l : Laws p) : Field (BdR p) := have := l.deRham.2.2.1; IsFractionR
 theorem isPeriodField (l : Laws p) (c : Constants p) : letI := field l; IsPeriodField σD (fZ p) :=
   letI := field l; ⟨l.action_deRham.1, l.action_deRham.2.1, l.action_deRham.2.2, c.deRham⟩
 
-theorem mem_dRPart {τ : Γ p} {d} : d ∈ deRhamEmbeddingPart K ρ τ ↔ d ∈ FontaineDdR K ρ ∧ ∀ a ∈ K, ((1 : Qp p) ⊗ₜ[ℤ_[p]] fZ p a) • d = τ a • d := by
-  refine and_congr_right' ⟨fun k a ha => ?_, fun k => Submodule.subset_span k⟩
-  induction k using Submodule.span_induction with
-  | mem x hx => exact hx a ha
-  | zero => rw [smul_zero, smul_zero]
-  | add x y _ _ hx hy => rw [smul_add, smul_add, hx, hy]
-  | smul c x _ hx => rw [smul_comm, hx, smul_comm]
-
 variable (l : Laws p) (c : Constants p)
 include l c
 
-theorem finrank_dRPart_le (τ : Γ p) : finrank (Qp p) (deRhamEmbeddingPart K ρ τ) ≤ n := by
-  let _ := field l
-  refine finrank_le_of_rank_le (rank_le fun s ind => ?_)
-  simpa using ((isPeriodField l c).independent_part (ind.map' (deRhamEmbeddingPart K ρ τ).subtype (Submodule.ker_subtype _))
-    (fun i => (mem_dRPart.1 i.val.2).1) fun i => (mem_dRPart.1 i.val.2).2).fintype_card_le_finrank
-
 variable [FiniteDimensional ℚ_[p] K]
-
-theorem iSup_dRPart : ⨆ τ, deRhamEmbeddingPart K ρ τ = FontaineDdR K ρ := by
-  let _ := field l
-  obtain ⟨s, e, one, he⟩ := (isPeriodField l c).exists_idempotents (K := K)
-  refine le_antisymm (iSup_le fun _ => inf_le_left) fun d hd => ?_
-  rw [← one_smul (Qp p ⊗[ℤ_[p]] BdR p) d, ← one, Finset.sum_smul]
-  exact sum_mem fun τ _ => Submodule.mem_iSup_of_mem τ (mem_dRPart.2 ⟨smul_mem (he τ).1 hd, fun a ha =>
-    (smul_smul ..).trans ((congrArg (· • d) ((he τ).2 a ha)).trans (smul_assoc ..))⟩)
-
-theorem mulVec_mem_deRhamModule {W : GL (Fin n) (Qp p ⊗[ℤ_[p]] BdR p)}
-    (hW : ∀ g ∈ K.fixingSubgroup, (ρ g).val.map (algebraMap _ _) * W.val.map (coeffTensorMap _ (σD g)) = W.val) {x} :
-    W.val *ᵥ x ∈ FontaineDdR K ρ ↔ ∀ i, x i ∈ Submodule.span (Qp p) {y | ∃ a ∈ K, y = (1 : Qp p) ⊗ₜ[ℤ_[p]] fZ p a} :=
-  letI := field l; (mulVec_mem hW).trans (forall_congr' fun _ => (isPeriodField l c).fixed_iff)
 
 end DeRham
 

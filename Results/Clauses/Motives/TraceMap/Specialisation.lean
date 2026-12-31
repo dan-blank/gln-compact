@@ -34,12 +34,6 @@ theorem traceOf_eq {d : ℕ} (t : Z ⟶ Sp κ) [Fintype (irreducibleComponents Z
 
 end words
 
-theorem exists_theta {P P₁ P₂ : Scheme.{0}} (m₁ : P₁ ⟶ P) (m₂ : P₂ ⟶ P) (n : ℕ) (Q : ℕ → Prop)
-    (h : ∀ (ℓ : ℕ) [Fact ℓ.Prime], Q ℓ → Acyclic ℓ m₁ n ∧ Acyclic ℓ m₂ n) : ∃ θ : ∀ (ℓ : ℕ) [Fact ℓ.Prime], H ℓ P₁ n →ₗ[ℚ_[ℓ]] H ℓ P₂ n,
-      (∀ (ℓ : ℕ) [Fact ℓ.Prime], Q ℓ → Function.Bijective (θ ℓ)) ∧ ∀ (ℓ : ℕ) [Fact ℓ.Prime], Q ℓ → ∀ u v, Specialises ℓ m₁ m₂ n u v → θ ℓ u = v := by
-  choose θ hθ using fun (ℓ : ℕ) (_ : Fact ℓ.Prime) => exists_compare (p₁ := pull (ℓ := ℓ) m₁ n) (p₂ := pull (ℓ := ℓ) m₂ n) (Q ℓ) (h ℓ)
-  exact ⟨θ, fun ℓ i q => (hθ ℓ i q).1, fun ℓ i q => (hθ ℓ i q).2⟩
-
 variable {O K : Type} [CommRing O] [Field K] [Algebra O K] [hO : EtaleCohomologyTheory.Trait O K] {d : ℕ}
   {mη : Space K d ⟶ Space O d} (hη : IsChange (algebraMap O K) mη) {ms : Space (ResidueField O) d ⟶ Space O d} (hs : IsChange (residue O) ms)
 

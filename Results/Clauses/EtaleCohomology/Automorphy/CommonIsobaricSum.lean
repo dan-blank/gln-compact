@@ -28,8 +28,6 @@ section
 
 variable {x : WeilDeligneTheory.Pt} {E : Type} [Field E] {n : ℕ}
 
-theorem map_map (V : WeilDeligneTheory.WeilDeligneRep₂ x.k x.P E n) (σ : E ≃+* ℂ) (γ : ℂ ≃+* ℂ) : (V.map σ.toRingHom).map γ.toRingHom = V.map (σ.trans γ).toRingHom := rfl
-
 theorem isFrobeniusSemisimplification_map {V V' : WeilDeligneTheory.WeilDeligneRep₂ x.k x.P ℂ n} (h : V.IsFrobeniusSemisimplification V') (γ : ℂ →+* ℂ) : (V.map γ).IsFrobeniusSemisimplification (V'.map γ) := by
   obtain ⟨N, Φ, u, frob, nil, comm, ss, eq⟩ := h
   have comm' : Commute (Matrix.GeneralLinearGroup.map γ u).val ((V.map γ).ρ Φ) := by

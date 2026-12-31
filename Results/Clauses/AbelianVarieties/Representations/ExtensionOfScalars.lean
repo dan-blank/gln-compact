@@ -49,8 +49,6 @@ theorem isSemisimpleModule_iff_trace {k V : Type} [Field k] [CharZero k] [AddCom
 section
 variable {G k : Type} [Group G] [Field k] {n : ℕ} (r : G →* GL (Fin n) k)
 
-theorem toRep_apply (g : G) (x : Fin n → k) : toRep r g x = (r g).val *ᵥ x := rfl
-
 theorem toRep_eq (g : G) : toRep r g = Matrix.toLin' (r g).val := rfl
 
 def alg : Subalgebra k (Module.End k (Fin n → k)) := Algebra.adjoin k (Set.range (toRep r))

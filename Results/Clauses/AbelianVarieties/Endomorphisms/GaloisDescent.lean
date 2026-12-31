@@ -159,8 +159,6 @@ theorem descend (H : IsPullback pr a' a (Spec.map (CommRingCat.ofHom (algebraMap
 end descent
 end HomomorphismGaloisDescent
 
-theorem graphs_inject : St_graphs_inject := fun _ _ _ _ _ _ w h => HomomorphismGaloisDescent.eq_zero_of_graphs _ w h
-
 theorem descend_hom : St_descend_hom := by
   intro K _ _ A B A' B' pr qr hA hB φ' hφ' hσ
   obtain ⟨φ₀, h₁, h₂⟩ := HomomorphismGaloisDescent.descend hA.isPullback B.X.hom (φ'.left ≫ qr)

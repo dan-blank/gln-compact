@@ -21,15 +21,6 @@ theorem growth_of_order (H : OrderLeOne g) (hp : 1 < p) : Grand.Growth p Set.uni
   refine mul_le_mul ?_ (Real.exp_le_exp.2 v) (Real.exp_pos _).le (Real.exp_pos _).le
   nlinarith [Real.add_one_le_exp (|K| * (1 + ‖s‖) ^ p), le_abs_self K, abs_nonneg K]
 
-theorem order_mul (a : OrderLeOne g) (b : OrderLeOne h) : OrderLeOne fun s => g s * h s :=
-  orderLeOne_of_growth fun _ hp => (growth_of_order a hp).mul (growth_of_order b hp)
-
-theorem order_shift (a : OrderLeOne g) (c : ℂ) : OrderLeOne fun s => g (s + c) :=
-  orderLeOne_of_growth fun _ hp => (growth_of_order a hp).comp hp.le (fun s => s + c) ‖c‖ (norm_nonneg _)
-    (fun _ _ => trivial) fun _ => norm_add_le _ _
-
-theorem order_const (c : ℂ) : OrderLeOne fun _ => c := orderLeOne_of_growth fun _ hp => Grand.Growth.const hp.le c
-
 def PolyOn (S : Set ℂ) (g : ℂ → ℂ) : Prop := ∃ (K : ℝ) (N : ℕ), 0 ≤ K ∧ ∀ s ∈ S, ‖g s‖ ≤ K * (1 + ‖s‖) ^ N
 
 def DecayOn (S : Set ℂ) (g : ℂ → ℂ) : Prop := ∀ N : ℕ, ∃ K : ℝ, ∀ s ∈ S, (1 + ‖s‖) ^ N * ‖g s‖ ≤ K

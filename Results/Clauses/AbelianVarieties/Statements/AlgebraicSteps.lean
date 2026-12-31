@@ -245,7 +245,6 @@ structure LieData {R : Type} [CommRing R] (X : Over (Spec (.of R))) [GrpObj X] (
     (∀ z, (h z).fst = a z.fst ∧ (h z).snd = c * a z.snd) → ∀ l l', (∀ w, l' w = c * a (l w)) → (i S' l').left = Spec.map (CommRingCat.ofHom h) ≫ (i S l).left
 def LieData.Induces {R : Type} [CommRing R] {X : Over (Spec (.of R))} [GrpObj X] {Ω : Type} [AddCommGroup Ω] [Module R Ω] (𝔇 : LieData X Ω) (Φ : X ⟶ X) (d : Ω →ₗ[R] Ω) : Prop :=
   ∀ (S : Type) [CommRing S] [Algebra R S] (l : Ω →ₗ[R] S), 𝔇.i S (l ∘ₗ d) = 𝔇.i S l ≫ Φ
-def St_cotangent : Prop := ∀ (R : Type) [CommRing R] [IsLocalRing R] (X : Over (Spec (.of R))) [GrpObj X], ∃ (Ω : Type) (_ : AddCommGroup Ω) (_ : Module R Ω), Nonempty (LieData X Ω)
 def St_lie_add : Prop := ∀ (R : Type) [CommRing R] (X : Over (Spec (.of R))) [GrpObj X] (Ω : Type) [AddCommGroup Ω] [Module R Ω] (𝔇 : LieData X Ω),
   (∀ (S : Type) [CommRing S] [Algebra R S] (l l' : Ω →ₗ[R] S), 𝔇.i S (l + l') = 𝔇.i S l * 𝔇.i S l') ∧ ∀ Φ : X ⟶ X, IsMonHom Φ → ∃! d, 𝔇.Induces Φ d
 def St_lie_free : Prop := ∀ (R : Type) [CommRing R] [IsLocalRing R] (X : Over (Spec (.of R))) [GrpObj X] (g : ℕ), SmoothOfRelativeDimension g X.hom → Nonempty (LieData X (Fin g → R))

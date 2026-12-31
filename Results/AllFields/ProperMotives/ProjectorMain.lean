@@ -153,6 +153,4 @@ theorem endomorphisms : Endomorphisms ε rec F := by
   obtain ⟨n, P, h⟩ := correspondences L F X f d hf E (p.coeff.mapDomain c) i m ⟨2, _, j, two⟩
   exact ⟨all, n, P, h.congr eq⟩
 
-theorem result : Result := ⟨Field.result, EtaleCohomologyTheory.weilCoh, fun F _ _ => ⟨traces F, fun _ _ _ L => ⟨endomorphisms L F, correspondences L F⟩⟩⟩
-
 end MainClauses.ArithmeticGeometry.Rest.Proj

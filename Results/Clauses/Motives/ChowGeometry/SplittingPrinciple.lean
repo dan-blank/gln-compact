@@ -164,6 +164,4 @@ theorem flag (graph : St_graph) {d' : ℕ} {X Z : Scheme.{0}} (e : X ⟶ Space �
 
 end SplittingPrinciple
 
-theorem st_flag (graph : St_graph) : St_flag := fun _ _ _ _ _ e _ smooth _ b prime => SplittingPrinciple.flag graph e smooth b prime
-
 end MainClauses.ArithmeticGeometry.Chow

@@ -20,10 +20,4 @@ def SerrePolesOfExact : Prop :=
     (ρ : Gal(AlgebraicClosure F/F) →* GL (Fin r) (PadicAlgCl ℓ)) (A : AutomorphicTensorProduct.Isob F) (w : ℤ), IsExact σ R A (fun _ => w) →
     Continuous ρ → IsLAlgebraic A → Matches σ ρ A → ∃ m, IsTateMultiplicity ρ w m ∧ HasSerreLFunctionWithPoles σ R w m
 
-def SerrePoles : Prop :=
-  ∀ (F : CharactersWithLocalConditions.Fld) [NumberField F] (i : CharactersWithLocalConditions.Qb ≃ₐ[F] AlgebraicClosure F) (ℓ : ℕ) [Fact ℓ.Prime] (σ : PadicAlgCl ℓ ≃+* ℂ) (r : ℕ)
-    (ρ : Gal(AlgebraicClosure F/F) →* GL (Fin r) (PadicAlgCl ℓ)), 0 < r → ReciprocityAllWeights.GaloisAwayFromEll.IsIrreducibleGeometric ρ →
-    ∃ w m, HasSerreLFunctionWithPoles σ (ρ.comp i.autCongr.toMonoidHom) w m ∧ m ≤ 1 ∧
-      (m = 1 ↔ ∃ j : ℤ, w = 2 * j ∧ ∀ g, (ρ g).val = tateCharacter F ℓ j g • 1)
-
 end MainClauses.ArithmeticGeometry

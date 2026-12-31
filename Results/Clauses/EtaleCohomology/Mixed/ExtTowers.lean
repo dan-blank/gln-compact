@@ -42,10 +42,6 @@ theorem act_mk₀ (g : G) {A B : C₀} (f : A ⟶ B) : act α g (Ext.mk₀ (α.p
   rw [← Ext.mapExactFunctor_mk₀, act_map]
 
 omit [HasExt.{0} C₀] in
-theorem ext_act (A : C₀) (B : ℕᵒᵖ ⥤ C₀) (i : ℕ) (g n) (x : Ext.{0} (α.p.F.obj A) (α.p.F.obj (B.obj (op n))) i) :
-    (α.ext A B i).act g n x = act α g x := rfl
-
-omit [HasExt.{0} C₀] in
 theorem ext_red (A : C₀) (B : ℕᵒᵖ ⥤ C₀) (i : ℕ) {n m : ℕ} (h : m ≤ n) (x : Ext.{0} (α.p.F.obj A) (α.p.F.obj (B.obj (op n))) i) :
     (α.ext A B i).red h x = x.comp (Ext.mk₀ (α.p.F.map (B.map (homOfLE h).op))) (add_zero i) := rfl
 

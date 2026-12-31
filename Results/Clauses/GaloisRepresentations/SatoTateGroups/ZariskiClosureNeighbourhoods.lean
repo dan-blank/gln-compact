@@ -86,8 +86,6 @@ def grp : Subgroup (GL m ℂ × Γ) where
     rintro _ ⟨a, ha, rfl⟩
     exact ⟨a⁻¹, ha, map_inv R a⟩
 
-theorem mem_grp (y : GL m ℂ) (g : Γ) : (y, g) ∈ grp R ↔ ∀ S ∈ 𝓝 g, y ∈ zariskiClosureGL (R '' S) := Iff.rfl
-
 theorem isClosed_grp : IsClosed (grp R : Set (GL m ℂ × Γ)) := by
   refine isClosed_iff_frequently.2 fun p hp S hS => by_contra fun h => ?_
   have h1 : ∀ᶠ q : GL m ℂ × Γ in 𝓝 p, q.1 ∉ zariskiClosureGL (R '' S) :=

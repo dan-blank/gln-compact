@@ -123,7 +123,4 @@ theorem st_formula' (cup : Cup) (maps : St_maps) (graph : St_graph) (secant : St
     simp only [map_sub, pull_pull, e₂, reassoc_of% e₁, g₂] at back
     rw [back, sub_sub_cancel]
 
-theorem st_formula (cup : Cup) (maps : St_maps) (graph : St_graph) (secant : St_secant) (strata : St_strata) (key : St_key) : St_formula :=
-  fun κ _ _ d => st_formula' cup maps graph secant strata key κ d d
-
 end MainClauses.ArithmeticGeometry.Chow

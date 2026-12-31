@@ -26,10 +26,6 @@ theorem map_uni (f : A →+* B) (x : Blk n i → A) : GeneralLinearGroup.map f (
   simp only [uni, RamanujanSelberg.blk, GeneralLinearGroup.map_apply, Matrix.add_apply, of_apply, map_add, Matrix.one_apply]
   split_ifs <;> simp
 
-theorem uni_zero : uni (0 : Blk n i → A) = 1 := by
-  ext a b
-  simp [uni, RamanujanSelberg.blk]
-
 theorem continuous_uni [TopologicalSpace A] [IsTopologicalRing A] : Continuous (uni : (Blk n i → A) → _) := by
   have : Continuous (RamanujanSelberg.blk : (Blk n i → A) → _) := continuous_matrix fun a b => by
     simp only [RamanujanSelberg.blk, of_apply]
@@ -84,8 +80,6 @@ def finPart : G F n →* GL (Fin n) (FiniteAdeleRingOf F) := GeneralLinearGroup.
 def ratF : GL (Fin n) F →* GL (Fin n) (FiniteAdeleRingOf F) := GeneralLinearGroup.map (algebraMap F (FiniteAdeleRingOf F))
 
 theorem continuous_finiteProjection₃ : Continuous (finiteAdeleProjection (F := F)) := continuous_snd
-theorem continuous_finPart : Continuous (finPart : G F n → _) := Continuous.units_map _ (continuous_id.matrix_map continuous_finiteProjection₃)
-
 theorem finPart_jAf (y : GL (Fin n) (FiniteAdeleRingOf F)) : finPart (finiteAdelicInclusion y) = y := by
   ext a b : 2
   show finiteAdeleProjection ((1 : Matrix (Fin n) (Fin n) (Ad F)) a b + _) = _

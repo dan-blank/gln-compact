@@ -93,8 +93,6 @@ end EndomorphismRing
 theorem end_ring : St_end_ring := fun _ _ _ _ _ _ _ =>
   ⟨fun _ x y => mul_comm x y, fun φ ψ _ _ => ⟨EndomorphismRing.isMonHom_mul φ ψ, EndomorphismRing.isMonHom_zpow φ⟩, EndomorphismRing.exists_ev⟩
 
-theorem base_points : St_base_points := fun _ _ _ _ _ _ _ _ _ _ h T => h.points T _ rfl
-
 theorem lift_point : St_lift_point := by
   intro K Ω _ _ _ f X Y q _ _ y
   let p : pullback q.left y.left ⟶ Spec (.of Ω) := pullback.snd q.left y.left

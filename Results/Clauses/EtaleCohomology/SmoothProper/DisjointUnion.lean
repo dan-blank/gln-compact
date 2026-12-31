@@ -122,11 +122,6 @@ theorem isVariety_of_cover {T : Scheme.{0}} (f : T ⟶ Spec (.of R)) (d : ℕ) (
     rw [← Category.assoc, hh, Category.assoc, base]
     exact he k
 
-theorem isVariety_sigmaDesc {ι : Type} [Finite ι] {X : ι → Scheme.{0}} (f : ∀ k, X k ⟶ Spec (.of R)) (d : ℕ) (hf : ∀ k, IsVariety d (f k)) :
-    IsVariety d (Sigma.desc f) :=
-  have : Finite (sigmaOpenCover X).I₀ := ‹Finite ι›
-  isVariety_of_cover _ d (sigmaOpenCover X) (fun _ μ => ⟨Sigma.desc μ, Sigma.ι_comp_desc μ⟩) fun k => (Sigma.ι_comp_desc f k).symm ▸ hf k
-
 theorem union : St_Union := fun K _ d => by
   refine ⟨⟨⟨fun x => isEmptyElim x⟩, 0, Scheme.emptyTo _, inferInstance, Scheme.empty_ext _ _⟩, fun {Y Z} g h hg hh => ?_⟩
   have : Finite (coprodOpenCover.{0, 0} Y Z).I₀ := inferInstanceAs (Finite (PUnit ⊕ PUnit))

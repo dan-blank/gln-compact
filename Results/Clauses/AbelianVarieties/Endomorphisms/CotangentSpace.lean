@@ -20,16 +20,6 @@ theorem Leibniz.one {M : Type} [AddCommGroup M] [Module R M] {D : A →ₗ[R] M}
   have := h 1 1
   simpa using this
 
-theorem exists_universal : ∃ (Ω : Type) (_ : AddCommGroup Ω) (_ : Module R Ω) (d : A →ₗ[R] Ω), Universal ε d := by
-  let N : Submodule R A := Submodule.span R {x | ∃ a b, x = a * b - (ε a • b + ε b • a)}
-  refine ⟨A ⧸ N, inferInstance, inferInstance, N.mkQ, fun a b => ?_, ?_, fun S _ _ D hD => ?_⟩
-  · rw [← map_smul, ← map_smul, ← map_add, ← sub_eq_zero, ← map_sub, Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero]
-    exact Submodule.subset_span ⟨a, b, rfl⟩
-  · rw [N.mkQ_surjective.range_eq, Submodule.span_univ]
-  · refine ⟨N.liftQ D (Submodule.span_le.2 ?_), fun a => rfl⟩
-    rintro _ ⟨a, b, rfl⟩
-    simp [hD a b]
-
 theorem universal_of_basis {g : ℕ} (b : Module.Basis (Fin g) A Ω[A⁄R]) : ∃ d : A →ₗ[R] (Fin g → R), Universal ε d := by
   let π : Ω[A⁄R] →+ (Fin g → R) :=
     { toFun := fun w i => ε (b.repr w i)
@@ -201,17 +191,6 @@ theorem lieData_of_universal (hj : j ≫ X.hom = Spec.map (CommRingCat.ofHom (al
 end scheme
 end OriginCotangentSpace
 open OriginCotangentSpace
-
-theorem cotangent : St_cotangent := by
-  intro R _ _ X _
-  obtain ⟨_, ⟨V, hV, rfl⟩, hx, -⟩ := X.left.isBasis_affineOpens.exists_subset_of_mem_open
-    (Set.mem_univ (origin X (IsLocalRing.closedPoint R))) isOpen_univ
-  replace hV : IsAffineOpen V := hV
-  obtain ⟨φ, hφ⟩ := Spec.map_surjective (hV.fromSpec ≫ X.hom)
-  let : Algebra R Γ(X.left, V) := φ.hom.toAlgebra
-  obtain ⟨ε, hε⟩ := exists_augmentation X (A := Γ(X.left, V)) hV.fromSpec hφ.symm (by rw [hV.range_fromSpec]; exact hx)
-  obtain ⟨Ω, _, _, d, hd⟩ := exists_universal ε
-  exact ⟨Ω, _, _, lieData_of_universal X (A := Γ(X.left, V)) hV.fromSpec hφ.symm ε hε d hd⟩
 
 theorem lie_free : St_lie_free := by
   intro R _ _ X _ g hg

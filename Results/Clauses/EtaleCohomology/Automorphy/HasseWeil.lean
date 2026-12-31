@@ -42,27 +42,4 @@ theorem IsWeilSystem.hypotheses (h : IsWeilSystem d f b P) (coh : IsCohomology f
   · rw [Polynomial.coeff_map]
     exact isIntegral_algebraMap (R := ℤ)
 
-theorem hasseWeil_of (main : FontaineMazurTheory.HasseWeilWithTrueFactors) : HasseWeil := by
-  intro k _ X f d hf ℓ _ i
-  refine ⟨exists_isCohomology ℓ CharactersWithLocalConditions.Qb hf.sp i, nonempty_equiv k, nonempty_embedding ℓ, fun r ρ coh c ι => ?_⟩
-  obtain ⟨b, P, h⟩ := weilConjectures k X f d hf
-  obtain ⟨S, cont, frob, int, pure⟩ := h.hypotheses coh c
-  exact main k ℚ ℓ (algebraMap ℚ _) ι i r _ S _ cont frob int pure
-
-theorem automorphy_of (main : ∀ (F : Type) [Field F] [NumberField F], FontaineMazurTheory.PureRepresentationsAreAutomorphic F RamanujanSelberg.Form.IsTemperedAtAlmostAllPlaces) :
-    Automorphy := by
-  intro k _ X f d b P h i
-  have each (ℓ : ℕ) [Fact ℓ.Prime] (r : ℕ) (ρ : Gal(CharactersWithLocalConditions.Qb/k) →* GL (Fin r) (PadicAlgCl ℓ)) (coh : IsCohomology f i ρ) :
-      ∃ π : RamanujanSelberg.RealIsobaricSum k, IsFormOf π (P i) i ∧ (π.r = 1 ↔ 0 < r ∧ ∀ W : Submodule (PadicAlgCl ℓ) (Fin r → PadicAlgCl ℓ),
-        (∀ σ, ∀ x ∈ W, (ρ σ).val *ᵥ x ∈ W) → W = ⊥ ∨ W = ⊤) := by
-    obtain ⟨c⟩ := nonempty_equiv k
-    obtain ⟨S, cont, frob, int, pure⟩ := h.hypotheses coh c
-    obtain ⟨π, unitary, tempered, sat, cusp⟩ := main k ℚ ℓ (algebraMap ℚ _) (algebraMap ℚ ℂ) i r _ S _ cont frob int pure
-    refine ⟨π, ⟨unitary, tempered, sat.mono fun v hv => roots_rat _ (P i v) ▸ hv⟩,
-      cusp.trans (and_congr_right fun _ => forall_congr' fun W => imp_congr_left ⟨fun hW g => ?_, fun hW g => hW _⟩)⟩
-    have := hW (c.autCongr g)
-    rwa [MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom, MulEquiv.symm_apply_apply] at this
-  obtain ⟨ρ, coh⟩ := h.cohomology 2 i
-  exact ⟨(each 2 _ ρ coh).imp fun _ h => h.1, each⟩
-
 end MainClauses.ArithmeticGeometry.Etale

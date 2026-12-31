@@ -56,9 +56,4 @@ def Covers (D : LocalLanglandsTheory.Datum) : Prop := ∀ (f : FormsOfAllRanks.S
       (∀ V : Submodule ℂ (Fin n → ℂ), (∀ g, ∀ x ∈ V, (t g).1.mulVec x ∈ V) → V = ⊥ ∨ V = ⊤) ∧
       ∀ᶠ v in cofinite, (∃ u, Λ.IsFrob v u) ∧ ∀ u, Λ.IsFrob v u → (t u).1.charpoly.roots = satI {π} v ∧ D.Unr (LocalLanglandsTheory.inc k) (Param.mat ρ) v (t u).1.charpoly.roots
 
-open GaussianFoundations LanglandsGroupTheory in
-def DefinitionsAgree : Prop := Words ∧ LocalLanglandsTheory.LanglandsGroup ∧
-  (∃ (L : Lin) (_ : World L) (_ : Integers.Large L) (Θ : Integers.Theta L) (Z : Flow) (N : Integers.Cover Θ Z), Equipped L ∧ IsAbsolute N) ∧
-  ∀ (k : Fld) [NumberField k], RankTwo k ∧ ∀ n pos, EveryRank k n pos ∧ ∀ D : LocalLanglandsTheory.Datum, D.IsLanglands → Covers k n D
-
 end MainClauses.ArithmeticGeometry.Eigen

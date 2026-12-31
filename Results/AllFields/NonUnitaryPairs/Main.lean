@@ -1,5 +1,4 @@
 import Results.AllFields.NonUnitaryPairs.GrandRiemannHypothesis
-import Results.AllFields.NonUnitaryPairs.UnitaryCase
 import Results.AllFields.ZerosAndPoles.CompletedOrders
 import Results.AllFields.ZerosAndPoles.InfinitelyManyZeros
 

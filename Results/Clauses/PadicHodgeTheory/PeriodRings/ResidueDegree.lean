@@ -58,10 +58,6 @@ theorem add_iff {g : Γ p} {a b : ℕ} (c : ℕ) : HasDegree g (a + c) (b + c) �
 
 theorem closure_eq : Subgroup.closure {g : Γ p | HasDegree g 0 0} = Z.InertiaSubgroup₂ p := (Z.InertiaSubgroup₂ p).closure_eq
 
-theorem mem_unramifiedPart {K : PadicCoeffField p} {a : Qp p} : a ∈ unramifiedPart K ↔ a ∈ K ∧ ∀ g : Γ p, HasDegree g 0 0 → g a = a := by
-  rw [unramifiedPart, closure_eq, IntermediateField.mem_inf, IntermediateField.mem_fixedField_iff]
-  rfl
-
 variable (K : PadicCoeffField p) [FiniteDimensional ℚ_[p] K]
 
 theorem finite : FiniteDimensional ℚ_[p] (unramifiedPart K) :=

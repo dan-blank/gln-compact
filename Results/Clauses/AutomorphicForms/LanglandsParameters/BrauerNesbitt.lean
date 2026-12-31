@@ -24,13 +24,6 @@ theorem Iso.eq (h : Iso ρ τ) : ∃ (X : Matrix ι κ ℂ) (Y : Matrix κ ι �
 theorem Iso.character (h : Iso ρ τ) (g) : (ρ g).trace = (τ g).trace := by
   obtain ⟨X, Y, b, c⟩ := h.eq
   rw [c, trace_mul_cycle, b, Matrix.one_mul]
-theorem Iso.character₂ (h : Iso ρ τ) (g g') : (ρ g * ρ g').trace = (τ g * τ g').trace := by
-  obtain ⟨X, Y, b, c⟩ := h.eq
-  have : ρ g * ρ g' = X * (τ g * τ g') * Y := by
-    rw [c g, c g']
-    simp only [Matrix.mul_assoc]
-    rw [← Matrix.mul_assoc Y, b, Matrix.one_mul]
-  rw [this, trace_mul_cycle, b, Matrix.one_mul]
 theorem Iso.trans (h : Iso ρ τ) (h' : Iso τ σ) : Iso ρ σ :=
   let ⟨X, Y, a, b, c⟩ := h
   let ⟨X', Y', a', b', c'⟩ := h'

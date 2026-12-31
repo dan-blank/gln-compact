@@ -56,8 +56,4 @@ theorem citedAbelianVarietyFacts_of_cited : ShtukaTheory.Abelian.NumberFieldAbel
   · intro ℓ _ n ρ S u hu
     exact hA.tate (MainClauses.AbelianCuspForms.Bridge.tateModuleToModel S) u hu
 
-theorem of_known : ShtukaTheory.Abelian.AbelianVarietyHypotheses → (ShtukaTheory.Abelian.AbelianVarietyHypotheses → ShtukaTheory.Abelian.TheoremB 2) →
-    MainClauses.AbelianCuspForms.CitedAbelianVarietyFacts ∧ MainClauses.AbelianCuspForms.TheoremB 2 :=
-  fun hK hB => ⟨MainClauses.AbelianCuspForms.citedAbelianVarietyFacts_of_cited hK.numberFieldTheorems, MainClauses.AbelianCuspForms.twoAdic_hypothesis_of_shtuka_formulation (hB hK)⟩
-
 end MainClauses.AbelianCuspForms

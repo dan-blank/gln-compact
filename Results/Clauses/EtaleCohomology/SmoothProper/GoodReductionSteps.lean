@@ -1,5 +1,4 @@
 import Results.Clauses.EtaleCohomology.SmoothProper.GoodReductionStatement
-import Functoriality.SmallRank.EtaleCohomology.WeilCohomology.Main
 
 set_option autoImplicit false
 

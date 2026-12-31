@@ -15,8 +15,6 @@ def divPrimePow (n : ℕ) (x : Fin N → ℤ_[ℓ]) : Fin N → ℚ_[ℓ] := fun
 
 theorem cast_ne : (ℓ : ℚ_[ℓ]) ≠ 0 := Nat.cast_ne_zero.2 (Fact.out : ℓ.Prime).ne_zero
 
-theorem quo_zero (n : ℕ) : divPrimePow n (0 : Fin N → ℤ_[ℓ]) = 0 := funext fun _ => zero_div _
-
 theorem quo_mulVec (n : ℕ) (G : Matrix (Fin N') (Fin N) ℤ_[ℓ]) (x : Fin N → ℤ_[ℓ]) : divPrimePow n (G *ᵥ x) = G.map (algebraMap ℤ_[ℓ] ℚ_[ℓ]) *ᵥ divPrimePow n x := by
   funext i
   change algebraMap ℤ_[ℓ] ℚ_[ℓ] (∑ j, G i j * x j) / (ℓ : ℚ_[ℓ]) ^ n = ∑ j, algebraMap ℤ_[ℓ] ℚ_[ℓ] (G i j) * (algebraMap ℤ_[ℓ] ℚ_[ℓ] (x j) / (ℓ : ℚ_[ℓ]) ^ n)

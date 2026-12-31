@@ -104,12 +104,6 @@ variable {ℓ : ℕ} [Fact ℓ.Prime]
 theorem generic_bijective (c : St_cup ℓ) (h₀ : IsVariety d f₀) (hl : (ℓ : Zb) ∉ v.P) (i : ℕ) : Function.Bijective (pull (ℓ := ℓ) (generic v hp) i) :=
   bijective_comp (bijective_iso _ i) (bijective_rat c fun _ => EtaleCohomologyTheory.Van.bij_η v h₀.sp hl i)
 
-theorem generic_trace (natural : St_natural) (pure : IsPure d (pullback.snd f (spectrumMap₂ (algebraMap k Qb)))) (y : H ℓ (bc f₀ v.toO) (2 * d)) :
-    trace (Z := bc f (algebraMap k Qb)) ℓ d (pullback.snd _ _) (pull (generic v hp) _ y) =
-      trace ℓ d (pullback.snd f₀ (spectrumMap₂ (UnitarySimilitudeShimura.LocalizedIntegers.toQ w))) (pull (gη v f₀) _ y) := by
-  rw [generic, ← pull_pull]
-  exact natural_iso natural ℓ (UnitarySimilitudeShimura.ShimuraTowerCohomology.isoGen hp) (UnitarySimilitudeShimura.ShimuraTowerCohomology.isPullback_geometricGenericFibre hp).isoPullback_hom_snd pure _
-
 end Count
 
 end MainClauses.ArithmeticGeometry.Chow

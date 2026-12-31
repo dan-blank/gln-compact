@@ -21,8 +21,6 @@ theorem app (f : B →ₗ[K] C) (g : A →ₗ[K] B) (x : A) : (f ∘ₗ g) x = f
 
 theorem smul_app (c : K) (g : A →ₗ[K] B) (x : A) : (c • g) x = c • g x := (LinearMap.smul_apply c g x).trans rfl
 
-theorem add_app (f g : A →ₗ[K] B) (x : A) : (f + g) x = f x + g x := (LinearMap.add_apply f g x).trans rfl
-
 theorem smul_mul (a b : K) : a • b = a * b := (smul_eq_mul a b).trans rfl
 
 theorem sum_comp_sum {I J : Type} [Fintype I] [Fintype J] (q : I → K) (q' : J → K) (g : I → A →ₗ[K] B) (f : J → B →ₗ[K] C) :

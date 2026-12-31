@@ -78,9 +78,6 @@ open FiniteType.Action
 
 variable {F : Type} [Field F] {X : Scheme.{0}} {f : X ⟶ Spec (.of F)} {U : X.Opens} (ℓ : ℕ) [Fact ℓ.Prime] (i : ℕ) {e e' : End (Over.mk f)}
 
-theorem pullBack_one : pullBack U ℓ i (1 : End (Over.mk f)) = 1 :=
-  (congrArg (pull U ℓ i) (ShimuraTowerCohomology.bcMap_id (f := f) (Category.id_comp f))).trans (pull_id U ℓ i)
-
 theorem pullBack_mul (h : (show X ⟶ X from e.left) ⁻¹ᵁ U ≤ U) (h' : (show X ⟶ X from e'.left) ⁻¹ᵁ U ≤ U) :
     pullBack U ℓ i (e * e') = pullBack U ℓ i e' * pullBack U ℓ i e :=
   (congrArg (pull U ℓ i) (ShimuraTowerCohomology.bcMap_comp (f := f) (f' := f) (f'' := f) e'.left e.left (Over.w e') (Over.w e) (Over.w (e * e'))).symm).trans

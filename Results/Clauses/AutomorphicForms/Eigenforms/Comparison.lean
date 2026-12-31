@@ -55,23 +55,6 @@ theorem everyRank (F : ∀ m pos, Forms k m pos) (pos : 0 < n) : EveryRank k n p
     have fin := eventually_cofinite.1 (words.2.2.2.2.1.unramified k (cf σ pos))
     exact ⟨σ, fin.toFinset, u, fun v m => not_not.1 (mt fin.mem_toFinset.2 m)⟩
 
-theorem covers {pos : 0 < n} (E : EveryRank k n pos) (C : ∀ f : FormsOfAllRanks.Statement.Eigenform n k, FormsAsCovers.Statement.IsCover f) (D : LocalLanglandsTheory.Datum) (h : D.IsLanglands) (b : Param.Bijection D k n) : Covers k n D := fun f π p => by
-  obtain ⟨rk, eq⟩ := E.equal f π p
-  have B := Pairs.base h
-  obtain ⟨e, he⟩ := b.sums
-  let A : {A : AutomorphicTensorProduct.Isob k // AutomorphicTensorProduct.Unit A ∧ AutomorphicTensorProduct.rank A = n} := ⟨{π}, Pairs.unit p.1, by simpa [AutomorphicTensorProduct.rank] using rk⟩
-  obtain ⟨ρ, hρ⟩ := Quot.exists_rep (e A)
-  have par := (he A ρ).1 hρ.symm
-  have att := (b.characters _ ρ).2.1 par
-  have unr (v) (m : v ∉ f.S) : D.Unr (LocalLanglandsTheory.inc k) (Param.mat ρ) v (params f v) := (eq v m).2 ▸ (B.lawsA k).good n _ _ att v (eq v m).1
-  refine ⟨ρ, (((((LocalLanglandsTheory.localGlobal.2 D h).2.1 k).2 n _ att.2.1).2 _ att.1 ((b.characters _ ρ).1.1 par).2).1).1 rfl, unr, fun ρ' => ⟨?_, ?_⟩, fun L _ _ Θ Z N a c => ?_⟩
-  · exact (he A ρ').symm.trans (hρ ▸ (b.classes ρ ρ').1)
-  · refine (b.characters _ ρ').2.trans ((and_iff_right att.1).trans ((and_iff_right ((b.characters _ ρ').2.1 ((he _ ρ').1 (e.apply_symm_apply _))).2.1).trans (eventually_congr (p.2.mono fun v x => ?_))))
-    rw [x]
-  · refine (C f L Θ Z N a c).imp_right fun all Λ => (all Λ).imp fun t x => ⟨x.2, ?_⟩
-    filter_upwards [x.1, f.S.eventually_cofinite_notMem] with v y m
-    exact ⟨y.1, fun u z => ⟨(y.2 u z).trans (eq v m).2.symm, (y.2 u z).symm ▸ unr v m⟩⟩
-
 theorem rankTwo (O : GeneralLinearForms.MainStatements₂.Foundations k) (S : GeneralLinearForms.MainStatements₂.Spectrum.Free) (F : Forms k 2 two_pos) (A : Artin k 2) (I : FiniteCoverTheory.Statement.ArtinAtEveryPrime)
     (l : St_level) (x : St_exponents) (s : St_smooth) : RankTwo k := by
   have ae (f : RankTwoForms.Statement.Eigenform k) := (off_level f).mono (one_form f).2

@@ -130,7 +130,6 @@ theorem Φ_symm_eq (b) : C.Φ.symm b = ⟨fun i t => b.left i (C.emb i t), C.gal
   rw [MulEquiv.symm_apply_apply, C.Φ_right, MulEquiv.symm_apply_apply]
   exact SemidirectProduct.ext (funext₂ fun i t => (C.Φ_left a i t).symm) rfl
 variable {R : Type} [Field R]
-theorem Ψ_right (a) : (C.Ψ R a).right = C.gal a.right := rfl
 theorem Ψ_left (a i t) : (C.Ψ R a).left i (C.emb i t) = a.left i t := congrArg (a.left i) ((C.emb i).symm_apply_apply t)
 theorem toComplex_Ψ (f : R →+* ℂ) (a) : toComplex f (C.Ψ R a) = C.Φ (LGroupGaloisRepresentations.toComplex f a) := (C.Φ_eq (LGroupGaloisRepresentations.toComplex f a)).symm
 end Chart

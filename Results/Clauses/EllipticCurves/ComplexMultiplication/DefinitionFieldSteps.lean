@@ -1,4 +1,7 @@
-import Results.Clauses.EllipticCurves.ComplexMultiplication.SemisimplicitySteps
+import Results.Clauses.GaloisRepresentations.IsobaricSums.Defs
+import Reciprocity.FontaineMazur.EllipticCurves.TateModule
+import Reciprocity.FontaineMazur.EllipticCurves.SatoTate.Statement
+import ForMathlib.Modular.Galois.TorsionRepresentation
 
 set_option autoImplicit false
 

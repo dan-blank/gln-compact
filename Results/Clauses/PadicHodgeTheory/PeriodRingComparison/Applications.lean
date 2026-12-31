@@ -3,7 +3,7 @@ import Results.Clauses.PadicHodgeTheory.PeriodRingComparison.NumberFieldComparis
 import Results.Clauses.PadicHodgeTheory.PeriodRingComparison.AdmissibilityComparison
 import Results.Clauses.PadicHodgeTheory.PeriodRingComparison.CohomologyCuspForms
 import Results.Clauses.PadicHodgeTheory.PeriodRingComparison.WeightMonodromy
-import Results.Clauses.LFunctions.Varieties.HodgeNumbersMain
+import Results.Clauses.PadicHodgeTheory.HodgeNumbers.Main
 import Results.Clauses.Statements.Definitions.ChosenObjects
 import GaussianModel.RankTwo.SupplementaryTheorems
 

@@ -17,8 +17,6 @@ variable {B B' : Type} [CommRing B] [Algebra ℤ_[p] B] [CommRing B'] [Algebra �
 
 theorem baseChangeMap_tmul (f : B →ₐ[ℤ_[p]] B') (a : Qp p) (x) : coeffTensorMap (Qp p) f (a ⊗ₜ x) = a ⊗ₜ f x := rfl
 
-theorem onPeriods_alg (f : B →ₐ[ℤ_[p]] B') (d) : onPeriods (Qp p) n f.toLinearMap d = fun l => coeffTensorMap (Qp p) f (d l) := rfl
-
 theorem onPeriods_inj {f : B →ₐ[ℤ_[p]] B'} (h : Function.Injective f) : Function.Injective (onPeriods (Qp p) n f.toLinearMap) :=
   fun _ _ e => funext fun l => W.coeffTensorMap_injective h (congrFun e l)
 

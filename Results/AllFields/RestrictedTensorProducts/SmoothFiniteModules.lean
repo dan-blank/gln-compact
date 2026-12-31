@@ -17,7 +17,4 @@ theorem isMod_iff_isGK {Q : Submodule ℂ (GL (Fin n) 𝕜 → ℂ)} : IsMod Q �
 
 theorem IrreducibleGKModule.isMod (c : IrreducibleGKModule 𝕜 n) : IsMod c.Q := ⟨c.irr.2.1, c.smooth⟩
 
-theorem IsMod.sub {N Q : Submodule ℂ (GL (Fin n) 𝕜 → ℂ)} (h : IsMod Q) (s : LanglandsQuotient.IsGKSubmodule N) (le : N ≤ Q) : IsMod N :=
-  ⟨s, fun f hf => h.2 f (le hf)⟩
-
 end MainClauses.ArithmeticGeometry.FlathDecomposition

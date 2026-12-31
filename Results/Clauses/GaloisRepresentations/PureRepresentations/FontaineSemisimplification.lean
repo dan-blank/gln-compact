@@ -1,6 +1,10 @@
 import Results.Clauses.GaloisRepresentations.PureRepresentations.Steps
-import Reciprocity.AllWeights.PadicHodgeTheory.WeightMonodromy.LocalExistence
-import Reciprocity.AllWeights.PadicHodgeTheory.WeightMonodromy.BlockPurity
+import Reciprocity.AllWeights.PadicHodgeTheory.WeightMonodromy.ExtendedMatrices
+import Reciprocity.AllWeights.PadicHodgeTheory.WeightMonodromy.InducedFrame
+import Reciprocity.FontaineMazur.Automorphy.CMFields.PlacesOverEll.Existence
+import Reciprocity.AllWeights.EtaleCohomology.WeightMonodromy.ArithmeticOfWeight
+import Reciprocity.AllWeights.GaloisRepresentations.WeightMonodromy.InductionSummand
+import Reciprocity.AllWeights.GaloisRepresentations.WeightMonodromy.ArithmeticTateTwist
 import Reciprocity.AllWeights.PadicHodgeTheory.WeightMonodromy.PeriodFlag
 import Reciprocity.AllWeights.PadicHodgeTheory.WeightMonodromy.GradedPeriods
 import Reciprocity.AllWeights.EtaleCohomology.WeightMonodromy.JordanHolder

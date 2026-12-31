@@ -117,20 +117,6 @@ theorem act_lof (push : St_push) (c : Roof X X 0) {ℓ : ℕ} [Fact ℓ.Prime] (
     c.act h ∘ₗ lof ℚ_[ℓ] ℕ (H ℓ X.bar) i = lof ℚ_[ℓ] ℕ (H ℓ X.bar) i ∘ₗ (correspondence c).act ℓ i :=
   roof_comp_lof_eq_gysin_pull (X := X.bar) (Y := X.bar) (Z := UnitarySimilitudeShimura.bc c.g (algebraMap k CharactersWithLocalConditions.Qb)) push h (degree c) (variety_bar X) (UnitarySimilitudeShimura.bcMap _ c.a c.ha) (UnitarySimilitudeShimura.bcMap _ c.b c.hb) i
 
-theorem sum_comp {F K V T : Type} {I J : Type*} [Field F] [Field K] [Algebra F K] [AddCommMonoid V] [Module F V] [AddCommMonoid T] [Module F T] (j : E →+* K) (ι : V →ₗ[F] T)
-    (w : I → T →ₗ[F] T) (u : J → V →ₗ[F] V) (σ : I → J) (e : ∀ c, w c ∘ₗ ι = ι ∘ₗ u (σ c)) (p : I →₀ E) (x : K ⊗[F] V) :
-    (p.sum fun c a => j a • (w c).baseChange K) (ι.baseChange K x) = ι.baseChange K (((p.mapDomain σ).sum fun c a => j a • (u c).baseChange K) x) := by
-  rw [Finsupp.sum_mapDomain_index (fun _ => by rw [map_zero, zero_smul]) fun _ _ _ => by rw [map_add, add_smul]]
-  simp only [Finsupp.sum, LinearMap.sum_apply, map_sum, LinearMap.smul_apply, map_smul]
-  refine Finset.sum_congr rfl fun c _ => congrArg _ ?_
-  rw [← LinearMap.comp_apply, ← LinearMap.baseChange_comp, e, LinearMap.baseChange_comp, LinearMap.comp_apply]
-
-theorem idempotent {K V T : Type} [Field K] [AddCommMonoid V] [Module K V] [AddCommMonoid T] [Module K T] {ι : V →ₗ[K] T} (inj : Function.Injective ι)
-    {p : T →ₗ[K] T} {u : Module.End K V} (e : ∀ x, p (ι x) = ι (u x)) (hp : p ∘ₗ p = p) : IsIdempotentElem u := by
-  refine LinearMap.ext fun x => inj ?_
-  rw [Module.End.mul_apply, ← e, ← e]
-  exact LinearMap.congr_fun hp _
-
 end Category
 
 end MainClauses.ArithmeticGeometry.Chow

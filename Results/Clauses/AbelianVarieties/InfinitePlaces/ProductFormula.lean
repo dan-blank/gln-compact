@@ -50,9 +50,6 @@ lemma local_value (v : Place K) (χ : (v.adicCompletion K)ˣ →* ℂ) (a : ℂ)
 
 def ofInfinite : InfiniteAdeleRing K →* AdeleRing (𝓞 K) K := MonoidHom.inl (InfiniteAdeleRing K) (FiniteAdeleRing (𝓞 K) K)
 
-lemma snd_mul (a b : AdeleRing (𝓞 K) K) (w : Place K) : (a * b).2 w = a.2 w * b.2 w := rfl
-lemma fst_mul (a b : AdeleRing (𝓞 K) K) : (a * b).1 = a.1 * b.1 := rfl
-
 lemma ofAdic_same (v : Place K) (t : v.adicCompletion K) : (AdeleRing.ofAdicCompletion (𝓞 K) K v t).2 v = t :=
   RestrictedProduct.mulSingle_eq_same (fun w : Place K => w.adicCompletionIntegers K) v t
 

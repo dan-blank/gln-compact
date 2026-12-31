@@ -19,33 +19,7 @@ theorem exists_section {W : Submodule K A} {p : A →ₗ[K] B} (h : W.map p = �
   obtain ⟨s, hs⟩ := (p.domRestrict W).exists_rightInverse_of_surjective ((LinearMap.range_domRestrict _ _).trans h)
   exact ⟨W.subtype ∘ₗ s, fun t => ⟨(s t).2, LinearMap.congr_fun hs t⟩⟩
 
-theorem det_congr (e : A ≃ₗ[K] B) (h : ∀ x, e (a x) = b (e x)) : LinearMap.det b = LinearMap.det a := by
-  rw [← LinearMap.det_conj a e]
-  exact congrArg _ (LinearMap.ext fun y => by simp [h])
-
-theorem det_exact [Module.Finite K B] (i : A →ₗ[K] B) (p : B →ₗ[K] C) (inj : Injective i) (ex : Exact i p) (surj : Surjective p)
-    (hi : ∀ x, i (a x) = b (i x)) (hp : ∀ x, p (b x) = c (p x)) : LinearMap.det b = LinearMap.det a * LinearMap.det c := by
-  have st : LinearMap.ker p ≤ (LinearMap.ker p).comap b := fun x (hx : p x = 0) => show p (b x) = 0 by rw [hp, hx, map_zero]
-  rw [LinearMap.det_eq_det_mul_det _ b st]
-  congr 1
-  · refine det_congr (.ofBijective (i.codRestrict (LinearMap.ker p) fun x => (ex _).2 ⟨x, rfl⟩)
-      ⟨fun x y e => inj (congrArg Subtype.val e), fun y => ((ex y.1).1 y.2).imp fun x hx => Subtype.ext hx⟩) fun x => Subtype.ext (hi x)
-  · refine (det_congr (p.quotKerEquivOfSurjective surj) fun x => ?_).symm
-    obtain ⟨x, rfl⟩ := Submodule.Quotient.mk_surjective _ x
-    exact hp x
-
 variable [Infinite K] [Module.Finite K A] [Module.Finite K B] [Module.Finite K C]
-
-theorem charpoly_exact (i : A →ₗ[K] B) (p : B →ₗ[K] C) (inj : Injective i) (ex : Exact i p) (surj : Surjective p)
-    (hi : ∀ x, i (a x) = b (i x)) (hp : ∀ x, p (b x) = c (p x)) : b.charpoly = a.charpoly * c.charpoly := by
-  refine Polynomial.funext fun t => ?_
-  rw [Polynomial.eval_mul, LinearMap.eval_charpoly, LinearMap.eval_charpoly, LinearMap.eval_charpoly]
-  exact det_exact i p inj ex surj (fun x => by simp [hi]) fun x => by simp [hp]
-
-theorem charpoly_congr (e : A ≃ₗ[K] B) (h : ∀ x, e (a x) = b (e x)) : b.charpoly = a.charpoly := by
-  refine Polynomial.funext fun t => ?_
-  rw [LinearMap.eval_charpoly, LinearMap.eval_charpoly]
-  exact det_congr e fun x => by simp [h]
 
 end
 
@@ -74,44 +48,6 @@ theorem exists_map {W W' : Submodule K A.V} (h : A.IsQuotient T W W') (h' : A.Is
     rw [← (act' g _ (hs t).1).2, ← key _ (act g _ (hs t).1).1, (act g _ (hs t).1).2, (hs t).2]
   · obtain ⟨x, hx, rfl⟩ : t ∈ W.map p' := top'.ge trivial
     exact ⟨p x, key x hx⟩
-
-theorem subsingleton_of {W W' : Submodule K A.V} (h : A.IsQuotient T W W') (le : W ≤ W') : Subsingleton T.V := by
-  obtain ⟨p, top, ker, -⟩ := h
-  refine subsingleton_of_forall_eq 0 fun t => ?_
-  obtain ⟨x, hx, rfl⟩ : t ∈ W.map p := top.ge trivial
-  exact (ker.ge (le hx)).2
-
-theorem charpoly_filtration [Infinite K] [Module.Finite K A.V] {W : ℤ → Submodule K A.V} {T : ℤ → OperatorSpace G K} [∀ w, Module.Finite K (T w).V]
-    (bot : ∃ a, W a = ⊥) (top : ∃ b, W b = ⊤) (h : ∀ w, A.IsQuotient (T w) (W w) (W (w - 1))) :
-    ∃ S : Finset ℤ, (∀ w ∉ S, Subsingleton (T w).V) ∧ ∀ g, (A.act g).charpoly = ∏ w ∈ S, ((T w).act g).charpoly := by
-  obtain ⟨a, ha⟩ := bot
-  obtain ⟨b, hb⟩ := top
-  choose p top ker act using id h
-  have le (w) : W (w - 1) ≤ W w := (ker w).ge.trans inf_le_left
-  have mono : Monotone W := monotone_int_of_le_succ fun n => by simpa using le (n + 1)
-  refine ⟨Finset.Ioc a (max a b), fun w hw => subsingleton_of (h w) ?_, fun g => ?_⟩
-  · rw [Finset.mem_Ioc] at hw
-    obtain l | l := le_or_gt w a
-    · exact ((mono l).trans ha.le).trans bot_le
-    · exact le_top.trans (hb.ge.trans (mono (by omega)))
-  let χ (w : ℤ) := ((A.act g).restrict fun x hx => (act w g x hx).1).charpoly
-  have step (w) : χ w = χ (w - 1) * ((T w).act g).charpoly := by
-    refine charpoly_exact (Submodule.inclusion (le w)) ((p w).domRestrict _) (Submodule.inclusion_injective _) (fun x => ⟨fun hx => ?_, ?_⟩)
-      (LinearMap.range_eq_top.1 ((LinearMap.range_domRestrict _ _).trans (top w))) (fun _ => rfl) fun x => (act w g x.1 x.2).2
-    · exact ⟨⟨x.1, (ker w).le ⟨x.2, hx⟩⟩, rfl⟩
-    · rintro ⟨y, rfl⟩
-      exact ((ker w).ge y.2).2
-  have all (w) (hw : a ≤ w) : χ w = ∏ w ∈ Finset.Ioc a w, ((T w).act g).charpoly := by
-    induction w, hw using Int.leInduction with
-    | base =>
-      rw [Finset.Ioc_self, Finset.prod_empty]
-      refine Polynomial.eq_one_of_monic_natDegree_zero (LinearMap.charpoly_monic _) ?_
-      rw [LinearMap.charpoly_natDegree]
-      exact Submodule.finrank_eq_zero.2 ha
-    | succ n hn ih =>
-      rw [← Finset.insert_Ioc_right_eq_Ioc_add_one hn, Finset.prod_insert (by simp), step, add_sub_cancel_right, ih, mul_comm]
-  rw [← all _ (le_max_left a b)]
-  exact charpoly_congr (.ofTop _ (top_unique (hb.ge.trans (mono (le_max_right a b))))) fun _ => rfl
 
 variable [Group G]
 
@@ -205,24 +141,5 @@ theorem exists_split {k : ℕ} {C : Fin k → OperatorSpace G ℚ_[ℓ]} {n : Fi
     obtain rfl | ne := eq_or_ne a' a
     · simp
     · simp [Pi.single_eq_of_ne ne]
-
-theorem charpoly_eq (h : A.HasMatrix ρ) [Module.Finite ℚ_[ℓ] A.V] (g) : (ρ g).val.charpoly = (A.act g).charpoly.map (algebraMap ℚ_[ℓ] (PadicAlgCl ℓ)) := by
-  obtain ⟨b, hb⟩ := h
-  rw [hb, Matrix.charpoly_map, LinearMap.charpoly_toMatrix]
-
-theorem charpoly_graded {W : ℤ → Submodule ℚ_[ℓ] A.V} {T : ℤ → OperatorSpace G ℚ_[ℓ]} {n : ℤ → ℕ} {τ : ∀ w, G →* GL (Fin (n w)) (PadicAlgCl ℓ)}
-    (bot : ∃ a, W a = ⊥) (top : ∃ b, W b = ⊤) (q : ∀ w, A.IsQuotient (T w) (W w) (W (w - 1))) (h : A.HasMatrix ρ) (k : ∀ w, (T w).HasMatrix (τ w)) :
-    ∃ S : Finset ℤ, (∀ w, w ∈ S ↔ n w ≠ 0) ∧ ∀ g, (ρ g).val.charpoly = ∏ w ∈ S, (τ w g).val.charpoly := by
-  have := (isRep h).1
-  have := fun w => (isRep (k w)).1
-  obtain ⟨S, out, eq⟩ := charpoly_filtration bot top q
-  refine ⟨S.filter (n · ≠ 0), fun w => Finset.mem_filter.trans (and_iff_right_of_imp fun ne => by_contra fun hw => ?_), fun g => ?_⟩
-  · obtain ⟨c, -⟩ := k w
-    have := out w hw
-    exact c.ne_zero ⟨0, Nat.pos_of_ne_zero ne⟩ (Subsingleton.elim _ _)
-  · rw [Finset.prod_filter_of_ne, charpoly_eq h, eq, Polynomial.map_prod]
-    · exact Finset.prod_congr rfl fun w _ => (charpoly_eq (k w) g).symm
-    · refine fun w _ ne e => ne (Polynomial.eq_one_of_monic_natDegree_zero (Matrix.charpoly_monic _) ?_)
-      rw [Matrix.charpoly_natDegree_eq_dim, Fintype.card_fin, e]
 
 end MainClauses.ArithmeticGeometry.Mixed.Gr

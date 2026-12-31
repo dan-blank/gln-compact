@@ -60,21 +60,11 @@ theorem geometric_dual (h : Geometric ρ) : Geometric (dual ρ) := by
 
 theorem geometric_dual_iff : Geometric (dual ρ) ↔ Geometric ρ := ⟨fun h => Dict.dual_dual ρ ▸ geometric_dual h, geometric_dual⟩
 
-theorem geometric_of_sum {I : Type} [Fintype I] {n : I → ℕ} {τ : ∀ i, Gal(AlgebraicClosure F/F) →* GL (Fin (n i)) (PadicAlgCl ℓ)}
-    (X : ∀ i, Matrix (Fin r) (Fin (n i)) (PadicAlgCl ℓ)) (Y : ∀ i, Matrix (Fin (n i)) (Fin r) (PadicAlgCl ℓ)) (sum : ∑ i, X i * Y i = 1)
-    (comm : ∀ i g, (ρ g).val * X i = X i * (τ i g).val) (h : ∀ i, Geometric (τ i)) : Geometric ρ := by
-  obtain ⟨k, _, θ, e⟩ := exists_model F ℓ
-  exact (e _ _).2 (IsobaricReciprocityDirectSums.SemiGeo.isGeometric_of_sum (τ := fun i => (τ i).comp θ.toMonoidHom) X Y sum (fun i g => comm i (θ g)) fun i => (e _ _).1 (h i))
-
 theorem geometric_split {c : ℕ} {n : Fin c → ℕ} {D : IsobaricReciprocityDirectSums.Split (PadicAlgCl ℓ) r n} {τ : ∀ i, Gal(AlgebraicClosure F/F) →* GL (Fin (n i)) (PadicAlgCl ℓ)}
     (h : D.Rep ρ τ) : Geometric ρ ↔ ∀ i, Geometric (τ i) := by
   obtain ⟨k, _, θ, e⟩ := exists_model F ℓ
   simp only [e]
   exact IsobaricReciprocityDirectSums.st_geometric k ℓ r c n D _ _ fun g => h (θ g)
-
-theorem geometric_conj {ρ' : Gal(AlgebraicClosure F/F) →* GL (Fin r) (PadicAlgCl ℓ)} {T} (e : ∀ g, ρ' g = T * ρ g * T⁻¹) (h : Geometric ρ) : Geometric ρ' :=
-  geometric_of_sum (I := Unit) (τ := fun _ => ρ) (fun _ => T.val) (fun _ => T⁻¹.val) ((Fintype.sum_unique _).trans T.mul_inv)
-    (fun _ g => by rw [e, ← Units.val_mul, ← Units.val_mul, inv_mul_cancel_right]) fun _ => h
 
 theorem isPrimeOver_iff {v : HeightOneSpectrum (𝓞 F)} {𝔓 : Ideal (𝓞 (AlgebraicClosure F))} : IsPrimeOver 𝔓 v ↔ 𝔓.IsMaximal ∧ 𝔓.LiesOver v.asIdeal :=
   ⟨fun ⟨_, lies⟩ => have := v.isMaximal; ⟨Ideal.IsMaximal.of_liesOver_isMaximal 𝔓 v.asIdeal, lies⟩, fun h => ⟨h.1.isPrime, h.2⟩⟩
@@ -89,8 +79,6 @@ theorem finite_ramified : (∀ᶠ v in cofinite, IsUnramifiedAt ρ v) ↔ {𝔭 
 
 theorem geometric_rep (U : Rep F ℓ r) : Geometric U.toHom.toMonoidHom ↔ FontaineMazurTheory.IsDeRham U.toHom.toMonoidHom :=
   ⟨fun h => h.deRham, fun h => ⟨U.toHom.continuous, finite_ramified.1 U.unramified, h⟩⟩
-
-theorem exists_rep (h : Geometric ρ) : ∃ U : Rep F ℓ r, U.toHom.toMonoidHom = ρ := ⟨⟨⟨ρ, h.continuous⟩, finite_ramified.2 h.ramified⟩, rfl⟩
 
 omit [NumberField F] in
 theorem exists_dual (U : Rep F ℓ r) : ∃ V : Rep F ℓ r, V.toHom.toMonoidHom = dual U.toHom.toMonoidHom :=

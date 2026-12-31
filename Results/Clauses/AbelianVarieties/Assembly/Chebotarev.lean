@@ -17,7 +17,4 @@ theorem numberFieldArithmeticProperties_of_adicSum (hraw : IntegerTracesPurityOv
 open MainClauses.IntegralRep in
 theorem numberFieldArithmeticProperties_holds : NumberFieldArithmeticProperties := numberFieldArithmeticProperties_of_adicSum (raw places (sub_facts places frobenius) finite_change series flag_charpoly split_unique iso_charpoly sub) adicRepresentationSum_holds
 
-theorem theorem1Finite_of_weil_classicalFacts_theoremB (hc : CoreFromPremises) (hd : St_decompose) (hb : St_block_sum) :
-    GeneralLinearForms.AdelicTransferComparison.Transfers → CitedAbelianVarietyFacts → Weil → ClassicalFacts → TheoremB 2 → CorrespondenceFiniteAllNumberFields := theorem1Finite_of_premises hc hd hb numberFieldArithmeticProperties_holds
-
 end MainClauses.AbelianCuspForms

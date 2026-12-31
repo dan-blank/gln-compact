@@ -120,23 +120,4 @@ theorem hasDegree_inv {f : ℕ} (h : Ideal.absNorm v.asIdeal = p ^ f) (g : WeilD
   push_cast
   constructor <;> intro e <;> linarith
 
-theorem Identifies.of_weil (I : Identifies L D θ) {n : ℕ} {ρ : D.Z → Mat n} {P : Isobaric K} (h : IsDual θ ε ρ P) (B : L.Bijection ε) (x : L.Z)
-    {σ : GQ} {j : ℕ} (c : SU2) (hσ : D.Weil ε v ⟨p, hp.out⟩ (θ x) σ (-j)) : ∃ g, L.fin p g ∈ L.sub (translatedEmbedding L x ε) ∧ GeneralLinearForms.MainStatements₂.HasDegree v g j ∧
-      (ρ (D.loc ⟨p, hp.out⟩ (θ x) σ c)).trace = L.χ (translatedEmbedding L x ε) P (L.fin p g) := by
-  obtain ⟨f, hf, hv⟩ := absNorm_of_place ((I.place_iff x).1 hσ.1)
-  obtain ⟨-, w, dw, sw, gw⟩ := (I.weil_iff x hf hv _ _).1 hσ
-  obtain ⟨e, he⟩ := I.unit
-  obtain ⟨y, rfl⟩ := e.surjective c
-  exact ⟨(w, y)⁻¹, by rw [map_inv]; exact inv_mem ((fin_mem (w, y)).2 sw), (hasDegree_inv hv (w, y) j).2 dw, I.trace_loc h B x (g := (w, y)) (he y) sw gw⟩
-
-theorem Identifies.to_weil (I : Identifies L D θ) {n : ℕ} {ρ : D.Z → Mat n} {P : Isobaric K} (h : IsDual θ ε ρ P) (B : L.Bijection ε) (x : L.Z)
-    (pl : L.IsPlace (translatedEmbedding L x ε) p v) {g : WeilDeligne p} {j : ℕ} (hg : L.fin p g ∈ L.sub (translatedEmbedding L x ε)) (hj : GeneralLinearForms.MainStatements₂.HasDegree v g j) :
-    ∃ σ c, D.Weil ε v ⟨p, hp.out⟩ (θ x) σ (-j) ∧ (ρ (D.loc ⟨p, hp.out⟩ (θ x) σ c)).trace = L.χ (translatedEmbedding L x ε) P (L.fin p g) := by
-  obtain ⟨g, rfl⟩ := inv_surjective g
-  obtain ⟨f, hf, hv⟩ := absNorm_of_place pl
-  obtain ⟨e, he⟩ := I.unit
-  rw [map_inv, inv_mem_iff, fin_mem] at hg
-  have k : L.gal (L.fin p (g.1, 1)) = L.gal x * ((L.gal x)⁻¹ * L.gal (L.fin p (g.1, 1)) * L.gal x) * (L.gal x)⁻¹ := by group
-  exact ⟨_, e g.2, (I.weil_iff x hf hv _ _).2 ⟨pl, g.1, (hasDegree_inv hv g j).1 hj, hg, k⟩, I.trace_loc h B x (he g.2) hg k⟩
-
 end MainClauses.ArithmeticGeometry.Param

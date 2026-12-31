@@ -31,15 +31,6 @@ def St_key : Prop := ∀ (κ : Type) [Field κ] [IsAlgClosed κ] (ℓ : ℕ) [Fa
     pull (pullback.fst (c ≫ pullback.fst _ _) γ) _ R = 0 → pull s _ R = pull j _ M →
     ∃ a : ℚ_[ℓ], pull (c ≫ pullback.fst _ _) _ (M - a • D.diag p₁ (p₂ ≫ b)) = R ∧ pull γ _ (M - a • D.diag p₁ (p₂ ≫ b)) = 0
 
-def St_formula : Prop := ∀ (κ : Type) [Field κ] [IsAlgClosed κ] (d n : ℕ) (X : Scheme.{0}) (e : X ⟶ Space κ n) [IsClosedImmersion e], SmoothOfRelativeDimension d (e ≫ Space.π κ n) →
-  ∀ (S : Scheme.{0}) (b : S ⟶ X), IsPrime d (b ≫ e ≫ Space.π κ n) → (Splits (b ≫ e ≫ Space.π κ n) d (sq n) fun L _ s => tangents e L (s ≫ b)) →
-  ∃ A : Fin d → Div (b ≫ e ≫ Space.π κ n), ∀ (ℓ : ℕ) [Fact ℓ.Prime], (ℓ : κ) ≠ 0 → ∀ (h : Hyper ℓ κ) (t : H ℓ X (2 * d) →ₗ[ℚ_[ℓ]] ℚ_[ℓ]) (D : Dual d t), ∃ c : ℚ_[ℓ],
-    ∀ (T : Scheme.{0}) [IsIntegral T] (π : T ⟶ S) (a : T ⟶ X), a ≫ e ≫ Space.π κ n = π ≫ b ≫ e ≫ Space.π κ n →
-      let M := prod d fun i => pull (π ≫ b ≫ e) 2 (h.h n) + pull (a ≫ e) 2 (h.h n) - pull π 2 (h.cl (A i))
-      (a = π ≫ b → c • D.diag a (π ≫ b) = M) ∧
-      ∀ (k : T ⟶ Space κ (sq n)) (O : T.Opens), k ≫ Space.π κ _ = a ≫ e ≫ Space.π κ n → Nonempty O → IsSecant (O.ι ≫ π ≫ b ≫ e) (O.ι ≫ a ≫ e) (O.ι ≫ k) →
-        c • D.diag a (π ≫ b) = M - prod d fun i => pull k 2 (h.h _) - pull π 2 (h.cl (A i))
-
 def St_nonzero : Prop := ∀ (κ : Type) [Field κ] [IsAlgClosed κ] (d n : ℕ) (X : Scheme.{0}) (e : X ⟶ Space κ n) [IsClosedImmersion e], 0 < d →
   SmoothOfRelativeDimension d (e ≫ Space.π κ n) → ∀ x : Sp κ ⟶ X, x ≫ e ≫ Space.π κ n = 𝟙 _ →
     ∃ (T : Scheme.{0}) (a : T ⟶ X) (k : T ⟶ Space κ (sq n)) (O : T.Opens), IsIntegral T ∧ Nonempty O ∧ k ≫ Space.π κ _ = a ≫ e ≫ Space.π κ n ∧
@@ -64,12 +55,6 @@ def St_duality : Prop := ∀ (ℓ : ℕ) [Fact ℓ.Prime] (d : ℕ) (X : Scheme.
 
 def St_commute : Prop := ∀ (k : CharactersWithLocalConditions.Fld) (X : Scheme.{0}) (f : X ⟶ Spec (.of k)) (d : ℕ), IsVariety d f →
   ∀ (c : Correspondence d f) (ℓ : ℕ) [Fact ℓ.Prime] (i : ℕ) g, Commute (c.act ℓ i) (Projector.galois f ℓ i g)
-
-def St_special : Prop := ∀ (k : CharactersWithLocalConditions.Fld) (w : HeightOneSpectrum (𝓞 k)) (v : UnitarySimilitudeShimura.Over k w) (d : ℕ),
-  ∃ θ : ∀ (ℓ : ℕ) [Fact ℓ.Prime], H ℓ (Space CharactersWithLocalConditions.Qb d) (2 * d) →ₗ[ℚ_[ℓ]] H ℓ (Space (UnitarySimilitudeShimura.primeResidueField v.P) d) (2 * d),
-    (∀ (ℓ : ℕ) [Fact ℓ.Prime], (ℓ : CharactersWithLocalConditions.Zb) ∉ v.P → Function.Bijective (θ ℓ)) ∧ ∀ (Z : Scheme.{0}) (g : Z ⟶ Sp (UnitarySimilitudeShimura.LocalizedIntegers w)), Spread d g →
-      ∃ C : Cycle d (pullback.snd g (spectrumMap₂ v.toRes)), ∀ (ℓ : ℕ) [Fact ℓ.Prime], (ℓ : CharactersWithLocalConditions.Zb) ∉ v.P → ∀ y : H ℓ (UnitarySimilitudeShimura.bc g v.toO) (2 * d),
-        θ ℓ (trace ℓ d (pullback.snd g (spectrumMap₂ (UnitarySimilitudeShimura.LocalizedIntegers.toQ w))) (pull (EtaleCohomologyTheory.Van.gη v g) _ y)) = C.trace ℓ (pull (EtaleCohomologyTheory.Van.gs v g) _ y)
 
 def St_count : Prop := ∀ (k : CharactersWithLocalConditions.Fld) [NumberField k] (X : Scheme.{0}) (f : X ⟶ Spec (.of k)) (d : ℕ), IsVariety d f →
   ∀ (c : Correspondence d f) v g, Extends c v → Projector.IsFrobenius v g → ∃ N : ℕ → ℚ, ∀ (ℓ : ℕ) [Fact ℓ.Prime], (ℓ : 𝓞 k) ∉ v.asIdeal → ∀ r,

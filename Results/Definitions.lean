@@ -14,7 +14,7 @@ import GaussianModel.Varieties.Pascal.Field
 import GaussianModel.RationalPoints.Main
 import Results.Clauses.RuledForms.IndexInequality
 import Results.Clauses.RuledForms.PairingOfGraphs
-import Results.Clauses.Shtukas.OverIntegers
+import Results.Clauses.Shtukas.Defs
 import Motives.AbelianVarieties.ClassicalResults.Assembly.MainTheorems.Shtukas
 import Results.Clauses.PadicHodgeTheory.PeriodRings.Main
 import AnabelianGeometry.ReciprocityLaw.Statement
@@ -46,7 +46,6 @@ import AnabelianGeometry.CoveringTowers.Exact.Forms.Statement
 import AnabelianGeometry.CoveringTowers.Exact.Example.Statement
 import AnabelianGeometry.CoveringTowers.Exact.AsymmetricCurves.Statement
 import AnabelianGeometry.ProPReciprocityLaw.Eigenforms.AsymmetricStatement
-import AnabelianGeometry.ProPReciprocityLaw.PuncturedCurves.Statement
 import AnabelianGeometry.ProPReciprocityLaw.ReciprocityAtEveryPrime.Statement
 import AnabelianGeometry.ProPReciprocityLaw.ReciprocityAtEveryPrime.UniqueIsomorphism.Statement
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.Statement

@@ -120,10 +120,6 @@ def St_secant : Prop := ∀ (κ : Type) [Field κ] (n : ℕ) (X : Scheme.{0}) (e
   ∀ (T U : Scheme.{0}) (j : U ⟶ T) (a b : T ⟶ X) (k : T ⟶ Space κ (sq n)), DenseRange j → a ≫ e ≫ Space.π κ n = b ≫ e ≫ Space.π κ n → IsSecant (j ≫ b ≫ e) (j ≫ a ≫ e) (j ≫ k) →
     ∀ (L : Type) [Field L] (s : Sp L ⟶ T), s ≫ a = s ≫ b → ∃ w ∈ tangents e L (s ≫ b), HasCoords (B := .of L) (s ≫ k) w
 
-def St_flag : Prop := ∀ (κ : Type) [Field κ] (d n : ℕ) (X : Scheme.{0}) (e : X ⟶ Space κ n) [IsClosedImmersion e], SmoothOfRelativeDimension d (e ≫ Space.π κ n) →
-  ∀ (Z : Scheme.{0}) (b : Z ⟶ X), IsPrime d (b ≫ e ≫ Space.π κ n) → ∃ (S : Scheme.{0}) (ρ : S ⟶ Z), IsPrime d (ρ ≫ b ≫ e ≫ Space.π κ n) ∧ IsBirational ρ ∧
-    Splits (ρ ≫ b ≫ e ≫ Space.π κ n) d (sq n) fun L _ s => tangents e L (s ≫ ρ ≫ b)
-
 def SheetsOfFiniteMap : Prop := ∀ (κ : Type) [Field κ] (d : ℕ) (T : Scheme.{0}),
   (∀ (φ : T ⟶ Space κ d) (V : (Space κ d).Opens), IsProjective (φ ≫ Space.π κ d) → IsFinite φ → Nonempty V → Etale (φ ∣_ V) →
     (∃ C : Cycle d (φ ≫ Space.π κ d), C.IsSheets) ∧ (Dense ((φ ⁻¹ᵁ V : T.Opens) : Set T) → ∃ (_ : Fintype (irreducibleComponents T)) (h : _),

@@ -12,22 +12,10 @@ open NumberField Filter
 
 variable {K : Type} [Field K] [NumberField K]
 
-theorem hasPolynomial_iff {d : ℕ} {k : Type} [Field k] (r : GaloisGroup K → GL (Fin d) k) (v : Place K) (P : Polynomial k) :
-    HasPolynomial r v P ↔ FiniteCoverTheory.Statement.HasPolynomial r v P := Iff.rfl
-theorem polynomial_eq (α : System K) (a : ℕ) (v : Place K) : polynomial α a v = FiniteCoverTheory.Statement.polynomial α a v := rfl
 theorem isWeil_iff (α : System K) (a : ℕ) : IsWeil α a ↔ FiniteCoverTheory.Statement.IsWeil α a := Iff.rfl
 theorem isCompatible_iff (α : System K) (d a : ℕ) : IsCompatible α d a ↔ FiniteCoverTheory.Statement.IsCompatible α d a := Iff.rfl
-theorem q_eq (v : Place K) : RamanujanSelberg.q v = (ResidueFieldCard₂ v : ℝ) := rfl
-theorem irreducible_iff {G k : Type} [Field k] {d : ℕ} (r : G → GL (Fin d) k) : Irreducible r ↔ GeneralLinearForms.Reciprocity.Irreducible r := Iff.rfl
-theorem semisimple_iff {G k : Type} [Field k] {d : ℕ} (r : G → GL (Fin d) k) : Semisimple r ↔ GeneralLinearForms.Reciprocity.Semisimple r := Iff.rfl
-theorem isomorphic_iff {G k : Type} [Field k] {d : ℕ} (r r' : G → GL (Fin d) k) : Isomorphic r r' ↔ GeneralLinearForms.Reciprocity.Isomorphic r r' := Iff.rfl
-
 theorem ofWeight_one_iff (l : Multiset ℂ) : GeneralLinearForms.LanglandsGroupStatements.OfWeight 1 l ↔ ∀ z ∈ l, z = 1 / 2 ∨ z = -1 / 2 :=
   forall₂_congr fun z _ => weight_one_iff z
-
-theorem sat_unique (f : RamanujanSelberg.Form K) (v : Place K) {a b : Multiset ℂ} (ha : RamanujanSelberg.Sat v f.φ a) (hb : RamanujanSelberg.Sat v f.φ b) : a = b := by
-  obtain ⟨ϖ, hϖ⟩ := exists_uniformiser v
-  exact eq_of_eigen f.cusp.ne (norm_pos v) (fun i => RamanujanSelberg.hecke v (RamanujanSelberg.blockScalarDiagonal i ϖ) f.φ) ha.1 hb.1 (ha.2.2 ϖ hϖ) (hb.2.2 ϖ hϖ)
 
 def isobaricSum {r : ℕ} (π : Fin r → WeightForm K) : RamanujanSelberg.RealIsobaricSum K := ⟨r, fun i => (π i).f, fun _ => 0⟩
 
@@ -70,10 +58,5 @@ theorem join (hC : Core) (hA : GeneralLinearForms.Reciprocity.AlmostEverywhere) 
   have f := (forms (K := K) hA).clauses c
   { equivalence := c.equivalence, bijection := f.bijection, index := c.index, compatible := c.compatible, rank := f.rank,
     traces := fun P π h => c.traces P π.α h, centre := c.centre, dimension := f.dimension, dual := fun P π π' h h' => c.dual P π.α π'.α h h' }
-
-theorem theorem1Finite_of_premises (hc : CoreFromPremises) (hd : St_decompose) (hb : St_block_sum) (hs : MainClauses.IntegralRep.NumberFieldArithmeticProperties) (t : GeneralLinearForms.AdelicTransferComparison.Transfers)
-    (h₁ : CitedAbelianVarietyFacts) (h₂ : Weil) (h₃ : ClassicalFacts) (h₄ : TheoremB 2) : CorrespondenceFiniteAllNumberFields :=
-  have h := dense hs MainClauses.IntegralRep.places
-  join (hc h₁ h₂ h₃ h₄ (determines h hd hb MainClauses.IntegralRep.split_unique) h) (GeneralLinearForms.MainTheorems₃.everything t).2.2
 
 end MainClauses.AbelianCuspForms

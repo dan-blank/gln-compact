@@ -4,7 +4,6 @@ import Results.Clauses.GaloisRepresentations.Covers.EveryPlaceMain
 import GaussianModel.Foundations.RiemannHypothesisAndCodes
 import GaussianModel.FiniteCovers.MainTheoremPart03
 import Reciprocity.FontaineMazur.Conclusions.Automorphy
-import Reciprocity.FontaineMazur.Conclusions.EveryField
 import Reciprocity.FontaineMazur.DeRham.Main
 import Results.Clauses.IntegralRepresentations.Main
 import Results.Clauses.Statements.Definitions.ChosenObjects
@@ -98,7 +97,7 @@ import AnabelianGeometry.CoveringTowers.Exact.Forms.Conclusion
 import AnabelianGeometry.CoveringTowers.Exact.Example.Main
 import AnabelianGeometry.CoveringTowers.Exact.AsymmetricCurves.Existence
 import AnabelianGeometry.ProPReciprocityLaw.Eigenforms.AsymmetricTowersAreCurves
-import AnabelianGeometry.ProPReciprocityLaw.PuncturedCurves.ProPReciprocityWithCuspsTheorem
+import AnabelianGeometry.ProPReciprocityLaw.PuncturedCurves.GluingOfFillings
 import AnabelianGeometry.ProPReciprocityLaw.ReciprocityAtEveryPrime.ProPReciprocityAtEveryPrime
 import AnabelianGeometry.ProPReciprocityLaw.ReciprocityAtEveryPrime.UniqueIsomorphism.CurveIsUniqueUpToUniqueIso
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.Main

@@ -26,8 +26,6 @@ theorem tr_zero : tr G v 0 = 1 := (congrArg G.tor (funext fun _ => zpow_zero _))
 
 theorem tr_neg (μ : κ → ℤ) : tr G v (-μ) = (tr G v μ)⁻¹ := eq_inv_of_mul_eq_one_left (by rw [← tr_add, neg_add_cancel, tr_zero])
 
-theorem mem_unip {u : G.points K} : u ∈ borelUnipotentImage G F v ↔ ∃ x : (G.cover F).points K, x.1 ∈ (G.cover F).U K C.reg ∧ G.proj F x = u := Iff.rfl
-
 theorem twist_mem_U (χ : ι → Kˣ) {x : F.points K} (p : x.1 ∈ F.U K C.reg) : (twist F χ x).1 ∈ F.U K C.reg := by
   obtain ⟨y, q, e⟩ := F.U_le C.reg (H := (((F.U K C.reg).subgroupOf _).comap (twist F χ)).map (Subgroup.subtype _))
     (fun α pos c => ⟨Change.KatoIdentity.root F α c, by

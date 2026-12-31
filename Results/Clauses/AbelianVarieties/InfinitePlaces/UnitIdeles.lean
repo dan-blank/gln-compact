@@ -17,35 +17,6 @@ lemma norm_le_one_of_pow (c : ℂ) (h : ∀ n : ℕ, ‖c ^ n - 1‖ < 1) : ‖c
   rw [norm_pow, norm_one] at h1
   linarith
 
-lemma real_case (f : ℝ → ℂ) (x : ℂ) (h0 : f 0 = 1) (hadd : ∀ s t, f (s + t) = f s * f t) (hd : HasDerivAt f x 0) (t : ℝ) :
-    f t = Complex.exp (x * t) := by
-  have hf : ∀ s, HasDerivAt f (f s * x) s := by
-    intro s
-    have h1 : HasDerivAt (fun u : ℝ => f (u - s)) x s := by
-      have h2 : HasDerivAt f x (s - s) := by rwa [sub_self]
-      exact h2.comp_sub_const s s
-    have h3 := h1.const_mul (f s)
-    have h4 : (fun u : ℝ => f s * f (u - s)) = f := by
-      funext u; rw [← hadd]; congr 1; ring
-    rwa [h4] at h3
-  have he : ∀ s : ℝ, HasDerivAt (fun u : ℝ => Complex.exp (-(x * u))) (Complex.exp (-(x * s)) * (-x)) s := by
-    intro s
-    have h1 : HasDerivAt (fun u : ℝ => -(x * (u : ℂ))) (-x) s := by
-      have h2 := ((Complex.ofRealCLM.hasDerivAt (x := s)).const_mul x).fun_neg
-      simpa using h2
-    exact h1.cexp
-  have hg : ∀ s : ℝ, HasDerivAt (fun u : ℝ => f u * Complex.exp (-(x * u))) 0 s := by
-    intro s
-    have h1 := (hf s).mul (he s)
-    have h2 : f s * x * Complex.exp (-(x * s)) + f s * (Complex.exp (-(x * s)) * (-x)) = 0 := by ring
-    rw [h2] at h1
-    exact h1
-  have hc := is_const_of_deriv_eq_zero (fun s => (hg s).differentiableAt) (fun s => (hg s).deriv) t 0
-  simp only [h0, Complex.ofReal_zero, mul_zero, neg_zero, Complex.exp_zero, mul_one] at hc
-  calc f t = f t * Complex.exp (-(x * t)) * Complex.exp (x * t) := by
-        rw [mul_assoc, ← Complex.exp_add]; simp
-    _ = Complex.exp (x * t) := by rw [hc, one_mul]
-
 def multiples : Filter ℤ where
   sets := {s | ∃ M : ℕ, 0 < M ∧ ∀ k : ℤ, (M : ℤ) * k ∈ s}
   univ_sets := ⟨1, one_pos, fun _ => trivial⟩
@@ -218,19 +189,5 @@ theorem unit_ideles : St_unit_ideles := by
   refine ⟨M, hM, no_small _ fun k => ?_⟩
   have h4 := h k
   rwa [Set.mem_preimage, mem_ball_iff_norm, map_zpow, zpow_mul, zpow_natCast] at h4
-
-theorem one_parameter : St_one_parameter := by
-  refine ⟨fun χ x y hx hy z => ?_, fun χ x hx t => ?_⟩
-  · have h1 := real_case _ x (by simp) (fun s t => by rw [← map_mul, ← ofAdd_add, Complex.ofReal_add]) hx z.re
-    have h2 := real_case _ y (by simp) (fun s t => by rw [← map_mul, ← ofAdd_add, Complex.ofReal_add, add_mul]) hy z.im
-    have h3 : conj z = z.re - z.im * Complex.I := by
-      apply Complex.ext <;> simp
-    have h4 : χ (.ofAdd z) = χ (.ofAdd (z.re : ℂ)) * χ (.ofAdd (z.im * Complex.I)) := by
-      rw [← map_mul, ← ofAdd_add, Complex.re_add_im]
-    rw [h4, h1, h2, ← Complex.exp_add, h3]
-    congr 1
-    have h5 := Complex.re_add_im z
-    linear_combination ((x - Complex.I * y) / 2) * h5 + (y * z.im) * Complex.I_mul_I
-  · exact real_case _ x (by simp) (fun s t => by rw [← map_mul, ← ofAdd_add]) hx t
 
 end MainClauses.AbelianCuspForms

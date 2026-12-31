@@ -49,10 +49,6 @@ def St_unit_ideles : Prop := ∀ (K : Type) [Field K] [NumberField K] (ω : (Ade
   (∀ w : Place K, z.val.2 w = 1 ∨ (z.val.2 w = algebraMap K (w.adicCompletion K) x ∧ x ∉ w.asIdeal)) → ∃ M : ℕ, 0 < M ∧ ω z ^ M = 1
 def St_product_formula : Prop := ∀ (K : Type) [Field K] [NumberField K] (ω : (AdeleRing (𝓞 K) K)ˣ →* ℂ) (α : System K) (n : ℕ) (k : (K →+* ℂ) → ℕ),
   (∀ᶠ v in cofinite, (α v).card = n) → HeckeCharacter ω (fun v => (α v).prod) (fun τ => (n : ℂ) / 2 - (k τ : ℂ)) → DeterminantType α k
-def St_one_parameter : Prop := (∀ (χ : Multiplicative ℂ →* ℂ) (x y : ℂ), HasDerivAt (fun t : ℝ => χ (.ofAdd t)) x 0 → HasDerivAt (fun t : ℝ => χ (.ofAdd (t * Complex.I))) y 0 →
-    ∀ z : ℂ, χ (.ofAdd z) = Complex.exp ((x - Complex.I * y) / 2 * z + (x + Complex.I * y) / 2 * conj z)) ∧
-  ∀ (χ : Multiplicative ℝ →* ℂ) (x : ℂ), HasDerivAt (fun t : ℝ => χ (.ofAdd t)) x 0 → ∀ t : ℝ, χ (.ofAdd t) = Complex.exp (x * t)
-
 def St_degree_one : Prop := ∀ (N : Type) [Field N] [NumberField N], {𝔓 : Place N | (ResidueFieldCard₂ 𝔓).Prime}.Infinite
 def St_separate : Prop := ∀ (K N : Type) [Field K] [NumberField K] [Field N] [NumberField N] (τ τ' : K →+* N), τ ≠ τ' →
   ∀ᶠ 𝔓 : Place N in cofinite, (ResidueFieldCard₂ 𝔓).Prime → ¬ ∀ x : 𝓞 K, 𝔓.valuation N (τ x) < 1 ↔ 𝔓.valuation N (τ' x) < 1

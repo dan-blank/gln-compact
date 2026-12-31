@@ -26,9 +26,6 @@ theorem kroneckerReindexed_smul_left (c : ℂ) (A : LocalLanglandsTheory.Mat n) 
 
 theorem kroneckerReindexed_smul_right (c : ℂ) (A : LocalLanglandsTheory.Mat n) (B : LocalLanglandsTheory.Mat m) : kroneckerReindexed A (c • B) = c • kroneckerReindexed A B := by rw [kroneckerReindexed, kroneckerReindexed, kronecker_smul, map_smul]
 
-theorem kroneckerReindexed_apply (A : LocalLanglandsTheory.Mat n) (B : LocalLanglandsTheory.Mat m) (i j) :
-    kroneckerReindexed A B i j = A (finProdFinEquiv.symm i).1 (finProdFinEquiv.symm j).1 * B (finProdFinEquiv.symm i).2 (finProdFinEquiv.symm j).2 := rfl
-
 theorem trace_kroneckerReindexed (A : LocalLanglandsTheory.Mat n) (B : LocalLanglandsTheory.Mat m) : (kroneckerReindexed A B).trace = A.trace * B.trace :=
   (finProdFinEquiv.symm.sum_comp fun i => (A ⊗ₖ B) i i).trans (trace_kronecker A B)
 
